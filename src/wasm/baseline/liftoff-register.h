@@ -336,6 +336,56 @@ inline std::ostream& operator<<(std::ostream& os, LiftoffRegister reg) {
   }
 }
 
+class ModifiableRegister : public Register {
+ public:
+  ModifiableRegister() : Register(v8::internal::no_reg) {}
+  constexpr ModifiableRegister(const ModifiableRegister& other)
+      V8_NOEXCEPT = default;
+  ModifiableRegister& operator=(const ModifiableRegister& other)
+      V8_NOEXCEPT = default;
+
+ private:
+  friend ModifiableRegister MakeModifiable(Register reg);
+  explicit constexpr ModifiableRegister(const Register reg) : Register(reg) {}
+};
+
+inline ModifiableRegister MakeModifiable(Register reg) {
+  return ModifiableRegister(reg);
+}
+class ModifiableLiftoffRegister : public LiftoffRegister {
+ public:
+  // explicit constexpr ModifiableLiftoffRegister(Register reg) :
+  // LiftoffRegister(reg) {}
+  explicit constexpr ModifiableLiftoffRegister(ModifiableRegister reg)
+      : LiftoffRegister(reg) {}
+  constexpr ModifiableLiftoffRegister(const ModifiableLiftoffRegister& other)
+      V8_NOEXCEPT = default;
+  ModifiableLiftoffRegister& operator=(const ModifiableLiftoffRegister& other)
+      V8_NOEXCEPT = default;
+
+  ModifiableRegister gp() const {
+    return MakeModifiable(LiftoffRegister::gp());
+  }
+  ModifiableRegister low_gp() const {
+    return MakeModifiable(LiftoffRegister::low_gp());
+  }
+  ModifiableRegister high_gp() const {
+    return MakeModifiable(LiftoffRegister::high_gp());
+  }
+  ModifiableLiftoffRegister low() const {
+    return static_cast<ModifiableLiftoffRegister>(LiftoffRegister::low());
+  }
+
+ private:
+  friend ModifiableLiftoffRegister MakeModifiable(LiftoffRegister);
+  explicit constexpr ModifiableLiftoffRegister(LiftoffRegister reg)
+      : LiftoffRegister(reg) {}
+};
+
+inline ModifiableLiftoffRegister MakeModifiable(LiftoffRegister reg) {
+  return ModifiableLiftoffRegister(reg);
+}
+
 class LiftoffRegList {
  public:
   class Iterator;
@@ -365,7 +415,9 @@ class LiftoffRegList {
       typename... Regs,
       typename = std::enable_if_t<std::conjunction_v<std::disjunction<
           std::is_same<Register, Regs>, std::is_same<DoubleRegister, Regs>,
-          std::is_same<LiftoffRegister, Regs>>...>>>
+          std::is_same<LiftoffRegister, Regs>,
+          std::is_same<ModifiableRegister, Regs>,
+          std::is_same<ModifiableLiftoffRegister, Regs>>...>>>
   constexpr explicit LiftoffRegList(Regs... regs) {
     (..., set(regs));
   }
@@ -385,6 +437,14 @@ class LiftoffRegList {
       regs_ |= storage_t{1} << reg.liftoff_code();
     }
     return reg;
+  }
+
+  constexpr ModifiableRegister set(ModifiableRegister reg) {
+    return MakeModifiable(set(static_cast<Register>(reg)));
+  }
+
+  constexpr ModifiableLiftoffRegister set(ModifiableLiftoffRegister reg) {
+    return MakeModifiable(set(static_cast<LiftoffRegister>(reg)));
   }
 
   constexpr LiftoffRegister clear(LiftoffRegister reg) {

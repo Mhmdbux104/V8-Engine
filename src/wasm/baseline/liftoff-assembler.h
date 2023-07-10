@@ -242,10 +242,10 @@ class LiftoffAssembler : public MacroAssembler {
     LiftoffRegList used_registers;
     uint32_t register_use_count[kAfterMaxLiftoffRegCode] = {0};
     LiftoffRegList last_spilled_regs;
-    Register cached_instance = no_reg;
+    ModifiableRegister cached_instance;
     // TODO(13918): Consider caching the hottest / LRU memory instead of always
     // memory 0.
-    Register cached_mem0_start = no_reg;
+    ModifiableRegister cached_mem0_start;
 #if DEBUG
     uint32_t frozen = 0;
 #endif
@@ -269,29 +269,29 @@ class LiftoffAssembler : public MacroAssembler {
       return !available_regs.is_empty();
     }
 
-    LiftoffRegister unused_register(RegClass rc,
-                                    LiftoffRegList pinned = {}) const {
+    ModifiableLiftoffRegister unused_register(
+        RegClass rc, LiftoffRegList pinned = {}) const {
       if (kNeedI64RegPair && rc == kGpRegPair) {
         Register low = pinned.set(unused_register(kGpReg, pinned)).gp();
         Register high = unused_register(kGpReg, pinned).gp();
-        return LiftoffRegister::ForPair(low, high);
+        return MakeModifiable(LiftoffRegister::ForPair(low, high));
       } else if (kNeedS128RegPair && rc == kFpRegPair) {
         LiftoffRegList available_regs =
             kFpCacheRegList.MaskOut(used_registers).MaskOut(pinned);
         DoubleRegister low =
             available_regs.GetAdjacentFpRegsSet().GetFirstRegSet().fp();
         DCHECK(is_free(LiftoffRegister::ForFpPair(low)));
-        return LiftoffRegister::ForFpPair(low);
+        return MakeModifiable(LiftoffRegister::ForFpPair(low));
       }
       LiftoffRegList candidates = GetCacheRegList(rc);
       return unused_register(candidates, pinned);
     }
 
-    LiftoffRegister unused_register(LiftoffRegList candidates,
-                                    LiftoffRegList pinned = {}) const {
+    ModifiableLiftoffRegister unused_register(
+        LiftoffRegList candidates, LiftoffRegList pinned = {}) const {
       LiftoffRegList available_regs =
           candidates.MaskOut(used_registers).MaskOut(pinned);
-      return available_regs.GetFirstRegSet();
+      return MakeModifiable(available_regs.GetFirstRegSet());
     }
 
     // Volatile registers are registers which are used for caching values that
@@ -308,11 +308,11 @@ class LiftoffAssembler : public MacroAssembler {
       Register reg = no_reg;
       if (cached_instance != no_reg && candidates.has(cached_instance)) {
         reg = cached_instance;
-        cached_instance = no_reg;
+        cached_instance = {};
       } else {
         DCHECK(candidates.has(cached_mem0_start));
         reg = cached_mem0_start;
-        cached_mem0_start = no_reg;
+        cached_mem0_start = {};
       }
 
       LiftoffRegister ret{reg};
@@ -340,11 +340,11 @@ class LiftoffAssembler : public MacroAssembler {
       SetCacheRegister(&cached_mem0_start, reg);
     }
 
-    Register TrySetCachedInstanceRegister(LiftoffRegList pinned) {
+    ModifiableRegister TrySetCachedInstanceRegister(LiftoffRegList pinned) {
       DCHECK_EQ(no_reg, cached_instance);
       LiftoffRegList available_regs =
           kGpCacheRegList.MaskOut(pinned).MaskOut(used_registers);
-      if (available_regs.is_empty()) return no_reg;
+      if (available_regs.is_empty()) return {};
       // Prefer the {kWasmInstanceRegister}, because that's where the instance
       // initially is, and where it needs to be for calls.
       Register new_cache_reg = available_regs.has(kWasmInstanceRegister)
@@ -352,7 +352,7 @@ class LiftoffAssembler : public MacroAssembler {
                                    : available_regs.GetFirstRegSet().gp();
       SetInstanceCacheRegister(new_cache_reg);
       DCHECK_EQ(new_cache_reg, cached_instance);
-      return new_cache_reg;
+      return MakeModifiable(new_cache_reg);
     }
 
     void ClearCacheRegister(Register* cache) {
@@ -483,7 +483,7 @@ class LiftoffAssembler : public MacroAssembler {
   LoadToRegister_Slow(VarState slot, LiftoffRegList pinned);
 
   // Load a non-register cache slot to a given (fixed) register.
-  void LoadToFixedRegister(VarState slot, LiftoffRegister reg) {
+  void LoadToFixedRegister(VarState slot, ModifiableLiftoffRegister reg) {
     DCHECK(slot.is_const() || slot.is_stack());
     if (slot.is_const()) {
       LoadConstant(reg, slot.constant());
@@ -506,7 +506,7 @@ class LiftoffAssembler : public MacroAssembler {
     return LoadToRegister(slot, pinned);
   }
 
-  void PopToFixedRegister(LiftoffRegister reg) {
+  void PopToFixedRegister(ModifiableLiftoffRegister reg) {
     DCHECK(!cache_state_.stack_state.empty());
     VarState slot = cache_state_.stack_state.back();
     cache_state_.stack_state.pop_back();
@@ -523,12 +523,16 @@ class LiftoffAssembler : public MacroAssembler {
 
   // Use this to pop a value into a register that has no other uses, so it
   // can be modified.
-  LiftoffRegister PopToModifiableRegister(LiftoffRegList pinned = {}) {
+  ModifiableLiftoffRegister PopToModifiableRegister(
+      LiftoffRegList pinned = {}) {
     ValueKind kind = cache_state_.stack_state.back().kind();
     LiftoffRegister reg = PopToRegister(pinned);
-    if (cache_state()->is_free(reg) && !pinned.has(reg)) return reg;
+    if (cache_state()->is_free(reg) && !pinned.has(reg)) {
+      return MakeModifiable(reg);
+    }
 
-    LiftoffRegister new_reg = GetUnusedRegister(reg.reg_class(), pinned);
+    ModifiableLiftoffRegister new_reg =
+        GetUnusedRegister(reg.reg_class(), pinned);
     // {new_reg} could be equal to {reg}, but it's unused by the stack now.
     // Also, {reg} still holds the previous value, even if it was spilled.
     if (new_reg != reg) Move(new_reg, reg, kind);
@@ -608,26 +612,29 @@ class LiftoffAssembler : public MacroAssembler {
 
   // Get an unused register for class {rc}, reusing one of {try_first} if
   // possible.
-  LiftoffRegister GetUnusedRegister(
+  ModifiableLiftoffRegister GetUnusedRegister(
       RegClass rc, std::initializer_list<LiftoffRegister> try_first,
       LiftoffRegList pinned) {
     DCHECK(!cache_state_.frozen);
     for (LiftoffRegister reg : try_first) {
       DCHECK_EQ(reg.reg_class(), rc);
-      if (cache_state_.is_free(reg)) return reg;
+      if (cache_state_.is_free(reg)) {
+        return MakeModifiable(reg);
+      }
     }
     return GetUnusedRegister(rc, pinned);
   }
 
   // Get an unused register for class {rc}, excluding registers from {pinned},
   // potentially spilling to free one.
-  LiftoffRegister GetUnusedRegister(RegClass rc, LiftoffRegList pinned) {
+  ModifiableLiftoffRegister GetUnusedRegister(RegClass rc,
+                                              LiftoffRegList pinned) {
     DCHECK(!cache_state_.frozen);
     if (kNeedI64RegPair && rc == kGpRegPair) {
       LiftoffRegList candidates = kGpCacheRegList.MaskOut(pinned);
       Register low = candidates.clear(GetUnusedRegister(candidates)).gp();
       Register high = GetUnusedRegister(candidates).gp();
-      return LiftoffRegister::ForPair(low, high);
+      return MakeModifiable(LiftoffRegister::ForPair(low, high));
     } else if (kNeedS128RegPair && rc == kFpRegPair) {
       // kFpRegPair specific logic here because we need adjacent registers, not
       // just any two registers (like kGpRegPair).
@@ -635,14 +642,14 @@ class LiftoffAssembler : public MacroAssembler {
         return cache_state_.unused_register(rc, pinned);
       }
       DoubleRegister low_fp = SpillAdjacentFpRegisters(pinned).fp();
-      return LiftoffRegister::ForFpPair(low_fp);
+      return MakeModifiable(LiftoffRegister::ForFpPair(low_fp));
     }
     LiftoffRegList candidates = GetCacheRegList(rc).MaskOut(pinned);
     return GetUnusedRegister(candidates);
   }
 
   // Get an unused register of {candidates}, potentially spilling to free one.
-  LiftoffRegister GetUnusedRegister(LiftoffRegList candidates) {
+  ModifiableLiftoffRegister GetUnusedRegister(LiftoffRegList candidates) {
     DCHECK(!cache_state_.frozen);
     DCHECK(!candidates.is_empty());
     if (V8_LIKELY(cache_state_.has_unused_register(candidates))) {
@@ -670,7 +677,8 @@ class LiftoffAssembler : public MacroAssembler {
   void Spill(VarState* slot);
   void SpillLocals();
   void SpillAllRegisters();
-  inline void LoadSpillAddress(Register dst, int offset, ValueKind kind);
+  inline void LoadSpillAddress(ModifiableRegister dst, int offset,
+                               ValueKind kind);
 
   // Clear any uses of {reg} in both the cache and in {possible_uses}.
   // Any use in the stack is spilled. If any register in {possible_uses} matches
@@ -720,13 +728,13 @@ class LiftoffAssembler : public MacroAssembler {
   void FinishCall(const ValueKindSig*, compiler::CallDescriptor*);
 
   // Move {src} into {dst}. {src} and {dst} must be different.
-  void Move(LiftoffRegister dst, LiftoffRegister src, ValueKind);
+  void Move(ModifiableLiftoffRegister dst, LiftoffRegister src, ValueKind);
 
   // Parallel register move: For a list of tuples <dst, src, kind>, move the
   // {src} register of kind {kind} into {dst}. If {src} equals {dst}, ignore
   // that tuple.
   struct ParallelRegisterMoveTuple {
-    LiftoffRegister dst;
+    ModifiableLiftoffRegister dst;
     LiftoffRegister src;
     ValueKind kind;
     template <typename Dst, typename Src>
@@ -780,20 +788,21 @@ class LiftoffAssembler : public MacroAssembler {
   inline static int SlotSizeForType(ValueKind kind);
   inline static bool NeedsAlignment(ValueKind kind);
 
-  inline void LoadConstant(LiftoffRegister, WasmValue);
-  inline void LoadInstanceFromFrame(Register dst);
-  inline void LoadFromInstance(Register dst, Register instance, int offset,
-                               int size);
-  inline void LoadTaggedPointerFromInstance(Register dst, Register instance,
-                                            int offset);
-  inline void LoadExternalPointer(Register dst, Register instance, int offset,
-                                  ExternalPointerTag tag, Register scratch);
+  inline void LoadConstant(ModifiableLiftoffRegister, WasmValue);
+  inline void LoadInstanceFromFrame(ModifiableRegister dst);
+  inline void LoadFromInstance(ModifiableRegister dst, Register instance,
+                               int offset, int size);
+  inline void LoadTaggedPointerFromInstance(ModifiableRegister dst,
+                                            Register instance, int offset);
+  inline void LoadExternalPointer(ModifiableRegister dst, Register instance,
+                                  int offset, ExternalPointerTag tag,
+                                  ModifiableRegister scratch);
   inline void SpillInstance(Register instance);
   inline void ResetOSRTarget();
-  inline void LoadTaggedPointer(Register dst, Register src_addr,
+  inline void LoadTaggedPointer(ModifiableRegister dst, Register src_addr,
                                 Register offset_reg, int32_t offset_imm,
                                 bool offset_reg_needs_shift = false);
-  inline void LoadFullPointer(Register dst, Register src_addr,
+  inline void LoadFullPointer(ModifiableRegister dst, Register src_addr,
                               int32_t offset_imm);
   enum SkipWriteBarrier : bool {
     kSkipWriteBarrier = true,
@@ -803,12 +812,13 @@ class LiftoffAssembler : public MacroAssembler {
                                  int32_t offset_imm, LiftoffRegister src,
                                  LiftoffRegList pinned,
                                  SkipWriteBarrier = kNoSkipWriteBarrier);
-  void LoadFixedArrayLengthAsInt32(LiftoffRegister dst, Register array,
-                                   LiftoffRegList pinned) {
+  void LoadFixedArrayLengthAsInt32(ModifiableLiftoffRegister dst,
+                                   Register array, LiftoffRegList pinned) {
     int offset = FixedArray::kLengthOffset - kHeapObjectTag;
     LoadSmiAsInt32(dst, array, offset);
   }
-  void LoadSmiAsInt32(LiftoffRegister dst, Register src_addr, int32_t offset) {
+  void LoadSmiAsInt32(ModifiableLiftoffRegister dst, Register src_addr,
+                      int32_t offset) {
     if (SmiValuesAre32Bits()) {
 #if V8_TARGET_LITTLE_ENDIAN
       DCHECK_EQ(kSmiShiftSize + kSmiTagSize, 4 * kBitsPerByte);
@@ -822,9 +832,9 @@ class LiftoffAssembler : public MacroAssembler {
     }
   }
   // Warning: may clobber {dst} on some architectures!
-  inline void IncrementSmi(LiftoffRegister dst, int offset);
-  inline void Load(LiftoffRegister dst, Register src_addr, Register offset_reg,
-                   uintptr_t offset_imm, LoadType type,
+  inline void IncrementSmi(ModifiableLiftoffRegister dst, int offset);
+  inline void Load(ModifiableLiftoffRegister dst, Register src_addr,
+                   Register offset_reg, uintptr_t offset_imm, LoadType type,
                    uint32_t* protected_load_pc = nullptr,
                    bool is_load_mem = false, bool i64_offset = false,
                    bool needs_shift = false);
@@ -833,7 +843,7 @@ class LiftoffAssembler : public MacroAssembler {
                     LiftoffRegList pinned,
                     uint32_t* protected_store_pc = nullptr,
                     bool is_store_mem = false, bool i64_offset = false);
-  inline void AtomicLoad(LiftoffRegister dst, Register src_addr,
+  inline void AtomicLoad(ModifiableLiftoffRegister dst, Register src_addr,
                          Register offset_reg, uintptr_t offset_imm,
                          LoadType type, LiftoffRegList pinned, bool i64_offset);
   inline void AtomicStore(Register dst_addr, Register offset_reg,
@@ -879,151 +889,160 @@ class LiftoffAssembler : public MacroAssembler {
 
   inline void AtomicFence();
 
-  inline void LoadCallerFrameSlot(LiftoffRegister, uint32_t caller_slot_idx,
-                                  ValueKind);
+  inline void LoadCallerFrameSlot(ModifiableLiftoffRegister,
+                                  uint32_t caller_slot_idx, ValueKind);
   inline void StoreCallerFrameSlot(LiftoffRegister, uint32_t caller_slot_idx,
                                    ValueKind);
-  inline void LoadReturnStackSlot(LiftoffRegister, int offset, ValueKind);
+  inline void LoadReturnStackSlot(ModifiableLiftoffRegister, int offset,
+                                  ValueKind);
   inline void MoveStackValue(uint32_t dst_offset, uint32_t src_offset,
                              ValueKind);
 
-  inline void Move(Register dst, Register src, ValueKind);
+  inline void Move(ModifiableRegister dst, Register src, ValueKind);
   inline void Move(DoubleRegister dst, DoubleRegister src, ValueKind);
 
   inline void Spill(int offset, LiftoffRegister, ValueKind);
   inline void Spill(int offset, WasmValue);
-  inline void Fill(LiftoffRegister, int offset, ValueKind);
+  inline void Fill(ModifiableLiftoffRegister, int offset, ValueKind);
   // Only used on 32-bit systems: Fill a register from a "half stack slot", i.e.
   // 4 bytes on the stack holding half of a 64-bit value.
-  inline void FillI64Half(Register, int offset, RegPairHalf);
+  inline void FillI64Half(ModifiableRegister, int offset, RegPairHalf);
   inline void FillStackSlotsWithZero(int start, int size);
 
   inline void emit_trace_instruction(uint32_t markid);
 
   // i32 binops.
-  inline void emit_i32_add(Register dst, Register lhs, Register rhs);
-  inline void emit_i32_addi(Register dst, Register lhs, int32_t imm);
-  inline void emit_i32_sub(Register dst, Register lhs, Register rhs);
-  inline void emit_i32_subi(Register dst, Register lhs, int32_t imm);
-  inline void emit_i32_mul(Register dst, Register lhs, Register rhs);
-  inline void emit_i32_divs(Register dst, Register lhs, Register rhs,
+  inline void emit_i32_add(ModifiableRegister dst, Register lhs, Register rhs);
+  inline void emit_i32_addi(ModifiableRegister dst, Register lhs, int32_t imm);
+  inline void emit_i32_sub(ModifiableRegister dst, Register lhs, Register rhs);
+  inline void emit_i32_subi(ModifiableRegister dst, Register lhs, int32_t imm);
+  inline void emit_i32_mul(ModifiableRegister dst, Register lhs, Register rhs);
+  inline void emit_i32_divs(ModifiableRegister dst, Register lhs, Register rhs,
                             Label* trap_div_by_zero,
                             Label* trap_div_unrepresentable);
-  inline void emit_i32_divu(Register dst, Register lhs, Register rhs,
+  inline void emit_i32_divu(ModifiableRegister dst, Register lhs, Register rhs,
                             Label* trap_div_by_zero);
-  inline void emit_i32_rems(Register dst, Register lhs, Register rhs,
+  inline void emit_i32_rems(ModifiableRegister dst, Register lhs, Register rhs,
                             Label* trap_rem_by_zero);
-  inline void emit_i32_remu(Register dst, Register lhs, Register rhs,
+  inline void emit_i32_remu(ModifiableRegister dst, Register lhs, Register rhs,
                             Label* trap_rem_by_zero);
-  inline void emit_i32_and(Register dst, Register lhs, Register rhs);
-  inline void emit_i32_andi(Register dst, Register lhs, int32_t imm);
-  inline void emit_i32_or(Register dst, Register lhs, Register rhs);
-  inline void emit_i32_ori(Register dst, Register lhs, int32_t imm);
-  inline void emit_i32_xor(Register dst, Register lhs, Register rhs);
-  inline void emit_i32_xori(Register dst, Register lhs, int32_t imm);
-  inline void emit_i32_shl(Register dst, Register src, Register amount);
-  inline void emit_i32_shli(Register dst, Register src, int32_t amount);
-  inline void emit_i32_sar(Register dst, Register src, Register amount);
-  inline void emit_i32_sari(Register dst, Register src, int32_t amount);
-  inline void emit_i32_shr(Register dst, Register src, Register amount);
-  inline void emit_i32_shri(Register dst, Register src, int32_t amount);
+  inline void emit_i32_and(ModifiableRegister dst, Register lhs, Register rhs);
+  inline void emit_i32_andi(ModifiableRegister dst, Register lhs, int32_t imm);
+  inline void emit_i32_or(ModifiableRegister dst, Register lhs, Register rhs);
+  inline void emit_i32_ori(ModifiableRegister dst, Register lhs, int32_t imm);
+  inline void emit_i32_xor(ModifiableRegister dst, Register lhs, Register rhs);
+  inline void emit_i32_xori(ModifiableRegister dst, Register lhs, int32_t imm);
+  inline void emit_i32_shl(ModifiableRegister dst, Register src,
+                           Register amount);
+  inline void emit_i32_shli(ModifiableRegister dst, Register src,
+                            int32_t amount);
+  inline void emit_i32_sar(ModifiableRegister dst, Register src,
+                           Register amount);
+  inline void emit_i32_sari(ModifiableRegister dst, Register src,
+                            int32_t amount);
+  inline void emit_i32_shr(ModifiableRegister dst, Register src,
+                           Register amount);
+  inline void emit_i32_shri(ModifiableRegister dst, Register src,
+                            int32_t amount);
 
   // i32 unops.
-  inline void emit_i32_clz(Register dst, Register src);
-  inline void emit_i32_ctz(Register dst, Register src);
-  inline bool emit_i32_popcnt(Register dst, Register src);
+  inline void emit_i32_clz(ModifiableRegister dst, Register src);
+  inline void emit_i32_ctz(ModifiableRegister dst, Register src);
+  inline bool emit_i32_popcnt(ModifiableRegister dst, Register src);
 
   // i64 binops.
-  inline void emit_i64_add(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_add(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs);
-  inline void emit_i64_addi(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_addi(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             int64_t imm);
-  inline void emit_i64_sub(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_sub(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs);
-  inline void emit_i64_mul(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_mul(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs);
-  inline bool emit_i64_divs(LiftoffRegister dst, LiftoffRegister lhs,
+  inline bool emit_i64_divs(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs, Label* trap_div_by_zero,
                             Label* trap_div_unrepresentable);
-  inline bool emit_i64_divu(LiftoffRegister dst, LiftoffRegister lhs,
+  inline bool emit_i64_divu(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs, Label* trap_div_by_zero);
-  inline bool emit_i64_rems(LiftoffRegister dst, LiftoffRegister lhs,
+  inline bool emit_i64_rems(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs, Label* trap_rem_by_zero);
-  inline bool emit_i64_remu(LiftoffRegister dst, LiftoffRegister lhs,
+  inline bool emit_i64_remu(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs, Label* trap_rem_by_zero);
-  inline void emit_i64_and(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_and(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs);
-  inline void emit_i64_andi(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_andi(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             int32_t imm);
-  inline void emit_i64_or(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_or(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                           LiftoffRegister rhs);
-  inline void emit_i64_ori(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_ori(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            int32_t imm);
-  inline void emit_i64_xor(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_xor(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs);
-  inline void emit_i64_xori(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64_xori(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             int32_t imm);
-  inline void emit_i64_shl(LiftoffRegister dst, LiftoffRegister src,
+  inline void emit_i64_shl(ModifiableLiftoffRegister dst, LiftoffRegister src,
                            Register amount);
-  inline void emit_i64_shli(LiftoffRegister dst, LiftoffRegister src,
+  inline void emit_i64_shli(ModifiableLiftoffRegister dst, LiftoffRegister src,
                             int32_t amount);
-  inline void emit_i64_sar(LiftoffRegister dst, LiftoffRegister src,
+  inline void emit_i64_sar(ModifiableLiftoffRegister dst, LiftoffRegister src,
                            Register amount);
-  inline void emit_i64_sari(LiftoffRegister dst, LiftoffRegister src,
+  inline void emit_i64_sari(ModifiableLiftoffRegister dst, LiftoffRegister src,
                             int32_t amount);
-  inline void emit_i64_shr(LiftoffRegister dst, LiftoffRegister src,
+  inline void emit_i64_shr(ModifiableLiftoffRegister dst, LiftoffRegister src,
                            Register amount);
-  inline void emit_i64_shri(LiftoffRegister dst, LiftoffRegister src,
+  inline void emit_i64_shri(ModifiableLiftoffRegister dst, LiftoffRegister src,
                             int32_t amount);
 
   // i64 unops.
-  inline void emit_i64_clz(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64_ctz(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_i64_popcnt(LiftoffRegister dst, LiftoffRegister src);
+  inline void emit_i64_clz(ModifiableLiftoffRegister dst, LiftoffRegister src);
+  inline void emit_i64_ctz(ModifiableLiftoffRegister dst, LiftoffRegister src);
+  inline bool emit_i64_popcnt(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src);
 
-  inline void emit_u32_to_uintptr(Register dst, Register src);
+  inline void emit_u32_to_uintptr(ModifiableRegister dst, Register src);
 
-  void emit_ptrsize_add(Register dst, Register lhs, Register rhs) {
+  void emit_ptrsize_add(ModifiableRegister dst, Register lhs, Register rhs) {
     if (kSystemPointerSize == 8) {
-      emit_i64_add(LiftoffRegister(dst), LiftoffRegister(lhs),
+      emit_i64_add(ModifiableLiftoffRegister(dst), LiftoffRegister(lhs),
                    LiftoffRegister(rhs));
     } else {
       emit_i32_add(dst, lhs, rhs);
     }
   }
-  void emit_ptrsize_sub(Register dst, Register lhs, Register rhs) {
+  void emit_ptrsize_sub(ModifiableRegister dst, Register lhs, Register rhs) {
     if (kSystemPointerSize == 8) {
-      emit_i64_sub(LiftoffRegister(dst), LiftoffRegister(lhs),
+      emit_i64_sub(ModifiableLiftoffRegister(dst), LiftoffRegister(lhs),
                    LiftoffRegister(rhs));
     } else {
       emit_i32_sub(dst, lhs, rhs);
     }
   }
-  void emit_ptrsize_and(Register dst, Register lhs, Register rhs) {
+  void emit_ptrsize_and(ModifiableRegister dst, Register lhs, Register rhs) {
     if (kSystemPointerSize == 8) {
-      emit_i64_and(LiftoffRegister(dst), LiftoffRegister(lhs),
+      emit_i64_and(ModifiableLiftoffRegister(dst), LiftoffRegister(lhs),
                    LiftoffRegister(rhs));
     } else {
       emit_i32_and(dst, lhs, rhs);
     }
   }
-  void emit_ptrsize_shri(Register dst, Register src, int amount) {
+  void emit_ptrsize_shri(ModifiableRegister dst, Register src, int amount) {
     if (kSystemPointerSize == 8) {
-      emit_i64_shri(LiftoffRegister(dst), LiftoffRegister(src), amount);
+      emit_i64_shri(ModifiableLiftoffRegister(dst), LiftoffRegister(src),
+                    amount);
     } else {
       emit_i32_shri(dst, src, amount);
     }
   }
 
-  void emit_ptrsize_addi(Register dst, Register lhs, intptr_t imm) {
+  void emit_ptrsize_addi(ModifiableRegister dst, Register lhs, intptr_t imm) {
     if (kSystemPointerSize == 8) {
-      emit_i64_addi(LiftoffRegister(dst), LiftoffRegister(lhs), imm);
+      emit_i64_addi(ModifiableLiftoffRegister(dst), LiftoffRegister(lhs), imm);
     } else {
       emit_i32_addi(dst, lhs, static_cast<int32_t>(imm));
     }
   }
 
-  void emit_ptrsize_set_cond(Condition condition, Register dst,
+  void emit_ptrsize_set_cond(Condition condition, ModifiableRegister dst,
                              LiftoffRegister lhs, LiftoffRegister rhs) {
     if (kSystemPointerSize == 8) {
       emit_i64_set_cond(condition, dst, lhs, rhs);
@@ -1082,14 +1101,18 @@ class LiftoffAssembler : public MacroAssembler {
   inline bool emit_f64_nearest_int(DoubleRegister dst, DoubleRegister src);
   inline void emit_f64_sqrt(DoubleRegister dst, DoubleRegister src);
 
-  inline bool emit_type_conversion(WasmOpcode opcode, LiftoffRegister dst,
+  inline bool emit_type_conversion(WasmOpcode opcode,
+                                   ModifiableLiftoffRegister dst,
                                    LiftoffRegister src, Label* trap = nullptr);
 
-  inline void emit_i32_signextend_i8(Register dst, Register src);
-  inline void emit_i32_signextend_i16(Register dst, Register src);
-  inline void emit_i64_signextend_i8(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64_signextend_i16(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64_signextend_i32(LiftoffRegister dst, LiftoffRegister src);
+  inline void emit_i32_signextend_i8(ModifiableRegister dst, Register src);
+  inline void emit_i32_signextend_i16(ModifiableRegister dst, Register src);
+  inline void emit_i64_signextend_i8(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister src);
+  inline void emit_i64_signextend_i16(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src);
+  inline void emit_i64_signextend_i32(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src);
 
   inline void emit_jump(Label*);
   inline void emit_jump(Register);
@@ -1098,24 +1121,25 @@ class LiftoffAssembler : public MacroAssembler {
                              Register rhs, const FreezeCacheState& frozen);
   inline void emit_i32_cond_jumpi(Condition, Label*, Register lhs, int imm,
                                   const FreezeCacheState& frozen);
-  inline void emit_i32_subi_jump_negative(Register value, int subtrahend,
+  inline void emit_i32_subi_jump_negative(ModifiableRegister value,
+                                          int subtrahend,
                                           Label* result_negative,
                                           const FreezeCacheState& frozen);
   // Set {dst} to 1 if condition holds, 0 otherwise.
-  inline void emit_i32_eqz(Register dst, Register src);
-  inline void emit_i32_set_cond(Condition, Register dst, Register lhs,
+  inline void emit_i32_eqz(ModifiableRegister dst, Register src);
+  inline void emit_i32_set_cond(Condition, ModifiableRegister dst, Register lhs,
                                 Register rhs);
-  inline void emit_i64_eqz(Register dst, LiftoffRegister src);
-  inline void emit_i64_set_cond(Condition condition, Register dst,
+  inline void emit_i64_eqz(ModifiableRegister dst, LiftoffRegister src);
+  inline void emit_i64_set_cond(Condition condition, ModifiableRegister dst,
                                 LiftoffRegister lhs, LiftoffRegister rhs);
-  inline void emit_f32_set_cond(Condition condition, Register dst,
+  inline void emit_f32_set_cond(Condition condition, ModifiableRegister dst,
                                 DoubleRegister lhs, DoubleRegister rhs);
-  inline void emit_f64_set_cond(Condition condition, Register dst,
+  inline void emit_f64_set_cond(Condition condition, ModifiableRegister dst,
                                 DoubleRegister lhs, DoubleRegister rhs);
 
   // Optional select support: Returns false if generic code (via branches)
   // should be emitted instead.
-  inline bool emit_select(LiftoffRegister dst, Register condition,
+  inline bool emit_select(ModifiableLiftoffRegister dst, Register condition,
                           LiftoffRegister true_value,
                           LiftoffRegister false_value, ValueKind kind);
 
@@ -1123,464 +1147,519 @@ class LiftoffAssembler : public MacroAssembler {
   inline void emit_smi_check(Register obj, Label* target, SmiCheckMode mode,
                              const FreezeCacheState& frozen);
 
-  inline void LoadTransform(LiftoffRegister dst, Register src_addr,
+  inline void LoadTransform(ModifiableLiftoffRegister dst, Register src_addr,
                             Register offset_reg, uintptr_t offset_imm,
                             LoadType type, LoadTransformationKind transform,
                             uint32_t* protected_load_pc);
-  inline void LoadLane(LiftoffRegister dst, LiftoffRegister src, Register addr,
-                       Register offset_reg, uintptr_t offset_imm, LoadType type,
-                       uint8_t lane, uint32_t* protected_load_pc,
+  inline void LoadLane(ModifiableLiftoffRegister dst, LiftoffRegister src,
+                       Register addr, Register offset_reg, uintptr_t offset_imm,
+                       LoadType type, uint8_t lane, uint32_t* protected_load_pc,
                        bool i64_offset);
-  inline void StoreLane(Register dst, Register offset, uintptr_t offset_imm,
-                        LiftoffRegister src, StoreType type, uint8_t lane,
+  inline void StoreLane(ModifiableRegister dst, Register offset,
+                        uintptr_t offset_imm, LiftoffRegister src,
+                        StoreType type, uint8_t lane,
                         uint32_t* protected_store_pc, bool i64_offset);
-  inline void emit_i8x16_shuffle(LiftoffRegister dst, LiftoffRegister lhs,
-                                 LiftoffRegister rhs, const uint8_t shuffle[16],
-                                 bool is_swizzle);
-  inline void emit_i8x16_swizzle(LiftoffRegister dst, LiftoffRegister lhs,
-                                 LiftoffRegister rhs);
-  inline void emit_i8x16_relaxed_swizzle(LiftoffRegister dst,
+  inline void emit_i8x16_shuffle(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister lhs, LiftoffRegister rhs,
+                                 const uint8_t shuffle[16], bool is_swizzle);
+  inline void emit_i8x16_swizzle(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_relaxed_swizzle(ModifiableLiftoffRegister dst,
                                          LiftoffRegister lhs,
                                          LiftoffRegister rhs);
-  inline void emit_i32x4_relaxed_trunc_f32x4_s(LiftoffRegister dst,
+  inline void emit_i32x4_relaxed_trunc_f32x4_s(ModifiableLiftoffRegister dst,
                                                LiftoffRegister src);
-  inline void emit_i32x4_relaxed_trunc_f32x4_u(LiftoffRegister dst,
+  inline void emit_i32x4_relaxed_trunc_f32x4_u(ModifiableLiftoffRegister dst,
                                                LiftoffRegister src);
-  inline void emit_i32x4_relaxed_trunc_f64x2_s_zero(LiftoffRegister dst,
-                                                    LiftoffRegister src);
-  inline void emit_i32x4_relaxed_trunc_f64x2_u_zero(LiftoffRegister dst,
-                                                    LiftoffRegister src);
-  inline void emit_s128_relaxed_laneselect(LiftoffRegister dst,
+  inline void emit_i32x4_relaxed_trunc_f64x2_s_zero(
+      ModifiableLiftoffRegister dst, LiftoffRegister src);
+  inline void emit_i32x4_relaxed_trunc_f64x2_u_zero(
+      ModifiableLiftoffRegister dst, LiftoffRegister src);
+  inline void emit_s128_relaxed_laneselect(ModifiableLiftoffRegister dst,
                                            LiftoffRegister src1,
                                            LiftoffRegister src2,
                                            LiftoffRegister mask);
-  inline void emit_i8x16_popcnt(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i8x16_splat(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i16x8_splat(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i32x4_splat(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64x2_splat(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f32x4_splat(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f64x2_splat(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i8x16_eq(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i8x16_popcnt(ModifiableLiftoffRegister dst,
+                                LiftoffRegister src);
+  inline void emit_i8x16_splat(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline void emit_i16x8_splat(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline void emit_i32x4_splat(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline void emit_i64x2_splat(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline void emit_f32x4_splat(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline void emit_f64x2_splat(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline void emit_i8x16_eq(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i8x16_ne(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i8x16_ne(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i8x16_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i8x16_gt_u(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i8x16_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i8x16_ge_u(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i16x8_eq(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i8x16_gt_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_gt_u(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_ge_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_ge_u(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_eq(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i16x8_ne(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i16x8_ne(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i16x8_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i16x8_gt_u(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i16x8_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i16x8_ge_u(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i32x4_eq(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i16x8_gt_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_gt_u(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_ge_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_ge_u(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_eq(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i32x4_ne(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i32x4_ne(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i32x4_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i32x4_gt_u(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i32x4_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i32x4_ge_u(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i64x2_eq(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i32x4_gt_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_gt_u(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_ge_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_ge_u(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i64x2_eq(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i64x2_ne(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64x2_ne(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_i64x2_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_i64x2_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_f32x4_eq(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64x2_gt_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i64x2_ge_s(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f32x4_eq(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_f32x4_ne(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_ne(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_f32x4_lt(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_lt(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_f32x4_le(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_le(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_f64x2_eq(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_eq(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_f64x2_ne(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_ne(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_f64x2_lt(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_lt(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_f64x2_le(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_le(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_s128_const(LiftoffRegister dst, const uint8_t imms[16]);
-  inline void emit_s128_not(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_s128_and(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_s128_const(ModifiableLiftoffRegister dst,
+                              const uint8_t imms[16]);
+  inline void emit_s128_not(ModifiableLiftoffRegister dst, LiftoffRegister src);
+  inline void emit_s128_and(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_s128_or(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_s128_or(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs);
-  inline void emit_s128_xor(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_s128_xor(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                             LiftoffRegister rhs);
-  inline void emit_s128_select(LiftoffRegister dst, LiftoffRegister src1,
-                               LiftoffRegister src2, LiftoffRegister mask);
-  inline void emit_i8x16_neg(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_v128_anytrue(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i8x16_alltrue(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i8x16_bitmask(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i8x16_shl(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_s128_select(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src1, LiftoffRegister src2,
+                               LiftoffRegister mask);
+  inline void emit_i8x16_neg(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_v128_anytrue(ModifiableLiftoffRegister dst,
+                                LiftoffRegister src);
+  inline void emit_i8x16_alltrue(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i8x16_bitmask(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i8x16_shl(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i8x16_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                              int32_t rhs);
-  inline void emit_i8x16_shr_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i8x16_shri_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i8x16_shr_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i8x16_shri_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i8x16_add(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i8x16_shli(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i8x16_shr_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_shri_s(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i8x16_shr_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_shri_u(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i8x16_add(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i8x16_add_sat_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i8x16_add_sat_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i8x16_sub(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i8x16_add_sat_s(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_add_sat_u(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_sub(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i8x16_sub_sat_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i8x16_sub_sat_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i8x16_min_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i8x16_min_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i8x16_max_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i8x16_max_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i16x8_neg(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i16x8_alltrue(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i16x8_bitmask(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i16x8_shl(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i8x16_sub_sat_s(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_sub_sat_u(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_min_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_min_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_max_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_max_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_neg(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_i16x8_alltrue(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i16x8_bitmask(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i16x8_shl(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i16x8_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                              int32_t rhs);
-  inline void emit_i16x8_shr_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i16x8_shri_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i16x8_shr_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i16x8_shri_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i16x8_add(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i16x8_shli(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i16x8_shr_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_shri_s(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i16x8_shr_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_shri_u(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i16x8_add(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i16x8_add_sat_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i16x8_add_sat_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i16x8_sub(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i16x8_add_sat_s(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_add_sat_u(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_sub(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i16x8_sub_sat_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i16x8_sub_sat_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                   LiftoffRegister rhs);
-  inline void emit_i16x8_mul(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i16x8_sub_sat_s(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_sub_sat_u(ModifiableLiftoffRegister dst,
+                                   LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_mul(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i16x8_min_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i16x8_min_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i16x8_max_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i16x8_max_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i16x8_extadd_pairwise_i8x16_s(LiftoffRegister dst,
+  inline void emit_i16x8_min_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_min_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_max_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_max_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i16x8_extadd_pairwise_i8x16_s(ModifiableLiftoffRegister dst,
                                                  LiftoffRegister src);
-  inline void emit_i16x8_extadd_pairwise_i8x16_u(LiftoffRegister dst,
+  inline void emit_i16x8_extadd_pairwise_i8x16_u(ModifiableLiftoffRegister dst,
                                                  LiftoffRegister src);
-  inline void emit_i16x8_extmul_low_i8x16_s(LiftoffRegister dst,
+  inline void emit_i16x8_extmul_low_i8x16_s(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src1,
                                             LiftoffRegister src2);
-  inline void emit_i16x8_extmul_low_i8x16_u(LiftoffRegister dst,
+  inline void emit_i16x8_extmul_low_i8x16_u(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src1,
                                             LiftoffRegister src2);
-  inline void emit_i16x8_extmul_high_i8x16_s(LiftoffRegister dst,
+  inline void emit_i16x8_extmul_high_i8x16_s(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src1,
                                              LiftoffRegister src2);
-  inline void emit_i16x8_extmul_high_i8x16_u(LiftoffRegister dst,
+  inline void emit_i16x8_extmul_high_i8x16_u(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src1,
                                              LiftoffRegister src2);
-  inline void emit_i16x8_q15mulr_sat_s(LiftoffRegister dst,
+  inline void emit_i16x8_q15mulr_sat_s(ModifiableLiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2);
-  inline void emit_i16x8_relaxed_q15mulr_s(LiftoffRegister dst,
+  inline void emit_i16x8_relaxed_q15mulr_s(ModifiableLiftoffRegister dst,
                                            LiftoffRegister src1,
                                            LiftoffRegister src2);
-  inline void emit_i16x8_dot_i8x16_i7x16_s(LiftoffRegister dst,
+  inline void emit_i16x8_dot_i8x16_i7x16_s(ModifiableLiftoffRegister dst,
                                            LiftoffRegister src1,
                                            LiftoffRegister src2);
-  inline void emit_i32x4_dot_i8x16_i7x16_add_s(LiftoffRegister dst,
+  inline void emit_i32x4_dot_i8x16_i7x16_add_s(ModifiableLiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                LiftoffRegister acc);
-  inline void emit_i32x4_neg(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i32x4_alltrue(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i32x4_bitmask(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i32x4_shl(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i32x4_neg(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_i32x4_alltrue(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i32x4_bitmask(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i32x4_shl(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i32x4_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                              int32_t rhs);
-  inline void emit_i32x4_shr_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i32x4_shri_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i32x4_shr_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i32x4_shri_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i32x4_add(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i32x4_shli(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i32x4_shr_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_shri_s(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i32x4_shr_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_shri_u(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i32x4_add(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i32x4_sub(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i32x4_sub(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i32x4_mul(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i32x4_mul(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i32x4_min_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i32x4_min_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i32x4_max_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i32x4_max_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i32x4_dot_i16x8_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs);
-  inline void emit_i32x4_extadd_pairwise_i16x8_s(LiftoffRegister dst,
+  inline void emit_i32x4_min_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_min_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_max_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_max_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_dot_i16x8_s(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i32x4_extadd_pairwise_i16x8_s(ModifiableLiftoffRegister dst,
                                                  LiftoffRegister src);
-  inline void emit_i32x4_extadd_pairwise_i16x8_u(LiftoffRegister dst,
+  inline void emit_i32x4_extadd_pairwise_i16x8_u(ModifiableLiftoffRegister dst,
                                                  LiftoffRegister src);
-  inline void emit_i32x4_extmul_low_i16x8_s(LiftoffRegister dst,
+  inline void emit_i32x4_extmul_low_i16x8_s(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src1,
                                             LiftoffRegister src2);
-  inline void emit_i32x4_extmul_low_i16x8_u(LiftoffRegister dst,
+  inline void emit_i32x4_extmul_low_i16x8_u(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src1,
                                             LiftoffRegister src2);
-  inline void emit_i32x4_extmul_high_i16x8_s(LiftoffRegister dst,
+  inline void emit_i32x4_extmul_high_i16x8_s(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src1,
                                              LiftoffRegister src2);
-  inline void emit_i32x4_extmul_high_i16x8_u(LiftoffRegister dst,
+  inline void emit_i32x4_extmul_high_i16x8_u(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src1,
                                              LiftoffRegister src2);
-  inline void emit_i64x2_neg(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64x2_alltrue(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64x2_shl(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64x2_neg(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_i64x2_alltrue(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i64x2_shl(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i64x2_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                              int32_t rhs);
-  inline void emit_i64x2_shr_s(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i64x2_shri_s(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i64x2_shr_u(LiftoffRegister dst, LiftoffRegister lhs,
-                               LiftoffRegister rhs);
-  inline void emit_i64x2_shri_u(LiftoffRegister dst, LiftoffRegister lhs,
-                                int32_t rhs);
-  inline void emit_i64x2_add(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64x2_shli(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i64x2_shr_s(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i64x2_shri_s(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i64x2_shr_u(ModifiableLiftoffRegister dst,
+                               LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i64x2_shri_u(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, int32_t rhs);
+  inline void emit_i64x2_add(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i64x2_sub(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64x2_sub(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i64x2_mul(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64x2_mul(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_i64x2_extmul_low_i32x4_s(LiftoffRegister dst,
+  inline void emit_i64x2_extmul_low_i32x4_s(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src1,
                                             LiftoffRegister src2);
-  inline void emit_i64x2_extmul_low_i32x4_u(LiftoffRegister dst,
+  inline void emit_i64x2_extmul_low_i32x4_u(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src1,
                                             LiftoffRegister src2);
-  inline void emit_i64x2_extmul_high_i32x4_s(LiftoffRegister dst,
+  inline void emit_i64x2_extmul_high_i32x4_s(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src1,
                                              LiftoffRegister src2);
-  inline void emit_i64x2_extmul_high_i32x4_u(LiftoffRegister dst,
+  inline void emit_i64x2_extmul_high_i32x4_u(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src1,
                                              LiftoffRegister src2);
-  inline void emit_i64x2_bitmask(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64x2_sconvert_i32x4_low(LiftoffRegister dst,
+  inline void emit_i64x2_bitmask(ModifiableLiftoffRegister dst,
+                                 LiftoffRegister src);
+  inline void emit_i64x2_sconvert_i32x4_low(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src);
-  inline void emit_i64x2_sconvert_i32x4_high(LiftoffRegister dst,
+  inline void emit_i64x2_sconvert_i32x4_high(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_i64x2_uconvert_i32x4_low(LiftoffRegister dst,
+  inline void emit_i64x2_uconvert_i32x4_low(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src);
-  inline void emit_i64x2_uconvert_i32x4_high(LiftoffRegister dst,
+  inline void emit_i64x2_uconvert_i32x4_high(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_f32x4_abs(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f32x4_neg(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f32x4_sqrt(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f32x4_ceil(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f32x4_floor(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f32x4_trunc(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f32x4_nearest_int(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f32x4_add(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_abs(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_f32x4_neg(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_f32x4_sqrt(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src);
+  inline bool emit_f32x4_ceil(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src);
+  inline bool emit_f32x4_floor(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline bool emit_f32x4_trunc(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline bool emit_f32x4_nearest_int(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister src);
+  inline void emit_f32x4_add(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f32x4_sub(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_sub(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f32x4_mul(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_mul(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f32x4_div(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_div(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f32x4_min(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_min(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f32x4_max(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_max(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f32x4_pmin(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_f32x4_pmax(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_f32x4_relaxed_min(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs);
-  inline void emit_f32x4_relaxed_max(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs);
-  inline void emit_f64x2_abs(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f64x2_neg(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f64x2_sqrt(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f64x2_ceil(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f64x2_floor(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f64x2_trunc(LiftoffRegister dst, LiftoffRegister src);
-  inline bool emit_f64x2_nearest_int(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_f64x2_add(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_pmin(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f32x4_pmax(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f32x4_relaxed_min(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f32x4_relaxed_max(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f64x2_abs(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_f64x2_neg(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_f64x2_sqrt(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src);
+  inline bool emit_f64x2_ceil(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src);
+  inline bool emit_f64x2_floor(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline bool emit_f64x2_trunc(ModifiableLiftoffRegister dst,
+                               LiftoffRegister src);
+  inline bool emit_f64x2_nearest_int(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister src);
+  inline void emit_f64x2_add(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f64x2_sub(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_sub(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f64x2_mul(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_mul(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f64x2_div(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_div(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f64x2_min(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_min(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f64x2_max(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_max(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                              LiftoffRegister rhs);
-  inline void emit_f64x2_pmin(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_f64x2_pmax(LiftoffRegister dst, LiftoffRegister lhs,
-                              LiftoffRegister rhs);
-  inline void emit_f64x2_relaxed_min(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs);
-  inline void emit_f64x2_relaxed_max(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs);
-  inline void emit_f64x2_convert_low_i32x4_s(LiftoffRegister dst,
+  inline void emit_f64x2_pmin(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f64x2_pmax(ModifiableLiftoffRegister dst,
+                              LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f64x2_relaxed_min(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f64x2_relaxed_max(ModifiableLiftoffRegister dst,
+                                     LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_f64x2_convert_low_i32x4_s(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_f64x2_convert_low_i32x4_u(LiftoffRegister dst,
+  inline void emit_f64x2_convert_low_i32x4_u(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_i32x4_trunc_sat_f64x2_s_zero(LiftoffRegister dst,
+  inline void emit_i32x4_trunc_sat_f64x2_s_zero(ModifiableLiftoffRegister dst,
                                                 LiftoffRegister src);
-  inline void emit_i32x4_trunc_sat_f64x2_u_zero(LiftoffRegister dst,
+  inline void emit_i32x4_trunc_sat_f64x2_u_zero(ModifiableLiftoffRegister dst,
                                                 LiftoffRegister src);
-  inline void emit_f32x4_demote_f64x2_zero(LiftoffRegister dst,
+  inline void emit_f32x4_demote_f64x2_zero(ModifiableLiftoffRegister dst,
                                            LiftoffRegister src);
-  inline void emit_f64x2_promote_low_f32x4(LiftoffRegister dst,
+  inline void emit_f64x2_promote_low_f32x4(ModifiableLiftoffRegister dst,
                                            LiftoffRegister src);
-  inline void emit_i32x4_sconvert_f32x4(LiftoffRegister dst,
+  inline void emit_i32x4_sconvert_f32x4(ModifiableLiftoffRegister dst,
                                         LiftoffRegister src);
-  inline void emit_i32x4_uconvert_f32x4(LiftoffRegister dst,
+  inline void emit_i32x4_uconvert_f32x4(ModifiableLiftoffRegister dst,
                                         LiftoffRegister src);
-  inline void emit_f32x4_sconvert_i32x4(LiftoffRegister dst,
+  inline void emit_f32x4_sconvert_i32x4(ModifiableLiftoffRegister dst,
                                         LiftoffRegister src);
-  inline void emit_f32x4_uconvert_i32x4(LiftoffRegister dst,
+  inline void emit_f32x4_uconvert_i32x4(ModifiableLiftoffRegister dst,
                                         LiftoffRegister src);
-  inline void emit_i8x16_sconvert_i16x8(LiftoffRegister dst,
+  inline void emit_i8x16_sconvert_i16x8(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs);
-  inline void emit_i8x16_uconvert_i16x8(LiftoffRegister dst,
+  inline void emit_i8x16_uconvert_i16x8(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs);
-  inline void emit_i16x8_sconvert_i32x4(LiftoffRegister dst,
+  inline void emit_i16x8_sconvert_i32x4(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs);
-  inline void emit_i16x8_uconvert_i32x4(LiftoffRegister dst,
+  inline void emit_i16x8_uconvert_i32x4(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs);
-  inline void emit_i16x8_sconvert_i8x16_low(LiftoffRegister dst,
+  inline void emit_i16x8_sconvert_i8x16_low(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src);
-  inline void emit_i16x8_sconvert_i8x16_high(LiftoffRegister dst,
+  inline void emit_i16x8_sconvert_i8x16_high(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_i16x8_uconvert_i8x16_low(LiftoffRegister dst,
+  inline void emit_i16x8_uconvert_i8x16_low(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src);
-  inline void emit_i16x8_uconvert_i8x16_high(LiftoffRegister dst,
+  inline void emit_i16x8_uconvert_i8x16_high(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_i32x4_sconvert_i16x8_low(LiftoffRegister dst,
+  inline void emit_i32x4_sconvert_i16x8_low(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src);
-  inline void emit_i32x4_sconvert_i16x8_high(LiftoffRegister dst,
+  inline void emit_i32x4_sconvert_i16x8_high(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_i32x4_uconvert_i16x8_low(LiftoffRegister dst,
+  inline void emit_i32x4_uconvert_i16x8_low(ModifiableLiftoffRegister dst,
                                             LiftoffRegister src);
-  inline void emit_i32x4_uconvert_i16x8_high(LiftoffRegister dst,
+  inline void emit_i32x4_uconvert_i16x8_high(ModifiableLiftoffRegister dst,
                                              LiftoffRegister src);
-  inline void emit_s128_and_not(LiftoffRegister dst, LiftoffRegister lhs,
-                                LiftoffRegister rhs);
-  inline void emit_i8x16_rounding_average_u(LiftoffRegister dst,
+  inline void emit_s128_and_not(ModifiableLiftoffRegister dst,
+                                LiftoffRegister lhs, LiftoffRegister rhs);
+  inline void emit_i8x16_rounding_average_u(ModifiableLiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs);
-  inline void emit_i16x8_rounding_average_u(LiftoffRegister dst,
+  inline void emit_i16x8_rounding_average_u(ModifiableLiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs);
-  inline void emit_i8x16_abs(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i16x8_abs(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i32x4_abs(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i64x2_abs(LiftoffRegister dst, LiftoffRegister src);
-  inline void emit_i8x16_extract_lane_s(LiftoffRegister dst,
+  inline void emit_i8x16_abs(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_i16x8_abs(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_i32x4_abs(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_i64x2_abs(ModifiableLiftoffRegister dst,
+                             LiftoffRegister src);
+  inline void emit_i8x16_extract_lane_s(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         uint8_t imm_lane_idx);
-  inline void emit_i8x16_extract_lane_u(LiftoffRegister dst,
+  inline void emit_i8x16_extract_lane_u(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         uint8_t imm_lane_idx);
-  inline void emit_i16x8_extract_lane_s(LiftoffRegister dst,
+  inline void emit_i16x8_extract_lane_s(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         uint8_t imm_lane_idx);
-  inline void emit_i16x8_extract_lane_u(LiftoffRegister dst,
+  inline void emit_i16x8_extract_lane_u(ModifiableLiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         uint8_t imm_lane_idx);
-  inline void emit_i32x4_extract_lane(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i32x4_extract_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister lhs,
                                       uint8_t imm_lane_idx);
-  inline void emit_i64x2_extract_lane(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_i64x2_extract_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister lhs,
                                       uint8_t imm_lane_idx);
-  inline void emit_f32x4_extract_lane(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f32x4_extract_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister lhs,
                                       uint8_t imm_lane_idx);
-  inline void emit_f64x2_extract_lane(LiftoffRegister dst, LiftoffRegister lhs,
+  inline void emit_f64x2_extract_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister lhs,
                                       uint8_t imm_lane_idx);
-  inline void emit_i8x16_replace_lane(LiftoffRegister dst, LiftoffRegister src1,
+  inline void emit_i8x16_replace_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src1,
                                       LiftoffRegister src2,
                                       uint8_t imm_lane_idx);
-  inline void emit_i16x8_replace_lane(LiftoffRegister dst, LiftoffRegister src1,
+  inline void emit_i16x8_replace_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src1,
                                       LiftoffRegister src2,
                                       uint8_t imm_lane_idx);
-  inline void emit_i32x4_replace_lane(LiftoffRegister dst, LiftoffRegister src1,
+  inline void emit_i32x4_replace_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src1,
                                       LiftoffRegister src2,
                                       uint8_t imm_lane_idx);
-  inline void emit_i64x2_replace_lane(LiftoffRegister dst, LiftoffRegister src1,
+  inline void emit_i64x2_replace_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src1,
                                       LiftoffRegister src2,
                                       uint8_t imm_lane_idx);
-  inline void emit_f32x4_replace_lane(LiftoffRegister dst, LiftoffRegister src1,
+  inline void emit_f32x4_replace_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src1,
                                       LiftoffRegister src2,
                                       uint8_t imm_lane_idx);
-  inline void emit_f64x2_replace_lane(LiftoffRegister dst, LiftoffRegister src1,
+  inline void emit_f64x2_replace_lane(ModifiableLiftoffRegister dst,
+                                      LiftoffRegister src1,
                                       LiftoffRegister src2,
                                       uint8_t imm_lane_idx);
-  inline void emit_f32x4_qfma(LiftoffRegister dst, LiftoffRegister src1,
-                              LiftoffRegister src2, LiftoffRegister src3);
-  inline void emit_f32x4_qfms(LiftoffRegister dst, LiftoffRegister src1,
-                              LiftoffRegister src2, LiftoffRegister src3);
-  inline void emit_f64x2_qfma(LiftoffRegister dst, LiftoffRegister src1,
-                              LiftoffRegister src2, LiftoffRegister src3);
-  inline void emit_f64x2_qfms(LiftoffRegister dst, LiftoffRegister src1,
-                              LiftoffRegister src2, LiftoffRegister src3);
+  inline void emit_f32x4_qfma(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src1, LiftoffRegister src2,
+                              LiftoffRegister src3);
+  inline void emit_f32x4_qfms(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src1, LiftoffRegister src2,
+                              LiftoffRegister src3);
+  inline void emit_f64x2_qfma(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src1, LiftoffRegister src2,
+                              LiftoffRegister src3);
+  inline void emit_f64x2_qfms(ModifiableLiftoffRegister dst,
+                              LiftoffRegister src1, LiftoffRegister src2,
+                              LiftoffRegister src3);
 
   inline void StackCheck(Label* ool_code, Register limit_address);
 
@@ -1603,8 +1682,9 @@ class LiftoffAssembler : public MacroAssembler {
   // outputs (specified in {sig->returns()}) are read from the buffer and stored
   // in the remaining {rets} registers.
   inline void CallC(const ValueKindSig* sig, const VarState* args,
-                    const LiftoffRegister* rets, ValueKind out_argument_kind,
-                    int stack_bytes, ExternalReference ext_ref);
+                    const ModifiableLiftoffRegister* rets,
+                    ValueKind out_argument_kind, int stack_bytes,
+                    ExternalReference ext_ref);
 
   inline void CallNativeWasmCode(Address addr);
   inline void TailCallNativeWasmCode(Address addr);
@@ -1623,11 +1703,13 @@ class LiftoffAssembler : public MacroAssembler {
   inline void MaybeOSR();
 
   // Set the i32 at address dst to a non-zero value if src is a NaN.
-  inline void emit_set_if_nan(Register dst, DoubleRegister src, ValueKind kind);
+  inline void emit_set_if_nan(ModifiableRegister dst, DoubleRegister src,
+                              ValueKind kind);
 
   // Set the i32 at address dst to a non-zero value if src contains a NaN.
-  inline void emit_s128_set_if_nan(Register dst, LiftoffRegister src,
-                                   Register tmp_gp, LiftoffRegister tmp_s128,
+  inline void emit_s128_set_if_nan(ModifiableRegister dst, LiftoffRegister src,
+                                   ModifiableRegister tmp_gp,
+                                   ModifiableLiftoffRegister tmp_s128,
                                    ValueKind lane_kind);
 
   ////////////////////////////////////
@@ -1673,7 +1755,7 @@ class LiftoffAssembler : public MacroAssembler {
   LiftoffRegister LoadI64HalfIntoRegister(VarState slot, RegPairHalf half);
 
   // Spill one of the candidate registers.
-  V8_NOINLINE V8_PRESERVE_MOST LiftoffRegister
+  V8_NOINLINE V8_PRESERVE_MOST ModifiableLiftoffRegister
   SpillOneRegister(LiftoffRegList candidates);
   // Spill one or two fp registers to get a pair of adjacent fp registers.
   LiftoffRegister SpillAdjacentFpRegisters(LiftoffRegList pinned);

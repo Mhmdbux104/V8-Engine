@@ -295,7 +295,7 @@ class StackTransferRecipe {
     return src_reg_use_count_ + reg.liftoff_code();
   }
 
-  void ExecuteMove(LiftoffRegister dst) {
+  void ExecuteMove(ModifiableLiftoffRegister dst) {
     RegisterMove* move = register_move(dst);
     DCHECK_EQ(0, *src_reg_use_count(dst));
     asm_->Move(dst, move->src, move->kind);
@@ -311,7 +311,7 @@ class StackTransferRecipe {
     // src count dropped to zero. If this is a destination register, execute
     // that move now.
     if (!move_dst_regs_.has(move->src)) return;
-    ExecuteMove(move->src);
+    ExecuteMove(MakeModifiable(move->src));
   }
 
   V8_NOINLINE V8_PRESERVE_MOST void ExecuteMoves() {
@@ -322,7 +322,7 @@ class StackTransferRecipe {
       // Check if already handled via transitivity in {ClearExecutedMove}.
       if (!move_dst_regs_.has(dst)) continue;
       if (*src_reg_use_count(dst)) continue;
-      ExecuteMove(dst);
+      ExecuteMove(MakeModifiable(dst));
     }
 
     // All remaining moves are parts of a cycle. Just spill the first one, then
@@ -341,7 +341,8 @@ class StackTransferRecipe {
   }
 
   V8_NOINLINE V8_PRESERVE_MOST void ExecuteLoads() {
-    for (LiftoffRegister dst : load_dst_regs_) {
+    for (LiftoffRegister raw_dst : load_dst_regs_) {
+      ModifiableLiftoffRegister dst = MakeModifiable(raw_dst);
       RegisterLoad* load = register_load(dst);
       switch (load->load_kind) {
         case RegisterLoad::kNop:
@@ -353,8 +354,8 @@ class StackTransferRecipe {
           break;
         case RegisterLoad::kStack:
           if (kNeedS128RegPair && load->kind == kS128) {
-            asm_->Fill(LiftoffRegister::ForFpPair(dst.fp()), load->value,
-                       load->kind);
+            asm_->Fill(MakeModifiable(LiftoffRegister::ForFpPair(dst.fp())),
+                       load->value, load->kind);
           } else {
             asm_->Fill(dst, load->value, load->kind);
           }
@@ -706,7 +707,8 @@ LiftoffAssembler::~LiftoffAssembler() {
 LiftoffRegister LiftoffAssembler::LoadToRegister_Slow(VarState slot,
                                                       LiftoffRegList pinned) {
   DCHECK(!slot.is_reg());
-  LiftoffRegister reg = GetUnusedRegister(reg_class_for(slot.kind()), pinned);
+  ModifiableLiftoffRegister reg =
+      GetUnusedRegister(reg_class_for(slot.kind()), pinned);
   LoadToFixedRegister(slot, reg);
   return reg;
 }
@@ -716,7 +718,7 @@ LiftoffRegister LiftoffAssembler::LoadI64HalfIntoRegister(VarState slot,
   if (slot.is_reg()) {
     return half == kLowWord ? slot.reg().low() : slot.reg().high();
   }
-  LiftoffRegister dst = GetUnusedRegister(kGpReg, {});
+  ModifiableLiftoffRegister dst = GetUnusedRegister(kGpReg, {});
   if (slot.is_stack()) {
     FillI64Half(dst.gp(), slot.offset(), half);
     return dst;
@@ -785,7 +787,7 @@ void LiftoffAssembler::PrepareLoopArgs(int num) {
         // merge. Move it to an unused register instead.
         LiftoffRegList pinned;
         pinned.set(slot.reg());
-        LiftoffRegister dst_reg = GetUnusedRegister(rc, pinned);
+        ModifiableLiftoffRegister dst_reg = GetUnusedRegister(rc, pinned);
         Move(dst_reg, slot.reg(), slot.kind());
         cache_state_.dec_used(slot.reg());
         cache_state_.inc_used(dst_reg);
@@ -793,7 +795,7 @@ void LiftoffAssembler::PrepareLoopArgs(int num) {
       }
       continue;
     }
-    LiftoffRegister reg = GetUnusedRegister(rc, {});
+    ModifiableLiftoffRegister reg = GetUnusedRegister(rc, {});
     LoadConstant(reg, slot.constant());
     slot.MakeRegister(reg);
     cache_state_.inc_used(reg);
@@ -812,7 +814,8 @@ void LiftoffAssembler::PrepareForBranch(uint32_t arity, LiftoffRegList pinned) {
         if (cache_state_.get_use_count(slot.reg()) > 1) {
           RegClass rc = reg_class_for(slot.kind());
           if (cache_state_.has_unused_register(rc, pinned)) {
-            LiftoffRegister dst_reg = cache_state_.unused_register(rc, pinned);
+            ModifiableLiftoffRegister dst_reg =
+                cache_state_.unused_register(rc, pinned);
             Move(dst_reg, slot.reg(), slot.kind());
             cache_state_.inc_used(dst_reg);
             cache_state_.dec_used(slot.reg());
@@ -829,7 +832,8 @@ void LiftoffAssembler::PrepareForBranch(uint32_t arity, LiftoffRegList pinned) {
       if (!slot.is_const()) continue;
       RegClass rc = reg_class_for(slot.kind());
       if (cache_state_.has_unused_register(rc, pinned)) {
-        LiftoffRegister reg = cache_state_.unused_register(rc, pinned);
+        ModifiableLiftoffRegister reg =
+            cache_state_.unused_register(rc, pinned);
         LoadConstant(reg, slot.constant());
         cache_state_.inc_used(reg);
         slot.MakeRegister(reg);
@@ -952,7 +956,7 @@ void LiftoffAssembler::MergeStackWith(CacheState& target, uint32_t arity,
   if (reload_mem0_start) {
     // {target.cached_instance} already got restored above, so we can use it
     // if it exists.
-    Register instance = target.cached_instance;
+    ModifiableRegister instance = target.cached_instance;
     if (instance == no_reg) {
       // We don't have the instance available yet. Store it into the target
       // mem0_start, so that we can load the mem0_start from there.
@@ -1023,7 +1027,7 @@ void LiftoffAssembler::ClearRegister(
   } else if (cache_state()->is_used(LiftoffRegister(reg))) {
     SpillRegister(LiftoffRegister(reg));
   }
-  Register replacement = no_reg;
+  ModifiableRegister replacement;
   for (Register* use : possible_uses) {
     if (reg != *use) continue;
     if (replacement == no_reg) {
@@ -1116,7 +1120,7 @@ void LiftoffAssembler::PrepareCall(const ValueKindSig* sig,
   LiftoffRegList param_regs;
 
   // Move the target instance (if supplied) into the correct instance register.
-  Register instance_reg = wasm::kGpParamRegisters[0];
+  ModifiableRegister instance_reg = MakeModifiable(wasm::kGpParamRegisters[0]);
   // Check that the call descriptor agrees. Input 0 is the call target, 1 is the
   // instance.
   DCHECK_EQ(
@@ -1199,16 +1203,17 @@ void LiftoffAssembler::FinishCall(const ValueKindSig* sig,
     const ValueKind lowered_kind = needs_gp_pair ? kI32 : return_kind;
     const RegClass rc = reg_class_for(lowered_kind);
     // Initialize to anything, will be set in the loop and used afterwards.
-    LiftoffRegister reg_pair[2] = {kGpCacheRegList.GetFirstRegSet(),
-                                   kGpCacheRegList.GetFirstRegSet()};
+    ModifiableLiftoffRegister reg_pair[2] = {
+        MakeModifiable(kGpCacheRegList.GetFirstRegSet()),
+        MakeModifiable(kGpCacheRegList.GetFirstRegSet())};
     LiftoffRegList pinned;
     for (int pair_idx = 0; pair_idx < num_lowered_params; ++pair_idx) {
       compiler::LinkageLocation loc =
           call_descriptor->GetReturnLocation(call_desc_return_idx++);
       if (loc.IsRegister()) {
         DCHECK(!loc.IsAnyRegister());
-        reg_pair[pair_idx] = LiftoffRegister::from_external_code(
-            rc, lowered_kind, loc.AsRegister());
+        reg_pair[pair_idx] = MakeModifiable(LiftoffRegister::from_external_code(
+            rc, lowered_kind, loc.AsRegister()));
       } else {
         DCHECK(loc.IsCallerFrameSlot());
         reg_pair[pair_idx] = GetUnusedRegister(rc, pinned);
@@ -1233,7 +1238,7 @@ void LiftoffAssembler::FinishCall(const ValueKindSig* sig,
   RecordUsedSpillOffset(TopSpillOffset() + return_slots * kSystemPointerSize);
 }
 
-void LiftoffAssembler::Move(LiftoffRegister dst, LiftoffRegister src,
+void LiftoffAssembler::Move(ModifiableLiftoffRegister dst, LiftoffRegister src,
                             ValueKind kind) {
   DCHECK_EQ(dst.reg_class(), src.reg_class());
   DCHECK_NE(dst, src);
@@ -1271,15 +1276,17 @@ void LiftoffAssembler::MoveToReturnLocations(
 
   ValueKind return_kind = sig->GetReturn(0).kind();
   // Defaults to a gp reg, will be set below if return kind is not gp.
-  LiftoffRegister return_reg = LiftoffRegister(kGpReturnRegisters[0]);
+  ModifiableLiftoffRegister return_reg =
+      MakeModifiable(LiftoffRegister(kGpReturnRegisters[0]));
 
   if (needs_gp_reg_pair(return_kind)) {
-    return_reg =
-        LiftoffRegister::ForPair(kGpReturnRegisters[0], kGpReturnRegisters[1]);
+    return_reg = MakeModifiable(
+        LiftoffRegister::ForPair(kGpReturnRegisters[0], kGpReturnRegisters[1]));
   } else if (needs_fp_reg_pair(return_kind)) {
-    return_reg = LiftoffRegister::ForFpPair(kFpReturnRegisters[0]);
+    return_reg =
+        MakeModifiable(LiftoffRegister::ForFpPair(kFpReturnRegisters[0]));
   } else if (reg_class_for(return_kind) == kFpReg) {
-    return_reg = LiftoffRegister(kFpReturnRegisters[0]);
+    return_reg = MakeModifiable(LiftoffRegister(kFpReturnRegisters[0]));
   } else {
     DCHECK_EQ(kGpReg, reg_class_for(return_kind));
   }
@@ -1415,17 +1422,18 @@ bool LiftoffAssembler::ValidateCacheState() const {
 }
 #endif
 
-LiftoffRegister LiftoffAssembler::SpillOneRegister(LiftoffRegList candidates) {
+ModifiableLiftoffRegister LiftoffAssembler::SpillOneRegister(
+    LiftoffRegList candidates) {
   // Before spilling a regular stack slot, try to drop a "volatile" register
   // (used for caching the memory start or the instance itself). Those can be
   // reloaded without requiring a spill here.
   if (cache_state_.has_volatile_register(candidates)) {
-    return cache_state_.take_volatile_register(candidates);
+    return MakeModifiable(cache_state_.take_volatile_register(candidates));
   }
 
   LiftoffRegister spilled_reg = cache_state_.GetNextSpillReg(candidates);
   SpillRegister(spilled_reg);
-  return spilled_reg;
+  return MakeModifiable(spilled_reg);
 }
 
 LiftoffRegister LiftoffAssembler::SpillAdjacentFpRegisters(

@@ -427,7 +427,7 @@ class LiftoffCompiler {
     WasmCode::RuntimeStubId stub;
     WasmCodePosition position;
     LiftoffRegList regs_to_save;
-    Register cached_instance;
+    ModifiableRegister cached_instance;
     OutOfLineSafepointInfo* safepoint_info;
     uint32_t trapping_pc;  // The PC that should execute the OOL code on trap.
     // These two pointers will only be used for debug code:
@@ -447,7 +447,7 @@ class LiftoffCompiler {
           s,                             // stub
           pos,                           // position
           {},                            // regs_to_save
-          no_reg,                        // cached_instance
+          {},                            // cached_instance
           safepoint_info,                // safepoint_info
           pc,                            // trapping_pc
           spilled_registers,             // spilled_registers
@@ -456,7 +456,8 @@ class LiftoffCompiler {
     }
     static OutOfLineCode StackCheck(
         Zone* zone, WasmCodePosition pos, LiftoffRegList regs_to_save,
-        Register cached_instance, SpilledRegistersForInspection* spilled_regs,
+        ModifiableRegister cached_instance,
+        SpilledRegistersForInspection* spilled_regs,
         OutOfLineSafepointInfo* safepoint_info,
         DebugSideTableBuilder::EntryBuilder* debug_sidetable_entry_builder) {
       return {
@@ -474,7 +475,8 @@ class LiftoffCompiler {
     }
     static OutOfLineCode TierupCheck(
         Zone* zone, WasmCodePosition pos, LiftoffRegList regs_to_save,
-        Register cached_instance, SpilledRegistersForInspection* spilled_regs,
+        ModifiableRegister cached_instance,
+        SpilledRegistersForInspection* spilled_regs,
         OutOfLineSafepointInfo* safepoint_info,
         DebugSideTableBuilder::EntryBuilder* debug_sidetable_entry_builder) {
       return {
@@ -706,7 +708,8 @@ class LiftoffCompiler {
         return reg;
       }
       DCHECK(location_.IsCallerFrameSlot());
-      LiftoffRegister reg = compiler_->asm_.GetUnusedRegister(rc_, pinned);
+      ModifiableLiftoffRegister reg =
+          compiler_->asm_.GetUnusedRegister(rc_, pinned);
       compiler_->asm_.LoadCallerFrameSlot(reg, -location_.AsCallerFrameSlot(),
                                           reg_kind_);
       return reg;
@@ -734,7 +737,7 @@ class LiftoffCompiler {
 
     // Loading the limit address can change the stack state, hence do this
     // before storing information about registers.
-    Register limit_address = __ GetUnusedRegister(kGpReg, {}).gp();
+    ModifiableRegister limit_address = __ GetUnusedRegister(kGpReg, {}).gp();
     LOAD_INSTANCE_FIELD(limit_address, StackLimitAddress, kSystemPointerSize,
                         {});
 
@@ -774,7 +777,8 @@ class LiftoffCompiler {
   }
 
   void TierupCheck(FullDecoder* decoder, WasmCodePosition position,
-                   int budget_used, Register tmp1, Register tmp2) {
+                   int budget_used, ModifiableRegister tmp1,
+                   ModifiableRegister tmp2) {
     // We should always decrement the budget, and we don't expect integer
     // overflows in the budget calculation.
     DCHECK_LE(1, budget_used);
@@ -785,9 +789,9 @@ class LiftoffCompiler {
     const int kMax = v8_flags.wasm_tiering_budget / 4;
     if (budget_used > kMax) budget_used = kMax;
 
-    LiftoffRegister budget_reg(tmp2);
+    ModifiableLiftoffRegister budget_reg(tmp2);
     // Be careful not to cause caching of the instance.
-    Register instance = __ cache_state()->cached_instance;
+    ModifiableRegister instance = __ cache_state()->cached_instance;
     if (instance == no_reg) {
       instance = tmp1;
       __ LoadInstanceFromFrame(instance);
@@ -797,7 +801,7 @@ class LiftoffCompiler {
         WASM_INSTANCE_OBJECT_FIELD_OFFSET(TieringBudgetArray);
     static_assert(WASM_INSTANCE_OBJECT_FIELD_SIZE(TieringBudgetArray) ==
                   kArraySize);
-    Register array_reg = tmp1;  // Overwriting {instance}.
+    ModifiableRegister array_reg = tmp1;  // Overwriting {instance}.
     __ LoadFromInstance(array_reg, instance, kArrayOffset, kArraySize);
     uint32_t offset =
         kInt32Size * declared_function_index(env_->module, func_index_);
@@ -931,10 +935,10 @@ class LiftoffCompiler {
       // Initialize all reference type locals with ref.null.
       if (has_refs) {
         LiftoffRegList pinned;
-        Register null_ref_reg =
-            pinned.set(__ GetUnusedRegister(kGpReg, pinned).gp());
-        Register wasm_null_ref_reg =
-            pinned.set(__ GetUnusedRegister(kGpReg, pinned).gp());
+        ModifiableRegister null_ref_reg =
+            pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+        ModifiableRegister wasm_null_ref_reg =
+            pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
         LoadNullValue(null_ref_reg, kWasmExternRef);
         LoadNullValue(wasm_null_ref_reg, kWasmAnyRef);
         for (uint32_t local_index = num_params; local_index < __ num_locals();
@@ -1059,7 +1063,7 @@ class LiftoffCompiler {
       if (V8_UNLIKELY(ool->spilled_registers != nullptr)) {
         DCHECK(for_debugging_);
         for (auto& entry : ool->spilled_registers->entries) {
-          __ Fill(entry.reg, entry.offset, entry.kind);
+          __ Fill(MakeModifiable(entry.reg), entry.offset, entry.kind);
         }
       }
       if (ool->cached_instance != no_reg) {
@@ -1127,8 +1131,9 @@ class LiftoffCompiler {
     DCHECK_LE(1, steps_done);
     CODE_COMMENT("check max steps");
     LiftoffRegList pinned;
-    LiftoffRegister max_steps = pinned.set(__ GetUnusedRegister(kGpReg, {}));
-    LiftoffRegister max_steps_addr =
+    ModifiableLiftoffRegister max_steps =
+        pinned.set(__ GetUnusedRegister(kGpReg, {}));
+    ModifiableLiftoffRegister max_steps_addr =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     {
       FREEZE_STATE(frozen);
@@ -1202,18 +1207,18 @@ class LiftoffCompiler {
       CODE_COMMENT("check function entry break");
       Label do_break;
       Label no_break;
-      Register flag = __ GetUnusedRegister(kGpReg, {}).gp();
+      ModifiableLiftoffRegister flag = __ GetUnusedRegister(kGpReg, {});
 
       // Check the "hook on function call" flag. If set, trigger a break.
-      LOAD_INSTANCE_FIELD(flag, HookOnFunctionCallAddress, kSystemPointerSize,
-                          {});
+      LOAD_INSTANCE_FIELD(flag.gp(), HookOnFunctionCallAddress,
+                          kSystemPointerSize, {});
       FREEZE_STATE(frozen);
-      __ Load(LiftoffRegister{flag}, flag, no_reg, 0, LoadType::kI32Load8U, {});
-      __ emit_cond_jump(kNotZero, &do_break, kI32, flag, no_reg, frozen);
+      __ Load(flag, flag.gp(), no_reg, 0, LoadType::kI32Load8U, {});
+      __ emit_cond_jump(kNotZero, &do_break, kI32, flag.gp(), no_reg, frozen);
 
       // Check if we should stop on "script entry".
-      LOAD_INSTANCE_FIELD(flag, BreakOnEntry, kUInt8Size, {});
-      __ emit_cond_jump(kZero, &no_break, kI32, flag, no_reg, frozen);
+      LOAD_INSTANCE_FIELD(flag.gp(), BreakOnEntry, kUInt8Size, {});
+      __ emit_cond_jump(kZero, &no_break, kI32, flag.gp(), no_reg, frozen);
 
       __ bind(&do_break);
       EmitBreakpoint(decoder);
@@ -1313,10 +1318,10 @@ class LiftoffCompiler {
            root_index == RootIndex::kwasm_exception_values_symbol);
 
     LiftoffRegList pinned;
-    LiftoffRegister tag_symbol_reg =
+    ModifiableLiftoffRegister tag_symbol_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadExceptionSymbol(tag_symbol_reg.gp(), pinned, root_index);
-    LiftoffRegister context_reg =
+    ModifiableLiftoffRegister context_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LOAD_TAGGED_PTR_INSTANCE_FIELD(context_reg.gp(), NativeContext, pinned);
 
@@ -1359,7 +1364,8 @@ class LiftoffCompiler {
     pinned.set(caught_tag);
 
     CODE_COMMENT("load expected exception tag");
-    Register imm_tag = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister imm_tag =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     LOAD_TAGGED_PTR_INSTANCE_FIELD(imm_tag, TagsTable, pinned);
     __ LoadTaggedPointer(
         imm_tag, imm_tag, no_reg,
@@ -1375,12 +1381,13 @@ class LiftoffCompiler {
       // Only perform this check if the tag signature is the same as
       // the JSTag signature, i.e. a single externref, otherwise we know
       // statically that it cannot be the JSTag.
-      LiftoffRegister undefined =
+      ModifiableLiftoffRegister undefined =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       __ LoadFullPointer(
           undefined.gp(), kRootRegister,
           IsolateData::root_slot_offset(RootIndex::kUndefinedValue));
-      LiftoffRegister js_tag = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      ModifiableLiftoffRegister js_tag =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       LOAD_TAGGED_PTR_INSTANCE_FIELD(js_tag.gp(), NativeContext, pinned);
       __ LoadTaggedPointer(
           js_tag.gp(), js_tag.gp(), no_reg,
@@ -1680,7 +1687,7 @@ class LiftoffCompiler {
     if (!c->label.get()->is_bound()) __ bind(c->label.get());
   }
 
-  void GenerateCCall(const LiftoffRegister* result_regs,
+  void GenerateCCall(const ModifiableLiftoffRegister* result_regs,
                      const ValueKindSig* sig, ValueKind out_argument_kind,
                      const VarState* args, ExternalReference ext_ref) {
     // Before making a call, spill all cache registers.
@@ -1723,11 +1730,20 @@ class LiftoffCompiler {
     operator DoubleRegister() { return reg.fp(); }
   };
 
+  struct ModifiableAssemblerRegisterConverter {
+    ModifiableLiftoffRegister reg;
+    operator ModifiableLiftoffRegister() { return reg; }
+    operator ModifiableRegister() { return reg.gp(); }
+    operator DoubleRegister() { return reg.fp(); }
+  };
+
   // Convert {LiftoffRegister} to {AssemblerRegisterConverter}, other types stay
   // unchanged.
   template <typename T>
-  typename std::conditional<std::is_same<LiftoffRegister, T>::value,
-                            AssemblerRegisterConverter, T>::type
+  typename std::conditional_t<
+      std::is_same_v<LiftoffRegister, T>, AssemblerRegisterConverter,
+      std::conditional_t<std::is_same_v<ModifiableLiftoffRegister, T>,
+                         ModifiableAssemblerRegisterConverter, T>>
   ConvertAssemblerArg(T t) {
     return {t};
   }
@@ -1754,9 +1770,9 @@ class LiftoffCompiler {
     constexpr RegClass src_rc = reg_class_for(src_kind);
     constexpr RegClass result_rc = reg_class_for(result_kind);
     LiftoffRegister src = __ PopToRegister();
-    LiftoffRegister dst = src_rc == result_rc
-                              ? __ GetUnusedRegister(result_rc, {src}, {})
-                              : __ GetUnusedRegister(result_rc, {});
+    ModifiableLiftoffRegister dst =
+        src_rc == result_rc ? __ GetUnusedRegister(result_rc, {src}, {})
+                            : __ GetUnusedRegister(result_rc, {});
     CallEmitFn(fn, dst, src);
     if (V8_UNLIKELY(nondeterminism_)) {
       LiftoffRegList pinned{dst};
@@ -1775,7 +1791,8 @@ class LiftoffCompiler {
       bool (LiftoffAssembler::*emit_fn)(DoubleRegister, DoubleRegister),
       ExternalReference (*fallback_fn)()) {
     auto emit_with_c_fallback = [this, emit_fn, fallback_fn](
-                                    LiftoffRegister dst, LiftoffRegister src) {
+                                    ModifiableLiftoffRegister dst,
+                                    LiftoffRegister src) {
       if ((asm_.*emit_fn)(dst.fp(), src.fp())) return;
       ExternalReference ext_ref = fallback_fn();
       auto sig = MakeSig::Params(kind);
@@ -1793,9 +1810,9 @@ class LiftoffCompiler {
     static constexpr RegClass src_rc = reg_class_for(src_kind);
     static constexpr RegClass dst_rc = reg_class_for(dst_kind);
     LiftoffRegister src = __ PopToRegister();
-    LiftoffRegister dst = src_rc == dst_rc
-                              ? __ GetUnusedRegister(dst_rc, {src}, {})
-                              : __ GetUnusedRegister(dst_rc, {});
+    ModifiableLiftoffRegister dst =
+        src_rc == dst_rc ? __ GetUnusedRegister(dst_rc, {src}, {})
+                         : __ GetUnusedRegister(dst_rc, {});
     Label* trap =
         can_trap ? AddOutOfLineTrap(
                        decoder, WasmCode::kThrowWasmTrapFloatUnrepresentable)
@@ -1806,9 +1823,9 @@ class LiftoffCompiler {
       if (can_trap) {
         // External references for potentially trapping conversions return int.
         auto sig = MakeSig::Returns(kI32).Params(src_kind);
-        LiftoffRegister ret_reg =
+        ModifiableLiftoffRegister ret_reg =
             __ GetUnusedRegister(kGpReg, LiftoffRegList{dst});
-        LiftoffRegister dst_regs[] = {ret_reg, dst};
+        ModifiableLiftoffRegister dst_regs[] = {ret_reg, dst};
         VarState arg{src_kind, src, 0};
         GenerateCCall(dst_regs, &sig, dst_kind, &arg, ext_ref);
         // It's okay that this is short-lived: we're trapping anyway.
@@ -1827,11 +1844,12 @@ class LiftoffCompiler {
   void EmitIsNull(WasmOpcode opcode, ValueType type) {
     LiftoffRegList pinned;
     LiftoffRegister ref = pinned.set(__ PopToRegister());
-    LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
     LoadNullValueForCompare(null.gp(), pinned, type);
     // Prefer to overwrite one of the input registers with the result
     // of the comparison.
-    LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {ref, null}, {});
+    ModifiableLiftoffRegister dst =
+        __ GetUnusedRegister(kGpReg, {ref, null}, {});
 #if defined(V8_COMPRESS_POINTERS)
     // As the value in the {null} register is only the tagged pointer part,
     // we may only compare 32 bits, not the full pointer size.
@@ -1950,7 +1968,7 @@ class LiftoffCompiler {
         return EmitUnOp<kI64, kI32>(&LiftoffAssembler::emit_i64_eqz);
       case kExprI32Popcnt:
         return EmitUnOp<kI32, kI32>(
-            [this](LiftoffRegister dst, LiftoffRegister src) {
+            [this](ModifiableLiftoffRegister dst, LiftoffRegister src) {
               if (__ emit_i32_popcnt(dst.gp(), src.gp())) return;
               auto sig = MakeSig::Returns(kI32).Params(kI32);
               VarState arg{kI32, src, 0};
@@ -1959,11 +1977,12 @@ class LiftoffCompiler {
             });
       case kExprI64Popcnt:
         return EmitUnOp<kI64, kI64>(
-            [this](LiftoffRegister dst, LiftoffRegister src) {
+            [this](ModifiableLiftoffRegister dst, LiftoffRegister src) {
               if (__ emit_i64_popcnt(dst, src)) return;
               // The c function returns i32. We will zero-extend later.
               auto sig = MakeSig::Returns(kI32).Params(kI64);
-              LiftoffRegister c_call_dst = kNeedI64RegPair ? dst.low() : dst;
+              ModifiableLiftoffRegister c_call_dst =
+                  kNeedI64RegPair ? dst.low() : dst;
               VarState arg{kI64, src, 0};
               GenerateCCall(&c_call_dst, &sig, kVoid, &arg,
                             ExternalReference::wasm_word64_popcnt());
@@ -1987,8 +2006,9 @@ class LiftoffCompiler {
       }
       case kExprExternExternalize: {
         LiftoffRegList pinned;
-        LiftoffRegister ref = pinned.set(__ PopToRegister(pinned));
-        LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
+        ModifiableLiftoffRegister ref =
+            pinned.set(__ PopToModifiableRegister(pinned));
+        ModifiableLiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
         LoadNullValueForCompare(null.gp(), pinned, kWasmAnyRef);
         Label label;
         {
@@ -2027,9 +2047,9 @@ class LiftoffCompiler {
       // Either reuse {lhs} for {dst}, or choose a register (pair) which does
       // not overlap, for easier code generation.
       LiftoffRegList pinned{lhs};
-      LiftoffRegister dst = src_rc == result_rc
-                                ? __ GetUnusedRegister(result_rc, {lhs}, pinned)
-                                : __ GetUnusedRegister(result_rc, pinned);
+      ModifiableLiftoffRegister dst =
+          src_rc == result_rc ? __ GetUnusedRegister(result_rc, {lhs}, pinned)
+                              : __ GetUnusedRegister(result_rc, pinned);
 
       CallEmitFn(fnImm, dst, lhs, imm);
       static_assert(result_kind != kF32 && result_kind != kF64,
@@ -2049,9 +2069,9 @@ class LiftoffCompiler {
     static constexpr RegClass result_rc = reg_class_for(result_kind);
     LiftoffRegister rhs = __ PopToRegister();
     LiftoffRegister lhs = __ PopToRegister(LiftoffRegList{rhs});
-    LiftoffRegister dst = src_rc == result_rc
-                              ? __ GetUnusedRegister(result_rc, {lhs, rhs}, {})
-                              : __ GetUnusedRegister(result_rc, {});
+    ModifiableLiftoffRegister dst =
+        src_rc == result_rc ? __ GetUnusedRegister(result_rc, {lhs, rhs}, {})
+                            : __ GetUnusedRegister(result_rc, {});
 
     if (swap_lhs_rhs) std::swap(lhs, rhs);
 
@@ -2068,14 +2088,15 @@ class LiftoffCompiler {
     __ PushRegister(result_kind, dst);
   }
 
-  void EmitDivOrRem64CCall(LiftoffRegister dst, LiftoffRegister lhs,
+  void EmitDivOrRem64CCall(ModifiableLiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs, ExternalReference ext_ref,
                            Label* trap_by_zero,
                            Label* trap_unrepresentable = nullptr) {
     // Cannot emit native instructions, build C call.
-    LiftoffRegister ret = __ GetUnusedRegister(kGpReg, LiftoffRegList{dst});
+    ModifiableLiftoffRegister ret =
+        __ GetUnusedRegister(kGpReg, LiftoffRegList{dst});
     VarState args[] = {{kI64, lhs, 0}, {kI64, rhs, 0}};
-    LiftoffRegister result_regs[] = {ret, dst};
+    ModifiableLiftoffRegister result_regs[] = {ret, dst};
     auto sig = MakeSig::Returns(kI32).Params(kI64, kI64);
     GenerateCCall(result_regs, &sig, kI64, args, ext_ref);
     FREEZE_STATE(trapping);
@@ -2101,21 +2122,21 @@ class LiftoffCompiler {
 
   template <ValueKind kind, ExternalReference(ExtRefFn)()>
   void EmitCCallBinOp() {
-    EmitBinOp<kind, kind>(
-        [this](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
-          VarState args[] = {{kind, lhs, 0}, {kind, rhs, 0}};
-          ValueKind sig_kinds[] = {kind, kind, kind};
-          const bool out_via_stack = kind == kI64;
-          ValueKindSig sig(out_via_stack ? 0 : 1, 2, sig_kinds);
-          ValueKind out_arg_kind = out_via_stack ? kI64 : kVoid;
-          GenerateCCall(&dst, &sig, out_arg_kind, args, ExtRefFn());
-        });
+    EmitBinOp<kind, kind>([this](ModifiableLiftoffRegister dst,
+                                 LiftoffRegister lhs, LiftoffRegister rhs) {
+      VarState args[] = {{kind, lhs, 0}, {kind, rhs, 0}};
+      ValueKind sig_kinds[] = {kind, kind, kind};
+      const bool out_via_stack = kind == kI64;
+      ValueKindSig sig(out_via_stack ? 0 : 1, 2, sig_kinds);
+      ValueKind out_arg_kind = out_via_stack ? kI64 : kVoid;
+      GenerateCCall(&dst, &sig, out_arg_kind, args, ExtRefFn());
+    });
   }
 
   template <typename EmitFn, typename EmitFnImm>
   void EmitI64Shift(EmitFn fn, EmitFnImm fnImm) {
     return EmitBinOpImm<kI64, kI64>(
-        [this, fn](LiftoffRegister dst, LiftoffRegister src,
+        [this, fn](ModifiableLiftoffRegister dst, LiftoffRegister src,
                    LiftoffRegister amount) {
           CallEmitFn(fn, dst, src,
                      amount.is_gp_pair() ? amount.low_gp() : amount.gp());
@@ -2299,9 +2320,10 @@ class LiftoffCompiler {
       case kExprF64CopySign:
         return EmitBinOp<kF64, kF64>(&LiftoffAssembler::emit_f64_copysign);
       case kExprI32DivS:
-        return EmitBinOp<kI32, kI32>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
+        return EmitBinOp<kI32, kI32>([this, decoder](
+                                         ModifiableLiftoffRegister dst,
+                                         LiftoffRegister lhs,
+                                         LiftoffRegister rhs) {
           AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
           // Adding the second trap might invalidate the pointer returned for
           // the first one, thus get both pointers afterwards.
@@ -2312,33 +2334,34 @@ class LiftoffCompiler {
                            div_unrepresentable);
         });
       case kExprI32DivU:
-        return EmitBinOp<kI32, kI32>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
-          Label* div_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
-          __ emit_i32_divu(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero);
-        });
+        return EmitBinOp<kI32, kI32>(
+            [this, decoder](ModifiableLiftoffRegister dst, LiftoffRegister lhs,
+                            LiftoffRegister rhs) {
+              Label* div_by_zero =
+                  AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
+              __ emit_i32_divu(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero);
+            });
       case kExprI32RemS:
-        return EmitBinOp<kI32, kI32>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
-          Label* rem_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
-          __ emit_i32_rems(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
-        });
+        return EmitBinOp<kI32, kI32>(
+            [this, decoder](ModifiableLiftoffRegister dst, LiftoffRegister lhs,
+                            LiftoffRegister rhs) {
+              Label* rem_by_zero =
+                  AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
+              __ emit_i32_rems(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
+            });
       case kExprI32RemU:
-        return EmitBinOp<kI32, kI32>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
-          Label* rem_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
-          __ emit_i32_remu(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
-        });
+        return EmitBinOp<kI32, kI32>(
+            [this, decoder](ModifiableLiftoffRegister dst, LiftoffRegister lhs,
+                            LiftoffRegister rhs) {
+              Label* rem_by_zero =
+                  AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
+              __ emit_i32_remu(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
+            });
       case kExprI64DivS:
-        return EmitBinOp<kI64, kI64>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
+        return EmitBinOp<kI64, kI64>([this, decoder](
+                                         ModifiableLiftoffRegister dst,
+                                         LiftoffRegister lhs,
+                                         LiftoffRegister rhs) {
           AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
           // Adding the second trap might invalidate the pointer returned for
           // the first one, thus get both pointers afterwards.
@@ -2353,9 +2376,10 @@ class LiftoffCompiler {
           }
         });
       case kExprI64DivU:
-        return EmitBinOp<kI64, kI64>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
+        return EmitBinOp<kI64, kI64>([this, decoder](
+                                         ModifiableLiftoffRegister dst,
+                                         LiftoffRegister lhs,
+                                         LiftoffRegister rhs) {
           Label* div_by_zero =
               AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
           if (!__ emit_i64_divu(dst, lhs, rhs, div_by_zero)) {
@@ -2364,20 +2388,21 @@ class LiftoffCompiler {
           }
         });
       case kExprI64RemS:
-        return EmitBinOp<kI64, kI64>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
-          Label* rem_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
-          if (!__ emit_i64_rems(dst, lhs, rhs, rem_by_zero)) {
-            ExternalReference ext_ref = ExternalReference::wasm_int64_mod();
-            EmitDivOrRem64CCall(dst, lhs, rhs, ext_ref, rem_by_zero);
-          }
-        });
+        return EmitBinOp<kI64, kI64>(
+            [this, decoder](ModifiableLiftoffRegister dst, LiftoffRegister lhs,
+                            LiftoffRegister rhs) {
+              Label* rem_by_zero =
+                  AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
+              if (!__ emit_i64_rems(dst, lhs, rhs, rem_by_zero)) {
+                ExternalReference ext_ref = ExternalReference::wasm_int64_mod();
+                EmitDivOrRem64CCall(dst, lhs, rhs, ext_ref, rem_by_zero);
+              }
+            });
       case kExprI64RemU:
-        return EmitBinOp<kI64, kI64>([this, decoder](LiftoffRegister dst,
-                                                     LiftoffRegister lhs,
-                                                     LiftoffRegister rhs) {
+        return EmitBinOp<kI64, kI64>([this, decoder](
+                                         ModifiableLiftoffRegister dst,
+                                         LiftoffRegister lhs,
+                                         LiftoffRegister rhs) {
           Label* rem_by_zero =
               AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
           if (!__ emit_i64_remu(dst, lhs, rhs, rem_by_zero)) {
@@ -2421,26 +2446,27 @@ class LiftoffCompiler {
     if (value_i32 == value) {
       __ PushConstant(kI64, value_i32);
     } else {
-      LiftoffRegister reg = __ GetUnusedRegister(reg_class_for(kI64), {});
+      ModifiableLiftoffRegister reg =
+          __ GetUnusedRegister(reg_class_for(kI64), {});
       __ LoadConstant(reg, WasmValue(value));
       __ PushRegister(kI64, reg);
     }
   }
 
   void F32Const(FullDecoder* decoder, Value* result, float value) {
-    LiftoffRegister reg = __ GetUnusedRegister(kFpReg, {});
+    ModifiableLiftoffRegister reg = __ GetUnusedRegister(kFpReg, {});
     __ LoadConstant(reg, WasmValue(value));
     __ PushRegister(kF32, reg);
   }
 
   void F64Const(FullDecoder* decoder, Value* result, double value) {
-    LiftoffRegister reg = __ GetUnusedRegister(kFpReg, {});
+    ModifiableLiftoffRegister reg = __ GetUnusedRegister(kFpReg, {});
     __ LoadConstant(reg, WasmValue(value));
     __ PushRegister(kF64, reg);
   }
 
   void RefNull(FullDecoder* decoder, ValueType type, Value*) {
-    LiftoffRegister null = __ GetUnusedRegister(kGpReg, {});
+    ModifiableLiftoffRegister null = __ GetUnusedRegister(kGpReg, {});
     LoadNullValue(null.gp(), type);
     __ PushRegister(type.kind(), null);
   }
@@ -2473,7 +2499,8 @@ class LiftoffCompiler {
     WasmTraceExitDescriptor descriptor;
     DCHECK_EQ(0, descriptor.GetStackParameterCount());
     DCHECK_EQ(1, descriptor.GetRegisterParameterCount());
-    Register param_reg = descriptor.GetRegisterParameter(0);
+    ModifiableRegister param_reg =
+        MakeModifiable(descriptor.GetRegisterParameter(0));
     if (num_returns == 1) {
       auto& return_slot = __ cache_state()->stack_state.back();
       if (return_slot.is_const()) {
@@ -2483,7 +2510,7 @@ class LiftoffCompiler {
       __ LoadSpillAddress(param_reg, return_slot.offset(), return_slot.kind());
     } else {
       // Make sure to pass a "valid" parameter (Smi::zero()).
-      LoadSmi(LiftoffRegister{param_reg}, 0);
+      LoadSmi(ModifiableLiftoffRegister{param_reg}, 0);
     }
 
     source_position_table_builder_.AddPosition(
@@ -2495,14 +2522,16 @@ class LiftoffCompiler {
   void TierupCheckOnTailCall(FullDecoder* decoder) {
     if (!dynamic_tiering()) return;
     LiftoffRegList pinned;
-    Register tmp1 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register tmp2 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister tmp1 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister tmp2 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     TierupCheck(decoder, decoder->position(), __ pc_offset(), tmp1, tmp2);
   }
 
   void DoReturn(FullDecoder* decoder, uint32_t /* drop values */) {
-    Register tmp1 = no_reg;
-    Register tmp2 = no_reg;
+    ModifiableRegister tmp1;
+    ModifiableRegister tmp2;
     if (dynamic_tiering()) {
       LiftoffRegList pinned;
       tmp1 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
@@ -2511,7 +2540,8 @@ class LiftoffCompiler {
     ReturnImpl(decoder, tmp1, tmp2);
   }
 
-  void ReturnImpl(FullDecoder* decoder, Register tmp1, Register tmp2) {
+  void ReturnImpl(FullDecoder* decoder, ModifiableRegister tmp1,
+                  ModifiableRegister tmp2) {
     if (V8_UNLIKELY(v8_flags.trace_wasm)) TraceFunctionExit(decoder);
     if (dynamic_tiering()) {
       TierupCheck(decoder, decoder->position(), __ pc_offset(), tmp1, tmp2);
@@ -2537,7 +2567,7 @@ class LiftoffCompiler {
     } else {
       DCHECK(local_slot.is_stack());
       auto rc = reg_class_for(local_slot.kind());
-      LiftoffRegister reg = __ GetUnusedRegister(rc, {});
+      ModifiableLiftoffRegister reg = __ GetUnusedRegister(rc, {});
       __ cache_state()->inc_used(reg);
       slot->MakeRegister(reg);
       __ Fill(reg, local_slot.offset(), local_slot.kind());
@@ -2551,7 +2581,7 @@ class LiftoffCompiler {
     if (dst_slot->is_reg()) {
       LiftoffRegister slot_reg = dst_slot->reg();
       if (state.get_use_count(slot_reg) == 1) {
-        __ Fill(dst_slot->reg(), src_slot.offset(), kind);
+        __ Fill(MakeModifiable(slot_reg), src_slot.offset(), kind);
         return;
       }
       state.dec_used(slot_reg);
@@ -2559,7 +2589,7 @@ class LiftoffCompiler {
     }
     DCHECK(CompatibleStackSlotTypes(kind, __ local_kind(local_index)));
     RegClass rc = reg_class_for(kind);
-    LiftoffRegister dst_reg = __ GetUnusedRegister(rc, {});
+    ModifiableLiftoffRegister dst_reg = __ GetUnusedRegister(rc, {});
     __ Fill(dst_reg, src_slot.offset(), kind);
     *dst_slot = VarState(kind, dst_reg, dst_slot->offset());
     __ cache_state()->inc_used(dst_reg);
@@ -2598,7 +2628,8 @@ class LiftoffCompiler {
 
   Register GetGlobalBaseAndOffset(const WasmGlobal* global,
                                   LiftoffRegList* pinned, uint32_t* offset) {
-    Register addr = pinned->set(__ GetUnusedRegister(kGpReg, {})).gp();
+    ModifiableRegister addr =
+        pinned->set(__ GetUnusedRegister(kGpReg, {})).gp();
     if (global->mutability && global->imported) {
       LOAD_TAGGED_PTR_INSTANCE_FIELD(addr, ImportedMutableGlobals, *pinned);
       int field_offset =
@@ -2617,34 +2648,34 @@ class LiftoffCompiler {
   }
 
   void GetBaseAndOffsetForImportedMutableExternRefGlobal(
-      const WasmGlobal* global, LiftoffRegList* pinned, Register* base,
-      Register* offset) {
-    Register globals_buffer =
-        pinned->set(__ GetUnusedRegister(kGpReg, *pinned)).gp();
-    LOAD_TAGGED_PTR_INSTANCE_FIELD(globals_buffer,
-                                   ImportedMutableGlobalsBuffers, *pinned);
-    *base = globals_buffer;
-    __ LoadTaggedPointer(
-        *base, globals_buffer, no_reg,
-        wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(global->offset));
+      const WasmGlobal* global, LiftoffRegList* pinned,
+      ModifiableRegister* base, ModifiableRegister* offset) {
+      ModifiableRegister globals_buffer =
+          pinned->set(__ GetUnusedRegister(kGpReg, *pinned)).gp();
+      LOAD_TAGGED_PTR_INSTANCE_FIELD(globals_buffer,
+                                     ImportedMutableGlobalsBuffers, *pinned);
+      *base = globals_buffer;
+      __ LoadTaggedPointer(
+          *base, globals_buffer, no_reg,
+          wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(global->offset));
 
-    // For the offset we need the index of the global in the buffer, and
-    // then calculate the actual offset from the index. Load the index from
-    // the ImportedMutableGlobals array of the instance.
-    Register imported_mutable_globals =
-        pinned->set(__ GetUnusedRegister(kGpReg, *pinned)).gp();
+      // For the offset we need the index of the global in the buffer, and
+      // then calculate the actual offset from the index. Load the index from
+      // the ImportedMutableGlobals array of the instance.
+      ModifiableRegister imported_mutable_globals =
+          pinned->set(__ GetUnusedRegister(kGpReg, *pinned)).gp();
 
-    LOAD_TAGGED_PTR_INSTANCE_FIELD(imported_mutable_globals,
-                                   ImportedMutableGlobals, *pinned);
-    *offset = imported_mutable_globals;
-    int field_offset =
-        wasm::ObjectAccess::ElementOffsetInTaggedFixedAddressArray(
-            global->index);
-    __ Load(LiftoffRegister(*offset), imported_mutable_globals, no_reg,
-            field_offset, LoadType::kI32Load);
-    __ emit_i32_shli(*offset, *offset, kTaggedSizeLog2);
-    __ emit_i32_addi(*offset, *offset,
-                     wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(0));
+      LOAD_TAGGED_PTR_INSTANCE_FIELD(imported_mutable_globals,
+                                     ImportedMutableGlobals, *pinned);
+      *offset = imported_mutable_globals;
+      int field_offset =
+          wasm::ObjectAccess::ElementOffsetInTaggedFixedAddressArray(
+              global->index);
+      __ Load(ModifiableLiftoffRegister(*offset), imported_mutable_globals,
+              no_reg, field_offset, LoadType::kI32Load);
+      __ emit_i32_shli(*offset, *offset, kTaggedSizeLog2);
+      __ emit_i32_addi(*offset, *offset,
+                       wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(0));
   }
 
   void GlobalGet(FullDecoder* decoder, Value* result,
@@ -2658,8 +2689,8 @@ class LiftoffCompiler {
     if (is_reference(kind)) {
       if (global->mutability && global->imported) {
         LiftoffRegList pinned;
-        Register base = no_reg;
-        Register offset = no_reg;
+        ModifiableRegister base;
+        ModifiableRegister offset;
         GetBaseAndOffsetForImportedMutableExternRefGlobal(global, &pinned,
                                                           &base, &offset);
         __ LoadTaggedPointer(base, base, offset, 0);
@@ -2668,11 +2699,12 @@ class LiftoffCompiler {
       }
 
       LiftoffRegList pinned;
-      Register globals_buffer =
+      ModifiableRegister globals_buffer =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
       LOAD_TAGGED_PTR_INSTANCE_FIELD(globals_buffer, TaggedGlobalsBuffer,
                                      pinned);
-      Register value = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+      ModifiableRegister value =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
       __ LoadTaggedPointer(value, globals_buffer, no_reg,
                            wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(
                                imm.global->offset));
@@ -2682,7 +2714,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     uint32_t offset = 0;
     Register addr = GetGlobalBaseAndOffset(global, &pinned, &offset);
-    LiftoffRegister value =
+    ModifiableLiftoffRegister value =
         pinned.set(__ GetUnusedRegister(reg_class_for(kind), pinned));
     LoadType type = LoadType::ForValueKind(kind);
     __ Load(value, addr, no_reg, offset, type, nullptr, false);
@@ -2701,8 +2733,8 @@ class LiftoffCompiler {
       if (global->mutability && global->imported) {
         LiftoffRegList pinned;
         LiftoffRegister value = pinned.set(__ PopToRegister(pinned));
-        Register base = no_reg;
-        Register offset = no_reg;
+        ModifiableRegister base;
+        ModifiableRegister offset;
         GetBaseAndOffsetForImportedMutableExternRefGlobal(global, &pinned,
                                                           &base, &offset);
         __ StoreTaggedPointer(base, offset, 0, value, pinned);
@@ -2710,7 +2742,7 @@ class LiftoffCompiler {
       }
 
       LiftoffRegList pinned;
-      Register globals_buffer =
+      ModifiableRegister globals_buffer =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
       LOAD_TAGGED_PTR_INSTANCE_FIELD(globals_buffer, TaggedGlobalsBuffer,
                                      pinned);
@@ -2792,7 +2824,7 @@ class LiftoffCompiler {
     LiftoffRegister obj = pinned.set(__ PopToRegister(pinned));
     Label* trap_label =
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapIllegalCast);
-    LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
     LoadNullValueForCompare(null.gp(), pinned, arg.type);
     {
       FREEZE_STATE(trapping);
@@ -2825,8 +2857,8 @@ class LiftoffCompiler {
         kind, __ cache_state()->stack_state.end()[-2].kind()));
     LiftoffRegister false_value = pinned.set(__ PopToRegister(pinned));
     LiftoffRegister true_value = __ PopToRegister(pinned);
-    LiftoffRegister dst = __ GetUnusedRegister(true_value.reg_class(),
-                                               {true_value, false_value}, {});
+    ModifiableLiftoffRegister dst = __ GetUnusedRegister(
+        true_value.reg_class(), {true_value, false_value}, {});
     if (!__ emit_select(dst, condition, true_value, false_value, kind)) {
       FREEZE_STATE(frozen);
       // Emit generic code (using branches) instead.
@@ -2845,8 +2877,8 @@ class LiftoffCompiler {
 
   // {tmp1} and {tmp2} may be {no_reg} if it is guaranteed that {target}
   // isn't a loop.
-  void BrImpl(FullDecoder* decoder, Control* target, Register tmp1,
-              Register tmp2) {
+  void BrImpl(FullDecoder* decoder, Control* target, ModifiableRegister tmp1,
+              ModifiableRegister tmp2) {
     if (dynamic_tiering()) {
       if (target->is_loop()) {
         DCHECK(target->label.get()->is_bound());
@@ -2884,8 +2916,8 @@ class LiftoffCompiler {
   }
 
   struct TierupTempRegisters {
-    Register tmp1 = no_reg;
-    Register tmp2 = no_reg;
+    ModifiableRegister tmp1;
+    ModifiableRegister tmp2;
   };
   void AllocateTempRegisters(TierupTempRegisters& temps) {
     LiftoffRegList pinned;
@@ -2900,8 +2932,8 @@ class LiftoffCompiler {
     BrOrRetImpl(decoder, depth, temps.tmp1, temps.tmp2);
   }
 
-  void BrOrRetImpl(FullDecoder* decoder, uint32_t depth, Register tmp1,
-                   Register tmp2) {
+  void BrOrRetImpl(FullDecoder* decoder, uint32_t depth,
+                   ModifiableRegister tmp1, ModifiableRegister tmp2) {
     if (depth == decoder->control_depth() - 1) {
       ReturnImpl(decoder, tmp1, tmp2);
     } else {
@@ -2932,7 +2964,7 @@ class LiftoffCompiler {
   // stack transfer code.
   void GenerateBrCase(FullDecoder* decoder, uint32_t br_depth,
                       ZoneMap<uint32_t, MovableLabel>* br_targets,
-                      Register tmp1, Register tmp2) {
+                      ModifiableRegister tmp1, ModifiableRegister tmp2) {
     auto [iterator, is_new_target] = br_targets->emplace(br_depth, zone_);
     Label* label = iterator->second.get();
     DCHECK_EQ(is_new_target, !label->is_bound());
@@ -2950,7 +2982,7 @@ class LiftoffCompiler {
                        uint32_t min, uint32_t max,
                        BranchTableIterator<ValidationTag>* table_iterator,
                        ZoneMap<uint32_t, MovableLabel>* br_targets,
-                       Register tmp1, Register tmp2,
+                       ModifiableRegister tmp1, ModifiableRegister tmp2,
                        const FreezeCacheState& frozen) {
     DCHECK_LT(min, max);
     // Check base case.
@@ -2982,8 +3014,8 @@ class LiftoffCompiler {
 
     // Reserve temp registers if any of the table entries will do a tierup
     // check (function exit, or loop back edge).
-    Register tmp1 = no_reg;
-    Register tmp2 = no_reg;
+    ModifiableRegister tmp1;
+    ModifiableRegister tmp2;
     if (dynamic_tiering()) {
       bool need_temps = false;
       BranchTableIterator<ValidationTag> table_iterator(decoder, imm);
@@ -3132,7 +3164,7 @@ class LiftoffCompiler {
     // Convert the index to ptrsize, bounds-checking the high word on 32-bit
     // systems for memory64.
     if (!memory->is_memory64) {
-      __ emit_u32_to_uintptr(index_ptrsize, index_ptrsize);
+      __ emit_u32_to_uintptr(MakeModifiable(index_ptrsize), index_ptrsize);
     } else if (kSystemPointerSize == kInt32Size) {
       DCHECK_GE(kMaxUInt32, memory->max_memory_size);
       FREEZE_STATE(trapping);
@@ -3143,9 +3175,9 @@ class LiftoffCompiler {
     uintptr_t end_offset = offset + access_size - 1u;
 
     pinned.set(index_ptrsize);
-    LiftoffRegister end_offset_reg =
+    ModifiableLiftoffRegister end_offset_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LiftoffRegister mem_size = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister mem_size = __ GetUnusedRegister(kGpReg, pinned);
     // TODO(13957): Clamp the loaded memory size to a safe value.
     if (memory->index == 0) {
       LOAD_INSTANCE_FIELD(mem_size.gp(), Memory0Size, kSystemPointerSize,
@@ -3171,7 +3203,7 @@ class LiftoffCompiler {
 
     // Just reuse the end_offset register for computing the effective size
     // (which is >= 0 because of the check above).
-    LiftoffRegister effective_size_reg = end_offset_reg;
+    ModifiableLiftoffRegister effective_size_reg = end_offset_reg;
     __ emit_ptrsize_sub(effective_size_reg.gp(), mem_size.gp(),
                         end_offset_reg.gp());
 
@@ -3186,7 +3218,7 @@ class LiftoffCompiler {
     CODE_COMMENT("alignment check");
     Label* trap_label =
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapUnalignedAccess, 0);
-    Register address = __ GetUnusedRegister(kGpReg, pinned).gp();
+    ModifiableRegister address = __ GetUnusedRegister(kGpReg, pinned).gp();
 
     FREEZE_STATE(trapping);
     const uint32_t align_mask = access_size - 1;
@@ -3216,7 +3248,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     if (index != no_reg) pinned.set(index);
     // Get one register for computing the effective offset (offset + index).
-    LiftoffRegister effective_offset =
+    ModifiableLiftoffRegister effective_offset =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     // TODO(13918): Support multiple memories.
     const WasmMemory* memory = env_->module->memories.data();
@@ -3245,7 +3277,7 @@ class LiftoffCompiler {
 
     // Reuse the {effective_offset} register for all information to be stored in
     // the MemoryTracingInfo struct.
-    LiftoffRegister data = effective_offset;
+    ModifiableLiftoffRegister data = effective_offset;
 
     // Now store all information into the MemoryTracingInfo struct.
     if (kSystemPointerSize == 8 && !memory->is_memory64) {
@@ -3267,7 +3299,8 @@ class LiftoffCompiler {
     WasmTraceMemoryDescriptor descriptor;
     DCHECK_EQ(0, descriptor.GetStackParameterCount());
     DCHECK_EQ(1, descriptor.GetRegisterParameterCount());
-    Register param_reg = descriptor.GetRegisterParameter(0);
+    ModifiableRegister param_reg =
+        MakeModifiable(descriptor.GetRegisterParameter(0));
     if (info.gp() != param_reg) {
       __ Move(param_reg, info.gp(), kIntPtrKind);
     }
@@ -3299,22 +3332,22 @@ class LiftoffCompiler {
     return true;
   }
 
-  V8_INLINE Register GetMemoryStart(uint32_t memory_index,
-                                    LiftoffRegList pinned) {
-    Register memory_start = __ cache_state()->cached_mem0_start;
+  V8_INLINE ModifiableRegister GetMemoryStart(uint32_t memory_index,
+                                              LiftoffRegList pinned) {
+    ModifiableRegister memory_start = __ cache_state()->cached_mem0_start;
     if (V8_LIKELY(memory_index == 0 && memory_start != no_reg)) {
       return memory_start;
     }
     return GetMemoryStart_Slow(memory_index, pinned);
   }
 
-  V8_NOINLINE V8_PRESERVE_MOST Register
+  V8_NOINLINE V8_PRESERVE_MOST ModifiableRegister
   GetMemoryStart_Slow(uint32_t memory_index, LiftoffRegList pinned) {
     // This method should only be called if we cannot use the cached memory
     // start.
     DCHECK(memory_index != 0 || __ cache_state()->cached_mem0_start == no_reg);
     SCOPED_CODE_COMMENT("load memory start");
-    Register memory_start = __ GetUnusedRegister(kGpReg, pinned).gp();
+    ModifiableRegister memory_start = __ GetUnusedRegister(kGpReg, pinned).gp();
     if (memory_index == 0) {
       __ cache_state()->SetMem0StartCacheRegister(memory_start);
       LOAD_INSTANCE_FIELD(memory_start, Memory0Start, kSystemPointerSize,
@@ -3353,7 +3386,8 @@ class LiftoffCompiler {
       SCOPED_CODE_COMMENT("load from memory (constant offset)");
       LiftoffRegList pinned;
       Register mem = pinned.set(GetMemoryStart(imm.memory->index, pinned));
-      LiftoffRegister value = pinned.set(__ GetUnusedRegister(rc, pinned));
+      ModifiableLiftoffRegister value =
+          pinned.set(__ GetUnusedRegister(rc, pinned));
       __ Load(value, mem, no_reg, offset, type, nullptr, true, i64_offset);
       __ PushRegister(kind, value);
     } else {
@@ -3367,7 +3401,8 @@ class LiftoffCompiler {
       // Load the memory start address only now to reduce register pressure
       // (important on ia32).
       Register mem = pinned.set(GetMemoryStart(imm.memory->index, pinned));
-      LiftoffRegister value = pinned.set(__ GetUnusedRegister(rc, pinned));
+      ModifiableLiftoffRegister value =
+          pinned.set(__ GetUnusedRegister(rc, pinned));
 
       uint32_t protected_load_pc = 0;
       __ Load(value, mem, index, offset, type, &protected_load_pc, true,
@@ -3409,7 +3444,8 @@ class LiftoffCompiler {
     LiftoffRegList pinned{index};
     CODE_COMMENT("load with transformation");
     Register addr = GetMemoryStart(imm.mem_index, pinned);
-    LiftoffRegister value = __ GetUnusedRegister(reg_class_for(kS128), {});
+    ModifiableLiftoffRegister value =
+        __ GetUnusedRegister(reg_class_for(kS128), {});
     uint32_t protected_load_pc = 0;
     __ LoadTransform(value, addr, index, offset, type, transform,
                      &protected_load_pc);
@@ -3451,7 +3487,8 @@ class LiftoffCompiler {
     pinned.set(index);
     CODE_COMMENT("load lane");
     Register addr = GetMemoryStart(imm.mem_index, pinned);
-    LiftoffRegister result = __ GetUnusedRegister(reg_class_for(kS128), {});
+    ModifiableLiftoffRegister result =
+        __ GetUnusedRegister(reg_class_for(kS128), {});
     uint32_t protected_load_pc = 0;
 
     __ LoadLane(result, value, addr, index, offset, type, laneidx,
@@ -3540,7 +3577,7 @@ class LiftoffCompiler {
     uintptr_t offset = imm.offset;
     pinned.set(index);
     CODE_COMMENT("store lane to memory");
-    Register addr = pinned.set(GetMemoryStart(imm.mem_index, pinned));
+    ModifiableRegister addr = pinned.set(GetMemoryStart(imm.mem_index, pinned));
     uint32_t protected_store_pc = 0;
     __ StoreLane(addr, index, offset, value, type, lane, &protected_store_pc,
                  i64_offset);
@@ -3558,7 +3595,8 @@ class LiftoffCompiler {
                           const MemoryIndexImmediate& imm,
                           Value* /* result */) {
     LiftoffRegList pinned;
-    LiftoffRegister mem_size = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    ModifiableLiftoffRegister mem_size =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     if (imm.memory->index == 0) {
       LOAD_INSTANCE_FIELD(mem_size.gp(), Memory0Size, kSystemPointerSize,
                           pinned);
@@ -3572,11 +3610,12 @@ class LiftoffCompiler {
     // Convert bytes to pages.
     __ emit_ptrsize_shri(mem_size.gp(), mem_size.gp(), kWasmPageSizeLog2);
     if (imm.memory->is_memory64 && kNeedI64RegPair) {
-      LiftoffRegister high_word =
+      ModifiableLiftoffRegister high_word =
           __ GetUnusedRegister(kGpReg, LiftoffRegList{mem_size});
       // The high word is always 0 on 32-bit systems.
       __ LoadConstant(high_word, WasmValue{uint32_t{0}});
-      mem_size = LiftoffRegister::ForPair(mem_size.gp(), high_word.gp());
+      mem_size = MakeModifiable(
+          LiftoffRegister::ForPair(mem_size.gp(), high_word.gp()));
     }
     __ PushRegister(imm.memory->is_memory64 ? kI64 : kI32, mem_size);
   }
@@ -3588,7 +3627,8 @@ class LiftoffCompiler {
     LiftoffRegister num_pages = pinned.set(__ PopToRegister());
     __ SpillAllRegisters();
 
-    LiftoffRegister result = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    ModifiableLiftoffRegister result =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
 
     Label done;
 
@@ -3602,7 +3642,8 @@ class LiftoffCompiler {
                           all_spilled_anyway);
         num_pages = num_pages.low();
       } else {
-        LiftoffRegister high_word = __ GetUnusedRegister(kGpReg, pinned);
+        ModifiableLiftoffRegister high_word =
+            __ GetUnusedRegister(kGpReg, pinned);
         __ emit_i64_shri(high_word, num_pages, 32);
         FREEZE_STATE(all_spilled_anyway);
         __ emit_cond_jump(kNotEqual, &done, kI32, high_word.gp(), no_reg,
@@ -3616,15 +3657,17 @@ class LiftoffCompiler {
     DCHECK_EQ(machine_type(kI32), descriptor.GetParameterType(0));
     DCHECK_EQ(machine_type(kI32), descriptor.GetParameterType(1));
 
-    Register num_pages_param_reg = descriptor.GetRegisterParameter(1);
+    ModifiableRegister num_pages_param_reg =
+        MakeModifiable(descriptor.GetRegisterParameter(1));
     if (num_pages.gp() != num_pages_param_reg) {
       __ Move(num_pages_param_reg, num_pages.gp(), kI32);
     }
 
     // Load the constant after potentially moving the {num_pages} register to
     // avoid overwriting it.
-    Register mem_index_param_reg = descriptor.GetRegisterParameter(0);
-    __ LoadConstant(LiftoffRegister{mem_index_param_reg},
+    ModifiableRegister mem_index_param_reg =
+        MakeModifiable(descriptor.GetRegisterParameter(0));
+    __ LoadConstant(ModifiableLiftoffRegister{mem_index_param_reg},
                     WasmValue(imm.memory->index));
 
     __ CallRuntimeStub(WasmCode::kWasmMemoryGrow);
@@ -3638,7 +3681,7 @@ class LiftoffCompiler {
     __ bind(&done);
 
     if (imm.memory->is_memory64) {
-      LiftoffRegister result64 = result;
+      ModifiableLiftoffRegister result64 = result;
       if (kNeedI64RegPair) result64 = __ GetUnusedRegister(kGpRegPair, pinned);
       __ emit_type_conversion(kExprI64SConvertI32, result64, result, nullptr);
       __ PushRegister(kI64, result64);
@@ -3810,10 +3853,12 @@ class LiftoffCompiler {
     LiftoffRegister ref =
         pinned.set(pass_null_along_branch ? __ PeekToRegister(0, pinned)
                                           : __ PopToRegister(pinned));
-    Register null = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register tmp = NeedsTierupCheck(decoder, depth)
-                       ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
-                       : no_reg;
+    ModifiableRegister null =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister tmp =
+        NeedsTierupCheck(decoder, depth)
+            ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
+            : ModifiableRegister();
     LoadNullValueForCompare(null, pinned, ref_object.type);
     {
       FREEZE_STATE(frozen);
@@ -3840,10 +3885,12 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister ref = pinned.set(__ PeekToRegister(0, pinned));
 
-    Register null = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register tmp = NeedsTierupCheck(decoder, depth)
-                       ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
-                       : no_reg;
+    ModifiableRegister null =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister tmp =
+        NeedsTierupCheck(decoder, depth)
+            ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
+            : ModifiableRegister();
     LoadNullValueForCompare(null, pinned, ref_object.type);
     {
       FREEZE_STATE(frozen);
@@ -3859,7 +3906,7 @@ class LiftoffCompiler {
 
   template <ValueKind src_kind, ValueKind result_kind,
             ValueKind result_lane_kind = kVoid, typename EmitFn>
-  void EmitTerOp(EmitFn fn, LiftoffRegister dst, LiftoffRegister src1,
+  void EmitTerOp(EmitFn fn, ModifiableLiftoffRegister dst, LiftoffRegister src1,
                  LiftoffRegister src2, LiftoffRegister src3) {
     CallEmitFn(fn, dst, src1, src2, src3);
     if (V8_UNLIKELY(nondeterminism_)) {
@@ -3885,10 +3932,10 @@ class LiftoffCompiler {
     static constexpr RegClass result_rc = reg_class_for(result_kind);
     // Reusing src1 and src2 will complicate codegen for select for some
     // backend, so we allow only reusing src3 (the mask), and pin src1 and src2.
-    LiftoffRegister dst = src_rc == result_rc
-                              ? __ GetUnusedRegister(result_rc, {src3},
-                                                     LiftoffRegList{src1, src2})
-                              : __ GetUnusedRegister(result_rc, {});
+    ModifiableLiftoffRegister dst =
+        src_rc == result_rc ? __ GetUnusedRegister(result_rc, {src3},
+                                                   LiftoffRegList{src1, src2})
+                            : __ GetUnusedRegister(result_rc, {});
     EmitTerOp<src_kind, result_kind, result_lane_kind, EmitFn>(fn, dst, src1,
                                                                src2, src3);
   }
@@ -3897,8 +3944,9 @@ class LiftoffCompiler {
 #if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
     if (!CpuFeatures::IsSupported(AVX)) {
       LiftoffRegister mask(xmm0);
-      __ PopToFixedRegister(mask);
-      LiftoffRegister src2 = __ PopToModifiableRegister(LiftoffRegList{mask});
+      __ PopToFixedRegister(MakeModifiable(mask));
+      ModifiableLiftoffRegister src2 =
+          __ PopToModifiableRegister(LiftoffRegList{mask});
       LiftoffRegister src1 = __ PopToRegister(LiftoffRegList{src2, mask});
       EmitTerOp<kS128, kS128>(&LiftoffAssembler::emit_s128_relaxed_laneselect,
                               src2, src1, src2, mask);
@@ -3909,7 +3957,7 @@ class LiftoffCompiler {
     LiftoffRegister mask = pinned.set(__ PopToRegister(pinned));
     LiftoffRegister src2 = pinned.set(__ PopToRegister(pinned));
     LiftoffRegister src1 = pinned.set(__ PopToRegister(pinned));
-    LiftoffRegister dst =
+    ModifiableLiftoffRegister dst =
         __ GetUnusedRegister(reg_class_for(kS128), {}, pinned);
     EmitTerOp<kS128, kS128>(&LiftoffAssembler::emit_s128_relaxed_laneselect,
                             dst, src1, src2, mask);
@@ -3926,14 +3974,16 @@ class LiftoffCompiler {
       int32_t imm = rhs_slot.i32_const();
 
       LiftoffRegister operand = __ PopToRegister();
-      LiftoffRegister dst = __ GetUnusedRegister(result_rc, {operand}, {});
+      ModifiableLiftoffRegister dst =
+          __ GetUnusedRegister(result_rc, {operand}, {});
 
       CallEmitFn(fnImm, dst, operand, imm);
       __ PushRegister(kS128, dst);
     } else {
       LiftoffRegister count = __ PopToRegister();
       LiftoffRegister operand = __ PopToRegister();
-      LiftoffRegister dst = __ GetUnusedRegister(result_rc, {operand}, {});
+      ModifiableLiftoffRegister dst =
+          __ GetUnusedRegister(result_rc, {operand}, {});
 
       CallEmitFn(fn, dst, operand, count);
       __ PushRegister(kS128, dst);
@@ -3942,11 +3992,12 @@ class LiftoffCompiler {
 
   template <ValueKind result_lane_kind>
   void EmitSimdFloatRoundingOpWithCFallback(
-      bool (LiftoffAssembler::*emit_fn)(LiftoffRegister, LiftoffRegister),
+      bool (LiftoffAssembler::*emit_fn)(ModifiableLiftoffRegister,
+                                        LiftoffRegister),
       ExternalReference (*ext_ref)()) {
     static constexpr RegClass rc = reg_class_for(kS128);
     LiftoffRegister src = __ PopToRegister();
-    LiftoffRegister dst = __ GetUnusedRegister(rc, {src}, {});
+    ModifiableLiftoffRegister dst = __ GetUnusedRegister(rc, {src}, {});
     if (!(asm_.*emit_fn)(dst, src)) {
       // Return v128 via stack for ARM.
       auto sig_v_s = MakeSig::Params(kS128);
@@ -3967,7 +4018,7 @@ class LiftoffCompiler {
     LiftoffRegister src2 = pinned.set(__ PopToRegister(pinned));
     LiftoffRegister src1 = pinned.set(__ PopToRegister(pinned));
     RegClass dst_rc = reg_class_for(kS128);
-    LiftoffRegister dst = __ GetUnusedRegister(dst_rc, {});
+    ModifiableLiftoffRegister dst = __ GetUnusedRegister(dst_rc, {});
     (asm_.*emit_fn)(dst, src1, src2, src3);
     __ PushRegister(kS128, dst);
     return;
@@ -4533,7 +4584,8 @@ class LiftoffCompiler {
         LiftoffRegister acc = pinned.set(__ PopToRegister(pinned));
         LiftoffRegister rhs = pinned.set(__ PopToRegister(pinned));
         LiftoffRegister lhs = pinned.set(__ PopToRegister(pinned));
-        LiftoffRegister dst = __ GetUnusedRegister(res_rc, {lhs, rhs, acc}, {});
+        ModifiableLiftoffRegister dst =
+            __ GetUnusedRegister(res_rc, {lhs, rhs, acc}, {});
 
         __ emit_i32x4_dot_i8x16_i7x16_add_s(dst, lhs, rhs, acc);
         __ PushRegister(kS128, dst);
@@ -4549,9 +4601,9 @@ class LiftoffCompiler {
     static constexpr RegClass src_rc = reg_class_for(src_kind);
     static constexpr RegClass result_rc = reg_class_for(result_kind);
     LiftoffRegister lhs = __ PopToRegister();
-    LiftoffRegister dst = src_rc == result_rc
-                              ? __ GetUnusedRegister(result_rc, {lhs}, {})
-                              : __ GetUnusedRegister(result_rc, {});
+    ModifiableLiftoffRegister dst =
+        src_rc == result_rc ? __ GetUnusedRegister(result_rc, {lhs}, {})
+                            : __ GetUnusedRegister(result_rc, {});
     fn(dst, lhs, imm.lane);
     __ PushRegister(result_kind, dst);
   }
@@ -4572,7 +4624,7 @@ class LiftoffCompiler {
                                ? __ PopToRegister(LiftoffRegList{src2})
                                : __
                                  PopToRegister();
-    LiftoffRegister dst =
+    ModifiableLiftoffRegister dst =
         (src2_rc == result_rc || pin_src2)
             ? __ GetUnusedRegister(result_rc, {src1}, LiftoffRegList{src2})
             : __ GetUnusedRegister(result_rc, {src1}, {});
@@ -4587,14 +4639,14 @@ class LiftoffCompiler {
       return unsupported(decoder, kSimd, "simd");
     }
     switch (opcode) {
-#define CASE_SIMD_EXTRACT_LANE_OP(opcode, kind, fn)      \
-  case wasm::kExpr##opcode:                              \
-    EmitSimdExtractLaneOp<kS128, k##kind>(               \
-        [this](LiftoffRegister dst, LiftoffRegister lhs, \
-               uint8_t imm_lane_idx) {                   \
-          __ emit_##fn(dst, lhs, imm_lane_idx);          \
-        },                                               \
-        imm);                                            \
+#define CASE_SIMD_EXTRACT_LANE_OP(opcode, kind, fn)                \
+  case wasm::kExpr##opcode:                                        \
+    EmitSimdExtractLaneOp<kS128, k##kind>(                         \
+        [this](ModifiableLiftoffRegister dst, LiftoffRegister lhs, \
+               uint8_t imm_lane_idx) {                             \
+          __ emit_##fn(dst, lhs, imm_lane_idx);                    \
+        },                                                         \
+        imm);                                                      \
     break;
       CASE_SIMD_EXTRACT_LANE_OP(I8x16ExtractLaneS, I32, i8x16_extract_lane_s)
       CASE_SIMD_EXTRACT_LANE_OP(I8x16ExtractLaneU, I32, i8x16_extract_lane_u)
@@ -4605,14 +4657,14 @@ class LiftoffCompiler {
       CASE_SIMD_EXTRACT_LANE_OP(F32x4ExtractLane, F32, f32x4_extract_lane)
       CASE_SIMD_EXTRACT_LANE_OP(F64x2ExtractLane, F64, f64x2_extract_lane)
 #undef CASE_SIMD_EXTRACT_LANE_OP
-#define CASE_SIMD_REPLACE_LANE_OP(opcode, kind, fn)          \
-  case wasm::kExpr##opcode:                                  \
-    EmitSimdReplaceLaneOp<k##kind>(                          \
-        [this](LiftoffRegister dst, LiftoffRegister src1,    \
-               LiftoffRegister src2, uint8_t imm_lane_idx) { \
-          __ emit_##fn(dst, src1, src2, imm_lane_idx);       \
-        },                                                   \
-        imm);                                                \
+#define CASE_SIMD_REPLACE_LANE_OP(opcode, kind, fn)                 \
+  case wasm::kExpr##opcode:                                         \
+    EmitSimdReplaceLaneOp<k##kind>(                                 \
+        [this](ModifiableLiftoffRegister dst, LiftoffRegister src1, \
+               LiftoffRegister src2, uint8_t imm_lane_idx) {        \
+          __ emit_##fn(dst, src1, src2, imm_lane_idx);              \
+        },                                                          \
+        imm);                                                       \
     break;
       CASE_SIMD_REPLACE_LANE_OP(I8x16ReplaceLane, I32, i8x16_replace_lane)
       CASE_SIMD_REPLACE_LANE_OP(I16x8ReplaceLane, I32, i16x8_replace_lane)
@@ -4632,7 +4684,7 @@ class LiftoffCompiler {
       return unsupported(decoder, kSimd, "simd");
     }
     constexpr RegClass result_rc = reg_class_for(kS128);
-    LiftoffRegister dst = __ GetUnusedRegister(result_rc, {});
+    ModifiableLiftoffRegister dst = __ GetUnusedRegister(result_rc, {});
     bool all_zeroes = std::all_of(std::begin(imm.value), std::end(imm.value),
                                   [](uint8_t v) { return v == 0; });
     bool all_ones = std::all_of(std::begin(imm.value), std::end(imm.value),
@@ -4658,7 +4710,8 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister rhs = pinned.set(__ PopToRegister(pinned));
     LiftoffRegister lhs = pinned.set(__ PopToRegister(pinned));
-    LiftoffRegister dst = __ GetUnusedRegister(result_rc, {lhs, rhs}, {});
+    ModifiableLiftoffRegister dst =
+        __ GetUnusedRegister(result_rc, {lhs, rhs}, {});
 
     uint8_t shuffle[kSimd128Size];
     memcpy(shuffle, imm.value, sizeof(shuffle));
@@ -4673,18 +4726,18 @@ class LiftoffCompiler {
     __ PushRegister(kS128, dst);
   }
 
-  void ToSmi(Register reg) {
+  void ToSmi(ModifiableRegister reg) {
     if (COMPRESS_POINTERS_BOOL || kSystemPointerSize == 4) {
       __ emit_i32_shli(reg, reg, kSmiShiftSize + kSmiTagSize);
     } else {
-      __ emit_i64_shli(LiftoffRegister{reg}, LiftoffRegister{reg},
+      __ emit_i64_shli(ModifiableLiftoffRegister{reg}, LiftoffRegister{reg},
                        kSmiShiftSize + kSmiTagSize);
     }
   }
 
   void Store32BitExceptionValue(Register values_array, int* index_in_array,
                                 Register value, LiftoffRegList pinned) {
-    LiftoffRegister tmp_reg = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister tmp_reg = __ GetUnusedRegister(kGpReg, pinned);
     // Get the lower half word into tmp_reg and extend to a Smi.
     --*index_in_array;
     __ emit_i32_andi(tmp_reg.gp(), value, 0xffff);
@@ -4705,7 +4758,8 @@ class LiftoffCompiler {
   }
 
   void Store64BitExceptionValue(Register values_array, int* index_in_array,
-                                LiftoffRegister value, LiftoffRegList pinned) {
+                                ModifiableLiftoffRegister value,
+                                LiftoffRegList pinned) {
     if (kNeedI64RegPair) {
       Store32BitExceptionValue(values_array, index_in_array, value.low_gp(),
                                pinned);
@@ -4720,7 +4774,7 @@ class LiftoffCompiler {
     }
   }
 
-  void Load16BitExceptionValue(LiftoffRegister dst,
+  void Load16BitExceptionValue(ModifiableLiftoffRegister dst,
                                LiftoffRegister values_array, uint32_t* index,
                                LiftoffRegList pinned) {
     __ LoadSmiAsInt32(
@@ -4729,16 +4783,19 @@ class LiftoffCompiler {
     (*index)++;
   }
 
-  void Load32BitExceptionValue(Register dst, LiftoffRegister values_array,
-                               uint32_t* index, LiftoffRegList pinned) {
-    LiftoffRegister upper = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+  void Load32BitExceptionValue(ModifiableRegister dst,
+                               LiftoffRegister values_array, uint32_t* index,
+                               LiftoffRegList pinned) {
+    ModifiableLiftoffRegister upper =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     Load16BitExceptionValue(upper, values_array, index, pinned);
     __ emit_i32_shli(upper.gp(), upper.gp(), 16);
-    Load16BitExceptionValue(LiftoffRegister(dst), values_array, index, pinned);
+    Load16BitExceptionValue(ModifiableLiftoffRegister(dst), values_array, index,
+                            pinned);
     __ emit_i32_or(dst, upper.gp(), dst);
   }
 
-  void Load64BitExceptionValue(LiftoffRegister dst,
+  void Load64BitExceptionValue(ModifiableLiftoffRegister dst,
                                LiftoffRegister values_array, uint32_t* index,
                                LiftoffRegList pinned) {
     if (kNeedI64RegPair) {
@@ -4747,7 +4804,7 @@ class LiftoffCompiler {
     } else {
       Load16BitExceptionValue(dst, values_array, index, pinned);
       __ emit_i64_shli(dst, dst, 48);
-      LiftoffRegister tmp_reg =
+      ModifiableLiftoffRegister tmp_reg =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       Load16BitExceptionValue(tmp_reg, values_array, index, pinned);
       __ emit_i64_shli(tmp_reg, tmp_reg, 32);
@@ -4769,7 +4826,7 @@ class LiftoffCompiler {
                                  pinned);
         break;
       case kF32: {
-        LiftoffRegister gp_reg =
+        ModifiableLiftoffRegister gp_reg =
             pinned.set(__ GetUnusedRegister(kGpReg, pinned));
         __ emit_type_conversion(kExprI32ReinterpretF32, gp_reg, value, nullptr);
         Store32BitExceptionValue(values_array, index_in_array, gp_reg.gp(),
@@ -4777,10 +4834,16 @@ class LiftoffCompiler {
         break;
       }
       case kI64:
-        Store64BitExceptionValue(values_array, index_in_array, value, pinned);
+        // TODO(jkummerow): Why isn't this a bug?
+        // Because {Throw()} below calls {CallRuntimeStub()} to allocate a
+        // FixedArray, which spills each value stack entry to its own spill
+        // slot, so {value} here is guaranteed not to be holding more than one
+        // value stack entry.
+        Store64BitExceptionValue(values_array, index_in_array,
+                                 MakeModifiable(value), pinned);
         break;
       case kF64: {
-        LiftoffRegister tmp_reg =
+        ModifiableLiftoffRegister tmp_reg =
             pinned.set(__ GetUnusedRegister(reg_class_for(kI64), pinned));
         __ emit_type_conversion(kExprI64ReinterpretF64, tmp_reg, value,
                                 nullptr);
@@ -4788,7 +4851,7 @@ class LiftoffCompiler {
         break;
       }
       case kS128: {
-        LiftoffRegister tmp_reg =
+        ModifiableLiftoffRegister tmp_reg =
             pinned.set(__ GetUnusedRegister(kGpReg, pinned));
         for (int i : {3, 2, 1, 0}) {
           __ emit_i32x4_extract_lane(tmp_reg, value, i);
@@ -4819,13 +4882,14 @@ class LiftoffCompiler {
   void LoadExceptionValue(ValueKind kind, LiftoffRegister values_array,
                           uint32_t* index, LiftoffRegList pinned) {
     RegClass rc = reg_class_for(kind);
-    LiftoffRegister value = pinned.set(__ GetUnusedRegister(rc, pinned));
+    ModifiableLiftoffRegister value =
+        pinned.set(__ GetUnusedRegister(rc, pinned));
     switch (kind) {
       case kI32:
         Load32BitExceptionValue(value.gp(), values_array, index, pinned);
         break;
       case kF32: {
-        LiftoffRegister tmp_reg =
+        ModifiableLiftoffRegister tmp_reg =
             pinned.set(__ GetUnusedRegister(kGpReg, pinned));
         Load32BitExceptionValue(tmp_reg.gp(), values_array, index, pinned);
         __ emit_type_conversion(kExprF32ReinterpretI32, value, tmp_reg,
@@ -4837,7 +4901,7 @@ class LiftoffCompiler {
         break;
       case kF64: {
         RegClass rc_i64 = reg_class_for(kI64);
-        LiftoffRegister tmp_reg =
+        ModifiableLiftoffRegister tmp_reg =
             pinned.set(__ GetUnusedRegister(rc_i64, pinned));
         Load64BitExceptionValue(tmp_reg, values_array, index, pinned);
         __ emit_type_conversion(kExprF64ReinterpretI64, value, tmp_reg,
@@ -4845,7 +4909,7 @@ class LiftoffCompiler {
         break;
       }
       case kS128: {
-        LiftoffRegister tmp_reg =
+        ModifiableLiftoffRegister tmp_reg =
             pinned.set(__ GetUnusedRegister(kGpReg, pinned));
         Load32BitExceptionValue(tmp_reg.gp(), values_array, index, pinned);
         __ emit_i32x4_splat(value, tmp_reg);
@@ -4927,7 +4991,7 @@ class LiftoffCompiler {
 
     // Load the encoded size in a register for the builtin call.
     int encoded_size = WasmExceptionPackage::GetEncodedSize(imm.tag);
-    LiftoffRegister encoded_size_reg =
+    ModifiableLiftoffRegister encoded_size_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(encoded_size_reg, WasmValue::ForUintPtr(encoded_size));
 
@@ -4958,7 +5022,7 @@ class LiftoffCompiler {
 
     // Load the exception tag.
     CODE_COMMENT("load exception tag");
-    LiftoffRegister exception_tag =
+    ModifiableLiftoffRegister exception_tag =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LOAD_TAGGED_PTR_INSTANCE_FIELD(exception_tag.gp(), TagsTable, pinned);
     __ LoadTaggedPointer(
@@ -5021,7 +5085,8 @@ class LiftoffCompiler {
     CODE_COMMENT("atomic load from memory");
     Register addr = pinned.set(GetMemoryStart(imm.mem_index, pinned));
     RegClass rc = reg_class_for(kind);
-    LiftoffRegister value = pinned.set(__ GetUnusedRegister(rc, pinned));
+    ModifiableLiftoffRegister value =
+        pinned.set(__ GetUnusedRegister(rc, pinned));
     __ AtomicLoad(value, addr, index, offset, type, pinned, i64_offset);
     __ PushRegister(kind, value);
 
@@ -5178,7 +5243,8 @@ class LiftoffCompiler {
                         pinned);
 
       uintptr_t offset = imm.offset;
-      Register index_plus_offset = index_reg;
+      // {MakeModifiable} is safe because of the following {is_used} check.
+      ModifiableRegister index_plus_offset = MakeModifiable(index_reg);
 
       if (__ cache_state()->is_used(LiftoffRegister(index_reg))) {
         index_plus_offset =
@@ -5265,7 +5331,8 @@ class LiftoffCompiler {
     AlignmentCheckMem(decoder, kInt32Size, imm.offset, index_reg, pinned);
 
     uintptr_t offset = imm.offset;
-    Register index_plus_offset = index_reg;
+    // {MakeModifiable} is safe because of the following {is_used} check.
+    ModifiableRegister index_plus_offset = MakeModifiable(index_reg);
     if (__ cache_state()->is_used(LiftoffRegister(index_reg))) {
       index_plus_offset = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
       __ Move(index_plus_offset, index_reg, kIntPtrKind);
@@ -5420,7 +5487,8 @@ class LiftoffCompiler {
   // Pop a VarState and if needed transform it to an intptr.
   // When truncating from u64 to u32, the {*high_word} is updated to contain
   // the ORed combination of all high words.
-  VarState PopMemTypeToVarState(Register* high_word, LiftoffRegList* pinned) {
+  VarState PopMemTypeToVarState(ModifiableRegister* high_word,
+                                LiftoffRegList* pinned) {
     // TODO(13918): Support multiple memories.
     const WasmMemory* memory = env_->module->memories.data();
 
@@ -5439,7 +5507,8 @@ class LiftoffCompiler {
     if (kSystemPointerSize == kInt64Size) {
       DCHECK(!memory->is_memory64);
       // Get a register that we can overwrite, preferably {reg}.
-      LiftoffRegister intptr_reg = __ GetUnusedRegister(kGpReg, {reg}, *pinned);
+      ModifiableLiftoffRegister intptr_reg =
+          __ GetUnusedRegister(kGpReg, {reg}, *pinned);
       __ emit_u32_to_uintptr(intptr_reg.gp(), reg.gp());
       pinned->set(intptr_reg);
       return {kIntPtrKind, intptr_reg, 0};
@@ -5458,7 +5527,7 @@ class LiftoffCompiler {
       // stack.
       *high_word =
           !pinned->has(reg.high()) && __ cache_state()->is_free(reg.high())
-              ? reg.high().gp()
+              ? MakeModifiable(reg.high().gp())
               : __ GetUnusedRegister(kGpReg, *pinned).gp();
       pinned->set(*high_word);
       if (*high_word != reg.high_gp()) {
@@ -5473,7 +5542,7 @@ class LiftoffCompiler {
 
   void MemoryInit(FullDecoder* decoder, const MemoryInitImmediate& imm,
                   const Value&, const Value&, const Value&) {
-    Register mem_offsets_high_word = no_reg;
+    ModifiableRegister mem_offsets_high_word;
     LiftoffRegList pinned;
     VarState size = __ PopVarState();
     if (size.is_reg()) pinned.set(size.reg());
@@ -5481,7 +5550,7 @@ class LiftoffCompiler {
     if (src.is_reg()) pinned.set(src.reg());
     VarState dst = PopMemTypeToVarState(&mem_offsets_high_word, &pinned);
 
-    Register instance = __ cache_state()->cached_instance;
+    ModifiableRegister instance = __ cache_state()->cached_instance;
     if (instance == no_reg) {
       instance = __ GetUnusedRegister(kGpReg, pinned).gp();
       __ LoadInstanceFromFrame(instance);
@@ -5510,7 +5579,7 @@ class LiftoffCompiler {
                        size};
     // We don't need the instance anymore after the call. We can use the
     // register for the result.
-    LiftoffRegister result{instance};
+    ModifiableLiftoffRegister result{instance};
     GenerateCCall(&result, &sig, kVoid, args,
                   ExternalReference::wasm_memory_init());
     FREEZE_STATE(trapping);
@@ -5520,11 +5589,11 @@ class LiftoffCompiler {
   void DataDrop(FullDecoder* decoder, const IndexImmediate& imm) {
     LiftoffRegList pinned;
 
-    Register seg_size_array =
+    ModifiableRegister seg_size_array =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     LOAD_TAGGED_PTR_INSTANCE_FIELD(seg_size_array, DataSegmentSizes, pinned);
 
-    LiftoffRegister seg_index =
+    ModifiableLiftoffRegister seg_index =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     // Scale the seg_index for the array access.
     __ LoadConstant(
@@ -5533,7 +5602,8 @@ class LiftoffCompiler {
             imm.index)));
 
     // Set the length of the segment to '0' to drop it.
-    LiftoffRegister null_reg = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    ModifiableLiftoffRegister null_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(null_reg, WasmValue(0));
     __ Store(seg_size_array, seg_index.gp(), 0, null_reg, StoreType::kI32Store,
              pinned);
@@ -5541,13 +5611,13 @@ class LiftoffCompiler {
 
   void MemoryCopy(FullDecoder* decoder, const MemoryCopyImmediate& imm,
                   const Value&, const Value&, const Value&) {
-    Register mem_offsets_high_word = no_reg;
+    ModifiableRegister mem_offsets_high_word;
     LiftoffRegList pinned;
     VarState size = PopMemTypeToVarState(&mem_offsets_high_word, &pinned);
     VarState src = PopMemTypeToVarState(&mem_offsets_high_word, &pinned);
     VarState dst = PopMemTypeToVarState(&mem_offsets_high_word, &pinned);
 
-    Register instance = __ cache_state()->cached_instance;
+    ModifiableRegister instance = __ cache_state()->cached_instance;
     if (instance == no_reg) {
       instance = __ GetUnusedRegister(kGpReg, pinned).gp();
       __ LoadInstanceFromFrame(instance);
@@ -5570,7 +5640,7 @@ class LiftoffCompiler {
         {kIntPtrKind, LiftoffRegister{instance}, 0}, dst, src, size};
     // We don't need the instance anymore after the call. We can use the
     // register for the result.
-    LiftoffRegister result(instance);
+    ModifiableLiftoffRegister result(instance);
     GenerateCCall(&result, &sig, kVoid, args,
                   ExternalReference::wasm_memory_copy());
     FREEZE_STATE(trapping);
@@ -5579,14 +5649,14 @@ class LiftoffCompiler {
 
   void MemoryFill(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                   const Value&, const Value&, const Value&) {
-    Register mem_offsets_high_word = no_reg;
+    ModifiableRegister mem_offsets_high_word;
     LiftoffRegList pinned;
     VarState size = PopMemTypeToVarState(&mem_offsets_high_word, &pinned);
     VarState value = __ PopVarState();
     if (value.is_reg()) pinned.set(value.reg());
     VarState dst = PopMemTypeToVarState(&mem_offsets_high_word, &pinned);
 
-    Register instance = __ cache_state()->cached_instance;
+    ModifiableRegister instance = __ cache_state()->cached_instance;
     if (instance == no_reg) {
       instance = __ GetUnusedRegister(kGpReg, pinned).gp();
       __ LoadInstanceFromFrame(instance);
@@ -5609,14 +5679,14 @@ class LiftoffCompiler {
         {kIntPtrKind, LiftoffRegister{instance}, 0}, dst, value, size};
     // We don't need the instance anymore after the call. We can use the
     // register for the result.
-    LiftoffRegister result(instance);
+    ModifiableLiftoffRegister result(instance);
     GenerateCCall(&result, &sig, kVoid, args,
                   ExternalReference::wasm_memory_fill());
     FREEZE_STATE(trapping);
     __ emit_cond_jump(kEqual, trap_label, kI32, result.gp(), no_reg, trapping);
   }
 
-  void LoadSmi(LiftoffRegister reg, int value) {
+  void LoadSmi(ModifiableLiftoffRegister reg, int value) {
     Address smi_value = Smi::FromInt(value).ptr();
     using smi_type = std::conditional_t<kSmiKind == kI32, int32_t, int64_t>;
     __ LoadConstant(reg, WasmValue{static_cast<smi_type>(smi_value)});
@@ -5625,13 +5695,13 @@ class LiftoffCompiler {
   void TableInit(FullDecoder* decoder, const TableInitImmediate& imm,
                  const Value* /* args */) {
     LiftoffRegList pinned;
-    LiftoffRegister table_index_reg =
+    ModifiableLiftoffRegister table_index_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
 
     LoadSmi(table_index_reg, imm.table.index);
     VarState table_index{kSmiKind, table_index_reg, 0};
 
-    LiftoffRegister segment_index_reg =
+    ModifiableLiftoffRegister segment_index_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(segment_index_reg, imm.element_segment.index);
     VarState segment_index{kSmiKind, segment_index_reg, 0};
@@ -5650,11 +5720,11 @@ class LiftoffCompiler {
 
   void ElemDrop(FullDecoder* decoder, const IndexImmediate& imm) {
     LiftoffRegList pinned;
-    Register element_segments =
+    ModifiableRegister element_segments =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     LOAD_TAGGED_PTR_INSTANCE_FIELD(element_segments, ElementSegments, pinned);
 
-    LiftoffRegister seg_index =
+    ModifiableLiftoffRegister seg_index =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(
         seg_index,
@@ -5662,7 +5732,7 @@ class LiftoffCompiler {
             wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(imm.index)));
 
     // Mark the segment as dropped by setting it to the empty fixed array.
-    LiftoffRegister empty_fixed_array =
+    ModifiableLiftoffRegister empty_fixed_array =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadFullPointer(
         empty_fixed_array.gp(), kRootRegister,
@@ -5676,12 +5746,12 @@ class LiftoffCompiler {
                  const Value* /* args */) {
     LiftoffRegList pinned;
 
-    LiftoffRegister table_dst_index_reg =
+    ModifiableLiftoffRegister table_dst_index_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(table_dst_index_reg, imm.table_dst.index);
     VarState table_dst_index{kSmiKind, table_dst_index_reg, 0};
 
-    LiftoffRegister table_src_index_reg =
+    ModifiableLiftoffRegister table_src_index_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(table_src_index_reg, imm.table_src.index);
     VarState table_src_index{kSmiKind, table_src_index_reg, 0};
@@ -5702,7 +5772,7 @@ class LiftoffCompiler {
                  const Value&, Value* result) {
     LiftoffRegList pinned;
 
-    LiftoffRegister table_index_reg =
+    ModifiableLiftoffRegister table_index_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(table_index_reg, imm.index);
     VarState table_index(kSmiKind, table_index_reg, 0);
@@ -5724,10 +5794,11 @@ class LiftoffCompiler {
 
     LiftoffRegList pinned;
     // Get the number of calls array address.
-    Register tables = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister tables =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     LOAD_TAGGED_PTR_INSTANCE_FIELD(tables, Tables, pinned);
 
-    Register table = tables;
+    ModifiableRegister table = tables;
     __ LoadTaggedPointer(
         table, tables, no_reg,
         ObjectAccess::ElementOffsetInTaggedFixedArray(imm.index));
@@ -5735,8 +5806,8 @@ class LiftoffCompiler {
     int length_field_size = WasmTableObject::kCurrentLengthOffsetEnd -
                             WasmTableObject::kCurrentLengthOffset + 1;
 
-    Register result = table;
-    __ Load(LiftoffRegister(result), table, no_reg,
+    ModifiableRegister result = table;
+    __ Load(ModifiableLiftoffRegister(result), table, no_reg,
             wasm::ObjectAccess::ToTagged(WasmTableObject::kCurrentLengthOffset),
             length_field_size == 4 ? LoadType::kI32Load : LoadType::kI64Load);
 
@@ -5748,7 +5819,7 @@ class LiftoffCompiler {
                  const Value&, const Value&) {
     LiftoffRegList pinned;
 
-    LiftoffRegister table_index_reg =
+    ModifiableLiftoffRegister table_index_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(table_index_reg, imm.index);
     VarState table_index(kSmiKind, table_index_reg, 0);
@@ -5789,7 +5860,7 @@ class LiftoffCompiler {
         if (!CheckSupportedType(decoder, field_type.kind(), "default value")) {
           return;
         }
-        SetDefaultValue(value, field_type);
+        SetDefaultValue(MakeModifiable(value), field_type);
       }
       // Skipping the write barrier is safe as long as:
       // (1) {obj} is freshly allocated, and
@@ -5825,7 +5896,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister obj = pinned.set(__ PopToRegister(pinned));
     MaybeEmitNullCheck(decoder, obj.gp(), pinned, struct_obj.type);
-    LiftoffRegister value =
+    ModifiableLiftoffRegister value =
         __ GetUnusedRegister(reg_class_for(field_kind), pinned);
     LoadObjectField(value, obj.gp(), no_reg, offset, field_kind, is_signed,
                     pinned);
@@ -5872,8 +5943,9 @@ class LiftoffCompiler {
 
     LiftoffRegister obj(kReturnRegister0);
     LiftoffRegList pinned{obj};
-    LiftoffRegister length = pinned.set(__ PopToModifiableRegister(pinned));
-    LiftoffRegister value =
+    ModifiableLiftoffRegister length =
+        pinned.set(__ PopToModifiableRegister(pinned));
+    ModifiableLiftoffRegister value =
         pinned.set(__ GetUnusedRegister(reg_class_for(elem_kind), pinned));
     if (initial_value_on_stack) {
       __ PopToFixedRegister(value);
@@ -5882,7 +5954,8 @@ class LiftoffCompiler {
       SetDefaultValue(value, elem_type);
     }
 
-    LiftoffRegister index = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    ModifiableLiftoffRegister index =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(index, WasmValue(int32_t{0}));
 
     // Initialize the array's elements.
@@ -5918,14 +5991,14 @@ class LiftoffCompiler {
       // Bounds checks.
       Label* trap_label =
           AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapArrayOutOfBounds);
-      LiftoffRegister array_length =
+      ModifiableLiftoffRegister array_length =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       LoadObjectField(array_length, array_reg.gp(), no_reg,
                       ObjectAccess::ToTagged(WasmArray::kLengthOffset), kI32,
                       false, pinned);
       LiftoffRegister index = pinned.set(__ PeekToRegister(2, pinned));
       LiftoffRegister length = pinned.set(__ PeekToRegister(0, pinned));
-      LiftoffRegister index_plus_length =
+      ModifiableLiftoffRegister index_plus_length =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       DCHECK(index_plus_length != array_length);
       __ emit_i32_add(index_plus_length.gp(), length.gp(), index.gp());
@@ -5938,9 +6011,11 @@ class LiftoffCompiler {
     }
 
     LiftoffRegList pinned;
-    LiftoffRegister length = pinned.set(__ PopToModifiableRegister(pinned));
+    ModifiableLiftoffRegister length =
+        pinned.set(__ PopToModifiableRegister(pinned));
     LiftoffRegister value = pinned.set(__ PopToRegister(pinned));
-    LiftoffRegister index = pinned.set(__ PopToModifiableRegister(pinned));
+    ModifiableLiftoffRegister index =
+        pinned.set(__ PopToModifiableRegister(pinned));
     LiftoffRegister obj = pinned.set(__ PopToRegister(pinned));
 
     ArrayFillImpl(pinned, obj, index, value, length,
@@ -5952,7 +6027,8 @@ class LiftoffCompiler {
                 const ArrayIndexImmediate& imm, const Value& index_val,
                 bool is_signed, Value* result) {
     LiftoffRegList pinned;
-    LiftoffRegister index = pinned.set(__ PopToModifiableRegister(pinned));
+    ModifiableLiftoffRegister index =
+        pinned.set(__ PopToModifiableRegister(pinned));
     LiftoffRegister array = pinned.set(__ PopToRegister(pinned));
     MaybeEmitNullCheck(decoder, array.gp(), pinned, array_obj.type);
     BoundsCheckArray(decoder, array, index, pinned);
@@ -5962,7 +6038,7 @@ class LiftoffCompiler {
     if (elem_size_shift != 0) {
       __ emit_i32_shli(index.gp(), index.gp(), elem_size_shift);
     }
-    LiftoffRegister value =
+    ModifiableLiftoffRegister value =
         __ GetUnusedRegister(reg_class_for(elem_kind), pinned);
     LoadObjectField(value, array.gp(), index.gp(),
                     wasm::ObjectAccess::ToTagged(WasmArray::kHeaderSize),
@@ -5977,7 +6053,8 @@ class LiftoffCompiler {
     LiftoffRegister value = pinned.set(__ PopToRegister(pinned));
     DCHECK_EQ(reg_class_for(imm.array_type->element_type().kind()),
               value.reg_class());
-    LiftoffRegister index = pinned.set(__ PopToModifiableRegister(pinned));
+    ModifiableLiftoffRegister index =
+        pinned.set(__ PopToModifiableRegister(pinned));
     LiftoffRegister array = pinned.set(__ PopToRegister(pinned));
     MaybeEmitNullCheck(decoder, array.gp(), pinned, array_obj.type);
     BoundsCheckArray(decoder, array, index, pinned);
@@ -5995,7 +6072,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister obj = pinned.set(__ PopToRegister(pinned));
     MaybeEmitNullCheck(decoder, obj.gp(), pinned, array_obj.type);
-    LiftoffRegister len = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister len = __ GetUnusedRegister(kGpReg, pinned);
     int kLengthOffset = wasm::ObjectAccess::ToTagged(WasmArray::kLengthOffset);
     LoadObjectField(len, obj.gp(), no_reg, kLengthOffset, kI32, false, pinned);
     __ PushRegister(kI32, len);
@@ -6060,7 +6137,7 @@ class LiftoffCompiler {
                        const Value& /* offset */, const Value& /* length */,
                        Value* /* result */) {
     LiftoffRegister rtt = RttCanon(array_imm.index, {});
-    LiftoffRegister is_element_reg =
+    ModifiableLiftoffRegister is_element_reg =
         __ GetUnusedRegister(kGpReg, LiftoffRegList{rtt});
     LoadSmi(is_element_reg,
             array_imm.array_type->element_type().is_reference());
@@ -6092,9 +6169,10 @@ class LiftoffCompiler {
                         const Value& /* array_index */,
                         const Value& /* segment_offset*/,
                         const Value& /* length */) {
-    LiftoffRegister segment_index_reg = __ GetUnusedRegister(kGpReg, {});
+    ModifiableLiftoffRegister segment_index_reg =
+        __ GetUnusedRegister(kGpReg, {});
     LoadSmi(segment_index_reg, static_cast<int32_t>(segment_imm.index));
-    LiftoffRegister is_element_reg =
+    ModifiableLiftoffRegister is_element_reg =
         __ GetUnusedRegister(kGpReg, LiftoffRegList{segment_index_reg});
     LoadSmi(is_element_reg,
             array_imm.array_type->element_type().is_reference());
@@ -6116,7 +6194,7 @@ class LiftoffCompiler {
 
   void I31New(FullDecoder* decoder, const Value& input, Value* result) {
     LiftoffRegister src = __ PopToRegister();
-    LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
+    ModifiableLiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
     if constexpr (SmiValuesAre31Bits()) {
       static_assert(kSmiTag == 0);
       __ emit_i32_shli(dst.gp(), src.gp(), kSmiTagSize);
@@ -6135,7 +6213,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister src = pinned.set(__ PopToRegister());
     MaybeEmitNullCheck(decoder, src.gp(), pinned, input.type);
-    LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
+    ModifiableLiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
     if constexpr (SmiValuesAre31Bits()) {
       __ emit_i32_sari(dst.gp(), src.gp(), kSmiTagSize);
     } else {
@@ -6150,7 +6228,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister src = pinned.set(__ PopToRegister());
     MaybeEmitNullCheck(decoder, src.gp(), pinned, input.type);
-    LiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
+    ModifiableLiftoffRegister dst = __ GetUnusedRegister(kGpReg, {src}, {});
     if constexpr (SmiValuesAre31Bits()) {
       __ emit_i32_shri(dst.gp(), src.gp(), kSmiTagSize);
     } else {
@@ -6163,7 +6241,8 @@ class LiftoffCompiler {
   }
 
   LiftoffRegister RttCanon(uint32_t type_index, LiftoffRegList pinned) {
-    LiftoffRegister rtt = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    ModifiableLiftoffRegister rtt =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LOAD_TAGGED_PTR_INSTANCE_FIELD(rtt.gp(), ManagedObjectMaps, pinned);
     __ LoadTaggedPointer(
         rtt.gp(), rtt.gp(), no_reg,
@@ -6180,7 +6259,8 @@ class LiftoffCompiler {
   // Returns the register containing the object.
   void SubtypeCheck(const WasmModule* module, Register obj_reg,
                     ValueType obj_type, Register rtt_reg, ValueType rtt_type,
-                    Register scratch_null, Register scratch2, Label* no_match,
+                    ModifiableRegister scratch_null,
+                    ModifiableRegister scratch2, Label* no_match,
                     NullSucceeds null_succeeds,
                     const FreezeCacheState& frozen) {
     Label match;
@@ -6193,7 +6273,7 @@ class LiftoffCompiler {
       __ emit_cond_jump(kEqual, null_succeeds ? &match : no_match,
                         obj_type.kind(), obj_reg, scratch_null, frozen);
     }
-    Register tmp1 = scratch_null;  // Done with null checks.
+    ModifiableRegister tmp1 = scratch_null;  // Done with null checks.
 
     // Add Smi check if the source type may store a Smi (i31ref or JS Smi).
     ValueType i31ref = ValueType::Ref(HeapType::kI31);
@@ -6223,7 +6303,7 @@ class LiftoffCompiler {
 
       if (is_cast_from_any) {
         // Check for map being a map for a wasm object (struct, array, func).
-        __ Load(LiftoffRegister(scratch2), tmp1, no_reg,
+        __ Load(ModifiableLiftoffRegister(scratch2), tmp1, no_reg,
                 wasm::ObjectAccess::ToTagged(Map::kInstanceTypeOffset),
                 LoadType::kI32Load16U);
         __ emit_i32_subi(scratch2, scratch2, FIRST_WASM_OBJECT_TYPE);
@@ -6241,7 +6321,7 @@ class LiftoffCompiler {
       // Step 2: check the list's length if needed.
       uint32_t rtt_depth = GetSubtypingDepth(module, rtt_type.ref_index());
       if (rtt_depth >= kMinimumSupertypeArraySize) {
-        LiftoffRegister list_length(scratch2);
+        ModifiableLiftoffRegister list_length(scratch2);
         int offset =
             ObjectAccess::ToTagged(WasmTypeInfo::kSupertypesLengthOffset);
         __ LoadSmiAsInt32(list_length, tmp1, offset);
@@ -6267,9 +6347,10 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister rtt_reg = pinned.set(RttCanon(ref_index, pinned));
     LiftoffRegister obj_reg = pinned.set(__ PopToRegister(pinned));
-    Register scratch_null =
+    ModifiableRegister scratch_null =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    LiftoffRegister result = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    ModifiableLiftoffRegister result =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     if (obj.type.is_nullable()) {
       LoadNullValueForCompare(scratch_null, pinned, obj.type);
     }
@@ -6327,9 +6408,10 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister rtt_reg = pinned.set(RttCanon(ref_index, pinned));
     LiftoffRegister obj_reg = pinned.set(__ PopToRegister(pinned));
-    Register scratch_null =
+    ModifiableRegister scratch_null =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register scratch2 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister scratch2 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     if (obj.type.is_nullable()) {
       LoadNullValueForCompare(scratch_null, pinned, obj.type);
     }
@@ -6382,9 +6464,10 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister rtt_reg = pinned.set(RttCanon(ref_index, pinned));
     LiftoffRegister obj_reg = pinned.set(__ PeekToRegister(0, pinned));
-    Register scratch_null =
+    ModifiableRegister scratch_null =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register scratch2 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister scratch2 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     if (obj.type.is_nullable()) {
       LoadNullValue(scratch_null, kWasmAnyRef);
     }
@@ -6412,9 +6495,10 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister rtt_reg = pinned.set(RttCanon(ref_index, pinned));
     LiftoffRegister obj_reg = pinned.set(__ PeekToRegister(0, pinned));
-    Register scratch_null =
+    ModifiableRegister scratch_null =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register scratch2 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister scratch2 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     if (obj.type.is_nullable()) {
       LoadNullValue(scratch_null, kWasmAnyRef);
     }
@@ -6496,8 +6580,8 @@ class LiftoffCompiler {
   struct TypeCheck {
     Register obj_reg = no_reg;
     ValueType obj_type;
-    Register tmp1 = no_reg;
-    Register tmp2 = no_reg;
+    ModifiableRegister tmp1;
+    ModifiableRegister tmp2;
     Label* no_match;
     bool null_succeeds;
 
@@ -6506,8 +6590,10 @@ class LiftoffCompiler {
           no_match(no_match),
           null_succeeds(null_succeeds) {}
 
-    Register null_reg() { return tmp1; }       // After {Initialize}.
-    Register instance_type() { return tmp1; }  // After {LoadInstanceType}.
+    ModifiableRegister null_reg() { return tmp1; }  // After {Initialize}.
+    ModifiableRegister instance_type() {            // After {LoadInstanceType}.
+      return tmp1;
+    }
   };
 
   enum PopOrPeek { kPop, kPeek };
@@ -6537,8 +6623,9 @@ class LiftoffCompiler {
     __ emit_smi_check(check.obj_reg, on_smi, LiftoffAssembler::kJumpOnSmi,
                       frozen);
     __ LoadMap(check.instance_type(), check.obj_reg);
-    __ Load(LiftoffRegister(check.instance_type()), check.instance_type(),
-            no_reg, wasm::ObjectAccess::ToTagged(Map::kInstanceTypeOffset),
+    __ Load(ModifiableLiftoffRegister(check.instance_type()),
+            check.instance_type(), no_reg,
+            wasm::ObjectAccess::ToTagged(Map::kInstanceTypeOffset),
             LoadType::kI32Load16U);
   }
 
@@ -6567,7 +6654,7 @@ class LiftoffCompiler {
     LoadInstanceType(check, frozen, &match);
     // We're going to test a range of WasmObject instance types with a single
     // unsigned comparison.
-    Register tmp = check.instance_type();
+    ModifiableRegister tmp = check.instance_type();
     __ emit_i32_subi(tmp, tmp, FIRST_WASM_OBJECT_TYPE);
     __ emit_i32_cond_jumpi(kUnsignedGreaterThan, check.no_match, tmp,
                            LAST_WASM_OBJECT_TYPE - FIRST_WASM_OBJECT_TYPE,
@@ -6590,7 +6677,7 @@ class LiftoffCompiler {
     Label match, no_match, done;
     TypeCheck check(object.type, &no_match, null_succeeds);
     Initialize(check, kPop, object.type);
-    LiftoffRegister result(check.tmp1);
+    ModifiableLiftoffRegister result(check.tmp1);
     {
       FREEZE_STATE(frozen);
 
@@ -6814,12 +6901,12 @@ class LiftoffCompiler {
                      const Value& size, Value* result) {
     LiftoffRegList pinned;
 
-    LiftoffRegister memory_reg =
+    ModifiableLiftoffRegister memory_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(memory_reg, imm.index);
     VarState memory_var(kSmiKind, memory_reg, 0);
 
-    LiftoffRegister variant_reg =
+    ModifiableLiftoffRegister variant_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     VarState variant_var(kSmiKind, variant_reg, 0);
@@ -6852,7 +6939,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, array_reg.gp(), pinned, array.type);
     VarState array_var(kRef, array_reg, 0);
 
-    LiftoffRegister variant_reg =
+    ModifiableLiftoffRegister variant_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     VarState variant_var(kSmiKind, variant_reg, 0);
@@ -6967,7 +7054,7 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     LiftoffRegister string_reg = pinned.set(__ PopToRegister(pinned));
     MaybeEmitNullCheck(decoder, string_reg.gp(), pinned, str.type);
-    LiftoffRegister value = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister value = __ GetUnusedRegister(kGpReg, pinned);
     LoadObjectField(value, string_reg.gp(), no_reg,
                     wasm::ObjectAccess::ToTagged(String::kLengthOffset),
                     ValueKind::kI32, false /* is_signed */, pinned);
@@ -6986,12 +7073,12 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, string_reg.gp(), pinned, str.type);
     VarState string_var(kRef, string_reg, 0);
 
-    LiftoffRegister memory_reg =
+    ModifiableLiftoffRegister memory_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(memory_reg, imm.index);
     VarState memory_var(kSmiKind, memory_reg, 0);
 
-    LiftoffRegister variant_reg =
+    ModifiableLiftoffRegister variant_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     VarState variant_var(kSmiKind, variant_reg, 0);
@@ -7031,7 +7118,7 @@ class LiftoffCompiler {
 
     VarState& start_var = __ cache_state()->stack_state.end()[-1];
 
-    LiftoffRegister variant_reg =
+    ModifiableLiftoffRegister variant_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     VarState variant_var(kSmiKind, variant_reg, 0);
@@ -7063,7 +7150,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, string_reg.gp(), pinned, str.type);
     VarState string_var(kRef, string_reg, 0);
 
-    LiftoffRegister memory_reg =
+    ModifiableLiftoffRegister memory_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(memory_reg, imm.index);
     VarState memory_var(kSmiKind, memory_reg, 0);
@@ -7142,7 +7229,8 @@ class LiftoffCompiler {
 
   void StringEq(FullDecoder* decoder, const Value& a, const Value& b,
                 Value* result) {
-    LiftoffRegister result_reg(kReturnRegister0);
+    ModifiableLiftoffRegister result_reg =
+        MakeModifiable(LiftoffRegister(kReturnRegister0));
     LiftoffRegList pinned{result_reg};
     LiftoffRegister b_reg = pinned.set(__ PopToModifiableRegister(pinned));
     LiftoffRegister a_reg = pinned.set(__ PopToModifiableRegister(pinned));
@@ -7152,7 +7240,8 @@ class LiftoffCompiler {
     Label done;
 
     {
-      LiftoffRegister null = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      ModifiableLiftoffRegister null =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       bool check_for_null = a.type.is_nullable() || b.type.is_nullable();
       if (check_for_null) {
         LoadNullValueForCompare(null.gp(), pinned, kWasmStringRef);
@@ -7285,12 +7374,12 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    LiftoffRegister memory_reg =
+    ModifiableLiftoffRegister memory_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(memory_reg, imm.index);
     VarState memory_var(kSmiKind, memory_reg, 0);
 
-    LiftoffRegister variant_reg =
+    ModifiableLiftoffRegister variant_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     VarState variant_var(kSmiKind, variant_reg, 0);
@@ -7400,7 +7489,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    LiftoffRegister memory_reg =
+    ModifiableLiftoffRegister memory_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(memory_reg, imm.index);
     VarState memory_var(kSmiKind, memory_reg, 0);
@@ -7642,10 +7731,12 @@ class LiftoffCompiler {
     if (imm.index < env_->module->num_imported_functions) {
       // A direct call to an imported function.
       LiftoffRegList pinned;
-      Register tmp = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-      Register target = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+      ModifiableRegister tmp =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+      ModifiableRegister target =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
 
-      Register imported_targets = tmp;
+      ModifiableRegister imported_targets = tmp;
       LOAD_TAGGED_PTR_INSTANCE_FIELD(imported_targets, ImportedFunctionTargets,
                                      pinned);
       __ LoadFullPointer(
@@ -7653,10 +7744,10 @@ class LiftoffCompiler {
           wasm::ObjectAccess::ElementOffsetInTaggedFixedAddressArray(
               imm.index));
 
-      Register imported_function_refs = tmp;
+      ModifiableRegister imported_function_refs = tmp;
       LOAD_TAGGED_PTR_INSTANCE_FIELD(imported_function_refs,
                                      ImportedFunctionRefs, pinned);
-      Register imported_function_ref = tmp;
+      ModifiableRegister imported_function_ref = tmp;
       __ LoadTaggedPointer(
           imported_function_ref, imported_function_refs, no_reg,
           ObjectAccess::ElementOffsetInTaggedFixedArray(imm.index));
@@ -7679,7 +7770,7 @@ class LiftoffCompiler {
       // Inlining direct calls isn't speculative, but existence of the
       // feedback vector currently depends on this flag.
       if (decoder->enabled_.has_inlining()) {
-        LiftoffRegister vector = __ GetUnusedRegister(kGpReg, {});
+        ModifiableLiftoffRegister vector = __ GetUnusedRegister(kGpReg, {});
         __ Fill(vector, liftoff::kFeedbackVectorOffset, kIntPtrKind);
         __ IncrementSmi(vector,
                         wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(
@@ -7719,10 +7810,13 @@ class LiftoffCompiler {
     // Get all temporary registers unconditionally up front.
     // We do not use temporary registers directly; instead we rename them as
     // appropriate in each scope they are used.
-    Register tmp1 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register tmp2 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register tmp3 = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
-    Register indirect_function_table = no_reg;
+    ModifiableRegister tmp1 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister tmp2 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister tmp3 =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    ModifiableRegister indirect_function_table;
     if (imm.table_imm.index > 0) {
       indirect_function_table =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
@@ -7734,12 +7828,13 @@ class LiftoffCompiler {
     }
     {
       CODE_COMMENT("Check index is in-bounds");
-      Register table_size = tmp1;
+      ModifiableRegister table_size = tmp1;
       if (imm.table_imm.index == 0) {
         LOAD_INSTANCE_FIELD(table_size, IndirectFunctionTableSize, kUInt32Size,
                             pinned);
       } else {
-        __ Load(LiftoffRegister(table_size), indirect_function_table, no_reg,
+        __ Load(ModifiableLiftoffRegister(table_size), indirect_function_table,
+                no_reg,
                 wasm::ObjectAccess::ToTagged(
                     WasmIndirectFunctionTable::kSizeOffset),
                 LoadType::kI32Load);
@@ -7764,8 +7859,8 @@ class LiftoffCompiler {
 
     if (needs_type_check) {
       CODE_COMMENT("Check indirect call signature");
-      Register real_sig_id = tmp1;
-      Register formal_sig_id = tmp2;
+      ModifiableRegister real_sig_id = tmp1;
+      ModifiableRegister formal_sig_id = tmp2;
 
       // Load the signature from {instance->ift_sig_ids[key]}
       if (imm.table_imm.index == 0) {
@@ -7781,13 +7876,13 @@ class LiftoffCompiler {
       // the elements is the ByteArray header size.
       // TODO(saelo) maybe make the names of these arrays less confusing?
       int buffer_offset = wasm::ObjectAccess::ToTagged(ByteArray::kHeaderSize);
-      __ Load(LiftoffRegister(real_sig_id), real_sig_id, index, buffer_offset,
-              LoadType::kI32Load, nullptr, false, false, true);
+      __ Load(ModifiableLiftoffRegister(real_sig_id), real_sig_id, index,
+              buffer_offset, LoadType::kI32Load, nullptr, false, false, true);
 
       // Compare against expected signature.
       LOAD_INSTANCE_FIELD(formal_sig_id, IsorecursiveCanonicalTypes,
                           kSystemPointerSize, pinned);
-      __ Load(LiftoffRegister(formal_sig_id), formal_sig_id, no_reg,
+      __ Load(ModifiableLiftoffRegister(formal_sig_id), formal_sig_id, no_reg,
               imm.sig_imm.index * kInt32Size, LoadType::kI32Load);
 
       Label* sig_mismatch_label =
@@ -7804,7 +7899,7 @@ class LiftoffCompiler {
           __ emit_i32_cond_jumpi(kEqual, sig_mismatch_label, real_sig_id, -1,
                                  frozen);
         }
-        Register real_rtt = tmp3;
+        ModifiableRegister real_rtt = tmp3;
         __ LoadFullPointer(
             real_rtt, kRootRegister,
             IsolateData::root_slot_offset(RootIndex::kWasmCanonicalRtts));
@@ -7816,7 +7911,8 @@ class LiftoffCompiler {
           __ emit_i32_andi(real_rtt, real_rtt,
                            static_cast<int32_t>(~kWeakHeapObjectMask));
         } else {
-          __ emit_i64_andi(LiftoffRegister(real_rtt), LiftoffRegister(real_rtt),
+          __ emit_i64_andi(ModifiableLiftoffRegister(real_rtt),
+                           LiftoffRegister(real_rtt),
                            static_cast<int64_t>(~kWeakHeapObjectMask));
         }
         // Constant-time subtyping check: load exactly one candidate RTT from
@@ -7824,13 +7920,13 @@ class LiftoffCompiler {
         // Step 1: load the WasmTypeInfo.
         constexpr int kTypeInfoOffset = wasm::ObjectAccess::ToTagged(
             Map::kConstructorOrBackPointerOrNativeContextOffset);
-        Register type_info = real_rtt;
+        ModifiableRegister type_info = real_rtt;
         __ LoadTaggedPointer(type_info, real_rtt, no_reg, kTypeInfoOffset);
         // Step 2: check the list's length if needed.
         uint32_t rtt_depth =
             GetSubtypingDepth(decoder->module_, imm.sig_imm.index);
         if (rtt_depth >= kMinimumSupertypeArraySize) {
-          LiftoffRegister list_length(formal_sig_id);
+          ModifiableLiftoffRegister list_length(formal_sig_id);
           int offset =
               ObjectAccess::ToTagged(WasmTypeInfo::kSupertypesLengthOffset);
           __ LoadSmiAsInt32(list_length, type_info, offset);
@@ -7838,12 +7934,12 @@ class LiftoffCompiler {
                                  list_length.gp(), rtt_depth, frozen);
         }
         // Step 3: load the candidate list slot, and compare it.
-        Register maybe_match = type_info;
+        ModifiableRegister maybe_match = type_info;
         __ LoadTaggedPointer(
             maybe_match, type_info, no_reg,
             ObjectAccess::ToTagged(WasmTypeInfo::kSupertypesOffset +
                                    rtt_depth * kTaggedSize));
-        Register formal_rtt = formal_sig_id;
+        ModifiableRegister formal_rtt = formal_sig_id;
         LOAD_TAGGED_PTR_INSTANCE_FIELD(formal_rtt, ManagedObjectMaps, pinned);
         __ LoadTaggedPointer(
             formal_rtt, formal_rtt, no_reg,
@@ -7860,7 +7956,7 @@ class LiftoffCompiler {
       }
     } else if (needs_null_check) {
       CODE_COMMENT("Check indirect call element for nullity");
-      Register real_sig_id = tmp1;
+      ModifiableRegister real_sig_id = tmp1;
 
       // Load the signature from {instance->ift_sig_ids[key]}
       if (imm.table_imm.index == 0) {
@@ -7872,8 +7968,8 @@ class LiftoffCompiler {
                                  WasmIndirectFunctionTable::kSigIdsOffset));
       }
       int buffer_offset = wasm::ObjectAccess::ToTagged(ByteArray::kHeaderSize);
-      __ Load(LiftoffRegister(real_sig_id), real_sig_id, index, buffer_offset,
-              LoadType::kI32Load, nullptr, false, false, true);
+      __ Load(ModifiableLiftoffRegister(real_sig_id), real_sig_id, index,
+              buffer_offset, LoadType::kI32Load, nullptr, false, false, true);
 
       Label* sig_mismatch_label =
           AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapFuncSigMismatch);
@@ -7888,8 +7984,8 @@ class LiftoffCompiler {
     {
       CODE_COMMENT("Execute indirect call");
 
-      Register function_instance = tmp1;
-      Register function_target = tmp2;
+      ModifiableRegister function_instance = tmp1;
+      ModifiableRegister function_target = tmp2;
 
       // Load the instance from {instance->ift_instances[key]}
       if (imm.table_imm.index == 0) {
@@ -7914,8 +8010,9 @@ class LiftoffCompiler {
                                  WasmIndirectFunctionTable::kTargetsOffset));
       }
       int buffer_offset = wasm::ObjectAccess::ToTagged(ByteArray::kHeaderSize);
-      __ Load(LiftoffRegister(function_target), function_target, index,
-              buffer_offset, kPointerLoadType, nullptr, false, false, true);
+      __ Load(ModifiableLiftoffRegister(function_target), function_target,
+              index, buffer_offset, kPointerLoadType, nullptr, false, false,
+              true);
 
       auto call_descriptor = compiler::GetWasmCallDescriptor(zone_, imm.sig);
       call_descriptor = GetLoweredCallDescriptor(zone_, call_descriptor);
@@ -7953,13 +8050,15 @@ class LiftoffCompiler {
     if (decoder->enabled_.has_inlining()) {
       LiftoffRegList pinned;
       LiftoffRegister func_ref = pinned.set(__ PopToRegister(pinned));
-      LiftoffRegister vector = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      ModifiableLiftoffRegister vector =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       MaybeEmitNullCheck(decoder, func_ref.gp(), pinned, func_ref_type);
       VarState func_ref_var(kRef, func_ref, 0);
 
       __ Fill(vector, liftoff::kFeedbackVectorOffset, kRef);
       VarState vector_var{kRef, vector, 0};
-      LiftoffRegister index = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      ModifiableLiftoffRegister index =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       size_t vector_slot = encountered_call_instructions_.size() * 2;
       encountered_call_instructions_.push_back(
           FunctionTypeFeedback::kNonDirectCall);
@@ -7992,10 +8091,12 @@ class LiftoffCompiler {
       LiftoffRegList pinned;
       LiftoffRegister func_ref = pinned.set(__ PopToModifiableRegister(pinned));
       MaybeEmitNullCheck(decoder, func_ref.gp(), pinned, func_ref_type);
-      LiftoffRegister instance =
+      ModifiableLiftoffRegister instance =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-      LiftoffRegister target = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-      LiftoffRegister temp = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      ModifiableLiftoffRegister target =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      ModifiableLiftoffRegister temp =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
 
       // Load "ref" (instance or WasmApiFunctionRef) and target.
       __ LoadTaggedPointer(
@@ -8015,7 +8116,7 @@ class LiftoffCompiler {
       FREEZE_STATE(frozen);
       Label perform_call;
 
-      LiftoffRegister null_address = temp;
+      ModifiableLiftoffRegister null_address = temp;
       __ LoadConstant(null_address, WasmValue::ForUintPtr(0));
       __ emit_cond_jump(kNotEqual, &perform_call, kIntPtrKind, target.gp(),
                         null_address.gp(), frozen);
@@ -8049,7 +8150,7 @@ class LiftoffCompiler {
     }
   }
 
-  void LoadNullValue(Register null, ValueType type) {
+  void LoadNullValue(ModifiableRegister null, ValueType type) {
     __ LoadFullPointer(
         null, kRootRegister,
         type == kWasmExternRef || type == kWasmNullExternRef
@@ -8061,7 +8162,7 @@ class LiftoffCompiler {
   // If pointer compression is active, only the compressed tagged pointer
   // will be stored. Any operations with this register therefore must
   // not compare this against 64 bits using quadword instructions.
-  void LoadNullValueForCompare(Register null, LiftoffRegList pinned,
+  void LoadNullValueForCompare(ModifiableRegister null, LiftoffRegList pinned,
                                ValueType type) {
     Tagged_t static_null =
         wasm::GetWasmEngine()->compressed_wasm_null_value_or_zero();
@@ -8069,14 +8170,14 @@ class LiftoffCompiler {
         static_null != 0) {
       // static_null is only set for builds with pointer compression.
       DCHECK_LE(static_null, std::numeric_limits<uint32_t>::max());
-      __ LoadConstant(LiftoffRegister(null),
+      __ LoadConstant(ModifiableLiftoffRegister(null),
                       WasmValue(static_cast<uint32_t>(static_null)));
     } else {
       LoadNullValue(null, type);
     }
   }
 
-  void LoadExceptionSymbol(Register dst, LiftoffRegList pinned,
+  void LoadExceptionSymbol(ModifiableRegister dst, LiftoffRegList pinned,
                            RootIndex root_index) {
     __ LoadFullPointer(dst, kRootRegister,
                        IsolateData::root_slot_offset(root_index));
@@ -8089,7 +8190,7 @@ class LiftoffCompiler {
     }
     Label* trap_label =
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapNullDereference);
-    LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
     LoadNullValueForCompare(null.gp(), pinned, type);
     FREEZE_STATE(trapping);
     __ emit_cond_jump(kEqual, trap_label, kRefNull, object, null.gp(),
@@ -8101,7 +8202,7 @@ class LiftoffCompiler {
     if (V8_UNLIKELY(v8_flags.experimental_wasm_skip_bounds_checks)) return;
     Label* trap_label =
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapArrayOutOfBounds);
-    LiftoffRegister length = __ GetUnusedRegister(kGpReg, pinned);
+    ModifiableLiftoffRegister length = __ GetUnusedRegister(kGpReg, pinned);
     constexpr int kLengthOffset =
         wasm::ObjectAccess::ToTagged(WasmArray::kLengthOffset);
     __ Load(length, array.gp(), no_reg, kLengthOffset, LoadType::kI32Load);
@@ -8115,9 +8216,9 @@ class LiftoffCompiler {
                                         struct_type->field_offset(field_index));
   }
 
-  void LoadObjectField(LiftoffRegister dst, Register src, Register offset_reg,
-                       int offset, ValueKind kind, bool is_signed,
-                       LiftoffRegList pinned) {
+  void LoadObjectField(ModifiableLiftoffRegister dst, Register src,
+                       Register offset_reg, int offset, ValueKind kind,
+                       bool is_signed, LiftoffRegList pinned) {
     if (is_reference(kind)) {
       __ LoadTaggedPointer(dst.gp(), src, offset_reg, offset);
     } else {
@@ -8142,7 +8243,7 @@ class LiftoffCompiler {
     }
   }
 
-  void SetDefaultValue(LiftoffRegister reg, ValueType type) {
+  void SetDefaultValue(ModifiableLiftoffRegister reg, ValueType type) {
     DCHECK(is_defaultable(type.kind()));
     switch (type.kind()) {
       case kI8:
@@ -8196,9 +8297,11 @@ class LiftoffCompiler {
   void CheckS128Nan(LiftoffRegister dst, LiftoffRegList pinned,
                     ValueKind lane_kind) {
     RegClass rc = reg_class_for(kS128);
-    LiftoffRegister tmp_gp = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LiftoffRegister tmp_s128 = pinned.set(__ GetUnusedRegister(rc, pinned));
-    LiftoffRegister nondeterminism_addr =
+    ModifiableLiftoffRegister tmp_gp =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    ModifiableLiftoffRegister tmp_s128 =
+        pinned.set(__ GetUnusedRegister(rc, pinned));
+    ModifiableLiftoffRegister nondeterminism_addr =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(
         nondeterminism_addr,
@@ -8208,11 +8311,11 @@ class LiftoffCompiler {
   }
 
   void ArrayFillImpl(LiftoffRegList pinned, LiftoffRegister obj,
-                     LiftoffRegister index, LiftoffRegister value,
-                     LiftoffRegister length, ValueKind elem_kind,
+                     ModifiableLiftoffRegister index, LiftoffRegister value,
+                     ModifiableLiftoffRegister length, ValueKind elem_kind,
                      LiftoffAssembler::SkipWriteBarrier skip_write_barrier) {
     // initial_offset = WasmArray::kHeaderSize + index * elem_size.
-    LiftoffRegister offset = index;
+    ModifiableLiftoffRegister offset = index;
     if (value_kind_size_log2(elem_kind) != 0) {
       __ emit_i32_shli(offset.gp(), index.gp(),
                        value_kind_size_log2(elem_kind));
@@ -8221,7 +8324,7 @@ class LiftoffCompiler {
                      wasm::ObjectAccess::ToTagged(WasmArray::kHeaderSize));
 
     // end_offset = initial_offset + length * elem_size.
-    LiftoffRegister end_offset = length;
+    ModifiableLiftoffRegister end_offset = length;
     if (value_kind_size_log2(elem_kind) != 0) {
       __ emit_i32_shli(end_offset.gp(), length.gp(),
                        value_kind_size_log2(elem_kind));
@@ -8302,7 +8405,7 @@ class LiftoffCompiler {
   // set and we use {fallback} instead. This can be freely overwritten by the
   // caller then.
   V8_INLINE Register LoadInstanceIntoRegister(LiftoffRegList pinned,
-                                              Register fallback) {
+                                              ModifiableRegister fallback) {
     Register instance = __ cache_state()->cached_instance;
     if (V8_UNLIKELY(instance == no_reg)) {
       instance = LoadInstanceIntoRegister_Slow(pinned, fallback);
@@ -8310,12 +8413,13 @@ class LiftoffCompiler {
     return instance;
   }
 
-  V8_NOINLINE V8_PRESERVE_MOST Register
-  LoadInstanceIntoRegister_Slow(LiftoffRegList pinned, Register fallback) {
+  V8_NOINLINE V8_PRESERVE_MOST Register LoadInstanceIntoRegister_Slow(
+      LiftoffRegList pinned, ModifiableRegister fallback) {
     DCHECK_EQ(no_reg, __ cache_state()->cached_instance);
     SCOPED_CODE_COMMENT("load instance");
-    Register instance = __ cache_state()->TrySetCachedInstanceRegister(
-        pinned | LiftoffRegList{fallback});
+    ModifiableRegister instance =
+        __ cache_state()->TrySetCachedInstanceRegister(
+            pinned | LiftoffRegList{fallback});
     if (instance == no_reg) instance = fallback;
     __ LoadInstanceFromFrame(instance);
     return instance;
