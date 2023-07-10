@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8c14f2_03b60ad8",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-10T10:36:55Z",
+      "side": 1,
+      "message": "so on Linux we set priority when starting the thread, while on OSX we set priority when creating the thread? If yes, this is worth documenting in a comment or something, that the thread prioritisation logic is split depending on the platform.",
+      "range": {
+        "startLine": 1146,
+        "startChar": 8,
+        "endLine": 1146,
+        "endChar": 28
+      },
+      "revId": "37bc646fa46e7b4dc115bed6bf07d7f929ca168d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
