@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cefc045_72f46168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-10T08:06:00Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "cc4563aeaaa1da108d0d9ebdce822173051e6c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04ceef46_3084a7fb",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-07-10T08:01:44Z",
       "side": 1,
       "message": "I guess it\u0027s a bit surprising that we merge here in the dtor and in the Finalize() method. But that should\u0027ve been the case before my CL as well (just from the YoungGenerationMarkingState instead of the visitor).",
+      "revId": "cc4563aeaaa1da108d0d9ebdce822173051e6c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510dd1ed_bbd4a2ec",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-10T08:06:00Z",
+      "side": 1,
+      "message": "Why surprising?\nThis visitor is for parallel marking, so when the visitor dies you are actually out of work and won\u0027t add more bytes to the map.",
+      "parentUuid": "04ceef46_3084a7fb",
       "revId": "cc4563aeaaa1da108d0d9ebdce822173051e6c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
