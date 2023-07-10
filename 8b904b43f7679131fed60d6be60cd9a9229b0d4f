@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34065c0c_702e749b",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-10T13:01:07Z",
+      "side": 1,
+      "message": "Yes. 😭\nFixed!",
+      "parentUuid": "4747c392_5396f414",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33f811ed_b8610ca2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-10T12:23:16Z",
       "side": 1,
       "message": "I\u0027d recommend using a `SmallVector` for this, to avoid memory allocation in the common case.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9dc88e8_e4610ab7",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-10T13:01:07Z",
+      "side": 1,
+      "message": "I changed it to `SmallZoneVector` now. I could use `SmallVector` if there was a guarantee that the `base::Vector` passed in 77 is not stored anywhere but only accessed during the `ReduceReturn`.\n\nI\u0027m not sure if that\u0027s safe? Even if it was in this particular case, it might be good to still use the zone? Worst case would be to increase max compile time memory usage per large return.\nThe worst case if it became unsafe would be that we\u0027d read from a destructed object *only* if we have more than x return values where x is the template parameter for the `SmallVector` which sounds like a potentially difficult to spot bug.\n\nAny insights on this? 😊",
+      "parentUuid": "33f811ed_b8610ca2",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412d37c6_9201226f",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-10T13:01:07Z",
+      "side": 1,
+      "message": "I think I\u0027ll keep it for now. I guess you\u0027re right and most issues should already be detected by the projection. On the other hand, even if it\u0027s just a small chance, in general having the check is very useful in case of \"forgotten\" operations. I did have a few cases where I got an error at `recreate-schedule` without this check iirc.",
+      "parentUuid": "635f9f34_9d18435e",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 16
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8670d32_76c4ac10",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-10T12:23:16Z",
       "side": 1,
       "message": "Generally, using `ZoneVector` has the advantage of better memory statistics. It doesn\u0027t really matter here, but maybe for consistency? But it should use `__ phase_zone()`. Accessing such assembler stuff during construction is (surprisingly 😊) safe, because it comes from `GraphVisitor\u003c\u003e`, which is an earlier base class of `Assembler` than the reducer stack.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8533fe0_2bfeae24",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-10T13:01:07Z",
+      "side": 1,
+      "message": "Changed. I think, at some point in time I\u0027ll request a deep-dive on the reducer templates and the `Next` and their dependencies / order. 😊",
+      "parentUuid": "b8670d32_76c4ac10",
       "range": {
         "startLine": 125,
         "startChar": 2,
