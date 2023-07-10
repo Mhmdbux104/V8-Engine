@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76655f3_e924e7ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-10T14:46:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "63429f17d709bc8be229fe0e5a5ac5547731a6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60204302_d13aa262",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-07-07T14:01:25Z",
       "side": 1,
       "message": "I\u0027m wondering if we should drop these type checks, if the roots are read-only then they only have to be verified in the bootstrapping.",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 32
+      },
+      "revId": "63429f17d709bc8be229fe0e5a5ac5547731a6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d895be7e_2b638247",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-10T14:46:53Z",
+      "side": 1,
+      "message": "I think it\u0027s fine either way. I agree with you but people generally may not know the implication.",
+      "parentUuid": "60204302_d13aa262",
       "range": {
         "startLine": 68,
         "startChar": 22,
