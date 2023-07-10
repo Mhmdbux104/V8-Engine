@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b12e2f_9d4e6d7b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-10T16:50:07Z",
+      "side": 1,
+      "message": "Those names match the wasm names. We can also change them to match the instruction selection names (`Shl`, `Sar`, `Shr`), I\u0027m just a bit unhappy with `Shr` as without context it\u0027s really unclear what kind of right shift it is...",
+      "range": {
+        "startLine": 1082,
+        "startChar": 4,
+        "endLine": 1084,
+        "endChar": 9
+      },
+      "revId": "bf444e008d17406786c9b0f7e7cb8e643bf758ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
