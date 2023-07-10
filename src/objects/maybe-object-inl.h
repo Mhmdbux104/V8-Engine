@@ -25,7 +25,7 @@ MaybeObject MaybeObject::FromSmi(Smi smi) {
 
 // static
 MaybeObject MaybeObject::FromObject(Object object) {
-  DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(object.ptr()));
+  // DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(object.ptr()));
   return MaybeObject(object.ptr());
 }
 

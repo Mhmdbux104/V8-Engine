@@ -232,8 +232,10 @@ void MacroAssembler::LoadCompressedMap(Register destination, Register object) {
 
 void MacroAssembler::LoadMap(Register destination, Register object) {
   LoadTaggedField(destination, FieldOperand(object, HeapObject::kMapOffset));
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
   UnpackMapWord(destination);
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  andq(destination, Immediate(~static_cast<int32_t>(kMarkBitInMapWordTag)));
 #endif
 }
 

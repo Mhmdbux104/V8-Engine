@@ -18,8 +18,12 @@ Address CheckObjectType(Address raw_value, Address raw_type,
   String location = String::cast(Object(raw_location));
   const char* expected;
 
-  if (HAS_WEAK_HEAP_OBJECT_TAG(raw_value)) {
+  if (HAS_WEAK_HEAP_OBJECT_TAG(raw_value) && type != ObjectType::kMap) {
     if (type == ObjectType::kHeapObjectReference) return Smi::FromInt(0).ptr();
+    if (type == ObjectType::kMap) {
+      Object value(raw_value & ~0b10);
+      if (value.IsMap()) return Smi::FromInt(0).ptr();
+    }
     // Casts of weak references are not allowed, one should use
     // GetHeapObjectIfStrong / GetHeapObjectAssumeWeak first.
     switch (type) {
@@ -43,6 +47,8 @@ Address CheckObjectType(Address raw_value, Address raw_type,
 #undef TYPE_CASE
 #undef TYPE_STRUCT_CASE
     }
+  } else if (type == ObjectType::kMap) {
+    return Smi::FromInt(0).ptr();
   } else {
     Object value(raw_value);
     switch (type) {

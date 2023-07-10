@@ -364,10 +364,13 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   TNode<UintPtrT> UintPtrDiv(TNode<UintPtrT> left, TNode<UintPtrT> right);
   TNode<UintPtrT> ChangeUint32ToUintPtr(SloppyTNode<Uint32T> value);
 
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
   Node* PackMapWord(TNode<Map> map);
   TNode<Map> UnpackMapWord(Node* map_word);
-#endif
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  TNode<Map> UnmaskMarkBitInMapWord(Node* map_word);
+#endif  // defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+
   TNode<Map> LoadMap(Node* object);
 
   Node* DebugBreak();

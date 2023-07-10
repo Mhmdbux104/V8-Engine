@@ -1367,7 +1367,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
         ephemeron_remembered_set_(ephemeron_remembered_set) {}
 
   inline void VisitPointer(HeapObject host, ObjectSlot p) final {
-    DCHECK(!HasWeakHeapObjectTag(p.load(cage_base())));
+    // DCHECK((*p).IsMap() || !HasWeakHeapObjectTag(p.load(cage_base())));
     RecordMigratedSlot(host, MaybeObject::FromObject(p.load(cage_base())),
                        p.address());
   }

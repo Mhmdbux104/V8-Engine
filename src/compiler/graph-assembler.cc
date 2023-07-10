@@ -304,7 +304,7 @@ Node* JSGraphAssembler::StoreField(FieldAccess const& access, Node* object,
                                   value, effect(), control()));
 }
 
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
 TNode<Map> GraphAssembler::UnpackMapWord(Node* map_word) {
   map_word = BitcastTaggedToWordForTagAndSmiBits(map_word);
   // TODO(wenyuzhao): Clear header metadata.
@@ -317,13 +317,21 @@ Node* GraphAssembler::PackMapWord(TNode<Map> map) {
   Node* packed = WordXor(map_word, IntPtrConstant(Internals::kMapWordXorMask));
   return BitcastWordToTaggedSigned(packed);
 }
-#endif
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+TNode<Map> GraphAssembler::UnmaskMarkBitInMapWord(Node* map_word) {
+  map_word = BitcastTaggedToWordForTagAndSmiBits(map_word);
+  Node* masked = WordAnd(map_word, IntPtrConstant(~kMarkBitInMapWordTag));
+  return TNode<Map>::UncheckedCast(BitcastWordToTaggedSigned(masked));
+}
+#endif  // defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
 
 TNode<Map> GraphAssembler::LoadMap(Node* object) {
   Node* map_word = Load(MachineType::TaggedPointer(), object,
                         HeapObject::kMapOffset - kHeapObjectTag);
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
   return UnpackMapWord(map_word);
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  return UnmaskMarkBitInMapWord(map_word);
 #else
   return TNode<Map>::UncheckedCast(map_word);
 #endif
