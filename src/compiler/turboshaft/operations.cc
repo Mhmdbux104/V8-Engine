@@ -734,6 +734,15 @@ void Word32PairBinopOp::PrintOptions(std::ostream& os) const {
     case Kind::kMul:
       os << "Mul";
       break;
+    case Kind::kShl:
+      os << "ShiftLeft";
+      break;
+    case Kind::kShrs:
+      os << "ShiftRightSigned";
+      break;
+    case Kind::kShru:
+      os << "ShiftRightUnsigned";
+      break;
   }
   os << "]";
 }
