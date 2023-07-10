@@ -1840,7 +1840,7 @@ class LiftoffCompiler {
       // a sentinel for the negation of ref.is_null.
       case kExprRefAsNonNull: {
         LiftoffRegList pinned;
-        LiftoffRegister ref = pinned.set(__ PopToRegister());
+        LiftoffRegister ref = pinned.set(__ PopToModifiableRegister(pinned));
         LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
         LoadNullValue(null.gp(), pinned);
         // Prefer to overwrite one of the input registers with the result
