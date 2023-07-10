@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8da8c83_9a54b988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-10T14:50:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "63429f17d709bc8be229fe0e5a5ac5547731a6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60204302_d13aa262",
@@ -89,6 +106,30 @@
       "side": 1,
       "message": "I think it\u0027s fine either way. I agree with you but people generally may not know the implication.",
       "parentUuid": "60204302_d13aa262",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 32
+      },
+      "revId": "63429f17d709bc8be229fe0e5a5ac5547731a6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a3dc2c_657fc129",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-10T14:50:08Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll leave it in for now.",
+      "parentUuid": "d895be7e_2b638247",
       "range": {
         "startLine": 68,
         "startChar": 22,
