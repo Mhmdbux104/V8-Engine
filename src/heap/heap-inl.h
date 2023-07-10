@@ -117,9 +117,10 @@ int64_t Heap::update_external_memory(int64_t delta) {
 
 RootsTable& Heap::roots_table() { return isolate()->roots_table(); }
 
-#define ROOT_ACCESSOR(Type, name, CamelName)                           \
-  Type Heap::name() {                                                  \
-    return Type::cast(Object(roots_table()[RootIndex::k##CamelName])); \
+#define ROOT_ACCESSOR(Type, name, CamelName)                     \
+  Tagged<Type> Heap::name() {                                    \
+    return Tagged<Type>::cast(                                   \
+        Tagged<Object>(roots_table()[RootIndex::k##CamelName])); \
   }
 MUTABLE_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
@@ -148,13 +149,19 @@ FixedArray Heap::single_character_string_table() {
 #endif
 
 #define ROOT_ACCESSOR(type, name, CamelName)                                   \
-  void Heap::set_##name(type value) {                                          \
+  void Heap::set_##name(Tagged<type> value) {                                  \
     /* The deserializer makes use of the fact that these common roots are */   \
     /* never in new space and never on a page that is being compacted.    */   \
     DCHECK_IMPLIES(deserialization_complete(),                                 \
                    !RootsTable::IsImmortalImmovable(RootIndex::k##CamelName)); \
-    DCHECK_IMPLIES(RootsTable::IsImmortalImmovable(RootIndex::k##CamelName),   \
-                   IsImmovable(HeapObject::cast(value)));                      \
+    if constexpr (RootsTable::IsImmortalImmovable(RootIndex::k##CamelName)) {  \
+      /* Cast via object to avoid compile errors when trying to cast a Smi */  \
+      /* to HeapObject (these Smis will anyway be excluded by */               \
+      /* RootsTable::IsImmortalImmovable but this isn't enough for the*/       \
+      /* compiler, even with `if constexpr`)*/                                 \
+      DCHECK(                                                                  \
+          IsImmovable(Tagged<HeapObject>::cast(Tagged<Object>::cast(value)))); \
+    }                                                                          \
     DCHECK_STATIC_ROOT(value, CamelName);                                      \
     roots_table()[RootIndex::k##CamelName] = value.ptr();                      \
   }
@@ -163,19 +170,19 @@ ROOT_LIST(ROOT_ACCESSOR)
 #undef CHECK_STATIC_ROOT
 #undef STATIC_ROOTS_FAILED_MSG
 
-void Heap::SetRootMaterializedObjects(FixedArray objects) {
+void Heap::SetRootMaterializedObjects(Tagged<FixedArray> objects) {
   roots_table()[RootIndex::kMaterializedObjects] = objects.ptr();
 }
 
-void Heap::SetRootScriptList(Object value) {
+void Heap::SetRootScriptList(Tagged<Object> value) {
   roots_table()[RootIndex::kScriptList] = value.ptr();
 }
 
-void Heap::SetMessageListeners(TemplateList value) {
+void Heap::SetMessageListeners(Tagged<TemplateList> value) {
   roots_table()[RootIndex::kMessageListeners] = value.ptr();
 }
 
-void Heap::SetFunctionsMarkedForManualOptimization(Object hash_table) {
+void Heap::SetFunctionsMarkedForManualOptimization(Tagged<Object> hash_table) {
   DCHECK(hash_table.IsObjectHashTable() || hash_table.IsUndefined(isolate()));
   roots_table()[RootIndex::kFunctionsMarkedForManualOptimization] =
       hash_table.ptr();
@@ -357,7 +364,7 @@ inline bool Heap::InToPage(Tagged<T> object) {
   return InYoungGeneration(*object);
 }
 
-bool Heap::InOldSpace(Object object) {
+bool Heap::InOldSpace(Tagged<Object> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     return object.IsHeapObject() &&
            third_party_heap::Heap::InOldSpace(object.ptr());
@@ -366,7 +373,7 @@ bool Heap::InOldSpace(Object object) {
 }
 
 // static
-Heap* Heap::FromWritableHeapObject(HeapObject obj) {
+Heap* Heap::FromWritableHeapObject(Tagged<HeapObject> obj) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     return Heap::GetIsolateFromWritableObject(obj)->heap();
   }
@@ -385,7 +392,7 @@ void Heap::CopyBlock(Address dst, Address src, int byte_size) {
   CopyTagged(dst, src, static_cast<size_t>(byte_size / kTaggedSize));
 }
 
-bool Heap::IsPendingAllocationInternal(HeapObject object) {
+bool Heap::IsPendingAllocationInternal(Tagged<HeapObject> object) {
   DCHECK(deserialization_complete());
 
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {

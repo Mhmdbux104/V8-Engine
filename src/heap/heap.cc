@@ -132,7 +132,7 @@ namespace v8 {
 namespace internal {
 
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
-Isolate* Heap::GetIsolateFromWritableObject(HeapObject object) {
+Isolate* Heap::GetIsolateFromWritableObject(Tagged<HeapObject> object) {
   return reinterpret_cast<Isolate*>(
       third_party_heap::Heap::GetIsolate(object.address()));
 }
@@ -140,23 +140,24 @@ Isolate* Heap::GetIsolateFromWritableObject(HeapObject object) {
 
 // These are outside the Heap class so they can be forward-declared
 // in heap-write-barrier-inl.h.
-bool Heap_PageFlagsAreConsistent(HeapObject object) {
+bool Heap_PageFlagsAreConsistent(Tagged<HeapObject> object) {
   return Heap::PageFlagsAreConsistent(object);
 }
 
-void Heap_CombinedGenerationalAndSharedBarrierSlow(HeapObject object,
+void Heap_CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
                                                    Address slot,
-                                                   HeapObject value) {
+                                                   Tagged<HeapObject> value) {
   Heap::CombinedGenerationalAndSharedBarrierSlow(object, slot, value);
 }
 
 void Heap_CombinedGenerationalAndSharedEphemeronBarrierSlow(
-    EphemeronHashTable table, Address slot, HeapObject value) {
+    Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value) {
   Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(table, slot, value);
 }
 
-void Heap_GenerationalBarrierForCodeSlow(InstructionStream host,
-                                         RelocInfo* rinfo, HeapObject object) {
+void Heap_GenerationalBarrierForCodeSlow(Tagged<InstructionStream> host,
+                                         RelocInfo* rinfo,
+                                         Tagged<HeapObject> object) {
   Heap::GenerationalBarrierForCodeSlow(host, rinfo, object);
 }
 
@@ -290,9 +291,6 @@ Heap::Heap()
   max_regular_code_object_size_ = MemoryChunkLayout::MaxRegularCodeObjectSize();
 
   set_native_contexts_list(Smi::zero());
-  set_allocation_sites_list(Smi::zero());
-  set_dirty_js_finalization_registries_list(Smi::zero());
-  set_dirty_js_finalization_registries_list_tail(Smi::zero());
 
   // Put a dummy entry in the remembered pages so we can find the list the
   // minidump even if there are no real unmapped pages.
@@ -891,7 +889,7 @@ class Heap::AllocationTrackerForDebugging final
       // Advance synthetic time by making a time request.
       heap_->MonotonicallyIncreasingTimeInMs();
 
-      UpdateAllocationsHash(HeapObject::FromAddress(addr));
+      UpdateAllocationsHash(Tagged<HeapObject>::FromAddress(addr));
       UpdateAllocationsHash(size);
 
       if (allocations_count_ % v8_flags.dump_allocations_digest_at_alloc == 0) {
@@ -913,8 +911,8 @@ class Heap::AllocationTrackerForDebugging final
       // Advance synthetic time by making a time request.
       heap_->MonotonicallyIncreasingTimeInMs();
 
-      UpdateAllocationsHash(HeapObject::FromAddress(source));
-      UpdateAllocationsHash(HeapObject::FromAddress(target));
+      UpdateAllocationsHash(Tagged<HeapObject>::FromAddress(source));
+      UpdateAllocationsHash(Tagged<HeapObject>::FromAddress(target));
       UpdateAllocationsHash(size);
 
       if (allocations_count_ % v8_flags.dump_allocations_digest_at_alloc == 0) {
@@ -928,7 +926,7 @@ class Heap::AllocationTrackerForDebugging final
   void UpdateObjectSizeEvent(Address, int) final {}
 
  private:
-  void UpdateAllocationsHash(HeapObject object) {
+  void UpdateAllocationsHash(Tagged<HeapObject> object) {
     Address object_address = object.address();
     MemoryChunk* memory_chunk = MemoryChunk::FromAddress(object_address);
     AllocationSpace allocation_space = memory_chunk->owner_identity();
@@ -1004,13 +1002,13 @@ void Heap::AddRetainingPathTarget(Handle<HeapObject> object,
   }
 }
 
-bool Heap::IsRetainingPathTarget(HeapObject object,
+bool Heap::IsRetainingPathTarget(Tagged<HeapObject> object,
                                  RetainingPathOption* option) {
-  WeakArrayList targets = retaining_path_targets();
-  int length = targets.length();
+  Tagged<WeakArrayList> targets = retaining_path_targets();
+  int length = targets->length();
   MaybeObject object_to_check = HeapObjectReference::Weak(object);
   for (int i = 0; i < length; i++) {
-    MaybeObject target = targets.Get(i);
+    MaybeObject target = targets->Get(i);
     DCHECK(target->IsWeakOrCleared());
     if (target == object_to_check) {
       DCHECK(retaining_path_target_option_.count(i));
@@ -1021,12 +1019,13 @@ bool Heap::IsRetainingPathTarget(HeapObject object,
   return false;
 }
 
-void Heap::PrintRetainingPath(HeapObject target, RetainingPathOption option) {
+void Heap::PrintRetainingPath(Tagged<HeapObject> target,
+                              RetainingPathOption option) {
   PrintF("\n\n\n");
   PrintF("#################################################\n");
   PrintF("Retaining path for %p:\n", reinterpret_cast<void*>(target.ptr()));
-  HeapObject object = target;
-  std::vector<std::pair<HeapObject, bool>> retaining_path;
+  Tagged<HeapObject> object = target;
+  std::vector<std::pair<Tagged<HeapObject>, bool>> retaining_path;
   base::Optional<Root> root;
   bool ephemeron = false;
   while (true) {
@@ -1047,16 +1046,16 @@ void Heap::PrintRetainingPath(HeapObject target, RetainingPathOption option) {
   }
   int distance = static_cast<int>(retaining_path.size());
   for (auto node : retaining_path) {
-    HeapObject node_object = node.first;
+    Tagged<HeapObject> node_object = node.first;
     bool node_ephemeron = node.second;
     PrintF("\n");
     PrintF("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
     PrintF("Distance from root %d%s: ", distance,
            node_ephemeron ? " (ephemeron)" : "");
-    node_object.ShortPrint();
+    node_object->ShortPrint();
     PrintF("\n");
 #ifdef OBJECT_PRINT
-    node_object.Print();
+    node_object->Print();
     PrintF("\n");
 #endif
     --distance;
@@ -1075,17 +1074,17 @@ void UpdateRetainersMapAfterScavenge(UnorderedHeapObjectMap<HeapObject>* map) {
   UnorderedHeapObjectMap<HeapObject> updated_map;
 
   for (auto pair : *map) {
-    HeapObject object = pair.first;
-    HeapObject retainer = pair.second;
+    Tagged<HeapObject> object = pair.first;
+    Tagged<HeapObject> retainer = pair.second;
 
     if (Heap::InFromPage(object)) {
-      MapWord map_word = object.map_word(kRelaxedLoad);
+      MapWord map_word = object->map_word(kRelaxedLoad);
       if (!map_word.IsForwardingAddress()) continue;
       object = map_word.ToForwardingAddress(object);
     }
 
     if (Heap::InFromPage(retainer)) {
-      MapWord map_word = retainer.map_word(kRelaxedLoad);
+      MapWord map_word = retainer->map_word(kRelaxedLoad);
       if (!map_word.IsForwardingAddress()) continue;
       retainer = map_word.ToForwardingAddress(retainer);
     }
@@ -1108,10 +1107,10 @@ void Heap::UpdateRetainersAfterScavenge() {
   UnorderedHeapObjectMap<Root> updated_retaining_root;
 
   for (auto pair : retaining_root_) {
-    HeapObject object = pair.first;
+    Tagged<HeapObject> object = pair.first;
 
     if (Heap::InFromPage(object)) {
-      MapWord map_word = object.map_word(kRelaxedLoad);
+      MapWord map_word = object->map_word(kRelaxedLoad);
       if (!map_word.IsForwardingAddress()) continue;
       object = map_word.ToForwardingAddress(object);
     }
@@ -1122,7 +1121,7 @@ void Heap::UpdateRetainersAfterScavenge() {
   retaining_root_ = std::move(updated_retaining_root);
 }
 
-void Heap::AddRetainer(HeapObject retainer, HeapObject object) {
+void Heap::AddRetainer(Tagged<HeapObject> retainer, Tagged<HeapObject> object) {
   if (retainer_.count(object)) return;
   retainer_[object] = retainer;
   RetainingPathOption option = RetainingPathOption::kDefault;
@@ -1136,7 +1135,8 @@ void Heap::AddRetainer(HeapObject retainer, HeapObject object) {
   }
 }
 
-void Heap::AddEphemeronRetainer(HeapObject retainer, HeapObject object) {
+void Heap::AddEphemeronRetainer(Tagged<HeapObject> retainer,
+                                Tagged<HeapObject> object) {
   if (ephemeron_retainer_.count(object)) return;
   ephemeron_retainer_[object] = retainer;
   RetainingPathOption option = RetainingPathOption::kDefault;
@@ -1149,7 +1149,7 @@ void Heap::AddEphemeronRetainer(HeapObject retainer, HeapObject object) {
   }
 }
 
-void Heap::AddRetainingRoot(Root root, HeapObject object) {
+void Heap::AddRetainingRoot(Root root, Tagged<HeapObject> object) {
   if (retaining_root_.count(object)) return;
   retaining_root_[object] = root;
   RetainingPathOption option = RetainingPathOption::kDefault;
@@ -1517,10 +1517,10 @@ void Heap::CollectAllGarbage(GCFlags gc_flags,
 
 namespace {
 
-intptr_t CompareWords(int size, HeapObject a, HeapObject b) {
+intptr_t CompareWords(int size, Tagged<HeapObject> a, Tagged<HeapObject> b) {
   int slots = size / kTaggedSize;
-  DCHECK_EQ(a.Size(), size);
-  DCHECK_EQ(b.Size(), size);
+  DCHECK_EQ(a->Size(), size);
+  DCHECK_EQ(b->Size(), size);
   Tagged_t* slot_a = reinterpret_cast<Tagged_t*>(a.address());
   Tagged_t* slot_b = reinterpret_cast<Tagged_t*>(b.address());
   for (int i = 0; i < slots; i++) {
@@ -1536,14 +1536,15 @@ intptr_t CompareWords(int size, HeapObject a, HeapObject b) {
 void ReportDuplicates(int size, std::vector<HeapObject>* objects) {
   if (objects->size() == 0) return;
 
-  sort(objects->begin(), objects->end(), [size](HeapObject a, HeapObject b) {
-    intptr_t c = CompareWords(size, a, b);
-    if (c != 0) return c < 0;
-    return a < b;
-  });
+  sort(objects->begin(), objects->end(),
+       [size](Tagged<HeapObject> a, Tagged<HeapObject> b) {
+         intptr_t c = CompareWords(size, a, b);
+         if (c != 0) return c < 0;
+         return a < b;
+       });
 
   std::vector<std::pair<int, HeapObject>> duplicates;
-  HeapObject current = (*objects)[0];
+  Tagged<HeapObject> current = (*objects)[0];
   int count = 1;
   for (size_t i = 1; i < objects->size(); i++) {
     if (CompareWords(size, current, (*objects)[i]) == 0) {
@@ -1629,14 +1630,16 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
     for (PagedSpace* space = spaces.Next(); space != nullptr;
          space = spaces.Next()) {
       PagedSpaceObjectIterator it(this, space);
-      for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
-        objects_by_size[obj.Size()].push_back(obj);
+      for (Tagged<HeapObject> obj = it.Next(); !obj.is_null();
+           obj = it.Next()) {
+        objects_by_size[obj->Size()].push_back(obj);
       }
     }
     {
       LargeObjectSpaceObjectIterator it(lo_space());
-      for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
-        objects_by_size[obj.Size()].push_back(obj);
+      for (Tagged<HeapObject> obj = it.Next(); !obj.is_null();
+           obj = it.Next()) {
+        objects_by_size[obj->Size()].push_back(obj);
       }
     }
     for (auto it = objects_by_size.rbegin(); it != objects_by_size.rend();
@@ -2084,11 +2087,11 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReachedBackground() {
   }
 }
 
-void Heap::MoveRange(HeapObject dst_object, const ObjectSlot dst_slot,
+void Heap::MoveRange(Tagged<HeapObject> dst_object, const ObjectSlot dst_slot,
                      const ObjectSlot src_slot, int len,
                      WriteBarrierMode mode) {
   DCHECK_NE(len, 0);
-  DCHECK_NE(dst_object.map(), ReadOnlyRoots(this).fixed_cow_array_map());
+  DCHECK_NE(dst_object->map(), ReadOnlyRoots(this).fixed_cow_array_map());
   const ObjectSlot dst_end(dst_slot + len);
   // Ensure no range overflow.
   DCHECK(dst_slot < dst_end);
@@ -2127,21 +2130,21 @@ void Heap::MoveRange(HeapObject dst_object, const ObjectSlot dst_slot,
 }
 
 // Instantiate Heap::CopyRange() for ObjectSlot and MaybeObjectSlot.
-template void Heap::CopyRange<ObjectSlot>(HeapObject dst_object,
+template void Heap::CopyRange<ObjectSlot>(Tagged<HeapObject> dst_object,
                                           ObjectSlot dst_slot,
                                           ObjectSlot src_slot, int len,
                                           WriteBarrierMode mode);
-template void Heap::CopyRange<MaybeObjectSlot>(HeapObject dst_object,
+template void Heap::CopyRange<MaybeObjectSlot>(Tagged<HeapObject> dst_object,
                                                MaybeObjectSlot dst_slot,
                                                MaybeObjectSlot src_slot,
                                                int len, WriteBarrierMode mode);
 
 template <typename TSlot>
-void Heap::CopyRange(HeapObject dst_object, const TSlot dst_slot,
+void Heap::CopyRange(Tagged<HeapObject> dst_object, const TSlot dst_slot,
                      const TSlot src_slot, int len, WriteBarrierMode mode) {
   DCHECK_NE(len, 0);
 
-  DCHECK_NE(dst_object.map(), ReadOnlyRoots(this).fixed_cow_array_map());
+  DCHECK_NE(dst_object->map(), ReadOnlyRoots(this).fixed_cow_array_map());
   const TSlot dst_end(dst_slot + len);
   // Ensure ranges do not overlap.
   DCHECK(dst_end <= src_slot || (src_slot + len) <= dst_slot);
@@ -2476,7 +2479,7 @@ void Heap::CompleteSweepingYoung() {
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 }
 
-void Heap::EnsureSweepingCompletedForObject(HeapObject object) {
+void Heap::EnsureSweepingCompletedForObject(Tagged<HeapObject> object) {
   if (!sweeping_in_progress()) return;
 
   BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromHeapObject(object);
@@ -2737,8 +2740,8 @@ String Heap::UpdateYoungReferenceInExternalStringTableEntry(Heap* heap,
   DCHECK(!v8_flags.minor_ms);
 
   PtrComprCageBase cage_base(heap->isolate());
-  HeapObject obj = HeapObject::cast(*p);
-  MapWord first_word = obj.map_word(cage_base, kRelaxedLoad);
+  Tagged<HeapObject> obj = HeapObject::cast(*p);
+  MapWord first_word = obj->map_word(cage_base, kRelaxedLoad);
 
   String new_string;
 
@@ -2941,13 +2944,13 @@ void Heap::ProcessWeakListRoots(WeakObjectRetainer* retainer) {
 }
 
 void Heap::ForeachAllocationSite(
-    Object list, const std::function<void(AllocationSite)>& visitor) {
+    Tagged<Object> list, const std::function<void(AllocationSite)>& visitor) {
   DisallowGarbageCollection no_gc;
-  Object current = list;
+  Tagged<Object> current = list;
   while (current.IsAllocationSite()) {
     AllocationSite site = AllocationSite::cast(current);
     visitor(site);
-    Object current_nested = site.nested_site();
+    Tagged<Object> current_nested = site.nested_site();
     while (current_nested.IsAllocationSite()) {
       AllocationSite nested_site = AllocationSite::cast(current_nested);
       visitor(nested_site);
@@ -2961,17 +2964,16 @@ void Heap::ResetAllAllocationSitesDependentCode(AllocationType allocation) {
   DisallowGarbageCollection no_gc_scope;
   bool marked = false;
 
-  ForeachAllocationSite(allocation_sites_list(),
-                        [&marked, allocation, this](AllocationSite site) {
-                          if (site.GetAllocationType() == allocation) {
-                            site.ResetPretenureDecision();
-                            site.set_deopt_dependent_code(true);
-                            marked = true;
-                            pretenuring_handler_
-                                .RemoveAllocationSitePretenuringFeedback(site);
-                            return;
-                          }
-                        });
+  ForeachAllocationSite(allocation_sites_list(), [&marked, allocation,
+                                                  this](AllocationSite site) {
+    if (site.GetAllocationType() == allocation) {
+      site.ResetPretenureDecision();
+      site.set_deopt_dependent_code(true);
+      marked = true;
+      pretenuring_handler_.RemoveAllocationSitePretenuringFeedback(site);
+      return;
+    }
+  });
   if (marked) isolate_->stack_guard()->RequestDeoptMarkedAllocationSites();
 }
 
@@ -3066,20 +3068,21 @@ size_t Heap::GetCodeRangeReservedAreaSize() {
   return CodeRange::GetWritableReservedAreaSize();
 }
 
-HeapObject Heap::PrecedeWithFiller(HeapObject object, int filler_size) {
+Tagged<HeapObject> Heap::PrecedeWithFiller(Tagged<HeapObject> object,
+                                           int filler_size) {
   CreateFillerObjectAt(object.address(), filler_size);
-  return HeapObject::FromAddress(object.address() + filler_size);
+  return Tagged<HeapObject>::FromAddress(object.address() + filler_size);
 }
 
-HeapObject Heap::PrecedeWithFillerBackground(HeapObject object,
-                                             int filler_size) {
+Tagged<HeapObject> Heap::PrecedeWithFillerBackground(Tagged<HeapObject> object,
+                                                     int filler_size) {
   CreateFillerObjectAtBackground(object.address(), filler_size);
-  return HeapObject::FromAddress(object.address() + filler_size);
+  return Tagged<HeapObject>::FromAddress(object.address() + filler_size);
 }
 
-HeapObject Heap::AlignWithFillerBackground(HeapObject object, int object_size,
-                                           int allocation_size,
-                                           AllocationAlignment alignment) {
+Tagged<HeapObject> Heap::AlignWithFillerBackground(
+    Tagged<HeapObject> object, int object_size, int allocation_size,
+    AllocationAlignment alignment) {
   const int filler_size = allocation_size - object_size;
   DCHECK_LT(0, filler_size);
   const int pre_filler = GetFillToAlign(object.address(), alignment);
@@ -3150,9 +3153,9 @@ void Heap::ConfigureInitialOldGenerationSize() {
 
 void Heap::FlushNumberStringCache() {
   // Flush the number to string cache.
-  int len = number_string_cache().length();
+  int len = number_string_cache()->length();
   for (int i = 0; i < len; i++) {
-    number_string_cache().set_undefined(i);
+    number_string_cache()->set_undefined(i);
   }
 }
 
@@ -3171,26 +3174,26 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
 
   // TODO(v8:13070): Filler sizes are irrelevant for 8GB+ heaps. Adding them
   // should be avoided in this mode.
-  HeapObject filler = HeapObject::FromAddress(addr);
+  Tagged<HeapObject> filler = Tagged<HeapObject>::FromAddress(addr);
   ReadOnlyRoots roots(heap);
   if (size == kTaggedSize) {
-    filler.set_map_after_allocation(roots.unchecked_one_pointer_filler_map(),
-                                    SKIP_WRITE_BARRIER);
+    filler->set_map_after_allocation(roots.unchecked_one_pointer_filler_map(),
+                                     SKIP_WRITE_BARRIER);
     // Ensure the filler map is properly initialized.
-    DCHECK(filler.map(heap->isolate()).IsMap());
+    DCHECK(filler->map(heap->isolate()).IsMap());
   } else if (size == 2 * kTaggedSize) {
-    filler.set_map_after_allocation(roots.unchecked_two_pointer_filler_map(),
-                                    SKIP_WRITE_BARRIER);
+    filler->set_map_after_allocation(roots.unchecked_two_pointer_filler_map(),
+                                     SKIP_WRITE_BARRIER);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
       AtomicSlot slot(ObjectSlot(addr) + 1);
       *slot = static_cast<Tagged_t>(kClearedFreeMemoryValue);
     }
     // Ensure the filler map is properly initialized.
-    DCHECK(filler.map(heap->isolate()).IsMap());
+    DCHECK(filler->map(heap->isolate()).IsMap());
   } else {
     DCHECK_GT(size, 2 * kTaggedSize);
-    filler.set_map_after_allocation(roots.unchecked_free_space_map(),
-                                    SKIP_WRITE_BARRIER);
+    filler->set_map_after_allocation(roots.unchecked_free_space_map(),
+                                     SKIP_WRITE_BARRIER);
     FreeSpace::cast(filler).set_size(size, kRelaxedStore);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
       MemsetTagged(ObjectSlot(addr) + 2, Object(kClearedFreeMemoryValue),
@@ -3201,7 +3204,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
     // map is initialized. In this case we cannot access the map yet, as it
     // might be null, or not set up properly yet.
     DCHECK_IMPLIES(roots.is_initialized(RootIndex::kFreeSpaceMap),
-                   filler.map(heap->isolate()).IsMap());
+                   filler->map(heap->isolate()).IsMap());
   }
 }
 
@@ -3262,7 +3265,7 @@ void Heap::CreateFillerObjectAtRaw(
   }
 }
 
-bool Heap::CanMoveObjectStart(HeapObject object) {
+bool Heap::CanMoveObjectStart(Tagged<HeapObject> object) {
   if (!v8_flags.move_object_start) return false;
 
   // Sampling heap profiler may have a reference to the object.
@@ -3290,7 +3293,7 @@ bool Heap::CanMoveObjectStart(HeapObject object) {
   return true;
 }
 
-bool Heap::IsImmovable(HeapObject object) {
+bool Heap::IsImmovable(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL)
     return third_party_heap::Heap::IsImmovable(object);
 
@@ -3298,7 +3301,7 @@ bool Heap::IsImmovable(HeapObject object) {
   return chunk->NeverEvacuate() || IsLargeObject(object);
 }
 
-bool Heap::IsLargeObject(HeapObject object) {
+bool Heap::IsLargeObject(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL)
     return third_party_heap::Heap::InLargeObjectSpace(object.address()) ||
            third_party_heap::Heap::InSpace(object.address(), CODE_LO_SPACE);
@@ -3344,7 +3347,7 @@ class LeftTrimmerVerifierRootVisitor : public RootVisitor {
 #endif  // ENABLE_SLOW_DCHECKS
 
 namespace {
-bool MayContainRecordedSlots(HeapObject object) {
+bool MayContainRecordedSlots(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
   // New space object do not have recorded slots.
   if (BasicMemoryChunk::FromHeapObject(object)->InYoungGeneration())
@@ -3356,7 +3359,7 @@ bool MayContainRecordedSlots(HeapObject object) {
 }
 }  // namespace
 
-void Heap::OnMoveEvent(HeapObject source, HeapObject target,
+void Heap::OnMoveEvent(Tagged<HeapObject> source, Tagged<HeapObject> target,
                        int size_in_bytes) {
   HeapProfiler* heap_profiler = isolate_->heap_profiler();
   if (heap_profiler->is_tracking_object_moves()) {
@@ -3381,8 +3384,8 @@ void Heap::OnMoveEvent(HeapObject source, HeapObject target,
   }
 }
 
-FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
-                                        int elements_to_trim) {
+Tagged<FixedArrayBase> Heap::LeftTrimFixedArray(Tagged<FixedArrayBase> object,
+                                                int elements_to_trim) {
   if (elements_to_trim == 0) {
     // This simplifies reasoning in the rest of the function.
     return object;
@@ -3394,19 +3397,19 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   DCHECK(object.IsFixedArray() || object.IsFixedDoubleArray());
   const int element_size = object.IsFixedArray() ? kTaggedSize : kDoubleSize;
   const int bytes_to_trim = elements_to_trim * element_size;
-  Map map = object.map();
+  Map map = object->map();
 
   // For now this trick is only applied to fixed arrays which may be in new
   // space or old space. In a large object space the object's start must
   // coincide with chunk and thus the trick is just not applicable.
   DCHECK(!IsLargeObject(object));
-  DCHECK(object.map() != ReadOnlyRoots(this).fixed_cow_array_map());
+  DCHECK(object->map() != ReadOnlyRoots(this).fixed_cow_array_map());
 
   static_assert(FixedArrayBase::kMapOffset == 0);
   static_assert(FixedArrayBase::kLengthOffset == kTaggedSize);
   static_assert(FixedArrayBase::kHeaderSize == 2 * kTaggedSize);
 
-  const int len = object.length();
+  const int len = object->length();
   DCHECK(elements_to_trim <= len);
 
   // Calculate location of new array start.
@@ -3430,12 +3433,12 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   RELAXED_WRITE_FIELD(object, bytes_to_trim + kTaggedSize,
                       Smi::FromInt(len - elements_to_trim));
 
-  FixedArrayBase new_object =
-      FixedArrayBase::cast(HeapObject::FromAddress(new_start));
+  Tagged<FixedArrayBase> new_object =
+      Tagged<FixedArrayBase>::cast(Tagged<HeapObject>::FromAddress(new_start));
 
   if (isolate()->log_object_relocation()) {
     // Notify the heap profiler of change in object layout.
-    OnMoveEvent(object, new_object, new_object.Size());
+    OnMoveEvent(object, new_object, new_object->Size());
   }
 
 #ifdef ENABLE_SLOW_DCHECKS
@@ -3461,8 +3464,9 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   return new_object;
 }
 
-void Heap::RightTrimFixedArray(FixedArrayBase object, int elements_to_trim) {
-  const int len = object.length();
+void Heap::RightTrimFixedArray(Tagged<FixedArrayBase> object,
+                               int elements_to_trim) {
+  const int len = object->length();
   DCHECK_LE(elements_to_trim, len);
   DCHECK_GE(elements_to_trim, 0);
 
@@ -3483,7 +3487,7 @@ void Heap::RightTrimFixedArray(FixedArrayBase object, int elements_to_trim) {
   CreateFillerForArray<FixedArrayBase>(object, elements_to_trim, bytes_to_trim);
 }
 
-void Heap::RightTrimWeakFixedArray(WeakFixedArray object,
+void Heap::RightTrimWeakFixedArray(Tagged<WeakFixedArray> object,
                                    int elements_to_trim) {
   // This function is safe to use only at the end of the mark compact
   // collection: When marking, we record the weak slots, and shrinking
@@ -3494,13 +3498,13 @@ void Heap::RightTrimWeakFixedArray(WeakFixedArray object,
 }
 
 template <typename T>
-void Heap::CreateFillerForArray(T object, int elements_to_trim,
+void Heap::CreateFillerForArray(Tagged<T> object, int elements_to_trim,
                                 int bytes_to_trim) {
   DCHECK(object.IsFixedArrayBase() || object.IsByteArray() ||
          object.IsWeakFixedArray());
 
   // For now this trick is only applied to objects in new and paged space.
-  DCHECK(object.map() != ReadOnlyRoots(this).fixed_cow_array_map());
+  DCHECK(object->map() != ReadOnlyRoots(this).fixed_cow_array_map());
 
   if (bytes_to_trim == 0) {
     DCHECK_EQ(elements_to_trim, 0);
@@ -3509,7 +3513,7 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   }
 
   // Calculate location of new array end.
-  int old_size = object.Size();
+  int old_size = object->Size();
   Address old_end = object.address() + old_size;
   Address new_end = old_end - bytes_to_trim;
 
@@ -3523,7 +3527,7 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
     NotifyObjectSizeChange(
         object, old_size, old_size - bytes_to_trim,
         clear_slots ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
-    HeapObject filler = HeapObject::FromAddress(new_end);
+    Tagged<HeapObject> filler = Tagged<HeapObject>::FromAddress(new_end);
     // Clear the mark bits of the black area that belongs now to the filler.
     // This is an optimization. The sweeper will release black fillers anyway.
     if (incremental_marking()->black_allocation() &&
@@ -3543,12 +3547,12 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   // Initialize header of the trimmed array. We are storing the new length
   // using release store after creating a filler for the left-over space to
   // avoid races with the sweeper thread.
-  object.set_length(object.length() - elements_to_trim, kReleaseStore);
+  object->set_length(object->length() - elements_to_trim, kReleaseStore);
 
   // Notify the heap object allocation tracker of change in object layout. The
   // array may not be moved during GC, and size has to be adjusted nevertheless.
   for (auto& tracker : allocation_trackers_) {
-    tracker->UpdateObjectSizeEvent(object.address(), object.Size());
+    tracker->UpdateObjectSizeEvent(object.address(), object->Size());
   }
 }
 
@@ -3863,7 +3867,7 @@ thread_local Address pending_layout_change_object_address = kNullAddress;
 }  // namespace
 
 void Heap::NotifyObjectLayoutChange(
-    HeapObject object, const DisallowGarbageCollection&,
+    Tagged<HeapObject> object, const DisallowGarbageCollection&,
     InvalidateRecordedSlots invalidate_recorded_slots, int new_size) {
   if (invalidate_recorded_slots == InvalidateRecordedSlots::kYes) {
     const bool may_contain_recorded_slots = MayContainRecordedSlots(object);
@@ -3908,7 +3912,7 @@ void Heap::NotifyObjectLayoutChange(
 }
 
 // static
-void Heap::NotifyObjectLayoutChangeDone(HeapObject object) {
+void Heap::NotifyObjectLayoutChangeDone(Tagged<HeapObject> object) {
   if (pending_layout_change_object_address != kNullAddress) {
     DCHECK_EQ(pending_layout_change_object_address, object.address());
     ExclusiveObjectLock::Unlock(object);
@@ -3916,7 +3920,8 @@ void Heap::NotifyObjectLayoutChangeDone(HeapObject object) {
   }
 }
 
-void Heap::NotifyObjectSizeChange(HeapObject object, int old_size, int new_size,
+void Heap::NotifyObjectSizeChange(Tagged<HeapObject> object, int old_size,
+                                  int new_size,
                                   ClearRecordedSlots clear_recorded_slots) {
   old_size = ALIGN_TO_ALLOCATION_ALIGNMENT(old_size);
   new_size = ALIGN_TO_ALLOCATION_ALIGNMENT(new_size);
@@ -4254,7 +4259,7 @@ void Heap::ReportCodeStatistics(const char* title) {
 
 #endif  // DEBUG
 
-bool Heap::Contains(HeapObject value) const {
+bool Heap::Contains(Tagged<HeapObject> value) const {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     return true;
   }
@@ -4275,7 +4280,7 @@ bool Heap::Contains(HeapObject value) const {
          (shared_lo_space_ && shared_lo_space_->Contains(value));
 }
 
-bool Heap::ContainsCode(HeapObject value) const {
+bool Heap::ContainsCode(Tagged<HeapObject> value) const {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     return true;
   }
@@ -4287,7 +4292,7 @@ bool Heap::ContainsCode(HeapObject value) const {
          (code_space_->Contains(value) || code_lo_space_->Contains(value));
 }
 
-bool Heap::SharedHeapContains(HeapObject value) const {
+bool Heap::SharedHeapContains(Tagged<HeapObject> value) const {
   if (shared_allocation_space_) {
     if (shared_allocation_space_->Contains(value)) return true;
     if (shared_lo_allocation_space_->Contains(value)) return true;
@@ -4296,7 +4301,7 @@ bool Heap::SharedHeapContains(HeapObject value) const {
   return false;
 }
 
-bool Heap::MustBeInSharedOldSpace(HeapObject value) {
+bool Heap::MustBeInSharedOldSpace(Tagged<HeapObject> value) {
   if (isolate()->OwnsStringTables()) return false;
   if (ReadOnlyHeap::Contains(value)) return false;
   if (Heap::InYoungGeneration(value)) return false;
@@ -4305,7 +4310,7 @@ bool Heap::MustBeInSharedOldSpace(HeapObject value) {
   return false;
 }
 
-bool Heap::InSpace(HeapObject value, AllocationSpace space) const {
+bool Heap::InSpace(Tagged<HeapObject> value, AllocationSpace space) const {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL)
     return third_party_heap::Heap::InSpace(value.address(), space);
   if (memory_allocator()->IsOutsideAllocatedSpace(value.address())) {
@@ -4497,28 +4502,28 @@ class ClearStaleLeftTrimmedHandlesVisitor : public RootVisitor {
  private:
   inline void FixHandle(FullObjectSlot p) {
     if (!(*p).IsHeapObject()) return;
-    HeapObject current = HeapObject::cast(*p);
-    if (!current.map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
+    Tagged<HeapObject> current = HeapObject::cast(*p);
+    if (!current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
         current.IsFreeSpaceOrFiller(cage_base())) {
 #ifdef DEBUG
       // We need to find a FixedArrayBase map after walking the fillers.
       while (
-          !current.map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
+          !current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
           current.IsFreeSpaceOrFiller(cage_base())) {
         Address next = current.ptr();
-        if (current.map(cage_base()) ==
+        if (current->map(cage_base()) ==
             ReadOnlyRoots(heap_).one_pointer_filler_map()) {
           next += kTaggedSize;
-        } else if (current.map(cage_base()) ==
+        } else if (current->map(cage_base()) ==
                    ReadOnlyRoots(heap_).two_pointer_filler_map()) {
           next += 2 * kTaggedSize;
         } else {
-          next += current.Size();
+          next += current->Size();
         }
         current = HeapObject::cast(Object(next));
       }
       DCHECK(
-          current.map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() ||
+          current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() ||
           current.IsFixedArrayBase(cage_base()));
 #endif  // DEBUG
       p.store(Smi::zero());
@@ -5009,12 +5014,12 @@ void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
   *stats->malloced_peak_memory = isolate_->allocator()->GetMaxMemoryUsage();
   if (take_snapshot) {
     HeapObjectIterator iterator(this);
-    for (HeapObject obj = iterator.Next(); !obj.is_null();
+    for (Tagged<HeapObject> obj = iterator.Next(); !obj.is_null();
          obj = iterator.Next()) {
-      InstanceType type = obj.map().instance_type();
+      InstanceType type = obj->map().instance_type();
       DCHECK(0 <= type && type <= LAST_TYPE);
       stats->objects_per_type[type]++;
-      stats->size_per_type[type] += obj.Size();
+      stats->size_per_type[type] += obj->Size();
     }
   }
   if (stats->last_few_messages != nullptr)
@@ -5938,8 +5943,9 @@ void Heap::CompactWeakArrayLists() {
   std::vector<Handle<PrototypeInfo>> prototype_infos;
   {
     HeapObjectIterator iterator(this);
-    for (HeapObject o = iterator.Next(); !o.is_null(); o = iterator.Next()) {
-      if (o.IsPrototypeInfo()) {
+    for (Tagged<HeapObject> o = iterator.Next(); !o.is_null();
+         o = iterator.Next()) {
+      if (o->IsPrototypeInfo()) {
         PrototypeInfo prototype_info = PrototypeInfo::cast(o);
         if (prototype_info.prototype_users().IsWeakArrayList()) {
           prototype_infos.emplace_back(handle(prototype_info, isolate()));
@@ -6004,7 +6010,7 @@ void Heap::CompactRetainedMaps(WeakArrayList retained_maps) {
     }
     new_length += 2;
   }
-  HeapObject undefined = ReadOnlyRoots(this).undefined_value();
+  Tagged<HeapObject> undefined = ReadOnlyRoots(this).undefined_value();
   for (int i = new_length; i < length; i++) {
     retained_maps.Set(i, HeapObjectReference::Strong(undefined));
   }
@@ -6055,7 +6061,7 @@ void Heap::CheckHandleCount() {
   isolate_->handle_scope_implementer()->Iterate(&v);
 }
 
-void Heap::ClearRecordedSlot(HeapObject object, ObjectSlot slot) {
+void Heap::ClearRecordedSlot(Tagged<HeapObject> object, ObjectSlot slot) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
   DCHECK(!IsLargeObject(object));
   Page* page = Page::FromAddress(slot.address());
@@ -6132,7 +6138,7 @@ PagedSpace* PagedSpaceIterator::Next() {
 class HeapObjectsFilter {
  public:
   virtual ~HeapObjectsFilter() = default;
-  virtual bool SkipObject(HeapObject object) = 0;
+  virtual bool SkipObject(Tagged<HeapObject> object) = 0;
 };
 
 class UnreachableObjectsFilter : public HeapObjectsFilter {
@@ -6148,7 +6154,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
     }
   }
 
-  bool SkipObject(HeapObject object) override {
+  bool SkipObject(Tagged<HeapObject> object) override {
     if (object.IsFreeSpaceOrFiller()) return true;
     Address chunk = object.ptr() & ~kLogicalChunkAlignmentMask;
     if (reachable_.count(chunk) == 0) return true;
@@ -6156,7 +6162,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
   }
 
  private:
-  bool MarkAsReachable(HeapObject object) {
+  bool MarkAsReachable(Tagged<HeapObject> object) {
     Address chunk = object.ptr() & ~kLogicalChunkAlignmentMask;
     if (reachable_.count(chunk) == 0) {
       reachable_[chunk] = new std::unordered_set<HeapObject, Object::Hasher>();
@@ -6220,9 +6226,9 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
 
     void TransitiveClosure() {
       while (!marking_stack_.empty()) {
-        HeapObject obj = marking_stack_.back();
+        Tagged<HeapObject> obj = marking_stack_.back();
         marking_stack_.pop_back();
-        obj.Iterate(cage_base(), this);
+        obj->Iterate(cage_base(), this);
       }
     }
 
@@ -6243,14 +6249,14 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
       }
     }
 
-    V8_INLINE void MarkHeapObject(HeapObject heap_object) {
+    V8_INLINE void MarkHeapObject(Tagged<HeapObject> heap_object) {
       if (filter_->MarkAsReachable(heap_object)) {
         marking_stack_.push_back(heap_object);
       }
     }
 
     UnreachableObjectsFilter* filter_;
-    std::vector<HeapObject> marking_stack_;
+    std::vector<Tagged<HeapObject>> marking_stack_;
   };
 
   friend class MarkingVisitor;
@@ -6305,20 +6311,20 @@ HeapObjectIterator::~HeapObjectIterator() {
   delete filter_;
 }
 
-HeapObject HeapObjectIterator::Next() {
+Tagged<HeapObject> HeapObjectIterator::Next() {
   if (filter_ == nullptr) return NextObject();
 
-  HeapObject obj = NextObject();
+  Tagged<HeapObject> obj = NextObject();
   while (!obj.is_null() && (filter_->SkipObject(obj))) obj = NextObject();
   return obj;
 }
 
-HeapObject HeapObjectIterator::NextObject() {
+Tagged<HeapObject> HeapObjectIterator::NextObject() {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return heap_->tp_heap_->NextObject();
   // No iterator means we are done.
   if (object_iterator_.get() == nullptr) return HeapObject();
 
-  HeapObject obj = object_iterator_.get()->Next();
+  Tagged<HeapObject> obj = object_iterator_.get()->Next();
   if (!obj.is_null()) {
     // If the current iterator has more objects we are fine.
     return obj;
@@ -6497,7 +6503,8 @@ void Heap::PostFinalizationRegistryCleanupTaskIfNeeded() {
 
 void Heap::EnqueueDirtyJSFinalizationRegistry(
     JSFinalizationRegistry finalization_registry,
-    std::function<void(HeapObject object, ObjectSlot slot, Object target)>
+    std::function<void(Tagged<HeapObject> object, ObjectSlot slot,
+                       Tagged<Object> target)>
         gc_notify_updated_slot) {
   // Add a FinalizationRegistry to the tail of the dirty list.
   DCHECK(!HasDirtyJSFinalizationRegistries() ||
@@ -6662,10 +6669,11 @@ std::vector<WeakArrayList> Heap::FindAllRetainedMaps() {
 
 size_t Heap::NumberOfDetachedContexts() {
   // The detached_contexts() array has two entries per detached context.
-  return detached_contexts().length() / 2;
+  return detached_contexts()->length() / 2;
 }
 
-bool Heap::AllowedToBeMigrated(Map map, HeapObject obj, AllocationSpace dst) {
+bool Heap::AllowedToBeMigrated(Tagged<Map> map, Tagged<HeapObject> obj,
+                               AllocationSpace dst) {
   // Object migration is governed by the following rules:
   //
   // 1) Objects in new-space can be migrated to the old space
@@ -6679,7 +6687,7 @@ bool Heap::AllowedToBeMigrated(Map map, HeapObject obj, AllocationSpace dst) {
   // Since this function is used for debugging only, we do not place
   // asserts here, but check everything explicitly.
   if (map == ReadOnlyRoots(this).one_pointer_filler_map()) return false;
-  InstanceType type = map.instance_type();
+  InstanceType type = map->instance_type();
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(obj);
   AllocationSpace src = chunk->owner_identity();
   switch (src) {
@@ -6715,9 +6723,9 @@ void Heap::CreateObjectStats() {
   }
 }
 
-Map Heap::GcSafeMapOfHeapObject(HeapObject object) {
+Map Heap::GcSafeMapOfHeapObject(Tagged<HeapObject> object) {
   PtrComprCageBase cage_base(isolate());
-  MapWord map_word = object.map_word(cage_base, kRelaxedLoad);
+  MapWord map_word = object->map_word(cage_base, kRelaxedLoad);
   if (map_word.IsForwardingAddress()) {
     return map_word.ToForwardingAddress(object).map(cage_base);
   }
@@ -6725,7 +6733,7 @@ Map Heap::GcSafeMapOfHeapObject(HeapObject object) {
 }
 
 GcSafeCode Heap::GcSafeGetCodeFromInstructionStream(
-    HeapObject instruction_stream, Address inner_pointer) {
+    Tagged<HeapObject> instruction_stream, Address inner_pointer) {
   InstructionStream istream =
       InstructionStream::unchecked_cast(instruction_stream);
   DCHECK(!istream.is_null());
@@ -6755,13 +6763,15 @@ base::Optional<InstructionStream>
 Heap::GcSafeTryFindInstructionStreamForInnerPointer(Address inner_pointer) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     Address start = tp_heap_->GetObjectFromInnerPointer(inner_pointer);
-    return InstructionStream::unchecked_cast(HeapObject::FromAddress(start));
+    return InstructionStream::unchecked_cast(
+        Tagged<HeapObject>::FromAddress(start));
   }
 
   base::Optional<Address> start =
       ThreadIsolation::StartOfJitAllocationAt(inner_pointer);
   if (start.has_value()) {
-    return InstructionStream::unchecked_cast(HeapObject::FromAddress(*start));
+    return InstructionStream::unchecked_cast(
+        Tagged<HeapObject>::FromAddress(*start));
   }
 
   return {};
@@ -6808,9 +6818,9 @@ base::Optional<Code> Heap::TryFindCodeForInnerPointerForPrinting(
   return {};
 }
 
-void Heap::CombinedGenerationalAndSharedBarrierSlow(HeapObject object,
+void Heap::CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
                                                     Address slot,
-                                                    HeapObject value) {
+                                                    Tagged<HeapObject> value) {
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
   if (value_chunk->InYoungGeneration()) {
@@ -6818,13 +6828,13 @@ void Heap::CombinedGenerationalAndSharedBarrierSlow(HeapObject object,
 
   } else {
     DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!object.InWritableSharedSpace());
+    DCHECK(!object->InWritableSharedSpace());
     Heap::SharedHeapBarrierSlow(object, slot);
   }
 }
 
 void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
-    EphemeronHashTable table, Address slot, HeapObject value) {
+    Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value) {
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
   if (value_chunk->InYoungGeneration()) {
@@ -6833,13 +6843,13 @@ void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
 
   } else {
     DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!table.InWritableSharedSpace());
+    DCHECK(!table->InWritableSharedSpace());
     Heap::SharedHeapBarrierSlow(table, slot);
   }
 }
 
-void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,
-                                   HeapObject value) {
+void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
+                                   Tagged<HeapObject> value) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   if (LocalHeap::Current() == nullptr) {
     RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
@@ -6849,13 +6859,14 @@ void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,
   }
 }
 
-void Heap::SharedHeapBarrierSlow(HeapObject object, Address slot) {
+void Heap::SharedHeapBarrierSlow(Tagged<HeapObject> object, Address slot) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   DCHECK(!chunk->InWritableSharedSpace());
   RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
 }
 
-void Heap::RecordEphemeronKeyWrite(EphemeronHashTable table, Address slot) {
+void Heap::RecordEphemeronKeyWrite(Tagged<EphemeronHashTable> table,
+                                   Address slot) {
   ephemeron_remembered_set_->RecordEphemeronKeyWrite(table, slot);
 }
 
@@ -6875,8 +6886,9 @@ enum RangeWriteBarrierMode {
 };
 
 template <int kModeMask, typename TSlot>
-void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
-                                    TSlot start_slot, TSlot end_slot) {
+void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
+                                    Tagged<HeapObject> object, TSlot start_slot,
+                                    TSlot end_slot) {
   // At least one of generational or marking write barrier should be requested.
   static_assert(kModeMask & (kDoGenerationalOrShared | kDoMarking));
   // kDoEvacuationSlotRecording implies kDoMarking.
@@ -6917,14 +6929,15 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
 }
 
 // Instantiate Heap::WriteBarrierForRange() for ObjectSlot and MaybeObjectSlot.
-template void Heap::WriteBarrierForRange<ObjectSlot>(HeapObject object,
+template void Heap::WriteBarrierForRange<ObjectSlot>(Tagged<HeapObject> object,
                                                      ObjectSlot start_slot,
                                                      ObjectSlot end_slot);
 template void Heap::WriteBarrierForRange<MaybeObjectSlot>(
-    HeapObject object, MaybeObjectSlot start_slot, MaybeObjectSlot end_slot);
+    Tagged<HeapObject> object, MaybeObjectSlot start_slot,
+    MaybeObjectSlot end_slot);
 
 template <typename TSlot>
-void Heap::WriteBarrierForRange(HeapObject object, TSlot start_slot,
+void Heap::WriteBarrierForRange(Tagged<HeapObject> object, TSlot start_slot,
                                 TSlot end_slot) {
   if (v8_flags.disable_write_barriers) return;
   MemoryChunk* source_page = MemoryChunk::FromHeapObject(object);
@@ -6976,8 +6989,9 @@ void Heap::WriteBarrierForRange(HeapObject object, TSlot start_slot,
   }
 }
 
-void Heap::GenerationalBarrierForCodeSlow(InstructionStream host,
-                                          RelocInfo* rinfo, HeapObject object) {
+void Heap::GenerationalBarrierForCodeSlow(Tagged<InstructionStream> host,
+                                          RelocInfo* rinfo,
+                                          Tagged<HeapObject> object) {
   DCHECK(InYoungGeneration(object));
   const MarkCompactCollector::RecordRelocSlotInfo info =
       MarkCompactCollector::ProcessRelocInfo(host, rinfo, object);
@@ -6987,7 +7001,7 @@ void Heap::GenerationalBarrierForCodeSlow(InstructionStream host,
                                          info.offset);
 }
 
-bool Heap::PageFlagsAreConsistent(HeapObject object) {
+bool Heap::PageFlagsAreConsistent(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     return true;
   }

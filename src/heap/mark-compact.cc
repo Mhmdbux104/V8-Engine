@@ -1118,8 +1118,8 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
   explicit MarkCompactWeakObjectRetainer(MarkingState* marking_state)
       : marking_state_(marking_state) {}
 
-  Object RetainAs(Object object) override {
-    HeapObject heap_object = HeapObject::cast(object);
+  Tagged<Object> RetainAs(Tagged<Object> object) override {
+    Tagged<HeapObject> heap_object = Tagged<HeapObject>::cast(object);
     if (marking_state_->IsMarked(heap_object)) {
       return object;
     } else if (object.IsAllocationSite() &&
@@ -1139,7 +1139,7 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
 
       return object;
     } else {
-      return Object();
+      return Smi::zero();
     }
   }
 
@@ -3960,7 +3960,7 @@ bool Evacuator::RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) {
     case kPageNewToOld:
       if (chunk->IsLargePage()) {
         auto object = LargePage::cast(chunk)->GetObject();
-        bool success = new_to_old_page_visitor_.Visit(object, object.Size());
+        bool success = new_to_old_page_visitor_.Visit(object, object->Size());
         USE(success);
         DCHECK(success);
       } else {
@@ -4228,10 +4228,10 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
 
 class EvacuationWeakObjectRetainer : public WeakObjectRetainer {
  public:
-  Object RetainAs(Object object) override {
+  Tagged<Object> RetainAs(Tagged<Object> object) override {
     if (object.IsHeapObject()) {
-      HeapObject heap_object = HeapObject::cast(object);
-      MapWord map_word = heap_object.map_word(kRelaxedLoad);
+      Tagged<HeapObject> heap_object = Tagged<HeapObject>::cast(object);
+      MapWord map_word = heap_object->map_word(kRelaxedLoad);
       if (map_word.IsForwardingAddress()) {
         return map_word.ToForwardingAddress(heap_object);
       }
