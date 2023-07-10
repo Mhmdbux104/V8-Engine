@@ -16,6 +16,46 @@
       "message": "@syg PTAL. Thanks!",
       "revId": "8bf8b74b95964516059657b0f4dc5fd410f806e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de998cce_d8304706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-10T18:32:35Z",
+      "side": 1,
+      "message": "lgtm but I\u0027d like to double check the barrier macro works for shared objects.",
+      "revId": "8bf8b74b95964516059657b0f4dc5fd410f806e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2db1db_f7a35f70",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-10T18:32:35Z",
+      "side": 1,
+      "message": "Dominik, double checking that this macro work as expected when `this` is in shared space. `CombinedWriteBarrierInternal` suggests that it already handles shared stuff correctly.",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 27
+      },
+      "revId": "8bf8b74b95964516059657b0f4dc5fd410f806e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
