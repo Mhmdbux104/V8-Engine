@@ -616,7 +616,8 @@ LogicVRegister Simulator::cmp(VectorFormat vform, LogicVRegister dst,
       default:
         UNREACHABLE();
     }
-    dst.SetUint(vform, i, result ? MaxUintFromFormat(vform) : 0);
+    uint64_t val = MaxUintFromFormat(vform);
+    dst.SetUint(vform, i, result ? val : 0);
   }
   return dst;
 }
@@ -1023,7 +1024,8 @@ LogicVRegister Simulator::eor(VectorFormat vform, LogicVRegister dst,
                               const LogicVRegister& src2) {
   dst.ClearForWrite(vform);
   for (int i = 0; i < LaneCountFromFormat(vform); i++) {
-    dst.SetUint(vform, i, src1.Uint(vform, i) ^ src2.Uint(vform, i));
+    dst.SetUint(vform, i,
+                src1.Is(src2) ? 0 : src1.Uint(vform, i) ^ src2.Uint(vform, i));
   }
   return dst;
 }
