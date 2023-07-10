@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd65671a_3a44e7ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-10T17:35:28Z",
+      "side": 1,
+      "message": "Last trivial CL for the lowering before the rotate instructions.\n@manoskouk@chromium.org: PTAL.\n@dmercadier@chromium.org: Please component-review.",
+      "revId": "cf8ddcbd1e8928c9c55a69480407b414becf1b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
