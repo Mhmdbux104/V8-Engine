@@ -51,6 +51,24 @@
       "parentUuid": "652431e6_78830506",
       "revId": "2d9cf4b1029f78de9395918e425ef43bd6243b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9171f2cc_f8e76045",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-10T20:01:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0aaa4e65_b2936229",
+      "revId": "2d9cf4b1029f78de9395918e425ef43bd6243b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

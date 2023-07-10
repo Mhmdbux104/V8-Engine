@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03381d2c_7975f6a2",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-10T20:01:59Z",
+      "side": 1,
+      "message": "it",
+      "range": {
+        "startLine": 454,
+        "startChar": 12,
+        "endLine": 454,
+        "endChar": 15
+      },
+      "revId": "d33c369da2f4181e0339a9985fab0c4621ecac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
