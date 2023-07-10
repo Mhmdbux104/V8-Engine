@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a31e15_247e9155",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5120,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-10T16:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2105f5_2156525b",
+      "range": {
+        "startLine": 5119,
+        "startChar": 0,
+        "endLine": 5120,
+        "endChar": 32
+      },
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bb8661d_0a2bf06b",
@@ -169,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e31df3c_dbb3a597",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 3075,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-10T16:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef745fc5_81bbcb2a",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c71ffab_65d2ccd3",
@@ -217,6 +259,24 @@
       "writtenOn": "2023-06-15T11:31:02Z",
       "side": 1,
       "message": "Please refactor as discussed and combine with https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d3440;drc\u003d20911ffd8a0e1636801ddf303c17375fdedf9c83. Let\u0027s just extract \n\n```  // Get the required frame alignment for the OS.\n  const int kFrameAlignment \u003d base::OS::ActivationFrameAlignment();\n  if (kFrameAlignment \u003e 0) {\n    DCHECK(base::bits::IsPowerOfTwo(kFrameAlignment));\n    DCHECK(is_int8(kFrameAlignment));\n    andq(rsp, Immediate(-kFrameAlignment));\n  }\n```\n\nto a MacroAssembler method.",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe49eac3_0ba7a69c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4583,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-10T16:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab587a0_8282b96c",
       "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
