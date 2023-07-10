@@ -5599,6 +5599,32 @@ Maybe<bool> JSObject::HasRealNamedCallbackProperty(Isolate* isolate,
                                : Nothing<bool>();
 }
 
+Object JSObject::RawFastPropertyAtCompareAndSwap(FieldIndex index,
+                                                 Object expected, Object value,
+                                                 SeqCstAccessTag tag) {
+  Object old_value;
+  // Will be true if the desired and store values are equal.
+  bool compare_equal;
+  do {
+    old_value = RawFastPropertyAtCompareAndSwapInternal(index, expected, value,
+                                                        compare_equal, tag);
+    if (compare_equal || !old_value.IsNumber() || !expected.IsNumber()) {
+      return old_value;
+    }
+    if (!Object::SameNumberValue(old_value.Number(), expected.Number())) {
+      return old_value;
+    }
+    // The pointer comparison failed, but the numbers are equal. This can
+    // happen even if both numbers are HeapNumbers with the same value.
+    // Exchange for the new value if the stored value has not changed.
+    old_value = RawFastPropertyAtCompareAndSwapInternal(index, old_value, value,
+                                                        compare_equal, tag);
+    if (compare_equal) {
+      return old_value;
+    }
+  } while (true);
+}
+
 bool JSGlobalProxy::IsDetached() const {
   return native_context().IsNull(GetIsolate());
 }

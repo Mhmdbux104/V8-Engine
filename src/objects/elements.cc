@@ -690,6 +690,41 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     UNREACHABLE();
   }
 
+  Handle<Object> CompareAndSwapAtomic(Isolate* isolate, Handle<JSObject> holder,
+                                      InternalIndex entry, Object expected,
+                                      Object value, SeqCstAccessTag tag) final {
+    DisallowGarbageCollection no_gc;
+    Object old_value;
+    // Will be true if the desired and store values are equal.
+    bool compare_equal;
+    do {
+      old_value = Subclass::CompareAndSwapAtomicInternalImpl(
+          holder->elements(), entry, expected, value, compare_equal, tag);
+      if (compare_equal || !old_value.IsNumber() || !expected.IsNumber()) {
+        return handle(old_value, isolate);
+      }
+      if (!Object::SameNumberValue(old_value.Number(), expected.Number())) {
+        return handle(old_value, isolate);
+      }
+      // The pointer comparison failed, but the numbers are equal. This can
+      // happen even if both numbers are HeapNumbers with the same value.
+      // Exchange for the new value if the stored value has not changed.
+      old_value = Subclass::CompareAndSwapAtomicInternalImpl(
+          holder->elements(), entry, old_value, value, compare_equal, tag);
+      if (compare_equal) {
+        return handle(old_value, isolate);
+      }
+    } while (true);
+  }
+
+  static Object CompareAndSwapAtomicInternalImpl(FixedArrayBase backing_store,
+                                                 InternalIndex entry,
+                                                 Object expected, Object value,
+                                                 bool& compare_equal,
+                                                 SeqCstAccessTag tag) {
+    UNREACHABLE();
+  }
+
   void Set(Handle<JSObject> holder, InternalIndex entry, Object value) final {
     Subclass::SetImpl(holder, entry, value);
   }
@@ -1579,6 +1614,15 @@ class DictionaryElementsAccessor
     return handle(
         NumberDictionary::cast(backing_store).ValueAtSwap(entry, value, tag),
         isolate);
+  }
+
+  static Object CompareAndSwapAtomicInternalImpl(FixedArrayBase backing_store,
+                                                 InternalIndex entry,
+                                                 Object expected, Object value,
+                                                 bool& compare_equal,
+                                                 SeqCstAccessTag tag) {
+    return NumberDictionary::cast(backing_store)
+        .ValueAtCompareAndSwap(entry, expected, value, compare_equal, tag);
   }
 
   static void ReconfigureImpl(Handle<JSObject> object,
@@ -2901,6 +2945,15 @@ class SharedArrayElementsAccessor
     return handle(
         BackingStore::cast(backing_store).swap(entry.as_int(), value, tag),
         isolate);
+  }
+
+  static Object CompareAndSwapAtomicInternalImpl(FixedArrayBase backing_store,
+                                                 InternalIndex entry,
+                                                 Object expected, Object value,
+                                                 bool& compare_equal,
+                                                 SeqCstAccessTag tag) {
+    return BackingStore::cast(backing_store)
+        .compare_and_swap(entry.as_int(), expected, value, compare_equal, tag);
   }
 };
 
