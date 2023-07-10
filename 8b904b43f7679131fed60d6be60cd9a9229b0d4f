@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a46cd29_b09755b7",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-10T13:33:33Z",
+      "side": 1,
+      "message": "SmallZoneVector might use stack memory, so it\u0027s already unsafe, but I think it\u0027s fine. And we should use the `__ phase_zone()` here.",
+      "parentUuid": "b9dc88e8_e4610ab7",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "635f9f34_9d18435e",
         "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
         "patchSetId": 13

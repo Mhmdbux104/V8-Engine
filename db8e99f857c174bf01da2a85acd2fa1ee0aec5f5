@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e46ef1ac_4ecf0149",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-10T13:33:33Z",
+      "side": 1,
+      "message": "Yes, projections and tuples are always shortcut. The only purpose of tuples is to be shortcut by projections, they should never have any actual uses in the graph.",
+      "parentUuid": "267952c3_f3e827f3",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43f69e5f_27869f4f",
         "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
         "patchSetId": 12
