@@ -22,6 +22,30 @@
       },
       "revId": "477905e44209c9f1274e2380b5c281d94730b8af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ab4e3d_e0e26c93",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-10T14:15:37Z",
+      "side": 1,
+      "message": "I think yes, but I\u0027m not sure how to tweak it so I prefer to keep it as is for now :)",
+      "parentUuid": "d4c6e002_e8e36a6a",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "477905e44209c9f1274e2380b5c281d94730b8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
