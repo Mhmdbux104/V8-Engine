@@ -1840,7 +1840,11 @@ class LiftoffCompiler {
       // a sentinel for the negation of ref.is_null.
       case kExprRefAsNonNull: {
         LiftoffRegList pinned;
+<<<<<<< HEAD   (6bc81d Version 10.8.168.38)
         LiftoffRegister ref = pinned.set(__ PopToRegister());
+=======
+        LiftoffRegister ref = pinned.set(__ PopToModifiableRegister(pinned));
+>>>>>>> CHANGE (65a913 [wasm-gc][liftoff] Fix bug)
         LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
         LoadNullValue(null.gp(), pinned);
         // Prefer to overwrite one of the input registers with the result
