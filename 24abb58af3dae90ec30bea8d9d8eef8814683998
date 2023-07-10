@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a080f0_8de55bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-10T12:19:15Z",
+      "side": 1,
+      "message": "PTAL :)\n(reading the design doc first (linked in the CL description) might help :) )",
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
