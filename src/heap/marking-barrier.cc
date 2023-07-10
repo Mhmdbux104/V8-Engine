@@ -174,9 +174,10 @@ void MarkingBarrier::RecordRelocSlot(InstructionStream host, RelocInfo* rinfo,
 }
 
 namespace {
-void ActivateSpace(PagedSpace* space) {
+void ActivateSpace(PagedSpace* space, MarkingBarrierType marking_type) {
   for (Page* p : *space) {
-    p->SetOldGenerationPageFlags(true);
+    p->SetOldGenerationPageFlags(true,
+                                 marking_type == MarkingBarrierType::kMajor);
   }
 }
 
@@ -186,47 +187,46 @@ void ActivateSpace(NewSpace* space) {
   }
 }
 
-void ActivateSpaces(Heap* heap) {
-  ActivateSpace(heap->old_space());
-  {
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Modification of InstructionStream page header flags requires write "
-        "access");
-    ActivateSpace(heap->code_space());
-  }
-  ActivateSpace(heap->new_space());
-  if (heap->shared_space()) {
-    ActivateSpace(heap->shared_space());
+void ActivateSpaces(Heap* heap, MarkingBarrierType marking_type) {
+  ActivateSpace(heap->old_space(), marking_type);
+  for (LargePage* p : *heap->lo_space()) {
+    p->SetOldGenerationPageFlags(true,
+                                 marking_type == MarkingBarrierType::kMajor);
   }
 
+  ActivateSpace(heap->new_space());
   for (LargePage* p : *heap->new_lo_space()) {
     p->SetYoungGenerationPageFlags(true);
     DCHECK(p->IsLargePage());
   }
 
-  for (LargePage* p : *heap->lo_space()) {
-    p->SetOldGenerationPageFlags(true);
-  }
-
   {
     CodePageHeaderModificationScope rwx_write_scope(
         "Modification of InstructionStream page header flags requires write "
         "access");
+    ActivateSpace(heap->code_space(), marking_type);
     for (LargePage* p : *heap->code_lo_space()) {
-      p->SetOldGenerationPageFlags(true);
+      p->SetOldGenerationPageFlags(true,
+                                   marking_type == MarkingBarrierType::kMajor);
     }
   }
 
-  if (heap->shared_lo_space()) {
-    for (LargePage* p : *heap->shared_lo_space()) {
-      p->SetOldGenerationPageFlags(true);
+  if (marking_type == MarkingBarrierType::kMajor) {
+    if (heap->shared_space()) {
+      ActivateSpace(heap->shared_space(), MarkingBarrierType::kMajor);
+    }
+    if (heap->shared_lo_space()) {
+      for (LargePage* p : *heap->shared_lo_space()) {
+        p->SetOldGenerationPageFlags(true, true);
+      }
     }
   }
 }
 
-void DeactivateSpace(PagedSpace* space) {
+void DeactivateSpace(PagedSpace* space, MarkingBarrierType marking_type) {
   for (Page* p : *space) {
-    p->SetOldGenerationPageFlags(false);
+    p->SetOldGenerationPageFlags(false,
+                                 marking_type == MarkingBarrierType::kMajor);
   }
 }
 
@@ -236,41 +236,46 @@ void DeactivateSpace(NewSpace* space) {
   }
 }
 
-void DeactivateSpaces(Heap* heap) {
-  DeactivateSpace(heap->old_space());
-  DeactivateSpace(heap->code_space());
-  DeactivateSpace(heap->new_space());
-  if (heap->shared_space()) {
-    DeactivateSpace(heap->shared_space());
+void DeactivateSpaces(Heap* heap, MarkingBarrierType marking_type) {
+  DeactivateSpace(heap->old_space(), marking_type);
+  for (LargePage* p : *heap->lo_space()) {
+    p->SetOldGenerationPageFlags(false,
+                                 marking_type == MarkingBarrierType::kMajor);
   }
+
+  DeactivateSpace(heap->new_space());
   for (LargePage* p : *heap->new_lo_space()) {
     p->SetYoungGenerationPageFlags(false);
     DCHECK(p->IsLargePage());
   }
-  for (LargePage* p : *heap->lo_space()) {
-    p->SetOldGenerationPageFlags(false);
-  }
+
+  DeactivateSpace(heap->code_space(), marking_type);
   for (LargePage* p : *heap->code_lo_space()) {
-    p->SetOldGenerationPageFlags(false);
+    p->SetOldGenerationPageFlags(false,
+                                 marking_type == MarkingBarrierType::kMajor);
   }
-  if (heap->shared_lo_space()) {
-    for (LargePage* p : *heap->shared_lo_space()) {
-      p->SetOldGenerationPageFlags(false);
+
+  if (marking_type == MarkingBarrierType::kMajor) {
+    if (heap->shared_space()) {
+      DeactivateSpace(heap->shared_space(), MarkingBarrierType::kMajor);
+    }
+    if (heap->shared_lo_space()) {
+      for (LargePage* p : *heap->shared_lo_space()) {
+        p->SetOldGenerationPageFlags(false, true);
+      }
     }
   }
 }
 }  // namespace
 
 // static
-void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting,
-                                 MarkingBarrierType marking_barrier_type) {
-  ActivateSpaces(heap);
+void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting) {
+  ActivateSpaces(heap, MarkingBarrierType::kMajor);
 
-  heap->safepoint()->IterateLocalHeaps(
-      [is_compacting, marking_barrier_type](LocalHeap* local_heap) {
-        local_heap->marking_barrier()->Activate(is_compacting,
-                                                marking_barrier_type);
-      });
+  heap->safepoint()->IterateLocalHeaps([is_compacting](LocalHeap* local_heap) {
+    local_heap->marking_barrier()->Activate(is_compacting,
+                                            MarkingBarrierType::kMajor);
+  });
 
   if (heap->isolate()->is_shared_space_isolate()) {
     heap->isolate()
@@ -286,6 +291,15 @@ void MarkingBarrier::ActivateAll(Heap* heap, bool is_compacting,
               });
         });
   }
+}
+
+// static
+void MarkingBarrier::ActivateYoung(Heap* heap) {
+  ActivateSpaces(heap, MarkingBarrierType::kMinor);
+
+  heap->safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
+    local_heap->marking_barrier()->Activate(false, MarkingBarrierType::kMinor);
+  });
 }
 
 void MarkingBarrier::Activate(bool is_compacting,
@@ -310,7 +324,7 @@ void MarkingBarrier::ActivateShared() {
 
 // static
 void MarkingBarrier::DeactivateAll(Heap* heap) {
-  DeactivateSpaces(heap);
+  DeactivateSpaces(heap, MarkingBarrierType::kMajor);
 
   heap->safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
     local_heap->marking_barrier()->Deactivate();
@@ -333,6 +347,15 @@ void MarkingBarrier::DeactivateAll(Heap* heap) {
               });
         });
   }
+}
+
+// static
+void MarkingBarrier::DeactivateYoung(Heap* heap) {
+  DeactivateSpaces(heap, MarkingBarrierType::kMinor);
+
+  heap->safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
+    local_heap->marking_barrier()->Deactivate();
+  });
 }
 
 void MarkingBarrier::Deactivate() {
@@ -364,6 +387,13 @@ void MarkingBarrier::PublishAll(Heap* heap) {
               });
         });
   }
+}
+
+// static
+void MarkingBarrier::PublishYoung(Heap* heap) {
+  heap->safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
+    local_heap->marking_barrier()->PublishIfNeeded();
+  });
 }
 
 void MarkingBarrier::PublishIfNeeded() {

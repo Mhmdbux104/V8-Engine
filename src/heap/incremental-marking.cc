@@ -279,8 +279,7 @@ void IncrementalMarking::StartMarkingMajor() {
   is_marking_ = true;
   heap_->SetIsMarkingFlag(true);
 
-  MarkingBarrier::ActivateAll(heap(), is_compacting_,
-                              MarkingBarrierType::kMajor);
+  MarkingBarrier::ActivateAll(heap(), is_compacting_);
   isolate()->traced_handles()->SetIsMarking(true);
 
   StartBlackAllocation();
@@ -329,7 +328,7 @@ void IncrementalMarking::StartMarkingMinor() {
   heap_->SetIsMarkingFlag(true);
   heap_->SetIsMinorMarkingFlag(true);
 
-  MarkingBarrier::ActivateAll(heap(), false, MarkingBarrierType::kMinor);
+  MarkingBarrier::ActivateYoung(heap());
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MS_MARK_INCREMENTAL_SEED);

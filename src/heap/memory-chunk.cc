@@ -141,11 +141,11 @@ size_t MemoryChunk::CommittedPhysicalMemory() const {
   return active_system_pages_->Size(MemoryAllocator::GetCommitPageSizeBits());
 }
 
-void MemoryChunk::SetOldGenerationPageFlags(bool is_marking) {
-  if (is_marking) {
+void MemoryChunk::SetOldGenerationPageFlags(bool is_marking,
+                                            bool is_major_marking) {
+  if (is_marking && is_major_marking) {
     SetFlag(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
     SetFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunk::INCREMENTAL_MARKING);
   } else {
     if (owner_identity() == SHARED_SPACE ||
         owner_identity() == SHARED_LO_SPACE) {
@@ -157,6 +157,11 @@ void MemoryChunk::SetOldGenerationPageFlags(bool is_marking) {
       ClearFlag(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
       SetFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
     }
+  }
+
+  if (is_marking) {
+    SetFlag(MemoryChunk::INCREMENTAL_MARKING);
+  } else {
     ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
   }
 }

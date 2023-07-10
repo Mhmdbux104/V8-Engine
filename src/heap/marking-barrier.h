@@ -34,10 +34,13 @@ class MarkingBarrier {
   void DeactivateShared();
   void PublishSharedIfNeeded();
 
-  static void ActivateAll(Heap* heap, bool is_compacting,
-                          MarkingBarrierType marking_barrier_type);
+  static void ActivateAll(Heap* heap, bool is_compacting);
   static void DeactivateAll(Heap* heap);
   V8_EXPORT_PRIVATE static void PublishAll(Heap* heap);
+
+  static void ActivateYoung(Heap* heap);
+  static void DeactivateYoung(Heap* heap);
+  V8_EXPORT_PRIVATE static void PublishYoung(Heap* heap);
 
   void Write(HeapObject host, HeapObjectSlot, HeapObject value);
   void Write(InstructionStream host, RelocInfo*, HeapObject value);

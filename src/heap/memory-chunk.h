@@ -74,7 +74,7 @@ class MemoryChunk : public BasicMemoryChunk {
 
   size_t buckets() const { return SlotSet::BucketsForSize(size()); }
 
-  void SetOldGenerationPageFlags(bool is_marking);
+  void SetOldGenerationPageFlags(bool is_marking, bool is_major_marking);
   void SetYoungGenerationPageFlags(bool is_marking);
 
   static inline void MoveExternalBackingStoreBytes(
