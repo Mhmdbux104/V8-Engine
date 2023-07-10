@@ -16,6 +16,98 @@
       "message": "@tebbi@chromium.org: Please component-review src/compiler and help out with the comment I tagged you on. 😊",
       "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4747c392_5396f414",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-10T12:23:16Z",
+      "side": 1,
+      "message": "Copy-paste mistake?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f811ed_b8610ca2",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-10T12:23:16Z",
+      "side": 1,
+      "message": "I\u0027d recommend using a `SmallVector` for this, to avoid memory allocation in the common case.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635f9f34_9d18435e",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-10T12:23:16Z",
+      "side": 1,
+      "message": "`ProjectionOp` already has a check that the input has a corresponding output of the right type, so maybe this check is not too necessary. In particular, it checks that that the input really has (at least) 2 outputs. It\u0027s a bit more permissive than this check, but could be good enough.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 16
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8670d32_76c4ac10",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-10T12:23:16Z",
+      "side": 1,
+      "message": "Generally, using `ZoneVector` has the advantage of better memory statistics. It doesn\u0027t really matter here, but maybe for consistency? But it should use `__ phase_zone()`. Accessing such assembler stuff during construction is (surprisingly 😊) safe, because it comes from `GraphVisitor\u003c\u003e`, which is an earlier base class of `Assembler` than the reducer stack.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "8b904b43f7679131fed60d6be60cd9a9229b0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
