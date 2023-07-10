@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d3ede3_e76f2a6a",
+        "filename": "src/heap/base/incremental-marking-schedule.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-10T20:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321b1670_a37ab949",
+      "range": {
+        "startLine": 21,
+        "startChar": 39,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "afdc0a00bc5a5b8ae284b45119e3996df399e17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3729dd07_97fabae6",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-10T19:54:26Z",
       "side": 1,
       "message": "nit: Should we state that the concurrently marked bytes may not be accurate? Since we only know about bytes the concurrent markers reported to the schedule but not all bytes are guaranteed to have been reported.\n(same for `GetConcurrentlyMarkedBytes`)",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "afdc0a00bc5a5b8ae284b45119e3996df399e17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f385b125_fef05fea",
+        "filename": "src/heap/base/incremental-marking-schedule.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-10T20:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3729dd07_97fabae6",
       "range": {
         "startLine": 65,
         "startChar": 17,
