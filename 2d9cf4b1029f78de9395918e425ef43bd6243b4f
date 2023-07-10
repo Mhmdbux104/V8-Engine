@@ -33,6 +33,24 @@
       "message": "why unique ptr? either lifetime matches or we should take a non owning ref.",
       "revId": "2d9cf4b1029f78de9395918e425ef43bd6243b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aaa4e65_b2936229",
+        "filename": "src/heap/marking-barrier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-10T19:38:42Z",
+      "side": 1,
+      "message": "Before this CL we owned two Locals that were kept around for as long as the marking barrier existed, 1 for minor ms and 1 for full GC. We would choose between them when activating the barrier.\nNow we own a single Local and only while the barrier is active. I think this is an improvement.\nI considered using a non owning ref to the collector\u0027s main thread Local, but the barrier currently assumes that we have a Local to a single MarkingWorklist, not to the whole MarkingWorklists class, and I don\u0027t want to change that.\nTherefore, I think we need to own the Local (same as we used to) and can\u0027t use a non owning ref.\n\nRe lifetime, the marking barrier exists as long as the local heap exists, but I want the worklists (at least for MinorMS) to exist only during the GC, so lifetime doesn\u0027t match anymore.",
+      "parentUuid": "652431e6_78830506",
+      "revId": "2d9cf4b1029f78de9395918e425ef43bd6243b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
