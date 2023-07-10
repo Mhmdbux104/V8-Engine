@@ -16,6 +16,29 @@
       "message": "I\u0027ve gotta admit, Variables + the new Assembler DSL are pretty nice :D",
       "revId": "bef371297a75bb47a50568fc442ee95c53cafd5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c52a1f_c6d7ee00",
+        "filename": "src/compiler/turboshaft/select-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-10T08:54:51Z",
+      "side": 1,
+      "message": "nit: Including the assembler macros header will also provide a `__` for the assembler, in case you wanna use that.",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "bef371297a75bb47a50568fc442ee95c53cafd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
