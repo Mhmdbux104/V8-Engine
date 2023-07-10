@@ -16,6 +16,69 @@
       "message": "Please take another look. I added comments on the scheduling class and a basic unit test.",
       "revId": "afdc0a00bc5a5b8ae284b45119e3996df399e17f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "babee91f_cb33ba4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-10T19:54:26Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "afdc0a00bc5a5b8ae284b45119e3996df399e17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321b1670_a37ab949",
+        "filename": "src/heap/base/incremental-marking-schedule.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-10T19:54:26Z",
+      "side": 1,
+      "message": "nit: This one should be all bytes marked by the mutator thread while `AddConcurrentlyMarkedBytes` takes just the diff since the last call. Can we give the parameters a different name to reflect that?",
+      "range": {
+        "startLine": 21,
+        "startChar": 39,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "afdc0a00bc5a5b8ae284b45119e3996df399e17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3729dd07_97fabae6",
+        "filename": "src/heap/base/incremental-marking-schedule.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-10T19:54:26Z",
+      "side": 1,
+      "message": "nit: Should we state that the concurrently marked bytes may not be accurate? Since we only know about bytes the concurrent markers reported to the schedule but not all bytes are guaranteed to have been reported.\n(same for `GetConcurrentlyMarkedBytes`)",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "afdc0a00bc5a5b8ae284b45119e3996df399e17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
