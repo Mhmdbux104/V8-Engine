@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385e6573_1f70d065",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-11T12:09:20Z",
+      "side": 1,
+      "message": "this mutates `index`, right? Do we need a temp instead?",
+      "range": {
+        "startLine": 693,
+        "startChar": 11,
+        "endLine": 693,
+        "endChar": 16
+      },
+      "revId": "07bdf5f2c7c9c4bd5f385a6fc04609d14d38f2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
