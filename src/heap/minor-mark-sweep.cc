@@ -426,7 +426,9 @@ void MinorMarkSweepCollector::PerformWrapperTracing() {
   if (!cpp_heap) return;
 
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_MARK_EMBEDDER_TRACING);
-  cpp_heap->AdvanceTracing(std::numeric_limits<double>::infinity());
+  const auto result =
+      cpp_heap->AdvanceTracing(std::numeric_limits<double>::infinity());
+  CHECK_EQ(result, CppHeap::StepResult::kMarkingDone);
 }
 
 MinorMarkSweepCollector::~MinorMarkSweepCollector() = default;

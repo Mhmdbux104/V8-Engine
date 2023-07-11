@@ -56,6 +56,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
     const bool resume_on_exit_;
   };
 
+  using StepResult = ::heap::base::IncrementalMarkingSchedule::StepResult;
+
   virtual ~MarkerBase();
 
   MarkerBase(const MarkerBase&) = delete;
@@ -74,10 +76,7 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   // Makes marking progress.  A `marked_bytes_limit` of 0 means that the limit
   // is determined by the internal marking scheduler.
-  //
-  // TODO(chromium:1056170): Remove TimeDelta argument when unified heap no
-  // longer uses it.
-  bool AdvanceMarkingWithLimits(
+  StepResult AdvanceMarkingWithLimits(
       v8::base::TimeDelta = kMaximumIncrementalStepDuration,
       size_t marked_bytes_limit = 0);
 

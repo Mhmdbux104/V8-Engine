@@ -71,12 +71,6 @@ bool DrainWorklistWithBytesAndTimeDeadline(BasicMarkingState& marking_state,
       worklist_local, callback);
 }
 
-size_t GetNextIncrementalStepDuration(
-    heap::base::IncrementalMarkingSchedule& schedule, HeapBase& heap) {
-  return schedule.GetNextIncrementalStepDuration(
-      heap.stats_collector()->allocated_object_size());
-}
-
 }  // namespace
 
 constexpr v8::base::TimeDelta MarkerBase::kMaximumIncrementalStepDuration;
@@ -312,9 +306,13 @@ void MarkerBase::FinishMarking(StackState stack_state) {
   {
     StatsCollector::EnabledScope stats_scope(heap().stats_collector(),
                                              StatsCollector::kAtomicMark);
-    CHECK(AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX));
+    const auto result =
+        AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX);
+    CHECK_EQ(result, StepResult::kMarkingDone);
     if (JoinConcurrentMarkingIfNeeded()) {
-      CHECK(AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX));
+      const auto result =
+          AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX);
+      CHECK_EQ(result, StepResult::kMarkingDone);
     }
     mutator_marking_state_.Publish();
   }
@@ -507,8 +505,7 @@ bool MarkerBase::IncrementalMarkingStep(StackState stack_state) {
     mutator_marking_state_.FlushNotFullyConstructedObjects();
   }
   config_.stack_state = stack_state;
-
-  return AdvanceMarkingWithLimits();
+  return AdvanceMarkingWithLimits() == StepResult::kMarkingDone;
 }
 
 void MarkerBase::AdvanceMarkingOnAllocation() {
@@ -516,7 +513,9 @@ void MarkerBase::AdvanceMarkingOnAllocation() {
                                            StatsCollector::kIncrementalMark);
   StatsCollector::EnabledScope nested_scope(heap().stats_collector(),
                                             StatsCollector::kMarkOnAllocation);
-  if (AdvanceMarkingWithLimits()) {
+  const auto result =
+      AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX);
+  if (result == StepResult::kMarkingDone) {
     // Schedule another incremental task for finalizing without a stack.
     ScheduleIncrementalMarkingTask();
   }
@@ -541,30 +540,43 @@ void MarkerBase::NotifyConcurrentMarkingOfWorkIfNeeded(
   }
 }
 
-bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
-                                          size_t marked_bytes_limit) {
-  bool is_done = false;
+MarkerBase::StepResult MarkerBase::AdvanceMarkingWithLimits(
+    v8::base::TimeDelta max_duration, size_t marked_bytes_limit) {
+  StepResult result = StepResult::kMoreWorkToDo;
   if (!main_marking_disabled_for_testing_) {
     if (marked_bytes_limit == 0) {
-      marked_bytes_limit = mutator_marking_state_.marked_bytes() +
-                           GetNextIncrementalStepDuration(schedule_, heap_);
+      const auto [schedule_max_marked_bytes, behind_schedule] =
+          schedule_.GetNextIncrementalStepDuration(
+              heap_.stats_collector()->allocated_object_size());
+      if (!behind_schedule) {
+        // TODO(v8:14140): This currently ignores the fact that not all
+        // worklists are equal for cppgc. E.g., it makes sense to process
+        // `concurrent_marking_bailout_worklist()` even when being ahead of the
+        // schedule.
+        result = StepResult::kNoImmediateWorkToDo;
+      }
+      marked_bytes_limit =
+          mutator_marking_state_.marked_bytes() + schedule_max_marked_bytes;
     }
     StatsCollector::EnabledScope deadline_scope(
         heap().stats_collector(),
         StatsCollector::kMarkTransitiveClosureWithDeadline, "deadline_ms",
         max_duration.InMillisecondsF());
     const auto deadline = v8::base::TimeTicks::Now() + max_duration;
-    is_done = ProcessWorklistsWithDeadline(marked_bytes_limit, deadline);
+    bool is_done = ProcessWorklistsWithDeadline(marked_bytes_limit, deadline);
     if (is_done && VisitCrossThreadPersistentsIfNeeded()) {
       // Both limits are absolute and hence can be passed along without further
       // adjustment.
       is_done = ProcessWorklistsWithDeadline(marked_bytes_limit, deadline);
     }
+    if (is_done) {
+      result = StepResult::kMarkingDone;
+    }
     schedule_.UpdateMutatorThreadMarkedBytes(
         mutator_marking_state_.marked_bytes());
   }
   mutator_marking_state_.Publish();
-  if (!is_done) {
+  if (result != StepResult::kMarkingDone) {
     // If marking is atomic, |is_done| should always be true.
     DCHECK_NE(MarkingConfig::MarkingType::kAtomic, config_.marking_type);
     ScheduleIncrementalMarkingTask();
@@ -573,7 +585,7 @@ bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
       concurrent_marker_->NotifyIncrementalMutatorStepCompleted();
     }
   }
-  return is_done;
+  return result;
 }
 
 bool MarkerBase::ProcessWorklistsWithDeadline(

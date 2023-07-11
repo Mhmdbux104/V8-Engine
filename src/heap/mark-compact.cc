@@ -1930,15 +1930,13 @@ bool MarkCompactCollector::ProcessEphemerons() {
 
   // Drain marking worklist and push discovered ephemerons into
   // discovered_ephemerons.
-  size_t objects_processed;
-  std::tie(std::ignore, objects_processed) =
+  const auto result =
       ProcessMarkingWorklist(v8::base::TimeDelta::Max(), SIZE_MAX,
                              MarkingWorklistProcessingMode::kDefault);
-
   // As soon as a single object was processed and potentially marked another
   // object we need another iteration. Otherwise we might miss to apply
   // ephemeron semantics on it.
-  if (objects_processed > 0) another_ephemeron_iteration = true;
+  if (result.objects_processed > 0) another_ephemeron_iteration = true;
 
   // Drain discovered_ephemerons (filled in the drain MarkingWorklist-phase
   // before) and push ephemerons where key and value are still unreachable into
@@ -2055,7 +2053,9 @@ void MarkCompactCollector::PerformWrapperTracing() {
   if (!cpp_heap) return;
 
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_TRACING);
-  cpp_heap->AdvanceTracing(std::numeric_limits<double>::infinity());
+  const auto result =
+      cpp_heap->AdvanceTracing(std::numeric_limits<double>::infinity());
+  CHECK_EQ(result, CppHeap::StepResult::kMarkingDone);
 }
 
 namespace {
@@ -2064,7 +2064,8 @@ constexpr size_t kDeadlineCheckInterval = 128u;
 
 }  // namespace
 
-std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
+MarkCompactCollector::ProcessWorklistResult
+MarkCompactCollector::ProcessMarkingWorklist(
     v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
     MarkingWorklistProcessingMode mode) {
   HeapObject object;
@@ -2073,6 +2074,7 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
   bool is_per_context_mode = local_marking_worklists_->IsPerContextMode();
   Isolate* const isolate = heap_->isolate();
   const auto start = v8::base::TimeTicks::Now();
+  bool is_done = true;
   PtrComprCageBase cage_base(isolate);
   CodePageHeaderModificationScope rwx_write_scope(
       "Marking of InstructionStream objects require write access to "
@@ -2129,13 +2131,18 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
                   "kDeadlineCheckInterval must be power of 2");
     if ((objects_processed & kDeadlineCheckInterval) == 0 &&
         ((v8::base::TimeTicks::Now() - start) > max_duration)) {
+      is_done = false;
       break;
     }
     if (bytes_processed >= max_bytes_to_process) {
+      is_done = false;
       break;
     }
   }
-  return std::make_pair(bytes_processed, objects_processed);
+  return {
+      .bytes_processed = bytes_processed,
+      .objects_processed = objects_processed,
+      .result = is_done ? StepResult::kMarkingDone : StepResult::kMoreWorkToDo};
 }
 
 bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {

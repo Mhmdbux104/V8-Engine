@@ -7,6 +7,7 @@
 #include <inttypes.h>
 
 #include "src/base/logging.h"
+#include "src/base/platform/time.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
@@ -490,20 +491,21 @@ void IncrementalMarking::UpdateMarkedBytesAfterScavenge(
       std::min(main_thread_marked_bytes_, dead_bytes_in_new_space);
 }
 
-void IncrementalMarking::EmbedderStep(double expected_duration_ms,
-                                      double* duration_ms) {
+IncrementalMarking::StepResult IncrementalMarking::EmbedderStep(
+    double expected_duration_ms, double* duration_ms) {
   DCHECK(IsMarking());
   auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
   DCHECK_NOT_NULL(cpp_heap);
   if (!cpp_heap->incremental_marking_supported()) {
     *duration_ms = 0.0;
-    return;
+    return StepResult::kMarkingDone;
   }
 
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_EMBEDDER_TRACING);
-  const double start = heap_->MonotonicallyIncreasingTimeInMs();
-  cpp_heap->AdvanceTracing(expected_duration_ms);
-  *duration_ms = heap_->MonotonicallyIncreasingTimeInMs() - start;
+  const auto start = v8::base::TimeTicks::Now();
+  const auto result = cpp_heap->AdvanceTracing(expected_duration_ms);
+  *duration_ms = (v8::base::TimeTicks::Now() - start).InMillisecondsF();
+  return result;
 }
 
 bool IncrementalMarking::Stop() {
@@ -661,21 +663,22 @@ bool IncrementalMarking::TryInitializeTaskTimeout() {
   }
 }
 
-size_t IncrementalMarking::GetScheduledBytes(StepOrigin step_origin) {
+std::pair<size_t, bool> IncrementalMarking::GetScheduledBytes(
+    StepOrigin step_origin) {
   FetchBytesMarkedConcurrently();
   // TODO(v8:14140): Consider the size including young generation here as well
   // as the full marker marks both the young and old generations.
-  const size_t max_bytes_to_process =
+  const auto result =
       schedule_->GetNextIncrementalStepDuration(OldGenerationSizeOfObjects());
   if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
     const auto step_info = schedule_->GetCurrentStepInfo();
+    DCHECK_EQ(result.second, step_info.scheduled_delta_bytes() <= 0);
     isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Schedule: %zuKB to mark, origin: %s, elapsed: "
         "%.1f, marked: %zuKB (mutator: %zuKB, concurrent %zuKB), expected "
         "marked: %zuKB, estimated live: %zuKB, schedule delta: %+" PRIi64
         "KB\n",
-        max_bytes_to_process / KB,
-        step_origin == StepOrigin::kV8 ? "v8" : "task",
+        result.first / KB, step_origin == StepOrigin::kV8 ? "v8" : "task",
         step_info.elapsed_time.InMillisecondsF(), step_info.marked_bytes() / KB,
         step_info.mutator_marked_bytes / KB,
         step_info.concurrent_marked_bytes / KB,
@@ -683,14 +686,34 @@ size_t IncrementalMarking::GetScheduledBytes(StepOrigin step_origin) {
         step_info.estimated_live_bytes / KB,
         step_info.scheduled_delta_bytes() / KB);
   }
-  return max_bytes_to_process;
+  return result;
 }
 
-void IncrementalMarking::AdvanceAndFinalizeIfComplete() {
-  const size_t max_bytes_to_process = GetScheduledBytes(StepOrigin::kTask);
-  Step(kMaxStepSizeOnTask, max_bytes_to_process, StepOrigin::kTask);
+IncrementalMarking::StepResult
+IncrementalMarking::AdvanceAndFinalizeIfComplete() {
+  const auto [max_bytes_to_process, v8_behind_schedule] =
+      GetScheduledBytes(StepOrigin::kTask);
+  StepResult v8_result;
+  StepResult embedder_result;
+  std::tie(v8_result, embedder_result) =
+      Step(kMaxStepSizeOnTask, max_bytes_to_process, StepOrigin::kTask);
+  // If V8 was not behind schedule and we are not done, then there's no
+  // immediate work to do.
+  if (v8_result != StepResult::kMarkingDone && !v8_behind_schedule) {
+    v8_result = StepResult::kNoImmediateWorkToDo;
+  }
   heap()->FinalizeIncrementalMarkingIfComplete(
       GarbageCollectionReason::kFinalizeMarkingViaTask);
+  if (v8_result == StepResult::kMarkingDone &&
+      embedder_result == StepResult::kMarkingDone) {
+    return StepResult::kMarkingDone;
+  } else if (v8_result == StepResult::kMoreWorkToDo ||
+             embedder_result == StepResult::kMoreWorkToDo) {
+    return StepResult::kMoreWorkToDo;
+  }
+  // A combination of StepResult::kNoImmediateWorkToDo and
+  // StepResult::kMarkingDone. We merge these as saying no immediate work to do.
+  return StepResult::kNoImmediateWorkToDo;
 }
 
 void IncrementalMarking::AdvanceAndFinalizeIfNecessary() {
@@ -720,7 +743,7 @@ void IncrementalMarking::AdvanceOnAllocation() {
     return;
   }
 
-  const size_t max_bytes_to_process = GetScheduledBytes(StepOrigin::kV8);
+  const size_t max_bytes_to_process = GetScheduledBytes(StepOrigin::kV8).first;
   Step(kMaxStepSizeOnAllocation, max_bytes_to_process, StepOrigin::kV8);
 
   if (IsMajorMarkingComplete()) {
@@ -760,9 +783,9 @@ void IncrementalMarking::FetchBytesMarkedConcurrently() {
   }
 }
 
-void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
-                              size_t max_bytes_to_process,
-                              StepOrigin step_origin) {
+std::pair<IncrementalMarking::StepResult, IncrementalMarking::StepResult>
+IncrementalMarking::Step(v8::base::TimeDelta max_duration,
+                         size_t max_bytes_to_process, StepOrigin step_origin) {
   NestedTimedHistogramScope incremental_marking_scope(
       isolate()->counters()->gc_incremental_marking());
   TRACE_EVENT1("v8", "V8.GCIncrementalMarking", "epoch",
@@ -803,20 +826,21 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
   // This ignores that case where the embedder finds new V8-side objects. The
   // assumption is that large graphs are well connected and can mostly be
   // processed on their own. For small graphs, helping is not necessary.
-  std::tie(v8_bytes_processed, std::ignore) =
-      major_collector_->ProcessMarkingWorklist(
-          max_duration, max_bytes_to_process,
-          MarkCompactCollector::MarkingWorklistProcessingMode::kDefault);
+  const auto v8_result = major_collector_->ProcessMarkingWorklist(
+      max_duration, max_bytes_to_process,
+      MarkCompactCollector::MarkingWorklistProcessingMode::kDefault);
+  v8_bytes_processed = v8_result.bytes_processed;
   main_thread_marked_bytes_ += v8_bytes_processed;
   schedule_->UpdateMutatorThreadMarkedBytes(main_thread_marked_bytes_);
-  const double v8_time = heap_->MonotonicallyIncreasingTimeInMs() - start;
-  if (heap_->cpp_heap() && (v8_time < max_duration.InMillisecondsF())) {
+  const double v8_duration = heap_->MonotonicallyIncreasingTimeInMs() - start;
+  StepResult embedder_result = StepResult::kMarkingDone;
+  if (heap_->cpp_heap() && (v8_duration < max_duration.InMillisecondsF())) {
     // The CppHeap only gets the remaining slice and not the exact same time.
     // This is fine because CppHeap will schedule its own incremental steps. We
     // want to help out here to be able to fully finalize when all worklists
     // have been drained.
-    embedder_time_ms = max_duration.InMillisecondsF() - v8_time;
-    EmbedderStep(embedder_time_ms, &embedder_duration_ms);
+    embedder_time_ms = max_duration.InMillisecondsF() - v8_duration;
+    embedder_result = EmbedderStep(embedder_time_ms, &embedder_duration_ms);
   }
 
   if (v8_flags.concurrent_marking) {
@@ -825,11 +849,10 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
         GarbageCollector::MARK_COMPACTOR);
   }
 
-  const double current_time = heap_->MonotonicallyIncreasingTimeInMs();
-  const double v8_duration = current_time - start - embedder_duration_ms;
   heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
 
   if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
+    const double current_time = heap_->MonotonicallyIncreasingTimeInMs();
     isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Marking speed %.fMB/s\n",
         heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond() *
@@ -843,6 +866,7 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
         embedder_duration_ms, embedder_time_ms, current_time - start,
         max_duration.InMillisecondsF());
   }
+  return {v8_result.result, embedder_result};
 }
 
 Isolate* IncrementalMarking::isolate() const { return heap_->isolate(); }

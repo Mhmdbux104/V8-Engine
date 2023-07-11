@@ -23,6 +23,19 @@ namespace heap::base {
 //   -> MarkSynchronously(GetNextIncrementalStepDuration(estimated_live_size))
 class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
  public:
+  // The result of an incremental marking step.
+  enum class StepResult {
+    // There's more immediate work to do wrt to the underlying schedule.
+    // Schedule another step asap to keep running within deadlines.
+    kMoreWorkToDo,
+    // There's no immediate work to do wrt to the underlying schedule. A next
+    // step may be delayed.
+    kNoImmediateWorkToDo,
+    // Marking is fully done and it is beneficial to finalize the current GC
+    // cycle.
+    kMarkingDone,
+  };
+
   struct StepInfo final {
     size_t mutator_marked_bytes = 0;
     size_t concurrent_marked_bytes = 0;
@@ -73,7 +86,11 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
 
   // Computes the next step duration based on reported marked bytes and the
   // current `estimated_live_bytes`.
-  size_t GetNextIncrementalStepDuration(size_t estimated_live_bytes);
+  //
+  // Returns the computed step size and whether the schedule was actually behind
+  // the schedule.
+  std::pair<size_t, bool> GetNextIncrementalStepDuration(
+      size_t estimated_live_bytes);
 
   // Returns the step info for the current step. This function is most useful
   // after calling `GetNextIncrementalStepDuration()` to report scheduling

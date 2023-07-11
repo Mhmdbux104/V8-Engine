@@ -22,6 +22,13 @@ const v8::base::TimeDelta kHalfEstimatedMarkingTime =
         IncrementalMarkingSchedule::kEstimatedMarkingTime.InMillisecondsF() *
         0.5);
 
+size_t GetNextIncrementalStepDuration(IncrementalMarkingSchedule& schedule,
+                                      size_t estimated_live_bytes) {
+  const auto [max_marking_bytes, behind_schedule] =
+      schedule.GetNextIncrementalStepDuration(estimated_live_bytes);
+  return max_marking_bytes;
+}
+
 }  // namespace
 
 TEST_F(IncrementalMarkingScheduleTest, FirstStepReturnsDefaultDuration) {
@@ -29,7 +36,7 @@ TEST_F(IncrementalMarkingScheduleTest, FirstStepReturnsDefaultDuration) {
   schedule.NotifyIncrementalMarkingStart();
   schedule.SetElapsedTimeForTesting(v8::base::TimeDelta::FromMilliseconds(0));
   EXPECT_EQ(IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep,
-            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+            GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize));
 }
 
 // If marking is not behind schedule and very small time passed between steps
@@ -42,7 +49,7 @@ TEST_F(IncrementalMarkingScheduleTest, NoTimePassedReturnsMinimumDuration) {
       IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep);
   schedule.SetElapsedTimeForTesting(v8::base::TimeDelta::FromMilliseconds(0));
   EXPECT_EQ(IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep,
-            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+            GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize));
 }
 
 TEST_F(IncrementalMarkingScheduleTest, OracleDoesntExccedMaximumStepDuration) {
@@ -54,7 +61,7 @@ TEST_F(IncrementalMarkingScheduleTest, OracleDoesntExccedMaximumStepDuration) {
   schedule.SetElapsedTimeForTesting(
       IncrementalMarkingSchedule::kEstimatedMarkingTime);
   EXPECT_EQ(kEstimatedLiveSize - kMarkedBytes,
-            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+            GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize));
 }
 
 TEST_F(IncrementalMarkingScheduleTest, AheadOfScheduleReturnsMinimumDuration) {
@@ -66,7 +73,7 @@ TEST_F(IncrementalMarkingScheduleTest, AheadOfScheduleReturnsMinimumDuration) {
   schedule.AddConcurrentlyMarkedBytes(0.6 * kEstimatedLiveSize);
   schedule.SetElapsedTimeForTesting(kHalfEstimatedMarkingTime);
   EXPECT_EQ(IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep,
-            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+            GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize));
 }
 
 TEST_F(IncrementalMarkingScheduleTest, BehindScheduleReturnsCorrectDuration) {
@@ -76,15 +83,15 @@ TEST_F(IncrementalMarkingScheduleTest, BehindScheduleReturnsCorrectDuration) {
   schedule.AddConcurrentlyMarkedBytes(0.25 * kEstimatedLiveSize);
   schedule.SetElapsedTimeForTesting(kHalfEstimatedMarkingTime);
   EXPECT_EQ(0.15 * kEstimatedLiveSize,
-            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+            GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize));
   schedule.AddConcurrentlyMarkedBytes(0.05 * kEstimatedLiveSize);
   schedule.SetElapsedTimeForTesting(kHalfEstimatedMarkingTime);
   EXPECT_EQ(0.1 * kEstimatedLiveSize,
-            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+            GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize));
   schedule.AddConcurrentlyMarkedBytes(0.05 * kEstimatedLiveSize);
   schedule.SetElapsedTimeForTesting(kHalfEstimatedMarkingTime);
   EXPECT_EQ(0.05 * kEstimatedLiveSize,
-            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+            GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize));
 }
 
 TEST_F(IncrementalMarkingScheduleTest, GetCurrentStepInfo) {
@@ -93,7 +100,7 @@ TEST_F(IncrementalMarkingScheduleTest, GetCurrentStepInfo) {
   schedule.UpdateMutatorThreadMarkedBytes(0.3 * kEstimatedLiveSize);
   schedule.AddConcurrentlyMarkedBytes(0.4 * kEstimatedLiveSize);
   schedule.SetElapsedTimeForTesting(kHalfEstimatedMarkingTime);
-  schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize);
+  GetNextIncrementalStepDuration(schedule, kEstimatedLiveSize);
   const auto step_info = schedule.GetCurrentStepInfo();
   EXPECT_EQ(step_info.elapsed_time, kHalfEstimatedMarkingTime);
   EXPECT_EQ(step_info.mutator_marked_bytes, 0.3 * kEstimatedLiveSize);

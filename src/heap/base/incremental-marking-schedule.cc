@@ -45,7 +45,8 @@ IncrementalMarkingSchedule::GetCurrentStepInfo() const {
   return current_step_;
 }
 
-size_t IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
+std::pair<size_t, bool>
+IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
     size_t estimated_live_bytes) {
   last_estimated_live_bytes_ = estimated_live_bytes;
   DCHECK(!incremental_marking_start_time_.IsNull());
@@ -62,7 +63,7 @@ size_t IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
                    .elapsed_time = elapsed_time};
   if (expected_marked_bytes < actual_marked_bytes) {
     // Marking is ahead of schedule, incremental marking should do the minimum.
-    return kMinimumMarkedBytesPerIncrementalStep;
+    return {kMinimumMarkedBytesPerIncrementalStep, false};
   }
   // Assuming marking will take |kEstimatedMarkingTime|, overall there will
   // be |estimated_live_bytes| live bytes to mark, and that marking speed is
@@ -71,8 +72,9 @@ size_t IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
   // denoted as |expected_marked_bytes|.  If |actual_marked_bytes| is less,
   // i.e. marking is behind schedule, incremental marking should help "catch
   // up" by marking (|expected_marked_bytes| - |actual_marked_bytes|).
-  return std::max(kMinimumMarkedBytesPerIncrementalStep,
-                  expected_marked_bytes - actual_marked_bytes);
+  return {std::max(kMinimumMarkedBytesPerIncrementalStep,
+                   expected_marked_bytes - actual_marked_bytes),
+          true};
 }
 
 constexpr double
