@@ -496,6 +496,34 @@ Object JSObject::RawFastPropertyAtSwap(FieldIndex index, Object value,
   return property_array().Swap(index.outobject_array_index(), value, tag);
 }
 
+Object JSObject::RawFastInobjectPropertyAtCompareAndSwap(FieldIndex index,
+                                                         Object expected,
+                                                         Object value,
+                                                         bool& compare_equal,
+                                                         SeqCstAccessTag tag) {
+  DCHECK(index.is_inobject());
+  DCHECK(value.IsShared());
+  Object previous_value = SEQ_CST_COMPARE_AND_SWAP_FIELD(
+      *this, index.offset(), expected, value, compare_equal);
+  CONDITIONAL_WRITE_BARRIER(*this, index.offset(), value, UPDATE_WRITE_BARRIER);
+  return previous_value;
+}
+
+Object JSObject::RawFastPropertyAtCompareAndSwapInternal(FieldIndex index,
+                                                         Object expected,
+                                                         Object value,
+                                                         bool& compare_equal,
+                                                         SeqCstAccessTag tag) {
+  if (index.is_inobject()) {
+    return RawFastInobjectPropertyAtCompareAndSwap(index, expected, value,
+                                                   compare_equal, tag);
+  }
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return property_array().CompareAndSwap(cage_base,
+                                         index.outobject_array_index(),
+                                         expected, value, compare_equal, tag);
+}
+
 int JSObject::GetInObjectPropertyOffset(int index) {
   return map().GetInObjectPropertyOffset(index);
 }
