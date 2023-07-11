@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d666f3e_dc27b2d3",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-11T11:54:21Z",
+      "side": 1,
+      "message": "Should we take over a todo that is 7 years old or just delete it?\nI feel inclined to delete it.",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
