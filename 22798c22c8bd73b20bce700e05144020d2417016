@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3e9a80_a5c41da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-11T14:56:52Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "22798c22c8bd73b20bce700e05144020d2417016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c481a1ad_4116ec8f",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-11T14:56:52Z",
+      "side": 1,
+      "message": "Would `UNREACHABLE` be more appropriate here?",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 19
+      },
+      "revId": "22798c22c8bd73b20bce700e05144020d2417016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
