@@ -8,16 +8,19 @@
 #include "src/base/platform/time.h"
 #include "src/execution/isolate.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/heap/base/incremental-marking-schedule.h"
+#include "src/heap/cppgc-js/cpp-heap.h"
+#include "src/heap/cppgc/marker.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking.h"
 #include "src/init/v8.h"
+#include "src/tasks/cancelable-task.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
-class IncrementalMarkingJob::Task : public CancelableTask {
+class IncrementalMarkingJob::Task final : public CancelableTask {
  public:
   Task(Isolate* isolate, IncrementalMarkingJob* job, StackState stack_state)
       : CancelableTask(isolate),
@@ -36,32 +39,55 @@ class IncrementalMarkingJob::Task : public CancelableTask {
   const StackState stack_state_;
 };
 
-IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap) V8_NOEXCEPT
+IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
     : heap_(heap),
       foreground_task_runner_(V8::GetCurrentPlatform()->GetForegroundTaskRunner(
           reinterpret_cast<v8::Isolate*>(heap->isolate()))) {}
 
-void IncrementalMarkingJob::ScheduleTask() {
+namespace {
+
+constexpr v8::base::TimeDelta kTaskDelayForNoImmediateWork =
+    v8::base::TimeDelta::FromMilliseconds(16);
+
+constexpr size_t kNumOfBailoutObjectsForNormalTask = 512;
+
+}  // namespace
+
+void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
   base::MutexGuard guard(&mutex_);
 
-  if (is_task_pending_ || heap_->IsTearingDown() ||
-      !v8_flags.incremental_marking_task) {
+  if (pending_task_.has_value() || heap_->IsTearingDown()) {
     return;
   }
 
-  is_task_pending_ = true;
-  const auto stack_state = foreground_task_runner_->NonNestableTasksEnabled()
-                               ? StackState::kNoHeapPointers
-                               : StackState::kMayContainHeapPointers;
-
-  auto task = std::make_unique<Task>(heap_->isolate(), this, stack_state);
-
-  scheduled_time_ = heap_->MonotonicallyIncreasingTimeInMs();
-
-  if (foreground_task_runner_->NonNestableTasksEnabled()) {
-    foreground_task_runner_->PostNonNestableTask(std::move(task));
+  const bool non_nestable_tasks_enabled =
+      foreground_task_runner_->NonNestableTasksEnabled();
+  auto task = std::make_unique<Task>(heap_->isolate(), this,
+                                     non_nestable_tasks_enabled
+                                         ? StackState::kNoHeapPointers
+                                         : StackState::kMayContainHeapPointers);
+  if (non_nestable_tasks_enabled) {
+    if (task_type == TaskType::kNormal) {
+      foreground_task_runner_->PostNonNestableTask(std::move(task));
+    } else {
+      foreground_task_runner_->PostNonNestableDelayedTask(
+          std::move(task), kTaskDelayForNoImmediateWork.InSecondsF());
+    }
   } else {
-    foreground_task_runner_->PostTask(std::move(task));
+    if (task_type == TaskType::kNormal) {
+      foreground_task_runner_->PostTask(std::move(task));
+    } else {
+      foreground_task_runner_->PostDelayedTask(
+          std::move(task), kTaskDelayForNoImmediateWork.InSecondsF());
+    }
+  }
+
+  pending_task_.emplace(task_type);
+  scheduled_time_ = v8::base::TimeTicks::Now();
+  if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
+    heap_->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] Schedule task type: %s\n",
+        task_type == TaskType::kNormal ? "normal" : "delayed");
   }
 }
 
@@ -70,12 +96,16 @@ void IncrementalMarkingJob::Task::RunInternal() {
   TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.Task");
 
   Heap* heap = isolate()->heap();
+
+  {
+    base::MutexGuard guard(&job_->mutex_);
+    heap->tracer()->RecordTimeToIncrementalMarkingTask(
+        (v8::base::TimeTicks::Now() - job_->scheduled_time_).InMillisecondsF());
+    job_->scheduled_time_ = v8::base::TimeTicks();
+  }
+
   EmbedderStackStateScope scope(
       heap, EmbedderStackStateScope::kImplicitThroughTask, stack_state_);
-
-  heap->tracer()->RecordTimeToIncrementalMarkingTask(
-      heap->MonotonicallyIncreasingTimeInMs() - job_->scheduled_time_);
-  job_->scheduled_time_ = 0.0;
 
   IncrementalMarking* incremental_marking = heap->incremental_marking();
   if (incremental_marking->IsStopped()) {
@@ -87,30 +117,54 @@ void IncrementalMarkingJob::Task::RunInternal() {
     }
   }
 
-  // Clear this flag after StartIncrementalMarking call to avoid
-  // scheduling a new task when starting incremental marking.
+  // Clear this flag after StartIncrementalMarking() call to avoid scheduling a
+  // new task when starting incremental marking from a task.
   {
     base::MutexGuard guard(&job_->mutex_);
-    job_->is_task_pending_ = false;
+    job_->pending_task_.reset();
   }
 
   if (incremental_marking->IsMajorMarking()) {
     heap->incremental_marking()->AdvanceAndFinalizeIfComplete();
     if (incremental_marking->IsMajorMarking()) {
-      // TODO(v8:12775): It is quite suprising that we schedule the task
-      // immediately here. This was introduced since delayed task were
-      // unreliable at some point. Investigate whether this is still the case
-      // and whether this could be improved.
-      job_->ScheduleTask();
+      const ::heap::base::IncrementalMarkingSchedule* v8_schedule =
+          incremental_marking->schedule_.get();
+      const auto* cpp_heap = CppHeap::From(heap->cpp_heap());
+
+      // Default task type is pending. Below is a list of conditions that
+      // require normal tasks.
+      TaskType task_type = TaskType::kPending;
+      if (v8_schedule->GetCurrentStepInfo().scheduled_delta_bytes() < 0) {
+        task_type = TaskType::kNormal;
+      }
+      if (cpp_heap) {
+        const cppgc::internal::MarkerBase* cpp_marker = cpp_heap->marker();
+        const ::heap::base::IncrementalMarkingSchedule* cpp_schedule =
+            &cpp_marker->schedule();
+        if (cpp_schedule->GetCurrentStepInfo().scheduled_delta_bytes() < 0) {
+          task_type = TaskType::kNormal;
+        }
+        if (cpp_marker->NumConcurrentBailoutObjects() >
+            kNumOfBailoutObjectsForNormalTask) {
+          task_type = TaskType::kNormal;
+          if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
+            isolate()->PrintWithTimestamp(
+                "[IncrementalMarking] Switching task type to normal due to "
+                "CppHeap bailout objects (%zu objects; threshold: %zu)\n",
+                cpp_marker->NumConcurrentBailoutObjects(),
+                kNumOfBailoutObjectsForNormalTask);
+          }
+        }
+      }
+      job_->ScheduleTask(task_type);
     }
   }
 }
 
-double IncrementalMarkingJob::CurrentTimeToTask() const {
-  if (scheduled_time_ == 0.0) return 0.0;
+v8::base::TimeDelta IncrementalMarkingJob::CurrentTimeToTask() const {
+  if (scheduled_time_.IsNull()) return v8::base::TimeDelta();
 
-  return heap_->MonotonicallyIncreasingTimeInMs() - scheduled_time_;
+  return v8::base::TimeTicks::Now() - scheduled_time_;
 }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
