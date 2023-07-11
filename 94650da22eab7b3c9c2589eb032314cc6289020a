@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff488cfa_4e9c83c3",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-11T11:50:09Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "parentUuid": "ba645bc2_ea68b205",
+      "revId": "94650da22eab7b3c9c2589eb032314cc6289020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77c2c0e0_83219640",

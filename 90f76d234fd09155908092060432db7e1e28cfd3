@@ -16,6 +16,23 @@
       "message": "Hi Thibaud, the new patchset is uploaded to address the comments. PTAL, thanks!",
       "revId": "90f76d234fd09155908092060432db7e1e28cfd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c995fe9_fff16e9b",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-11T11:50:09Z",
+      "side": 1,
+      "message": "nit: `DCHECK_GE(params.transformation, LoadTransformation::kFirst128Splat)` for better error messages.",
+      "revId": "90f76d234fd09155908092060432db7e1e28cfd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
