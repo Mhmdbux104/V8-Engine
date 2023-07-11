@@ -16,6 +16,24 @@
       "message": "This aligns with the existing TurboFan code and fixes one special case:\nFor `rhs \u003d 0` the result would be 64, not 0, resulting in problems in the int64 lowering as it does some assumptions on it being already masked, see:\n```\n    // We have to mask the shift value for this comparison. If\n    // !SupportedOperations::word32_shift_is_safe() then the masking should\n    // already be part of the graph.\n```\nIt looks like as of now the rhs is always masked independently of that condition.\nShould we reomve the `masked_shift6` above and always rely on the graph interface to take care of the masking?",
       "revId": "08573646b22e4842e46d6b5f326fbaa68c0d902b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4bdb60f_5ab73460",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-11T13:17:26Z",
+      "side": 1,
+      "message": "Thanks for pointing out this mistake.\nI think there is an optimization down the line which removes the mask if not needed, therefore I have chosen to always apply the masking here. I do not have strong opinions at all though.",
+      "parentUuid": "13082e16_9f18ad32",
+      "revId": "08573646b22e4842e46d6b5f326fbaa68c0d902b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
