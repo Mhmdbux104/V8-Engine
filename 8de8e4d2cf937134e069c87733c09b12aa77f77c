@@ -265,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60748b64_04f35d22",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T13:09:05Z",
+      "side": 1,
+      "message": "Discussed with Leszek offline - it\u0027s not related to concurrent code gen since the JSFunction::code/sfi fields are still set synchronously.\n\nI got interested and followed the blame back: it was first introduced at [0] and later updated in [1]. AFAIK the `!IsCode` and `!IsSFI` branches are dead code in today\u0027s V8. Could you perhaps leave a TODO to investigate / attempt to change the branches to CHECKs? The acquire loads should be sufficient protection.\n\n[0] https://chromium-review.googlesource.com/c/v8/v8/+/1393292/6/src/objects/js-objects-inl.h\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/3035774/4/src/objects/js-function-inl.h",
+      "parentUuid": "03032029_e4f7f52a",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13527147_0ce91d98",
         "filename": "src/objects/js-function.tq",
         "patchSetId": 38
