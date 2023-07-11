@@ -56,6 +56,30 @@
       },
       "revId": "8bf8b74b95964516059657b0f4dc5fd410f806e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73fe1a8_5f0a6288",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-11T09:42:47Z",
+      "side": 1,
+      "message": "Yes, I believe this works as expected.",
+      "parentUuid": "ea2db1db_f7a35f70",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 27
+      },
+      "revId": "8bf8b74b95964516059657b0f4dc5fd410f806e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
