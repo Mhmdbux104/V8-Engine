@@ -37,6 +37,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "392006bf_51bc76a6",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:14:01Z",
+      "side": 1,
+      "message": "Suggestion: perhaps turn this and related comments into `static_assert(kAllIndirectPointerObjectsAreCode)`, it\u0027ll make relevant spots easier to find.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0876a1eb_e23d025b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:14:01Z",
+      "side": 1,
+      "message": "Why not add support for indirect ptrs here? Wouldn\u0027t it just be a LoadCodePointerField call (plus some push/pops)?",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f553924_a37631a6",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:14:01Z",
+      "side": 1,
+      "message": "Suggestion: extract this to `CodePointerType()` or `kCodePointerType`.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0d6e07_9cd2e468",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:14:01Z",
+      "side": 1,
+      "message": "Is this field\u0027s value preserved through deserialization? If so, we could include it in the hash.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbb872d_3b395e4a",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:14:01Z",
+      "side": 1,
+      "message": "Since this pattern is used at least twice, please extract it to `Object raw_code(AcquireLoadTag)`.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5b2cf9_ac2068bb",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:14:01Z",
+      "side": 1,
+      "message": "I wonder if this comment is still up to date. I don\u0027t see how JSFunction could point at an uninitialized Code object (or SFI). Anyways, please update \u0027InstructionStream\u0027-\u003e\u0027Code\u0027, thanks :)",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13527147_0ce91d98",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 38
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:14:01Z",
+      "side": 1,
+      "message": "nit: please keep the @if/@ifnot parts adjacent.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0150c1bb_85c8fcd0",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 38
