@@ -45,9 +45,10 @@ class V8_EXPORT_PRIVATE CppHeap final
     kForced = 1 << 2,
   };
 
+  using CollectionType = cppgc::internal::CollectionType;
   using GarbageCollectionFlags = base::Flags<GarbageCollectionFlagValues>;
   using StackState = cppgc::internal::StackState;
-  using CollectionType = cppgc::internal::CollectionType;
+  using StepResult = cppgc::internal::MarkerBase::StepResult;
 
   class MetricRecorderAdapter final : public cppgc::internal::MetricRecorder {
    public:
@@ -141,7 +142,7 @@ class V8_EXPORT_PRIVATE CppHeap final
       CollectionType,
       GarbageCollectionFlags = GarbageCollectionFlagValues::kNoFlags);
   void StartTracing();
-  bool AdvanceTracing(double max_duration);
+  StepResult AdvanceTracing(double max_duration);
   bool IsTracingDone() const;
   void TraceEpilogue();
   void EnterFinalPause(cppgc::EmbedderStackState stack_state);

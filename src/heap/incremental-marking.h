@@ -11,6 +11,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
 #include "src/common/globals.h"
+#include "src/heap/base/incremental-marking-schedule.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking-job.h"
 #include "src/heap/mark-compact.h"
@@ -64,6 +65,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     bool paused_ = false;
   };
 
+  using StepResult = ::heap::base::IncrementalMarkingSchedule::StepResult;
+
   // It's hard to know how much work the incremental marker should do to make
   // progress in the face of the mutator creating new work for it.  We start
   // of at a moderate rate of work and gradually increase the speed of the
@@ -114,7 +117,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void UpdateMarkedBytesAfterScavenge(size_t dead_bytes_in_new_space);
 
   // Performs incremental marking step and finalizes marking if complete.
-  void AdvanceAndFinalizeIfComplete();
+  StepResult AdvanceAndFinalizeIfComplete();
 
   // Performs incremental marking step and finalizes marking if the stack guard
   // was already armed. If marking is complete but the stack guard wasn't armed
@@ -188,15 +191,16 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   // Fetches marked byte counters from the concurrent marker.
   void FetchBytesMarkedConcurrently();
-  size_t GetScheduledBytes(StepOrigin step_origin);
+  std::pair<size_t, bool> GetScheduledBytes(StepOrigin step_origin);
 
   bool ShouldWaitForTask();
   bool TryInitializeTaskTimeout();
   double CurrentTimeToMarkingTask() const;
 
-  void EmbedderStep(double expected_duration_ms, double* duration_ms);
-  void Step(v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
-            StepOrigin step_origin);
+  StepResult EmbedderStep(double expected_duration_ms, double* duration_ms);
+  std::pair<StepResult, StepResult> Step(v8::base::TimeDelta max_duration,
+                                         size_t max_bytes_to_process,
+                                         StepOrigin step_origin);
 
   size_t OldGenerationSizeOfObjects() const;
 

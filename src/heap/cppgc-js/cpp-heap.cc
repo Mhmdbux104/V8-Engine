@@ -761,8 +761,10 @@ void CppHeap::StartTracing() {
   marking_done_ = false;
 }
 
-bool CppHeap::AdvanceTracing(double max_duration) {
-  if (!TracingInitialized()) return true;
+CppHeap::StepResult CppHeap::AdvanceTracing(double max_duration) {
+  if (!TracingInitialized()) {
+    return StepResult::kMarkingDone;
+  }
   is_in_v8_marking_step_ = true;
   cppgc::internal::StatsCollector::EnabledScope stats_scope(
       stats_collector(),
@@ -777,13 +779,13 @@ bool CppHeap::AdvanceTracing(double max_duration) {
     marker_->NotifyConcurrentMarkingOfWorkIfNeeded(
         cppgc::TaskPriority::kUserBlocking);
   }
-  // TODO(chromium:1056170): Replace when unified heap transitions to
-  // bytes-based deadline.
-  marking_done_ =
+  const auto result =
       marker_->AdvanceMarkingWithLimits(deadline, marked_bytes_limit);
+  marking_done_ =
+      result == cppgc::internal::MarkerBase::StepResult::kMarkingDone;
   DCHECK_IMPLIES(in_atomic_pause_, marking_done_);
   is_in_v8_marking_step_ = false;
-  return marking_done_;
+  return result;
 }
 
 bool CppHeap::IsTracingDone() const {
@@ -1007,9 +1009,12 @@ void CppHeap::CollectGarbageForTesting(CollectionType collection_type,
       StartTracing();
     }
     EnterFinalPause(stack_state);
-    CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
+    const auto result = AdvanceTracing(std::numeric_limits<double>::infinity());
+    CHECK_EQ(result, CppHeap::StepResult::kMarkingDone);
     if (FinishConcurrentMarkingIfNeeded()) {
-      CHECK(AdvanceTracing(std::numeric_limits<double>::infinity()));
+      const auto result =
+          AdvanceTracing(std::numeric_limits<double>::infinity());
+      CHECK_EQ(result, CppHeap::StepResult::kMarkingDone);
     }
     TraceEpilogue();
   }

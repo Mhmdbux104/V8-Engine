@@ -9,6 +9,7 @@
 
 #include "include/v8-internal.h"
 #include "src/common/globals.h"
+#include "src/heap/base/incremental-marking-schedule.h"
 #include "src/heap/marking-state.h"
 #include "src/heap/marking-visitor.h"
 #include "src/heap/marking-worklist.h"
@@ -89,12 +90,20 @@ class MarkCompactCollector final {
     kTrackNewlyDiscoveredObjects
   };
 
+  using StepResult = ::heap::base::IncrementalMarkingSchedule::StepResult;
+
+  struct ProcessWorklistResult {
+    size_t bytes_processed;
+    size_t objects_processed;
+    StepResult result;
+  };
+
   // Callback function for telling whether the object *p is an unmarked
   // heap object.
   static bool IsUnmarkedHeapObject(Heap* heap, FullObjectSlot p);
   static bool IsUnmarkedSharedHeapObject(Heap* heap, FullObjectSlot p);
 
-  std::pair<size_t, size_t> ProcessMarkingWorklist(
+  ProcessWorklistResult ProcessMarkingWorklist(
       v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
       MarkingWorklistProcessingMode mode);
 

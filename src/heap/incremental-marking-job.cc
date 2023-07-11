@@ -41,7 +41,14 @@ IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap) V8_NOEXCEPT
       foreground_task_runner_(V8::GetCurrentPlatform()->GetForegroundTaskRunner(
           reinterpret_cast<v8::Isolate*>(heap->isolate()))) {}
 
-void IncrementalMarkingJob::ScheduleTask() {
+namespace {
+
+constexpr v8::base::TimeDelta kTaskDelayForNoImmediateWork =
+    v8::base::TimeDelta::FromMillisecondsD(16);
+
+}  // namespace
+
+void IncrementalMarkingJob::ScheduleTask(StepResult step_result) {
   base::MutexGuard guard(&mutex_);
 
   if (is_task_pending_ || heap_->IsTearingDown() ||
@@ -49,19 +56,33 @@ void IncrementalMarkingJob::ScheduleTask() {
     return;
   }
 
+  const bool non_nestable_tasks_enabled =
+      foreground_task_runner_->NonNestableTasksEnabled();
+
+  // TODO(v8:14140): A delayed task should not prohibit a regular task from
+  // being schedule.
   is_task_pending_ = true;
-  const auto stack_state = foreground_task_runner_->NonNestableTasksEnabled()
-                               ? StackState::kNoHeapPointers
-                               : StackState::kMayContainHeapPointers;
-
-  auto task = std::make_unique<Task>(heap_->isolate(), this, stack_state);
-
+  auto task = std::make_unique<Task>(heap_->isolate(), this,
+                                     non_nestable_tasks_enabled
+                                         ? StackState::kNoHeapPointers
+                                         : StackState::kMayContainHeapPointers);
   scheduled_time_ = heap_->MonotonicallyIncreasingTimeInMs();
-
-  if (foreground_task_runner_->NonNestableTasksEnabled()) {
-    foreground_task_runner_->PostNonNestableTask(std::move(task));
+  if (non_nestable_tasks_enabled) {
+    if (step_result == StepResult::kMoreWorkToDo ||
+        step_result == StepResult::kMarkingDone) {
+      foreground_task_runner_->PostNonNestableTask(std::move(task));
+    } else {
+      foreground_task_runner_->PostNonNestableDelayedTask(
+          std::move(task), kTaskDelayForNoImmediateWork.InMillisecondsF());
+    }
   } else {
-    foreground_task_runner_->PostTask(std::move(task));
+    if (step_result == StepResult::kMoreWorkToDo ||
+        step_result == StepResult::kMarkingDone) {
+      foreground_task_runner_->PostTask(std::move(task));
+    } else {
+      foreground_task_runner_->PostDelayedTask(
+          std::move(task), kTaskDelayForNoImmediateWork.InMillisecondsF());
+    }
   }
 }
 
@@ -99,14 +120,10 @@ void IncrementalMarkingJob::Task::RunInternal() {
     heap->new_space()->MarkLabStartInitialized();
     heap->new_lo_space()->ResetPendingObject();
 
-    heap->incremental_marking()->AdvanceAndFinalizeIfComplete();
-
+    const auto result =
+        heap->incremental_marking()->AdvanceAndFinalizeIfComplete();
     if (incremental_marking->IsMajorMarking()) {
-      // TODO(v8:12775): It is quite suprising that we schedule the task
-      // immediately here. This was introduced since delayed task were
-      // unreliable at some point. Investigate whether this is still the case
-      // and whether this could be improved.
-      job_->ScheduleTask();
+      job_->ScheduleTask(result);
     }
   }
 }

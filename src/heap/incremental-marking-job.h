@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_INCREMENTAL_MARKING_JOB_H_
 #define V8_HEAP_INCREMENTAL_MARKING_JOB_H_
 
+#include "src/heap/base/incremental-marking-schedule.h"
 #include "src/tasks/cancelable-task.h"
 
 namespace v8 {
@@ -18,9 +19,11 @@ class Isolate;
 // step and posts another task until the marking is completed.
 class IncrementalMarkingJob final {
  public:
+  using StepResult = ::heap::base::IncrementalMarkingSchedule::StepResult;
+
   explicit IncrementalMarkingJob(Heap* heap) V8_NOEXCEPT;
 
-  void ScheduleTask();
+  void ScheduleTask(StepResult step_result = StepResult::kMoreWorkToDo);
   double CurrentTimeToTask() const;
 
  private:
