@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1778c1e2_1ba33fa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T07:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae0c71b_bffda77f",
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b9ea2e6_acd789ad",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "355d2212_3ecffc3e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T07:16:25Z",
+      "side": 1,
+      "message": "I thought about it, the formatted version looks like this:\n```\n      using Kind \u003d WordBinopOp::Kind;\n      DCHECK(binop.kind \u003d\u003d turboshaft::any_of(\n                               Kind::kBitwiseAnd, Kind::kBitwiseOr,\n                               Kind::kBitwiseXor, Kind::kAdd, Kind::kSub,\n                               Kind::kMul, Kind::kSignedDiv, Kind::kUnsignedDiv,\n                               Kind::kSignedMod, Kind::kUnsignedMod,\n                               Kind::kSignedMulOverflownBits,\n                               Kind::kUnsignedMulOverflownBits));\n```\nAlthough this saves a few lines, I don\u0027t think this is superiour to the previous one. Wdyt?",
+      "parentUuid": "6213a6db_c031ef1c",
+      "range": {
+        "startLine": 2181,
+        "startChar": 13,
+        "endLine": 2192,
+        "endChar": 71
+      },
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc93ce1a_820b8cf5",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 3
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81337e04_7ad033fc",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T07:16:25Z",
+      "side": 1,
+      "message": "This is a bit of a situation here. I found the original implementation, which is clearly not right. Since I couldn\u0027t find an operator that does this exact conversion, I was wondering if this can even be reached, so I put the unreachable and - at least so far - I doesn\u0027t seem to be triggered. I would rather keep this `UNREACHABLE` here for now, because if we ever hit this on fuzzers/users, it is easier to trace back where this came from. Wdyt?",
+      "parentUuid": "fc93ce1a_820b8cf5",
+      "range": {
+        "startLine": 745,
+        "startChar": 10,
+        "endLine": 745,
+        "endChar": 24
+      },
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0311567_880cd4e5",
         "filename": "src/compiler/turboshaft/representations.h",
         "patchSetId": 3
@@ -94,6 +160,30 @@
       "writtenOn": "2023-07-10T15:45:07Z",
       "side": 1,
       "message": "Can\u0027t this be `DEFINE_MULTI_SWITCH_INTEGRAL(RegisterRepresentation, 8)`?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 2
+      },
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da047491_37d9bfc0",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T07:16:25Z",
+      "side": 1,
+      "message": "Unfortunately, no. We need to call `rep.value()` on the rep to get something that is `static_cast`-able to `uint64_t`.",
+      "parentUuid": "f0311567_880cd4e5",
       "range": {
         "startLine": 198,
         "startChar": 0,
