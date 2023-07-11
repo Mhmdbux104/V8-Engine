@@ -1373,7 +1373,15 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   }
 
   inline void VisitMapPointer(HeapObject host) final {
-    VisitPointer(host, host.map_slot());
+    ObjectSlot map_slot = host.map_slot();
+#if defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+    Object map =
+        Object{map_slot.load(cage_base()).ptr() & ~kMarkBitInMapWordTag};
+#else
+    Object map = map_slot.load(cage_base());
+#endif
+    RecordMigratedSlot(host, MaybeObject::FromObject(Object(map)),
+                       map_slot.address());
   }
 
   inline void VisitPointer(HeapObject host, MaybeObjectSlot p) final {

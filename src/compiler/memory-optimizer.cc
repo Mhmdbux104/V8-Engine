@@ -330,7 +330,8 @@ void MemoryOptimizer::VisitLoadFromObject(Node* node,
          node->opcode() == IrOpcode::kLoadImmutableFromObject);
   Reduction reduction = memory_lowering()->ReduceLoadFromObject(node);
   EnqueueUses(node, state, effect_chain);
-  if (V8_MAP_PACKING_BOOL && reduction.replacement() != node) {
+  if ((V8_MAP_PACKING_BOOL || V8_ENABLE_MARKBIT_IN_MAPWORD_BOOL) &&
+      reduction.replacement() != node) {
     ReplaceUsesAndKillNode(node, reduction.replacement());
   }
 }
@@ -363,9 +364,12 @@ void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state,
   // Node can be replaced under two cases:
   //   1. V8_ENABLE_SANDBOX is true and loading an external pointer value.
   //   2. V8_MAP_PACKING_BOOL is enabled.
-  DCHECK_IMPLIES(!V8_ENABLE_SANDBOX_BOOL && !V8_MAP_PACKING_BOOL,
+  //   3. V8_ENABLE_MARKBIT_IN_MAPWORD_BOOL is enabled.
+  DCHECK_IMPLIES(!V8_ENABLE_SANDBOX_BOOL && !V8_MAP_PACKING_BOOL &&
+                     !V8_ENABLE_MARKBIT_IN_MAPWORD_BOOL,
                  reduction.replacement() == node);
-  if ((V8_ENABLE_SANDBOX_BOOL || V8_MAP_PACKING_BOOL) &&
+  if ((V8_ENABLE_SANDBOX_BOOL || V8_MAP_PACKING_BOOL ||
+       V8_ENABLE_MARKBIT_IN_MAPWORD_BOOL) &&
       reduction.replacement() != node) {
     ReplaceUsesAndKillNode(node, reduction.replacement());
   }

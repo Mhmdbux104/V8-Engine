@@ -516,7 +516,7 @@ Reduction MemoryLowering::ReduceLoadBoundedSize(Node* node) {
 }
 
 Reduction MemoryLowering::ReduceLoadMap(Node* node) {
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
   NodeProperties::ChangeOp(node, machine()->Load(MachineType::AnyTagged()));
 
   Node* effect = NodeProperties::GetEffectInput(node);
@@ -525,6 +525,15 @@ Reduction MemoryLowering::ReduceLoadMap(Node* node) {
 
   node = __ AddNode(graph()->CloneNode(node));
   return Replace(__ UnpackMapWord(node));
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  NodeProperties::ChangeOp(node, machine()->Load(MachineType::AnyTagged()));
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  __ InitializeEffectControl(effect, control);
+
+  node = __ AddNode(graph()->CloneNode(node));
+  return Replace(__ UnmaskMarkBitInMapWord(node));
 #else
   NodeProperties::ChangeOp(node, machine()->Load(MachineType::TaggedPointer()));
   return Changed(node);

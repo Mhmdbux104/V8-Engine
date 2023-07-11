@@ -50,8 +50,10 @@ void FullObjectSlot::store_map(Map map) const {
 }
 
 Map FullObjectSlot::load_map() const {
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
   return Map::unchecked_cast(Object(MapWord::Unpack(*location())));
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  return Map::unchecked_cast(Object(*location() & ~kMarkBitInMapWordTag));
 #else
   return Map::unchecked_cast(Object(*location()));
 #endif

@@ -107,6 +107,11 @@ bool MarkingBarrier::IsCompacting(HeapObject object) const {
 bool MarkingBarrier::WhiteToGreyAndPush(HeapObject obj) {
   if (marking_state_.TryMark(obj)) {
     current_worklist_->Push(obj);
+#if defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+    auto map_slot = obj.map_slot();
+    Object map = map_slot.Relaxed_Load();
+    map_slot.Relaxed_Store(Object(map.ptr() | kMarkBitInMapWordTag));
+#endif  // defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
     return true;
   }
   return false;

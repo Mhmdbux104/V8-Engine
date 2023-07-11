@@ -89,6 +89,12 @@ namespace internal {
 #define V8_MAP_PACKING_BOOL false
 #endif
 
+#ifdef V8_ENABLE_MARKBIT_IN_MAPWORD
+#define V8_ENABLE_MARKBIT_IN_MAPWORD_BOOL true
+#else
+#define V8_ENABLE_MARKBIT_IN_MAPWORD_BOOL false
+#endif
+
 #ifdef V8_COMPRESS_POINTERS
 #define COMPRESS_POINTERS_BOOL true
 #else

@@ -59,7 +59,12 @@ Map CompressedObjectSlot::load_map() const {
   // Simply forward to Relaxed_Load because map packing is not supported with
   // pointer compression.
   DCHECK(!V8_MAP_PACKING_BOOL);
-  return Map::unchecked_cast(Relaxed_Load());
+#if defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  return Map::unchecked_cast(
+      Object(Relaxed_Load().ptr() & ~kMarkBitInMapWordTag));
+#else
+  return Map::unchecked_cast(Object(Relaxed_Load().ptr()));
+#endif
 }
 
 Object CompressedObjectSlot::Acquire_Load() const {
