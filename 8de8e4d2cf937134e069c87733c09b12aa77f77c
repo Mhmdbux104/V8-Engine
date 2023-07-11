@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe7bfdf_19473342",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T11:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0150c1bb_85c8fcd0",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a789e116_0b81f5ad",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-07-06T13:18:32Z",
       "side": 1,
       "message": "kIndirectPointerSlotSize?",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b331da24_7d74a46f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T11:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a789e116_0b81f5ad",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4803f93d_87979998",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T11:07:10Z",
+      "side": 1,
+      "message": "Right good point, I turned this into a DCHECK as well, can you double-check that the comment makes sense (I\u0027m not 100% certain I understand what these are, I assume they are (back)references to pending/queued objects that will be serialized later)?",
+      "parentUuid": "6f22da6d_e439ba47",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4c5e676_dadd82dd",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 38
@@ -99,6 +153,24 @@
       "writtenOn": "2023-07-06T13:18:32Z",
       "side": 1,
       "message": "nit: slight pref for non-negated conditions i.e. switching the branch order.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e809699a_634b6461",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T11:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4c5e676_dadd82dd",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a100b0_a3de13e9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T11:07:10Z",
+      "side": 1,
+      "message": "Yep, true",
+      "parentUuid": "62157337_850985f0",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b225002f_89d7fb5b",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-07-06T13:18:32Z",
       "side": 1,
       "message": "nit: #endif  // V8_CODE_POINTER_SANDBOXING",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44a372f_3b056a1a",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T11:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b225002f_89d7fb5b",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
