@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba645bc2_ea68b205",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-07-11T09:24:11Z",
+      "side": 1,
+      "message": "Sure. Thanks for the suggestions! I need to add LoadExtend support as well later. It\u0027s more convenient to use aliases and check in range instead of checking individually. I\u0027ve updated the enum following the pattern in MachineRepresentation.",
+      "parentUuid": "4a7b7f4c_d3a4e54f",
+      "revId": "94650da22eab7b3c9c2589eb032314cc6289020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77c2c0e0_83219640",
         "filename": "test/unittests/compiler/revec-unittest.cc",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-10T12:54:31Z",
       "side": 1,
       "message": "This param is currently unused, I guess you meant to check it at the end of the test?",
+      "range": {
+        "startLine": 467,
+        "startChar": 29,
+        "endLine": 467,
+        "endChar": 52
+      },
+      "revId": "94650da22eab7b3c9c2589eb032314cc6289020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cb8b3c_1f837f53",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-07-11T09:24:11Z",
+      "side": 1,
+      "message": "Yes and fixed.",
+      "parentUuid": "77c2c0e0_83219640",
       "range": {
         "startLine": 467,
         "startChar": 29,
