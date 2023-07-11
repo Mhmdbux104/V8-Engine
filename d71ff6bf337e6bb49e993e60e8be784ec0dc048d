@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d20e16c7_c97cacbf",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-07-11T08:57:50Z",
+      "side": 1,
+      "message": "Could you take a quick look on the new patchset? This is a bug fix. We\u0027ve found a simplified solution without introducing additional loop.",
+      "parentUuid": "ac6cbf14_7ae73e95",
+      "range": {
+        "startLine": 443,
+        "startChar": 5,
+        "endLine": 443,
+        "endChar": 73
+      },
+      "revId": "d71ff6bf337e6bb49e993e60e8be784ec0dc048d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7db0049_2c510ea6",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 5
