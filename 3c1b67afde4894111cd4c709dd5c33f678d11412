@@ -51,6 +51,24 @@
       "parentUuid": "91629745_71f20704",
       "revId": "3c1b67afde4894111cd4c709dd5c33f678d11412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3504e880_fe98ea08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181561
+      },
+      "writtenOn": "2023-07-11T09:52:06Z",
+      "side": 1,
+      "message": "It has now achieved belated consensus at the 2023-07-11 TC39 call. Note that this change has substantial overlap with https://github.com/tc39/ecma402/pull/768 which also received consensus today.",
+      "parentUuid": "58bcc3be_b464c4e5",
+      "revId": "3c1b67afde4894111cd4c709dd5c33f678d11412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
