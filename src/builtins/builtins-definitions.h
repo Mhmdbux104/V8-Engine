@@ -47,6 +47,8 @@ namespace internal {
   /* GC write barrier. */                                     \
   TFC(RecordWriteSaveFP, WriteBarrier)                        \
   TFC(RecordWriteIgnoreFP, WriteBarrier)                      \
+  TFC(IndirectPointerBarrierSaveFP, WriteBarrier)             \
+  TFC(IndirectPointerBarrierIgnoreFP, WriteBarrier)           \
   TFC(EphemeronKeyBarrierSaveFP, WriteBarrier)                \
   TFC(EphemeronKeyBarrierIgnoreFP, WriteBarrier)              \
                                                               \
