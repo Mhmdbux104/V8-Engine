@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbc26b6_cf988fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T15:00:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6b3ae24e7665038534a4379abf926ed3c0f88339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc90e55_834e0e25",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T15:00:11Z",
+      "side": 1,
+      "message": "Can you use the `MarkingMode` here as well?",
+      "range": {
+        "startLine": 169,
+        "startChar": 51,
+        "endLine": 169,
+        "endChar": 61
+      },
+      "revId": "6b3ae24e7665038534a4379abf926ed3c0f88339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
