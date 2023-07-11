@@ -33,6 +33,29 @@
       "message": "lgtm",
       "revId": "da0865e0888a50148aba107a0799dc9ea25c33be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a43601_2093acfc",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-11T13:59:03Z",
+      "side": 1,
+      "message": "since map and value should always be the same ones, let\u0027s get rid of the arguments here and just get the right map and value internally.",
+      "range": {
+        "startLine": 427,
+        "startChar": 30,
+        "endLine": 427,
+        "endChar": 71
+      },
+      "revId": "da0865e0888a50148aba107a0799dc9ea25c33be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
