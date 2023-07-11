@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4ae767_f52f3305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2023-07-11T13:01:32Z",
+      "side": 1,
+      "message": "Annoying; but LGTM as a stopgap.  I think we could potentially allow `stringview_iter` to still be classifiable even from the spec POV because it\u0027s stateful, unlike the other views; but it\u0027s not important for the time being.",
+      "revId": "7dfa876674a74a31b03c154c0300ee9dbdc45067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
