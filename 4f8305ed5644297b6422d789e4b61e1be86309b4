@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0790ce3_06664ba3",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-11T12:39:28Z",
+      "side": 1,
+      "message": "I undid the change since that would change the number of values in the enum, possibly breaking embedders (it broke v8 :))",
+      "parentUuid": "e81663f0_e7f097b0",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 14
+      },
+      "revId": "4f8305ed5644297b6422d789e4b61e1be86309b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "824ecbc0_ad48faa7",
