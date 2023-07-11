@@ -921,7 +921,9 @@ class MapWord {
   // View this map word as a forwarding address.
   inline HeapObject ToForwardingAddress(HeapObject map_word_host);
 
-  constexpr inline Address ptr() const { return value_; }
+  constexpr inline Address ptr() const {
+    return value_ & ~kMarkBitInMapWordTag;
+  }
 
   // When pointer compression is enabled, MapWord is uniquely identified by
   // the lower 32 bits. On the other hand full-value comparison is not correct

@@ -55,8 +55,12 @@ const intptr_t kHeapObjectReferenceTagMask = 1 << (kHeapObjectTagSize - 1);
 // 0b00 at the lowest 2 bits in the header indicates that the map word is a
 // forwarding pointer.
 const int kForwardingTag = 0;
-const int kForwardingTagSize = 2;
+const int kForwardingTagSize = 1;
 const intptr_t kForwardingTagMask = (1 << kForwardingTagSize) - 1;
+
+#if defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+constexpr size_t kMarkBitInMapWordTag = 0b10;
+#endif
 
 // Tag information for Smi.
 const int kSmiTag = 0;
@@ -711,18 +715,22 @@ class Internals {
   V8_INLINE static bool CheckInstanceMapRange(Address obj, Tagged_t first_map,
                                               Tagged_t last_map) {
     auto map = ReadRawField<Tagged_t>(obj, kHeapObjectMapOffset);
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
     map = UnpackMapWord(map);
-#endif
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+    map = map & ~kMarkBitInMapWordTag;
+#endif  // defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
     return map >= first_map && map <= last_map;
   }
 #endif
 
   V8_INLINE static int GetInstanceType(Address obj) {
     Address map = ReadTaggedPointerField(obj, kHeapObjectMapOffset);
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
     map = UnpackMapWord(map);
-#endif
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+    map = map & ~kMarkBitInMapWordTag;
+#endif  // defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
     return ReadRawField<uint16_t>(map, kMapInstanceTypeOffset);
   }
 

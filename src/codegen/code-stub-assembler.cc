@@ -1869,13 +1869,18 @@ TNode<Map> CodeStubAssembler::GetInstanceTypeMap(InstanceType instance_type) {
 
 TNode<Map> CodeStubAssembler::LoadMap(TNode<HeapObject> object) {
   TNode<Map> map = LoadObjectField<Map>(object, HeapObject::kMapOffset);
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
   // Check the loaded map is unpacked. i.e. the lowest two bits != 0b10
   CSA_DCHECK(this,
              WordNotEqual(WordAnd(BitcastTaggedToWord(map),
                                   IntPtrConstant(Internals::kMapWordXorMask)),
                           IntPtrConstant(Internals::kMapWordSignature)));
-#endif
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  CSA_DCHECK(this, WordEqual(WordAnd(ReinterpretCast<WordT>(map),
+                                     ReinterpretCast<WordT>(
+                                         Int64Constant(~kMarkBitInMapWordTag))),
+                             ReinterpretCast<WordT>(map)));
+#endif  // defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
   return map;
 }
 
@@ -2316,8 +2321,8 @@ void CodeStubAssembler::DispatchMaybeObject(TNode<MaybeObject> maybe_object,
 }
 
 void CodeStubAssembler::DcheckHasValidMap(TNode<HeapObject> object) {
-#ifdef V8_MAP_PACKING
-  // Test if the map is an unpacked and valid map
+#if defined(V8_MAP_PACKING) || defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  // Test if the map is an unpacked and valid map or marked mapword.
   CSA_DCHECK(this, IsMap(LoadMap(object)));
 #endif
 }

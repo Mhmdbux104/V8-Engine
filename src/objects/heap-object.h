@@ -60,7 +60,7 @@ class HeapObject : public Object {
 
   // Compare-and-swaps map word using release store, returns true if the map
   // word was actually swapped.
-  inline bool release_compare_and_swap_map_word_forwarded(
+  inline bool release_compare_and_swap_map_word_forwarded_ignoring_markbit(
       MapWord old_map_word, HeapObject new_target_object);
 
   // Initialize the map immediately after the object is allocated.
@@ -72,6 +72,7 @@ class HeapObject : public Object {
   // necessarily contain a map pointer.
   DECL_RELAXED_GETTER(map_word, MapWord)
   inline void set_map_word(Map map, RelaxedStoreTag);
+  inline void set_map_word(MapWord map_word, RelaxedStoreTag);
   inline void set_map_word_forwarded(HeapObject target_object, RelaxedStoreTag);
 
   // Access the map word using acquire load and release store.

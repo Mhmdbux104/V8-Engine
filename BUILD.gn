@@ -644,6 +644,14 @@ if (v8_enable_shared_ro_heap && v8_enable_pointer_compression &&
 assert(!v8_enable_map_packing || !v8_enable_pointer_compression,
        "Map packing does not support pointer compression")
 
+assert(!v8_enable_markbit_in_mapword || !v8_enable_map_packing,
+       "Map packing is not supported with markbit")
+
+# TODO(v8:14158): Support markbit in forwarding ptrs as smis.
+assert(
+    !v8_enable_markbit_in_mapword || !v8_enable_external_code_space,
+    "Markbit in the mapword is currently not supported with external code space")
+
 assert(!v8_enable_map_packing || v8_current_cpu == "x64",
        "Map packing is only supported on x64")
 
@@ -843,6 +851,7 @@ external_v8_defines = [
   "V8_IS_TSAN",
   "V8_ENABLE_CONSERVATIVE_STACK_SCANNING",
   "V8_ENABLE_DIRECT_LOCAL",
+  "V8_ENABLE_MARKBIT_IN_MAPWORD",
 ]
 
 enabled_external_v8_defines = []
@@ -887,6 +896,9 @@ if (v8_enable_conservative_stack_scanning) {
 }
 if (v8_enable_direct_local) {
   enabled_external_v8_defines += [ "V8_ENABLE_DIRECT_LOCAL" ]
+}
+if (v8_enable_markbit_in_mapword) {
+  enabled_external_v8_defines += [ "V8_ENABLE_MARKBIT_IN_MAPWORD" ]
 }
 
 disabled_external_v8_defines = external_v8_defines - enabled_external_v8_defines

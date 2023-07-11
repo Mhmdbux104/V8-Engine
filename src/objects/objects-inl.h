@@ -755,16 +755,15 @@ MapWord MapWord::FromMap(const Map map) {
   DCHECK(map.is_null() || !MapWord::IsPacked(map.ptr()));
 #ifdef V8_MAP_PACKING
   return MapWord(Pack(map.ptr()));
-#else
-  return MapWord(map.ptr());
 #endif
+  return MapWord(map.ptr());
 }
 
 Map MapWord::ToMap() const {
 #ifdef V8_MAP_PACKING
-  return Map::unchecked_cast(Object(Unpack(value_)));
+  return Map::unchecked_cast(Object(Unpack(ptr())));
 #else
-  return Map::unchecked_cast(Object(value_));
+  return Map::unchecked_cast(Object(ptr()));
 #endif
 }
 
@@ -965,7 +964,11 @@ MapWord HeapObject::map_word(PtrComprCageBase cage_base,
 }
 
 void HeapObject::set_map_word(Map map, RelaxedStoreTag) {
-  MapField::Relaxed_Store_Map_Word(*this, MapWord::FromMap(map));
+  set_map_word(MapWord::FromMap(map), kRelaxedStore);
+}
+
+void HeapObject::set_map_word(MapWord map_word, RelaxedStoreTag) {
+  MapField::Relaxed_Store_Map_Word(*this, map_word);
 }
 
 void HeapObject::set_map_word_forwarded(HeapObject target_object,
@@ -997,12 +1000,17 @@ void HeapObject::set_map_word_forwarded(HeapObject target_object,
       *this, MapWord::FromForwardingAddress(*this, target_object));
 }
 
-bool HeapObject::release_compare_and_swap_map_word_forwarded(
+bool HeapObject::release_compare_and_swap_map_word_forwarded_ignoring_markbit(
     MapWord old_map_word, HeapObject new_target_object) {
   Tagged_t result = MapField::Release_CompareAndSwap(
       *this, old_map_word,
       MapWord::FromForwardingAddress(*this, new_target_object));
+#if defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  return (result & ~kMarkBitInMapWordTag) ==
+         (static_cast<Tagged_t>(old_map_word.ptr()) & ~kMarkBitInMapWordTag);
+#else
   return result == static_cast<Tagged_t>(old_map_word.ptr());
+#endif
 }
 
 // TODO(v8:11880): consider dropping parameterless version.

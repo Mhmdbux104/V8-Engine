@@ -82,6 +82,7 @@ void MarkingBarrier::Write(InstructionStream host, RelocInfo* reloc_info,
     return;
 
   MarkValue(host, value);
+
   if (is_compacting_) {
     DCHECK(is_major());
     if (is_main_thread_barrier_) {

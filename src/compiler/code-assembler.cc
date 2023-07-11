@@ -717,11 +717,19 @@ Node* CodeAssembler::PackMapWord(Node* value) {
 #endif
 
 TNode<AnyTaggedT> CodeAssembler::LoadRootMapWord(RootIndex root_index) {
-#ifdef V8_MAP_PACKING
+#if defined(V8_MAP_PACKING)
   Handle<Object> root = isolate()->root_handle(root_index);
   Node* map = HeapConstant(Handle<Map>::cast(root));
   map = PackMapWord(map);
   return ReinterpretCast<AnyTaggedT>(map);
+#elif defined(V8_ENABLE_MARKBIT_IN_MAPWORD)
+  Handle<Object> root = isolate()->root_handle(root_index);
+  Node* map = HeapConstant(Handle<Map>::cast(root));
+  TNode<IntPtrT> map_word =
+      BitcastTaggedToWordForTagAndSmiBits(UncheckedCast<AnyTaggedT>(map));
+  TNode<WordT> masked = WordAnd(UncheckedCast<WordT>(map_word),
+                                IntPtrConstant(~kMarkBitInMapWordTag));
+  return BitcastWordToTaggedSigned(masked);
 #else
   return LoadRoot(root_index);
 #endif
