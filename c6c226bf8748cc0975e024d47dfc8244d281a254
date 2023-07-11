@@ -411,6 +411,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf3a0f1_62526df9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-11T14:56:40Z",
+      "side": 1,
+      "message": "Discussed offline, this can be addressed separately.\nA follow-up to our offline discussion though: we weren\u0027t sure if any wasm runtime functions could reenter JS in practice, and I think there is at least one example: embedder interrupt callbacks. `Runtime_WasmStackGuard` would switch to the central stack, run the embedder callback, and the callback could possibly reenter JS and switch stacks again.",
+      "parentUuid": "aa46838a_412045bb",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd4bd7c5_0e664031",

@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dece9164_c765056f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-11T14:56:40Z",
+      "side": 0,
+      "message": "Sure, I just tried it now and the bots seem happy, I sent you the patch for review.",
+      "parentUuid": "b2c4c44b_35919e49",
+      "range": {
+        "startLine": 5083,
+        "startChar": 39,
+        "endLine": 5084,
+        "endChar": 19
+      },
+      "revId": "edc879b5a114406036180436b1c97a1682fc338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cf77c1b_4110d210",
@@ -114,6 +138,24 @@
       "side": 0,
       "message": "We do need the extra register because argc_input is x0 (so it holds the return value). But indeed it looks like we could avoid the Mov.",
       "parentUuid": "4cf77c1b_4110d210",
+      "revId": "edc879b5a114406036180436b1c97a1682fc338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70b39ba_bbd9ffea",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5096,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-11T14:56:40Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "67e5e88d_be513b85",
       "revId": "edc879b5a114406036180436b1c97a1682fc338b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
