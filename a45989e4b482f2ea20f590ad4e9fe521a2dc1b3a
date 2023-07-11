@@ -16,6 +16,23 @@
       "message": "PTAL~\nThanks~",
       "revId": "a45989e4b482f2ea20f590ad4e9fe521a2dc1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a372be_bdfd6964",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-11T16:18:44Z",
+      "side": 1,
+      "message": "LGTM. Just a small comment: the regression test is named after the main riscv tracking bug, so we would have a naming conflict on the next riscv regression test. Maybe it would make sense to open a new bug to have a unique name. Not super important though, feel free to ignore.",
+      "revId": "a45989e4b482f2ea20f590ad4e9fe521a2dc1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
