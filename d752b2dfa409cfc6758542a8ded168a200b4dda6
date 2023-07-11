@@ -33,6 +33,23 @@
       "message": "friendly ping 😊 alternatively, do you want to suggest someone else to take a look? Thank you.",
       "revId": "d752b2dfa409cfc6758542a8ded168a200b4dda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9444d9_479f8ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-07-11T08:59:10Z",
+      "side": 1,
+      "message": "Removing myself and adding a C++ reviewer. I hear Jakob worked on ios stuff before.",
+      "revId": "d752b2dfa409cfc6758542a8ded168a200b4dda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
