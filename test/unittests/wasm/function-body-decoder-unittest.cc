@@ -1113,6 +1113,7 @@ TEST_F(FunctionBodyDecoderTest, UnreachableRefTypes) {
   WASM_FEATURE_SCOPE(return_call);
 
   uint8_t sig_index = builder.AddSignature(sigs.i_ii());
+  uint8_t sig_vv_index = builder.AddSignature(sigs.v_v());
   uint8_t function_index = builder.AddFunction(sig_index);
   uint8_t struct_index =
       builder.AddStruct({F(kWasmI32, true), F(kWasmI64, true)});
@@ -1132,7 +1133,7 @@ TEST_F(FunctionBodyDecoderTest, UnreachableRefTypes) {
   ExpectValidates(sigs.i_v(), {WASM_UNREACHABLE, WASM_REF_FUNC(function_index),
                                kExprCallRef, sig_index});
   ExpectValidates(sigs.v_v(),
-                  {WASM_UNREACHABLE, kExprReturnCallRef, sig_index});
+                  {WASM_UNREACHABLE, kExprReturnCallRef, sig_vv_index});
 
   ExpectValidates(sigs.v_v(),
                   {WASM_UNREACHABLE, WASM_GC_OP(kExprStructNew), struct_index,
