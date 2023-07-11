@@ -16,6 +16,414 @@
       "message": "PTAL :)\n(reading the design doc first (linked in the CL description) might help :) )",
       "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735bb9e2_1b014a48",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Do we need CanReadMemory for strings? I\u0027m wondering because they are immutable, no?",
+      "range": {
+        "startLine": 224,
+        "startChar": 54,
+        "endLine": 224,
+        "endChar": 68
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e7b3b1_c437ac40",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Did you consider inheriting from `DTLTraits` (maybe privately) to use those.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364d73f5_ef250eb7",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Maybe set the `other.head_` to `nullptr`",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72d7e51_eaf2765d",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Maybe DCHECK here instead",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7faa8241_22905650",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "what about returning the new iterator?",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b6cfc2_c2c0e0e0",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "`got` sounds a bit weird here, what about `actual` or something else?",
+      "range": {
+        "startLine": 71,
+        "startChar": 44,
+        "endLine": 71,
+        "endChar": 47
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a848e1f9_8029cd2b",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": ":O :O :O :O :O :O\n\nCan you maybe restructure that a bit so that it\u0027s a bit more obvious where we exit here.",
+      "range": {
+        "startLine": 178,
+        "startChar": 12,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81aecc47_b1831c4f",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "nit: not necessary",
+      "range": {
+        "startLine": 196,
+        "startChar": 40,
+        "endLine": 196,
+        "endChar": 47
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b581c08c_6a60f5d0",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Is this check necessary?",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 211,
+        "endChar": 49
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee55a1e6_84fb0dc9",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "nit: `return base::all_of(predecessors);`",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 16
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86736085_e5d46639",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "nit: `return base::all_equal(predecessors) ? predecessors[0] : OpIndex::Invalid();`",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 337,
+        "endChar": 27
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a21a637_102f6b11",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "nit: a word might be missing here",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dcf159c_2e7be0c2",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Left over?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 5
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433381fa_6a7a9268",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "`Unordered`",
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e34383_c2473a99",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "I don\u0027t think it does",
+      "range": {
+        "startLine": 343,
+        "startChar": 73,
+        "endLine": 344,
+        "endChar": 36
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd7185e_28b260fa",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "What if there is overlap between offsets?",
+      "range": {
+        "startLine": 362,
+        "startChar": 29,
+        "endLine": 362,
+        "endChar": 60
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f564d33b_2ec1a225",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Again, what\u0027s the situation with overlapping offsets?",
+      "range": {
+        "startLine": 515,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 44
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7072c54c_94dda4c8",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "Is this correct? Do we not have to return the node representing the object here?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 2,
+        "endLine": 1187,
+        "endChar": 17
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
