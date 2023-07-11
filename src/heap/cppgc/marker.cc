@@ -19,6 +19,7 @@
 #include "src/heap/cppgc/liveness-broker.h"
 #include "src/heap/cppgc/marking-state.h"
 #include "src/heap/cppgc/marking-visitor.h"
+#include "src/heap/cppgc/marking-worklists.h"
 #include "src/heap/cppgc/process-heap.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/write-barrier.h"
@@ -554,6 +555,9 @@ bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
         StatsCollector::kMarkTransitiveClosureWithDeadline, "deadline_ms",
         max_duration.InMillisecondsF());
     const auto deadline = v8::base::TimeTicks::Now() + max_duration;
+    // TODO(v8:14140): Consider ignoring marked_bytes_limit for the
+    // concurrent_bailout_objects() and merely use time as limiting factor. The
+    // schedule assumes that every objects can be concurrently processed.
     is_done = ProcessWorklistsWithDeadline(marked_bytes_limit, deadline);
     if (is_done && VisitCrossThreadPersistentsIfNeeded()) {
       // Both limits are absolute and hence can be passed along without further
@@ -706,6 +710,11 @@ void MarkerBase::MarkNotFullyConstructedObjects() {
     // accounting and markbit handling (bailout).
     conservative_visitor().TraceConservativelyIfNeeded(*object);
   }
+}
+
+size_t MarkerBase::NumConcurrentBailoutObjects() const {
+  return marking_worklists_.concurrent_marking_bailout_worklist()->Size() *
+         MarkingWorklists::ConcurrentMarkingBailoutWorklist::kMinSegmentSize;
 }
 
 void MarkerBase::ClearAllWorklistsForTesting() {

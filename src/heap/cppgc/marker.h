@@ -112,6 +112,15 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   bool IsMarking() const { return is_marking_; }
 
+  ::heap::base::IncrementalMarkingSchedule& schedule() { return schedule_; }
+  const ::heap::base::IncrementalMarkingSchedule& schedule() const {
+    return schedule_;
+  }
+
+  // Approximate number of bailout objects that are still queued to be
+  // processed.
+  size_t NumConcurrentBailoutObjects() const;
+
   void SetMainThreadMarkingDisabledForTesting(bool);
   void WaitForConcurrentMarkingForTesting();
   void ClearAllWorklistsForTesting();
