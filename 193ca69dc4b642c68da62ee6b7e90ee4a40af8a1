@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470cac7b_002e0156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-07-11T07:42:53Z",
+      "side": 1,
+      "message": "ptal. I\u0027ll add other owners as soon as it looks good to you.",
+      "revId": "193ca69dc4b642c68da62ee6b7e90ee4a40af8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
