@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe3d838_aa0bf490",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-11T08:01:41Z",
+      "side": 1,
+      "message": "Can you add some motivation here why this is needed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea90ceb_50040686",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-11T08:01:41Z",
+      "side": 1,
+      "message": "Can\u0027t you always read this of the passed-in native contex?",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 79
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
