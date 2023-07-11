@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "69f4100f0ec6b00c9de3bdfd23def7d3a21ea054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d05488c_5816150d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T08:29:58Z",
+      "side": 1,
+      "message": "Looks good. I am wondering if we can make the parameters more readable (one suggestion below).",
+      "revId": "69f4100f0ec6b00c9de3bdfd23def7d3a21ea054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed6595f_64ff5709",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T08:29:58Z",
+      "side": 1,
+      "message": "How about an enum in `incremental-marking.h` instead?\n- kNotMarking\n- kMinorMaring\n- kMajorMarking",
+      "range": {
+        "startLine": 259,
+        "startChar": 34,
+        "endLine": 261,
+        "endChar": 53
+      },
+      "revId": "69f4100f0ec6b00c9de3bdfd23def7d3a21ea054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
