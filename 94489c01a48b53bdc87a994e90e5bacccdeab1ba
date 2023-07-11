@@ -16,6 +16,24 @@
       "message": "Note you can do `Fixed: v8:14149` so we don\u0027t have to manually close the bug when this lands.",
       "revId": "94489c01a48b53bdc87a994e90e5bacccdeab1ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480e06d6_837e2f79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-07-11T11:20:04Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "97004669_5e0576b2",
+      "revId": "94489c01a48b53bdc87a994e90e5bacccdeab1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
