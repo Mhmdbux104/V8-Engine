@@ -931,6 +931,12 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   Control control = n.control();
   Node* context = n.context();
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  Node* code_indirect_pointer = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForCodeSelfIndirectPointer()),
+      jsgraph()->Constant(code, broker()), effect, control);
+#endif
+
   // Use inline allocation of closures only for instantiation sites that have
   // seen more than one instantiation, this simplifies the generated code and
   // also serves as a heuristic of which allocation sites benefit from it.
@@ -970,7 +976,11 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   a.Store(AccessBuilder::ForJSFunctionSharedFunctionInfo(), shared);
   a.Store(AccessBuilder::ForJSFunctionContext(), context);
   a.Store(AccessBuilder::ForJSFunctionFeedbackCell(), feedback_cell);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  a.Store(AccessBuilder::ForJSFunctionCode(), code_indirect_pointer);
+#else
   a.Store(AccessBuilder::ForJSFunctionCode(), code);
+#endif
   static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   if (function_map.has_prototype_slot()) {
     a.Store(AccessBuilder::ForJSFunctionPrototypeOrInitialMap(),
