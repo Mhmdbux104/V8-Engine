@@ -68,6 +68,23 @@
       "parentUuid": "fb9444d9_479f8ad2",
       "revId": "d752b2dfa409cfc6758542a8ded168a200b4dda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f216f3e4_5d5a4d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-07-11T13:29:34Z",
+      "side": 1,
+      "message": "Thank you Jakob and Liviu also!",
+      "revId": "d752b2dfa409cfc6758542a8ded168a200b4dda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
