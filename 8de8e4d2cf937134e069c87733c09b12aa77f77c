@@ -159,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb318b0f_fd19086a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T12:39:04Z",
+      "side": 1,
+      "message": "Yes that\u0027s what I meant. With v8_enable_shared_ro_heap\u003dtrue, we could guarantee the same table indices for builtin Code objs since they are all be deserialized in a deterministic order once-per-process before all other Code objs. \n\nWith v8_enable_shared_ro_heap\u003dfalse this doesn\u0027t hold, but I\u0027m not sure we need this config at all (in combination with sandboxing).\n\nIncluding them in the hash isn\u0027t super important, just a nice to have if possible.",
+      "parentUuid": "deaeba81_d1890a1f",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdbb872d_3b395e4a",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 38
