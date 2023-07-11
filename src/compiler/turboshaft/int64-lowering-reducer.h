@@ -62,11 +62,64 @@ class Int64LoweringReducer : public Next {
         case ShiftOp::Kind::kShiftRightLogical:
           return ReducePairBinOp(left, right,
                                  Word32PairBinopOp::Kind::kShiftRightLogical);
+        case ShiftOp::Kind::kRotateRight:
+          return ReduceRotateRight(left, right);
         default:
           break;
       }
     }
     return Next::ReduceShift(left, right, kind, rep);
+  }
+
+  OpIndex REDUCE(Equal)(OpIndex left, OpIndex right,
+                        RegisterRepresentation rep) {
+    if (rep != WordRepresentation::Word64()) {
+      return Next::ReduceEqual(left, right, rep);
+    }
+
+    auto [left_low, left_high] = Unpack(left);
+    auto [right_low, right_high] = Unpack(right);
+    // TODO(wasm): Use explicit comparisons and && here?
+    return __ Word32Equal(
+        __ Word32BitwiseOr(__ Word32BitwiseXor(left_low, right_low),
+                           __ Word32BitwiseXor(left_high, right_high)),
+        __ Word32Constant(0));
+  }
+
+  OpIndex REDUCE(Comparison)(OpIndex left, OpIndex right,
+                             ComparisonOp::Kind kind,
+                             RegisterRepresentation rep) {
+    if (rep != WordRepresentation::Word64()) {
+      return Next::ReduceComparison(left, right, kind, rep);
+    }
+
+    auto [left_low, left_high] = Unpack(left);
+    auto [right_low, right_high] = Unpack(right);
+    OpIndex high_comparison;
+    OpIndex low_comparison;
+    switch (kind) {
+      case ComparisonOp::Kind::kSignedLessThan:
+        high_comparison = __ Int32LessThan(left_high, right_high);
+        low_comparison = __ Uint32LessThan(left_low, right_low);
+        break;
+      case ComparisonOp::Kind::kSignedLessThanOrEqual:
+        high_comparison = __ Int32LessThan(left_high, right_high);
+        low_comparison = __ Uint32LessThanOrEqual(left_low, right_low);
+        break;
+      case ComparisonOp::Kind::kUnsignedLessThan:
+        high_comparison = __ Uint32LessThan(left_high, right_high);
+        low_comparison = __ Uint32LessThan(left_low, right_low);
+        break;
+      case ComparisonOp::Kind::kUnsignedLessThanOrEqual:
+        high_comparison = __ Uint32LessThan(left_high, right_high);
+        low_comparison = __ Uint32LessThanOrEqual(left_low, right_low);
+        break;
+    }
+
+    return __ Word32BitwiseOr(
+        high_comparison,
+        __ Word32BitwiseAnd(__ Word32Equal(left_high, right_high),
+                            low_comparison));
   }
 
   OpIndex REDUCE(Constant)(ConstantOp::Kind kind, ConstantOp::Storage value) {
@@ -109,8 +162,7 @@ class Int64LoweringReducer : public Next {
 
  private:
   bool CheckPairOrPairOp(OpIndex input) {
-    const TupleOp* tuple = Asm().template TryCast<TupleOp>(input);
-    if (tuple) {
+    if (const TupleOp* tuple = Asm().template TryCast<TupleOp>(input)) {
       DCHECK_EQ(2, tuple->input_count);
     } else {
       DCHECK(Asm().template Is<Word32PairBinopOp>(input));
@@ -153,6 +205,91 @@ class Int64LoweringReducer : public Next {
     OpIndex low_result = __ Word32BitwiseXor(left_low, right_low);
     OpIndex high_result = __ Word32BitwiseXor(left_high, right_high);
     return __ Tuple(low_result, high_result);
+  }
+
+  OpIndex ReduceRotateRight(OpIndex left, OpIndex right) {
+    DCHECK(!SupportedOperations::word64_rol() &&
+           "this reducer assumes that all rotates are mapped to rotate right");
+    auto [left_low, left_high] = Unpack(left);
+    // We can safely ignore the high word of the shift (as it encodes a multiple
+    // of 64).
+    OpIndex shift = Unpack(right).first;
+    uint32_t constant_shift = 0;
+
+    if (Asm().MatchWord32Constant(shift, &constant_shift)) {
+      // Precondition: 0 <= shift < 64.
+      uint32_t shift_value = constant_shift & 0x3F;
+      if (shift_value == 0) {
+        // No-op, return original tuple.
+        return left;
+      }
+      if (shift_value == 32) {
+        // Swap low and high of left.
+        return __ Tuple(left_high, left_low);
+      }
+
+      OpIndex low_input = left_high;
+      OpIndex high_input = left_low;
+      if (shift_value < 32) {
+        low_input = left_low;
+        high_input = left_high;
+      }
+
+      uint32_t masked_shift_value = shift_value & 0x1F;
+      OpIndex masked_shift = __ Word32Constant(masked_shift_value);
+      OpIndex inv_shift = __ Word32Constant(32 - masked_shift_value);
+
+      OpIndex low_node = __ Word32BitwiseOr(
+          __ Word32ShiftRightLogical(low_input, masked_shift),
+          __ Word32ShiftLeft(high_input, inv_shift));
+      OpIndex high_node = __ Word32BitwiseOr(
+          __ Word32ShiftRightLogical(high_input, masked_shift),
+          __ Word32ShiftLeft(low_input, inv_shift));
+      return __ Tuple(low_node, high_node);
+    }
+
+    OpIndex safe_shift = shift;
+    if (!SupportedOperations::word32_shift_is_safe()) {
+      // safe_shift = shift % 32
+      safe_shift = __ Word32BitwiseAnd(shift, __ Word32Constant(0x1F));
+    }
+    OpIndex all_bits_set = __ Word32Constant(-1);
+    OpIndex inv_mask = __ Word32BitwiseXor(
+        __ Word32ShiftRightLogical(all_bits_set, safe_shift), all_bits_set);
+    OpIndex bit_mask = __ Word32BitwiseXor(inv_mask, all_bits_set);
+
+    // We have to mask the shift value for this comparison. If
+    // !SupportedOperations::word32_shift_is_safe() then the masking should
+    // already be part of the graph.
+    OpIndex masked_shift6 = shift;
+    if (SupportedOperations::word32_shift_is_safe()) {
+      // masked_shift6 = shift % 64
+      masked_shift6 = __ Word32BitwiseAnd(shift, __ Word32Constant(0x3F));
+    }
+
+    OpIndex less_than_32 = __ IntLessThan(masked_shift6, __ Word32Constant(32),
+                                          RegisterRepresentation::Word32());
+    // The low word and the high word can be swapped either at the input or
+    // at the output. We swap the inputs so that shift does not have to be
+    // kept for so long in a register.
+    ScopedVar<Word32> var_low(Asm(), left_high);
+    ScopedVar<Word32> var_high(Asm(), left_low);
+    IF (less_than_32) {
+      var_low = left_low;
+      var_high = left_high;
+    }
+    END_IF
+
+    OpIndex rotate_low = __ Word32RotateRight(*var_low, safe_shift);
+    OpIndex rotate_high = __ Word32RotateRight(*var_high, safe_shift);
+
+    OpIndex low_node =
+        __ Word32BitwiseOr(__ Word32BitwiseAnd(rotate_low, bit_mask),
+                           __ Word32BitwiseAnd(rotate_high, inv_mask));
+    OpIndex high_node =
+        __ Word32BitwiseOr(__ Word32BitwiseAnd(rotate_high, bit_mask),
+                           __ Word32BitwiseAnd(rotate_low, inv_mask));
+    return __ Tuple(low_node, high_node);
   }
 
   void InitializeIndexMaps() {
