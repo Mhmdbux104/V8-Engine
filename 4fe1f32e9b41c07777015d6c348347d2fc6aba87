@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ff7d24_482d4c90",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7420,
+      "author": {
+        "id": 1558707
+      },
+      "writtenOn": "2023-07-11T07:34:21Z",
+      "side": 0,
+      "message": "offline discussion: try to figure out why the node type changes and try to fix this instead. it does not make sense that the node type gets more general.",
+      "revId": "4fe1f32e9b41c07777015d6c348347d2fc6aba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
