@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5d738b_aa35b593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-11T10:58:34Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "08cfcda9c324263ef92c390111c8a415bf7ba50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91303d8e_51cd0727",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-11T10:58:34Z",
+      "side": 1,
+      "message": "Check mark bits last. For a minor GC and an old host, we don\u0027t need to check whether it\u0027s marked. This avoids a race with full GC concurrent sweeping clearing the host markbit.",
+      "range": {
+        "startLine": 48,
+        "startChar": 22,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "08cfcda9c324263ef92c390111c8a415bf7ba50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
