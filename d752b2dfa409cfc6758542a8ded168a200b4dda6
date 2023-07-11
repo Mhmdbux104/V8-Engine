@@ -50,6 +50,24 @@
       "message": "Removing myself and adding a C++ reviewer. I hear Jakob worked on ios stuff before.",
       "revId": "d752b2dfa409cfc6758542a8ded168a200b4dda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9559f74c_ffe2cb98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T09:19:23Z",
+      "side": 1,
+      "message": ".. just on getting V8 on iOS up and running. I have no experience with iOS programming itself. I\u0027m okay with rubberstamping this though.",
+      "parentUuid": "fb9444d9_479f8ad2",
+      "revId": "d752b2dfa409cfc6758542a8ded168a200b4dda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
