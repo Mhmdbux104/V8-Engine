@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfb35d1_2124a740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-07-11T20:16:35Z",
+      "side": 1,
+      "message": "@syg@chromium.org the tests are passing after rebasing in your change, can you take another look?",
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
