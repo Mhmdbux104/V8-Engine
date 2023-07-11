@@ -19,6 +19,7 @@
 #include "src/heap/cppgc/liveness-broker.h"
 #include "src/heap/cppgc/marking-state.h"
 #include "src/heap/cppgc/marking-visitor.h"
+#include "src/heap/cppgc/marking-worklists.h"
 #include "src/heap/cppgc/process-heap.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/write-barrier.h"
@@ -706,6 +707,11 @@ void MarkerBase::MarkNotFullyConstructedObjects() {
     // accounting and markbit handling (bailout).
     conservative_visitor().TraceConservativelyIfNeeded(*object);
   }
+}
+
+size_t MarkerBase::NumConcurrentBailoutObjects() const {
+  return marking_worklists_.concurrent_marking_bailout_worklist()->Size() *
+         MarkingWorklists::ConcurrentMarkingBailoutWorklist::kMinSegmentSize;
 }
 
 void MarkerBase::ClearAllWorklistsForTesting() {
