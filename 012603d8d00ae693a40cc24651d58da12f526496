@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6956d13_301b7e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T21:26:22Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1ad72b_8c1a0a2e",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T21:26:22Z",
+      "side": 1,
+      "message": "I think this is an actual problem today: When we are ahead of schedule we will only mark 64K in objects in the bailout worklist (1st worklist).",
+      "range": {
+        "startLine": 558,
+        "startChar": 15,
+        "endLine": 558,
+        "endChar": 20
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a28d595_ebd40ddc",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T21:26:22Z",
+      "side": 1,
+      "message": "We need a mutex here because `ScheduleTask()` may be used from background threads. (I think this was a \"benign\" bug.)",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8a07eb_f48f2152",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T21:26:22Z",
+      "side": 1,
+      "message": "Since we don\u0027t pass around out parameters through marking, this method here needs to re-peek through abstractions and compute whether we want a normal or delayed task.",
+      "range": {
+        "startLine": 132,
+        "startChar": 29,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba15f49_915ead1c",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T21:26:22Z",
+      "side": 1,
+      "message": "I am not sure the AverageTimeToIncrementalMarkingTask() still makes sense anymore with delayed tasks. I think we can just take the current time to task and static assert that the task delay \u003c overshoot threshold.\n\nThoughts?",
+      "range": {
+        "startLine": 572,
+        "startChar": 27,
+        "endLine": 572,
+        "endChar": 51
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec541f26_7150580c",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-11T21:26:22Z",
+      "side": 1,
+      "message": "I changed the job lifetime to actually be dependent on the runtime flag. Currently we would silently not schedule tasks when the flag is off which seemed brittle.",
+      "range": {
+        "startLine": 229,
+        "startChar": 18,
+        "endLine": 229,
+        "endChar": 39
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
