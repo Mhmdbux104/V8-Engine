@@ -39,6 +39,53 @@
       },
       "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649fe0d8_19b1f456",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-11T14:45:23Z",
+      "side": 1,
+      "message": "It would be easy enough to address now using `__ Select(...)`. If we don\u0027t think that\u0027s better, then I guess we should delete it.",
+      "parentUuid": "4d666f3e_dc27b2d3",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24183ee_2346dd11",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-11T14:45:23Z",
+      "side": 1,
+      "message": "How about using `__ Select(high_comparison, __ Word32Constant(1), low_comparison, ...)? This likely produces better code.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
