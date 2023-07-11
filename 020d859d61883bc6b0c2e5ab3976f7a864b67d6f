@@ -16,6 +16,23 @@
       "message": "PTAL. Just a delayed regression test for an old security bug.",
       "revId": "020d859d61883bc6b0c2e5ab3976f7a864b67d6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10601f6_be1817c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-11T12:22:06Z",
+      "side": 1,
+      "message": "LGTM. I certainly didn\u0027t try to understand whether this reproduces the issue. 😊\nThanks for adding it!",
+      "revId": "020d859d61883bc6b0c2e5ab3976f7a864b67d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
