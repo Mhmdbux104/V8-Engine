@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0e1ac6_9f645e6d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Nice idea, done!",
+      "parentUuid": "392006bf_51bc76a6",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0876a1eb_e23d025b",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "219ff6a4_bae779e9",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f553924_a37631a6",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0d6e07_9cd2e468",
@@ -105,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "deaeba81_d1890a1f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "If I understand your question correctly then no, the \"self\" indirect pointer will be reconstructed during deserialization because we need to allocate a code pointer table entry for it, and set the self-pointer to that entry. So we may end up with a different table entry (and therefore another value of this slot) for the object after deserialization. Is that what you meant?",
+      "parentUuid": "7d0d6e07_9cd2e468",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdbb872d_3b395e4a",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 38
@@ -116,6 +170,24 @@
       "writtenOn": "2023-07-11T11:14:01Z",
       "side": 1,
       "message": "Since this pattern is used at least twice, please extract it to `Object raw_code(AcquireLoadTag)`.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d88388_ae0ad017",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Good idea! Now also the regular `code` accessors use `raw_code` (+ type cast), but let me know if you prefer to keep these separate.",
+      "parentUuid": "bdbb872d_3b395e4a",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +229,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03032029_e4f7f52a",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Right, I was wondering the same. I think I figured it meant that the pointer to these objects could be uninitialized (i.e. Smi::zero()), but now that I read it again, that\u0027s not what it sounds like... Maybe it just means that we need to use acquire load here so that the object cannot be uninitialized due to instruction reordering? In any case, changed it to `Code` now.",
+      "parentUuid": "8f5b2cf9_ac2068bb",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13527147_0ce91d98",
         "filename": "src/objects/js-function.tq",
         "patchSetId": 38
@@ -168,6 +258,24 @@
       "writtenOn": "2023-07-11T11:14:01Z",
       "side": 1,
       "message": "nit: please keep the @if/@ifnot parts adjacent.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaa6072_a6cff7ff",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 38
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13527147_0ce91d98",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -295,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37eab09_9eb625bb",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Cool, thanks for the pointers, Done.",
+      "parentUuid": "3d66e707_05f0c5a7",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4c5e676_dadd82dd",
@@ -361,6 +487,24 @@
       "side": 1,
       "message": "Yep, true",
       "parentUuid": "62157337_850985f0",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbd1cce_58af7b37",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Ah actually no, `kCodePointerSlotSize` no longer exists because `code pointer` is now a \"reference to an entry in the code pointer table that contains both a pointer to a Code object and its entrypoint\" and that concept only exists when the sandbox is enabled. In non-sandbox builds, kInstructionStartOffset is defined as a kSystemPointerSize-sized field in code.h, so I think this should also just be kSystemPointerSize.",
+      "parentUuid": "d0a100b0_a3de13e9",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

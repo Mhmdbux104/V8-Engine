@@ -16,6 +16,24 @@
       "message": "kSelfIndirectPointerOffset",
       "revId": "cba35f429a24ef65895a46baffc61dafa3373cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8f4f44_8ed8261c",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-11T12:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7198ecb_be55e936",
+      "revId": "cba35f429a24ef65895a46baffc61dafa3373cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
