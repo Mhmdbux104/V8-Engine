@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2c4c44b_35919e49",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T06:58:25Z",
+      "side": 0,
+      "message": "Rephrasing your question: assuming CEntry callers all save/restore x22 themselves, why does CEntry do it as well? \n\nYeah I agree, it sounds like the spill is probably not needed. I removed a few similar spills in the CL below, but don\u0027t remember if there was a specific reason to keep this one intact. Do you want to try and remove it (in a separate CL)?\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4373653/11/src/builtins/arm64/builtins-arm64.cc",
+      "parentUuid": "aea13fa0_68e8af75",
+      "range": {
+        "startLine": 5083,
+        "startChar": 39,
+        "endLine": 5084,
+        "endChar": 19
+      },
+      "revId": "edc879b5a114406036180436b1c97a1682fc338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cf77c1b_4110d210",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 34
@@ -72,6 +96,24 @@
       "writtenOn": "2023-06-15T14:33:35Z",
       "side": 0,
       "message": "Another question for Jakob: Why not spill `argc_input` here and restore that on return? Then we don\u0027t need the move below and the extra register.",
+      "revId": "edc879b5a114406036180436b1c97a1682fc338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e5e88d_be513b85",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5096,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T06:58:25Z",
+      "side": 0,
+      "message": "We do need the extra register because argc_input is x0 (so it holds the return value). But indeed it looks like we could avoid the Mov.",
+      "parentUuid": "4cf77c1b_4110d210",
       "revId": "edc879b5a114406036180436b1c97a1682fc338b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

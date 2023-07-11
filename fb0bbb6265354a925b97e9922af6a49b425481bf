@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd9375e_6c30511c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T06:58:25Z",
+      "side": 1,
+      "message": "Still lg with comments.",
+      "revId": "fb0bbb6265354a925b97e9922af6a49b425481bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20da129_333ae6ac",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 4623,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T06:58:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "fb0bbb6265354a925b97e9922af6a49b425481bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d7344d_ac3db114",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3496,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T06:58:25Z",
+      "side": 1,
+      "message": "Use the new function here?",
+      "revId": "fb0bbb6265354a925b97e9922af6a49b425481bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e103944_fef7a99a",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T06:58:25Z",
+      "side": 1,
+      "message": "nit: this comment really isn\u0027t needed (same counts for the old CheckStackAlignment comment).",
+      "revId": "fb0bbb6265354a925b97e9922af6a49b425481bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
