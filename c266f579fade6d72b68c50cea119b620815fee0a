@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8712c003_c1b87dbd",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-11T14:02:37Z",
+      "side": 1,
+      "message": "Done, fine for me. The advantage is that this gets printed when the dcheck fails. But now I realized there is a `DCHECK_WITH_MSG` that could be used instead.",
+      "parentUuid": "6602369c_31c96567",
+      "range": {
+        "startLine": 160,
+        "startChar": 46,
+        "endLine": 160,
+        "endChar": 48
+      },
+      "revId": "c266f579fade6d72b68c50cea119b620815fee0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597962b6_f6d81f74",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-11T13:17:26Z",
       "side": 1,
       "message": "nit: Int32LessThan",
+      "range": {
+        "startLine": 219,
+        "startChar": 30,
+        "endLine": 219,
+        "endChar": 41
+      },
+      "revId": "c266f579fade6d72b68c50cea119b620815fee0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2167d643_875c882d",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-11T14:02:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "597962b6_f6d81f74",
       "range": {
         "startLine": 219,
         "startChar": 30,

@@ -34,6 +34,24 @@
       "parentUuid": "13082e16_9f18ad32",
       "revId": "08573646b22e4842e46d6b5f326fbaa68c0d902b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a19938_401f06ce",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-11T14:02:37Z",
+      "side": 1,
+      "message": "If the right hand side is constant, then yes, it\u0027ll be optimized (which is needed for the matcher to work as it matches an int32 constant only which works fine).\n\nFor non-constant apparently the graph builder and the int64 lowering shared the responsibility for the masking. So from that point of view it\u0027s nicer to always mask here and not care about it in the int64 lowering.\nIt does sound though like this implies that we might mask now in cases on 64 bit platforms where it was fine not to add such mask.\n\nI\u0027ll remove it from the lowering. If we ever feel to do something different here, we can re-add it to the int64 lowering. There is test coverage for it, so we won\u0027t miss it.",
+      "parentUuid": "e4bdb60f_5ab73460",
+      "revId": "08573646b22e4842e46d6b5f326fbaa68c0d902b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
