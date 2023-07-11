@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_CPPGC_JS_CPP_HEAP_H_
 #define V8_HEAP_CPPGC_JS_CPP_HEAP_H_
 
+#include "src/heap/base/incremental-marking-schedule.h"
 #if CPPGC_IS_STANDALONE
 static_assert(
     false, "V8 targets can not be built with cppgc_is_standalone set to true.");
