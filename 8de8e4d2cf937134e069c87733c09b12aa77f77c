@@ -139,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ff700e9_15475821",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:31:45Z",
+      "side": 1,
+      "message": "Re uninitialized Code obj: I guess this is due to concurrent code creation for SP (and now ML).",
+      "parentUuid": "8f5b2cf9_ac2068bb",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13527147_0ce91d98",
         "filename": "src/objects/js-function.tq",
         "patchSetId": 38
@@ -255,6 +273,24 @@
       "side": 1,
       "message": "Right good point, I turned this into a DCHECK as well, can you double-check that the comment makes sense (I\u0027m not 100% certain I understand what these are, I assume they are (back)references to pending/queued objects that will be serialized later)?",
       "parentUuid": "6f22da6d_e439ba47",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d66e707_05f0c5a7",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:31:45Z",
+      "side": 1,
+      "message": "Hmm.. I think we\u0027re currently okay, because don\u0027t serialize any Code objects except for builtins, which end up in the RO snapshot. These are never pending.\n\nThis doesn\u0027t hold once you extend the indirect ptr mechanism to other object types though. See https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/snapshot/serializer.cc;l\u003d751;drc\u003df09c12c84b39d13189a7039a05253ca3766d4751 for the deferral decision. Perhaps comment this extensively here, together with a DCHECK that `host` is JSFunction and `target` is Code?",
+      "parentUuid": "4803f93d_87979998",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

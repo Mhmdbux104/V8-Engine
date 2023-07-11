@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7198ecb_be55e936",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-11T11:31:45Z",
+      "side": 1,
+      "message": "kSelfIndirectPointerOffset",
+      "revId": "cba35f429a24ef65895a46baffc61dafa3373cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
