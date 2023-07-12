@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "778b66fd_6a479d3f",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:02:22Z",
+      "side": 1,
+      "message": "Maybe I was overthinking the amount of possible concurrency! I\u0027ll change this to a DCHECK",
+      "parentUuid": "fc75ea55_a78a8ef9",
+      "range": {
+        "startLine": 109,
+        "startChar": 51,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00468167_fdd773e9",
         "filename": "src/heap/incremental-marking-job.cc",
         "patchSetId": 1
@@ -117,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7f85f17_81ea7ee9",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:02:22Z",
+      "side": 1,
+      "message": "Also overthinking the concurrency, I was considering the case where the task is currently running but of course both are on the main thread.",
+      "parentUuid": "00468167_fdd773e9",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 20
+      },
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0b60952_a2d2add6",
         "filename": "src/heap/incremental-marking-job.cc",
         "patchSetId": 1
@@ -128,6 +176,24 @@
       "writtenOn": "2023-07-12T14:55:43Z",
       "side": 1,
       "message": "You also need to update `pending_task_stack_state_` here as we are running with stack.",
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a612c9_40a1f305",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:02:22Z",
+      "side": 1,
+      "message": "Alternatively I could pass in the stack state as a parameter?",
+      "parentUuid": "d0b60952_a2d2add6",
       "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
