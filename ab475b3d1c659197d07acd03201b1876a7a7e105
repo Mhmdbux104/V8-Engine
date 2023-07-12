@@ -16,6 +16,24 @@
       "message": "Hi Nico,\n\nWhy is VisitWord64And separated into two functions for Turboshaft and Turbofan here, but some functions only add a judgment, such as VisitWord64Or?",
       "revId": "ab475b3d1c659197d07acd03201b1876a7a7e105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3993bdc7_f9b1df28",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-12T11:52:08Z",
+      "side": 1,
+      "message": "There is no particular reason. Both options (`if constexpr(Adapter::IsTurboshaft) { ... }` and template specialization for `TurboshaftAdapter`) are fine to provide an implementation for Turboshaft and there was no strict rule I used to decide which one to choose. I tended to use `if constexpr` if the function is small and a future Turboshaft implementation is very likely to be merged into the same function, while I used a template specialization if there is a lot of graph specific logic and it might be cleaner to just provide to different functions for Turbofan/Turboshaft.",
+      "parentUuid": "1924a639_a04f0416",
+      "revId": "ab475b3d1c659197d07acd03201b1876a7a7e105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
