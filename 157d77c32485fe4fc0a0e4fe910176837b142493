@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b344e17_f204eada",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-12T12:55:05Z",
+      "side": 1,
+      "message": "almost wanted to ask whether you handle enabling this at runtime now :P.",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 74
+      },
+      "revId": "157d77c32485fe4fc0a0e4fe910176837b142493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
