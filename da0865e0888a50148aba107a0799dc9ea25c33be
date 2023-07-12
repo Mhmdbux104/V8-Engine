@@ -56,6 +56,30 @@
       },
       "revId": "da0865e0888a50148aba107a0799dc9ea25c33be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d08d6b6_b70ea517",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-07-12T12:20:09Z",
+      "side": 1,
+      "message": "Done together with the CL in the relation chain: \"Use a single map for all holes\"",
+      "parentUuid": "a1a43601_2093acfc",
+      "range": {
+        "startLine": 427,
+        "startChar": 30,
+        "endLine": 427,
+        "endChar": 71
+      },
+      "revId": "da0865e0888a50148aba107a0799dc9ea25c33be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
