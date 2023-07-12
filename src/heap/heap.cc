@@ -2044,6 +2044,10 @@ void Heap::CompleteSweepingFull() {
   DCHECK(!tracer()->IsSweepingInProgress());
 }
 
+void Heap::StartIncrementalMarkingOnInterrupt() {
+  incremental_marking()->incremental_marking_job()->RunCurrentTaskOnInterrupt();
+}
+
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
     GCFlags gc_flags, const GCCallbackFlags gc_callback_flags) {
   if (v8_flags.separate_gc_phases && gc_callbacks_depth_ > 0) {
@@ -2089,6 +2093,7 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReachedBackground() {
 
   if (old_generation_space_available < NewSpaceTargetCapacity()) {
     incremental_marking()->incremental_marking_job()->ScheduleTask();
+    isolate()->stack_guard()->RequestStartIncrementalMarking();
   }
 }
 

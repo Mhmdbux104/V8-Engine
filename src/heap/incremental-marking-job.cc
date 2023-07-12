@@ -13,27 +13,21 @@
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking.h"
 #include "src/init/v8.h"
+#include "src/tasks/cancelable-task.h"
 
 namespace v8 {
 namespace internal {
 
 class IncrementalMarkingJob::Task : public CancelableTask {
  public:
-  Task(Isolate* isolate, IncrementalMarkingJob* job, StackState stack_state)
-      : CancelableTask(isolate),
-        isolate_(isolate),
-        job_(job),
-        stack_state_(stack_state) {}
+  Task(Isolate* isolate, IncrementalMarkingJob* job)
+      : CancelableTask(isolate), job_(job) {}
 
   // CancelableTask overrides.
   void RunInternal() override;
 
-  Isolate* isolate() const { return isolate_; }
-
  private:
-  Isolate* const isolate_;
   IncrementalMarkingJob* const job_;
-  const StackState stack_state_;
 };
 
 IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap) V8_NOEXCEPT
@@ -44,17 +38,16 @@ IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap) V8_NOEXCEPT
 void IncrementalMarkingJob::ScheduleTask() {
   base::MutexGuard guard(&mutex_);
 
-  if (is_task_pending_ || heap_->IsTearingDown() ||
-      !v8_flags.incremental_marking_task) {
+  if (pending_task_id_ != CancelableTaskManager::kInvalidTaskId ||
+      heap_->IsTearingDown() || !v8_flags.incremental_marking_task) {
     return;
   }
 
-  is_task_pending_ = true;
-  const auto stack_state = foreground_task_runner_->NonNestableTasksEnabled()
-                               ? StackState::kNoHeapPointers
-                               : StackState::kMayContainHeapPointers;
-
-  auto task = std::make_unique<Task>(heap_->isolate(), this, stack_state);
+  auto task = std::make_unique<Task>(heap_->isolate(), this);
+  pending_task_stack_state_ = foreground_task_runner_->NonNestableTasksEnabled()
+                                  ? StackState::kNoHeapPointers
+                                  : StackState::kMayContainHeapPointers;
+  pending_task_id_ = task->id();
 
   scheduled_time_ = heap_->MonotonicallyIncreasingTimeInMs();
 
@@ -65,17 +58,21 @@ void IncrementalMarkingJob::ScheduleTask() {
   }
 }
 
-void IncrementalMarkingJob::Task::RunInternal() {
-  VMState<GC> state(isolate());
-  TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.Task");
+void IncrementalMarkingJob::RunIncrementalMarkingJob() {
+  Isolate* isolate = heap_->isolate();
+  VMState<GC> state(isolate);
+  TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Task");
 
-  Heap* heap = isolate()->heap();
-  EmbedderStackStateScope scope(
-      heap, EmbedderStackStateScope::kImplicitThroughTask, stack_state_);
+  isolate->stack_guard()->ClearStartIncrementalMarking();
+
+  Heap* heap = isolate->heap();
+  EmbedderStackStateScope scope(heap,
+                                EmbedderStackStateScope::kImplicitThroughTask,
+                                pending_task_stack_state_);
 
   heap->tracer()->RecordTimeToIncrementalMarkingTask(
-      heap->MonotonicallyIncreasingTimeInMs() - job_->scheduled_time_);
-  job_->scheduled_time_ = 0.0;
+      heap->MonotonicallyIncreasingTimeInMs() - scheduled_time_);
+  scheduled_time_ = 0.0;
 
   IncrementalMarking* incremental_marking = heap->incremental_marking();
   if (incremental_marking->IsStopped()) {
@@ -90,8 +87,8 @@ void IncrementalMarkingJob::Task::RunInternal() {
   // Clear this flag after StartIncrementalMarking call to avoid
   // scheduling a new task when starting incremental marking.
   {
-    base::MutexGuard guard(&job_->mutex_);
-    job_->is_task_pending_ = false;
+    base::MutexGuard guard(&mutex_);
+    pending_task_id_ = CancelableTaskManager::kInvalidTaskId;
   }
 
   if (incremental_marking->IsMajorMarking()) {
@@ -101,9 +98,26 @@ void IncrementalMarkingJob::Task::RunInternal() {
       // immediately here. This was introduced since delayed task were
       // unreliable at some point. Investigate whether this is still the case
       // and whether this could be improved.
-      job_->ScheduleTask();
+      ScheduleTask();
     }
   }
+}
+
+void IncrementalMarkingJob::RunCurrentTaskOnInterrupt() {
+  {
+    base::MutexGuard guard(&mutex_);
+    if (pending_task_id_ == CancelableTaskManager::kInvalidTaskId) return;
+
+    TryAbortResult abort_result =
+        heap_->isolate()->cancelable_task_manager()->TryAbort(pending_task_id_);
+    if (abort_result != TryAbortResult::kTaskAborted) return;
+  }
+
+  RunIncrementalMarkingJob();
+}
+
+void IncrementalMarkingJob::Task::RunInternal() {
+  job_->RunIncrementalMarkingJob();
 }
 
 double IncrementalMarkingJob::CurrentTimeToTask() const {
