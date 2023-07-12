@@ -75,6 +75,7 @@ class YoungGenerationConcurrentMarkingVisitor final
             YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState>(
             heap->isolate(), &local_marking_worklists_,
             &local_ephemeron_table_list_, local_pretenuring_feedback),
+        heap_(heap),
         marking_state_(heap->isolate()),
         memory_chunk_data_(memory_chunk_data),
         local_ephemeron_table_list_(
@@ -130,6 +131,18 @@ class YoungGenerationConcurrentMarkingVisitor final
                                    SlotTreatmentMode::kReadOnly>(this, slot);
   }
 
+  bool ShouldPushObjectToOnHold(HeapObject object) const {
+    // The order of the two loads is important.
+    Address new_space_top = heap_->new_space()->original_top_acquire();
+    Address new_space_limit = heap_->new_space()->original_limit_relaxed();
+    Address new_large_object = heap_->new_lo_space()->pending_object();
+
+    Address addr = object.address();
+
+    return ((new_space_top <= addr && addr < new_space_limit) ||
+            addr == new_large_object);
+  }
+
  private:
   template <typename TObject>
   void VisitObjectImpl(TObject object) {
@@ -146,6 +159,11 @@ class YoungGenerationConcurrentMarkingVisitor final
       return;
     }
 
+    if (ShouldPushObjectToOnHold(heap_object)) {
+      worklists_local()->PushOnHold(heap_object);
+      return;
+    }
+
     Map map = heap_object.map(ObjectVisitorWithCageBases::cage_base());
     if (Map::ObjectFieldsFrom(map.visitor_id()) == ObjectFields::kDataOnly) {
       const int visited_size = heap_object.SizeFromMap(map);
@@ -157,6 +175,7 @@ class YoungGenerationConcurrentMarkingVisitor final
     }
   }
 
+  Heap* const heap_;
   ConcurrentMarkingState marking_state_;
   MemoryChunkDataMap* memory_chunk_data_;
   EphemeronRememberedSet::TableList::Local local_ephemeron_table_list_;
@@ -512,15 +531,7 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
       }
       objects_processed++;
 
-      // The order of the two loads is important.
-      Address new_space_top = heap_->new_space()->original_top_acquire();
-      Address new_space_limit = heap_->new_space()->original_limit_relaxed();
-      Address new_large_object = heap_->new_lo_space()->pending_object();
-
-      Address addr = object.address();
-
-      if ((new_space_top <= addr && addr < new_space_limit) ||
-          addr == new_large_object) {
+      if (visitor.ShouldPushObjectToOnHold(object)) {
         // We should not find objects in LABs when joining the tasks in the
         // atomic pause.
         DCHECK(!delegate->IsJoiningThread());

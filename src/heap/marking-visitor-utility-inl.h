@@ -60,6 +60,11 @@ bool VisitYoungObjectViaSlot(Visitor* visitor, TSlot slot) {
   // atomics.
   Map map;
   if constexpr (Visitor::EnableConcurrentVisitation()) {
+    if (visitor->ShouldPushObjectToOnHold(heap_object)) {
+      visitor->worklists_local()->PushOnHold(heap_object);
+      return true;
+    }
+
     map = heap_object.map(visitor->cage_base());
   } else {
     map = Map::cast(*heap_object.map_slot());
