@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba0a3cb_43a9f08a",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:55:01Z",
+      "side": 1,
+      "message": "Ah right, even better :)",
+      "parentUuid": "acc69243_9a785247",
+      "range": {
+        "startLine": 1212,
+        "startChar": 6,
+        "endLine": 1221,
+        "endChar": 22
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d511705_c6f0a6e3",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "You did not miss anything. I wonder how this compiles?",
       "parentUuid": "0d511705_c6f0a6e3",
+      "range": {
+        "startLine": 4810,
+        "startChar": 43,
+        "endLine": 4810,
+        "endChar": 48
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6488a66_45a2df98",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4810,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:55:01Z",
+      "side": 1,
+      "message": "That\u0027s a good question... `options()` is probably never called for this class anyways, but still I\u0027m surprised that it compiled :D",
+      "parentUuid": "9047fd00_83805a0d",
       "range": {
         "startLine": 4810,
         "startChar": 43,
