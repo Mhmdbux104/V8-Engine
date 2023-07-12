@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "097f892e1e2563bc7e920cfac7f4ac8fbedfd41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95492f4_eef05923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T19:08:36Z",
+      "side": 1,
+      "message": "lgtm, we need to check how expensive this is",
+      "revId": "097f892e1e2563bc7e920cfac7f4ac8fbedfd41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
