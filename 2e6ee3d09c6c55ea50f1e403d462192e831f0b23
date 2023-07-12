@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2801b790_5a947c45",
+        "filename": "tools/testrunner/outproc/mkgrokdump.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-12T10:06:47Z",
+      "side": 0,
+      "message": "Might be useful to keep this string in the list of expected strings, to guard against someone accidentally using a debug build to generate `v8heapconst.py`.",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "2e6ee3d09c6c55ea50f1e403d462192e831f0b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
