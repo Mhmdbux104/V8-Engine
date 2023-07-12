@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c2f6b4_b2607e20",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T12:04:39Z",
+      "side": 1,
+      "message": "It\u0027s simpler to return something from here than to handle no profiling case separately outside of this function. I removed the confusing comment.",
+      "parentUuid": "1f5aef18_3fa05def",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4a5bfcd_eae9ac64",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9bdcd8_4678f121",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T12:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a5bfcd_eae9ac64",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e481628_7cb1aca3",
@@ -99,6 +135,24 @@
       "writtenOn": "2023-07-12T11:34:41Z",
       "side": 1,
       "message": "Is there a better place to put this? What about Isolate::Init or InitializeOncePerProcess? Perhaps with special code for affected tests. Doesn\u0027t seem so nice to move this into the interrupt handling code.",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eee031f_3a51fdc9",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T12:04:39Z",
+      "side": 1,
+      "message": "Theoretically, it can be enabled via Chrome tracing at any time. So, I\u0027m not sure about a better place. \nI think it\u0027s fine to have it here given that `V8_RUNTIME_CALL_STATS` is not enabled in a shipping configuration.",
+      "parentUuid": "8e481628_7cb1aca3",
       "revId": "eae462691313655f57c21de712dc90358bf45cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
