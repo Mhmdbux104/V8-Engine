@@ -16,6 +16,24 @@
       "message": "I\u0027m not entirely sure this works correctly. Previously, I was using a simple Uint32 here, but to me it looked like in that case, the object materialization code should shift the value to the left (i.e. convert it to a Smi) since it can only handle tagged fields. This \"workaround\" seemed to work fine though.\n\nThe other thing I\u0027m not sure about is whether this guarantees that the referenced `Code` object is kept alive when the function is dematerialized by the escape analysis?",
       "revId": "4c4db5c32f15478ed1c7fe664126171a57e57722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144c5a82_ee69ded5",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-12T12:33:34Z",
+      "side": 1,
+      "message": "I guess the alternative way would be to:\n- Introduce a new `MachineType::IndirectPointer()` (with `MachineRepresentation::kIndirectPointer`)\n- Use this machine type here and in the indirect pointer loads/stores coming from CSA\n- Handle the indirect pointers either in memory-lowering.cc or only in the macro-assembler at the very end of compilation\n\nThis would probably also resolve my concerns about GC + dematerialization: the dematerialized object would still look like it had a simple (direct) pointer to the `Code` object, which is then only converted to an indirect pointer during materialization (if necessary).\n\nI can give that a shot as well, but I\u0027d probably be another 100-ish LoCs or so. We could also go with this version first, then change it in a follow-up CL (or leave it like this entirely). Let me know what y\u0027all prefer!",
+      "parentUuid": "dca81607_3b1b543d",
+      "revId": "4c4db5c32f15478ed1c7fe664126171a57e57722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
