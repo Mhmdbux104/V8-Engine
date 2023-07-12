@@ -34,6 +34,24 @@
       "parentUuid": "7d804bcc_6a19b744",
       "revId": "a82adbb84dcbf13633a4ebe2abc7d9a022711164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543662a1_a8616ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-07-12T16:13:57Z",
+      "side": 1,
+      "message": "Thanks for investigating, apologies for not responding earlier catching up after being OOO this week.",
+      "parentUuid": "ccd78b9b_d791002e",
+      "revId": "a82adbb84dcbf13633a4ebe2abc7d9a022711164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
