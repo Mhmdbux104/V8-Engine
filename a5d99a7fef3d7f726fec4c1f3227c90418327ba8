@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369e9d5b_d9e9a20a",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T16:52:25Z",
+      "side": 1,
+      "message": "I see someone doesn\u0027t like typing.",
+      "range": {
+        "startLine": 192,
+        "startChar": 67,
+        "endLine": 192,
+        "endChar": 70
+      },
+      "revId": "a5d99a7fef3d7f726fec4c1f3227c90418327ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
