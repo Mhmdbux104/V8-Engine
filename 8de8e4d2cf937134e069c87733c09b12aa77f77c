@@ -317,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4395f2_33c495fd",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T05:27:27Z",
+      "side": 1,
+      "message": "SG, thanks :)",
+      "parentUuid": "db95ec7b_9fb26196",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13527147_0ce91d98",
