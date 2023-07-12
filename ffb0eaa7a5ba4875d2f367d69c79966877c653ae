@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e039ebf_a498b719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-12T11:34:02Z",
+      "side": 1,
+      "message": "A little cleanup to remove a redundancy. PTAL.",
+      "revId": "ffb0eaa7a5ba4875d2f367d69c79966877c653ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
