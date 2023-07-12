@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "48bc7572_90b43454",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T13:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47801f90_afc7bd08",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e75e7b6_f09e7878",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -90,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f37cfd6_b1dcf4ed",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T13:10:12Z",
+      "side": 1,
+      "message": "I don\u0027t know if it\u0027s better. 😊\nSo maybe we keep it and it\u0027s something we (the wasm team) could look into once we run on Turboshaft in production. I think we should only do \"clear\" wins now to have less surprises when switching from Turbofan to Turboshaft.",
+      "parentUuid": "649fe0d8_19b1f456",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b24183ee_2346dd11",
         "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
         "patchSetId": 2
@@ -101,6 +149,30 @@
       "writtenOn": "2023-07-11T14:45:23Z",
       "side": 1,
       "message": "How about using `__ Select(high_comparison, __ Word32Constant(1), low_comparison, ...)? This likely produces better code.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc7ec64_a8d48abd",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T13:10:12Z",
+      "side": 1,
+      "message": "I think I can\u0027t move `kCMove` on ia32 / arm, so the selects would be branches. Would you still consider branches to be likely better code?\n(Right now I\u0027m porting the lowering behavior 1:1 in this case, so we\u0027d need to be convinced that an alternative is better to change the existing behavior.)",
+      "parentUuid": "b24183ee_2346dd11",
       "range": {
         "startLine": 119,
         "startChar": 11,
