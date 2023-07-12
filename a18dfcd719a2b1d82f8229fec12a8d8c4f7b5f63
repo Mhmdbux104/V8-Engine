@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6743c36d_691b766d",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49ede9b1_8ce2defa",
+      "range": {
+        "startLine": 139,
+        "startChar": 46,
+        "endLine": 139,
+        "endChar": 73
+      },
+      "revId": "a18dfcd719a2b1d82f8229fec12a8d8c4f7b5f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a232432b_0c4f9295",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64af5e27_c62220db",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T11:51:09Z",
+      "side": 1,
+      "message": "\u003e This method is a bit confusing.\n\u003e If the task got to run, this will return 0.\n\nThere\u0027s no current time to task then, so 0 is fine.\n\n\u003e Otherwise it will return the time since it was scheduled, even though it didn\u0027t run and may never run.\n\u003e Should we maybe just drop this method entirely and only count tasks that did run (i.e. only use the average in the gc tracer)?\n\nI am thinking the other way round:\na. schedule a non-delayed task for finalization\nb. only use the current time to task as a proxy",
+      "parentUuid": "a232432b_0c4f9295",
+      "range": {
+        "startLine": 173,
+        "startChar": 43,
+        "endLine": 173,
+        "endChar": 60
+      },
+      "revId": "a18dfcd719a2b1d82f8229fec12a8d8c4f7b5f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14578587_5ac98bc9",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 9
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-12T10:00:13Z",
       "side": 1,
       "message": "How about initializing a job only when we start incremental marking?\nI don\u0027t see a benefit to having the same job for the duration of the heap.",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "a18dfcd719a2b1d82f8229fec12a8d8c4f7b5f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0e94c7_764c32be",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T11:51:09Z",
+      "side": 1,
+      "message": "We may schedule a job that starts marking which is why it always needs to be there (if the flag is present)",
+      "parentUuid": "14578587_5ac98bc9",
       "range": {
         "startLine": 64,
         "startChar": 6,
