@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736a413c_7118d018",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T14:40:45Z",
+      "side": 1,
+      "message": "This is somewhat of a weird function:\n`Zone::New` allocates and calls the constructor.\n`Zone::NewArray` allocates and doesn\u0027t call the (default) constructors. `new T[2]` will however default construct...\nIt\u0027s properly documented but I still feel that maybe it should be called `AllocateArray`? How do people feel?",
+      "range": {
+        "startLine": 183,
+        "startChar": 48,
+        "endLine": 183,
+        "endChar": 56
+      },
+      "revId": "9d018c1f2e3c110ab6f5f051d56cf9b8bf4adf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
