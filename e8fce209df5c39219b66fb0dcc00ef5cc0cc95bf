@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6840c120_fb26fdb5",
+        "filename": "test/mkgrokdump/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-07-12T11:07:59Z",
+      "side": 1,
+      "message": "nit: I think this import can be removed now.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "revId": "e8fce209df5c39219b66fb0dcc00ef5cc0cc95bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b15f78aa_56e3e973",
         "filename": "tools/grokdump.py",
         "patchSetId": 5
@@ -37,6 +60,23 @@
         "endLine": 55,
         "endChar": 45
       },
+      "revId": "e8fce209df5c39219b66fb0dcc00ef5cc0cc95bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08226377_14f0ccd0",
+        "filename": "tools/testrunner/outproc/mkgrokdump.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-07-12T11:07:59Z",
+      "side": 1,
+      "message": "Maybe the additional output should be added, not replace stdout. E.g. like on the left in line 27?\n\nThis would make debugging easier if we could see what the bad output was. Also below.",
       "revId": "e8fce209df5c39219b66fb0dcc00ef5cc0cc95bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
