@@ -155,6 +155,24 @@
       "parentUuid": "8e481628_7cb1aca3",
       "revId": "eae462691313655f57c21de712dc90358bf45cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01737673_f5f20424",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T12:10:25Z",
+      "side": 1,
+      "message": "Ack.. Ugh :| Please add a comment then why we check it here.",
+      "parentUuid": "0eee031f_3a51fdc9",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
