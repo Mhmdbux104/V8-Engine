@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b53ed05_f83c1016",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:11:30Z",
+      "side": 1,
+      "message": "Good call, plus I\u0027ll add a TODO to unify the logic a bit.",
+      "parentUuid": "b0b4cae9_1b59e504",
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc75ea55_a78a8ef9",
@@ -106,6 +124,30 @@
       "side": 1,
       "message": "Maybe I was overthinking the amount of possible concurrency! I\u0027ll change this to a DCHECK",
       "parentUuid": "fc75ea55_a78a8ef9",
+      "range": {
+        "startLine": 109,
+        "startChar": 51,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e3dcbe_aa653501",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778b66fd_6a479d3f",
       "range": {
         "startLine": 109,
         "startChar": 51,
@@ -163,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b789b560_ba1dc77c",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f85f17_81ea7ee9",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 20
+      },
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0b60952_a2d2add6",
@@ -194,6 +260,24 @@
       "side": 1,
       "message": "Alternatively I could pass in the stack state as a parameter?",
       "parentUuid": "d0b60952_a2d2add6",
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2a4152_9645b917",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a612c9_40a1f305",
       "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
