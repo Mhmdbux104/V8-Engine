@@ -112,6 +112,15 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   bool IsMarking() const { return is_marking_; }
 
+  ::heap::base::IncrementalMarkingSchedule& schedule() { return schedule_; }
+  const ::heap::base::IncrementalMarkingSchedule& schedule() const {
+    return schedule_;
+  }
+
+  // Returns whether the incremental marker should use a delayed task based on
+  // the current scheduling and marking state.
+  bool ShouldUseDelayedMarkingTask() const;
+
   void SetMainThreadMarkingDisabledForTesting(bool);
   void WaitForConcurrentMarkingForTesting();
   void ClearAllWorklistsForTesting();
