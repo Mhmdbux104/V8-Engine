@@ -1148,7 +1148,7 @@ void Oddball::OddballVerify(Isolate* isolate) {
 
 void Hole::HoleVerify(Isolate* isolate) {
   CHECK(IsHole(isolate));
-  CHECK(IsTheHole());
+  CHECK(IsTheHole() || IsPropertyCellHole());
 }
 
 void PropertyCell::PropertyCellVerify(Isolate* isolate) {
