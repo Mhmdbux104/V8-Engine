@@ -34,6 +34,24 @@
       "parentUuid": "feaa13c6_74a5f1dd",
       "revId": "81f5c7600a15afedfe637a4abf24348f1125be3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852029bf_91c61b97",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-12T11:11:48Z",
+      "side": 1,
+      "message": "I\u0027ve downgraded them to tier1 builtins now. I\u0027ll run a quick benchmark, but I don\u0027t expect these to be too performance sensitive.",
+      "parentUuid": "4ef5726b_952797f8",
+      "revId": "81f5c7600a15afedfe637a4abf24348f1125be3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
