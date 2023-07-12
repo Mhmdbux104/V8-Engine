@@ -2298,7 +2298,12 @@ DEFINE_EXPERIMENTAL_FEATURE(concurrent_minor_ms_marking,
 DEFINE_NEG_NEG_IMPLICATION(concurrent_marking, concurrent_minor_ms_marking)
 DEFINE_IMPLICATION(concurrent_minor_ms_marking, minor_ms)
 
-DEFINE_UINT(minor_ms_min_new_space_capacity_for_concurrent_marking_mb, 8,
+DEFINE_UINT(minor_ms_min_new_space_capacity_for_concurrent_marking_mb,
+#ifndef DEBUG
+            8,
+#else
+            0,
+#endif
             "min new space capacity in MBs for using young generation "
             "concurrent marking.")
 
