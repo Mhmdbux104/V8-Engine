@@ -16,6 +16,57 @@
       "message": "Hi @Igor, I have moved the `if (maybe_vector-\u003eIsFeedbackVector())` inside the CreateLiteral function according to your suggestion. The pinpoint data(https://pinpoint-dot-chromeperf.appspot.com/job/166c91eee60000) showed small progression for some subcases of Speedometer2 in `--no-opt,--no-sparkplug,--no-maglev` mode. PTAL!",
       "revId": "b707996bd1031d54cbf40ccd661057d909358405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d9a7a4_c4d66999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T11:01:40Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "b707996bd1031d54cbf40ccd661057d909358405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0785862e_47224ac9",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T11:01:40Z",
+      "side": 1,
+      "message": "While you are here, please also remove this unused runtime function.",
+      "revId": "b707996bd1031d54cbf40ccd661057d909358405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff990593_e0cc92fd",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T11:01:40Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "b707996bd1031d54cbf40ccd661057d909358405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
