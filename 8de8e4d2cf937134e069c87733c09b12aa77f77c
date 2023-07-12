@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "517dcf61_dd77635f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-12T09:40:48Z",
+      "side": 1,
+      "message": "I tried this now (by making it `static constexpr int kStartOffset \u003d Code::kSelfIndirectPointerOffset;`), but then I get\n```\n#\n# Fatal error in ../../src/execution/isolate.cc, line 4593\n# The Isolate is incompatible with the embedded blob. This is usually caused by incorrect usage of mksnapshot. When generating custom snapshots, embedders must ensure they pass the same flags as during the V8 build process (e.g.: --turbo-instruction-scheduling).\n#\n```\n\nDuring/after mksnapshot. Maybe the order that the Code objects are allocated during mksnapshot differs from the order that they are then post-processed during deserialization? Or is this some other issue?\nTo me it feels a little fragile to include the \u0027self\u0027 pointer since it will always be recomputed during deserialization, it just happens that that part should be deterministic.",
+      "parentUuid": "cb318b0f_fd19086a",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdbb872d_3b395e4a",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 38
