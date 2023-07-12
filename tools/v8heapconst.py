@@ -308,7 +308,7 @@ KNOWN_MAPS = {
     ("read_only_space", 0x00129): (236, "DescriptorArrayMap"),
     ("read_only_space", 0x00151): (131, "UndefinedMap"),
     ("read_only_space", 0x00179): (131, "NullMap"),
-    ("read_only_space", 0x001a1): (252, "TheHoleMap"),
+    ("read_only_space", 0x001a1): (252, "HoleMap"),
     ("read_only_space", 0x001c9): (151, "CallSiteInfoMap"),
     ("read_only_space", 0x001f1): (154, "EnumCacheMap"),
     ("read_only_space", 0x00299): (262, "ScopeInfoMap"),
