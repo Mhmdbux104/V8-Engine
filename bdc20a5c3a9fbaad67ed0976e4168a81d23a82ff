@@ -33,6 +33,23 @@
       "message": "Thanks! LGTM in general but let\u0027s include mlippautz as well, since he is currently working/refactoring this as well and your changes may conflict.",
       "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b4cae9_1b59e504",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-12T14:48:11Z",
+      "side": 1,
+      "message": "Maybe we should only set the stack guard if `old_generation_space_available \u003d\u003d 0`? This would match the behavior we currently have on the main thread.",
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
