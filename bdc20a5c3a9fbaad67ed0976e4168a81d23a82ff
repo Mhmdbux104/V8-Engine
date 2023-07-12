@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e6621e_70e4fc81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T14:51:37Z",
+      "side": 1,
+      "message": "Oh god... that\u0027s exactly the file I was changing _a lot_ :)",
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b4cae9_1b59e504",
@@ -48,6 +65,52 @@
       "writtenOn": "2023-07-12T14:48:11Z",
       "side": 1,
       "message": "Maybe we should only set the stack guard if `old_generation_space_available \u003d\u003d 0`? This would match the behavior we currently have on the main thread.",
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc75ea55_a78a8ef9",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T14:51:37Z",
+      "side": 1,
+      "message": "How can you hit this case? If the task won, then it also cleared the stack guard.",
+      "range": {
+        "startLine": 109,
+        "startChar": 51,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00468167_fdd773e9",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T14:51:37Z",
+      "side": 1,
+      "message": "This should be a CHECK because you are always supposed to able to abort such a task?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 20
+      },
       "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
