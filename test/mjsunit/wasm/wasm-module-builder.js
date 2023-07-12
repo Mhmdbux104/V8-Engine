@@ -1326,15 +1326,21 @@ class WasmModuleBuilder {
   }
 
   addMemory(min, max, shared) {
+    // Note: There are no imported memories at this point (see the check in
+    // {addImportedMemory}).
+    const mem_index = this.memories.length;
     this.memories.push(
         {min: min, max: max, shared: shared || false, is_memory64: false});
-    return this;
+    return mem_index;
   }
 
   addMemory64(min, max, shared) {
+    // Note: There are no imported memories at this point (see the check in
+    // {addImportedMemory}).
+    const mem_index = this.memories.length;
     this.memories.push(
         {min: min, max: max, shared: shared || false, is_memory64: true});
-    return this;
+    return mem_index;
   }
 
   addExplicitSection(bytes) {
@@ -1486,6 +1492,11 @@ class WasmModuleBuilder {
   }
 
   addImportedMemory(module, name, initial = 0, maximum, shared, is_memory64) {
+    if (this.memories.length !== 0) {
+      throw new Error(
+          'Add imported memories before declared memories to avoid messing ' +
+          'up the indexes');
+    }
     let o = {
       module: module,
       name: name,
