@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "926e5846_f922facd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "I think microbenchmarks are not so interesting as the effect on Speedometer. If adding fast paths for \"set\"/\"has\" does not help Speedometer then let\u0027s not do it for now. I\u0027m afraid that adding too many general purpose strings to the interesting properties set might regress something else.",
+      "parentUuid": "9aaa8bfc_72769d0f",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "718a899b_2778eabc",
@@ -201,6 +225,24 @@
       "side": 1,
       "message": "Thanks for notifying protector related progress! Should I do something related to protector in this patch?",
       "parentUuid": "adbbedc6_1094178f",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7001282_c32b804a",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "Let\u0027s keep it as a TODO for now and postpone it until we see the impact of this CL on the Speedometer score graphs.",
+      "parentUuid": "c9fae6dd_a5ddd3d0",
       "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

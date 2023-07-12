@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf811f4e_9d600e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "looks good, mostly nits.\nIf the \"has\"/\"set\" strings do not help Speedometer then let\u0027s not add them to the interesting properties set.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3712bbe4_a8ab5d72",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "Please add `dcheck(!IsInterestingProperty(name));` with respective comment.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8b9b73_9be676b4",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "Please remove this comment in favour of below ones.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55bba52c_d15345a5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "// Use GetInterestingMethod - a version of GetMethod optimized for interesting properties.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c811dd_26c054ce",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71dad868_38ca8967",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10621,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "// TODO(ishell): consider using `ReadOnlyRoots::IsNameForProtector()` trick for these strings and interesting symbols.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d53d6d_557038a9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10628,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "Please add missing strings to `HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST` and then you can use `IsGetString(name)` here.",
+      "range": {
+        "startLine": 10628,
+        "startChar": 9,
+        "endLine": 10628,
+        "endChar": 20
+      },
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7759e6d_fb908c25",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T08:56:31Z",
+      "side": 1,
+      "message": "// TODO(ishell): consider using ReadOnlyRoots::IsNameForProtector() trick for these strings and interesting symbols.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
