@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73dcb4c3_0ff74d30",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-12T12:05:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e81f5e3d_e575c1e0",
+      "range": {
+        "startLine": 224,
+        "startChar": 54,
+        "endLine": 224,
+        "endChar": 68
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03e7b3b1_c437ac40",
@@ -758,6 +782,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ffc91a_49709402",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-12T12:05:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6dcbcb82_08bf3b46",
+      "range": {
+        "startLine": 362,
+        "startChar": 29,
+        "endLine": 362,
+        "endChar": 60
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f564d33b_2ec1a225",
@@ -805,6 +853,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84837cfe_b78258c6",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-12T12:05:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "111c2ec7_4f0a4b04",
+      "range": {
+        "startLine": 515,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 44
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7072c54c_94dda4c8",
@@ -842,6 +914,30 @@
       "side": 1,
       "message": "I\u0027m not sure what you mean. AssumeMap is a node that I introduce during the lowering of CheckMaps to preserve some higher-level map information. This node never has any uses.",
       "parentUuid": "7072c54c_94dda4c8",
+      "range": {
+        "startLine": 1187,
+        "startChar": 2,
+        "endLine": 1187,
+        "endChar": 17
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e75b39_7ffa23d1",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-12T12:05:02Z",
+      "side": 1,
+      "message": "Ah, right sorry. I thought it was part of the value chain.",
+      "parentUuid": "24c58451_66315cec",
       "range": {
         "startLine": 1187,
         "startChar": 2,
