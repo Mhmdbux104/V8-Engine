@@ -16,6 +16,24 @@
       "message": "think this is incorrect, SDOT doesn\u0027t work for i16x8doti8x16, SDOT only works for 32 bit as the output. Confirming with Marat.",
       "revId": "a82adbb84dcbf13633a4ebe2abc7d9a022711164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd78b9b_d791002e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2023-07-12T05:32:44Z",
+      "side": 1,
+      "message": "yup, doesn\u0027t work, closing.",
+      "parentUuid": "7d804bcc_6a19b744",
+      "revId": "a82adbb84dcbf13633a4ebe2abc7d9a022711164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
