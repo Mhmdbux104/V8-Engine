@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc69243_9a785247",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-12T12:46:33Z",
+      "side": 1,
+      "message": "Good point. I would rather name the individual elements directly though.",
+      "parentUuid": "f6c4da30_e076ae52",
+      "range": {
+        "startLine": 1212,
+        "startChar": 6,
+        "endLine": 1221,
+        "endChar": 22
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d511705_c6f0a6e3",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-12T12:09:35Z",
       "side": 1,
       "message": "I can\u0027t find the definition of `index`; what did I miss?\nIt feels like you should put `global` in the options here instead.",
+      "range": {
+        "startLine": 4810,
+        "startChar": 43,
+        "endLine": 4810,
+        "endChar": 48
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9047fd00_83805a0d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4810,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-12T12:46:33Z",
+      "side": 1,
+      "message": "You did not miss anything. I wonder how this compiles?",
+      "parentUuid": "0d511705_c6f0a6e3",
       "range": {
         "startLine": 4810,
         "startChar": 43,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abd1f0e_eb1dcd0b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4830,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-12T12:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17b75fec_a7b42563",
+      "range": {
+        "startLine": 4830,
+        "startChar": 43,
+        "endLine": 4830,
+        "endChar": 48
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a6bd9c1_a019d3ea",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-07-12T12:09:35Z",
       "side": 1,
       "message": "Here and later: we usually write `__` instead of `Asm().` (it\u0027s defined in define-assembler-macros.inc)",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1378468c_325e1080",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-12T12:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a6bd9c1_a019d3ea",
       "range": {
         "startLine": 23,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd6c2fb_f9f936d9",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-12T12:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a6b721_68343e4a",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbc2c5fb_cebf8519",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-07-12T12:09:35Z",
       "side": 1,
       "message": "You could reuse the RepresentationFor function that you\u0027ve defined in operations.h/.cc: it returns a RegisterRepresentation that you could convert to a MemoryRepresentation with MemoryRepresentation::FromMachineRepresentation.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "178526a7_87532583",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-12T12:46:33Z",
+      "side": 1,
+      "message": "I added a helper function in representations.h.",
+      "parentUuid": "cbc2c5fb_cebf8519",
       "range": {
         "startLine": 47,
         "startChar": 0,
