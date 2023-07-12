@@ -52,6 +52,24 @@
       "parentUuid": "b8b5fc95_3366b673",
       "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd035757_a5b9ea2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-07-12T17:18:54Z",
+      "side": 1,
+      "message": "I\u0027ve reproduced the mac failure locally and found a couple of issues that I\u0027ll shortly upload a CL for:\n\n1) There\u0027s a couple of memory accesses that happen between `SwitchSimulatorStackLimit` and changing the value of SP. Since there\u0027s a mismatch between the SP and the stack limit, the simulator is reporting an access below the SP. Just moving the special hlt instruction (that updates the simulator\u0027s stack limit) and the mov into SP so they are consecutive prevents this. I should have done this in the first place, since my comment on this method anticipated such problems.\n2) I\u0027ve erroneously changed the climit as well as jslimit in `SetStackLimitForStackSwitching` when running on the simulator, even though C calls don\u0027t actually happen on the simulator stack (they use the C stack, on which the simulator itself also runs). Normal execution on the simulator (prior to stack switching) only updates jslimit to use the simulator\u0027s stack (through a call to `SimulatorStack::JsLimitFromCLimit`), so we should do the same for wasm stack switching on the simulator (only change jslimit, not climit).\n\nFixing these two issues makes the test pass for me locally (hopefully the bots will agree).\n\nI\u0027m not sure how switching to the central stack can work on the simulator. I may have misunderstood what the \"central stack\" means, but IIUC the central stack is also the C stack (on which the simulator itself is running). C calls should already use the main C stack, which is separate from the \"JS/Wasm\" stack that simulated code uses. So changing the SP in the arm64 builtins won\u0027t actually have the same effect as when running natively (it will only change the \"JS/Wasm\" stack for the simulated code, and not the stack that is used for C functions). So are we basically already getting the desired effect (all C calls going through a single stack) when running on the simulator?",
+      "parentUuid": "c26ccd68_55c66ebf",
+      "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
