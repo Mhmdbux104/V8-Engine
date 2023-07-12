@@ -22,9 +22,6 @@ class TestSuite(testsuite.TestSuite):
   def __init__(self, ctx, *args, **kwargs):
     super(TestSuite, self).__init__(ctx, *args, **kwargs)
 
-    v8_path = os.path.dirname(os.path.dirname(os.path.abspath(self.root)))
-    self.expected_path = os.path.join(v8_path, 'tools', 'v8heapconst.py')
-
   def _test_loader_class(self):
     return TestLoader
 
@@ -47,4 +44,4 @@ class TestCase(testcase.TestCase):
 
   @property
   def output_proc(self):
-    return mkgrokdump.OutProc(self.expected_outcomes, self.suite.expected_path)
+    return mkgrokdump.OutProc(self.expected_outcomes)
