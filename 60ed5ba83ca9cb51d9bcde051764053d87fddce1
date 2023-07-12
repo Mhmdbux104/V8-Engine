@@ -39,6 +39,30 @@
       },
       "revId": "60ed5ba83ca9cb51d9bcde051764053d87fddce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7136d9_e8a673c6",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-12T14:55:39Z",
+      "side": 1,
+      "message": "Yeah it\u0027s certainly not beautiful :) I noticed that there\u0027s quite a bunch of stuff unnecessarily shared...",
+      "parentUuid": "a4bb5ccc_f8a4c5d5",
+      "range": {
+        "startLine": 2871,
+        "startChar": 0,
+        "endLine": 2877,
+        "endChar": 0
+      },
+      "revId": "60ed5ba83ca9cb51d9bcde051764053d87fddce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
