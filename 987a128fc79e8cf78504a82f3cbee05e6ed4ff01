@@ -33,6 +33,92 @@
       "message": "Still LGTM :)",
       "revId": "987a128fc79e8cf78504a82f3cbee05e6ed4ff01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c227224_ece687ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T13:03:24Z",
+      "side": 1,
+      "message": "LGTM % comments.",
+      "revId": "987a128fc79e8cf78504a82f3cbee05e6ed4ff01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b48789_65cb12ca",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T13:03:24Z",
+      "side": 1,
+      "message": "Any objections on using an enum class? The more verbose naming might be a bit worse but I\u0027m in favor of the extra type safety. 😊",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "987a128fc79e8cf78504a82f3cbee05e6ed4ff01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81705910_63973cb5",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T13:03:24Z",
+      "side": 1,
+      "message": "Globals don\u0027t live on the heap, so these won\u0027t be compressed pointers, correct?",
+      "range": {
+        "startLine": 59,
+        "startChar": 59,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "987a128fc79e8cf78504a82f3cbee05e6ed4ff01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99a813c_eca2c764",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-12T13:03:24Z",
+      "side": 1,
+      "message": "Can you add a comment that this is non-ref / value types now? It\u0027s a bit tough to find the matching condition? (It\u0027s less of an issue in an IDE but in gerrit it\u0027s tough.)",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "987a128fc79e8cf78504a82f3cbee05e6ed4ff01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
