@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f99d180_b00fbe23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-12T14:50:52Z",
+      "side": 1,
+      "message": "LGTM with a suggestion!",
+      "revId": "60ed5ba83ca9cb51d9bcde051764053d87fddce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4bb5ccc_f8a4c5d5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-12T14:50:52Z",
+      "side": 1,
+      "message": "I think that\u0027s okay, but maybe it would be better to split CheckConstructResult into two nodes, it makes things more expressive and one of the nodes don\u0027t need to do a deferred call. We already check IsDerivedConstructor here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d1be37e0f59b0cd14f4c9a4635f93671bfc2c7dd0;l\u003d7370",
+      "range": {
+        "startLine": 2871,
+        "startChar": 0,
+        "endLine": 2877,
+        "endChar": 0
+      },
+      "revId": "60ed5ba83ca9cb51d9bcde051764053d87fddce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
