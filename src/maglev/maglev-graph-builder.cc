@@ -3471,7 +3471,7 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
 
   // If the known maps are the subset of the maps to check, we are done.
   if (merger.known_maps_are_subset_of_requested_maps()) {
-    DCHECK(NodeTypeIs(known_info->type, merger.node_type()));
+    DCHECK(NodeTypeIs(merger.node_type(), known_info->type));
 #ifdef DEBUG
     // Double check that, for every possible map, it's one of the maps we'd
     // want to check.
