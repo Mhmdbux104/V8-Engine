@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9aaa8bfc_72769d0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-12T08:04:05Z",
+      "side": 1,
+      "message": "The added \"has\" code can reduce the below \"has\" micro case by ~29.3%.\n  let proxy \u003d new Proxy({}, {});\n  for (let j \u003d 0; j \u003c 1e8; j++) \u0027foo\u0027 in proxy;\nThe added \"set\" code can reduce the below \"set\" micro case by ~5.2%.\n  var p \u003d new Proxy({}, {});\n  function foo() { p[\u0027a\u0027] \u003d 0; }\n  %PrepareFunctionForOptimization(foo);\n  foo();\n  for (let j \u003d 0; j \u003c 2e7; j++) foo();\nShould I keep \"has\" and \"set\" code?",
+      "parentUuid": "6e91cc5a_d1884c33",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "718a899b_2778eabc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb621f33_aeade6ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-12T08:04:05Z",
+      "side": 1,
+      "message": "The builtin GetProperty for get string is executed 418960 times when running Speedometer2.1, this patch can avoid the builtin GetProperty for get string execution.\nThe builtin GetProperty is executed 431862 times when running Speedometer2.1 case Flight-TodoMVC, this patch can reduce ~97% (418960/431862) the builtin GetProperty execution.\nThe builtin GetProperty is totally executed 18665000 times when running Speedometer2.1.",
+      "parentUuid": "ac949da1_90715d5a",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e94e40f_902929d0",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-07-07T10:04:39Z",
       "side": 1,
       "message": "Please don\u0027t change these comments, they are citations from the JavaScript spec.",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe882d19_8c72f378",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-12T08:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e94e40f_902929d0",
       "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e742b87a_5225b219",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-12T08:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ebd2f0_253629bb",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adbbedc6_1094178f",
@@ -105,6 +183,24 @@
       "writtenOn": "2023-07-07T10:04:39Z",
       "side": 1,
       "message": "We are getting close to the moment where `ReadOnlyRoots::IsNameForProtector()` trick starts to make sense for these names. See `LookupIterator::UpdateProtector()`.",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fae6dd_a5ddd3d0",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-12T08:04:05Z",
+      "side": 1,
+      "message": "Thanks for notifying protector related progress! Should I do something related to protector in this patch?",
+      "parentUuid": "adbbedc6_1094178f",
       "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
