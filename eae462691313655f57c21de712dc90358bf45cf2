@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911ef7d4_48cda3df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T11:19:35Z",
+      "side": 1,
+      "message": "Jakob, PTAL @ all\nCamillo, PTAL @ include and profiler \nDominik, PTAL @ heap",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdc3650_89ee0413",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T11:19:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure we are interested in this count...",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
