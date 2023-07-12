@@ -98,7 +98,17 @@ void ConcurrentAllocator::FreeLinearAllocationArea() {
         ->DestroyBlackAreaBackground(lab_.top(), lab_.limit());
   }
 
-  MakeLabIterable();
+  if (IsLabValid() && lab_.top() != lab_.limit()) {
+    Page* page = Page::FromAddress(lab_.top());
+    if (page->CanAllocate()) {
+      base::MutexGuard guard(space_->mutex());
+      space_->Free(lab_.top(), lab_.limit() - lab_.top(),
+                   SpaceAccountingMode::kSpaceAccounted);
+    } else {
+      MakeLabIterable();
+    }
+  }
+
   ResetLab();
 }
 
