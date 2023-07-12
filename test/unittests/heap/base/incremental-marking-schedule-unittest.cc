@@ -11,10 +11,16 @@ namespace heap::base {
 
 namespace {
 
+// Minimum number of bytes that should be marked during an incremental
+// marking step.
+constexpr size_t kMinimumMarkedBytesPerIncrementalStep = 64 * 1024;
+
+constexpr size_t kZeroBytesStep = 0;
+
 class IncrementalMarkingScheduleTest : public ::testing::Test {
  public:
   static constexpr size_t kEstimatedLiveSize =
-      100 * IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep;
+      100 * kMinimumMarkedBytesPerIncrementalStep;
 };
 
 const v8::base::TimeDelta kHalfEstimatedMarkingTime =
@@ -25,28 +31,36 @@ const v8::base::TimeDelta kHalfEstimatedMarkingTime =
 }  // namespace
 
 TEST_F(IncrementalMarkingScheduleTest, FirstStepReturnsDefaultDuration) {
-  IncrementalMarkingSchedule schedule;
+  IncrementalMarkingSchedule schedule(kMinimumMarkedBytesPerIncrementalStep);
   schedule.NotifyIncrementalMarkingStart();
   schedule.SetElapsedTimeForTesting(v8::base::TimeDelta::FromMilliseconds(0));
-  EXPECT_EQ(IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep,
+  EXPECT_EQ(kMinimumMarkedBytesPerIncrementalStep,
+            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+}
+
+TEST_F(IncrementalMarkingScheduleTest, EmptyStepDuration) {
+  IncrementalMarkingSchedule schedule(kZeroBytesStep);
+  schedule.NotifyIncrementalMarkingStart();
+  schedule.SetElapsedTimeForTesting(v8::base::TimeDelta::FromMilliseconds(0));
+  EXPECT_EQ(kZeroBytesStep,
             schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
 }
 
 // If marking is not behind schedule and very small time passed between steps
 // the oracle should return the minimum step duration.
 TEST_F(IncrementalMarkingScheduleTest, NoTimePassedReturnsMinimumDuration) {
-  IncrementalMarkingSchedule schedule;
+  IncrementalMarkingSchedule schedule(kMinimumMarkedBytesPerIncrementalStep);
   schedule.NotifyIncrementalMarkingStart();
   // Add incrementally marked bytes to tell oracle this is not the first step.
   schedule.UpdateMutatorThreadMarkedBytes(
-      IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep);
+      kMinimumMarkedBytesPerIncrementalStep);
   schedule.SetElapsedTimeForTesting(v8::base::TimeDelta::FromMilliseconds(0));
-  EXPECT_EQ(IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep,
+  EXPECT_EQ(kMinimumMarkedBytesPerIncrementalStep,
             schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
 }
 
 TEST_F(IncrementalMarkingScheduleTest, OracleDoesntExccedMaximumStepDuration) {
-  IncrementalMarkingSchedule schedule;
+  IncrementalMarkingSchedule schedule(kMinimumMarkedBytesPerIncrementalStep);
   schedule.NotifyIncrementalMarkingStart();
   // Add incrementally marked bytes to tell oracle this is not the first step.
   static constexpr size_t kMarkedBytes = 1;
@@ -58,19 +72,32 @@ TEST_F(IncrementalMarkingScheduleTest, OracleDoesntExccedMaximumStepDuration) {
 }
 
 TEST_F(IncrementalMarkingScheduleTest, AheadOfScheduleReturnsMinimumDuration) {
-  IncrementalMarkingSchedule schedule;
+  IncrementalMarkingSchedule schedule(kMinimumMarkedBytesPerIncrementalStep);
   schedule.NotifyIncrementalMarkingStart();
   // Add incrementally marked bytes to tell oracle this is not the first step.
   schedule.UpdateMutatorThreadMarkedBytes(
-      IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep);
+      kMinimumMarkedBytesPerIncrementalStep);
   schedule.AddConcurrentlyMarkedBytes(0.6 * kEstimatedLiveSize);
   schedule.SetElapsedTimeForTesting(kHalfEstimatedMarkingTime);
-  EXPECT_EQ(IncrementalMarkingSchedule::kMinimumMarkedBytesPerIncrementalStep,
+  EXPECT_EQ(kMinimumMarkedBytesPerIncrementalStep,
             schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
 }
 
-TEST_F(IncrementalMarkingScheduleTest, BehindScheduleReturnsCorrectDuration) {
-  IncrementalMarkingSchedule schedule;
+TEST_F(IncrementalMarkingScheduleTest,
+       AheadOfScheduleReturnsMinimumDurationZeroStep) {
+  IncrementalMarkingSchedule schedule(kZeroBytesStep);
+  schedule.NotifyIncrementalMarkingStart();
+  // Add incrementally marked bytes to tell oracle this is not the first step.
+  schedule.UpdateMutatorThreadMarkedBytes(
+      kMinimumMarkedBytesPerIncrementalStep);
+  schedule.AddConcurrentlyMarkedBytes(0.6 * kEstimatedLiveSize);
+  schedule.SetElapsedTimeForTesting(kHalfEstimatedMarkingTime);
+  EXPECT_EQ(kZeroBytesStep,
+            schedule.GetNextIncrementalStepDuration(kEstimatedLiveSize));
+}
+
+TEST_F(IncrementalMarkingScheduleTest, BehindScheduleReturnsDelta) {
+  IncrementalMarkingSchedule schedule(kMinimumMarkedBytesPerIncrementalStep);
   schedule.NotifyIncrementalMarkingStart();
   schedule.UpdateMutatorThreadMarkedBytes(0.1 * kEstimatedLiveSize);
   schedule.AddConcurrentlyMarkedBytes(0.25 * kEstimatedLiveSize);
@@ -88,7 +115,7 @@ TEST_F(IncrementalMarkingScheduleTest, BehindScheduleReturnsCorrectDuration) {
 }
 
 TEST_F(IncrementalMarkingScheduleTest, GetCurrentStepInfo) {
-  IncrementalMarkingSchedule schedule;
+  IncrementalMarkingSchedule schedule(kMinimumMarkedBytesPerIncrementalStep);
   schedule.NotifyIncrementalMarkingStart();
   schedule.UpdateMutatorThreadMarkedBytes(0.3 * kEstimatedLiveSize);
   schedule.AddConcurrentlyMarkedBytes(0.4 * kEstimatedLiveSize);

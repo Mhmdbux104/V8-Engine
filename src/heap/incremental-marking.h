@@ -76,6 +76,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
       v8::base::TimeDelta::FromMilliseconds(1);
   static constexpr v8::base::TimeDelta kMaxStepSizeOnAllocation =
       v8::base::TimeDelta::FromMilliseconds(5);
+  static constexpr size_t kMinStepSizeForNonDelayedTaskConfiguration = 64 * KB;
 
 #ifndef DEBUG
   static constexpr size_t kV8ActivationThreshold = 8 * MB;

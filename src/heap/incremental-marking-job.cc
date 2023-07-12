@@ -47,12 +47,6 @@ IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
   CHECK(v8_flags.incremental_marking_task);
 }
 
-namespace {
-
-constexpr size_t kNumOfBailoutObjectsForNormalTask = 512;
-
-}  // namespace
-
 void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
   base::MutexGuard guard(&mutex_);
 
@@ -141,21 +135,8 @@ void IncrementalMarkingJob::Task::RunInternal() {
         }
         if (cpp_heap) {
           const cppgc::internal::MarkerBase* cpp_marker = cpp_heap->marker();
-          const ::heap::base::IncrementalMarkingSchedule* cpp_schedule =
-              &cpp_marker->schedule();
-          if (cpp_schedule->GetCurrentStepInfo().scheduled_delta_bytes() < 0) {
+          if (!cpp_marker->ShouldUseDelayedMarkingTask()) {
             task_type = TaskType::kNormal;
-          }
-          if (cpp_marker->NumConcurrentBailoutObjects() >
-              kNumOfBailoutObjectsForNormalTask) {
-            task_type = TaskType::kNormal;
-            if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
-              isolate()->PrintWithTimestamp(
-                  "[IncrementalMarking] Switching task type to normal due to "
-                  "CppHeap bailout objects (%zu objects; threshold: %zu)\n",
-                  cpp_marker->NumConcurrentBailoutObjects(),
-                  kNumOfBailoutObjectsForNormalTask);
-            }
           }
         }
       } else {
