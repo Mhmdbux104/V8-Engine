@@ -16,6 +16,161 @@
       "message": "Darius, PTAL overall. Advice on Turboshaft style is welcome!\nMatthias, PTAL at wasm-lowering-reducer.h.",
       "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cde550_aa5e4e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:09:35Z",
+      "side": 1,
+      "message": "Just a few comments, but overall LGTM :)",
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c4da30_e076ae52",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:09:35Z",
+      "side": 1,
+      "message": "What about defining `constexpr int kWord32Offset \u003d 0; static_assert(reprs[kWord32Offset] \u003d\u003d RegisterRepresentation::Word32();` (and similarly for other representations) and then returning `reprs[kWord32Offset]` (etc.) rather than using `reprs[0]`/`reprs[1]`/... ?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 6,
+        "endLine": 1221,
+        "endChar": 22
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d511705_c6f0a6e3",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4810,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:09:35Z",
+      "side": 1,
+      "message": "I can\u0027t find the definition of `index`; what did I miss?\nIt feels like you should put `global` in the options here instead.",
+      "range": {
+        "startLine": 4810,
+        "startChar": 43,
+        "endLine": 4810,
+        "endChar": 48
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b75fec_a7b42563",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4830,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:09:35Z",
+      "side": 1,
+      "message": "Same thing for `index`",
+      "range": {
+        "startLine": 4830,
+        "startChar": 43,
+        "endLine": 4830,
+        "endChar": 48
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6bd9c1_a019d3ea",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:09:35Z",
+      "side": 1,
+      "message": "Here and later: we usually write `__` instead of `Asm().` (it\u0027s defined in define-assembler-macros.inc)",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a6b721_68343e4a",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:09:35Z",
+      "side": 1,
+      "message": "You should replace this by `TURBOSHAFT_REDUCER_BOILERPLATE()`.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc2c5fb_cebf8519",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T12:09:35Z",
+      "side": 1,
+      "message": "You could reuse the RepresentationFor function that you\u0027ve defined in operations.h/.cc: it returns a RegisterRepresentation that you could convert to a MemoryRepresentation with MemoryRepresentation::FromMachineRepresentation.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "a62cd70c79525f10ec88267a0b8a9654220031a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
