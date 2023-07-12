@@ -33,6 +33,23 @@
       "message": "ping",
       "revId": "8bcb79e928af9fd0fc625d213100be5457ba974e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f017dd2_d07af4d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-12T13:23:16Z",
+      "side": 1,
+      "message": "@clemensb: can you have a look please?",
+      "revId": "8bcb79e928af9fd0fc625d213100be5457ba974e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
