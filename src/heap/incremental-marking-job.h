@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_INCREMENTAL_MARKING_JOB_H_
 #define V8_HEAP_INCREMENTAL_MARKING_JOB_H_
 
+#include "include/v8-isolate.h"
 #include "src/tasks/cancelable-task.h"
 
 namespace v8 {
@@ -22,15 +23,19 @@ class IncrementalMarkingJob final {
 
   void ScheduleTask();
   double CurrentTimeToTask() const;
+  void RunCurrentTaskOnInterrupt();
 
  private:
   class Task;
   static constexpr double kDelayInSeconds = 10.0 / 1000.0;
 
+  void RunIncrementalMarkingJob(StackState stack_state);
+
   Heap* heap_;
   base::Mutex mutex_;
   double scheduled_time_ = 0.0;
-  bool is_task_pending_ = false;
+  CancelableTaskManager::Id pending_task_id_ =
+      CancelableTaskManager::kInvalidTaskId;
   std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
 };
 }  // namespace internal
