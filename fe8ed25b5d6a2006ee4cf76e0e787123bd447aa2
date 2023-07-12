@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd8e459_3f3ac088",
+        "filename": "tools/testrunner/outproc/mkgrokdump.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T10:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2031fe6_d1528c1d",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "fe8ed25b5d6a2006ee4cf76e0e787123bd447aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b69bcb_671339d6",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-12T10:06:47Z",
       "side": 1,
       "message": "nit: 80col\n\nThe easiest fix in Python is to use parens and C-style automatic string literal concatenation. For bonus points, use an f-string while you\u0027re at it:\n```\n  output.stdout \u003d (\"Plausibility check failed. Expected string \"\n                   f\"\u0027{expected_string}\u0027 not found in output.\\n\")\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 80,
+        "endLine": 33,
+        "endChar": 98
+      },
+      "revId": "fe8ed25b5d6a2006ee4cf76e0e787123bd447aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9be356_3c7be35f",
+        "filename": "tools/testrunner/outproc/mkgrokdump.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T10:18:24Z",
+      "side": 1,
+      "message": "Nice :) done.",
+      "parentUuid": "49b69bcb_671339d6",
       "range": {
         "startLine": 33,
         "startChar": 80,

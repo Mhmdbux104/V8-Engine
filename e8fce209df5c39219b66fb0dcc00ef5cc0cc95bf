@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c1aa72_5b1bc72c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T10:18:24Z",
+      "side": 1,
+      "message": "Micheal ptal from the infra perspective, thanks!",
+      "revId": "e8fce209df5c39219b66fb0dcc00ef5cc0cc95bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
