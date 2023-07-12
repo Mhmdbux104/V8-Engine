@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61384c4c_242192ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-12T14:41:12Z",
+      "side": 1,
+      "message": "Thanks! LGTM in general but let\u0027s include mlippautz as well, since he is currently working/refactoring this as well and your changes may conflict.",
+      "revId": "bdc20a5c3a9fbaad67ed0976e4168a81d23a82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
