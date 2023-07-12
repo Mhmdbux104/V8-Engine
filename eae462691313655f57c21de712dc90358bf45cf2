@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfea739_48b1edc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T11:34:41Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfdc3650_89ee0413",
@@ -31,6 +48,57 @@
       "writtenOn": "2023-07-12T11:19:35Z",
       "side": 1,
       "message": "I\u0027m not sure we are interested in this count...",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5aef18_3fa05def",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T11:34:41Z",
+      "side": 1,
+      "message": "UNREACHABLE then?",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a5bfcd_eae9ac64",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T11:34:41Z",
+      "side": 1,
+      "message": "RequestInvalidateNoProfilingProtector or RequestInvalidateNoProfilingProtectorOnMainThread or so?",
+      "revId": "eae462691313655f57c21de712dc90358bf45cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e481628_7cb1aca3",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T11:34:41Z",
+      "side": 1,
+      "message": "Is there a better place to put this? What about Isolate::Init or InitializeOncePerProcess? Perhaps with special code for affected tests. Doesn\u0027t seem so nice to move this into the interrupt handling code.",
       "revId": "eae462691313655f57c21de712dc90358bf45cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
