@@ -148,7 +148,10 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
       incremental_marking_job()->ScheduleTask();
     }
     DCHECK_NULL(schedule_);
-    schedule_ = std::make_unique<::heap::base::IncrementalMarkingSchedule>();
+    schedule_ = v8_flags.incremental_marking_task_delay_ms == 0
+                    ? ::heap::base::IncrementalMarkingSchedule::
+                          CreateWithDefaultMinimumMarkedBytesPerStep()
+                    : ::heap::base::IncrementalMarkingSchedule::Create(0);
     schedule_->NotifyIncrementalMarkingStart();
   } else {
     // Allocation observers are not currently used by MinorMS because we don't
