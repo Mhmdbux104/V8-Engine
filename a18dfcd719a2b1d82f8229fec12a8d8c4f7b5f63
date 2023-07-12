@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ede9b1_8ce2defa",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-12T10:00:13Z",
+      "side": 1,
+      "message": "nit: Can we replace this with an explicit `IsBehindSchedule` method? It was hard for me to understand this condition.",
+      "range": {
+        "startLine": 139,
+        "startChar": 46,
+        "endLine": 139,
+        "endChar": 73
+      },
+      "revId": "a18dfcd719a2b1d82f8229fec12a8d8c4f7b5f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a232432b_0c4f9295",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-12T10:00:13Z",
+      "side": 1,
+      "message": "This method is a bit confusing.\nIf the task got to run, this will return 0.\nOtherwise it will return the time since it was scheduled, even though it didn\u0027t run and may never run.\nShould we maybe just drop this method entirely and only count tasks that did run (i.e. only use the average in the gc tracer)?",
+      "range": {
+        "startLine": 173,
+        "startChar": 43,
+        "endLine": 173,
+        "endChar": 60
+      },
+      "revId": "a18dfcd719a2b1d82f8229fec12a8d8c4f7b5f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14578587_5ac98bc9",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-12T10:00:13Z",
+      "side": 1,
+      "message": "How about initializing a job only when we start incremental marking?\nI don\u0027t see a benefit to having the same job for the duration of the heap.",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "a18dfcd719a2b1d82f8229fec12a8d8c4f7b5f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

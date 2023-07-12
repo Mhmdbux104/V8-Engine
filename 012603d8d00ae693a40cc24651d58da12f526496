@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8d8fda4_024464e3",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-12T10:00:13Z",
+      "side": 1,
+      "message": "I think this is only used for the completion task when we want to finalize the GC.\n\nHow about, instead of measuring time to task, we measure the diff between time to task and the delay? For normal tasks the delay would be 0 and time to task remains as is.\nWe will then add that diff to the tasks delay when checking if we should still wait or not.\n\nSomewhat unrelated, how about not using a delayed task in that case?\nWe essentially assume we\u0027re out of work, so delaying the task means 16ms more of write barriers and nothing more.\nWe can use delayed tasks when we still have marking work, and then a regular task for finalizing.",
+      "parentUuid": "aba15f49_915ead1c",
+      "range": {
+        "startLine": 572,
+        "startChar": 27,
+        "endLine": 572,
+        "endChar": 51
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec541f26_7150580c",
         "filename": "src/heap/incremental-marking.h",
         "patchSetId": 7
