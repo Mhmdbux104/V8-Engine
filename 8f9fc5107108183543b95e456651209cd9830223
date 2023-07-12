@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b754a9b1_d12d5ea5",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-12T15:19:05Z",
+      "side": 1,
+      "message": "I guess this should actually be calculated when running the task, not when posting it, since it\u0027s a property of how the task is being run, not an intrinsic of the task.",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "8f9fc5107108183543b95e456651209cd9830223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
