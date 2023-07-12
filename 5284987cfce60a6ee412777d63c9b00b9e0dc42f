@@ -16,6 +16,23 @@
       "message": "Don\u0027t hate me.",
       "revId": "5284987cfce60a6ee412777d63c9b00b9e0dc42f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48dc930a_4655b9fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T18:40:46Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "5284987cfce60a6ee412777d63c9b00b9e0dc42f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
