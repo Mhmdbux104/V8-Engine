@@ -29,7 +29,7 @@ using IndexAsComment = NamesProvider::IndexAsComment;
 ////////////////////////////////////////////////////////////////////////////////
 // Configuration flags for aspects of behavior where we might want to change
 // our minds. {true} is the legacy DevTools behavior.
-constexpr bool kSkipFunctionTypesInTypeSection = true;
+constexpr bool kSkipFunctionTypesInTypeSection = false;
 constexpr IndexAsComment kIndicesAsComments = NamesProvider::kIndexAsComment;
 constexpr bool kSkipDataSegmentNames = true;
 
