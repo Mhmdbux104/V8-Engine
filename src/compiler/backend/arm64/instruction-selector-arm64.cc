@@ -4266,7 +4266,6 @@ void InstructionSelectorT<Adapter>::VisitInt64AbsWithOverflow(Node* node) {
 #define SIMD_BINOP_LIST(V)                        \
   V(I32x4Mul, kArm64I32x4Mul)                     \
   V(I32x4DotI16x8S, kArm64I32x4DotI16x8S)         \
-  V(I16x8DotI8x16I7x16S, kArm64I16x8DotI8x16S)    \
   V(I16x8SConvertI32x4, kArm64I16x8SConvertI32x4) \
   V(I16x8Mul, kArm64I16x8Mul)                     \
   V(I16x8UConvertI32x4, kArm64I16x8UConvertI32x4) \
@@ -5203,6 +5202,20 @@ void InstructionSelectorT<Adapter>::VisitI8x16Popcnt(Node* node) {
   InstructionCode code = kArm64Cnt;
   code |= LaneSizeField::encode(8);
   VisitRR(this, code, node);
+}
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitI16x8DotI8x16I7x16S(Node* node) {
+  InstructionCode code = kArm64I16x8DotI8x16S;
+  Arm64OperandGeneratorT<Adapter> g(this);
+  if (CpuFeatures::IsSupported(DOTPROD)) {
+    // Need all unique registers because we zero the output register.
+    this->Emit(kArm64I16x8DotI8x16S, g.DefineAsRegister(node),
+               g.UseUniqueRegister(node->InputAt(0)),
+               g.UseUniqueRegister(node->InputAt(1)));
+  } else {
+    VisitRRR(this, code, node);
+  }
 }
 
 template <typename Adapter>

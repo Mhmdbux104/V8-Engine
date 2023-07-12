@@ -2624,14 +2624,23 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArm64I16x8DotI8x16S: {
-      UseScratchRegisterScope scope(masm());
-      VRegister lhs = i.InputSimd128Register(0);
-      VRegister rhs = i.InputSimd128Register(1);
-      VRegister tmp1 = scope.AcquireV(kFormat8H);
-      VRegister tmp2 = scope.AcquireV(kFormat8H);
-      __ Smull(tmp1, lhs.V8B(), rhs.V8B());
-      __ Smull2(tmp2, lhs.V16B(), rhs.V16B());
-      __ Addp(i.OutputSimd128Register().V8H(), tmp1, tmp2);
+      if (CpuFeatures::IsSupported(DOTPROD)) {
+        DCHECK_NE(i.OutputSimd128Register(), i.InputSimd128Register(0));
+        DCHECK_NE(i.OutputSimd128Register(), i.InputSimd128Register(1));
+        __ Movi(i.OutputSimd128Register().V2D(), 0);
+        __ Sdot(i.OutputSimd128Register().V8H(),
+                i.InputSimd128Register(0).V16B(),
+                i.InputSimd128Register(1).V16B());
+      } else {
+        UseScratchRegisterScope scope(masm());
+        VRegister lhs = i.InputSimd128Register(0);
+        VRegister rhs = i.InputSimd128Register(1);
+        VRegister tmp1 = scope.AcquireV(kFormat8H);
+        VRegister tmp2 = scope.AcquireV(kFormat8H);
+        __ Smull(tmp1, lhs.V8B(), rhs.V8B());
+        __ Smull2(tmp2, lhs.V16B(), rhs.V16B());
+        __ Addp(i.OutputSimd128Register().V8H(), tmp1, tmp2);
+      }
       break;
     }
     case kArm64I32x4DotI8x16AddS: {
