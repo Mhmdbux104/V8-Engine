@@ -154,6 +154,12 @@ void MarkerBase::IncrementalMarkingTask::Run() {
   }
 }
 
+namespace {
+
+constexpr size_t kMinStepSizeForNonDelayedTaskConfiguration = 64 * kKB;
+
+}  // namespace
+
 MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
                        MarkingConfig config)
     : heap_(heap),
@@ -161,7 +167,10 @@ MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
       platform_(platform),
       foreground_task_runner_(platform_->GetForegroundTaskRunner()),
       mutator_marking_state_(heap, marking_worklists_,
-                             heap.compactor().compaction_worklists()) {
+                             heap.compactor().compaction_worklists()),
+      schedule_(config.incremental_task_delay.IsZero()
+                    ? kMinStepSizeForNonDelayedTaskConfiguration
+                    : 0) {
   DCHECK_IMPLIES(config_.collection_type == CollectionType::kMinor,
                  heap_.generational_gc_supported());
 }
@@ -567,9 +576,6 @@ bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
         StatsCollector::kMarkTransitiveClosureWithDeadline, "deadline_ms",
         max_duration.InMillisecondsF());
     const auto deadline = v8::base::TimeTicks::Now() + max_duration;
-    // TODO(v8:14140): Consider ignoring marked_bytes_limit for the
-    // concurrent_bailout_objects() and merely use time as limiting factor. The
-    // schedule assumes that every objects can be concurrently processed.
     is_done = ProcessWorklistsWithDeadline(marked_bytes_limit, deadline);
     if (is_done && VisitCrossThreadPersistentsIfNeeded()) {
       // Both limits are absolute and hence can be passed along without further
@@ -612,7 +618,7 @@ bool MarkerBase::ProcessWorklistsWithDeadline(
           heap().stats_collector(), StatsCollector::kMarkProcessBailOutObjects);
       if (!DrainWorklistWithBytesAndTimeDeadline<kDefaultDeadlineCheckInterval /
                                                  5>(
-              mutator_marking_state_, marked_bytes_deadline, time_deadline,
+              mutator_marking_state_, SIZE_MAX, time_deadline,
               mutator_marking_state_.concurrent_marking_bailout_worklist(),
               [this](
                   const MarkingWorklists::ConcurrentMarkingBailoutItem& item) {
@@ -735,6 +741,22 @@ bool MarkerBase::ShouldUseDelayedMarkingTask() const {
     return false;
   }
   if (schedule().GetCurrentStepInfo().is_behind_expectation()) {
+    return false;
+  }
+  return true;
+}
+
+bool MarkerBase::ShouldUseDelayedMarkingTask() const {
+  static constexpr size_t kNumOfBailoutObjectsForNormalTask = 512;
+  if (config_.incremental_task_delay.IsZero()) {
+    return false;
+  }
+  if (marking_worklists_.concurrent_marking_bailout_worklist()->Size() *
+          MarkingWorklists::ConcurrentMarkingBailoutWorklist::kMinSegmentSize >
+      kNumOfBailoutObjectsForNormalTask) {
+    return false;
+  }
+  if (schedule().GetCurrentStepInfo().scheduled_delta_bytes() < 0) {
     return false;
   }
   return true;

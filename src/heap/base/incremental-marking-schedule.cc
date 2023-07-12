@@ -8,6 +8,10 @@
 
 namespace heap::base {
 
+IncrementalMarkingSchedule::IncrementalMarkingSchedule(
+    size_t min_marked_bytes_per_step)
+    : min_marked_bytes_per_step_(min_marked_bytes_per_step) {}
+
 void IncrementalMarkingSchedule::NotifyIncrementalMarkingStart() {
   DCHECK(incremental_marking_start_time_.IsNull());
   incremental_marking_start_time_ = v8::base::TimeTicks::Now();
@@ -62,7 +66,7 @@ size_t IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
                    .elapsed_time = elapsed_time};
   if (expected_marked_bytes < actual_marked_bytes) {
     // Marking is ahead of schedule, incremental marking should do the minimum.
-    return kMinimumMarkedBytesPerIncrementalStep;
+    return min_marked_bytes_per_step_;
   }
   // Assuming marking will take |kEstimatedMarkingTime|, overall there will
   // be |estimated_live_bytes| live bytes to mark, and that marking speed is
@@ -71,7 +75,7 @@ size_t IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
   // denoted as |expected_marked_bytes|.  If |actual_marked_bytes| is less,
   // i.e. marking is behind schedule, incremental marking should help "catch
   // up" by marking (|expected_marked_bytes| - |actual_marked_bytes|).
-  return std::max(kMinimumMarkedBytesPerIncrementalStep,
+  return std::max(min_marked_bytes_per_step_,
                   expected_marked_bytes - actual_marked_bytes);
 }
 

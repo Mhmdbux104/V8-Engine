@@ -50,9 +50,11 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
   static constexpr v8::base::TimeDelta kEstimatedMarkingTime =
       v8::base::TimeDelta::FromMilliseconds(500);
 
-  // Minimum number of bytes that should be marked during an incremental
-  // marking step.
-  static constexpr size_t kMinimumMarkedBytesPerIncrementalStep = 64 * 1024;
+  explicit IncrementalMarkingSchedule(size_t minimum_marked_bytes_per_step);
+
+  IncrementalMarkingSchedule(const IncrementalMarkingSchedule&) = delete;
+  IncrementalMarkingSchedule& operator=(const IncrementalMarkingSchedule&) =
+      delete;
 
   // Notifies the schedule that incremental marking has been started.
   void NotifyIncrementalMarkingStart();
@@ -88,6 +90,11 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
   // `kEphemeronPairsFlushingRatioIncrements` percent of overall marked bytes.
   bool ShouldFlushEphemeronPairs();
 
+  // TODO(mlippautz): WIP
+  size_t min_marked_bytes_per_step() const {
+    return min_marked_bytes_per_step_;
+  }
+
   // Sets the elapsed time for testing purposes. Is reset after calling
   // `GetNextIncrementalStepDuration()`.
   void SetElapsedTimeForTesting(v8::base::TimeDelta);
@@ -103,6 +110,7 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
   size_t last_estimated_live_bytes_ = 0;
   double ephemeron_pairs_flushing_ratio_target_ = 0.25;
   StepInfo current_step_;
+  const size_t min_marked_bytes_per_step_;
   v8::base::Optional<v8::base::TimeDelta> elapsed_time_for_testing_;
 };
 
