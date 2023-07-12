@@ -244,7 +244,10 @@ bool Name::TryGetHash(uint32_t* hash) const {
 
 bool Name::IsInteresting(Isolate* isolate) {
   return (IsSymbol() && Symbol::cast(*this).is_interesting_symbol()) ||
-         *this == *isolate->factory()->toJSON_string();
+         *this == *isolate->factory()->toJSON_string() ||
+         *this == *isolate->factory()->get_string() ||
+         *this == *isolate->factory()->has_string() ||
+         *this == *isolate->factory()->set_string();
 }
 
 DEF_GETTER(Name, IsPrivate, bool) {
