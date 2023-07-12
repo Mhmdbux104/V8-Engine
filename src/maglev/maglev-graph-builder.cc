@@ -3471,7 +3471,15 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
 
   // If the known maps are the subset of the maps to check, we are done.
   if (merger.known_maps_are_subset_of_requested_maps()) {
-    DCHECK(NodeTypeIs(known_info->type, merger.node_type()));
+    // The node type of known_info can get out of sync with the possible maps.
+    // For instance afer a call to `EnsureType` which narrows the type down to
+    // somthing contradicting the possible maps. Typically this happens in
+    // speculatively dead code.
+    // TODO(olivf) Combine node_info and possible maps and ensure that narrowing
+    // the type also clears impossible possible maps.
+    if (!NodeTypeIs(known_info->type, merger.node_type())) {
+      known_info->type = IntersectType(known_info->type, merger.node_type());
+    }
 #ifdef DEBUG
     // Double check that, for every possible map, it's one of the maps we'd
     // want to check.
