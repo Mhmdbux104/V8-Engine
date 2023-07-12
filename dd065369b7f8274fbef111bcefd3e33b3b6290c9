@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7ea099b_099485f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "[builtins-pgo] Reorder builtins based on builtins PGO profile\n\nThis CL does not enable the builtins reordering yet, it\u0027s guarded\nby v8_enable_builtins_reordering gn flag.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7f47bcf_301127b4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 32
@@ -31,6 +48,943 @@
       "writtenOn": "2023-07-11T09:29:38Z",
       "side": 1,
       "message": "Ping....",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4878d463_153cc0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "the major set of comments",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77aedadd_1de6a941",
+        "filename": "BUILD.bazel",
+        "patchSetId": 32
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please move them into mksnapshot binary.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3dd97d_2194319e",
+        "filename": "BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 5079,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please move both this file and the header to the mksnapshot binary (where the `mksnapshot.cc` is).",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882272bd_353055f0",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please hoist this call out of the loop.",
+      "range": {
+        "startLine": 199,
+        "startChar": 30,
+        "endLine": 199,
+        "endChar": 63
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79affcf0_68cf8fc1",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please introduce \n1) `v8_enable_builtins_reordering` gn flag defaulted to false (see `v8_enable_snapshot_code_comments` for example),\n2) `v8_flags.reorder_builtins` flag defaulted to false and pass it to mksnapshot only when `v8_enable_builtins_reordering` is enabled.\n\nLet\u0027s enable `v8_enable_builtins_reordering` in a follow-up one - this will simplify handling of issues with this CL should they happen.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8462357_f406f7f3",
+        "filename": "src/diagnostics/basic-block-profiler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please name them `caller` and `callee` to be clear.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47551ea4_58b3ce72",
+        "filename": "src/diagnostics/basic-block-profiler.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please return const pointer.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 16
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb22e79_b255be5b",
+        "filename": "src/diagnostics/basic-block-profiler.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Here and around: please end comments with `.`.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f54ba4e_1252d049",
+        "filename": "src/diagnostics/basic-block-profiler.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`BuiltinCallees` might be a better name.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6635d0_5798e275",
+        "filename": "src/diagnostics/basic-block-profiler.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`BuiltinsCallGraph` might be a better name for this.",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f079553e_cc9630ee",
+        "filename": "src/diagnostics/basic-block-profiler.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "The above two methods are not used, please remove them.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b872eea_9e0e75e1",
+        "filename": "src/diagnostics/basic-block-profiler.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`GetBuiltinCallees` might be a better name.",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 55
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82174fe_8a5d0a0d",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please put this behind `reorder_builtins` flag.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddbab72_406462bb",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`builtin_sizes`",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726986ce_f80d6ab5",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Maybe `time_approximation()` or something `time`-related would be a better name?",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35e97d0_d75a3a61",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please add `const CallFreq\u0026 callees \u003d caller_it-\u003esecond;`.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160451b1_0d94a8cb",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please add `const Freq\u0026 freq \u003d caller_it-\u003esecond[callee].second;`.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448c2fbc_a3b2f5fa",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`kMinEdgeProbabilityThreshold`",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303e9d85_5655bd9d",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Is it actually possible that the caller is an empty (i.e. processed) or never called cluster? Please add a comment about what case are we dealing with here.",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3294990e_201f8082",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "// Don\u0027t merge clusters if the combined size is too big.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d7a698_01fec40e",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "What does it mean?\n`// Don\u0027t merge clusters if ...`\nAnd why do we do this?",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd333a98_8725c160",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "It would be simpler to have `std::vector\u003cCluster*\u003e clusters` and return it instead of vector of cluster IDs.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898c43ca_e48edff0",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please add { } around this line.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29f5331_0ee03394",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "AddBuiltinIfNotProcessed",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847b0347_f7075719",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "processed_builtins",
+      "range": {
+        "startLine": 136,
+        "startChar": 61,
+        "endLine": 136,
+        "endChar": 75
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e47e5e_52fd4dee",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Handling of this case is quite big, please extract it into a helper function.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6b9384_31223e45",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please change `normolized -\u003e normalized`.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c89f82_92b143b3",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`block_callees`",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90d45b5_dbb78bd0",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Here and below: please add space before (.",
+      "range": {
+        "startLine": 198,
+        "startChar": 29,
+        "endLine": 198,
+        "endChar": 30
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cabed33_215a7fee",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please add a comment about why.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c78bb54_ab259e02",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please add a comment about why do you do so.",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 29
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be26cc5_0645a394",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "This part doesn\u0027t seem to make sense, please remove it.",
+      "range": {
+        "startLine": 243,
+        "startChar": 9,
+        "endLine": 243,
+        "endChar": 53
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ccdb94_fbe248f1",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`builtin_sizes`",
+      "range": {
+        "startLine": 260,
+        "startChar": 61,
+        "endLine": 260,
+        "endChar": 65
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9016e86d_81efbbde",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`std::unordered_set\u003cBuiltin\u003e processed_builtins;`",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45a8af7_6eb80ce5",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "In general, I don\u0027t think we should put tier0 builtins first. The idea of builtins tiering was that these builtins should have small IDs so that the code entry can be loaded with a lesser offset from the root register value but the actual location of the builtin is probably not so important.\n\nPlease consider the following manual customization of the order of ASM and CPP builtins:\n1) put all CPP trampolines (see `Generate_Adaptor`) before `AdaptorWithBuiltinExitFrame`,\n2) put `CEntry_Return1_ArgvOnStack_BuiltinExit` right after `AdaptorWithBuiltinExitFrame`,\n3) maybe put the rest of the ASM builtins right after?",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7801aa95_90d6b5e3",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "remaining",
+      "range": {
+        "startLine": 289,
+        "startChar": 13,
+        "endLine": 289,
+        "endChar": 19
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b40ef2f_66258230",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "This line seems outdated.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678766cb_2b199544",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "inputs were",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b3ae60_ca87a4e5",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "iterate",
+      "range": {
+        "startLine": 24,
+        "startChar": 46,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e78f049_07a4ba8c",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Here and below: incoming",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631b6f20_91ea7e4b",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "couldn\u0027t be bigger",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f85f474_f751737c",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98246260_03c07d50",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please define a struct with meaningful field names. I didn\u0027t manage to find where do you use the first value.\n\nBTW, in `FindBestPredecessorOf` you mention probabilities, it would be nice to use the same term here and there.",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a623dffe_22d460eb",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Something to consider: if this were a `Cluster*` then cluster ID wouldn\u0027t be necessary and connection between data structures would be simpler.",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb6121e_bf551a3f",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "`1 * MB`",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5a3d28_c980b6f0",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "What does `sample` term mean? Something `time` related? In the definition this parameter is called `density`.",
+      "range": {
+        "startLine": 111,
+        "startChar": 32,
+        "endLine": 111,
+        "endChar": 38
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285c9ed3_2bcc29d9",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Size of the cluster in bytes.",
       "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

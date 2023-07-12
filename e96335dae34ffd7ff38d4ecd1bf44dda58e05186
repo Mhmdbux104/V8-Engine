@@ -541,6 +541,30 @@
       },
       "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687985a9_ae32660e",
+        "filename": "tools/builtins-pgo/get_hints.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Please add definitions of the `density` and `time` terms in the comment.",
+      "parentUuid": "49caac9b_f7bef1a9",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

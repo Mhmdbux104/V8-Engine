@@ -265,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8bf935a_7f706e5c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "I also think we should disable reordering as it doesn\u0027t make sense to use it. Not sure what\u0027s the best way of notifying the BuiltinsSorter though. Maybe via BuiltinsStaticDataProfiler?",
+      "parentUuid": "f36d285d_2a1a094a",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7c3a42_ae54bb7f",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 25
@@ -366,6 +384,24 @@
       "side": 1,
       "message": "I added a todo in code, we may fliter these \"interesting\" blocks in next CL, WDYT?",
       "parentUuid": "997d90b5_b0f1b557",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa18027_9558812f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-12T18:51:50Z",
+      "side": 1,
+      "message": "Next CL sounds good!",
+      "parentUuid": "63213942_5764bf99",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
