@@ -16,6 +16,23 @@
       "message": "Hi, Thibaud\nThanks for your reviewing. The tracking bug is now switch to https://bugs.chromium.org/p/v8/issues/detail?id\u003d14171 and the regress test also renamed accordingly.\nPTAL~",
       "revId": "95243d2eceeb93985a66d6e808468ef62b87760d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1f14c8_639eeb06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-12T06:41:59Z",
+      "side": 1,
+      "message": "Thibaud is already reviewing this, removing myself.",
+      "revId": "95243d2eceeb93985a66d6e808468ef62b87760d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
