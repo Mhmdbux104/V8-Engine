@@ -16,6 +16,29 @@
       "message": "Micheal ptal from the infra perspective, thanks!",
       "revId": "e8fce209df5c39219b66fb0dcc00ef5cc0cc95bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15f78aa_56e3e973",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-12T10:41:56Z",
+      "side": 1,
+      "message": "very-nit: not needed in python, strings are like c-string",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "e8fce209df5c39219b66fb0dcc00ef5cc0cc95bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
