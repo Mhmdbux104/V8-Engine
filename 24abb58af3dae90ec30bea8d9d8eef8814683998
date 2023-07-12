@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e81f5e3d_e575c1e0",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "I think that it\u0027s safer to have it. In particular, Effects are currently designed to control scheduling, and if I make StringEqual pure, then it could be scheduled in between a String allocation and the initialization of this String but still take it as input.",
+      "parentUuid": "735bb9e2_1b014a48",
+      "range": {
+        "startLine": 224,
+        "startChar": 54,
+        "endLine": 224,
+        "endChar": 68
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03e7b3b1_c437ac40",
         "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
         "patchSetId": 25
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "Did you consider inheriting from `DTLTraits` (maybe privately) to use those.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9412473a_6e0d01d1",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027d like to keep it, so that it\u0027s a bit more obvious what comes from DTLTraits/T and what is comes from DoublyThreadedList itself.",
+      "parentUuid": "03e7b3b1_c437ac40",
       "range": {
         "startLine": 34,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cdbe1e_00d1b4e4",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364d73f5_ef250eb7",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c72d7e51_eaf2765d",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "Maybe DCHECK here instead",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c4d28f_e1586d3a",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72d7e51_eaf2765d",
       "range": {
         "startLine": 43,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9e7d41_619e7833",
+        "filename": "src/compiler/turboshaft/doubly-threaded-list.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7faa8241_22905650",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b6cfc2_c2c0e0e0",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "`got` sounds a bit weird here, what about `actual` or something else?",
+      "range": {
+        "startLine": 71,
+        "startChar": 44,
+        "endLine": 71,
+        "endChar": 47
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a06c519_a84ec316",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b6cfc2_c2c0e0e0",
       "range": {
         "startLine": 71,
         "startChar": 44,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b58b1d_cdad25da",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Hum, true 😄\nI\u0027ve simplified.",
+      "parentUuid": "a848e1f9_8029cd2b",
+      "range": {
+        "startLine": 178,
+        "startChar": 12,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81aecc47_b1831c4f",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "nit: not necessary",
+      "range": {
+        "startLine": 196,
+        "startChar": 40,
+        "endLine": 196,
+        "endChar": 47
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584295ac_2682a2ee",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81aecc47_b1831c4f",
       "range": {
         "startLine": 196,
         "startChar": 40,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d72ce82_4f502804",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "The idea was to avoid setting things in `non_aliasing_objects_` if there was no need to. This should save a bit of memory.\nI\u0027ve added a TryGetKeyFor method that returns the key (in a base::Optional), which means that the additional check for \"is the value true?\" should now be cheap. I\u0027ve also use this method in InvalidateIfAlias above, so that it doesn\u0027t need to get 3 times the key.",
+      "parentUuid": "b581c08c_6a60f5d0",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 211,
+        "endChar": 49
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee55a1e6_84fb0dc9",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "nit: `return base::all_of(predecessors);`",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 16
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6dcae50_748272e0",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Nice! :)",
+      "parentUuid": "ee55a1e6_84fb0dc9",
       "range": {
         "startLine": 294,
         "startChar": 4,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d12fb6_5d24bd8e",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Nice as well, thanks! :)\n(and it perfectly fits on one line, that\u0027s a bonus :D)",
+      "parentUuid": "86736085_e5d46639",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 337,
+        "endChar": 27
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a21a637_102f6b11",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "nit: a word might be missing here",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfc6184_2c5f8abb",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a21a637_102f6b11",
       "range": {
         "startLine": 31,
         "startChar": 22,
@@ -317,6 +605,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec430f5c_8bee0979",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dcf159c_2e7be0c2",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 5
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "433381fa_6a7a9268",
@@ -334,6 +646,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26e0a4d_0b13b5a0",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433381fa_6a7a9268",
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57e34383_c2473a99",
@@ -347,6 +677,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "I don\u0027t think it does",
+      "range": {
+        "startLine": 343,
+        "startChar": 73,
+        "endLine": 344,
+        "endChar": 36
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bb689f_868097b0",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Whups, it used to 😄",
+      "parentUuid": "57e34383_c2473a99",
       "range": {
         "startLine": 343,
         "startChar": 73,
@@ -382,6 +736,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dcbcb82_08bf3b46",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "In JavaScript, the only case where this can happen is for strings, where we could first 0-pad with 32-bit Stores, and then initialize it with its actually content with 8-bit/16-bit stores. This case is harmless, since the 32-bit stores will be invalidated by 8-bit/16-bit ones. \n\nI added a section about that in the design doc, and a comment at the begining of this function.",
+      "parentUuid": "4cd7185e_28b260fa",
+      "range": {
+        "startLine": 362,
+        "startChar": 29,
+        "endLine": 362,
+        "endChar": 60
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f564d33b_2ec1a225",
         "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
         "patchSetId": 25
@@ -405,6 +783,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "111c2ec7_4f0a4b04",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "Answered in the previous comment: I think that this is safe.",
+      "parentUuid": "f564d33b_2ec1a225",
+      "range": {
+        "startLine": 515,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 44
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7072c54c_94dda4c8",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 25
@@ -416,6 +818,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "Is this correct? Do we not have to return the node representing the object here?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 2,
+        "endLine": 1187,
+        "endChar": 17
+      },
+      "revId": "24abb58af3dae90ec30bea8d9d8eef8814683998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c58451_66315cec",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-12T11:12:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean. AssumeMap is a node that I introduce during the lowering of CheckMaps to preserve some higher-level map information. This node never has any uses.",
+      "parentUuid": "7072c54c_94dda4c8",
       "range": {
         "startLine": 1187,
         "startChar": 2,
