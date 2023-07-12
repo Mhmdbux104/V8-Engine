@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd4d938_f6bc536b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-07-12T10:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61810977_8791bf85",
+      "revId": "c8cf62cc9312b7f6b717d21bf9687ff09cb95cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a816b27_f3cdcee8",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-07T10:41:49Z",
       "side": 1,
       "message": "Please keep the comment width within 72 chars.",
+      "revId": "c8cf62cc9312b7f6b717d21bf9687ff09cb95cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d549f71e_1f65de0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-07-12T10:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a816b27_f3cdcee8",
       "revId": "c8cf62cc9312b7f6b717d21bf9687ff09cb95cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

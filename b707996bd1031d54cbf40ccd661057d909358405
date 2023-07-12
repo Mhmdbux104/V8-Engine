@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0369754d_33384839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-07-12T10:43:16Z",
+      "side": 1,
+      "message": "Hi @Igor, I have moved the `if (maybe_vector-\u003eIsFeedbackVector())` inside the CreateLiteral function according to your suggestion. The pinpoint data(https://pinpoint-dot-chromeperf.appspot.com/job/166c91eee60000) showed small progression for some subcases of Speedometer2 in `--no-opt,--no-sparkplug,--no-maglev` mode. PTAL!",
+      "revId": "b707996bd1031d54cbf40ccd661057d909358405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
