@@ -33,6 +33,24 @@
       "message": "nit: `DCHECK_GE(params.transformation, LoadTransformation::kFirst128Splat)` for better error messages.",
       "revId": "90f76d234fd09155908092060432db7e1e28cfd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aea44ae_685aaee0",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-07-12T03:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c995fe9_fff16e9b",
+      "revId": "90f76d234fd09155908092060432db7e1e28cfd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
