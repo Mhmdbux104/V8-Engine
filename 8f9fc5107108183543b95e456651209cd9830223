@@ -63,6 +63,29 @@
       },
       "revId": "8f9fc5107108183543b95e456651209cd9830223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5293d6_5a9bb4a8",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-12T19:41:58Z",
+      "side": 1,
+      "message": "Since the task reschedules itself this doesn\u0027t hold. \n\nAlso, this is not trivial now since we cannot just abort the task (we may already have posted a new one that we need for steps)",
+      "range": {
+        "startLine": 112,
+        "startChar": 13,
+        "endLine": 112,
+        "endChar": 29
+      },
+      "revId": "8f9fc5107108183543b95e456651209cd9830223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
