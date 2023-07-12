@@ -34,6 +34,24 @@
       "parentUuid": "dbc5a352_9f4bf21f",
       "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26ccd68_55c66ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-12T16:45:13Z",
+      "side": 1,
+      "message": "I encountered that issue during porting of the simulator changes for switching to the central stack CL. As I understand, that bad access happens in `ReloadParentContinuation` helper, when we load jump buffer with central stack sp(large numbers), but limit is still from a secondary one(small number). I tried to fix it with moving SyncStackLimit before loading a jump buffer. It helped to fix this issue but it segfaults in different spot(looks like `LoadJumpBuffer` and `SyncStackLimit` are not commutative).\nI hope it helps.",
+      "parentUuid": "b8b5fc95_3366b673",
+      "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
