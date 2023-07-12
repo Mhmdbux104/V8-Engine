@@ -29,6 +29,7 @@ struct MarkingConfig {
   StackState stack_state = StackState::kMayContainHeapPointers;
   MarkingType marking_type = MarkingType::kIncremental;
   IsForcedGC is_forced_gc = IsForcedGC::kNotForced;
+  v8::base::TimeDelta incremental_task_delay = v8::base::TimeDelta();
 };
 
 struct SweepingConfig {
