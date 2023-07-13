@@ -136,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "218dfdb5_f46b96f5",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:59:02Z",
+      "side": 1,
+      "message": "Are they? ToObject wraps Strings into JSPrimitiveWrapper which don\u0027t have properties - thus empty object case too.\nArray is a JSObject case.\n\nBy definition: `IsJSReceiver() :\u003d IsJSObject() || IsJSProxy()`\nSo, my idea was:\n```\nif (!map-\u003eIsJSReceiverMap()) -\u003e empty object case (see ToObject).\nif (map-\u003eIsJSProxy()) -\u003e not supported\nDCHECK(map-\u003eIsJSObject());\n// JSObject case ... -\u003e it depends...\n```",
+      "parentUuid": "00ae3397_03938de1",
+      "range": {
+        "startLine": 3136,
+        "startChar": 11,
+        "endLine": 3137,
+        "endChar": 41
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1334a941_e3d27c35",
         "filename": "src/ic/ic.cc",
         "patchSetId": 15
