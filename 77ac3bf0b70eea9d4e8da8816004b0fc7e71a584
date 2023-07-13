@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b96966d_2587b52f",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T17:06:17Z",
+      "side": 1,
+      "message": "Sure, that\u0027s fine as well, just wanted to clarify that it doesn\u0027t just read garbage.",
+      "parentUuid": "172fe0c4_54edf46c",
+      "range": {
+        "startLine": 17,
+        "startChar": 56,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7e64625_f749f436",
@@ -131,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a7b0040_55e69cbb",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T17:06:17Z",
+      "side": 1,
+      "message": "Right, this is just picking different code paths, not error handling, I confused this.\nWhere do I find the\n```\n  if (codePoint \u003e 0x10FFFF)\n    trap;\n```\nfrom the spec though?",
+      "parentUuid": "e464ba09_e3f3f2b8",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb476374_9aad290e",
         "filename": "src/builtins/wasm-strings.tq",
         "patchSetId": 1
@@ -166,6 +214,30 @@
       "side": 1,
       "message": "No, this isn\u0027t C++, so `True` is just a sentinel like `Null`. (We have plenty of precedent for explicit `\u003d\u003d True` checks in other *.tq files.)",
       "parentUuid": "eb476374_9aad290e",
+      "range": {
+        "startLine": 158,
+        "startChar": 70,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3adc67f_83b0b790",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T17:06:17Z",
+      "side": 1,
+      "message": "Oh, I see torque has `Boolean` and `bool` and `wasm::StringEqual` returns a `Boolean`.",
+      "parentUuid": "6942deb4_18c8321a",
       "range": {
         "startLine": 158,
         "startChar": 70,
@@ -447,6 +519,30 @@
       "side": 1,
       "message": "Yes, it\u0027s modeled after `StringViewWtf16GetCodeUnit`, and doesn\u0027t second-guess the decisions made there.\nIIUC, `Retain` extends the SSA value\u0027s live range until here, which is important because `StringPrepareForGetCodeunit` essentially extracts an inner pointer, which is only valid as long as the object it came from is alive.\nOnce we\u0027re done loading characters (i.e. after this point right here), the string is allowed die indeed.",
       "parentUuid": "a5d81947_5544507f",
+      "range": {
+        "startLine": 6460,
+        "startChar": 9,
+        "endLine": 6460,
+        "endChar": 15
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bdcc40_6149a04b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6460,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T17:06:17Z",
+      "side": 1,
+      "message": "Got it, so I should probably read it as `RetainUntil` and it looks backwards.\nMakes sense.",
+      "parentUuid": "055b70b9_841ad3c1",
       "range": {
         "startLine": 6460,
         "startChar": 9,

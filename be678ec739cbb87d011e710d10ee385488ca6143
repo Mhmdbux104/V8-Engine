@@ -16,6 +16,23 @@
       "message": "Thanks for the thorough review! Comments addressed, and tests fixed.\n\n+Adam for include/OWNERS\n+Nico for src/compiler/OWNERS",
       "revId": "be678ec739cbb87d011e710d10ee385488ca6143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10a4dd9_03effd5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T17:06:17Z",
+      "side": 1,
+      "message": "LGTM. One clarification comment left.",
+      "revId": "be678ec739cbb87d011e710d10ee385488ca6143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
