@@ -16,6 +16,23 @@
       "message": "Comments addressed as discussed offline.",
       "revId": "f384b0bfd53998351a3521e148c655147d8f82c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77531057_6c4fdd40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-13T09:06:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f384b0bfd53998351a3521e148c655147d8f82c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
