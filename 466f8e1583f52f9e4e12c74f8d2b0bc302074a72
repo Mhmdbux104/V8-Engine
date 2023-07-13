@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3b68d0_09158929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-13T10:36:37Z",
+      "side": 1,
+      "message": "ptal, this is already ready for review. I will resolve the merge conflict and the msvc compile failure in the meantime",
+      "revId": "466f8e1583f52f9e4e12c74f8d2b0bc302074a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
