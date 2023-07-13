@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86552592_220a49ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-07-13T20:18:45Z",
+      "side": 1,
+      "message": "Hi back! PTAL. I think I have solved all the issues but the one in \u0027ios-simulator-compiler\u0027. Is that required for the CQ? Please refer to https://crbug.com/1464720 for more details on my findings on such issue. \n\nThank you so much.",
+      "revId": "b1d3999d64481a806e10c6b1caccc364fa2a6279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
