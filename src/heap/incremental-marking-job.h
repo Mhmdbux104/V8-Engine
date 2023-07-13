@@ -9,6 +9,7 @@
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
+#include "src/tasks/cancelable-task.h"
 
 namespace v8::internal {
 
@@ -46,6 +47,8 @@ class IncrementalMarkingJob final {
   mutable base::Mutex mutex_;
   v8::base::TimeTicks scheduled_time_;
   base::Optional<TaskType> pending_task_;
+  CancelableTaskManager::Id pending_task_id_ =
+      CancelableTaskManager::kInvalidTaskId;
 };
 }  // namespace v8::internal
 

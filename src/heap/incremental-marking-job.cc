@@ -50,8 +50,38 @@ IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
 void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
   base::MutexGuard guard(&mutex_);
 
-  if (pending_task_.has_value() || heap_->IsTearingDown()) {
+  if (heap_->IsTearingDown()) {
     return;
+  }
+  if (pending_task_.has_value()) {
+    // If a task is already scheduled we allow upgrading from kPending to
+    // kNormal. All other requests are discarded.
+    if (pending_task_.value() != TaskType::kPending ||
+        task_type != TaskType::kNormal) {
+      return;
+    }
+    // Aborting the pending task must not necessarily succeed because we call
+    // this concurrently.
+    TryAbortResult abort_result =
+        heap_->isolate()->cancelable_task_manager()->TryAbort(pending_task_id_);
+    // We will never see already removed tasks here as they would have had their
+    // `pending_task_` and `pending_task_id_` set differently.
+    DCHECK_NE(abort_result, TryAbortResult::kTaskRemoved);
+    // IF we don't succeed in aborting, the task is running right now, or it has
+    // already run.
+    if (abort_result == TryAbortResult::kTaskRunning) {
+      return;
+    }
+    DCHECK_EQ(abort_result, TryAbortResult::kTaskAborted);
+    if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
+      heap_->isolate()->PrintWithTimestamp(
+          "[IncrementalMarking] Aborting already scheduled delayed task. "
+          "(scheduled %.1fms ago)\n",
+          (v8::base::TimeTicks::Now() - scheduled_time_).InMillisecondsF());
+    }
+    pending_task_id_ = CancelableTaskManager::kInvalidTaskId;
+    scheduled_time_ = v8::base::TimeTicks();
+    pending_task_.reset();
   }
 
   const bool non_nestable_tasks_enabled =
@@ -60,6 +90,9 @@ void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
                                      non_nestable_tasks_enabled
                                          ? StackState::kNoHeapPointers
                                          : StackState::kMayContainHeapPointers);
+  pending_task_id_ = task->id();
+  pending_task_.emplace(task_type);
+  scheduled_time_ = v8::base::TimeTicks::Now();
   if (non_nestable_tasks_enabled) {
     if (task_type == TaskType::kNormal) {
       foreground_task_runner_->PostNonNestableTask(std::move(task));
@@ -80,8 +113,6 @@ void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
     }
   }
 
-  pending_task_.emplace(task_type);
-  scheduled_time_ = v8::base::TimeTicks::Now();
   if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
     heap_->isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Schedule task type: %s\n",
@@ -122,6 +153,7 @@ void IncrementalMarkingJob::Task::RunInternal() {
   {
     base::MutexGuard guard(&job_->mutex_);
     job_->pending_task_.reset();
+    job_->pending_task_id_ = CancelableTaskManager::kInvalidTaskId;
   }
 
   if (incremental_marking->IsMajorMarking()) {
