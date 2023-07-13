@@ -160,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c770f5a7_9c3f7311",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-13T16:07:59Z",
+      "side": 1,
+      "message": "that would be nice, but JS 😊\n\n```\nx \u003d {...\"asdf\"}\n\u003e {0: \u0027a\u0027, 1: \u0027s\u0027, 2: \u0027d\u0027, 3: \u0027f\u0027}\n```",
+      "parentUuid": "218dfdb5_f46b96f5",
+      "range": {
+        "startLine": 3136,
+        "startChar": 11,
+        "endLine": 3137,
+        "endChar": 41
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1334a941_e3d27c35",
         "filename": "src/ic/ic.cc",
         "patchSetId": 15
