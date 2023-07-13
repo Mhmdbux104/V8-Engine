@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "172fe0c4_54edf46c",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "It produces `undefined` for nonexistent parameters, which works out just fine.",
+      "parentUuid": "901d2479_665767d0",
+      "range": {
+        "startLine": 17,
+        "startChar": 56,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7e64625_f749f436",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "Shouldn\u0027t it be `0x10FFFF`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e464ba09_e3f3f2b8",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "No, for `\u003c\u003d 0xFFFF` it\u0027s a \"charcode\" (in JS parlance, aka \"wtf16 code unit\"), otherwise it\u0027s a \"codepoint\" :-)",
+      "parentUuid": "b7e64625_f749f436",
       "range": {
         "startLine": 64,
         "startChar": 18,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6942deb4_18c8321a",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "No, this isn\u0027t C++, so `True` is just a sentinel like `Null`. (We have plenty of precedent for explicit `\u003d\u003d True` checks in other *.tq files.)",
+      "parentUuid": "eb476374_9aad290e",
+      "range": {
+        "startLine": 158,
+        "startChar": 70,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91ec3bf_5e5df2b2",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "These for the `wasm-strings.tq` builtins which aren\u0027t generated JS but use JS calling conventions / stack frames, correct?",
+      "range": {
+        "startLine": 861,
+        "startChar": 39,
+        "endLine": 861,
+        "endChar": 46
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38f864b_f0d3b328",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Correct. Added a comment.",
+      "parentUuid": "d91ec3bf_5e5df2b2",
       "range": {
         "startLine": 861,
         "startChar": 39,
@@ -196,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3623df91_d4b7e827",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6103,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Absolutely. The status quo is good enough to cover the most important cases though: J2Wasm will always emit the two instructions in sequence.",
+      "parentUuid": "177f7011_4c1d826b",
+      "range": {
+        "startLine": 6103,
+        "startChar": 19,
+        "endLine": 6103,
+        "endChar": 27
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35d9594f_bdd41780",
@@ -209,6 +329,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "When does this happen?",
+      "range": {
+        "startLine": 6411,
+        "startChar": 46,
+        "endLine": 6411,
+        "endChar": 71
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526facf9_d087adec",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6411,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "For \"uncached external strings\". See `WasmGCLowering::ReduceStringPrepareForGetCodeunit`.",
+      "parentUuid": "35d9594f_bdd41780",
       "range": {
         "startLine": 6411,
         "startChar": 46,
@@ -242,6 +386,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04985d4_427e8d30",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6440,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "It\u0027s cool, it\u0027s copied from existing code elsewhere in V8. See e.g. `EffectControlLinearizer::LowerStringCodePointAt` for this particular snippet.",
+      "parentUuid": "5241827a_397d0a64",
+      "range": {
+        "startLine": 6436,
+        "startChar": 0,
+        "endLine": 6440,
+        "endChar": 62
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5d81947_5544507f",
@@ -265,6 +433,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "055b70b9_841ad3c1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6460,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Yes, it\u0027s modeled after `StringViewWtf16GetCodeUnit`, and doesn\u0027t second-guess the decisions made there.\nIIUC, `Retain` extends the SSA value\u0027s live range until here, which is important because `StringPrepareForGetCodeunit` essentially extracts an inner pointer, which is only valid as long as the object it came from is alive.\nOnce we\u0027re done loading characters (i.e. after this point right here), the string is allowed die indeed.",
+      "parentUuid": "a5d81947_5544507f",
+      "range": {
+        "startLine": 6460,
+        "startChar": 9,
+        "endLine": 6460,
+        "endChar": 15
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f87de05_d391d97e",
@@ -278,6 +470,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "Nit: I think in most cases we capitalize the `Ref`, e.g. `kWasmExternRef`.",
+      "range": {
+        "startLine": 727,
+        "startChar": 10,
+        "endLine": 727,
+        "endChar": 19
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703e734f_5ff89e3d",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f87de05_d391d97e",
       "range": {
         "startLine": 727,
         "startChar": 10,
@@ -313,6 +529,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3f74ba34_72e0fb8d",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd3da290_274ed639",
+      "range": {
+        "startLine": 729,
+        "startChar": 31,
+        "endLine": 729,
+        "endChar": 41
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4fba2d66_e30f6e27",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 1
@@ -324,6 +564,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "For maximum confusion we could replace this with `null_succeeds ? kWasmStringRef : kRefString`. 😄\nEdit: Oh, I see you did exactly that 3 lines below. Let\u0027s use one of the two patterns (your choice) consistently.",
+      "range": {
+        "startLine": 732,
+        "startChar": 8,
+        "endLine": 733,
+        "endChar": 75
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6523e8_8acd69f1",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fba2d66_e30f6e27",
       "range": {
         "startLine": 732,
         "startChar": 8,
@@ -359,6 +623,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5d99342a_adca687f",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Line 898 takes care of it in cases where the decoder knows the type. Manual type annotations are only used where we know more (\"string\" instead of \"extern\") after replacing an import.",
+      "parentUuid": "ad54f60c_1c38d7b3",
+      "range": {
+        "startLine": 803,
+        "startChar": 8,
+        "endLine": 803,
+        "endChar": 14
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e58f887_79827857",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 1
@@ -370,6 +658,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "Nit: This aligns with the wasm name `string.new_wtf8_array`, right? Even in the wasm opcode name I think it\u0027s hard to \"parse\" it right in the first place that it\u0027s `string.new` + `wtf8_array` and not reading it as `new_wtf8_array`...",
+      "range": {
+        "startLine": 826,
+        "startChar": 27,
+        "endLine": 826,
+        "endChar": 45
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01371d30_66ac91b7",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Right. `string.new_wtf8_array` is consistent with `struct.new_default`. I wouldn\u0027t mind renaming things in the future, but let\u0027s keep them as-is for now.",
+      "parentUuid": "6e58f887_79827857",
       "range": {
         "startLine": 826,
         "startChar": 27,
@@ -403,6 +715,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2973989_71de4665",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "When reacting to Origin Trials, it can run after user code. (See crbug.com/1314616 for a taste of the fun that can be had.)",
+      "parentUuid": "064e49db_39af28bd",
+      "range": {
+        "startLine": 3232,
+        "startChar": 19,
+        "endLine": 3232,
+        "endChar": 39
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4d319d0_601f4ab3",
@@ -416,6 +752,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "`producing`?",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bf2bbb_2ad47a8f",
+        "filename": "test/message/wasm-recognize-imports.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "No, `consuming`. Extended the comment.",
+      "parentUuid": "f4d319d0_601f4ab3",
       "range": {
         "startLine": 127,
         "startChar": 12,
@@ -449,6 +809,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9055326a_4941ebee",
+        "filename": "test/mjsunit/wasm/imported-strings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d09ac1d_c96accff",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 56
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c304cdc4_f1cf0089",
@@ -462,6 +846,30 @@
       "writtenOn": "2023-07-13T14:07:55Z",
       "side": 1,
       "message": "Nit: We could add tests for `-1` as well.",
+      "range": {
+        "startLine": 581,
+        "startChar": 41,
+        "endLine": 581,
+        "endChar": 53
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af75885_814319a6",
+        "filename": "test/mjsunit/wasm/imported-strings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T15:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c304cdc4_f1cf0089",
       "range": {
         "startLine": 581,
         "startChar": 41,
