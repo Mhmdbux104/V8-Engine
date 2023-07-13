@@ -60,6 +60,99 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "149a22bf_68b22ba6",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-13T09:49:09Z",
+      "side": 1,
+      "message": "I think this is supposed to indeed count the number of parameters, and the loop should not exit early.",
+      "parentUuid": "0052d284_6bb1bf20",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 26
+      },
+      "revId": "9d018c1f2e3c110ab6f5f051d56cf9b8bf4adf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6154a3af_ee4caf19",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-13T09:49:09Z",
+      "side": 1,
+      "message": "I think this should go (see above).",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 57
+      },
+      "revId": "9d018c1f2e3c110ab6f5f051d56cf9b8bf4adf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f0a9e8_04524af7",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-13T09:49:09Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 140,
+        "startChar": 40,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "9d018c1f2e3c110ab6f5f051d56cf9b8bf4adf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57143839_ee98e16b",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-13T09:49:09Z",
+      "side": 1,
+      "message": "nit: every",
+      "range": {
+        "startLine": 149,
+        "startChar": 41,
+        "endLine": 149,
+        "endChar": 45
+      },
+      "revId": "9d018c1f2e3c110ab6f5f051d56cf9b8bf4adf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736a413c_7118d018",
         "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
         "patchSetId": 2
@@ -118,6 +211,30 @@
       "writtenOn": "2023-07-13T08:06:26Z",
       "side": 1,
       "message": "I don\u0027t think that this can hold since `i64_returns` is not the number of i64 returns... That being said, tests are green, so I might have missed something 😂",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 57
+      },
+      "revId": "9d018c1f2e3c110ab6f5f051d56cf9b8bf4adf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54f8d96_b4379c95",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-13T09:49:09Z",
+      "side": 1,
+      "message": "I think the issue is that there is no test with multiple i64 params/returns.",
+      "parentUuid": "89ab62fc_42ac1a3f",
       "range": {
         "startLine": 192,
         "startChar": 4,
