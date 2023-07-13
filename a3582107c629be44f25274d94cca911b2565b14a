@@ -16,6 +16,46 @@
       "message": "+cbruni for roots/",
       "revId": "a3582107c629be44f25274d94cca911b2565b14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50219fc7_0b87c268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-13T11:22:23Z",
+      "side": 1,
+      "message": "LGMT with comment.",
+      "revId": "a3582107c629be44f25274d94cca911b2565b14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4084487_07d57a63",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-13T11:22:23Z",
+      "side": 1,
+      "message": "Wait, this is a bit confusing `IsTheHole()` should be `this \u003d\u003d roots.the_hole_value()`\nWhile `IsHole()` means `map() \u003d\u003d hole_map()`.\n\nMaybe add a comment that this is going to change once there are multiple hole values.\nOr should this be any value of the `HOLE_LIST`?\n\nI guess with as a followup-CL you could also change the implementation of the type check, currently `HeapObject::IsHole` still uses the slower instance type instead of the roots.",
+      "range": {
+        "startLine": 1151,
+        "startChar": 0,
+        "endLine": 1151,
+        "endChar": 21
+      },
+      "revId": "a3582107c629be44f25274d94cca911b2565b14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
