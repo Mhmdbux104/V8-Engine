@@ -2881,7 +2881,8 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
     Expect(Token::RBRACE);
     SetLanguageMode(function_scope, language_mode);
     if (uses_super_property) {
-      function_scope->RecordSuperPropertyUsage();
+      Scope* home_object_lookup_start_scope = function_scope;
+      function_scope->RecordSuperPropertyUsage(home_object_lookup_start_scope);
     }
     SkipFunctionLiterals(num_inner_functions);
     function_scope->ResetAfterPreparsing(ast_value_factory_, false);
