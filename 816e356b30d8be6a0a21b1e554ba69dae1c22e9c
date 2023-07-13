@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ba8fe6_525d2734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-13T08:26:33Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "816e356b30d8be6a0a21b1e554ba69dae1c22e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cad75f4_5451bac1",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "The issue is that other callers lock the mutex as well. They would all need to change. If we decide to do so, I would do it in a follow-up CL.",
       "parentUuid": "0cad75f4_5451bac1",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "816e356b30d8be6a0a21b1e554ba69dae1c22e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034b55e1_4c870bac",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-13T08:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2054b77_68446fc2",
       "range": {
         "startLine": 108,
         "startChar": 12,
