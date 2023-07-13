@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626318e9_57ab022c",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-13T15:37:49Z",
+      "side": 1,
+      "message": "I assume you check that `actual_marked_bytes \u003e\u003d last_marked_bytes` because Scavenger can reduce marked bytes and we shouldn\u0027t consider that as not making progress?\nShould we instead explicitly check explicitly whether there was a Scavenge since the last step?\n`kStepSizeWhenNotMakingProgress` is 64k and Scavenger could be hiding that we are making more progress than that.",
+      "range": {
+        "startLine": 78,
+        "startChar": 35,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
