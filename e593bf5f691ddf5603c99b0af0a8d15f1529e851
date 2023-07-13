@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00ae3397_03938de1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-13T15:49:49Z",
+      "side": 1,
+      "message": "I am not sure if I understand the comment. But there are more things we don\u0027t support. For example strings and arrays. (they actually produce a non-empty result).",
+      "parentUuid": "2bb78e9e_e263dc86",
+      "range": {
+        "startLine": 3136,
+        "startChar": 11,
+        "endLine": 3137,
+        "endChar": 41
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1334a941_e3d27c35",
         "filename": "src/ic/ic.cc",
         "patchSetId": 15
