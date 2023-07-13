@@ -51,6 +51,24 @@
       "parentUuid": "b95492f4_eef05923",
       "revId": "097f892e1e2563bc7e920cfac7f4ac8fbedfd41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff06ea3a_8f665ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-13T07:23:20Z",
+      "side": 1,
+      "message": "I ran pinpoint with MinorMS concurrent marking.\nOn M1 both speedometer2 and jetstream2 are within noise (0.1%).\nOn Linux I see a 0.3% and 0.2% on speedometer2 and jetstream2 respectively.\n\nIt\u0027s not ideal but I don\u0027t think there\u0027s really an alternative. We need to activate/deactivate barriers and if sweeping is running in the background we will get races.\nThe only other option I can think of is to force finalize all of sweeping when we start minor incremental marking, but I don\u0027t believe that will be more performant (if sweeping is out of work we would already finalize it).",
+      "parentUuid": "a22334a0_6c3701cc",
+      "revId": "097f892e1e2563bc7e920cfac7f4ac8fbedfd41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
