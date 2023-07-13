@@ -300,10 +300,11 @@ Expression* Parser::NewThrowError(Runtime::FunctionId id,
   return factory()->NewThrow(call_constructor, pos);
 }
 
-Expression* Parser::NewSuperPropertyReference(Scope* home_object_scope,
+Expression* Parser::NewSuperPropertyReference(FunctionKind function_kind,
+                                              Scope* home_object_scope,
                                               int pos) {
   const AstRawString* home_object_name;
-  if (IsStatic(scope()->GetReceiverScope()->function_kind())) {
+  if (IsStatic(function_kind)) {
     home_object_name = ast_value_factory_->dot_static_home_object_string();
   } else {
     home_object_name = ast_value_factory_->dot_home_object_string();

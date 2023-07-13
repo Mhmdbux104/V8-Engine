@@ -1113,12 +1113,12 @@ class ParserBase {
   // Needs to be called if the reference needs to be available from the current
   // point. It causes the receiver to be context allocated if necessary.
   // Returns the receiver variable that we're referencing.
-  V8_INLINE Variable* UseThis() {
+  V8_INLINE Variable* UseThis(bool enforce_this_allocation = false) {
     DeclarationScope* closure_scope = scope()->GetClosureScope();
     DeclarationScope* receiver_scope = closure_scope->GetReceiverScope();
     Variable* var = receiver_scope->receiver();
     var->set_is_used();
-    if (closure_scope == receiver_scope) {
+    if (!enforce_this_allocation && closure_scope == receiver_scope) {
       // It's possible that we're parsing the head of an arrow function, in
       // which case we haven't realized yet that closure_scope !=
       // receiver_scope. Mark through the ExpressionScope for now.
@@ -3810,8 +3810,17 @@ ParserBase<Impl>::ParseSuperExpression() {
         return impl()->FailureExpression();
       }
       Scope* home_object_scope = scope->RecordSuperPropertyUsage();
-      UseThis();
-      return impl()->NewSuperPropertyReference(home_object_scope, pos);
+      // For parsing super.property in heritage positions like
+      //   class C extends super.property
+      // the home object scope should be searched starting from current scope.
+      // Enforce receiver scope allocation in order to ensure that the home
+      // object scope lookup works correctly after scope chain serialization
+      // and deserialization.
+      bool enforce_this_allocation =
+          this->scope()->is_class_scope() &&
+          this->scope()->AsClassScope()->IsParsingHeritage();
+      UseThis(enforce_this_allocation);
+      return impl()->NewSuperPropertyReference(kind, home_object_scope, pos);
     }
     // super() is only allowed in derived constructor. new super() is never
     // allowed; it's reported as an error by
