@@ -46,6 +46,30 @@
       },
       "revId": "1ede28390d2191a69c11e07e16c345a02dc2664b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2cb430_e4ac950c",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:56:34Z",
+      "side": 0,
+      "message": "OK, re-added it. I think when I deleted it, I also thought that besides the call it could be a projection of a projection if the call returns multiple values and some of them being i64s. I later on realized that I have to flatten this in the call descriptor and then \"re-pack\" it into a `Tuple`, so that issue is gone.",
+      "parentUuid": "2a9f98e8_efa4c871",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "1ede28390d2191a69c11e07e16c345a02dc2664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
