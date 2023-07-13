@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4e5982f4_b48f4be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T11:12:26Z",
+      "side": 1,
+      "message": "lgtm. thanks!",
+      "revId": "8b491310043b8a37840140fb26bf2668046780cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "72924584_0839d36a",
         "filename": "test/cctest/test-cpu-profiler.cc",
         "patchSetId": 2
