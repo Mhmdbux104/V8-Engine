@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f8ce20_19dcde38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "Smi zero",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e6ba4308_e03b2648",
@@ -14,6 +37,161 @@
       "writtenOn": "2023-07-13T12:04:45Z",
       "side": 1,
       "message": "thanks for the suggestions, ptal",
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f64030e_40c8d3da",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5082,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "`CAST(GetHeapObjectAssumeWeak(maybe_result_map, \u0026miss));` as the weak map reference could be cleared by GC.",
+      "range": {
+        "startLine": 5082,
+        "startChar": 28,
+        "endLine": 5082,
+        "endChar": 51
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632b330a_b62cf516",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be here.",
+      "range": {
+        "startLine": 3130,
+        "startChar": 46,
+        "endLine": 3130,
+        "endChar": 77
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb78e9e_e263dc86",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "Basically, `!map-\u003eIsJSReceiverMap()` which is the same as `!map-\u003eIsJSProxyMap()` given the `if` above.",
+      "range": {
+        "startLine": 3136,
+        "startChar": 11,
+        "endLine": 3137,
+        "endChar": 41
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1334a941_e3d27c35",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3138,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "How about having an `kEmptyObject` case to simplify things on the caller side?",
+      "range": {
+        "startLine": 3138,
+        "startChar": 17,
+        "endLine": 3138,
+        "endChar": 51
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791832f5_c3411236",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "Please add a comment about what does this case mean.",
+      "range": {
+        "startLine": 3143,
+        "startChar": 6,
+        "endLine": 3143,
+        "endChar": 56
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedaf7bf_19832c9b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3227,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "Instead of doing `is_empty_object_literal` on the caller side we could have checked if on this path the `new_object`\u0027s map has changed after JSReceiver::SetOrCopyDataProperties. This might be slightly simpler.",
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e52ae2c_03087e85",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T15:24:35Z",
+      "side": 1,
+      "message": "Idea for follow-up CL: it would be nicer and more inline with the rest of the IC system to name this as `const MaybeObjectHandle\u0026 handler` and create the handler on the caller side. The handler creation code could live in `handler-configuration.h`.\n\nWe might",
+      "range": {
+        "startLine": 882,
+        "startChar": 28,
+        "endLine": 882,
+        "endChar": 72
+      },
       "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
