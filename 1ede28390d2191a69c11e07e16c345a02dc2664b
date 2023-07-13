@@ -22,6 +22,30 @@
       },
       "revId": "1ede28390d2191a69c11e07e16c345a02dc2664b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9f98e8_efa4c871",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-13T08:06:26Z",
+      "side": 0,
+      "message": "I do like the DCHECK. When does it fail exactly? An alternative check for when the input is not a Tuple could be `DCHECK_EQ(Asm().output_graph().Get(input).outputs_rep().size(), 2)` I think. And yet another alternative could be to check that the input is a Call whose output is a 64-bit value.",
+      "parentUuid": "b745fb00_8b182d5f",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "1ede28390d2191a69c11e07e16c345a02dc2664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
