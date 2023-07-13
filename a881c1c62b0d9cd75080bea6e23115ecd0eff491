@@ -16,6 +16,24 @@
       "message": "Hi Clemens,\n\nWhy does regress-1464231 fail on platforms without SIMD？\nI use --trace-wasm-decoder to decode this .wasm and no SIMD opcodes are found.\n\nBesides, the .wasm cannot be decoded by wabt (https://webassembly.github.io/wabt/demo/wasm2wat/), is this normal?",
       "revId": "a881c1c62b0d9cd75080bea6e23115ecd0eff491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a6b983_1e5c3ce6",
+        "filename": "test/fuzzer/fuzzer.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-13T14:22:56Z",
+      "side": 1,
+      "message": "Hi Liu,\n\non x64, the bailout happens at a `i32.trunc_f32_s` instruction, here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/x64/liftoff-assembler-x64.h;l\u003d1856;drc\u003dbcca43c8e49285d663208b8e386a299fc73e0c01\n\nMaybe the `no_simd_hardware` check is a bit too strict here. If it helps, we can also set the status to `SKIP` instead of `FAIL`, so both passing and failing would be allowed.\n\nI guess wabt cannot decode the module because it uses WasmGC features. To inspect the module you can use V8\u0027s `wami` tool:\n`out/Optdebug/wami test/fuzzer/wasm/regress-1464231.wasm --full-wat`",
+      "parentUuid": "2f79c6ca_e7ec878c",
+      "revId": "a881c1c62b0d9cd75080bea6e23115ecd0eff491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
