@@ -16,6 +16,149 @@
       "message": "@syg@chromium.org the tests are passing after rebasing in your change, can you take another look?",
       "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9614d6a_727eaf21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-13T21:27:00Z",
+      "side": 1,
+      "message": "Looks great! Main feedback is I don\u0027t think we need a success bool outparam, and instead can use the return value. Is that outparam needed for a reason I missed?",
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fa5169_0c656db7",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-13T21:27:00Z",
+      "side": 1,
+      "message": "The other `CompareAndSwap` functions don\u0027t take a success, and use the return value to check whether the CAS succeeded. Let\u0027s not keep consistency for this overload as well.",
+      "range": {
+        "startLine": 155,
+        "startChar": 57,
+        "endLine": 155,
+        "endChar": 70
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54568c9a_df8fcf6a",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-13T21:27:00Z",
+      "side": 1,
+      "message": "Let\u0027s remove the success outparam here as well and use pointer equality on the return value to check for success.",
+      "range": {
+        "startLine": 105,
+        "startChar": 57,
+        "endLine": 105,
+        "endChar": 76
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171b22e5_f433222e",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-13T21:27:00Z",
+      "side": 1,
+      "message": "The `no_gc` should be at the top of the function, right?",
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee16a39_41150e4e",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-13T21:27:00Z",
+      "side": 1,
+      "message": "Naming nit: how about `AtomicFieldWrite`?",
+      "range": {
+        "startLine": 639,
+        "startChar": 7,
+        "endLine": 639,
+        "endChar": 18
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7388a5_0e396ef8",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-13T21:27:00Z",
+      "side": 1,
+      "message": "Instead of this enum, this function could take a lambda instead to perform the appropriate action, in which case you also don\u0027t need a `Maybe\u003cHandle\u003cObject\u003e\u003e expected_value`.",
+      "range": {
+        "startLine": 641,
+        "startChar": 57,
+        "endLine": 641,
+        "endChar": 77
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9a9954_a0604ba9",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-13T21:27:00Z",
+      "side": 1,
+      "message": "Don\u0027t need this `DCHECK`. `FromJust()` crashes with a fatal error if it\u0027s nothing. Can also use the alias `ToChecked()` to explicitly signal it\u0027s checked.",
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
