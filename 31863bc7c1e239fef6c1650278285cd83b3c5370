@@ -106,6 +106,24 @@
       "parentUuid": "32da2292_451da811",
       "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566f1dc4_c3001fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-13T10:19:58Z",
+      "side": 1,
+      "message": "Thanks for the mac bug investigation, Georgia. And agreed with what has been said regarding switching to the central stack with simulator builds, I don\u0027t think it is technically required since we already have a dedicated stack for runtime calls, but it is useful to test these code paths.\nAlso agreed with the last comment: in Ilya\u0027s change, the central stack is defined as the last stack in the chain of active stacks. With simulator runs, this will always be the stack allocated by the simulator.",
+      "parentUuid": "6e5f89cf_3c0a749f",
+      "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
