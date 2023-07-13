@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9bb04e_69ffbafc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-13T13:31:59Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d7e90b8608762a8a90f46518ce89cf152c13ac27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c19974_5a23a789",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-13T13:31:59Z",
+      "side": 1,
+      "message": "nit nit: `CreateWithZeroStep`? and make `Create` non-public? I think we only need either 0 or 64k for minimum step sizes.",
+      "range": {
+        "startLine": 171,
+        "startChar": 64,
+        "endLine": 171,
+        "endChar": 73
+      },
+      "revId": "d7e90b8608762a8a90f46518ce89cf152c13ac27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
