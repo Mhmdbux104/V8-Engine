@@ -16,6 +16,460 @@
       "message": "PTAL. Will add required OWNERS after the first round of review.\n\nReviewer\u0027s guidance:\n(1) The main workflow is:\n- src/builtins/wasm-strings.tq defines the WebAssembly.String.* functions. See the linked spec doc for reference. In Liftoff-compiled functions, we\u0027ll actually call these.\n- src/wasm/wasm-js.cc installs them on the {WebAssembly} object\n- src/wasm/well-known-imports.{h,cc} adds them as recognition candidates\n- src/wasm/module-instantiate.cc detects them\n- src/wasm/graph-builder-interface.cc handles them at graph building time by replacing the calls with appropriate IR snippets.\n\n(2) In wasm-compiler.cc we can mostly reuse what\u0027s already there, with two exceptions:\n- StringNewWtf8Array gets support for shortcutting the array-from-data + string-from-array sequence. We can solve that more elegantly later.\n- StringCodePointAt is the only operation that\u0027s new.\n\n(3) Support for a future Origin Trial in include/* and src/execution/* and test/unittests/api/*.\n\n(4) The new test mjsunit/wasm/imported-strings is an adapted copy of mjsunit/wasm/stringref-exec*.\n\n(5) The rest of the CL are minor bits of infrastructure to make things work.\n\nThere will be some follow-ups to address the evolving spec document, but I think this CL is a good first step to get landed.",
       "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9efdd2f_cd1c33e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Thanks a lot for driving the imported strings topic and implementing it!",
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901d2479_665767d0",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "I assume torque has builtin DCHECKs for `...arguments` being large enough?",
+      "range": {
+        "startLine": 17,
+        "startChar": 56,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e64625_f749f436",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be `0x10FFFF`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb476374_9aad290e",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Nit: Superfluous?",
+      "range": {
+        "startLine": 158,
+        "startChar": 70,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91ec3bf_5e5df2b2",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "These for the `wasm-strings.tq` builtins which aren\u0027t generated JS but use JS calling conventions / stack frames, correct?",
+      "range": {
+        "startLine": 861,
+        "startChar": 39,
+        "endLine": 861,
+        "endChar": 46
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e207396_9958bedb",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "This would be nice to have, @tebbi@chromium.org. IIRC the main issue is that Torque\u0027s `[[noreturn]]` isn\u0027t expressible in lower levels and during instruction selection or register allocation the code is unhappy about mismatching register types for the return or sth. similar.",
+      "range": {
+        "startLine": 993,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 40
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5224ac3b_0bb88fb0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5503,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: FYI. As you added nodes for `global.get` and `global.set` in TurboShaft, just as a hint that also in other cases there might be advantages for us to delay lowering. (Doesn\u0027t mean that it should be done while porting, we could also consider it for later on.)",
+      "range": {
+        "startLine": 5503,
+        "startChar": 4,
+        "endLine": 5503,
+        "endChar": 19
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177f7011_4c1d826b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6103,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "If both of them had high level nodes, this could even be done in a reducer as an optimization which would be nicer than matching inputs in the graph builder.",
+      "range": {
+        "startLine": 6103,
+        "startChar": 19,
+        "endLine": 6103,
+        "endChar": 27
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d9594f_bdd41780",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6411,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "When does this happen?",
+      "range": {
+        "startLine": 6411,
+        "startChar": 46,
+        "endLine": 6411,
+        "endChar": 71
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5241827a_397d0a64",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6440,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "If you\u0027d like someone to review this also from an encoding point of view, please add someone. This is beyond my understanding of utf16. 😊",
+      "range": {
+        "startLine": 6436,
+        "startChar": 0,
+        "endLine": 6440,
+        "endChar": 62
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d81947_5544507f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6460,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the effect of this is. If it should protect the pointers above, why is it stored in the `done` control and not in the beginning?\nThe result in all cases should be an `int32`, so we copy the code unit, so keeping the original string alive *after* this operation shouldn\u0027t be necessary?\nI see that it\u0027s also in the `StringViewWtf16GetCodeUnit`.",
+      "range": {
+        "startLine": 6460,
+        "startChar": 9,
+        "endLine": 6460,
+        "endChar": 15
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f87de05_d391d97e",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Nit: I think in most cases we capitalize the `Ref`, e.g. `kWasmExternRef`.",
+      "range": {
+        "startLine": 727,
+        "startChar": 10,
+        "endLine": 727,
+        "endChar": 19
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3da290_274ed639",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Nit: We already have the sharthands `kWasmExternRef` etc. I guess, we could also add this there then we don\u0027t need to define it multiple times.",
+      "range": {
+        "startLine": 729,
+        "startChar": 31,
+        "endLine": 729,
+        "endChar": 41
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fba2d66_e30f6e27",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "For maximum confusion we could replace this with `null_succeeds ? kWasmStringRef : kRefString`. 😄\nEdit: Oh, I see you did exactly that 3 lines below. Let\u0027s use one of the two patterns (your choice) consistently.",
+      "range": {
+        "startLine": 732,
+        "startChar": 8,
+        "endLine": 733,
+        "endChar": 75
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad54f60c_1c38d7b3",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Do we miss a `SetType` here?\nEdit: I noticed the same is true for `WKI::kStringLength` below and all of the untouched cases.",
+      "range": {
+        "startLine": 803,
+        "startChar": 8,
+        "endLine": 803,
+        "endChar": 14
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e58f887_79827857",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Nit: This aligns with the wasm name `string.new_wtf8_array`, right? Even in the wasm opcode name I think it\u0027s hard to \"parse\" it right in the first place that it\u0027s `string.new` + `wtf8_array` and not reading it as `new_wtf8_array`...",
+      "range": {
+        "startLine": 826,
+        "startChar": 27,
+        "endLine": 826,
+        "endChar": 45
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "064e49db_39af28bd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Who could have already defined a `WebAssembly.String` property? I\u0027d assume this runs before any user code?",
+      "range": {
+        "startLine": 3232,
+        "startChar": 19,
+        "endLine": 3232,
+        "endChar": 39
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d319d0_601f4ab3",
+        "filename": "test/message/wasm-recognize-imports.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "`producing`?",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d09ac1d_c96accff",
+        "filename": "test/mjsunit/wasm/imported-strings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Let\u0027s also add:\n```\nassertEquals(\"\", instance.exports.slice(\"foo\", 3, 4));\nassertEquals(\"foo\", instance.exports.slice(\"foo\", 0, -1));\nassertEquals(\"\", instance.exports.slice(\"foo\", -1, 1));\n```\nThis is different from JS in that the JS behavior is:\n```\nassertEquals(\"\", \"foo\".substring(0, -1));\nassertEquals(\"f\", \"foo\".substring(-1, 1));\n```",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 56
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c304cdc4_f1cf0089",
+        "filename": "test/mjsunit/wasm/imported-strings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:07:55Z",
+      "side": 1,
+      "message": "Nit: We could add tests for `-1` as well.",
+      "range": {
+        "startLine": 581,
+        "startChar": 41,
+        "endLine": 581,
+        "endChar": 53
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
