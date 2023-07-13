@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7e47c2_469fbe19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T09:23:17Z",
+      "side": 1,
+      "message": "looks good but some suggestions",
+      "revId": "6bfcec8cf4f8ab7cdc21dda854b6f34adf55a6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a37074_209e477a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5006,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T09:23:17Z",
+      "side": 1,
+      "message": "I think that if the source is not a JSReceiver then we don\u0027t need to do full ToObject thing - the result of the cloning will be an empty object anyway.",
+      "revId": "6bfcec8cf4f8ab7cdc21dda854b6f34adf55a6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1427ab_dee46680",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5079,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-13T09:23:17Z",
+      "side": 1,
+      "message": "The handler for the \"empty object\" case could have been a special symbol or a Smi. That would allow to jump to the empty object case after a single check. The draw back is that then we\u0027d have to load the initial map dynamically via map cache or via `context-\u003enative_context-\u003eobject_function-\u003einitial_map`.",
+      "revId": "6bfcec8cf4f8ab7cdc21dda854b6f34adf55a6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
