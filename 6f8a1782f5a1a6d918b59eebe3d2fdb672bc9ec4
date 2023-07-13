@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb8f049_90a42beb",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-13T09:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f490cf_e8bd7120",
+      "range": {
+        "startLine": 1870,
+        "startChar": 6,
+        "endLine": 1871,
+        "endChar": 68
+      },
+      "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "106ebe04_f4f6c75e",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2067e7_0ca172cb",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-13T09:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106ebe04_f4f6c75e",
+      "range": {
+        "startLine": 1891,
+        "startChar": 4,
+        "endLine": 1904,
+        "endChar": 5
+      },
+      "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99d54a7f_4cc08e87",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-07-13T07:28:46Z",
       "side": 1,
       "message": "This looks wrong: it should be checking the the right-hand side rather than the left-hand side. (the Turbofan code does `if (left is 0) { ... } else if { right is constant) { ... }`)",
+      "range": {
+        "startLine": 1965,
+        "startChar": 14,
+        "endLine": 1965,
+        "endChar": 58
+      },
+      "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5024e828_4117277a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-13T09:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d54a7f_4cc08e87",
       "range": {
         "startLine": 1965,
         "startChar": 14,
