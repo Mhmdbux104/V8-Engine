@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "558f5350_f01af50d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Thanks! No problem, no GetMethod for \"has\"/\"set\" strings execution when run Speedometer2.1.",
+      "parentUuid": "bf811f4e_9d600e9e",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3712bbe4_a8ab5d72",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-12T08:56:31Z",
       "side": 1,
       "message": "Please add `dcheck(!IsInterestingProperty(name));` with respective comment.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413886d7_bc816030",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3712bbe4_a8ab5d72",
       "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0a0f79_c3d82499",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8b9b73_9be676b4",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55bba52c_d15345a5",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-07-12T08:56:31Z",
       "side": 1,
       "message": "// Use GetInterestingMethod - a version of GetMethod optimized for interesting properties.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4aaee1_e264d646",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55bba52c_d15345a5",
       "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4389207_4133526b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c811dd_26c054ce",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71dad868_38ca8967",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-07-12T08:56:31Z",
       "side": 1,
       "message": "// TODO(ishell): consider using `ReadOnlyRoots::IsNameForProtector()` trick for these strings and interesting symbols.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874d4063_68dae837",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10621,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71dad868_38ca8967",
       "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f0899d_f33788d2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10628,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20d53d6d_557038a9",
+      "range": {
+        "startLine": 10628,
+        "startChar": 9,
+        "endLine": 10628,
+        "endChar": 20
+      },
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7759e6d_fb908c25",
@@ -139,6 +271,24 @@
       "writtenOn": "2023-07-12T08:56:31Z",
       "side": 1,
       "message": "// TODO(ishell): consider using ReadOnlyRoots::IsNameForProtector() trick for these strings and interesting symbols.",
+      "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c59bd4_7f55f334",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-13T06:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7759e6d_fb908c25",
       "revId": "0c1d7bfffbeef3637dd5be88af4e4dcafffb6481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
