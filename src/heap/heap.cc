@@ -194,17 +194,17 @@ class ScheduleMinorGCTaskObserver : public AllocationObserver {
   explicit ScheduleMinorGCTaskObserver(Heap* heap)
       : AllocationObserver(kNotUsingFixedStepSize), heap_(heap) {
     // Register GC callback for all atomic pause types.
-    heap_->main_thread_local_heap()->AddGCEpilogueCallback(
-        &GCEpilogueCallback, this,
+    heap_->AddGCEpilogueCallback(
+        &GCEpilogueCallback,
         static_cast<GCType>(GCType::kGCTypeScavenge |
                             GCType::kGCTypeMinorMarkSweep |
-                            GCType::kGCTypeMarkSweepCompact));
+                            GCType::kGCTypeMarkSweepCompact),
+        this);
     AddToNewSpace();
   }
   ~ScheduleMinorGCTaskObserver() override {
     RemoveFromNewSpace();
-    heap_->main_thread_local_heap()->RemoveGCEpilogueCallback(
-        &GCEpilogueCallback, this);
+    heap_->RemoveGCEpilogueCallback(&GCEpilogueCallback, this);
   }
 
   intptr_t GetNextStepSize() final {
@@ -219,6 +219,8 @@ class ScheduleMinorGCTaskObserver : public AllocationObserver {
   }
 
   void Step(int, Address, size_t) final {
+    DCHECK_GE(heap_->new_space()->Size(),
+              MinorGCJob::YoungGenerationTaskTriggerSize(heap_));
     StepImpl();
     // Remove this observer. It will be re-added after a GC.
     DCHECK(was_added_to_space_);
@@ -227,7 +229,7 @@ class ScheduleMinorGCTaskObserver : public AllocationObserver {
   }
 
  protected:
-  static void GCEpilogueCallback(LocalIsolate*, GCType, GCCallbackFlags,
+  static void GCEpilogueCallback(v8::Isolate*, GCType, GCCallbackFlags,
                                  void* observer) {
     reinterpret_cast<ScheduleMinorGCTaskObserver*>(observer)
         ->RemoveFromNewSpace();
@@ -236,6 +238,8 @@ class ScheduleMinorGCTaskObserver : public AllocationObserver {
 
   void AddToNewSpace() {
     DCHECK(!was_added_to_space_);
+    DCHECK_IMPLIES(v8_flags.minor_ms,
+                   heap_->new_space()->top() == kNullAddress);
     heap_->new_space()->AddAllocationObserver(this);
     was_added_to_space_ = true;
   }
@@ -261,8 +265,6 @@ class MinorMSIncrementalMarkingTaskObserver final
   void StepImpl() final {
     DCHECK(!heap_->incremental_marking()->IsMinorMarking());
 
-    DCHECK_GE(heap_->new_space()->Size(),
-              MinorGCJob::YoungGenerationTaskTriggerSize(heap_));
     heap_->StartMinorMSIncrementalMarkingIfPossible();
 
     ScheduleMinorGCTaskObserver::StepImpl();
