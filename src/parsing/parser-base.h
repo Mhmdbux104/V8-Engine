@@ -3809,7 +3809,19 @@ ParserBase<Impl>::ParseSuperExpression() {
         impl()->ReportMessage(MessageTemplate::kOptionalChainingNoSuper);
         return impl()->FailureExpression();
       }
-      Scope* home_object_scope = scope->RecordSuperPropertyUsage();
+      bool is_parsing_heritage =
+          this->scope()->is_class_scope() &&
+          this->scope()->AsClassScope()->IsParsingHeritage();
+      // For parsing super.property in heritage positions like
+      //   class C extends super.property
+      // the home object scope should be searched starting from current scope,
+      // not the C's class scope. However, if there's a block scope for object
+      // literal on the way from the class scope to the receiver scope then
+      // the block scope should be used as the home_object_scope.
+      Scope* home_object_lookup_start_scope =
+          is_parsing_heritage ? this->scope()->outer_scope() : scope;
+      Scope* home_object_scope =
+          scope->RecordSuperPropertyUsage(home_object_lookup_start_scope);
       UseThis();
       return impl()->NewSuperPropertyReference(home_object_scope, pos);
     }
