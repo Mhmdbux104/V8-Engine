@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc5066d_c778e042",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-13T07:36:48Z",
+      "side": 0,
+      "message": "I\u0027m glad I suggested adding this UNIMPLEMENTED in the initial Isel Part 1 CL 😄",
+      "range": {
+        "startLine": 959,
+        "startChar": 2,
+        "endLine": 962,
+        "endChar": 3
+      },
+      "revId": "ab475b3d1c659197d07acd03201b1876a7a7e105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
