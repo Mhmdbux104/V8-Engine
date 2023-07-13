@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8066a66a_edb0b210",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T19:00:59Z",
+      "side": 1,
+      "message": "In `Runtime_WasmStringFromCodePoint`. You\u0027ve put it there yourself 😊",
+      "parentUuid": "1a7b0040_55e69cbb",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb476374_9aad290e",
@@ -543,6 +567,30 @@
       "side": 1,
       "message": "Got it, so I should probably read it as `RetainUntil` and it looks backwards.\nMakes sense.",
       "parentUuid": "055b70b9_841ad3c1",
+      "range": {
+        "startLine": 6460,
+        "startChar": 9,
+        "endLine": 6460,
+        "endChar": 15
+      },
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0379fb_1037edd1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6460,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T19:00:59Z",
+      "side": 1,
+      "message": "Alternatively you can read it as `Use()`.",
+      "parentUuid": "22bdcc40_6149a04b",
       "range": {
         "startLine": 6460,
         "startChar": 9,
