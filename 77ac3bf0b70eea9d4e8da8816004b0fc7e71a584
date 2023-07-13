@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531bb471_d3489e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-13T09:42:45Z",
+      "side": 1,
+      "message": "PTAL. Will add required OWNERS after the first round of review.\n\nReviewer\u0027s guidance:\n(1) The main workflow is:\n- src/builtins/wasm-strings.tq defines the WebAssembly.String.* functions. See the linked spec doc for reference. In Liftoff-compiled functions, we\u0027ll actually call these.\n- src/wasm/wasm-js.cc installs them on the {WebAssembly} object\n- src/wasm/well-known-imports.{h,cc} adds them as recognition candidates\n- src/wasm/module-instantiate.cc detects them\n- src/wasm/graph-builder-interface.cc handles them at graph building time by replacing the calls with appropriate IR snippets.\n\n(2) In wasm-compiler.cc we can mostly reuse what\u0027s already there, with two exceptions:\n- StringNewWtf8Array gets support for shortcutting the array-from-data + string-from-array sequence. We can solve that more elegantly later.\n- StringCodePointAt is the only operation that\u0027s new.\n\n(3) Support for a future Origin Trial in include/* and src/execution/* and test/unittests/api/*.\n\n(4) The new test mjsunit/wasm/imported-strings is an adapted copy of mjsunit/wasm/stringref-exec*.\n\n(5) The rest of the CL are minor bits of infrastructure to make things work.\n\nThere will be some follow-ups to address the evolving spec document, but I think this CL is a good first step to get landed.",
+      "revId": "77ac3bf0b70eea9d4e8da8816004b0fc7e71a584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
