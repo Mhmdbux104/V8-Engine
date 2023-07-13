@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7eadbf5_0cac98a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-13T06:44:57Z",
+      "side": 1,
+      "message": "I thought about this a bit:\n- We don\u0027t need to cancel the task because it\u0027s safe to just run it anytime. It will check all the conditions for marking start and do a step only if necessary. Tear down is also handled.\n- I think all we need is maybe a `Heap::StartIncrementalMarkingSafe()` that sets an interrupt and schedules a task\n- On task execution we always clear the interrupt as we check the start conditon\n\nI think this is all that should be needed.",
+      "revId": "8f9fc5107108183543b95e456651209cd9830223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b754a9b1_d12d5ea5",
