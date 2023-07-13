@@ -88,6 +88,24 @@
       "parentUuid": "cd035757_a5b9ea2f",
       "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5f89cf_3c0a749f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-07-13T08:49:55Z",
+      "side": 1,
+      "message": "Yes, it makes sense. We can just use the simulator\u0027s own stack as the \u0027central stack\u0027 - that\u0027s possibly what Ilya\u0027s CL does already?",
+      "parentUuid": "32da2292_451da811",
+      "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
