@@ -70,6 +70,24 @@
       "parentUuid": "c26ccd68_55c66ebf",
       "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32da2292_451da811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-13T06:12:57Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure how switching to the central stack can work on the simulator. [...] So are we basically already getting the desired effect (all C calls going through a single stack) when running on the simulator?\n\nGood point.. Sims switching to the native stack for C execution is very similar to the central-stack-switch, so correctness-wise, I\u0027d say \u0027yes\u0027. Stack iteration etc. of course still has to support iteration through disjointed stack areas if wasm code can switch stacks.\n\nFor testing purposes I\u0027d say it still makes sense to implement switching back to the central stack since sim builds should test (almost) the same code paths as non-sim builds. Sim builds would designate one of the simulator stacks as the \u0027central\u0027 stack, and runtime would have to know that the \u0027central stack\u0027 !\u003d the \u0027native stack\u0027. Wdyt?",
+      "parentUuid": "cd035757_a5b9ea2f",
+      "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
