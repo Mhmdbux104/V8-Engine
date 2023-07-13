@@ -249,6 +249,59 @@ class Int64LoweringReducer : public Next {
     return Next::ReduceReturn(pop_count, base::VectorOf(lowered_values));
   }
 
+  OpIndex REDUCE(WordUnary)(OpIndex input, WordUnaryOp::Kind kind,
+                            WordRepresentation rep) {
+    if (rep == RegisterRepresentation::Word64()) {
+      switch (kind) {
+        case WordUnaryOp::Kind::kCountLeadingZeros:
+          return ReduceClz(input);
+        case WordUnaryOp::Kind::kCountTrailingZeros:
+          return ReduceCtz(input);
+        case WordUnaryOp::Kind::kPopCount:
+          return ReducePopCount(input);
+        default:
+          UNIMPLEMENTED();
+      }
+    }
+    return Next::ReduceWordUnary(input, kind, rep);
+  }
+
+  OpIndex REDUCE(Change)(OpIndex input, ChangeOp::Kind kind,
+                         ChangeOp::Assumption assumption,
+                         RegisterRepresentation from,
+                         RegisterRepresentation to) {
+    // TODO(mliedtke): Also support other conversions.
+    if (from == RegisterRepresentation::Word32() &&
+        to == RegisterRepresentation::Word64() &&
+        kind == ChangeOp::Kind::kZeroExtend) {
+      // Convert uint32 to uint64.
+      return __ Tuple(input, __ Word32Constant(0));
+    }
+    return Next::ReduceChange(input, kind, assumption, from, to);
+  }
+
+  OpIndex REDUCE(Store)(OpIndex base, OpIndex index, OpIndex value,
+                        StoreOp::Kind kind, MemoryRepresentation stored_rep,
+                        WriteBarrierKind write_barrier, int32_t offset,
+                        uint8_t element_size_log2,
+                        bool maybe_initializing_or_transitioning) {
+    if (stored_rep == MemoryRepresentation::Int64()) {
+      auto [low, high] = Unpack(value);
+      return __ Tuple(
+          Next::ReduceStore(base, index, low, kind,
+                            MemoryRepresentation::Int32(), write_barrier,
+                            offset, element_size_log2,
+                            maybe_initializing_or_transitioning),
+          Next::ReduceStore(base, index, high, kind,
+                            MemoryRepresentation::Int32(), write_barrier,
+                            offset + sizeof(int32_t), element_size_log2,
+                            maybe_initializing_or_transitioning));
+    }
+    return Next::ReduceStore(base, index, value, kind, stored_rep,
+                             write_barrier, offset, element_size_log2,
+                             maybe_initializing_or_transitioning);
+  }
+
  private:
   bool CheckPairOrPairOp(OpIndex input) {
     if (const TupleOp* tuple = Asm().template TryCast<TupleOp>(input)) {
@@ -271,6 +324,43 @@ class Int64LoweringReducer : public Next {
     DCHECK(CheckPairOrPairOp(input));
     return {__ Projection(input, 0, RegisterRepresentation::Word32()),
             __ Projection(input, 1, RegisterRepresentation::Word32())};
+  }
+
+  OpIndex ReduceClz(OpIndex input) {
+    auto [low, high] = Unpack(input);
+    ScopedVar<Word32> result(Asm());
+    IF (__ Word32Equal(high, __ Word32Constant(0))) {
+      result =
+          __ Word32Add(__ Word32Constant(32), __ Word32CountLeadingZeros(low));
+    }
+    ELSE {
+      result = __ Word32CountLeadingZeros(high);
+    }
+    END_IF
+    return __ Tuple(*result, __ Word32Constant(0));
+  }
+
+  OpIndex ReduceCtz(OpIndex input) {
+    DCHECK(SupportedOperations::word32_ctz());
+    auto [low, high] = Unpack(input);
+    ScopedVar<Word32> result(Asm());
+    IF (__ Word32Equal(low, __ Word32Constant(0))) {
+      result = __ Word32Add(__ Word32Constant(32),
+                            __ Word32CountTrailingZeros(high));
+    }
+    ELSE {
+      result = __ Word32CountTrailingZeros(low);
+    }
+    END_IF
+    return __ Tuple(*result, __ Word32Constant(0));
+  }
+
+  OpIndex ReducePopCount(OpIndex input) {
+    DCHECK(SupportedOperations::word32_popcnt());
+    auto [low, high] = Unpack(input);
+    return __ Tuple(
+        __ Word32Add(__ Word32PopCount(low), __ Word32PopCount(high)),
+        __ Word32Constant(0));
   }
 
   OpIndex ReducePairBinOp(OpIndex left, OpIndex right,
