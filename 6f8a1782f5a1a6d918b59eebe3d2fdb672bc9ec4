@@ -16,6 +16,92 @@
       "message": "PTAL, thanks",
       "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a32b872_825c34ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-13T07:28:46Z",
+      "side": 1,
+      "message": "Mostly LGTM, with 2 small comments on Subtraction :)",
+      "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f490cf_e8bd7120",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-13T07:28:46Z",
+      "side": 1,
+      "message": "As discussed offline: you should emit a Mov is `left` is 64-bit (to zero the upper half), and a Identity otherwise.",
+      "range": {
+        "startLine": 1870,
+        "startChar": 6,
+        "endLine": 1871,
+        "endChar": 68
+      },
+      "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106ebe04_f4f6c75e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-13T07:28:46Z",
+      "side": 1,
+      "message": "As discussed offline: replace by `UNREACHABLE()`.",
+      "range": {
+        "startLine": 1891,
+        "startChar": 4,
+        "endLine": 1904,
+        "endChar": 5
+      },
+      "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d54a7f_4cc08e87",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-13T07:28:46Z",
+      "side": 1,
+      "message": "This looks wrong: it should be checking the the right-hand side rather than the left-hand side. (the Turbofan code does `if (left is 0) { ... } else if { right is constant) { ... }`)",
+      "range": {
+        "startLine": 1965,
+        "startChar": 14,
+        "endLine": 1965,
+        "endChar": 58
+      },
+      "revId": "6f8a1782f5a1a6d918b59eebe3d2fdb672bc9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
