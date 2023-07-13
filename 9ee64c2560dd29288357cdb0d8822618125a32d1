@@ -50,6 +50,24 @@
       "message": "Nit: Maybe `mutex_.AssertHeld()` here?",
       "revId": "9ee64c2560dd29288357cdb0d8822618125a32d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8805b520_6968aaea",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-13T08:45:10Z",
+      "side": 1,
+      "message": "We were missing the mutex here and I think there\u0027s a very rare race if we assume a general ScheduleTask() API that doesn\u0027t check anything in the caller.",
+      "parentUuid": "3eb870a9_a1459d4b",
+      "revId": "9ee64c2560dd29288357cdb0d8822618125a32d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
