@@ -856,13 +856,18 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   FunctionKind function_kind() const { return function_kind_; }
 
-  // Inform the scope that the corresponding code uses "super".
-  Scope* RecordSuperPropertyUsage() {
+  // Inform the scope that the corresponding code uses "super", finds
+  // home object scope starting from |home_object_lookup_start_scope| and
+  // mark it as the one requiring home object.
+  Scope* RecordSuperPropertyUsage(Scope* home_object_lookup_start_scope) {
     DCHECK(IsConciseMethod(function_kind()) ||
            IsAccessorFunction(function_kind()) ||
            IsClassConstructor(function_kind()));
+    // home_object_lookup_start_scope must have this scope as a receiver scope.
+    DCHECK_EQ(home_object_lookup_start_scope->GetReceiverScope(), this);
     uses_super_property_ = true;
-    Scope* home_object_scope = GetHomeObjectScope();
+    Scope* home_object_scope =
+        home_object_lookup_start_scope->GetHomeObjectScope();
     DCHECK_NOT_NULL(home_object_scope);
     home_object_scope->set_needs_home_object();
     return home_object_scope;
@@ -1345,7 +1350,8 @@ void Scope::RecordEvalCall() {
   DCHECK(!receiver_scope->is_arrow_scope());
   FunctionKind function_kind = receiver_scope->function_kind();
   if (BindsSuper(function_kind)) {
-    receiver_scope->RecordSuperPropertyUsage();
+    Scope* home_object_lookup_start_scope = receiver_scope;
+    receiver_scope->RecordSuperPropertyUsage(home_object_lookup_start_scope);
   }
 }
 
