@@ -325,6 +325,10 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 #undef IS_TYPE_FUNCTION_DECL
   V8_INLINE bool IsNumber(ReadOnlyRoots roots) const;
 
+  // Convenience function for negated hole checks. For positive hole checks, we
+  // should rather check against the individual hole type.
+  V8_INLINE bool IsNoHole(PtrComprCageBase cage_base) const;
+
 // Oddball checks are faster when they are raw pointer comparisons, so the
 // isolate/read-only roots overloads should be preferred where possible.
 #define IS_TYPE_FUNCTION_DECL(Type, Value, _)           \
