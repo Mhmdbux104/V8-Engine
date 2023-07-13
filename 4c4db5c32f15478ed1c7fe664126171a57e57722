@@ -34,6 +34,24 @@
       "parentUuid": "dca81607_3b1b543d",
       "revId": "4c4db5c32f15478ed1c7fe664126171a57e57722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11b276b_cc58dd2c",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-13T13:47:21Z",
+      "side": 1,
+      "message": "Chatted offline with Tobias, and this seems to be the way to go, so I implemented it now.",
+      "parentUuid": "144c5a82_ee69ded5",
+      "revId": "4c4db5c32f15478ed1c7fe664126171a57e57722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
