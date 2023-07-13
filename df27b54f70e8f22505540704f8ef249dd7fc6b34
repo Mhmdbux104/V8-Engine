@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea95e0e_b3f1566c",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:15:01Z",
+      "side": 1,
+      "message": "Resolving for now and keeping the TODO.",
+      "parentUuid": "1f37cfd6_b1dcf4ed",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b24183ee_2346dd11",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "I think I can\u0027t move `kCMove` on ia32 / arm, so the selects would be branches. Would you still consider branches to be likely better code?\n(Right now I\u0027m porting the lowering behavior 1:1 in this case, so we\u0027d need to be convinced that an alternative is better to change the existing behavior.)",
       "parentUuid": "b24183ee_2346dd11",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "df27b54f70e8f22505540704f8ef249dd7fc6b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76828a28_4845ab9c",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-13T14:15:01Z",
+      "side": 1,
+      "message": "Resolving for now. I\u0027m happy to provide a follow-up CL if you think branches would be clearly better.",
+      "parentUuid": "ebc7ec64_a8d48abd",
       "range": {
         "startLine": 119,
         "startChar": 11,
