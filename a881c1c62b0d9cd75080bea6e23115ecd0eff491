@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f79c6ca_e7ec878c",
+        "filename": "test/fuzzer/fuzzer.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2023-07-13T13:13:45Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nWhy does regress-1464231 fail on platforms without SIMD？\nI use --trace-wasm-decoder to decode this .wasm and no SIMD opcodes are found.\n\nBesides, the .wasm cannot be decoded by wabt (https://webassembly.github.io/wabt/demo/wasm2wat/), is this normal?",
+      "revId": "a881c1c62b0d9cd75080bea6e23115ecd0eff491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
