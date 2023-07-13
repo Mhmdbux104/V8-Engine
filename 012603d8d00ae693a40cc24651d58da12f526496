@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11b0aad2_dc072900",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-13T08:06:03Z",
+      "side": 1,
+      "message": "Good catch! This is definitely not on purpose but it might be safe because on the background thread we only use it to start incremental marking and don\u0027t use it again if incremental marking is already enabled. I guess that\u0027s the reason why TSAN hasn\u0027t found it so far. But it\u0027s definitely better to be on the safe side here.",
+      "parentUuid": "1a28d595_ebd40ddc",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e8a07eb_f48f2152",
         "filename": "src/heap/incremental-marking-job.cc",
         "patchSetId": 7
@@ -77,6 +101,30 @@
       "writtenOn": "2023-07-11T21:26:22Z",
       "side": 1,
       "message": "Since we don\u0027t pass around out parameters through marking, this method here needs to re-peek through abstractions and compute whether we want a normal or delayed task.",
+      "range": {
+        "startLine": 132,
+        "startChar": 29,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "012603d8d00ae693a40cc24651d58da12f526496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823d98e1_adaf5d54",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-13T08:06:03Z",
+      "side": 1,
+      "message": "FWIW I guess we could move this code into a `bool IncrementalMarking::ShouldScheduleDelayedTask` or so. That way we would expose fewer internals of IncrementalMarking here.",
+      "parentUuid": "8e8a07eb_f48f2152",
       "range": {
         "startLine": 132,
         "startChar": 29,
