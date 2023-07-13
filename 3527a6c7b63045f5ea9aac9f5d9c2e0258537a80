@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "3527a6c7b63045f5ea9aac9f5d9c2e0258537a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2df4682_885b431a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-07-13T08:04:34Z",
+      "side": 1,
+      "message": "Please also reference https://crbug.com/1462988. Is the regression test for it or does it require a separate one?",
+      "revId": "3527a6c7b63045f5ea9aac9f5d9c2e0258537a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
