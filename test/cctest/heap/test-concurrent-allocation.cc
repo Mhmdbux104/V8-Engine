@@ -403,7 +403,7 @@ UNINITIALIZED_TEST(ConcurrentBlackAllocation) {
     if (i < kWhiteIterations * kObjectsAllocatedPerIteration) {
       CHECK(Marking::IsUnmarked(object));
     } else {
-      CHECK(heap->marking_state()->IsMarked(object));
+      CHECK(Marking::IsMarked(object));
     }
   }
 
@@ -468,7 +468,7 @@ UNINITIALIZED_TEST(ConcurrentWriteBarrier) {
 
   thread->Join();
 
-  CHECK(heap->marking_state()->IsMarked(value));
+  CHECK(Marking::IsMarked(value));
   heap::InvokeMajorGC(heap);
 
   isolate->Dispose();
@@ -554,7 +554,7 @@ UNINITIALIZED_TEST(ConcurrentRecordRelocSlot) {
     // Advance marking to make sure |code| is marked.
     heap->incremental_marking()->AdvanceForTesting(v8::base::TimeDelta::Max());
 
-    CHECK(heap->marking_state()->IsMarked(code));
+    CHECK(Marking::IsMarked(code));
     CHECK(Marking::IsUnmarked(value));
 
     {
@@ -565,7 +565,7 @@ UNINITIALIZED_TEST(ConcurrentRecordRelocSlot) {
       thread->Join();
     }
 
-    CHECK(heap->marking_state()->IsMarked(value));
+    CHECK(Marking::IsMarked(value));
     heap::InvokeMajorGC(heap);
   }
   isolate->Dispose();

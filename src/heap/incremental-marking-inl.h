@@ -16,12 +16,12 @@ namespace v8 {
 namespace internal {
 
 void IncrementalMarking::TransferColor(HeapObject from, HeapObject to) {
-  if (marking_state()->IsMarked(to)) {
+  if (Marking::IsMarked(to)) {
     DCHECK(black_allocation());
     return;
   }
   DCHECK(Marking::IsUnmarked(to));
-  if (marking_state()->IsMarked(from)) {
+  if (Marking::IsMarked(from)) {
     bool success = marking_state()->TryMark(to);
     DCHECK(success);
     USE(success);

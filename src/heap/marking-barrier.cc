@@ -45,8 +45,7 @@ void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
-  if ((is_major() || Heap::InYoungGeneration(host)) &&
-      !marking_state_.IsMarked(host))
+  if ((is_major() || Heap::InYoungGeneration(host)) && !Marking::IsMarked(host))
     return;
 
   MarkValue(host, value);
@@ -79,8 +78,7 @@ void MarkingBarrier::Write(InstructionStream host, RelocInfo* reloc_info,
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
-  if (!marking_state_.IsMarked(host) &&
-      (is_major() || Heap::InYoungGeneration(host)))
+  if (!Marking::IsMarked(host) && (is_major() || Heap::InYoungGeneration(host)))
     return;
 
   MarkValue(host, value);
@@ -102,8 +100,7 @@ void MarkingBarrier::Write(JSArrayBuffer host,
   DCHECK(!host.InWritableSharedSpace());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
-  if (!marking_state_.IsMarked(host) &&
-      (is_major() || Heap::InYoungGeneration(host)))
+  if (!Marking::IsMarked(host) && (is_major() || Heap::InYoungGeneration(host)))
     return;
 
   if (is_minor()) {

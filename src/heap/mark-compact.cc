@@ -122,7 +122,7 @@ class FullMarkingVerifier : public MarkingVerifierBase {
   }
 
   bool IsMarked(HeapObject object) override {
-    return marking_state_->IsMarked(object);
+    return Marking::IsMarked<AccessMode::NON_ATOMIC>(object);
   }
 
   void VerifyMap(Map map) override { VerifyHeapObjectImpl(map); }
@@ -172,7 +172,7 @@ class FullMarkingVerifier : public MarkingVerifierBase {
     }
 
     CHECK(heap_object.InReadOnlySpace() ||
-          marking_state_->IsMarked(heap_object));
+          Marking::IsMarked<AccessMode::NON_ATOMIC>(heap_object));
   }
 
   V8_INLINE bool ShouldVerifyObject(HeapObject heap_object) {
@@ -1159,7 +1159,7 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
 
   Tagged<Object> RetainAs(Tagged<Object> object) override {
     Tagged<HeapObject> heap_object = Tagged<HeapObject>::cast(object);
-    if (marking_state_->IsMarked(heap_object)) {
+    if (Marking::IsMarked(heap_object)) {
       return object;
     } else if (object.IsAllocationSite() &&
                !(AllocationSite::cast(object).IsZombie())) {
@@ -2043,7 +2043,7 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       // next_ephemerons.
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
-        if (non_atomic_marking_state_->IsMarked(ephemeron.key) &&
+        if (Marking::IsMarked<AccessMode::NON_ATOMIC>(ephemeron.key) &&
             non_atomic_marking_state_->TryMark(ephemeron.value)) {
           local_marking_worklists_->Push(ephemeron.value);
         }
@@ -2126,12 +2126,12 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
       // first bit set, one word fillers are always black.
       DCHECK_IMPLIES(object.map(cage_base) ==
                          ReadOnlyRoots(isolate).one_pointer_filler_map(),
-                     marking_state_->IsMarked(object));
+                     Marking::IsMarked(object));
       // Other fillers may be black or grey depending on the color of the object
       // that was trimmed.
       DCHECK_IMPLIES(object.map(cage_base) !=
                          ReadOnlyRoots(isolate).one_pointer_filler_map(),
-                     marking_state_->IsMarked(object));
+                     Marking::IsMarked(object));
       continue;
     }
     DCHECK(object.IsHeapObject());
@@ -2184,7 +2184,7 @@ bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
   // strings from the younger generation into the shared heap. This
   // ShouldMarkObject call catches those cases.
   if (!ShouldMarkObject(value)) return false;
-  if (marking_state_->IsMarked(key)) {
+  if (Marking::IsMarked(key)) {
     if (marking_state_->TryMark(value)) {
       local_marking_worklists_->Push(value);
       return true;
@@ -2539,7 +2539,7 @@ class FullStringForwardingTableCleaner final
       return;
     }
     String original_string = String::cast(original);
-    if (marking_state_->IsMarked(original_string)) {
+    if (Marking::IsMarked<AccessMode::NON_ATOMIC>(original_string)) {
       Object forward = record->ForwardStringObjectOrHash(isolate_);
       if (!forward.IsHeapObject() ||
           HeapObject::cast(forward).InReadOnlySpace()) {
@@ -2558,7 +2558,7 @@ class FullStringForwardingTableCleaner final
       DCHECK_EQ(original, StringForwardingTable::deleted_element());
       return;
     }
-    if (marking_state_->IsMarked(HeapObject::cast(original))) {
+    if (Marking::IsMarked<AccessMode::NON_ATOMIC>(HeapObject::cast(original))) {
       String original_string = String::cast(original);
       if (original_string.IsThinString()) {
         original_string = ThinString::cast(original_string).actual();
@@ -2763,7 +2763,7 @@ void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
       &weak_object_in_code)) {
     HeapObject object = weak_object_in_code.first;
     Code code = weak_object_in_code.second;
-    if (!non_atomic_marking_state_->IsMarked(object) &&
+    if (!Marking::IsMarked<AccessMode::NON_ATOMIC>(object) &&
         !code.embedded_objects_cleared()) {
       if (!code.marked_for_deoptimization()) {
         code.SetMarkedForDeoptimization(heap_->isolate(), "weak objects");
@@ -2781,7 +2781,7 @@ void MarkCompactCollector::ClearPotentialSimpleMapTransition(Map dead_target) {
   if (potential_parent.IsMap()) {
     Map parent = Map::cast(potential_parent);
     DisallowGarbageCollection no_gc_obviously;
-    if (non_atomic_marking_state_->IsMarked(parent) &&
+    if (Marking::IsMarked<AccessMode::NON_ATOMIC>(parent) &&
         TransitionsAccessor(heap_->isolate(), parent)
             .HasSimpleTransitionTo(dead_target)) {
       ClearPotentialSimpleMapTransition(parent, dead_target);
@@ -2868,8 +2868,7 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
 
   // Mark the uncompiled data as black, and ensure all fields have already been
   // marked.
-  DCHECK(!ShouldMarkObject(inferred_name) ||
-         marking_state_->IsMarked(inferred_name));
+  DCHECK(!ShouldMarkObject(inferred_name) || Marking::IsMarked(inferred_name));
   marking_state_->TryMarkAndAccountLiveBytes(uncompiled_data);
 
   // Use the raw function data setter to avoid validity checks, since we're
@@ -2920,7 +2919,7 @@ bool MarkCompactCollector::ProcessOldBytecodeSFI(
           .IsUncompiledData(isolate);
   const bool is_bytecode_live =
       !bytecode_already_decompiled &&
-      non_atomic_marking_state_->IsMarked(
+      Marking::IsMarked<AccessMode::NON_ATOMIC>(
           flushing_candidate.GetBytecodeArray(isolate));
 
   if (!is_bytecode_live) {
@@ -2948,10 +2947,10 @@ bool MarkCompactCollector::ProcessOldBaselineSFI(
       baseline_bytecode_or_interpreter_data.IsUncompiledData(heap_->isolate());
   const bool is_bytecode_live =
       !bytecode_already_decompiled &&
-      non_atomic_marking_state_->IsMarked(
+      Marking::IsMarked<AccessMode::NON_ATOMIC>(
           flushing_candidate.GetBytecodeArray(heap_->isolate()));
 
-  if (non_atomic_marking_state_->IsMarked(baseline_istream)) {
+  if (Marking::IsMarked<AccessMode::NON_ATOMIC>(baseline_istream)) {
     // Currently baseline code holds bytecode array strongly and it is
     // always ensured that bytecode is live if baseline code is live. Hence
     // baseline code can safely load bytecode array without any additional
@@ -2964,7 +2963,7 @@ bool MarkCompactCollector::ProcessOldBaselineSFI(
     // the InstructionStream itself, if the InstructionStream is live then
     // the Code has to be live and will have been marked via
     // the owning JSFunction.
-    DCHECK(non_atomic_marking_state_->IsMarked(baseline_code));
+    DCHECK(Marking::IsMarked<AccessMode::NON_ATOMIC>(baseline_code));
   } else if (is_bytecode_live || bytecode_already_decompiled) {
     // Reset the function_data field to the BytecodeArray, InterpreterData,
     // or UncompiledData found on the baseline code. We can skip this step
@@ -3051,7 +3050,8 @@ void MarkCompactCollector::ClearFullMapTransitions() {
           continue;
         }
         Map parent = Map::cast(map.constructor_or_back_pointer());
-        bool parent_is_alive = non_atomic_marking_state_->IsMarked(parent);
+        bool parent_is_alive =
+            Marking::IsMarked<AccessMode::NON_ATOMIC>(parent);
         DescriptorArray descriptors = parent_is_alive
                                           ? parent.instance_descriptors(isolate)
                                           : DescriptorArray();
@@ -3257,22 +3257,23 @@ void MarkCompactCollector::ClearWeakCollections() {
         Object value = table.ValueAt(i);
         if (value.IsHeapObject()) {
           HeapObject heap_object = HeapObject::cast(value);
-          CHECK_IMPLIES(!ShouldMarkObject(key) ||
-                            non_atomic_marking_state_->IsMarked(key),
-                        !ShouldMarkObject(heap_object) ||
-                            non_atomic_marking_state_->IsMarked(heap_object));
+          CHECK_IMPLIES(
+              !ShouldMarkObject(key) ||
+                  Marking::IsMarked<AccessMode::NON_ATOMIC>(key),
+              !ShouldMarkObject(heap_object) ||
+                  Marking::IsMarked<AccessMode::NON_ATOMIC>(heap_object));
         }
       }
 #endif  // VERIFY_HEAP
       if (!ShouldMarkObject(key)) continue;
-      if (!non_atomic_marking_state_->IsMarked(key)) {
+      if (!Marking::IsMarked<AccessMode::NON_ATOMIC>(key)) {
         table.RemoveEntry(i);
       }
     }
   }
   auto* table_map = heap_->ephemeron_remembered_set()->tables();
   for (auto it = table_map->begin(); it != table_map->end();) {
-    if (!non_atomic_marking_state_->IsMarked(it->first)) {
+    if (!Marking::IsMarked<AccessMode::NON_ATOMIC>(it->first)) {
       it = table_map->erase(it);
     } else {
       ++it;
@@ -3293,7 +3294,7 @@ void MarkCompactCollector::ClearWeakReferences() {
     if ((*location)->GetHeapObjectIfWeak(&value)) {
       DCHECK(!value.IsCell());
       if (value.InReadOnlySpace() ||
-          non_atomic_marking_state_->IsMarked(value)) {
+          Marking::IsMarked<AccessMode::NON_ATOMIC>(value)) {
         // The value of the weak reference is alive.
         RecordSlot(slot.first, HeapObjectSlot(location), value);
       } else {
@@ -3313,7 +3314,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
   while (local_weak_objects()->js_weak_refs_local.Pop(&weak_ref)) {
     HeapObject target = HeapObject::cast(weak_ref.target());
     if (!target.InReadOnlySpace() &&
-        !non_atomic_marking_state_->IsMarked(target)) {
+        !Marking::IsMarked<AccessMode::NON_ATOMIC>(target)) {
       weak_ref.set_target(ReadOnlyRoots(isolate).undefined_value());
     } else {
       // The value of the JSWeakRef is alive.
@@ -3331,7 +3332,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
     };
     HeapObject target = HeapObject::cast(weak_cell.target());
     if (!target.InReadOnlySpace() &&
-        !non_atomic_marking_state_->IsMarked(target)) {
+        !Marking::IsMarked<AccessMode::NON_ATOMIC>(target)) {
       DCHECK(target.CanBeHeldWeakly());
       // The value of the WeakCell is dead.
       JSFinalizationRegistry finalization_registry =
@@ -3354,7 +3355,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
 
     HeapObject unregister_token = weak_cell.unregister_token();
     if (!unregister_token.InReadOnlySpace() &&
-        !non_atomic_marking_state_->IsMarked(unregister_token)) {
+        !Marking::IsMarked<AccessMode::NON_ATOMIC>(unregister_token)) {
       DCHECK(unregister_token.CanBeHeldWeakly());
       // The unregister token is dead. Remove any corresponding entries in the
       // key map. Multiple WeakCell with the same token will have all their
@@ -4242,7 +4243,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     for (auto it = new_lo_space->begin(); it != new_lo_space->end();) {
       LargePage* current = *(it++);
       HeapObject object = current->GetObject();
-      if (marking_state_->IsMarked(object)) {
+      if (Marking::IsMarked(object)) {
         heap_->lo_space()->PromoteNewLargeObject(current);
         current->SetFlag(Page::PAGE_NEW_OLD_PROMOTION);
         promoted_large_pages_.push_back(current);
@@ -4498,7 +4499,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     } else {
       // OLD_TO_NEW slots are recorded in dead memory, so they might point to
       // dead objects.
-      DCHECK(!marking_state_->IsMarked(heap_object));
+      DCHECK(!Marking::IsMarked(heap_object));
     }
   }
 
@@ -5018,7 +5019,7 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
   for (auto it = space->begin(); it != space->end();) {
     LargePage* current = *(it++);
     HeapObject object = current->GetObject();
-    if (!marking_state_->IsMarked(object)) {
+    if (!Marking::IsMarked(object)) {
       // Object is dead and page can be released.
       space->RemovePage(current);
       heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kConcurrently,

@@ -170,7 +170,7 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
     heap()->marking_state()->TryMarkAndAccountLiveBytes(object);
   }
   DCHECK_IMPLIES(heap()->incremental_marking()->black_allocation(),
-                 heap()->marking_state()->IsMarked(object));
+                 Marking::IsMarked(object));
   page->InitializationMemoryFence();
   heap()->NotifyOldGenerationExpansion(identity(), page);
   AdvanceAndInvokeAllocationObservers(object.address(),
@@ -205,7 +205,7 @@ AllocationResult OldLargeObjectSpace::AllocateRawBackground(
     heap()->marking_state()->TryMarkAndAccountLiveBytes(object);
   }
   DCHECK_IMPLIES(heap()->incremental_marking()->black_allocation(),
-                 heap()->marking_state()->IsMarked(object));
+                 Marking::IsMarked(object));
   page->InitializationMemoryFence();
   heap()->NotifyOldGenerationExpansionBackground(identity(), page);
   return AllocationResult::FromObject(object);

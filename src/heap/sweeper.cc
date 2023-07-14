@@ -871,7 +871,7 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
   for (auto [object, size] : LiveObjectRange(p)) {
     if (p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE))
       code_objects.push_back(object.address());
-    DCHECK(marking_state_->IsMarked(object));
+    DCHECK(Marking::IsMarked<AccessMode::NON_ATOMIC>(object));
     if (is_promoted_page && should_iterate_promoted_pages_) {
       promoted_object_visitor->Process(object);
     }
