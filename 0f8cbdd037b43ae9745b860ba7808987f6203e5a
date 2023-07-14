@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "978f0a6b_6bba7c3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T20:54:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41e3c73_945d6848",
@@ -65,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5daa55_5141159b",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T20:54:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2dab70b5_e837ae55",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 63
+      },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d0bd73_8700aae2",
@@ -102,6 +143,30 @@
       "side": 1,
       "message": "No specific reason other than that I am experimenting locally with 16ms delayed tasks and waiting 3 frames seemed like an okay idea in this case.",
       "parentUuid": "77d0bd73_8700aae2",
+      "range": {
+        "startLine": 633,
+        "startChar": 12,
+        "endLine": 633,
+        "endChar": 13
+      },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f934433_1ce32c42",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T20:54:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c79adff_5660cd51",
       "range": {
         "startLine": 633,
         "startChar": 12,
