@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6c84ac53d36c240f4ed9b012406ac13add472045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0406961e_de1fb4d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-07-14T06:51:41Z",
+      "side": 1,
+      "message": "lgtm, the new version looks like it can plausibly be the correct fix",
+      "revId": "6c84ac53d36c240f4ed9b012406ac13add472045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
