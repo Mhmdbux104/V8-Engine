@@ -306,6 +306,9 @@ ACCESSORS(WasmFunctionData, internal, WasmInternalFunction, kInternalOffset)
 EXTERNAL_POINTER_ACCESSORS(WasmExportedFunctionData, sig, wasm::FunctionSig*,
                            kSigOffset, kWasmExportedFunctionDataSignatureTag)
 
+EXTERNAL_POINTER_ACCESSORS(WasmApiFunctionRef, sig, wasm::FunctionSig*,
+                           kSigOffset, kWasmExportedFunctionDataSignatureTag)
+
 // WasmJSFunction
 WasmJSFunction::WasmJSFunction(Address ptr) : JSFunction(ptr) {
   SLOW_DCHECK(IsWasmJSFunction(*this));
