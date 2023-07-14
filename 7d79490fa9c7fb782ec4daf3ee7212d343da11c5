@@ -101,6 +101,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f3c549f_4858daa8",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-14T14:35:27Z",
+      "side": 1,
+      "message": "Done, `base::VectorOf(str)` works fine. 😊\nNote: Since C++11 `data()`s \"returned array is null-terminated, that is, data() and c_str() perform the same function.\" \n(https://en.cppreference.com/w/cpp/string/basic_string/data)",
+      "parentUuid": "b0bf6761_0b776e93",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 1
+      },
+      "revId": "7d79490fa9c7fb782ec4daf3ee7212d343da11c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dd086e62_63f9033e",
         "filename": "src/zone/zone.h",
         "patchSetId": 2
