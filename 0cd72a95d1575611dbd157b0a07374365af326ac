@@ -16,6 +16,23 @@
       "message": "Please review for the following components:\n@clemensb@chromium.org: src/zone.\n@dmercadier@chromium.org: src/maglev, src/compiler",
       "revId": "0cd72a95d1575611dbd157b0a07374365af326ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb80ac34_261870d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-14T12:33:18Z",
+      "side": 1,
+      "message": "src/maglev and src/compiler LGTM",
+      "revId": "0cd72a95d1575611dbd157b0a07374365af326ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
