@@ -13,14 +13,9 @@ namespace v8 {
 namespace internal {
 
 template <typename ConcreteState, AccessMode access_mode>
-bool MarkingStateBase<ConcreteState, access_mode>::TryMark(HeapObject obj) {
-  return MarkBit::From(obj).template Set<access_mode>();
-}
-
-template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::TryMarkAndAccountLiveBytes(
     HeapObject obj) {
-  if (TryMark(obj)) {
+  if (Marking::TryMark<access_mode>(obj)) {
     MemoryChunk::FromHeapObject(obj)->IncrementLiveBytesAtomically(
         ALIGN_TO_ALLOCATION_ALIGNMENT(obj.Size(cage_base())));
     return true;

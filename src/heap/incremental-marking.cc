@@ -69,7 +69,7 @@ IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
       old_generation_observer_(this, kOldGenerationAllocatedThreshold) {}
 
 void IncrementalMarking::MarkBlackBackground(HeapObject obj, int object_size) {
-  CHECK(marking_state()->TryMark(obj));
+  CHECK(Marking::TryMark(obj));
   IncrementLiveBytesBackground(MemoryChunk::FromHeapObject(obj),
                                static_cast<intptr_t>(object_size));
 }
@@ -164,7 +164,7 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
 }
 
 bool IncrementalMarking::WhiteToGreyAndPush(HeapObject obj) {
-  if (marking_state()->TryMark(obj)) {
+  if (Marking::TryMark(obj)) {
     local_marking_worklists()->Push(obj);
     return true;
   }
