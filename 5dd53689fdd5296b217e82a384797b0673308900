@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef72047_def4516b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-14T16:00:56Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: Note that you didn\u0027t +1 it on the first review, so the CL isn\u0027t formally approved yet. (Just notifying you as you might have missed that as the CL is +1ed by Darius.)",
+      "revId": "5dd53689fdd5296b217e82a384797b0673308900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
