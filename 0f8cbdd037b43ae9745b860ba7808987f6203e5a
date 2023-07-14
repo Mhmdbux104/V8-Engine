@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d41e3c73_945d6848",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T16:50:06Z",
+      "side": 1,
+      "message": "I think subtracting the requested delay is good and makes sense.\nHowever, I assumed that delayed tasks are a different queue of tasks, meaning non-delayed tasks would run before a delayed task and thus a delayed task would naturally have a longer delay than non-delayed tasks. If this correct, than mixing the delays of delayed and non-delayed tasks may be misleading and we might need to keep separate recorded delays for each task type.",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 63
+      },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d0bd73_8700aae2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T16:50:06Z",
+      "side": 1,
+      "message": "just wondering: is 3 chosen arbitrarily or was there a reason?",
+      "range": {
+        "startLine": 633,
+        "startChar": 12,
+        "endLine": 633,
+        "endChar": 13
+      },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07452d45_2970bc5c",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 2
