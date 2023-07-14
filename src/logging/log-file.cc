@@ -56,7 +56,7 @@ LogFile::LogFile(V8FileLogger* logger, std::string file_name)
       file_name_(file_name),
       output_handle_(LogFile::CreateOutputHandle(file_name)),
       os_(output_handle_ == nullptr ? stdout : output_handle_),
-      format_buffer_(NewArray<char>(kMessageBufferSize)) {
+      format_buffer_(AllocateArray<char>(kMessageBufferSize)) {
   if (output_handle_) WriteLogHeader();
 }
 

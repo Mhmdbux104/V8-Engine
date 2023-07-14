@@ -976,8 +976,8 @@ TEST(StringAllocation) {
   const unsigned char chars[] = {0xE5, 0xA4, 0xA7};
   for (int length = 0; length < 100; length++) {
     v8::HandleScope scope(CcTest::isolate());
-    char* non_one_byte = NewArray<char>(3 * length + 1);
-    char* one_byte = NewArray<char>(length + 1);
+    char* non_one_byte = AllocateArray<char>(3 * length + 1);
+    char* one_byte = AllocateArray<char>(length + 1);
     non_one_byte[3 * length] = 0;
     one_byte[length] = 0;
     for (int i = 0; i < length; i++) {

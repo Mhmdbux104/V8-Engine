@@ -6542,7 +6542,7 @@ V8_EXPORT_PRIVATE extern bool _v8_internal_Simulator_ExecDebugCommand(
   }
   // Copy the command so that the simulator can take ownership of it.
   size_t len = strlen(command);
-  i::ArrayUniquePtr<char> command_copy(i::NewArray<char>(len + 1));
+  i::ArrayUniquePtr<char> command_copy(i::AllocateArray<char>(len + 1));
   i::MemCopy(command_copy.get(), command, len + 1);
   return i::ArmDebugger(simulator).ExecDebugCommand(std::move(command_copy));
 }

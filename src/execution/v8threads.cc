@@ -172,7 +172,7 @@ ThreadState::ThreadState(ThreadManager* thread_manager)
 ThreadState::~ThreadState() { DeleteArray<char>(data_); }
 
 void ThreadState::AllocateSpace() {
-  data_ = NewArray<char>(ArchiveSpacePerThread());
+  data_ = AllocateArray<char>(ArchiveSpacePerThread());
 }
 
 void ThreadState::Unlink() {

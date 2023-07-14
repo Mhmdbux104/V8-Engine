@@ -1223,7 +1223,7 @@ TEST_F(ParsingTest, PreParseOverflow) {
                                         128 * 1024);
 
   size_t kProgramSize = 1024 * 1024;
-  std::unique_ptr<char[]> program(i::NewArray<char>(kProgramSize + 1));
+  std::unique_ptr<char[]> program(i::AllocateArray<char>(kProgramSize + 1));
   memset(program.get(), '(', kProgramSize);
   program[kProgramSize] = '\0';
 

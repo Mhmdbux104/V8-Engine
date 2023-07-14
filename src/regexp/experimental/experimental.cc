@@ -230,7 +230,7 @@ MaybeHandle<Object> ExperimentalRegExp::Exec(
   if (output_register_count <= Isolate::kJSRegexpStaticOffsetsVectorSize) {
     output_registers = isolate->jsregexp_static_offsets_vector();
   } else {
-    output_registers = NewArray<int32_t>(output_register_count);
+    output_registers = AllocateArray<int32_t>(output_register_count);
     output_registers_release.reset(output_registers);
   }
 
@@ -295,7 +295,7 @@ MaybeHandle<Object> ExperimentalRegExp::OneshotExec(
   if (output_register_count <= Isolate::kJSRegexpStaticOffsetsVectorSize) {
     output_registers = isolate->jsregexp_static_offsets_vector();
   } else {
-    output_registers = NewArray<int32_t>(output_register_count);
+    output_registers = AllocateArray<int32_t>(output_register_count);
     output_registers_release.reset(output_registers);
   }
 

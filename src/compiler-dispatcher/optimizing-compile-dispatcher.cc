@@ -236,7 +236,7 @@ OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
       input_queue_length_(0),
       input_queue_shift_(0),
       recompilation_delay_(v8_flags.concurrent_recompilation_delay) {
-  input_queue_ = NewArray<TurbofanCompilationJob*>(input_queue_capacity_);
+  input_queue_ = AllocateArray<TurbofanCompilationJob*>(input_queue_capacity_);
   if (v8_flags.concurrent_recompilation) {
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
         kTaskPriority, std::make_unique<CompileTask>(isolate, this));

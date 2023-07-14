@@ -185,7 +185,7 @@ static void InitializeBuildingBlocks(Handle<String>* building_blocks,
         break;
       }
       case 2: {
-        base::uc16* buf = NewArray<base::uc16>(len);
+        base::uc16* buf = AllocateArray<base::uc16>(len);
         for (int j = 0; j < len; j++) {
           buf[j] = rng->next(0x10000);
         }
@@ -199,7 +199,7 @@ static void InitializeBuildingBlocks(Handle<String>* building_blocks,
         break;
       }
       case 3: {
-        char* buf = NewArray<char>(len);
+        char* buf = AllocateArray<char>(len);
         for (int j = 0; j < len; j++) {
           buf[j] = rng->next(0x80);
         }
@@ -850,7 +850,7 @@ TEST(DeepOneByte) {
   Factory* factory = isolate->factory();
   v8::HandleScope scope(CcTest::isolate());
 
-  char* foo = NewArray<char>(kDeepOneByteDepth);
+  char* foo = AllocateArray<char>(kDeepOneByteDepth);
   for (int i = 0; i < kDeepOneByteDepth; i++) {
     foo[i] = "foo "[i % 4];
   }
@@ -1041,7 +1041,7 @@ TEST(ExternalShortStringAdd) {
 
   // Generate short one-byte and two-byte external strings.
   for (int i = 0; i <= kMaxLength; i++) {
-    char* one_byte = NewArray<char>(i + 1);
+    char* one_byte = AllocateArray<char>(i + 1);
     for (int j = 0; j < i; j++) {
       one_byte[j] = 'a';
     }
@@ -1056,7 +1056,7 @@ TEST(ExternalShortStringAdd) {
         ->Set(context.local(), v8::Integer::New(CcTest::isolate(), i),
               one_byte_external_string)
         .FromJust();
-    base::uc16* non_one_byte = NewArray<base::uc16>(i + 1);
+    base::uc16* non_one_byte = AllocateArray<base::uc16>(i + 1);
     for (int j = 0; j < i; j++) {
       non_one_byte[j] = 0x1234;
     }

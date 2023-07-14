@@ -849,7 +849,7 @@ std::unique_ptr<char[]> String::ToCString(AllowNullsFlag allow_nulls,
     *length_return = utf8_bytes;
   }
 
-  char* result = NewArray<char>(utf8_bytes + 1);
+  char* result = AllocateArray<char>(utf8_bytes + 1);
 
   // Convert the UTF-16 string to a UTF-8 buffer. Start at the specified offset.
   stream.Reset(*this, offset);

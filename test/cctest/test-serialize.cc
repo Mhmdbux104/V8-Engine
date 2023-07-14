@@ -146,7 +146,7 @@ void DisableAlwaysOpt() {
 base::Vector<const uint8_t> WritePayload(
     const base::Vector<const uint8_t>& payload) {
   int length = payload.length();
-  uint8_t* blob = NewArray<uint8_t>(length);
+  uint8_t* blob = AllocateArray<uint8_t>(length);
   memcpy(blob, payload.begin(), length);
   return base::Vector<const uint8_t>(const_cast<const uint8_t*>(blob), length);
 }
@@ -215,7 +215,7 @@ base::Vector<const char> ConstructSource(base::Vector<const char> head,
                                          base::Vector<const char> tail,
                                          int repeats) {
   size_t source_length = head.size() + body.size() * repeats + tail.size();
-  char* source = NewArray<char>(source_length);
+  char* source = AllocateArray<char>(source_length);
   CopyChars(source, head.begin(), head.length());
   for (int i = 0; i < repeats; i++) {
     CopyChars(source + head.length() + i * body.length(), body.begin(),
@@ -1661,7 +1661,7 @@ static Handle<SharedFunctionInfo> CompileScriptAndProduceCache(
           .ToHandleChecked();
   std::unique_ptr<ScriptCompiler::CachedData> cached_data(
       ScriptCompiler::CreateCodeCache(ToApiHandle<UnboundScript>(sfi)));
-  uint8_t* buffer = NewArray<uint8_t>(cached_data->length);
+  uint8_t* buffer = AllocateArray<uint8_t>(cached_data->length);
   MemCopy(buffer, cached_data->data, cached_data->length);
   *out_cached_data = new i::AlignedCachedData(buffer, cached_data->length);
   (*out_cached_data)->AcquireDataOwnership();
