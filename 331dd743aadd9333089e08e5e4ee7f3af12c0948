@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2703dc9c_471f9e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-14T14:41:15Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "331dd743aadd9333089e08e5e4ee7f3af12c0948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806492c4_8a3c58df",
+        "filename": "src/utils/identity-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-14T14:41:15Z",
+      "side": 1,
+      "message": "As all usages use a memset or iterative initialization after calling this, I moved the initialization inside.",
+      "range": {
+        "startLine": 226,
+        "startChar": 13,
+        "endLine": 226,
+        "endChar": 28
+      },
+      "revId": "331dd743aadd9333089e08e5e4ee7f3af12c0948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
