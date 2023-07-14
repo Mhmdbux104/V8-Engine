@@ -157,6 +157,30 @@
       },
       "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb62903_a190406f",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-14T09:28:40Z",
+      "side": 1,
+      "message": "It also reflects the current state: `marking_state-\u003eTryMark` is almost always atomic, most non-atomic usages use `non_atomic_marking_state-\u003eTryMark`.",
+      "parentUuid": "93093a83_213985f7",
+      "range": {
+        "startLine": 94,
+        "startChar": 42,
+        "endLine": 94,
+        "endChar": 48
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
