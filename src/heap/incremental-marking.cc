@@ -455,7 +455,7 @@ void IncrementalMarking::UpdateMarkingWorklistAfterScavenge() {
       // this code path.
       DCHECK(!Heap::IsLargeObject(obj));
       HeapObject dest = map_word.ToForwardingAddress(obj);
-      DCHECK_IMPLIES(marking_state->IsUnmarked(obj), obj.IsFreeSpaceOrFiller());
+      DCHECK_IMPLIES(ObjectMarking::IsUnmarked(obj), obj.IsFreeSpaceOrFiller());
       if (dest.InWritableSharedSpace() &&
           !isolate()->is_shared_space_isolate()) {
         // Object got promoted into the shared heap. Drop it from the client
@@ -474,7 +474,7 @@ void IncrementalMarking::UpdateMarkingWorklistAfterScavenge() {
       return true;
     } else {
       DCHECK(!Heap::InToPage(obj));
-      DCHECK_IMPLIES(marking_state->IsUnmarked(obj),
+      DCHECK_IMPLIES(ObjectMarking::IsUnmarked(obj),
                      obj.IsFreeSpaceOrFiller(cage_base));
       // Skip one word filler objects that appear on the
       // stack when we perform in place array shift.

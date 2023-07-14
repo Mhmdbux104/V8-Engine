@@ -20,7 +20,7 @@ void IncrementalMarking::TransferColor(HeapObject from, HeapObject to) {
     DCHECK(black_allocation());
     return;
   }
-  DCHECK(marking_state()->IsUnmarked(to));
+  DCHECK(ObjectMarking::IsUnmarked(to));
   if (marking_state()->IsMarked(from)) {
     bool success = marking_state()->TryMark(to);
     DCHECK(success);

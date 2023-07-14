@@ -401,7 +401,7 @@ UNINITIALIZED_TEST(ConcurrentBlackAllocation) {
     HeapObject object = HeapObject::FromAddress(address);
 
     if (i < kWhiteIterations * kObjectsAllocatedPerIteration) {
-      CHECK(heap->marking_state()->IsUnmarked(object));
+      CHECK(ObjectMarking::IsUnmarked(object));
     } else {
       CHECK(heap->marking_state()->IsMarked(object));
     }
@@ -457,7 +457,7 @@ UNINITIALIZED_TEST(ConcurrentWriteBarrier) {
   }
   heap->StartIncrementalMarking(i::GCFlag::kNoFlags,
                                 i::GarbageCollectionReason::kTesting);
-  CHECK(heap->marking_state()->IsUnmarked(value));
+  CHECK(ObjectMarking::IsUnmarked(value));
 
   // Mark host |fixed_array| to trigger the barrier.
   heap->marking_state()->TryMarkAndAccountLiveBytes(fixed_array);
@@ -549,13 +549,13 @@ UNINITIALIZED_TEST(ConcurrentRecordRelocSlot) {
     }
     heap->StartIncrementalMarking(i::GCFlag::kNoFlags,
                                   i::GarbageCollectionReason::kTesting);
-    CHECK(heap->marking_state()->IsUnmarked(value));
+    CHECK(ObjectMarking::IsUnmarked(value));
 
     // Advance marking to make sure |code| is marked.
     heap->incremental_marking()->AdvanceForTesting(v8::base::TimeDelta::Max());
 
     CHECK(heap->marking_state()->IsMarked(code));
-    CHECK(heap->marking_state()->IsUnmarked(value));
+    CHECK(ObjectMarking::IsUnmarked(value));
 
     {
       auto thread =

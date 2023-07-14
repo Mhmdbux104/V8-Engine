@@ -422,7 +422,7 @@ void MarkCompactCollector::VerifyMarkbitsAreClean(LargeObjectSpace* space) {
   if (!space) return;
   LargeObjectSpaceObjectIterator it(space);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
-    CHECK(non_atomic_marking_state_->IsUnmarked(obj));
+    CHECK(ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(obj));
     CHECK_EQ(0, MemoryChunk::FromHeapObject(obj)->live_bytes());
   }
 }
@@ -1060,7 +1060,6 @@ class InternalizedStringTableCleaner final : public RootVisitor {
                          OffHeapObjectSlot end) override {
     DCHECK_EQ(root, Root::kStringTable);
     // Visit all HeapObject pointers in [start, end).
-    auto* marking_state = heap_->marking_state();
     Isolate* const isolate = heap_->isolate();
     for (OffHeapObjectSlot p = start; p < end; ++p) {
       Object o = p.load(isolate);
@@ -1068,7 +1067,7 @@ class InternalizedStringTableCleaner final : public RootVisitor {
         HeapObject heap_object = HeapObject::cast(o);
         DCHECK(!Heap::InYoungGeneration(heap_object));
         if (!heap_object.InReadOnlySpace() &&
-            marking_state->IsUnmarked(heap_object)) {
+            ObjectMarking::IsUnmarked(heap_object)) {
           pointers_removed_++;
           // Set the entry to the_hole_value (as deleted).
           p.store(StringTable::deleted_element());
@@ -1724,7 +1723,7 @@ bool MarkCompactCollector::IsUnmarkedHeapObject(Heap* heap, FullObjectSlot p) {
       !collector->is_shared_space_isolate_) {
     if (heap_object.InWritableSharedSpace()) return false;
   }
-  return collector->non_atomic_marking_state_->IsUnmarked(heap_object);
+  return ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(heap_object);
 }
 
 // static
@@ -1733,11 +1732,8 @@ bool MarkCompactCollector::IsUnmarkedSharedHeapObject(Heap* heap,
   Object o = *p;
   if (!o.IsHeapObject()) return false;
   HeapObject heap_object = HeapObject::cast(o);
-  Isolate* shared_space_isolate = heap->isolate()->shared_space_isolate();
-  MarkCompactCollector* collector =
-      shared_space_isolate->heap()->mark_compact_collector();
   if (!heap_object.InWritableSharedSpace()) return false;
-  return collector->non_atomic_marking_state_->IsUnmarked(heap_object);
+  return ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(heap_object);
 }
 
 void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor) {
@@ -2010,7 +2006,7 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
   while (local_weak_objects()->current_ephemerons_local.Pop(&ephemeron)) {
     ProcessEphemeron(ephemeron.key, ephemeron.value);
 
-    if (non_atomic_marking_state_->IsUnmarked(ephemeron.value)) {
+    if (ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(ephemeron.value)) {
       key_to_values.insert(std::make_pair(ephemeron.key, ephemeron.value));
     }
   }
@@ -2037,7 +2033,7 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
     while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
       ProcessEphemeron(ephemeron.key, ephemeron.value);
 
-      if (non_atomic_marking_state_->IsUnmarked(ephemeron.value)) {
+      if (ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(ephemeron.value)) {
         key_to_values.insert(std::make_pair(ephemeron.key, ephemeron.value));
       }
     }
@@ -2142,7 +2138,7 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     DCHECK(!object.InReadOnlySpace());
     DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
     DCHECK(heap_->Contains(object));
-    DCHECK(!(marking_state_->IsUnmarked(object)));
+    DCHECK(ObjectMarking::IsMarked(object));
     if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
                     kTrackNewlyDiscoveredObjects) {
       AddNewlyDiscovered(object);
@@ -2194,7 +2190,7 @@ bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
       return true;
     }
 
-  } else if (marking_state_->IsUnmarked(value)) {
+  } else if (ObjectMarking::IsUnmarked(value)) {
     local_weak_objects()->next_ephemerons_local.Push(Ephemeron{key, value});
   }
   return false;
@@ -2277,7 +2273,7 @@ void MarkCompactCollector::RecordObjectStats() {
 
 namespace {
 
-bool ShouldRetainMap(MarkingState* marking_state, Map map, int age) {
+bool ShouldRetainMap(Map map, int age) {
   if (age == 0) {
     // The map has aged. Do not retain this map.
     return false;
@@ -2285,7 +2281,7 @@ bool ShouldRetainMap(MarkingState* marking_state, Map map, int age) {
   Object constructor = map.GetConstructor();
   if (!constructor.IsHeapObject() ||
       (!HeapObject::cast(constructor).InReadOnlySpace() &&
-       marking_state->IsUnmarked(HeapObject::cast(constructor)))) {
+       ObjectMarking::IsUnmarked(HeapObject::cast(constructor)))) {
     // The constructor is dead, no new objects with this map can
     // be created. Do not retain this map.
     return false;
@@ -2313,8 +2309,8 @@ void MarkCompactCollector::RetainMaps() {
       int age = retained_maps.Get(i + 1).ToSmi().value();
       int new_age;
       Map map = Map::cast(map_heap_object);
-      if (should_retain_maps && marking_state_->IsUnmarked(map)) {
-        if (ShouldRetainMap(marking_state_, map, age)) {
+      if (should_retain_maps && ObjectMarking::IsUnmarked(map)) {
+        if (ShouldRetainMap(map, age)) {
           if (marking_state_->TryMark(map)) {
             local_marking_worklists_->Push(map);
           }
@@ -2325,7 +2321,7 @@ void MarkCompactCollector::RetainMaps() {
         Object prototype = map.prototype();
         if (age > 0 && prototype.IsHeapObject() &&
             (!HeapObject::cast(prototype).InReadOnlySpace() &&
-             marking_state_->IsUnmarked(HeapObject::cast(prototype)))) {
+             ObjectMarking::IsUnmarked(HeapObject::cast(prototype)))) {
           // The prototype is not marked, age the map.
           new_age = age - 1;
         } else {
@@ -2780,7 +2776,7 @@ void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
 }
 
 void MarkCompactCollector::ClearPotentialSimpleMapTransition(Map dead_target) {
-  DCHECK(non_atomic_marking_state_->IsUnmarked(dead_target));
+  DCHECK(ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(dead_target));
   Object potential_parent = dead_target.constructor_or_back_pointer();
   if (potential_parent.IsMap()) {
     Map parent = Map::cast(potential_parent);
@@ -3082,13 +3078,13 @@ bool MarkCompactCollector::TransitionArrayNeedsCompaction(
 #ifdef DEBUG
       // Targets can only be dead iff this array is fully deserialized.
       for (int j = 0; j < num_transitions; ++j) {
-        DCHECK_IMPLIES(
-            !transitions.GetRawTarget(j).IsSmi(),
-            !non_atomic_marking_state_->IsUnmarked(transitions.GetTarget(j)));
+        DCHECK_IMPLIES(!transitions.GetRawTarget(j).IsSmi(),
+                       !ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(
+                           transitions.GetTarget(j)));
       }
 #endif
       return false;
-    } else if (non_atomic_marking_state_->IsUnmarked(
+    } else if (ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(
                    TransitionsAccessor::GetTargetFromRaw(raw_target))) {
 #ifdef DEBUG
       // Targets can only be dead iff this array is fully deserialized.
@@ -3116,7 +3112,7 @@ bool MarkCompactCollector::CompactTransitionArray(Map map,
   for (int i = 0; i < num_transitions; ++i) {
     Map target = transitions.GetTarget(i);
     DCHECK_EQ(target.constructor_or_back_pointer(), map);
-    if (non_atomic_marking_state_->IsUnmarked(target)) {
+    if (ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(target)) {
       if (!descriptors.is_null() &&
           target.instance_descriptors(heap_->isolate()) == descriptors) {
         DCHECK(!target.is_prototype_map());

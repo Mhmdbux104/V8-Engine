@@ -19,12 +19,6 @@ bool MarkingStateBase<ConcreteState, access_mode>::IsMarked(
 }
 
 template <typename ConcreteState, AccessMode access_mode>
-bool MarkingStateBase<ConcreteState, access_mode>::IsUnmarked(
-    const HeapObject obj) const {
-  return !IsMarked(obj);
-}
-
-template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::TryMark(HeapObject obj) {
   return MarkBit::From(obj).template Set<access_mode>();
 }
