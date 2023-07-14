@@ -783,7 +783,7 @@ static char* SkipBlackSpace(char* p) {
 // static
 int FlagList::SetFlagsFromString(const char* str, size_t len) {
   // make a 0-terminated copy of str
-  std::unique_ptr<char[]> copy0{NewArray<char>(len + 1)};
+  std::unique_ptr<char[]> copy0{AllocateArray<char>(len + 1)};
   MemCopy(copy0.get(), str, len);
   copy0[len] = '\0';
 

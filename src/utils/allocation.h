@@ -37,20 +37,21 @@ class V8_EXPORT_PRIVATE Malloced {
 V8_EXPORT_PRIVATE void OnCriticalMemoryPressure();
 
 template <typename T>
-T* NewArray(size_t size) {
+T* AllocateArray(size_t size) {
   T* result = new (std::nothrow) T[size];
   if (V8_UNLIKELY(result == nullptr)) {
     OnCriticalMemoryPressure();
     result = new (std::nothrow) T[size];
-    if (result == nullptr) V8::FatalProcessOutOfMemory(nullptr, "NewArray");
+    if (result == nullptr)
+      V8::FatalProcessOutOfMemory(nullptr, "AllocateArray");
   }
   return result;
 }
 
 template <typename T, typename = typename std::enable_if<
                           base::is_trivially_copyable<T>::value>::type>
-T* NewArray(size_t size, T default_val) {
-  T* result = reinterpret_cast<T*>(NewArray<uint8_t>(sizeof(T) * size));
+T* AllocateArray(size_t size, T default_val) {
+  T* result = reinterpret_cast<T*>(AllocateArray<uint8_t>(sizeof(T) * size));
   for (size_t i = 0; i < size; ++i) result[i] = default_val;
   return result;
 }
@@ -79,7 +80,7 @@ char* StrNDup(const char* str, int n);
 class FreeStoreAllocationPolicy {
  public:
   template <typename T, typename TypeTag = T[]>
-  V8_INLINE T* NewArray(size_t length) {
+  V8_INLINE T* AllocateArray(size_t length) {
     return static_cast<T*>(Malloced::operator new(length * sizeof(T)));
   }
   template <typename T, typename TypeTag = T[]>

@@ -460,7 +460,7 @@ bool HandleScopeImplementer::LastEnteredContextWas(NativeContext context) {
 internal::Address* HandleScopeImplementer::GetSpareOrNewBlock() {
   internal::Address* block =
       (spare_ != nullptr) ? spare_
-                          : NewArray<internal::Address>(kHandleBlockSize);
+                          : AllocateArray<internal::Address>(kHandleBlockSize);
   spare_ = nullptr;
   return block;
 }

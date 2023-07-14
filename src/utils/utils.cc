@@ -95,11 +95,11 @@ char* ReadLine(const char* prompt) {
     }
     if (result == nullptr) {
       // Allocate the initial result and make room for the terminating '\0'
-      result = NewArray<char>(len + 1);
+      result = AllocateArray<char>(len + 1);
     } else {
       // Allocate a new result with enough room for the new addition.
       size_t new_len = offset + len + 1;
-      char* new_result = NewArray<char>(new_len);
+      char* new_result = AllocateArray<char>(new_len);
       // Copy the existing input into the new array and set the new
       // array as the result.
       std::memcpy(new_result, result, offset * kCharSize);

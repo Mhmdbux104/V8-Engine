@@ -640,7 +640,7 @@ void AstPrinter::Init() {
   if (size_ == 0) {
     DCHECK_NULL(output_);
     const int initial_size = 256;
-    output_ = NewArray<char>(initial_size);
+    output_ = AllocateArray<char>(initial_size);
     size_ = initial_size;
   }
   output_[0] = '\0';
@@ -663,7 +663,7 @@ void AstPrinter::Print(const char* format, ...) {
       // there was not enough space - allocate more and try again
       const int slack = 32;
       int new_size = size_ + (size_ >> 1) + slack;
-      char* new_output = NewArray<char>(new_size);
+      char* new_output = AllocateArray<char>(new_size);
       MemCopy(new_output, output_, pos_);
       DeleteArray(output_);
       output_ = new_output;

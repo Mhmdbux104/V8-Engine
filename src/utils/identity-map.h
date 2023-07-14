@@ -217,14 +217,14 @@ class IdentityMap : public IdentityMapBase {
   };
 
  protected:
-  // This struct is just a type tag for Zone::NewArray<T>(size_t) call.
+  // This struct is just a type tag for Zone::AllocateArray<T>(size_t) call.
   struct Buffer {};
 
   // TODO(ishell): consider removing virtual methods in favor of combining
   // IdentityMapBase and IdentityMap into one class. This would also save
   // space when sizeof(V) is less than sizeof(uintptr_t).
   uintptr_t* NewPointerArray(size_t length) override {
-    return allocator_.template NewArray<uintptr_t, Buffer>(length);
+    return allocator_.template AllocateArray<uintptr_t, Buffer>(length);
   }
   void DeletePointerArray(uintptr_t* array, size_t length) override {
     allocator_.template DeleteArray<uintptr_t, Buffer>(array, length);

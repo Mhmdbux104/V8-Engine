@@ -39,7 +39,7 @@ namespace internal {
 class SimpleStringBuilder {
  public:
   // Create a string builder with a buffer of the given size. The
-  // buffer is allocated through NewArray<char> and must be
+  // buffer is allocated through AllocateArray<char> and must be
   // deallocated by the caller of Finalize().
   explicit SimpleStringBuilder(int size) {
     buffer_ = base::Vector<char>::New(size);
@@ -1436,7 +1436,7 @@ char* DoubleToRadixCString(double value, int radix) {
   DCHECK_LT(fraction_cursor, kBufferSize);
   DCHECK_LE(0, integer_cursor);
   // Allocate new string as return value.
-  char* result = NewArray<char>(fraction_cursor - integer_cursor);
+  char* result = AllocateArray<char>(fraction_cursor - integer_cursor);
   memcpy(result, buffer + integer_cursor, fraction_cursor - integer_cursor);
   return result;
 }

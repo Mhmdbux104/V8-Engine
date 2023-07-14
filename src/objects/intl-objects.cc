@@ -174,7 +174,7 @@ const UChar* GetUCharBufferFromFlat(const String::FlatContent& flat,
   DCHECK(flat.IsFlat());
   if (flat.IsOneByte()) {
     if (!*dest) {
-      dest->reset(NewArray<base::uc16>(length));
+      dest->reset(AllocateArray<base::uc16>(length));
       CopyChars(dest->get(), flat.ToOneByteVector().begin(), length);
     }
     return reinterpret_cast<const UChar*>(dest->get());

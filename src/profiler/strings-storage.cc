@@ -90,7 +90,7 @@ const char* StringsStorage::GetSymbol(Symbol sym) {
     return AddOrDisposeString(data.release(), length);
   }
   auto str_length = 8 + length + 1 + 1;
-  auto str_result = NewArray<char>(str_length);
+  auto str_result = AllocateArray<char>(str_length);
   snprintf(str_result, str_length, "<symbol %s>", data.get());
   return AddOrDisposeString(str_result, str_length - 1);
 }
@@ -124,7 +124,7 @@ const char* StringsStorage::GetConsName(const char* prefix, Name name) {
         DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL, 0, length, &actual_length);
 
     int cons_length = actual_length + static_cast<int>(strlen(prefix)) + 1;
-    char* cons_result = NewArray<char>(cons_length);
+    char* cons_result = AllocateArray<char>(cons_length);
     snprintf(cons_result, cons_length, "%s%s", prefix, data.get());
 
     return AddOrDisposeString(cons_result, cons_length - 1);
