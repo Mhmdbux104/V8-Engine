@@ -181,6 +181,30 @@
       },
       "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d15b7ca_f686979a",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T14:32:55Z",
+      "side": 1,
+      "message": "I understand that. I thought we still have the default NON_ATOMIC everywhere else which I think would make sense. Unfortunately, this is already not consistent anymore:\n\nhttps://source.chromium.org/search?q\u003d%22%3D%20AccessMode::ATOMIC%3E%22\u0026ss\u003dchromium\n\nhttps://source.chromium.org/search?q\u003d%22%3D%20AccessMode::NON_ATOMIC%3E%22\u0026sq\u003d\u0026ss\u003dchromium\n\nI think it would really make sense to treat the default as non-atomic _everywhere_ and require atomic access to be specified.",
+      "parentUuid": "adb62903_a190406f",
+      "range": {
+        "startLine": 94,
+        "startChar": 42,
+        "endLine": 94,
+        "endChar": 48
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
