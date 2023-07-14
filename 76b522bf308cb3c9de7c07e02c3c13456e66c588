@@ -135,6 +135,30 @@
       },
       "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45d6524_c704ed1a",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T18:26:42Z",
+      "side": 1,
+      "message": "`dead_marked_bytes_` are an overapproximation (by far). This means your `actual_marked_bytes` will be larger than what you really marked and the schedule will not be an overapproximation anymore.\n\nI would really prefer the current way here as we anyways do not want to have this in future.",
+      "parentUuid": "0274bc23_ca3f1aac",
+      "range": {
+        "startLine": 78,
+        "startChar": 35,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
