@@ -715,12 +715,14 @@ void SetInstanceMemory(WasmInstanceObject instance, JSArrayBuffer buffer,
 
   bool is_wasm_module = instance.module()->origin == wasm::kWasmOrigin;
   bool use_trap_handler = memory.bounds_checks == wasm::kTrapHandler;
+  // Asm.js does not use trap handling.
   CHECK_IMPLIES(use_trap_handler, is_wasm_module);
+  // ArrayBuffers allocated for Wasm do always have a BackingStore.
+  CHECK_NOT_NULL(buffer.GetBackingStore());
   // Wasm modules compiled to use the trap handler don't have bounds checks,
   // so they must have a memory that has guard regions.
-  const bool has_guard_regions =
-      buffer.GetBackingStore() && buffer.GetBackingStore()->has_guard_regions();
-  CHECK_IMPLIES(use_trap_handler, has_guard_regions);
+  CHECK_IMPLIES(use_trap_handler,
+                buffer.GetBackingStore()->has_guard_regions());
 
   instance.SetRawMemory(memory_index,
                         reinterpret_cast<uint8_t*>(buffer.backing_store()),
@@ -756,8 +758,13 @@ Handle<WasmMemoryObject> WasmMemoryObject::New(Isolate* isolate,
   memory_object->set_maximum_pages(maximum);
   memory_object->set_is_memory64(memory_type == WasmMemoryFlag::kWasmMemory64);
 
+  // Every Wasm memory has a backing store.
+  std::shared_ptr<BackingStore> backing_store = buffer->GetBackingStore();
+  CHECK_NOT_NULL(backing_store);
+  CHECK(backing_store->is_wasm_memory());
+  CHECK_EQ(buffer->is_shared(), backing_store->is_shared());
+
   if (buffer->is_shared()) {
-    auto backing_store = buffer->GetBackingStore();
     backing_store->AttachSharedWasmMemoryObject(isolate, memory_object);
   }
 
