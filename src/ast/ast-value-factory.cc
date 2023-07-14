@@ -114,9 +114,8 @@ uint16_t AstRawString::FirstCharacter() const {
 
 bool AstRawString::Equal(const AstRawString* lhs, const AstRawString* rhs) {
   DCHECK_EQ(lhs->Hash(), rhs->Hash());
-
-  if (lhs->length() != rhs->length()) return false;
-  if (lhs->length() == 0) return true;
+  DCHECK_EQ(lhs->length(), rhs->length());
+  DCHECK_NE(lhs->length(), 0);
   const unsigned char* l = lhs->raw_data();
   const unsigned char* r = rhs->raw_data();
   size_t length = rhs->length();
@@ -292,9 +291,7 @@ std::forward_list<const AstRawString*> AstConsString::ToRawStrings() const {
 }
 
 AstStringConstants::AstStringConstants(Isolate* isolate, uint64_t hash_seed)
-    : zone_(isolate->allocator(), ZONE_NAME),
-      string_table_(),
-      hash_seed_(hash_seed) {
+    : zone_(isolate->allocator(), ZONE_NAME), hash_seed_(hash_seed) {
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
 #define F(name, str)                                                         \
   {                                                                          \
@@ -308,7 +305,9 @@ AstStringConstants::AstStringConstants(Isolate* isolate, uint64_t hash_seed)
     /* The Handle returned by the factory is located on the roots */         \
     /* array, not on the temporary HandleScope, so this is safe.  */         \
     name##_string_->set_string(isolate->factory()->name##_string());         \
-    string_table_.InsertNew(name##_string_, name##_string_->Hash());         \
+    auto emplace_result = string_table_.emplace(name##_string_);             \
+    USE(emplace_result);                                                     \
+    DCHECK(emplace_result.second);                                           \
   }
   AST_STRING_CONSTANTS(F)
 #undef F
@@ -392,9 +391,8 @@ const AstRawString* AstValueFactory::GetString(
   // against the AstRawStrings which are in the string_table_. We should not
   // return this AstRawString.
   AstRawString key(is_one_byte, literal_bytes, raw_hash_field);
-  AstRawStringMap::Entry* entry = string_table_.LookupOrInsert(
-      &key, key.Hash(),
-      [&]() {
+  return *string_table_.lazy_emplace(
+      &key, [&](const AstStringTable::constructor& ctor) {
         // Copy literal contents for later comparison.
         int length = literal_bytes.length();
         uint8_t* new_literal_bytes =
@@ -405,10 +403,8 @@ const AstRawString* AstValueFactory::GetString(
             raw_hash_field);
         CHECK_NOT_NULL(new_string);
         AddString(new_string);
-        return new_string;
-      },
-      [&]() { return base::NoHashMapValue(); });
-  return entry->key;
+        ctor(new_string);
+      });
 }
 
 }  // namespace internal

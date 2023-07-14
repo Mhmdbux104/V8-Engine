@@ -72,6 +72,8 @@ struct hash;
 template <typename T>
 V8_INLINE size_t hash_value_unsigned_impl(T v) {
   switch (sizeof(T)) {
+    case 1:
+    case 2:
     case 4: {
       // "32 bit Mix Functions"
       v = ~v + (v << 15);  // v = (v << 15) - v - 1;
@@ -156,36 +158,23 @@ V8_INLINE size_t hash_range(Iterator first, Iterator last) {
   return seed;
 }
 
+V8_INLINE size_t hash_value(bool b) { return static_cast<size_t>(b); }
 
-#define V8_BASE_HASH_VALUE_TRIVIAL(type) \
-  V8_INLINE size_t hash_value(type v) { return static_cast<size_t>(v); }
-V8_BASE_HASH_VALUE_TRIVIAL(bool)
-V8_BASE_HASH_VALUE_TRIVIAL(unsigned char)
-V8_BASE_HASH_VALUE_TRIVIAL(unsigned short)  // NOLINT(runtime/int)
-#undef V8_BASE_HASH_VALUE_TRIVIAL
-
-V8_INLINE size_t hash_value(unsigned int v) {
-  return hash_value_unsigned_impl(v);
-}
-
-V8_INLINE size_t hash_value(unsigned long v) {  // NOLINT(runtime/int)
-  return hash_value_unsigned_impl(v);
-}
-
-V8_INLINE size_t hash_value(unsigned long long v) {  // NOLINT(runtime/int)
-  return hash_value_unsigned_impl(v);
-}
-
-#define V8_BASE_HASH_VALUE_SIGNED(type)                  \
+#define V8_BASE_HASH_VALUE_INTEGRAL(type)                \
+  V8_INLINE size_t hash_value(unsigned type v) {         \
+    return hash_value_unsigned_impl(v);                  \
+  }                                                      \
   V8_INLINE size_t hash_value(signed type v) {           \
     return hash_value(base::bit_cast<unsigned type>(v)); \
   }
-V8_BASE_HASH_VALUE_SIGNED(char)
-V8_BASE_HASH_VALUE_SIGNED(short)      // NOLINT(runtime/int)
-V8_BASE_HASH_VALUE_SIGNED(int)        // NOLINT(runtime/int)
-V8_BASE_HASH_VALUE_SIGNED(long)       // NOLINT(runtime/int)
-V8_BASE_HASH_VALUE_SIGNED(long long)  // NOLINT(runtime/int)
-#undef V8_BASE_HASH_VALUE_SIGNED
+
+V8_BASE_HASH_VALUE_INTEGRAL(char)
+V8_BASE_HASH_VALUE_INTEGRAL(short)      // NOLINT(runtime/int)
+V8_BASE_HASH_VALUE_INTEGRAL(int)        // NOLINT(runtime/int)
+V8_BASE_HASH_VALUE_INTEGRAL(long)       // NOLINT(runtime/int)
+V8_BASE_HASH_VALUE_INTEGRAL(long long)  // NOLINT(runtime/int)
+
+#undef V8_BASE_HASH_VALUE_INTEGRAL
 
 V8_INLINE size_t hash_value(float v) {
   // 0 and -0 both hash to zero.

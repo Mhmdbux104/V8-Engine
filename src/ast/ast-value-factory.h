@@ -30,7 +30,7 @@
 
 #include <forward_list>
 
-#include "src/base/hashmap.h"
+#include "absl/container/flat_hash_set.h"
 #include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
@@ -226,11 +226,6 @@ struct AstRawStringMapMatcher {
   }
 };
 
-using AstRawStringMap =
-    base::TemplateHashMapImpl<const AstRawString*, base::NoHashMapValue,
-                              AstRawStringMapMatcher,
-                              base::DefaultAllocationPolicy>;
-
 // For generating constants.
 #define AST_STRING_CONSTANTS(F)                    \
   F(anonymous, "anonymous")                        \
@@ -288,6 +283,23 @@ using AstRawStringMap =
   F(undefined, "undefined")                        \
   F(value, "value")
 
+struct AstStringTableHash {
+  uint32_t operator()(const AstRawString* string) const {
+    return string->Hash();
+  }
+};
+struct AstStringTableEq {
+  bool operator()(const AstRawString* lhs, const AstRawString* rhs) const {
+    if (lhs->Hash() != rhs->Hash()) return false;
+    if (lhs->length() != rhs->length()) return false;
+    if (lhs->length() == 0) return true;
+    return AstRawString::Equal(lhs, rhs);
+  }
+};
+
+using AstStringTable =
+    absl::flat_hash_set<AstRawString*, AstStringTableHash, AstStringTableEq>;
+
 class AstStringConstants final {
  public:
   AstStringConstants(Isolate* isolate, uint64_t hash_seed);
@@ -300,11 +312,11 @@ class AstStringConstants final {
 #undef F
 
   uint64_t hash_seed() const { return hash_seed_; }
-  const AstRawStringMap* string_table() const { return &string_table_; }
+  const AstStringTable* string_table() const { return &string_table_; }
 
  private:
   Zone zone_;
-  AstRawStringMap string_table_;
+  AstStringTable string_table_;
   uint64_t hash_seed_;
 
 #define F(name, str) AstRawString* name##_string_;
@@ -321,7 +333,7 @@ class AstValueFactory {
   AstValueFactory(Zone* ast_raw_string_zone, Zone* single_parse_zone,
                   const AstStringConstants* string_constants,
                   uint64_t hash_seed)
-      : string_table_(string_constants->string_table()),
+      : string_table_(*string_constants->string_table()),
         strings_(nullptr),
         strings_end_(&strings_),
         string_constants_(string_constants),
@@ -401,7 +413,7 @@ class AstValueFactory {
                                 base::Vector<const uint8_t> literal_bytes);
 
   // All strings are copied here.
-  AstRawStringMap string_table_;
+  AstStringTable string_table_;
 
   AstRawString* strings_;
   AstRawString** strings_end_;

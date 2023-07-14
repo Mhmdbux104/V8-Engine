@@ -5,11 +5,16 @@
 #ifndef V8_INTERPRETER_CONSTANT_ARRAY_BUILDER_H_
 #define V8_INTERPRETER_CONSTANT_ARRAY_BUILDER_H_
 
+#include <type_traits>
+
+#include "absl/container/flat_hash_map.h"
 #include "src/ast/ast-value-factory.h"
+#include "src/base/hashmap.h"
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-operands.h"
 #include "src/objects/smi.h"
+#include "src/zone/zone-allocator.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
@@ -230,9 +235,36 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final {
   ConstantArraySlice* OperandSizeToSlice(OperandSize operand_size) const;
 
   ConstantArraySlice* idx_slice_[3];
-  base::TemplateHashMapImpl<intptr_t, index_t,
-                            base::KeyEqualityMatcher<intptr_t>,
-                            ZoneAllocationPolicy>
+  struct ConstantMapKey {
+    intptr_t key;
+    uint32_t hash;
+  };
+  struct ConstantMapEntry {
+    ConstantMapEntry(intptr_t key, uint32_t hash, index_t value)
+        : key(key), hash(hash), value(value) {}
+    intptr_t key;
+    uint32_t hash;
+    index_t value;
+  };
+  struct ConstantMapHasher {
+    using is_transparent = void;
+    uint32_t operator()(const ConstantMapKey& e) const { return e.hash; }
+    uint32_t operator()(const ConstantMapEntry& e) const { return e.hash; }
+  };
+  struct ConstantMapMatcher {
+    using is_transparent = void;
+    bool operator()(const ConstantMapEntry& e1,
+                    const ConstantMapKey& e2) const {
+      return e1.key == e2.key;
+    }
+    bool operator()(const ConstantMapEntry& e1,
+                    const ConstantMapEntry& e2) const {
+      return e1.key == e2.key;
+    }
+  };
+
+  absl::flat_hash_set<ConstantMapEntry, ConstantMapHasher, ConstantMapMatcher,
+                      ZoneAllocator<ConstantMapEntry>>
       constants_map_;
   ZoneMap<Smi, index_t> smi_map_;
   ZoneVector<std::pair<Smi, index_t>> smi_pairs_;

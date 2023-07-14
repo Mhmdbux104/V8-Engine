@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "absl/container/flat_hash_map.h"
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/modules.h"
 #include "src/ast/variables.h"
@@ -924,6 +925,16 @@ class SloppyBlockFunctionStatement final : public Statement {
 
 class Literal final : public Expression {
  public:
+  // Helpers for using Literal* as a key in a hash map.
+  struct PtrMatcher {
+    bool operator()(const Literal* x, const Literal* y) const {
+      return Literal::Match(x, y);
+    }
+  };
+  struct PtrHasher {
+    uint32_t operator()(const Literal* x) const { return x->Hash(); }
+  };
+
   enum Type {
     kSmi,
     kHeapNumber,
@@ -983,7 +994,7 @@ class Literal final : public Expression {
   }
 
   bool IsString() const { return type() == kString; }
-  const AstRawString* AsRawString() {
+  const AstRawString* AsRawString() const {
     DCHECK_EQ(type(), kString);
     return string_;
   }
@@ -1000,8 +1011,8 @@ class Literal final : public Expression {
 
   // Support for using Literal as a HashMap key. NOTE: Currently, this works
   // only for string and number literals!
-  uint32_t Hash();
-  static bool Match(void* literal1, void* literal2);
+  uint32_t Hash() const;
+  static bool Match(const Literal* literal1, const Literal* literal2);
 
  private:
   friend class AstNodeFactory;
@@ -1065,6 +1076,13 @@ class MaterializedLiteral : public Expression {
   friend class ArrayLiteralBoilerplateBuilder;
   friend class ObjectLiteralBoilerplateBuilder;
 };
+
+// Hashmap from literals to a value.
+template <typename Value>
+using LiteralHashMap =
+    absl::flat_hash_map<Literal*, Value, Literal::PtrHasher,
+                        Literal::PtrMatcher,
+                        ZoneAllocator<std::pair<const Literal*, Value>>>;
 
 // Node for capturing a regexp literal.
 class RegExpLiteral final : public MaterializedLiteral {

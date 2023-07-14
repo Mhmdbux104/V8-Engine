@@ -33,15 +33,10 @@ namespace internal {
 //       use. Because a Variable holding a handle with the same location exists
 //       this is ensured.
 
-static_assert(sizeof(VariableMap) == (sizeof(void*) + 2 * sizeof(uint32_t) +
-                                      sizeof(ZoneAllocationPolicy)),
-              "Empty base optimization didn't kick in for VariableMap");
-
-VariableMap::VariableMap(Zone* zone)
-    : ZoneHashMap(8, ZoneAllocationPolicy(zone)) {}
+VariableMap::VariableMap(Zone* zone) : map_(8, zone) {}
 
 VariableMap::VariableMap(const VariableMap& other, Zone* zone)
-    : ZoneHashMap(other, ZoneAllocationPolicy(zone)) {}
+    : map_(other.map_, zone) {}
 
 Variable* VariableMap::Declare(Zone* zone, Scope* scope,
                                const AstRawString* name, VariableMode mode,
@@ -49,46 +44,48 @@ Variable* VariableMap::Declare(Zone* zone, Scope* scope,
                                InitializationFlag initialization_flag,
                                MaybeAssignedFlag maybe_assigned_flag,
                                IsStaticFlag is_static_flag, bool* was_added) {
-  DCHECK_EQ(zone, allocator().zone());
-  // AstRawStrings are unambiguous, i.e., the same string is always represented
-  // by the same AstRawString*.
-  // FIXME(marja): fix the type of Lookup.
-  Entry* p = ZoneHashMap::LookupOrInsert(const_cast<AstRawString*>(name),
-                                         name->Hash());
-  *was_added = p->value == nullptr;
-  if (*was_added) {
-    // The variable has not been declared yet -> insert it.
-    DCHECK_EQ(name, p->key);
-    Variable* variable =
-        zone->New<Variable>(scope, name, mode, kind, initialization_flag,
-                            maybe_assigned_flag, is_static_flag);
-    p->value = variable;
-  }
-  return reinterpret_cast<Variable*>(p->value);
+  DCHECK_EQ(zone, this->zone());
+  DCHECK(is_valid_);
+  *was_added = false;
+  return map_
+      .lazy_emplace(name,
+                    [&](const MapImpl::constructor& cstr) {
+                      *was_added = true;
+                      Variable* var = zone->New<Variable>(
+                          scope, name, mode, kind, initialization_flag,
+                          maybe_assigned_flag, is_static_flag);
+                      cstr(name, var);
+                    })
+      ->second;
 }
 
 void VariableMap::Remove(Variable* var) {
+  DCHECK(is_valid_);
   const AstRawString* name = var->raw_name();
-  ZoneHashMap::Remove(const_cast<AstRawString*>(name), name->Hash());
+  map_.erase(name);
 }
 
 void VariableMap::Add(Variable* var) {
+  DCHECK(is_valid_);
   const AstRawString* name = var->raw_name();
-  Entry* p = ZoneHashMap::LookupOrInsert(const_cast<AstRawString*>(name),
-                                         name->Hash());
-  DCHECK_NULL(p->value);
-  DCHECK_EQ(name, p->key);
-  p->value = var;
+  auto insert_result = map_.emplace(name, var);
+  DCHECK(insert_result.second);
+  USE(insert_result);
 }
 
-Variable* VariableMap::Lookup(const AstRawString* name) {
-  Entry* p = ZoneHashMap::Lookup(const_cast<AstRawString*>(name), name->Hash());
-  if (p != nullptr) {
-    DCHECK(reinterpret_cast<const AstRawString*>(p->key) == name);
-    DCHECK_NOT_NULL(p->value);
-    return reinterpret_cast<Variable*>(p->value);
-  }
-  return nullptr;
+Variable* VariableMap::Lookup(const AstRawString* name) const {
+  DCHECK(is_valid_);
+  auto find_result = map_.find(name);
+  if (find_result == map_.end()) return nullptr;
+  return find_result->second;
+}
+
+void VariableMap::Invalidate() {
+#ifdef DEBUG
+  DCHECK(is_valid_);
+  is_valid_ = false;
+#endif
+  map_ = MapImpl(MapImpl::allocator_type());
 }
 
 // ----------------------------------------------------------------------------
@@ -850,7 +847,7 @@ Scope* Scope::FinalizeBlockScope() {
   DCHECK_NE(sibling_, this);
 #endif
 
-  if (variables_.occupancy() > 0 ||
+  if (variables_.size() > 0 ||
       (is_declaration_scope() &&
        AsDeclarationScope()->sloppy_eval_can_extend_vars())) {
     return this;
@@ -1338,9 +1335,8 @@ Declaration* DeclarationScope::CheckConflictingVarDeclarations(
 const AstRawString* Scope::FindVariableDeclaredIn(Scope* scope,
                                                   VariableMode mode_limit) {
   const VariableMap& variables = scope->variables_;
-  for (ZoneHashMap::Entry* p = variables.Start(); p != nullptr;
-       p = variables.Next(p)) {
-    const AstRawString* name = static_cast<const AstRawString*>(p->key);
+  for (const auto& entry : variables) {
+    const AstRawString* name = static_cast<const AstRawString*>(entry.first);
     Variable* var = LookupLocal(name);
     if (var != nullptr && var->mode() <= mode_limit) return name;
   }
@@ -1771,9 +1767,8 @@ void DeclarationScope::RewriteReplGlobalVariables() {
   DCHECK(is_script_scope());
   if (!is_repl_mode_scope()) return;
 
-  for (VariableMap::Entry* p = variables_.Start(); p != nullptr;
-       p = variables_.Next(p)) {
-    Variable* var = reinterpret_cast<Variable*>(p->value);
+  for (const auto& entry : variables_) {
+    Variable* var = reinterpret_cast<Variable*>(entry.second);
     var->RewriteLocationForRepl();
   }
 }
@@ -1865,8 +1860,8 @@ void PrintVar(int indent, Variable* var) {
 void PrintMap(int indent, const char* label, VariableMap* map, bool locals,
               Variable* function_var) {
   bool printed_label = false;
-  for (VariableMap::Entry* p = map->Start(); p != nullptr; p = map->Next(p)) {
-    Variable* var = reinterpret_cast<Variable*>(p->value);
+  for (const auto& entry : *map) {
+    Variable* var = reinterpret_cast<Variable*>(entry.second);
     if (var == function_var) continue;
     bool local = !IsDynamicVariableMode(var->mode());
     if ((locals ? local : !local) &&
@@ -1986,7 +1981,7 @@ void Scope::Print(int n) {
     }
   }
 
-  if (variables_.occupancy() > 0) {
+  if (variables_.size() > 0) {
     PrintMap(n1, "// local vars:\n", &variables_, true, function);
     PrintMap(n1, "// dynamic vars:\n", &variables_, false, function);
   }
@@ -2379,7 +2374,7 @@ bool Scope::ResolveVariablesRecursively(Scope* end) {
   // unresolved references remaining, they just need to be resolved in outer
   // scopes.
   if (WasLazilyParsed(this)) {
-    DCHECK_EQ(variables_.occupancy(), 0);
+    DCHECK_EQ(variables_.size(), 0);
     // Resolve in all parsed scopes except for the script scope.
     if (!end->is_script_scope()) end = end->outer_scope();
 
@@ -3009,7 +3004,7 @@ VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
   PrivateNameScopeIterator private_name_scope_iter(this);
   private_name_scope_iter.Next();
   UnresolvedList& unresolved = rare_data->unresolved_private_names;
-  bool has_private_names = rare_data->private_name_map.capacity() > 0;
+  bool has_private_names = rare_data->private_name_map.size() > 0;
 
   // If the class itself does not have private names, nor does it have
   // an outer private name scope, then we are certain any private name access

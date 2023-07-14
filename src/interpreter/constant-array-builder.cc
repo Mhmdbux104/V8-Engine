@@ -4,6 +4,8 @@
 
 #include "src/interpreter/constant-array-builder.h"
 
+#include <bits/stdint-uintn.h>
+
 #include <cmath>
 #include <functional>
 #include <set>
@@ -130,8 +132,7 @@ STATIC_CONST_MEMBER_DEFINITION const size_t
     ConstantArrayBuilder::k32BitCapacity;
 
 ConstantArrayBuilder::ConstantArrayBuilder(Zone* zone)
-    : constants_map_(16, base::KeyEqualityMatcher<intptr_t>(),
-                     ZoneAllocationPolicy(zone)),
+    : constants_map_(16, zone),
       smi_map_(zone),
       smi_pairs_(zone),
       heap_number_map_(zone) {
@@ -240,26 +241,35 @@ size_t ConstantArrayBuilder::Insert(double number) {
 }
 
 size_t ConstantArrayBuilder::Insert(const AstRawString* raw_string) {
+  ConstantMapKey key{reinterpret_cast<intptr_t>(raw_string),
+                     raw_string->Hash()};
   return constants_map_
-      .LookupOrInsert(reinterpret_cast<intptr_t>(raw_string),
-                      raw_string->Hash(),
-                      [&]() { return AllocateIndex(Entry(raw_string)); })
+      .lazy_emplace(key,
+                    [&](const auto& cstr) {
+                      cstr(key.key, key.hash, AllocateIndex(Entry(raw_string)));
+                    })
       ->value;
 }
 
 size_t ConstantArrayBuilder::Insert(AstBigInt bigint) {
+  ConstantMapKey key{reinterpret_cast<intptr_t>(bigint.c_str()),
+                     static_cast<uint32_t>(base::hash_value(bigint.c_str()))};
   return constants_map_
-      .LookupOrInsert(reinterpret_cast<intptr_t>(bigint.c_str()),
-                      static_cast<uint32_t>(base::hash_value(bigint.c_str())),
-                      [&]() { return AllocateIndex(Entry(bigint)); })
+      .lazy_emplace(key,
+                    [&](const auto& cstr) {
+                      cstr(key.key, key.hash, AllocateIndex(Entry(bigint)));
+                    })
       ->value;
 }
 
 size_t ConstantArrayBuilder::Insert(const Scope* scope) {
+  ConstantMapKey key{reinterpret_cast<intptr_t>(scope),
+                     static_cast<uint32_t>(base::hash_value(scope))};
   return constants_map_
-      .LookupOrInsert(reinterpret_cast<intptr_t>(scope),
-                      static_cast<uint32_t>(base::hash_value(scope)),
-                      [&]() { return AllocateIndex(Entry(scope)); })
+      .lazy_emplace(key,
+                    [&](const auto& cstr) {
+                      cstr(key.key, key.hash, AllocateIndex(Entry(scope)));
+                    })
       ->value;
 }
 

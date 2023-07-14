@@ -7,9 +7,9 @@
 #include <cmath>  // For isfinite.
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
 #include "src/ast/prettyprinter.h"
 #include "src/ast/scopes.h"
-#include "src/base/hashmap.h"
 #include "src/base/logging.h"
 #include "src/base/numbers/double.h"
 #include "src/builtins/builtins-constructor.h"
@@ -28,6 +28,7 @@
 #include "src/objects/property-details.h"
 #include "src/objects/property.h"
 #include "src/strings/string-stream.h"
+#include "src/zone/zone-allocator.h"
 #include "src/zone/zone-list-inl.h"
 
 namespace v8 {
@@ -54,9 +55,7 @@ static const char* NameForNativeContextIntrinsicIndex(uint32_t idx) {
   return "UnknownIntrinsicIndex";
 }
 
-void AstNode::Print(Isolate* isolate) {
-  AstPrinter::PrintOut(isolate, this);
-}
+void AstNode::Print(Isolate* isolate) { AstPrinter::PrintOut(isolate, this); }
 
 #endif  // DEBUG
 
@@ -332,9 +331,7 @@ void ObjectLiteral::CalculateEmitStore(Zone* zone) {
   const auto GETTER = ObjectLiteral::Property::GETTER;
   const auto SETTER = ObjectLiteral::Property::SETTER;
 
-  CustomMatcherZoneHashMap table(Literal::Match,
-                                 ZoneHashMap::kDefaultHashMapCapacity,
-                                 ZoneAllocationPolicy(zone));
+  auto table = LiteralHashMap<Property*>(zone);
   for (int i = properties()->length() - 1; i >= 0; i--) {
     ObjectLiteral::Property* property = properties()->at(i);
     if (property->is_computed_name()) continue;
@@ -342,11 +339,11 @@ void ObjectLiteral::CalculateEmitStore(Zone* zone) {
     Literal* literal = property->key()->AsLiteral();
     DCHECK(!literal->IsNullLiteral());
 
-    uint32_t hash = literal->Hash();
-    ZoneHashMap::Entry* entry = table.LookupOrInsert(literal, hash);
-    if (entry->value == nullptr) {
-      entry->value = property;
-    } else {
+    auto emplace_result = table.emplace(literal, property);
+    bool was_added = emplace_result.second;
+    LiteralHashMap<Property*>::iterator entry = emplace_result.first;
+
+    if (!was_added) {
       // We already have a later definition of this property, so we don't need
       // to emit a store for the current one.
       //
@@ -361,15 +358,14 @@ void ObjectLiteral::CalculateEmitStore(Zone* zone) {
       // current definition is a complementary accessor (here, a setter), then
       // we still must emit a store for the current definition.
 
-      auto later_kind =
-          static_cast<ObjectLiteral::Property*>(entry->value)->kind();
+      auto later_kind = entry->second->kind();
       bool complementary_accessors =
           (property->kind() == GETTER && later_kind == SETTER) ||
           (property->kind() == SETTER && later_kind == GETTER);
       if (!complementary_accessors) {
         property->set_emit_store(false);
         if (later_kind == GETTER || later_kind == SETTER) {
-          entry->value = property;
+          entry->second = property;
         }
       }
     }
@@ -1118,7 +1114,7 @@ bool Literal::ToBooleanIsTrue() const {
   UNREACHABLE();
 }
 
-uint32_t Literal::Hash() {
+uint32_t Literal::Hash() const {
   uint32_t index;
   if (AsArrayIndex(&index)) {
     // Treat array indices as numbers, so that array indices are de-duped
@@ -1130,9 +1126,7 @@ uint32_t Literal::Hash() {
 }
 
 // static
-bool Literal::Match(void* a, void* b) {
-  Literal* x = static_cast<Literal*>(a);
-  Literal* y = static_cast<Literal*>(b);
+bool Literal::Match(const Literal* x, const Literal* y) {
   uint32_t index_x;
   uint32_t index_y;
   if (x->AsArrayIndex(&index_x)) {

@@ -7,14 +7,15 @@
 
 #include <numeric>
 
+#include "absl/container/flat_hash_map.h"
+#include "src/ast/ast-value-factory.h"
 #include "src/ast/ast.h"
 #include "src/base/compiler-specific.h"
-#include "src/base/hashmap.h"
 #include "src/base/pointer-with-payload.h"
 #include "src/base/threaded-list.h"
 #include "src/common/globals.h"
 #include "src/objects/function-kind.h"
-#include "src/zone/zone-hashmap.h"
+#include "src/zone/zone-allocator.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
@@ -48,18 +49,13 @@ using UnresolvedList =
     base::ThreadedList<VariableProxy, VariableProxy::UnresolvedNext>;
 
 // A hash map to support fast variable declaration and lookup.
-class VariableMap : public ZoneHashMap {
+class VariableMap {
  public:
   explicit VariableMap(Zone* zone);
   VariableMap(const VariableMap& other, Zone* zone);
 
-  VariableMap(VariableMap&& other) V8_NOEXCEPT : ZoneHashMap(std::move(other)) {
-  }
-
-  VariableMap& operator=(VariableMap&& other) V8_NOEXCEPT {
-    static_cast<ZoneHashMap&>(*this) = std::move(other);
-    return *this;
-  }
+  VariableMap(VariableMap&& other) V8_NOEXCEPT = default;
+  VariableMap& operator=(VariableMap&& other) V8_NOEXCEPT = default;
 
   Variable* Declare(Zone* zone, Scope* scope, const AstRawString* name,
                     VariableMode mode, VariableKind kind,
@@ -67,11 +63,42 @@ class VariableMap : public ZoneHashMap {
                     MaybeAssignedFlag maybe_assigned_flag,
                     IsStaticFlag is_static_flag, bool* was_added);
 
-  V8_EXPORT_PRIVATE Variable* Lookup(const AstRawString* name);
+  V8_EXPORT_PRIVATE Variable* Lookup(const AstRawString* name) const;
   void Remove(Variable* var);
   void Add(Variable* var);
 
-  Zone* zone() const { return allocator().zone(); }
+  void Invalidate();
+
+  Variable* GetSingleValue() const {
+    DCHECK_EQ(map_.size(), 1);
+    return map_.begin()->second;
+  }
+
+  int size() const { return static_cast<int>(map_.size()); }
+
+  Zone* zone() const { return map_.get_allocator().zone(); }
+
+  auto begin() const { return map_.begin(); }
+  auto end() const { return map_.end(); }
+
+ private:
+  // AstRawStrings are unambiguous, i.e., the same string is always represented
+  // by the same AstRawString*, so use the pointers as keys for the variable
+  // map.
+  //
+  // absl::flat_hash_map from string to variable, with:
+  //   * default hasher (hash raw string pointer value.),
+  //   * default key equality (compare raw pointers),
+  //   * Zone allocator.
+  using MapImpl = absl::flat_hash_map<
+      const AstRawString*, Variable*, AstStringTableHash,
+      absl::flat_hash_map<const AstRawString*, Variable*>::key_equal,
+      ZoneAllocator<std::pair<const AstRawString*, Variable*>>>;
+
+  MapImpl map_;
+#ifdef DEBUG
+  bool is_valid_ = true;
+#endif
 };
 
 // Global invariants after AST construction: Each reference (i.e. identifier)
@@ -462,7 +489,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   Variable* catch_variable() const {
     DCHECK(is_catch_scope());
     DCHECK_EQ(1, num_var());
-    return static_cast<Variable*>(variables_.Start()->value);
+    return static_cast<Variable*>(variables_.GetSingleValue());
   }
 
   bool ShouldBanArguments();
@@ -553,7 +580,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     return scope_info_;
   }
 
-  int num_var() const { return variables_.occupancy(); }
+  int num_var() const { return variables_.size(); }
 
   // ---------------------------------------------------------------------------
   // Debugging.
@@ -1080,9 +1107,8 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   void MakeParametersNonSimple() {
     SetHasNonSimpleParameters();
-    for (ZoneHashMap::Entry* p = variables_.Start(); p != nullptr;
-         p = variables_.Next(p)) {
-      Variable* var = reinterpret_cast<Variable*>(p->value);
+    for (const auto& entry : variables_) {
+      Variable* var = reinterpret_cast<Variable*>(entry.second);
       if (var->is_parameter()) var->MakeParameterNonSimple();
     }
   }
