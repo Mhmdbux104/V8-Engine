@@ -39,6 +39,30 @@
       },
       "revId": "656602603effac413c9baeeb4dd9d51bc56e3f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0308698_b00704af",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T09:44:41Z",
+      "side": 1,
+      "message": "For the cases related to Scavenger I wanted to check that if IsMarking is true then it has to be major marking (as a sanity check since without MinorMS IsMarking should be equivalent to IsMajorMarking).",
+      "parentUuid": "2082046a_92c4c986",
+      "range": {
+        "startLine": 630,
+        "startChar": 16,
+        "endLine": 630,
+        "endChar": 25
+      },
+      "revId": "656602603effac413c9baeeb4dd9d51bc56e3f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
