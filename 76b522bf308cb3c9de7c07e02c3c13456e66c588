@@ -159,6 +159,30 @@
       },
       "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3626cd_67a2bb99",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T21:00:06Z",
+      "side": 1,
+      "message": "We can keep the current approach if it\u0027s meant to go away anyway.\n\nHowever: `dead_marked_bytes_` is what we subtract from `main_thread_marked_bytes_` in `UpdateMarkedBytesAfterScavenge`, so regardless of whether it\u0027s an overapproximation or not, \"ignoring\" it for the sake of the computation here (which is what I was aiming for by re-adding it in line 73) would imo make the progress calculation actually more accurate (since we would know the actually new marked bytes since the last step regardless of any substractions).",
+      "parentUuid": "c45d6524_c704ed1a",
+      "range": {
+        "startLine": 78,
+        "startChar": 35,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
