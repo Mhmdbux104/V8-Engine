@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856d4763_c0fb92df",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-14T11:00:53Z",
+      "side": 1,
+      "message": "An alternative replacement should be\n`return zone()-\u003eCloneVector(base::VectorOf(str.c_str(), str.size()));`\nwhich should be fine if `std::uninitialized_copy\u003cchar\u003e` is just as fast as `std::string::copy`.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 1
+      },
+      "revId": "7d79490fa9c7fb782ec4daf3ee7212d343da11c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
