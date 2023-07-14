@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "698fc35d_7833becb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-14T09:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f8ce20_19dcde38",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e6ba4308_e03b2648",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 15
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e4c5ccc_d1628bbc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5082,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-14T09:01:31Z",
+      "side": 1,
+      "message": "I am not sure I understand why this is neccessary. it seems to me that we should only end up in the `if_handler` case, if we have an actual result here? what am I missing? or was the old version already buggy?",
+      "parentUuid": "6f64030e_40c8d3da",
+      "range": {
+        "startLine": 5082,
+        "startChar": 28,
+        "endLine": 5082,
+        "endChar": 51
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "632b330a_b62cf516",
         "filename": "src/ic/ic.cc",
         "patchSetId": 15
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-13T15:24:35Z",
       "side": 1,
       "message": "This shouldn\u0027t be here.",
+      "range": {
+        "startLine": 3130,
+        "startChar": 46,
+        "endLine": 3130,
+        "endChar": 77
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31deb58_d4ed2843",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-14T09:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632b330a_b62cf516",
       "range": {
         "startLine": 3130,
         "startChar": 46,
@@ -229,6 +301,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9279148_47f37f5f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3138,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-14T09:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1334a941_e3d27c35",
+      "range": {
+        "startLine": 3138,
+        "startChar": 17,
+        "endLine": 3138,
+        "endChar": 51
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "791832f5_c3411236",
@@ -242,6 +338,30 @@
       "writtenOn": "2023-07-13T15:24:35Z",
       "side": 1,
       "message": "Please add a comment about what does this case mean.",
+      "range": {
+        "startLine": 3143,
+        "startChar": 6,
+        "endLine": 3143,
+        "endChar": 56
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bb4318_90819d98",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-14T09:01:31Z",
+      "side": 1,
+      "message": "actually good point. no need to go not-supported here. different map is fine.",
+      "parentUuid": "791832f5_c3411236",
       "range": {
         "startLine": 3143,
         "startChar": 6,
@@ -269,6 +389,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a58616_a21c7996",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3227,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-14T09:01:31Z",
+      "side": 1,
+      "message": "superseded by the new kEmptyObject case.",
+      "parentUuid": "fedaf7bf_19832c9b",
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e52ae2c_03087e85",
@@ -282,6 +420,30 @@
       "writtenOn": "2023-07-13T15:24:35Z",
       "side": 1,
       "message": "Idea for follow-up CL: it would be nicer and more inline with the rest of the IC system to name this as `const MaybeObjectHandle\u0026 handler` and create the handler on the caller side. The handler creation code could live in `handler-configuration.h`.\n\nWe might",
+      "range": {
+        "startLine": 882,
+        "startChar": 28,
+        "endLine": 882,
+        "endChar": 72
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ee168f_af230b1b",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-14T09:01:31Z",
+      "side": 1,
+      "message": "well, if I am already here, let\u0027s fix this as well.",
+      "parentUuid": "1e52ae2c_03087e85",
       "range": {
         "startLine": 882,
         "startChar": 28,
