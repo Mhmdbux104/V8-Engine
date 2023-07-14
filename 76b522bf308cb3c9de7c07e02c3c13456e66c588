@@ -111,6 +111,30 @@
       },
       "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0274bc23_ca3f1aac",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T14:17:05Z",
+      "side": 1,
+      "message": "I assume a `dead_marked_bytes_` counter that is reset when we start incremental marking and incremented whenever we call `UpdateMarkedBytesAfterScavenge`, and ;ine 73 above would be `const size_t actual_marked_bytes \u003d GetOverallMarkedBytes() + dead_marked_bytes_`. We will also need to stash `dead_marked_bytes_` in `current_step_`. I think that would make the accounting here truly monotonic.",
+      "parentUuid": "6d795430_b2bdd9d6",
+      "range": {
+        "startLine": 78,
+        "startChar": 35,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
