@@ -260,43 +260,6 @@ MarkBit MarkBit::From(HeapObject heap_object) {
   return MarkingBitmap::MarkBitFromAddress(heap_object.ptr());
 }
 
-// static
-template <>
-inline bool Marking::TryMark<AccessMode::NON_ATOMIC>(const HeapObject object) {
-  return MarkBit::From(object).Set<AccessMode::NON_ATOMIC>();
-}
-
-// static
-template <>
-inline bool Marking::TryMark<AccessMode::ATOMIC>(const HeapObject object) {
-  return MarkBit::From(object).Set<AccessMode::ATOMIC>();
-}
-
-// static
-template <>
-inline bool Marking::IsMarked<AccessMode::NON_ATOMIC>(const HeapObject object) {
-  return MarkBit::From(object).Get<AccessMode::NON_ATOMIC>();
-}
-
-// static
-template <>
-inline bool Marking::IsMarked<AccessMode::ATOMIC>(const HeapObject object) {
-  return MarkBit::From(object).Get<AccessMode::ATOMIC>();
-}
-
-// static
-template <>
-inline bool Marking::IsUnmarked<AccessMode::NON_ATOMIC>(
-    const HeapObject object) {
-  return !Marking::IsMarked<AccessMode::NON_ATOMIC>(object);
-}
-
-// static
-template <>
-inline bool Marking::IsUnmarked<AccessMode::ATOMIC>(const HeapObject object) {
-  return !Marking::IsMarked<AccessMode::ATOMIC>(object);
-}
-
 LiveObjectRange::iterator::iterator() : cage_base_(kNullAddress) {}
 
 LiveObjectRange::iterator::iterator(const Page* page)

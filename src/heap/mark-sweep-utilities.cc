@@ -111,7 +111,7 @@ void ExternalStringTableCleanerVisitor<mode>::VisitRootPointers(
     HeapObject heap_object = HeapObject::cast(o);
     // MinorMS doesn't update the young strings set and so it may contain
     // strings that are already in old space.
-    if (Marking::IsMarked<AccessMode::NON_ATOMIC>(heap_object)) continue;
+    if (ObjectMarking::IsMarked<AccessMode::NON_ATOMIC>(heap_object)) continue;
     if ((mode == ExternalStringTableCleaningMode::kYoungOnly) &&
         !Heap::InYoungGeneration(heap_object))
       continue;

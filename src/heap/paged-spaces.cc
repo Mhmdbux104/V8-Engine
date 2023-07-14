@@ -509,8 +509,9 @@ void PagedSpaceBase::FreeLinearAllocationArea() {
   SetTopAndLimit(kNullAddress, kNullAddress, kNullAddress);
   DCHECK_GE(current_limit, current_top);
 
-  DCHECK_IMPLIES(current_limit - current_top >= 2 * kTaggedSize,
-                 Marking::IsUnmarked(HeapObject::FromAddress(current_top)));
+  DCHECK_IMPLIES(
+      current_limit - current_top >= 2 * kTaggedSize,
+      ObjectMarking::IsUnmarked(HeapObject::FromAddress(current_top)));
   Free(current_top, current_max_limit - current_top,
        SpaceAccountingMode::kSpaceAccounted);
 }

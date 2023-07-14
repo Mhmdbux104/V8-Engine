@@ -147,8 +147,7 @@ class YoungGenerationMarkingVerifier : public MarkingVerifierBase {
 YoungGenerationMainMarkingVisitor::YoungGenerationMainMarkingVisitor(
     Isolate* isolate, MarkingWorklists::Local* worklists_local,
     EphemeronRememberedSet::TableList::Local* ephemeron_table_list_local)
-    : YoungGenerationMarkingVisitorBase<YoungGenerationMainMarkingVisitor,
-                                        MarkingState>(
+    : YoungGenerationMarkingVisitorBase<YoungGenerationMainMarkingVisitor>(
           isolate, worklists_local, ephemeron_table_list_local,
           &local_pretenuring_feedback_),
       local_pretenuring_feedback_(PretenuringHandler::kInitialFeedbackCapacity),
@@ -653,7 +652,7 @@ void MinorMarkSweepCollector::ClearNonLiveReferences() {
           table.RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i)));
       HeapObject key = key_slot.ToHeapObject();
       if (Heap::InYoungGeneration(key) &&
-          Marking::IsUnmarked<AccessMode::NON_ATOMIC>(key)) {
+          ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(key)) {
         table.RemoveEntry(i);
       }
     }
@@ -680,7 +679,7 @@ void MinorMarkSweepCollector::ClearNonLiveReferences() {
       // MinorMS only promotes pages after clearing non-live references.
       if (!Heap::InYoungGeneration(key)) {
         iti = indices.erase(iti);
-      } else if (Marking::IsUnmarked<AccessMode::NON_ATOMIC>(key)) {
+      } else if (ObjectMarking::IsUnmarked<AccessMode::NON_ATOMIC>(key)) {
         table.RemoveEntry(InternalIndex(*iti));
         iti = indices.erase(iti);
       } else {
@@ -877,7 +876,7 @@ void MinorMarkSweepCollector::DrainMarkingWorklist() {
       DCHECK(!heap_object.IsFreeSpaceOrFiller(cage_base));
       DCHECK(heap_object.IsHeapObject());
       DCHECK(heap_->Contains(heap_object));
-      DCHECK(Marking::IsMarked<AccessMode::NON_ATOMIC>(heap_object));
+      DCHECK(ObjectMarking::IsMarked<AccessMode::NON_ATOMIC>(heap_object));
       // Maps won't change in the atomic pause, so the map can be read without
       // atomics.
       Map map = Map::cast(*heap_object.map_slot());
