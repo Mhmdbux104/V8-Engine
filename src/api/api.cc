@@ -10452,7 +10452,7 @@ String::Utf8Value::Utf8Value(v8::Isolate* v8_isolate, v8::Local<v8::Value> obj)
   Local<String> str;
   if (!obj->ToString(context).ToLocal(&str)) return;
   length_ = str->Utf8Length(v8_isolate);
-  str_ = i::NewArray<char>(length_ + 1);
+  str_ = i::AllocateArray<char>(length_ + 1);
   str->WriteUtf8(v8_isolate, str_);
 }
 
@@ -10469,7 +10469,7 @@ String::Value::Value(v8::Isolate* v8_isolate, v8::Local<v8::Value> obj)
   Local<String> str;
   if (!obj->ToString(context).ToLocal(&str)) return;
   length_ = str->Length();
-  str_ = i::NewArray<uint16_t>(length_ + 1);
+  str_ = i::AllocateArray<uint16_t>(length_ + 1);
   str->Write(v8_isolate, str_);
 }
 

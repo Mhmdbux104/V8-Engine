@@ -574,12 +574,12 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
       loop_headers_to_peel_(bytecode().length(), zone()),
       call_frequency_(call_frequency),
       // Add an extra jump_target slot for the inline exit if needed.
-      jump_targets_(zone()->NewArray<BasicBlockRef>(bytecode().length() +
-                                                    (is_inline() ? 1 : 0))),
+      jump_targets_(zone()->AllocateArray<BasicBlockRef>(
+          bytecode().length() + (is_inline() ? 1 : 0))),
       // Overallocate merge_states_ by one to allow always looking up the
       // next offset. This overallocated slot can also be used for the inline
       // exit when needed.
-      merge_states_(zone()->NewArray<MergePointInterpreterFrameState*>(
+      merge_states_(zone()->AllocateArray<MergePointInterpreterFrameState*>(
           bytecode().length() + 1)),
       current_interpreter_frame_(
           *compilation_unit_,
@@ -5439,7 +5439,8 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
       compilation_unit_->shared_function_info()
           .internal_formal_parameter_count_without_receiver();
   if (arg_count != formal_parameter_count) {
-    inlined_arguments_.emplace(zone()->NewVector<ValueNode*>(arg_count + 1));
+    inlined_arguments_.emplace(
+        zone()->AllocateVector<ValueNode*>(arg_count + 1));
     (*inlined_arguments_)[0] = receiver;
     for (int i = 0; i < arg_count; i++) {
       (*inlined_arguments_)[i + 1] = args[i];
@@ -7375,7 +7376,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
 
         int construct_arg_count = static_cast<int>(args.count());
         base::Vector<ValueNode*> construct_arguments_without_receiver =
-            zone()->NewVector<ValueNode*>(construct_arg_count);
+            zone()->AllocateVector<ValueNode*>(construct_arg_count);
         for (int i = 0; i < construct_arg_count; i++) {
           construct_arguments_without_receiver[i] = args[i];
         }
@@ -8027,7 +8028,7 @@ FastObject::FastObject(compiler::JSFunctionRef constructor, Zone* zone,
           constructor);
   inobject_properties = prediction.inobject_property_count();
   instance_size = prediction.instance_size();
-  fields = zone->NewArray<FastField>(inobject_properties);
+  fields = zone->AllocateArray<FastField>(inobject_properties);
   ClearFields();
   elements = FastFixedArray();
 }
@@ -9146,7 +9147,7 @@ void MaglevGraphBuilder::VisitSwitchOnSmiNoFeedback() {
   if (offsets.size() == 0) return;
 
   int case_value_base = (*offsets.begin()).case_value;
-  BasicBlockRef* targets = zone()->NewArray<BasicBlockRef>(offsets.size());
+  BasicBlockRef* targets = zone()->AllocateArray<BasicBlockRef>(offsets.size());
   for (interpreter::JumpTableTargetOffset offset : offsets) {
     BasicBlockRef* ref = &targets[offset.case_value - case_value_base];
     new (ref) BasicBlockRef(&jump_targets_[offset.target_offset]);
@@ -9484,7 +9485,7 @@ void MaglevGraphBuilder::VisitSwitchOnGeneratorState() {
 
   // Switch on generator state.
   int case_value_base = (*offsets.begin()).case_value;
-  BasicBlockRef* targets = zone()->NewArray<BasicBlockRef>(offsets.size());
+  BasicBlockRef* targets = zone()->AllocateArray<BasicBlockRef>(offsets.size());
   for (interpreter::JumpTableTargetOffset offset : offsets) {
     BasicBlockRef* ref = &targets[offset.case_value - case_value_base];
     new (ref) BasicBlockRef(&jump_targets_[offset.target_offset]);

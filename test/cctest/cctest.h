@@ -355,7 +355,7 @@ class LocalContext {
 
 static inline uint16_t* AsciiToTwoByteString(const char* source) {
   size_t array_length = strlen(source) + 1;
-  uint16_t* converted = i::NewArray<uint16_t>(array_length);
+  uint16_t* converted = i::AllocateArray<uint16_t>(array_length);
   for (size_t i = 0; i < array_length; i++) converted[i] = source[i];
   return converted;
 }
@@ -363,7 +363,7 @@ static inline uint16_t* AsciiToTwoByteString(const char* source) {
 static inline uint16_t* AsciiToTwoByteString(const char16_t* source,
                                              size_t* length_out = nullptr) {
   size_t array_length = std::char_traits<char16_t>::length(source) + 1;
-  uint16_t* converted = i::NewArray<uint16_t>(array_length);
+  uint16_t* converted = i::AllocateArray<uint16_t>(array_length);
   for (size_t i = 0; i < array_length; i++) converted[i] = source[i];
   if (length_out != nullptr) *length_out = array_length - 1;
   return converted;

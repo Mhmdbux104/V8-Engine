@@ -774,7 +774,7 @@ MaybeHandle<Object> RegExpImpl::IrregexpExec(
 
   int32_t* output_registers = nullptr;
   if (required_registers > Isolate::kJSRegexpStaticOffsetsVectorSize) {
-    output_registers = NewArray<int32_t>(required_registers);
+    output_registers = AllocateArray<int32_t>(required_registers);
   }
   std::unique_ptr<int32_t[]> auto_release(output_registers);
   if (output_registers == nullptr) {
@@ -1107,7 +1107,7 @@ RegExpGlobalCache::RegExpGlobalCache(Handle<JSRegExp> regexp,
   max_matches_ = register_array_size_ / registers_per_match_;
 
   if (register_array_size_ > Isolate::kJSRegexpStaticOffsetsVectorSize) {
-    register_array_ = NewArray<int32_t>(register_array_size_);
+    register_array_ = AllocateArray<int32_t>(register_array_size_);
   } else {
     register_array_ = isolate->jsregexp_static_offsets_vector();
   }

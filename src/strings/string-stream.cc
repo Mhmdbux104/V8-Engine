@@ -19,7 +19,7 @@ namespace internal {
 static const int kMentionedObjectCacheMaxSize = 256;
 
 char* HeapStringAllocator::allocate(unsigned bytes) {
-  space_ = NewArray<char>(bytes);
+  space_ = AllocateArray<char>(bytes);
   return space_;
 }
 
@@ -222,7 +222,7 @@ void StringStream::PrintObject(Object o) {
 }
 
 std::unique_ptr<char[]> StringStream::ToCString() const {
-  char* str = NewArray<char>(length_ + 1);
+  char* str = AllocateArray<char>(length_ + 1);
   MemCopy(str, buffer_, length_);
   str[length_] = '\0';
   return std::unique_ptr<char[]>(str);
@@ -457,7 +457,7 @@ char* HeapStringAllocator::grow(unsigned* bytes) {
   if (new_bytes <= *bytes) {
     return space_;
   }
-  char* new_space = NewArray<char>(new_bytes);
+  char* new_space = AllocateArray<char>(new_bytes);
   if (new_space == nullptr) {
     return space_;
   }

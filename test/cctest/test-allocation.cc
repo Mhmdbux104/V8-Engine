@@ -74,7 +74,8 @@ void OnMallocedOperatorNewOOM(const char* location, const char* message) {
 
 void OnNewArrayOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure()) exit(strcmp(location, "NewArray"));
+  if (DidCallOnCriticalMemoryPressure())
+    exit(strcmp(location, "AllocateArray"));
   exit(1);
 }
 
@@ -139,9 +140,9 @@ TEST_WITH_PLATFORM(MallocedOperatorNewOOM, AllocationPlatform) {
 TEST_WITH_PLATFORM(NewArrayOOM, AllocationPlatform) {
   CHECK(!platform.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnNewArrayOOM);
-  // On failure, this won't return, since a NewArray failure is fatal.
+  // On failure, this won't return, since a AllocateArray failure is fatal.
   // In that case, behavior is checked in OnNewArrayOOM before exit.
-  int8_t* result = v8::internal::NewArray<int8_t>(GetHugeMemoryAmount());
+  int8_t* result = v8::internal::AllocateArray<int8_t>(GetHugeMemoryAmount());
   // On a few systems, allocation somehow succeeds.
   CHECK_EQ(result == nullptr, platform.oom_callback_called);
 }

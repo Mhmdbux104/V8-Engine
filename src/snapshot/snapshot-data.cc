@@ -12,7 +12,7 @@ namespace internal {
 
 void SerializedData::AllocateData(uint32_t size) {
   DCHECK(!owns_data_);
-  data_ = NewArray<uint8_t>(size);
+  data_ = AllocateArray<uint8_t>(size);
   size_ = size;
   owns_data_ = true;
 }

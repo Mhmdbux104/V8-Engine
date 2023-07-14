@@ -308,7 +308,7 @@ bool JsonStringifier::InitializeGap(Handle<Object> gap) {
     Handle<String> gap_string = Handle<String>::cast(gap);
     if (gap_string->length() > 0) {
       int gap_length = std::min(gap_string->length(), 10);
-      gap_ = NewArray<base::uc16>(gap_length + 1);
+      gap_ = AllocateArray<base::uc16>(gap_length + 1);
       String::WriteToFlat(*gap_string, gap_, 0, gap_length);
       for (int i = 0; i < gap_length; i++) {
         if (gap_[i] > String::kMaxOneByteCharCode) {
@@ -322,7 +322,7 @@ bool JsonStringifier::InitializeGap(Handle<Object> gap) {
     double value = std::min(gap->Number(), 10.0);
     if (value > 0) {
       int gap_length = DoubleToInt32(value);
-      gap_ = NewArray<base::uc16>(gap_length + 1);
+      gap_ = AllocateArray<base::uc16>(gap_length + 1);
       for (int i = 0; i < gap_length; i++) gap_[i] = ' ';
       gap_[gap_length] = '\0';
     }
