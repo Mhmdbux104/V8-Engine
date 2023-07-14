@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f4ee5f_5e73dcd3",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-07-14T07:37:44Z",
+      "side": 1,
+      "message": "Why can\u0027t we also use `VisitRRR` here? Is it because of this `DefineSameAsFirst`? Can we remove this restriction?",
+      "revId": "ae94fc7eda15c9fdb8c217e6738c62bb88cc9926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
