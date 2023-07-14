@@ -33,6 +33,29 @@
       "message": "lgtm, the new version looks like it can plausibly be the correct fix",
       "revId": "6c84ac53d36c240f4ed9b012406ac13add472045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7437d7_468f1005",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-07-14T06:57:04Z",
+      "side": 1,
+      "message": "Now this \"then\" branch is handling 2 cases though, not only the arrow function case but also the case relevant for the regression test.\n\n-\u003e At least the comment is out of date...",
+      "range": {
+        "startLine": 1122,
+        "startChar": 6,
+        "endLine": 1122,
+        "endChar": 72
+      },
+      "revId": "6c84ac53d36c240f4ed9b012406ac13add472045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
