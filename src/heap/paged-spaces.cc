@@ -749,7 +749,6 @@ void PagedSpaceBase::Verify(Isolate* isolate,
 }
 
 void PagedSpaceBase::VerifyLiveBytes() const {
-  MarkingState* marking_state = heap()->marking_state();
   PtrComprCageBase cage_base(heap()->isolate());
   for (const Page* page : *this) {
     CHECK(page->SweepingDone());
@@ -757,7 +756,7 @@ void PagedSpaceBase::VerifyLiveBytes() const {
     int black_size = 0;
     for (HeapObject object = it.Next(); !object.is_null(); object = it.Next()) {
       // All the interior pointers should be contained in the heap.
-      if (marking_state->IsMarked(object)) {
+      if (Marking::IsMarked(object)) {
         black_size += object.Size(cage_base);
       }
     }

@@ -74,7 +74,7 @@ class YoungGenerationMarkingVerifier : public MarkingVerifierBase {
   }
 
   bool IsMarked(HeapObject object) override {
-    return marking_state_->IsMarked(object);
+    return Marking::IsMarked<AccessMode::NON_ATOMIC>(object);
   }
 
   void Run() override {
@@ -585,7 +585,7 @@ class YoungStringForwardingTableCleaner final
     }
     String original_string = String::cast(original);
     if (!Heap::InYoungGeneration(original_string)) return;
-    if (!marking_state_->IsMarked(original_string)) {
+    if (!Marking::IsMarked<AccessMode::NON_ATOMIC>(original_string)) {
       DisposeExternalResource(record);
       record->set_original_string(StringForwardingTable::deleted_element());
     }
@@ -595,7 +595,7 @@ class YoungStringForwardingTableCleaner final
 bool IsUnmarkedObjectInYoungGeneration(Heap* heap, FullObjectSlot p) {
   DCHECK_IMPLIES(Heap::InYoungGeneration(*p), Heap::InToPage(*p));
   return Heap::InYoungGeneration(*p) &&
-         !heap->non_atomic_marking_state()->IsMarked(HeapObject::cast(*p));
+         !Marking::IsMarked<AccessMode::NON_ATOMIC>(HeapObject::cast(*p));
 }
 
 }  // namespace
@@ -1047,7 +1047,7 @@ bool MinorMarkSweepCollector::SweepNewLargeSpace() {
     LargePage* current = *it;
     it++;
     HeapObject object = current->GetObject();
-    if (!non_atomic_marking_state_->IsMarked(object)) {
+    if (!Marking::IsMarked<AccessMode::NON_ATOMIC>(object)) {
       // Object is dead and page can be released.
       new_lo_space->RemovePage(current);
       heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kConcurrently,

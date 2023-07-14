@@ -848,10 +848,8 @@ bool ObjectStatsCollectorImpl::IsCowArray(FixedArrayBase array) {
 
 bool ObjectStatsCollectorImpl::SameLiveness(HeapObject obj1, HeapObject obj2) {
   if (obj1.is_null() || obj2.is_null()) return true;
-  const auto obj1_marked =
-      obj1.InReadOnlySpace() || marking_state_->IsMarked(obj1);
-  const auto obj2_marked =
-      obj2.InReadOnlySpace() || marking_state_->IsMarked(obj2);
+  const auto obj1_marked = obj1.InReadOnlySpace() || Marking::IsMarked(obj1);
+  const auto obj2_marked = obj2.InReadOnlySpace() || Marking::IsMarked(obj2);
   return obj1_marked == obj2_marked;
 }
 
@@ -1100,7 +1098,7 @@ class ObjectStatsVisitor {
         phase_(phase) {}
 
   void Visit(HeapObject obj) {
-    if (obj.InReadOnlySpace() || marking_state_->IsMarked(obj)) {
+    if (obj.InReadOnlySpace() || Marking::IsMarked(obj)) {
       live_collector_->CollectStatistics(
           obj, phase_, ObjectStatsCollectorImpl::CollectFieldStats::kYes);
     } else {

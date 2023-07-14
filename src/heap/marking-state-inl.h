@@ -13,12 +13,6 @@ namespace v8 {
 namespace internal {
 
 template <typename ConcreteState, AccessMode access_mode>
-bool MarkingStateBase<ConcreteState, access_mode>::IsMarked(
-    const HeapObject obj) const {
-  return MarkBit::From(obj).template Get<access_mode>();
-}
-
-template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::TryMark(HeapObject obj) {
   return MarkBit::From(obj).template Set<access_mode>();
 }

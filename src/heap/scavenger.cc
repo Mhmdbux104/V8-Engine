@@ -532,7 +532,6 @@ void ScavengerCollector::SweepArrayBufferExtensions() {
 
 void ScavengerCollector::HandleSurvivingNewLargeObjects() {
   const bool is_compacting = heap_->incremental_marking()->IsCompacting();
-  MarkingState* marking_state = heap_->marking_state();
 
   for (SurvivingNewLargeObjectMapEntry update_info :
        surviving_new_large_objects_) {
@@ -542,7 +541,7 @@ void ScavengerCollector::HandleSurvivingNewLargeObjects() {
     // to meta-data like size during page promotion.
     object.set_map_word(map, kRelaxedStore);
 
-    if (is_compacting && marking_state->IsMarked(object) &&
+    if (is_compacting && Marking::IsMarked(object) &&
         MarkCompactCollector::IsOnEvacuationCandidate(map)) {
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
           MemoryChunk::FromHeapObject(object), object.map_slot().address());
@@ -631,8 +630,7 @@ void Scavenger::IterateAndScavengePromotedObject(HeapObject target, Map map,
   // object's slots would be rescanned. White object might not survive until
   // the end of collection it would be a violation of the invariant to record
   // its slots.
-  const bool record_slots =
-      is_compacting_ && heap()->marking_state()->IsMarked(target);
+  const bool record_slots = is_compacting_ && Marking::IsMarked(target);
 
   IterateAndScavengePromotedObjectsVisitor visitor(this, record_slots);
 

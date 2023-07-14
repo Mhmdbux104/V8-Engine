@@ -45,19 +45,19 @@ HEAP_TEST(WriteBarrier_Marking) {
   CHECK(Marking::IsUnmarked(value1));
   // Trigger the barrier for the unmarked host and expect the bail out.
   WriteBarrier::Marking(host, host.RawFieldOfElementAt(0), value1);
-  CHECK(!heap->marking_state()->IsMarked(value1));
+  CHECK(!Marking::IsMarked(value1));
   heap->marking_state()->TryMarkAndAccountLiveBytes(host);
   // Trigger the barrier for the marked host.
   WriteBarrier::Marking(host, host.RawFieldOfElementAt(0), value1);
-  CHECK(heap->marking_state()->IsMarked(value1));
+  CHECK(Marking::IsMarked(value1));
 
   CHECK(Marking::IsUnmarked(value2));
   WriteBarrier::Marking(host, host.RawFieldOfElementAt(0), value2);
-  CHECK(heap->marking_state()->IsMarked(value2));
+  CHECK(Marking::IsMarked(value2));
   heap::SimulateIncrementalMarking(CcTest::heap(), true);
-  CHECK(heap->marking_state()->IsMarked(host));
-  CHECK(heap->marking_state()->IsMarked(value1));
-  CHECK(heap->marking_state()->IsMarked(value2));
+  CHECK(Marking::IsMarked(host));
+  CHECK(Marking::IsMarked(value1));
+  CHECK(Marking::IsMarked(value2));
 }
 
 HEAP_TEST(WriteBarrier_MarkingExtension) {
@@ -92,7 +92,7 @@ HEAP_TEST(WriteBarrier_MarkingExtension) {
   v8::Global<ArrayBuffer> global_host(CcTest::isolate(),
                                       Utils::ToLocal(handle(host, isolate)));
   heap::SimulateIncrementalMarking(CcTest::heap(), true);
-  CHECK(heap->marking_state()->IsMarked(host));
+  CHECK(Marking::IsMarked(host));
   CHECK(extension->IsMarked());
 }
 
