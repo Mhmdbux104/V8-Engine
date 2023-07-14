@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7947d93_c4d83a53",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-14T09:15:17Z",
+      "side": 1,
+      "message": "This is the actual fix.\nThe rest of the CL just makes sense to me as a related nice to have.",
+      "range": {
+        "startLine": 886,
+        "startChar": 6,
+        "endLine": 886,
+        "endChar": 20
+      },
+      "revId": "4cb37760c5bfb4fb11d0d49583a49f59026ca36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
