@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dab70b5_e837ae55",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T18:23:23Z",
+      "side": 1,
+      "message": "Conceptually a delayed task should run after it\u0027s initial delay. From running locally, I don\u0027t have evidence that a non-delayed task would be run earlier wrt to a delayed task.",
+      "parentUuid": "d41e3c73_945d6848",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 63
+      },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77d0bd73_8700aae2",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-14T16:50:06Z",
       "side": 1,
       "message": "just wondering: is 3 chosen arbitrarily or was there a reason?",
+      "range": {
+        "startLine": 633,
+        "startChar": 12,
+        "endLine": 633,
+        "endChar": 13
+      },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c79adff_5660cd51",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T18:23:23Z",
+      "side": 1,
+      "message": "No specific reason other than that I am experimenting locally with 16ms delayed tasks and waiting 3 frames seemed like an okay idea in this case.",
+      "parentUuid": "77d0bd73_8700aae2",
       "range": {
         "startLine": 633,
         "startChar": 12,
