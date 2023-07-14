@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59d6394f_271081c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-14T13:13:31Z",
+      "side": 1,
+      "message": "Nice, LGTM. Feel free to implement the alternative which is a lot shorter.",
+      "revId": "7d79490fa9c7fb782ec4daf3ee7212d343da11c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "856d4763_c0fb92df",
         "filename": "src/asmjs/asm-parser.cc",
         "patchSetId": 2
@@ -48,6 +65,30 @@
       "writtenOn": "2023-07-14T11:00:53Z",
       "side": 1,
       "message": "An alternative replacement should be\n`return zone()-\u003eCloneVector(base::VectorOf(str.c_str(), str.size()));`\nwhich should be fine if `std::uninitialized_copy\u003cchar\u003e` is just as fast as `std::string::copy`.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 1
+      },
+      "revId": "7d79490fa9c7fb782ec4daf3ee7212d343da11c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bf6761_0b776e93",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-14T13:13:31Z",
+      "side": 1,
+      "message": "I like that alternative!\nNit: Use `data()` instead of `c_str()` if you do not need a nullterminated string.\nI think you can even use `base::VectorOf(str)`, as `std::string` provides a `data()` and `size()` accessor.",
+      "parentUuid": "856d4763_c0fb92df",
       "range": {
         "startLine": 265,
         "startChar": 0,
@@ -71,6 +112,30 @@
       "writtenOn": "2023-07-14T12:32:09Z",
       "side": 1,
       "message": "Value-initialization to be on the safe side (vs. default initialization).",
+      "range": {
+        "startLine": 143,
+        "startChar": 9,
+        "endLine": 143,
+        "endChar": 40
+      },
+      "revId": "7d79490fa9c7fb782ec4daf3ee7212d343da11c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c91d5e3_c7a6718b",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-14T13:13:31Z",
+      "side": 1,
+      "message": "Ack, value initialization is more consistent with other containers. If we ever want default initialization for better performance, we should introduce `NewVectorForOverwrite`.",
+      "parentUuid": "dd086e62_63f9033e",
       "range": {
         "startLine": 143,
         "startChar": 9,
