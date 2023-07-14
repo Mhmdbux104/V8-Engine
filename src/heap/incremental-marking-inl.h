@@ -22,7 +22,7 @@ void IncrementalMarking::TransferColor(HeapObject from, HeapObject to) {
   }
   DCHECK(Marking::IsUnmarked(to));
   if (Marking::IsMarked(from)) {
-    bool success = marking_state()->TryMark(to);
+    bool success = Marking::TryMark(to);
     DCHECK(success);
     USE(success);
     if (!to.IsDescriptorArray() ||
