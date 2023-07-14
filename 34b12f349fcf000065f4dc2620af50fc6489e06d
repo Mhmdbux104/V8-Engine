@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "977d17b6_1e970597",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-14T09:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10172ba2_8a95f94d",
+      "range": {
+        "startLine": 264,
+        "startChar": 9,
+        "endLine": 264,
+        "endChar": 11
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64444ff2_96932f6e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0fc222_4f73f5ba",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-14T09:19:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "64444ff2_96932f6e",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 13
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b835db_47e8062c",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-14T08:44:00Z",
       "side": 1,
       "message": "I think we use `NON_ATOMIC` as default for all other getters/setters.",
+      "range": {
+        "startLine": 94,
+        "startChar": 42,
+        "endLine": 94,
+        "endChar": 48
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93093a83_213985f7",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-14T09:19:29Z",
+      "side": 1,
+      "message": "I would argue that ATOMIC should be the default here. It is the more common one and the safer one. NON_ATOMIC can only really be used in certain situations like in the final atomic pause for some parts of weak ref processing (the parts which are still single-threaded). Where I believe the explicit NON_ATOMIC annotation would be valuable information.",
+      "parentUuid": "09b835db_47e8062c",
       "range": {
         "startLine": 94,
         "startChar": 42,
