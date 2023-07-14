@@ -58,17 +58,12 @@ class TimeConstants {
       kNanosecondsPerMicrosecond * kMicrosecondsPerSecond;
 };
 
-// -----------------------------------------------------------------------------
-// TimeDelta
-//
-// This class represents a duration of time, internally represented in
-// microseonds.
-
+// TimeDelta represents a duration of time, internally represented in
+// microseconds.
 class V8_BASE_EXPORT TimeDelta final {
  public:
-  constexpr TimeDelta() : delta_(0) {}
+  constexpr TimeDelta() = default;
 
-  // Converts units of time to TimeDeltas.
   static constexpr TimeDelta FromDays(int days) {
     return TimeDelta(days * TimeConstants::kMicrosecondsPerDay);
   }
@@ -90,7 +85,6 @@ class V8_BASE_EXPORT TimeDelta final {
   static constexpr TimeDelta FromNanoseconds(int64_t nanoseconds) {
     return TimeDelta(nanoseconds / TimeConstants::kNanosecondsPerMicrosecond);
   }
-
   static constexpr TimeDelta FromSecondsD(double seconds) {
     return FromDouble(seconds * TimeConstants::kMicrosecondsPerSecond);
   }
@@ -146,47 +140,48 @@ class V8_BASE_EXPORT TimeDelta final {
 
   // Computations with other deltas.
   TimeDelta operator+(const TimeDelta& other) const {
-    return TimeDelta(delta_ + other.delta_);
+    int64_t result;
+    if (bits::SignedAddOverflow64(delta_, other.delta_, &result)) {
+      return Max();
+    }
+    return TimeDelta(result);
+  }
+  TimeDelta& operator+=(const TimeDelta& other) {
+    return *this = (*this + other);
   }
   TimeDelta operator-(const TimeDelta& other) const {
-    return TimeDelta(delta_ - other.delta_);
-  }
-
-  TimeDelta& operator+=(const TimeDelta& other) {
-    delta_ += other.delta_;
-    return *this;
+    int64_t result;
+    if (bits::SignedSubOverflow64(delta_, other.delta_, &result)) {
+      return Min();
+    }
+    return TimeDelta(result);
   }
   TimeDelta& operator-=(const TimeDelta& other) {
-    delta_ -= other.delta_;
-    return *this;
+    return *this = (*this - other);
   }
+
   constexpr TimeDelta operator-() const { return TimeDelta(-delta_); }
 
-  double TimesOf(const TimeDelta& other) const {
-    return static_cast<double>(delta_) / static_cast<double>(other.delta_);
-  }
-  double PercentOf(const TimeDelta& other) const {
-    return TimesOf(other) * 100.0;
-  }
-
-  // Computations with ints, note that we only allow multiplicative operations
-  // with ints, and additive operations with other deltas.
   TimeDelta operator*(int64_t a) const {
-    return TimeDelta(delta_ * a);
+    int64_t result;
+    if (bits::SignedMulOverflow64(delta_, a, &result)) {
+      return Max();
+    }
+    return TimeDelta(result);
   }
-  TimeDelta operator/(int64_t a) const {
+  TimeDelta& operator*=(int64_t a) { return *this = (*this * a); }
+
+  constexpr TimeDelta operator/(int64_t a) const {
     return TimeDelta(delta_ / a);
   }
-  TimeDelta& operator*=(int64_t a) {
-    delta_ *= a;
-    return *this;
-  }
-  TimeDelta& operator/=(int64_t a) {
-    delta_ /= a;
-    return *this;
-  }
-  int64_t operator/(const TimeDelta& other) const {
-    return delta_ / other.delta_;
+  constexpr TimeDelta& operator/=(int64_t a) { return *this = (*this / a); }
+
+  // Floating point division loosing precision.
+  double operator/(const TimeDelta& other) const {
+    // Avoid 0/0 and inf/inf.
+    CHECK_IMPLIES(IsZero(), !other.IsZero());
+    CHECK_IMPLIES(IsMin() || IsMax(), !other.IsMin() && !other.IsMax());
+    return InMillisecondsF() / other.InMillisecondsF();
   }
 
   // Comparison operators.
@@ -219,7 +214,7 @@ class V8_BASE_EXPORT TimeDelta final {
   explicit constexpr TimeDelta(int64_t delta) : delta_(delta) {}
 
   // Delta in microseconds.
-  int64_t delta_;
+  int64_t delta_ = 0;
 };
 
 // static

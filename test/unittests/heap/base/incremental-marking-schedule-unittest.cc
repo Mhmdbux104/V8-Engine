@@ -20,10 +20,8 @@ class IncrementalMarkingScheduleTest : public ::testing::Test {
       IncrementalMarkingSchedule::kDefaultMinimumMarkedBytesPerIncrementalStep;
 };
 
-const v8::base::TimeDelta kHalfEstimatedMarkingTime =
-    v8::base::TimeDelta::FromMillisecondsD(
-        IncrementalMarkingSchedule::kEstimatedMarkingTime.InMillisecondsF() *
-        0.5);
+constexpr v8::base::TimeDelta kHalfEstimatedMarkingTime =
+    IncrementalMarkingSchedule::kEstimatedMarkingTime / 2;
 
 }  // namespace
 

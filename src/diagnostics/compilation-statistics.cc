@@ -91,7 +91,7 @@ static void WriteLine(std::ostream& os, bool machine_format, const char* name,
   char buffer[kBufferSize];
 
   double ms = stats.delta_.InMillisecondsF();
-  double percent = stats.delta_.PercentOf(total_stats.delta_);
+  double percent = stats.delta_ / total_stats.delta_;
   double size_percent =
       static_cast<double>(stats.total_allocated_bytes_ * 100) /
       static_cast<double>(total_stats.total_allocated_bytes_);

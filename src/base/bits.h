@@ -348,7 +348,6 @@ inline bool SignedAddOverflow64(int64_t lhs, int64_t rhs, int64_t* val) {
 #endif
 }
 
-
 // SignedSubOverflow64(lhs,rhs,val) performs a signed subtraction of |lhs| and
 // |rhs| and stores the result into the variable pointed to by |val| and
 // returns true if the signed subtraction resulted in an overflow.
