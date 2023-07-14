@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62aaa6e_1ec77e39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-14T13:08:48Z",
+      "side": 1,
+      "message": "Please link to https://crrev.com/c/4686973 in the CL description.",
+      "revId": "0cd72a95d1575611dbd157b0a07374365af326ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "53d3affe_a79fe14e",
@@ -31,6 +48,23 @@
       "writtenOn": "2023-07-14T12:33:18Z",
       "side": 1,
       "message": "src/maglev and src/compiler LGTM",
+      "revId": "0cd72a95d1575611dbd157b0a07374365af326ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407d0080_8a58de8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-14T13:08:48Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
       "revId": "0cd72a95d1575611dbd157b0a07374365af326ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
