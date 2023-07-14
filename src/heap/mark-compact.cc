@@ -840,7 +840,7 @@ void MarkCompactCollector::SweepArrayBufferExtensions() {
 
 void MarkCompactCollector::MarkRootObject(Root root, HeapObject obj) {
   DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj));
-  if (marking_state_->TryMark(obj)) {
+  if (Marking::TryMark(obj)) {
     local_marking_worklists_->Push(obj);
     if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
       heap_->AddRetainingRoot(root, obj);
@@ -2044,7 +2044,7 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
         if (Marking::IsMarked<AccessMode::NON_ATOMIC>(ephemeron.key) &&
-            non_atomic_marking_state_->TryMark(ephemeron.value)) {
+            Marking::TryMark<AccessMode::NON_ATOMIC>(ephemeron.value)) {
           local_marking_worklists_->Push(ephemeron.value);
         }
       });
@@ -2185,7 +2185,7 @@ bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
   // ShouldMarkObject call catches those cases.
   if (!ShouldMarkObject(value)) return false;
   if (Marking::IsMarked(key)) {
-    if (marking_state_->TryMark(value)) {
+    if (Marking::TryMark(value)) {
       local_marking_worklists_->Push(value);
       return true;
     }
@@ -2311,7 +2311,7 @@ void MarkCompactCollector::RetainMaps() {
       Map map = Map::cast(map_heap_object);
       if (should_retain_maps && Marking::IsUnmarked(map)) {
         if (ShouldRetainMap(map, age)) {
-          if (marking_state_->TryMark(map)) {
+          if (Marking::TryMark(map)) {
             local_marking_worklists_->Push(map);
           }
           if (V8_UNLIKELY(v8_flags.track_retaining_path)) {

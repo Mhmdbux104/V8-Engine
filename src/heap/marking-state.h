@@ -35,7 +35,6 @@ class MarkingStateBase {
 #endif  // V8_COMPRESS_POINTERS
   }
 
-  V8_INLINE bool TryMark(HeapObject obj);
   // Helper method for fully marking an object and accounting its live bytes.
   // Should be used to mark individual objects in one-off cases.
   V8_INLINE bool TryMarkAndAccountLiveBytes(HeapObject obj);

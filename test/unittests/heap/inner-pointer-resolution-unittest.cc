@@ -217,8 +217,7 @@ class InnerPointerResolutionTest
       case ObjectRequest::UNMARKED:
         break;
       case ObjectRequest::MARKED:
-        heap()->marking_state()->TryMark(
-            HeapObject::FromAddress(object.address));
+        Marking::TryMark(HeapObject::FromAddress(object.address));
         break;
       case ObjectRequest::MARKED_AREA: {
         MemoryChunk* page = LookupPage(object.page_id);
