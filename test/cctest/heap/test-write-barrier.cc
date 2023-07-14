@@ -41,8 +41,8 @@ HEAP_TEST(WriteBarrier_Marking) {
   FixedArray host = FixedArray::cast(objects->get(0));
   HeapObject value1 = HeapObject::cast(objects->get(1));
   HeapObject value2 = HeapObject::cast(objects->get(2));
-  CHECK(heap->marking_state()->IsUnmarked(host));
-  CHECK(heap->marking_state()->IsUnmarked(value1));
+  CHECK(ObjectMarking::IsUnmarked(host));
+  CHECK(ObjectMarking::IsUnmarked(value1));
   // Trigger the barrier for the unmarked host and expect the bail out.
   WriteBarrier::Marking(host, host.RawFieldOfElementAt(0), value1);
   CHECK(!heap->marking_state()->IsMarked(value1));
@@ -51,7 +51,7 @@ HEAP_TEST(WriteBarrier_Marking) {
   WriteBarrier::Marking(host, host.RawFieldOfElementAt(0), value1);
   CHECK(heap->marking_state()->IsMarked(value1));
 
-  CHECK(heap->marking_state()->IsUnmarked(value2));
+  CHECK(ObjectMarking::IsUnmarked(value2));
   WriteBarrier::Marking(host, host.RawFieldOfElementAt(0), value2);
   CHECK(heap->marking_state()->IsMarked(value2));
   heap::SimulateIncrementalMarking(CcTest::heap(), true);
@@ -79,7 +79,7 @@ HEAP_TEST(WriteBarrier_MarkingExtension) {
   }
   heap::SimulateIncrementalMarking(CcTest::heap(), false);
   JSArrayBuffer host = JSArrayBuffer::cast(objects->get(0));
-  CHECK(heap->marking_state()->IsUnmarked(host));
+  CHECK(ObjectMarking::IsUnmarked(host));
   CHECK(!extension->IsMarked());
   WriteBarrier::Marking(host, extension);
   // Concurrent marking barrier should bail out for unmarked host.

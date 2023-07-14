@@ -104,7 +104,6 @@ void ExternalStringTableCleanerVisitor<mode>::VisitRootPointers(
   // Visit all HeapObject pointers in [start, end).
   DCHECK_EQ(static_cast<int>(root),
             static_cast<int>(Root::kExternalStringsTable));
-  NonAtomicMarkingState* marking_state = heap_->non_atomic_marking_state();
   Object the_hole = ReadOnlyRoots(heap_).the_hole_value();
   for (FullObjectSlot p = start; p < end; ++p) {
     Object o = *p;
@@ -112,7 +111,7 @@ void ExternalStringTableCleanerVisitor<mode>::VisitRootPointers(
     HeapObject heap_object = HeapObject::cast(o);
     // MinorMS doesn't update the young strings set and so it may contain
     // strings that are already in old space.
-    if (!marking_state->IsUnmarked(heap_object)) continue;
+    if (ObjectMarking::IsMarked<AccessMode::NON_ATOMIC>(heap_object)) continue;
     if ((mode == ExternalStringTableCleaningMode::kYoungOnly) &&
         !Heap::InYoungGeneration(heap_object))
       continue;

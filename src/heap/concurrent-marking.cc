@@ -142,7 +142,7 @@ class YoungGenerationConcurrentMarkingVisitor final
 #endif  // THREAD_SANITIZER
 
     if (!Heap::InYoungGeneration(heap_object) ||
-        !marking_state_.TryMark(heap_object)) {
+        !ObjectMarking::TryMark(heap_object)) {
       return;
     }
 

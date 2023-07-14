@@ -5748,10 +5748,10 @@ TEST(Regress598319) {
   CHECK(heap->lo_space()->Contains(arr.get()));
   IncrementalMarking* marking = heap->incremental_marking();
   MarkingState* marking_state = heap->marking_state();
-  CHECK(marking_state->IsUnmarked(arr.get()));
+  CHECK(ObjectMarking::IsUnmarked(arr.get()));
   for (int i = 0; i < arr.get().length(); i++) {
     HeapObject arr_value = HeapObject::cast(arr.get().get(i));
-    CHECK(marking_state->IsUnmarked(arr_value));
+    CHECK(ObjectMarking::IsUnmarked(arr_value));
   }
 
   // Start incremental marking.
@@ -5765,7 +5765,7 @@ TEST(Regress598319) {
   // Check that we have not marked the interesting array during root scanning.
   for (int i = 0; i < arr.get().length(); i++) {
     HeapObject arr_value = HeapObject::cast(arr.get().get(i));
-    CHECK(marking_state->IsUnmarked(arr_value));
+    CHECK(ObjectMarking::IsUnmarked(arr_value));
   }
 
   // Now we search for a state where we are in incremental marking and have
@@ -6008,7 +6008,7 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
       isolate->heap()->RightTrimFixedArray(*array, i);
       filler = HeapObject::FromAddress(previous);
       CHECK(filler.IsFreeSpaceOrFiller());
-      CHECK(marking_state->IsUnmarked(filler));
+      CHECK(ObjectMarking::IsUnmarked(filler));
     }
   }
 

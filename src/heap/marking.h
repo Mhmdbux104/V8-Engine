@@ -86,6 +86,27 @@ inline bool MarkBit::Clear() {
   return (old_value & mask_) == mask_;
 }
 
+class ObjectMarking {
+ public:
+  ObjectMarking() = delete;
+  ~ObjectMarking() = delete;
+
+  template <AccessMode mode = AccessMode::ATOMIC>
+  static bool TryMark(const HeapObject object) {
+    return MarkBit::From(object).Set<mode>();
+  }
+
+  template <AccessMode mode = AccessMode::ATOMIC>
+  static bool IsMarked(const HeapObject object) {
+    return MarkBit::From(object).Get<mode>();
+  }
+
+  template <AccessMode mode = AccessMode::ATOMIC>
+  static bool IsUnmarked(const HeapObject object) {
+    return !IsMarked(object);
+  }
+};
+
 // Bitmap is a sequence of cells each containing fixed number of bits.
 class V8_EXPORT_PRIVATE MarkingBitmap final {
  public:
