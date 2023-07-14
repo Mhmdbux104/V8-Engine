@@ -366,11 +366,9 @@ class TNode {
  public:
   template <class U,
             typename std::enable_if<is_subtype<U, T>::value, int>::type = 0>
-  TNode(const TNode<U>& other) V8_NOEXCEPT : node_(other) {
-    LazyTemplateChecks();
-  }
-  TNode(const TNode& other) V8_NOEXCEPT : node_(other) { LazyTemplateChecks(); }
-  TNode() : TNode(nullptr) {}
+  TNode(const TNode<U>& other) V8_NOEXCEPT : node_(other.node_) {}
+  TNode(const TNode& other) V8_NOEXCEPT : node_(other.node_) {}
+  TNode() : node_(nullptr) {}
 
   TNode operator=(TNode other) {
     DCHECK_NOT_NULL(other.node_);
@@ -378,14 +376,22 @@ class TNode {
     return *this;
   }
 
-  operator compiler::Node*() const { return node_; }
+  operator compiler::Node*() const {
+    LazyTemplateChecks();
+    return node_;
+  }
+
+  explicit operator bool() const { return node_ != nullptr; }
 
   static TNode UncheckedCast(compiler::Node* node) { return TNode(node); }
 
  protected:
+  template <typename U>
+  friend class TNode;
+
   explicit TNode(compiler::Node* node) : node_(node) { LazyTemplateChecks(); }
   // These checks shouldn't be checked before TNode is actually used.
-  void LazyTemplateChecks() {
+  void LazyTemplateChecks() const {
     static_assert(is_valid_type_tag<T>::value, "invalid type tag");
   }
 
