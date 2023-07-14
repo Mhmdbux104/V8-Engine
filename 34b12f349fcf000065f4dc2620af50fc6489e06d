@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10172ba2_8a95f94d",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T08:44:00Z",
+      "side": 1,
+      "message": "Why specialize and not just forward the param?",
+      "range": {
+        "startLine": 264,
+        "startChar": 9,
+        "endLine": 264,
+        "endChar": 11
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64444ff2_96932f6e",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T08:44:00Z",
+      "side": 1,
+      "message": "I\u0027d call this `ObjectMarking`.",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 13
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b835db_47e8062c",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T08:44:00Z",
+      "side": 1,
+      "message": "I think we use `NON_ATOMIC` as default for all other getters/setters.",
+      "range": {
+        "startLine": 94,
+        "startChar": 42,
+        "endLine": 94,
+        "endChar": 48
+      },
+      "revId": "34b12f349fcf000065f4dc2620af50fc6489e06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
