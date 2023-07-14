@@ -87,6 +87,30 @@
       },
       "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d795430_b2bdd9d6",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T13:58:46Z",
+      "side": 1,
+      "message": "How would that work? Progress is always checked via schedule next/getcurrent",
+      "parentUuid": "ff7552d9_031e5369",
+      "range": {
+        "startLine": 78,
+        "startChar": 35,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
