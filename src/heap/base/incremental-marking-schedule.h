@@ -30,6 +30,7 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
     size_t estimated_live_bytes = 0;
     size_t expected_marked_bytes = 0;
     v8::base::TimeDelta elapsed_time;
+    bool not_making_progress = false;
 
     size_t marked_bytes() const {
       return mutator_marked_bytes + concurrent_marked_bytes;
@@ -42,7 +43,9 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
     }
 
     // Returns whether the schedule is behind the expectation.
-    bool is_behind_expectation() const { return scheduled_delta_bytes() < 0; }
+    bool is_behind_expectation() const {
+      return scheduled_delta_bytes() < 0 || not_making_progress;
+    }
   };
 
   // Estimated walltime duration of incremental marking per GC cycle. This value
