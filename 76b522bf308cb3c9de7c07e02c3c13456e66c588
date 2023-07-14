@@ -39,6 +39,30 @@
       },
       "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c918b0d9_1331de65",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-14T11:43:45Z",
+      "side": 1,
+      "message": "I\u0027d really prefer not add anything from the Scavenger explicitly here to the schedule and instead allow the marked bytes to be non-monotonic.",
+      "parentUuid": "626318e9_57ab022c",
+      "range": {
+        "startLine": 78,
+        "startChar": 35,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "76b522bf308cb3c9de7c07e02c3c13456e66c588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
