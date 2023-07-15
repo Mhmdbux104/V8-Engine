@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3334d3a9_8a98dcdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-15T10:05:55Z",
+      "side": 1,
+      "message": "I handled issue 1464639 in hurry, didn\u0027t add test case, I also forgot to update text in comment, sorry! As machenbach@chromium.org suggested, I added test case.\nCould you please review this patch?",
+      "revId": "d2b32822b3e452d7cdac8e5e49aeeca89114b3e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
