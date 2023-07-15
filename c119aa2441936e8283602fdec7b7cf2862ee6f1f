@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b013c24_d84650fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1424517
+      },
+      "writtenOn": "2023-07-15T01:45:18Z",
+      "side": 1,
+      "message": "Because the call of the `then(...)` itself occurs in a microtask which needs the same linkage otherwise the ContinuationPreservedEmbedderData state will be lost within the thenable itself. It will be linked correctly at the point where it continues from the thenable, but all that execution in the middle related to the thenable itself will be lost. For the purpose of APMs this means any of that activity will go unattributed, which is a major problem as the primary user of thenables is database client libraries.",
+      "parentUuid": "7fe3d838_aa0bf490",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eea90ceb_50040686",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-11T08:01:41Z",
       "side": 1,
       "message": "Can\u0027t you always read this of the passed-in native contex?",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 79
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674df655_e513e18f",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1424517
+      },
+      "writtenOn": "2023-07-15T01:45:18Z",
+      "side": 1,
+      "message": "If it\u0027s not read here it could be swapped out with something else before the thenable actually runs, making the contents no longer correct.",
+      "parentUuid": "eea90ceb_50040686",
       "range": {
         "startLine": 316,
         "startChar": 0,
