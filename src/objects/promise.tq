@@ -5,8 +5,8 @@
 extern class PromiseCapability extends Struct {
   promise: JSReceiver|Undefined;
   // TODO(joshualitt): Can these be typed more specifically.
-  resolve: Object;
-  reject: Object;
+  resolve: JSAny;
+  reject: JSAny;
 }
 
 // PromiseReaction constants
