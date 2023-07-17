@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5058874_69a1a80f",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-17T08:38:11Z",
+      "side": 1,
+      "message": "I think a more fine-grained tooling support is the way to go here.",
+      "parentUuid": "6c4c63a1_64f83ae6",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 64
+      },
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86413c5c_94f52870",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 1
