@@ -283,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2a5eddb_76960202",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-17T08:00:26Z",
+      "side": 1,
+      "message": "I introduced a feild called `all_hash_matched` in `BuiltinsCallGraph`, We will check all the hash matched before we reorder builtins, WDYT?",
+      "parentUuid": "b8bf935a_7f706e5c",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7c3a42_ae54bb7f",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 25
