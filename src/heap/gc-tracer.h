@@ -81,6 +81,14 @@ enum ScavengeSpeedMode { kForAllObjects, kForSurvivedObjects };
       GCTracer::Scope::Name(GCTracer::Scope::ScopeId(scope_id)), bind_id, \
       flow_flags, "epoch", tracer->CurrentEpoch(scope_id))
 
+#define TRACE_GC_NOTE(note)                    \
+  { TRACE_EVENT0(TRACE_GC_CATEGORIES, note); } \
+  static_assert(true, "Force semicolon.")
+
+#define TRACE_GC_NOTE_WITH_FLOW(note, bind_id, flow_flags)                    \
+  { TRACE_EVENT_WITH_FLOW0(TRACE_GC_CATEGORIES, note, bind_id, flow_flags); } \
+  static_assert(true, "Force semicolon.")
+
 using CollectionEpoch = uint32_t;
 
 // GCTracer collects and prints ONE line after each garbage collector
