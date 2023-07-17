@@ -153,7 +153,7 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
                     ? ::heap::base::IncrementalMarkingSchedule::
                           CreateWithDefaultMinimumMarkedBytesPerStep()
                     : ::heap::base::IncrementalMarkingSchedule::
-                          CreateWithZeroMinimumMarkedBytesPerStep();
+                          CreateWithDefaultMinimumMarkedBytesPerStep();
     schedule_->NotifyIncrementalMarkingStart();
   } else {
     // Allocation observers are not currently used by MinorMS because we don't

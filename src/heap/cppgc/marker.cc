@@ -169,7 +169,7 @@ MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
                     ? ::heap::base::IncrementalMarkingSchedule::
                           CreateWithDefaultMinimumMarkedBytesPerStep()
                     : ::heap::base::IncrementalMarkingSchedule::
-                          CreateWithZeroMinimumMarkedBytesPerStep()) {
+                          CreateWithDefaultMinimumMarkedBytesPerStep()) {
   DCHECK_IMPLIES(config_.collection_type == CollectionType::kMinor,
                  heap_.generational_gc_supported());
 }
