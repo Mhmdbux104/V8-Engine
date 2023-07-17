@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354514f5_e58249f7",
+        "filename": "BUILD.bazel",
+        "patchSetId": 32
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "53d35c35_ad7bbf62",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc3dd97d_2194319e",
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "It seems the build will failed when we move it to `mksanpshot` binary only with `ld.lld: error: undefined symbol: v8::internal::BuiltinsSorter::BuiltinsSorter()` in other binary build processes like `LINK ./v8_shell`, because it also refer to `BuiltinsSorter` in `embedded-data.cc`.",
       "parentUuid": "fc3dd97d_2194319e",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de80474_7507a2aa",
+        "filename": "BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 5079,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ce9d198_37d6ee5e",
       "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -813,6 +849,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "083466ae_63580647",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ba2f11f_00f98444",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3294990e_201f8082",
@@ -879,6 +939,24 @@
       "side": 1,
       "message": "Please see comment here, we don\u0027t hope there is a huge drop in `density` after merging other cluster.",
       "parentUuid": "76d7a698_01fec40e",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157ef0ad_6eb52ab8",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2ccf8d3d_67cad5e5",
       "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1234,6 +1312,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e9b2ad_d57b8609",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "da672a55_f78e1a6f",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c78bb54_ab259e02",
@@ -1271,6 +1367,30 @@
       "side": 1,
       "message": "Please see the comment.",
       "parentUuid": "0c78bb54_ab259e02",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 29
+      },
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b54c843_65fe9516",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa15e551_d0e90069",
       "range": {
         "startLine": 224,
         "startChar": 17,
@@ -1441,6 +1561,24 @@
       "side": 1,
       "message": "Thanks for your suggestions, but there are still some points I would like to check with you:\n1) Not have to keep the `tier0 builtins` in the begin of `embeded code section`, just keep a lesser offset of their entries from root register.\n2) Also reordering CPP/ASM builtins according to your suggestions at `sort-builtins.cc` or `builtins-definitions.h`.\n\nIf my understand was wrong, please correct it.",
       "parentUuid": "c45a8af7_6eb80ce5",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c2f926_c16e0845",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "1) Right, just do one pass over all builtins `[kFirst, kLast]`.\n2) Please do that in `sort-builtins.cc` \"manually\", just to use the info about what do these builtins actually do. You can use `Builtins::IsCpp` or `Builtins::KindOf` predicates in addition to builtin ID comparisons.",
+      "parentUuid": "56c1c5ed_63ca4498",
       "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1793,6 +1931,24 @@
       "side": 1,
       "message": "Indeed, we didn\u0027t use the first probability here, but there are various of C3 algorithm for calculating the order of functions, some of them use the first probability, I suppose we could keep it here for future experiment of other C3 algorithm for obtain a better order of builtins.\n\nI renamed them as `OutcomingProbability` and `IncomingProbability`, ant all other `freq` were renamed as `probability` related, WDYT?",
       "parentUuid": "98246260_03c07d50",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c5c00e_a4696fca",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "14524d53_b09aeb5f",
       "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

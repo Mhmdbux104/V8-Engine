@@ -16,6 +16,275 @@
       "message": "Thanks for your review， addressed some comments， PTAL！",
       "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06dd3413_60a55e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "I\u0027ll be out starting from mid-next week until the end of August, so let\u0027s land the CL in the next days, so that you could have something to tweak/enable while I\u0027m OOO.",
+      "parentUuid": "36c897ca_b15f9d13",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84324975_a5aeb02d",
+        "filename": "BUILD.gn",
+        "patchSetId": 35
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Please wrap the comment line to 80 chars.",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb8f614_927a2d71",
+        "filename": "BUILD.gn",
+        "patchSetId": 35
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "I think it\u0027s more correct to put this block inside `if (v8_builtins_profiling_log_file !\u003d \"\")` instead of looking at this flag since reordering is not going to work without the PGO profile.",
+      "range": {
+        "startLine": 2279,
+        "startChar": 8,
+        "endLine": 2279,
+        "endChar": 37
+      },
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95701168_7428a630",
+        "filename": "src/diagnostics/basic-block-profiler.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Nit: `const` and please inline the implementations of the getter and setter here given that they are trivial.",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed26c7a_8295279b",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Let\u0027s rely on the BUILD.gn to pass `--reorder-builtins` only when the profile is available.",
+      "range": {
+        "startLine": 248,
+        "startChar": 35,
+        "endLine": 248,
+        "endChar": 73
+      },
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c97b51a_70216331",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "// TODO(ishell, v8:13938): avoid the binary size overhead for non-mksnapshot binaries.",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4804be_221100c1",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Please don\u0027t forget to remove it.",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d38880_9be0d559",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 94,
+        "startChar": 44,
+        "endLine": 94,
+        "endChar": 48
+      },
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2681da_d64cba34",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "`ClusterDensitySlot` doesn\u0027t seem to be necessary...",
+      "range": {
+        "startLine": 133,
+        "startChar": 14,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e77203c_0cce46bf",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "... this sort call could have sorted the `clusters_` vector directly and then filtered out empty and 1-element clusters (`clusters_.erase(std::remove_if(..., [] { ... });`).",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9378d9ee_e0279803",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Did you mean to check `density_` here?",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90ce6bb_99e72034",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "does",
+      "range": {
+        "startLine": 233,
+        "startChar": 31,
+        "endLine": 233,
+        "endChar": 34
+      },
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb5dfd9_cc740df2",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Using `using` type declarations for `int32_t` doesn\u0027t make the code more readable.\nPlease define\n```\nstruct CallProbability {\n  // Comment...\n  int32_t incoming_;\n  // Comment...\n  int32_t outgoing_;\n};\n```\nthen in the code we\u0027ll see things like `outgoing_` or `incoming_` instead of bare `first`/`second`. For trivial cases it\u0027s fine to use std::pair but this code is far from being trivial.",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4bc382_7f422e3e",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T10:53:10Z",
+      "side": 1,
+      "message": "Bazel build fails because this field is not used.",
+      "revId": "afedfdefe0d4aa14dd54da5cc675585c5e26c151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
