@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3ca387_2ea061e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-17T14:10:12Z",
+      "side": 1,
+      "message": "@Manos: PTAL at the Wasm part.",
+      "revId": "2cdce7ada44b1abe8a5b973dc0090773515c2492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
