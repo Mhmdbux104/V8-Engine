@@ -628,6 +628,27 @@ void FrameStateOp::Validate(const Graph& graph) const {
   }
 }
 
+void DidntThrowOp::Validate(const Graph& graph) const {
+  DCHECK(IsPotentiallyThrowing(graph.Get(may_throw()).opcode));
+  switch (graph.Get(may_throw()).opcode) {
+    case Opcode::kCall: {
+      auto& call_op = graph.Get(may_throw()).Cast<CallOp>();
+      DCHECK(call_op.descriptor->out_reps == results);
+      break;
+    }
+    default:
+      UNREACHABLE();
+  }
+  // Check that `may_throw()` is either immediately before or that there is only
+  // a `CatchExceptionOp` in-between.
+  OpIndex this_index = graph.Index(*this);
+  OpIndex in_between = graph.NextIndex(may_throw());
+  if (in_between != this_index) {
+    auto& catch_op = graph.Get(in_between).Cast<CatchExceptionOp>();
+    DCHECK_EQ(catch_op.successor->begin(), this_index);
+  }
+}
+
 void WordBinopOp::PrintOptions(std::ostream& os) const {
   os << "[";
   switch (kind) {

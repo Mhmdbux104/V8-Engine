@@ -82,7 +82,7 @@ class AssertTypesReducer
               Asm().Word32Constant(NoContextConstant()));
           Asm().CallBuiltin(
               builtin, OpIndex::Invalid(),
-              {actual_value_indices.data(), actual_value_indices.size()},
+              {actual_value_indices.data(), actual_value_indices.size()}, false,
               isolate_);
 #ifdef DEBUG
           // Used for debugging

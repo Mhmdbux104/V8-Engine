@@ -152,10 +152,6 @@ class GraphVisitor {
     // version of {input_block} that we just cloned.
     blocks_needing_variables.insert(input_block->index());
 
-    // Updating the origin of "current_block", so that translating Phis can
-    // still properly be done (in OptimizationPhase::ReducePhi).
-    assembler().current_block()->SetOrigin(input_block);
-
     ScopedModification<bool> set_true(&current_block_needs_variables_, true);
     for (OpIndex index : input_graph().OperationIndices(*input_block)) {
       if (const PhiOp* phi =
@@ -270,6 +266,7 @@ class GraphVisitor {
     Block* current_block = assembler().current_block();
     if (!current_block) return false;
     assembler().SetCurrentOrigin(index);
+    current_block->SetOrigin(input_block);
     OpIndex first_output_index =
         assembler().output_graph().next_operation_index();
     USE(first_output_index);
@@ -493,25 +490,45 @@ class GraphVisitor {
                                         op.data);
   }
   OpIndex AssembleOutputGraphCall(const CallOp& op) {
-    OpIndex callee = MapToNewGraph(op.callee());
-    OpIndex frame_state = MapToNewGraphIfValid(op.frame_state());
-    auto arguments = MapToNewGraph<16>(op.arguments());
-    return assembler().ReduceCall(callee, frame_state,
-                                  base::VectorOf(arguments), op.descriptor);
+    // Processing delayed to visiting of `DidntThrowOp`.
+    return OpIndex::Invalid();
   }
-  OpIndex AssembleOutputGraphCallAndCatchException(
-      const CallAndCatchExceptionOp& op) {
-    OpIndex callee = MapToNewGraph(op.callee());
-    Block* if_success = op.if_success->MapToNextGraph();
-    Block* if_exception = op.if_exception->MapToNextGraph();
-    OpIndex frame_state = MapToNewGraphIfValid(op.frame_state());
-    auto arguments = MapToNewGraph<16>(op.arguments());
-    return assembler().ReduceCallAndCatchException(
-        callee, frame_state, base::VectorOf(arguments), if_success,
-        if_exception, op.descriptor);
+  OpIndex AssembleOutputGraphDidntThrow(const DidntThrowOp& op) {
+    const Operation& may_thow = input_graph().Get(op.may_throw());
+    switch (may_thow.opcode) {
+      case Opcode::kCall: {
+        const CallOp& call = may_thow.Cast<CallOp>();
+        OpIndex callee = MapToNewGraph(call.callee());
+        OpIndex frame_state = MapToNewGraphIfValid(call.frame_state());
+        auto arguments = MapToNewGraph<16>(call.arguments());
+        return assembler().ReduceCall(
+            callee, frame_state, base::VectorOf(arguments), call.descriptor);
+      }
+      default:
+        UNREACHABLE();
+    }
   }
-  OpIndex AssembleOutputGraphLoadException(const LoadExceptionOp& op) {
-    return assembler().ReduceLoadException();
+  OpIndex AssembleOutputGraphCatchException(const CatchExceptionOp& op) {
+    Graph::OpIndexIterator it(op.successor->begin(),
+                              &assembler().input_graph());
+    Graph::OpIndexIterator end(op.successor->end(), &assembler().input_graph());
+    {
+      typename Assembler::CatchScope scope(assembler(),
+                                           op.catch_block->MapToNextGraph());
+      if (!assembler().InlineOp(*it, op.successor)) {
+        return OpIndex::Invalid();
+      }
+      ++it;
+    }
+    for (; it != end; ++it) {
+      if (!assembler().InlineOp(*it, op.successor)) {
+        break;
+      }
+    }
+    return OpIndex::Invalid();
+  }
+  OpIndex AssembleOutputGraphCatchBlockBegin(const CatchBlockBeginOp& op) {
+    return assembler().ReduceCatchBlockBegin();
   }
   OpIndex AssembleOutputGraphTailCall(const TailCallOp& op) {
     OpIndex callee = MapToNewGraph(op.callee());
