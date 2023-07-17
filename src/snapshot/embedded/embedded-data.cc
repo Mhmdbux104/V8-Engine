@@ -8,6 +8,7 @@
 #include "src/codegen/callable.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
 #include "src/snapshot/snapshot-utils.h"
+#include "src/snapshot/sort-builtins.h"
 
 namespace v8 {
 namespace internal {
@@ -242,14 +243,34 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
   uint32_t raw_code_size = 0;
   uint32_t raw_data_size = 0;
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
+
+  std::vector<Builtin> reordered_builtins;
+  if (v8_flags.reorder_builtins && v8_flags.turbo_profiling_input.value() &&
+      BuiltinsCallGraph::Get()->all_hash_matched()) {
+    BuiltinsSorter sorter;
+    std::vector<uint32_t> builtin_sizes;
+    for (i::Builtin i = i::Builtins::kFirst; i <= i::Builtins::kLast; ++i) {
+      Code code = builtins->code(i);
+      uint32_t instruction_size =
+          static_cast<uint32_t>(code.instruction_size());
+      uint32_t padding_size = PadAndAlignCode(instruction_size);
+      builtin_sizes.push_back(padding_size);
+    }
+    reordered_builtins = sorter.SortBuiltins(
+        v8_flags.turbo_profiling_input.value(), builtin_sizes);
+    CHECK_EQ(reordered_builtins.size(), Builtins::kBuiltinCount);
+  }
+
   // We will traversal builtins in embedded snapshot order instead of builtin id
   // order.
   for (ReorderedBuiltinIndex embedded_index = 0;
        embedded_index < Builtins::kBuiltinCount; embedded_index++) {
-    // TODO(v8:13938): Update the static_cast later when we introduce reordering
-    // builtins. At current stage builtin id equals to i in the loop, if we
-    // introduce reordering builtin, we may have to map them in another method.
-    Builtin builtin = static_cast<Builtin>(embedded_index);
+    Builtin builtin;
+    if (reordered_builtins.empty()) {
+      builtin = static_cast<Builtin>(embedded_index);
+    } else {
+      builtin = reordered_builtins[embedded_index];
+    }
     Code code = builtins->code(builtin);
 
     // Sanity-check that the given builtin is isolate-independent.
