@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73d014ff_bee91291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-17T08:36:10Z",
+      "side": 1,
+      "message": "Could you possibly elaborate on which use-case does not work?\nIt\u0027s not straight-forward to assess what you\u0027re trying to achieve without test-cases here.",
+      "parentUuid": "1b013c24_d84650fe",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eea90ceb_50040686",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "If it\u0027s not read here it could be swapped out with something else before the thenable actually runs, making the contents no longer correct.",
       "parentUuid": "eea90ceb_50040686",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 79
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a24681_66288da6",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-17T08:36:10Z",
+      "side": 1,
+      "message": "I meant for the PromiseResolveThenableJobTask constructor itself. So you don\u0027t have to add an additional parameter everywhere.",
+      "parentUuid": "674df655_e513e18f",
       "range": {
         "startLine": 316,
         "startChar": 0,
