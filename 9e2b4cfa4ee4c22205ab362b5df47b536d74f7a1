@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17762544_0c13ba77",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-17T15:43:50Z",
+      "side": 1,
+      "message": "Needed for loading the stack slot after the C call.",
+      "range": {
+        "startLine": 302,
+        "startChar": 46,
+        "endLine": 302,
+        "endChar": 47
+      },
+      "revId": "9e2b4cfa4ee4c22205ab362b5df47b536d74f7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b7896a_355309bd",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-17T15:43:50Z",
+      "side": 1,
+      "message": "The current implementation aligns with the Turbofan code. Liftoff however calls the `_sat` variant. As we anyways do a c call, it doesn\u0027t really make much sense imho to generate complicated code that could be part of the runtime function...\nHowever, I only noticed that when I already implemented it and it isn\u0027t as straightforward as replacing the function (due to different signatures and apparently some other issues that I ran into when trying it out).\n\nSo I\u0027d propose to go ahead with the congruent Turboshaft implementation and keep this as a refactoring opportunity for later on.",
+      "range": {
+        "startLine": 1336,
+        "startChar": 4,
+        "endLine": 1338,
+        "endChar": 44
+      },
+      "revId": "9e2b4cfa4ee4c22205ab362b5df47b536d74f7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a5a99e_3815d171",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-17T15:43:50Z",
+      "side": 1,
+      "message": "For comparison this is the Turbofan code:\n```\nNode* test \u003d Binop(wasm::kExprI32Eq, overflow, Int32Constant(0), position);\n  Diamond tl_d(graph(), mcgraph()-\u003ecommon(), test, BranchHint::kFalse);\n  tl_d.Chain(control());\n  Node* nan_test \u003d Binop(NeOp(float_ty), input, input);\n  Diamond nan_d(graph(), mcgraph()-\u003ecommon(), nan_test, BranchHint::kFalse);\n  nan_d.Nest(tl_d, true);\n  Node* neg_test \u003d Binop(LtOp(float_ty), input, Zero(this, float_ty));\n  Diamond sat_d(graph(), mcgraph()-\u003ecommon(), neg_test, BranchHint::kNone);\n  sat_d.Nest(nan_d, false);\n  Node* sat_val \u003d\n      sat_d.Phi(int_ty.representation(), Min(this, int_ty), Max(this, int_ty));\n  Node* load \u003d gasm_-\u003eLoadFromObject(int_ty, stack_slot, 0);\n  Node* nan_val \u003d\n      nan_d.Phi(int_ty.representation(), Zero(this, int_ty), sat_val);\n  return tl_d.Phi(int_ty.representation(), nan_val, load);\n```\nI do prefer the more explicit control flow, I spent multiple minutes trying to read this and understand how the nesting works, e.g. `sat_d.Nest(nan_d, false)`.",
+      "range": {
+        "startLine": 1372,
+        "startChar": 4,
+        "endLine": 1372,
+        "endChar": 19
+      },
+      "revId": "9e2b4cfa4ee4c22205ab362b5df47b536d74f7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
