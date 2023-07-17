@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38439c6_d04ec03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-17T09:57:37Z",
+      "side": 1,
+      "message": "src/compiler LGTM :)",
+      "revId": "32d53c93235e8023036870b36279c2975418e605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f9cbf1_97507f06",
@@ -60,6 +77,52 @@
         "startChar": 9,
         "endLine": 277,
         "endChar": 34
+      },
+      "revId": "32d53c93235e8023036870b36279c2975418e605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24d5361_ec85ad8d",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-17T09:57:37Z",
+      "side": 1,
+      "message": "You can just pass `0` here (without wrapping in a Word32Constant; the assembler will take care of that for you).",
+      "range": {
+        "startLine": 332,
+        "startChar": 29,
+        "endLine": 332,
+        "endChar": 49
+      },
+      "revId": "32d53c93235e8023036870b36279c2975418e605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0521ca06_173721fe",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-17T09:57:37Z",
+      "side": 1,
+      "message": "Similarly, just `32`. (and all of the following `Word32Constant` as well; there are 5 more after this one if I\u0027m counting correctly)",
+      "range": {
+        "startLine": 334,
+        "startChar": 23,
+        "endLine": 334,
+        "endChar": 44
       },
       "revId": "32d53c93235e8023036870b36279c2975418e605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
