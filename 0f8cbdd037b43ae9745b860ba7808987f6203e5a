@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44a31ab_ebd2053b",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T12:13:53Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "2cbeee99_a92d1d9d",
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41e3c73_945d6848",
@@ -113,6 +131,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "2dab70b5_e837ae55",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 63
+      },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6529bb58_080134ee",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T12:13:53Z",
+      "side": 1,
+      "message": "Thought a bit more about this one: I think if we have evidence that this actually adds implicit delay we should accomodate that. (Low priority tasks are probably a case where we would not want to add up numbers.)",
+      "parentUuid": "cf5daa55_5141159b",
       "range": {
         "startLine": 158,
         "startChar": 19,
@@ -207,6 +249,24 @@
       "writtenOn": "2023-07-17T08:10:45Z",
       "side": 1,
       "message": "I think the `3 * value` is quite confusing. Can we introduce a different flag here for with e.g. the 50 as default?",
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ed40af_708d387b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T12:13:53Z",
+      "side": 1,
+      "message": "The whole point was to base it ony an existing flag to safe on knobs to twist (that we never tdo). Left it as 50ms for now to check with benchmarks first based on your and Omer\u0027s comment.",
+      "parentUuid": "2e7e5d87_bb022309",
       "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
