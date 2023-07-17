@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "91b7b1b55e1f48b680d191c945822aa5f3eb4566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2314cb76_129d3b2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T12:33:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "91b7b1b55e1f48b680d191c945822aa5f3eb4566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77e599e_8a90330b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T12:33:49Z",
+      "side": 1,
+      "message": "nit: just pass more directly",
+      "range": {
+        "startLine": 1855,
+        "startChar": 40,
+        "endLine": 1855,
+        "endChar": 44
+      },
+      "revId": "91b7b1b55e1f48b680d191c945822aa5f3eb4566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
