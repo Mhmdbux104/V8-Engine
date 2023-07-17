@@ -105,7 +105,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
 #endif
 
 #define TURBOSHAFT_OPERATION_LIST_BLOCK_TERMINATOR(V) \
-  V(CallAndCatchException)                            \
+  V(CatchException)                                   \
   V(Goto)                                             \
   V(TailCall)                                         \
   V(Unreachable)                                      \
@@ -188,7 +188,6 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Select)                                  \
   V(PendingLoopPhi)                          \
   V(Constant)                                \
-  V(LoadException)                           \
   V(LoadRootRegister)                        \
   V(Load)                                    \
   V(Store)                                   \
@@ -203,6 +202,8 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Phi)                                     \
   V(FrameState)                              \
   V(Call)                                    \
+  V(CatchBlockBegin)                         \
+  V(DidntThrow)                              \
   V(Tuple)                                   \
   V(Projection)                              \
   V(StaticAssert)                            \
@@ -251,6 +252,10 @@ constexpr uint16_t kNumberOfOpcodes =
 
 inline constexpr bool IsBlockTerminator(Opcode opcode) {
   return OpcodeIndex(opcode) < kNumberOfBlockTerminatorOpcodes;
+}
+// Operations that need to be followed by `DidntThrowOp`.
+inline constexpr bool IsPotentiallyThrowing(Opcode opcode) {
+  return opcode == Opcode::kCall;
 }
 
 struct EffectDimensions {
@@ -2605,13 +2610,15 @@ struct OsrValueOp : FixedArityOperationT<0, OsrValueOp> {
 struct TSCallDescriptor : public NON_EXPORTED_BASE(ZoneObject) {
   const CallDescriptor* descriptor;
   base::Vector<const RegisterRepresentation> out_reps;
+  CanThrow can_throw;
 
   TSCallDescriptor(const CallDescriptor* descriptor,
-                   base::Vector<const RegisterRepresentation> out_reps)
-      : descriptor(descriptor), out_reps(out_reps) {}
+                   base::Vector<const RegisterRepresentation> out_reps,
+                   CanThrow can_throw)
+      : descriptor(descriptor), out_reps(out_reps), can_throw(can_throw) {}
 
   static const TSCallDescriptor* Create(const CallDescriptor* descriptor,
-                                        Zone* graph_zone) {
+                                        CanThrow can_throw, Zone* graph_zone) {
     base::Vector<RegisterRepresentation> out_reps =
         graph_zone->NewVector<RegisterRepresentation>(
             descriptor->ReturnCount());
@@ -2619,7 +2626,7 @@ struct TSCallDescriptor : public NON_EXPORTED_BASE(ZoneObject) {
       out_reps[i] = RegisterRepresentation::FromMachineRepresentation(
           descriptor->GetReturnType(i).representation());
     }
-    return graph_zone->New<TSCallDescriptor>(descriptor, out_reps);
+    return graph_zone->New<TSCallDescriptor>(descriptor, out_reps, can_throw);
   }
 };
 
@@ -2628,8 +2635,9 @@ struct CallOp : OperationT<CallOp> {
   OpEffects callee_effects;
 
   OpEffects Effects() const { return callee_effects; }
+  // The outputs are produced by the `DidntThrow` operation.
   base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return descriptor->out_reps;
+    return RepVector<>();
   }
 
   bool HasFrameState() const {
@@ -2674,78 +2682,81 @@ struct CallOp : OperationT<CallOp> {
   auto options() const { return std::tuple{descriptor}; }
 };
 
-struct CallAndCatchExceptionOp : OperationT<CallAndCatchExceptionOp> {
-  const TSCallDescriptor* descriptor;
-  Block* if_success;
-  Block* if_exception;
+// Catch an exception from the first operation of the `successor` block and
+// continue execution in `catch_block` in this case.
+struct CatchExceptionOp : FixedArityOperationT<0, CatchExceptionOp> {
+  Block* successor;
+  Block* catch_block;
 
   static constexpr OpEffects effects = OpEffects().CanCallAnything();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return descriptor->out_reps;
-  }
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
-  bool HasFrameState() const {
-    return descriptor->descriptor->NeedsFrameState();
-  }
+  CatchExceptionOp(Block* successor, Block* catch_block)
+      : successor(successor), catch_block(catch_block) {}
 
-  OpIndex callee() const { return input(0); }
-  OpIndex frame_state() const {
-    return HasFrameState() ? input(1) : OpIndex::Invalid();
-  }
-  base::Vector<const OpIndex> arguments() const {
-    return inputs().SubVector(1 + HasFrameState(), input_count);
-  }
+  void Validate(const Graph& graph) const {}
 
-  CallAndCatchExceptionOp(OpIndex callee, OpIndex frame_state,
-                          base::Vector<const OpIndex> arguments,
-                          Block* if_success, Block* if_exception,
-                          const TSCallDescriptor* descriptor)
-      : Base(1 + frame_state.valid() + arguments.size()),
-        descriptor(descriptor),
-        if_success(if_success),
-        if_exception(if_exception) {
-    base::Vector<OpIndex> inputs = this->inputs();
-    inputs[0] = callee;
-    if (frame_state.valid()) {
-      inputs[1] = frame_state;
-    }
-    inputs.SubVector(1 + frame_state.valid(), inputs.size())
-        .OverwriteWith(arguments);
-  }
-
-  void Validate(const Graph& graph) const {
-    if (frame_state().valid()) {
-      DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
-    }
-  }
-
-  static CallAndCatchExceptionOp& New(Graph* graph, OpIndex callee,
-                                      OpIndex frame_state,
-                                      base::Vector<const OpIndex> arguments,
-                                      Block* if_success, Block* if_exception,
-                                      const TSCallDescriptor* descriptor) {
-    return Base::New(graph, 1 + frame_state.valid() + arguments.size(), callee,
-                     frame_state, arguments, if_success, if_exception,
-                     descriptor);
-  }
-
-  auto options() const {
-    return std::tuple{descriptor, if_success, if_exception};
-  }
+  auto options() const { return std::tuple{successor, catch_block}; }
 };
 
-struct LoadExceptionOp : FixedArityOperationT<0, LoadExceptionOp> {
-  // This is a pseudo-operation to retrieve the exception, we prevent
-  // reorderings to keep it in place.
+// This is a pseudo-operation that marks the beginning of a catch block. It
+// returns the caught exception.
+struct CatchBlockBeginOp : FixedArityOperationT<0, CatchBlockBeginOp> {
   static constexpr OpEffects effects = OpEffects().CanCallAnything();
 
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
 
-  LoadExceptionOp() : Base() {}
+  CatchBlockBeginOp() : Base() {}
   void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{}; }
+};
 
+// Throwing operations always appear together with `DidntThrowOp`, which
+// produces the value in case that no exception was thrown. If the callsite is
+// non-catching, then `DidntThrowOp` follows right after the throwing operation:
+//
+//   100: Call(...)
+//   101: DidntThrow(100)
+//   102: Foo(101)
+//
+// If the callsite can catch, then the
+// pattern is as follows:
+//
+//   100: Call(...)
+//   101: CatchException(B10, B11)
+//
+//   B10:
+//   102: DidntThrow(100)
+//   103: Foo(102)
+//
+//   B11:
+//   200: CatchBlockBegin()
+//   201: ...
+//
+// This complexity is mostly hidden from graph creation, with
+// `DidntThrowOp` and `CatchExceptionOp` being inserted automatically.
+// The correct way to produce `CatchExceptionOp` is to create an
+// `Assembler::CatchScope`, which will cause all throwing operations
+// to add a `CatchExceptionOp` automatically while the scope is active.
+// Since `OptimizationPhase` does this automatically, lowering throwing
+// operations into an arbitrary subgraph works automatically.
+struct DidntThrowOp : FixedArityOperationT<1, DidntThrowOp> {
+  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+
+  base::Vector<const RegisterRepresentation> results;
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return results;
+  }
+
+  OpIndex may_throw() const { return input(0); }
+
+  explicit DidntThrowOp(OpIndex may_throw,
+                        base::Vector<const RegisterRepresentation> results)
+      : Base(may_throw), results(results) {}
+  void Validate(const Graph& graph) const;
   auto options() const { return std::tuple{}; }
 };
 
@@ -2897,9 +2908,9 @@ struct fast_hash<SwitchOp::Case> {
 inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
   DCHECK(op.IsBlockTerminator());
   switch (op.opcode) {
-    case Opcode::kCallAndCatchException: {
-      auto& casted = op.Cast<CallAndCatchExceptionOp>();
-      return {casted.if_success, casted.if_exception};
+    case Opcode::kCatchException: {
+      auto& casted = op.Cast<CatchExceptionOp>();
+      return {casted.successor, casted.catch_block};
     }
     case Opcode::kGoto: {
       auto& casted = op.Cast<GotoOp>();
