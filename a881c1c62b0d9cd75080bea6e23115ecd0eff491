@@ -34,6 +34,24 @@
       "parentUuid": "2f79c6ca_e7ec878c",
       "revId": "a881c1c62b0d9cd75080bea6e23115ecd0eff491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b38dfb_0d498d8a",
+        "filename": "test/fuzzer/fuzzer.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-07-17T21:45:48Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nThis test also passes on our platforms with no Simd support, I\u0027ve created this CL\nto skip it instead if Simd is not support: crrev.com/c/4690945",
+      "parentUuid": "52a6b983_1e5c3ce6",
+      "revId": "a881c1c62b0d9cd75080bea6e23115ecd0eff491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
