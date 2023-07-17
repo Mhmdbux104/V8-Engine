@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "400486652f366619551c0c8143aa6caf9c121174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d19252c_89671952",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-17T11:04:31Z",
+      "side": 1,
+      "message": "Nit: I guess here both `DCHECK_EQ(pending_task_, TaskType::kPending)` and `DCHECK_EQ(task_type, TaskType::kNormal)` should hold, right? Can we add those DCHECKs?\n\nAlso I suppose \u003d `pending_task(_id)_` may be confused with `TaskType::kPending`. Can we use `scheduled_task(_id)_` instead?",
+      "revId": "400486652f366619551c0c8143aa6caf9c121174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
