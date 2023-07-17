@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "7c07332acb4a23134b58e37509884ad91a885bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4104d86_e8169f7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-17T16:14:35Z",
+      "side": 1,
+      "message": "LGTM % two minor suggestions that you can ignore.",
+      "revId": "7c07332acb4a23134b58e37509884ad91a885bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c379e51_8d1cfb14",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-17T16:14:35Z",
+      "side": 1,
+      "message": "If I understand correctly, for a flow to edge to be formed here it is assumed that the current epoch for the two scope ids is the same. Which is the case, because the two scopes depend both on `type`. But isn\u0027t this a bit indirect? Why wouldn\u0027t you have something more obvious here too, like:\n```\nauto trace_id \u003d GetCurrentIdForFlowEvent(scope_id);\n```\nand then use the same `trace_id` in both macros? You have this pattern, e.g., in `concurrent-allocator.cc`.\n\nOr could it be that here the epoch may change until the task is executed?",
+      "revId": "7c07332acb4a23134b58e37509884ad91a885bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a818e625_0504d9c9",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-17T16:14:35Z",
+      "side": 1,
+      "message": "At first I was concerned whether this simple hashing mechanism could realistically result in clashes, but I see that TurboFan and Maglev have the exact same thing in `Job::trace_id()`. I\u0027d use a name like `GetTraceIdForFlowEvent`, to make this a little more uniform, but I won\u0027t insist on something so silly.",
+      "revId": "7c07332acb4a23134b58e37509884ad91a885bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
