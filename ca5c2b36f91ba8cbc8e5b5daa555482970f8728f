@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc398f87_f1715dd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-17T11:07:56Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "ca5c2b36f91ba8cbc8e5b5daa555482970f8728f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34388a0_2f441ad9",
+        "filename": "src/codegen/tnode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-17T11:07:56Z",
+      "side": 1,
+      "message": "Per the CL description, I would have expected to see `LazyTemplateChecks()` in here?",
+      "range": {
+        "startLine": 381,
+        "startChar": 35,
+        "endLine": 381,
+        "endChar": 52
+      },
+      "revId": "ca5c2b36f91ba8cbc8e5b5daa555482970f8728f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
