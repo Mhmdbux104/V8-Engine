@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cbeee99_a92d1d9d",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-17T08:10:45Z",
+      "side": 1,
+      "message": "Nit: return `base::Optional` here. Helps with documentation and reminds user to check for this case.",
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d41e3c73_945d6848",
         "filename": "src/heap/incremental-marking-job.cc",
         "patchSetId": 2
@@ -173,6 +190,23 @@
         "endLine": 633,
         "endChar": 13
       },
+      "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7e5d87_bb022309",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-17T08:10:45Z",
+      "side": 1,
+      "message": "I think the `3 * value` is quite confusing. Can we introduce a different flag here for with e.g. the 50 as default?",
       "revId": "0f8cbdd037b43ae9745b860ba7808987f6203e5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
