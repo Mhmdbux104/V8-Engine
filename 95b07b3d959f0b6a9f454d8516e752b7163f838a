@@ -16,6 +16,46 @@
       "message": "ptal, the promised follow up",
       "revId": "95b07b3d959f0b6a9f454d8516e752b7163f838a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ebea62_d09c237d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-17T12:43:07Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "95b07b3d959f0b6a9f454d8516e752b7163f838a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f9d168_e7b7db15",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-17T12:43:07Z",
+      "side": 1,
+      "message": "I think this is supposed to `allowed_overshoot`",
+      "range": {
+        "startLine": 655,
+        "startChar": 8,
+        "endLine": 655,
+        "endChar": 28
+      },
+      "revId": "95b07b3d959f0b6a9f454d8516e752b7163f838a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
