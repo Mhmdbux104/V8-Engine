@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7d2946_6a92d113",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-17T16:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24d5361_ec85ad8d",
+      "range": {
+        "startLine": 332,
+        "startChar": 29,
+        "endLine": 332,
+        "endChar": 49
+      },
+      "revId": "32d53c93235e8023036870b36279c2975418e605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0521ca06_173721fe",
@@ -118,6 +142,30 @@
       "writtenOn": "2023-07-17T09:57:37Z",
       "side": 1,
       "message": "Similarly, just `32`. (and all of the following `Word32Constant` as well; there are 5 more after this one if I\u0027m counting correctly)",
+      "range": {
+        "startLine": 334,
+        "startChar": 23,
+        "endLine": 334,
+        "endChar": 44
+      },
+      "revId": "32d53c93235e8023036870b36279c2975418e605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb710fd_00b2b707",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-17T16:38:02Z",
+      "side": 1,
+      "message": "But not all of them are replaceable. I just tried it, `Tuple` doesn\u0027t support it.",
+      "parentUuid": "0521ca06_173721fe",
       "range": {
         "startLine": 334,
         "startChar": 23,
