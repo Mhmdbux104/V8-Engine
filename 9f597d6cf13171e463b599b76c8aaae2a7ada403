@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cee678f_eb0730a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T19:50:44Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ed1ba1_d7a0c614",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T19:50:44Z",
+      "side": 1,
+      "message": "I think we can get rid of this as well. Concurrent code could just mark the object and atomically increment the counter. This happens only for outside-of-LAB allocations.",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
