@@ -412,7 +412,7 @@ void PagedSpaceBase::SetLinearAllocationArea(Address top, Address limit,
     Page* page = Page::FromAllocationAreaAddress(top);
     if ((identity() != NEW_SPACE) &&
         heap()->incremental_marking()->black_allocation()) {
-      page->CreateBlackArea(top, limit);
+      page->CreateBlackAreaSafe(top, limit);
     }
   }
 }
@@ -441,8 +441,8 @@ void PagedSpaceBase::DecreaseLimit(Address new_limit) {
     }
     if (heap()->incremental_marking()->black_allocation() &&
         identity() != NEW_SPACE) {
-      Page::FromAllocationAreaAddress(new_limit)->DestroyBlackArea(new_limit,
-                                                                   old_limit);
+      Page::FromAllocationAreaAddress(new_limit)->DestroyBlackAreaSafe(
+          new_limit, old_limit);
     }
   }
 }
@@ -453,7 +453,7 @@ void PagedSpaceBase::MarkLinearAllocationAreaBlack() {
   Address current_limit = limit();
   if (current_top != kNullAddress && current_top != current_limit) {
     Page::FromAllocationAreaAddress(current_top)
-        ->CreateBlackArea(current_top, current_limit);
+        ->CreateBlackAreaSafe(current_top, current_limit);
   }
 }
 
@@ -462,7 +462,7 @@ void PagedSpaceBase::UnmarkLinearAllocationArea() {
   Address current_limit = limit();
   if (current_top != kNullAddress && current_top != current_limit) {
     Page::FromAllocationAreaAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
+        ->DestroyBlackAreaSafe(current_top, current_limit);
   }
 }
 
@@ -503,7 +503,7 @@ void PagedSpaceBase::FreeLinearAllocationArea() {
   if (identity() != NEW_SPACE && current_top != current_limit &&
       heap()->incremental_marking()->black_allocation()) {
     Page::FromAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
+        ->DestroyBlackAreaSafe(current_top, current_limit);
   }
 
   SetTopAndLimit(kNullAddress, kNullAddress, kNullAddress);

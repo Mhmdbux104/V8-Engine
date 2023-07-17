@@ -307,10 +307,8 @@ class Page : public MemoryChunk {
 
   V8_EXPORT_PRIVATE size_t ShrinkToHighWaterMark();
 
-  V8_EXPORT_PRIVATE void CreateBlackArea(Address start, Address end);
-  V8_EXPORT_PRIVATE void CreateBlackAreaBackground(Address start, Address end);
-  void DestroyBlackArea(Address start, Address end);
-  void DestroyBlackAreaBackground(Address start, Address end);
+  V8_EXPORT_PRIVATE void CreateBlackAreaSafe(Address start, Address end);
+  void DestroyBlackAreaSafe(Address start, Address end);
 
   void InitializeFreeListCategories();
   void AllocateFreeListCategories();
