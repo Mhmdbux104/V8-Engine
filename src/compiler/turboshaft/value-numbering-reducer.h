@@ -89,6 +89,8 @@ class ValueNumberingReducer : public Next {
     USE(next_index);                                                  \
     OpIndex result = Next::Reduce##Name(args...);                     \
     if (ShouldSkipOptimizationStep()) return result;                  \
+    /*  */                                                            \
+    if constexpr (Opcode::k##Name == Opcode::kCall) return result;    \
     DCHECK_EQ(next_index, result);                                    \
     return AddOrFind<Name##Op>(result);                               \
   }

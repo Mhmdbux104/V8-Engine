@@ -2162,7 +2162,7 @@ class TurboshaftGraphBuildingInterface {
             compiler::Operator::kNoProperties,    // properties
             StubCallMode::kCallWasmRuntimeStub);  // stub call mode
     const TSCallDescriptor* ts_call_descriptor =
-        TSCallDescriptor::Create(call_descriptor, asm_.graph_zone());
+        TSCallDescriptor::Create(call_descriptor, false, asm_.graph_zone());
     asm_.Call(builtin, {}, ts_call_descriptor);
     asm_.Goto(continuation);
 
@@ -2173,7 +2173,7 @@ class TurboshaftGraphBuildingInterface {
                      OpIndex callee, OpIndex ref, const Value args[],
                      Value returns[]) {
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
-        compiler::GetWasmCallDescriptor(asm_.graph_zone(), sig),
+        compiler::GetWasmCallDescriptor(asm_.graph_zone(), sig), true,
         asm_.graph_zone());
 
     std::vector<OpIndex> arg_indices(sig->parameter_count() + 1);
@@ -2207,7 +2207,7 @@ class TurboshaftGraphBuildingInterface {
             CallDescriptor::kNoFlags, compiler::Operator::kNoProperties,
             StubCallMode::kCallWasmRuntimeStub);
     const TSCallDescriptor* ts_call_descriptor =
-        TSCallDescriptor::Create(call_descriptor, asm_.graph_zone());
+        TSCallDescriptor::Create(call_descriptor, true, asm_.graph_zone());
     OpIndex call_target =
         asm_.RelocatableConstant(stub_id, RelocInfo::WASM_STUB_CALL);
     return asm_.Call(call_target, OpIndex::Invalid(), args, ts_call_descriptor);
@@ -2233,7 +2233,7 @@ class TurboshaftGraphBuildingInterface {
             asm_.graph_zone(), f, fun->nargs, compiler::Operator::kNoProperties,
             CallDescriptor::kNoFlags);
     const TSCallDescriptor* ts_call_descriptor =
-        TSCallDescriptor::Create(call_descriptor, asm_.graph_zone());
+        TSCallDescriptor::Create(call_descriptor, true, asm_.graph_zone());
     return asm_.Call(centry_stub, OpIndex::Invalid(),
                      base::VectorOf(centry_args), ts_call_descriptor);
   }
@@ -2244,7 +2244,7 @@ class TurboshaftGraphBuildingInterface {
     const CallDescriptor* call_descriptor =
         compiler::Linkage::GetSimplifiedCDescriptor(asm_.graph_zone(), sig);
     const TSCallDescriptor* ts_call_descriptor =
-        TSCallDescriptor::Create(call_descriptor, asm_.graph_zone());
+        TSCallDescriptor::Create(call_descriptor, false, asm_.graph_zone());
     return asm_.Call(asm_.ExternalConstant(ref), OpIndex::Invalid(), args,
                      ts_call_descriptor);
   }

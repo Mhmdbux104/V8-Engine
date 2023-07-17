@@ -106,9 +106,10 @@ class FastApiCallReducer : public Next {
     }
 
     // Build the actual call.
+    bool can_throw = false;
     const TSCallDescriptor* call_descriptor = TSCallDescriptor::Create(
         Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Build()),
-        __ graph_zone());
+        can_throw, __ graph_zone());
     OpIndex c_call_result =
         WrapFastCall(call_descriptor, callee, base::VectorOf(args));
     V<Object> fast_call_result = ConvertReturnValue(c_signature, c_call_result);
@@ -584,10 +585,11 @@ class FastApiCallReducer : public Next {
                 allocate_and_initialize_external_pointer_table_entry());
     auto call_descriptor =
         Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Build());
-    OpIndex handle =
-        __ Call(allocate_and_initialize_external_pointer_table_entry,
-                {isolate_ptr, pointer},
-                TSCallDescriptor::Create(call_descriptor, __ graph_zone()));
+    bool can_throw = false;
+    OpIndex handle = __ Call(
+        allocate_and_initialize_external_pointer_table_entry,
+        {isolate_ptr, pointer},
+        TSCallDescriptor::Create(call_descriptor, can_throw, __ graph_zone()));
     __ InitializeField(
         external, AccessBuilder::ForJSExternalObjectPointerHandle(), handle);
 #else

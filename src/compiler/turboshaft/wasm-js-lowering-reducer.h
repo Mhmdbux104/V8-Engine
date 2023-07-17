@@ -41,7 +41,7 @@ class WasmJSLoweringReducer : public Next {
         trap, Asm().graph_zone(), StubCallMode::kCallBuiltinPointer,
         needs_frame_state, Operator::kNoProperties);
     const TSCallDescriptor* ts_descriptor =
-        TSCallDescriptor::Create(tf_descriptor, Asm().graph_zone());
+        TSCallDescriptor::Create(tf_descriptor, true, Asm().graph_zone());
 
     OpIndex new_frame_state = CreateFrameStateWithUpdatedBailoutId(frame_state);
     OpIndex should_trap = negated ? __ Word32Equal(condition, 0) : condition;
