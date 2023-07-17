@@ -34,6 +34,24 @@
       "parentUuid": "ade868c4_27401e39",
       "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac80b7b_eefc6625",
+        "filename": "src/common/globals.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-17T14:46:31Z",
+      "side": 1,
+      "message": "What do you mean with \"via iteration\"?\n\nThe `PointerMode` refers to the relationship between the HeapObject containing an indirect pointer (in this case a `JSFunction`) and the HeapObject that is referenced through it (in this case a `Code`) (maybe I should describe this better in the comment :)). `kStrong` means that it\u0027s a \"regular\" reference (we could probably also name it `kRegular`) that keeps the referenced object (i.e. the `Code`) alive. `kSelf` means that its the self reference from `Code` to itself (i.e. the equivalent of a pointer to itself). This self reference is needed to obtain the pointer table entry during `WriteIndirectPointerField` and similar functions (see references to `kSelfIndirectPointerOffset`), and it\u0027s (probably) necessary for the snapshot serializer because it does not need to serialize these fields (in contrast to `kStrong`/`kRegular` references). The `kSelf` mode is also used to mark the table entry as alive, but that is probably more of an optimization: we could also always mark the table entry as alive when we find an indirect pointer field. However, only dealing with the pointer table entry when we see the \u0027self\u0027 reference is guaranteed to be enough.",
+      "parentUuid": "7a8e151d_92bdee42",
+      "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
