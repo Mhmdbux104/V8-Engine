@@ -4585,7 +4585,12 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       UNREACHABLE();
     }
     case Opcode::kCall:
-      VisitCall(node);
+      // Process the call at `DidntThrow`, when we know if exceptions are caught
+      // or not.
+      break;
+    case Opcode::kDidntThrow:
+      VisitCall(op.Cast<DidntThrowOp>().may_throw());
+      EmitIdentity(node);
       break;
     case Opcode::kFrameConstant: {
       const auto& constant = op.Cast<turboshaft::FrameConstantOp>();
@@ -4699,7 +4704,7 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
         return VisitDeoptimizeUnless(node);
       }
       return VisitDeoptimizeIf(node);
-    case Opcode::kLoadException: {
+    case Opcode::kCatchBlockBegin: {
       DCHECK_NOT_NULL(current_block_);
       UNIMPLEMENTED();
     }
