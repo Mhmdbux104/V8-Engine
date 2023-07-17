@@ -16,6 +16,24 @@
       "message": "Should this get a better name as well? Maybe `IndirectPointerOwnership`? Does that still fit with `kSelf`?",
       "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8e151d_92bdee42",
+        "filename": "src/common/globals.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-17T12:55:20Z",
+      "side": 1,
+      "message": "I have a hard time with `kSelf` and `kStrong` here. I understand `kCustom` is for one-off cases but the general case should be that `kSelf` and `kStrong` have the same semantics.\n\nI think right now you use it to distinguish which object is in charge of updating the table. Can we just update the table via iteration?",
+      "parentUuid": "ade868c4_27401e39",
+      "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
