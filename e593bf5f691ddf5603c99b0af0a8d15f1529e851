@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20fa17d5_9a80ac75",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5082,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-17T11:15:37Z",
+      "side": 1,
+      "message": "Note that `TryMonomorphicCase` just tries to check what\u0027s the configuration of the FeedbackVector slot (mono/mega vs polymorphic) and does receiver map comparison for monomorphic case, it doesn\u0027t try to decode the handler value in any way. So, the handler value can still be a cleared weak reference at this point.",
+      "parentUuid": "4e4c5ccc_d1628bbc",
+      "range": {
+        "startLine": 5082,
+        "startChar": 28,
+        "endLine": 5082,
+        "endChar": 51
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "632b330a_b62cf516",
         "filename": "src/ic/ic.cc",
         "patchSetId": 15
