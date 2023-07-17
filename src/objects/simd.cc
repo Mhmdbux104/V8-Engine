@@ -413,6 +413,8 @@ uintptr_t ArrayIndexOfIncludesSmiOrObject(Address array_start,
                                           uintptr_t array_len,
                                           uintptr_t from_index,
                                           Address search_element) {
+  printf("params %lu %lu %lu %lu\n", array_start, array_len, from_index,
+         search_element);
   return ArrayIndexOfIncludes<ArrayIndexOfIncludesKind::OBJECTORSMI>(
       array_start, array_len, from_index, search_element);
 }
