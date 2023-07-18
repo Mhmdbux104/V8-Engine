@@ -34,6 +34,40 @@
       "parentUuid": "d125a6b2_312d172b",
       "revId": "0b766774a2180ee79caff7becd89cb00f1018fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7adf98_960e7e05",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-18T19:23:06Z",
+      "side": 1,
+      "message": "Nit: Maybe use find_if here, then IIUC there shouldn\u0027t be a need for overloading `\u003d\u003d`.",
+      "revId": "0b766774a2180ee79caff7becd89cb00f1018fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abf2280_ed37d4e2",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-18T19:23:06Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "0b766774a2180ee79caff7becd89cb00f1018fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
