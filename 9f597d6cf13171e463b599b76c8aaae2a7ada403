@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b63cf7_07421aad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:53:10Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54ed1ba1_d7a0c614",
@@ -36,6 +53,53 @@
         "startChar": 25,
         "endLine": 69,
         "endChar": 44
+      },
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2378693b_c0a1a018",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:53:10Z",
+      "side": 1,
+      "message": "sg. that should be relatively infrequent so likely won\u0027t impact performance.",
+      "parentUuid": "54ed1ba1_d7a0c614",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741518a0_ea9f5a65",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:53:10Z",
+      "side": 1,
+      "message": "nit: Since there is no unsafe version, can we drop the Safe suffix?",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 30
       },
       "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
