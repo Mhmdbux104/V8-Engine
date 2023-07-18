@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3588d6_471643b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-07-18T16:51:08Z",
+      "side": 1,
+      "message": "Hi everyone,\n\nI wanted to ask about the `stack-switching` feature and it\u0027s eventual rollout.\n\nI don\u0027t seem to have access to Bug:13983 but I found another public document explaining it: https://docs.google.com/document/d/16Us-pyte2-9DECJDfGm5tnUpfngJJOc8jbj54HMqE9Y\n \nA number of platforms including ppc/s390 don\u0027t have any of the required wasm generators ported as of yet (i.e WasmSuspend, WasmResume etc). \n\nI wanted to ask when do you suspect this feature will come out of experimental and when it does would it crash Wasm binaries compiled with this feature or would V8 have a workaround builtin? Thank you.",
+      "revId": "4756a5a43681df5fe777711edd08c3ed28d408dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "359ae7f0_a063a8ef",
