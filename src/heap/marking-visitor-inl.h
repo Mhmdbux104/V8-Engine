@@ -765,7 +765,7 @@ int YoungGenerationMarkingVisitorBase<ConcreteVisitor>::VisitJSTypedArray(
 template <typename ConcreteVisitor>
 int YoungGenerationMarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     Map map, EphemeronHashTable table) {
-  // Register table with Minor MC, so it can take care of the weak keys later.
+  // Register table with Minor MS, so it can take care of the weak keys later.
   // This allows to only iterate the tables' values, which are treated as strong
   // independently of whether the key is live.
   ephemeron_tables_local_->Push(table);
