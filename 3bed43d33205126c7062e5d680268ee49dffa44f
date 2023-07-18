@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86e250f_7c5130ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:56:28Z",
+      "side": 1,
+      "message": "I\u0027ll be OOO soon until September.\nPlease try to make the `tools/dev/gm.py x64.optdebug.check` and `tools/dev/gm.py x64.optdebug test262` work with your CL in the mean time.\n\nNote that the problem you took is far from being trivial and might not be the best one as a starting project in V8.\n\nI gave you some hints about debugging, but in general I think you\u0027d have to figure out yourself what does the existing code do and what should be done on the fast path you are creating. You might find it useful to read the respective parts of the JavaScript spec.",
+      "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fd8c3dc_a8823a21",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9330de6f_cef79eeb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:56:28Z",
+      "side": 1,
+      "message": "Good catch! I think we\u0027d rather want the opposite - use the estimated count when we allocate a table. Otherwise the following additions would cause unnecessary table reallocations. But I guess that\u0027s orthogonal to the main changes in your CL.",
+      "parentUuid": "0fd8c3dc_a8823a21",
+      "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a52f799_2b7b72ba",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 17
@@ -48,6 +83,24 @@
       "writtenOn": "2023-07-12T08:29:01Z",
       "side": 1,
       "message": "The logic here will become same as that of what we use in `AddToOrderedHashTable` since we would have to add elements as well as grow the table, so maybe it would be better to reuse that function? but that function does call into runtime to grow the array so would that be acceptable? as you had said we want to avoid calling to run time to make this faster!",
+      "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f351b8_de51a933",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:56:28Z",
+      "side": 1,
+      "message": "I think in the end we\u0027d like to reuse common parts but temporarily you are free to use whatever approach that works for you to make the CL working.",
+      "parentUuid": "4a52f799_2b7b72ba",
       "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

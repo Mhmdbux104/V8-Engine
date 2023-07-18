@@ -190,6 +190,30 @@
       },
       "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf3ef6d_27f95650",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:56:28Z",
+      "side": 1,
+      "message": "This is the point where it\u0027s better to switch to debugger.\nThere are gdb macros that you can enable and use for printing different objects (the most used ones are `job`, `jh` and `jco`): https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/gdbinit;l\u003d1?q\u003dtools%2Fgdbinit\u0026sq\u003d\u0026ss\u003dchromium\n\nThere\u0027re similar macros for `lldb` but I never tried to use them: https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/lldb_commands.py\n\nYou might find it useful to add `v8_enable_snapshot_code_comments \u003d true` to your GN args to see comments in the builtins code, they usually help to match the pieces you are adding/modifying with the generated code.\nYou can use `CSA::Comment()` to add your own comments or use `CSA::DebugBreak()` to generate a debug break. In debugger you can print V8-generated code (including both builtins and JIT code) with `jco \u003cpc address\u003e`, print objects with `job \u003cobject pointer\u003e` and so on.\n\nIt\u0027s also very helpful to use `rr` (https://rr-project.org/).\n\nI\u0027d suggest you to use a debug version of V8 for debugging (`tools/dev/gm.py x64.debug`).",
+      "parentUuid": "7ba0f698_1c7d327c",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "381d6893_cc890d4f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:56:28Z",
+      "side": 1,
+      "message": "Please try to figure out what does the current code do and what should be actually done in your CL. In the Torque files there are references to the JavaScript spec sections, it\u0027s worth familiarizing yourself the spec because it helps to understand why does the \"surprising\" piece of the implementation exist here or there.",
+      "parentUuid": "7250133b_0fdfd4a4",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28affa20_79ea0bdf",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -381,6 +405,30 @@
       "side": 1,
       "message": "Hey! for now i removed weak set from going to the fast_jsset path, it seems to be breaking `test/mjsunit/regress/regress-crbug-1357318.js` possibly because i didnt include exception handling but still not able to figure out how to add a set iterator similar to array case",
       "parentUuid": "a275680d_9bd8cb2f",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77e2791_ef448dc4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:56:28Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t know what\u0027s going on in that test. My guess would be that some weird value was passed as a length to some allocation function.",
+      "parentUuid": "d0ab7168_d469142e",
       "range": {
         "startLine": 70,
         "startChar": 11,
