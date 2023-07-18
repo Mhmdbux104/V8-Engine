@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "501d8fec_3079e083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T13:50:17Z",
+      "side": 1,
+      "message": "It seems that you can just run pinpoint on \"-pgo\" bots (win10-perf-pgo, linux-perf-pgo, mac-m1_mini_2020-perf-pgo) and that would use the current builtins PGO profiles.",
+      "parentUuid": "2aa75f42_d1a61a3d",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a9ef0c_5e903cd4",
         "filename": "src/snapshot/embedded/embedded-data-inl.h",
         "patchSetId": 36
