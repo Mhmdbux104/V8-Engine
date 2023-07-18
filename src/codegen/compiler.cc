@@ -1316,6 +1316,7 @@ MaybeHandle<Code> GetOrCompileOptimized(
   // Do not optimize when debugger needs to hook into every call.
   if (isolate->debug()->needs_check_on_function_call()) return {};
 
+  shared->Print();
   // Do not optimize if we need to be able to set break points.
   if (shared->HasBreakInfo(isolate)) return {};
 
