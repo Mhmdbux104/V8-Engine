@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75e1920e_dd8f2fe1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-07-18T00:40:10Z",
+      "side": 1,
+      "message": "I\u0027m working on using this API as the internals for AsyncLocalStorage in Node.js core. I did the equivalent fix with PromiseHook when I switched AsyncLocalStorage to use the context-based version of that with JS functions rather than the isolate-scoped version which took C++ functions. The reason for doing that for PromiseHook before, and for repeating that change again here is for this specific case here:\n\n```\nconst storage \u003d new AsyncLocalStorage()\nstorage.run(\u0027my-value\u0027, async () \u003d\u003e {\n  assert.strictEqual(storage.getStore(), \u0027my-value\u0027) // works\n  await {\n    then (fulfill) {\n      assert.strictEqual(storage.getStore(), \u0027my-value\u0027) // fails\n      setImmediate(fulfill}\n    }\n  }\n  assert.strictEqual(storage.getStore(), \u0027my-value\u0027) // works\n})\n```\n\nThe call to the `then(...)` function of that thenable doesn\u0027t happen immediately, it happens in a microtask which is no longer in the scope of the current execution so it doesn\u0027t link to the state at the point that thenable is awaited. By capturing the value when the thenable reaction job task is created and restoring it around the call it allows the inner behaviour of that thenable to see the context of where it\u0027s coming from.\n\nFor tracing products this enables us to attribute that internal activity to the request that activity came from. Without it, APMs are unable to see the activity of many database client libraries.",
+      "parentUuid": "73d014ff_bee91291",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eea90ceb_50040686",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 2
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "I meant for the PromiseResolveThenableJobTask constructor itself. So you don\u0027t have to add an additional parameter everywhere.",
       "parentUuid": "674df655_e513e18f",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 79
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe4fe45_8644332c",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-07-18T00:40:10Z",
+      "side": 1,
+      "message": "I just copied what was done for `PromiseFulfillReactionJobTask` and `PromiseRejectReactionJobTask`. They both do the same thing.",
+      "parentUuid": "08a24681_66288da6",
       "range": {
         "startLine": 316,
         "startChar": 0,

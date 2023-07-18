@@ -16,6 +16,24 @@
       "message": "Hi there, I\u0027m working on rewriting AsyncLocalStorage in Node.js core to use the ContinuationPreservedEmbedderData API rather than layering over async_hooks. In doing so I noticed that this API suffered the same issue as the PromiseHook API of not propagating the context into thenables. This fixes that. 😊",
       "revId": "a0fef38e04581ba5fd98f0d0cd108e32a3ef34b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d03d279_467d88cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-07-18T00:40:10Z",
+      "side": 1,
+      "message": "I\u0027m not seeing any indication that this API is tested anywhere. I tested it manually by implementing it in the Node.js deps copy of V8 and copy/pasted it into my V8 checkout. I can see about adding it to d8 and writing mjsunit tests for it too, if you\u0027d like.",
+      "parentUuid": "6b9d2fbf_64ffe030",
+      "revId": "a0fef38e04581ba5fd98f0d0cd108e32a3ef34b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
