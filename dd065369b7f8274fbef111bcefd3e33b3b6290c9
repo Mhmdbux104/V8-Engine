@@ -1621,6 +1621,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75dae77b_05c20f4d",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-18T14:04:46Z",
+      "side": 1,
+      "message": "Did you mean we could reorder CPP/ASM and tier0 builtins in another CL? it may help us to check the perf gain for this part.",
+      "parentUuid": "3fbd4f7f_7428484e",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7801aa95_90d6b5e3",
         "filename": "src/snapshot/sort-builtins.cc",
         "patchSetId": 32

@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3944cb42_f23d29cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-18T14:04:46Z",
+      "side": 1,
+      "message": "Yes, I tried to run the previous patch set (without reordering CPP/ASM and tier0 builtins) locally, it showed there is about `0.5%` perf gain for spd2.1. \n\nI also tried to upload my local profiling file and modified `BUILD.gn` to point to the profile file I uploaded on pinpoint, it showed similar results.\n\nThanks for your suggestion, I will try to use `-pgo` bot on pinpoint later.",
+      "parentUuid": "501d8fec_3079e083",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a9ef0c_5e903cd4",
         "filename": "src/snapshot/embedded/embedded-data-inl.h",
         "patchSetId": 36
@@ -142,6 +160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51059098_2f5e7257",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-18T14:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0813f567_ab485d2a",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b914d0a6_7d678bf5",
@@ -159,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02cab14_720116b9",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-18T14:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b914d0a6_7d678bf5",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48ccb885_22fca6e0",
@@ -172,6 +226,24 @@
       "writtenOn": "2023-07-18T13:00:12Z",
       "side": 1,
       "message": "Don\u0027t forget to remove the PrintF",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb4555c_5b0d8eec",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-18T14:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ccb885_22fca6e0",
       "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
