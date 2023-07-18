@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabe2602_2f87785e",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T21:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7adf98_960e7e05",
+      "revId": "0b766774a2180ee79caff7becd89cb00f1018fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abf2280_ed37d4e2",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-07-18T19:23:06Z",
       "side": 1,
       "message": "Same here",
+      "revId": "0b766774a2180ee79caff7becd89cb00f1018fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35af63f_23d2d720",
+        "filename": "src/heap/gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T21:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5abf2280_ed37d4e2",
       "revId": "0b766774a2180ee79caff7becd89cb00f1018fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
