@@ -7440,6 +7440,9 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
             if (implicit_receiver_is_js_receiver) return implicit_receiver;
           }
         }
+        if (IsDerivedConstructor(sfi.kind())) {
+          return AddNewNode<CheckDerivedConstructResult>({call_result});
+        }
         return AddNewNode<CheckConstructResult>(
             {call_result, implicit_receiver});
       }
