@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45469734_dec8a32c",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-18T05:28:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "17762544_0c13ba77",
+      "range": {
+        "startLine": 302,
+        "startChar": 46,
+        "endLine": 302,
+        "endChar": 47
+      },
+      "revId": "9e2b4cfa4ee4c22205ab362b5df47b536d74f7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b7896a_355309bd",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfeab7aa_1e1c3048",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-18T05:28:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a7b7896a_355309bd",
+      "range": {
+        "startLine": 1336,
+        "startChar": 4,
+        "endLine": 1338,
+        "endChar": 44
+      },
+      "revId": "9e2b4cfa4ee4c22205ab362b5df47b536d74f7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a5a99e_3815d171",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-17T15:43:50Z",
       "side": 1,
       "message": "For comparison this is the Turbofan code:\n```\nNode* test \u003d Binop(wasm::kExprI32Eq, overflow, Int32Constant(0), position);\n  Diamond tl_d(graph(), mcgraph()-\u003ecommon(), test, BranchHint::kFalse);\n  tl_d.Chain(control());\n  Node* nan_test \u003d Binop(NeOp(float_ty), input, input);\n  Diamond nan_d(graph(), mcgraph()-\u003ecommon(), nan_test, BranchHint::kFalse);\n  nan_d.Nest(tl_d, true);\n  Node* neg_test \u003d Binop(LtOp(float_ty), input, Zero(this, float_ty));\n  Diamond sat_d(graph(), mcgraph()-\u003ecommon(), neg_test, BranchHint::kNone);\n  sat_d.Nest(nan_d, false);\n  Node* sat_val \u003d\n      sat_d.Phi(int_ty.representation(), Min(this, int_ty), Max(this, int_ty));\n  Node* load \u003d gasm_-\u003eLoadFromObject(int_ty, stack_slot, 0);\n  Node* nan_val \u003d\n      nan_d.Phi(int_ty.representation(), Zero(this, int_ty), sat_val);\n  return tl_d.Phi(int_ty.representation(), nan_val, load);\n```\nI do prefer the more explicit control flow, I spent multiple minutes trying to read this and understand how the nesting works, e.g. `sat_d.Nest(nan_d, false)`.",
+      "range": {
+        "startLine": 1372,
+        "startChar": 4,
+        "endLine": 1372,
+        "endChar": 19
+      },
+      "revId": "9e2b4cfa4ee4c22205ab362b5df47b536d74f7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b68dd0f_2a48e974",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-18T05:28:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57a5a99e_3815d171",
       "range": {
         "startLine": 1372,
         "startChar": 4,
