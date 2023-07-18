@@ -16,6 +16,46 @@
       "message": "Now the test suite passes, although I am not exactly sure what caused the earlier issue.",
       "revId": "ca78b6b85c483511d8f07f885fe6f325ed3e09d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104662f7_ffb08242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-18T15:48:17Z",
+      "side": 1,
+      "message": "Nice, lgtm!",
+      "revId": "ca78b6b85c483511d8f07f885fe6f325ed3e09d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1482f7_567e3c4d",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4646,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-18T15:48:17Z",
+      "side": 1,
+      "message": "Small simplification suggestion: you could initialize `end_nonempty` to the result of the `remove_if`. The loop already stops at `end_nonempty`, and the empty ranges will all be erased after the loop.",
+      "range": {
+        "startLine": 4646,
+        "startChar": 15,
+        "endLine": 4646,
+        "endChar": 20
+      },
+      "revId": "ca78b6b85c483511d8f07f885fe6f325ed3e09d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
