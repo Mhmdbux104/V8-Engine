@@ -4,6 +4,7 @@
 
 #include "src/objects/feedback-vector.h"
 
+#include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/code-tracer.h"
@@ -877,8 +878,12 @@ void FeedbackNexus::ConfigureHandlerMode(const MaybeObjectHandle& handler) {
               UPDATE_WRITE_BARRIER, *handler, UPDATE_WRITE_BARRIER);
 }
 
-void FeedbackNexus::ConfigureCloneObject(Handle<Map> source_map,
-                                         Handle<Map> result_map) {
+void FeedbackNexus::ConfigureCloneObject(
+    Handle<Map> source_map, const MaybeObjectHandle& handler_handle) {
+  auto handler = *handler_handle;
+  if (!handler.IsSmi()) {
+    handler = HeapObjectReference::MakeWeak(handler);
+  }
   DCHECK(config()->can_write());
   Isolate* isolate = GetIsolate();
   Handle<HeapObject> feedback;
@@ -894,13 +899,13 @@ void FeedbackNexus::ConfigureCloneObject(Handle<Map> source_map,
     case InlineCacheState::UNINITIALIZED:
       // Cache the first map seen which meets the fast case requirements.
       SetFeedback(HeapObjectReference::Weak(*source_map), UPDATE_WRITE_BARRIER,
-                  *result_map);
+                  handler);
       break;
     case InlineCacheState::MONOMORPHIC:
       if (feedback.is_null() || feedback.is_identical_to(source_map) ||
           Map::cast(*feedback).is_deprecated()) {
         SetFeedback(HeapObjectReference::Weak(*source_map),
-                    UPDATE_WRITE_BARRIER, *result_map);
+                    UPDATE_WRITE_BARRIER, handler);
       } else {
         // Transition to POLYMORPHIC.
         Handle<WeakFixedArray> array =
@@ -910,7 +915,7 @@ void FeedbackNexus::ConfigureCloneObject(Handle<Map> source_map,
         raw_array->Set(0, HeapObjectReference::Weak(*feedback));
         raw_array->Set(1, GetFeedbackExtra());
         raw_array->Set(2, HeapObjectReference::Weak(*source_map));
-        raw_array->Set(3, MaybeObject::FromObject(*result_map));
+        raw_array->Set(3, handler);
         SetFeedback(raw_array, UPDATE_WRITE_BARRIER,
                     HeapObjectReference::ClearedValue(isolate));
       }
@@ -950,7 +955,7 @@ void FeedbackNexus::ConfigureCloneObject(Handle<Map> source_map,
       }
 
       array->Set(i, HeapObjectReference::Weak(*source_map));
-      array->Set(i + 1, MaybeObject::FromObject(*result_map));
+      array->Set(i + 1, handler);
       break;
     }
 
