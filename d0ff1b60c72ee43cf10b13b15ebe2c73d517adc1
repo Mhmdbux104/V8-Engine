@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0303a157_67888d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-18T15:51:48Z",
+      "side": 1,
+      "message": "Nice! LGTM + suggestion.",
+      "revId": "d0ff1b60c72ee43cf10b13b15ebe2c73d517adc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9504d86a_bbc88c0a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7445,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-18T15:51:48Z",
+      "side": 1,
+      "message": "I wonder if we can simplify this logic further. It is a bit spaghetti.\nWe check IsDerivedConstructor and set the implicit receiver to Hole. Then set the boolean implicit_receiver_is_js_receiver. Then later emit different node depending on these info.\n\nI wonder for readability, if we should split the logic in the first IsDereivedConstructor, even if we repeat ourselves a bit.",
+      "range": {
+        "startLine": 7394,
+        "startChar": 0,
+        "endLine": 7445,
+        "endChar": 9
+      },
+      "revId": "d0ff1b60c72ee43cf10b13b15ebe2c73d517adc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
