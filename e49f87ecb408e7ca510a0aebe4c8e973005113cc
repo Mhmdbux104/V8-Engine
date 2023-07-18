@@ -16,6 +16,29 @@
       "message": "ptal again",
       "revId": "e49f87ecb408e7ca510a0aebe4c8e973005113cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093c2dba_8dd4bfbc",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T16:21:50Z",
+      "side": 1,
+      "message": "Let\u0027s adjust the naming for all 3 constants.",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "e49f87ecb408e7ca510a0aebe4c8e973005113cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
