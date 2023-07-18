@@ -765,10 +765,17 @@ int YoungGenerationMarkingVisitorBase<
   return VisitEmbedderTracingSubClassWithEmbedderTracing(map, object);
 }
 
+<<<<<<< PATCH SET (0df599 [heap] Finalize concurrent marking for MinorMS via stack gua)
+template <typename ConcreteVisitor>
+int YoungGenerationMarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
+    Map map, EphemeronHashTable table) {
+  // Register table with Minor MS, so it can take care of the weak keys later.
+=======
 template <typename ConcreteVisitor, typename MarkingState>
 int YoungGenerationMarkingVisitorBase<ConcreteVisitor, MarkingState>::
     VisitEphemeronHashTable(Map map, EphemeronHashTable table) {
   // Register table with Minor MC, so it can take care of the weak keys later.
+>>>>>>> BASE      (99ae14 [heap] Incremental marking cleanups)
   // This allows to only iterate the tables' values, which are treated as strong
   // independently of whether the key is live.
   ephemeron_tables_local_->Push(table);
