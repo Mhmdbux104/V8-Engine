@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a2fdbc_600ef4b4",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T19:32:01Z",
+      "side": 0,
+      "message": "This is where the journey started :) I started wondering why this works and ultimately split off the unittests and reworked the average.",
+      "range": {
+        "startLine": 1200,
+        "startChar": 8,
+        "endLine": 1200,
+        "endChar": 48
+      },
+      "revId": "be998cebaec05a8fa9cc00340f8b5f1d17a80b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
