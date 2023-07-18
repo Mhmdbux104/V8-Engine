@@ -16,6 +16,23 @@
       "message": "PTAL. Let me know if you have another idea how to find the root cause of this issue.",
       "revId": "df26241b69089a8171f21adb2c77c2c87aaa6ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d432facb_06b55ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-18T07:38:28Z",
+      "side": 1,
+      "message": "Sending an early ping because this might have been affected by the missing mails problem yesterday.",
+      "revId": "df26241b69089a8171f21adb2c77c2c87aaa6ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
