@@ -2854,6 +2854,47 @@ void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+int CheckDerivedConstructResult::MaxCallStackArgs() const { return 0; }
+void CheckDerivedConstructResult::SetValueLocationConstraints() {
+  UseRegister(construct_result_input());
+  DefineSameAsFirst(this);
+}
+void CheckDerivedConstructResult::GenerateCode(MaglevAssembler* masm,
+                                               const ProcessingState& state) {
+  Register construct_result = ToRegister(construct_result_input());
+  Register result_reg = ToRegister(result());
+
+  DCHECK_EQ(construct_result, result_reg);
+
+  // If the result is an object (in the ECMA sense), we should get rid
+  // of the receiver and use the result; see ECMA-262 section 13.2.2-7
+  // on page 74.
+  Label done, do_throw;
+
+  __ CompareRoot(construct_result, RootIndex::kUndefinedValue);
+  __ Assert(kNotEqual, AbortReason::kUnexpectedValue);
+
+  // If the result is a smi, it is *not* an object in the ECMA sense.
+  __ JumpIfSmi(construct_result, &do_throw, Label::Distance::kNear);
+
+  // Check if the type of the result is not an object in the ECMA sense.
+  __ JumpIfJSAnyIsNotPrimitive(construct_result, &done, Label::Distance::kNear);
+
+  // Throw away the result of the constructor invocation and use the
+  // implicit receiver as the result.
+  __ bind(&do_throw);
+  __ Jump(__ MakeDeferredCode(
+      [](MaglevAssembler* masm, CheckDerivedConstructResult* node) {
+        __ Move(kContextRegister, masm->native_context().object());
+        __ CallRuntime(Runtime::kThrowConstructorReturnedNonObject);
+        masm->DefineExceptionHandlerAndLazyDeoptPoint(node);
+        __ Abort(AbortReason::kUnexpectedReturnFromThrow);
+      },
+      this));
+
+  __ bind(&done);
+}
+
 int CheckConstructResult::MaxCallStackArgs() const { return 0; }
 void CheckConstructResult::SetValueLocationConstraints() {
   UseRegister(construct_result_input());
@@ -2900,19 +2941,8 @@ void CheckConstructResult::GenerateCode(MaglevAssembler* masm,
   // Throw away the result of the constructor invocation and use the
   // implicit receiver as the result.
   __ bind(&use_receiver);
-  if (for_derived_constructor()) {
-    __ Jump(__ MakeDeferredCode(
-        [](MaglevAssembler* masm, CheckConstructResult* node) {
-          __ Move(kContextRegister, masm->native_context().object());
-          __ CallRuntime(Runtime::kThrowConstructorReturnedNonObject);
-          masm->DefineExceptionHandlerAndLazyDeoptPoint(node);
-          __ Abort(AbortReason::kUnexpectedReturnFromThrow);
-        },
-        this));
-  } else {
-    Register implicit_receiver = ToRegister(implicit_receiver_input());
-    __ Move(result_reg, implicit_receiver);
-  }
+  Register implicit_receiver = ToRegister(implicit_receiver_input());
+  __ Move(result_reg, implicit_receiver);
 
   __ bind(&done);
 }
