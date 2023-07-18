@@ -1585,6 +1585,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a912407c_e6b4fcc1",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-18T12:38:22Z",
+      "side": 1,
+      "message": "The reoredering of CPP builtin was a new part compared to previous reordering, we could use pinpoint to check the perf.",
+      "parentUuid": "a1c2f926_c16e0845",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7801aa95_90d6b5e3",
         "filename": "src/snapshot/sort-builtins.cc",
         "patchSetId": 32

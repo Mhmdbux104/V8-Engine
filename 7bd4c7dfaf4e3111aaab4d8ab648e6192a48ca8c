@@ -16,6 +16,24 @@
       "message": "In order to test this mode with pinpoint I\u0027d suggest to\n1) land this CL,\n2) wait for the successful V8 roll to Chromium,\n3) wait for Chromium\u0027s lkgr revision to pick up the V8 roll,\n4) prepare a follow-up CL which a patch set which enables PGO and another one which enables PGO and the reordering,\n5) use \"lkgr\" as a Chromium\u0027s git hash revision for pinpoint jobs. Using Chromium\u0027s ToT sometimes produces unreliable results.\n6) the recommended number of Speedometer runs is 30.",
       "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba3258d_5b8d80b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-18T12:38:22Z",
+      "side": 1,
+      "message": "Thanks for you suggestion! Beacause we also reordered CPP builtins, I would like to check whether there is a perf gain, will do it later.",
+      "parentUuid": "9f1cf1d6_071293ee",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
