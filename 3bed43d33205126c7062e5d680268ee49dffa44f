@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5582c83c_08597dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T13:26:14Z",
+      "side": 1,
+      "message": "Once you make it work, you can try to pick someone from those who recently modified builtins in this file.",
+      "parentUuid": "663fdb84_6fd03563",
+      "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fd8c3dc_a8823a21",
