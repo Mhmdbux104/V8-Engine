@@ -1247,7 +1247,6 @@ TopTierRegisterAllocationData::TopTierRegisterAllocationData(
                                     this->config()->num_double_registers(),
                                 nullptr, allocation_zone()),
       fixed_simd128_live_ranges_(allocation_zone()),
-      spill_ranges_(code->VirtualRegisterCount(), nullptr, allocation_zone()),
       delayed_references_(allocation_zone()),
       assigned_registers_(nullptr),
       assigned_double_registers_(nullptr),
@@ -1418,7 +1417,6 @@ SpillRange* TopTierRegisterAllocationData::AssignSpillRangeToLiveRange(
     range->set_spill_type(SpillType::kSpillRange);
   }
 
-  spill_ranges()[range->vreg()] = spill_range;
   return spill_range;
 }
 
@@ -4625,36 +4623,63 @@ void OperandAssigner::DecideSpillingMode() {
 }
 
 void OperandAssigner::AssignSpillSlots() {
-  for (auto range : data()->live_ranges()) {
+  // Merge `SpillRange`s from the same `LiveRangeBundle`s.
+  ZoneSet<SpillRange*> spill_ranges_set(data()->allocation_zone());
+  ZoneVector<SpillRange*> spill_ranges(data()->allocation_zone());
+
+  for (TopLevelLiveRange* live_range : data()->live_ranges()) {
     data()->tick_counter()->TickAndMaybeEnterSafepoint();
-    if (range != nullptr && range->get_bundle() != nullptr) {
-      range->get_bundle()->MergeSpillRangesAndClear();
-    }
-  }
-  ZoneVector<SpillRange*>& spill_ranges = data()->spill_ranges();
-  // Merge disjoint spill ranges
-  for (size_t i = 0; i < spill_ranges.size(); ++i) {
-    data()->tick_counter()->TickAndMaybeEnterSafepoint();
-    SpillRange* range = spill_ranges[i];
-    if (range == nullptr) continue;
-    if (range->IsEmpty()) continue;
-    for (size_t j = i + 1; j < spill_ranges.size(); ++j) {
-      SpillRange* other = spill_ranges[j];
-      if (other != nullptr && !other->IsEmpty()) {
-        range->TryMerge(other);
+    if (live_range != nullptr) {
+      if (live_range->get_bundle() != nullptr) {
+        live_range->get_bundle()->MergeSpillRangesAndClear();
+      }
+      if (live_range->HasSpillRange()) {
+        SpillRange* spill_range = live_range->GetSpillRange();
+        if (!spill_range->IsEmpty()) {
+          // After merging, multiple `TopLevelLiveRange`s may have the same
+          // `SpillRange`.
+          auto result = spill_ranges_set.insert(live_range->GetSpillRange());
+          bool not_seen = result.second;
+          if (not_seen) {
+            // FIXME(dlehmann): See below. This orders `spill_ranges` as before.
+            spill_ranges.push_back(spill_range);
+          }
+        }
       }
     }
   }
-  // Allocate slots for the merged spill ranges.
-  for (SpillRange* range : spill_ranges) {
+
+  // FIXME(dlehmann): Having the `spill_ranges` vector in "random" order
+  // (by copying from the hash set) breaks (sometimes!?) in the assembler,
+  // but when in the order of `TopLevelLiveRange`s (see above), it works. Why?
+  // for (SpillRange* range : spill_ranges_set) spill_ranges.push_back(range);
+
+  // Now merge all disjoint `SpillRange`s
+  for (size_t i = 0; i < spill_ranges.size(); ++i) {
     data()->tick_counter()->TickAndMaybeEnterSafepoint();
-    if (range == nullptr || range->IsEmpty()) continue;
-    if (!range->HasSlot()) {
+    SpillRange* spill_range = spill_ranges[i];
+    DCHECK_NOT_NULL(spill_range);
+    if (spill_range->IsEmpty()) continue;
+    for (size_t j = i + 1; j < spill_ranges.size(); ++j) {
+      SpillRange* other = spill_ranges[j];
+      DCHECK_NOT_NULL(other);
+      if (!other->IsEmpty()) {
+        spill_range->TryMerge(other);
+      }
+    }
+  }
+
+  // Allocate slots for the merged spill ranges.
+  for (SpillRange* spill_range : spill_ranges) {
+    data()->tick_counter()->TickAndMaybeEnterSafepoint();
+    DCHECK_NOT_NULL(spill_range);
+    if (spill_range->IsEmpty()) continue;
+    if (!spill_range->HasSlot()) {
       // Allocate a new operand referring to the spill slot, aligned to the
       // operand size.
-      int width = range->byte_width();
+      int width = spill_range->byte_width();
       int index = data()->frame()->AllocateSpillSlot(width, width);
-      range->set_assigned_slot(index);
+      spill_range->set_assigned_slot(index);
     }
   }
 }
