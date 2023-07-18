@@ -22,6 +22,30 @@
       },
       "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bff8015_96dd2e60",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-18T14:47:50Z",
+      "side": 1,
+      "message": "We would always emit `DidntThrow`, even if the call is marked as `CanThrow::kNo`. But even emitting calls with `CanThrow::kYes` has no real effect as long as there is no try-catch in Wasm, as `CanThrow::kYes` only means that we will emit `CatchException` together with the call if there is a try-catch in the first place.",
+      "parentUuid": "469e0a48_d117d1ef",
+      "range": {
+        "startLine": 2177,
+        "startChar": 28,
+        "endLine": 2177,
+        "endChar": 32
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
