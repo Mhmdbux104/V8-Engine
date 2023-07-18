@@ -1547,6 +1547,60 @@ void RunF64x2CompareOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
   }
 }
 
+#ifdef V8_ENABLE_WASM_SIMD256_REVEC
+void RunOffsetCalcRevecTest() {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+
+  auto abs128 = kExprI32x4Abs;
+  auto revec_abs256 = compiler::IrOpcode::kI32x8Abs;
+
+  WasmRunner<int32_t, int32_t, int32_t> r(TestExecutionTier::kTurbofan);
+  int32_t* memory = r.builder().AddMemoryElems<int32_t>(16);
+
+  uint8_t param1 = 0;
+  uint8_t param2 = 1;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+
+  // Expect load from [0:15],[16:31]
+  //        store at  [32:47],[48:63]
+
+  // For load0,  set offset=0, index=param1-8,  param1=8
+  // For load1,  set offset=0, index=param1+8,  param1=8
+  // For store0, set offset=8, index=param2-16, param2=40
+  // For store1, set offset=8, index=param2,    param2=40
+  // The revectorizer are expected to find out that load0 and load1 are
+  // contiguous, and store0 and store1 are contiguous.
+
+  BUILD_AND_CHECK_REVEC_NODE(
+      r, revec_abs256,
+      WASM_LOCAL_SET(
+          temp1,
+          WASM_SIMD_UNOP(abs128, WASM_SIMD_LOAD_MEM(WASM_I32_SUB(
+                                     WASM_LOCAL_GET(param1), WASM_I32V(8))))),
+      WASM_LOCAL_SET(
+          temp2,
+          WASM_SIMD_UNOP(abs128, WASM_SIMD_LOAD_MEM(WASM_I32_ADD(
+                                     WASM_LOCAL_GET(param1), WASM_I32V(8))))),
+      WASM_SIMD_STORE_MEM_OFFSET(
+          8, WASM_I32_SUB(WASM_LOCAL_GET(param2), WASM_I32V(16)),
+          WASM_LOCAL_GET(temp1)),
+      WASM_SIMD_STORE_MEM_OFFSET(8, WASM_LOCAL_GET(param2),
+                                 WASM_LOCAL_GET(temp2)),
+      WASM_ONE)
+
+  FOR_INT32_INPUTS(x) {
+    r.builder().WriteMemory(&memory[1], x);
+    r.builder().WriteMemory(&memory[6], x);
+    r.Call(8, 40);
+    int32_t expected = std::abs(x);
+    CHECK_EQ(expected, memory[9]);
+    CHECK_EQ(expected, memory[14]);
+  }
+}
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

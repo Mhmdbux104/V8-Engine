@@ -48,60 +48,42 @@ bool IsSupportedLoad(const ZoneVector<Node*>& node_group) {
 }
 #endif
 
-int64_t GetConstantValue(const Node* node) {
-  int64_t value = -1;
-  if (node->opcode() == IrOpcode::kInt64Constant) {
-    value = OpParameter<int64_t>(node->op());
-  }
-  return value;
+static bool IsAdd(Node* node) {
+  return node->opcode() == IrOpcode::kInt32Add ||
+         node->opcode() == IrOpcode::kInt64Add;
 }
 
-int64_t GetMemoryOffsetValue(const Node* node) {
-  DCHECK(node->opcode() == IrOpcode::kProtectedLoad ||
-         node->opcode() == IrOpcode::kStore ||
-         node->opcode() == IrOpcode::kProtectedStore);
-
-  Node* offset = node->InputAt(0);
-  if (offset->opcode() == IrOpcode::kLoadFromObject ||
-      offset->opcode() == IrOpcode::kLoad) {
-    return 0;
-  }
-
-  int64_t offset_value = -1;
-  if (offset->opcode() == IrOpcode::kInt64Add) {
-    if (NodeProperties::IsConstant(offset->InputAt(0))) {
-      offset_value = GetConstantValue(offset->InputAt(0));
-    } else if (NodeProperties::IsConstant(offset->InputAt(1))) {
-      offset_value = GetConstantValue(offset->InputAt(1));
-    }
-  }
-  return offset_value;
+static bool IsSub(Node* node) {
+  return node->opcode() == IrOpcode::kInt32Sub ||
+         node->opcode() == IrOpcode::kInt64Sub;
 }
 
-// We want to combine load/store nodes with continuous memory address,
-// for load/store node, input(0) is memory_start + offset,  input(1) is index,
-// we currently use index as the address of the node, nodes with same index and
-// continuous offset can be combined together.
-Node* GetNodeAddress(const Node* node) {
-  Node* address = node->InputAt(1);
-  // The index is changed to Uint64 for memory32
-  if (address->opcode() == IrOpcode::kChangeUint32ToUint64) {
-    address = address->InputAt(0);
-  }
-  return address;
+static bool IsIntConstant(Node* node) {
+  return node->opcode() == IrOpcode::kInt32Constant ||
+         node->opcode() == IrOpcode::kInt64Constant;
 }
 
-bool IsContinuousAccess(const ZoneVector<Node*>& node_group) {
+static int64_t GetIntConstantValue(Node* node) {
+  DCHECK(IsIntConstant(node));
+  if (node->opcode() == IrOpcode::kInt32Constant) {
+    return OpParameter<int32_t>(node->op());
+  } else if (node->opcode() == IrOpcode::kInt64Constant) {
+    return OpParameter<int64_t>(node->op());
+  }
+  UNREACHABLE();
+}
+
+static bool IsContinuousAccess(
+    const std::vector<std::pair<Node*, int64_t>>& node_group) {
   DCHECK_GT(node_group.size(), 0);
-  int64_t previous_offset = GetMemoryOffsetValue(node_group[0]);
+  int64_t offpre = node_group[0].second;
   for (size_t i = 1; i < node_group.size(); ++i) {
-    int64_t current_offset = GetMemoryOffsetValue(node_group[i]);
-    int64_t diff = current_offset - previous_offset;
-    if (diff != kSimd128Size) {
-      TRACE("Non-continuous store!\n");
+    int64_t offcurr = node_group[i].second;
+    int64_t diff = offcurr - offpre;
+    if (diff != 16) {
       return false;
     }
-    previous_offset = current_offset;
+    offpre = offcurr;
   }
   return true;
 }
@@ -110,19 +92,6 @@ bool IsContinuousAccess(const ZoneVector<Node*>& node_group) {
 bool AllConstant(const ZoneVector<Node*>& node_group) {
   for (Node* node : node_group) {
     if (!NodeProperties::IsConstant(node)) {
-      return false;
-    }
-  }
-  return true;
-}
-
-// Returns true if all the addresses of the nodes in node_group are identical.
-bool AllSameAddress(const ZoneVector<Node*>& nodes) {
-  Node* address = GetNodeAddress(nodes[0]);
-  for (size_t i = 1; i < nodes.size(); i++) {
-    if (GetNodeAddress(nodes[i]) != address) {
-      TRACE("Diff address #%d,#%d!\n", address->id(),
-            GetNodeAddress(nodes[i])->id());
       return false;
     }
   }
@@ -236,8 +205,39 @@ void Swap(EffectChainIterator& dest, EffectChainIterator& src) {
 }  // anonymous namespace
 
 // Sort load/store node by offset
-bool MemoryOffsetComparer::operator()(const Node* lhs, const Node* rhs) const {
-  return GetMemoryOffsetValue(lhs) < GetMemoryOffsetValue(rhs);
+bool MemoryOffsetComparer::operator()(const std::pair<Node*, int64_t> lhs,
+                                      std::pair<Node*, int64_t> rhs) const {
+  return lhs.second < rhs.second;
+}
+
+// Sort load/store node by id
+bool NodeIdComparer::operator()(const Node* lhs, const Node* rhs) const {
+  return lhs->id() < rhs->id();
+}
+
+bool NodeSetComparer::operator()(const IdSortedNodeSet lhs,
+                                 const IdSortedNodeSet rhs) const {
+  auto lit = lhs.begin();
+  auto rit = rhs.begin();
+
+  while (lit != lhs.end() || lit != lhs.end()) {
+    if (lit == lhs.end()) {
+      return true;
+    } else if (rit != rhs.end()) {
+      return false;
+    } else {
+      const Node* lnode = *lit;
+      const Node* rnode = *rit;
+      if (lnode->id() < rnode->id()) {
+        return true;
+      } else if (lnode->id() > rnode->id()) {
+        return false;
+      }
+      lit++;
+      rit++;
+    }
+  }
+  return false;
 }
 
 void PackNode::Print() const {
@@ -634,23 +634,40 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
 
   if (IsSupportedLoad(node0)) {
     TRACE("Load leaf node\n");
-    if (!AllSameAddress(node_group)) {
-      TRACE("Failed due to different load addr!\n");
+    Node* node0 = node_group[0];
+    Node* node1 = node_group[1];
+    auto info0 = revectorizer_->TryGetStoreLoadOffset(node0);
+    auto info1 = revectorizer_->TryGetStoreLoadOffset(node1);
+
+    if (!info0 || !info1) {
+      TRACE("Fail to calcualate offset! id:#%d,#%d\n", node0->id(),
+            node1->id());
+      if (info0) info0->PrintBases();
+      if (info1) info1->PrintBases();
       return nullptr;
     }
-    if (node0->opcode() == IrOpcode::kProtectedLoad) {
-      MachineRepresentation rep =
-          LoadRepresentationOf(node0->op()).representation();
-      if (rep != MachineRepresentation::kSimd128) {
+
+    if (!info0->HasSameBases(*info1)) {
+      TRACE("Bases different! id:#%d,#%d\n", node0->id(), node1->id());
+      info0->PrintBases();
+      info1->PrintBases();
+      return nullptr;
+    }
+
+    // sort loads by offset
+    if (node0->opcode() == IrOpcode::kProtectedLoad || !IsSplat(node_group)) {
+      // The loads should be in order to be consistent with stores.
+      std::vector<std::pair<Node*, int64_t>> node_infos = {
+          {node0, info0->offset}, {node1, info1->offset}};
+
+      if (!IsContinuousAccess(node_infos)) {
+        TRACE("Failed due to incontinues load\n");
         return nullptr;
       }
-      // Sort loads by offset
-      ZoneVector<Node*> sorted_node_group(node_group.size(), zone_);
-      std::partial_sort_copy(node_group.begin(), node_group.end(),
-                             sorted_node_group.begin(), sorted_node_group.end(),
-                             MemoryOffsetComparer());
-      if (!IsContinuousAccess(sorted_node_group)) {
-        TRACE("Failed due to non-continuous load!\n");
+
+      if (!IsSideEffectFreeLoad(ZoneVector<Node*>(
+              {node_infos[0].first, node_infos[1].first}, zone()))) {
+        TRACE("Failed due to dependency check\n");
         return nullptr;
       }
     }
@@ -670,10 +687,6 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
       DCHECK_GE(params.transformation, LoadTransformation::kFirst128Splat);
     }
 
-    if (!IsSideEffectFreeLoad(node_group)) {
-      TRACE("Failed due to dependency check\n");
-      return nullptr;
-    }
     PackNode* p = NewPackNode(node_group);
     PopStack();
     return p;
@@ -762,14 +775,11 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
     // TODO(jiepan): UnalignedStore, StoreTrapOnNull.
     case IrOpcode::kStore:
     case IrOpcode::kProtectedStore: {
-      TRACE("Added a vector of stores.\n");
-      if (!AllSameAddress(node_group)) {
-        TRACE("Failed due to different store addr!\n");
-        return nullptr;
-      }
-      PackNode* pnode = NewPackNodeAndRecurs(node_group, 2, 1, recursion_depth);
-      PopStack();
-      return pnode;
+    // The stores are known continous here.
+    TRACE("Added a vector of stores.\n");
+    PackNode* pnode = NewPackNodeAndRecurs(node_group, 2, 1, recursion_depth);
+    PopStack();
+    return pnode;
     }
     default:
       TRACE("Default branch #%d:%s\n", node0->id(), node0->op()->mnemonic());
@@ -817,7 +827,7 @@ Revectorizer::Revectorizer(Zone* zone, Graph* graph, MachineGraph* mcgraph)
       group_of_stores_(zone),
       support_simd256_(false) {
   DetectCPUFeatures();
-  slp_tree_ = zone_->New<SLPTree>(zone, graph);
+  slp_tree_ = zone_->New<SLPTree>(zone, graph, this);
   Isolate* isolate = Isolate::TryGetCurrent();
   node_observer_for_test_ = isolate ? isolate->node_observer() : nullptr;
 }
@@ -1158,13 +1168,15 @@ bool Revectorizer::TryRevectorize(const char* function) {
   if (support_simd256_ && graph_->GetSimdStoreNodes().size()) {
     TRACE("TryRevectorize %s\n", function);
     CollectSeeds();
-    for (auto entry : group_of_stores_) {
-      ZoneMap<Node*, StoreNodeSet>* store_chains = entry.second;
-      if (store_chains != nullptr) {
-        PrintStores(store_chains);
-        if (ReduceStoreChains(store_chains)) {
-          TRACE("Successful revectorize %s\n", function);
-          success = true;
+    PrintGroupOfStores();
+    for (auto dominator_entry : group_of_stores_) {
+      for (auto left_bases_entry : *dominator_entry.second) {
+        auto store_chains = left_bases_entry.second;
+        if (store_chains != nullptr) {
+          if (ReduceStoreChains(store_chains)) {
+            TRACE("Successful revectorize %s\n", function);
+            success = true;
+          }
         }
       }
     }
@@ -1210,43 +1222,91 @@ void Revectorizer::CollectSeeds() {
   for (auto it = graph_->GetSimdStoreNodes().begin();
        it != graph_->GetSimdStoreNodes().end(); ++it) {
     Node* node = *it;
-    Node* dominator = slp_tree_->GetEarlySchedulePosition(node);
+    if ((node->opcode() == IrOpcode::kStore ||
+         node->opcode() == IrOpcode::kProtectedStore) &&
+        (StoreRepresentationOf(node->op()).representation() ==
+         MachineRepresentation::kSimd128)) {
+      Node* dominator = slp_tree_->GetEarlySchedulePosition(node);
 
-    if ((GetMemoryOffsetValue(node) % kSimd128Size) != 0) {
-      continue;
+      auto info = TryGetStoreLoadOffset(node);
+      if (!info) {
+        continue;
+      }
+
+      IdSortedNodeSet& left_bases = info->left_bases;
+      IdSortedNodeSet& right_bases = info->right_bases;
+      int64_t offset = info->offset;
+
+      LeftBasesMap* under_dominator;
+
+      auto entry_dominator = group_of_stores_.find(dominator);
+      if (entry_dominator == group_of_stores_.end()) {
+        under_dominator = zone_->New<LeftBasesMap>(zone_);
+        group_of_stores_[dominator] = under_dominator;
+      } else {
+        under_dominator = entry_dominator->second;
+      }
+
+      RightBasesMap* under_left_bases;
+      auto entry_left_bases = under_dominator->find(left_bases);
+      if (entry_left_bases == under_dominator->end()) {
+        under_left_bases = zone_->New<RightBasesMap>(zone_);
+        under_dominator->insert({left_bases, under_left_bases});
+      } else {
+        under_left_bases = entry_left_bases->second;
+      }
+
+      auto entry_right_bases = under_left_bases->find(right_bases);
+      if (entry_right_bases == under_left_bases->end()) {
+        // under_left_bases[right_bases]=NodeOffsetSet(zone());
+        entry_right_bases =
+            under_left_bases->insert({right_bases, NodeOffsetSet(zone())})
+                .first;
+      }
+      entry_right_bases->second.insert({node, offset});
     }
-    Node* address = GetNodeAddress(node);
-    ZoneMap<Node*, StoreNodeSet>* store_nodes;
-    auto first_level_iter = group_of_stores_.find(dominator);
-    if (first_level_iter == group_of_stores_.end()) {
-      store_nodes = zone_->New<ZoneMap<Node*, StoreNodeSet>>(zone_);
-      group_of_stores_[dominator] = store_nodes;
-    } else {
-      store_nodes = first_level_iter->second;
-    }
-    auto second_level_iter = store_nodes->find(address);
-    if (second_level_iter == store_nodes->end()) {
-      second_level_iter =
-          store_nodes->insert({address, StoreNodeSet(zone())}).first;
-    }
-    second_level_iter->second.insert(node);
   }
 }
 
-bool Revectorizer::ReduceStoreChains(
-    ZoneMap<Node*, StoreNodeSet>* store_chains) {
+bool Revectorizer::ReduceStoreChains(RightBasesMap* store_chains) {
   TRACE("Enter %s\n", __func__);
+
   bool changed = false;
-  for (auto chain_iter = store_chains->cbegin();
-       chain_iter != store_chains->cend(); ++chain_iter) {
-    if (chain_iter->second.size() >= 2 && chain_iter->second.size() % 2 == 0) {
-      ZoneVector<Node*> store_chain(chain_iter->second.begin(),
-                                    chain_iter->second.end(), zone_);
-      for (auto it = store_chain.begin(); it < store_chain.end(); it = it + 2) {
-        ZoneVector<Node*> stores_unit(it, it + 2, zone_);
-        if (ReduceStoreChain(stores_unit)) {
+
+  for (auto it = store_chains->cbegin(); it != store_chains->cend(); ++it) {
+    NodeOffsetSet store_chain = it->second;
+    if (store_chain.size() < 2) {
+      TRACE("size<2, can't revec\n");
+    }
+    auto it1 = store_chain.begin();
+    while (true) {
+      if (it1 == store_chain.end() || std::next(it1) == store_chain.end()) {
+        break;
+      }
+
+      std::vector<std::pair<Node*, int64_t>> stores(it1, std::next(it1, 2));
+
+      // Workaround when encounter Call between stores in the same BB
+      Node* control0 = NodeProperties::GetControlInput(stores[0].first);
+      Node* control1 = NodeProperties::GetControlInput(stores[1].first);
+      if (control0 != control1) {
+        TRACE(
+            "Skip store pair as control input is different #%d:%s vs "
+            "#%d:%s\n",
+            control0->id(), control0->op()->mnemonic(), control1->id(),
+            control1->op()->mnemonic());
+        std::advance(it1, 2);
+        continue;
+      }
+
+      if (IsContinuousAccess(stores)) {
+        if (ReduceStoreChain(ZoneVector<Node*>(
+                {stores[0].first, stores[1].first}, zone()))) {
           changed = true;
         }
+        std::advance(it1, 2);
+      } else {
+        std::advance(it1, 1);
       }
     }
   }
@@ -1254,14 +1314,11 @@ bool Revectorizer::ReduceStoreChains(
   return changed;
 }
 
-bool Revectorizer::ReduceStoreChain(const ZoneVector<Node*>& Stores) {
-  TRACE("Enter %s, root@ (#%d,#%d)\n", __func__, Stores[0]->id(),
-        Stores[1]->id());
-  if (!IsContinuousAccess(Stores)) {
-    return false;
-  }
+bool Revectorizer::ReduceStoreChain(const ZoneVector<Node*>&& stores) {
+  DCHECK_EQ(stores.size(), 2);
+  TRACE("Root@ (#%d,#%d)\n", stores[0]->id(), stores[1]->id());
 
-  PackNode* root = slp_tree_->BuildTree(Stores);
+  PackNode* root = slp_tree_->BuildTree(std::move(stores));
   if (!root) {
     TRACE("Build tree failed!\n");
     return false;
@@ -1282,29 +1339,139 @@ bool Revectorizer::ReduceStoreChain(const ZoneVector<Node*>& Stores) {
         }
       });
     }
+    return true;
   }
 
   TRACE("\n");
-  return true;
+  return false;
 }
 
-void Revectorizer::PrintStores(ZoneMap<Node*, StoreNodeSet>* store_chains) {
-  if (!v8_flags.trace_wasm_revectorize) {
-    return;
-  }
-  TRACE("Enter %s\n", __func__);
-  for (auto it = store_chains->cbegin(); it != store_chains->cend(); ++it) {
-    if (it->second.size() > 0) {
-      TRACE("address = #%d:%s \n", it->first->id(),
-            it->first->op()->mnemonic());
-
-      for (auto node : it->second) {
-        TRACE("#%d:%s, ", node->id(), node->op()->mnemonic());
+void Revectorizer::PrintGroupOfStores() {
+  if (!v8_flags.trace_wasm_revectorize) return;
+  TRACE("Begin print\n");
+  for (auto dominator_entry : group_of_stores_) {
+    std::cout << "Dominator: " << dominator_entry.first->id() << std::endl;
+    for (auto left_bases_entry : *dominator_entry.second) {
+      std::cout << "  Left bases: ";
+      auto left_bases = left_bases_entry.first;
+      for (auto node : left_bases) {
+        std::cout << node->id() << ",";
       }
-
-      TRACE("\n");
+      std::cout << std::endl;
+      for (auto right_bases_entry : *left_bases_entry.second) {
+        auto right_bases = right_bases_entry.first;
+        std::cout << "    Right bases: ";
+        for (auto node : right_bases) {
+          std::cout << node->id() << ",";
+        }
+        std::cout << std::endl;
+        std::cout << "      stores:";
+        for (auto pair : right_bases_entry.second) {
+          std::cout << pair.first->id() << ",";
+        }
+        std::cout << std::endl;
+        std::cout << "      offsets:";
+        for (auto pair : right_bases_entry.second) {
+          std::cout << pair.second << ",";
+        }
+        std::cout << std::endl;
+      }
     }
   }
+  TRACE("End print\n");
+}
+
+void Revectorizer::StoreLoadOffset0(const Node* node,
+                                    base::Optional<StoreLoadOffsetInfo>& info) {
+  DCHECK(node->opcode() == IrOpcode::kProtectedLoad ||
+         node->opcode() == IrOpcode::kLoadTransform ||
+         node->opcode() == IrOpcode::kStore ||
+         node->opcode() == IrOpcode::kProtectedStore);
+  Node* left = node->InputAt(0);
+  if (IsAdd(left)) {
+    if (IsIntConstant(left->InputAt(1))) {
+      info->offset = GetIntConstantValue(left->InputAt(1));
+      left = left->InputAt(0);
+    } else {
+      info = {};
+      TRACE("Add don't match, node id: %d\n", node->id());
+      return;
+    }
+  }
+
+  info->left_bases.insert(left);
+}
+
+base::Optional<int64_t> Revectorizer::CalcRefValueRecur(
+    Node* node, IdSortedNodeSet& bases) {
+  if (IsIntConstant(node)) {
+    return GetIntConstantValue(node);
+  }
+  if (IsAdd(node)) {
+    auto left = CalcRefValueRecur(node->InputAt(0), bases);
+    auto right = CalcRefValueRecur(node->InputAt(1), bases);
+    if (left && right) {
+      return *left + *right;
+    } else {
+      return {};
+    }
+  } else if (IsSub(node) && IsIntConstant(node->InputAt(1))) {
+    auto left = CalcRefValueRecur(node->InputAt(0), bases);
+    auto right = CalcRefValueRecur(node->InputAt(1), bases);
+    if (left && right) {
+      return *left - *right;
+    } else {
+      return {};
+    }
+  } else {
+    bases.insert(node);
+    return 0;
+  }
+}
+
+void Revectorizer::StoreLoadOffset1(const Node* node,
+                                    base::Optional<StoreLoadOffsetInfo>& info) {
+  DCHECK(node->opcode() == IrOpcode::kProtectedLoad ||
+         node->opcode() == IrOpcode::kLoadTransform ||
+         node->opcode() == IrOpcode::kStore ||
+         node->opcode() == IrOpcode::kProtectedStore);
+
+  Node* right = node->InputAt(1);
+  IdSortedNodeSet bases(zone());
+  DCHECK_EQ(kSystemPointerSize, kInt64Size);
+  if (const auto& safe_nodes = graph()->GetSafeUint32toUint64();
+      right->opcode() == IrOpcode::kChangeUint32ToUint64 &&
+      safe_nodes.find(right->id()) != safe_nodes.end()) {
+    // This ChangeUint32ToUint64 receives 32-bits input, it's safe.
+    right = right->InputAt(0);
+  }
+
+  auto value = CalcRefValueRecur(right, bases);
+  if (value) {
+    info->offset += *value;
+    info->right_bases = std::move(bases);
+  } else {
+    info = {};
+  }
+}
+
+base::Optional<StoreLoadOffsetInfo> Revectorizer::TryGetStoreLoadOffset(
+    const Node* node) {
+  DCHECK(node->opcode() == IrOpcode::kProtectedLoad ||
+         node->opcode() == IrOpcode::kLoadTransform ||
+         node->opcode() == IrOpcode::kStore ||
+         node->opcode() == IrOpcode::kProtectedStore);
+
+  TRACE("TryGetStoreLoadOffset #%d\n", node->id());
+
+  base::Optional<StoreLoadOffsetInfo> info(zone());
+
+  StoreLoadOffset0(node, info);
+  if (!info) return {};
+  StoreLoadOffset1(node, info);
+  if (!info) return {};
+
+  return info;
 }
 
 }  // namespace compiler
