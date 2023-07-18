@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3b7e44_ddc76124",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5236,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-18T11:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195cf788_8f049989",
+      "revId": "321fe487d87b5aa900863643bce5c74294433650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "100f36cb_b6e5ee91",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-18T09:00:08Z",
       "side": 1,
       "message": "This DCHECK looks redundant since the next CAST will report an error if the value is not a Map.",
+      "revId": "321fe487d87b5aa900863643bce5c74294433650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dc15e3_30a6d680",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5239,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-18T11:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "100f36cb_b6e5ee91",
       "revId": "321fe487d87b5aa900863643bce5c74294433650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9b4847_ade0faa3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-18T11:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfe57013_9a8ef900",
+      "range": {
+        "startLine": 3151,
+        "startChar": 14,
+        "endLine": 3151,
+        "endChar": 65
+      },
+      "revId": "321fe487d87b5aa900863643bce5c74294433650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd240c10_a9769ebb",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e543d2_5cb6a112",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-18T11:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd240c10_a9769ebb",
+      "revId": "321fe487d87b5aa900863643bce5c74294433650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d3837c3_cdaed6c0",
@@ -105,6 +183,24 @@
       "writtenOn": "2023-07-18T09:00:08Z",
       "side": 1,
       "message": "This is supposed to be done on the caller side. This method should just record whatever handler it gets to the proper place depending on the IC state.\nPlease add a TODO to introduce `CloneHandler` class with respective handler constructors in `handler-configuration.h`.",
+      "revId": "321fe487d87b5aa900863643bce5c74294433650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebda09c1_c9e73961",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-18T11:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d3837c3_cdaed6c0",
       "revId": "321fe487d87b5aa900863643bce5c74294433650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
