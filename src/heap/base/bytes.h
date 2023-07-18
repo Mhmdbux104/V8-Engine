@@ -1,0 +1,72 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_HEAP_BASE_BYTES_H_
+#define V8_HEAP_BASE_BYTES_H_
+
+#include <algorithm>
+#include <cstddef>
+#include <limits>
+
+#include "src/base/optional.h"
+#include "src/base/platform/time.h"
+#include "src/base/ring-buffer.h"
+
+namespace heap::base {
+
+struct BytesAndDuration final {
+  constexpr BytesAndDuration() = default;
+  constexpr BytesAndDuration(size_t bytes, v8::base::TimeDelta duration)
+      : bytes(bytes), duration(duration) {}
+
+  size_t bytes = 0;
+  v8::base::TimeDelta duration;
+};
+
+using BytesAndDurationBuffer = v8::base::RingBuffer<BytesAndDuration>;
+
+// Returns the average speed of events recorded in `buffer` including an
+// `initial` event in Bytes/ms. If provided, `selected_duration` will bound the
+// events considered (which uses the order of events in
+// `BytesAndDurationBuffer`).
+template <size_t MIN_NON_EMPTY_AVG_SPEED, size_t MAX_AVG_SPEED>
+inline double AverageSpeed(
+    const BytesAndDurationBuffer& buffer, const BytesAndDuration& initial,
+    v8::base::Optional<v8::base::TimeDelta> selected_duration) {
+  const BytesAndDuration sum = buffer.Reduce(
+      [selected_duration](const BytesAndDuration& a,
+                          const BytesAndDuration& b) {
+        if (selected_duration.has_value() &&
+            a.duration >= selected_duration.value()) {
+          return a;
+        }
+        return BytesAndDuration(a.bytes + b.bytes, a.duration + b.duration);
+      },
+      initial);
+  const auto duration = sum.duration;
+  // TODO(v8:14140): The return value should really be an optional double to
+  // indicate no speed.
+  if (duration.IsZero()) {
+    return 0.0;
+  }
+  return std::max(
+      std::min(static_cast<double>(sum.bytes) / duration.InMillisecondsF(),
+               double{MAX_AVG_SPEED}),
+      double{MIN_NON_EMPTY_AVG_SPEED});
+}
+
+// Returns the average speed of events recorded in `buffer` including an
+// `initial` event in Bytes/ms. If provided, `selected_duration` will bound the
+// events considered (which uses the order of events in
+// `BytesAndDurationBuffer`).
+inline double AverageSpeed(
+    const BytesAndDurationBuffer& buffer, const BytesAndDuration& initial,
+    v8::base::Optional<v8::base::TimeDelta> selected_duration) {
+  return AverageSpeed<0, std::numeric_limits<size_t>::max()>(buffer, initial,
+                                                             selected_duration);
+}
+
+}  // namespace heap::base
+
+#endif  // V8_HEAP_BASE_BYTES_H_
