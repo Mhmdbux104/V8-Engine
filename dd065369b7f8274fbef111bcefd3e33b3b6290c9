@@ -1603,6 +1603,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fbd4f7f_7428484e",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T13:26:56Z",
+      "side": 1,
+      "message": "SG! feel free to land/try this part as a separate CL. That way we\u0027d see if it was a good idea after all.",
+      "parentUuid": "a912407c_e6b4fcc1",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7801aa95_90d6b5e3",
         "filename": "src/snapshot/sort-builtins.cc",
         "patchSetId": 32

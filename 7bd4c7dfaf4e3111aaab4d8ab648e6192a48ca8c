@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76ede31b_1879446e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T13:26:56Z",
+      "side": 1,
+      "message": "I double-checked with infra folks, unfortunately, (4) will not work without providing profiles yet because the pinpoint Chromium builds currently don\u0027t fetch canonical builtins PGO profiles.",
+      "parentUuid": "5ba3258d_5b8d80b5",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a9ef0c_5e903cd4",
         "filename": "src/snapshot/embedded/embedded-data-inl.h",
         "patchSetId": 36
@@ -49,6 +67,24 @@
       "writtenOn": "2023-07-18T13:00:12Z",
       "side": 1,
       "message": "Doesn\u0027t seem perf-critical, please put it in the .cc file.",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3bf41b_b9d1c9e6",
+        "filename": "src/snapshot/embedded/embedded-data-inl.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T13:26:56Z",
+      "side": 1,
+      "message": "It was me who suggested to put it into inl file ))",
+      "parentUuid": "44a9ef0c_5e903cd4",
       "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
