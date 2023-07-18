@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409af05e_b9216779",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:09:50Z",
+      "side": 0,
+      "message": "I moved this block to the .cc file",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 8
+      },
+      "revId": "5a26dd54b595b3455ff1dde6278a51dc76b3c30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

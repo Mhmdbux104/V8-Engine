@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581cd794_251f9614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:09:50Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "c8313949a45f4153ac278b9d3aca830a21752e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839deeac_2095fd9a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:09:50Z",
+      "side": 1,
+      "message": "This constant will need to be tweaked later.",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "c8313949a45f4153ac278b9d3aca830a21752e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
