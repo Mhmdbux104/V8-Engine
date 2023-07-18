@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd485c7_24305267",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5082,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-18T08:20:05Z",
+      "side": 1,
+      "message": "well, the handler was actually strong and the comment lying... fixed.",
+      "parentUuid": "20fa17d5_9a80ac75",
+      "range": {
+        "startLine": 5082,
+        "startChar": 28,
+        "endLine": 5082,
+        "endChar": 51
+      },
+      "revId": "e593bf5f691ddf5603c99b0af0a8d15f1529e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632b330a_b62cf516",
