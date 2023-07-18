@@ -16,6 +16,46 @@
       "message": "need +1 again due to rebasing :(",
       "revId": "5274bf886201d58dc7dea7c680bd48758ea99c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1aa1118_c8debfa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T16:49:42Z",
+      "side": 1,
+      "message": "Still a mergeconflict",
+      "revId": "5274bf886201d58dc7dea7c680bd48758ea99c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edcb545_52984148",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T16:49:42Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "5274bf886201d58dc7dea7c680bd48758ea99c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
