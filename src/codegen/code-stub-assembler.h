@@ -1207,6 +1207,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return LoadExternalPointerFromObject(
         object, WasmTypeInfo::kNativeTypeOffset, kWasmTypeInfoNativeTypeTag);
   }
+
+  TNode<RawPtrT> LoadWasmApiFunctionRefSigPtr(
+      TNode<WasmApiFunctionRef> object) {
+    return LoadExternalPointerFromObject(object, WasmApiFunctionRef::kSigOffset,
+                                         kWasmExportedFunctionDataSignatureTag);
+  }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   TNode<RawPtrT> LoadJSTypedArrayExternalPointerPtr(
