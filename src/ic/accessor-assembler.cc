@@ -638,34 +638,27 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
       native_data_property(this, Label::kDeferred),
       api_getter(this, Label::kDeferred);
 
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kField)), &field);
+  int32_t case_values[] = {
+      static_cast<int32_t>(LoadHandler::Kind::kField),
+      static_cast<int32_t>(LoadHandler::Kind::kConstantFromPrototype),
+      static_cast<int32_t>(LoadHandler::Kind::kNonExistent),
+      static_cast<int32_t>(LoadHandler::Kind::kNormal),
+      static_cast<int32_t>(LoadHandler::Kind::kAccessorFromPrototype),
+      static_cast<int32_t>(LoadHandler::Kind::kNativeDataProperty),
+      static_cast<int32_t>(LoadHandler::Kind::kApiGetter),
+      static_cast<int32_t>(LoadHandler::Kind::kApiGetterHolderIsPrototype),
+      static_cast<int32_t>(LoadHandler::Kind::kGlobal),
+      static_cast<int32_t>(LoadHandler::Kind::kSlow),
+      static_cast<int32_t>(LoadHandler::Kind::kProxy),
+      static_cast<int32_t>(LoadHandler::Kind::kModuleExport)};
 
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kConstantFromPrototype)),
-         &constant);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kNonExistent)), &nonexistent);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kNormal)), &normal);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kAccessorFromPrototype)),
-         &accessor);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kNativeDataProperty)),
-         &native_data_property);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kApiGetter)), &api_getter);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kApiGetterHolderIsPrototype)),
-         &api_getter);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kGlobal)), &global);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kSlow)), &slow);
-
-  GotoIf(Word32Equal(handler_kind, LOAD_KIND(kProxy)), &proxy);
-
-  Branch(Word32Equal(handler_kind, LOAD_KIND(kModuleExport)), &module_export,
-         &interceptor);
+  Label* case_labels[] = {&field,      &constant,   &nonexistent,
+                          &normal,     &accessor,   &native_data_property,
+                          &api_getter, &api_getter, &global,
+                          &slow,       &proxy,      &module_export};
+  static_assert(arraysize(case_values) == arraysize(case_labels));
+  Switch(handler_kind, &interceptor, case_values, case_labels,
+         arraysize(case_values));
 
   BIND(&field);
   {
