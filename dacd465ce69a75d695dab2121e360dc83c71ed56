@@ -16,6 +16,23 @@
       "message": "Thanks for the reiview, I addressed some comments, PTAL!",
       "revId": "dacd465ce69a75d695dab2121e360dc83c71ed56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947483a9_e6ddc30b",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T14:29:53Z",
+      "side": 1,
+      "message": "You can also address this TODO yourself in a follow-up CL. \nWhat I had in mind is:\n1) move the contents of the `sort-builtins.h` to `sort-builtins.cc`,\n2) leave just a single\n```\nstd::vector\u003cBuiltin\u003e SortBuiltins(\n    const char* profiling_file, const std::vector\u003cuint32_t\u003e\u0026 builtin_size);\n```\nin the `sort-builtins.h`,\n3) add `sort-builtins-empty.cc` with `UNREACHABLE();` implementation,\n4) include the proper imlpementation into mksnapshot binary and the empty implementation in all the other binaries.\n\nWe did the same trick with `snapshot-empty.cc`.",
+      "revId": "dacd465ce69a75d695dab2121e360dc83c71ed56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

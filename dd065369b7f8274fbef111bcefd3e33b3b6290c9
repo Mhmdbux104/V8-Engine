@@ -1639,6 +1639,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af0d038c_5ee5d413",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T14:29:53Z",
+      "side": 1,
+      "message": "I\u0027m fine with both options.",
+      "parentUuid": "75dae77b_05c20f4d",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7801aa95_90d6b5e3",
         "filename": "src/snapshot/sort-builtins.cc",
         "patchSetId": 32
