@@ -22,6 +22,53 @@
       },
       "revId": "5a26dd54b595b3455ff1dde6278a51dc76b3c30f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6ca5b1_b5d2e50f",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T15:49:19Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "409af05e_b9216779",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 8
+      },
+      "revId": "5a26dd54b595b3455ff1dde6278a51dc76b3c30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a66cf8_0ab6475c",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T15:49:19Z",
+      "side": 0,
+      "message": "This is dead code in a pending CL of mine.",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "5a26dd54b595b3455ff1dde6278a51dc76b3c30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
