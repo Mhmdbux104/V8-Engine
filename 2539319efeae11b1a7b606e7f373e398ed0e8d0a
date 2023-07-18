@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "2539319efeae11b1a7b606e7f373e398ed0e8d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891eb69c_20a54534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:06:12Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "2539319efeae11b1a7b606e7f373e398ed0e8d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f347803_fa6a976e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3152,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-18T12:06:12Z",
+      "side": 1,
+      "message": "Please add a comment about the meaning of this part.",
+      "range": {
+        "startLine": 3152,
+        "startChar": 14,
+        "endLine": 3152,
+        "endChar": 66
+      },
+      "revId": "2539319efeae11b1a7b606e7f373e398ed0e8d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
