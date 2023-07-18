@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e071fde4_b1198799",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T16:03:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2378693b_c0a1a018",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f47f6a55_2a5fe226",
@@ -107,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c7c5185_1f660afd",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T16:03:11Z",
+      "side": 1,
+      "message": "Because we have a virtual dtor in the base class? In case we ever finalize through `AllocationObserver` that becomes necessary.",
+      "parentUuid": "f47f6a55_2a5fe226",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 35
+      },
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "741518a0_ea9f5a65",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 1
@@ -118,6 +166,30 @@
       "writtenOn": "2023-07-18T15:53:10Z",
       "side": 1,
       "message": "nit: Since there is no unsafe version, can we drop the Safe suffix?",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "9f597d6cf13171e463b599b76c8aaae2a7ada403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cbf2d0_2a620d21",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-18T16:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741518a0_ea9f5a65",
       "range": {
         "startLine": 170,
         "startChar": 11,
