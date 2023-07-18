@@ -16,6 +16,24 @@
       "message": "In principle, I\u0027ve solved now all the issues that previously made these changes get reverted. Could you PTAL again, Jakob? I\u0027d appreciate your ack as well, dtapuska. Thank you very much!",
       "revId": "6b751cd913021fcccbb5837b189d411c656be69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376e0fb7_2130f214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-18T05:29:00Z",
+      "side": 1,
+      "message": "Please add a line to the CL message to describe what changed since the original, thanks.",
+      "parentUuid": "a4f05c66_be1399da",
+      "revId": "6b751cd913021fcccbb5837b189d411c656be69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
