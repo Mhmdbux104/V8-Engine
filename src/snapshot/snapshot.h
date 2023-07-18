@@ -127,8 +127,9 @@ class Snapshot : public AllStatic {
 // mksnapshot.
 V8_EXPORT_PRIVATE v8::StartupData CreateSnapshotDataBlobInternal(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
-    const char* embedded_source, v8::Isolate* isolate = nullptr);
-//    Snapshot::SerializerFlags flags = Snapshot::kDefaultSerializerFlags);
+    const char* embedded_source, Isolate* isolate,
+    Snapshot::SerializerFlags serializer_flags =
+        Snapshot::kDefaultSerializerFlags);
 
 // Convenience wrapper around snapshot data blob warmup used e.g. by tests and
 // mksnapshot.
@@ -144,8 +145,6 @@ class SnapshotCreatorImpl final {
  public:
   SnapshotCreatorImpl(Isolate* isolate, const intptr_t* api_external_references,
                       const StartupData* existing_blob, bool owns_isolate);
-  explicit SnapshotCreatorImpl(Isolate* isolate)
-      : SnapshotCreatorImpl(isolate, nullptr, nullptr, true) {}
   ~SnapshotCreatorImpl();
 
   Isolate* isolate() const { return isolate_; }
@@ -159,7 +158,9 @@ class SnapshotCreatorImpl final {
   size_t AddData(Address object);
 
   StartupData CreateBlob(
-      SnapshotCreator::FunctionCodeHandling function_code_handling);
+      SnapshotCreator::FunctionCodeHandling function_code_handling,
+      Snapshot::SerializerFlags serializer_flags =
+          Snapshot::kDefaultSerializerFlags);
 
  private:
   struct SerializableContext {
