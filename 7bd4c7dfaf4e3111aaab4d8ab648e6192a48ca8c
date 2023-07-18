@@ -34,6 +34,74 @@
       "parentUuid": "9f1cf1d6_071293ee",
       "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a9ef0c_5e903cd4",
+        "filename": "src/snapshot/embedded/embedded-data-inl.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-18T13:00:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem perf-critical, please put it in the .cc file.",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0813f567_ab485d2a",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-18T13:00:12Z",
+      "side": 1,
+      "message": "Please remove all the \u0027i::\u0027 prefixes. It\u0027s especially weird given the iteration var is also `i`.",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b914d0a6_7d678bf5",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-18T13:00:12Z",
+      "side": 1,
+      "message": "\u0027We will traverse\u0027, or just remove the comment.",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ccb885_22fca6e0",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-18T13:00:12Z",
+      "side": 1,
+      "message": "Don\u0027t forget to remove the PrintF",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
