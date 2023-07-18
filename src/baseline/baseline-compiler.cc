@@ -527,6 +527,7 @@ void BaselineCompiler::VisitSingleBytecode() {
     // scope.
     if (v8_flags.debug_code &&
         !interpreter::Bytecodes::WritesOrClobbersAccumulator(bytecode) &&
+        bytecode != interpreter::Bytecode::kDebugger &&
         !interpreter::Bytecodes::IsJump(bytecode) &&
         !interpreter::Bytecodes::IsSwitch(bytecode)) {
       accumulator_preserved_scope.emplace(&basm_);
@@ -2276,7 +2277,6 @@ void BaselineCompiler::VisitGetIterator() {
 }
 
 void BaselineCompiler::VisitDebugger() {
-  SaveAccumulatorScope accumulator_scope(&basm_);
   CallRuntime(Runtime::kHandleDebuggerStatement);
 }
 
