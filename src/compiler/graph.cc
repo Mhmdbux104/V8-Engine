@@ -22,7 +22,8 @@ Graph::Graph(Zone* zone)
       next_node_id_(0),
       decorators_(zone),
       has_simd_(false),
-      simd_stores_(zone) {
+      simd_stores_(zone),
+      safe_uint32_to_uint64_(zone) {
   // Nodes use compressed pointers, so zone must support pointer compression.
   // If the check fails, ensure the zone is created with kCompressGraphZone
   // flag.
@@ -83,6 +84,14 @@ void Graph::Print() const { StdoutStream{} << AsRPO(*this); }
 void Graph::RecordSimdStore(Node* store) { simd_stores_.push_back(store); }
 
 ZoneVector<Node*> const& Graph::GetSimdStoreNodes() { return simd_stores_; }
+
+void Graph::RecordSafeUint32toUint64(Node* node) {
+  safe_uint32_to_uint64_.insert(node->id());
+}
+
+ZoneSet<NodeId> const& Graph::GetSafeUint32toUint64() {
+  return safe_uint32_to_uint64_;
+}
 
 }  // namespace compiler
 }  // namespace internal

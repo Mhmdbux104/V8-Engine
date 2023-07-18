@@ -30,6 +30,7 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-origin-table.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/opcodes.h"
 #include "src/compiler/pipeline.h"
 #include "src/compiler/wasm-call-descriptors.h"
 #include "src/compiler/wasm-compiler-definitions.h"
@@ -3584,6 +3585,9 @@ WasmGraphBuilder::BoundsCheckMem(const wasm::WasmMemory* memory,
   // Convert the index to uintptr.
   if (!memory->is_memory64) {
     index = gasm_->BuildChangeUint32ToUintPtr(index);
+    if (index->opcode() == IrOpcode::kChangeUint32ToUint64) {
+      graph()->RecordSafeUint32toUint64(index);
+    }
   } else if (kSystemPointerSize == kInt32Size) {
     // In memory64 mode on 32-bit systems, the upper 32 bits need to be zero to
     // succeed the bounds check.
