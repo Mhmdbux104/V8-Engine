@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "663fdb84_6fd03563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-18T13:16:03Z",
+      "side": 1,
+      "message": "Got it thank you very much! I shall just try to get the CL working for now then!, Indeed it does seem like this would be a difficult project but nonetheless I shall try to finish this 😅! in the case you are not available could you suggest any other reviewer whom is should assign in case I finish earlier?\n\nThank you once again for your time! I am learning a lot 😄",
+      "parentUuid": "d86e250f_7c5130ff",
+      "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fd8c3dc_a8823a21",
