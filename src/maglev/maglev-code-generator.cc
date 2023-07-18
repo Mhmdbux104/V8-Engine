@@ -1199,10 +1199,9 @@ class MaglevTranslationArrayBuilder {
 
   void BuildSingleDeoptFrame(const ConstructStubDeoptFrame& frame,
                              const InputLocation*& current_input_location) {
-    // TODO(victorgomes): This is very similar to inlined arguments, should
-    // we generalise that?
-    translation_array_builder_->BeginConstructStubFrame(
-        frame.bytecode_position(),
+    // TODO(victorgomes): Rename ConstructStubDeoptFrame to
+    // ConstructInvokeStubDeoptFrame.
+    translation_array_builder_->BeginConstructInvokeStubFrame(
         GetDeoptLiteral(GetSharedFunctionInfo(frame)),
         frame.arguments_without_receiver().length() + 1);
 
