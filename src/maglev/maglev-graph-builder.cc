@@ -4877,6 +4877,14 @@ void MaglevGraphBuilder::VisitGetSuperConstructor() {
   StoreRegister(iterator_.GetRegisterOperand(0), map_proto);
 }
 
+bool MaglevGraphBuilder::HasValidInitialMap(
+    compiler::JSFunctionRef new_target, compiler::JSFunctionRef constructor) {
+  if (!new_target.map(broker()).has_prototype_slot()) return false;
+  if (!new_target.has_initial_map(broker())) return false;
+  compiler::MapRef initial_map = new_target.initial_map(broker());
+  return initial_map.GetConstructor(broker()).equals(constructor);
+}
+
 void MaglevGraphBuilder::VisitFindNonDefaultConstructorOrConstruct() {
   ValueNode* this_function = LoadRegisterTagged(0);
   ValueNode* new_target = LoadRegisterTagged(1);
@@ -4888,12 +4896,57 @@ void MaglevGraphBuilder::VisitFindNonDefaultConstructorOrConstruct() {
     compiler::MapRef function_map = constant->map(broker());
     compiler::HeapObjectRef current = function_map.prototype(broker());
 
+<<<<<<< HEAD   (b78fc4 Version 11.5.150.18)
     while (true) {
       if (!current.IsJSFunction()) break;
       compiler::JSFunctionRef current_function = current.AsJSFunction();
       if (current_function.shared(broker())
               .requires_instance_members_initializer()) {
         break;
+=======
+    if (broker()->dependencies()->DependOnArrayIteratorProtector()) {
+      while (true) {
+        if (!current.IsJSFunction()) break;
+        compiler::JSFunctionRef current_function = current.AsJSFunction();
+        if (current_function.shared(broker())
+                .requires_instance_members_initializer()) {
+          break;
+        }
+        if (current_function.context(broker())
+                .scope_info(broker())
+                .ClassScopeHasPrivateBrand()) {
+          break;
+        }
+        FunctionKind kind = current_function.shared(broker()).kind();
+        if (kind != FunctionKind::kDefaultDerivedConstructor) {
+          broker()->dependencies()->DependOnStablePrototypeChain(
+              function_map, WhereToStart::kStartAtReceiver, current_function);
+
+          compiler::OptionalHeapObjectRef new_target_function =
+              TryGetConstant(new_target);
+          if (kind == FunctionKind::kDefaultBaseConstructor) {
+            ValueNode* object;
+            if (new_target_function && new_target_function->IsJSFunction() &&
+                HasValidInitialMap(new_target_function->AsJSFunction(),
+                                   current_function)) {
+              object = BuildAllocateFastObject(
+                  FastObject(new_target_function->AsJSFunction(), zone(),
+                             broker()),
+                  AllocationType::kYoung);
+            } else {
+              object = BuildCallBuiltin<Builtin::kFastNewObject>(
+                  {GetConstant(current_function), new_target});
+            }
+            StoreRegister(register_pair.first, GetBooleanConstant(true));
+            StoreRegister(register_pair.second, object);
+            return;
+          }
+          break;
+        }
+
+        // Keep walking up the class tree.
+        current = current_function.map(broker()).prototype(broker());
+>>>>>>> CHANGE (ed93be [maglev] Fix default constructor instantiation)
       }
       if (current_function.context(broker())
               .scope_info(broker())
