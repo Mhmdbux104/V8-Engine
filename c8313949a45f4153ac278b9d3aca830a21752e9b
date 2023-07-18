@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd51ce3_c0aad960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:53:55Z",
+      "side": 1,
+      "message": "I\u0027ll rebase on your CL.",
+      "parentUuid": "5a870765_d34dad92",
+      "revId": "c8313949a45f4153ac278b9d3aca830a21752e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0324f72_f73390a9",
@@ -71,6 +89,30 @@
       "writtenOn": "2023-07-18T15:49:19Z",
       "side": 1,
       "message": "This should go away.. :)",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "c8313949a45f4153ac278b9d3aca830a21752e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a26970_f00e76f4",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T15:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3dba5325_171c902d",
       "range": {
         "startLine": 53,
         "startChar": 0,
