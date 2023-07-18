@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fa4107_9c9315cf",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T21:30:10Z",
+      "side": 1,
+      "message": "Are the v8_flags not available in heap/base?",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "41952ec7f986140bdd03352fc181eb3b3af3245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a52f20_4f6003ec",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-18T21:30:10Z",
+      "side": 1,
+      "message": "I think this branch breaks if we have a test that overrides the elapsed time and uses predictable mode. I think we need to reset always, but in predictable mode reset to 1.",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "41952ec7f986140bdd03352fc181eb3b3af3245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
