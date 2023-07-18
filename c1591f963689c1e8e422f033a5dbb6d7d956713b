@@ -16,6 +16,125 @@
       "message": "ptal.\n\nLet me know if you have any questions.",
       "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0cdf12_03d8d4d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-18T08:40:50Z",
+      "side": 1,
+      "message": "LGTM with a few comments.",
+      "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e66e652_624595a2",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-18T08:40:50Z",
+      "side": 1,
+      "message": "Here, the original code excluded trace category `devtools.timeline`, whereas the new code includes it, as part of `TRACE_GC_CATEGORIES`. I don\u0027t know if this was intentional.",
+      "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbbfd03_31a922b3",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-18T08:40:50Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f2cf79_cc953f3e",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-18T08:40:50Z",
+      "side": 1,
+      "message": "As these two will be used in the place of statements, I think these two could be simply:\n```\n#define TRACE_GC_NOTE(note) do {             \\\n    TRACE_EVENT0(TRACE_GC_CATEGORIES, note); \\\n  } while(0)\n```\nIIUC, we use the `static_assert(true, \"Force semicolon.\")` trick for things that go in class declarations.",
+      "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671519a3_6c06cce9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-18T08:40:50Z",
+      "side": 1,
+      "message": "The surrounding braces are probably not needed here.",
+      "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3128db_03bb4fc0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-18T08:40:50Z",
+      "side": 1,
+      "message": "The surrounding braces are probably not needed here.",
+      "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9083d76b_c663e453",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4816,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-18T08:40:50Z",
+      "side": 1,
+      "message": "The surrounding braces are probably not needed here.",
+      "revId": "c1591f963689c1e8e422f033a5dbb6d7d956713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
