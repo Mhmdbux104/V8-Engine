@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7e2e5a_861413f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-18T06:52:56Z",
+      "side": 1,
+      "message": "Hey yo! hope you are doing well! I made an attempt trying to see through the previous CLs it seems I am doing something wrong in how I am calling the SIMD function! as i have highlighted below hence upload the draft CL in case you would like to take a look 😄\n\nThank you!",
+      "revId": "be4a46a38b6660ce9e5cf906ffb754cdce5b139a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8e0a87_9c1d3969",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-18T06:52:56Z",
+      "side": 1,
+      "message": "It seems either the values are not passed correctly! or something else goes wrong because I am always gettting wrong answers or bus error! the code is exactly similar to how it was in your previous CL 😅 so any mistake i am doing in passing values?",
+      "revId": "be4a46a38b6660ce9e5cf906ffb754cdce5b139a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
