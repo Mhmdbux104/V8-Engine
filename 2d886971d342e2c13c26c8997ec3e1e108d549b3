@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469e0a48_d117d1ef",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-18T05:33:05Z",
+      "side": 1,
+      "message": "We are currently not emitting any `DidntThrow` operations for wasm. Should we maybe temporarily mark all calls as non-throwing to not break the code?",
+      "range": {
+        "startLine": 2177,
+        "startChar": 28,
+        "endLine": 2177,
+        "endChar": 32
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
