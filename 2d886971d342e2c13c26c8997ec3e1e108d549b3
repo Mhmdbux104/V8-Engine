@@ -83,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a56e7ac5_d26ef04e",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-19T11:42:38Z",
+      "side": 1,
+      "message": "How does this work? The following `DCHECK` checks that all the predecessors are `CatchBlockBeginOp` blocks, but in the merge block there needs to be a `CatchBlockBeginOp` too?",
+      "range": {
+        "startLine": 662,
+        "startChar": 4,
+        "endLine": 662,
+        "endChar": 37
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb761b95_dc19f4bd",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 9
@@ -145,6 +168,53 @@
         "startChar": 48,
         "endLine": 370,
         "endChar": 50
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8300de4_2f1987b9",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-19T11:42:38Z",
+      "side": 1,
+      "message": "They both use the `TurboshaftFloat64Type`",
+      "parentUuid": "53b86a8a_be24d3be",
+      "range": {
+        "startLine": 370,
+        "startChar": 48,
+        "endLine": 370,
+        "endChar": 50
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2106be_1e035341",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-19T11:42:38Z",
+      "side": 1,
+      "message": "It is confusing that we add a `Goto` here. How does this work with the exception block? Can you add a comment here.",
+      "range": {
+        "startLine": 1232,
+        "startChar": 8,
+        "endLine": 1232,
+        "endChar": 44
       },
       "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -290,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57a9014a_c158b76c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2754,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-19T11:42:38Z",
+      "side": 1,
+      "message": "So `may_throw` is the operation that \"didn\u0027t throw\"? I think this should have a better name. Maybe just `operation`?",
+      "parentUuid": "55821b79_ad3d0854",
+      "range": {
+        "startLine": 2754,
+        "startChar": 10,
+        "endLine": 2754,
+        "endChar": 19
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "923d80fd_6937f5bf",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 9
@@ -306,6 +400,29 @@
         "startChar": 4,
         "endLine": 269,
         "endChar": 42
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76cbbd69_85908a74",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-19T11:42:38Z",
+      "side": 1,
+      "message": "It\u0027s very unfortunate that we have to put all operations here that may throw. Is there no better way?",
+      "range": {
+        "startLine": 502,
+        "startChar": 4,
+        "endLine": 502,
+        "endChar": 29
       },
       "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -421,6 +538,29 @@
         "startChar": 2,
         "endLine": 1289,
         "endChar": 8
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f91be1d_3c2a4c1f",
+        "filename": "src/compiler/turboshaft/value-numbering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-19T11:42:38Z",
+      "side": 1,
+      "message": "Same here, I don\u0027t like that throwing operations need to be places here. Can we put this somewhere else? One solution (although not necessarily the best) could be to use a static constant on the Operation to distinguish throwing operations.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 71
       },
       "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
