@@ -6,6 +6,7 @@
 
 #include "src/execution/isolate-inl.h"
 #include "src/heap/basic-memory-chunk.h"
+#include "src/heap/gc-tracer-inl.h"
 #include "src/heap/marking-inl.h"
 #include "src/objects/visitors.h"
 
@@ -20,17 +21,25 @@ ConservativeStackVisitor::ConservativeStackVisitor(Isolate* isolate,
                                                    RootVisitor* delegate)
     : cage_base_(isolate),
       delegate_(delegate),
+      tracer_(isolate->heap()->tracer()),
       allocator_(isolate->heap()->memory_allocator()),
       collector_(delegate->collector()) {}
 
-// static
+ConservativeStackVisitor::ConservativeStackVisitor(Isolate* isolate,
+                                                   GarbageCollector collector)
+    : cage_base_(isolate),
+      delegate_(nullptr),
+      tracer_(isolate->heap()->tracer()),
+      allocator_(isolate->heap()->memory_allocator()),
+      collector_(collector) {}
+
 Address ConservativeStackVisitor::FindBasePtrForMarking(
-    Address maybe_inner_ptr, MemoryAllocator* allocator,
-    GarbageCollector collector) {
+    Address maybe_inner_ptr) const {
+  TRACE_GC(tracer_, GCTracer::Scope::INNER_POINTER_RESOLUTION);
   // Check if the pointer is contained by a normal or large page owned by this
   // heap. Bail out if it is not.
   const BasicMemoryChunk* chunk =
-      allocator->LookupChunkContainingAddress(maybe_inner_ptr);
+      allocator_->LookupChunkContainingAddress(maybe_inner_ptr);
   if (chunk == nullptr) return kNullAddress;
   DCHECK(chunk->Contains(maybe_inner_ptr));
   // If it is contained in a large page, we want to mark the only object on it.
@@ -45,7 +54,8 @@ Address ConservativeStackVisitor::FindBasePtrForMarking(
   const Page* page = static_cast<const Page*>(chunk);
   // If it is not in the young generation and we're only interested in young
   // generation pointers, we must ignore it.
-  if (Heap::IsYoungGenerationCollector(collector) && !page->InYoungGeneration())
+  if (Heap::IsYoungGenerationCollector(collector_) &&
+      !page->InYoungGeneration())
     return kNullAddress;
   // If it is in the young generation "from" semispace, it is not used and we
   // must ignore it, as its markbits may not be clean.
@@ -82,10 +92,11 @@ void ConservativeStackVisitor::VisitPointer(const void* pointer) {
 }
 
 void ConservativeStackVisitor::VisitConservativelyIfPointer(Address address) {
-  Address base_ptr = FindBasePtrForMarking(address, allocator_, collector_);
+  Address base_ptr = FindBasePtrForMarking(address);
   if (base_ptr == kNullAddress) return;
   HeapObject obj = HeapObject::FromAddress(base_ptr);
   Object root = obj;
+  DCHECK_NOT_NULL(delegate_);
   delegate_->VisitRootPointer(Root::kStackRoots, nullptr,
                               FullObjectSlot(&root));
   // Check that the delegate visitor did not modify the root slot.
