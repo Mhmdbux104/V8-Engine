@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae67bdb_c6ad0884",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-19T15:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4d4a80_1c65c0e4",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 63
+      },
+      "revId": "cf66b73a6f563d07668092c74319a05174c9d9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2509253a_ea5d3ff8",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd0fce7_3ef78223",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-19T15:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2509253a_ea5d3ff8",
+      "range": {
+        "startLine": 507,
+        "startChar": 2,
+        "endLine": 507,
+        "endChar": 54
+      },
+      "revId": "cf66b73a6f563d07668092c74319a05174c9d9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3869484_f69af4c0",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-07-19T12:48:59Z",
       "side": 1,
       "message": "This is almost the same as `WasmCapiFunction::GetSignature`. Maybe pull out the common parts into a shared `const wasm::FunctionSig* Deserialize(Zone* zone, PodArray\u003cwasm::ValueType\u003e serialized_sig)` helper?\n\nWe could take that even further: similar to (and possibly replacing) the `SignatureHelper` class in c-api.cc, we could group all the implementation details of serialized signatures (such as how the return count is encoded) in a set of static helper functions. That can also be a separate cleanup project though; this CL is already an improvement as it is.",
+      "range": {
+        "startLine": 2228,
+        "startChar": 41,
+        "endLine": 2228,
+        "endChar": 53
+      },
+      "revId": "cf66b73a6f563d07668092c74319a05174c9d9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470148e5_c66a5745",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-19T15:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3869484_f69af4c0",
       "range": {
         "startLine": 2228,
         "startChar": 41,
