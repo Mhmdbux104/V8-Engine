@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eee4491_8db4143c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533382
+      },
+      "writtenOn": "2023-07-19T18:07:47Z",
+      "side": 1,
+      "message": "Ok, so checking index \u003e kMaxLength turns out to be insufficient.  We need to check new_capacity \u003e kMaxLength instead (new_capacity is much bigger than index)",
+      "revId": "6030c5c6e9b8b912d96cb62e148423286e914138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
