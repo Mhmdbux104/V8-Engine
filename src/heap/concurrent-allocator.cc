@@ -90,10 +90,10 @@ ConcurrentAllocator::ConcurrentAllocator(LocalHeap* local_heap,
 
 void ConcurrentAllocator::FreeLinearAllocationArea() {
   if (IsLabValid() && lab_.top() != lab_.limit()) {
-    base::Optional<CodePageHeaderModificationScope> optional_scope;
-    if (space_->identity() == CODE_SPACE) {
-      optional_scope.emplace("Clears marking bitmap in the page header.");
-    }
+    // base::Optional<CodePageHeaderModificationScope> optional_scope;
+    // if (space_->identity() == CODE_SPACE) {
+    //   optional_scope.emplace("Clears marking bitmap in the page header.");
+    // }
 
     Page* page = Page::FromAddress(lab_.top());
 
@@ -125,12 +125,12 @@ void ConcurrentAllocator::MarkLinearAllocationAreaBlack() {
   Address limit = lab_.limit();
 
   if (top != kNullAddress && top != limit) {
-    base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
-    if (space_->identity() == CODE_SPACE) {
-      optional_rwx_write_scope.emplace(
-          "Marking InstructionStream objects requires write access to the "
-          "Code page header");
-    }
+    //base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
+    //if (space_->identity() == CODE_SPACE) {
+    //  optional_rwx_write_scope.emplace(
+    //      "Marking InstructionStream objects requires write access to the "
+    //      "Code page header");
+    //}
     Page::FromAllocationAreaAddress(top)->CreateBlackArea(top, limit);
   }
 }
@@ -140,12 +140,12 @@ void ConcurrentAllocator::UnmarkLinearAllocationArea() {
   Address limit = lab_.limit();
 
   if (top != kNullAddress && top != limit) {
-    base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
-    if (space_->identity() == CODE_SPACE) {
-      optional_rwx_write_scope.emplace(
-          "Marking InstructionStream objects requires write access to the "
-          "Code page header");
-    }
+    //base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
+    //if (space_->identity() == CODE_SPACE) {
+    //  optional_rwx_write_scope.emplace(
+    //      "Marking InstructionStream objects requires write access to the "
+    //      "Code page header");
+    //}
     Page::FromAllocationAreaAddress(top)->DestroyBlackArea(top, limit);
   }
 }

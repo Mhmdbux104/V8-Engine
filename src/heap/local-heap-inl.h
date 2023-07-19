@@ -39,8 +39,8 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
   bool large_object = size_in_bytes > heap_->MaxRegularHeapObjectSize(type);
 
   if (type == AllocationType::kCode) {
-    CodePageHeaderModificationScope header_modification_scope(
-        "Code allocation needs header access.");
+    // CodePageHeaderModificationScope header_modification_scope(
+    //     "Code allocation needs header access.");
 
     AllocationResult alloc;
     if (large_object) {

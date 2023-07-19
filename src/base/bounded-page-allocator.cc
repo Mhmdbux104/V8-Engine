@@ -4,6 +4,8 @@
 
 #include "src/base/bounded-page-allocator.h"
 
+#include "src/base/memory.h"
+
 namespace v8 {
 namespace base {
 
@@ -31,6 +33,7 @@ size_t BoundedPageAllocator::size() const { return region_allocator_.size(); }
 void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
                                           size_t alignment,
                                           PageAllocator::Permission access) {
+  CHECK(!disabled);
   MutexGuard guard(&mutex_);
   DCHECK(IsAligned(alignment, region_allocator_.page_size()));
   DCHECK(IsAligned(alignment, allocate_page_size_));
@@ -75,6 +78,7 @@ void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
 
 bool BoundedPageAllocator::AllocatePagesAt(Address address, size_t size,
                                            PageAllocator::Permission access) {
+  CHECK(!disabled);
   DCHECK(IsAligned(address, allocate_page_size_));
   DCHECK(IsAligned(size, allocate_page_size_));
 
@@ -99,6 +103,7 @@ bool BoundedPageAllocator::AllocatePagesAt(Address address, size_t size,
 
 bool BoundedPageAllocator::ReserveForSharedMemoryMapping(void* ptr,
                                                          size_t size) {
+  CHECK(!disabled);
   Address address = reinterpret_cast<Address>(ptr);
   DCHECK(IsAligned(address, allocate_page_size_));
   DCHECK(IsAligned(size, commit_page_size_));
@@ -125,6 +130,33 @@ bool BoundedPageAllocator::FreePages(void* raw_address, size_t size) {
 
   Address address = reinterpret_cast<Address>(raw_address);
   CHECK_EQ(size, region_allocator_.FreeRegion(address));
+  if (page_initialization_mode_ ==
+      PageInitializationMode::kAllocatedPagesMustBeZeroInitialized) {
+    DCHECK_NE(page_freeing_mode_, PageFreeingMode::kDiscard);
+    // When we are required to return zero-initialized pages, we decommit the
+    // pages here, which will cause any wired pages to be removed by the OS.
+    return page_allocator_->DecommitPages(raw_address, size);
+  }
+  DCHECK_EQ(page_initialization_mode_,
+            PageInitializationMode::kAllocatedPagesCanBeUninitialized);
+  if (page_freeing_mode_ == PageFreeingMode::kMakeInaccessible) {
+    return page_allocator_->SetPermissions(raw_address, size,
+                                           PageAllocator::kNoAccess);
+  }
+  CHECK_EQ(page_freeing_mode_, PageFreeingMode::kDiscard);
+  return page_allocator_->DiscardSystemPages(raw_address, size);
+}
+
+bool CodePageAllocator::FreePages(void* raw_address, size_t size) {
+  MutexGuard guard(&mutex_);
+
+  Address address = reinterpret_cast<Address>(raw_address);
+  if (region_allocator_.contains(address)) {
+    CHECK_EQ(size, region_allocator_.FreeRegion(address));
+  } else {
+    CHECK_EQ(size, reverse_region_allocator_.FreeRegion(address));
+  }
+
   if (page_initialization_mode_ ==
       PageInitializationMode::kAllocatedPagesMustBeZeroInitialized) {
     DCHECK_NE(page_freeing_mode_, PageFreeingMode::kDiscard);
@@ -210,6 +242,89 @@ bool BoundedPageAllocator::DiscardSystemPages(void* address, size_t size) {
 
 bool BoundedPageAllocator::DecommitPages(void* address, size_t size) {
   return page_allocator_->DecommitPages(address, size);
+}
+
+void* CodePageAllocator::AllocatePages(void* hint, size_t size,
+                                       size_t alignment, Permission access) {
+  mutex_.AssertHeld();
+
+  DCHECK(IsAligned(alignment, region_allocator_.page_size()));
+  DCHECK(IsAligned(alignment, allocate_page_size_));
+  DCHECK_GE(alignment, allocate_page_size_);
+  // DCHECK_EQ(hint, nullptr);
+
+  Address address;
+  if (allocation_direction_ == PageAllocationDirection::kForward) {
+    address = region_allocator_.AllocateAlignedRegion(size, alignment);
+    if (address == RegionAllocator::kAllocationFailure) {
+      return nullptr;
+    }
+    Address end = address + RoundUp(size, region_allocator_.page_size());
+    if (end > reverse_region_allocator_.begin()) {
+      reverse_region_allocator_.LeftTrim(end);
+    }
+  } else {
+    address = reverse_region_allocator_.AllocateAlignedRegion(size, alignment);
+    if (address == RegionAllocator::kAllocationFailure) {
+      return nullptr;
+    }
+    if (address < region_allocator_.end()) {
+      region_allocator_.RightTrim(address);
+    }
+  }
+
+  DCHECK(access == PageAllocator::kNoAccess ||
+         access == PageAllocator::kNoAccessWillJitLater);
+
+  void* ptr = reinterpret_cast<void*>(address);
+  // It's assumed that free regions are in kNoAccess/kNoAccessWillJitLater
+  // state.
+  // if (access != PageAllocator::kNoAccess &&
+  //     access != PageAllocator::kNoAccessWillJitLater) {
+  //   if (!allocator_->page_allocator_->SetPermissions(ptr, size, access)) {
+  //     // This most likely means that we ran out of memory.
+  //     CHECK_EQ(allocator_->region_allocator_.FreeRegion(address), size);
+  //     return nullptr;
+  //   }
+  // }
+
+  return ptr;
+}
+
+size_t CodePageAllocator::size() const {
+  return reverse_region_allocator_.end() - region_allocator_.begin();
+}
+
+base::Address CodePageAllocator::last_free_end() const {
+  return reverse_region_allocator_.last_free_end();
+}
+
+void* CodePageAllocator::AllocatePagesAt(void* addr_ptr, size_t sz,
+                                         size_t alignment, Permission access) {
+  MutexGuard guard(&mutex_);
+  Address addr = reinterpret_cast<Address>(addr_ptr);
+  bool can_use_forward_allocator = region_allocator_.contains(addr + sz - 1);
+  bool can_use_reverse_allocator = reverse_region_allocator_.contains(addr);
+  bool use_reverse_allocator =
+      !can_use_forward_allocator ||
+      (can_use_reverse_allocator && addr > begin() + size() / 2);
+  if (use_reverse_allocator) {
+    if (!reverse_region_allocator_.AllocateRegionAt(addr, sz)) {
+      return nullptr;
+    }
+    if (addr < region_allocator_.end()) {
+      region_allocator_.RightTrim(addr);
+    }
+  } else {
+    if (!region_allocator_.AllocateRegionAt(addr, sz)) {
+      return nullptr;
+    }
+    Address end = addr + sz;
+    if (end > reverse_region_allocator_.begin()) {
+      reverse_region_allocator_.LeftTrim(end);
+    }
+  }
+  return addr_ptr;
 }
 
 }  // namespace base

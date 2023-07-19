@@ -2653,8 +2653,8 @@ void Heap::MarkCompact() {
   SetGCState(MARK_COMPACT);
 
   PROFILE(isolate_, CodeMovingGCEvent());
-  CodePageHeaderModificationScope code_modification(
-      "MarkCompact needs to access the marking bitmap in the page header");
+  // CodePageHeaderModificationScope code_modification(
+  //     "MarkCompact needs to access the marking bitmap in the page header");
 
   UpdateOldGenerationAllocationCounter();
   uint64_t size_of_objects_before_gc = SizeOfObjects();
@@ -5388,8 +5388,9 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
       reinterpret_cast<uintptr_t>(v8::internal::GetRandomMmapAddr()) &
       ~kMmapRegionMask;
 
-  v8::PageAllocator* code_page_allocator;
-  if (isolate_->RequiresCodeRange() || code_range_size_ != 0) {
+  base::CodePageAllocator* code_page_allocator;
+  // if (isolate_->RequiresCodeRange() || code_range_size_ != 0) {
+  if (true) {
     const size_t requested_size =
         code_range_size_ == 0 ? kMaximalCodeRangeSize : code_range_size_;
     // When a target requires the code range feature, we put all code objects in
@@ -5417,9 +5418,10 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
 
     isolate_->AddCodeRange(code_range_->reservation()->region().begin(),
                            code_range_->reservation()->region().size());
-    code_page_allocator = code_range_->page_allocator();
+    code_page_allocator = code_range_->code_page_allocator();
   } else {
-    code_page_allocator = isolate_->page_allocator();
+    // code_page_allocator = isolate_->code_page_allocator();
+    UNREACHABLE();
   }
 
   collection_barrier_.reset(new CollectionBarrier(this));
@@ -5915,9 +5917,9 @@ void Heap::TearDown() {
   shared_space_allocator_.reset();
 
   {
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Deletion of CODE_SPACE and CODE_LO_SPACE requires write access to "
-        "Code page headers");
+    // CodePageHeaderModificationScope rwx_write_scope(
+    //     "Deletion of CODE_SPACE and CODE_LO_SPACE requires write access to "
+    //     "Code page headers");
     for (int i = FIRST_MUTABLE_SPACE; i <= LAST_MUTABLE_SPACE; i++) {
       space_[i].reset();
     }
@@ -7200,9 +7202,9 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
         TRACE_EVENT_FLAG_FLOW_IN);
     old_space()->RefillFreeList();
     {
-      CodePageHeaderModificationScope rwx_write_scope(
-          "Updating per-page stats stored in page headers requires write "
-          "access to Code page headers");
+      // CodePageHeaderModificationScope rwx_write_scope(
+      //     "Updating per-page stats stored in page headers requires write "
+      //     "access to Code page headers");
       code_space()->RefillFreeList();
     }
     if (shared_space()) {

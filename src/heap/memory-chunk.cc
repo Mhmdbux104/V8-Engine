@@ -109,7 +109,8 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
                        std::move(reservation)),
       mutex_(new base::Mutex()),
       shared_mutex_(new base::SharedMutex()),
-      page_protection_change_mutex_(new base::Mutex()) {
+      page_protection_change_mutex_(new base::Mutex()),
+      possibly_empty_buckets_(std::make_unique<PossiblyEmptyBuckets>()) {
   DCHECK_NE(space->identity(), RO_SPACE);
 
   if (executable == EXECUTABLE) {
@@ -182,23 +183,32 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
   DCHECK(SweepingDone());
   if (mutex_ != nullptr) {
     delete mutex_;
-    mutex_ = nullptr;
   }
   if (shared_mutex_) {
     delete shared_mutex_;
-    shared_mutex_ = nullptr;
   }
   if (page_protection_change_mutex_ != nullptr) {
     delete page_protection_change_mutex_;
-    page_protection_change_mutex_ = nullptr;
   }
 
   if (active_system_pages_ != nullptr) {
     delete active_system_pages_;
-    active_system_pages_ = nullptr;
   }
 
-  possibly_empty_buckets_.Release();
+  possibly_empty_buckets_->Release();
+
+  {
+    base::Optional<CodePageHeaderModificationScope> scope;
+    if (IsLargePage() && executable()) {
+      scope.emplace("");
+    }
+    mutex_ = nullptr;
+    shared_mutex_ = nullptr;
+    page_protection_change_mutex_ = nullptr;
+    active_system_pages_ = nullptr;
+    possibly_empty_buckets_.release();
+  }
+
   ReleaseSlotSet(OLD_TO_NEW);
   ReleaseSlotSet(OLD_TO_NEW_BACKGROUND);
   ReleaseSlotSet(OLD_TO_OLD);
@@ -253,7 +263,12 @@ TypedSlotSet* MemoryChunk::AllocateTypedSlotSet(RememberedSetType type) {
 void MemoryChunk::ReleaseTypedSlotSet(RememberedSetType type) {
   TypedSlotSet* typed_slot_set = typed_slot_set_[type];
   if (typed_slot_set) {
-    typed_slot_set_[type] = nullptr;
+    if (IsLargePage()) {
+      CodePageHeaderModificationScope scope("");
+      typed_slot_set_[type] = nullptr;
+    } else {
+      typed_slot_set_[type] = nullptr;
+    }
     delete typed_slot_set;
   }
 }
