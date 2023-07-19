@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9870cb69_bc72c943",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T07:11:48Z",
+      "side": 1,
+      "message": "we wanted to treat it like src/base, so no. We should encode this in a DEPS file.",
+      "parentUuid": "77fa4107_9c9315cf",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "41952ec7f986140bdd03352fc181eb3b3af3245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08a52f20_4f6003ec",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-18T21:30:10Z",
       "side": 1,
       "message": "I think this branch breaks if we have a test that overrides the elapsed time and uses predictable mode. I think we need to reset always, but in predictable mode reset to 1.",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "41952ec7f986140bdd03352fc181eb3b3af3245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6931fdb1_ea0fbdef",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T07:11:48Z",
+      "side": 1,
+      "message": "Done.\n\nThe manual override is usually only used for a single step in unittests, so that should just work at this point.",
+      "parentUuid": "08a52f20_4f6003ec",
       "range": {
         "startLine": 65,
         "startChar": 9,
