@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba045eef_43d5b252",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-07-19T14:14:09Z",
+      "side": 0,
+      "message": "Compare with `LiveRangeConnector::FindConnectableSubranges`, which I moved down to be closer to its only caller.",
+      "revId": "688d83e1548b097f5c44d5fa6d2f8e29c8a233d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84af2ca6_4495201d",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-07-19T14:14:09Z",
+      "side": 0,
+      "message": "Duplicate code, removed.",
+      "revId": "688d83e1548b097f5c44d5fa6d2f8e29c8a233d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

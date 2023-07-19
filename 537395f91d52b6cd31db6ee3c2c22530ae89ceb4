@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5ca59c_180751d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-07-19T14:14:09Z",
+      "side": 1,
+      "message": "@Thibaud, could you take a look?\n@Nico: Just FYI. This removes the `LiveRangeBound` and `LiveRangeBoundArray` concepts, hopefully reducing some of the complexity for future debugging of the register allocator.",
+      "revId": "537395f91d52b6cd31db6ee3c2c22530ae89ceb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa002db6_1c15960e",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-07-19T14:14:09Z",
+      "side": 1,
+      "message": "Updated the outdated comment, that slipped through earlier.",
+      "revId": "537395f91d52b6cd31db6ee3c2c22530ae89ceb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032af7f5_1c3eda2a",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-07-19T14:14:09Z",
+      "side": 1,
+      "message": "Moved down from `LiveRangeBoundArray::FindConnectableSubranges`.",
+      "revId": "537395f91d52b6cd31db6ee3c2c22530ae89ceb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
