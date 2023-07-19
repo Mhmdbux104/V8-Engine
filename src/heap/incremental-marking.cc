@@ -43,7 +43,6 @@ namespace {
 
 static constexpr size_t kMajorGCYoungGenerationAllocationObserverStep = 64 * KB;
 static constexpr size_t kMajorGCOldGenerationAllocationObserverStep = 256 * KB;
-static constexpr size_t kMinorGCAllocationObserverStep = 32 * KB;
 
 static constexpr v8::base::TimeDelta kMaxStepSizeOnTask =
     v8::base::TimeDelta::FromMilliseconds(1);
@@ -75,7 +74,8 @@ void IncrementalMarking::Observer::Step(int, Address, size_t) {
 
 IncrementalMarking::MinorGCObserver::MinorGCObserver(
     IncrementalMarking* incremental_marking)
-    : AllocationObserver(kMinorGCAllocationObserverStep),
+    : AllocationObserver(
+          v8_flags.minor_ms_incremental_allocation_observer_step_kb * KB),
       incremental_marking_(incremental_marking) {}
 
 void IncrementalMarking::MinorGCObserver::Step(int, Address, size_t) {

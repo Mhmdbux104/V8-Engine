@@ -2319,6 +2319,10 @@ DEFINE_UINT(minor_ms_min_new_space_capacity_for_concurrent_marking_mb,
             "min new space capacity in MBs for using young generation "
             "concurrent marking.")
 
+DEFINE_UINT(minor_ms_incremental_allocation_observer_step_kb, 32,
+            "size of allocation observer step used for checking finalization "
+            "condition for concurrent marking in MinorMS.")
+
 //
 // Dev shell flags
 //
