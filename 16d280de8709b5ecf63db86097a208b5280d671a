@@ -33,6 +33,74 @@
       "message": "nits fixed, PTAL, thanks!",
       "revId": "16d280de8709b5ecf63db86097a208b5280d671a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30db38f3_88baedec",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-19T11:41:42Z",
+      "side": 1,
+      "message": "nit1: instead of the `static`, please use an anonymous namespace\nnit2: the return value is unused, change to `void` instead?",
+      "revId": "16d280de8709b5ecf63db86097a208b5280d671a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a3564d_7893c0a2",
+        "filename": "src/compiler/basic-block-instrumentor.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-19T11:41:42Z",
+      "side": 1,
+      "message": "Short comment please. What is this, what is it used for.",
+      "revId": "16d280de8709b5ecf63db86097a208b5280d671a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355f0335_89827fa2",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 3245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-19T11:41:42Z",
+      "side": 1,
+      "message": "nit: could you move this above the `if` in line 3225? Unless I misunderstood.. but it seems like we should record the mismatch even when not aborting or warning(?)",
+      "revId": "16d280de8709b5ecf63db86097a208b5280d671a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd463787_6f9748fe",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 3834,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-19T11:41:42Z",
+      "side": 1,
+      "message": "Add a short comment how the stored call graph is used.",
+      "revId": "16d280de8709b5ecf63db86097a208b5280d671a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
