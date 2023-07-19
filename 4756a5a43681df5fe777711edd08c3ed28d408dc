@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9081339c_4829dd1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-07-19T15:06:59Z",
+      "side": 1,
+      "message": "Thank you for detailed information Thibaud.",
+      "parentUuid": "91baf4f0_1380c379",
+      "revId": "4756a5a43681df5fe777711edd08c3ed28d408dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "359ae7f0_a063a8ef",
