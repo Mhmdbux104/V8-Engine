@@ -3242,6 +3242,9 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
         // the set of default release arguments has changed.
         FATAL("%s", msg.begin());
       } else {
+        if (v8_flags.reorder_builtins) {
+          BuiltinsCallGraph::Get()->set_all_hash_matched(false);
+        }
         PrintF("%s\n", msg.begin());
       }
     }
@@ -3826,6 +3829,11 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   // We should have a scheduled graph.
   DCHECK_NOT_NULL(data->graph());
   DCHECK_NOT_NULL(data->schedule());
+
+  if (v8_flags.reorder_builtins && Builtins::IsBuiltinId(info()->builtin())) {
+    UnparkedScopeIfNeeded unparked_scope(data->broker());
+    BasicBlockCallGraphProfiler::StoreCallGraph(info(), data->schedule());
+  }
 
   if (v8_flags.turbo_profiling) {
     UnparkedScopeIfNeeded unparked_scope(data->broker());

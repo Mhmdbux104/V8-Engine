@@ -57,6 +57,12 @@ uint32_t EmbeddedData::PaddedInstructionSizeOf(Builtin builtin) const {
   return PadAndAlignCode(size);
 }
 
+Builtin EmbeddedData::GetBuiltinId(ReorderedBuiltinIndex embedded_index) const {
+  Builtin builtin =
+      Builtins::FromInt(BuiltinLookupEntry(embedded_index)->builtin_id);
+  return builtin;
+}
+
 }  // namespace internal
 }  // namespace v8
 
