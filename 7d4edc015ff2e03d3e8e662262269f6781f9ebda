@@ -33,6 +33,41 @@
       "message": "Dominik, do you think register the callbacks in bytecode-offset-iterator and bytecode-array-iterator only for local GCs?",
       "revId": "7d4edc015ff2e03d3e8e662262269f6781f9ebda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac773ac0_876d2650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-19T11:24:33Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "7d4edc015ff2e03d3e8e662262269f6781f9ebda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5044eae2_0b740181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-19T11:24:33Z",
+      "side": 1,
+      "message": "Personally I don\u0027t really mind either way, choose whatever makes most sense to you.",
+      "parentUuid": "c97bcd27_7e27bfb6",
+      "revId": "7d4edc015ff2e03d3e8e662262269f6781f9ebda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
