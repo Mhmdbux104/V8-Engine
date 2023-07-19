@@ -115,6 +115,7 @@ class SmallVector {
   size_t size() const { return end_ - begin_; }
   bool empty() const { return end_ == begin_; }
   size_t capacity() const { return end_of_storage_ - begin_; }
+  size_t remain_size() const { return end_of_storage_ - end_; }
 
   T& front() {
     DCHECK_NE(0, size());
@@ -155,6 +156,17 @@ class SmallVector {
   }
 
   void push_back(T x) { emplace_back(std::move(x)); }
+
+  template <typename... Args>
+  void no_grow_emplace_back(Args&&... args) {
+    void* storage = end_;
+    end_ += 1;
+    new (storage) T(std::forward<Args>(args)...);
+  }
+
+  void no_grow_push_back(T x) { no_grow_emplace_back(std::move(x)); }
+
+  void forward(size_t offset) { end_ += offset; }
 
   void pop_back(size_t count = 1) {
     DCHECK_GE(size(), count);
