@@ -103,6 +103,30 @@
       },
       "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b6f0b6_56addcc9",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T20:58:54Z",
+      "side": 1,
+      "message": "Yeah, if there\u0027s no better way this is fine.",
+      "parentUuid": "87166e2e_b43bfcf6",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
