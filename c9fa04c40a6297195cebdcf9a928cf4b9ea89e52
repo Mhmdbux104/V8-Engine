@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f94b339_74b457ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T15:53:06Z",
+      "side": 1,
+      "message": "ptal, delta in https://chromium-review.googlesource.com/c/v8/v8/+/4701432/1..2",
+      "revId": "c9fa04c40a6297195cebdcf9a928cf4b9ea89e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
