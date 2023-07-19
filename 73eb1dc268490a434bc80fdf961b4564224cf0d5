@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd17086_9a3db34c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T20:19:26Z",
+      "side": 1,
+      "message": "So the CL changes truthy but invalid from minor sync to major sync. I think that should be on top of the CL description.",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a53111e5_19ff9901",
@@ -14,6 +37,46 @@
       "writtenOn": "2023-07-19T17:20:58Z",
       "side": 1,
       "message": "We already discussed this with Dominik. I\u0027m adding Michi too, in case you decide it\u0027s a good time to really clean up the semantics.",
+      "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13550a85_0afb0060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T20:19:26Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7436e3ee_4baf7991",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T20:19:26Z",
+      "side": 1,
+      "message": "Instead of the 2 return valeus for `IsProperty()`, is it simpler to check for the keys first and bail out immediately to the legacy part in case they are undefined?",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 27
+      },
       "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
