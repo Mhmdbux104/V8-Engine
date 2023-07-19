@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "7d4edc015ff2e03d3e8e662262269f6781f9ebda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97bcd27_7e27bfb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-19T09:00:45Z",
+      "side": 1,
+      "message": "Dominik, do you think register the callbacks in bytecode-offset-iterator and bytecode-array-iterator only for local GCs?",
+      "revId": "7d4edc015ff2e03d3e8e662262269f6781f9ebda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
