@@ -181,9 +181,9 @@ class MemoryAllocator {
   V8_EXPORT_PRIVATE static base::AddressRegion ComputeDiscardMemoryArea(
       Address addr, size_t size);
 
-  V8_EXPORT_PRIVATE MemoryAllocator(Isolate* isolate,
-                                    v8::PageAllocator* code_page_allocator,
-                                    size_t max_capacity);
+  V8_EXPORT_PRIVATE MemoryAllocator(
+      Isolate* isolate, base::CodePageAllocator* code_page_allocator,
+      size_t max_capacity);
 
   V8_EXPORT_PRIVATE void TearDown();
 
@@ -249,7 +249,14 @@ class MemoryAllocator {
 
   // Page allocator instance for allocating executable pages.
   // Guaranteed to be a valid pointer.
-  v8::PageAllocator* code_page_allocator() { return code_page_allocator_; }
+  base::CodePageAllocator* code_page_allocator() {
+    return code_page_allocator_;
+  }
+
+  // void swap_code_page_allocator_for_testing(
+  //     std::unique_ptr<base::CodePageAllocator>& allocator) {
+  //   return code_page_allocator_.swap(allocator);
+  // }
 
   // Returns page allocator suitable for allocating pages with requested
   // executability.
@@ -321,7 +328,8 @@ class MemoryAllocator {
   // header (RW), guard pages (no access) and the object area (code modification
   // permissions).
   V8_WARN_UNUSED_RESULT bool SetPermissionsOnExecutableMemoryChunk(
-      VirtualMemory* vm, Address start, size_t area_size, size_t reserved_size);
+      VirtualMemory* vm, Address start, size_t area_size, size_t reserved_size,
+      bool large_page);
 
   // Disallows any access on memory region owned by given reservation object.
   // Returns true if it succeeded and false otherwise.
@@ -406,7 +414,7 @@ class MemoryAllocator {
   // or a BoundedPageAllocator from Heap::code_range_ (when pointer compression
   // is enabled or on those 64-bit architectures where pc-relative 32-bit
   // displacement can be used for call and jump instructions).
-  v8::PageAllocator* code_page_allocator_;
+  base::CodePageAllocator* code_page_allocator_;
 
   // Maximum space size in bytes.
   size_t capacity_;

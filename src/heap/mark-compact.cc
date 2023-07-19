@@ -519,9 +519,9 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
   std::vector<LiveBytesPagePair> pages;
   pages.reserve(number_of_pages);
 
-  CodePageHeaderModificationScope rwx_write_scope(
-      "Modification of Code page header flags requires write "
-      "access");
+  // CodePageHeaderModificationScope rwx_write_scope(
+  //     "Modification of Code page header flags requires write "
+  //     "access");
 
   DCHECK(!sweeper_->sweeping_in_progress());
   Page* owner_of_linear_allocation_area =
@@ -840,7 +840,16 @@ void MarkCompactCollector::SweepArrayBufferExtensions() {
 
 void MarkCompactCollector::MarkRootObject(Root root, HeapObject obj) {
   DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj));
-  if (marking_state_->TryMark(obj)) {
+  bool try_mark_result;
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(obj);
+  if (chunk->executable() && chunk->IsLargePage()) {
+    // TODO does this happen outside of tests?
+    CodePageHeaderModificationScope scope("");
+    try_mark_result = marking_state_->TryMark(obj);
+  } else {
+    try_mark_result = marking_state_->TryMark(obj);
+  }
+  if (try_mark_result) {
     local_marking_worklists_->Push(obj);
     if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
       heap_->AddRetainingRoot(root, obj);
@@ -2114,9 +2123,9 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
   Isolate* const isolate = heap_->isolate();
   const auto start = v8::base::TimeTicks::Now();
   PtrComprCageBase cage_base(isolate);
-  CodePageHeaderModificationScope rwx_write_scope(
-      "Marking of InstructionStream objects require write access to "
-      "Code page headers");
+  // CodePageHeaderModificationScope rwx_write_scope(
+  //     "Marking of InstructionStream objects require write access to "
+  //     "Code page headers");
   if (parallel_marking_)
     heap_->concurrent_marking()->RescheduleJobIfNeeded(
         GarbageCollector::MARK_COMPACTOR, TaskPriority::kUserBlocking);
@@ -2156,8 +2165,15 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     }
     const auto visited_size = marking_visitor_->Visit(map, object);
     if (visited_size) {
-      MemoryChunk::FromHeapObject(object)->IncrementLiveBytesAtomically(
-          ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+      MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+      if (chunk->IsLargePage() && chunk->executable()) {
+        CodePageHeaderModificationScope scope("");
+        chunk->IncrementLiveBytesAtomically(
+            ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+      } else {
+        chunk->IncrementLiveBytesAtomically(
+            ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+      }
     }
     if (is_per_context_mode) {
       native_context_stats_.IncrementSize(local_marking_worklists_->Context(),
@@ -4019,9 +4035,9 @@ bool Evacuator::RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) {
       new_to_old_page_visitor_.account_moved_bytes(chunk->live_bytes());
       break;
     case kObjectsOldToOld: {
-      CodePageHeaderModificationScope rwx_write_scope(
-          "Evacuation of objects in Code space requires write "
-          "access for the current worker thread.");
+      // CodePageHeaderModificationScope rwx_write_scope(
+      //     "Evacuation of objects in Code space requires write "
+      //     "access for the current worker thread.");
 #if DEBUG
       old_space_visitor_.SetUpAbortEvacuationAtAddress(chunk);
 #endif  // DEBUG
@@ -5030,9 +5046,16 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
 
       continue;
     }
-    MarkBit::From(object).Clear();
-    current->ProgressBar().ResetIfEnabled();
-    current->SetLiveBytes(0);
+    if (current->executable()) {
+      CodePageHeaderModificationScope scope("");
+      MarkBit::From(object).Clear();
+      current->ProgressBar().ResetIfEnabled();
+      current->SetLiveBytes(0);
+    } else {
+      MarkBit::From(object).Clear();
+      current->ProgressBar().ResetIfEnabled();
+      current->SetLiveBytes(0);
+    }
     surviving_object_size += static_cast<size_t>(object.Size(cage_base));
   }
   space->set_objects_size(surviving_object_size);

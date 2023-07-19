@@ -113,7 +113,12 @@ MarkingVisitorBase<ConcreteVisitor>::VisitInstructionStreamPointerImpl(
     // If the reference changes concurrently from strong to weak, the write
     // barrier will treat the weak reference as strong, so we won't miss the
     // weak reference.
-    ProcessStrongHeapObject(host, HeapObjectSlot(slot), heap_object);
+    if (MemoryChunk::FromHeapObject(heap_object)->IsLargePage()) {
+      CodePageHeaderModificationScope scope("");
+      ProcessStrongHeapObject(host, HeapObjectSlot(slot), heap_object);
+    } else {
+      ProcessStrongHeapObject(host, HeapObjectSlot(slot), heap_object);
+    }
   }
 }
 

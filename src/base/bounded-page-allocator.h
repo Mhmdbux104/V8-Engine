@@ -107,7 +107,9 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
 
   bool DecommitPages(void* address, size_t size) override;
 
- private:
+  bool disabled = false;
+
+ protected:
   v8::base::Mutex mutex_;
   const size_t allocate_page_size_;
   const size_t commit_page_size_;
@@ -115,6 +117,62 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
   v8::base::RegionAllocator region_allocator_;
   const PageInitializationMode page_initialization_mode_;
   const PageFreeingMode page_freeing_mode_;
+};
+
+// Controls if the allocator should allocate from the front or back of the
+// region. This is used when splitting the code cage into two dynamically sized
+// allocation areas.
+enum class PageAllocationDirection {
+  // Pages are allocated at the lowest address possible.
+  kForward,
+  // Pages are allocated at the highest address possible.
+  kBackward,
+};
+
+class V8_BASE_EXPORT CodePageAllocator final : public BoundedPageAllocator {
+ public:
+  using Address = uintptr_t;
+
+  CodePageAllocator(v8::PageAllocator* page_allocator, Address start,
+                    size_t size, size_t allocate_page_size,
+                    PageInitializationMode page_initialization_mode,
+                    PageFreeingMode page_freeing_mode)
+      : BoundedPageAllocator(page_allocator, start, size, allocate_page_size,
+                             page_initialization_mode, page_freeing_mode),
+        reverse_region_allocator_(region_allocator_) {}
+  CodePageAllocator(const CodePageAllocator&) = delete;
+  CodePageAllocator& operator=(const CodePageAllocator&) = delete;
+  ~CodePageAllocator() override = default;
+
+  MutexGuard LockForAllocation(PageAllocationDirection allocation_direction) {
+    allocation_direction_ = allocation_direction;
+    return MutexGuard(&mutex_);
+  }
+
+  void* AllocatePagesAt(void* addr, size_t size, size_t alignment,
+                        Permission access);
+
+  void* AllocatePages(void* hint, size_t size, size_t alignment,
+                      Permission access) override;
+
+  bool FreePages(void* address, size_t size) override;
+
+  bool SetPermissions(void* address, size_t size, Permission access) override {
+    DCHECK(IsAligned(reinterpret_cast<Address>(address), commit_page_size_));
+    DCHECK(IsAligned(size, commit_page_size_));
+    DCHECK(
+        region_allocator_.contains(reinterpret_cast<Address>(address), size) ||
+        reverse_region_allocator_.contains(reinterpret_cast<Address>(address),
+                                           size));
+    return page_allocator_->SetPermissions(address, size, access);
+  }
+
+  size_t size() const;
+  size_t last_free_end() const;
+
+ private:
+  v8::base::ReverseRegionAllocator reverse_region_allocator_;
+  PageAllocationDirection allocation_direction_;
 };
 
 }  // namespace base

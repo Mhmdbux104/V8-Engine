@@ -202,9 +202,9 @@ size_t PagedSpaceBase::CommittedPhysicalMemory() const {
     DCHECK_EQ(0, committed_physical_memory());
     return CommittedMemory();
   }
-  CodePageHeaderModificationScope rwx_write_scope(
-      "Updating high water mark for Code pages requires write access to "
-      "the Code page headers");
+  // CodePageHeaderModificationScope rwx_write_scope(
+  //     "Updating high water mark for Code pages requires write access to "
+  //     "the Code page headers");
   BasicMemoryChunk::UpdateHighWaterMark(allocation_info_.top());
   return committed_physical_memory();
 }
@@ -352,11 +352,11 @@ void PagedSpaceBase::ResetFreeList() {
 }
 
 void PagedSpaceBase::ShrinkImmortalImmovablePages() {
-  base::Optional<CodePageHeaderModificationScope> optional_scope;
-  if (identity() == CODE_SPACE) {
-    optional_scope.emplace(
-        "ShrinkImmortalImmovablePages writes to the page header.");
-  }
+  // base::Optional<CodePageHeaderModificationScope> optional_scope;
+  // if (identity() == CODE_SPACE) {
+  //   optional_scope.emplace(
+  //       "ShrinkImmortalImmovablePages writes to the page header.");
+  // }
   DCHECK(!heap()->deserialization_complete());
   BasicMemoryChunk::UpdateHighWaterMark(allocation_info_.top());
   FreeLinearAllocationArea();
@@ -422,10 +422,10 @@ void PagedSpaceBase::DecreaseLimit(Address new_limit) {
   DCHECK_LE(top(), new_limit);
   DCHECK_GE(old_limit, new_limit);
   if (new_limit != old_limit) {
-    base::Optional<CodePageHeaderModificationScope> optional_scope;
-    if (identity() == CODE_SPACE) {
-      optional_scope.emplace("DecreaseLimit writes to the page header.");
-    }
+    // base::Optional<CodePageHeaderModificationScope> optional_scope;
+    // if (identity() == CODE_SPACE) {
+    //   optional_scope.emplace("DecreaseLimit writes to the page header.");
+    // }
 
     ConcurrentAllocationMutex guard(this);
     Address old_max_limit = original_limit_relaxed();
@@ -494,11 +494,11 @@ void PagedSpaceBase::FreeLinearAllocationArea() {
 
   AdvanceAllocationObservers();
 
-  base::Optional<CodePageHeaderModificationScope> optional_scope;
-  if (identity() == CODE_SPACE) {
-    optional_scope.emplace(
-        "FreeLinearAllocationArea writes to the page header.");
-  }
+  // base::Optional<CodePageHeaderModificationScope> optional_scope;
+  // if (identity() == CODE_SPACE) {
+  //   optional_scope.emplace(
+  //       "FreeLinearAllocationArea writes to the page header.");
+  // }
 
   if (identity() != NEW_SPACE && current_top != current_limit &&
       heap()->incremental_marking()->black_allocation()) {
@@ -826,10 +826,10 @@ bool PagedSpaceBase::RefillLabMain(int size_in_bytes, AllocationOrigin origin) {
 
 bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
   DCHECK_NE(NEW_SPACE, identity());
-  base::Optional<CodePageHeaderModificationScope> optional_scope;
-  if (identity() == CODE_SPACE) {
-    optional_scope.emplace("TryExpand writes to the page header.");
-  }
+  // base::Optional<CodePageHeaderModificationScope> optional_scope;
+  // if (identity() == CODE_SPACE) {
+  //   optional_scope.emplace("TryExpand writes to the page header.");
+  // }
   Page* page = TryExpandImpl(MemoryAllocator::AllocationMode::kRegular);
   if (!page) return false;
   if (!is_compaction_space() && identity() != NEW_SPACE) {

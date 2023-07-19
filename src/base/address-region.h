@@ -31,6 +31,10 @@ class AddressRegion {
       : address_(address), size_(size) {}
 
   Address begin() const { return address_; }
+  void set_begin(Address address) {
+    DCHECK(contains(address));
+    address_ = address;
+  }
   Address end() const { return address_ + size_; }
 
   size_t size() const { return size_; }

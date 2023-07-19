@@ -340,9 +340,9 @@ int Sweeper::LocalSweeper::ParallelSweepPage(Page* page,
   // The Scavenger may add already swept pages back.
   if (page->SweepingDone()) return 0;
 
-  base::Optional<CodePageHeaderModificationScope> code_page_scope;
-  if (page->owner_identity() == CODE_SPACE)
-    code_page_scope.emplace("SweepPage needs to write page flags.");
+  // base::Optional<CodePageHeaderModificationScope> code_page_scope;
+  // if (page->owner_identity() == CODE_SPACE)
+  //   code_page_scope.emplace("SweepPage needs to write page flags.");
 
   int max_freed = 0;
   {

@@ -122,7 +122,13 @@ void LargeObjectSpace::TearDown() {
     LOG(heap()->isolate(),
         DeleteEvent("LargeObjectChunk",
                     reinterpret_cast<void*>(page->address())));
-    memory_chunk_list_.Remove(page);
+    if (page->executable()) {
+      CodePageHeaderModificationScope scope("");
+      memory_chunk_list_.Remove(page);
+    } else {
+      memory_chunk_list_.Remove(page);
+    }
+
     heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                      page);
   }
@@ -159,8 +165,14 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
 
   LargePage* page = AllocateLargePage(object_size, executable);
   if (page == nullptr) return AllocationResult::Failure();
-  page->SetOldGenerationPageFlags(
-      heap()->incremental_marking()->marking_mode());
+  if (page->executable()) {
+    CodePageHeaderModificationScope scope("");
+    page->SetOldGenerationPageFlags(
+        heap()->incremental_marking()->marking_mode());
+  } else {
+    page->SetOldGenerationPageFlags(
+        heap()->incremental_marking()->marking_mode());
+  }
   HeapObject object = page->GetObject();
   UpdatePendingObject(object);
   heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
@@ -252,10 +264,16 @@ void LargeObjectSpace::AddPage(LargePage* page, size_t object_size) {
   AccountCommitted(page->size());
   objects_size_ += object_size;
   page_count_++;
-  memory_chunk_list_.PushBack(page);
-  page->set_owner(this);
-  page->SetOldGenerationPageFlags(
-      heap()->incremental_marking()->marking_mode());
+  {
+    base::Optional<CodePageHeaderModificationScope> scope;
+    if (page->executable()) {
+      scope.emplace("");
+    }
+    memory_chunk_list_.PushBack(page);
+    page->set_owner(this);
+    page->SetOldGenerationPageFlags(
+        heap()->incremental_marking()->marking_mode());
+  }
   for (size_t i = 0; i < ExternalBackingStoreType::kNumTypes; i++) {
     ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
     IncrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
@@ -266,8 +284,11 @@ void LargeObjectSpace::RemovePage(LargePage* page) {
   size_ -= static_cast<int>(page->size());
   AccountUncommitted(page->size());
   page_count_--;
-  memory_chunk_list_.Remove(page);
-  page->set_owner(nullptr);
+  {
+    CodePageHeaderModificationScope scope("");
+    memory_chunk_list_.Remove(page);
+    page->set_owner(nullptr);
+  }
   for (size_t i = 0; i < ExternalBackingStoreType::kNumTypes; i++) {
     ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
     DecrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
@@ -512,8 +533,8 @@ CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
 
 AllocationResult CodeLargeObjectSpace::AllocateRaw(int object_size) {
   DCHECK(!v8_flags.enable_third_party_heap);
-  CodePageHeaderModificationScope header_modification_scope(
-      "Code allocation needs header access.");
+  // CodePageHeaderModificationScope header_modification_scope(
+  //     "Code allocation needs header access.");
   return OldLargeObjectSpace::AllocateRaw(object_size, EXECUTABLE);
 }
 

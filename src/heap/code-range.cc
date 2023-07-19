@@ -122,6 +122,7 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
 
   VirtualMemoryCage::ReservationParams params;
   params.page_allocator = page_allocator;
+  params.is_code_reservation = true;
   params.reservation_size = requested;
   params.page_size = kPageSize;
   params.jit =
@@ -332,8 +333,8 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
 
   // Remap embedded builtins into the end of the address range controlled by
   // the BoundedPageAllocator.
-  const base::AddressRegion code_region(page_allocator()->begin(),
-                                        page_allocator()->size());
+  const base::AddressRegion code_region(code_page_allocator()->begin(),
+                                        code_page_allocator()->size());
   CHECK_NE(code_region.begin(), kNullAddress);
   CHECK(!code_region.is_empty());
 
@@ -348,24 +349,28 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
     return embedded_blob_code_copy;
   }
 
-  const size_t kAllocatePageSize = page_allocator()->AllocatePageSize();
-  const size_t kCommitPageSize = page_allocator()->CommitPageSize();
+  const size_t kAllocatePageSize = code_page_allocator()->AllocatePageSize();
+  const size_t kCommitPageSize = code_page_allocator()->CommitPageSize();
   size_t allocate_code_size =
       RoundUp(embedded_blob_code_size, kAllocatePageSize);
+
+  size_t free_space_end_offset =
+      code_page_allocator()->last_free_end() - code_page_allocator()->begin();
 
   // Allocate the re-embedded code blob in such a way that it will be reachable
   // by PC-relative addressing from biggest possible region.
   const size_t max_pc_relative_code_range = kMaxPCRelativeCodeRangeInMB * MB;
   size_t hint_offset =
-      std::min(max_pc_relative_code_range, code_region.size()) -
+      std::min(max_pc_relative_code_range, free_space_end_offset) -
       allocate_code_size;
   void* hint = reinterpret_cast<void*>(code_region.begin() + hint_offset);
 
-  embedded_blob_code_copy =
-      reinterpret_cast<uint8_t*>(page_allocator()->AllocatePages(
-          hint, allocate_code_size, kAllocatePageSize,
-          PageAllocator::kNoAccessWillJitLater));
-
+  {
+    embedded_blob_code_copy =
+        reinterpret_cast<uint8_t*>(code_page_allocator()->AllocatePagesAt(
+            hint, allocate_code_size, kAllocatePageSize,
+            PageAllocator::kNoAccessWillJitLater));
+  }
   if (!embedded_blob_code_copy) {
     V8::FatalProcessOutOfMemory(
         isolate, "Can't allocate space for re-embedded builtins");
@@ -383,10 +388,12 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
     if (code_region.contains(unreachable_start)) {
       size_t unreachable_size = code_region.end() - unreachable_start;
 
-      void* result = page_allocator()->AllocatePages(
-          reinterpret_cast<void*>(unreachable_start), unreachable_size,
-          kAllocatePageSize, PageAllocator::kNoAccess);
-      CHECK_EQ(reinterpret_cast<Address>(result), unreachable_start);
+      {
+        void* result = code_page_allocator()->AllocatePagesAt(
+            reinterpret_cast<void*>(unreachable_start), unreachable_size,
+            kAllocatePageSize, PageAllocator::kNoAccess);
+        CHECK_EQ(reinterpret_cast<Address>(result), unreachable_start);
+      }
     }
   }
 
@@ -417,8 +424,9 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
   }
 
   if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT) {
-    if (!page_allocator()->RecommitPages(embedded_blob_code_copy, code_size,
-                                         PageAllocator::kReadWriteExecute)) {
+    if (!code_page_allocator()->RecommitPages(
+            embedded_blob_code_copy, code_size,
+            PageAllocator::kReadWriteExecute)) {
       V8::FatalProcessOutOfMemory(isolate,
                                   "Re-embedded builtins: recommit pages");
     }
@@ -427,16 +435,16 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
     memcpy(embedded_blob_code_copy, embedded_blob_code,
            embedded_blob_code_size);
   } else {
-    if (!page_allocator()->SetPermissions(embedded_blob_code_copy, code_size,
-                                          PageAllocator::kReadWrite)) {
+    if (!code_page_allocator()->SetPermissions(
+            embedded_blob_code_copy, code_size, PageAllocator::kReadWrite)) {
       V8::FatalProcessOutOfMemory(isolate,
                                   "Re-embedded builtins: set permissions");
     }
     memcpy(embedded_blob_code_copy, embedded_blob_code,
            embedded_blob_code_size);
 
-    if (!page_allocator()->SetPermissions(embedded_blob_code_copy, code_size,
-                                          PageAllocator::kReadExecute)) {
+    if (!code_page_allocator()->SetPermissions(
+            embedded_blob_code_copy, code_size, PageAllocator::kReadExecute)) {
       V8::FatalProcessOutOfMemory(isolate,
                                   "Re-embedded builtins: set permissions");
     }

@@ -20,6 +20,7 @@ struct PtrComprCageReservationParams
     : public VirtualMemoryCage::ReservationParams {
   PtrComprCageReservationParams() {
     page_allocator = GetPlatformPageAllocator();
+    is_code_reservation = false;
 
     reservation_size = kPtrComprCageReservationSize;
     base_alignment = kPtrComprCageBaseAlignment;

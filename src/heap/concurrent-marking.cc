@@ -381,9 +381,9 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
     }
     bool is_per_context_mode = local_marking_worklists.IsPerContextMode();
     bool done = false;
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Marking a InstructionStream object requires write access to the "
-        "Code page header");
+    // CodePageHeaderModificationScope rwx_write_scope(
+    //     "Marking a InstructionStream object requires write access to the "
+    //     "Code page header");
     while (!done) {
       size_t current_marked_bytes = 0;
       int objects_processed = 0;
@@ -497,9 +497,9 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
 
   {
     TimedScope scope(&time_ms);
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Marking a InstructionStream object requires write access to the "
-        "Code page header");
+    // CodePageHeaderModificationScope rwx_write_scope(
+    //     "Marking a InstructionStream object requires write access to the "
+    //     "Code page header");
     size_t current_marked_bytes = 0;
     int objects_processed = 0;
     while (true) {
@@ -715,7 +715,14 @@ void ConcurrentMarking::FlushMemoryChunkData(
       MemoryChunk* memory_chunk = pair.first;
       MemoryChunkData& data = pair.second;
       if (data.live_bytes) {
-        memory_chunk->IncrementLiveBytesAtomically(data.live_bytes);
+        if (memory_chunk->IsLargePage() && memory_chunk->executable()) {
+          CodePageHeaderModificationScope scope("");
+          memory_chunk->IncrementLiveBytesAtomically(
+              ALIGN_TO_ALLOCATION_ALIGNMENT(data.live_bytes));
+        } else {
+          memory_chunk->IncrementLiveBytesAtomically(
+              ALIGN_TO_ALLOCATION_ALIGNMENT(data.live_bytes));
+        }
       }
       if (data.typed_slots) {
         RememberedSet<OLD_TO_OLD>::MergeTyped(memory_chunk,
