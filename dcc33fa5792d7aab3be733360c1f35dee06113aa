@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "945c01dc_166cf73b",
+        "filename": "BUILD.gn",
+        "patchSetId": 39
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T09:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a794a9b_eed7f205",
+      "revId": "dcc33fa5792d7aab3be733360c1f35dee06113aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6498f11d_6dc082ad",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-07-19T08:19:09Z",
       "side": 1,
       "message": "In that case we could avoid merging",
+      "range": {
+        "startLine": 233,
+        "startChar": 17,
+        "endLine": 233,
+        "endChar": 51
+      },
+      "revId": "dcc33fa5792d7aab3be733360c1f35dee06113aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb5a86a_12a4aa52",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T09:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6498f11d_6dc082ad",
       "range": {
         "startLine": 233,
         "startChar": 17,

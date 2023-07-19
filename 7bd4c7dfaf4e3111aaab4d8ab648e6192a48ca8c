@@ -179,6 +179,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa64c29_ccafa3ac",
+        "filename": "src/snapshot/embedded/embedded-data-inl.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T09:00:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6b4cd29_1a68bae0",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0813f567_ab485d2a",
