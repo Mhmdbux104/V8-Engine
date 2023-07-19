@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9582b7_6766fe97",
+        "filename": "src/heap/base/bytes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T12:12:24Z",
+      "side": 1,
+      "message": "True, I made them arguments with default values. That also gets rid of the other version below.",
+      "parentUuid": "1c9e71ac_4933973c",
+      "revId": "8f1df40f60460bb3a5bb189f49d91c93f337b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be29a71e_89782508",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-19T08:04:01Z",
       "side": 1,
       "message": "Do we need to apply min/max here? If not, this method could implement all of the logic apart from min/max at the end. The version above could then call this method and apply min/max on its result.",
+      "revId": "8f1df40f60460bb3a5bb189f49d91c93f337b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da6780c_2ad8e6e8",
+        "filename": "src/heap/base/bytes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-19T12:12:24Z",
+      "side": 1,
+      "message": "This is what I had before and it doesn\u0027t work because we also have the zero state that should not be applied to the min/max. The only way this works is by checking the zero state twice.",
+      "parentUuid": "be29a71e_89782508",
       "revId": "8f1df40f60460bb3a5bb189f49d91c93f337b7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
