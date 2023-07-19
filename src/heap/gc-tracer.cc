@@ -166,29 +166,11 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(
   }
 }
 
-GCTracer::GCTracer(Heap* heap)
+GCTracer::GCTracer(Heap* heap, GarbageCollectionReason initial_gc_reason)
     : heap_(heap),
-      current_(Event::START, Event::State::NOT_RUNNING,
-               GarbageCollectionReason::kUnknown, nullptr),
-      previous_(current_),
-      incremental_marking_bytes_(0),
-      incremental_marking_duration_(0.0),
-      incremental_marking_start_time_(0.0),
-      recorded_incremental_marking_speed_(0.0),
-      allocation_time_ms_(0.0),
-      new_space_allocation_counter_bytes_(0),
-      old_generation_allocation_counter_bytes_(0),
-      embedder_allocation_counter_bytes_(0),
-      allocation_duration_since_gc_(0.0),
-      new_space_allocation_in_bytes_since_gc_(0),
-      old_generation_allocation_in_bytes_since_gc_(0),
-      embedder_allocation_in_bytes_since_gc_(0),
-      combined_mark_compact_speed_cache_(0.0),
-      start_counter_(0),
-      average_mutator_duration_(0),
-      average_mark_compact_duration_(0),
-      current_mark_compact_mutator_utilization_(1.0),
-      previous_mark_compact_end_time_(0) {
+      current_(Event::START, Event::State::NOT_RUNNING, initial_gc_reason,
+               nullptr),
+      previous_(current_) {
   // All accesses to incremental_marking_scope assume that incremental marking
   // scopes come first.
   static_assert(0 == Scope::FIRST_INCREMENTAL_SCOPE);
@@ -202,43 +184,8 @@ GCTracer::GCTracer(Heap* heap)
 }
 
 void GCTracer::ResetForTesting() {
-  current_ = Event(Event::START, Event::State::NOT_RUNNING,
-                   GarbageCollectionReason::kTesting, nullptr);
-  current_.end_time = MonotonicallyIncreasingTimeInMs();
-  previous_ = current_;
-  start_of_observable_pause_ = 0.0;
-  notified_full_sweeping_completed_ = false;
-  notified_full_cppgc_completed_ = false;
-  notified_young_sweeping_completed_ = false;
-  notified_young_cppgc_completed_ = false;
-  notified_young_cppgc_running_ = false;
-  young_gc_while_full_gc_ = false;
-  ResetIncrementalMarkingCounters();
-  allocation_time_ms_ = 0.0;
-  new_space_allocation_counter_bytes_ = 0.0;
-  old_generation_allocation_counter_bytes_ = 0.0;
-  allocation_duration_since_gc_ = 0.0;
-  new_space_allocation_in_bytes_since_gc_ = 0.0;
-  old_generation_allocation_in_bytes_since_gc_ = 0.0;
-  combined_mark_compact_speed_cache_ = 0.0;
-  recorded_minor_gcs_total_.Reset();
-  recorded_minor_gcs_survived_.Reset();
-  recorded_compactions_.Reset();
-  recorded_mark_compacts_.Reset();
-  recorded_incremental_mark_compacts_.Reset();
-  recorded_new_generation_allocations_.Reset();
-  recorded_old_generation_allocations_.Reset();
-  recorded_embedder_generation_allocations_.Reset();
-  recorded_survival_ratios_.Reset();
-  start_counter_ = 0;
-  average_mutator_duration_ = 0;
-  average_mark_compact_duration_ = 0;
-  current_mark_compact_mutator_utilization_ = 1.0;
-  previous_mark_compact_end_time_ = 0;
-  base::MutexGuard guard(&background_counter_mutex_);
-  for (int i = 0; i < Scope::NUMBER_OF_SCOPES; i++) {
-    background_counter_[i].total_duration_ms = 0;
-  }
+  this->~GCTracer();
+  new (this) GCTracer(heap_, GarbageCollectionReason::kTesting);
 }
 
 void GCTracer::StartObservablePause() {
@@ -349,11 +296,11 @@ void GCTracer::StartInSafepoint() {
   current_.young_object_size = new_space_size + new_lo_space_size;
 }
 
-void GCTracer::ResetIncrementalMarkingCounters() {
+void GCTracer::ResetIncrementalCounters() {
   incremental_marking_bytes_ = 0;
   incremental_marking_duration_ = 0;
   for (int i = 0; i < Scope::NUMBER_OF_INCREMENTAL_SCOPES; i++) {
-    incremental_scopes_[i].ResetCurrentCycle();
+    new (&incremental_scopes_[i]) IncrementalInfos;
   }
 }
 
@@ -468,9 +415,9 @@ void GCTracer::FinalizeCurrentEvent() {
       current_.incremental_marking_duration = incremental_marking_duration_;
       for (int i = 0; i < Scope::NUMBER_OF_INCREMENTAL_SCOPES; i++) {
         current_.incremental_scopes[i] = incremental_scopes_[i];
-        current_.scopes[i] = incremental_scopes_[i].duration;
+        current_.scopes[i] = incremental_scopes_[i].duration.InMillisecondsF();
       }
-      ResetIncrementalMarkingCounters();
+      ResetIncrementalCounters();
     } else {
       DCHECK_EQ(0u, incremental_marking_bytes_);
       DCHECK_EQ(0.0, incremental_marking_duration_);
@@ -783,7 +730,7 @@ void GCTracer::Print() const {
         "biggest step %.1f ms, walltime since start of marking %.f ms)",
         current_scope(Scope::MC_INCREMENTAL),
         incremental_scope(Scope::MC_INCREMENTAL).steps,
-        incremental_scope(Scope::MC_INCREMENTAL).longest_step,
+        incremental_scope(Scope::MC_INCREMENTAL).longest_step.InMillisecondsF(),
         current_.end_time - incremental_marking_start_time_);
   }
 
@@ -1163,8 +1110,9 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_INCREMENTAL_EMBEDDER_PROLOGUE),
           current_scope(Scope::MC_INCREMENTAL_EMBEDDER_TRACING),
           incremental_scope(Scope::MC_INCREMENTAL_EMBEDDER_TRACING)
-              .longest_step,
-          incremental_scope(Scope::MC_INCREMENTAL).longest_step,
+              .longest_step.InMillisecondsF(),
+          incremental_scope(Scope::MC_INCREMENTAL)
+              .longest_step.InMillisecondsF(),
           incremental_scope(Scope::MC_INCREMENTAL).steps,
           IncrementalMarkingSpeedInBytesPerMillisecond(),
           incremental_walltime_duration,
@@ -1485,15 +1433,16 @@ void GCTracer::RecordGCSumCounters() {
   base::MutexGuard guard(&background_counter_mutex_);
 
   const double atomic_pause_duration = current_.scopes[Scope::MARK_COMPACTOR];
-  const double incremental_marking =
+  const base::TimeDelta incremental_marking =
       incremental_scopes_[Scope::MC_INCREMENTAL_LAYOUT_CHANGE].duration +
       incremental_scopes_[Scope::MC_INCREMENTAL_START].duration +
-      incremental_marking_duration_ +
+      base::TimeDelta::FromMillisecondsD(incremental_marking_duration_) +
       incremental_scopes_[Scope::MC_INCREMENTAL_FINALIZE].duration;
-  const double incremental_sweeping =
+  const base::TimeDelta incremental_sweeping =
       incremental_scopes_[Scope::MC_INCREMENTAL_SWEEPING].duration;
   const double overall_duration =
-      atomic_pause_duration + incremental_marking + incremental_sweeping;
+      atomic_pause_duration +
+      (incremental_marking + incremental_sweeping).InMillisecondsF();
   const double background_duration =
       background_counter_[Scope::MC_BACKGROUND_EVACUATE_COPY]
           .total_duration_ms +
@@ -1504,7 +1453,8 @@ void GCTracer::RecordGCSumCounters() {
   concurrent_gc_time_ += background_duration;
   const double atomic_marking_duration =
       current_.scopes[Scope::MC_PROLOGUE] + current_.scopes[Scope::MC_MARK];
-  const double marking_duration = atomic_marking_duration + incremental_marking;
+  const double marking_duration =
+      atomic_marking_duration + incremental_marking.InMillisecondsF();
   const double marking_background_duration =
       background_counter_[Scope::MC_BACKGROUND_MARKING].total_duration_ms;
 
@@ -1649,16 +1599,18 @@ void GCTracer::ReportFullCycleToRecorder() {
 
   // Unified heap statistics:
   const double atomic_pause_duration = current_.scopes[Scope::MARK_COMPACTOR];
-  const double incremental_marking =
+  const base::TimeDelta incremental_marking =
       current_.incremental_scopes[Scope::MC_INCREMENTAL_LAYOUT_CHANGE]
           .duration +
       current_.incremental_scopes[Scope::MC_INCREMENTAL_START].duration +
-      current_.incremental_marking_duration +
+      base::TimeDelta::FromMillisecondsD(
+          current_.incremental_marking_duration) +
       current_.incremental_scopes[Scope::MC_INCREMENTAL_FINALIZE].duration;
-  const double incremental_sweeping =
+  const base::TimeDelta incremental_sweeping =
       current_.incremental_scopes[Scope::MC_INCREMENTAL_SWEEPING].duration;
   const double overall_duration =
-      atomic_pause_duration + incremental_marking + incremental_sweeping;
+      atomic_pause_duration +
+      (incremental_marking + incremental_sweeping).InMillisecondsF();
   const double marking_background_duration =
       current_.scopes[Scope::MC_BACKGROUND_MARKING];
   const double sweeping_background_duration =
@@ -1671,14 +1623,15 @@ void GCTracer::ReportFullCycleToRecorder() {
                                      compact_background_duration;
   const double atomic_marking_duration =
       current_.scopes[Scope::MC_PROLOGUE] + current_.scopes[Scope::MC_MARK];
-  const double marking_duration = atomic_marking_duration + incremental_marking;
+  const double marking_duration =
+      atomic_marking_duration + incremental_marking.InMillisecondsF();
   const double weak_duration = current_.scopes[Scope::MC_CLEAR];
   const double compact_duration = current_.scopes[Scope::MC_EVACUATE] +
                                   current_.scopes[Scope::MC_FINISH] +
                                   current_.scopes[Scope::MC_EPILOGUE];
   const double atomic_sweeping_duration = current_.scopes[Scope::MC_SWEEP];
   const double sweeping_duration =
-      atomic_sweeping_duration + incremental_sweeping;
+      atomic_sweeping_duration + incremental_sweeping.InMillisecondsF();
 
   event.main_thread_atomic.total_wall_clock_duration_in_us =
       static_cast<int64_t>(atomic_pause_duration *
@@ -1717,16 +1670,16 @@ void GCTracer::ReportFullCycleToRecorder() {
                            base::Time::kMicrosecondsPerMillisecond);
   if (current_.type == Event::INCREMENTAL_MARK_COMPACTOR) {
     event.main_thread_incremental.mark_wall_clock_duration_in_us =
-        static_cast<int64_t>(incremental_marking *
+        static_cast<int64_t>(incremental_marking.InMillisecondsF() *
                              base::Time::kMicrosecondsPerMillisecond);
   } else {
-    DCHECK_EQ(0, incremental_marking);
+    DCHECK(incremental_marking.IsZero());
     event.main_thread_incremental.mark_wall_clock_duration_in_us = -1;
   }
   // TODO(chromium:1154636): We always report the value of incremental sweeping,
   // even if it is zero.
   event.main_thread_incremental.sweep_wall_clock_duration_in_us =
-      static_cast<int64_t>(incremental_sweeping *
+      static_cast<int64_t>(incremental_sweeping.InMillisecondsF() *
                            base::Time::kMicrosecondsPerMillisecond);
 
   // TODO(chromium:1154636): Populate the following:

@@ -276,17 +276,17 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
                StartTracingMode::kIncremental);
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 100);
   StopTracing(tracer, GarbageCollector::MARK_COMPACTOR);
-  EXPECT_DOUBLE_EQ(
-      100, tracer->current_
-               .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
-               .longest_step);
+  EXPECT_EQ(base::TimeDelta::FromMilliseconds(100),
+            tracer->current_
+                .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
+                .longest_step);
   EXPECT_EQ(2, tracer->current_
                    .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
                    .steps);
-  EXPECT_DOUBLE_EQ(
-      150, tracer->current_
-               .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
-               .duration);
+  EXPECT_EQ(base::TimeDelta::FromMilliseconds(150),
+            tracer->current_
+                .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
+                .duration);
   EXPECT_DOUBLE_EQ(
       150, tracer->current_.scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]);
 
@@ -297,17 +297,17 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
                StartTracingMode::kIncremental);
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 122);
   StopTracing(tracer, GarbageCollector::MARK_COMPACTOR);
-  EXPECT_DOUBLE_EQ(
-      122, tracer->current_
-               .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
-               .longest_step);
+  EXPECT_EQ(base::TimeDelta::FromMilliseconds(122),
+            tracer->current_
+                .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
+                .longest_step);
   EXPECT_EQ(3, tracer->current_
                    .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
                    .steps);
-  EXPECT_DOUBLE_EQ(
-      150, tracer->current_
-               .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
-               .duration);
+  EXPECT_EQ(base::TimeDelta::FromMilliseconds(150),
+            tracer->current_
+                .incremental_scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]
+                .duration);
   EXPECT_DOUBLE_EQ(
       150, tracer->current_.scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]);
 }
