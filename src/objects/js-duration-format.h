@@ -65,6 +65,15 @@ class JSDurationFormat
     kMax = kDigital
   };
 
+  enum class Separator {
+    kColon,                   // U+003A
+    kFullStop,                // U+002E
+    kFullwidthColon,          // U+FF1A
+    kArabicDecimalSeparator,  // U+066B
+
+    kMax = kArabicDecimalSeparator
+  };
+
   // The ordering of these values is significant, because sub-ranges are
   // encoded using bitfields.
   enum class FieldStyle {
@@ -81,7 +90,7 @@ class JSDurationFormat
   };
 
 #define DECLARE_INLINE_SETTER_GETTER(T, n) \
-  inline void set_##n(T display);          \
+  inline void set_##n(T);                  \
   inline T n() const;
 
 #define DECLARE_INLINE_DISPLAY_SETTER_GETTER(f) \
@@ -102,6 +111,7 @@ class JSDurationFormat
   DECLARE_INLINE_DISPLAY_SETTER_GETTER(nanoseconds)
 
   DECLARE_INLINE_SETTER_GETTER(Style, style)
+  DECLARE_INLINE_SETTER_GETTER(Separator, separator)
 
   DECLARE_INLINE_FIELD_STYLE_SETTER_GETTER(years)
   DECLARE_INLINE_FIELD_STYLE_SETTER_GETTER(months)
