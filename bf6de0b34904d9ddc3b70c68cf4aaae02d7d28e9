@@ -39,6 +39,30 @@
       },
       "revId": "bf6de0b34904d9ddc3b70c68cf4aaae02d7d28e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead1f388_cfd2511f",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-19T12:27:11Z",
+      "side": 1,
+      "message": "Done - removed the extern. We can\u0027t copy it over because we have to avoid exposing Snapshot::SerializerFlags, which inspector-test.cc can\u0027t know about without including the src file.",
+      "parentUuid": "3f5016b7_c02da304",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 29
+      },
+      "revId": "bf6de0b34904d9ddc3b70c68cf4aaae02d7d28e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
