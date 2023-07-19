@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9298b234_cfd2f27d",
+        "filename": "src/snapshot/embedded/embedded-data-inl.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-19T05:11:11Z",
+      "side": 1,
+      "message": "Ah sorry, didn\u0027t see that! Out of curiosity, why? The only current use site  is in embedded-file-writer which only runs at mksnapshot-time. Will there be other future uses?",
+      "parentUuid": "9d3bf41b_b9d1c9e6",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0813f567_ab485d2a",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 36
