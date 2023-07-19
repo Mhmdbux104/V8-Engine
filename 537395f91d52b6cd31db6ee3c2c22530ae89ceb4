@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5a25f5_ff5358f5",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-19T16:37:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa002db6_1c15960e",
+      "revId": "537395f91d52b6cd31db6ee3c2c22530ae89ceb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "032af7f5_1c3eda2a",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-19T14:14:09Z",
       "side": 1,
       "message": "Moved down from `LiveRangeBoundArray::FindConnectableSubranges`.",
+      "revId": "537395f91d52b6cd31db6ee3c2c22530ae89ceb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7017545_e49634c0",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-19T16:37:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "032af7f5_1c3eda2a",
       "revId": "537395f91d52b6cd31db6ee3c2c22530ae89ceb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

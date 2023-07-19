@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6f0e88_ff0a97f6",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-19T16:37:55Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "ba045eef_43d5b252",
+      "revId": "688d83e1548b097f5c44d5fa6d2f8e29c8a233d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84af2ca6_4495201d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-19T14:14:09Z",
       "side": 0,
       "message": "Duplicate code, removed.",
+      "revId": "688d83e1548b097f5c44d5fa6d2f8e29c8a233d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecaee02_49a611f2",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-19T16:37:55Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "84af2ca6_4495201d",
       "revId": "688d83e1548b097f5c44d5fa6d2f8e29c8a233d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
