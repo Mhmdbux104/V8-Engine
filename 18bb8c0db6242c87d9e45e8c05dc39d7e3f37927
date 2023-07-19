@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f96cc3_0a0307ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-19T02:48:20Z",
+      "side": 1,
+      "message": "Thanks for your praise and very sorry for late response!",
+      "parentUuid": "a5c4c6cc_4d9da0a7",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbd27e6b_04af850a",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-07T08:46:51Z",
       "side": 1,
       "message": "Could you use a `SmallVector\u003cuint8_t\u003e` to avoid doing the management of the on/off heap buffers yourself?",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fac65ec_d47de551",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-19T02:48:20Z",
+      "side": 1,
+      "message": "This is an critical comment, please allow me handle other comments after this comment.\nI tried to use a SmallVector\u003cuint8_t\u003e to replace a uint8_t array, it\u0027s incomplete implementation, but can be used to evaluate performance, the performance is not good.\nJsonStringifier stringify string without considering buffer extend if the current buffer can fit the to be stringified string, and directly copy if stringify \"true\", \"false\" and \"null\". Not considering buffer extend and directly copy can obviously improve performance.\nI added some methods to SmallVector for not considering buffer extend and directly copying, the performance is still not good, the execution time of the micro case in Bug: v8:13955 increases from 6.1s (uint8_t array) to 6.4s (SmallVector\u003cuint8_t\u003e).\nWhat do you think of not using a SmallVector\u003cuint8_t\u003e？",
+      "parentUuid": "fbd27e6b_04af850a",
       "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
