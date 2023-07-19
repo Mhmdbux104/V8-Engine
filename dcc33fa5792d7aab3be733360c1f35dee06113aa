@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496592dc_f04c5c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-19T06:19:24Z",
+      "side": 1,
+      "message": "Removed the reordering of ASM/CPP builtins, PTAL, thanks!",
+      "revId": "dcc33fa5792d7aab3be733360c1f35dee06113aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

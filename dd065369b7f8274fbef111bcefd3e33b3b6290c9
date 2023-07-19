@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31411c53_4cfc85f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-19T06:19:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f47bcf_301127b4",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77aedadd_1de6a941",
@@ -1651,6 +1669,24 @@
       "side": 1,
       "message": "I\u0027m fine with both options.",
       "parentUuid": "75dae77b_05c20f4d",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e2943f_952045e1",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-07-19T06:19:24Z",
+      "side": 1,
+      "message": "Thanks! I reomoved the part of reordering ASM/CPP builtins, we could do it in another CL to verify the perf imapct.",
+      "parentUuid": "af0d038c_5ee5d413",
       "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
