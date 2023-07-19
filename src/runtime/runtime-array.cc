@@ -157,7 +157,8 @@ RUNTIME_FUNCTION(Runtime_NormalizeElements) {
 }
 
 // GrowArrayElements grows fast kind elements and returns a sentinel Smi if the
-// object was normalized or if the key is negative.
+// object was normalized or if the key is negative or exceeds the maximum
+// length.
 RUNTIME_FUNCTION(Runtime_GrowArrayElements) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -171,7 +172,9 @@ RUNTIME_FUNCTION(Runtime_GrowArrayElements) {
   uint32_t index;
   if (key->IsSmi()) {
     int value = Smi::ToInt(*key);
-    if (value < 0) return Smi::zero();
+    if (value < 0 || value > kMaxLength) {
+      return Smi::zero();
+    }
     index = static_cast<uint32_t>(value);
   } else {
     CHECK(key->IsHeapNumber());
