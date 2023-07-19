@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a57bac_90d8b33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-07-19T06:58:21Z",
+      "side": 1,
+      "message": "PTAL.\n\nWe also found some other csa codes might need this kind of optimization/cleanup. Please let us know if you prefer to create an issue to track these CLs. Thanks!",
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
