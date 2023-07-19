@@ -26,6 +26,7 @@
 #include "src/heap/heap-inl.h"  // For NextDebuggingId.
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecodes.h"
 #include "src/logging/counters.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/api-callbacks-inl.h"
@@ -1567,6 +1568,11 @@ class DiscardBaselineCodeVisitor : public ThreadVisitor {
           advance = BUILTIN_CODE(isolate, BaselineOutOfLinePrologueDeopt)
                         ->instruction_start();
         } else {
+          interpreter::Bytecode bc = static_cast<interpreter::Bytecode>(
+              frame->GetBytecodeArray()->get(bytecode_offset));
+          DCHECK(interpreter::Bytecodes::ClobbersAccumulator(bc) ||
+                 interpreter::Bytecodes::WritesAccumulator(bc));
+          USE(bc);
           advance = BUILTIN_CODE(isolate, InterpreterEnterAtNextBytecode)
                         ->instruction_start();
         }
