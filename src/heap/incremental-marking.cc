@@ -375,7 +375,7 @@ void IncrementalMarking::StartMarkingMinor() {
   }
 
   if (v8_flags.concurrent_minor_ms_marking && !heap_->IsTearingDown()) {
-    local_marking_worklists()->ShareWork();
+    local_marking_worklists()->PublishWork();
     heap_->concurrent_marking()->ScheduleJob(
         GarbageCollector::MINOR_MARK_SWEEPER);
   }
@@ -898,6 +898,9 @@ void IncrementalMarking::RequestMinorGCFinalizationIfNeeded() {
     isolate()->stack_guard()->RequestGC();
   } else {
     local_marking_worklists()->MergeOnHold();
+    local_marking_worklists()->PublishWork();
+    heap_->concurrent_marking()->RescheduleJobIfNeeded(
+        GarbageCollector::MINOR_MARK_SWEEPER);
   }
 }
 
