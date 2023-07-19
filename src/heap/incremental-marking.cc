@@ -898,6 +898,8 @@ void IncrementalMarking::RequestMinorGCFinalizationIfNeeded() {
     isolate()->stack_guard()->RequestGC();
   } else {
     local_marking_worklists()->MergeOnHold();
+    heap_->concurrent_marking()->RescheduleJobIfNeeded(
+        GarbageCollector::MINOR_MARK_SWEEPER);
   }
 }
 
