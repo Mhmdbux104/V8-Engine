@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91baf4f0_1380c379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-19T13:42:24Z",
+      "side": 1,
+      "message": "Hi Milad,\nThe timeline is still a bit unclear at this time. The next steps are:\n- Finish implementing switching to the central stack for JS and C++ calls (design docs: https://docs.google.com/document/d/1pX60KUI7U7b6B0pel4IZ1rpOabffv9GV_2Pchi18C_I/edit?usp\u003dsharing, https://docs.google.com/document/d/1DBVwKthBdejx9Qy1W8indme5pJ6mq_fSdhQ3N-K2XP4/edit?usp\u003dsharing)\n- Add support for stack-switching in the new torque-based generic js-to-wasm wrapper (design doc: https://docs.google.com/document/d/116DA2Ly_w9aZpBxDe_KYNJSt-AMkykhFIH2pBTSP0vc/edit?usp\u003dsharing)\n- Port the assembly part of this new wrapper to all supported platforms\n- Port the other stack-switching builtins (WasmResume, WasmSuspend)\n\nOnce this is all done (towards the end of this quarter), we would like to do an origin trial. There are also a few remaining open questions to resolve on the proposal itself.\n\nSo I don\u0027t expect that we start rolling out until at least half a year. There would not be workaround builtins, so all platforms should be supported by then.",
+      "parentUuid": "dc3588d6_471643b6",
+      "revId": "4756a5a43681df5fe777711edd08c3ed28d408dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "359ae7f0_a063a8ef",
