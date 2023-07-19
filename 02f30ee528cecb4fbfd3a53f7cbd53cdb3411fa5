@@ -16,6 +16,93 @@
       "message": "PTAL.\n\nWe also found some other csa codes might need this kind of optimization/cleanup. Please let us know if you prefer to create an issue to track these CLs. Thanks!",
       "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c390ce2_6b582262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:43:03Z",
+      "side": 1,
+      "message": "Having an issue SGTM!",
+      "parentUuid": "05a57bac_90d8b33f",
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818446df_d5573311",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:43:03Z",
+      "side": 1,
+      "message": "This change doesn\u0027t look safe for index values bigger than int32. Let\u0027s not do this.",
+      "range": {
+        "startLine": 2581,
+        "startChar": 25,
+        "endLine": 2581,
+        "endChar": 53
+      },
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de641def_9551c88e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10868,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:43:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 10868,
+        "startChar": 32,
+        "endLine": 10868,
+        "endChar": 67
+      },
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "528fc8e8_2f023940",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:43:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 10881,
+        "startChar": 32,
+        "endLine": 10881,
+        "endChar": 67
+      },
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
