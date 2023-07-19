@@ -140,6 +140,7 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
   completion_task_timeout_ = v8::base::TimeTicks();
   main_thread_marked_bytes_ = 0;
   bytes_marked_concurrently_ = 0;
+  use_concurrent_marking_in_cycle_ = !heap_->AvoidBackgroundThreadsCurrently();
 
   if (is_major) {
     StartMarkingMajor();
@@ -295,7 +296,8 @@ void IncrementalMarking::StartMarkingMajor() {
     MarkRoots();
   }
 
-  if (v8_flags.concurrent_marking && !heap_->IsTearingDown()) {
+  if (v8_flags.concurrent_marking && !heap_->IsTearingDown() &&
+      heap_->mark_compact_collector()->UseBackgroundThreadsInCycle()) {
     heap_->concurrent_marking()->ScheduleJob(GarbageCollector::MARK_COMPACTOR);
   }
 
@@ -345,7 +347,8 @@ void IncrementalMarking::StartMarkingMinor() {
     MarkRoots();
   }
 
-  if (v8_flags.concurrent_minor_ms_marking && !heap_->IsTearingDown()) {
+  if (v8_flags.concurrent_minor_ms_marking && !heap_->IsTearingDown() &&
+      UseConcurrentMarkingInCycle()) {
     heap_->minor_mark_sweep_collector()->local_marking_worklists()->ShareWork();
     heap_->concurrent_marking()->ScheduleJob(
         GarbageCollector::MINOR_MARK_SWEEPER);

@@ -572,6 +572,7 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
   DCHECK(v8_flags.parallel_marking || v8_flags.concurrent_marking);
   DCHECK(!heap_->IsTearingDown());
   DCHECK(IsStopped());
+  DCHECK(heap_->mark_compact_collector()->UseBackgroundThreadsInCycle());
 
   if (v8_flags.concurrent_marking_high_priority_threads) {
     priority = TaskPriority::kUserBlocking;
@@ -616,6 +617,7 @@ bool ConcurrentMarking::IsWorkLeft() {
 void ConcurrentMarking::RescheduleJobIfNeeded(
     GarbageCollector garbage_collector, TaskPriority priority) {
   DCHECK(v8_flags.parallel_marking || v8_flags.concurrent_marking);
+  DCHECK(heap_->mark_compact_collector()->UseBackgroundThreadsInCycle());
   if (heap_->IsTearingDown()) return;
 
   if (IsStopped()) {
@@ -649,6 +651,7 @@ void ConcurrentMarking::FlushPretenuringFeedback() {
 
 void ConcurrentMarking::Join() {
   DCHECK(v8_flags.parallel_marking || v8_flags.concurrent_marking);
+  DCHECK(heap_->mark_compact_collector()->UseBackgroundThreadsInCycle());
   if (!job_handle_ || !job_handle_->IsValid()) return;
   job_handle_->Join();
   FlushPretenuringFeedback();
