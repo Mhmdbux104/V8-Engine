@@ -52,6 +52,24 @@
       "parentUuid": "7a8e151d_92bdee42",
       "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3b08ff_a261ac18",
+        "filename": "src/common/globals.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-19T09:44:02Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve now removed the `kSelf` value and instead added a separate visitor method: https://chromium-review.googlesource.com/c/v8/v8/+/4628448/48..50\nWe now have `VisitIndirectPointer` which visits a HeapObject through an indirect pointer, and we have `VisitIndirectPointerTableEntry`, which visits an entry in an indirect pointer table. WDYT?",
+      "parentUuid": "aac80b7b_eefc6625",
+      "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
