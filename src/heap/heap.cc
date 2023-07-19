@@ -543,6 +543,12 @@ bool Heap::HasBeenSetUp() const {
   return old_space_ != nullptr;
 }
 
+bool Heap::AvoidBackgroundThreadsCurrently() {
+  // return v8_flags.single_threaded_gc_in_background &&
+  //        isolate()->IsIsolateInBackground();
+  return true;
+}
+
 GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
                                               GarbageCollectionReason gc_reason,
                                               const char** reason) const {

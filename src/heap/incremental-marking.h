@@ -138,6 +138,10 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void AdvanceForTesting(v8::base::TimeDelta max_duration,
                          size_t max_bytes_to_mark = SIZE_MAX);
 
+  bool UseConcurrentMarkingInCycle() {
+    return use_concurrent_marking_in_cycle_;
+  }
+
  private:
   class IncrementalMarkingRootMarkingVisitor;
 
@@ -213,6 +217,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool is_compacting_ = false;
   bool black_allocation_ = false;
   bool completion_task_scheduled_ = false;
+  bool use_concurrent_marking_in_cycle_ = false;
   v8::base::TimeTicks completion_task_timeout_;
   bool major_collection_requested_via_stack_guard_ = false;
   bool minor_collection_requested_via_stack_guard_ = false;
