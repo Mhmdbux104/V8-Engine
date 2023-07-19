@@ -79,6 +79,30 @@
       },
       "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87166e2e_b43bfcf6",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-19T20:45:45Z",
+      "side": 1,
+      "message": "How would we check for the keys? I think the only way that is backwards compatible with what we have now is by using `Get()`, which will only lead to code duplication. E.g., if we use `Has()`, then the behaviour will be different for:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/regress/regress-1002827.js",
+      "parentUuid": "7436e3ee_4baf7991",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "73eb1dc268490a434bc80fdf961b4564224cf0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
