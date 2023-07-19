@@ -2025,6 +2025,14 @@ TNode<IntPtrT> CodeStubAssembler::LoadAndUntagFixedArrayBaseLength(
                                             FixedArrayBase::kLengthOffset);
 }
 
+TNode<Uint32T> CodeStubAssembler::LoadAndUntagFixedArrayBaseLengthAsUint32(
+    TNode<FixedArrayBase> array) {
+  TNode<Int32T> value =
+      LoadAndUntagToWord32ObjectField(array, FixedArrayBase::kLengthOffset);
+  CSA_DCHECK(this, Int32GreaterThanOrEqual(value, Int32Constant(0)));
+  return Unsigned(value);
+}
+
 TNode<IntPtrT> CodeStubAssembler::LoadFeedbackVectorLength(
     TNode<FeedbackVector> vector) {
   TNode<Int32T> length =
@@ -2568,11 +2576,13 @@ void CodeStubAssembler::FixedArrayBoundsCheck(TNode<FixedArrayBase> array,
                                               int additional_offset) {
   if (!v8_flags.fixed_array_bounds_checks) return;
   DCHECK(IsAligned(additional_offset, kTaggedSize));
-  // IntPtrAdd does constant-folding automatically.
-  TNode<IntPtrT> effective_index =
-      IntPtrAdd(index, IntPtrConstant(additional_offset / kTaggedSize));
-  CSA_CHECK(this, UintPtrLessThan(effective_index,
-                                  LoadAndUntagFixedArrayBaseLength(array)));
+  // Uint32Add constant-folding automatically.
+  TNode<Uint32T> effective_index =
+      Uint32Add(Unsigned(TruncateIntPtrToInt32(index)),
+                Uint32Constant(additional_offset / kTaggedSize));
+  CSA_CHECK(this,
+            Uint32LessThan(effective_index,
+                           LoadAndUntagFixedArrayBaseLengthAsUint32(array)));
 }
 
 TNode<Object> CodeStubAssembler::LoadPropertyArrayElement(
@@ -7770,11 +7780,11 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
 
   // Make the hash mask from the length of the number string cache. It
   // contains two elements (number and string) for each cache entry.
-  TNode<IntPtrT> number_string_cache_length =
-      LoadAndUntagFixedArrayBaseLength(number_string_cache);
+  TNode<Uint32T> number_string_cache_length =
+      LoadAndUntagFixedArrayBaseLengthAsUint32(number_string_cache);
   TNode<Int32T> one = Int32Constant(1);
-  TNode<Word32T> mask = Int32Sub(
-      Word32Shr(TruncateWordToInt32(number_string_cache_length), one), one);
+  TNode<Word32T> mask =
+      Int32Sub(Word32Shr(number_string_cache_length, one), one);
 
   GotoIfNot(TaggedIsSmi(input), &if_heap_number);
   smi_input = CAST(input);
@@ -7812,8 +7822,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
       // Bailout when the cache is not full-size.
       const int kFullCacheSize =
           isolate()->heap()->MaxNumberToStringCacheSize();
-      Branch(IntPtrLessThan(number_string_cache_length,
-                            IntPtrConstant(kFullCacheSize)),
+      Branch(Uint32LessThan(number_string_cache_length,
+                            Uint32Constant(kFullCacheSize)),
              bailout, &store_to_cache);
 
       BIND(&store_to_cache);
@@ -10852,9 +10862,11 @@ void CodeStubAssembler::TryLookupElement(
   BIND(&if_isobjectorsmi);
   {
     TNode<FixedArray> elements = CAST(LoadElements(CAST(object)));
-    TNode<IntPtrT> length = LoadAndUntagFixedArrayBaseLength(elements);
+    TNode<Uint32T> length = LoadAndUntagFixedArrayBaseLengthAsUint32(elements);
 
-    GotoIfNot(UintPtrLessThan(intptr_index, length), &if_oob);
+    GotoIfNot(
+        Uint32LessThan(Unsigned(TruncateIntPtrToInt32(intptr_index)), length),
+        &if_oob);
 
     TNode<Object> element = UnsafeLoadFixedArrayElement(elements, intptr_index);
     TNode<Hole> the_hole = TheHoleConstant();
@@ -10863,9 +10875,11 @@ void CodeStubAssembler::TryLookupElement(
   BIND(&if_isdouble);
   {
     TNode<FixedArrayBase> elements = LoadElements(CAST(object));
-    TNode<IntPtrT> length = LoadAndUntagFixedArrayBaseLength(elements);
+    TNode<Uint32T> length = LoadAndUntagFixedArrayBaseLengthAsUint32(elements);
 
-    GotoIfNot(UintPtrLessThan(intptr_index, length), &if_oob);
+    GotoIfNot(
+        Uint32LessThan(Unsigned(TruncateIntPtrToInt32(intptr_index)), length),
+        &if_oob);
 
     // Check if the element is a double hole, but don't load it.
     LoadFixedDoubleArrayElement(CAST(elements), intptr_index, if_not_found,
@@ -14598,10 +14612,11 @@ void CodeStubAssembler::ForInPrepare(TNode<HeapObject> enumerator,
     // Check if we have enum indices available.
     TNode<FixedArray> enum_indices =
         LoadObjectField<FixedArray>(enum_cache, EnumCache::kIndicesOffset);
-    TNode<IntPtrT> enum_indices_length =
-        LoadAndUntagFixedArrayBaseLength(enum_indices);
+    TNode<Uint32T> enum_indices_length =
+        LoadAndUntagFixedArrayBaseLengthAsUint32(enum_indices);
     TNode<Smi> feedback = SelectSmiConstant(
-        IntPtrLessThanOrEqual(enum_length, enum_indices_length),
+        Uint32LessThanOrEqual(Unsigned(TruncateWordToInt32(enum_length)),
+                              enum_indices_length),
         static_cast<int>(ForInFeedback::kEnumCacheKeysAndIndices),
         static_cast<int>(ForInFeedback::kEnumCacheKeys));
     UpdateFeedback(feedback, maybe_feedback_vector, slot, update_feedback_mode);
