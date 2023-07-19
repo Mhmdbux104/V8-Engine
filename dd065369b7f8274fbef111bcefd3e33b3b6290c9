@@ -1691,6 +1691,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feff232a_b6cf1929",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:19:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f1e2943f_952045e1",
+      "revId": "dd065369b7f8274fbef111bcefd3e33b3b6290c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7801aa95_90d6b5e3",

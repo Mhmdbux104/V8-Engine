@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6b4cd29_1a68bae0",
+        "filename": "src/snapshot/embedded/embedded-data-inl.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:19:09Z",
+      "side": 1,
+      "message": "Mostly because of personal preferences since it\u0027s a one-liner.\nNo, I don\u0027t think it\u0027ll be used elsewhere. Moving to .cc file SGTM.",
+      "parentUuid": "9298b234_cfd2f27d",
+      "revId": "7bd4c7dfaf4e3111aaab4d8ab648e6192a48ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0813f567_ab485d2a",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 36

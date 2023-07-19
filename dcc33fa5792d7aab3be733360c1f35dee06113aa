@@ -16,6 +16,63 @@
       "message": "Removed the reordering of ASM/CPP builtins, PTAL, thanks!",
       "revId": "dcc33fa5792d7aab3be733360c1f35dee06113aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be624d7_19471a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:19:09Z",
+      "side": 1,
+      "message": "lgtm with nits from my side",
+      "revId": "dcc33fa5792d7aab3be733360c1f35dee06113aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a794a9b_eed7f205",
+        "filename": "BUILD.gn",
+        "patchSetId": 39
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:19:09Z",
+      "side": 1,
+      "message": "Please remove this and the profile file before landing.",
+      "revId": "dcc33fa5792d7aab3be733360c1f35dee06113aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6498f11d_6dc082ad",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-19T08:19:09Z",
+      "side": 1,
+      "message": "In that case we could avoid merging",
+      "range": {
+        "startLine": 233,
+        "startChar": 17,
+        "endLine": 233,
+        "endChar": 51
+      },
+      "revId": "dcc33fa5792d7aab3be733360c1f35dee06113aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
