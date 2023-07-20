@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e79c7f3_b130a3df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-20T18:56:44Z",
+      "side": 1,
+      "message": "Is there a PR for the normative change or a proposal that can be linked to? Is it https://github.com/tc39/proposal-intl-duration-format/pull/126? That was merged back in February though.",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edce9a8_8f17485b",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-20T18:56:44Z",
+      "side": 1,
+      "message": "If the default is colon, can just remove the this `case`.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 14
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f415b1ab_63b7b11c",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-20T18:56:44Z",
+      "side": 1,
+      "message": "`typedef struct` is very C-style. Any reason for not having `struct Part`?",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 7
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae17f7fe_54c79d2c",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-20T18:56:44Z",
+      "side": 1,
+      "message": "`SeparatorToChar` would be a better name.",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4233d9_121ab922",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-20T18:56:44Z",
+      "side": 1,
+      "message": "Usually outparams are the last parameter of a function. Also, please give `out` and `str` more descriptive names.",
+      "range": {
+        "startLine": 550,
+        "startChar": 12,
+        "endLine": 551,
+        "endChar": 49
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5b1b45_5ce2c2fe",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-20T18:56:44Z",
+      "side": 1,
+      "message": "Please add a comment about how in the `Format` callback, the `FormattedValue` and `std::vector` parameters are mutually exclusive, and under what circumstances.",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
