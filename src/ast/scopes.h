@@ -320,12 +320,26 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   //     switch (tag) { cases }
   //   start position: start position of '{'
   //   end position: end position of '}'
+  // * For the scope of a class literal or declaration
+  //     class A extends B { body }
+  //   start position: start position of 'class'
+  //   end position: end position of '}'
+  // * For the scope of a class member initializer functions:
+  //     class A extends B { body }
+  //   start position: start position of 'class'
+  //   class_body_start_position: start position of '{'
+  //   end position: end position of '}'
   int start_position() const { return start_position_; }
   void set_start_position(int statement_pos) {
     start_position_ = statement_pos;
   }
   int end_position() const { return end_position_; }
   void set_end_position(int statement_pos) { end_position_ = statement_pos; }
+
+  int class_body_start_position() const { return class_body_start_position_; }
+  void set_class_body_start_position(int pos) {
+    class_body_start_position_ = pos;
+  }
 
   // Scopes created for desugaring are hidden. I.e. not visible to the debugger.
   bool is_hidden() const { return is_hidden_; }
@@ -777,6 +791,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Source positions.
   int start_position_;
   int end_position_;
+  int class_body_start_position_;
 
   // Computed via AllocateVariables.
   int num_stack_slots_;

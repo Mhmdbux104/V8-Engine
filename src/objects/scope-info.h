@@ -120,6 +120,9 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // Does this scope belong to a function?
   bool HasPositionInfo() const;
 
+  // Does this scope belong to a class member initializer function?
+  bool HasClassBodyStartPosition() const;
+
   // Return if contexts are allocated for this scope.
   bool HasContext() const;
 
@@ -143,6 +146,8 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   int StartPosition() const;
   int EndPosition() const;
   void SetPositionInfo(int start, int end);
+
+  int ClassBodyStartPosition() const;
 
   SourceTextModuleInfo ModuleDescriptorInfo() const;
 
@@ -324,6 +329,7 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   int FunctionVariableInfoIndex() const;
   int InferredFunctionNameIndex() const;
   int PositionInfoIndex() const;
+  int ClassBodyStartPositionIndex() const;
   int OuterScopeInfoIndex() const;
   V8_EXPORT_PRIVATE int LocalsBlockListIndex() const;
   int ModuleInfoIndex() const;
