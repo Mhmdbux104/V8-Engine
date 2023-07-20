@@ -6,6 +6,8 @@
 
 #include <inttypes.h>
 
+#include <cmath>
+
 #include "src/base/logging.h"
 #include "src/base/platform/time.h"
 #include "src/execution/vm-state-inl.h"
@@ -679,7 +681,7 @@ bool IncrementalMarking::TryInitializeTaskTimeout() {
   // Minimum overshoot in ms. This is used to allow moving away from stack
   // when marking was fast.
   constexpr auto kMinAllowedOvershoot =
-      v8::base::TimeDelta::FromMilliseconds(50);
+      v8::base::TimeDelta::FromMilliseconds(32);
   const auto now = v8::base::TimeTicks::Now();
   const auto allowed_overshoot = std::max(
       kMinAllowedOvershoot, v8::base::TimeDelta::FromMillisecondsD(
@@ -687,21 +689,29 @@ bool IncrementalMarking::TryInitializeTaskTimeout() {
                                 kAllowedOvershootPercentBasedOnWalltime));
   const auto optional_avg_time_to_marking_task =
       incremental_marking_job()->AverageTimeToTask();
+  const auto optional_time_to_current_task =
+      incremental_marking_job()->CurrentTimeToTask();
   const bool delaying =
       optional_avg_time_to_marking_task.has_value() &&
-      optional_avg_time_to_marking_task.value() <= allowed_overshoot;
+      optional_avg_time_to_marking_task.value() <= allowed_overshoot &&
+      (!optional_time_to_current_task.has_value() ||
+       optional_avg_time_to_marking_task.value() <= allowed_overshoot);
   if (delaying) {
-    completion_task_timeout_ = now + allowed_overshoot;
+    const auto delta =
+        !optional_time_to_current_task.has_value()
+            ? allowed_overshoot
+            : allowed_overshoot - optional_avg_time_to_marking_task.value();
+    completion_task_timeout_ = now + delta;
   }
   if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
     isolate()->PrintWithTimestamp(
         "[IncrementalMarking] Completion: %s GC via stack guard, "
         "time to task: "
-        "%f.1ms, allowed overshoot: %f.1ms\n",
+        "%.1fms, allowed overshoot: %.1fms\n",
         delaying ? "delaying" : "not delaying",
         optional_avg_time_to_marking_task.has_value()
             ? optional_avg_time_to_marking_task->InMillisecondsF()
-            : 0.0,
+            : NAN,
         allowed_overshoot.InMillisecondsF());
   }
   return delaying;
