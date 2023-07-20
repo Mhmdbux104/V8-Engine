@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2d9b96_7e0ad889",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-20T10:42:16Z",
+      "side": 1,
+      "message": "Just a drive-by cleanup.",
+      "revId": "d15c2c640e2f1f8c6497a704cda30b9a2cfe52cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

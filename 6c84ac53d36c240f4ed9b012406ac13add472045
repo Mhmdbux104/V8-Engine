@@ -80,6 +80,30 @@
       },
       "revId": "6c84ac53d36c240f4ed9b012406ac13add472045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e7dbbb_cc3b5858",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-20T10:42:16Z",
+      "side": 1,
+      "message": "I\u0027m not changing this code in the remake of the CL, so marking as resolved.",
+      "parentUuid": "0a7437d7_468f1005",
+      "range": {
+        "startLine": 1122,
+        "startChar": 6,
+        "endLine": 1122,
+        "endChar": 72
+      },
+      "revId": "6c84ac53d36c240f4ed9b012406ac13add472045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
