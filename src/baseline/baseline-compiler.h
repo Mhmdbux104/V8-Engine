@@ -15,6 +15,7 @@
 #include "src/base/threaded-list.h"
 #include "src/base/vlq.h"
 #include "src/baseline/baseline-assembler.h"
+#include "src/baseline/baseline-deopt.h"
 #include "src/execution/local-isolate.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -199,6 +200,56 @@ class BaselineCompiler {
   }
 
   BaselineLabelPointer* labels_;
+
+#ifdef DEBUG
+  friend class SaveAccumulatorScope;
+  friend class SafeToSkipScope;
+
+  struct EffectState {
+    bool may_have_deopted = false;
+    bool accumulator_on_stack = false;
+    bool safe_to_skip = false;
+
+    void MayDeopt(interpreter::Bytecode bc) {
+      DCHECK_EQ(accumulator_on_stack,
+                GetBaselineDeoptAction(bc) != BaselineDeoptAction::kNone);
+      CheckEffect();
+      may_have_deopted = true;
+    }
+
+    void CheckEffect() { DCHECK(!may_have_deopted || safe_to_skip); }
+
+    void clear() {
+      DCHECK(!accumulator_on_stack);
+      *this = EffectState();
+    }
+  } effect_state_;
+#endif
+};
+
+class SaveAccumulatorScope final {
+ public:
+  SaveAccumulatorScope(BaselineCompiler* compiler,
+                       BaselineAssembler* assembler);
+
+  ~SaveAccumulatorScope();
+
+ private:
+  BaselineCompiler* compiler_;
+  BaselineAssembler* assembler_;
+};
+
+// Use this scope to mark code which can be safely skipped when the current
+// bytecode is deoptimized back to the interpreter. This is needed since
+// replacing a sparkplug frame with an ignition one skips everything that
+// happens between the current pc and the start of the next bytecode.
+class SafeToSkipScope final {
+ public:
+  explicit SafeToSkipScope(BaselineCompiler* compiler);
+  ~SafeToSkipScope();
+
+ private:
+  BaselineCompiler* compiler_;
 };
 
 }  // namespace baseline
