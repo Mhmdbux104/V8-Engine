@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7c8478_40183130",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-20T12:24:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "818446df_d5573311",
+      "range": {
+        "startLine": 2581,
+        "startChar": 25,
+        "endLine": 2581,
+        "endChar": 53
+      },
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de641def_9551c88e",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c2ebb4_966e26ee",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10868,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-20T12:24:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "de641def_9551c88e",
+      "range": {
+        "startLine": 10868,
+        "startChar": 32,
+        "endLine": 10868,
+        "endChar": 67
+      },
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "528fc8e8_2f023940",
@@ -95,6 +143,30 @@
       "writtenOn": "2023-07-19T08:43:03Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 10881,
+        "startChar": 32,
+        "endLine": 10881,
+        "endChar": 67
+      },
+      "revId": "02f30ee528cecb4fbfd3a53f7cbd53cdb3411fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a92e39_6f25b8b2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10881,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-20T12:24:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "528fc8e8_2f023940",
       "range": {
         "startLine": 10881,
         "startChar": 32,
