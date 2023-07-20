@@ -299,9 +299,15 @@ class V8_EXPORT_PRIVATE GCTracer {
   void NotifyYoungCppGCRunning();
   void NotifyYoungCppGCCompleted();
 
+  V8_INLINE bool IsInAtomicPause() const;
+
 #ifdef DEBUG
+<<<<<<< PATCH SET (bf6ef2 [heap] Remove old MinorMS marking code)
+  V8_INLINE bool IsInObservablePause() const;
+=======
   bool IsInObservablePause() const;
   bool IsInAtomicPause() const;
+>>>>>>> BASE      (b4bb1e Move kMaxLength check to use new_capacity instead of index)
 
   // Checks if the current event is consistent with a collector.
   bool IsConsistentWithCollector(GarbageCollector collector) const;

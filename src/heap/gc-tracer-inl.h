@@ -109,6 +109,38 @@ CollectionEpoch GCTracer::CurrentEpoch(Scope::ScopeId id) const {
   return Scope::NeedsYoungEpoch(id) ? epoch_young_ : epoch_full_;
 }
 
+<<<<<<< PATCH SET (bf6ef2 [heap] Remove old MinorMS marking code)
+bool GCTracer::IsInAtomicPause() const {
+  return current_.state == Event::State::ATOMIC;
+}
+
+#ifdef DEBUG
+bool GCTracer::IsInObservablePause() const {
+  return 0.0 < start_of_observable_pause_;
+}
+
+bool GCTracer::IsConsistentWithCollector(GarbageCollector collector) const {
+  return (collector == GarbageCollector::SCAVENGER &&
+          current_.type == Event::SCAVENGER) ||
+         (collector == GarbageCollector::MINOR_MARK_SWEEPER &&
+          (current_.type == Event::MINOR_MARK_SWEEPER ||
+           current_.type == Event::INCREMENTAL_MINOR_MARK_SWEEPER)) ||
+         (collector == GarbageCollector::MARK_COMPACTOR &&
+          (current_.type == Event::MARK_COMPACTOR ||
+           current_.type == Event::INCREMENTAL_MARK_COMPACTOR));
+}
+
+bool GCTracer::IsSweepingInProgress() const {
+  return (current_.type == Event::MARK_COMPACTOR ||
+          current_.type == Event::INCREMENTAL_MARK_COMPACTOR ||
+          current_.type == Event::MINOR_MARK_SWEEPER ||
+          current_.type == Event::INCREMENTAL_MINOR_MARK_SWEEPER) &&
+         current_.state == Event::State::SWEEPING;
+}
+#endif
+
+=======
+>>>>>>> BASE      (b4bb1e Move kMaxLength check to use new_capacity instead of index)
 constexpr double GCTracer::current_scope(Scope::ScopeId id) const {
   if (Scope::FIRST_INCREMENTAL_SCOPE <= id &&
       id <= Scope::LAST_INCREMENTAL_SCOPE) {
