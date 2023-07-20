@@ -26,6 +26,7 @@
 #include "src/trap-handler/handler-inside-posix.h"
 
 #include <signal.h>
+#include <stdio.h>
 
 #if defined(V8_OS_LINUX) || defined(V8_OS_FREEBSD)
 #include <ucontext.h>
@@ -135,6 +136,8 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
     ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
 #if V8_HOST_ARCH_X64
     auto* context_ip = CONTEXT_REG(rip, RIP);
+    auto* crash_reg = CONTEXT_REG(r10, R10);
+    *crash_reg = 0;
 #elif V8_HOST_ARCH_ARM64
     auto* context_ip = CONTEXT_PC();
 #else
@@ -142,8 +145,6 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
 #endif
 
     uintptr_t fault_addr = *context_ip;
-    uintptr_t landing_pad = 0;
-
 #ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
     // Only handle signals triggered by the load in {ProbeMemory}.
     if (fault_addr != reinterpret_cast<uintptr_t>(&ProbeMemory)) {
@@ -152,18 +153,20 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
 
     // The simulated ip will be in the second parameter register (%rsi).
     auto* simulated_ip_reg = CONTEXT_REG(rsi, RSI);
-    if (!TryFindLandingPad(*simulated_ip_reg, &landing_pad)) return false;
-    TH_DCHECK(landing_pad != 0);
+    if (!TryFindLandingPad(*simulated_ip_reg)) return false;
 
     auto* return_reg = CONTEXT_REG(rax, RAX);
     *return_reg = landing_pad;
     // Continue at the memory probing continuation.
     *context_ip = reinterpret_cast<uintptr_t>(&probe_memory_continuation);
 #else
-    if (!TryFindLandingPad(fault_addr, &landing_pad)) return false;
+    if (!TryFindLandingPad(fault_addr)) return false;
 
     // Tell the caller to return to the landing pad.
-    *context_ip = landing_pad;
+    *context_ip = gLandingPad;
+
+    // Tell the landing pad where the crash happened.
+    *crash_reg = fault_addr + 1;
 #endif
   }
   // We will return to wasm code, so restore the g_thread_in_wasm_code flag.

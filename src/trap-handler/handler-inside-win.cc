@@ -100,6 +100,7 @@ bool TryHandleWasmTrap(EXCEPTION_POINTERS* exception) {
 
   uintptr_t fault_addr = reinterpret_cast<uintptr_t>(record->ExceptionAddress);
   uintptr_t landing_pad = 0;
+  uint32_t offset = 0;
 
 #ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
   // Only handle signals triggered by the load in {ProbeMemory}.
@@ -107,7 +108,7 @@ bool TryHandleWasmTrap(EXCEPTION_POINTERS* exception) {
 
   // The simulated ip will be in the second parameter register (%rdx).
   uintptr_t simulated_ip = exception->ContextRecord->Rdx;
-  if (!TryFindLandingPad(simulated_ip, &landing_pad)) return false;
+  if (!TryFindLandingPad(simulated_ip, &landing_pad, &offset)) return false;
   TH_DCHECK(landing_pad != 0);
 
   exception->ContextRecord->Rax = landing_pad;
@@ -115,7 +116,7 @@ bool TryHandleWasmTrap(EXCEPTION_POINTERS* exception) {
   exception->ContextRecord->Rip =
       reinterpret_cast<uintptr_t>(&probe_memory_continuation);
 #else
-  if (!TryFindLandingPad(fault_addr, &landing_pad)) return false;
+  if (!TryFindLandingPad(fault_addr, &landing_pad, &offset)) return false;
 
   // Tell the caller to return to the landing pad.
   exception->ContextRecord->Rip = landing_pad;

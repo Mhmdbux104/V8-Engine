@@ -4614,6 +4614,10 @@ void GenericJSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
 
 } // namespace
 
+void Builtins::Generate_WasmTrapHandlerLandingPad(MacroAssembler* masm) {
+  __ Trap();
+}
+
 void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   GenericJSToWasmWrapperHelper(masm, false);
 }
