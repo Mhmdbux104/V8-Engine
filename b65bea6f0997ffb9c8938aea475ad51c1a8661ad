@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b48812_88aea57d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-20T13:46:08Z",
+      "side": 1,
+      "message": "[csa] Introduce LoadAndUntagFixedArrayBaseLengthAsUint32 \n\n... for 32-bit use cases.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "b65bea6f0997ffb9c8938aea475ad51c1a8661ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2ed58506_44159c5e",
@@ -14,6 +37,46 @@
       "writtenOn": "2023-07-20T12:24:10Z",
       "side": 1,
       "message": "Fixed according to review comments. PTAL.",
+      "revId": "b65bea6f0997ffb9c8938aea475ad51c1a8661ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b331d46d_f131ade7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-20T13:46:08Z",
+      "side": 1,
+      "message": "more comments",
+      "revId": "b65bea6f0997ffb9c8938aea475ad51c1a8661ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981d3b64_027a17ba",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14612,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-20T13:46:08Z",
+      "side": 1,
+      "message": "Please consider changing the return type of `LoadMapEnumLength` to `Word32T`, this would make this potentially unsafe truncation unnecessary.",
+      "range": {
+        "startLine": 14612,
+        "startChar": 39,
+        "endLine": 14612,
+        "endChar": 71
+      },
       "revId": "b65bea6f0997ffb9c8938aea475ad51c1a8661ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
