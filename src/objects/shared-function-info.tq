@@ -13,7 +13,36 @@ extern class InterpreterData extends Struct {
   interpreter_trampoline: Code;
 }
 
-type FunctionKind extends uint8 constexpr 'FunctionKind';
+extern enum FunctionKind extends uint32 {
+  kNormalFunction,
+  kModule,
+  kAsyncModule,
+  kBaseConstructor,
+  kDefaultBaseConstructor,
+  kDefaultDerivedConstructor,
+  kDerivedConstructor,
+  kGetterFunction,
+  kStaticGetterFunction,
+  kSetterFunction,
+  kStaticSetterFunction,
+  kArrowFunction,
+  kAsyncArrowFunction,
+  kAsyncFunction,
+  kAsyncConciseMethod,
+  kStaticAsyncConciseMethod,
+  kAsyncConciseGeneratorMethod,
+  kStaticAsyncConciseGeneratorMethod,
+  kAsyncGeneratorFunction,
+  kGeneratorFunction,
+  kConciseGeneratorMethod,
+  kStaticConciseGeneratorMethod,
+  kConciseMethod,
+  kStaticConciseMethod,
+  kClassMembersInitializerFunction,
+  kClassStaticInitializerFunction,
+  kInvalid
+}
+
 type FunctionSyntaxKind extends uint8 constexpr 'FunctionSyntaxKind';
 type BailoutReason extends uint8 constexpr 'BailoutReason';
 
