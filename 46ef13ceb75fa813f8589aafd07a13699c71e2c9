@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd1a646_294d460d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-20T06:18:41Z",
+      "side": 1,
+      "message": "Same q here (as in masm), could we combine the 2 shifts?",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdd6185_e6d19050",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-20T06:18:41Z",
+      "side": 1,
+      "message": "So effectively `shr(destination, 2)`? Or is the point to also clear the 4 LSB?",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 63
+      },
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcff076_b0693bce",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-20T06:18:41Z",
+      "side": 1,
+      "message": "nit: static_assert(kAllIndirectPointerObjectsAreCode);",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a321804f_6959dd20",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-20T06:18:41Z",
+      "side": 1,
+      "message": "Suggestion: go through IteratePointer/IterateCustomWeakPointer to not miss any DCHECKs.",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05d4c9d_cb07fceb",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-20T06:18:41Z",
+      "side": 1,
+      "message": "nit: we could avoid all these different names for the same value (value, target, obj) with:\n\n```\nHandle\u003cHeapObject\u003e slot_value(HeapObject::cast(slot.load()), isolate());\nCHECK(slot_value-\u003eIsHeapObject());\n```",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
