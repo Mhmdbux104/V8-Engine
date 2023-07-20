@@ -33,6 +33,23 @@
       "message": "src/compiler LGTM",
       "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4682c355_04a51707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-20T14:57:14Z",
+      "side": 1,
+      "message": "Maybe Thibaud knows something about the block-\u003ereachable()?\n\nThibaud, can you take a look at the TODO(14108) added in this CL?",
+      "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
