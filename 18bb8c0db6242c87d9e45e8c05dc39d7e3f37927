@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a7819f_c3e9bb83",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-20T08:57:19Z",
+      "side": 1,
+      "message": "I think that\u0027s fine for this patch then. It would be interesting to figure out where the perf loss is coming from though, since it could speed up other SmallVector uses?",
+      "parentUuid": "7fac65ec_d47de551",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1be72c22_40992909",
