@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf9b7c5_7d2baddd",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-20T11:03:48Z",
+      "side": 1,
+      "message": "will this fail for ToName? Are you relying on test coverage not covering that case?",
+      "range": {
+        "startLine": 1573,
+        "startChar": 10,
+        "endLine": 1573,
+        "endChar": 16
+      },
+      "revId": "12a82ace1ff6e39b693a8faa776f7432aea64993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
