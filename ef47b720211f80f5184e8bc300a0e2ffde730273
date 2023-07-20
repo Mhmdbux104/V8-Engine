@@ -50,6 +50,24 @@
       "message": "Maybe Thibaud knows something about the block-\u003ereachable()?\n\nThibaud, can you take a look at the TODO(14108) added in this CL?",
       "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a64fd98_a4d2de25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-20T15:13:53Z",
+      "side": 1,
+      "message": "I can see what is happening with the PopControl case: The decoder invokes\n`c-\u003ereachability \u003d control_at(1)-\u003einnerReachability();`\nbefore calling the interface\u0027s `PopControl`. Not sure about `FallThruTo` though.",
+      "parentUuid": "4682c355_04a51707",
+      "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
