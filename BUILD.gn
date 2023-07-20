@@ -7144,6 +7144,10 @@ v8_executable("d8") {
   if (v8_enable_vtunejit) {
     deps += [ "src/third_party/vtune:v8_vtune" ]
   }
+
+  if (is_win && !v8_enable_cet_shadow_stack) {
+    v8_remove_configs += [ "//build/config/compiler:cet_shadow_stack" ]
+  }
 }
 
 v8_executable("v8_hello_world") {
