@@ -4500,9 +4500,15 @@ void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
              CheckedInternalizedString* node, Register object,
              Register instance_type) {
             __ RecordComment("Deferred Test IsThinString");
+            static_assert(kThinStringTagBit > 0);
+            // Deopt if this isn't a string.
+            __ TestInt32AndJumpIfAnySet(
+                instance_type, kIsNotStringMask,
+                __ GetDeoptLabel(node, DeoptimizeReason::kWrongMap));
             // Deopt if this isn't a thin string.
-            __ CompareInt32AndJumpIf(
-                instance_type, THIN_STRING_TYPE, kNotEqual,
+            static_assert(kThinStringTagBit != 0);
+            __ TestInt32AndJumpIfAllClear(
+                instance_type, kThinStringTagBit,
                 __ GetDeoptLabel(node, DeoptimizeReason::kWrongMap));
             // Load internalized string from thin string.
             __ LoadTaggedField(object, object, ThinString::kActualOffset);
