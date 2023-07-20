@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24c4b92_062a022e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-20T08:59:43Z",
+      "side": 1,
+      "message": "Given that there are so many cases now, would it make sense to have a flags table instead of all these branches?",
+      "revId": "cbc18a3e2df2b0e6c11675e05f5cdaea9cc687b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f882f0c3_19753740",
