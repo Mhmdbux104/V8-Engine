@@ -854,6 +854,8 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
   }
   int start_position = shared_info->StartPosition();
   int end_position = shared_info->EndPosition();
+  // This position exists only for class member initializer functions.
+  int maybe_class_body_start_pos = shared_info->ClassBodyStartPosition();
 
   MaybeHandle<ScopeInfo> deserialize_start_scope = maybe_outer_scope_info;
   bool needs_script_scope_finalization = false;
@@ -908,11 +910,11 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
     ClassScope::HeritageParsingScope heritage(original_scope_->AsClassScope());
     result = DoParseDeserializedFunction(
         isolate, maybe_outer_scope_info, info, start_position, end_position,
-        function_literal_id, info->function_name());
+        function_literal_id, info->function_name(), maybe_class_body_start_pos);
   } else {
     result = DoParseDeserializedFunction(
         isolate, maybe_outer_scope_info, info, start_position, end_position,
-        function_literal_id, info->function_name());
+        function_literal_id, info->function_name(), maybe_class_body_start_pos);
   }
   MaybeProcessSourceRanges(info, result, stack_limit_);
   if (result != nullptr) {
@@ -1078,12 +1080,13 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
 FunctionLiteral* Parser::DoParseDeserializedFunction(
     Isolate* isolate, MaybeHandle<ScopeInfo> maybe_outer_scope_info,
     ParseInfo* info, int start_position, int end_position,
-    int function_literal_id, const AstRawString* raw_name) {
+    int function_literal_id, const AstRawString* raw_name,
+    int maybe_class_body_start_pos) {
   FunctionKind function_kind = flags().function_kind();
   if (IsClassMembersInitializerFunction(function_kind)) {
-    return ParseClassForMemberInitialization(isolate, maybe_outer_scope_info,
-                                             function_kind, start_position,
-                                             function_literal_id, end_position);
+    return ParseClassForMemberInitialization(
+        isolate, maybe_outer_scope_info, function_kind, start_position,
+        function_literal_id, end_position, maybe_class_body_start_pos);
   }
 
   return DoParseFunction(isolate, info, start_position, end_position,
@@ -1093,7 +1096,7 @@ FunctionLiteral* Parser::DoParseDeserializedFunction(
 FunctionLiteral* Parser::ParseClassForMemberInitialization(
     Isolate* isolate, MaybeHandle<ScopeInfo> maybe_class_scope_info,
     FunctionKind initalizer_kind, int initializer_pos, int initializer_id,
-    int initializer_end_pos) {
+    int initializer_end_pos, int class_body_start_pos) {
   // When the function is a kClassMembersInitializerFunction, we record the
   // source range of the entire class as its positions in its SFI, so at this
   // point the scanner should be rewound to the position of the class token.
@@ -1115,7 +1118,8 @@ FunctionLiteral* Parser::ParseClassForMemberInitialization(
 
   // Reparse the class as an expression to build the instance member
   // initializer function.
-  Expression* expr = ParseClassExpression(original_scope_);
+  Expression* expr =
+      ParseClassExpression(original_scope_, class_body_start_pos);
   if (has_error()) return nullptr;
 
   DCHECK(expr->IsClassLiteral());

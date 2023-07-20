@@ -258,6 +258,10 @@ class SharedFunctionInfo
   // Start position of this function in the script source.
   V8_EXPORT_PRIVATE int StartPosition() const;
 
+  // Start position of the class body, exists only for class member initializer
+  // functions.
+  V8_EXPORT_PRIVATE int ClassBodyStartPosition() const;
+
   V8_EXPORT_PRIVATE void UpdateFromFunctionLiteralForLiveEdit(
       FunctionLiteral* lit);
 
