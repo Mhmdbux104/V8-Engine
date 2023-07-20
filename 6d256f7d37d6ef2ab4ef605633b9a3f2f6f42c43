@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13ba402_3b373660",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5265,
+      "author": {
+        "id": 1000537
+      },
+      "writtenOn": "2023-07-20T17:41:21Z",
+      "side": 1,
+      "message": "This use of `old_sp` is not guarded by #if V8_ENABLE_WEBASSEMBLY, but the declaration on line 5106 is. This causes build failures if WASM isn\u0027t enabled.",
+      "revId": "6d256f7d37d6ef2ab4ef605633b9a3f2f6f42c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
