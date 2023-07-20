@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44f2fb70_2f93f01f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-20T23:34:36Z",
+      "side": 1,
+      "message": "Yes, it is mostly reflecting that. The code were not able to implement that function prior to that spec fix. So the change is not exactly the same as in the diff of the spec.",
+      "parentUuid": "4e79c7f3_b130a3df",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0edce9a8_8f17485b",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 10
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-20T18:56:44Z",
       "side": 1,
       "message": "If the default is colon, can just remove the this `case`.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 14
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b86e5ab_048ad7dc",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-20T23:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0edce9a8_8f17485b",
       "range": {
         "startLine": 191,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "753e80a0_742a48b0",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-20T23:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f415b1ab_63b7b11c",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 7
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae17f7fe_54c79d2c",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-07-20T18:56:44Z",
       "side": 1,
       "message": "`SeparatorToChar` would be a better name.",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2801d624_6dfe0830",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-20T23:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae17f7fe_54c79d2c",
       "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c0c148_b9695a0a",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-20T23:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4233d9_121ab922",
+      "range": {
+        "startLine": 550,
+        "startChar": 12,
+        "endLine": 551,
+        "endChar": 49
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb5b1b45_5ce2c2fe",
@@ -117,6 +225,24 @@
       "writtenOn": "2023-07-20T18:56:44Z",
       "side": 1,
       "message": "Please add a comment about how in the `Format` callback, the `FormattedValue` and `std::vector` parameters are mutually exclusive, and under what circumstances.",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe04cf8d_98dbd544",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-20T23:34:36Z",
+      "side": 1,
+      "message": "They are not mutually exclusive, the FormattedValue is always there and needed for both Format functions. But for the FormattedListToJSArray, the information stored inside the FormattedValue is not enough to produce the desired output so we also need the std::vector to pass in additional information which is not needed and ignored in FormattedToString.",
+      "parentUuid": "fb5b1b45_5ce2c2fe",
       "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
