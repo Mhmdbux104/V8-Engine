@@ -22,6 +22,30 @@
       },
       "revId": "12a82ace1ff6e39b693a8faa776f7432aea64993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b956b8b4_7d46fea1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-20T11:11:57Z",
+      "side": 1,
+      "message": "heh, I thought toName is tagged writing. it seems I am in fact relying on our spotty tests. then I suggest I remove this dcheck and add it again when we are in a better state?",
+      "parentUuid": "fbf9b7c5_7d2baddd",
+      "range": {
+        "startLine": 1573,
+        "startChar": 10,
+        "endLine": 1573,
+        "endChar": 16
+      },
+      "revId": "12a82ace1ff6e39b693a8faa776f7432aea64993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
