@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70cd28d_f8b10f1f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-20T07:23:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "efd1a646_294d460d",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afdd6185_e6d19050",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-20T06:18:41Z",
       "side": 1,
       "message": "So effectively `shr(destination, 2)`? Or is the point to also clear the 4 LSB?",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 63
+      },
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edf2db5_444ba184",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-20T07:23:13Z",
+      "side": 1,
+      "message": "Yeah, clearing the LSBs is important here. Otherwise, an attacker could set these bits and that way either confuse a code entrypoint pointer with a pointer to a `Code` object, or load one of these pointers at an offset. I think there\u0027s a comment about that somewhere, but we could replace this with one shift and a `times_8` for the memory load, but then we need to make sure that confusing `Code` and entrypoint pointer is always safe (it probably is, more or less...). But since Oli is already looking into adopting the code pointer table for tiering, I think it makes sense to wait with that. Possibly in the future we\u0027ll again only have one pointer in the table, and then we can always do one shift + scaled load.",
+      "parentUuid": "afdd6185_e6d19050",
       "range": {
         "startLine": 520,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965d7f3d_2bf30cc2",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-20T07:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bcff076_b0693bce",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a321804f_6959dd20",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f12f65_09bdd05b",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-20T07:23:13Z",
+      "side": 1,
+      "message": "Ah yes, good idea!",
+      "parentUuid": "a321804f_6959dd20",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05d4c9d_cb07fceb",
@@ -88,6 +166,24 @@
       "writtenOn": "2023-07-20T06:18:41Z",
       "side": 1,
       "message": "nit: we could avoid all these different names for the same value (value, target, obj) with:\n\n```\nHandle\u003cHeapObject\u003e slot_value(HeapObject::cast(slot.load()), isolate());\nCHECK(slot_value-\u003eIsHeapObject());\n```",
+      "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44737e9a_fa0d5580",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-20T07:23:13Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "parentUuid": "b05d4c9d_cb07fceb",
       "revId": "46ef13ceb75fa813f8589aafd07a13699c71e2c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
