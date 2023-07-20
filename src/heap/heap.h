@@ -1928,7 +1928,7 @@ class Heap final {
   // ===========================================================================
 
   void ScheduleMinorGCTaskIfNeeded();
-  void StartMinorMSIncrementalMarkingIfPossible();
+  V8_EXPORT_PRIVATE void StartMinorMSIncrementalMarkingIfPossible();
   bool MinorMSSizeTaskTriggerReached() const;
 
   // ===========================================================================
