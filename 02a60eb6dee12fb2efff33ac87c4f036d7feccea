@@ -16,6 +16,40 @@
       "message": "Thanks Jakob!",
       "revId": "02a60eb6dee12fb2efff33ac87c4f036d7feccea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8535db52_258c54ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-20T14:02:24Z",
+      "side": 1,
+      "message": "src/compiler and src/torque LGTM",
+      "revId": "02a60eb6dee12fb2efff33ac87c4f036d7feccea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6bca340_0101ba48",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 52
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-20T14:02:24Z",
+      "side": 1,
+      "message": "Does it make sense to introduce a type\n```\ntype IndirectPointer\u003cTo: type\u003e extends IndirectPtr;\n```\nsimilar to `RawPtr` so that we can annotate the kind of object pointed to and possibly provide more typed operations in Torque to follow indirect pointers?",
+      "revId": "02a60eb6dee12fb2efff33ac87c4f036d7feccea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
