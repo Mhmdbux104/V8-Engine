@@ -230,7 +230,7 @@ size_t GetInputLocationsArraySize(const DeoptFrame& top_frame) {
       case DeoptFrame::FrameType::kInlinedArgumentsFrame:
         size += kClosureSize + frame->as_inlined_arguments().arguments().size();
         break;
-      case DeoptFrame::FrameType::kConstructStubFrame:
+      case DeoptFrame::FrameType::kConstructInvokeStubFrame:
         size += kClosureSize + kReceiverSize +
                 frame->as_construct_stub().arguments_without_receiver().size() +
                 kContextSize;
@@ -332,7 +332,7 @@ DeoptInfo::DeoptInfo(Zone* zone, const DeoptFrame top_frame,
 }
 
 bool LazyDeoptInfo::IsResultRegister(interpreter::Register reg) const {
-  if (top_frame().type() == DeoptFrame::FrameType::kConstructStubFrame) {
+  if (top_frame().type() == DeoptFrame::FrameType::kConstructInvokeStubFrame) {
     return reg == interpreter::Register::virtual_accumulator();
   }
   if (V8_LIKELY(result_size() == 1)) {
@@ -2854,21 +2854,51 @@ void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+int CheckDerivedConstructResult::MaxCallStackArgs() const { return 0; }
+void CheckDerivedConstructResult::SetValueLocationConstraints() {
+  UseRegister(construct_result_input());
+  DefineSameAsFirst(this);
+}
+void CheckDerivedConstructResult::GenerateCode(MaglevAssembler* masm,
+                                               const ProcessingState& state) {
+  Register construct_result = ToRegister(construct_result_input());
+
+  DCHECK_EQ(construct_result, ToRegister(result()));
+
+  // If the result is an object (in the ECMA sense), we should get rid
+  // of the receiver and use the result; see ECMA-262 section 13.2.2-7
+  // on page 74.
+  Label done, do_throw;
+
+  __ CompareRoot(construct_result, RootIndex::kUndefinedValue);
+  __ Assert(kNotEqual, AbortReason::kUnexpectedValue);
+
+  // If the result is a smi, it is *not* an object in the ECMA sense.
+  __ JumpIfSmi(construct_result, &do_throw, Label::Distance::kNear);
+
+  // Check if the type of the result is not an object in the ECMA sense.
+  __ JumpIfJSAnyIsNotPrimitive(construct_result, &done, Label::Distance::kNear);
+
+  // Throw away the result of the constructor invocation and use the
+  // implicit receiver as the result.
+  __ bind(&do_throw);
+  __ Jump(__ MakeDeferredCode(
+      [](MaglevAssembler* masm, CheckDerivedConstructResult* node) {
+        __ Move(kContextRegister, masm->native_context().object());
+        __ CallRuntime(Runtime::kThrowConstructorReturnedNonObject);
+        masm->DefineExceptionHandlerAndLazyDeoptPoint(node);
+        __ Abort(AbortReason::kUnexpectedReturnFromThrow);
+      },
+      this));
+
+  __ bind(&done);
+}
+
 int CheckConstructResult::MaxCallStackArgs() const { return 0; }
 void CheckConstructResult::SetValueLocationConstraints() {
   UseRegister(construct_result_input());
-  if (for_derived_constructor()) {
-    UseAny(implicit_receiver_input());
-  } else {
-    UseRegister(implicit_receiver_input());
-  }
+  UseRegister(implicit_receiver_input());
   DefineSameAsFirst(this);
-}
-bool CheckConstructResult::for_derived_constructor() {
-  RootConstant* constant =
-      implicit_receiver_input().node()->TryCast<RootConstant>();
-  if (constant == nullptr) return false;
-  return constant->index() == RootIndex::kTheHoleValue;
 }
 void CheckConstructResult::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
@@ -2882,14 +2912,9 @@ void CheckConstructResult::GenerateCode(MaglevAssembler* masm,
   // on page 74.
   Label done, use_receiver;
 
-  if (for_derived_constructor()) {
-    __ CompareRoot(construct_result, RootIndex::kUndefinedValue);
-    __ Assert(kNotEqual, AbortReason::kUnexpectedValue);
-  } else {
-    // If the result is undefined, we'll use the implicit receiver.
-    __ JumpIfRoot(construct_result, RootIndex::kUndefinedValue, &use_receiver,
-                  Label::Distance::kNear);
-  }
+  // If the result is undefined, we'll use the implicit receiver.
+  __ JumpIfRoot(construct_result, RootIndex::kUndefinedValue, &use_receiver,
+                Label::Distance::kNear);
 
   // If the result is a smi, it is *not* an object in the ECMA sense.
   __ JumpIfSmi(construct_result, &use_receiver, Label::Distance::kNear);
@@ -2900,19 +2925,8 @@ void CheckConstructResult::GenerateCode(MaglevAssembler* masm,
   // Throw away the result of the constructor invocation and use the
   // implicit receiver as the result.
   __ bind(&use_receiver);
-  if (for_derived_constructor()) {
-    __ Jump(__ MakeDeferredCode(
-        [](MaglevAssembler* masm, CheckConstructResult* node) {
-          __ Move(kContextRegister, masm->native_context().object());
-          __ CallRuntime(Runtime::kThrowConstructorReturnedNonObject);
-          masm->DefineExceptionHandlerAndLazyDeoptPoint(node);
-          __ Abort(AbortReason::kUnexpectedReturnFromThrow);
-        },
-        this));
-  } else {
-    Register implicit_receiver = ToRegister(implicit_receiver_input());
-    __ Move(result_reg, implicit_receiver);
-  }
+  Register implicit_receiver = ToRegister(implicit_receiver_input());
+  __ Move(result_reg, implicit_receiver);
 
   __ bind(&done);
 }
