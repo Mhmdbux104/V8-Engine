@@ -2740,6 +2740,9 @@ void ScopeInfo::ScopeInfoPrint(std::ostream& os) {
     os << "\n - start position: " << StartPosition();
     os << "\n - end position: " << EndPosition();
   }
+  if (HasClassBodyStartPosition()) {
+    os << "\n - class body start position: " << ClassBodyStartPosition();
+  }
   os << "\n - length: " << length();
   if (length() > 0) {
     PrintScopeInfoList(*this, os, "context slots", ContextLocalCount());

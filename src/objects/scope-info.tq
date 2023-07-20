@@ -162,6 +162,13 @@ extern class ScopeInfo extends HeapObject {
        flags.scope_type == ScopeType::SHADOW_REALM_SCOPE ||
        (flags.is_empty ? false : flags.scope_type == ScopeType::CLASS_SCOPE)]:
           PositionInfo;
+  class_body_start_position?[
+    flags.is_empty ?
+        false :
+        (flags.function_kind ==
+             FunctionKind::kClassMembersInitializerFunction ||
+         flags.function_kind == FunctionKind::kClassStaticInitializerFunction)
+  ]: Smi;
 
   outer_scope_info?[flags.has_outer_scope_info]: ScopeInfo|TheHole;
 
