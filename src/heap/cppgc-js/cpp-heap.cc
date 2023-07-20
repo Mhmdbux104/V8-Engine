@@ -750,7 +750,7 @@ MarkingWorklists::Local* GetV8MarkingWorklists(
 }
 }  // namespace
 
-void CppHeap::StartTracing() {
+void CppHeap::StartTracing(bool use_background_threads_in_cycle) {
   CHECK(marking_done_);
   if (!TracingInitialized()) return;
   if (isolate_) {
@@ -762,7 +762,7 @@ void CppHeap::StartTracing() {
         .GetMutatorUnifiedHeapMarkingState()
         .Update(GetV8MarkingWorklists(isolate_, *collection_type_));
   }
-  marker_->StartMarking();
+  marker_->StartMarking(use_background_threads_in_cycle);
   marking_done_ = false;
 }
 
@@ -798,7 +798,8 @@ bool CppHeap::ShouldFinalizeIncrementalMarking() const {
   return !incremental_marking_supported() || IsTracingDone();
 }
 
-void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
+void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state,
+                              bool use_background_threads_in_cycle) {
   CHECK(!in_disallow_gc_scope());
   // Enter atomic pause even if tracing is not initialized. This is needed to
   // make sure that we always enable young generation from the atomic pause.
@@ -814,7 +815,7 @@ void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
             heap, *GetV8MarkingWorklists(isolate_, *collection_type_),
             *collection_type_));
   }
-  marker.EnterAtomicPause(stack_state);
+  marker.EnterAtomicPause(stack_state, use_background_threads_in_cycle);
   compactor_.CancelIfShouldNotCompact(MarkingType::kAtomic, stack_state);
 }
 
@@ -1008,9 +1009,9 @@ void CppHeap::CollectGarbageForTesting(CollectionType collection_type,
     // immediately finalizing the garbage collection.
     if (!IsMarking()) {
       InitializeTracing(collection_type, GarbageCollectionFlagValues::kForced);
-      StartTracing();
+      StartTracing(true);
     }
-    EnterFinalPause(stack_state);
+    EnterFinalPause(stack_state, true);
     CHECK(AdvanceTracing(v8::base::TimeDelta::Max()));
     if (FinishConcurrentMarkingIfNeeded()) {
       CHECK(AdvanceTracing(v8::base::TimeDelta::Max()));
@@ -1035,7 +1036,7 @@ void CppHeap::StartIncrementalGarbageCollectionForTesting() {
   force_incremental_marking_for_testing_ = true;
   InitializeTracing(CollectionType::kMajor,
                     GarbageCollectionFlagValues::kForced);
-  StartTracing();
+  StartTracing(true);
   force_incremental_marking_for_testing_ = false;
 }
 
