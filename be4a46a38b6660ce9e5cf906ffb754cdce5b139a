@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8ac4bf_2a89d74d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-20T09:41:20Z",
+      "side": 1,
+      "message": "Hey! no problem at all! thank you so much for taking the time to explain stuff 😄 getting back to you once i get this working or have more questions maybe 😊😅",
+      "parentUuid": "b21bdc72_0ded956b",
+      "revId": "be4a46a38b6660ce9e5cf906ffb754cdce5b139a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d455e1f_01a95c1f",
@@ -90,6 +108,24 @@
       "side": 1,
       "message": "`AnyTagged` means that the value is passed as Tagged. For integers, this means as Smi (see the Smi class). You can get the correct value at the destination by doing `Smi::FromInt(length)`). But, the simplest here is probably rather to use `MachineType::IntPtr()` for `array_len` and `from`, so that Turbofan takes care of untagging the parameters for you.\n\nRegarding the return value, it\u0027s a bit more annoying, since setting its type as `MachineType::IntPtr()` won\u0027t work. And there are no JS operators to convert a raw integer to a Smi. So, 2 solutions:\n  - either change the SIMD functions to return a Smi rather than a raw integer. You basically just have to change their return (and return types) from `return val` to `Smi::FromInt(val)`. You\u0027ll have to update builtin-array-gen.cc (ArrayIncludesIndexofAssembler::GenerateSmiOrObject and probably a similar one for Double) to take this into account.\n  - add new C++ functions that will call ArrayIndexOfIncludesSmiOrObject/ArrayIndexOfIncludesDouble and wrap the result in a Smi for you (so that you don\u0027t have to modify builtin-array-gen.cc)",
       "parentUuid": "5d8e0a87_9c1d3969",
+      "revId": "be4a46a38b6660ce9e5cf906ffb754cdce5b139a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3994b8be_046677a5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-20T09:41:20Z",
+      "side": 1,
+      "message": "Got it thank you so much for explaining! I had tried the IntPtr() one but wonder why the result was wrong even tho the length was passed correct let me implement these and get back!",
+      "parentUuid": "58371c91_c5d1a4ff",
       "revId": "be4a46a38b6660ce9e5cf906ffb754cdce5b139a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
