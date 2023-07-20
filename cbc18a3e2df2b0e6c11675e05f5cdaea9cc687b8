@@ -16,6 +16,23 @@
       "message": "Could you please review this patch?",
       "revId": "cbc18a3e2df2b0e6c11675e05f5cdaea9cc687b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f882f0c3_19753740",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-20T08:58:59Z",
+      "side": 1,
+      "message": "I think you could replace this with \u003e\u003d \u0026\u0026 \u003c\u003d like below for readability. IsInRange stems from a time when C++ compilers would still emit 2 branches, but clang properly optimizes this now.",
+      "revId": "cbc18a3e2df2b0e6c11675e05f5cdaea9cc687b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
