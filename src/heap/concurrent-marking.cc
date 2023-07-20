@@ -593,8 +593,15 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
     DCHECK(garbage_collector == GarbageCollector::MINOR_MARK_SWEEPER);
     marking_worklists_ =
         heap_->minor_mark_sweep_collector()->marking_worklists();
-    job_handle_ = V8::GetCurrentPlatform()->PostJob(
-        priority, std::make_unique<JobTaskMinor>(this));
+    if (heap_->tracer()->IsInAtomicPause()) {
+      // Concurrent marking is scheduled for parallel marking in the atomic
+      // pause.
+      job_handle_ = V8::GetCurrentPlatform()->CreateJob(
+          priority, std::make_unique<JobTaskMinor>(this));
+    } else {
+      job_handle_ = V8::GetCurrentPlatform()->PostJob(
+          priority, std::make_unique<JobTaskMinor>(this));
+    }
   }
   DCHECK(job_handle_->IsValid());
 }
