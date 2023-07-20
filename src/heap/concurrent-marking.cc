@@ -107,7 +107,7 @@ class YoungGenerationConcurrentMarkingVisitor final
   }
 
   template <typename TSlot>
-  bool VisitObjectViaSlotInRemeberedSet(TSlot slot) {
+  V8_INLINE bool VisitObjectViaSlotInRemeberedSet(TSlot slot) {
     return VisitYoungObjectViaSlot<ObjectVisitationMode::kPushToWorklist,
                                    SlotTreatmentMode::kReadOnly>(this, slot);
   }
@@ -599,7 +599,7 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
   DCHECK(job_handle_->IsValid());
 }
 
-bool ConcurrentMarking::IsWorkLeft() {
+bool ConcurrentMarking::IsWorkLeft() const {
   DCHECK(garbage_collector_.has_value());
   if (garbage_collector_ == GarbageCollector::MARK_COMPACTOR) {
     return !marking_worklists_->shared()->IsEmpty() ||
