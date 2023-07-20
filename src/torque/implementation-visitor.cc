@@ -185,6 +185,7 @@ void ImplementationVisitor::BeginDebugMacrosFile() {
   header << "#define " << kHeaderDefine << "\n\n";
   header << "#include \"tools/debug_helper/debug-helper-internal.h\"\n";
   header << "#include \"src/numbers/integer-literal.h\"\n";
+  header << "#include \"src/objects/function-kind.h\"\n";
   header << "\n";
 
   header << "namespace v8 {\n"
