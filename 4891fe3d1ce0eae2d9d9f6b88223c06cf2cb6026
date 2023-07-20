@@ -16,6 +16,23 @@
       "message": "PTAL\n\nI am assuming that skipping one-byte ConsStrings was unintentional.",
       "revId": "4891fe3d1ce0eae2d9d9f6b88223c06cf2cb6026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f61d14_3219eb78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-20T15:14:59Z",
+      "side": 1,
+      "message": "lgtm\n\nNote that this code is currently disabled by default [1] (no benefits were observed from enabling it), so don\u0027t expect any impact from this CL.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/flags/flag-definitions.h;drc\u003da328097ef1d47f51e76917b80110863037f4f744;l\u003d696",
+      "revId": "4891fe3d1ce0eae2d9d9f6b88223c06cf2cb6026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
