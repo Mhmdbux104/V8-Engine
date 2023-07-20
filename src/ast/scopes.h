@@ -320,6 +320,15 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   //     switch (tag) { cases }
   //   start position: start position of '{'
   //   end position: end position of '}'
+  // * For the scope of a class literal or declaration
+  //     class A extends B { body }
+  //   start position: start position of 'class'
+  //   end position: end position of '}'
+  // * For the scope of a class member initializer functions:
+  //     class A extends B { body }
+  //   start position: start position of 'class'
+  //   class_body_start_position: start position of '{'
+  //   end position: end position of '}'
   int start_position() const { return start_position_; }
   void set_start_position(int statement_pos) {
     start_position_ = statement_pos;
@@ -1447,6 +1456,11 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
 
   Variable* class_variable() { return class_variable_; }
 
+  int class_body_start_position() const { return class_body_start_position_; }
+  void set_class_body_start_position(int pos) {
+    class_body_start_position_ = pos;
+  }
+
   V8_INLINE bool IsParsingHeritage() {
     return rare_data_and_is_parsing_heritage_.GetPayload();
   }
@@ -1530,6 +1544,7 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   Variable* class_variable_ = nullptr;
   // These are only maintained when the scope is parsed, not when the
   // scope is deserialized.
+  int class_body_start_position_ = kNoSourcePosition;
   bool has_static_private_methods_ = false;
   bool has_explicit_static_private_methods_access_ = false;
   bool is_anonymous_class_ = false;

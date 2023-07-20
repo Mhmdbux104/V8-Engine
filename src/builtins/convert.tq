@@ -61,6 +61,11 @@ FromConstexpr<char8, constexpr IntegerLiteral>(i: constexpr IntegerLiteral):
   return %RawDownCast<char8>(FromConstexpr<uint8>(i));
 }
 
+FromConstexpr<uint32, constexpr FunctionKind>(i: constexpr FunctionKind):
+    uint32 {
+  return %FromConstexpr<uint32>(i);
+}
+
 FromConstexpr<int31, constexpr int31>(i: constexpr int31): int31 {
   return %FromConstexpr<int31>(i);
 }

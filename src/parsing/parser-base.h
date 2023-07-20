@@ -597,19 +597,7 @@ class ParserBase {
           private_members(parser->impl()->NewClassPropertyList(4)),
           static_elements(parser->impl()->NewClassStaticElementList(4)),
           instance_fields(parser->impl()->NewClassPropertyList(4)),
-          constructor(parser->impl()->NullExpression()),
-          has_seen_constructor(false),
-          has_static_computed_names(false),
-          has_static_elements(false),
-          has_static_private_methods(false),
-          has_static_blocks(false),
-          has_instance_members(false),
-          requires_brand(false),
-          is_anonymous(false),
-          has_private_methods(false),
-          static_elements_scope(nullptr),
-          instance_members_scope(nullptr),
-          computed_field_count(0) {}
+          constructor(parser->impl()->NullExpression()) {}
     ExpressionT extends;
     ClassPropertyListT public_members;
     ClassPropertyListT private_members;
@@ -617,18 +605,18 @@ class ParserBase {
     ClassPropertyListT instance_fields;
     FunctionLiteralT constructor;
 
-    bool has_seen_constructor;
-    bool has_static_computed_names;
-    bool has_static_elements;
-    bool has_static_private_methods;
-    bool has_static_blocks;
-    bool has_instance_members;
-    bool requires_brand;
-    bool is_anonymous;
-    bool has_private_methods;
-    DeclarationScope* static_elements_scope;
-    DeclarationScope* instance_members_scope;
-    int computed_field_count;
+    bool has_seen_constructor = false;
+    bool has_static_computed_names = false;
+    bool has_static_elements = false;
+    bool has_static_private_methods = false;
+    bool has_static_blocks = false;
+    bool has_instance_members = false;
+    bool requires_brand = false;
+    bool is_anonymous = false;
+    bool has_private_methods = false;
+    DeclarationScope* static_elements_scope = nullptr;
+    DeclarationScope* instance_members_scope = nullptr;
+    int computed_field_count = 0;
     Variable* home_object_variable = nullptr;
     Variable* static_home_object_variable = nullptr;
   };
@@ -1237,11 +1225,16 @@ class ParserBase {
   ExpressionT ParseArrowFunctionLiteral(const FormalParametersT& parameters);
   void ParseAsyncFunctionBody(Scope* scope, StatementListT* body);
   ExpressionT ParseAsyncFunctionLiteral();
-  ExpressionT ParseClassExpression(Scope* outer_scope);
-  ExpressionT ParseClassLiteral(Scope* outer_scope, IdentifierT name,
-                                Scanner::Location class_name_location,
-                                bool name_is_strict_reserved,
-                                int class_token_pos);
+  ExpressionT ParseClassExpression(
+      Scope* outer_scope,
+      base::Optional<int>
+          class_body_start_pos_for_member_initializers_reparsing = {});
+  ExpressionT ParseClassLiteral(
+      Scope* outer_scope, IdentifierT name,
+      Scanner::Location class_name_location, bool name_is_strict_reserved,
+      int class_token_pos,
+      base::Optional<int>
+          class_body_start_pos_for_member_initializers_reparsing = {});
 
   ExpressionT ParseTemplateLiteral(ExpressionT tag, int start, bool tagged);
   ExpressionT ParseSuperExpression();
@@ -2600,7 +2593,6 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseClassStaticBlock(
   if (initializer_scope == nullptr) {
     initializer_scope =
         NewFunctionScope(FunctionKind::kClassStaticInitializerFunction);
-    initializer_scope->set_start_position(position());
     initializer_scope->SetLanguageMode(LanguageMode::kStrict);
     class_info->static_elements_scope = initializer_scope;
   }
@@ -2612,7 +2604,6 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseClassStaticBlock(
   // block scope instead of using the synthetic members initializer function
   // scope.
   BlockT static_block = ParseBlock(nullptr, NewVarblockScope());
-  initializer_scope->set_end_position(end_position());
   class_info->has_static_elements = true;
   return static_block;
 }
@@ -4716,7 +4707,9 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
 
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassExpression(
-    Scope* outer_scope) {
+    Scope* outer_scope,
+    base::Optional<int>
+        class_body_start_pos_for_member_initializers_reparsing) {
   Consume(Token::CLASS);
   int class_token_pos = position();
   IdentifierT name = impl()->NullIdentifier();
@@ -4728,14 +4721,17 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassExpression(
     is_strict_reserved_name =
         Token::IsStrictReservedWord(scanner()->current_token());
   }
-  return ParseClassLiteral(outer_scope, name, class_name_location,
-                           is_strict_reserved_name, class_token_pos);
+  return ParseClassLiteral(
+      outer_scope, name, class_name_location, is_strict_reserved_name,
+      class_token_pos, class_body_start_pos_for_member_initializers_reparsing);
 }
 
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     Scope* outer_scope, IdentifierT name, Scanner::Location class_name_location,
-    bool name_is_strict_reserved, int class_token_pos) {
+    bool name_is_strict_reserved, int class_token_pos,
+    base::Optional<int>
+        class_body_start_pos_for_member_initializers_reparsing) {
   bool is_anonymous = impl()->IsNull(name);
 
   // All parts of a ClassDeclaration and ClassExpression are strict code.
@@ -4762,17 +4758,37 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
   class_info.is_anonymous = is_anonymous;
 
   scope()->set_start_position(class_token_pos);
+  bool has_extends = false;
   if (Check(Token::EXTENDS)) {
-    ClassScope::HeritageParsingScope heritage(class_scope);
-    FuncNameInferrerState fni_state(&fni_);
-    ExpressionParsingScope scope(impl());
-    class_info.extends = ParseLeftHandSideExpression();
-    scope.ValidateExpression();
+    if (class_body_start_pos_for_member_initializers_reparsing) {
+      // If we are parsing a class literal just for sake of reparsing member
+      // initializers then we want to skip the extends expression because:
+      // 1) it might be arbitrary long while for the member intializers
+      //    reparsing we are intersted only in the existence of the "extends"
+      //    clause (and only for the sake of proper parsing of the class
+      //    constructor),
+      // 2) it might contain expressions referring to outer scopes during
+      //    parsing while those scopes might be optimized away later and thus
+      //    they are not guaranteed to exist in the deserialized scope
+      //    chain.
+      // While (1) is a nice optimization, (2) is the main reason why we need
+      // to skip the extends expression.
+      scanner()->SeekForward(
+          class_body_start_pos_for_member_initializers_reparsing.value());
+
+    } else {
+      ClassScope::HeritageParsingScope heritage(class_scope);
+      FuncNameInferrerState fni_state(&fni_);
+      ExpressionParsingScope scope(impl());
+      class_info.extends = ParseLeftHandSideExpression();
+      scope.ValidateExpression();
+    }
+    has_extends = true;
   }
 
   Expect(Token::LBRACE);
+  class_scope->set_class_body_start_position(position());
 
-  const bool has_extends = !impl()->IsNull(class_info.extends);
   while (peek() != Token::RBRACE) {
     if (Check(Token::SEMICOLON)) continue;
 

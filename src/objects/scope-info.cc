@@ -148,6 +148,14 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
     function_name_info = VariableAllocationInfo::NONE;
   }
 
+  FunctionKind function_kind = FunctionKind::kNormalFunction;
+  bool sloppy_eval_can_extend_vars = false;
+  if (scope->is_declaration_scope()) {
+    function_kind = scope->AsDeclarationScope()->function_kind();
+    sloppy_eval_can_extend_vars =
+        scope->AsDeclarationScope()->sloppy_eval_can_extend_vars();
+  }
+
   const bool has_brand =
       scope->is_class_scope()
           ? scope->AsClassScope()->brand() != nullptr
@@ -160,6 +168,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
   const bool has_function_name =
       function_name_info != VariableAllocationInfo::NONE;
   const bool has_position_info = NeedsPositionInfo(scope->scope_type());
+  const bool has_class_body_start_position =
+      IsClassMembersInitializerFunction(function_kind);
   const int parameter_count =
       scope->is_declaration_scope()
           ? scope->AsDeclarationScope()->num_parameters()
@@ -181,16 +191,16 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
   const int local_names_container_size =
       has_inlined_local_names ? context_local_count : 1;
 
-  const int length = kVariablePartIndex + local_names_container_size +
-                     context_local_count +
-                     (should_save_class_variable_index ? 1 : 0) +
-                     (has_function_name ? kFunctionNameEntries : 0) +
-                     (has_inferred_function_name ? 1 : 0) +
-                     (has_position_info ? kPositionInfoEntries : 0) +
-                     (has_outer_scope_info ? 1 : 0) +
-                     (scope->is_module_scope()
-                          ? 2 + kModuleVariableEntryLength * module_vars_count
-                          : 0);
+  const int length =
+      kVariablePartIndex + local_names_container_size + context_local_count +
+      (should_save_class_variable_index ? 1 : 0) +
+      (has_function_name ? kFunctionNameEntries : 0) +
+      (has_inferred_function_name ? 1 : 0) +
+      (has_position_info ? kPositionInfoEntries : 0) +
+      (has_class_body_start_position ? 1 : 0) + (has_outer_scope_info ? 1 : 0) +
+      (scope->is_module_scope()
+           ? 2 + kModuleVariableEntryLength * module_vars_count
+           : 0);
 
   // Create hash table if local names are not inlined.
   Handle<NameToIndexHashTable> local_names_hashtable;
@@ -209,19 +219,12 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
 
     bool has_simple_parameters = false;
     bool is_asm_module = false;
-    bool sloppy_eval_can_extend_vars = false;
     if (scope->is_function_scope()) {
       DeclarationScope* function_scope = scope->AsDeclarationScope();
       has_simple_parameters = function_scope->has_simple_parameters();
 #if V8_ENABLE_WEBASSEMBLY
       is_asm_module = function_scope->is_asm_module();
 #endif  // V8_ENABLE_WEBASSEMBLY
-    }
-    FunctionKind function_kind = FunctionKind::kNormalFunction;
-    if (scope->is_declaration_scope()) {
-      function_kind = scope->AsDeclarationScope()->function_kind();
-      sloppy_eval_can_extend_vars =
-          scope->AsDeclarationScope()->sloppy_eval_can_extend_vars();
     }
 
     // Encode the flags.
@@ -392,6 +395,13 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
     if (has_position_info) {
       scope_info.set(index++, Smi::FromInt(scope->start_position()));
       scope_info.set(index++, Smi::FromInt(scope->end_position()));
+    }
+
+    DCHECK_EQ(index, scope_info.ClassBodyStartPositionIndex());
+    if (has_class_body_start_position) {
+      ClassScope* class_scope = scope->outer_scope()->AsClassScope();
+      scope_info.set(index++,
+                     Smi::FromInt(class_scope->class_body_start_position()));
     }
 
     // If present, add the outer scope info.
@@ -780,6 +790,11 @@ bool ScopeInfo::NeedsPositionInfo(ScopeType type) {
          type == MODULE_SCOPE || type == CLASS_SCOPE;
 }
 
+bool ScopeInfo::HasClassBodyStartPosition() const {
+  if (IsEmpty()) return false;
+  return IsClassMembersInitializerFunction(function_kind());
+}
+
 bool ScopeInfo::HasSharedFunctionName() const {
   return FunctionName() != SharedFunctionInfo::kNoSharedNameSentinel;
 }
@@ -868,6 +883,11 @@ void ScopeInfo::SetPositionInfo(int start, int end) {
   DCHECK_LE(start, end);
   set_position_info_start(start);
   set_position_info_end(end);
+}
+
+int ScopeInfo::ClassBodyStartPosition() const {
+  DCHECK(HasClassBodyStartPosition());
+  return class_body_start_position();
 }
 
 ScopeInfo ScopeInfo::OuterScopeInfo() const {
@@ -1076,6 +1096,10 @@ int ScopeInfo::InferredFunctionNameIndex() const {
 
 int ScopeInfo::PositionInfoIndex() const {
   return ConvertOffsetToIndex(PositionInfoOffset());
+}
+
+int ScopeInfo::ClassBodyStartPositionIndex() const {
+  return ConvertOffsetToIndex(ClassBodyStartPositionOffset());
 }
 
 int ScopeInfo::OuterScopeInfoIndex() const {
