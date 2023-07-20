@@ -222,6 +222,10 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
       function_kind = scope->AsDeclarationScope()->function_kind();
       sloppy_eval_can_extend_vars =
           scope->AsDeclarationScope()->sloppy_eval_can_extend_vars();
+    } else if (scope->is_class_scope()) {
+      function_kind = scope->AsClassScope()->has_extends()
+                          ? FunctionKind::kDefaultDerivedConstructor
+                          : FunctionKind::kDefaultBaseConstructor;
     }
 
     // Encode the flags.

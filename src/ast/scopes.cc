@@ -2825,7 +2825,7 @@ void ClassScope::FinalizeReparsedClassScope(
   DCHECK(!maybe_scope_info.is_null());
   Handle<ScopeInfo> scope_info = maybe_scope_info.ToHandleChecked();
   DCHECK_EQ(scope_info->scope_type(), CLASS_SCOPE);
-  DCHECK_EQ(scope_info->StartPosition(), start_position_);
+  DCHECK_EQ(scope_info->EndPosition(), end_position_);
 
   int context_header_length = scope_info->ContextHeaderLength();
   DisallowGarbageCollection no_gc;
