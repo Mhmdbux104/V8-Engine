@@ -86,6 +86,23 @@
       "parentUuid": "5044eae2_0b740181",
       "revId": "7d4edc015ff2e03d3e8e662262269f6781f9ebda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82892387_3244be34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-20T07:09:55Z",
+      "side": 1,
+      "message": "lgtm, stamp for owners",
+      "revId": "7d4edc015ff2e03d3e8e662262269f6781f9ebda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
