@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "59a34b9f85a534e814bc755acac7fa4f90c17836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbdc134_50468c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-20T11:23:28Z",
+      "side": 1,
+      "message": "Actually if the class name is needed, doesn\u0027t that mean that it\u0027ll be context allocated since it\u0027s referenced from the initializer? If so we don\u0027t need to rescan the name; and we could make the static initializer\u0027s start position simply be the `{` of the class.",
+      "revId": "59a34b9f85a534e814bc755acac7fa4f90c17836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

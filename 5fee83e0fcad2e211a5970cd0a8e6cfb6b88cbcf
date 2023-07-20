@@ -51,6 +51,24 @@
       "parentUuid": "aad7dc72_53d16fa7",
       "revId": "5fee83e0fcad2e211a5970cd0a8e6cfb6b88cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dbe8c7_ecb70bbb",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-20T11:23:28Z",
+      "side": 1,
+      "message": "This should at least be moved to `DeclarationScope`. I think `ClassScope` would work too if we copy the value to the initializer\u0027s scope_info. When we create that `scope_info` both the `ClassScope` and the `DeclarationScope` for the initializer must exist at parse time. On reparse we can then read the value from the initializer\u0027s `scope_info`",
+      "parentUuid": "aad7dc72_53d16fa7",
+      "revId": "5fee83e0fcad2e211a5970cd0a8e6cfb6b88cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
