@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e97afe_cc1f003c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000537
+      },
+      "writtenOn": "2023-07-20T19:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bd1eba2_8d885233",
+      "revId": "76d4764c7908d2e010081f7abc63b0ae452058b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "345cce12_9e433e81",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-20T18:39:24Z",
       "side": 1,
       "message": "Can also remove everything down here besides `Change-Id` and `Bug`.",
+      "revId": "76d4764c7908d2e010081f7abc63b0ae452058b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae21e69a_40c2f182",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000537
+      },
+      "writtenOn": "2023-07-20T19:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "345cce12_9e433e81",
       "revId": "76d4764c7908d2e010081f7abc63b0ae452058b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
