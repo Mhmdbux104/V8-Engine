@@ -39,6 +39,30 @@
       },
       "revId": "25223194c71df44531186b3872f7f0a75a3ae95a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9045024c_5502dfd4",
+        "filename": "src/wasm/serialized-signature.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-20T07:21:23Z",
+      "side": 1,
+      "message": "I removed the parameters.",
+      "parentUuid": "59f51f28_523c0598",
+      "range": {
+        "startLine": 80,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "25223194c71df44531186b3872f7f0a75a3ae95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
