@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd1eba2_8d885233",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-07-20T18:39:24Z",
+      "side": 1,
+      "message": "Looks like this is a vestige of a previous approach to this CL? Please remove if I\u0027ve got that right.",
+      "revId": "76d4764c7908d2e010081f7abc63b0ae452058b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345cce12_9e433e81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-07-20T18:39:24Z",
+      "side": 1,
+      "message": "Can also remove everything down here besides `Change-Id` and `Bug`.",
+      "revId": "76d4764c7908d2e010081f7abc63b0ae452058b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a343f4a3_edc73970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-07-20T18:39:24Z",
+      "side": 1,
+      "message": "Code lgtm, please clean up CL description before landing.",
+      "revId": "76d4764c7908d2e010081f7abc63b0ae452058b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
