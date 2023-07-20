@@ -261,9 +261,9 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
 };
 
 void IncrementalMarking::MarkRoots() {
-  CodePageHeaderModificationScope rwx_write_scope(
-      "Marking of builtins table entries require write access to Code page "
-      "header");
+  // CodePageHeaderModificationScope rwx_write_scope(
+  //     "Marking of builtins table entries require write access to Code page "
+  //     "header");
   if (IsMajorMarking()) {
     IncrementalMarkingRootMarkingVisitor visitor(heap_);
     heap_->IterateRoots(
@@ -408,8 +408,9 @@ void IncrementalMarking::StartBlackAllocation() {
   black_allocation_ = true;
   heap()->old_space()->MarkLinearAllocationAreaBlack();
   {
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Marking Code objects requires write access to the Code page header");
+    // CodePageHeaderModificationScope rwx_write_scope(
+    //     "Marking Code objects requires write access to the Code page
+    //     header");
     heap()->code_space()->MarkLinearAllocationAreaBlack();
   }
   if (isolate()->is_shared_space_isolate()) {
@@ -432,8 +433,9 @@ void IncrementalMarking::PauseBlackAllocation() {
   DCHECK(IsMajorMarking());
   heap()->old_space()->UnmarkLinearAllocationArea();
   {
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Marking Code objects requires write access to the Code page header");
+    // CodePageHeaderModificationScope rwx_write_scope(
+    //     "Marking Code objects requires write access to the Code page
+    //     header");
     heap()->code_space()->UnmarkLinearAllocationArea();
   }
   if (isolate()->is_shared_space_isolate()) {

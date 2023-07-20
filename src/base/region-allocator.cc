@@ -20,8 +20,9 @@ constexpr double kMaxLoadFactorForRandomization = 0.40;
 // Max number of attempts to allocate page at random address.
 constexpr int kMaxRandomizationAttempts = 3;
 
-RegionAllocator::RegionAllocator(Address memory_region_begin,
-                                 size_t memory_region_size, size_t page_size)
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::RegionAllocatorBase(
+    Address memory_region_begin, size_t memory_region_size, size_t page_size)
     : whole_region_(memory_region_begin, memory_region_size,
                     RegionState::kFree),
       region_size_in_pages_(size() / page_size),
@@ -42,7 +43,8 @@ RegionAllocator::RegionAllocator(Address memory_region_begin,
   FreeListAddRegion(region);
 }
 
-RegionAllocator::~RegionAllocator() {
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::~RegionAllocatorBase() {
   // TODO(chromium:1218005) either (D)CHECK that all allocated regions have
   // been freed again (and thus merged into a single region) or do that now.
   for (Region* region : all_regions_) {
@@ -50,12 +52,13 @@ RegionAllocator::~RegionAllocator() {
   }
 }
 
-RegionAllocator::AllRegionsSet::iterator RegionAllocator::FindRegion(
-    Address address) {
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::AllRegionsSet::iterator
+RegionAllocatorBase<allocationDirection>::FindRegion(Address address) {
   if (!whole_region_.contains(address)) return all_regions_.end();
 
   Region key(address, 0, RegionState::kFree);
-  AllRegionsSet::iterator iter = all_regions_.upper_bound(&key);
+  typename AllRegionsSet::iterator iter = all_regions_.upper_bound(&key);
   // Regions in |all_regions_| are compared by end() values and key's end()
   // points exactly to the address we are querying, so the upper_bound will
   // find the region whose |end()| is greater than the requested address.
@@ -64,18 +67,24 @@ RegionAllocator::AllRegionsSet::iterator RegionAllocator::FindRegion(
   return iter;
 }
 
-void RegionAllocator::FreeListAddRegion(Region* region) {
+template <RegionAllocationDirection allocationDirection>
+void RegionAllocatorBase<allocationDirection>::FreeListAddRegion(
+    Region* region) {
   free_size_ += region->size();
   free_regions_.insert(region);
 }
 
-RegionAllocator::Region* RegionAllocator::FreeListFindRegion(size_t size) {
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::Region*
+RegionAllocatorBase<allocationDirection>::FreeListFindRegion(size_t size) {
   Region key(0, size, RegionState::kFree);
   auto iter = free_regions_.lower_bound(&key);
   return iter == free_regions_.end() ? nullptr : *iter;
 }
 
-void RegionAllocator::FreeListRemoveRegion(Region* region) {
+template <RegionAllocationDirection allocationDirection>
+void RegionAllocatorBase<allocationDirection>::FreeListRemoveRegion(
+    Region* region) {
   DCHECK(region->is_free());
   auto iter = free_regions_.find(region);
   DCHECK_NE(iter, free_regions_.end());
@@ -85,7 +94,9 @@ void RegionAllocator::FreeListRemoveRegion(Region* region) {
   free_regions_.erase(iter);
 }
 
-RegionAllocator::Region* RegionAllocator::Split(Region* region,
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::Region*
+RegionAllocatorBase<allocationDirection>::Split(Region* region,
                                                 size_t new_size) {
   DCHECK(IsAligned(new_size, page_size_));
   DCHECK_NE(new_size, 0);
@@ -113,8 +124,9 @@ RegionAllocator::Region* RegionAllocator::Split(Region* region,
   return new_region;
 }
 
-void RegionAllocator::Merge(AllRegionsSet::iterator prev_iter,
-                            AllRegionsSet::iterator next_iter) {
+template <RegionAllocationDirection allocationDirection>
+void RegionAllocatorBase<allocationDirection>::Merge(
+    AllRegionsSet::iterator prev_iter, AllRegionsSet::iterator next_iter) {
   Region* prev = *prev_iter;
   Region* next = *next_iter;
   DCHECK_EQ(prev->end(), next->begin());
@@ -130,7 +142,9 @@ void RegionAllocator::Merge(AllRegionsSet::iterator prev_iter,
   delete next;
 }
 
-RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::Address
+RegionAllocatorBase<allocationDirection>::AllocateRegion(size_t size) {
   DCHECK_NE(size, 0);
   DCHECK(IsAligned(size, page_size_));
 
@@ -138,7 +152,11 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
   if (region == nullptr) return kAllocationFailure;
 
   if (region->size() != size) {
-    Split(region, size);
+    if (allocationDirection == RegionAllocationDirection::kFront) {
+      Split(region, size);
+    } else {
+      region = Split(region, region->size() - size);
+    }
   }
   DCHECK(IsAligned(region->begin(), page_size_));
   DCHECK_EQ(region->size(), size);
@@ -149,8 +167,13 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
   return region->begin();
 }
 
-RegionAllocator::Address RegionAllocator::AllocateRegion(
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::Address
+RegionAllocatorBase<allocationDirection>::AllocateRegion(
     RandomNumberGenerator* rng, size_t size) {
+  if (allocationDirection == RegionAllocationDirection::kBack) {
+    UNREACHABLE();
+  }
   if (free_size() >= max_load_for_randomization_) {
     // There is enough free space for trying to randomize the address.
     size_t random = 0;
@@ -168,8 +191,24 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(
   return AllocateRegion(size);
 }
 
-bool RegionAllocator::AllocateRegionAt(Address requested_address, size_t size,
-                                       RegionState region_state) {
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::Address
+RegionAllocatorBase<allocationDirection>::last_free_end() const {
+  DCHECK(!all_regions_.empty());
+  typename AllRegionsSet::iterator region_iter = all_regions_.end();
+  do {
+    region_iter--;
+    Region* region = *region_iter;
+    if (region->is_free()) {
+      return region->end();
+    }
+  } while (region_iter != all_regions_.begin());
+  return begin();
+}
+
+template <RegionAllocationDirection allocationDirection>
+bool RegionAllocatorBase<allocationDirection>::AllocateRegionAt(
+    Address requested_address, size_t size, RegionState region_state) {
   DCHECK(IsAligned(requested_address, page_size_));
   DCHECK_NE(size, 0);
   DCHECK(IsAligned(size, page_size_));
@@ -180,7 +219,8 @@ bool RegionAllocator::AllocateRegionAt(Address requested_address, size_t size,
 
   Region* region;
   {
-    AllRegionsSet::iterator region_iter = FindRegion(requested_address);
+    typename AllRegionsSet::iterator region_iter =
+        FindRegion(requested_address);
     if (region_iter == all_regions_.end()) {
       return false;
     }
@@ -209,7 +249,9 @@ bool RegionAllocator::AllocateRegionAt(Address requested_address, size_t size,
   return true;
 }
 
-RegionAllocator::Address RegionAllocator::AllocateAlignedRegion(
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::Address
+RegionAllocatorBase<allocationDirection>::AllocateAlignedRegion(
     size_t size, size_t alignment) {
   DCHECK(IsAligned(size, page_size_));
   DCHECK(IsAligned(alignment, page_size_));
@@ -219,12 +261,25 @@ RegionAllocator::Address RegionAllocator::AllocateAlignedRegion(
   Region* region = FreeListFindRegion(padded_size);
   if (region == nullptr) return kAllocationFailure;
 
-  if (!IsAligned(region->begin(), alignment)) {
-    size_t start = RoundUp(region->begin(), alignment);
-    region = Split(region, start - region->begin());
-    DCHECK_EQ(region->begin(), start);
-    DCHECK(IsAligned(region->begin(), alignment));
+  Address allocation_start;
+  if (allocationDirection == RegionAllocationDirection::kFront) {
+    allocation_start = region->begin();
+    if (!IsAligned(allocation_start, alignment)) {
+      allocation_start = RoundUp(allocation_start, alignment);
+      region = Split(region, allocation_start - region->begin());
+    }
+  } else {
+    allocation_start = region->end() - size;
+    if (!IsAligned(allocation_start, alignment)) {
+      allocation_start = RoundDown(allocation_start, alignment);
+    }
+    if (allocation_start != region->begin()) {
+      region = Split(region, allocation_start - region->begin());
+    }
   }
+
+  DCHECK_EQ(region->begin(), allocation_start);
+  DCHECK(IsAligned(region->begin(), alignment));
 
   if (region->size() != size) {
     Split(region, size);
@@ -238,9 +293,14 @@ RegionAllocator::Address RegionAllocator::AllocateAlignedRegion(
   return region->begin();
 }
 
-RegionAllocator::Address RegionAllocator::AllocateRegion(Address hint,
+template <RegionAllocationDirection allocationDirection>
+RegionAllocatorBase<allocationDirection>::Address
+RegionAllocatorBase<allocationDirection>::AllocateRegion(Address hint,
                                                          size_t size,
                                                          size_t alignment) {
+  if (allocationDirection == RegionAllocationDirection::kBack) {
+    UNREACHABLE();
+  }
   DCHECK(IsAligned(alignment, page_size()));
   DCHECK(IsAligned(hint, alignment));
 
@@ -261,15 +321,19 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(Address hint,
   return address;
 }
 
-size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
+template <RegionAllocationDirection allocationDirection>
+size_t RegionAllocatorBase<allocationDirection>::TrimRegion(Address address,
+                                                            size_t new_size) {
   DCHECK(IsAligned(new_size, page_size_));
 
-  AllRegionsSet::iterator region_iter = FindRegion(address);
+  typename AllRegionsSet::iterator region_iter = FindRegion(address);
   if (region_iter == all_regions_.end()) {
     return 0;
   }
   Region* region = *region_iter;
-  if (region->begin() != address || !region->is_allocated()) {
+  if ((allocationDirection == RegionAllocationDirection::kFront &&
+       region->begin() != address) ||
+      !region->is_allocated()) {
     return 0;
   }
 
@@ -277,8 +341,12 @@ size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   DCHECK_EQ(free_regions_.find(*region_iter), free_regions_.end());
 
   if (new_size > 0) {
-    region = Split(region, new_size);
-    ++region_iter;
+    if (allocationDirection == RegionAllocationDirection::kFront) {
+      region = Split(region, new_size);
+      ++region_iter;
+    } else {
+      UNREACHABLE();
+    }
   }
   size_t size = region->size();
   region->set_state(RegionState::kFree);
@@ -286,7 +354,7 @@ size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   // Merge current region with the surrounding ones if they are free.
   if (region->end() != whole_region_.end()) {
     // There must be a range after the current one.
-    AllRegionsSet::iterator next_iter = std::next(region_iter);
+    typename AllRegionsSet::iterator next_iter = std::next(region_iter);
     DCHECK_NE(next_iter, all_regions_.end());
     if ((*next_iter)->is_free()) {
       // |next| region object will be deleted during merge, remove it from
@@ -297,7 +365,7 @@ size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   }
   if (new_size == 0 && region->begin() != whole_region_.begin()) {
     // There must be a range before the current one.
-    AllRegionsSet::iterator prev_iter = std::prev(region_iter);
+    typename AllRegionsSet::iterator prev_iter = std::prev(region_iter);
     DCHECK_NE(prev_iter, all_regions_.end());
     if ((*prev_iter)->is_free()) {
       // |prev| region's size will change, we'll have to re-insert it into
@@ -313,8 +381,9 @@ size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   return size;
 }
 
-size_t RegionAllocator::CheckRegion(Address address) {
-  AllRegionsSet::iterator region_iter = FindRegion(address);
+template <RegionAllocationDirection allocationDirection>
+size_t RegionAllocatorBase<allocationDirection>::CheckRegion(Address address) {
+  typename AllRegionsSet::iterator region_iter = FindRegion(address);
   if (region_iter == all_regions_.end()) {
     return 0;
   }
@@ -325,9 +394,68 @@ size_t RegionAllocator::CheckRegion(Address address) {
   return region->size();
 }
 
-bool RegionAllocator::IsFree(Address address, size_t size) {
+template <>
+void RegionAllocatorBase<RegionAllocationDirection::kFront>::RightTrim(
+    Address new_end) {
+  DCHECK(!all_regions_.empty());
+  DCHECK_EQ((*all_regions_.begin())->begin(), whole_region_.begin());
+  auto region_it = all_regions_.end();
+  region_it--;
+  Region* region = *region_it;
+  DCHECK(region->contains(new_end));
+  DCHECK(region->is_free());
+  size_t size_diff = region->end() - new_end;
+  region = Split(region, region->size() - size_diff);
+
+  all_regions_.erase(region);
+  free_regions_.erase(region);
+
+  DCHECK(whole_region_.contains(new_end));
+  whole_region_.set_size(whole_region_.size() - size_diff);
+
+  free_size_ -= size_diff;
+  max_load_for_randomization_ =
+      static_cast<size_t>(size() * kMaxLoadFactorForRandomization);
+  region_size_in_pages_ = size() / page_size();
+
+  DCHECK_EQ((*all_regions_.begin())->begin(), whole_region_.begin());
+}
+
+template <>
+void RegionAllocatorBase<RegionAllocationDirection::kBack>::LeftTrim(
+    Address new_start) {
+  DCHECK(!all_regions_.empty());
+  DCHECK_EQ((*all_regions_.begin())->begin(), whole_region_.begin());
+  auto region_it = all_regions_.begin();
+  Region* region = *region_it;
+  DCHECK(region->contains(new_start));
+  DCHECK(region->is_free());
+  size_t size_diff = new_start - region->begin();
+  Region* new_region = Split(region, size_diff);
+  DCHECK_EQ(new_region->begin(), region->end());
+  DCHECK_EQ(new_region->begin(), new_start);
+  USE(new_region);
+
+  all_regions_.erase(region);
+  free_regions_.erase(region);
+
+  DCHECK(whole_region_.contains(new_start));
+  whole_region_.set_size(whole_region_.size() - size_diff);
+  whole_region_.set_begin(new_start);
+
+  free_size_ -= size_diff;
+  max_load_for_randomization_ =
+      static_cast<size_t>(size() * kMaxLoadFactorForRandomization);
+  region_size_in_pages_ = size() / page_size();
+
+  DCHECK_EQ((*all_regions_.begin())->begin(), whole_region_.begin());
+}
+
+template <RegionAllocationDirection allocationDirection>
+bool RegionAllocatorBase<allocationDirection>::IsFree(Address address,
+                                                      size_t size) {
   CHECK(contains(address, size));
-  AllRegionsSet::iterator region_iter = FindRegion(address);
+  typename AllRegionsSet::iterator region_iter = FindRegion(address);
   if (region_iter == all_regions_.end()) {
     return true;
   }
@@ -336,13 +464,15 @@ bool RegionAllocator::IsFree(Address address, size_t size) {
 }
 
 namespace {
-const char* RegionStateToString(RegionAllocator::RegionState state) {
+template <RegionAllocationDirection allocationDirection>
+const char* RegionStateToString(
+    typename RegionAllocatorBase<allocationDirection>::RegionState state) {
   switch (state) {
-    case RegionAllocator::RegionState::kFree:
+    case RegionAllocatorBase<allocationDirection>::RegionState::kFree:
       return "free";
-    case RegionAllocator::RegionState::kExcluded:
+    case RegionAllocatorBase<allocationDirection>::RegionState::kExcluded:
       return "excluded";
-    case RegionAllocator::RegionState::kAllocated:
+    case RegionAllocatorBase<allocationDirection>::RegionState::kAllocated:
       return "used";
     default:
       UNREACHABLE();
@@ -350,16 +480,19 @@ const char* RegionStateToString(RegionAllocator::RegionState state) {
 }
 }  // namespace
 
-void RegionAllocator::Region::Print(std::ostream& os) const {
+template <RegionAllocationDirection allocationDirection>
+void RegionAllocatorBase<allocationDirection>::Region::Print(
+    std::ostream& os) const {
   std::ios::fmtflags flags = os.flags(std::ios::hex | std::ios::showbase);
   os << "[" << begin() << ", " << end() << "), size: " << size();
-  os << ", " << RegionStateToString(state_);
+  os << ", " << RegionStateToString<allocationDirection>(state_);
   os.flags(flags);
 }
 
-void RegionAllocator::Print(std::ostream& os) const {
+template <RegionAllocationDirection allocationDirection>
+void RegionAllocatorBase<allocationDirection>::Print(std::ostream& os) const {
   std::ios::fmtflags flags = os.flags(std::ios::hex | std::ios::showbase);
-  os << "RegionAllocator: [" << begin() << ", " << end() << ")";
+  os << "RegionAllocatorBase: [" << begin() << ", " << end() << ")";
   os << "\nsize: " << size();
   os << "\nfree_size: " << free_size();
   os << "\npage_size: " << page_size_;
@@ -378,6 +511,9 @@ void RegionAllocator::Print(std::ostream& os) const {
   os << "\n";
   os.flags(flags);
 }
+
+template class RegionAllocatorBase<RegionAllocationDirection::kFront>;
+template class RegionAllocatorBase<RegionAllocationDirection::kBack>;
 
 }  // namespace base
 }  // namespace v8

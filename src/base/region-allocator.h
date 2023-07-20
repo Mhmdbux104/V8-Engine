@@ -14,6 +14,11 @@
 namespace v8 {
 namespace base {
 
+enum class RegionAllocationDirection {
+  kFront,
+  kBack,
+};
+
 // Helper class for managing used/free regions within [address, address+size)
 // region. Minimum allocation unit is |page_size|. Requested allocation size
 // is rounded up to |page_size|.
@@ -23,7 +28,8 @@ namespace base {
 //
 // This class does not perform any actual region reservation.
 // Not thread-safe.
-class V8_BASE_EXPORT RegionAllocator final {
+template <RegionAllocationDirection allocationDirection>
+class V8_BASE_EXPORT RegionAllocatorBase {
  public:
   using Address = uintptr_t;
 
@@ -36,14 +42,12 @@ class V8_BASE_EXPORT RegionAllocator final {
     kFree,
     // The region has been carved out of the wider area and is not allocatable.
     kExcluded,
-    // The region has been allocated and is managed by a RegionAllocator.
+    // The region has been allocated and is managed by a RegionAllocatorBase.
     kAllocated,
   };
 
-  RegionAllocator(Address address, size_t size, size_t page_size);
-  RegionAllocator(const RegionAllocator&) = delete;
-  RegionAllocator& operator=(const RegionAllocator&) = delete;
-  ~RegionAllocator();
+  RegionAllocatorBase(const RegionAllocatorBase&) = delete;
+  RegionAllocatorBase& operator=(const RegionAllocatorBase&) = delete;
 
   // Split and merge callbacks.
   //
@@ -78,7 +82,7 @@ class V8_BASE_EXPORT RegionAllocator final {
   // This kind of allocation is supposed to be used during setup phase to mark
   // certain regions as used or for randomizing regions displacement.
   // By default regions are marked as used, but can also be allocated as
-  // RegionState::kExcluded to prevent the RegionAllocator from using that
+  // RegionState::kExcluded to prevent the RegionAllocatorBase from using that
   // memory range, which is useful when reserving any area to remap shared
   // memory into.
   bool AllocateRegionAt(Address requested_address, size_t size,
@@ -109,11 +113,15 @@ class V8_BASE_EXPORT RegionAllocator final {
   // otherwise 0.
   size_t CheckRegion(Address address);
 
+  void LeftTrim(Address new_start);
+  void RightTrim(Address new_end);
+
   // Returns true if there are no pages allocated in given region.
   bool IsFree(Address address, size_t size);
 
   Address begin() const { return whole_region_.begin(); }
   Address end() const { return whole_region_.end(); }
+  Address last_free_end() const;
   size_t size() const { return whole_region_.size(); }
 
   bool contains(Address address) const {
@@ -133,7 +141,9 @@ class V8_BASE_EXPORT RegionAllocator final {
 
   void Print(std::ostream& os) const;
 
- private:
+ protected:
+  RegionAllocatorBase(Address address, size_t size, size_t page_size);
+  ~RegionAllocatorBase();
   class Region : public AddressRegion {
    public:
     Region(Address address, size_t size, RegionState state)
@@ -153,14 +163,14 @@ class V8_BASE_EXPORT RegionAllocator final {
   };
 
   // The whole region.
-  const Region whole_region_;
+  Region whole_region_;
 
   // Number of |page_size_| in the whole region.
-  const size_t region_size_in_pages_;
+  size_t region_size_in_pages_;
 
   // If the free size is less than this value - stop trying to randomize the
   // allocation addresses.
-  const size_t max_load_for_randomization_;
+  size_t max_load_for_randomization_;
 
   // Size of all free regions.
   size_t free_size_;
@@ -183,8 +193,18 @@ class V8_BASE_EXPORT RegionAllocator final {
       return a->begin() < b->begin();
     }
   };
+  struct SizeAddressReverseOrder {
+    bool operator()(const Region* a, const Region* b) const {
+      if (a->size() != b->size()) return a->size() < b->size();
+      return a->begin() > b->begin();
+    }
+  };
+  using FreeRegionOrder =
+      std::conditional_t<allocationDirection ==
+                             RegionAllocationDirection::kFront,
+                         SizeAddressOrder, SizeAddressReverseOrder>;
   // Free regions ordered by sizes and addresses.
-  std::set<Region*, SizeAddressOrder> free_regions_;
+  std::set<Region*, FreeRegionOrder> free_regions_;
 
   // Callbacks called when regions are split or merged.
   SplitMergeCallback on_split_;
@@ -209,6 +229,15 @@ class V8_BASE_EXPORT RegionAllocator final {
   // For two coalescing regions merges |next| to |prev| and deletes |next|.
   void Merge(AllRegionsSet::iterator prev_iter,
              AllRegionsSet::iterator next_iter);
+};
+
+class RegionAllocator final
+    : public RegionAllocatorBase<RegionAllocationDirection::kFront> {
+ public:
+  RegionAllocator(Address address, size_t size, size_t page_size)
+      : RegionAllocatorBase(address, size, page_size) {}
+  RegionAllocator(const RegionAllocator&) = delete;
+  RegionAllocator& operator=(const RegionAllocator&) = delete;
 
   FRIEND_TEST(RegionAllocatorTest, AllocateExcluded);
   FRIEND_TEST(RegionAllocatorTest, AllocateRegionRandom);
@@ -216,6 +245,19 @@ class V8_BASE_EXPORT RegionAllocator final {
   FRIEND_TEST(RegionAllocatorTest, FindRegion);
   FRIEND_TEST(RegionAllocatorTest, Fragmentation);
 };
+
+class ReverseRegionAllocator final
+    : public RegionAllocatorBase<RegionAllocationDirection::kBack> {
+ public:
+  explicit ReverseRegionAllocator(const RegionAllocator& region_allocator)
+      : RegionAllocatorBase(region_allocator.begin(), region_allocator.size(),
+                            region_allocator.page_size()) {}
+  ReverseRegionAllocator(const ReverseRegionAllocator&) = delete;
+  ReverseRegionAllocator& operator=(const ReverseRegionAllocator&) = delete;
+};
+
+// extern template class RegionAllocatorBase<RegionAllocationDirection::kFront>;
+// extern template class RegionAllocatorBase<RegionAllocationDirection::kBack>;
 
 }  // namespace base
 }  // namespace v8

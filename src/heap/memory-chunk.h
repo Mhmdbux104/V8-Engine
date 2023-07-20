@@ -215,7 +215,7 @@ class MemoryChunk : public BasicMemoryChunk {
   const heap::ListNode<MemoryChunk>& list_node() const { return list_node_; }
 
   PossiblyEmptyBuckets* possibly_empty_buckets() {
-    return &possibly_empty_buckets_;
+    return possibly_empty_buckets_.get();
   }
 
   // Release memory allocated by the chunk, except that which is needed by
@@ -329,7 +329,7 @@ class MemoryChunk : public BasicMemoryChunk {
 
   FreeListCategory** categories_ = nullptr;
 
-  PossiblyEmptyBuckets possibly_empty_buckets_;
+  std::unique_ptr<PossiblyEmptyBuckets> possibly_empty_buckets_;
 
   ActiveSystemPages* active_system_pages_;
 

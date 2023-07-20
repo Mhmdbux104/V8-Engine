@@ -15,6 +15,7 @@ namespace v8 {
 
 namespace base {
 class BoundedPageAllocator;
+class CodePageAllocator;
 }  // namespace base
 
 namespace internal {
@@ -369,6 +370,11 @@ class VirtualMemoryCage {
     return page_allocator_.get();
   }
 
+  base::CodePageAllocator* code_page_allocator() const {
+    DCHECK_NOT_NULL(code_page_allocator_);
+    return code_page_allocator_;
+  }
+
   VirtualMemory* reservation() { return &reservation_; }
   const VirtualMemory* reservation() const { return &reservation_; }
 
@@ -381,6 +387,7 @@ class VirtualMemoryCage {
   struct ReservationParams {
     // The allocator to use to reserve the virtual memory.
     v8::PageAllocator* page_allocator;
+    bool is_code_reservation;
     // See diagram above.
     size_t reservation_size;
     size_t base_alignment;
@@ -407,6 +414,7 @@ class VirtualMemoryCage {
   Address base_ = kNullAddress;
   size_t size_ = 0;
   std::unique_ptr<base::BoundedPageAllocator> page_allocator_;
+  base::CodePageAllocator* code_page_allocator_ = nullptr;
   VirtualMemory reservation_;
 };
 

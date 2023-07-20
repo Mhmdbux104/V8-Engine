@@ -315,6 +315,7 @@ VirtualMemoryCage& VirtualMemoryCage::operator=(VirtualMemoryCage&& other)
   base_ = other.base_;
   size_ = other.size_;
   page_allocator_ = std::move(other.page_allocator_);
+  code_page_allocator_ = other.code_page_allocator_;
   reservation_ = std::move(other.reservation_);
   other.base_ = kNullAddress;
   other.size_ = 0;
@@ -370,11 +371,22 @@ bool VirtualMemoryCage::InitReservation(
           ? base::PageFreeingMode::kDiscard
           : base::PageFreeingMode::kMakeInaccessible;
 
-  page_allocator_ = std::make_unique<base::BoundedPageAllocator>(
-      params.page_allocator, allocatable_base, allocatable_size,
-      params.page_size,
-      base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
-      page_freeing_mode);
+  if (params.is_code_reservation) {
+    std::unique_ptr<base::CodePageAllocator> code_page_allocator =
+        std::make_unique<base::CodePageAllocator>(
+            params.page_allocator, allocatable_base, allocatable_size,
+            params.page_size,
+            base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
+            page_freeing_mode);
+    code_page_allocator_ = code_page_allocator.get();
+    page_allocator_ = std::move(code_page_allocator);
+  } else {
+    page_allocator_ = std::make_unique<base::BoundedPageAllocator>(
+        params.page_allocator, allocatable_base, allocatable_size,
+        params.page_size,
+        base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
+        page_freeing_mode);
+  }
   return true;
 }
 
@@ -382,6 +394,7 @@ void VirtualMemoryCage::Free() {
   if (IsReserved()) {
     base_ = kNullAddress;
     size_ = 0;
+    code_page_allocator_ = nullptr;
     page_allocator_.reset();
     reservation_.Free();
   }
