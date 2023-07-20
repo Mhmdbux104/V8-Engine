@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b597becb_c4d39447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-20T10:44:05Z",
+      "side": 1,
+      "message": "I added the invalid cases at the top of the commit message.\nPlease, stamp again.",
+      "revId": "9bdd839c37cf9839152727ea677ba4a2c8b94cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
