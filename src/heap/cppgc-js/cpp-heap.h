@@ -140,11 +140,12 @@ class V8_EXPORT_PRIVATE CppHeap final
   void InitializeTracing(
       CollectionType,
       GarbageCollectionFlags = GarbageCollectionFlagValues::kNoFlags);
-  void StartTracing();
+  void StartTracing(bool use_background_threads_in_cycle);
   bool AdvanceTracing(v8::base::TimeDelta max_duration);
   bool IsTracingDone() const;
   void TraceEpilogue();
-  void EnterFinalPause(cppgc::EmbedderStackState stack_state);
+  void EnterFinalPause(cppgc::EmbedderStackState stack_state,
+                       bool use_background_threads_in_cycle);
   bool FinishConcurrentMarkingIfNeeded();
   void WriteBarrier(JSObject);
 

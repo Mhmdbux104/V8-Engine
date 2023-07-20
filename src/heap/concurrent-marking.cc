@@ -583,6 +583,7 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
       }));
   garbage_collector_ = garbage_collector;
   if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    DCHECK(heap_->mark_compact_collector()->UseBackgroundThreadsInCycle());
     marking_worklists_ = heap_->mark_compact_collector()->marking_worklists();
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
         priority, std::make_unique<JobTaskMajor>(
@@ -616,6 +617,11 @@ bool ConcurrentMarking::IsWorkLeft() const {
 void ConcurrentMarking::RescheduleJobIfNeeded(
     GarbageCollector garbage_collector, TaskPriority priority) {
   DCHECK(v8_flags.parallel_marking || v8_flags.concurrent_marking);
+
+  if (garbage_collector == GarbageCollector::MARK_COMPACTOR) {
+    DCHECK(heap_->mark_compact_collector()->UseBackgroundThreadsInCycle());
+  }
+
   if (heap_->IsTearingDown()) return;
 
   if (IsStopped()) {
@@ -649,6 +655,7 @@ void ConcurrentMarking::FlushPretenuringFeedback() {
 
 void ConcurrentMarking::Join() {
   DCHECK(v8_flags.parallel_marking || v8_flags.concurrent_marking);
+  DCHECK(heap_->mark_compact_collector()->UseBackgroundThreadsInCycle());
   if (!job_handle_ || !job_handle_->IsValid()) return;
   job_handle_->Join();
   FlushPretenuringFeedback();
