@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca908c1_808fd56d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-20T12:16:36Z",
+      "side": 1,
+      "message": "PTAL. I did not find a CQ bot that failed before the fix, but I verified the fixes locally.",
+      "revId": "d7dfd0bfcd024a7c0f70bf3426ad9a53689dc999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
