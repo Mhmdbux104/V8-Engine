@@ -16,6 +16,69 @@
       "message": "I moved all code into one inline header now.",
       "revId": "fc5d74d2b94e8015f3f401900d2ca3c7724c1ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab9d831_81f90a29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-20T14:05:56Z",
+      "side": 1,
+      "message": "LGTM with nits. I think this is a good design now.",
+      "revId": "fc5d74d2b94e8015f3f401900d2ca3c7724c1ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602cc495_f5794a9c",
+        "filename": "src/wasm/serialized-signature-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-20T14:05:56Z",
+      "side": 1,
+      "message": "nit: `ReturnCount(sig)` to reduce duplication. Same in line 65.",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "fc5d74d2b94e8015f3f401900d2ca3c7724c1ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64e0f1d_2a458304",
+        "filename": "src/wasm/serialized-signature-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-20T14:05:56Z",
+      "side": 1,
+      "message": "This `*` doesn\u0027t look right. I guess it works due to implicit tagged-from-raw construction, but let\u0027s drop it for simplicity.",
+      "range": {
+        "startLine": 89,
+        "startChar": 54,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "fc5d74d2b94e8015f3f401900d2ca3c7724c1ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
