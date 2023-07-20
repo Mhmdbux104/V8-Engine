@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981792a3_b3ddff06",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-20T05:45:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aa7117c9_4f15cb45",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f553924_a37631a6",
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "I tried this now (by making it `static constexpr int kStartOffset \u003d Code::kSelfIndirectPointerOffset;`), but then I get\n```\n#\n# Fatal error in ../../src/execution/isolate.cc, line 4593\n# The Isolate is incompatible with the embedded blob. This is usually caused by incorrect usage of mksnapshot. When generating custom snapshots, embedders must ensure they pass the same flags as during the V8 build process (e.g.: --turbo-instruction-scheduling).\n#\n```\n\nDuring/after mksnapshot. Maybe the order that the Code objects are allocated during mksnapshot differs from the order that they are then post-processed during deserialization? Or is this some other issue?\nTo me it feels a little fragile to include the \u0027self\u0027 pointer since it will always be recomputed during deserialization, it just happens that that part should be deterministic.",
       "parentUuid": "cb318b0f_fd19086a",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a62b35d_76a23118",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-20T05:45:09Z",
+      "side": 1,
+      "message": "The setup/deserialization order should be the same. I don\u0027t know what creates the difference for you, but leaving it out of the hash sgtm.",
+      "parentUuid": "517dcf61_dd77635f",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
