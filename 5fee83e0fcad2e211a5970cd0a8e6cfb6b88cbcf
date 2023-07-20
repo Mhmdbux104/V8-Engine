@@ -33,6 +33,24 @@
       "message": "Adding this field to all the Scope objects is a bit concerning but I didn\u0027t manage to find a better place for it.\nI considered storing it in the ClassScope but it\u0027s not guaranteed to exist after scope chain deserialization.\n\nI also considered storing the class body start position in the end_position of the class member initalizer scopes and parse the function until the end of the script but it has the following issues: \n - code coverage seems to be no longer able to record coverage of the actual code in the member initializers,\n - some error positions might off if we use the script end position as a function end position when we parse a function.",
       "revId": "5fee83e0fcad2e211a5970cd0a8e6cfb6b88cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862c76b1_c0290cfe",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-20T11:19:54Z",
+      "side": 1,
+      "message": "It worked out to move this field to ClassScope!",
+      "parentUuid": "aad7dc72_53d16fa7",
+      "revId": "5fee83e0fcad2e211a5970cd0a8e6cfb6b88cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
