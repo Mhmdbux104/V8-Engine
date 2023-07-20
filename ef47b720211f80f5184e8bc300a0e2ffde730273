@@ -110,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d8856f_32898b69",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-20T16:55:52Z",
+      "side": 1,
+      "message": "see comment.",
+      "parentUuid": "1dbe9bc9_aa23709a",
+      "range": {
+        "startLine": 844,
+        "startChar": 19,
+        "endLine": 844,
+        "endChar": 20
+      },
+      "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc23c3c4_5f012899",
@@ -123,6 +147,30 @@
       "writtenOn": "2023-07-20T15:52:53Z",
       "side": 1,
       "message": "Would it make sense to move this whole block into a separate function? It seems like one unit, and the outer function body may become more connected.",
+      "range": {
+        "startLine": 914,
+        "startChar": 0,
+        "endLine": 952,
+        "endChar": 64
+      },
+      "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec03574_2173e0b9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-20T16:55:52Z",
+      "side": 1,
+      "message": "I don\u0027t think this is worth it. Too many parameters to pass around.",
+      "parentUuid": "cc23c3c4_5f012899",
       "range": {
         "startLine": 914,
         "startChar": 0,
@@ -156,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99855e8f_2e76d3d7",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2833,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-20T16:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b1b645_10278d19",
+      "range": {
+        "startLine": 2833,
+        "startChar": 37,
+        "endLine": 2833,
+        "endChar": 41
+      },
+      "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff5e1b97_d9c8066f",
@@ -169,6 +241,30 @@
       "writtenOn": "2023-07-20T15:52:53Z",
       "side": 1,
       "message": "Would it make sense if this was part of the TurboShaftAssembler? Same for the other function below.",
+      "range": {
+        "startLine": 2977,
+        "startChar": 10,
+        "endLine": 2977,
+        "endChar": 27
+      },
+      "revId": "ef47b720211f80f5184e8bc300a0e2ffde730273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1a0e63_6a45a385",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2977,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-20T16:55:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure these are useful anywhere else. I think we should leave them here until there is evidence we should move them.",
+      "parentUuid": "ff5e1b97_d9c8066f",
       "range": {
         "startLine": 2977,
         "startChar": 10,
