@@ -22,6 +22,7 @@
 #include "src/objects/managed-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/option-utils.h"
+#include "unicode/dtfmtsym.h"
 #include "unicode/listformatter.h"
 #include "unicode/locid.h"
 #include "unicode/numberformatter.h"
@@ -173,6 +174,26 @@ Maybe<DurationUnitOptions> GetDurationUnitOptions(
   return Just(DurationUnitOptions({style, display}));
 }
 
+JSDurationFormat::Separator GetSeparator(const icu::Locale& l) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::DateFormatSymbols sym(l, status);
+  if (U_FAILURE(status)) return JSDurationFormat::Separator::kColon;
+  icu::UnicodeString sep;
+  sym.getTimeSeparatorString(sep);
+  if (sep.length() != 1) return JSDurationFormat::Separator::kColon;
+  switch (sep.charAt(0)) {
+    case u'.':
+      return JSDurationFormat::Separator::kFullStop;
+    case u'\uFF1A':
+      return JSDurationFormat::Separator::kFullwidthColon;
+    case u'\u066B':
+      return JSDurationFormat::Separator::kArabicDecimalSeparator;
+    case u':':
+    default:
+      return JSDurationFormat::Separator::kColon;
+  }
+}
+
 }  // namespace
 MaybeHandle<JSDurationFormat> JSDurationFormat::New(
     Isolate* isolate, Handle<Map> map, Handle<Object> locales,
@@ -250,6 +271,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
     DCHECK(U_SUCCESS(status));
   }
   std::string numbering_system = Intl::GetNumberingSystem(r_locale);
+  Separator separator = GetSeparator(r_locale);
 
   // 13. Let style be ? GetOption(options, "style", "string", « "long", "short",
   // "narrow", "digital" », "long").
@@ -362,6 +384,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
   duration_format->set_milliseconds_style(milliseconds_option.style);
   duration_format->set_microseconds_style(microseconds_option.style);
   duration_format->set_nanoseconds_style(nanoseconds_option.style);
+  duration_format->set_separator(separator);
 
   duration_format->set_years_display(years_option.display);
   duration_format->set_months_display(months_option.display);
@@ -504,82 +527,126 @@ UNumberUnitWidth ToUNumberUnitWidth(JSDurationFormat::FieldStyle style) {
   }
 }
 
-void Output(std::vector<icu::UnicodeString>* out, double value,
-            const icu::number::LocalizedNumberFormatter& fmt) {
+enum class PartType { kFormatted, kSeparator };
+typedef struct {
+  PartType part_type;
+  std::string type;
+  icu::number::FormattedNumber formatted;
+} Part;
+
+char16_t GetSeparator(JSDurationFormat::Separator separator) {
+  switch (separator) {
+    case JSDurationFormat::Separator::kColon:
+      return u':';
+    case JSDurationFormat::Separator::kFullStop:
+      return u'.';
+    case JSDurationFormat::Separator::kFullwidthColon:
+      return u'\uFF1A';
+    case JSDurationFormat::Separator::kArabicDecimalSeparator:
+      return u'\u066B';
+  }
+}
+
+void Output(std::vector<std::vector<Part>>* out,
+            std::vector<icu::UnicodeString>* str, const char* type,
+            double value, const icu::number::LocalizedNumberFormatter& fmt,
+            bool addToLast, JSDurationFormat::Separator separator) {
   UErrorCode status = U_ZERO_ERROR;
-  out->push_back(fmt.formatDouble(value, status).toString(status));
+  icu::number::FormattedNumber formatted = fmt.formatDouble(value, status);
+  icu::UnicodeString string = formatted.toString(status);
   CHECK(U_SUCCESS(status));
+  Part p(PartType::kFormatted, std::string(type), std::move(formatted));
+  if (addToLast && !str->empty()) {
+    str->back().append(GetSeparator(separator));
+    str->back() += string;
+
+    if (out != nullptr) {
+      icu::number::FormattedNumber dummy;
+      Part s(PartType::kSeparator, std::string(), std::move(dummy));
+      out->back().push_back(std::move(s));
+      out->back().push_back(std::move(p));
+    }
+    return;
+  }
+  str->push_back(string);
+  if (out != nullptr) {
+    std::vector<Part> v;
+    v.push_back(std::move(p));
+    out->push_back(std::move(v));
+  }
 }
 
-void Output3Styles(std::vector<icu::UnicodeString>* out,
-                   std::vector<std::string>* types, const char* type,
+void Output3Styles(std::vector<std::vector<Part>>* out,
+                   std::vector<icu::UnicodeString>* str, const char* type,
                    double value, JSDurationFormat::Display display,
-                   const icu::number::LocalizedNumberFormatter& fmt) {
+                   const icu::number::LocalizedNumberFormatter& fmt,
+                   bool addToLast, JSDurationFormat::Separator separator) {
   if (value == 0 && display == JSDurationFormat::Display::kAuto) return;
-  types->push_back(type);
-  Output(out, value, fmt);
+  Output(out, str, type, value, fmt, addToLast, separator);
 }
 
-void Output4Styles(std::vector<icu::UnicodeString>* out,
-                   std::vector<std::string>* types, const char* type,
+void Output4Styles(std::vector<std::vector<Part>>* out,
+                   std::vector<icu::UnicodeString>* str, const char* type,
                    double value, JSDurationFormat::Display display,
                    JSDurationFormat::FieldStyle style,
                    const icu::number::LocalizedNumberFormatter& fmt,
-                   icu::MeasureUnit unit) {
+                   icu::MeasureUnit unit, bool addToLast,
+                   JSDurationFormat::Separator separator) {
   if (value == 0 && display == JSDurationFormat::Display::kAuto) return;
   if (style == JSDurationFormat::FieldStyle::kNumeric) {
-    types->push_back(type);
-    return Output(out, value, fmt);
+    return Output(out, str, type, value, fmt, addToLast, separator);
   }
-  Output3Styles(out, types, type, value, display,
-                fmt.unit(unit).unitWidth(ToUNumberUnitWidth(style)));
+  Output3Styles(out, str, type, value, display,
+                fmt.unit(unit).unitWidth(ToUNumberUnitWidth(style)), addToLast,
+                separator);
 }
-void Output5Styles(std::vector<icu::UnicodeString>* out,
-                   std::vector<std::string>* types, const char* type,
+void Output5Styles(std::vector<std::vector<Part>>* out,
+                   std::vector<icu::UnicodeString>* str, const char* type,
                    double value, JSDurationFormat::Display display,
                    JSDurationFormat::FieldStyle style,
                    const icu::number::LocalizedNumberFormatter& fmt,
-                   icu::MeasureUnit unit) {
+                   icu::MeasureUnit unit, bool maybeAddToLast,
+                   JSDurationFormat::Separator separator) {
   if (value == 0 && display == JSDurationFormat::Display::kAuto) return;
   if (style == JSDurationFormat::FieldStyle::k2Digit) {
-    types->push_back(type);
-    return Output(out, value,
-                  fmt.integerWidth(icu::number::IntegerWidth::zeroFillTo(2)));
+    return Output(out, str, type, value,
+                  fmt.integerWidth(icu::number::IntegerWidth::zeroFillTo(2)),
+                  maybeAddToLast, separator);
   }
-  Output4Styles(out, types, type, value, display, style, fmt, unit);
+  Output4Styles(
+      out, str, type, value, display, style, fmt, unit,
+      (maybeAddToLast && JSDurationFormat::FieldStyle::kNumeric == style),
+      separator);
 }
 
-void DurationRecordToListOfStrings(
-    std::vector<icu::UnicodeString>* out, std::vector<std::string>* types,
+void DurationRecordToListOfFormattedNumber(
+    std::vector<std::vector<Part>>* out, std::vector<icu::UnicodeString>* str,
     Handle<JSDurationFormat> df,
     const icu::number::LocalizedNumberFormatter& fmt,
     const DurationRecord& record) {
-  // The handling of "2-digit" or "numeric" style of
-  // step l.i.6.c.i-ii "Let separator be
-  // dataLocaleData.[[digitalFormat]].[[separator]]." and
-  // "Append the new Record { [[Type]]: "literal", [[Value]]: separator} to the
-  // end of result." are not implemented following the spec due to unresolved
-  // issues in
-  // https://github.com/tc39/proposal-intl-duration-format/issues/55
-  Output3Styles(out, types, "years", record.years, df->years_display(),
+  JSDurationFormat::Separator separator = df->separator();
+  Output3Styles(out, str, "year", record.years, df->years_display(),
                 fmt.unit(icu::MeasureUnit::getYear())
-                    .unitWidth(ToUNumberUnitWidth(df->years_style())));
-  Output3Styles(out, types, "months", record.months, df->months_display(),
+                    .unitWidth(ToUNumberUnitWidth(df->years_style())),
+                false, separator);
+  Output3Styles(out, str, "month", record.months, df->months_display(),
                 fmt.unit(icu::MeasureUnit::getMonth())
-                    .unitWidth(ToUNumberUnitWidth(df->months_style())));
-  Output3Styles(out, types, "weeks", record.weeks, df->weeks_display(),
+                    .unitWidth(ToUNumberUnitWidth(df->months_style())),
+                false, separator);
+  Output3Styles(out, str, "week", record.weeks, df->weeks_display(),
                 fmt.unit(icu::MeasureUnit::getWeek())
-                    .unitWidth(ToUNumberUnitWidth(df->weeks_style())));
-  Output3Styles(out, types, "days", record.time_duration.days,
-                df->days_display(),
+                    .unitWidth(ToUNumberUnitWidth(df->weeks_style())),
+                false, separator);
+  Output3Styles(out, str, "day", record.time_duration.days, df->days_display(),
                 fmt.unit(icu::MeasureUnit::getDay())
-                    .unitWidth(ToUNumberUnitWidth(df->days_style())));
-  Output5Styles(out, types, "hours", record.time_duration.hours,
+                    .unitWidth(ToUNumberUnitWidth(df->days_style())),
+                false, separator);
+  Output5Styles(out, str, "hour", record.time_duration.hours,
                 df->hours_display(), df->hours_style(), fmt,
-                icu::MeasureUnit::getHour());
-  Output5Styles(out, types, "minutes", record.time_duration.minutes,
+                icu::MeasureUnit::getHour(), false, separator);
+  Output5Styles(out, str, "minute", record.time_duration.minutes,
                 df->minutes_display(), df->minutes_style(), fmt,
-                icu::MeasureUnit::getMinute());
+                icu::MeasureUnit::getMinute(), true, separator);
   int32_t fractional_digits = df->fractional_digits();
   if (df->milliseconds_style() == JSDurationFormat::FieldStyle::kNumeric) {
     // a. Set value to value + duration.[[Milliseconds]] / 10^3 +
@@ -588,16 +655,16 @@ void DurationRecordToListOfStrings(
                    record.time_duration.milliseconds / 1e3 +
                    record.time_duration.microseconds / 1e6 +
                    record.time_duration.nanoseconds / 1e9;
-    Output5Styles(out, types, "seconds", value, df->seconds_display(),
+    Output5Styles(out, str, "second", value, df->seconds_display(),
                   df->seconds_style(),
                   fmt.precision(icu::number::Precision::minMaxFraction(
                       fractional_digits, fractional_digits)),
-                  icu::MeasureUnit::getSecond());
+                  icu::MeasureUnit::getSecond(), true, separator);
     return;
   }
-  Output5Styles(out, types, "seconds", record.time_duration.seconds,
+  Output5Styles(out, str, "second", record.time_duration.seconds,
                 df->seconds_display(), df->seconds_style(), fmt,
-                icu::MeasureUnit::getSecond());
+                icu::MeasureUnit::getSecond(), true, separator);
 
   if (df->microseconds_style() == JSDurationFormat::FieldStyle::kNumeric) {
     // a. Set value to value + duration.[[Microseconds]] / 10^3 +
@@ -605,35 +672,35 @@ void DurationRecordToListOfStrings(
     double value = record.time_duration.milliseconds +
                    record.time_duration.microseconds / 1e3 +
                    record.time_duration.nanoseconds / 1e6;
-    Output4Styles(out, types, "milliseconds", value, df->milliseconds_display(),
+    Output4Styles(out, str, "millisecond", value, df->milliseconds_display(),
                   df->milliseconds_style(),
                   fmt.precision(icu::number::Precision::minMaxFraction(
                       fractional_digits, fractional_digits)),
-                  icu::MeasureUnit::getMillisecond());
+                  icu::MeasureUnit::getMillisecond(), false, separator);
     return;
   }
-  Output4Styles(out, types, "milliseconds", record.time_duration.milliseconds,
+  Output4Styles(out, str, "millisecond", record.time_duration.milliseconds,
                 df->milliseconds_display(), df->milliseconds_style(), fmt,
-                icu::MeasureUnit::getMillisecond());
+                icu::MeasureUnit::getMillisecond(), false, separator);
 
   if (df->nanoseconds_style() == JSDurationFormat::FieldStyle::kNumeric) {
     // a. Set value to value + duration.[[Nanoseconds]] / 10^3.
     double value = record.time_duration.microseconds +
                    record.time_duration.nanoseconds / 1e3;
-    Output4Styles(out, types, "microseconds", value, df->microseconds_display(),
+    Output4Styles(out, str, "microsecond", value, df->microseconds_display(),
                   df->microseconds_style(),
                   fmt.precision(icu::number::Precision::minMaxFraction(
                       fractional_digits, fractional_digits)),
-                  icu::MeasureUnit::getMicrosecond());
+                  icu::MeasureUnit::getMicrosecond(), false, separator);
     return;
   }
-  Output4Styles(out, types, "microseconds", record.time_duration.microseconds,
+  Output4Styles(out, str, "microsecond", record.time_duration.microseconds,
                 df->microseconds_display(), df->microseconds_style(), fmt,
-                icu::MeasureUnit::getMicrosecond());
+                icu::MeasureUnit::getMicrosecond(), false, separator);
 
-  Output4Styles(out, types, "nanoseconds", record.time_duration.nanoseconds,
+  Output4Styles(out, str, "nanosecond", record.time_duration.nanoseconds,
                 df->nanoseconds_display(), df->nanoseconds_style(), fmt,
-                icu::MeasureUnit::getNanosecond());
+                icu::MeasureUnit::getNanosecond(), false, separator);
 }
 
 UListFormatterWidth StyleToWidth(JSDurationFormat::Style style) {
@@ -649,9 +716,10 @@ UListFormatterWidth StyleToWidth(JSDurationFormat::Style style) {
   UNREACHABLE();
 }
 
-template <typename T,
+template <typename T, bool Details,
           MaybeHandle<T> (*Format)(Isolate*, const icu::FormattedValue&,
-                                   const std::vector<std::string>&)>
+                                   const std::vector<std::vector<Part>>*,
+                                   JSDurationFormat::Separator separator)>
 MaybeHandle<T> PartitionDurationFormatPattern(Isolate* isolate,
                                               Handle<JSDurationFormat> df,
                                               const DurationRecord& record,
@@ -672,16 +740,17 @@ MaybeHandle<T> PartitionDurationFormatPattern(Isolate* isolate,
       icu::ListFormatter::createInstance(icu_locale, type, list_style, status));
   CHECK(U_SUCCESS(status));
 
-  std::vector<icu::UnicodeString> list;
-  std::vector<std::string> types;
+  std::vector<std::vector<Part>> list;
+  std::vector<std::vector<Part>>* parts = Details ? &list : nullptr;
+  std::vector<icu::UnicodeString> string_list;
 
-  DurationRecordToListOfStrings(&list, &types, df,
-                                *(df->icu_number_formatter().raw()), record);
+  DurationRecordToListOfFormattedNumber(
+      parts, &string_list, df, *(df->icu_number_formatter().raw()), record);
 
   icu::FormattedList formatted = formatter->formatStringsToValue(
-      list.data(), static_cast<int32_t>(list.size()), status);
+      string_list.data(), static_cast<int32_t>(string_list.size()), status);
   CHECK(U_SUCCESS(status));
-  return Format(isolate, formatted, types);
+  return Format(isolate, formatted, parts, df->separator());
 }
 
 // #sec-todurationrecord
@@ -717,9 +786,10 @@ Maybe<DurationRecord> ToDurationRecord(Isolate* isolate, Handle<Object> input,
   return Just(record);
 }
 
-template <typename T,
+template <typename T, bool Details,
           MaybeHandle<T> (*Format)(Isolate*, const icu::FormattedValue&,
-                                   const std::vector<std::string>&)>
+                                   const std::vector<std::vector<Part>>*,
+                                   JSDurationFormat::Separator)>
 MaybeHandle<T> FormatCommon(Isolate* isolate, Handle<JSDurationFormat> df,
                             Handle<Object> duration, const char* method_name) {
   // 1. Let df be this value.
@@ -731,42 +801,63 @@ MaybeHandle<T> FormatCommon(Isolate* isolate, Handle<JSDurationFormat> df,
       ToDurationRecord(isolate, duration, {0, 0, 0, {0, 0, 0, 0, 0, 0, 0}}),
       Handle<T>());
   // 5. Let parts be ! PartitionDurationFormatPattern(df, record).
-  return PartitionDurationFormatPattern<T, Format>(isolate, df, record,
-                                                   method_name);
+  return PartitionDurationFormatPattern<T, Details, Format>(isolate, df, record,
+                                                            method_name);
 }
 
 }  // namespace
 
-MaybeHandle<String> FormattedToString(Isolate* isolate,
-                                      const icu::FormattedValue& formatted,
-                                      const std::vector<std::string>&) {
+MaybeHandle<String> FormattedToString(
+    Isolate* isolate, const icu::FormattedValue& formatted,
+    const std::vector<std::vector<Part>>* parts, JSDurationFormat::Separator) {
+  DCHECK_NULL(parts);
   return Intl::FormattedToString(isolate, formatted);
 }
 
 MaybeHandle<JSArray> FormattedListToJSArray(
     Isolate* isolate, const icu::FormattedValue& formatted,
-    const std::vector<std::string>& types) {
+    const std::vector<std::vector<Part>>* parts,
+    JSDurationFormat::Separator separator) {
+  DCHECK_NOT_NULL(parts);
   Factory* factory = isolate->factory();
   Handle<JSArray> array = factory->NewJSArray(0);
   icu::ConstrainedFieldPosition cfpos;
   cfpos.constrainCategory(UFIELD_CATEGORY_LIST);
   int index = 0;
-  int type_index = 0;
+  int part_index = 0;
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString string = formatted.toString(status);
-  Handle<String> substring;
   while (formatted.nextPosition(cfpos, status) && U_SUCCESS(status)) {
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, substring,
-        Intl::ToString(isolate, string, cfpos.getStart(), cfpos.getLimit()),
-        JSArray);
-    Handle<String> type_string = factory->literal_string();
     if (cfpos.getField() == ULISTFMT_ELEMENT_FIELD) {
-      type_string =
-          factory->NewStringFromAsciiChecked(types[type_index].c_str());
-      type_index++;
+      for (auto& it : parts->at(part_index++)) {
+        switch (it.part_type) {
+          case PartType::kSeparator: {
+            icu::UnicodeString sep(GetSeparator(separator));
+            Handle<String> separator_string;
+            ASSIGN_RETURN_ON_EXCEPTION(isolate, separator_string,
+                                       Intl::ToString(isolate, sep), JSArray);
+            Intl::AddElement(isolate, array, index++, factory->literal_string(),
+                             separator_string);
+          } break;
+          case PartType::kFormatted:
+            Handle<String> type_string =
+                factory->NewStringFromAsciiChecked(it.type.c_str());
+            Maybe<int> added = Intl::AddNumberElements(
+                isolate, it.formatted, array, index, type_string);
+            MAYBE_RETURN(added, MaybeHandle<JSArray>());
+            index = added.FromJust();
+            break;
+        }
+      }
+    } else {
+      Handle<String> substring;
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, substring,
+          Intl::ToString(isolate, string, cfpos.getStart(), cfpos.getLimit()),
+          JSArray);
+      Intl::AddElement(isolate, array, index++, factory->literal_string(),
+                       substring);
     }
-    Intl::AddElement(isolate, array, index++, type_string, substring);
   }
   if (U_FAILURE(status)) {
     THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), JSArray);
@@ -779,15 +870,15 @@ MaybeHandle<String> JSDurationFormat::Format(Isolate* isolate,
                                              Handle<JSDurationFormat> df,
                                              Handle<Object> duration) {
   const char* method_name = "Intl.DurationFormat.prototype.format";
-  return FormatCommon<String, FormattedToString>(isolate, df, duration,
-                                                 method_name);
+  return FormatCommon<String, false, FormattedToString>(isolate, df, duration,
+                                                        method_name);
 }
 
 MaybeHandle<JSArray> JSDurationFormat::FormatToParts(
     Isolate* isolate, Handle<JSDurationFormat> df, Handle<Object> duration) {
   const char* method_name = "Intl.DurationFormat.prototype.formatToParts";
-  return FormatCommon<JSArray, FormattedListToJSArray>(isolate, df, duration,
-                                                       method_name);
+  return FormatCommon<JSArray, true, FormattedListToJSArray>(
+      isolate, df, duration, method_name);
 }
 
 const std::set<std::string>& JSDurationFormat::GetAvailableLocales() {
