@@ -168,150 +168,6 @@ YoungGenerationMainMarkingVisitor::~YoungGenerationMainMarkingVisitor() {
   }
 }
 
-class YoungGenerationMarkingTask final {
- public:
-  YoungGenerationMarkingTask(
-      Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
-      EphemeronRememberedSet::TableList* ephemeron_table_list);
-  ~YoungGenerationMarkingTask();
-
-  YoungGenerationMarkingTask(const YoungGenerationMarkingTask&) = delete;
-  YoungGenerationMarkingTask& operator=(const YoungGenerationMarkingTask&) =
-      delete;
-
-  void DrainMarkingWorklist();
-
-  YoungGenerationMainMarkingVisitor* visitor() { return &visitor_; }
-
- private:
-  MarkingWorklists::Local marking_worklists_local_;
-  EphemeronRememberedSet::TableList::Local ephemeron_table_list_local_;
-  YoungGenerationMainMarkingVisitor visitor_;
-};
-
-YoungGenerationMarkingTask::YoungGenerationMarkingTask(
-    Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
-    EphemeronRememberedSet::TableList* ephemeron_table_list)
-    : marking_worklists_local_(
-          global_worklists,
-          heap->cpp_heap()
-              ? CppHeap::From(heap->cpp_heap())->CreateCppMarkingState()
-              : MarkingWorklists::Local::kNoCppMarkingState),
-      ephemeron_table_list_local_(*ephemeron_table_list),
-      visitor_(isolate, &marking_worklists_local_,
-               &ephemeron_table_list_local_) {}
-
-YoungGenerationMarkingTask::~YoungGenerationMarkingTask() {
-  // The list is not empty, as it is not processed in `DrainMarkingWorklist()`.
-  ephemeron_table_list_local_.Publish();
-}
-
-void YoungGenerationMarkingTask::DrainMarkingWorklist() {
-  HeapObject heap_object;
-  while (marking_worklists_local_.Pop(&heap_object)) {
-    // Maps won't change in the atomic pause, so the map can be read without
-    // atomics.
-    Map map = Map::cast(*heap_object->map_slot());
-    // kDataOnly objects are filtered on push.
-    DCHECK_EQ(Map::ObjectFieldsFrom(map->visitor_id()),
-              ObjectFields::kMaybePointers);
-    const auto visited_size = visitor_.Visit(map, heap_object);
-    if (visited_size) {
-      visitor_.IncrementLiveBytesCached(
-          MemoryChunk::FromHeapObject(heap_object),
-          ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
-    }
-  }
-  // Publish wrapper objects to the cppgc marking state, if registered.
-  marking_worklists_local_.PublishWrapper();
-}
-
-class YoungGenerationMarkingJob : public v8::JobTask {
- public:
-  YoungGenerationMarkingJob(
-      Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
-      const std::vector<std::unique_ptr<YoungGenerationMarkingTask>>& tasks);
-
-  void Run(JobDelegate* delegate) override;
-  size_t GetMaxConcurrency(size_t worker_count) const override;
-
-  uint64_t trace_id() const { return trace_id_; }
-
- private:
-  void ProcessItems(JobDelegate* delegate);
-
-  Isolate* isolate_;
-  Heap* heap_;
-  MarkingWorklists* global_worklists_;
-  const std::vector<std::unique_ptr<YoungGenerationMarkingTask>>& tasks_;
-  YoungGenerationRememberedSetsMarkingWorklist* const
-      remembered_sets_marking_handler_;
-  const uint64_t trace_id_;
-};
-
-YoungGenerationMarkingJob::YoungGenerationMarkingJob(
-    Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
-    const std::vector<std::unique_ptr<YoungGenerationMarkingTask>>& tasks)
-    : isolate_(isolate),
-      heap_(heap),
-      global_worklists_(global_worklists),
-      tasks_(tasks),
-      remembered_sets_marking_handler_(heap_->minor_mark_sweep_collector()
-                                           ->remembered_sets_marking_handler()),
-      trace_id_(reinterpret_cast<uint64_t>(this) ^
-                heap_->tracer()->CurrentEpoch(
-                    GCTracer::Scope::MINOR_MS_MARK_PARALLEL)) {}
-
-void YoungGenerationMarkingJob::Run(JobDelegate* delegate) {
-  if (delegate->IsJoiningThread()) {
-    TRACE_GC_WITH_FLOW(heap_->tracer(), GCTracer::Scope::MINOR_MS_MARK_PARALLEL,
-                       trace_id_, TRACE_EVENT_FLAG_FLOW_IN);
-    ProcessItems(delegate);
-  } else {
-    TRACE_GC_EPOCH_WITH_FLOW(
-        heap_->tracer(), GCTracer::Scope::MINOR_MS_BACKGROUND_MARKING,
-        ThreadKind::kBackground, trace_id_, TRACE_EVENT_FLAG_FLOW_IN);
-    ProcessItems(delegate);
-  }
-}
-
-size_t YoungGenerationMarkingJob::GetMaxConcurrency(size_t worker_count) const {
-  // Pages are not private to markers but we can still use them to estimate
-  // the amount of marking that is required.
-  const int kPagesPerTask = 2;
-  size_t items =
-      remembered_sets_marking_handler_->RemainingRememberedSetsMarkingIteams();
-  size_t num_tasks = std::max((items + 1) / kPagesPerTask,
-                              global_worklists_->shared()->Size() +
-                                  global_worklists_->on_hold()->Size());
-
-  if (!v8_flags.parallel_marking) {
-    num_tasks = std::min<size_t>(1, num_tasks);
-  }
-  return std::min<size_t>(num_tasks,
-                          MinorMarkSweepCollector::kMaxParallelTasks);
-}
-
-void YoungGenerationMarkingJob::ProcessItems(JobDelegate* delegate) {
-  double marking_time = 0.0;
-  {
-    TimedScope scope(&marking_time);
-    const int task_id = delegate->GetTaskId();
-    DCHECK_LT(task_id, tasks_.size());
-    YoungGenerationMarkingTask* task = tasks_[task_id].get();
-    YoungGenerationRememberedSetsMarkingWorklist::Local remembered_sets(
-        remembered_sets_marking_handler_);
-    while (remembered_sets.ProcessNextItem(task->visitor())) {
-      task->DrainMarkingWorklist();
-    }
-    task->DrainMarkingWorklist();
-  }
-  if (v8_flags.trace_minor_ms_parallel_marking) {
-    PrintIsolate(isolate_, "marking[%p]: time=%f\n", static_cast<void*>(this),
-                 marking_time);
-  }
-}
-
 namespace {
 int EstimateMaxNumberOfRemeberedSets(Heap* heap) {
   return 2 * (heap->old_space()->CountTotalPages() +
@@ -448,7 +304,7 @@ void MinorMarkSweepCollector::TearDown() {
 }
 
 void MinorMarkSweepCollector::FinishConcurrentMarking() {
-  if (v8_flags.concurrent_minor_ms_marking) {
+  if (v8_flags.concurrent_minor_ms_marking || v8_flags.parallel_marking) {
     DCHECK_IMPLIES(!heap_->concurrent_marking()->IsStopped(),
                    heap_->concurrent_marking()->garbage_collector() ==
                        GarbageCollector::MINOR_MARK_SWEEPER);
@@ -759,32 +615,6 @@ void MinorMarkSweepCollector::MarkRoots(
   }
 }
 
-void MinorMarkSweepCollector::DoParallelMarking() {
-  DCHECK(!v8_flags.concurrent_minor_ms_marking);
-
-  // Add tasks and run in parallel.
-  std::vector<std::unique_ptr<YoungGenerationMarkingTask>> tasks;
-  for (size_t i = 0; i < (v8_flags.parallel_marking ? kMaxParallelTasks : 1);
-       ++i) {
-    tasks.emplace_back(std::make_unique<YoungGenerationMarkingTask>(
-        heap_->isolate(), heap_, marking_worklists_.get(),
-        ephemeron_table_list_.get()));
-  }
-
-  auto job = std::make_unique<YoungGenerationMarkingJob>(
-      heap_->isolate(), heap_, marking_worklists_.get(), tasks);
-  TRACE_GC_NOTE_WITH_FLOW("Minor parallel marking started", job->trace_id(),
-                          TRACE_EVENT_FLAG_FLOW_OUT);
-  V8::GetCurrentPlatform()
-      ->CreateJob(v8::TaskPriority::kUserBlocking, std::move(job))
-      ->Join();
-
-  // If unified young generation is in progress, the parallel marker may add
-  // more entries into local_marking_worklists_.
-  DCHECK_IMPLIES(!v8_flags.cppgc_young_generation,
-                 local_marking_worklists_->IsEmpty());
-}
-
 void MinorMarkSweepCollector::MarkRootsFromConservativeStack(
     YoungGenerationRootMarkingVisitor& root_visitor) {
   heap_->IterateConservativeStackRoots(&root_visitor,
@@ -828,13 +658,9 @@ void MinorMarkSweepCollector::MarkLiveObjects() {
     // Mark the transitive closure in parallel.
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_MARK_CLOSURE_PARALLEL);
     local_marking_worklists_->Publish();
-    if (!v8_flags.concurrent_minor_ms_marking) {
-      DoParallelMarking();
-    } else {
-      if (v8_flags.parallel_marking) {
-        heap_->concurrent_marking()->RescheduleJobIfNeeded(
-            GarbageCollector::MINOR_MARK_SWEEPER, TaskPriority::kUserBlocking);
-      }
+    if (v8_flags.parallel_marking) {
+      heap_->concurrent_marking()->RescheduleJobIfNeeded(
+          GarbageCollector::MINOR_MARK_SWEEPER, TaskPriority::kUserBlocking);
     }
     FinishConcurrentMarking();
   }
