@@ -33,6 +33,24 @@
       "message": "Please add a comment about the issue with `NewJSObjectFromMap`",
       "revId": "0cd5f079d0c6415b2557aee895fc05f85ab5c61d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dbbd72_7da57f3c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-21T12:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d31880c_801eea31",
+      "revId": "0cd5f079d0c6415b2557aee895fc05f85ab5c61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
