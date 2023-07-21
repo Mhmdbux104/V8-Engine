@@ -563,8 +563,8 @@ if (v8_enable_sandbox == "") {
 }
 
 if (v8_code_pointer_sandboxing == "") {
-  # By default, enable code pointer sandboxing if the sandbox is enabled.
-  v8_code_pointer_sandboxing = v8_enable_sandbox
+  # Code pointer sandboxing is currently disabled by default.
+  v8_code_pointer_sandboxing = false
 }
 
 if (v8_enable_static_roots == "") {
