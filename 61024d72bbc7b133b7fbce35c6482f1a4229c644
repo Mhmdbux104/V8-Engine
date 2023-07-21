@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75c1630_3759ea97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:24:11Z",
+      "side": 1,
+      "message": "Please add an empty line before this one and please mention LoadMapEnumLength changes.",
+      "revId": "61024d72bbc7b133b7fbce35c6482f1a4229c644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e31861d6_9a90ba04",
@@ -14,6 +31,46 @@
       "writtenOn": "2023-07-21T08:16:49Z",
       "side": 1,
       "message": "Fixed according to comments. PTAL. Thanks!",
+      "revId": "61024d72bbc7b133b7fbce35c6482f1a4229c644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46eb2643_950c956f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:24:11Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "61024d72bbc7b133b7fbce35c6482f1a4229c644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98913aee_f601736d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:24:11Z",
+      "side": 1,
+      "message": "It seems that returning `Uint32T` makes more sense to avoid `Unsigned`-ing on caller sites.",
+      "range": {
+        "startLine": 2168,
+        "startChar": 6,
+        "endLine": 2168,
+        "endChar": 13
+      },
       "revId": "61024d72bbc7b133b7fbce35c6482f1a4229c644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
