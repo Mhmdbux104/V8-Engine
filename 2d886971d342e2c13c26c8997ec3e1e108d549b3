@@ -272,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a806db4_c59d1753",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-21T13:41:05Z",
+      "side": 1,
+      "message": "Descriptors should have a Effects field, so I\u0027m a bit surprised that you managed to compile without. I guess it depends on where the descriptor is used.",
+      "parentUuid": "84d31141_51647bf0",
+      "range": {
+        "startLine": 352,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53b86a8a_be24d3be",
         "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
         "patchSetId": 9
