@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e9530b7_7df021a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-21T23:26:14Z",
+      "side": 1,
+      "message": "ok, that part is not from PR126.\nWhat happen is prior to PR126 we know the style: \"digital\" part of the spec is very broken, so my previous code didn\u0027t handle that well. (because the spec was ill written before PR126 fix it that we know it will always produce strange output even if we implement it so we wait)\n\nIn the spec (before or after PR126, the same)\nIt said\nLet separator be dataLocaleData.[[digitalFormat]].[[\u003cnumberingSystem\u003e]].\n\nin step 4.l.9.c\nhttps://tc39.es/proposal-intl-duration-format/#sec-partitiondurationformatpattern\nand\n\n\"[[LocaleData]].[[\u003clocale\u003e]].[[digitalFormat]] must be a Record with keys corresponding to each numbering system available for the given locale and String values containing the appropriate time unit separator for that combination of locale and numbering system.\"\nin https://tc39.es/proposal-intl-duration-format/\n\n\nMy is an optimization of memory usage. A more straightforward way to implement it would be figuring out the separator in the initialization time as a UnicodeString and store that UnicodeString to the format object and use it later, but then each format will need more memory to store it. What I figure is for all the current ICU locale data, every locales use only 1 unicode character instead of a multi character string as separator and there are only 4 different Unicode used . So instead of remembering that Unicode (which take 16 bits) in the format, I use 2 bit to store which one of the 4.",
+      "parentUuid": "8299b69a_afb103b7",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0edce9a8_8f17485b",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 10
@@ -180,6 +198,30 @@
       "side": 1,
       "message": "I meant just `struct Part { ... };`, not `typedef struct Part { ... } Part;`.",
       "parentUuid": "753e80a0_742a48b0",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 7
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca1a4aa_b728aa2e",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-21T23:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcbf0e12_1f980757",
       "range": {
         "startLine": 531,
         "startChar": 0,
@@ -321,6 +363,24 @@
       "side": 1,
       "message": "Ah, okay. In that case please document that (the condition under which the `std::vector` is used) in a comment.",
       "parentUuid": "fe04cf8d_98dbd544",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d3271c_059f2f33",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-07-21T23:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bac17ff8_a4e56b45",
       "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
