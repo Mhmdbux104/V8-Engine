@@ -181,9 +181,6 @@ GCTracer::GCTracer(Heap* heap, GarbageCollectionReason initial_gc_reason)
   // map it to RuntimeCallStats.
   static_assert(0 == Scope::MC_INCREMENTAL);
   current_.end_time = MonotonicallyIncreasingTimeInMs();
-  for (int i = 0; i < Scope::NUMBER_OF_SCOPES; i++) {
-    background_counter_[i].total_duration_ms = 0;
-  }
 }
 
 void GCTracer::ResetForTesting() {
@@ -335,8 +332,6 @@ void GCTracer::UpdateStatistics(GarbageCollector collector) {
 
   double duration = current_.end_time - current_.start_time;
   const auto duration_delta = base::TimeDelta::FromMillisecondsD(duration);
-  int64_t duration_us =
-      static_cast<int64_t>(duration * base::Time::kMicrosecondsPerMillisecond);
   auto* long_task_stats = heap_->isolate()->GetCurrentLongTaskStats();
 
   if (is_young) {
@@ -344,7 +339,8 @@ void GCTracer::UpdateStatistics(GarbageCollector collector) {
         BytesAndDuration(current_.young_object_size, duration_delta));
     recorded_minor_gcs_survived_.Push(
         BytesAndDuration(current_.survived_young_object_size, duration_delta));
-    long_task_stats->gc_young_wall_clock_duration_us += duration_us;
+    long_task_stats->gc_young_wall_clock_duration_us +=
+        duration_delta.InMicroseconds();
   } else {
     if (current_.type == Event::Type::INCREMENTAL_MARK_COMPACTOR) {
       RecordIncrementalMarkingSpeed(incremental_marking_bytes_,
@@ -360,26 +356,29 @@ void GCTracer::UpdateStatistics(GarbageCollector collector) {
         duration + incremental_marking_duration_.InMillisecondsF());
     RecordGCSumCounters();
     combined_mark_compact_speed_cache_ = 0.0;
-    long_task_stats->gc_full_atomic_wall_clock_duration_us += duration_us;
+    long_task_stats->gc_full_atomic_wall_clock_duration_us +=
+        duration_delta.InMicroseconds();
     if (v8_flags.memory_balancer) {
       size_t live_memory = current_.end_object_size;
       double major_gc_bytes = current_.start_object_size +
                               heap_->AllocatedExternalMemorySinceMarkCompact() +
                               current_.incremental_marking_bytes;
-      auto blocked_time_taken =
-          duration + current_.incremental_marking_duration.InMillisecondsF();
-      double major_gc_duration = blocked_time_taken + concurrent_gc_time_;
-      concurrent_gc_time_ = 0;
+      const base::TimeDelta blocked_time_taken =
+          duration_delta + current_.incremental_marking_duration;
+      const base::TimeDelta major_gc_duration =
+          blocked_time_taken + concurrent_gc_time_;
+      concurrent_gc_time_ = base::TimeDelta();
       // Incremental gc may cause the difference to decrease, so we need to max.
       double major_allocation_bytes = std::max<int64_t>(
           0, current_.start_object_size - previous_.end_object_size +
                  heap_->AllocatedExternalMemorySinceMarkCompact());
-      double major_allocation_duration =
-          current_.end_time - previous_.end_time - blocked_time_taken;
+      double major_allocation_duration = current_.end_time -
+                                         previous_.end_time -
+                                         blocked_time_taken.InMillisecondsF();
       CHECK_GT(major_allocation_duration, 0);
       heap_->mb_->TracerUpdate(live_memory, major_allocation_bytes,
                                major_allocation_duration, major_gc_bytes,
-                               major_gc_duration);
+                               major_gc_duration.InMillisecondsF());
     }
   }
 
@@ -782,7 +781,7 @@ void GCTracer::PrintNVP() const {
   }
 
   // Avoid data races when printing the background scopes.
-  base::MutexGuard guard(&background_counter_mutex_);
+  base::MutexGuard guard(&background_scopes_mutex_);
 
   switch (current_.type) {
     case Event::Type::SCAVENGER:
@@ -1381,10 +1380,10 @@ void GCTracer::FetchBackgroundGeneralCounters() {
 }
 
 void GCTracer::FetchBackgroundCounters(int first_scope, int last_scope) {
-  base::MutexGuard guard(&background_counter_mutex_);
+  base::MutexGuard guard(&background_scopes_mutex_);
   for (int i = first_scope; i <= last_scope; i++) {
-    current_.scopes[i] += background_counter_[i].total_duration_ms;
-    background_counter_[i].total_duration_ms = 0;
+    current_.scopes[i] += background_scopes_[i].InMillisecondsF();
+    background_scopes_[i] = base::TimeDelta();
   }
 }
 
@@ -1426,7 +1425,7 @@ void GCTracer::RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode) {
 }
 
 void GCTracer::RecordGCSumCounters() {
-  base::MutexGuard guard(&background_counter_mutex_);
+  base::MutexGuard guard(&background_scopes_mutex_);
 
   const double atomic_pause_duration = current_.scopes[Scope::MARK_COMPACTOR];
   const base::TimeDelta incremental_marking =
@@ -1439,26 +1438,24 @@ void GCTracer::RecordGCSumCounters() {
   const double overall_duration =
       atomic_pause_duration +
       (incremental_marking + incremental_sweeping).InMillisecondsF();
-  const double background_duration =
-      background_counter_[Scope::MC_BACKGROUND_EVACUATE_COPY]
-          .total_duration_ms +
-      background_counter_[Scope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS]
-          .total_duration_ms +
-      background_counter_[Scope::MC_BACKGROUND_MARKING].total_duration_ms +
-      background_counter_[Scope::MC_BACKGROUND_SWEEPING].total_duration_ms;
+  const base::TimeDelta background_duration =
+      background_scopes_[Scope::MC_BACKGROUND_EVACUATE_COPY] +
+      background_scopes_[Scope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS] +
+      background_scopes_[Scope::MC_BACKGROUND_MARKING] +
+      background_scopes_[Scope::MC_BACKGROUND_SWEEPING];
   concurrent_gc_time_ += background_duration;
   const double atomic_marking_duration =
       current_.scopes[Scope::MC_PROLOGUE] + current_.scopes[Scope::MC_MARK];
   const double marking_duration =
       atomic_marking_duration + incremental_marking.InMillisecondsF();
   const double marking_background_duration =
-      background_counter_[Scope::MC_BACKGROUND_MARKING].total_duration_ms;
+      background_scopes_[Scope::MC_BACKGROUND_MARKING].InMillisecondsF();
 
   // Emit trace event counters.
   TRACE_EVENT_INSTANT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                        "V8.GCMarkCompactorSummary", TRACE_EVENT_SCOPE_THREAD,
                        "duration", overall_duration, "background_duration",
-                       background_duration);
+                       background_duration.InMillisecondsF());
   TRACE_EVENT_INSTANT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                        "V8.GCMarkCompactorMarkingSummary",
                        TRACE_EVENT_SCOPE_THREAD, "duration", marking_duration,
