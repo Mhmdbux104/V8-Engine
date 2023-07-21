@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b4f10e_5ce0ea72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "@tebbi@chromium.org: You proposed to implement this, so unfortunately that means that you\u0027ll have to review it now. 😊\nPlease see my comments, there are some unsolved issues.",
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9a3e32_e438e690",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "We can also include the zone header here. Not sure what would be preferable. Right now we use this in DEBUG only code, so it doesn\u0027t affect performance to have a non-inlined call.\nI\u0027m on the other hand not sure how many cc files will include operations.h but not zone.h...",
+      "range": {
+        "startLine": 709,
+        "startChar": 6,
+        "endLine": 709,
+        "endChar": 14
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac56a9c_6c259950",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "We check this now in the `Validate` and here. I\u0027d like to get the `inputs_rep` to a state where the `Validate` could remove all these checks and only do special validation like `FrameState` handling and other things.",
+      "range": {
+        "startLine": 797,
+        "startChar": 13,
+        "endLine": 797,
+        "endChar": 28
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12b9567_36735566",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "How do you feel? This results in one call to `std::vector\u003cint, std::allocator\u003c...\u003e::_M_default_append(unsigned long)` and then the initialization.\n(For comparison https://godbolt.org/z/798dzszE6)",
+      "range": {
+        "startLine": 1217,
+        "startChar": 8,
+        "endLine": 1217,
+        "endChar": 21
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec26cdc_4f1108b1",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "Right now the main issue is the frame state in the middle.\nA) Move the frame state to the end. I\u0027m not sure if anything gets impacted by a reordering of input indices?\nB) Add a new `RegisterRepresentation::None()` for which we\u0027d skip the validation.",
+      "range": {
+        "startLine": 2879,
+        "startChar": 7,
+        "endLine": 2879,
+        "endChar": 22
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5301fa8b_bb109773",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "This is not worse than what we have right now in the `Validate`.\nWe might have to solve this however if we want to use the `inputs_rep` to convert implicit int64-\u003eint32 truncations to explicit ones.",
+      "range": {
+        "startLine": 3071,
+        "startChar": 34,
+        "endLine": 3071,
+        "endChar": 35
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa189fa_8be16352",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "For the `ValidOpInputRep` thingy we have a `base::Optional\u003csize_t\u003e projection_index`.\nWould we need such a parameter for `inputs_rep` as well? If yes, we\u0027ll need special code for projections in a reducer caring about inputs_rep...",
+      "range": {
+        "startLine": 3252,
+        "startChar": 7,
+        "endLine": 3252,
+        "endChar": 21
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83dbf97_baf59e66",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4431,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "Any help appreciated, I took this over from `Validate` but I don\u0027t understand it.",
+      "range": {
+        "startLine": 4431,
+        "startChar": 7,
+        "endLine": 4431,
+        "endChar": 22
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c1f548_26ac08ef",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5248,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T10:17:06Z",
+      "side": 1,
+      "message": "This is the reason why I didn\u0027t use this function in `Validate` as well. I\u0027m not sure what to do here? This would benefit from a `RegisterRepresentation::None()` as mentioned above for `FrameState`s.",
+      "range": {
+        "startLine": 5246,
+        "startChar": 12,
+        "endLine": 5248,
+        "endChar": 40
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
