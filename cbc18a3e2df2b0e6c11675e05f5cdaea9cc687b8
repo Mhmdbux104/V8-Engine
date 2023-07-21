@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca778e0b_f668eac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-21T09:29:05Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll evaluate whether the flags table is better than current implementation.",
+      "parentUuid": "cd4ac259_469dc156",
+      "revId": "cbc18a3e2df2b0e6c11675e05f5cdaea9cc687b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f882f0c3_19753740",
