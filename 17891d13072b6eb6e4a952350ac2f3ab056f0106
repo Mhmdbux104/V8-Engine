@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90b4b85_431ca316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-21T08:15:02Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "17891d13072b6eb6e4a952350ac2f3ab056f0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010bb3f7_374a24d7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-21T08:15:02Z",
+      "side": 1,
+      "message": "Could you add a comment above with the formula that you\u0027re using? Something like `(abs(x - y) / max(abs(x), abs(y)) \u003c max_relative_error`. \nAlso, I think I\u0027d have written `abs(x-y) \u003c max_relative_error`. Wouldn\u0027t that work?",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 62
+      },
+      "revId": "17891d13072b6eb6e4a952350ac2f3ab056f0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
