@@ -1600,6 +1600,8 @@ class Heap final {
   // Returns the amount of external memory registered since last global gc.
   V8_EXPORT_PRIVATE uint64_t AllocatedExternalMemorySinceMarkCompact() const;
 
+  std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner() const;
+
  private:
   class AllocationTrackerForDebugging;
 
@@ -1930,7 +1932,7 @@ class Heap final {
   // ===========================================================================
 
   void ScheduleMinorGCTaskIfNeeded();
-  void StartMinorMSIncrementalMarkingIfPossible();
+  V8_EXPORT_PRIVATE void StartMinorMSIncrementalMarkingIfNeeded();
   bool MinorMSSizeTaskTriggerReached() const;
 
   // ===========================================================================

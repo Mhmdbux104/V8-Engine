@@ -191,7 +191,7 @@ void Heap::SetBasicBlockProfilingData(Handle<ArrayList> list) {
   set_basic_block_profiling_data(*list);
 }
 
-class ScheduleMinorGCTaskObserver : public AllocationObserver {
+class ScheduleMinorGCTaskObserver final : public AllocationObserver {
  public:
   explicit ScheduleMinorGCTaskObserver(Heap* heap)
       : AllocationObserver(kNotUsingFixedStepSize), heap_(heap) {
@@ -200,7 +200,7 @@ class ScheduleMinorGCTaskObserver : public AllocationObserver {
         &GCEpilogueCallback, this, GCCallbacksInSafepoint::GCType::kLocal);
     AddToNewSpace();
   }
-  ~ScheduleMinorGCTaskObserver() override {
+  ~ScheduleMinorGCTaskObserver() final {
     RemoveFromNewSpace();
     heap_->main_thread_local_heap()->RemoveGCEpilogueCallback(
         &GCEpilogueCallback, this);
@@ -218,7 +218,7 @@ class ScheduleMinorGCTaskObserver : public AllocationObserver {
   }
 
   void Step(int, Address, size_t) final {
-    StepImpl();
+    heap_->ScheduleMinorGCTaskIfNeeded();
     // Remove this observer. It will be re-added after a GC.
     DCHECK(was_added_to_space_);
     heap_->new_space()->RemoveAllocationObserver(this);
@@ -246,25 +246,8 @@ class ScheduleMinorGCTaskObserver : public AllocationObserver {
     was_added_to_space_ = false;
   }
 
-  virtual void StepImpl() { heap_->ScheduleMinorGCTaskIfNeeded(); }
   Heap* heap_;
   bool was_added_to_space_ = false;
-};
-
-class MinorMSIncrementalMarkingTaskObserver final
-    : public ScheduleMinorGCTaskObserver {
- public:
-  explicit MinorMSIncrementalMarkingTaskObserver(Heap* heap)
-      : ScheduleMinorGCTaskObserver(heap) {}
-
- protected:
-  void StepImpl() final {
-    DCHECK(!heap_->incremental_marking()->IsMinorMarking());
-
-    heap_->StartMinorMSIncrementalMarkingIfPossible();
-
-    ScheduleMinorGCTaskObserver::StepImpl();
-  }
 };
 
 Heap::Heap()
@@ -1499,14 +1482,22 @@ void Heap::ScheduleMinorGCTaskIfNeeded() {
   minor_gc_job_->ScheduleTaskIfNeeded(this);
 }
 
-void Heap::StartMinorMSIncrementalMarkingIfPossible() {
+namespace {
+size_t MinorMSConcurrentMarkingTrigger(Heap* heap) {
+  return heap->new_space()->TotalCapacity() *
+         v8_flags.minor_ms_concurrent_marking_trigger / 100;
+}
+}  // namespace
+
+void Heap::StartMinorMSIncrementalMarkingIfNeeded() {
+  DCHECK(!incremental_marking()->IsMarking());
   if (v8_flags.concurrent_minor_ms_marking && !IsTearingDown() &&
-      !ShouldOptimizeForLoadTime() && !incremental_marking()->IsMarking() &&
-      incremental_marking()->CanBeStarted() && V8_LIKELY(!v8_flags.gc_global) &&
+      !ShouldOptimizeForLoadTime() && incremental_marking()->CanBeStarted() &&
+      V8_LIKELY(!v8_flags.gc_global) &&
       (new_space()->TotalCapacity() >=
        v8_flags.minor_ms_min_new_space_capacity_for_concurrent_marking_mb *
            MB) &&
-      new_space()->Size() >= MinorGCJob::YoungGenerationTaskTriggerSize(this)) {
+      new_space()->Size() >= MinorMSConcurrentMarkingTrigger(this)) {
     StartIncrementalMarking(GCFlag::kNoFlags, GarbageCollectionReason::kTask,
                             kNoGCCallbackFlags,
                             GarbageCollector::MINOR_MARK_SWEEPER);
@@ -1952,7 +1943,7 @@ int Heap::NotifyContextDisposed(bool has_dependent_context) {
   isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
   if (!isolate()->context().is_null()) {
     RemoveDirtyFinalizationRegistriesOnContext(isolate()->raw_native_context());
-    isolate()->raw_native_context().set_retained_maps(
+    isolate()->raw_native_context()->set_retained_maps(
         ReadOnlyRoots(this).empty_weak_array_list());
   }
   return ++contexts_disposed_;
@@ -2817,7 +2808,7 @@ Tagged<String> Heap::UpdateYoungReferenceInExternalStringTableEntry(
     MemoryChunk::MoveExternalBackingStoreBytes(
         ExternalBackingStoreType::kExternalString,
         Page::FromAddress((*p).ptr()), Page::FromHeapObject(new_string),
-        ExternalString::cast(new_string).ExternalPayloadSize());
+        ExternalString::cast(new_string)->ExternalPayloadSize());
     return new_string;
   }
 
@@ -3250,7 +3241,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
     DCHECK_GT(size, 2 * kTaggedSize);
     filler->set_map_after_allocation(roots.unchecked_free_space_map(),
                                      SKIP_WRITE_BARRIER);
-    FreeSpace::cast(filler).set_size(size, kRelaxedStore);
+    FreeSpace::cast(filler)->set_size(size, kRelaxedStore);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
       MemsetTagged(ObjectSlot(addr) + 2, Object(kClearedFreeMemoryValue),
                    (size / kTaggedSize) - 2);
@@ -5088,7 +5079,7 @@ void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
     HeapObjectIterator iterator(this);
     for (Tagged<HeapObject> obj = iterator.Next(); !obj.is_null();
          obj = iterator.Next()) {
-      InstanceType type = obj->map().instance_type();
+      InstanceType type = obj->map()->instance_type();
       DCHECK(0 <= type && type <= LAST_TYPE);
       stats->objects_per_type[type]++;
       stats->size_per_type[type] += obj->Size();
@@ -5602,18 +5593,7 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
 
   if (new_space()) {
     minor_gc_job_.reset(new MinorGCJob());
-    if (v8_flags.minor_ms && v8_flags.concurrent_minor_ms_marking) {
-      // TODO(v8:13012): Atomic MinorMS should not use ScavengeJob. Instead, we
-      // should schedule MinorMS tasks at a soft limit, which are used by atomic
-      // MinorMS, and to finalize concurrent MinorMS. The condition
-      // v8_flags.concurrent_minor_ms_marking can then be changed to
-      // v8_flags.minor_ms (here and at the RemoveAllocationObserver call site).
-      minor_gc_task_observer_.reset(
-          new MinorMSIncrementalMarkingTaskObserver(this));
-    } else {
-      // ScavengeJob is used by atomic MinorMS and Scavenger.
-      minor_gc_task_observer_.reset(new ScheduleMinorGCTaskObserver(this));
-    }
+    minor_gc_task_observer_.reset(new ScheduleMinorGCTaskObserver(this));
   }
 
   SetGetExternallyAllocatedMemoryInBytesCallback(ReturnNull);
@@ -5661,6 +5641,10 @@ void Heap::InitializeHashSeed() {
   }
   ReadOnlyRoots(this).hash_seed()->copy_in(
       0, reinterpret_cast<uint8_t*>(&new_hash_seed), kInt64Size);
+}
+
+std::shared_ptr<v8::TaskRunner> Heap::GetForegroundTaskRunner() const {
+  return task_runner_;
 }
 
 // static
@@ -6263,7 +6247,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
         : ObjectVisitorWithCageBases(filter->heap_), filter_(filter) {}
 
     void VisitMapPointer(HeapObject object) override {
-      MarkHeapObject(Map::unchecked_cast(object.map(cage_base())));
+      MarkHeapObject(Map::unchecked_cast(object->map(cage_base())));
     }
     void VisitPointers(HeapObject host, ObjectSlot start,
                        ObjectSlot end) override {
@@ -6805,7 +6789,7 @@ Map Heap::GcSafeMapOfHeapObject(Tagged<HeapObject> object) {
   PtrComprCageBase cage_base(isolate());
   MapWord map_word = object->map_word(cage_base, kRelaxedLoad);
   if (map_word.IsForwardingAddress()) {
-    return map_word.ToForwardingAddress(object).map(cage_base);
+    return map_word.ToForwardingAddress(object)->map(cage_base);
   }
   return map_word.ToMap();
 }
@@ -6816,7 +6800,7 @@ GcSafeCode Heap::GcSafeGetCodeFromInstructionStream(
       InstructionStream::unchecked_cast(instruction_stream);
   DCHECK(!istream.is_null());
   DCHECK(GcSafeInstructionStreamContains(istream, inner_pointer));
-  return GcSafeCode::unchecked_cast(istream.raw_code(kAcquireLoad));
+  return GcSafeCode::unchecked_cast(istream->raw_code(kAcquireLoad));
 }
 
 bool Heap::GcSafeInstructionStreamContains(Tagged<InstructionStream> istream,
@@ -6828,7 +6812,7 @@ bool Heap::GcSafeInstructionStreamContains(Tagged<InstructionStream> istream,
       OffHeapInstructionStream::TryLookupCode(isolate(), addr);
   if (Builtins::IsBuiltinId(builtin_lookup_result)) {
     // Builtins don't have InstructionStream objects.
-    DCHECK(!Builtins::IsBuiltinId(istream->code(kAcquireLoad).builtin_id()));
+    DCHECK(!Builtins::IsBuiltinId(istream->code(kAcquireLoad)->builtin_id()));
     return false;
   }
 
@@ -6871,7 +6855,7 @@ base::Optional<GcSafeCode> Heap::GcSafeTryFindCodeForInnerPointer(
 }
 
 Code Heap::FindCodeForInnerPointer(Address inner_pointer) {
-  return GcSafeFindCodeForInnerPointer(inner_pointer).UnsafeCastToCode();
+  return GcSafeFindCodeForInnerPointer(inner_pointer)->UnsafeCastToCode();
 }
 
 GcSafeCode Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {

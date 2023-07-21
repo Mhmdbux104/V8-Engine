@@ -42,9 +42,7 @@ class IncrementalMarkingJob::Task final : public CancelableTask {
 };
 
 IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
-    : heap_(heap),
-      foreground_task_runner_(V8::GetCurrentPlatform()->GetForegroundTaskRunner(
-          reinterpret_cast<v8::Isolate*>(heap->isolate()))) {
+    : heap_(heap), foreground_task_runner_(heap->GetForegroundTaskRunner()) {
   CHECK(v8_flags.incremental_marking_task);
 }
 
@@ -115,7 +113,7 @@ void IncrementalMarkingJob::Task::RunInternal() {
                                     GarbageCollectionReason::kTask,
                                     kGCCallbackScheduleIdleGarbageCollection);
     } else if (v8_flags.minor_ms && v8_flags.concurrent_minor_ms_marking) {
-      heap->StartMinorMSIncrementalMarkingIfPossible();
+      heap->StartMinorMSIncrementalMarkingIfNeeded();
     }
   }
 
