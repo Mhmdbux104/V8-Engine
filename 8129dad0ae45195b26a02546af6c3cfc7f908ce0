@@ -34,6 +34,24 @@
       "parentUuid": "3ca039a3_26014c98",
       "revId": "8129dad0ae45195b26a02546af6c3cfc7f908ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee67f2ab_fbdaff2d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-21T12:52:13Z",
+      "side": 1,
+      "message": "I think I\u0027ll stick with `kIndirect` since we use \"indirect pointer\" in many other places as well, so that should be the most recognizable",
+      "parentUuid": "92f45bae_755657b3",
+      "revId": "8129dad0ae45195b26a02546af6c3cfc7f908ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

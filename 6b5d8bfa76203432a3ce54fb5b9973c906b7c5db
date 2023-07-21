@@ -16,6 +16,24 @@
       "message": "I guess technically we don\u0027t need this since the write barrier kind is also implied by the machine representation now (`MachineRepresentation::kIndirectPointer` would imply an indirect pointer write barrier during code generation/instruction selection). But maybe it\u0027s still nice to make it explicit? Not sure, let me know if you have any preferences!",
       "revId": "6b5d8bfa76203432a3ce54fb5b9973c906b7c5db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccb24e4_a3a3ab0b",
+        "filename": "src/compiler/write-barrier-kind.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-21T12:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d01f25_4785e945",
+      "revId": "6b5d8bfa76203432a3ce54fb5b9973c906b7c5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

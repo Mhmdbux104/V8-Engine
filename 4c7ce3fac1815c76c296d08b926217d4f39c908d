@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b5d1b8_cf3dd2cc",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-21T12:52:13Z",
+      "side": 1,
+      "message": "Yeah it seems to be a bit inconsistent in this file, some methods use `const Register\u0026`, others just `Register`. I agree that it should just a an int anyway, so no real point in passing a reference. I\u0027ll change it back.",
+      "parentUuid": "2eda07d3_912d6d54",
+      "range": {
+        "startLine": 3487,
+        "startChar": 46,
+        "endLine": 3487,
+        "endChar": 61
+      },
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ccf4aac_db2b0806",
@@ -88,6 +112,24 @@
       "writtenOn": "2023-07-21T10:58:22Z",
       "side": 1,
       "message": "Same here... I think it\u0027s nicer to be uniform - ether switch all methods to oass around `const` or nothing.",
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6b7647_9f7e0bdf",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 3488,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-21T12:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccf4aac_db2b0806",
       "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b42c14_e4c71255",
+        "filename": "src/common/globals.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-21T12:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e7b63c_c5d7efec",
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37311a8a_6d0fefaa",
@@ -122,6 +182,30 @@
       "writtenOn": "2023-07-21T10:58:22Z",
       "side": 1,
       "message": "Nit: are \\ allowed in the middle of multiline comments?",
+      "range": {
+        "startLine": 325,
+        "startChar": 73,
+        "endLine": 325,
+        "endChar": 80
+      },
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81d62f9_ce78c407",
+        "filename": "src/objects/code.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-21T12:52:13Z",
+      "side": 1,
+      "message": "Ah good point, must be from `git cl format`, fixed it manually now.",
+      "parentUuid": "37311a8a_6d0fefaa",
       "range": {
         "startLine": 325,
         "startChar": 73,
