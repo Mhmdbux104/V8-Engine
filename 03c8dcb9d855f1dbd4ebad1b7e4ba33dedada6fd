@@ -22,6 +22,30 @@
       },
       "revId": "03c8dcb9d855f1dbd4ebad1b7e4ba33dedada6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5c7e81_2ba6c99c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T13:14:24Z",
+      "side": 1,
+      "message": "Please mark addressed comments as resolved.",
+      "parentUuid": "500851d8_9ae5915d",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "03c8dcb9d855f1dbd4ebad1b7e4ba33dedada6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

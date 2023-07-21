@@ -16,6 +16,46 @@
       "message": "Updated according to the comments. PTAL. Thanks!",
       "revId": "062eb1badf1cb2d03e488daaa34daf21c61501b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674af4cc_f78275c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T13:14:24Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "062eb1badf1cb2d03e488daaa34daf21c61501b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d865b091_85632615",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 14618,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T13:14:24Z",
+      "side": 1,
+      "message": "SmiFromUint32",
+      "range": {
+        "startLine": 14618,
+        "startChar": 19,
+        "endLine": 14618,
+        "endChar": 31
+      },
+      "revId": "062eb1badf1cb2d03e488daaa34daf21c61501b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
