@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9209c6_508e3281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-07-21T18:04:57Z",
+      "side": 1,
+      "message": "lgtm stamp after rebase cleared pre-existing +1s",
+      "revId": "d8803d70e0d9bf9e804824fbfcd65648c03b2e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
