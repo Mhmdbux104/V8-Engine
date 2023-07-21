@@ -16,6 +16,103 @@
       "message": "Thanks!",
       "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5e2d99_5dc0ff7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T10:58:22Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eda07d3_912d6d54",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T10:58:22Z",
+      "side": 1,
+      "message": "Here and below: Why? `Register` is a one-word value anyway...",
+      "range": {
+        "startLine": 3487,
+        "startChar": 46,
+        "endLine": 3487,
+        "endChar": 61
+      },
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccf4aac_db2b0806",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 3488,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T10:58:22Z",
+      "side": 1,
+      "message": "Same here... I think it\u0027s nicer to be uniform - ether switch all methods to oass around `const` or nothing.",
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e7b63c_c5d7efec",
+        "filename": "src/common/globals.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T10:58:22Z",
+      "side": 1,
+      "message": "Please consider defining the enum as an `enum class` to avoid polluting the global scope with such a generic names.",
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37311a8a_6d0fefaa",
+        "filename": "src/objects/code.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T10:58:22Z",
+      "side": 1,
+      "message": "Nit: are \\ allowed in the middle of multiline comments?",
+      "range": {
+        "startLine": 325,
+        "startChar": 73,
+        "endLine": 325,
+        "endChar": 80
+      },
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
