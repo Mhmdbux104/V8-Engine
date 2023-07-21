@@ -16,6 +16,23 @@
       "message": "PTAL; this might help to prevent similar bugs in the future.",
       "revId": "e2052bd152329ac0e563cc4d00a804e4b3d1ed88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fc19e6_481ae9c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-21T13:41:24Z",
+      "side": 1,
+      "message": "+Thibaud for compiler owner\u0027s LGTM.",
+      "revId": "e2052bd152329ac0e563cc4d00a804e4b3d1ed88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
