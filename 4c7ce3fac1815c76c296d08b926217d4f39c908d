@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aaf438b_04831b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-21T11:10:03Z",
+      "side": 1,
+      "message": "heap parts lgtm, thanks for changing the indirection types. This now looks much more uniform.",
+      "revId": "4c7ce3fac1815c76c296d08b926217d4f39c908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eda07d3_912d6d54",

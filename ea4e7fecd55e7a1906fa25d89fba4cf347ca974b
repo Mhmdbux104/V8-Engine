@@ -16,6 +16,24 @@
       "message": "I think we don\u0027t need to do this since we handle relocating Code object differently, but please double check that this is all that this code is trying to achieve.",
       "revId": "ea4e7fecd55e7a1906fa25d89fba4cf347ca974b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9f8a67_53ef9000",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-21T11:10:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "195752cd_7806f60e",
+      "revId": "ea4e7fecd55e7a1906fa25d89fba4cf347ca974b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

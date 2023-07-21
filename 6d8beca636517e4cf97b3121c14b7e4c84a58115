@@ -70,6 +70,24 @@
       "parentUuid": "aac80b7b_eefc6625",
       "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435cd5e7_b563a552",
+        "filename": "src/common/globals.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-21T11:10:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4c3b08ff_a261ac18",
+      "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
