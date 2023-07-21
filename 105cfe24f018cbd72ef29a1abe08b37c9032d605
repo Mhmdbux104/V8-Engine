@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f387a8dc_148451f1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:46:44Z",
+      "side": 0,
+      "message": "Leftover from the times when static class initializers weren\u0027t reparsed the same was as instance members initializers. Both positions will be set to class\u0027 body positions later.",
+      "revId": "105cfe24f018cbd72ef29a1abe08b37c9032d605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2c389e_98f95dcf",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:46:44Z",
+      "side": 0,
+      "message": "Ditto.",
+      "revId": "105cfe24f018cbd72ef29a1abe08b37c9032d605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

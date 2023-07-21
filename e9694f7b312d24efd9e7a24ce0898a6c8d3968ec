@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2061baf1_2724b638",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:46:44Z",
+      "side": 1,
+      "message": "Drive-by: just to make it possible to call `AstNode::Print(0)` from gdb without providing any Isolate.",
+      "revId": "e9694f7b312d24efd9e7a24ce0898a6c8d3968ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b3a689_f6a0cf69",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:46:44Z",
+      "side": 1,
+      "message": "This is a new string.",
+      "revId": "e9694f7b312d24efd9e7a24ce0898a6c8d3968ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73b8ed3_87e545dd",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:46:44Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "e9694f7b312d24efd9e7a24ce0898a6c8d3968ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

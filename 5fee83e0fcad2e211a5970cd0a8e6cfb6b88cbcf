@@ -69,6 +69,24 @@
       "parentUuid": "aad7dc72_53d16fa7",
       "revId": "5fee83e0fcad2e211a5970cd0a8e6cfb6b88cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecc06dd_0167b129",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T08:46:44Z",
+      "side": 1,
+      "message": "It worked with `ClassScope` but I remade the implementation again.",
+      "parentUuid": "19dbe8c7_ecb70bbb",
+      "revId": "5fee83e0fcad2e211a5970cd0a8e6cfb6b88cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
