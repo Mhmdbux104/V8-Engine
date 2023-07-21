@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb15b465_d1a9ce37",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-21T06:40:07Z",
+      "side": 1,
+      "message": "Yes, it\u0027s interesting, I\u0027d like to consider the perf loss of SmallVector in another thread.",
+      "parentUuid": "15a7819f_c3e9bb83",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1be72c22_40992909",
@@ -102,6 +120,24 @@
       "writtenOn": "2023-07-07T08:46:51Z",
       "side": 1,
       "message": "what about adding a `template \u003ctypename SrcChar\u003e` around AppendCString to avoid duplication? You could have a wrapper for `const char*` that calls the `uint8_t*` version of course.",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea68cc55_b8b82c6f",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-21T06:40:07Z",
+      "side": 1,
+      "message": "Good idea! The two AppendCString functions were ported from IncrementalStringBuilder, I changed AppendCString to template function in both json-stringifier.cc and string-builer-inl.h.",
+      "parentUuid": "1be72c22_40992909",
       "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7aa066_ed9820e7",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-21T06:40:07Z",
+      "side": 1,
+      "message": "The baseline code uses IncrementalStringBuilder::AppendCStringLiteral which do directly copy in the case of the encoding is String::ONE_BYTE_ENCODING and the literal can fit current buffer to append literals. I changed to call the new ported (from IncrementalStringBuilder) AppendCStringLiteral, the directly copy literals can improve performance more (~3%) for the micro case in Bug: v8:13955. What do you think of the new AppendCStringLiteral implementation?",
+      "parentUuid": "537ca2a2_b38687d6",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76588063_b0d1b5cf",
@@ -140,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f632c798_98897f1f",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-21T06:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76588063_b0d1b5cf",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323e64bf_b06e8b6c",
@@ -153,6 +225,24 @@
       "writtenOn": "2023-07-07T08:46:51Z",
       "side": 1,
       "message": "create a shared helper perhaps?",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f8be5f_8a16b552",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-21T06:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323e64bf_b06e8b6c",
       "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
