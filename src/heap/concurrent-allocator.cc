@@ -203,11 +203,15 @@ ConcurrentAllocator::AllocateFromSpaceFreeList(size_t min_size_in_bytes,
   // Sweeping is still in progress.
   if (owning_heap()->sweeping_in_progress()) {
     // If major sweeping is not in progress, we still try to refill the free
-    // list with old space pages that were swept by minor sweeping.
+    // list with old space pages that were swept by minor sweeping. We fallback
+    // to minor sweeping also if there was no major GC yet (i.e. epoch == 0).
     auto scope_id_for_free_list_refilling =
-        owning_heap()->major_sweeping_in_progress()
-            ? GCTracer::Scope::MC_BACKGROUND_SWEEPING
-            : GCTracer::Scope::MINOR_MS_BACKGROUND_SWEEPING;
+        (!owning_heap()->major_sweeping_in_progress() &&
+         owning_heap()->minor_sweeping_in_progress()) ||
+                (owning_heap()->tracer()->CurrentEpoch(
+                     GCTracer::Scope::MC_BACKGROUND_SWEEPING) == 0)
+            ? GCTracer::Scope::MINOR_MS_BACKGROUND_SWEEPING
+            : GCTracer::Scope::MC_BACKGROUND_SWEEPING;
     trace_flow_id = owning_heap()->sweeper()->GetTraceIdForFlowEvent(
         scope_id_for_free_list_refilling);
     // First try to refill the free-list, concurrent sweeper threads
