@@ -617,7 +617,14 @@ void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
     current_job_trace_id_.emplace(job->trace_id());
     TRACE_GC_NOTE_WITH_FLOW("Minor concurrent marking started", job->trace_id(),
                             TRACE_EVENT_FLAG_FLOW_OUT);
-    job_handle_ = V8::GetCurrentPlatform()->PostJob(priority, std::move(job));
+    if (heap_->tracer()->IsInAtomicPause()) {
+      // Concurrent marking is scheduled for parallel marking in the atomic
+      // pause.
+      job_handle_ =
+          V8::GetCurrentPlatform()->CreateJob(priority, std::move(job));
+    } else {
+      job_handle_ = V8::GetCurrentPlatform()->PostJob(priority, std::move(job));
+    }
   }
   DCHECK(job_handle_->IsValid());
 }
