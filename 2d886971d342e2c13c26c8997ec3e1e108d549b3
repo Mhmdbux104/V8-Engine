@@ -81,6 +81,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c65d75f_41f9174c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0a49cd_38e256c2",
+      "range": {
+        "startLine": 656,
+        "startChar": 6,
+        "endLine": 656,
+        "endChar": 12
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14a1f06_b2882502",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c91fc29_e9fab0af",
+      "range": {
+        "startLine": 656,
+        "startChar": 3,
+        "endLine": 656,
+        "endChar": 4
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a56e7ac5_d26ef04e",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-07-19T11:42:38Z",
       "side": 1,
       "message": "How does this work? The following `DCHECK` checks that all the predecessors are `CatchBlockBeginOp` blocks, but in the merge block there needs to be a `CatchBlockBeginOp` too?",
+      "range": {
+        "startLine": 662,
+        "startChar": 4,
+        "endLine": 662,
+        "endChar": 37
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee4a3b6_420a909d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "No, we are trying to emit a `CatchBlockBegin` into a block that used to be the `catch_block` successor but got edge-splitted into a merge. Therefore, we need to emit a phi now and can rely on the predecessor all having a `ReduceCatchBlockBegin` and nothing else. I added this as a comment :)",
+      "parentUuid": "a56e7ac5_d26ef04e",
       "range": {
         "startLine": 662,
         "startChar": 4,
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2277274_6326daa5",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb761b95_dc19f4bd",
+      "range": {
+        "startLine": 662,
+        "startChar": 3,
+        "endLine": 668,
+        "endChar": 5
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb6ad5af_196526e4",
@@ -140,6 +236,30 @@
       "writtenOn": "2023-07-19T09:45:28Z",
       "side": 1,
       "message": "Here and for the next descriptors as well: I think that you should define some Effects.",
+      "range": {
+        "startLine": 352,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d31141_51647bf0",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Hmm, why? These should not really have any side effects.",
+      "parentUuid": "bb6ad5af_196526e4",
       "range": {
         "startLine": 352,
         "startChar": 1,
@@ -220,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e39d43_003f1a5d",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Sure, I add a comment. This basically works by `__ Call` having intercepted the control flow already, so the `__ Goto` is already on the didn\u0027t throw successor block.",
+      "parentUuid": "3b2106be_1e035341",
+      "range": {
+        "startLine": 1232,
+        "startChar": 8,
+        "endLine": 1232,
+        "endChar": 44
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8e09db3_85bc5b0e",
@@ -233,6 +377,30 @@
       "writtenOn": "2023-07-19T09:45:28Z",
       "side": 1,
       "message": "Could you make this parameter a `CallOp` directly, so that we don\u0027t have to cast it inside? (this is what is already being done for other Process methods, but I couldn\u0027t do it while we had CallAndCatchException).",
+      "range": {
+        "startLine": 154,
+        "startChar": 46,
+        "endLine": 154,
+        "endChar": 62
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8373746_1fa4eea1",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e09db3_85bc5b0e",
       "range": {
         "startLine": 154,
         "startChar": 46,
@@ -266,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808d75ee_fe42cdf5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2687,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "058c8c50_e55c9044",
+      "range": {
+        "startLine": 2687,
+        "startChar": 7,
+        "endLine": 2687,
+        "endChar": 23
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45a844ce_853a6d87",
@@ -279,6 +471,30 @@
       "writtenOn": "2023-07-19T09:45:28Z",
       "side": 1,
       "message": "A CatchExceptionOp kinda has 2 successors, so naming one \"successor\" is a bit confusing imo. I could suggest `success_block`, `didnt_throw_block`, `no_exception_block`, or whatever else you like :)",
+      "range": {
+        "startLine": 2688,
+        "startChar": 9,
+        "endLine": 2688,
+        "endChar": 18
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc3c738_0382235c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "I like `didnt_throw_block` :)",
+      "parentUuid": "45a844ce_853a6d87",
       "range": {
         "startLine": 2688,
         "startChar": 9,
@@ -312,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25fa0f0a_6b205f37",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "I guess, why not. Exception catching is rather rare, so I think we can afford the extra 8 bytes.",
+      "parentUuid": "627079b8_1e09f331",
+      "range": {
+        "startLine": 2694,
+        "startChar": 2,
+        "endLine": 2694,
+        "endChar": 56
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a31a5637_b062c2b6",
@@ -325,6 +565,30 @@
       "writtenOn": "2023-07-19T09:45:28Z",
       "side": 1,
       "message": "`results_reprs` or something like that maybe?",
+      "range": {
+        "startLine": 2748,
+        "startChar": 45,
+        "endLine": 2748,
+        "endChar": 52
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf793c83_32897983",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done. I also changed it to a pointer to vector, to save 8 bytes of memory.",
+      "parentUuid": "a31a5637_b062c2b6",
       "range": {
         "startLine": 2748,
         "startChar": 45,
@@ -384,6 +648,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b66be149_71bfd417",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2754,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "How about `throwing_operation`?",
+      "parentUuid": "57a9014a_c158b76c",
+      "range": {
+        "startLine": 2754,
+        "startChar": 10,
+        "endLine": 2754,
+        "endChar": 19
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "923d80fd_6937f5bf",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 9
@@ -395,6 +683,30 @@
       "writtenOn": "2023-07-19T09:45:28Z",
       "side": 1,
       "message": "Is this correct for the StructuralOptimizationReducer, which uses InlineOp rather than CloneAndInlineBlock (which means that it wasn\u0027t doing this SetOrigin before this change)?\n(I don\u0027t think that we have a great test coverage for it, so I wouldn\u0027t necessarily interpret \"it passed the dry-run\" as \"it\u0027s correct\")",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcdafbf_fe5b6985",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "The main purpose of `SetOrigin` is to provide the correct origin block for phi creation, which doesn\u0027t apply for the structural optimization reducer as it emits a `Switch` instead of a `Goto` after inlining anyway. In general, the new placement of `SetOrigin` should make `InlineOp` easier and safer to use.",
+      "parentUuid": "923d80fd_6937f5bf",
       "range": {
         "startLine": 269,
         "startChar": 4,
@@ -430,6 +742,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c7b9bd2_c94cb16c",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "I added a macro list for throwing operations so that I could auto-generate this switch. wdyt?",
+      "parentUuid": "76cbbd69_85908a74",
+      "range": {
+        "startLine": 502,
+        "startChar": 4,
+        "endLine": 502,
+        "endChar": 29
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd60962d_dbbd1b44",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 9
@@ -441,6 +777,30 @@
       "writtenOn": "2023-07-19T09:45:28Z",
       "side": 1,
       "message": "Could you `DCHECK` that `*it` is a DidntThrowOp?",
+      "range": {
+        "startLine": 523,
+        "startChar": 32,
+        "endLine": 523,
+        "endChar": 35
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7c1eda_13c913f8",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd60962d_dbbd1b44",
       "range": {
         "startLine": 523,
         "startChar": 32,
@@ -476,6 +836,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ad19cf0_6300710e",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "I think it\u0027s correct. It returns false if the non-exceptional control flow after the call is unreachable. In this case, the block really became unreachable and we shouldn\u0027t emit it.",
+      "parentUuid": "b771e3b2_8c3a9487",
+      "range": {
+        "startLine": 524,
+        "startChar": 8,
+        "endLine": 524,
+        "endChar": 34
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08e3ad6b_c67a31d4",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 9
@@ -487,6 +871,30 @@
       "writtenOn": "2023-07-19T09:45:28Z",
       "side": 1,
       "message": "InlineOp has a clear warning that it should not be called on operations that are visited multiple times. Here, it\u0027s fine because the `successor` block is actually never visited besides here (because it has no predecessor, since we are on its sole predecessor and we are not Branching/Gotoing to it), but I think that a comment stating this would be useful.",
+      "range": {
+        "startLine": 529,
+        "startChar": 23,
+        "endLine": 529,
+        "endChar": 31
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbac589b_e6de7010",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08e3ad6b_c67a31d4",
       "range": {
         "startLine": 529,
         "startChar": 23,
@@ -520,6 +928,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1784e98c_8af2392d",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3da19c_5d6cfe9e",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 5
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77380ebb_82d61d06",
@@ -543,6 +975,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9bff58_de17e5d4",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77380ebb_82d61d06",
+      "range": {
+        "startLine": 1289,
+        "startChar": 2,
+        "endLine": 1289,
+        "endChar": 8
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f91be1d_3c2a4c1f",
@@ -556,6 +1012,30 @@
       "writtenOn": "2023-07-19T11:42:38Z",
       "side": 1,
       "message": "Same here, I don\u0027t like that throwing operations need to be places here. Can we put this somewhere else? One solution (although not necessarily the best) could be to use a static constant on the Operation to distinguish throwing operations.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 71
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2629a7c_0fc1604b",
+        "filename": "src/compiler/turboshaft/value-numbering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-21T13:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f91be1d_3c2a4c1f",
       "range": {
         "startLine": 92,
         "startChar": 0,
