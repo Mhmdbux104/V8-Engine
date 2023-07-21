@@ -591,10 +591,10 @@ class V8_EXPORT_PRIVATE GCTracer {
   v8::metrics::GarbageCollectionFullMainThreadBatchedIncrementalSweep
       incremental_sweep_batched_events_;
 
-  mutable base::Mutex background_counter_mutex_;
-  BackgroundCounter background_counter_[Scope::NUMBER_OF_SCOPES];
+  mutable base::Mutex background_scopes_mutex_;
+  base::TimeDelta background_scopes_[Scope::NUMBER_OF_SCOPES];
 
-  size_t concurrent_gc_time_ = 0;
+  base::TimeDelta concurrent_gc_time_;
 
   FRIEND_TEST(GCTracerTest, AllocationThroughput);
   FRIEND_TEST(GCTracerTest, BackgroundScavengerScope);
