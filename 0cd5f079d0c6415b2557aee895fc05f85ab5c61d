@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6f6aee_4ecb9430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T12:27:40Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "0cd5f079d0c6415b2557aee895fc05f85ab5c61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d31880c_801eea31",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-21T12:27:40Z",
+      "side": 1,
+      "message": "Please add a comment about the issue with `NewJSObjectFromMap`",
+      "revId": "0cd5f079d0c6415b2557aee895fc05f85ab5c61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
