@@ -6,6 +6,7 @@
 
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <sstream>
 
@@ -89,9 +90,11 @@
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/instruction-selection-phase.h"
 #include "src/compiler/turboshaft/machine-lowering-phase.h"
+#include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/optimize-phase.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/recreate-schedule-phase.h"
+#include "src/compiler/turboshaft/sidetable.h"
 #include "src/compiler/turboshaft/simplify-tf-loops.h"
 #include "src/compiler/turboshaft/store-store-elimination-phase.h"
 #include "src/compiler/turboshaft/tracing.h"
@@ -4084,8 +4087,6 @@ bool PipelineImpl::SelectInstructionsTurboshaft(
   auto call_descriptor = linkage->GetIncomingDescriptor();
   PipelineData* turbofan_data = this->data_;
 
-  turboshaft_scope->Value().InitializeInstructionSequence(call_descriptor);
-
   // Depending on which code path led us to this function, the frame may or
   // may not have been initialized. If it hasn't yet, initialize it now.
   if (!turbofan_data->frame()) {
@@ -4093,7 +4094,8 @@ bool PipelineImpl::SelectInstructionsTurboshaft(
   }
   // Select and schedule instructions covering the scheduled graph.
   if (base::Optional<BailoutReason> bailout =
-          Run<turboshaft::InstructionSelectionPhase>(linkage)) {
+          Run<turboshaft::InstructionSelectionPhase>(call_descriptor,
+                                                     linkage)) {
     info()->AbortOptimization(*bailout);
     turbofan_data->EndPhaseKind();
     return false;

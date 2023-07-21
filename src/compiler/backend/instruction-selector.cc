@@ -115,7 +115,7 @@ InstructionSelectorT<Adapter>::SelectInstructions() {
   Adapter::InitializeAdapter(schedule_);
 
   // Mark the inputs of all phis in loop headers as used.
-  block_range_t blocks = this->rpo_order(schedule());
+  const block_range_t& blocks = this->rpo_order(schedule());
   for (const block_t block : blocks) {
     if (!this->IsLoopHeader(block)) continue;
     DCHECK_LE(2u, this->PredecessorCount(block));
@@ -2156,7 +2156,8 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitProjection(
       DCHECK_EQ(1u, projection.index);
       MarkAsUsed(projection.input());
     }
-  } else if (value_op.Is<turboshaft::CallOp>()) {
+  } else if (value_op.Is<turboshaft::CallOp>() ||
+             value_op.Is<turboshaft::CallAndCatchExceptionOp>()) {
     // Nothing to do for calls.
   } else {
     UNIMPLEMENTED();
@@ -2706,8 +2707,7 @@ void InstructionSelectorT<Adapter>::VisitRetain(node_t node) {
 }
 
 template <>
-void InstructionSelectorT<TurboshaftAdapter>::VisitControl(
-    turboshaft::Block* block) {
+void InstructionSelectorT<TurboshaftAdapter>::VisitControl(block_t block) {
   using namespace turboshaft;  // NOLINT(build/namespaces)
 #ifdef DEBUG
   // SSA deconstruction requires targets of branches not to have phis.
@@ -4217,7 +4217,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
     case Opcode::kUnreachable:
     case Opcode::kDeoptimize:
     case Opcode::kSwitch:
+    case Opcode::kCallAndCatchException:
       // Those are already handled in VisitControl.
+      DCHECK(op.IsBlockTerminator());
       break;
     case Opcode::kParameter: {
       // Parameters should always be scheduled to the first block.

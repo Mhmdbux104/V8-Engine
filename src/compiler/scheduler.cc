@@ -9,6 +9,7 @@
 #include "src/base/iterator.h"
 #include "src/builtins/profile-data-reader.h"
 #include "src/codegen/tick-counter.h"
+#include "src/compiler/backend/instruction-selector-adapter.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/control-equivalence.h"
 #include "src/compiler/graph.h"
@@ -1142,7 +1143,6 @@ BasicBlockVector* Scheduler::ComputeSpecialRPO(Zone* zone, Schedule* schedule) {
   numberer.PrintAndVerifySpecialRPO();
   return schedule->rpo_order();
 }
-
 
 void Scheduler::ComputeSpecialRPONumbering() {
   TRACE("--- COMPUTING SPECIAL RPO ----------------------------------\n");

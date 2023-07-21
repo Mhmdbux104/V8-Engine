@@ -61,6 +61,7 @@ struct TurbofanAdapter {
   using inputs_t = Node::Inputs;
   using opcode_t = IrOpcode::Value;
   using id_t = uint32_t;
+  using block_schedule_t = const nullptr_t;
 
   class ConstantView {
    public:

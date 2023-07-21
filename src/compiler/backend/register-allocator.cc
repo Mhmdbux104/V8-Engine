@@ -63,6 +63,9 @@ void LiveRangeBoundArray::Initialize(Zone* zone, TopLevelLiveRange* range) {
   for (LiveRange* i = range; i != nullptr; i = i->next(), ++curr, ++length_) {
     new (curr) LiveRangeBound(i, i->spilled());
   }
+  DCHECK(std::is_sorted(
+      start_, start_ + length_,
+      [](const auto& l, const auto& r) { return l.start_ < r.start_; }));
 }
 
 LiveRangeBound* LiveRangeBoundArray::Find(

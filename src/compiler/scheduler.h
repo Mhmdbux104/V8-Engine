@@ -24,6 +24,10 @@ class ControlEquivalence;
 class Graph;
 class SpecialRPONumberer;
 
+namespace turboshaft {
+class Graph;
+}
+
 // Computes a schedule from a graph, placing nodes into basic blocks and
 // ordering the basic blocks in the special RPO order.
 class V8_EXPORT_PRIVATE Scheduler {
@@ -40,6 +44,7 @@ class V8_EXPORT_PRIVATE Scheduler {
 
   // Compute the RPO of blocks in an existing schedule.
   static BasicBlockVector* ComputeSpecialRPO(Zone* zone, Schedule* schedule);
+  static void ComputeSpecialRPO(Zone* zone, turboshaft::Graph* graph);
 
   // Computes the dominator tree on an existing schedule that has RPO computed.
   static void GenerateDominatorTree(Schedule* schedule);
