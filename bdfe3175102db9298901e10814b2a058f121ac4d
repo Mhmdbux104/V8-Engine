@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b2b4b2_63c7d574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T12:46:36Z",
+      "side": 1,
+      "message": "PTAL. This is the first step to explicit truncation. After https://crrev.com/c/4701430 I\u0027ll try to add a reducer for JS to add explicit truncations to JS as well and then enforce that truncations are always explicit.\n\nThe JS work however shouldn\u0027t block us from making progress on the wasm side. (As we already crash on implicit truncations in the int64 lowering, it shouldn\u0027t be an issue that there is a potential risk of running JS reducers on the wasm pipeline (which I think we don\u0027t do yet) that could potentially introduce new implicit truncations.)",
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd18f09_3cb5342f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-21T12:46:36Z",
+      "side": 1,
+      "message": "This is needed because the `Word64Shift[...]` operations expect `ConstOrV\u003cWord64\u003e` when using the `DECL_SINGLE_REP_BINOP_V` macro, even though the operation itself expects a `Word32` as rhs.\n(Strictly speaking it **will** be needed once we assert that truncations are explicit.)",
+      "range": {
+        "startLine": 844,
+        "startChar": 8,
+        "endLine": 844,
+        "endChar": 31
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
