@@ -416,6 +416,7 @@ v8_source_set("v8_unittests_sources") {
     "objects/feedback-vector-unittest.cc",
     "objects/global-object-unittest.cc",
     "objects/hashcode-unittest.cc",
+    "objects/inobject-slack-tracking-unittest.cc",
     "objects/intl-unittest.cc",
     "objects/managed-unittest.cc",
     "objects/modules-unittest.cc",
