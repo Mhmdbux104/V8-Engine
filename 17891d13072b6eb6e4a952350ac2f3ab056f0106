@@ -39,6 +39,30 @@
       },
       "revId": "17891d13072b6eb6e4a952350ac2f3ab056f0106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2d75f9_a2280602",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-21T08:30:18Z",
+      "side": 1,
+      "message": "The latter is the absolute error. Say you have `1.010203040506e+32` and `1.010203040507e+32` then `abs(x-y) \u003c eps` doesn\u0027t help, but the `eps` must be relative to the size of the values, that\u0027s why the `abs(x - y)` is divided by the size of the values.",
+      "parentUuid": "010bb3f7_374a24d7",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 62
+      },
+      "revId": "17891d13072b6eb6e4a952350ac2f3ab056f0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
