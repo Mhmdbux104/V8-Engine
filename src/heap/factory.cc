@@ -2612,6 +2612,7 @@ Handle<JSObject> Factory::NewJSObject(Handle<JSFunction> constructor,
                                       AllocationType allocation) {
   JSFunction::EnsureHasInitialMap(constructor);
   Handle<Map> map(constructor->initial_map(), isolate());
+  DCHECK(!map->is_dictionary_map());
   return NewJSObjectFromMap(map, allocation);
 }
 
