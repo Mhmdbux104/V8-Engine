@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d43582e_bfbd70d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-21T11:06:16Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "c5500f9d99aa132413025045dc2e7cc4ce4b1ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ad074a_a01a8619",
+        "filename": "src/heap/gc-tracer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-21T11:06:16Z",
+      "side": 1,
+      "message": "This is where we actually record the time which I intentionally left unchanged in this CL.",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 130,
+        "endChar": 29
+      },
+      "revId": "c5500f9d99aa132413025045dc2e7cc4ce4b1ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
