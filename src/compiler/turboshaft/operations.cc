@@ -37,6 +37,8 @@ namespace v8::internal::compiler::turboshaft {
 
 void Print(const Operation& op) { std::cout << op << "\n"; }
 
+Zone* get_zone(Graph* graph) { return graph->graph_zone(); }
+
 bool AllowImplicitRepresentationChange(RegisterRepresentation actual_rep,
                                        RegisterRepresentation expected_rep) {
   if (actual_rep == expected_rep) {
