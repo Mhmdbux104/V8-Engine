@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd1ad35_e245bfa4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-21T23:49:00Z",
+      "side": 1,
+      "message": "reached",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "9d1d61a8945e9e9a9226ae874105753ed547fbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb58458_cb1718c9",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-21T23:49:00Z",
+      "side": 1,
+      "message": "\"those that did not\"",
+      "revId": "9d1d61a8945e9e9a9226ae874105753ed547fbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcda589_82350a29",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-21T23:49:00Z",
+      "side": 1,
+      "message": "This logic seems brittle to me and I don\u0027t fully understand -- why can\u0027t Date.toLocale*String requests be cached? Might other things call with `RequiredOption::kAny` and `DefaultsOption::kDate` in the future?",
+      "revId": "9d1d61a8945e9e9a9226ae874105753ed547fbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8d3fd3_8803ada8",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-21T23:49:00Z",
+      "side": 1,
+      "message": "Since all the fields are known ahead of time, please use a `base::BitField` instead of these macros.",
+      "revId": "9d1d61a8945e9e9a9226ae874105753ed547fbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
