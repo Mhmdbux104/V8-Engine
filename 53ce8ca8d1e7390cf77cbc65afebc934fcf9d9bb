@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8299b69a_afb103b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-21T18:48:13Z",
+      "side": 1,
+      "message": "Concretely, I\u0027m trying to understand why there\u0027s logic in this CL with remembering the separator character, but #126 doesn\u0027t do any of that.",
+      "parentUuid": "22a40cfb_13b636ca",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0edce9a8_8f17485b",
         "filename": "src/objects/js-duration-format.cc",
         "patchSetId": 10
@@ -138,6 +156,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f415b1ab_63b7b11c",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 7
+      },
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbf0e12_1f980757",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-21T18:48:13Z",
+      "side": 1,
+      "message": "I meant just `struct Part { ... };`, not `typedef struct Part { ... } Part;`.",
+      "parentUuid": "753e80a0_742a48b0",
       "range": {
         "startLine": 531,
         "startChar": 0,
@@ -261,6 +303,24 @@
       "side": 1,
       "message": "They are not mutually exclusive, the FormattedValue is always there and needed for both Format functions. But for the FormattedListToJSArray, the information stored inside the FormattedValue is not enough to produce the desired output so we also need the std::vector to pass in additional information which is not needed and ignored in FormattedToString.",
       "parentUuid": "fb5b1b45_5ce2c2fe",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac17ff8_a4e56b45",
+        "filename": "src/objects/js-duration-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-21T18:48:13Z",
+      "side": 1,
+      "message": "Ah, okay. In that case please document that (the condition under which the `std::vector` is used) in a comment.",
+      "parentUuid": "fe04cf8d_98dbd544",
       "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
