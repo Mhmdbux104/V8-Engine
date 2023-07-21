@@ -773,7 +773,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   inline void WriteBoundedSizeField(size_t offset, size_t value);
 
   //
-  // ExternalPointer_t field accessors.
+  // ExternalPointer field accessors.
   //
   template <ExternalPointerTag tag>
   inline void InitExternalPointerField(size_t offset, Isolate* isolate,
@@ -793,12 +793,18 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   inline void ResetLazilyInitializedExternalPointerField(size_t offset);
 
   //
+  // IndirectPointer field accessors.
+  //
+  inline Object ReadIndirectPointerField(size_t offset) const;
+
+  //
   // CodePointer field accessors.
   //
-  inline void InitCodePointerField(size_t offset, Isolate* isolate,
-                                   Address value);
-  inline Address ReadCodePointerField(size_t offset) const;
-  inline void WriteCodePointerField(size_t offset, Address value);
+  inline void InitCodePointerTableEntryField(size_t offset, Isolate* isolate,
+                                             Code owning_code,
+                                             Address entrypoint);
+  inline Address ReadCodeEntrypointField(size_t offset) const;
+  inline void WriteCodeEntrypointField(size_t offset, Address value);
 
   // If the receiver is the JSGlobalObject, the store was contextual. In case
   // the property did not exist yet on the global object itself, we have to
