@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ce75ef_7d0c853e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-21T16:17:29Z",
+      "side": 1,
+      "message": "ptal.\n\nThis bug was revealed by adding the flow events for tracing, but it affects accounting for ToT regardless of tracing. Bottom line is we could be associating the sweeping slices in the concurrent allocator with a cycle that was just finalized.\nRoot cause is because we finalize sweeping before entering a safepoint, but I don\u0027t think we should change that since only accounting/tracing is affected. There is no correctness issue.\nAn alternative fix for the crash would be to not let concurrent allocators refill the freelist with pages from minor sweeping, but the potential \"benign\" race (of creating a scope for a cycle that was finalized on the main thread) remains nonetheless.\nSince the race remains, I think we can just go with the fix here that solves the CHECK failure and keep letting concurrent allocators use all possible pages.",
+      "revId": "91117d0eaff40be4ecd42c40b185a7bb7d931c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
