@@ -277,6 +277,8 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
     return Just(!source->IsString() || String::cast(*source).length() == 0);
   }
 
+  DCHECK(!target->map().is_dictionary_map());
+
   // If the target is deprecated, the object will be updated on first store. If
   // the source for that store equals the target, this will invalidate the
   // cached representation of the source. Preventively upgrade the target.
@@ -410,10 +412,12 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
     PropertiesEnumerationMode mode,
     const base::ScopedVector<Handle<Object>>* excluded_properties,
     bool use_set) {
-  Maybe<bool> fast_assign =
-      FastAssign(isolate, target, source, mode, excluded_properties, use_set);
-  if (fast_assign.IsNothing()) return Nothing<bool>();
-  if (fast_assign.FromJust()) return Just(true);
+  if (!target->map().is_dictionary_map()) {
+    Maybe<bool> fast_assign =
+        FastAssign(isolate, target, source, mode, excluded_properties, use_set);
+    if (fast_assign.IsNothing()) return Nothing<bool>();
+    if (fast_assign.FromJust()) return Just(true);
+  }
 
   Handle<JSReceiver> from = Object::ToObject(isolate, source).ToHandleChecked();
 

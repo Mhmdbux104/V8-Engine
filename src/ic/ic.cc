@@ -3130,7 +3130,7 @@ enum class FastCloneObjectMode {
 FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, int flags,
                                        Isolate* isolate) {
   DisallowGarbageCollection no_gc;
-  if (flags & ObjectLiteral::kHasNullPrototype) {
+  if (flags & ObjectLiteral::kHasNullPrototype && map->prototype().IsNull()) {
     return FastCloneObjectMode::kDifferentMap;
   }
   if (!map->IsJSObjectMap()) {
@@ -3187,7 +3187,10 @@ bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
   // the same binary layout.
   if (source_map->instance_type() != JS_OBJECT_TYPE ||
       target_map->instance_type() != JS_OBJECT_TYPE ||
-      source_map->instance_size() < target_map->instance_size()) {
+      source_map->instance_size() < target_map->instance_size() ||
+      !source_map->OnlyHasSimpleProperties() ||
+      !target_map->OnlyHasSimpleProperties() ||
+      source_map->prototype().IsNull() || target_map->prototype().IsNull()) {
     return false;
   }
   if (target_map->instance_size() > source_map->instance_size()) {
@@ -3211,6 +3214,7 @@ bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
   }
   DescriptorArray descriptors = source_map->instance_descriptors();
   DescriptorArray target_descriptors = target_map->instance_descriptors();
+  DCHECK_GE(descriptors.Size(), target_descriptors.Size());
   for (InternalIndex i : target_map->IterateOwnDescriptors()) {
     PropertyDetails details = descriptors.GetDetails(i);
     PropertyDetails target_details = target_descriptors.GetDetails(i);
@@ -3242,8 +3246,13 @@ static MaybeHandle<JSObject> CloneObjectSlowPath(Isolate* isolate,
                      source_map.UnusedInObjectProperties();
     Handle<Map> map = isolate->factory()->ObjectLiteralMapFromCache(
         isolate->native_context(), properties);
-    new_object = isolate->factory()->NewJSObjectFromMap(map);
-  } else {
+    // TODO(olivf, chrome:1204540) Support dictionary maps in
+    // SetOrCopyDataProperties.
+    if (!map->is_dictionary_map()) {
+      new_object = isolate->factory()->NewJSObjectFromMap(map);
+    }
+  }
+  if (new_object.is_null()) {
     Handle<JSFunction> constructor(isolate->native_context()->object_function(),
                                    isolate);
     new_object = isolate->factory()->NewJSObject(constructor);
@@ -3308,6 +3317,8 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
                                    isolate);
             if (CanFastCloneObjectWithDifferentMaps(source_map, result_map,
                                                     isolate)) {
+              DCHECK(result_map->OnlyHasSimpleProperties());
+              DCHECK(!result_map->prototype().IsNull());
               nexus.ConfigureCloneObject(source_map,
                                          MaybeObjectHandle(result_map));
             } else {
