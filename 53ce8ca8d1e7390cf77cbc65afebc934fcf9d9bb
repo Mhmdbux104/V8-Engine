@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f1e018_4fda5c72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-22T00:02:48Z",
+      "side": 1,
+      "message": "Got it, thanks for the explanation.",
+      "parentUuid": "6e9530b7_7df021a9",
+      "revId": "53ce8ca8d1e7390cf77cbc65afebc934fcf9d9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0edce9a8_8f17485b",
