@@ -424,6 +424,34 @@ uintptr_t ArrayIndexOfIncludesDouble(Address array_start, uintptr_t array_len,
       array_start, array_len, from_index, search_element);
 }
 
+// These functions are helpers to wrap the results of the search functions
+// as Smis or return booleans for ease of use by turbofan.
+Address ArrayIndexOfIncludesSmiOrObjectSmiWrapped(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, uintptr_t only_include, Address const_true,
+    Address const_false) {
+  uintptr_t result = ArrayIndexOfIncludesSmiOrObject(
+      array_start, array_len, from_index, search_element);
+  Smi smi_wrap = Smi::FromIntptr(result);
+  if (only_include == 1) {
+    return smi_wrap.value() == -1 ? const_false : const_true;
+  }
+  return Smi::FromIntptr(result).ptr();
+}
+
+Address ArrayIndexOfIncludesDoubleSmiWrapped(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, uintptr_t only_include, Address const_true,
+    Address const_false) {
+  uintptr_t result = ArrayIndexOfIncludesDouble(array_start, array_len,
+                                                from_index, search_element);
+  Smi smi_wrap = Smi::FromIntptr(result);
+  if (only_include == 1) {
+    return smi_wrap.value() == -1 ? const_false : const_true;
+  }
+  return Smi::FromIntptr(result).ptr();
+}
+
 #ifdef NEON64
 #undef NEON64
 #endif

@@ -420,13 +420,33 @@ TNode<String> JSGraphAssembler::StringSubstring(TNode<String> string,
       simplified()->StringSubstring(), string, from, to, effect(), control()));
 }
 
+TNode<Boolean> JSGraphAssembler::ObjectIsBigInt(TNode<Object> value) {
+  return AddNode<Boolean>(
+      graph()->NewNode(simplified()->ObjectIsBigInt(), value));
+}
+
 TNode<Boolean> JSGraphAssembler::ObjectIsCallable(TNode<Object> value) {
   return AddNode<Boolean>(
       graph()->NewNode(simplified()->ObjectIsCallable(), value));
 }
 
+TNode<Boolean> JSGraphAssembler::ObjectIsFiniteNumber(TNode<Object> value) {
+  return AddNode<Boolean>(
+      graph()->NewNode(simplified()->ObjectIsFiniteNumber(), value));
+}
+
+TNode<Boolean> JSGraphAssembler::ObjectIsNumber(TNode<Object> value) {
+  return AddNode<Boolean>(
+      graph()->NewNode(simplified()->ObjectIsNumber(), value));
+}
+
 TNode<Boolean> JSGraphAssembler::ObjectIsSmi(TNode<Object> value) {
   return AddNode<Boolean>(graph()->NewNode(simplified()->ObjectIsSmi(), value));
+}
+
+TNode<Boolean> JSGraphAssembler::ObjectIsString(TNode<Object> value) {
+  return AddNode<Boolean>(
+      graph()->NewNode(simplified()->ObjectIsString(), value));
 }
 
 TNode<Boolean> JSGraphAssembler::ObjectIsUndetectable(TNode<Object> value) {
@@ -442,6 +462,10 @@ Node* JSGraphAssembler::CheckIf(Node* cond, DeoptimizeReason reason) {
 TNode<Boolean> JSGraphAssembler::NumberIsFloat64Hole(TNode<Number> value) {
   return AddNode<Boolean>(
       graph()->NewNode(simplified()->NumberIsFloat64Hole(), value));
+}
+
+TNode<Boolean> JSGraphAssembler::NumberIsNaN(TNode<Number> value) {
+  return AddNode<Boolean>(graph()->NewNode(simplified()->NumberIsNaN(), value));
 }
 
 TNode<Boolean> JSGraphAssembler::ToBoolean(TNode<Object> value) {
@@ -480,6 +504,10 @@ Node* JSGraphAssembler::StringCharCodeAt(TNode<String> string,
                                          TNode<Number> position) {
   return AddNode(graph()->NewNode(simplified()->StringCharCodeAt(), string,
                                   position, effect(), control()));
+}
+
+Node* JSGraphAssembler::StringEqual(TNode<String> lhs, TNode<String> rhs) {
+  return AddNode(graph()->NewNode(simplified()->StringEqual(), lhs, rhs));
 }
 
 TNode<String> JSGraphAssembler::StringFromSingleCharCode(TNode<Number> code) {

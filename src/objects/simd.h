@@ -20,6 +20,16 @@ uintptr_t ArrayIndexOfIncludesDouble(Address array_start, uintptr_t array_len,
                                      uintptr_t from_index,
                                      Address search_element);
 
+Address ArrayIndexOfIncludesSmiOrObjectSmiWrapped(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, uintptr_t only_include, Address const_true,
+    Address const_false);
+
+Address ArrayIndexOfIncludesDoubleSmiWrapped(
+    Address array_start, uintptr_t array_len, uintptr_t from_index,
+    Address search_element, uintptr_t only_include, Address const_true,
+    Address const_false);
+
 }  // namespace internal
 }  // namespace v8
 

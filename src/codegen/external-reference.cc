@@ -1220,6 +1220,10 @@ FUNCTION_REFERENCE(string_to_array_index_function, String::ToArrayIndex)
 FUNCTION_REFERENCE(array_indexof_includes_smi_or_object,
                    ArrayIndexOfIncludesSmiOrObject)
 FUNCTION_REFERENCE(array_indexof_includes_double, ArrayIndexOfIncludesDouble)
+FUNCTION_REFERENCE(array_indexof_includes_smi_or_object_smi_wrapped,
+                   ArrayIndexOfIncludesSmiOrObjectSmiWrapped)
+FUNCTION_REFERENCE(array_indexof_includes_double_smi_wrapped,
+                   ArrayIndexOfIncludesDoubleSmiWrapped)
 
 static Address LexicographicCompareWrapper(Isolate* isolate, Address smi_x,
                                            Address smi_y) {

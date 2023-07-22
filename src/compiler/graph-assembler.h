@@ -1014,11 +1014,16 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
   TNode<Number> NumberFloor(TNode<Number> value);
   TNode<String> StringSubstring(TNode<String> string, TNode<Number> from,
                                 TNode<Number> to);
+  TNode<Boolean> ObjectIsBigInt(TNode<Object> value);
   TNode<Boolean> ObjectIsCallable(TNode<Object> value);
+  TNode<Boolean> ObjectIsFiniteNumber(TNode<Object> value);
+  TNode<Boolean> ObjectIsNumber(TNode<Object> value);
   TNode<Boolean> ObjectIsSmi(TNode<Object> value);
+  TNode<Boolean> ObjectIsString(TNode<Object> value);
   TNode<Boolean> ObjectIsUndetectable(TNode<Object> value);
   Node* CheckIf(Node* cond, DeoptimizeReason reason);
   TNode<Boolean> NumberIsFloat64Hole(TNode<Number> value);
+  TNode<Boolean> NumberIsNaN(TNode<Number> value);
   TNode<Boolean> ToBoolean(TNode<Object> value);
   TNode<Object> ConvertTaggedHoleToUndefined(TNode<Object> value);
   TNode<FixedArrayBase> MaybeGrowFastElements(ElementsKind kind,
@@ -1028,6 +1033,7 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
                                               TNode<Number> new_length,
                                               TNode<Number> old_length);
   Node* StringCharCodeAt(TNode<String> string, TNode<Number> position);
+  Node* StringEqual(TNode<String> lhs, TNode<String> rhs);
   TNode<String> StringFromSingleCharCode(TNode<Number> code);
   TNode<Object> DoubleArrayMax(TNode<JSArray> array);
   TNode<Object> DoubleArrayMin(TNode<JSArray> array);
