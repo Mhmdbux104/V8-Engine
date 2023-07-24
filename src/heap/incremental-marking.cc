@@ -347,7 +347,8 @@ void IncrementalMarking::StartMarkingMajor() {
     MarkRoots();
   }
 
-  if (v8_flags.concurrent_marking && !heap_->IsTearingDown()) {
+  if (v8_flags.concurrent_marking && !heap_->IsTearingDown() &&
+      heap_->mark_compact_collector()->UseBackgroundThreadsInCycle()) {
     heap_->concurrent_marking()->ScheduleJob(GarbageCollector::MARK_COMPACTOR);
   }
 
@@ -912,7 +913,8 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
     embedder_duration = EmbedderStep(max_embedder_duration);
   }
 
-  if (v8_flags.concurrent_marking) {
+  if (v8_flags.concurrent_marking &&
+      heap_->mark_compact_collector()->UseBackgroundThreadsInCycle()) {
     local_marking_worklists()->ShareWork();
     heap_->concurrent_marking()->RescheduleJobIfNeeded(
         GarbageCollector::MARK_COMPACTOR);
