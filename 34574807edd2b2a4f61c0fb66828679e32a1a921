@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32973b90_d1154a19",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4517,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-07-24T09:58:08Z",
+      "side": 1,
+      "message": "Right. This shouldn\u0027t be here. Removed.",
+      "parentUuid": "05528775_e6a47459",
+      "range": {
+        "startLine": 4517,
+        "startChar": 12,
+        "endLine": 4517,
+        "endChar": 49
+      },
+      "revId": "34574807edd2b2a4f61c0fb66828679e32a1a921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9d04ef0_b3e04029",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-24T09:36:11Z",
       "side": 1,
       "message": "What about checking that the popcount for kThinStringTagBit is 1? Because if it\u0027s not the case (\u003d popcount is 0, or is more than 1), using a Test instruction would be wrong.",
+      "range": {
+        "startLine": 4523,
+        "startChar": 26,
+        "endLine": 4523,
+        "endChar": 48
+      },
+      "revId": "34574807edd2b2a4f61c0fb66828679e32a1a921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb45318_6558540d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4523,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-07-24T09:58:08Z",
+      "side": 1,
+      "message": "Good point.\nI was relying on https://crsrc.org/c/v8/src/objects/instance-type.h;drc\u003d7a6bd52d726bdf193b70f04ba1d1fdbe59b23448;l\u003d43\nBut better to check it were we use it as well.\nChanged all the static_asserts.",
+      "parentUuid": "d9d04ef0_b3e04029",
       "range": {
         "startLine": 4523,
         "startChar": 26,
