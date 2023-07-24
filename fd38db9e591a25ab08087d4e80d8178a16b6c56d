@@ -160,6 +160,24 @@
       "parentUuid": "3b2641ce_6f3920c3",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0771aaa_b90fb6aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-24T14:46:33Z",
+      "side": 1,
+      "message": "Got it thank you very much I shall investigate \nso to summarise \n- Check if lowering the simd threshold is helpful! (what benchmarks would you suggest would running the naive one I have be useful? or should i run the jetstream one (any ways to run it multiple times automated))\n- Check if inlining is actually helpful \nalso i wonder if its possible to do that constant folding thing then maybe there would be some benefit? or possibly would make the code more messy ig nonetheless i shall investigate 🔬 thank you very much and happy vacation 🥳",
+      "parentUuid": "788074a5_5fa09aa4",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
