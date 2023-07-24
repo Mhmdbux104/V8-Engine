@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d0e0db_02ec6290",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-24T23:24:24Z",
+      "side": 1,
+      "message": "Done and linked.",
+      "parentUuid": "f7ac478f_730ec401",
+      "revId": "98f03e5a661dd23dfb5bde650b4b75591ba6fda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0251b112_2e4dddba",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-24T20:48:36Z",
       "side": 1,
       "message": "What does this function do and why do we need it? Maybe adding a comment can help to understand.",
+      "range": {
+        "startLine": 724,
+        "startChar": 12,
+        "endLine": 724,
+        "endChar": 43
+      },
+      "revId": "98f03e5a661dd23dfb5bde650b4b75591ba6fda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4032d0ba_f00b0f12",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-24T23:24:24Z",
+      "side": 1,
+      "message": "I lifted the comment from the call site to the definition.",
+      "parentUuid": "0251b112_2e4dddba",
       "range": {
         "startLine": 724,
         "startChar": 12,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6af1ab_6de39ed6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-24T23:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659c7fe1_7c682ebf",
+      "revId": "98f03e5a661dd23dfb5bde650b4b75591ba6fda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7c67630_f91e073b",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-07-24T20:48:36Z",
       "side": 1,
       "message": "More specific than `JSAny`? If not, this comment could be removed.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "98f03e5a661dd23dfb5bde650b4b75591ba6fda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f469f3df_f7c19edd",
+        "filename": "src/objects/promise.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-24T23:24:24Z",
+      "side": 1,
+      "message": "I added an explanatory comment and removed the TODO. I think doing something better than `JSAny` is possible but requires the complexity of an intermediate struct that takes `JSAny` and gets refined into the more strict type later. That doesn\u0027t seem like complexity that\u0027s worth it to me.",
+      "parentUuid": "b7c67630_f91e073b",
       "range": {
         "startLine": 7,
         "startChar": 1,
