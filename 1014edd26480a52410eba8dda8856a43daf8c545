@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86be4548_3d1fe4ff",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-24T12:22:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b8e4fc47_d2c37bc8",
+      "range": {
+        "startLine": 2502,
+        "startChar": 6,
+        "endLine": 2502,
+        "endChar": 25
+      },
+      "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02b4845_c55ce437",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7fd82a_1df6145d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-24T12:22:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d02b4845_c55ce437",
+      "range": {
+        "startLine": 2566,
+        "startChar": 35,
+        "endLine": 2566,
+        "endChar": 49
+      },
+      "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a237d7f9_c444c272",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-24T09:57:58Z",
       "side": 1,
       "message": "this loses type safety on 32-bit architectures, where IntPtrT for LoadTableCapacity is a signed 32-bit value being compared against a bit casted unsigned-\u003esigned 32-bit value.\n\nWhy did you settle on Uint32 here instead of Int32 (throughout)? It seems the latter would preserve the old signedness semantics (of IntPtrT) and we don\u0027t need the extra bits from Uint32 over Int32. It\u0027s nice to encode the fact that the number of elements is known positive, but then we should be consistent in sign for all the IntPtrTs too.",
+      "range": {
+        "startLine": 2691,
+        "startChar": 32,
+        "endLine": 2691,
+        "endChar": 57
+      },
+      "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccb861c_4396065c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-24T12:22:19Z",
+      "side": 1,
+      "message": "Thanks! Are you suggesting that I shall always use Int32T instead of Uint32T to replace IntPtrT to avoid losing type safety on 32-bit architectures? E.g. TNode\u003cInt32T\u003e LoadNumberOfDeleted() and TNode\u003cInt32T\u003e LoadNumberOfElements() etc.",
+      "parentUuid": "a237d7f9_c444c272",
       "range": {
         "startLine": 2691,
         "startChar": 32,
