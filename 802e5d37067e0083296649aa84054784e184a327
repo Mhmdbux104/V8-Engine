@@ -16,6 +16,24 @@
       "message": "Could you please quote the description of the original CL in the commit message? (see https://crrev.com/c/4523103 for an example)",
       "revId": "802e5d37067e0083296649aa84054784e184a327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9cc2c8_713697ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-07-24T11:39:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0a8d0a63_ada269b1",
+      "revId": "802e5d37067e0083296649aa84054784e184a327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
