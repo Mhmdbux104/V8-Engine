@@ -5608,10 +5608,17 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
     then_context = isolate->native_context();
   }
 
+  Handle<Object> continuation_preserved_embedder_data(
+      isolate->context()
+          .native_context()
+          .continuation_preserved_embedder_data(),
+      isolate);
+
   Handle<PromiseResolveThenableJobTask> task =
       isolate->factory()->NewPromiseResolveThenableJobTask(
           promise, Handle<JSReceiver>::cast(resolution),
-          Handle<JSReceiver>::cast(then_action), then_context);
+          Handle<JSReceiver>::cast(then_action), then_context,
+          continuation_preserved_embedder_data);
   if (isolate->debug()->is_active() && resolution->IsJSPromise()) {
     // Mark the dependency of the new {promise} on the {resolution}.
     Object::SetProperty(isolate, resolution,
