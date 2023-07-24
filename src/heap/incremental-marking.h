@@ -14,6 +14,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking-job.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/memory-chunk.h"
 #include "src/tasks/cancelable-task.h"
 
 namespace v8 {
@@ -223,7 +224,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   Observer old_generation_observer_;
   MinorGCObserver minor_gc_observer_;
   base::Mutex background_live_bytes_mutex_;
-  std::unordered_map<MemoryChunk*, intptr_t> background_live_bytes_;
+  std::unordered_map<MemoryChunk*, intptr_t, MemoryChunk::Hasher>
+      background_live_bytes_;
   std::unique_ptr<::heap::base::IncrementalMarkingSchedule> schedule_;
   base::Optional<uint64_t> current_trace_id_;
 

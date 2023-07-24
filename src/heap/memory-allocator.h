@@ -430,7 +430,7 @@ class MemoryAllocator {
 #ifdef DEBUG
   // Data structure to remember allocated executable memory chunks.
   // This data structure is used only in DCHECKs.
-  std::unordered_set<MemoryChunk*> executable_memory_;
+  std::unordered_set<MemoryChunk*, MemoryChunk::Hasher> executable_memory_;
   base::Mutex executable_memory_mutex_;
 #endif  // DEBUG
 
@@ -440,7 +440,8 @@ class MemoryAllocator {
   // Page*, and the large page set is guaranteed to contain LargePage*. We will
   // be looking up BasicMemoryChunk*, however, and we want to avoid pointer
   // casts that are technically undefined behaviour.
-  std::unordered_set<const BasicMemoryChunk*> normal_pages_;
+  std::unordered_set<const BasicMemoryChunk*, BasicMemoryChunk::Hasher>
+      normal_pages_;
   std::set<const BasicMemoryChunk*> large_pages_;
 
   mutable base::Mutex pages_mutex_;
