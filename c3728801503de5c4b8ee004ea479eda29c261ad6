@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4228b725_f27d8110",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-24T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bdd7b5c_b7c45de7",
+      "range": {
+        "startLine": 3000,
+        "startChar": 4,
+        "endLine": 3019,
+        "endChar": 5
+      },
+      "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d67325_af87a785",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-24T12:05:34Z",
       "side": 1,
       "message": "As this is not `null` / wasm null, in which cases can we actually encounter a zero?\nAre imports lazily initialized?\nPlease add a comment.",
+      "range": {
+        "startLine": 3035,
+        "startChar": 43,
+        "endLine": 3035,
+        "endChar": 44
+      },
+      "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c949cd_248c888e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-24T13:11:51Z",
+      "side": 1,
+      "message": "I rephrased and moved the comment in the next line up for better visibility.",
+      "parentUuid": "b2d67325_af87a785",
       "range": {
         "startLine": 3035,
         "startChar": 43,
