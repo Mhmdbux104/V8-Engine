@@ -127,6 +127,30 @@
       },
       "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cbbe91_3d2845c0",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T13:18:50Z",
+      "side": 1,
+      "message": "I still don\u0027t think I understand it. What does \"it can happen\" mean? What does it mean semantically that the value is null? That we never called this function so far?",
+      "parentUuid": "00c949cd_248c888e",
+      "range": {
+        "startLine": 3035,
+        "startChar": 43,
+        "endLine": 3035,
+        "endChar": 44
+      },
+      "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
