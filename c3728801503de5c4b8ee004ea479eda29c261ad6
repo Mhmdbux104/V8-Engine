@@ -16,6 +16,69 @@
       "message": "Matthias, PTAL.",
       "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a974011_85f308a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T12:05:34Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bdd7b5c_b7c45de7",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T12:05:34Z",
+      "side": 1,
+      "message": "Nit: This is somewhat hard to read.\nWhat about:\n```\nif (type.is_nullable() \u0026\u0026\n    null_check_strategy \u003d\u003d compiler::NullCheckStrategy::kExplicitNullChecks) {\n  func_ref \u003d asm_.AssertNotNull(func_ref, type, TrapId::kTrapNullDereference);\n}\nLoadOp::Kind kind \u003d type.is_nullable()\n    \u0026\u0026 null_check_strategy \u003d\u003d compiler::NullCheckStrategy::kTrapHandler\n  ? LoadOp::Kind::TrapOnNull() : LoadOp::Kind::TaggedBase();\nOpIndex ref \u003d asm_.Load(func_ref_non_null, kind,\n  MemoryRepresentation::TaggedPointer(), WasmInternalFunction::kRefOffset);\n```\n\nThis would make it clearer what the differences in the load are.",
+      "range": {
+        "startLine": 3000,
+        "startChar": 4,
+        "endLine": 3019,
+        "endChar": 5
+      },
+      "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d67325_af87a785",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T12:05:34Z",
+      "side": 1,
+      "message": "As this is not `null` / wasm null, in which cases can we actually encounter a zero?\nAre imports lazily initialized?\nPlease add a comment.",
+      "range": {
+        "startLine": 3035,
+        "startChar": 43,
+        "endLine": 3035,
+        "endChar": 44
+      },
+      "revId": "c3728801503de5c4b8ee004ea479eda29c261ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
