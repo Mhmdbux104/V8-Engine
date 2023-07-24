@@ -10,8 +10,13 @@
 // system so their names cannot be changed without changing the scripts.
 #define V8_MAJOR_VERSION 11
 #define V8_MINOR_VERSION 5
+<<<<<<< HEAD   (b78fc4 Version 11.5.150.18)
 #define V8_BUILD_NUMBER 150
 #define V8_PATCH_LEVEL 18
+=======
+#define V8_BUILD_NUMBER 151
+#define V8_PATCH_LEVEL 0
+>>>>>>> CHANGE (83d30c [maglev] Fix default constructor instantiation)
 
 // Use 1 for candidates and 0 otherwise.
 // (Boolean macro values are not supported by all preprocessors.)
