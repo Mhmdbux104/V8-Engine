@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d901ad_044cc69a",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-24T10:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "489ce694_c71c1b3d",
+      "range": {
+        "startLine": 19,
+        "startChar": 46,
+        "endLine": 19,
+        "endChar": 55
+      },
+      "revId": "9002a2118498a84a78de06ec4d1795f826c28d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb498dc3_a4d81aec",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-19T14:50:35Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 48,
+        "startChar": 48,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "revId": "9002a2118498a84a78de06ec4d1795f826c28d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc46397_d5da8c1c",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-24T10:17:05Z",
+      "side": 1,
+      "message": "Done. Weird that the Torque formatter did not take care of this.",
+      "parentUuid": "cb498dc3_a4d81aec",
       "range": {
         "startLine": 48,
         "startChar": 48,
