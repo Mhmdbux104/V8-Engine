@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "468192ef_1c2afea5",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T12:28:59Z",
+      "side": 1,
+      "message": "I think you can select the marking type instead of threading through a boolean to cppgc. The config will stick for the whole GC cycle.",
+      "range": {
+        "startLine": 720,
+        "startChar": 6,
+        "endLine": 720,
+        "endChar": 23
+      },
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66fcd8bf_a0be2758",
         "filename": "src/heap/heap.cc",
         "patchSetId": 8
@@ -31,6 +54,69 @@
       "writtenOn": "2023-07-24T12:23:48Z",
       "side": 1,
       "message": "I will un-comment this before landing. Right now it\u0027s good for testing.",
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f17b7a6_422f417a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T12:28:59Z",
+      "side": 1,
+      "message": "`ShouldUseBackgroundJobs()`?",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 36
+      },
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb13de7_0820fb7f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T12:28:59Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3782b8df_cc31a313",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T12:28:59Z",
+      "side": 1,
+      "message": "CppHeap is allowed to use V8, so you can query Heap/MC and so on from within `cpp-heap.cc`.",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 365,
+        "endChar": 11
+      },
       "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
