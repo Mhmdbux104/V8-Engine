@@ -2524,20 +2524,21 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadTableCapacity(
 }
 
 TNode<Word32T> WeakCollectionsBuiltinsAssembler::InsufficientCapacityToAdd(
-    TNode<IntPtrT> capacity, TNode<IntPtrT> number_of_elements,
-    TNode<IntPtrT> number_of_deleted) {
+    TNode<Uint32T> capacity, TNode<Uint32T> number_of_elements,
+    TNode<Uint32T> number_of_deleted) {
   // This is the negative form of HashTable::HasSufficientCapacityToAdd().
   // Return true if:
   //   - more than 50% of the available space are deleted elements
   //   - less than 50% will be available
-  TNode<IntPtrT> available = IntPtrSub(capacity, number_of_elements);
-  TNode<IntPtrT> half_available = WordShr(available, 1);
-  TNode<IntPtrT> needed_available = WordShr(number_of_elements, 1);
+  TNode<Uint32T> available = Uint32Sub(capacity, number_of_elements);
+  TNode<Uint32T> half_available = Word32Shr(available, Uint32Constant(1));
+  TNode<Uint32T> needed_available =
+      Word32Shr(number_of_elements, Uint32Constant(1));
   return Word32Or(
       // deleted > half
-      IntPtrGreaterThan(number_of_deleted, half_available),
+      Uint32GreaterThan(number_of_deleted, half_available),
       // elements + needed available > capacity
-      IntPtrGreaterThan(IntPtrAdd(number_of_elements, needed_available),
+      Uint32GreaterThan(Uint32Add(number_of_elements, needed_available),
                         capacity));
 }
 
@@ -2736,8 +2737,10 @@ TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
 
     // TODO(pwong): Port HashTable's Rehash() and EnsureCapacity() to CSA.
     GotoIf(Word32Or(ShouldRehash(number_of_elements, number_of_deleted),
-                    InsufficientCapacityToAdd(capacity, number_of_elements,
-                                              number_of_deleted)),
+                    InsufficientCapacityToAdd(
+                        Unsigned(TruncateIntPtrToInt32(capacity)),
+                        Unsigned(TruncateIntPtrToInt32(number_of_elements)),
+                        Unsigned(TruncateIntPtrToInt32(number_of_deleted)))),
            &call_runtime);
 
     TNode<IntPtrT> insertion_key_index =
