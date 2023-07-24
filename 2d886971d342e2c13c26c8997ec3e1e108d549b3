@@ -365,6 +365,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb99251f_487b1db4",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-24T08:01:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8300de4_2f1987b9",
+      "range": {
+        "startLine": 370,
+        "startChar": 48,
+        "endLine": 370,
+        "endChar": 50
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b2106be_1e035341",
@@ -789,6 +813,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32715a7f_e65631de",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-24T08:01:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ebcdafbf_fe5b6985",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76cbbd69_85908a74",
@@ -944,6 +992,30 @@
       "side": 1,
       "message": "I think it\u0027s correct. It returns false if the non-exceptional control flow after the call is unreachable. In this case, the block really became unreachable and we shouldn\u0027t emit it.",
       "parentUuid": "b771e3b2_8c3a9487",
+      "range": {
+        "startLine": 524,
+        "startChar": 8,
+        "endLine": 524,
+        "endChar": 34
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d3102c_4a2c5a7e",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-24T08:01:48Z",
+      "side": 1,
+      "message": "Yeah I agree.",
+      "parentUuid": "2ad19cf0_6300710e",
       "range": {
         "startLine": 524,
         "startChar": 8,
