@@ -88,6 +88,24 @@
       "parentUuid": "928a2c1c_95518dfd",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c154c2e_6321f19c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-24T11:12:08Z",
+      "side": 1,
+      "message": "Do you have the permissions to see the results of the benchmarks (https://pinpoint-dot-chromeperf.appspot.com/job/154759e5160000 and https://pinpoint-dot-chromeperf.appspot.com/job/11df5581160000)?\n(select \"base\" in the \"select a reference column\" drop down at the top so that you see which results are significant and which aren\u0027t, and sort the columns by clicking on the header of one of the columns)\n\nOn Linux x64, cdjs and ai-astar regress by ~2%, and base64-SP improves by ~2%.\nOn Mac M1, cdjs regresses by ~2%, and nothing significantly improves.\n\nSo I\u0027m not sure it\u0027s really worth landing, or at least not without further investigations in the regressions. \nI think that you mentioned micro-benchmarks where performance improves? Can you share those?\n\nI\u0027ll discuss this with my colleagues and see what they think. I\u0027ll come back to you later this week.",
+      "parentUuid": "cebea7cb_69a2ea8c",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
