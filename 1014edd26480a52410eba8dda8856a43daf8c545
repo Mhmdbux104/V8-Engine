@@ -16,6 +16,75 @@
       "message": "PTAL, thanks!",
       "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e4fc47_d2c37bc8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-24T09:57:58Z",
+      "side": 1,
+      "message": "it would be preferable to have a PositiveSmiToInt32 helper here which DCHECKs that the value is indeed positive.",
+      "range": {
+        "startLine": 2502,
+        "startChar": 6,
+        "endLine": 2502,
+        "endChar": 25
+      },
+      "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02b4845_c55ce437",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-24T09:57:58Z",
+      "side": 1,
+      "message": "there\u0027s a Word32Shl which takes an `int`, please use that",
+      "range": {
+        "startLine": 2566,
+        "startChar": 35,
+        "endLine": 2566,
+        "endChar": 49
+      },
+      "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a237d7f9_c444c272",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-24T09:57:58Z",
+      "side": 1,
+      "message": "this loses type safety on 32-bit architectures, where IntPtrT for LoadTableCapacity is a signed 32-bit value being compared against a bit casted unsigned-\u003esigned 32-bit value.\n\nWhy did you settle on Uint32 here instead of Int32 (throughout)? It seems the latter would preserve the old signedness semantics (of IntPtrT) and we don\u0027t need the extra bits from Uint32 over Int32. It\u0027s nice to encode the fact that the number of elements is known positive, but then we should be consistent in sign for all the IntPtrTs too.",
+      "range": {
+        "startLine": 2691,
+        "startChar": 32,
+        "endLine": 2691,
+        "endChar": 57
+      },
+      "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
