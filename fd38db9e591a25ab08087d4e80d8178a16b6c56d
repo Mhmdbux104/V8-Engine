@@ -142,6 +142,24 @@
       "parentUuid": "d6ca4b2b_f18149cf",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788074a5_5fa09aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-24T14:19:56Z",
+      "side": 1,
+      "message": "To be honest, I kinda hand-picked \"45\" without collecting too much data. Doing a C++ call has some overhead (saving registers), so it\u0027s probably good to not do it for very small arrays. But 30 instead of 45 might be better. Unfortunately, it\u0027s a bit long to benchmark, and I don\u0027t have time to do it right now (I\u0027ll be on vacation for a week starting this Thursday btw). If you have some spare time, then you could run some benchmarks to see if lowering the limit is worth it.\n\nRegarding \"is simd really that crazy fast\" --\u003e on recent Intel hardware, the SIMD implementation uses AVX2, which can look at 8 items at a time, which means that it\u0027s about 8 times faster than non-simd (and if you have less recent Intel hardware or Arm64 (including Mac M1/M2), then it\u0027s \"just\" 4 items at a time). In particular when Includes should return false, that does make quite a large difference. BUT, there is a slight overhead to calling a C++ function, as I mentioned above...\n\nIt\u0027s also possible that the inlining isn\u0027t really worth it because it does increase the size of the code.. We might also be unlucky with code alignment.. It\u0027s a bit hard to say without looking at more data.",
+      "parentUuid": "3b2641ce_6f3920c3",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
