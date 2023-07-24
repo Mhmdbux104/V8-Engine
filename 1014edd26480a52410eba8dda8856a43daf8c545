@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d06d46b_7bdd1a84",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-24T15:41:04Z",
+      "side": 1,
+      "message": "Changed to SmiToInt32 and return Int32T Node type",
+      "parentUuid": "86be4548_3d1fe4ff",
+      "range": {
+        "startLine": 2502,
+        "startChar": 6,
+        "endLine": 2502,
+        "endChar": 25
+      },
+      "revId": "1014edd26480a52410eba8dda8856a43daf8c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02b4845_c55ce437",
