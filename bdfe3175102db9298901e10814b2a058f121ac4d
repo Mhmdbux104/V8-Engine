@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d113c102_7602bd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-24T14:09:09Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd18f09_3cb5342f",
@@ -36,6 +53,52 @@
         "startChar": 8,
         "endLine": 844,
         "endChar": 31
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fbe9dc_1cc4f07a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-24T14:09:09Z",
+      "side": 1,
+      "message": "nit: word64 to word32",
+      "range": {
+        "startLine": 1465,
+        "startChar": 16,
+        "endLine": 1465,
+        "endChar": 30
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd54a7a8_4accc4b7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-24T14:09:09Z",
+      "side": 1,
+      "message": "I actually think that a truncate commutes with a bitcast to Word64 and the other way around?",
+      "range": {
+        "startLine": 1530,
+        "startChar": 8,
+        "endLine": 1530,
+        "endChar": 21
       },
       "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
