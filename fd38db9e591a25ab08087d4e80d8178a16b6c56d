@@ -124,6 +124,24 @@
       "parentUuid": "4c154c2e_6321f19c",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2641ce_6f3920c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-24T13:44:35Z",
+      "side": 1,
+      "message": "Maybe the inlining logic for smaller arrays needs to be improved more even tho its somewhat faster than the previous builtin call its curious that running this above script for 45 elements is slower than running for 100 elements!! is simd really that crazy fast!",
+      "parentUuid": "d6ca4b2b_f18149cf",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
