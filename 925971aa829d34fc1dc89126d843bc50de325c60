@@ -20,6 +20,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba448133_39a84763",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T16:10:12Z",
+      "side": 1,
+      "message": "Here and below: Why not put it in `Schedulejob()` and `RescheduleJobIfNeeded()`? Speficically \"ReschduleIfNeeded\" already has the right name.",
+      "range": {
+        "startLine": 352,
+        "startChar": 33,
+        "endLine": 352,
+        "endChar": 44
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e210226_cc25f15e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T16:10:12Z",
+      "side": 1,
+      "message": "What do you think about the following:\n\n```\nclass ParallelClearingJob {};\n\nclass SingleThreadedParallelClearingJob : ParallelClearingJob {\n  size_t GetMaxConcurrency(size_t worker_count) const override {\n    base::MutexGuard guard(\u0026items_mutex_);\n    return std::min\u003csize_t\u003e(items_.size(), 1);\n    return items_.size();\n  }\n}\n\n\nauto clearing_job \u003d UseBackgroundThreadsInCycle()\n    ?  std::make_unique\u003cParallelClearingJob\u003e(this)\n    :  std::make_unique\u003cSingleThreadedParallelClearingJob\u003e(this);\n```",
+      "range": {
+        "startLine": 2450,
+        "startChar": 6,
+        "endLine": 2450,
+        "endChar": 25
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2671292f_244631b4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T16:10:12Z",
+      "side": 1,
+      "message": "explicit",
+      "range": {
+        "startLine": 2458,
+        "startChar": 2,
+        "endLine": 2458,
+        "endChar": 21
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d296dbe2_43701fbc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T16:10:12Z",
+      "side": 1,
+      "message": "`PostJob` will immediately post and run the job. I think what you have here would still run 1 extra thread.\n\nI think you need `CreateJob()` here. You can leave the rest in place as `Join()` would schedule the task and join.",
+      "range": {
+        "startLine": 2690,
+        "startChar": 55,
+        "endLine": 2690,
+        "endChar": 62
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669ce35a_02157081",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T16:10:12Z",
+      "side": 1,
+      "message": "Same comment as above with sub class. Not sure it\u0027s better readability...",
+      "range": {
+        "startLine": 4134,
+        "startChar": 21,
+        "endLine": 4134,
+        "endChar": 48
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e70630_492dacee",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4176,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T16:10:12Z",
+      "side": 1,
+      "message": "fwiw, `CreateJob(...).Join()` here should do the right thing (compared to above).",
+      "range": {
+        "startLine": 4176,
+        "startChar": 8,
+        "endLine": 4176,
+        "endChar": 17
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89df61c3_559f0356",
         "filename": "test/cctest/heap/test-concurrent-marking.cc",
         "patchSetId": 12
