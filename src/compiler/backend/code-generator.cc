@@ -109,10 +109,9 @@ bool CodeGenerator::wasm_runtime_exception_support() const {
   return info_->wasm_runtime_exception_support();
 }
 
-void CodeGenerator::AddProtectedInstructionLanding(uint32_t instr_offset,
-                                                   uint32_t landing_offset) {
+void CodeGenerator::AddProtectedInstructionLanding(uint32_t instr_offset) {
 #if V8_ENABLE_WEBASSEMBLY
-  protected_instructions_.push_back({instr_offset, landing_offset});
+  protected_instructions_.push_back({instr_offset});
 #endif  // V8_ENABLE_WEBASSEMBLY
 }
 

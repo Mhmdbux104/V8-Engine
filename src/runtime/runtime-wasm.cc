@@ -222,6 +222,25 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   return Smi::FromInt(ret);
 }
 
+RUNTIME_FUNCTION(Runtime_AHThrowWasmError) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  HandleScope scope(isolate);
+  std::initializer_list<StackFrame::Type> skipped_frame_types = {
+      StackFrame::EXIT};
+  WasmFrame* frame =
+      FrameFinder<WasmFrame>(isolate, skipped_frame_types).frame();
+  int position = frame->position();
+  wasm::WasmCodeRefScope code_ref_scope;
+  const char& op =
+      frame->wasm_code()->native_module()->wire_bytes().at(position);
+  MessageTemplate message = MessageTemplate::kWasmTrapMemOutOfBounds;
+  if (op == static_cast<char>(wasm::kGCPrefix) ||
+      op == static_cast<char>(wasm::kExprRefAsNonNull)) {
+    message = MessageTemplate::kWasmTrapNullDereference;
+  }
+  return ThrowWasmError(isolate, message);
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);

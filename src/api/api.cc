@@ -9340,6 +9340,11 @@ void Isolate::Initialize(Isolate* v8_isolate,
         "The current platform's foreground task runner does not have "
         "non-nestable tasks enabled. The embedder must provide one.");
   }
+
+  i::trap_handler::SetLandingPad(
+      i_isolate->builtins()
+          ->code(i::Builtin::kWasmTrapHandlerLandingPad)
+          .instruction_start());
 }
 
 Isolate* Isolate::New(const Isolate::CreateParams& params) {

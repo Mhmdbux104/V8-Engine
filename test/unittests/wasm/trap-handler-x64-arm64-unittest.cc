@@ -320,49 +320,10 @@ class TrapHandlerTest : public TestWithIsolate,
   // Buffer for the code for the landing pad of the test handler.
   std::unique_ptr<TestingAssemblerBuffer> recovery_buffer_;
 };
-
 // TODO(almuthanna): These tests were skipped because they cause a crash when
 // they are ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
 #if !defined(V8_TARGET_OS_FUCHSIA)
-TEST_P(TrapHandlerTest, TestTrapHandlerRecovery) {
-  // Test that the wasm trap handler can recover a memory access violation in
-  // wasm code (we fake the wasm code and the access violation).
-  MacroAssembler masm(nullptr, AssemblerOptions{}, CodeObjectRequired::kNo,
-                      buffer_->CreateView());
-#if V8_HOST_ARCH_X64
-  __ Push(scratch);
-  GenerateSetThreadInWasmFlagCode(&masm);
-  __ Move(scratch, crash_address_, RelocInfo::NO_INFO);
-  uint32_t crash_offset = __ pc_offset();
-  __ testl(MemOperand(scratch, 0), Immediate(1));
-  uint32_t recovery_offset = __ pc_offset();
-  GenerateResetThreadInWasmFlagCode(&masm);
-  __ Pop(scratch);
-#elif V8_HOST_ARCH_ARM64
-  GenerateSetThreadInWasmFlagCode(&masm);
-  UseScratchRegisterScope temps(&masm);
-  Register scratch = temps.AcquireX();
-  __ Mov(scratch, crash_address_);
-  uint32_t crash_offset = __ pc_offset();
-  __ Ldr(scratch, MemOperand(scratch));
-  uint32_t recovery_offset = __ pc_offset();
-  GenerateResetThreadInWasmFlagCode(&masm);
-#else
-#error Unsupported platform
-#endif
-  __ Ret();
-  CodeDesc desc;
-  masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
-
-  trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
-                                                               recovery_offset};
-  trap_handler::RegisterHandlerData(reinterpret_cast<Address>(desc.buffer),
-                                    desc.instr_size, 1, &protected_instruction);
-
-  ExecuteBuffer();
-}
-
 TEST_P(TrapHandlerTest, TestReleaseHandlerData) {
   // Test that after we release handler data in the trap handler, it cannot
   // recover from the specific memory access violation anymore.
@@ -374,7 +335,6 @@ TEST_P(TrapHandlerTest, TestReleaseHandlerData) {
   __ Move(scratch, crash_address_, RelocInfo::NO_INFO);
   uint32_t crash_offset = __ pc_offset();
   __ testl(MemOperand(scratch, 0), Immediate(1));
-  uint32_t recovery_offset = __ pc_offset();
   GenerateResetThreadInWasmFlagCode(&masm);
   __ Pop(scratch);
 #elif V8_HOST_ARCH_ARM64
@@ -384,7 +344,6 @@ TEST_P(TrapHandlerTest, TestReleaseHandlerData) {
   __ Mov(scratch, crash_address_);
   uint32_t crash_offset = __ pc_offset();
   __ Ldr(scratch, MemOperand(scratch));
-  uint32_t recovery_offset = __ pc_offset();
   GenerateResetThreadInWasmFlagCode(&masm);
 #else
 #error Unsupported platform
@@ -393,8 +352,7 @@ TEST_P(TrapHandlerTest, TestReleaseHandlerData) {
   CodeDesc desc;
   masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
 
-  trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
-                                                               recovery_offset};
+  trap_handler::ProtectedInstructionData protected_instruction{crash_offset};
   int handler_id = trap_handler::RegisterHandlerData(
       reinterpret_cast<Address>(desc.buffer), desc.instr_size, 1,
       &protected_instruction);
@@ -418,7 +376,6 @@ TEST_P(TrapHandlerTest, TestNoThreadInWasmFlag) {
   __ Move(scratch, crash_address_, RelocInfo::NO_INFO);
   uint32_t crash_offset = __ pc_offset();
   __ testl(MemOperand(scratch, 0), Immediate(1));
-  uint32_t recovery_offset = __ pc_offset();
   __ Pop(scratch);
 #elif V8_HOST_ARCH_ARM64
   UseScratchRegisterScope temps(&masm);
@@ -426,7 +383,6 @@ TEST_P(TrapHandlerTest, TestNoThreadInWasmFlag) {
   __ Mov(scratch, crash_address_);
   uint32_t crash_offset = __ pc_offset();
   __ Ldr(scratch, MemOperand(scratch));
-  uint32_t recovery_offset = __ pc_offset();
 #else
 #error Unsupported platform
 #endif
@@ -434,8 +390,7 @@ TEST_P(TrapHandlerTest, TestNoThreadInWasmFlag) {
   CodeDesc desc;
   masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
 
-  trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
-                                                               recovery_offset};
+  trap_handler::ProtectedInstructionData protected_instruction{crash_offset};
   trap_handler::RegisterHandlerData(reinterpret_cast<Address>(desc.buffer),
                                     desc.instr_size, 1, &protected_instruction);
 
@@ -453,8 +408,6 @@ TEST_P(TrapHandlerTest, TestCrashInWasmNoProtectedInstruction) {
   uint32_t no_crash_offset = __ pc_offset();
   __ Move(scratch, crash_address_, RelocInfo::NO_INFO);
   __ testl(MemOperand(scratch, 0), Immediate(1));
-  // Offset where the crash is not happening.
-  uint32_t recovery_offset = __ pc_offset();
   GenerateResetThreadInWasmFlagCode(&masm);
   __ Pop(scratch);
 #elif V8_HOST_ARCH_ARM64
@@ -464,8 +417,6 @@ TEST_P(TrapHandlerTest, TestCrashInWasmNoProtectedInstruction) {
   uint32_t no_crash_offset = __ pc_offset();
   __ Mov(scratch, crash_address_);
   __ Ldr(scratch, MemOperand(scratch));
-  // Offset where the crash is not happening.
-  uint32_t recovery_offset = __ pc_offset();
   GenerateResetThreadInWasmFlagCode(&masm);
 #else
 #error Unsupported platform
@@ -474,8 +425,7 @@ TEST_P(TrapHandlerTest, TestCrashInWasmNoProtectedInstruction) {
   CodeDesc desc;
   masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
 
-  trap_handler::ProtectedInstructionData protected_instruction{no_crash_offset,
-                                                               recovery_offset};
+  trap_handler::ProtectedInstructionData protected_instruction{no_crash_offset};
   trap_handler::RegisterHandlerData(reinterpret_cast<Address>(desc.buffer),
                                     desc.instr_size, 1, &protected_instruction);
 
@@ -493,8 +443,6 @@ TEST_P(TrapHandlerTest, TestCrashInWasmWrongCrashType) {
   __ xorq(scratch, scratch);
   uint32_t crash_offset = __ pc_offset();
   __ divq(scratch);
-  // Offset where the crash is not happening.
-  uint32_t recovery_offset = __ pc_offset();
   GenerateResetThreadInWasmFlagCode(&masm);
   __ Pop(scratch);
 #elif V8_HOST_ARCH_ARM64
@@ -502,8 +450,6 @@ TEST_P(TrapHandlerTest, TestCrashInWasmWrongCrashType) {
   UseScratchRegisterScope temps(&masm);
   uint32_t crash_offset = __ pc_offset();
   __ Trap();
-  // Offset where the crash is not happening.
-  uint32_t recovery_offset = __ pc_offset();
   GenerateResetThreadInWasmFlagCode(&masm);
 #else
 #error Unsupported platform
@@ -512,8 +458,7 @@ TEST_P(TrapHandlerTest, TestCrashInWasmWrongCrashType) {
   CodeDesc desc;
   masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
 
-  trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
-                                                               recovery_offset};
+  trap_handler::ProtectedInstructionData protected_instruction{crash_offset};
   trap_handler::RegisterHandlerData(reinterpret_cast<Address>(desc.buffer),
                                     desc.instr_size, 1, &protected_instruction);
 
@@ -566,7 +511,6 @@ TEST_P(TrapHandlerTest, TestCrashInOtherThread) {
   __ Move(scratch, crash_address_, RelocInfo::NO_INFO);
   uint32_t crash_offset = __ pc_offset();
   __ testl(MemOperand(scratch, 0), Immediate(1));
-  uint32_t recovery_offset = __ pc_offset();
   __ Pop(scratch);
 #elif V8_HOST_ARCH_ARM64
   UseScratchRegisterScope temps(&masm);
@@ -574,7 +518,6 @@ TEST_P(TrapHandlerTest, TestCrashInOtherThread) {
   __ Mov(scratch, crash_address_);
   uint32_t crash_offset = __ pc_offset();
   __ Ldr(scratch, MemOperand(scratch));
-  uint32_t recovery_offset = __ pc_offset();
 #else
 #error Unsupported platform
 #endif
@@ -582,8 +525,7 @@ TEST_P(TrapHandlerTest, TestCrashInOtherThread) {
   CodeDesc desc;
   masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
 
-  trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
-                                                               recovery_offset};
+  trap_handler::ProtectedInstructionData protected_instruction{crash_offset};
   trap_handler::RegisterHandlerData(reinterpret_cast<Address>(desc.buffer),
                                     desc.instr_size, 1, &protected_instruction);
 

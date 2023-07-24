@@ -170,8 +170,7 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
 
   Label* GetLabel(RpoNumber rpo) { return &labels_[rpo.ToSize()]; }
 
-  void AddProtectedInstructionLanding(uint32_t instr_offset,
-                                      uint32_t landing_offset);
+  void AddProtectedInstructionLanding(uint32_t instr_offset);
 
   bool wasm_runtime_exception_support() const;
 
