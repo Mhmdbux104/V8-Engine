@@ -4898,7 +4898,7 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
     case compiler::ProcessedFeedback::kNamedAccess: {
       ValueNode* key = GetAccumulatorTagged();
       compiler::NameRef name = processed_feedback.AsNamedAccess().name();
-      if (BuildCheckValue(key, name).IsDoneWithAbort()) return;
+      RETURN_VOID_IF_ABORT(BuildCheckValue(key, name));
 
       ReduceResult result = TryReuseKnownPropertyLoad(object, name);
       PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
@@ -5769,6 +5769,20 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
 
   sub_builder.GotoIfFalse<BranchIfInt32Compare>(
       &loop_end, {index_int32, original_length_int32}, Operation::kLessThan);
+
+  // Check if the index is still in bounds, in case the callback changed the
+  // length.
+  // TODO(leszeks): Elide this if the callback has no side effects.
+  {
+    DeoptFrameScope eager_deopt_scope(
+        this, Builtin::kArrayForEachLoopEagerDeoptContinuation, target,
+        base::VectorOf<ValueNode*>(
+            {receiver, callback, this_arg, index_tagged, original_length}));
+    ValueNode* current_length =
+        AddNewNode<LoadTaggedField>({receiver}, JSArray::kLengthOffset);
+    AddNewNode<CheckBounds>(
+        {index_int32, AddNewNode<UnsafeSmiUntag>({current_length})});
+  }
 
   // ```
   // next_index = index + 1
@@ -7121,6 +7135,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
         }
 
         ValueNode* implicit_receiver = nullptr;
+        bool implicit_receiver_is_js_receiver = false;
         if (IsDerivedConstructor(sfi.kind())) {
           implicit_receiver = GetRootConstant(RootIndex::kTheHoleValue);
         } else {
@@ -7150,6 +7165,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
                 BuildCallBuiltin<Builtin::kFastNewObject>({target, new_target});
           }
           EnsureType(implicit_receiver, NodeType::kJSReceiver);
+          implicit_receiver_is_js_receiver = true;
         }
 
         args.set_receiver(implicit_receiver);
@@ -7170,7 +7186,10 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
                 TryGetConstant(call_result, &constant_node)) {
           compiler::HeapObjectRef constant = maybe_constant.value();
           if (!constant.IsTheHole()) {
-            return constant.IsJSReceiver() ? constant_node : implicit_receiver;
+            DCHECK_EQ(CheckType(implicit_receiver, NodeType::kJSReceiver),
+                      implicit_receiver_is_js_receiver);
+            if (constant.IsJSReceiver()) return constant_node;
+            if (implicit_receiver_is_js_receiver) return implicit_receiver;
           }
         }
         return AddNewNode<CheckConstructResult>(
@@ -8417,7 +8436,11 @@ void MaglevGraphBuilder::PeelLoop() {
       if (merge_state->is_exception_handler()) {
         merge_state = MergePointInterpreterFrameState::NewForCatchBlock(
             *compilation_unit_, merge_state->frame_state().liveness(), offset,
-            merge_state->catch_block_context_register(), graph_);
+            merge_state->frame_state()
+                .context(*compilation_unit_)
+                ->Cast<Phi>()
+                ->owner(),
+            graph_);
       } else {
         // We only peel innermost loops.
         DCHECK(!merge_state->is_loop());
@@ -9086,9 +9109,6 @@ void MaglevGraphBuilder::VisitReturn() {
       NumPredecessors(inline_exit_offset()) > 1) {
     BasicBlock* block =
         FinishBlock<Jump>({}, &jump_targets_[inline_exit_offset()]);
-    // The context is dead by now, set it to optimized out to avoid creating
-    // unnecessary phis.
-    SetContext(GetRootConstant(RootIndex::kOptimizedOut));
     MergeIntoInlinedReturnFrameState(block);
   }
 }
