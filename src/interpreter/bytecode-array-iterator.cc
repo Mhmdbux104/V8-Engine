@@ -182,6 +182,12 @@ std::pair<Register, Register> BytecodeArrayIterator::GetRegisterPairOperand(
   return std::make_pair(first, second);
 }
 
+RegisterList BytecodeArrayIterator::GetRegisterPairOperandAsList(
+    int operand_index) const {
+  Register first = GetRegisterOperand(operand_index);
+  return RegisterList(first.index(), 2);
+}
+
 RegisterList BytecodeArrayIterator::GetRegisterListOperand(
     int operand_index) const {
   Register first = GetRegisterOperand(operand_index);

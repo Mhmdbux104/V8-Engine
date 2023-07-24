@@ -77,6 +77,10 @@ class Arguments {
                                       offset);
   }
 
+  V8_INLINE Object* interpreter_register_at(int index) const {
+    return *reinterpret_cast<Object**>(address_of_arg_at(index));
+  }
+
   // Get the total number of arguments including the receiver.
   V8_INLINE int length() const { return static_cast<int>(length_); }
 
