@@ -16,6 +16,63 @@
       "message": "Andreas, PTAL.",
       "revId": "6d32f94d2e42fb25704bfa3f4bca5923fd510cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8029ed13_99f2e3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-24T07:53:00Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "6d32f94d2e42fb25704bfa3f4bca5923fd510cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5641783d_9d421518",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-24T07:53:00Z",
+      "side": 1,
+      "message": "Why is `MemoryIndexToUintPtrOrOOBTrap` called for `size` in `MemoryCopy` but not in `MemoryInit`?",
+      "revId": "6d32f94d2e42fb25704bfa3f4bca5923fd510cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ad2328_c77db281",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3056,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-24T07:53:00Z",
+      "side": 1,
+      "message": "\u00270\u0027 I guess, to match the parameter you pass below?",
+      "range": {
+        "startLine": 3056,
+        "startChar": 19,
+        "endLine": 3056,
+        "endChar": 20
+      },
+      "revId": "6d32f94d2e42fb25704bfa3f4bca5923fd510cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
