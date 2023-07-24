@@ -1462,6 +1462,8 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
     kZeroExtend,
     // increase bid-width for signed integer values
     kSignExtend,
+    // truncate word64 to word32
+    kTruncate,
     // preserve bits, change meaning
     kBitcast
   };
@@ -1524,6 +1526,7 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
       case Kind::kExtractLowHalf:
       case Kind::kZeroExtend:
       case Kind::kSignExtend:
+      case Kind::kTruncate:
         return false;
       case Kind::kBitcast:
         return reverse_kind == Kind::kBitcast;
