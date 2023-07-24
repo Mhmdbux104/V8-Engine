@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d503eb5_28c66092",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-24T07:52:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ee4a3b6_420a909d",
+      "range": {
+        "startLine": 662,
+        "startChar": 4,
+        "endLine": 662,
+        "endChar": 37
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb761b95_dc19f4bd",
@@ -696,6 +720,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "146d3536_a4bfabff",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2754,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-24T07:52:20Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "b66be149_71bfd417",
+      "range": {
+        "startLine": 2754,
+        "startChar": 10,
+        "endLine": 2754,
+        "endChar": 19
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "923d80fd_6937f5bf",
         "filename": "src/compiler/turboshaft/optimization-phase.h",
         "patchSetId": 9
@@ -778,6 +826,30 @@
       "side": 1,
       "message": "I added a macro list for throwing operations so that I could auto-generate this switch. wdyt?",
       "parentUuid": "76cbbd69_85908a74",
+      "range": {
+        "startLine": 502,
+        "startChar": 4,
+        "endLine": 502,
+        "endChar": 29
+      },
+      "revId": "2d886971d342e2c13c26c8997ec3e1e108d549b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec257562_83c1677f",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-24T07:52:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2c7b9bd2_c94cb16c",
       "range": {
         "startLine": 502,
         "startChar": 4,
