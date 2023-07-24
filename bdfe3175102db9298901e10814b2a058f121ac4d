@@ -222,6 +222,30 @@
       },
       "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a10d48_a5a93c34",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T16:08:45Z",
+      "side": 1,
+      "message": "Given that you should use `ZeroExtend` and `SignExtend` when caring about the behavior, you are right. I still can\u0027t fully wrap my head around when I would ever want to \"bitcast\" a 32 bit value to a 64 bit value though.\n\nLooking at the usages like\n```\nOpIndex stack_slot \u003d __ StackSlot(sizeof(uintptr_t), alignof(uintptr_t));\n__ StoreOffHeap(stack_slot, __ BitcastTaggedToWord(argument),\n                              MemoryRepresentation::PointerSized());\n```\nI do feel that `BitcastTaggedToWord` actually is `ZeroExtendOrBitcastTaggedToWord` where the operation is a bitcast if `sizeof(Tagged) \u003d\u003d sizeof(Word)` or a zero extend otherwise.\nI\u0027m very certain that for these usages we don\u0027t want to have random bytes in the upper half.",
+      "parentUuid": "16a516cd_db639165",
+      "range": {
+        "startLine": 1530,
+        "startChar": 8,
+        "endLine": 1530,
+        "endChar": 21
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
