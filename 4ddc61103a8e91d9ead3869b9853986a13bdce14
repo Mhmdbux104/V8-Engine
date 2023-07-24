@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcca77c_f9007c98",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T15:42:23Z",
+      "side": 1,
+      "message": "This could be a `[[fallthrough]];` but I felt like it looked rather awkward as my feeling is that it\u0027s just \"by accident / sheer luck\" that those two cases are the same.",
+      "range": {
+        "startLine": 1538,
+        "startChar": 8,
+        "endLine": 1538,
+        "endChar": 46
+      },
+      "revId": "4ddc61103a8e91d9ead3869b9853986a13bdce14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
