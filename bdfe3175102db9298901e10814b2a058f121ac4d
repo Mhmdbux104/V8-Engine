@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "632f3c40_4b61f184",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T15:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9fbe9dc_1cc4f07a",
+      "range": {
+        "startLine": 1465,
+        "startChar": 16,
+        "endLine": 1465,
+        "endChar": 30
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd54a7a8_4accc4b7",
@@ -94,6 +118,30 @@
       "writtenOn": "2023-07-24T14:09:09Z",
       "side": 1,
       "message": "I actually think that a truncate commutes with a bitcast to Word64 and the other way around?",
+      "range": {
+        "startLine": 1530,
+        "startChar": 8,
+        "endLine": 1530,
+        "endChar": 21
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132b8775_50ab4426",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-24T15:04:44Z",
+      "side": 1,
+      "message": "😄 I guess, I misunderstood the function.\n\nFrom your comment my understanding is now that here I should encode that `trunc(bitcast64(a)) \u003d\u003d a for all a` which is only true for a bitcast from 32 bit to 64 bit but not for a bitcast from float64 to word64?\nIf so, can you help me out in encoding this? `from` would be `word64`, `to` `word32` but I wouldn\u0027t know what the bitcast source representation would be, so how would I check if it started with a `word32`?",
+      "parentUuid": "cd54a7a8_4accc4b7",
       "range": {
         "startLine": 1530,
         "startChar": 8,
