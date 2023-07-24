@@ -478,9 +478,9 @@ class WeakCollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                     TNode<IntPtrT> entry_mask,
                                     Label* if_not_found);
 
-  TNode<Word32T> InsufficientCapacityToAdd(TNode<IntPtrT> capacity,
-                                           TNode<IntPtrT> number_of_elements,
-                                           TNode<IntPtrT> number_of_deleted);
+  TNode<Word32T> InsufficientCapacityToAdd(TNode<Uint32T> capacity,
+                                           TNode<Uint32T> number_of_elements,
+                                           TNode<Uint32T> number_of_deleted);
   TNode<IntPtrT> KeyIndexFromEntry(TNode<IntPtrT> entry);
 
   TNode<IntPtrT> LoadNumberOfElements(TNode<EphemeronHashTable> table,
