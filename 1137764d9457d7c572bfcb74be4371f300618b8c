@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6ba4db_88727ea6",
+        "filename": "include/v8-object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-24T11:26:31Z",
+      "side": 1,
+      "message": "Since Data is a superclass for Value we can just adjust the API and avoid the additional accessors?",
+      "range": {
+        "startLine": 494,
+        "startChar": 18,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
