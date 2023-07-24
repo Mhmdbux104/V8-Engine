@@ -644,6 +644,13 @@ CppHeap::MarkingType CppHeap::SelectMarkingType() const {
   if (IsForceGC(current_gc_flags_) && !force_incremental_marking_for_testing_)
     return MarkingType::kAtomic;
 
+  const MarkingType marking_type = marking_support();
+
+  if (marking_type == MarkingType::kIncrementalAndConcurrent && heap_ &&
+      !heap_->mark_compact_collector()->UseBackgroundThreadsInCycle()) {
+    return MarkingType::kIncremental;
+  }
+
   return marking_support();
 }
 
@@ -798,7 +805,8 @@ bool CppHeap::ShouldFinalizeIncrementalMarking() const {
   return !incremental_marking_supported() || IsTracingDone();
 }
 
-void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
+void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state,
+                              bool use_background_threads_in_cycle) {
   CHECK(!in_disallow_gc_scope());
   // Enter atomic pause even if tracing is not initialized. This is needed to
   // make sure that we always enable young generation from the atomic pause.
@@ -814,7 +822,7 @@ void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
             heap, *GetV8MarkingWorklists(isolate_, *collection_type_),
             *collection_type_));
   }
-  marker.EnterAtomicPause(stack_state);
+  marker.EnterAtomicPause(stack_state, use_background_threads_in_cycle);
   compactor_.CancelIfShouldNotCompact(MarkingType::kAtomic, stack_state);
 }
 
@@ -1010,7 +1018,7 @@ void CppHeap::CollectGarbageForTesting(CollectionType collection_type,
       InitializeTracing(collection_type, GarbageCollectionFlagValues::kForced);
       StartTracing();
     }
-    EnterFinalPause(stack_state);
+    EnterFinalPause(stack_state, true);
     CHECK(AdvanceTracing(v8::base::TimeDelta::Max()));
     if (FinishConcurrentMarkingIfNeeded()) {
       CHECK(AdvanceTracing(v8::base::TimeDelta::Max()));

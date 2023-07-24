@@ -268,7 +268,8 @@ void MarkerBase::HandleNotFullyConstructedObjects() {
   }
 }
 
-void MarkerBase::EnterAtomicPause(StackState stack_state) {
+void MarkerBase::EnterAtomicPause(StackState stack_state,
+                                  bool use_background_threads_in_cycle) {
   StatsCollector::EnabledScope top_stats_scope(heap().stats_collector(),
                                                StatsCollector::kAtomicMark);
   StatsCollector::EnabledScope stats_scope(heap().stats_collector(),
@@ -293,7 +294,8 @@ void MarkerBase::EnterAtomicPause(StackState stack_state) {
     HandleNotFullyConstructedObjects();
   }
   if (heap().marking_support() ==
-      MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
+          MarkingConfig::MarkingType::kIncrementalAndConcurrent &&
+      use_background_threads_in_cycle) {
     // Start parallel marking.
     mutator_marking_state_.Publish();
     if (concurrent_marker_->IsActive()) {
