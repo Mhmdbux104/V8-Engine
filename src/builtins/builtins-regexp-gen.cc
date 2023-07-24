@@ -416,7 +416,12 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
   GotoIf(TaggedIsNotSmi(last_index), &if_failure);
 
   TNode<IntPtrT> int_string_length = LoadStringLengthAsWord(string);
-  TNode<IntPtrT> int_last_index = SmiUntag(CAST(last_index));
+  // For Smi last_index,
+  // it is guaranteed to be non-negative so we can use PositiveSmiUntag.
+  // For non-Smi last_index,
+  // given that maximal string length is a positive 32-bit value,
+  // lastIndex > string.length still holds if we zeroed extend last_index.
+  TNode<IntPtrT> int_last_index = PositiveSmiUntag(CAST(last_index));
 
   GotoIf(UintPtrGreaterThan(int_last_index, int_string_length), &if_failure);
 
