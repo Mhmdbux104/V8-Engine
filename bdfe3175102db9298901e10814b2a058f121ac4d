@@ -150,6 +150,30 @@
       },
       "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d3994d_aa1702c5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-24T15:19:28Z",
+      "side": 1,
+      "message": "I think, if I remember right, that you can assume the original representation to be the final one. Otherwise the rule for bitcast wouldn\u0027t make much sense ;)",
+      "parentUuid": "132b8775_50ab4426",
+      "range": {
+        "startLine": 1530,
+        "startChar": 8,
+        "endLine": 1530,
+        "endChar": 21
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
