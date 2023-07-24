@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfc4e10_ee4a7e98",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-24T15:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "468192ef_1c2afea5",
+      "range": {
+        "startLine": 720,
+        "startChar": 6,
+        "endLine": 720,
+        "endChar": 23
+      },
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66fcd8bf_a0be2758",
@@ -98,6 +122,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2bec4fb_d5417bfc",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-24T15:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb13de7_0820fb7f",
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c2ca19_81095fdb",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-24T15:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f17b7a6_422f417a",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 36
+      },
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3782b8df_cc31a313",
@@ -111,6 +177,30 @@
       "writtenOn": "2023-07-24T12:28:59Z",
       "side": 1,
       "message": "CppHeap is allowed to use V8, so you can query Heap/MC and so on from within `cpp-heap.cc`.",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 365,
+        "endChar": 11
+      },
+      "revId": "032d576a1227e8f075d0c426ba8da21f72691dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbda9e5f_2d807f1d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-24T15:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3782b8df_cc31a313",
       "range": {
         "startLine": 365,
         "startChar": 4,
