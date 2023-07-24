@@ -761,6 +761,25 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_LoadLookupSlotForCall) {
   return MakePair(*value, *receiver);
 }
 
+RUNTIME_FUNCTION(Runtime_LoadLookupSlotForCall_Baseline) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  Handle<String> name = args.at<String>(0);
+  Object* value_ret = args.interpreter_register_at(1);
+  Object* receiver_ret = args.interpreter_register_at(2);
+  Handle<Object> receiver;
+  Handle<Object> value;
+  if (!LoadLookupSlot(isolate, name, kThrowOnError, &receiver)
+           .ToHandle(&value)) {
+    DCHECK((isolate)->has_pending_exception());
+    *value_ret = ReadOnlyRoots(isolate).exception();
+    *receiver_ret = Object();
+    return ReadOnlyRoots(isolate).exception();
+  }
+  *value_ret = *value;
+  *receiver_ret = *receiver;
+  return ReadOnlyRoots(isolate).undefined_value();
+}
 
 namespace {
 
