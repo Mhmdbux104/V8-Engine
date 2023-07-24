@@ -198,6 +198,30 @@
       },
       "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a516cd_db639165",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-24T15:47:21Z",
+      "side": 1,
+      "message": "I don\u0027t think you can say that truncate zeroes the upper bits, after all Word32 doesn\u0027t have upper bits. My understanding of bitcast 32 to 64 is that it leaves the upper bits in an implementation-defined state. So letting the original bits pass through might be fine? But this is surprising and unintuitive, so maybe probably shouldn\u0027t do it even if it can be justified...",
+      "parentUuid": "0a6afb24_18f43228",
+      "range": {
+        "startLine": 1530,
+        "startChar": 8,
+        "endLine": 1530,
+        "endChar": 21
+      },
+      "revId": "bdfe3175102db9298901e10814b2a058f121ac4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
