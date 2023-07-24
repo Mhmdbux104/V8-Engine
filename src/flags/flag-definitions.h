@@ -1855,6 +1855,9 @@ DEFINE_BOOL(disable_old_api_accessors, false,
 DEFINE_BOOL(
     embedder_instance_types, false,
     "enable type checks based on instance types provided by the embedder")
+DEFINE_BOOL(keep_handlescope_memory, false,
+            "keeps the memory used by HandleScopes allocated when the "
+            "top-level isolate lock is released")
 
 // bootstrapper.cc
 DEFINE_BOOL(expose_gc, false, "expose gc extension")
