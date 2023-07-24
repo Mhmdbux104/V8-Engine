@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7ac478f_730ec401",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-07-24T21:56:28Z",
+      "side": 1,
+      "message": "Can you file an issue for the --harmony transition? Could link that from this comment as well.",
+      "revId": "98f03e5a661dd23dfb5bde650b4b75591ba6fda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0251b112_2e4dddba",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 2
@@ -20,6 +37,23 @@
         "endLine": 724,
         "endChar": 43
       },
+      "revId": "98f03e5a661dd23dfb5bde650b4b75591ba6fda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659c7fe1_7c682ebf",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-07-24T21:56:28Z",
+      "side": 1,
+      "message": "This comment could be hoisted out to `CreateLiteralObjectMapFromCache` to help answer Rezvan\u0027s question.",
       "revId": "98f03e5a661dd23dfb5bde650b4b75591ba6fda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
