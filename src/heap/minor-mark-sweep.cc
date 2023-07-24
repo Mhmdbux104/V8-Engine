@@ -503,7 +503,7 @@ void MinorMarkSweepCollector::StartMarking() {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_MARK_EMBEDDER_PROLOGUE);
     // StartTracing immediately starts marking which requires V8 worklists to
     // be set up.
-    cpp_heap->StartTracing();
+    cpp_heap->StartTracing(true);
   }
 }
 
@@ -821,7 +821,7 @@ void MinorMarkSweepCollector::MarkLiveObjects() {
   // CppGC starts parallel marking tasks that will trace TracedReferences.
   if (heap_->cpp_heap_) {
     CppHeap::From(heap_->cpp_heap_)
-        ->EnterFinalPause(heap_->embedder_stack_state_);
+        ->EnterFinalPause(heap_->embedder_stack_state_, true);
   }
 
   {
