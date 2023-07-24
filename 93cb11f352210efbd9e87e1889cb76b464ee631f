@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a39aac_b6b1e113",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-24T07:46:53Z",
+      "side": 1,
+      "message": "non-Smi last index is not possible here, we would have taken `GotoIf(TaggedIsNotSmi(last_index), \u0026if_failure)` already.",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 28
+      },
+      "revId": "93cb11f352210efbd9e87e1889cb76b464ee631f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
