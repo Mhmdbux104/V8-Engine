@@ -106,6 +106,24 @@
       "parentUuid": "cebea7cb_69a2ea8c",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ca4b2b_f18149cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-24T12:00:51Z",
+      "side": 1,
+      "message": "weird last time m1 was the one regressing! \n\nyes for microbenchmark is the simple one:\n```js\nconst arlen \u003d 2500;\nconst arr \u003d Array(arlen).fill(0).map((_, i) \u003d\u003e i);\nlet res;\nfor (var i \u003d 0; i \u003c 1e7; i++) {\n    res \u003d arr.indexOf(arr[i % arlen]);\n}\nconsole.log(res);\n```\n\nResults:\n\nOn main:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % hyperfine --warmup 3 \"out/arm64.release/d8 test2.js\"\nBenchmark 1: out/arm64.release/d8 test2.js\n  Time (mean ± σ):      1.898 s ±  0.029 s    [User: 1.884 s, System: 0.013 s]\n  Range (min … max):    1.852 s …  1.932 s    10 runs\n```\n\nOn this patch:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % hyperfine --warmup 3 \"out/arm64.release/d8 test2.js\"\nBenchmark 1: out/arm64.release/d8 test2.js\n  Time (mean ± σ):      1.915 s ±  0.027 s    [User: 1.900 s, System: 0.013 s]\n  Range (min … max):    1.881 s …  1.957 s    10 runs\n```\n\nnot much diff on large arrays but for smaller ones (I took arlen\u003d10)\n\nResults:\n\nOn main:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % hyperfine --warmup 3 \"out/arm64.release/d8 test2.js\"\nBenchmark 1: out/arm64.release/d8 test2.js\n  Time (mean ± σ):     111.9 ms ±   0.6 ms    [User: 103.2 ms, System: 9.1 ms]\n  Range (min … max):   110.7 ms … 113.4 ms    26 runs\n```\n\nOn this patch:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % hyperfine --warmup 3 \"out/arm64.release/d8 test2.js\"\nBenchmark 1: out/arm64.release/d8 test2.js\n  Time (mean ± σ):      96.3 ms ±   0.9 ms    [User: 87.1 ms, System: 9.2 ms]\n  Range (min … max):    94.7 ms …  99.0 ms    30 runs\n  \n```\n\nso some improvement ig! Indeed seems quite challenging squeezing anything more 😄 nontheless this is a fun challenge for me, do let me know what you think and thank you so much for your time! 😁",
+      "parentUuid": "4c154c2e_6321f19c",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
