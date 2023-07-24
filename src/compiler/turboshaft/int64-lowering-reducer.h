@@ -510,8 +510,8 @@ class Int64LoweringReducer : public Next {
       }
     }
 
-    auto lowered_ts_descriptor =
-        TSCallDescriptor::Create(lowered_descriptor, __ graph_zone());
+    auto lowered_ts_descriptor = TSCallDescriptor::Create(
+        lowered_descriptor, descriptor->can_throw, __ graph_zone());
     OpIndex call =
         is_tail_call
             ? Next::ReduceTailCall(callee, base::VectorOf(lowered_args),
