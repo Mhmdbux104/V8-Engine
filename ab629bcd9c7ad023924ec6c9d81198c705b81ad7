@@ -328,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e571a9_ff1c6101",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-25T08:37:49Z",
+      "side": 1,
+      "message": "Ah right, I thought it was a BFS, but it\u0027s a DFS.",
+      "parentUuid": "a9e2c093_0f5e0dcf",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 74
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d05d285_2da8bb6e",
@@ -422,6 +446,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45ed1da_2c1846b5",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-25T08:37:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41602430_f08da965",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 77
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62e61b8_197945b7",
@@ -506,6 +554,30 @@
       "side": 1,
       "message": "This is again just a piece from the old implementation. Keep in mind that we might have wasm, builtins and all those things. Not sure if there it could be possible. Anyway, I replace it with a `CHECK`.",
       "parentUuid": "05a8cf2d_921b0431",
+      "range": {
+        "startLine": 109,
+        "startChar": 38,
+        "endLine": 109,
+        "endChar": 76
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b765bc7f_985ad796",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-25T08:37:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "46654319_9c112e18",
       "range": {
         "startLine": 109,
         "startChar": 38,
@@ -882,6 +954,30 @@
       "side": 1,
       "message": "I changed it to use the `LastPredecessor/NeighboringPredecessor` traversal as this might be slightly faster and should be okay here since we don\u0027t rely on the visiting order.",
       "parentUuid": "d32e40e6_4d486816",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 39
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c06602_bd9c2004",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-25T08:37:49Z",
+      "side": 1,
+      "message": "Makes sense, sounds good :)",
+      "parentUuid": "e174b76d_87186a1d",
       "range": {
         "startLine": 247,
         "startChar": 8,
