@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9eaf43_95cdcb67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-25T12:56:41Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e78097_386ce238",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-25T12:56:41Z",
+      "side": 1,
+      "message": "nit: Drop the empty line",
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cb2822_1a69d391",
@@ -19,6 +53,52 @@
         "startChar": 9,
         "endLine": 369,
         "endChar": 13
+      },
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa56884_bf57b8ed",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-25T12:56:41Z",
+      "side": 1,
+      "message": "nit: Why are we using `std::set` for large pages and not `std::unordered_set`? With the cheap hash, wouldn\u0027t `std::unordered_set` be generally faster?",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 10
+      },
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb68a54e_8302779c",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-25T12:56:41Z",
+      "side": 1,
+      "message": "nit: Is this one actually used?",
+      "range": {
+        "startLine": 318,
+        "startChar": 37,
+        "endLine": 318,
+        "endChar": 49
       },
       "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
