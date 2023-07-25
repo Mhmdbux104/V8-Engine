@@ -22,6 +22,30 @@
       },
       "revId": "93cb11f352210efbd9e87e1889cb76b464ee631f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271a5876_86571bec",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1575902
+      },
+      "writtenOn": "2023-07-25T02:44:15Z",
+      "side": 1,
+      "message": "Done. I have deleted the comment.",
+      "parentUuid": "77a39aac_b6b1e113",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 28
+      },
+      "revId": "93cb11f352210efbd9e87e1889cb76b464ee631f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
