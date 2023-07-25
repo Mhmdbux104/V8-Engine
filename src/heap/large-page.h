@@ -56,6 +56,11 @@ class LargePage : public MemoryChunk {
 static_assert(sizeof(LargePage) <= MemoryChunk::kHeaderSize);
 
 }  // namespace internal
+
+namespace base {
+DEFINE_MEMORY_CHUNK_HASH_FUNCTION(i::LargePage)
+}  // namespace base
+
 }  // namespace v8
 
 #endif  // V8_HEAP_LARGE_PAGE_H_

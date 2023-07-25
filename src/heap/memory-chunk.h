@@ -357,6 +357,11 @@ class MemoryChunk : public BasicMemoryChunk {
 };
 
 }  // namespace internal
+
+namespace base {
+DEFINE_MEMORY_CHUNK_HASH_FUNCTION(i::MemoryChunk)
+}  // namespace base
+
 }  // namespace v8
 
 #endif  // V8_HEAP_MEMORY_CHUNK_H_

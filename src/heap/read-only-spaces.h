@@ -313,6 +313,11 @@ class SharedReadOnlySpace : public ReadOnlySpace {
 };
 
 }  // namespace internal
+
+namespace base {
+DEFINE_MEMORY_CHUNK_HASH_FUNCTION(i::ReadOnlyPage)
+}  // namespace base
+
 }  // namespace v8
 
 #endif  // V8_HEAP_READ_ONLY_SPACES_H_

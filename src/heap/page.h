@@ -142,6 +142,11 @@ static_assert(sizeof(MemoryChunk) <= MemoryChunk::kHeaderSize);
 static_assert(sizeof(Page) <= MemoryChunk::kHeaderSize);
 
 }  // namespace internal
+
+namespace base {
+DEFINE_MEMORY_CHUNK_HASH_FUNCTION(i::Page)
+}  // namespace base
+
 }  // namespace v8
 
 #endif  // V8_HEAP_PAGE_H_
