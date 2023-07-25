@@ -16,6 +16,24 @@
       "message": "I am pretty sure this will break our CQ, as this will leak the memory allocated.",
       "revId": "0607514ffbc58297c62d5fffdd19ee74ba3797ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb0d36f_fa7eec9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443493
+      },
+      "writtenOn": "2023-07-25T16:12:09Z",
+      "side": 1,
+      "message": "The memory will still be freed when the Isolate is destroyed, just not when the top-level v8::Locker is released. This shouldn\u0027t introduce a memory leak, it just will keep allocated memory around for longer. Future HandleScopes will continue to reuse the memory previously allocated by a prior HandleScope acquisition.",
+      "parentUuid": "bc66762c_6b545c12",
+      "revId": "0607514ffbc58297c62d5fffdd19ee74ba3797ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
