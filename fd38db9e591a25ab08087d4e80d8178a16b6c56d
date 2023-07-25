@@ -214,6 +214,24 @@
       "parentUuid": "f9b70ef5_4212a394",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3dc7c9_729e0508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-25T09:57:30Z",
+      "side": 1,
+      "message": "Unfortunately, the equivalent of what we did for Strings would be if `arr.IndexOf(arg)` and `arr` is constant, not `arg`! Except that this works for Strings because they are immutable, but arrays aren\u0027t, which means that we can\u0027t do this check at compile time.\nSo I don\u0027t think that there is much to constant-fold here unfortunately :/",
+      "parentUuid": "2bcfc34a_dbf4d1a0",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
