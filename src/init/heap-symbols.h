@@ -718,7 +718,27 @@
   F(FULL_ARRAY_BUFFER_SWEEP)             \
   F(CONSERVATIVE_STACK_SCANNING)
 
+// Immediate background scopes are made available via Event after marking.
+// Delayed background scopes are only made available after sweeping.
+#define TRACER_BACKGROUND_SCOPES_NEW(F)     \
+  /* FIRST_IMMEDIATE_BACKGROUND_SCOPE = */  \
+  F(MC_BACKGROUND_EVACUATE_COPY)            \
+  F(MC_BACKGROUND_EVACUATE_UPDATE_POINTERS) \
+  F(MC_BACKGROUND_MARKING)                  \
+  F(MINOR_MS_BACKGROUND_MARKING)            \
+  /* LAST_IMMEDIATE_BACKGROUND_SCOPE = */   \
+  /* FIRST_DELAYED_BACKGROUND_SCOPE = */    \
+  F(BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP)    \
+  F(BACKGROUND_FULL_ARRAY_BUFFER_SWEEP)     \
+  F(BACKGROUND_COLLECTION)                  \
+  F(BACKGROUND_UNMAPPER)                    \
+  F(BACKGROUND_UNPARK)                      \
+  F(MC_BACKGROUND_SWEEPING)                 \
+  /* LAST_DELAYED_BACKGROUND_SCOPE = */     \
+  F(MINOR_MS_BACKGROUND_SWEEPING)
+
 #define TRACER_BACKGROUND_SCOPES(F)         \
+  /* FIRST_BACKGROUND_SCOPE = */            \
   F(BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP)    \
   F(BACKGROUND_FULL_ARRAY_BUFFER_SWEEP)     \
   F(BACKGROUND_COLLECTION)                  \
@@ -731,6 +751,7 @@
   F(MC_BACKGROUND_SWEEPING)                 \
   F(MINOR_MS_BACKGROUND_MARKING)            \
   F(MINOR_MS_BACKGROUND_SWEEPING)           \
+  /* LAST_BACKGROUND_SCOPE = */             \
   F(SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL)
 
 #define TRACER_YOUNG_EPOCH_SCOPES(F)     \
