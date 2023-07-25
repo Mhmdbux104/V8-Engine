@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c879d8_d47a29dc",
+        "filename": "src/compiler/graph.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T15:08:58Z",
+      "side": 1,
+      "message": "I don\u0027t think this belongs into the graph, as it is a data structure that is local to one optimization pass.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "5132ed4452b8221e7ef60a137a8d2eeefaf0d331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b3637c_c38566a2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T15:08:58Z",
+      "side": 1,
+      "message": "Cross-phase sidetables are risky and break as soon as nodes get replaced or change meaning.",
+      "range": {
+        "startLine": 3523,
+        "startChar": 6,
+        "endLine": 3523,
+        "endChar": 47
+      },
+      "revId": "5132ed4452b8221e7ef60a137a8d2eeefaf0d331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

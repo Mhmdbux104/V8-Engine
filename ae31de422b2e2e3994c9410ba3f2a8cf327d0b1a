@@ -358,6 +358,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a414fda4_b82b694d",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T15:08:58Z",
+      "side": 1,
+      "message": "@Yolanda Regarding ChangeUint32ToUint64, yes, that\u0027s exactly what I meant. Regarding Turboshaft, we are making fast progress with Turboshaft on the JS pipeline and are already finch-experimenting with it on Canary/Dev with Beta probably following soon. On Wasm, things are a bit behind, but we already started porting Wasm graph building to Turboshaft, and the plan is certainly to port all of Wasm to Turboshaft too. So at latest at this point, this optimization should also be ported to Turboshaft.\n\n@Jianxiao: I think the current solution with the sidetable is risky, Turbofan doesn\u0027t really support such sidetables as they are not updated when nodes are replaced. Can you give an example of a concrete graph that needs this optimization? I\u0027d like to understand if there are alternatives. Btw, In Turboshaft, we will have explicit 64 to 32 bit truncations soon, so this problem should go away.",
+      "parentUuid": "96b1d582_5d891e81",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
