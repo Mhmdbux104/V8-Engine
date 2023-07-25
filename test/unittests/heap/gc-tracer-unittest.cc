@@ -66,8 +66,7 @@ void StartTracing(GCTracer* tracer, GarbageCollector collector,
 
 void StopTracing(GCTracer* tracer, GarbageCollector collector) {
   tracer->StopAtomicPause();
-  tracer->StopObservablePause();
-  tracer->UpdateStatistics(collector);
+  tracer->StopObservablePause(collector);
   switch (collector) {
     case GarbageCollector::SCAVENGER:
       tracer->StopYoungCycleIfNeeded();
@@ -495,10 +494,12 @@ TEST_F(GCTracerTest, MultithreadedBackgroundScope) {
   tracer->ResetForTesting();
   CHECK(thread1.Start());
   CHECK(thread2.Start());
-  tracer->FetchBackgroundMarkCompactCounters();
+  tracer->FetchBackgroundCounters();
+
   thread1.Join();
   thread2.Join();
-  tracer->FetchBackgroundMarkCompactCounters();
+  tracer->FetchBackgroundCounters();
+
   EXPECT_LE(base::TimeDelta(),
             tracer->current_.scopes[GCTracer::Scope::MC_BACKGROUND_MARKING]);
 }
