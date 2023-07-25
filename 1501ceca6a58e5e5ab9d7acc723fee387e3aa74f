@@ -16,6 +16,29 @@
       "message": "thanks, ptal",
       "revId": "1501ceca6a58e5e5ab9d7acc723fee387e3aa74f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4c702b_42472e80",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-25T10:23:41Z",
+      "side": 1,
+      "message": "what if we kept this as a `Handle\u003cObject\u003e` from `args.at`, and used `Handle::PatchValue` to set it? Either that, or make this a more generic `args.soutput_at` or similar, since the fact that its an interpreter register is kind of irrelevant to the runtime function.",
+      "range": {
+        "startLine": 768,
+        "startChar": 27,
+        "endLine": 768,
+        "endChar": 50
+      },
+      "revId": "1501ceca6a58e5e5ab9d7acc723fee387e3aa74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
