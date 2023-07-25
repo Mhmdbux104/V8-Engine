@@ -11052,7 +11052,11 @@ const size_t HandleScopeImplementer::kEnteredContextsOffset =
 const size_t HandleScopeImplementer::kIsMicrotaskContextOffset =
     offsetof(HandleScopeImplementer, is_microtask_context_);
 
-void HandleScopeImplementer::FreeThreadResources() { Free(); }
+void HandleScopeImplementer::FreeThreadResources() {
+  if (!i::v8_flags.keep_handlescope_memory) {
+    Free();
+  }
+}
 
 char* HandleScopeImplementer::ArchiveThread(char* storage) {
   HandleScopeData* current = isolate_->handle_scope_data();
