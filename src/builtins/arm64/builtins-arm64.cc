@@ -5301,8 +5301,16 @@ void SwitchToTheCentralStackIfNeeded(MacroAssembler* masm, Register argc_input,
 
   SwitchSimulatorStackLimit(masm);
 
-  __ Mov(sp, central_stack_sp);
+  // One word lower SP stored in jump buffer is used for a return address
+  // storage, so 1 word + aligment are added to not override it.
+  __ Sub(sp, central_stack_sp, 2 * kSystemPointerSize);
   __ Mov(switch_flag, 1);
+
+  // Update sp saved in the frame to new sp.
+  // It will be used to calculate PC of the callee during GC.
+  // PC is going to be on the new stack segment, so rewriting it here.
+  __ Add(central_stack_sp, sp, kXRegSize);
+  __ Str(central_stack_sp, MemOperand(fp, ExitFrameConstants::kSPOffset));
 
   __ bind(&do_not_need_to_switch);
 }
@@ -5313,13 +5321,14 @@ void SwitchFromTheCentralStackIfNeeded(MacroAssembler* masm) {
   Label no_stack_change;
   __ Cbz(switch_flag, &no_stack_change);
 
-  __ Mov(sp, old_sp);
   {
     __ Push(kReturnRegister0, kReturnRegister1);
     __ Mov(arg_reg_1, ER::isolate_address(masm->isolate()));
     __ CallCFunction(ER::wasm_switch_from_the_central_stack(), 1);
     __ Pop(kReturnRegister1, kReturnRegister0);
   }
+
+  __ Mov(sp, old_sp);
 
   SwitchSimulatorStackLimit(masm);
 
@@ -5422,15 +5431,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   static_assert(argv == x1);        // Already in the right spot.
   __ Mov(x2, ER::isolate_address(masm->isolate()));
 
-#if V8_ENABLE_WEBASSEMBLY
-  if (switch_to_central_stack) {
-    __ StoreReturnAddressAndCall(target, old_sp);
-  } else {
-    __ StoreReturnAddressAndCall(target);
-  }
-#else
   __ StoreReturnAddressAndCall(target);
-#endif  // V8_ENABLE_WEBASSEMBLY
 
   // Result returned in x0 or x1:x0 - do not destroy these registers!
 
