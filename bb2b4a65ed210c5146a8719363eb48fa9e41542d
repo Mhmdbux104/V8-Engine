@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97ce9f2b_f619bf64",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T12:00:17Z",
+      "side": 1,
+      "message": "Yeah, I think it doesn\u0027t matter for compile time, so I\u0027d just include it.",
+      "parentUuid": "3e9a3e32_e438e690",
+      "range": {
+        "startLine": 709,
+        "startChar": 6,
+        "endLine": 709,
+        "endChar": 14
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bac56a9c_6c259950",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-21T10:17:06Z",
       "side": 1,
       "message": "We check this now in the `Validate` and here. I\u0027d like to get the `inputs_rep` to a state where the `Validate` could remove all these checks and only do special validation like `FrameState` handling and other things.",
+      "range": {
+        "startLine": 797,
+        "startChar": 13,
+        "endLine": 797,
+        "endChar": 28
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45141022_cb2ce754",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T12:00:17Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "bac56a9c_6c259950",
       "range": {
         "startLine": 797,
         "startChar": 13,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47fc194e_986ef871",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T12:00:17Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the `outputs_rep` version is more efficient. There would also be the option of tabulating a bit more statically to make these call-sites nicer. For example, all 4 combinations of two `WordRepresentation` and expose it as a nice helper, something like `RepVector(rep, rep)` with some indexing to the right static vector inside.",
+      "parentUuid": "e12b9567_36735566",
+      "range": {
+        "startLine": 1217,
+        "startChar": 8,
+        "endLine": 1217,
+        "endChar": 21
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dec26cdc_4f1108b1",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 6
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-21T10:17:06Z",
       "side": 1,
       "message": "Right now the main issue is the frame state in the middle.\nA) Move the frame state to the end. I\u0027m not sure if anything gets impacted by a reordering of input indices?\nB) Add a new `RegisterRepresentation::None()` for which we\u0027d skip the validation.",
+      "range": {
+        "startLine": 2879,
+        "startChar": 7,
+        "endLine": 2879,
+        "endChar": 22
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1767d47_f89c6d4b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T12:00:17Z",
+      "side": 1,
+      "message": "Or return a vector of `base::Optional\u003cRegisterRepresentation\u003e`.",
+      "parentUuid": "dec26cdc_4f1108b1",
       "range": {
         "startLine": 2879,
         "startChar": 7,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edf870d4_ce223a24",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T12:00:17Z",
+      "side": 1,
+      "message": "How about adding an explicit representation field to `ReturnOp`? In JS, the signature is also fixed as `Tagged`.",
+      "parentUuid": "5301fa8b_bb109773",
+      "range": {
+        "startLine": 3071,
+        "startChar": 34,
+        "endLine": 3071,
+        "endChar": 35
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aa189fa_8be16352",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 6
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "412fa6ad_46bd9678",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T12:00:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is too necessary, it\u0027s not really a value edge anyway. In particular, it shouldn\u0027t affect the 64bit lowering.",
+      "parentUuid": "9aa189fa_8be16352",
+      "range": {
+        "startLine": 3252,
+        "startChar": 7,
+        "endLine": 3252,
+        "endChar": 21
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b83dbf97_baf59e66",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 6
@@ -169,6 +313,30 @@
       "writtenOn": "2023-07-21T10:17:06Z",
       "side": 1,
       "message": "Any help appreciated, I took this over from `Validate` but I don\u0027t understand it.",
+      "range": {
+        "startLine": 4431,
+        "startChar": 7,
+        "endLine": 4431,
+        "endChar": 22
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d31a6a4_628728ef",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4431,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T12:00:17Z",
+      "side": 1,
+      "message": "I think that\u0027s wrong and should be tagged in both cases. I guess it \"works\" because of allowed implicit conversions...",
+      "parentUuid": "b83dbf97_baf59e66",
       "range": {
         "startLine": 4431,
         "startChar": 7,
