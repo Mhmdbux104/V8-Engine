@@ -46,6 +46,30 @@
       },
       "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c576529_57dcd12c",
+        "filename": "include/v8-object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-07-25T19:32:47Z",
+      "side": 1,
+      "message": "Actually the change seems bigger than I thought - since most v8::Value subclasses only offer checks from v8::Value, to make it work with the casts, all calls like this:\n\nobject-\u003eGetInternalField(index).As\u003cv8::External\u003e()\n\nneed to casted twice:\n\nobject-\u003eGetInternalField(index).As\u003cv8::Value\u003e().As\u003cv8::External\u003e()\n\n...unless we update all the v8::Subtype::Cast() methods to allow casts directly from v8::Data.\n\nDo you think it\u0027s worth changing the other implementations? Or shall we keep the original v8::Value methods as a shortcut \u0026 avoid the brekages?",
+      "parentUuid": "3793f46b_8b380ff4",
+      "range": {
+        "startLine": 494,
+        "startChar": 18,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
