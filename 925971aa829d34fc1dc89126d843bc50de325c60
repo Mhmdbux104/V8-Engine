@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41eb7937_779d357a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T07:36:37Z",
+      "side": 1,
+      "message": "`ScheduleJob` unconditionally creates the Job already, so I didn\u0027t think of changing this.\n\nI guess `RescheduleJobIfNeeded` could check this internally. However all call sites already had a conditional branch and except for ProcessMarkingWorklists that branch contained additional function calls that should be skipped as well (ShareWork below and e.g. FinishConcurrentMarking in mark-compact.cc). So it didn\u0027t really add additional branches only conditionals and those are anyways necessary. So going with the more strict solution and adding a DCHECK in `RescheduleJobIfNeeded` made sense to me.\n\nWdyt?",
+      "parentUuid": "ba448133_39a84763",
+      "range": {
+        "startLine": 352,
+        "startChar": 33,
+        "endLine": 352,
+        "endChar": 44
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e210226_cc25f15e",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -77,6 +101,30 @@
       "writtenOn": "2023-07-24T16:10:12Z",
       "side": 1,
       "message": "explicit",
+      "range": {
+        "startLine": 2458,
+        "startChar": 2,
+        "endLine": 2458,
+        "endChar": 21
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7369a0_9778a703",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T07:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2671292f_244631b4",
       "range": {
         "startLine": 2458,
         "startChar": 2,
