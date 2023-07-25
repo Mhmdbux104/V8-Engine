@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cb2822_1a69d391",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-25T12:53:00Z",
+      "side": 1,
+      "message": "How about defining the `base::hash\u003cBasicMemoryChunk\u003e` specialization fully and then only using the following for the other cases?\n\n```\ntemplate \u003c\u003e struct hash\u003cMemorychunk\u003e : base::hash\u003cBasicMemoryChunk\u003e {};\ntemplate \u003c\u003e struct hash\u003cconst Memorychunk\u003e : base::hash\u003cconst BasicMemoryChunk\u003e {};\n```\n\n(I realize I suggested the macro but I think this one is not really more to write and achieves the same without a macro.)",
+      "range": {
+        "startLine": 369,
+        "startChar": 9,
+        "endLine": 369,
+        "endChar": 13
+      },
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
