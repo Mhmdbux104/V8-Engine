@@ -22,6 +22,30 @@
       },
       "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3793f46b_8b380ff4",
+        "filename": "include/v8-object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-07-25T19:00:56Z",
+      "side": 1,
+      "message": "Updated - from a glance it seems `GetInternalField()`\u0027s return type is only explicitly used once in Blink (https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/inspector/thread_debugger_common_impl.cc;l\u003d637?q\u003dGetInternalField\u0026ss\u003dchromium\u0026start\u003d11), and \u003c5 places in Node.js, so just changing the return type probably would not introduce a lot of breakage.\n\nI was thinking that introducing this as a separate method could avoid breaking the ABI but looking at it again I think it would still introduce incompatibility either way because GetDataInInternalField() is inlined.",
+      "parentUuid": "3a6ba4db_88727ea6",
+      "range": {
+        "startLine": 494,
+        "startChar": 18,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
