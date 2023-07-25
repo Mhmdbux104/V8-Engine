@@ -760,8 +760,6 @@ void MinorMarkSweepCollector::MarkRoots(
 }
 
 void MinorMarkSweepCollector::DoParallelMarking() {
-  DCHECK(!v8_flags.concurrent_minor_ms_marking);
-
   // Add tasks and run in parallel.
   std::vector<std::unique_ptr<YoungGenerationMarkingTask>> tasks;
   for (size_t i = 0; i < (v8_flags.parallel_marking ? kMaxParallelTasks : 1);
@@ -828,7 +826,7 @@ void MinorMarkSweepCollector::MarkLiveObjects() {
     // Mark the transitive closure in parallel.
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_MARK_CLOSURE_PARALLEL);
     local_marking_worklists_->Publish();
-    if (!v8_flags.concurrent_minor_ms_marking) {
+    if (!was_marked_incrementally) {
       DoParallelMarking();
     } else {
       if (v8_flags.parallel_marking) {
