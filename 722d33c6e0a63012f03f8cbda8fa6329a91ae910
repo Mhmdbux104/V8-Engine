@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59313210_3cfa785a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-07-25T21:01:20Z",
+      "side": 1,
+      "message": "Thanks Camillo for the review! I would be happy to discuss your notes (other than the comment for change) anytime. \nSorry for getting back to you late, I was OOO until yesterday.",
+      "revId": "722d33c6e0a63012f03f8cbda8fa6329a91ae910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

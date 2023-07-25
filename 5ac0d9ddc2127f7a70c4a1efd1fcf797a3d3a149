@@ -142,6 +142,30 @@
       },
       "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875a9fec_cffec058",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-07-25T21:01:20Z",
+      "side": 1,
+      "message": "You are right, that\u0027s a great catch. I have updated the code.",
+      "parentUuid": "95567058_b3fca790",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
