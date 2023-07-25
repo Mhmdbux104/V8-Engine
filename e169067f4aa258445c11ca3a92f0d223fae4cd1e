@@ -16,6 +16,74 @@
       "message": "PTAL thanks",
       "revId": "e169067f4aa258445c11ca3a92f0d223fae4cd1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbba88c0_7a1ac52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-25T21:17:26Z",
+      "side": 1,
+      "message": "lgtm % remaining `BitField` use nits.",
+      "revId": "e169067f4aa258445c11ca3a92f0d223fae4cd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157ac435_7e7e955d",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-25T21:17:26Z",
+      "side": 1,
+      "message": "Instead of having an `enum` and a bitfields that you need to keep in sync, WDYT about storing the shift instead of the enum? E.g., instead of storing `Field::kEra`, you\u0027d store `Era::kShift` and use it in the shift below.",
+      "revId": "e169067f4aa258445c11ca3a92f0d223fae4cd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e70956_9ad0c557",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-25T21:17:26Z",
+      "side": 1,
+      "message": "Please remove `BIT_IS_CLEAR` as well.",
+      "revId": "e169067f4aa258445c11ca3a92f0d223fae4cd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cd64d7_5f985189",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-25T21:17:26Z",
+      "side": 1,
+      "message": "Here\u0027s where you\u0027d use the shift directly per above suggestion.",
+      "revId": "e169067f4aa258445c11ca3a92f0d223fae4cd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
