@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de722d12_c616a905",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T11:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6336cd_837fd18f",
+      "range": {
+        "startLine": 352,
+        "startChar": 33,
+        "endLine": 352,
+        "endChar": 44
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5505ba11_95818759",
@@ -102,6 +126,30 @@
       "writtenOn": "2023-07-25T10:14:23Z",
       "side": 1,
       "message": "If we move `UseBackgroundThreadsInCycle()` into `RescheduleJobIfNeeded()`, we can save the conditional here as well. `ShareWork` just publishes segments which is fast enough to always do it.",
+      "range": {
+        "startLine": 916,
+        "startChar": 2,
+        "endLine": 916,
+        "endChar": 4
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c90775_02fbbe5a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T11:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5505ba11_95818759",
       "range": {
         "startLine": 916,
         "startChar": 2,
@@ -185,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "069cccd5_c8afb91e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T11:19:20Z",
+      "side": 1,
+      "message": "Wrapping the Jobs API is not about more control, it\u0027s about abstracting it away such that we have fewer bottlenecks where we could more easily introduce such changes as this and at the same time make usages more uniform.\n\nE.g. requiring a flag as input for the API would\u0027ve likely avoid the issue with `v8_flags.parallel_weak_ref_clearing` here. We often acquire items in the same way, so the API could implement that and just give out items to the callback. We could avoid using the Jobs API for the single-threaded use case altogether and directly run the callback.\n\nMy hope would be that adding more background tasks becomes less tedious that way and we get the actual code that is potentially run in parallel closer to the code that starts/creates the job which should help with readability.\n\nSure, we can bikeshed on `PostInBackground`.",
+      "parentUuid": "fb71ca20_79be6ca1",
+      "range": {
+        "startLine": 2450,
+        "startChar": 6,
+        "endLine": 2450,
+        "endChar": 25
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2671292f_244631b4",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -253,6 +325,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13f1ff8_5c5d60c5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T11:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d296dbe2_43701fbc",
+      "range": {
+        "startLine": 2690,
+        "startChar": 55,
+        "endLine": 2690,
+        "endChar": 62
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "669ce35a_02157081",
@@ -266,6 +362,30 @@
       "writtenOn": "2023-07-24T16:10:12Z",
       "side": 1,
       "message": "Same comment as above with sub class. Not sure it\u0027s better readability...",
+      "range": {
+        "startLine": 4134,
+        "startChar": 21,
+        "endLine": 4134,
+        "endChar": 48
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc27d82_f3629536",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4134,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T11:19:20Z",
+      "side": 1,
+      "message": "Agreed. Creating an additional subclass still requires adjustments to `GetMaxConcurrency` (just in a subclass). And in the end we need an additional branch for creating the right job class as well.\n\nIf we want to do something like that I think we should wrap the Jobs API like discussed above. But imho all of that should happen in a follow-up CL.",
+      "parentUuid": "669ce35a_02157081",
       "range": {
         "startLine": 4134,
         "startChar": 21,
