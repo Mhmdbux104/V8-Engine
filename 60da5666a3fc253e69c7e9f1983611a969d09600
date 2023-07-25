@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "60da5666a3fc253e69c7e9f1983611a969d09600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc32a408_fe581952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-25T16:28:13Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "60da5666a3fc253e69c7e9f1983611a969d09600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b92b60_30efb1b0",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-25T16:28:13Z",
+      "side": 1,
+      "message": "Please update this comment",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 35
+      },
+      "revId": "60da5666a3fc253e69c7e9f1983611a969d09600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
