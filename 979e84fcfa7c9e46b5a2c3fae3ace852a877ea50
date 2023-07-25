@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ffb744_d375b097",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-25T13:22:45Z",
+      "side": 1,
+      "message": "Yes, I think it\u0027s better. Done.",
+      "parentUuid": "11cb2822_1a69d391",
+      "range": {
+        "startLine": 369,
+        "startChar": 9,
+        "endLine": 369,
+        "endChar": 13
+      },
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa56884_bf57b8ed",
