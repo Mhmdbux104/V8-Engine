@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd07165_b957d0d5",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-25T13:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e78097_386ce238",
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cb2822_1a69d391",
@@ -81,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9732640_2d0f34db",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-25T13:07:28Z",
+      "side": 1,
+      "message": "For large pages we indeed need a `std::set` because we need to find the page whose base is \u003c\u003d than the given pointer and then check if the pointer falls inside that. This is done here using `upper_bound`:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-allocator.cc;drc\u003d07df3e2d158e0ab23014986b339548dfa4404f88;l\u003d821",
+      "parentUuid": "4fa56884_bf57b8ed",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 10
+      },
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb68a54e_8302779c",
@@ -94,6 +136,30 @@
       "writtenOn": "2023-07-25T12:56:41Z",
       "side": 1,
       "message": "nit: Is this one actually used?",
+      "range": {
+        "startLine": 318,
+        "startChar": 37,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "979e84fcfa7c9e46b5a2c3fae3ace852a877ea50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a982a6_5e8bd435",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-25T13:07:28Z",
+      "side": 1,
+      "message": "No, ATM the only ones used are for `BasicMemoryChunk` and `MemoryChunk`.\nI suggest that we add instances for all existing subclasses, though, because they don\u0027t hurt us and if/when we need a std container with such pointers it will be easy to forget to add them.",
+      "parentUuid": "fb68a54e_8302779c",
       "range": {
         "startLine": 318,
         "startChar": 37,
