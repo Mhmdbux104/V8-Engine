@@ -531,3 +531,6 @@ assertEquals(`[
           1,
           2
 ]`, JSON.stringify([1,2], undefined, 1000000000000000));
+
+assertEquals('"' + 'a'.repeat(1 << 28) + '"',
+  JSON.stringify('a'.repeat(1 << 28)));
