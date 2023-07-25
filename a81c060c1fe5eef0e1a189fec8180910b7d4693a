@@ -16,6 +16,24 @@
       "message": "Can we make this `SmallVector() \u003d default;` to make `SmallVector` default-constructible (see https://en.cppreference.com/w/cpp/named_req/DefaultConstructible)?",
       "revId": "a81c060c1fe5eef0e1a189fec8180910b7d4693a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca04354_8dbbdce5",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T13:37:26Z",
+      "side": 1,
+      "message": "Right, good point.",
+      "parentUuid": "1158da18_49203932",
+      "revId": "a81c060c1fe5eef0e1a189fec8180910b7d4693a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
