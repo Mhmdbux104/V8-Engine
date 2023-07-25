@@ -31,6 +31,7 @@ TEST(ConcurrentMarkingMarkedBytes) {
   // Ensure that objects are published to the global marking worklist such that
   // the concurrent markers can pick it up.
   heap->mark_compact_collector()->local_marking_worklists()->Publish();
+  if (!heap->mark_compact_collector()->UseBackgroundThreadsInCycle()) return;
   heap->concurrent_marking()->Join();
   CHECK_GE(heap->concurrent_marking()->TotalMarkedBytes(), root->Size());
 }
