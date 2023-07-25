@@ -66,8 +66,7 @@ void StartTracing(GCTracer* tracer, GarbageCollector collector,
 
 void StopTracing(GCTracer* tracer, GarbageCollector collector) {
   tracer->StopAtomicPause();
-  tracer->StopObservablePause();
-  tracer->UpdateStatistics(collector);
+  tracer->StopObservablePause(collector);
   switch (collector) {
     case GarbageCollector::SCAVENGER:
       tracer->StopYoungCycleIfNeeded();
