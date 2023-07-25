@@ -660,6 +660,10 @@ inline void MaglevAssembler::Move(Register dst, Handle<HeapObject> obj) {
   Mov(dst, Operand(obj));
 }
 
+inline void MaglevAssembler::Move(Register dst, Label* target) {
+  adr(dst, target);
+}
+
 inline void MaglevAssembler::LoadFloat32(DoubleRegister dst, MemOperand src) {
   Ldr(dst.S(), src);
   Fcvt(dst, dst.S());

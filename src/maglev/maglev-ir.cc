@@ -4794,11 +4794,18 @@ void CallKnownApiFunction::SetValueLocationConstraints() {
   UseFixed(context(), kContextRegister);
 
   DefineAsFixed(this, kReturnRegister0);
-  set_temporaries_needed(1);
+
+  if (inline_builtin()) {
+    set_temporaries_needed(2);
+  }
 }
 
 void CallKnownApiFunction::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
+  if (inline_builtin()) {
+    GenerateBuiltinCodeInline(masm, state);
+    return;
+  }
   MaglevAssembler::ScratchRegisterScope temps(masm);
   __ PushReverse(receiver(),
                  base::make_iterator_range(args_begin(), args_end()));
@@ -4847,10 +4854,147 @@ void CallKnownApiFunction::GenerateCode(MaglevAssembler* masm,
     case kNoProfiling:
       __ CallBuiltin(Builtin::kCallApiCallbackOptimizedNoProfiling);
       break;
+    case kNoProfilingInlined:
+      UNREACHABLE();
     case kGeneric:
       __ CallBuiltin(Builtin::kCallApiCallbackOptimized);
       break;
   }
+  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+}
+
+void CallKnownApiFunction::GenerateBuiltinCodeInline(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  __ PushReverse(receiver(),
+                 base::make_iterator_range(args_begin(), args_end()));
+
+  //  temps.SetAvailable(kAllocatableGeneralRegisters -
+  //  RegList{kContextRegister});
+  temps.SetAvailable(
+      kAllocatableGeneralRegisters -
+      RegList{
+          kContextRegister,
+          CallApiCallbackOptimizedDescriptor::HolderRegister(),
+          CallApiCallbackOptimizedDescriptor::ActualArgumentsCountRegister(),
+          CallApiCallbackOptimizedDescriptor::CallDataRegister(),
+          CallApiCallbackOptimizedDescriptor::ApiFunctionAddressRegister()});
+
+  DCHECK_EQ(kContextRegister, ToRegister(context()));
+
+  Register scratch = temps.Acquire();
+  Register scratch2 = temps.Acquire();
+
+  using FCA = FunctionCallbackArguments;
+
+  static_assert(FCA::kArgsLength == 6);
+  static_assert(FCA::kNewTargetIndex == 5);
+  static_assert(FCA::kDataIndex == 4);
+  static_assert(FCA::kReturnValueIndex == 3);
+  static_assert(FCA::kUnusedIndex == 2);
+  static_assert(FCA::kIsolateIndex == 1);
+  static_assert(FCA::kHolderIndex == 0);
+
+  // Set up FunctionCallbackInfo's implicit_args on the stack as follows:
+  //
+  // Target state:
+  //   rsp[0 * kSystemPointerSize]: return address
+  //   rsp[1 * kSystemPointerSize]: kHolder   <= implicit_args_
+  //   rsp[2 * kSystemPointerSize]: kIsolate
+  //   rsp[3 * kSystemPointerSize]: undefined (padding, unused)
+  //   rsp[4 * kSystemPointerSize]: undefined (kReturnValue)
+  //   rsp[5 * kSystemPointerSize]: kData
+  //   rsp[6 * kSystemPointerSize]: undefined (kNewTarget)
+  // Existing state:
+  //   rsp[7 * kSystemPointerSize]:          <= FCA:::values_
+
+  __ LoadRoot(scratch, RootIndex::kUndefinedValue);
+  // kNewTarget, kData, kReturnValue, kUnused
+  if (data_.IsSmi()) {
+    __ Push(scratch, Smi::FromInt(data_.AsSmi()), scratch, scratch);
+  } else {
+    __ Push(scratch, Handle<HeapObject>::cast(data_.object()), scratch,
+            scratch);
+  }
+
+  __ Move(scratch, ExternalReference::isolate_address(masm->isolate()));
+  // kIsolate, kHolder
+  if (api_holder_.has_value()) {
+    __ Push(scratch, api_holder_.value().object());
+  } else {
+    // This is an "Api holder is receiver" case, register allocator was asked
+    // to put receiver value into the right register.
+    __ Push(scratch, receiver());
+  }
+
+  Register api_function_address =
+      CallApiCallbackOptimizedDescriptor::ApiFunctionAddressRegister();
+
+  ApiFunction function(call_handler_info_.callback());
+  ExternalReference reference =
+      ExternalReference::Create(&function, ExternalReference::DIRECT_API_CALL);
+  __ Move(api_function_address, reference);
+
+  Register implicit_args = ReassignRegister(scratch);
+
+  // Keep a pointer to kHolder (= implicit_args) in a {holder} register.
+  // We use it below to set up the FunctionCallbackInfo object.
+  __ Move(implicit_args, kStackRegister);
+
+  // Allocate v8::FunctionCallbackInfo object and a number of bytes to drop
+  // from the stack after the callback in non-GCed space of the exit frame.
+  static constexpr int kApiStackSpace = 4;
+  static_assert((kApiStackSpace - 1) * kSystemPointerSize == FCA::kSize);
+  const int exit_frame_params_size = 0;
+
+  // Push "return address" which has to be between FunctonCallbackInfo
+  // and ExitFrame and which is necessary for lazy deopting current code.
+  Label done;
+  __ Move(scratch2, &done);
+  __ Push(scratch2);
+
+  __ EnterExitFrame(kApiStackSpace, StackFrame::EXIT, api_function_address);
+  {
+    ASM_CODE_COMMENT_STRING(masm, "Initialize FunctionCallbackInfo");
+    // FunctionCallbackInfo::implicit_args_ (points at kHolder as set up above).
+    __ Move(ExitFrameStackSlotOperand(FCA::kImplicitArgsOffset), implicit_args);
+
+    // FunctionCallbackInfo::values_ (points at the first varargs argument
+    // passed on the stack).
+    __ leaq(implicit_args, Operand(implicit_args, (FCA::kArgsLength + 1) *
+                                                      kSystemPointerSize));
+    __ Move(ExitFrameStackSlotOperand(FCA::kValuesOffset), implicit_args);
+
+    // FunctionCallbackInfo::length_.
+    scratch = ReassignRegister(implicit_args);
+    __ Move(scratch, num_args());
+    __ Move(ExitFrameStackSlotOperand(FCA::kLengthOffset), scratch);
+  }
+
+  Register function_callback_info_arg = arg_reg_1;
+
+  __ RecordComment("v8::FunctionCallback's argument.");
+  __ leaq(function_callback_info_arg,
+          ExitFrameStackSlotOperand(FCA::kImplicitArgsOffset));
+
+  DCHECK(!AreAliased(api_function_address, function_callback_info_arg));
+
+  MemOperand return_value_operand = ExitFrameCallerStackSlotOperand(
+      FCA::kReturnValueIndex + exit_frame_params_size);
+  const int kReceiverOnTheStack = 1;
+  const int kDummyPCOnTheStack = 1;
+  const int kStackUnwindSpace =
+      FCA::kArgsLength + num_args() + kDummyPCOnTheStack + kReceiverOnTheStack;
+
+  const bool with_profiling = false;
+  ExternalReference no_thunk_ref;
+  Register no_thunk_arg = no_reg;
+
+  CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
+                           no_thunk_ref, no_thunk_arg, kStackUnwindSpace,
+                           nullptr, return_value_operand, &done);
+
+  __ bind(&done);
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
@@ -6118,6 +6262,9 @@ void CallKnownApiFunction::PrintParams(
   switch (mode()) {
     case kNoProfiling:
       os << "no profiling, ";
+      break;
+    case kNoProfilingInlined:
+      os << "no profiling inlined, ";
       break;
     case kGeneric:
       break;
