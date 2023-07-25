@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d190e40_a9dd6686",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-25T08:09:58Z",
+      "side": 1,
+      "message": "If I could do it from scratch for parallel clearing of weak-refs I would like a super simple API:\n\n```\nauto job \u003d PostInBackground([this]() { ClearStringTable(); }, lambda2, lamba3, ...);\n// do something else\njob-\u003eJoin();\n```\n\nThat would make it trivial to move more code into the parallel phase. `PostInBackground` would decide internally how to run that code. My issue with the current Jobs API usages here is that there is quite a bit of boilerplate involved and it\u0027s not trivial to get to the code that is actually run on the thread. Something like this would solve it.\n\nUpdating pointers + evacuation is really similar and could probably share an API which could likely be really simple. But all those ideas are definitely (if we ever decide to do something like that) better done in a follow-up CL. I will discuss this particular suggestion with the SingleThreadedParallelClearingJob class offline with you.",
+      "parentUuid": "7e210226_cc25f15e",
+      "range": {
+        "startLine": 2450,
+        "startChar": 6,
+        "endLine": 2450,
+        "endChar": 25
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2671292f_244631b4",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
