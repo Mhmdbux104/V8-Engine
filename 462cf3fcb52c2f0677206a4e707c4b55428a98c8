@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f945c6_909520b8",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-25T09:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40902d85_a797631c",
+      "range": {
+        "startLine": 670,
+        "startChar": 18,
+        "endLine": 670,
+        "endChar": 29
+      },
+      "revId": "462cf3fcb52c2f0677206a4e707c4b55428a98c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b058877b_589b3df8",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3768d2a_8abc94de",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-25T09:52:35Z",
+      "side": 1,
+      "message": "Done. But it now assumes the stack grows downwards. Is this true for all our platforms?",
+      "parentUuid": "b058877b_589b3df8",
+      "range": {
+        "startLine": 1324,
+        "startChar": 41,
+        "endLine": 1324,
+        "endChar": 46
+      },
+      "revId": "462cf3fcb52c2f0677206a4e707c4b55428a98c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfce01b7_a5f08030",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-25T09:28:57Z",
       "side": 1,
       "message": "I think you might need to do this before the JumpBackward, so that the accumulator state is already clobbered by the time of the jump dispatch.",
+      "range": {
+        "startLine": 2254,
+        "startChar": 2,
+        "endLine": 2254,
+        "endChar": 20
+      },
+      "revId": "462cf3fcb52c2f0677206a4e707c4b55428a98c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be85702_31a1a14d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2254,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-25T09:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfce01b7_a5f08030",
       "range": {
         "startLine": 2254,
         "startChar": 2,
