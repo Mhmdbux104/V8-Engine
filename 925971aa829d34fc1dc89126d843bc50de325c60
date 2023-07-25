@@ -67,6 +67,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce6336cd_837fd18f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-25T10:14:23Z",
+      "side": 1,
+      "message": "`RescheduleJobIfNeeded` does some things that caller do as well. E.g., checking `v8_flags.*`.\n\nI would\n- add the conditon to both\n- `ScheduleJob` -\u003e `TryScheduleJob`\n\nAdjust the site below.",
+      "parentUuid": "41eb7937_779d357a",
+      "range": {
+        "startLine": 352,
+        "startChar": 33,
+        "endLine": 352,
+        "endChar": 44
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5505ba11_95818759",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-25T10:14:23Z",
+      "side": 1,
+      "message": "If we move `UseBackgroundThreadsInCycle()` into `RescheduleJobIfNeeded()`, we can save the conditional here as well. `ShareWork` just publishes segments which is fast enough to always do it.",
+      "range": {
+        "startLine": 916,
+        "startChar": 2,
+        "endLine": 916,
+        "endChar": 4
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e210226_cc25f15e",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -102,6 +149,30 @@
       "side": 1,
       "message": "If I could do it from scratch for parallel clearing of weak-refs I would like a super simple API:\n\n```\nauto job \u003d PostInBackground([this]() { ClearStringTable(); }, lambda2, lamba3, ...);\n// do something else\njob-\u003eJoin();\n```\n\nThat would make it trivial to move more code into the parallel phase. `PostInBackground` would decide internally how to run that code. My issue with the current Jobs API usages here is that there is quite a bit of boilerplate involved and it\u0027s not trivial to get to the code that is actually run on the thread. Something like this would solve it.\n\nUpdating pointers + evacuation is really similar and could probably share an API which could likely be really simple. But all those ideas are definitely (if we ever decide to do something like that) better done in a follow-up CL. I will discuss this particular suggestion with the SingleThreadedParallelClearingJob class offline with you.",
       "parentUuid": "7e210226_cc25f15e",
+      "range": {
+        "startLine": 2450,
+        "startChar": 6,
+        "endLine": 2450,
+        "endChar": 25
+      },
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb71ca20_79be6ca1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-25T10:14:23Z",
+      "side": 1,
+      "message": "\u003e If I could do it from scratch for parallel clearing of weak-refs I would like a super simple API:\n\u003e \n\u003e ```\n\u003e auto job \u003d PostInBackground([this]() { ClearStringTable(); }, lambda2, lamba3, ...);\n\u003e // do something else\n\u003e job-\u003eJoin();\n\nThat isn\u0027t ideal for Post()-\u003eJoin(). (That\u0027s why there\u0027s Create() in first place.)\n\n\u003e ```\n\u003e \n\u003e That would make it trivial to move more code into the parallel phase. `PostInBackground` would decide internally how to run that code. My issue with the current Jobs API usages here is that there is quite a bit of boilerplate involved and it\u0027s not trivial to get to the code that is actually run on the thread. Something like this would solve it.\n\u003e \n\nThe whole point of Jobs API is to not decide how many things to run where. We don\u0027t want control in general. The only case we want to control is the single-threaded case.\n\n\u003e Updating pointers + evacuation is really similar and could probably share an API which could likely be really simple. But all those ideas are definitely (if we ever decide to do something like that) better done in a follow-up CL. I will discuss this particular suggestion with the SingleThreadedParallelClearingJob class offline with you.\n\nAck.",
+      "parentUuid": "2d190e40_a9dd6686",
       "range": {
         "startLine": 2450,
         "startChar": 6,
@@ -241,6 +312,24 @@
       "writtenOn": "2023-07-24T15:54:34Z",
       "side": 1,
       "message": "This change will be removed as well.",
+      "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c0f4d9_6952d9c7",
+        "filename": "test/cctest/heap/test-concurrent-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-25T10:14:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "89df61c3_559f0356",
       "revId": "925971aa829d34fc1dc89126d843bc50de325c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
