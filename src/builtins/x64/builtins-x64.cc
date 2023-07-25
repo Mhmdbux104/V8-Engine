@@ -4773,6 +4773,9 @@ void SwitchToTheCentralStackIfNeeded(MacroAssembler* masm,
 
     __ popq(argc_input);
   }
+  // One word lower SP stored in jump buffer is used for a return address
+  // storage, so 1 word + aligment are added to not override it.
+  __ subq(central_stack_sp, Immediate(2 * kSystemPointerSize));
   __ movq(rsp, central_stack_sp);
   // rsp should be aligned by 16 bytes,
   // but it is not guaranteed for stored SP.
