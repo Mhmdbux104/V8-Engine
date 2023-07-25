@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cb395c_b15e5ea0",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fd07bc_4963f9d9",
+      "range": {
+        "startLine": 837,
+        "startChar": 4,
+        "endLine": 837,
+        "endChar": 6
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ed13a78_79a29253",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "If I understand correctly, \"SpecialRPO\" \u003d \"RPO, with the added constraints that all of blocks with ID \u003e\u003d loop header and \u003c\u003d backedge can forward-reach the backedge\", right? If so, I think that you could add a comment stating this.",
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05671c0d_7e963ef2",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed13a78_79a29253",
       "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daafc2ac_f562ff6e",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f316c3_1df55c7b",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 65
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a130f82a_6dfbe49f",
@@ -144,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aece1a8_66d76285",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a130f82a_6dfbe49f",
+      "range": {
+        "startLine": 71,
+        "startChar": 45,
+        "endLine": 71,
+        "endChar": 69
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "177d73f0_ae0f5a3d",
@@ -157,6 +247,30 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "Initialize to nullptr instead maybe?",
+      "range": {
+        "startLine": 72,
+        "startChar": 25,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5dcfbfe_3a220d02",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177d73f0_ae0f5a3d",
       "range": {
         "startLine": 72,
         "startChar": 25,
@@ -192,6 +306,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9e2c093_0f5e0dcf",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "We are doing a DFS, no? So the only case where a successor is already on the stack while we visit one of it\u0027s predecessors is when we have a loop.",
+      "parentUuid": "1e551b73_93ef9dbb",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 74
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d05d285_2da8bb6e",
         "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
         "patchSetId": 3
@@ -203,6 +341,30 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "Since the backedge is always a Goto, it has a single successor (the loop header), so this has to always be 0, no?",
+      "range": {
+        "startLine": 85,
+        "startChar": 46,
+        "endLine": 85,
+        "endChar": 61
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8f7f14_1c39ec9f",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4d05d285_2da8bb6e",
       "range": {
         "startLine": 85,
         "startChar": 46,
@@ -238,6 +400,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41602430_f08da965",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Right. Let\u0027s an artifact from the original implementation which allows to rerun on subgraphs (where we might encounter loops that already have a number). I change it.",
+      "parentUuid": "7f089057_aabfa669",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 77
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e62e61b8_197945b7",
         "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
         "patchSetId": 3
@@ -249,6 +435,30 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "Maybe make this a `if (num_loops \u003d\u003d 0) return` to reduce the nesting level of the code after? (well, not quite `return`, but if you extract the final loop of this function (the one that initializes `return`) into a helper, then it can be `if (num_loops \u003d\u003d 0) return helper_name(...)`)",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7df55d_261f9e58",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62e61b8_197945b7",
       "range": {
         "startLine": 104,
         "startChar": 4,
@@ -284,6 +494,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46654319_9c112e18",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "This is again just a piece from the old implementation. Keep in mind that we might have wasm, builtins and all those things. Not sure if there it could be possible. Anyway, I replace it with a `CHECK`.",
+      "parentUuid": "05a8cf2d_921b0431",
+      "range": {
+        "startLine": 109,
+        "startChar": 38,
+        "endLine": 109,
+        "endChar": 76
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1310274e_7270c4ed",
         "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
         "patchSetId": 3
@@ -295,6 +529,30 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "As far as I can see, this is always nullptr.",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 29
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "105f0303_cb93528c",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1310274e_7270c4ed",
       "range": {
         "startLine": 112,
         "startChar": 14,
@@ -328,6 +586,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17627637_7bcba1e0",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7dce916_f82c9271",
+      "range": {
+        "startLine": 220,
+        "startChar": 27,
+        "endLine": 220,
+        "endChar": 38
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57978ee4_0bd50bef",
@@ -341,6 +623,30 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "You could use a range-based for loop.",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 49
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef7e256_5648468b",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57978ee4_0bd50bef",
       "range": {
         "startLine": 221,
         "startChar": 4,
@@ -374,6 +680,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0718f086_b09d1187",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "341a87d2_ac730ca6",
+      "range": {
+        "startLine": 222,
+        "startChar": 19,
+        "endLine": 222,
+        "endChar": 25
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e00e97ec_8a0b7070",
@@ -387,6 +717,30 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "Maybe add a DCHECK that `header` is indeed a loop header?",
+      "range": {
+        "startLine": 225,
+        "startChar": 1,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071e6f36_fd3d1a58",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e00e97ec_8a0b7070",
       "range": {
         "startLine": 225,
         "startChar": 1,
@@ -420,6 +774,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba95d5c_164ccb54",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "158bbf4e_a56b2dcc",
+      "range": {
+        "startLine": 226,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 47
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28bbd54d_0033f4d0",
@@ -443,6 +821,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "626c1296_ce30d19c",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28bbd54d_0033f4d0",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 72
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d32e40e6_4d486816",
@@ -456,6 +858,30 @@
       "writtenOn": "2023-07-24T12:53:33Z",
       "side": 1,
       "message": "I\u0027d use a range-based for loop instead.",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 39
+      },
+      "revId": "ab629bcd9c7ad023924ec6c9d81198c705b81ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e174b76d_87186a1d",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-25T08:32:05Z",
+      "side": 1,
+      "message": "I changed it to use the `LastPredecessor/NeighboringPredecessor` traversal as this might be slightly faster and should be okay here since we don\u0027t rely on the visiting order.",
+      "parentUuid": "d32e40e6_4d486816",
       "range": {
         "startLine": 247,
         "startChar": 8,
