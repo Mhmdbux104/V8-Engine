@@ -70,6 +70,30 @@
       },
       "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e7ba92_e7fe69e8",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-25T14:49:36Z",
+      "side": 1,
+      "message": "Sorry for the slow reply. I think `BitcastWord32ToWord64` should have `MachineRepresentation::kWord64`.",
+      "parentUuid": "c72cc28f_31200cb4",
+      "range": {
+        "startLine": 331,
+        "startChar": 48,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
