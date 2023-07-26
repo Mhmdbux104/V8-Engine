@@ -94,6 +94,30 @@
       },
       "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12629a69_df25d94a",
+        "filename": "include/v8-object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-07-26T16:11:32Z",
+      "side": 1,
+      "message": "Updated again to just take `v8::Data` in the APIs with some additional notes in the header for upgrade suggestions (as I think the fix isn\u0027t quite obvious from just reading the `As()` template instantiation error from the compilers).",
+      "parentUuid": "b5df7903_e35315b3",
+      "range": {
+        "startLine": 494,
+        "startChar": 18,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
