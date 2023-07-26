@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d193615_1ffd3374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-26T12:29:31Z",
+      "side": 1,
+      "message": "IMO having 2 word overhead is negligible, and having better variable names is worth more. But up to you, whatever you prefer.",
+      "revId": "844ca293f6adc63bc2cd8da963787b2fc3ef4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
