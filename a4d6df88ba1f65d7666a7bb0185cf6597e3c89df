@@ -94,6 +94,30 @@
       },
       "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8438b99d_84f2c57f",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-07-26T07:47:13Z",
+      "side": 1,
+      "message": "Thanks for the comment, PTAL to the additional change in `machine-graph-verifier.cc` to mark `BitcastWord32ToWord64`\u0027s representation as `MachineRepresentation::kWord64`.",
+      "parentUuid": "23e7ba92_e7fe69e8",
+      "range": {
+        "startLine": 331,
+        "startChar": 48,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
