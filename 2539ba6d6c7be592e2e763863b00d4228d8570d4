@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece779d1_28918faf",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5306,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-26T05:41:14Z",
+      "side": 1,
+      "message": "```\nstatic constexpr int kReturnAddressSlotOffset \u003d 1 * kSystemPointerSize;\nstatic constexpr int kPadding \u003d 1 * kSystemPointerSize;\nSub(.., kReturnAddressSlotOffset + kPadding)\n```",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01144a8f_49072fd1",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-26T05:41:14Z",
+      "side": 1,
+      "message": "Please don\u0027t forget \u0027the\u0027, it makes sentences easier to read. \n\nWhy do you add `kXRegSize` to the sp?",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151724f5_515f3a47",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-26T05:41:14Z",
+      "side": 1,
+      "message": "Please also address the comments from https://chromium-review.googlesource.com/c/v8/v8/+/4702787 here.",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "829c91b1_368fd5aa",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-26T05:41:14Z",
+      "side": 1,
+      "message": "Please rephrase this comment, it\u0027s hard to understand. Or use constants instead:\n\n```\nstatic constexpr int kReturnAddressSlotOffset \u003d 1 * kSystemPointerSize;\nsubq(central_stack_sp, Immediate(kReturnAddressSlotOffset));\n```\n\nWhy do you explicitly add alignment, given the AlignStackPointer call below? Same in arm64.",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
