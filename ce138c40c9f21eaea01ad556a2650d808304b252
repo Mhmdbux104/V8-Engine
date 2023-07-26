@@ -33,6 +33,69 @@
       "message": "Seems like it should work",
       "revId": "ce138c40c9f21eaea01ad556a2650d808304b252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a0ef0c_b72750cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-26T09:52:19Z",
+      "side": 1,
+      "message": "LGTM % small comments :)",
+      "revId": "ce138c40c9f21eaea01ad556a2650d808304b252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b660a9_7cc69008",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-26T09:52:19Z",
+      "side": 1,
+      "message": "I think that you also need a `if (descriptor-\u003eHasClosure())` around that.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 2,
+        "endLine": 1023,
+        "endChar": 0
+      },
+      "revId": "ce138c40c9f21eaea01ad556a2650d808304b252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584be9d7_5ab94961",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-26T09:52:19Z",
+      "side": 1,
+      "message": "nit: DCHEK_EQ",
+      "range": {
+        "startLine": 1513,
+        "startChar": 2,
+        "endLine": 1513,
+        "endChar": 8
+      },
+      "revId": "ce138c40c9f21eaea01ad556a2650d808304b252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
