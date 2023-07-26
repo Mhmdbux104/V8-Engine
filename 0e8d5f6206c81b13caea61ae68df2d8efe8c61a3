@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e51396e_ac86a247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-26T07:59:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89f420f_0d15fcd7",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-26T07:59:30Z",
+      "side": 1,
+      "message": "`IsAnyCodeSpace()`",
+      "range": {
+        "startLine": 1068,
+        "startChar": 15,
+        "endLine": 1068,
+        "endChar": 26
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5721e635_5f43d537",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-26T07:59:30Z",
+      "side": 1,
+      "message": "Let\u0027s move those initializers to the decl site.",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78cc0ef_40c6bf96",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-26T07:59:30Z",
+      "side": 1,
+      "message": "Let\u0027s add: Never returns false positives but may return false negatives.",
+      "range": {
+        "startLine": 225,
+        "startChar": 43,
+        "endLine": 225,
+        "endChar": 44
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
