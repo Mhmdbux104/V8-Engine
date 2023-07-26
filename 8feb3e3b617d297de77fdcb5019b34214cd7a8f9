@@ -16,6 +16,24 @@
       "message": "Hi  ~\nI have the right to review riscv. You can add me to review next time.",
       "revId": "8feb3e3b617d297de77fdcb5019b34214cd7a8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee048c6_06defe6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-07-26T02:06:49Z",
+      "side": 1,
+      "message": "OK, that\u0027s great~\nI just found that compilation for riscv failed yesterday, because of lacks of two relative CLs. To make compilation for riscv works again, this CL: https://chromium-review.googlesource.com/c/v8/v8/+/4710611 must also be ported to riscv. Is anyone following up this?\nThanks~",
+      "parentUuid": "a5023346_f1b0552e",
+      "revId": "8feb3e3b617d297de77fdcb5019b34214cd7a8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
