@@ -382,6 +382,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5349554_dec68304",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-07-26T09:05:24Z",
+      "side": 1,
+      "message": "\u003e Can you give an example of a concrete graph that needs this optimization?\n\nThanks for the reply, here is a simple example [1].\n\n\u003e  I think the current solution with the sidetable is risky, Turbofan doesn\u0027t really support such sidetables as they are not updated when nodes are replaced.\n \nThat make sense, and I am thinking about if we can introduce a new op for this? For example `SafeChangeUint32ToUint64` or other names. We only use it here [2] because we can make sure the input is 32bits.\n\n\n\n[1]. https://docs.google.com/document/d/1M8GK644d80NS666hfM3Y02VIGIz3Po9iCsN4f5VwnRg/edit\n\n[2]. https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/compiler/wasm-compiler.cc;l\u003d3582;drc\u003d8b1a378e6da751671f60bdbf486cf339dd79bbc3;bpv\u003d0;bpt\u003d1",
+      "parentUuid": "a414fda4_b82b694d",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
