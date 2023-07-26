@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "343bb1fc_3c9e728c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-07-26T16:22:28Z",
+      "side": 1,
+      "message": "hmm, looks like this would need some downstream patches in Node.js (and maybe Blink too) for the CI to work, I think they can just do a double cast first even without this patch. I\u0027ll work on the downstream patches.",
+      "revId": "18f192f14df9a83d749039b81879b566553a716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be9285cc_a49aad88",
