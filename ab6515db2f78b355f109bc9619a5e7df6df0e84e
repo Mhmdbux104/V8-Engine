@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fa665a_6e5a5377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-26T12:21:02Z",
+      "side": 1,
+      "message": "Please ignore for now. I just received another test failure notification which is related to this CL this time (v8:14220).\nI will ping you back when this is ready for review.",
+      "revId": "ab6515db2f78b355f109bc9619a5e7df6df0e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
