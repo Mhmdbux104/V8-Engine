@@ -199,6 +199,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd276155_1bce4bdb",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T08:43:13Z",
+      "side": 1,
+      "message": "I didn\u0027t notice that it was already in the description. In that case, yes, let\u0027s drop the parameter completely and just hardcode NOT_EXECUTABLE.",
+      "parentUuid": "8b4ff9b8_8d8e1013",
+      "range": {
+        "startLine": 667,
+        "startChar": 65,
+        "endLine": 667,
+        "endChar": 75
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d78cc0ef_40c6bf96",
         "filename": "src/heap/memory-allocator.h",
         "patchSetId": 1
