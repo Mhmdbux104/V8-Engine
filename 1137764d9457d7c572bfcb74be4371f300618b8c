@@ -70,6 +70,30 @@
       },
       "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5df7903_e35315b3",
+        "filename": "include/v8-object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-26T11:28:38Z",
+      "side": 1,
+      "message": "I would personally try to fix Blink so that we could switch the return type of the existng method.\n\nI think if we would write this as new code, we would probably use `Data` instead of `Value`.\n\nAs for the casts: You are right that it\u0027s a little more verbose but as long as the usage is not too high I would not invest any time here.",
+      "parentUuid": "3c576529_57dcd12c",
+      "range": {
+        "startLine": 494,
+        "startChar": 18,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "revId": "1137764d9457d7c572bfcb74be4371f300618b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
