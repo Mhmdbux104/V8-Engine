@@ -9,6 +9,12 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+struct SpecialRPOSchedulingPhase {
+  DECL_TURBOSHAFT_PHASE_CONSTANTS(SpecialRPOScheduling)
+
+  void Run(Zone* temp_zone);
+};
+
 struct InstructionSelectionPhase {
   DECL_TURBOSHAFT_PHASE_CONSTANTS(InstructionSelection)
 
