@@ -16,6 +16,24 @@
       "message": "What about shifting down the lhs by 3?",
       "revId": "580d2aa0e50ec97f810edcc59062402535d1e7ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db02d05a_8d9e5c17",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-26T03:01:17Z",
+      "side": 0,
+      "message": "Both \"length\" (literal string, e.g., \"null\", raw json object) and \"length \u003c\u003c 3\" compare with the lhs, so it\u0027s not suitable to shift down the lhs by 3.",
+      "parentUuid": "0116b0eb_19688134",
+      "revId": "580d2aa0e50ec97f810edcc59062402535d1e7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

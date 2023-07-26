@@ -16,6 +16,23 @@
       "message": "Could you please review this patch?",
       "revId": "2874fe0ed09a67755d7360b4a323780d69173b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c3c95e_2f84d231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-07-26T03:01:17Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "revId": "2874fe0ed09a67755d7360b4a323780d69173b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
