@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fef08b08_d3d5bae1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-07-26T19:25:35Z",
+      "side": 1,
+      "message": "I\u0027ve added an expanded description to the message. Is that sufficient or would you like more detail?",
+      "parentUuid": "aa5167f9_94cb8b89",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eea90ceb_50040686",
         "filename": "src/builtins/promise-misc.tq",
         "patchSetId": 2
