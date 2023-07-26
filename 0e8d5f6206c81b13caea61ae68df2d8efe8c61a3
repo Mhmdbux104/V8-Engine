@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "925b6610_624bdc15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T08:31:26Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b89f420f_0d15fcd7",
@@ -59,6 +76,98 @@
         "startChar": 44,
         "endLine": 43,
         "endChar": 55
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37be04fd_7087fbd3",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T08:31:26Z",
+      "side": 1,
+      "message": "nit: This one should only ever be called with NOT_EXECUTABLE, right? (let\u0027s DCHECK it if my understanding is correct)",
+      "range": {
+        "startLine": 239,
+        "startChar": 49,
+        "endLine": 239,
+        "endChar": 59
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf5e33b_6e451292",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T08:31:26Z",
+      "side": 1,
+      "message": "nit: This is known to be NOT_EXECUTABLE",
+      "range": {
+        "startLine": 302,
+        "startChar": 59,
+        "endLine": 302,
+        "endChar": 69
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d487c587_dcaf5c64",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T08:31:26Z",
+      "side": 1,
+      "message": "nit: This is known to be NOT_EXECUTABLE",
+      "range": {
+        "startLine": 602,
+        "startChar": 58,
+        "endLine": 602,
+        "endChar": 68
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae07631_571721fd",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T08:31:26Z",
+      "side": 1,
+      "message": "nit: DCHECK that this method is only called for non executable pages?",
+      "range": {
+        "startLine": 667,
+        "startChar": 65,
+        "endLine": 667,
+        "endChar": 75
       },
       "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
