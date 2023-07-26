@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a45f115_923a4339",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b89f420f_0d15fcd7",
+      "range": {
+        "startLine": 1068,
+        "startChar": 15,
+        "endLine": 1068,
+        "endChar": 26
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5721e635_5f43d537",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-26T07:59:30Z",
       "side": 1,
       "message": "Let\u0027s move those initializers to the decl site.",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7b70d6_3e86842f",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5721e635_5f43d537",
       "range": {
         "startLine": 43,
         "startChar": 44,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b815dc_43fe080b",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "As we discussed offline, I\u0027m leaving this one, as the method\u0027s name is generic. So far, it\u0027s indeed only called from `AllocateUninitializedPageFromPool` which supports only `NOT_EXECUTABLE` pages.",
+      "parentUuid": "37be04fd_7087fbd3",
+      "range": {
+        "startLine": 239,
+        "startChar": 49,
+        "endLine": 239,
+        "endChar": 59
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cf5e33b_6e451292",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc4ccbc_ce88127c",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "Done. For `HandleAllocationFailure` as well (lines 291, 304).",
+      "parentUuid": "6cf5e33b_6e451292",
+      "range": {
+        "startLine": 302,
+        "startChar": 59,
+        "endLine": 302,
+        "endChar": 69
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d487c587_dcaf5c64",
@@ -140,6 +236,30 @@
       "writtenOn": "2023-07-26T08:31:26Z",
       "side": 1,
       "message": "nit: This is known to be NOT_EXECUTABLE",
+      "range": {
+        "startLine": 602,
+        "startChar": 58,
+        "endLine": 602,
+        "endChar": 68
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b18c58d_abf6ef37",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d487c587_dcaf5c64",
       "range": {
         "startLine": 602,
         "startChar": 58,
@@ -221,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edbfda1_8bea6b62",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd276155_1bce4bdb",
+      "range": {
+        "startLine": 667,
+        "startChar": 65,
+        "endLine": 667,
+        "endChar": 75
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78cc0ef_40c6bf96",
@@ -244,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4b23ee_84467bbf",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78cc0ef_40c6bf96",
+      "range": {
+        "startLine": 225,
+        "startChar": 43,
+        "endLine": 225,
+        "endChar": 44
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1baf0549_33f2b02b",
@@ -257,6 +425,30 @@
       "writtenOn": "2023-07-26T08:26:20Z",
       "side": 1,
       "message": "Can we add a DCHECK that we never have false positives here? We can check against the sets of pages.",
+      "range": {
+        "startLine": 226,
+        "startChar": 17,
+        "endLine": 226,
+        "endChar": 40
+      },
+      "revId": "0e8d5f6206c81b13caea61ae68df2d8efe8c61a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fb2ee2_16bf7a59",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-26T11:07:03Z",
+      "side": 1,
+      "message": "Done. To do that, I\u0027m defining the sets of pages not only for CSS builds but also for DEBUG.",
+      "parentUuid": "1baf0549_33f2b02b",
       "range": {
         "startLine": 226,
         "startChar": 17,
