@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907e1952_2bf62761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-26T12:04:06Z",
+      "side": 1,
+      "message": "No changes, please rubber-stamp. I added the bot which caused the revert (mac gc-stress) and it\u0027s green, which confirms the suspicion that the failure was not related to this CL.",
+      "revId": "2bd23c5f8d9757c5976551c75bc508024e669e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
