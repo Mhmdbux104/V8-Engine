@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6fe964_ac47fea4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5306,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-26T16:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece779d1_28918faf",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01144a8f_49072fd1",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d48b9c_8c86b5da",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5309,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-26T16:56:29Z",
+      "side": 1,
+      "message": "Yes. It is added because of Iterator expectations about STACK_SWITCH frame.\nAlso, I assume the question was why I used `kXRegSize` instead of `kSystemPointerSize`.\nI copied it from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/macro-assembler-arm64.cc;l\u003d3012\nI will rename it to match other places.",
+      "parentUuid": "a2905f19_51a6389c",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "151724f5_515f3a47",
@@ -66,6 +102,24 @@
       "writtenOn": "2023-07-26T05:41:14Z",
       "side": 1,
       "message": "Please also address the comments from https://chromium-review.googlesource.com/c/v8/v8/+/4702787 here.",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ad9999_12956a0e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-26T16:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151724f5_515f3a47",
       "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +155,24 @@
       "side": 1,
       "message": "I also found this hard to understand. IIUC the problem being solved here is that we normally reserve space for the return address in the exit frame, but since the exit frame is constructed in the secondary stack, the SP in the central stack does not have the extra space below it?\nWould this also be solved by constructing the ExitFrame on the central stack as suggested by Jakob in the other CL?",
       "parentUuid": "829c91b1_368fd5aa",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8661ac6_2f6b03f7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-26T16:56:29Z",
+      "side": 1,
+      "message": "@jgruber good idea about letting `AlignStackPointer` to handle an alignment. Thanks.\n\n@thibaudm I investigated the idea to construct ExitFrame on the central stack but there are 2 issues making it inconvenient:\n- we want to spill r12 to the frame before we do switch\n- we need some frame on a secondary stack to make CFunction call for `wasm_switch_to_the_central_stack` anyway",
+      "parentUuid": "a0d95932_dc1019a5",
       "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
