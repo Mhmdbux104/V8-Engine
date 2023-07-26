@@ -15,6 +15,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/heap/marking-visitor.h"
 #include "src/heap/marking-worklist.h"
+#include "src/heap/memory-chunk-data-map.h"
 #include "src/heap/memory-measurement.h"
 #include "src/heap/slot-set.h"
 #include "src/heap/spaces.h"
@@ -31,70 +32,6 @@ class Isolate;
 class NonAtomicMarkingState;
 class MemoryChunk;
 class WeakObjects;
-
-struct MemoryChunkData {
-  intptr_t live_bytes;
-  std::unique_ptr<TypedSlots> typed_slots;
-};
-
-// This class is a wrapper around an unordered_map that defines the minimum
-// interface to be usable in marking. It aims to provide faster access in the
-// common case where the requested element is the same as the one previously
-// tried.
-class MemoryChunkDataMap final {
-  using MemoryChunkDataMapT = std::unordered_map<MemoryChunk*, MemoryChunkData,
-                                                 base::hash<MemoryChunk*>>;
-
- public:
-  MemoryChunkDataMapT::mapped_type& operator[](
-      const MemoryChunkDataMapT::key_type& key) {
-    // nullptr value is used to indicate absence of a last key.
-    DCHECK_NOT_NULL(key);
-
-    if (key == last_key_) {
-      return *last_mapped_;
-    }
-
-    auto it = map_.find(key);
-    if (it == map_.end()) {
-      auto result = map_.emplace(key, MemoryChunkData());
-      DCHECK(result.second);
-      it = result.first;
-    }
-
-    last_key_ = key;
-    last_mapped_ = &it->second;
-
-    return it->second;
-  }
-
-  MemoryChunkDataMapT::size_type erase(
-      const MemoryChunkDataMapT::key_type& key) {
-    last_key_ = nullptr;
-    last_mapped_ = nullptr;
-    return map_.erase(key);
-  }
-
-  // No iterator is cached in this class so an actual find() has to be executed
-  // everytime.
-  MemoryChunkDataMapT::iterator find(const MemoryChunkDataMapT::key_type& key) {
-    return map_.find(key);
-  }
-
-  MemoryChunkDataMapT::iterator begin() { return map_.begin(); }
-  MemoryChunkDataMapT::const_iterator end() { return map_.end(); }
-
-  void clear() {
-    last_key_ = nullptr;
-    last_mapped_ = nullptr;
-    map_.clear();
-  }
-
- private:
-  MemoryChunkDataMapT::key_type last_key_ = nullptr;
-  MemoryChunkDataMapT::mapped_type* last_mapped_ = nullptr;
-  MemoryChunkDataMapT map_;
-};
 
 class V8_EXPORT_PRIVATE ConcurrentMarking {
  public:
@@ -125,7 +62,6 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   // Preempts ongoing job ASAP. Returns true if concurrent marking was in
   // progress, false otherwise.
   bool Pause();
-  void Cancel();
 
   // Schedules asynchronous job to perform concurrent marking at |priority| if
   // not already running, otherwise adjusts the number of workers running job
@@ -135,11 +71,13 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
       TaskPriority priority = TaskPriority::kUserVisible);
   // Flushes native context sizes to the given table of the main thread.
   void FlushNativeContexts(NativeContextStats* main_stats);
-  // Flushes memory chunk data using the given marking state.
-  void FlushMemoryChunkData(NonAtomicMarkingState* marking_state);
+  // Flushes memory chunk data.
+  void FlushMemoryChunkData();
   // This function is called for a new space page that was cleared after
   // scavenge and is going to be re-used.
   void ClearMemoryChunkData(MemoryChunk* chunk);
+  // Flushes pretenuring feedback.
+  void FlushPretenuringFeedback();
 
   // Checks if all threads are stopped.
   bool IsStopped();
@@ -171,7 +109,6 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   size_t GetMajorMaxConcurrency(size_t worker_count);
   size_t GetMinorMaxConcurrency(size_t worker_count);
   void Resume();
-  void FlushPretenuringFeedback();
 
   std::unique_ptr<JobHandle> job_handle_;
   Heap* const heap_;
