@@ -56,6 +56,30 @@
       },
       "revId": "54efac019948d291ffc23b583fa429b1d42a414d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e28567_87b4faa7",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2739,
+      "author": {
+        "id": 1462922
+      },
+      "writtenOn": "2023-07-26T03:08:53Z",
+      "side": 1,
+      "message": "Sure, I have uploaded the patchset to fix this.",
+      "parentUuid": "4e21133a_0e65fb75",
+      "range": {
+        "startLine": 2739,
+        "startChar": 46,
+        "endLine": 2739,
+        "endChar": 67
+      },
+      "revId": "54efac019948d291ffc23b583fa429b1d42a414d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
