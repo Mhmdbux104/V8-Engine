@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacc53fb_c06be5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2023-07-26T16:23:18Z",
+      "side": 1,
+      "message": "CI before fix: https://github.com/nodejs/node-v8/actions/runs/5666086888/job/15352109219#step:6:1622\nCI after fix (it shows another error now): https://github.com/nodejs/node-v8/actions/runs/5670491922/job/15365504138",
+      "revId": "3f9870a58a97cdd663e0edd832f42e6940406f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
