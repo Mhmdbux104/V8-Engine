@@ -373,6 +373,10 @@ class V8_EXPORT_PRIVATE WasmEngine {
     return wasm_null_tagged_compressed_;
   }
 
+  // Returns an approximation of current off-heap memory used by this engine,
+  // excluding code space.
+  size_t EstimateCurrentMemoryConsumption();
+
   // Call on process start and exit.
   static void InitializeOncePerProcess();
   static void GlobalTearDown();

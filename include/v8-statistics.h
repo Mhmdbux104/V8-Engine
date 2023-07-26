@@ -58,6 +58,7 @@ class V8_EXPORT MeasureMemoryDelegate {
 
   /**
    * This function is called when memory measurement finishes.
+   * DEPRECATED: Please use the version with Wasm support.
    *
    * \param context_sizes_in_bytes a vector of (context, size) pairs that
    *   includes each context for which ShouldMeasure returned true and that
@@ -69,7 +70,29 @@ class V8_EXPORT MeasureMemoryDelegate {
   virtual void MeasurementComplete(
       const std::vector<std::pair<Local<Context>, size_t>>&
           context_sizes_in_bytes,
-      size_t unattributed_size_in_bytes) = 0;
+      size_t unattributed_size_in_bytes) {}
+
+  /**
+   * This function is called when memory measurement finishes.
+   *
+   * \param context_sizes_in_bytes a vector of (context, size) pairs that
+   *   includes each context for which ShouldMeasure returned true and that
+   *   was not garbage collected while the memory measurement was in progress.
+   *
+   * \param unattributed_size_in_bytes total size of objects that were not
+   *   attributed to any context (i.e. are likely shared objects).
+   *
+   * \param wasm_code total size of generated code for Wasm (shared across
+   *   contexts)
+   *
+   * \param wasm_metadata total size of Wasm metadata (except code; shared
+   *   across contexts)
+   */
+  virtual void MeasurementComplete(
+      const std::vector<std::pair<Local<Context>, size_t>>&
+          context_sizes_in_bytes,
+      size_t unattributed_size_in_bytes, size_t wasm_code,
+      size_t wasm_metadata) {}
 
   /**
    * Returns a default delegate that resolves the given promise when

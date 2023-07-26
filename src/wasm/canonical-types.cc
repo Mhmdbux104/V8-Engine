@@ -4,6 +4,7 @@
 
 #include "src/wasm/canonical-types.h"
 
+#include "src/wasm/std-object-sizes.h"
 #include "src/wasm/wasm-engine.h"
 
 namespace v8 {
@@ -189,6 +190,20 @@ TypeCanonicalizer::CanonicalType TypeCanonicalizer::CanonicalizeTypeDef(
 int TypeCanonicalizer::FindCanonicalGroup(CanonicalGroup& group) const {
   auto element = canonical_groups_.find(group);
   return element == canonical_groups_.end() ? -1 : element->second;
+}
+
+size_t TypeCanonicalizer::EstimateCurrentMemoryConsumption() {
+  UPDATE_WHEN_CLASS_CHANGES(TypeCanonicalizer, 232);
+  size_t result = VectorSize(canonical_supertypes_);
+  result += UnorderedMapSize(canonical_groups_);
+  for (auto& entry : canonical_groups_) {
+    result += VectorSize(entry.first.types);
+  }
+  result += allocator_.GetCurrentMemoryUsage();
+  if (v8_flags.trace_wasm_offheap_memory) {
+    PrintF("TypeCanonicalizer: %zu\n", result);
+  }
+  return result;
 }
 
 }  // namespace wasm
