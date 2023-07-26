@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f0e3e7_121da202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-26T00:04:23Z",
+      "side": 1,
+      "message": "PTAL. In https://chromium-review.googlesource.com/c/v8/v8/+/4684464?tab\u003dchecks I perturbed the allocation pattern enough to hit this case. I don\u0027t know how to write a test case for it unfortunately, but can at least confirm locally that it\u0027s the cause of the failure seen in that CL.",
+      "revId": "ef07c4f63b0b1bc609d176609e8cc6f6daadae32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
