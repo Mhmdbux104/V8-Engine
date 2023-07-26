@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2905f19_51a6389c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5309,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-26T15:10:15Z",
+      "side": 1,
+      "message": "IIUC that\u0027s because the frame iterator expects the return address to be one slot below (lower address than) the SP stored in the exit frame. Which is where it normally is when we don\u0027t switch stacks.",
+      "parentUuid": "01144a8f_49072fd1",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "151724f5_515f3a47",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2023-07-26T05:41:14Z",
       "side": 1,
       "message": "Please rephrase this comment, it\u0027s hard to understand. Or use constants instead:\n\n```\nstatic constexpr int kReturnAddressSlotOffset \u003d 1 * kSystemPointerSize;\nsubq(central_stack_sp, Immediate(kReturnAddressSlotOffset));\n```\n\nWhy do you explicitly add alignment, given the AlignStackPointer call below? Same in arm64.",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d95932_dc1019a5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-26T15:10:15Z",
+      "side": 1,
+      "message": "I also found this hard to understand. IIUC the problem being solved here is that we normally reserve space for the return address in the exit frame, but since the exit frame is constructed in the secondary stack, the SP in the central stack does not have the extra space below it?\nWould this also be solved by constructing the ExitFrame on the central stack as suggested by Jakob in the other CL?",
+      "parentUuid": "829c91b1_368fd5aa",
       "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
