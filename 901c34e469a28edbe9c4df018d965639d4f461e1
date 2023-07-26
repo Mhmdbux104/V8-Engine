@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6edbd63_6044ae4d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-26T07:44:38Z",
+      "side": 1,
+      "message": "nit: let\u0027s flip this flag to have the default `\u003d\u003d true`, how about `free_handlescope_memory`?",
+      "range": {
+        "startLine": 1858,
+        "startChar": 12,
+        "endLine": 1858,
+        "endChar": 35
+      },
+      "revId": "901c34e469a28edbe9c4df018d965639d4f461e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
