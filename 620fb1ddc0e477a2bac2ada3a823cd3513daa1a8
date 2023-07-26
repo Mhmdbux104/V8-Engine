@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf60dfc_1dc6e7a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T21:17:11Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "620fb1ddc0e477a2bac2ada3a823cd3513daa1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810e5aea_86ec148e",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-26T21:17:11Z",
+      "side": 1,
+      "message": "The implementation currently has a few of these branches to maintain performance as is as much as possible (Pinpoint indicates that scores on JetStream2 are within noise). In followup CLs I will try to merge the visitation loop and eventually get rid of the `kParallel` variant. I see this CL as an intermediate step.",
+      "range": {
+        "startLine": 166,
+        "startChar": 32,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "620fb1ddc0e477a2bac2ada3a823cd3513daa1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
