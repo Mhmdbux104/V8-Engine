@@ -29,6 +29,7 @@
 #include "src/wasm/module-instantiate.h"
 #include "src/wasm/pgo.h"
 #include "src/wasm/stacks.h"
+#include "src/wasm/std-object-sizes.h"
 #include "src/wasm/streaming-decoder.h"
 #include "src/wasm/wasm-debug.h"
 #include "src/wasm/wasm-limits.h"
@@ -1686,6 +1687,24 @@ void WasmEngine::PotentiallyFinishCurrentGC() {
   int8_t next_gc_sequence_index = current_gc_info_->next_gc_sequence_index;
   current_gc_info_.reset();
   if (next_gc_sequence_index != 0) TriggerGC(next_gc_sequence_index);
+}
+
+size_t WasmEngine::EstimateCurrentMemoryConsumption() {
+  UPDATE_WHEN_CLASS_CHANGES(WasmEngine, 704);
+  size_t result = sizeof(WasmEngine);
+  result += type_canonicalizer_.EstimateCurrentMemoryConsumption();
+  {
+    base::MutexGuard lock(&mutex_);
+    // This is a lower bound; we ignore the map's internal data structure.
+    for (auto& entry : native_modules_) {
+      NativeModule* native_module = entry.first;
+      result += native_module->EstimateCurrentMemoryConsumption();
+    }
+  }
+  if (v8_flags.trace_wasm_offheap_memory) {
+    PrintF("WasmEngine: %zu\n", result);
+  }
+  return result;
 }
 
 namespace {

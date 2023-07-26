@@ -13,6 +13,7 @@
 #include "src/objects/objects.h"
 #include "src/wasm/jump-table-assembler.h"
 #include "src/wasm/module-decoder.h"
+#include "src/wasm/std-object-sizes.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-init-expr.h"
@@ -613,21 +614,85 @@ int GetSourcePosition(const WasmModule* module, uint32_t func_index,
       is_at_number_conversion);
 }
 
-namespace {
-template <typename T>
-inline size_t VectorSize(const std::vector<T>& vector) {
-  return sizeof(T) * vector.size();
+size_t WasmModule::EstimateStoredSize() const {
+  UPDATE_WHEN_CLASS_CHANGES(WasmModule, 848);
+  return sizeof(WasmModule) +                                // --
+         signature_zone.allocation_size_for_tracing() +      // --
+         VectorSize(types) +                                 // --
+         VectorSize(isorecursive_canonical_type_ids) +       // --
+         UnorderedMapSize(explicit_recursive_type_groups) +  // --
+         VectorSize(functions) +                             // --
+         VectorSize(globals) +                               // --
+         VectorSize(data_segments) +                         // --
+         VectorSize(tables) +                                // --
+         VectorSize(memories) +                              // --
+         VectorSize(import_table) +                          // --
+         VectorSize(export_table) +                          // --
+         VectorSize(tags) +                                  // --
+         VectorSize(stringref_literals) +                    // --
+         VectorSize(elem_segments) +                         // --
+         VectorSize(compilation_hints) +                     // --
+         UnorderedMapSize(branch_hints) +                    // --
+         VectorSize(inst_traces) +                           // --
+         (num_declared_functions + 7) / 8;  // validated_functions
 }
-}  // namespace
 
-size_t EstimateStoredSize(const WasmModule* module) {
-  return sizeof(WasmModule) + VectorSize(module->globals) +
-         module->signature_zone.allocation_size() + VectorSize(module->types) +
-         VectorSize(module->isorecursive_canonical_type_ids) +
-         VectorSize(module->functions) + VectorSize(module->data_segments) +
-         VectorSize(module->tables) + VectorSize(module->import_table) +
-         VectorSize(module->export_table) + VectorSize(module->tags) +
-         VectorSize(module->elem_segments);
+template <class Value>
+size_t AdaptiveMap<Value>::EstimateCurrentMemoryConsumption() const {
+  size_t result = VectorSize(vector_);
+  if (map_) result += MapSize(*map_);
+  return result;
+}
+template size_t NameMap::EstimateCurrentMemoryConsumption() const;
+
+template <>
+size_t IndirectNameMap::EstimateCurrentMemoryConsumption() const {
+  size_t result = VectorSize(vector_);
+  for (const auto& entry : vector_) {
+    result += entry.EstimateCurrentMemoryConsumption();
+  }
+  if (map_) {
+    result += MapSize(*map_);
+    for (const auto& entry : *map_) {
+      result += entry.second.EstimateCurrentMemoryConsumption();
+    }
+  }
+  return result;
+}
+
+size_t TypeFeedbackStorage::EstimateCurrentMemoryConsumption() const {
+  UPDATE_WHEN_CLASS_CHANGES(TypeFeedbackStorage, 160);
+  UPDATE_WHEN_CLASS_CHANGES(FunctionTypeFeedback, 48);
+  // Not including sizeof(TFS) because that's contained in sizeof(WasmModule).
+  size_t result = UnorderedMapSize(feedback_for_function);
+  base::SharedMutexGuard<base::kShared> lock(&mutex);
+  for (const auto& entry : feedback_for_function) {
+    const FunctionTypeFeedback& feedback = entry.second;
+    result += VectorSize(feedback.feedback_vector);
+    result += feedback.call_targets.size() * sizeof(uint32_t);
+  }
+  // The size of {well_known_imports} can only be estimated at the WasmModule
+  // level.
+  if (v8_flags.trace_wasm_offheap_memory) {
+    PrintF("TypeFeedback: %zu\n", result);
+  }
+  return result;
+}
+
+size_t WasmModule::EstimateCurrentMemoryConsumption() const {
+  UPDATE_WHEN_CLASS_CHANGES(WasmModule, 848);
+  size_t result = EstimateStoredSize();
+
+  result += type_feedback.EstimateCurrentMemoryConsumption();
+  // For type_feedback.well_known_imports:
+  result += num_imported_functions * sizeof(WellKnownImport);
+
+  result += lazily_generated_names.EstimateCurrentMemoryConsumption();
+
+  if (v8_flags.trace_wasm_offheap_memory) {
+    PrintF("WasmModule: %zu\n", result);
+  }
+  return result;
 }
 
 size_t PrintSignature(base::Vector<char> buffer, const wasm::FunctionSig* sig,

@@ -189,7 +189,8 @@ class MockMeasureMemoryDelegate : public v8::MeasureMemoryDelegate {
   void MeasurementComplete(
       const std::vector<std::pair<v8::Local<v8::Context>, size_t>>&
           context_sizes_in_bytes,
-      size_t unattributed_size_in_bytes) override {
+      size_t unattributed_size_in_bytes, size_t wasm_code,
+      size_t wasm_metadata) override {
     // Empty.
   }
 };
