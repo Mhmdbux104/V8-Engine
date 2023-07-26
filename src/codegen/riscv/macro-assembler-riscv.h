@@ -1615,7 +1615,6 @@ inline MemOperand ExitFrameCallerStackSlotOperand(int index) {
   return MemOperand(fp, (ExitFrameConstants::kFixedSlotCountAboveFp + index) *
                             kSystemPointerSize);
 }
-
 void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
                               Register function_address,
                               ExternalReference thunk_ref, Register thunk_arg,
