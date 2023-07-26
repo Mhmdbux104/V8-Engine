@@ -84,6 +84,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a459e794_e67eb2f3",
+        "filename": "include/v8-statistics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-26T16:48:02Z",
+      "side": 1,
+      "message": "I am wondering if we should pass a struct here. E.g.,\n\n```\nstruct MeasurementResult {\n  vector\u003c\u003e context_sizes_in_bytes;\n  size_t unattributed_size_in_bytes;\n  ...\n}\n```\n\nThis would allow us to add more things without breaking embedders.",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "094ee9e7_4eec4827",
         "filename": "src/wasm/canonical-types.h",
         "patchSetId": 4
