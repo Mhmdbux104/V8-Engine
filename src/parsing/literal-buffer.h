@@ -73,9 +73,9 @@ class LiteralBuffer final {
   Handle<String> Internalize(IsolateT* isolate) const;
 
  private:
-  static constexpr int kInitialCapacity = 256;
-  static constexpr int kGrowthFactor = 4;
-  static constexpr int kMaxGrowth = 1 * MB;
+  static constexpr size_t kInitialCapacity = 256;
+  static constexpr size_t kGrowthFactor = 4;
+  static constexpr size_t kMaxGrowth = 1 * MB;
 
   inline bool IsValidAscii(char code_unit) {
     // Control characters and printable characters span the range of
@@ -93,7 +93,7 @@ class LiteralBuffer final {
   }
 
   void AddTwoByteChar(base::uc32 code_unit);
-  int NewCapacity(int min_capacity);
+  size_t NewCapacity(size_t min_capacity);
   V8_NOINLINE V8_PRESERVE_MOST void ExpandBuffer();
   void ConvertToTwoByte();
 
