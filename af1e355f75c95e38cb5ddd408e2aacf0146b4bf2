@@ -34,6 +34,24 @@
       "parentUuid": "8be76f42_8f7d503a",
       "revId": "af1e355f75c95e38cb5ddd408e2aacf0146b4bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf86a39_20374cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-26T15:23:31Z",
+      "side": 1,
+      "message": "A bug has been filed, and linked in the CL description.\n\nPatch set 4 now also includes non-code metadata. It reports Wasm memory separately, which Chrome-side delegates aren\u0027t making use of (before they\u0027re updated accordingly), so for now nothing changes for Chrome.",
+      "parentUuid": "7861791a_3a6f8634",
+      "revId": "af1e355f75c95e38cb5ddd408e2aacf0146b4bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

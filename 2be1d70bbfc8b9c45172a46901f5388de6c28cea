@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b365ac1a_b7c3eb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-26T15:23:31Z",
+      "side": 1,
+      "message": "Michael: PTAL at include/ and src/heap/. Do you think this is an acceptable first step now?\n\n+Clemens for src/wasm/.",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea85eeb_da624a01",
+        "filename": "include/v8-statistics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-26T15:23:31Z",
+      "side": 1,
+      "message": "I can\u0027t use `V8_DEPRECATE_SOON` because then I can\u0027t call the old callback from V8 code any more.",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d70c4b_224d71a6",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-26T15:23:31Z",
+      "side": 1,
+      "message": "This tiny change saves hundreds of kilobytes of memory for sufficiently large modules \\o/",
+      "range": {
+        "startLine": 419,
+        "startChar": 14,
+        "endLine": 419,
+        "endChar": 21
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
