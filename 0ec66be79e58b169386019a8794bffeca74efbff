@@ -56,6 +56,30 @@
       },
       "revId": "0ec66be79e58b169386019a8794bffeca74efbff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c48dc2d_3fbc6e2e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5180,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:26:44Z",
+      "side": 1,
+      "message": "Ah, I found it hitting issues on my CL after rebasing your other simd change.\nSo ideally just add a little bit of code here to make sure that the registerrepresentation is `RegisterRepresentation::Simd128()`.",
+      "parentUuid": "5e82f462_79d36488",
+      "range": {
+        "startLine": 5180,
+        "startChar": 7,
+        "endLine": 5180,
+        "endChar": 18
+      },
+      "revId": "0ec66be79e58b169386019a8794bffeca74efbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
