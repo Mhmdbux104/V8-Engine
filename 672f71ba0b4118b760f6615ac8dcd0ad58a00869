@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d3044b_b344eefc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-27T15:41:04Z",
+      "side": 1,
+      "message": "ptal again.\nI moved MemoryChunkDataMap back to concurrent-marking.h and set the std::array back to 128. The rest of the CL is the same as you last saw it.\n\nI tried array sizes of 256 and 512 but didn\u0027t observe a significant diff.\nI might re-evaluate that again later on separate CL.",
+      "revId": "672f71ba0b4118b760f6615ac8dcd0ad58a00869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
