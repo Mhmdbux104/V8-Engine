@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de4cdf7_7a432943",
+        "filename": "include/v8-statistics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "85575d91_8a812173",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a459e794_e67eb2f3",
@@ -95,6 +119,30 @@
       "writtenOn": "2023-07-26T16:48:02Z",
       "side": 1,
       "message": "I am wondering if we should pass a struct here. E.g.,\n\n```\nstruct MeasurementResult {\n  vector\u003c\u003e context_sizes_in_bytes;\n  size_t unattributed_size_in_bytes;\n  ...\n}\n```\n\nThis would allow us to add more things without breaking embedders.",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a04bda_3324c155",
+        "filename": "include/v8-statistics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a459e794_e67eb2f3",
       "range": {
         "startLine": 91,
         "startChar": 15,
@@ -122,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38931a53_c0e206af",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094ee9e7_4eec4827",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed9b14a_2395ff36",
@@ -135,6 +201,24 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "I think we will have to take the `BigUnitsQueue::mutex` when accessing these.",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351f0e1e_dfac8094",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed9b14a_2395ff36",
       "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70850d48_1c020815",
+        "filename": "src/wasm/names-provider.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done. (That was the intention, missing \u0027\u0026\u0027 was a typo. Thanks for catching it.)",
+      "parentUuid": "f6d9b52f_387977e4",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e35be9b_aca8e68a",
@@ -169,6 +271,24 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "nit: `const`",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d150e3b0_68a86036",
+        "filename": "src/wasm/names-provider.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e35be9b_aca8e68a",
       "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -196,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b534b46c_89d47685",
+        "filename": "src/wasm/std-object-sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done. Went with `ContentSize`.",
+      "parentUuid": "ecacfc6e_d4aefa5a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a68be3fb_3d9fc684",
@@ -209,6 +353,24 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "Hm, this looks a bit inconsistent now. For maps we only take the `size()` into account. Maybe we should do the same for vectors then.",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a592d35_0242de17",
+        "filename": "src/wasm/std-object-sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "I think our earlier reasoning for preferring `capacity()` is still valid. Added a brief comment.",
+      "parentUuid": "a68be3fb_3d9fc684",
       "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7a03fa_c0a5c68c",
+        "filename": "src/wasm/std-object-sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9298677c_fdb19724",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4142a22_23a52042",
@@ -249,6 +435,24 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "Should we account for the fact that unordered maps are never fully full? They typically grow when they reach a fill ratio of 75%, so they are typically between 37.5 and 75% full.",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85a25cb_43f0a332",
+        "filename": "src/wasm/std-object-sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4142a22_23a52042",
       "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -270,6 +474,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7578dd6_43da63c8",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0534c0_3d3a3b54",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96b4c8be_552c20e0",
@@ -283,6 +505,24 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "This should not be necessary; we always have a compilation state.",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60db72ae_bbf4bdec",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2364,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b4c8be_552c20e0",
       "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -304,6 +544,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe75931_4925c2c9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca3afe4_9fc8172e",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155094de_b9099ff9",
@@ -321,6 +579,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0034b26_a138d0ac",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155094de_b9099ff9",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29ef89f0_2f483e37",
@@ -334,6 +610,30 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "Maybe `[code, table]` and then use `table` instead of `entry.second` below?",
+      "range": {
+        "startLine": 504,
+        "startChar": 23,
+        "endLine": 504,
+        "endChar": 28
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc4c2af_3929fed8",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ef89f0_2f483e37",
       "range": {
         "startLine": 504,
         "startChar": 23,
@@ -367,6 +667,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "167cb65f_2ec7dedb",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360564f7_9eee21a3",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 55
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4552430_9fc21cca",
@@ -380,6 +704,24 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "As discussed, this is missing quite a few fields.",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c1c1ca_1f3d4133",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done. I think.",
+      "parentUuid": "c4552430_9fc21cca",
       "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -401,6 +743,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ba55d7_7080ce6b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6ec757_967c421b",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64f7e53e_1e86664f",
@@ -418,6 +778,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c23f4df_f86a5864",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64f7e53e_1e86664f",
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d73c461a_342a5dbd",
@@ -431,6 +809,30 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "Having this default is dangerous, as it will be used for all new instantiations. WDYT about making this `UNREACHABLE` or `UNIMPLEMENTED`, and provide two explicit specializations for the types we currently use?",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 69
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aba60da_227870c1",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73c461a_342a5dbd",
       "range": {
         "startLine": 640,
         "startChar": 0,
@@ -464,6 +866,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edfe5e9_f282f24f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cf4739_6c048ced",
+      "range": {
+        "startLine": 656,
+        "startChar": 21,
+        "endLine": 656,
+        "endChar": 26
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "825b64eb_2c443ead",
@@ -477,6 +903,30 @@
       "writtenOn": "2023-07-26T16:25:00Z",
       "side": 1,
       "message": "structured binding?",
+      "range": {
+        "startLine": 669,
+        "startChar": 19,
+        "endLine": 669,
+        "endChar": 24
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68e4c14_8ef1abb9",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825b64eb_2c443ead",
       "range": {
         "startLine": 669,
         "startChar": 19,
@@ -524,6 +974,30 @@
       "side": 1,
       "message": "Nice! Maybe `int8_t` would be the better type though, because the default is also a signed integer type.",
       "parentUuid": "25d70c4b_224d71a6",
+      "range": {
+        "startLine": 419,
+        "startChar": 14,
+        "endLine": 419,
+        "endChar": 21
+      },
+      "revId": "2be1d70bbfc8b9c45172a46901f5388de6c28cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15bb986_e5721dcf",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-27T16:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa19e91_893faa80",
       "range": {
         "startLine": 419,
         "startChar": 14,
