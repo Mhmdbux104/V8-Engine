@@ -92,7 +92,10 @@ class Committee final {
   }
 
 #define PROMO_CANDIDATE_TYPE_LIST(V) \
+  V(AccessorInfo)                    \
+  V(CallHandlerInfo)                 \
   V(Code)                            \
+  V(FunctionTemplateInfo)            \
   V(ScopeInfo)                       \
   V(SharedFunctionInfo)
 
@@ -112,6 +115,13 @@ class Committee final {
   }
 #undef PROMO_CANDIDATE_TYPE_LIST
 
+  static bool IsPromoCandidateAccessorInfo(Isolate* isolate, AccessorInfo o) {
+    return true;
+  }
+  static bool IsPromoCandidateCallHandlerInfo(Isolate* isolate,
+                                              CallHandlerInfo o) {
+    return false;  // TODO.
+  }
   static bool IsPromoCandidateCode(Isolate* isolate, Code o) {
 #if !defined(V8_SHORT_BUILTIN_CALLS) || \
     defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
@@ -127,6 +137,10 @@ class Committee final {
     static_assert(!Builtins::kCodeObjectsAreInROSpace);
     return false;
 #endif
+  }
+  static bool IsPromoCandidateFunctionTemplateInfo(Isolate* isolate,
+                                                   FunctionTemplateInfo o) {
+    return false;  // TODO.
   }
   static bool IsPromoCandidateScopeInfo(Isolate* isolate, ScopeInfo o) {
     return true;

@@ -2767,12 +2767,14 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     // External pointer table sweeping needs to happen before evacuating live
     // objects as it may perform table compaction, which requires objects to
     // still be at the same location as during marking.
+    /*
     isolate->external_pointer_table().SweepAndCompact(
         isolate->heap()->external_pointer_space(), isolate->counters());
     if (isolate->owns_shareable_data()) {
       isolate->shared_external_pointer_table().SweepAndCompact(
           isolate->shared_external_pointer_space(), isolate->counters());
     }
+    */
   }
 #endif  // V8_ENABLE_SANDBOX
 
