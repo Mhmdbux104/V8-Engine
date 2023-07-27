@@ -111,7 +111,7 @@ class YoungGenerationMarkingVisitor final
   template <typename T>
   int VisitEmbedderTracingSubClassWithEmbedderTracing(Map map, T object);
 
-  static constexpr size_t kNumEntries = 128;
+  static constexpr size_t kNumEntries = 256;
   static constexpr size_t kEntriesMask = kNumEntries - 1;
   // Fixed-size hashmap that caches live bytes. Hashmap entries are evicted to
   // the global counters on collision.
