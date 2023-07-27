@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03ad3e17_02f02602",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-27T10:46:04Z",
+      "side": 1,
+      "message": "Also update the comment: \n\n```\n  // Update the sp saved in the frame.\n  // It will be used to calculate the callee pc during GC.\n  // The pc is going to be on the new stack segment, so rewrite it here.\n```\n\nSorry to nit about this, but IMO comment readability is important.",
+      "parentUuid": "e2d48b9c_8c86b5da",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "151724f5_515f3a47",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 3
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "@jgruber good idea about letting `AlignStackPointer` to handle an alignment. Thanks.\n\n@thibaudm I investigated the idea to construct ExitFrame on the central stack but there are 2 issues making it inconvenient:\n- we want to spill r12 to the frame before we do switch\n- we need some frame on a secondary stack to make CFunction call for `wasm_switch_to_the_central_stack` anyway",
       "parentUuid": "a0d95932_dc1019a5",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8288a3_3b64cf59",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-27T10:46:04Z",
+      "side": 1,
+      "message": "The comment is still unchanged and hard to understand. Let\u0027s just remove it.. with the static constant it\u0027s already clear what\u0027s being reserved.",
+      "parentUuid": "c8661ac6_2f6b03f7",
       "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
