@@ -112,6 +112,7 @@ class ImportedFunctionEntry {
   Object maybe_callable();
   Object object_ref();
   Address target();
+  void set_target(Address new_target);
 
  private:
   Handle<WasmInstanceObject> const instance_;
@@ -215,10 +216,11 @@ class WasmTableObject
                                      uint32_t count);
 
   // TODO(wasm): Unify these three methods into one.
-  static void UpdateDispatchTables(Isolate* isolate, WasmTableObject table,
+  static void UpdateDispatchTables(Isolate* isolate,
+                                   Handle<WasmTableObject> table,
                                    int entry_index,
                                    const wasm::WasmFunction* func,
-                                   WasmInstanceObject target_instance);
+                                   Handle<WasmInstanceObject> target_instance);
   static void UpdateDispatchTables(Isolate* isolate,
                                    Handle<WasmTableObject> table,
                                    int entry_index,
@@ -773,6 +775,7 @@ class WasmApiFunctionRef
  public:
   // Dispatched behavior.
   DECL_PRINTER(WasmApiFunctionRef)
+  static constexpr int kInvalidCallOrigin = 0;
 
   class BodyDescriptor;
 

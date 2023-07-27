@@ -293,8 +293,8 @@ void WasmTableObject::SetFunctionTableEntry(Isolate* isolate,
                                                isolate);
     int func_index = exported_function->function_index();
     auto* wasm_function = &target_instance->module()->functions[func_index];
-    UpdateDispatchTables(isolate, *table, entry_index, wasm_function,
-                         *target_instance);
+    UpdateDispatchTables(isolate, table, entry_index, wasm_function,
+                         target_instance);
   } else if (WasmJSFunction::IsWasmJSFunction(*external)) {
     UpdateDispatchTables(isolate, table, entry_index,
                          Handle<WasmJSFunction>::cast(external));
@@ -428,23 +428,23 @@ void WasmTableObject::Fill(Isolate* isolate, Handle<WasmTableObject> table,
 }
 
 // static
-void WasmTableObject::UpdateDispatchTables(Isolate* isolate,
-                                           WasmTableObject table,
-                                           int entry_index,
-                                           const wasm::WasmFunction* func,
-                                           WasmInstanceObject target_instance) {
-  DisallowGarbageCollection no_gc;
-
+void WasmTableObject::UpdateDispatchTables(
+    Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
+    const wasm::WasmFunction* func,
+    Handle<WasmInstanceObject> target_instance) {
   // We simply need to update the IFTs for each instance that imports
   // this table.
-  FixedArray dispatch_tables = table->dispatch_tables();
+  Handle<FixedArray> dispatch_tables =
+      handle(table->dispatch_tables(), isolate);
   DCHECK_EQ(0, dispatch_tables->length() % kDispatchTableNumElements);
 
-  Object call_ref =
+  Handle<Object> call_ref =
       func->imported
           // The function in the target instance was imported. Use its imports
           // table, which contains a tuple needed by the import wrapper.
-          ? target_instance->imported_function_refs()->get(func->func_index)
+          ? handle(target_instance->imported_function_refs()->get(
+                       func->func_index),
+                   isolate)
           // For wasm functions, just pass the target instance.
           : target_instance;
   Address call_target = target_instance->GetCallTarget(func->func_index);
@@ -455,13 +455,32 @@ void WasmTableObject::UpdateDispatchTables(Isolate* isolate,
        i += kDispatchTableNumElements) {
     int table_index =
         Smi::cast(dispatch_tables->get(i + kDispatchTableIndexOffset)).value();
-    WasmInstanceObject instance = WasmInstanceObject::cast(
-        dispatch_tables->get(i + kDispatchTableInstanceOffset));
+    Handle<WasmInstanceObject> instance =
+        handle(WasmInstanceObject::cast(
+                   dispatch_tables->get(i + kDispatchTableInstanceOffset)),
+               isolate);
     int sig_id = target_instance->module()
                      ->isorecursive_canonical_type_ids[original_sig_id];
-    WasmIndirectFunctionTable ift = WasmIndirectFunctionTable::cast(
-        instance->indirect_function_tables()->get(table_index));
-    ift->Set(entry_index, sig_id, call_target, call_ref);
+    Handle<WasmIndirectFunctionTable> ift =
+        handle(WasmIndirectFunctionTable::cast(
+                   instance->indirect_function_tables()->get(table_index)),
+               isolate);
+    if (call_ref->IsWasmApiFunctionRef()) {
+      Handle<WasmApiFunctionRef> orig_ref =
+          Handle<WasmApiFunctionRef>::cast(call_ref);
+      Handle<WasmApiFunctionRef> new_ref =
+          isolate->factory()->NewWasmApiFunctionRef(orig_ref);
+      if (new_ref->instance() == *instance) {
+        new_ref->set_call_origin(Smi::FromInt(entry_index + 1));
+      } else {
+        Handle<Tuple2> tuple = isolate->factory()->NewTuple2(
+            instance, handle(Smi::FromInt(entry_index + 1), isolate),
+            AllocationType::kOld);
+        new_ref->set_call_origin(*tuple);
+      }
+      call_ref = new_ref;
+    }
+    ift->Set(entry_index, sig_id, call_target, *call_ref);
   }
 }
 
@@ -1054,6 +1073,9 @@ void ImportedFunctionEntry::SetWasmToJs(Isolate* isolate,
   Handle<WasmApiFunctionRef> ref = isolate->factory()->NewWasmApiFunctionRef(
       callable, suspend, instance_,
       wasm::SerializedSignatureHelper::SerializeSignature(isolate, sig));
+  // Indices in the imported function table are stored as negative numbers and
+  // offset by -1 so that also entry index `0` is mapped to a negative number.
+  ref->set_call_origin(Smi::FromInt(-index_ - 1));
   instance_->imported_function_refs()->set(index_, *ref);
   instance_->imported_function_targets()->set(index_, wrapper);
 }
@@ -1071,6 +1093,9 @@ void ImportedFunctionEntry::SetWasmToJs(
   Handle<WasmApiFunctionRef> ref = isolate->factory()->NewWasmApiFunctionRef(
       callable, suspend, instance_,
       wasm::SerializedSignatureHelper::SerializeSignature(isolate, sig));
+  // The wasm-to-js wrapper is already optimized, the call_origin should never
+  // be accessed.
+  ref->set_call_origin(Smi::FromInt(WasmApiFunctionRef::kInvalidCallOrigin));
   instance_->imported_function_refs()->set(index_, *ref);
   instance_->imported_function_targets()->set(
       index_, wasm_to_js_wrapper->instruction_start());
@@ -1102,7 +1127,11 @@ Object ImportedFunctionEntry::object_ref() {
 }
 
 Address ImportedFunctionEntry::target() {
-  return instance_->imported_function_targets()->get(index_);
+  return instance_->imported_function_targets().get(index_);
+}
+
+void ImportedFunctionEntry::set_target(Address new_target) {
+  instance_->imported_function_targets().set(index_, new_target);
 }
 
 // static
@@ -1424,6 +1453,14 @@ WasmInstanceObject::GetOrCreateWasmInternalFunction(
                        instance->imported_function_refs()->get(function_index)),
                    isolate);
 
+  if (ref->IsWasmApiFunctionRef()) {
+    Handle<WasmApiFunctionRef> wafr = Handle<WasmApiFunctionRef>::cast(ref);
+    ref = isolate->factory()->NewWasmApiFunctionRef(
+        handle(wafr->callable(), isolate),
+        static_cast<wasm::Suspend>(wafr->suspend()),
+        handle(wafr->instance(), isolate), handle(wafr->sig(), isolate));
+  }
+
   Handle<Map> rtt;
   bool has_gc =
       instance->module_object()->native_module()->enabled_features().has_gc();
@@ -1439,6 +1476,10 @@ WasmInstanceObject::GetOrCreateWasmInternalFunction(
   auto result = isolate->factory()->NewWasmInternalFunction(
       instance->GetCallTarget(function_index), ref, rtt, function_index);
 
+  if (ref->IsWasmApiFunctionRef()) {
+    Handle<WasmApiFunctionRef> wafr = Handle<WasmApiFunctionRef>::cast(ref);
+    wafr->set_call_origin(*result);
+  }
   WasmInstanceObject::SetWasmInternalFunction(instance, function_index, result);
   return result;
 }
@@ -1526,7 +1567,6 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
   Handle<JSReceiver> callable(js_function->GetCallable(), isolate);
   wasm::Suspend suspend = js_function->GetSuspend();
   wasm::WasmCodeRefScope code_ref_scope;
-  Address call_target = kNullAddress;
 
   const wasm::WasmModule* module = instance->module();
   auto module_canonical_ids = module->isorecursive_canonical_type_ids;
@@ -1543,7 +1583,6 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
     wasm::ImportCallKind kind = resolved.kind();
     callable = resolved.callable();  // Update to ultimate target.
     DCHECK_NE(wasm::ImportCallKind::kLinkError, kind);
-    wasm::CompilationEnv env = native_module->CreateCompilationEnv();
     // {expected_arity} should only be used if kind != kJSFunctionArityMismatch.
     int expected_arity = -1;
     if (kind == wasm::ImportCallKind ::kJSFunctionArityMismatch) {
@@ -1555,28 +1594,14 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
     wasm::WasmImportWrapperCache* cache = native_module->import_wrapper_cache();
     wasm::WasmCode* wasm_code =
         cache->MaybeGet(kind, canonical_sig_index, expected_arity, suspend);
-    if (!wasm_code) {
-      wasm::WasmCompilationResult result =
-          compiler::CompileWasmImportCallWrapper(&env, kind, sig, false,
-                                                 expected_arity, suspend);
-      std::unique_ptr<wasm::WasmCode> compiled_code = native_module->AddCode(
-          result.func_index, result.code_desc, result.frame_slot_count,
-          result.tagged_parameter_slots,
-          result.protected_instructions_data.as_vector(),
-          result.source_positions.as_vector(), GetCodeKind(result),
-          wasm::ExecutionTier::kNone, wasm::kNotForDebugging);
-      wasm_code = native_module->PublishCode(std::move(compiled_code));
-      isolate->counters()->wasm_generated_code_size()->Increment(
-          wasm_code->instructions().length());
-      isolate->counters()->wasm_reloc_size()->Increment(
-          wasm_code->reloc_info().length());
-
-      wasm::WasmImportWrapperCache::ModificationScope cache_scope(cache);
-      wasm::WasmImportWrapperCache::CacheKey key(kind, canonical_sig_index,
-                                                 expected_arity, suspend);
-      cache_scope[key] = wasm_code;
+    Address call_target;
+    if (wasm_code) {
+      call_target = wasm_code->instruction_start();
+    } else {
+      call_target = isolate->builtins()
+                        ->code(Builtin::kWasmToJsWrapperAsm)
+                        .instruction_start();
     }
-    call_target = wasm_code->instruction_start();
 
     // Update the dispatch table.
     int sig_id = static_cast<int>(
@@ -1586,6 +1611,7 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
         wasm::SerializedSignatureHelper::SerializeSignature(
             isolate, module->signature(sig_id)));
 
+    ref->set_call_origin(Smi::FromInt(entry_index + 1));
     WasmIndirectFunctionTable::cast(
         instance->indirect_function_tables()->get(table_index))
         ->Set(entry_index, canonical_sig_index, call_target, *ref);
@@ -1595,7 +1621,7 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
   // used because `call_target` == nullptr.
   WasmIndirectFunctionTable::cast(
       instance->indirect_function_tables()->get(table_index))
-      ->Set(entry_index, canonical_sig_index, call_target, *instance);
+      ->Set(entry_index, canonical_sig_index, kNullAddress, *instance);
 }
 
 // static
@@ -2058,7 +2084,7 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
   Handle<WasmExportedFunctionData> function_data =
       factory->NewWasmExportedFunctionData(
           export_wrapper, instance, internal, func_index, sig,
-          canonical_type_index, wasm::kGenericWrapperBudget, promise);
+          canonical_type_index, v8_flags.wasm_wrapper_tiering_budget, promise);
 
   MaybeHandle<String> maybe_name;
   bool is_asm_js_module = instance->module_object()->is_asm_js();
@@ -2171,23 +2197,25 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       wasm::kNoPromise);
 
   if (wasm::WasmFeatures::FromIsolate(isolate).has_typed_funcref()) {
-    using CK = wasm::ImportCallKind;
-    int expected_arity = parameter_count;
-    CK kind = wasm::kDefaultImportCallKind;
-    if (callable->IsJSFunction()) {
-      SharedFunctionInfo shared = Handle<JSFunction>::cast(callable)->shared();
-      expected_arity =
-          shared->internal_formal_parameter_count_without_receiver();
-      if (expected_arity != parameter_count) {
-        kind = CK::kJSFunctionArityMismatch;
-      }
-    }
+    // using CK = wasm::ImportCallKind;
+    // int expected_arity = parameter_count;
+    // CK kind = wasm::kDefaultImportCallKind;
+    //     if (callable->IsJSFunction()) {
+    //       SharedFunctionInfo shared =
+    //       Handle<JSFunction>::cast(callable)->shared(); expected_arity =
+    //           shared->internal_formal_parameter_count_without_receiver();
+    // if (expected_arity != parameter_count) {
+    //   kind = CK::kJSFunctionArityMismatch;
+    // }
+    //     }
     // TODO(wasm): Think about caching and sharing the wasm-to-JS wrappers per
     // signature instead of compiling a new one for every instantiation.
     Handle<Code> wasm_to_js_wrapper_code =
-        compiler::CompileWasmToJSWrapper(isolate, sig, kind, expected_arity,
-                                         suspend)
-            .ToHandleChecked();
+        isolate->builtins()->code_handle(Builtin::kWasmToJsWrapperAsm);
+    //         compiler::CompileWasmToJSWrapper(isolate, sig, kind,
+    //         expected_arity,
+    //                                          suspend)
+    //             .ToHandleChecked();
     function_data->internal()->set_code(*wasm_to_js_wrapper_code);
   }
 
