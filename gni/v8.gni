@@ -100,6 +100,8 @@ declare_args() {
 
   v8_enable_google_benchmark = false
 
+  v8_shortcut_strings_in_minor_ms = false
+
   cppgc_is_standalone = false
 
   # Enable object names in cppgc for profiling purposes.
