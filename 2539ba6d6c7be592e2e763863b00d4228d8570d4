@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d4daf9_3006892d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5309,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-27T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ad3e17_02f02602",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "151724f5_515f3a47",
@@ -209,6 +227,24 @@
       "side": 1,
       "message": "The comment is still unchanged and hard to understand. Let\u0027s just remove it.. with the static constant it\u0027s already clear what\u0027s being reserved.",
       "parentUuid": "c8661ac6_2f6b03f7",
+      "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c274cab_1bd95c89",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-07-27T14:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f8288a3_3b64cf59",
       "revId": "2539ba6d6c7be592e2e763863b00d4228d8570d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
