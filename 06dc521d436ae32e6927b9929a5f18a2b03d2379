@@ -16,6 +16,24 @@
       "message": "PTAL\nThe TSAN report looks weird to me because it indicates a race when we first create the code object and initialize the builtin ID, before we install it in the function data. I am not sure how the reading thread could already have access to it.\nI tried doing an atomic write anyway and that seems to make TSAN happy.",
       "revId": "06dc521d436ae32e6927b9929a5f18a2b03d2379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f62b4dd_9cdcf044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-27T15:12:50Z",
+      "side": 1,
+      "message": "Another tsan failure for context:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20TSAN/48637/overview\nbut this seems to be the same as the linked bug",
+      "parentUuid": "b4eb419e_742c1177",
+      "revId": "06dc521d436ae32e6927b9929a5f18a2b03d2379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
