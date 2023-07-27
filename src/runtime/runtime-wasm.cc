@@ -119,6 +119,35 @@ Object ThrowWasmError(Isolate* isolate, MessageTemplate message,
                         isolate->factory()->true_value(), NONE);
   return isolate->Throw(*error_obj);
 }
+
+#if V8_TARGET_BIG_ENDIAN
+void ReverseArrayByteOrder(Address dest, Address src, uint32_t length,
+                           uint32_t element_size) {
+  DCHECK(element_size > 1);
+#define COPY_ELEMENT(type, reverse, index)     \
+  *((reinterpret_cast<type*>(dest)) + index) = \
+      reverse(*((reinterpret_cast<type*>(src)) + index));
+  for (uint32_t i = 0; i < length; i++) {
+    switch (element_size) {
+      case 2: {
+        COPY_ELEMENT(uint16_t, ByteReverse16, i)
+        break;
+      }
+      case 4: {
+        COPY_ELEMENT(uint32_t, ByteReverse32, i)
+        break;
+      }
+      case 8: {
+        COPY_ELEMENT(uint64_t, ByteReverse64, i)
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+#undef COPY_ELEMENT
+}
+#endif
 }  // namespace
 
 RUNTIME_FUNCTION(Runtime_WasmGenericWasmToJSObject) {
@@ -880,7 +909,22 @@ RUNTIME_FUNCTION(Runtime_WasmArrayNewSegment) {
 
     Address source =
         instance->data_segment_starts()->get(segment_index) + offset;
-    return *isolate->factory()->NewWasmArrayFromMemory(length, rtt, source);
+#if V8_TARGET_BIG_ENDIAN
+    void* temp;
+    if (element_size > 1) {
+      temp = malloc(length_in_bytes);
+      ReverseArrayByteOrder(reinterpret_cast<Address>(temp), source, length,
+                            element_size);
+      source = reinterpret_cast<Address>(temp);
+    }
+#endif
+    auto r = *isolate->factory()->NewWasmArrayFromMemory(length, rtt, source);
+#if V8_TARGET_BIG_ENDIAN
+    if (element_size > 1) {
+      free(temp);
+    }
+#endif
+    return r;
   } else {
     Handle<Object> elem_segment_raw =
         handle(instance->element_segments()->get(segment_index), isolate);
@@ -944,9 +988,23 @@ RUNTIME_FUNCTION(Runtime_WasmArrayInitSegment) {
 
     Address source =
         instance->data_segment_starts()->get(segment_index) + segment_offset;
+#if V8_TARGET_BIG_ENDIAN
+    void* temp;
+    if (element_size > 1) {
+      temp = malloc(length_in_bytes);
+      ReverseArrayByteOrder(reinterpret_cast<Address>(temp), source, length,
+                            element_size);
+      source = reinterpret_cast<Address>(temp);
+    }
+#endif
     Address dest = array->ElementAddress(array_index);
     MemCopy(reinterpret_cast<void*>(dest), reinterpret_cast<void*>(source),
             length_in_bytes);
+#if V8_TARGET_BIG_ENDIAN
+    if (element_size > 1) {
+      free(temp);
+    }
+#endif
     return *isolate->factory()->undefined_value();
   } else {
     Handle<Object> elem_segment_raw =
