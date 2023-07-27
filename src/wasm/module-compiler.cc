@@ -1606,6 +1606,7 @@ int AddExportWrapperUnits(Isolate* isolate, NativeModule* native_module,
 // Returns the number of units added.
 int AddImportWrapperUnits(NativeModule* native_module,
                           CompilationUnitBuilder* builder) {
+  if (v8_flags.wasm_to_js_generic_wrapper) return 0;
   std::unordered_set<WasmImportWrapperCache::CacheKey,
                      WasmImportWrapperCache::CacheKeyHash>
       keys;
