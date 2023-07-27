@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699a33a6_a043d6c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-07-27T18:06:35Z",
+      "side": 1,
+      "message": "Hi Jakob,\nThis is regarding our previous conversion on WasmGC and Big Endian https://groups.google.com/g/v8-ppc-ports/c/hXxmE2l0dc8/m/JW7UCPZUBQAJ\nPlease take a look.",
+      "revId": "c7d99228f796182547816b95c17034261c476002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
