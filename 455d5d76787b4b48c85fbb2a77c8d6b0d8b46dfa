@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1312aad_c64728d8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb05416_609e7b3a",
+      "revId": "455d5d76787b4b48c85fbb2a77c8d6b0d8b46dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401c7a2d_3e0c58f6",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-25T12:00:17Z",
       "side": 1,
       "message": "The index input is optional and might be missing. Maybe we should reflect that here, so that we never have more input reps than actual inputs?",
+      "range": {
+        "startLine": 2288,
+        "startChar": 27,
+        "endLine": 2288,
+        "endChar": 65
+      },
+      "revId": "455d5d76787b4b48c85fbb2a77c8d6b0d8b46dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96bdfb2c_026d9d0d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "I just ran into this issue when trying to do the explicit truncation reducer.\nSo yes, we should do that for all optional inputs...",
+      "parentUuid": "401c7a2d_3e0c58f6",
       "range": {
         "startLine": 2288,
         "startChar": 27,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bee79f4_7975f7b8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d450de77_e61f14a6",
+      "range": {
+        "startLine": 2381,
+        "startChar": 25,
+        "endLine": 2381,
+        "endChar": 63
+      },
+      "revId": "455d5d76787b4b48c85fbb2a77c8d6b0d8b46dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e9e52b9_6167a83d",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d922f1a7_2593f575",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9e52b9_6167a83d",
+      "range": {
+        "startLine": 4034,
+        "startChar": 10,
+        "endLine": 4034,
+        "endChar": 14
+      },
+      "revId": "455d5d76787b4b48c85fbb2a77c8d6b0d8b46dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c5cef79_08c0b84d",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-07-25T12:00:17Z",
       "side": 1,
       "message": "`inputs_rep` :)",
+      "range": {
+        "startLine": 5712,
+        "startChar": 14,
+        "endLine": 5712,
+        "endChar": 25
+      },
+      "revId": "455d5d76787b4b48c85fbb2a77c8d6b0d8b46dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4ec15c_a9960a9d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5712,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5cef79_08c0b84d",
       "range": {
         "startLine": 5712,
         "startChar": 14,

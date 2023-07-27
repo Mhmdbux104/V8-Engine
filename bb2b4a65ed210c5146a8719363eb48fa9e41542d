@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abee13e_2173e0c2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "I stand corrected, the header is `graph.h`. Now I think the same argument applies that you\u0027d likely include both anyways but `graph.h` already includes `operations.h`, so that isn\u0027t gonna work.\nI\u0027ll leave it as is for now. This is certainly not worthwhile thinking about the `header-impl.h` pattern.",
+      "parentUuid": "97ce9f2b_f619bf64",
+      "range": {
+        "startLine": 709,
+        "startChar": 6,
+        "endLine": 709,
+        "endChar": 14
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bac56a9c_6c259950",
@@ -159,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04793f69_4b055370",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "OK, I have now added an optimized version with a factory.",
+      "parentUuid": "47fc194e_986ef871",
+      "range": {
+        "startLine": 1217,
+        "startChar": 8,
+        "endLine": 1217,
+        "endChar": 21
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dec26cdc_4f1108b1",
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "Or return a vector of `base::Optional\u003cRegisterRepresentation\u003e`.",
       "parentUuid": "dec26cdc_4f1108b1",
+      "range": {
+        "startLine": 2879,
+        "startChar": 7,
+        "endLine": 2879,
+        "endChar": 22
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f31521_73749208",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Solved as discussed offline by introducing `MaybeRegisterRepresentation`.",
+      "parentUuid": "d1767d47_f89c6d4b",
       "range": {
         "startLine": 2879,
         "startChar": 7,
@@ -253,6 +325,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3056193_e5dc8996",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "In wasm it can be an arbitrary amount of return values, so we\u0027d need a vector of it.\nI\u0027ll leave this `TODO` and will take a look at that at a later point in time.",
+      "parentUuid": "edf870d4_ce223a24",
+      "range": {
+        "startLine": 3071,
+        "startChar": 34,
+        "endLine": 3071,
+        "endChar": 35
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aa189fa_8be16352",
@@ -290,6 +386,30 @@
       "side": 1,
       "message": "I don\u0027t think this is too necessary, it\u0027s not really a value edge anyway. In particular, it shouldn\u0027t affect the 64bit lowering.",
       "parentUuid": "9aa189fa_8be16352",
+      "range": {
+        "startLine": 3252,
+        "startChar": 7,
+        "endLine": 3252,
+        "endChar": 21
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becbf1fa_ce3d6e08",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Right. Yes, we should be fine. We probably wanna keep the `Validate` check as that ensures that a projection is consistent with the type of what it\u0027s projecting on but it\u0027s right that you should never feel the need to modify types there.",
+      "parentUuid": "412fa6ad_46bd9678",
       "range": {
         "startLine": 3252,
         "startChar": 7,
@@ -347,6 +467,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfeb504_8807f2a6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4431,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Done. Also changed it in `Validate`.",
+      "parentUuid": "0d31a6a4_628728ef",
+      "range": {
+        "startLine": 4431,
+        "startChar": 7,
+        "endLine": 4431,
+        "endChar": 22
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25c1f548_26ac08ef",
@@ -360,6 +504,30 @@
       "writtenOn": "2023-07-21T10:17:06Z",
       "side": 1,
       "message": "This is the reason why I didn\u0027t use this function in `Validate` as well. I\u0027m not sure what to do here? This would benefit from a `RegisterRepresentation::None()` as mentioned above for `FrameState`s.",
+      "range": {
+        "startLine": 5246,
+        "startChar": 12,
+        "endLine": 5248,
+        "endChar": 40
+      },
+      "revId": "bb2b4a65ed210c5146a8719363eb48fa9e41542d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a811f39a_ca18bc48",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5248,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:54:52Z",
+      "side": 1,
+      "message": "Resolving. Setting it to `MaybeRegisterRepresentation::None()` now. Not correct either but should skip this in all existing validations.",
+      "parentUuid": "25c1f548_26ac08ef",
       "range": {
         "startLine": 5246,
         "startChar": 12,
