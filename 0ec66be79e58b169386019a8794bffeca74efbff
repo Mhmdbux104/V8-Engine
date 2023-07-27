@@ -16,6 +16,46 @@
       "message": "Nico, PTAL.\nMatthias, please approve src/wasm.",
       "revId": "0ec66be79e58b169386019a8794bffeca74efbff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0d1d26_9f2fb85f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:24:04Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "0ec66be79e58b169386019a8794bffeca74efbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e82f462_79d36488",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5180,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-27T12:24:04Z",
+      "side": 1,
+      "message": "What do we need here? Should left and right be `S128` in all cases? If so, what is the `RegisterRepresentation` for a simd value in turboshaft?\nIf you don\u0027t do anything here, I might have to figure this out for `inputs_rep`. (I could also ignore it, but I\u0027d like to be consistent with other operations when possible.",
+      "range": {
+        "startLine": 5180,
+        "startChar": 7,
+        "endLine": 5180,
+        "endChar": 18
+      },
+      "revId": "0ec66be79e58b169386019a8794bffeca74efbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
