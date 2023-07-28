@@ -33,6 +33,40 @@
       "message": "Thanks, LGTM.",
       "revId": "6e8de5319eb4a40d3a4088a1c2ab62e9ce4d2c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44898b52_88e4033d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T10:59:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6e8de5319eb4a40d3a4088a1c2ab62e9ce4d2c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b960c9ad_e3417739",
+        "filename": "include/v8-statistics.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T10:59:04Z",
+      "side": 1,
+      "message": "I think we should mention that both `MeasurementComplete()` callbacks are invoked on completion. So embedder should only ever override one.",
+      "revId": "6e8de5319eb4a40d3a4088a1c2ab62e9ce4d2c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
