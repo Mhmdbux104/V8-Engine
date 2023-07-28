@@ -196,6 +196,15 @@ try_builder(
 )
 
 try_builder(
+    name = "v8_linux64_no_wasm_no_webassembly_compile_rel",
+    bucket = "try",
+    cq_properties = CQ.BLOCK,
+    cq_branch_properties = CQ.BLOCK,
+    dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
+    use_remoteexec = RECLIENT.DEFAULT_UNTRUSTED,
+)
+
+try_builder(
     name = "v8_linux64_shared_compile_rel",
     bucket = "try",
     cq_properties = CQ.BLOCK,
