@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc63fbf6_c9a3a9dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-28T15:25:54Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Last comment addressed, landing.",
+      "revId": "3b818013a095c941a27f1e42cbbf0b93b9756c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
