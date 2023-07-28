@@ -141,8 +141,10 @@ void ReadOnlyDeserializer::PostProcessNewObjectsIfStaticRootsEnabled() {
         PushObjectToRehash(handle(object, isolate()));
       }
     }
+    // static int builtin_code_object_count = 0;
 
     if (InstanceTypeChecker::IsCode(instance_type)) {
+      // printf("builtin_code_object_count: %d\n", builtin_code_object_count++);
       Code code = Code::cast(object);
       code.init_instruction_start(main_thread_isolate(), kNullAddress);
       // RO space only contains builtin Code objects which don't have an
