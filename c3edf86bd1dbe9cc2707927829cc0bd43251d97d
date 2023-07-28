@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6687ea09_dd89407d",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-28T10:22:46Z",
+      "side": 1,
+      "message": "The subtyping should be the other way around.",
+      "range": {
+        "startLine": 691,
+        "startChar": 6,
+        "endLine": 691,
+        "endChar": 65
+      },
+      "revId": "c3edf86bd1dbe9cc2707927829cc0bd43251d97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
