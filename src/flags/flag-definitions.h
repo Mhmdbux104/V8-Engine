@@ -1211,7 +1211,7 @@ DEFINE_EXPERIMENTAL_FEATURE(turboshaft_wasm,
 DEFINE_EXPERIMENTAL_FEATURE(
     turboshaft_wasm_32,
     "enable Turboshaft graph generation for wasm on 32 bit platforms")
-DEFINE_WEAK_IMPLICATION(turboshaft_wasm_32, turboshaft_wasm)
+DEFINE_WEAK_IMPLICATION(turboshaft_wasm, turboshaft_wasm_32)
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
                             "performs optimizations based on type information")
