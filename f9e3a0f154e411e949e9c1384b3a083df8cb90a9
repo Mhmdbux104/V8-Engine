@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1212f7e_5bb22738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-28T09:25:04Z",
+      "side": 1,
+      "message": "ptal.\nThis is one is a bit of a \"cleanup\" in the sense that each marking job only gets the data structures it actually needs. It\u0027s not critical but I think it\u0027s nice. Wdyt?",
+      "revId": "f9e3a0f154e411e949e9c1384b3a083df8cb90a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
