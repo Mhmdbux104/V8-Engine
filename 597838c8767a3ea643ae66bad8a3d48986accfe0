@@ -16,6 +16,110 @@
       "message": "General comment about the implementation: Wouldn\u0027t it be more efficient to copy directly into the target buffer than having an intermediate copy and a Memcopy?",
       "revId": "597838c8767a3ea643ae66bad8a3d48986accfe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aca4ad5_65859088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-28T09:28:40Z",
+      "side": 1,
+      "message": "+1, the temporary allocations look inefficient.\n\nOne way to accomplish this would be to move the implementation of `ReverseArrayByteOrder` into `memcopy.h`:\n```\n#if V8_TARGET_BIG_ENDIAN\nMemCopyAndSwitchEndianness(void* dst, void* src, size_t num_elements,\n                           size_t element_size) {\n  switch (element_size) {\n    case 1: return MemCopy(dst, src, num_elements);\n    case 2: COPY_LOOP(...);\n    ...\n#endif\n```\nand then you can conveniently have\n```\n#if V8_TARGET_BIG_ENDIAN\n  MemCopyAndSwitchEndianness(...);\n#else\n  MemCopy(...);\n#endif\n```\nboth in `Runtime_WasmArrayInitSegment` and in `Factory::NewWasmArrayFromMemory`.",
+      "parentUuid": "d1e47da1_c30d0a1e",
+      "revId": "597838c8767a3ea643ae66bad8a3d48986accfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f068b0af_089762c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-28T09:28:40Z",
+      "side": 1,
+      "message": "This looks correct (if alignment is not a concern, see comment), so if you prefer to save time and just land it, I\u0027m fine with that.\nOtherwise I have some suggestions for improvements. Happy to take another look if you end up making significant changes.",
+      "revId": "597838c8767a3ea643ae66bad8a3d48986accfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249d5fa9_8c601fb6",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-28T09:28:40Z",
+      "side": 1,
+      "message": "Idea: replace this with\n```\nif (element_size \u003d\u003d 1) {\n  MemCopy(reinterpret_cast\u003cvoid*\u003e(dest), reinterpret_cast\u003cvoid*\u003e(src), length);\n  return;\n}\n```\nthen you don\u0027t need to distinguish at the call sites.",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "597838c8767a3ea643ae66bad8a3d48986accfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429fb197_973936c4",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-28T09:28:40Z",
+      "side": 1,
+      "message": "Neither `dest` nor `src` are necessarily aligned to `element_size`, is that a problem for the big endian platforms?\nTo make it fully robust, you could do something like:\n```\ntype t;\nmemcpy(\u0026t, reinterpret_cast\u003cvoid*\u003e(src), element_size);\nt \u003d reverse(t);\nmemcpy(reinterpret_cast\u003cvoid*\u003e(dest), \u0026t, element_size);\n```",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "597838c8767a3ea643ae66bad8a3d48986accfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc2c1a0_eecda16e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-28T09:28:40Z",
+      "side": 1,
+      "message": "Have you checked whether the C++ compiler manages to inline `ReverseArrayByteOrder` and then statically eliminate this switch? If not, you could improve performance by making the switch the top-level control flow structure, and generating the `for`-loop as part of the macro, roughly:\n```\n#define COPY_LOOP(Type, reverse, length) \\\n  for (uint32_t i \u003d 0; i \u003c length; i++) { \\\n    /* suggestion from my other comment above */ \\\n  } \\\n  return\n\nswitch (element_size) {\n  case 1: MemCopy(...); return;\n  case 2: COPY_LOOP(uint16_t, ByteReverse16, length);\n  case 4: ...\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "597838c8767a3ea643ae66bad8a3d48986accfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
