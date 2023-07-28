@@ -52,7 +52,7 @@ Object JSMapIterator::CurrentValue() {
   DCHECK_GE(index, 0);
   InternalIndex entry(index);
   Object value = table->ValueAt(entry);
-  DCHECK(!value.IsTheHole());
+  DCHECK(!IsTheHole(value));
   return value;
 }
 
