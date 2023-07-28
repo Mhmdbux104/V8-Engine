@@ -577,6 +577,10 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
 
   UnoptimizedCompileFlags flags() const { return flags_; }
 
+  static void InstallInterpreterTrampolineCopy(
+      Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
+      LogEventListener::CodeTag log_tag);
+
  private:
   void ReportStatistics(Isolate* isolate);
 
