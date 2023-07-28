@@ -24,6 +24,8 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Flags: --allow-natives-syntax
 
 var a = [0,1,2,3];
 assertEquals(0, a.length = 0);
@@ -167,4 +169,20 @@ for (var i = 0; i < 7; i++) {
 
   b.length = { valueOf() { return 0; } };
   assertEquals(0, b.length);
+})();
+
+(function sloppyReentrantDescriptorChangeWithNonInternalizedLengthString() {
+  var b = new Array(8);
+  const lengthButNotInternalized = "leng" + "th";
+  assertFalse(%IsInternalizedString(lengthButNotInternalized));
+  Object.defineProperty(b, lengthButNotInternalized, {
+    writable: false,
+    value: {
+      valueOf() {
+        Object.defineProperty(b, "length", {value: 5});
+        return 3;
+      },
+    }
+  });
+  assertEquals(3, b.length);
 })();
