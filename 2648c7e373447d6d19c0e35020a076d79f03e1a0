@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f01fc6_b8bb2a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "Some comments on the non-trivial parts of the CL",
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c64cbd_d9909c74",
+        "filename": "src/objects/heap-object-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "This is one of the actual changes (also just a move of this -\u003e explicit argument)",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12fe10c_3653809c",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "This is one of the actual changes (just a move of functions though)",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 29
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c490490_6d154bd1",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "These are new (to match those in TaggedImpl)",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f91ca2_24196483",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "all of these are simple argument moves",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 28
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e306bb_1f08360a",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "these are for overload resolution to not throw up as long as there\u0027s implicit Tagged-\u003eObject conversions (see the static asserts)",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3148be_fc581683",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "this is a new macro in object-macros, which does the obvious thing",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 25
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bd4c5d_5d2dca17",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "This is some hackery as described in the comment",
+      "range": {
+        "startLine": 700,
+        "startChar": 5,
+        "endLine": 700,
+        "endChar": 22
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cac73a_e3a3761f",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "more hackery",
+      "range": {
+        "startLine": 771,
+        "startChar": 3,
+        "endLine": 771,
+        "endChar": 21
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6866d4_78cf80c6",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-28T13:21:22Z",
+      "side": 1,
+      "message": "from here this is trivial refactoring again",
+      "range": {
+        "startLine": 809,
+        "startChar": 15,
+        "endLine": 809,
+        "endChar": 28
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
