@@ -6,7 +6,7 @@
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 
-const debug = false;
+const debug = true;
 
 // This test tests the wasm-to-js wrapper with random signatures and random
 // values. The test creates a WebAssembly function with the random signature.
@@ -240,6 +240,13 @@ function GenerateAndRunTest() {
   }
   RunTest(params, returns);
 }
+// Regression tests:
+RunTest(
+    [
+      kWasmF32, kWasmF64, kWasmF64, kWasmF32, kWasmI32, kWasmI64, kWasmF32,
+      kWasmF64, kWasmF64, kWasmF64, kWasmF32, kWasmF32
+    ],
+    [kWasmI64, kWasmI64, kWasmI32, kWasmF32]);
 
 for (let i = 0; i < (debug ? 200 : 2); ++i) {
   GenerateAndRunTest();
