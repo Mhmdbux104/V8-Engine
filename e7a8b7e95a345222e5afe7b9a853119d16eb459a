@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5d8af7a1_42100955",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-28T12:50:22Z",
+      "side": 1,
+      "message": "https://gcc.gnu.org/onlinedocs/gcc/Designated-Inits.html would be great here (as a standard C++ feature with `constexpr` support)... Then it didn\u0027t rely on the right order and I could easily remove the static_asserts in the cc file.",
+      "range": {
+        "startLine": 312,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 45
+      },
+      "revId": "e7a8b7e95a345222e5afe7b9a853119d16eb459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0d3e2010_50514bed",
         "filename": "src/compiler/turboshaft/representations.h",
         "patchSetId": 13
