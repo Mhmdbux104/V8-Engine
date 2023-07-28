@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d6904d_b362f24b",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-28T16:24:47Z",
+      "side": 0,
+      "message": "No special handling needed any more for calls.",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 56
+      },
+      "revId": "550da6c0d30a04db7c1a788e21e87b1ebfb4c619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
