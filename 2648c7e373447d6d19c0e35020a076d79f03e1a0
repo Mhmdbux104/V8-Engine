@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26bbefc_2a2a3534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56c64cbd_d9909c74",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-07-28T13:21:22Z",
       "side": 1,
       "message": "This is one of the actual changes (also just a move of this -\u003e explicit argument)",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429ce6e3_318fa888",
+        "filename": "src/objects/heap-object-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "56c64cbd_d9909c74",
       "range": {
         "startLine": 19,
         "startChar": 7,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aac727b_ac6157b5",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged (I remember this from my local CLs...)",
+      "parentUuid": "e12fe10c_3653809c",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 29
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c490490_6d154bd1",
@@ -77,6 +142,30 @@
       "writtenOn": "2023-07-28T13:21:22Z",
       "side": 1,
       "message": "These are new (to match those in TaggedImpl)",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0e7a8d_a802164d",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c490490_6d154bd1",
       "range": {
         "startLine": 74,
         "startChar": 12,
@@ -110,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0559f0fb_30504aa3",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4f91ca2_24196483",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 28
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e306bb_1f08360a",
@@ -123,6 +236,30 @@
       "writtenOn": "2023-07-28T13:21:22Z",
       "side": 1,
       "message": "these are for overload resolution to not throw up as long as there\u0027s implicit Tagged-\u003eObject conversions (see the static asserts)",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7224c1ac_8ec12d1b",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59e306bb_1f08360a",
       "range": {
         "startLine": 115,
         "startChar": 17,
@@ -156,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bcb776_34abec3b",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c3148be_fc581683",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 25
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80bd4c5d_5d2dca17",
@@ -169,6 +330,30 @@
       "writtenOn": "2023-07-28T13:21:22Z",
       "side": 1,
       "message": "This is some hackery as described in the comment",
+      "range": {
+        "startLine": 700,
+        "startChar": 5,
+        "endLine": 700,
+        "endChar": 22
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339e8d06_df0de340",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "80bd4c5d_5d2dca17",
       "range": {
         "startLine": 700,
         "startChar": 5,
@@ -202,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e581421f_362489b0",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2cac73a_e3a3761f",
+      "range": {
+        "startLine": 771,
+        "startChar": 3,
+        "endLine": 771,
+        "endChar": 21
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed6866d4_78cf80c6",
@@ -215,6 +424,30 @@
       "writtenOn": "2023-07-28T13:21:22Z",
       "side": 1,
       "message": "from here this is trivial refactoring again",
+      "range": {
+        "startLine": 809,
+        "startChar": 15,
+        "endLine": 809,
+        "endChar": 28
+      },
+      "revId": "2648c7e373447d6d19c0e35020a076d79f03e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223b7226_8991cc9a",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-28T13:25:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed6866d4_78cf80c6",
       "range": {
         "startLine": 809,
         "startChar": 15,
