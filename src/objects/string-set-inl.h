@@ -21,7 +21,7 @@ StringSet::StringSet(Address ptr) : HashTable<StringSet, StringSetShape>(ptr) {
 }
 
 bool StringSetShape::IsMatch(String key, Object value) {
-  DCHECK(value.IsString());
+  DCHECK(IsString(value));
   return key->Equals(String::cast(value));
 }
 
