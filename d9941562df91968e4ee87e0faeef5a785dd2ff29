@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6a7de9_7ff4c7d2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "How about just using the `InputsRepFactory` methods as fast-paths in `InitVectorOf`? That makes the callsites more uniform and easier to adapt.",
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28db42a7_3a6dc1c6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "Now that we have `MaybeRegisterRepresentation::None()`, can we require the length to be the same? Avoids us forgetting to add the input rep when we change the arity. But feel free to just make this a TODO. I added a few comments below along the same lines, also feel free to ignore those for now.",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 866,
+        "endChar": 72
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f41409_8734593f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "Input count is always 1 here, so you could simplify it.",
+      "range": {
+        "startLine": 2050,
+        "startChar": 3,
+        "endLine": 2054,
+        "endChar": 35
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3ef07b_b1b84a14",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "Hmm, I guess dealing with varargs is a bit annoying, although they should all be tagged I guess?",
+      "range": {
+        "startLine": 3004,
+        "startChar": 4,
+        "endLine": 3004,
+        "endChar": 22
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d56b9cf_609e7308",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "I guess this could be `MaybeRegisterRepresentation::None()`?",
+      "range": {
+        "startLine": 3141,
+        "startChar": 11,
+        "endLine": 3141,
+        "endChar": 13
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab3b7bf_41b3e977",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3222,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "I\u0027d remove the parentheses, since this also applies to JS.",
+      "range": {
+        "startLine": 3221,
+        "startChar": 64,
+        "endLine": 3222,
+        "endChar": 33
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48fdc675_74e77b0c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "How, this one is actually impossible to be accurate without more information ... or we could produce a vector of `input_count` many `MaybeRegisterRepresentation::None()`, since we don\u0027t want/need checking here.",
+      "range": {
+        "startLine": 3385,
+        "startChar": 11,
+        "endLine": 3385,
+        "endChar": 13
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3322df09_5fa786ff",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "nice, thanks!",
+      "range": {
+        "startLine": 5025,
+        "startChar": 25,
+        "endLine": 5025,
+        "endChar": 45
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c385435b_d1db2788",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-31T14:53:38Z",
+      "side": 1,
+      "message": "This is not the same, and I don\u0027t think it initializes `value_`. And even if it does, it would be `kWord32`, which would be somewhat surprising.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
