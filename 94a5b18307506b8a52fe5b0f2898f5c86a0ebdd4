@@ -16,6 +16,46 @@
       "message": "Nico, PTAL.",
       "revId": "94a5b18307506b8a52fe5b0f2898f5c86a0ebdd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296fbd7d_64901cca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-31T10:38:07Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "94a5b18307506b8a52fe5b0f2898f5c86a0ebdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322f0ce4_48bd161f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5248,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-31T10:38:07Z",
+      "side": 1,
+      "message": "nit: `: uint8_t`?",
+      "range": {
+        "startLine": 5248,
+        "startChar": 13,
+        "endLine": 5248,
+        "endChar": 17
+      },
+      "revId": "94a5b18307506b8a52fe5b0f2898f5c86a0ebdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
