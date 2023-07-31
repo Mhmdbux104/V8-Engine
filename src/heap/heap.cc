@@ -1322,6 +1322,8 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
 
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE_SAFEPOINT);
 
+  isolate()->global_handles()->PostGarbageCollectionProcessing();
+
   {
     // Allows handle derefs for all threads/isolates from this thread.
     AllowHandleDereferenceAllThreads allow_all_handle_derefs;
@@ -1806,9 +1808,6 @@ void Heap::CollectGarbage(AllocationSpace space,
   //
   // GCTracer scopes are managed by callees.
   InvokeExternalCallbacks(isolate(), [this, gc_callback_flags, gc_type]() {
-    // Ensure that all pending phantom callbacks are invoked.
-    isolate()->global_handles()->InvokeSecondPassPhantomCallbacks();
-
     // Prologue callbacks registered with Heap.
     CallGCPrologueCallbacks(gc_type, gc_callback_flags,
                             GCTracer::Scope::HEAP_EXTERNAL_PROLOGUE);
@@ -1909,8 +1908,6 @@ void Heap::CollectGarbage(AllocationSpace space,
     CallGCEpilogueCallbacks(gc_type, gc_callback_flags,
                             GCTracer::Scope::HEAP_EXTERNAL_EPILOGUE);
 
-    isolate()->global_handles()->PostGarbageCollectionProcessing(
-        gc_callback_flags);
   });
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&

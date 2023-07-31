@@ -82,10 +82,9 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   void RecordStats(HeapStats* stats);
 
   size_t InvokeFirstPassWeakCallbacks();
-  void InvokeSecondPassPhantomCallbacks();
 
-  // Schedule or invoke second pass weak callbacks.
-  void PostGarbageCollectionProcessing(v8::GCCallbackFlags gc_callback_flags);
+  // Schedule second pass weak callbacks.
+  void PostGarbageCollectionProcessing();
 
   void IterateStrongRoots(RootVisitor* v);
   void IterateWeakRoots(RootVisitor* v);
