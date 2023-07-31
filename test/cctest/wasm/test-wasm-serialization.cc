@@ -412,6 +412,8 @@ TEST(SerializeTieringBudget) {
   DisableConservativeStackScanningScopeForTesting no_stack_scanning(
       isolate->heap());
   test.CollectGarbage();
+  EmptyMessageQueues(reinterpret_cast<v8::Isolate*>(isolate));
+
   HandleScope scope(isolate);
   Handle<WasmModuleObject> module_object;
   CHECK(DeserializeNativeModule(isolate,

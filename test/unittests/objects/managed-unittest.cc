@@ -43,6 +43,7 @@ TEST_F(ManagedTest, GCCausesDestruction) {
   // We need to invoke GC without stack, otherwise the objects may survive.
   DisableConservativeStackScanningScopeForTesting scope(isolate()->heap());
   InvokeMemoryReducingMajorGCs(isolate());
+  EmptyMessageQueues();
 
   CHECK_EQ(1, deleted1);
   CHECK_EQ(0, deleted2);
@@ -179,6 +180,7 @@ TEST_F(ManagedTest, CollectAcrossIsolates) {
       USE(handle2);
     }
     InvokeMemoryReducingMajorGCs(i_isolate2);
+    EmptyMessageQueues(isolate2);
     CHECK_EQ(0, deleted);
     isolate2->Exit();
     isolate2->Dispose();
@@ -189,6 +191,7 @@ TEST_F(ManagedTest, CollectAcrossIsolates) {
   {
     DisableConservativeStackScanningScopeForTesting scope(i_isolate1->heap());
     InvokeMemoryReducingMajorGCs(i_isolate1);
+    EmptyMessageQueues(isolate1);
   }
   CHECK_EQ(1, deleted);
   isolate1->Exit();

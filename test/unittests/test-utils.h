@@ -223,9 +223,12 @@ class WithIsolateScopeMixin : public TMixin {
     return v8::String::NewFromUtf8(this->v8_isolate(), string).ToLocalChecked();
   }
 
-  void EmptyMessageQueues() {
+  void EmptyMessageQueues(v8::Isolate* isolate = nullptr) {
+    if (!isolate) {
+      isolate = this->v8_isolate();
+    }
     while (v8::platform::PumpMessageLoop(internal::V8::GetCurrentPlatform(),
-                                         this->v8_isolate())) {
+                                         isolate)) {
     }
   }
 
