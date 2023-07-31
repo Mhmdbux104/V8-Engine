@@ -126,6 +126,20 @@ in_category(
         use_remoteexec = RECLIENT.DEFAULT,
     ),
     main_multibranch_builder(
+        name = "V8 Linux64 - arm64 - no wasm - debug builder",
+        dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
+        properties = {
+            "target_arch": "arm",
+            "target_bits": 64,
+            "track_build_dependencies": True,
+            "binary_size_tracking": {
+                "category": "linux64_no_wasm",
+                "binary": "d8",
+            },
+        },
+        use_remoteexec = RECLIENT.DEFAULT,
+    ),
+    main_multibranch_builder(
         name = "V8 Linux64 gcc light - debug builder",
         dimensions = {"host_class": "strong", "os": "Ubuntu-20.04|Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"default_targets": ["v8_gcc_light"]},
