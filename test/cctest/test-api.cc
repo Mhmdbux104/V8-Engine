@@ -4291,8 +4291,8 @@ TEST(TwoPassPhantomCallbacksTriggeredByStringAlloc) {
     USE(v8::String::NewFromOneByte(isolate, source.begin(),
                                    v8::NewStringType::kNormal,
                                    static_cast<int>(source.size())));
+    EmptyMessageQueues(isolate);
   }
-  EmptyMessageQueues(isolate);
 }
 
 namespace {
