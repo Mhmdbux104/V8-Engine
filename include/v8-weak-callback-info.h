@@ -5,6 +5,9 @@
 #ifndef INCLUDE_V8_WEAK_CALLBACK_INFO_H_
 #define INCLUDE_V8_WEAK_CALLBACK_INFO_H_
 
+#include <algorithm>
+#include <cstring>
+
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace v8 {
@@ -15,8 +18,8 @@ namespace api_internal {
 V8_EXPORT void InternalFieldOutOfBounds(int index);
 }  // namespace api_internal
 
-static const int kInternalFieldsInWeakCallback = 2;
-static const int kEmbedderFieldsInWeakCallback = 2;
+static constexpr int kInternalFieldsInWeakCallback = 2;
+static constexpr int kEmbedderFieldsInWeakCallback = 2;
 
 template <typename T>
 class WeakCallbackInfo {
@@ -27,21 +30,24 @@ class WeakCallbackInfo {
                    void* embedder_fields[kEmbedderFieldsInWeakCallback],
                    Callback* callback)
       : isolate_(isolate), parameter_(parameter), callback_(callback) {
-    for (int i = 0; i < kEmbedderFieldsInWeakCallback; ++i) {
-      embedder_fields_[i] = embedder_fields[i];
-    }
+    std::copy(embedder_fields_,
+              embedder_fields_ +
+                  (sizeof(embedder_fields[0]) * kEmbedderFieldsInWeakCallback),
+              embedder_fields_);
   }
 
   V8_INLINE Isolate* GetIsolate() const { return isolate_; }
   V8_INLINE T* GetParameter() const { return parameter_; }
   V8_INLINE void* GetInternalField(int index) const;
 
-  // When first called, the embedder MUST Reset() the Global which triggered the
-  // callback. The Global itself is unusable for anything else. No v8 other api
-  // calls may be called in the first callback. Should additional work be
-  // required, the embedder must set a second pass callback, which will be
-  // called after all the initial callbacks are processed.
-  // Calling SetSecondPassCallback on the second pass will immediately crash.
+  /**
+   * When first called, the embedder MUST Reset() the Global which triggered the
+   * callback. The Global itself is unusable for anything else. No other V8 API
+   * calls may be called in the first callback. Additional work requires
+   * scheduling a second pass callback, which will be called some time after all
+   * the initial callbacks are processed. In practice, V8 will schedule second
+   * pass callbacks via the foreground task runner.
+   */
   void SetSecondPassCallback(Callback callback) const { *callback_ = callback; }
 
  private:
