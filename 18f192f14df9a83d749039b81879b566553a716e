@@ -51,6 +51,24 @@
       "message": "In practice I think by default the uninitialized slots contains undefined (which is tested in test-api.cc), except in TypedArrays and ArrayBuffers where by default they are nullptr/Smi 0. Just curious, why are the TypedArrays and ArrayBuffers different in this regard? Is that also something worth documenting?\n\nAlso an question related to the cppgc migration in Node.js that I\u0027m working on - are the embedder slots in TypedArrays and ArrayBuffers free to use by the embedder or are they reserved by V8 somehow? I can\u0027t seem to find usage of them in V8 internally, and the number of slots are configurable by the embedders at build time anyway, so I assume they are available to the embeddders?",
       "revId": "18f192f14df9a83d749039b81879b566553a716e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1964acfb_3b31e9e0",
+        "filename": "include/v8-object.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-07-31T17:27:36Z",
+      "side": 1,
+      "message": "^ ping mlippautz in case you missed the questions :)\n\nAlso FYI opened https://chromium-review.googlesource.com/c/chromium/src/+/4720531 and https://github.com/nodejs/node/pull/48943 to accommodate the change (will send another one to pdfium when figure out the authorship issue)",
+      "parentUuid": "be9285cc_a49aad88",
+      "revId": "18f192f14df9a83d749039b81879b566553a716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
