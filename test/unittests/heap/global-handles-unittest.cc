@@ -559,10 +559,13 @@ TEST_F(GlobalHandlesTest, SecondPassPhantomCallbacks) {
   ConstructJSApiObject(isolate, context, &fp);
   fp.flag = false;
   fp.handle.SetWeak(&fp, FirstPassCallback, v8::WeakCallbackType::kParameter);
-  CHECK(!fp.flag);
+  EXPECT_FALSE(fp.flag);
   InvokeMajorGC();
+  // Multiple GCs are not assisting in invoking the second pass callbacks.
   InvokeMajorGC();
-  CHECK(fp.flag);
+  EXPECT_FALSE(fp.flag);
+  EmptyMessageQueues();
+  EXPECT_TRUE(fp.flag);
 }
 
 TEST_F(GlobalHandlesTest, MoveStrongGlobal) {
