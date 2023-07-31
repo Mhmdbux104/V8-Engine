@@ -741,37 +741,6 @@ void GlobalHandles::ProcessWeakYoungObjects(
   }
 }
 
-void GlobalHandles::InvokeSecondPassPhantomCallbacks() {
-  DCHECK(AllowJavascriptExecution::IsAllowed(isolate()));
-  DCHECK(AllowGarbageCollection::IsAllowed());
-
-  if (second_pass_callbacks_.empty()) return;
-
-  // The callbacks may execute JS, which in turn may lead to another GC run.
-  // If we are already processing the callbacks, we do not want to start over
-  // from within the inner GC. Newly added callbacks will always be run by the
-  // outermost GC run only.
-  GCCallbacksScope scope(isolate()->heap());
-  if (scope.CheckReenter()) {
-    TRACE_EVENT0("v8", "V8.GCPhantomHandleProcessingCallback");
-    isolate()->heap()->CallGCPrologueCallbacks(
-        GCType::kGCTypeProcessWeakCallbacks, kNoGCCallbackFlags,
-        GCTracer::Scope::HEAP_EXTERNAL_PROLOGUE);
-    {
-      TRACE_GC(isolate_->heap()->tracer(),
-               GCTracer::Scope::HEAP_EXTERNAL_SECOND_PASS_CALLBACKS);
-      while (!second_pass_callbacks_.empty()) {
-        auto callback = second_pass_callbacks_.back();
-        second_pass_callbacks_.pop_back();
-        callback.Invoke(isolate(), PendingPhantomCallback::kSecondPass);
-      }
-    }
-    isolate()->heap()->CallGCEpilogueCallbacks(
-        GCType::kGCTypeProcessWeakCallbacks, kNoGCCallbackFlags,
-        GCTracer::Scope::HEAP_EXTERNAL_EPILOGUE);
-  }
-}
-
 namespace {
 
 template <typename T>
@@ -865,36 +834,46 @@ void GlobalHandles::PendingPhantomCallback::Invoke(Isolate* isolate,
   callback(data);
 }
 
-void GlobalHandles::PostGarbageCollectionProcessing(
-    v8::GCCallbackFlags gc_callback_flags) {
-  // Process weak global handle callbacks. This must be done after the
-  // GC is completely done, because the callbacks may invoke arbitrary
-  // API functions.
-  DCHECK_EQ(Heap::NOT_IN_GC, isolate_->heap()->gc_state());
-
-  if (second_pass_callbacks_.empty()) return;
-
-  const bool synchronous_second_pass =
-      v8_flags.optimize_for_size || v8_flags.predictable ||
-      isolate_->heap()->IsTearingDown() ||
-      (gc_callback_flags &
-       (kGCCallbackFlagForced | kGCCallbackFlagCollectAllAvailableGarbage |
-        kGCCallbackFlagSynchronousPhantomCallbackProcessing)) != 0;
-  if (synchronous_second_pass) {
-    InvokeSecondPassPhantomCallbacks();
+void GlobalHandles::PostGarbageCollectionProcessing() {
+  if (second_pass_callbacks_.empty() || second_pass_callbacks_task_posted_ ||
+      isolate()->heap()->IsTearingDown()) {
     return;
   }
 
-  if (!second_pass_callbacks_task_posted_) {
-    second_pass_callbacks_task_posted_ = true;
-    V8::GetCurrentPlatform()
-        ->GetForegroundTaskRunner(reinterpret_cast<v8::Isolate*>(isolate()))
-        ->PostTask(MakeCancelableTask(isolate(), [this] {
-          DCHECK(second_pass_callbacks_task_posted_);
-          second_pass_callbacks_task_posted_ = false;
-          InvokeSecondPassPhantomCallbacks();
-        }));
-  }
+  CHECK(!isolate()->heap()->IsTearingDown());
+  second_pass_callbacks_task_posted_ = true;
+  V8::GetCurrentPlatform()
+      ->GetForegroundTaskRunner(reinterpret_cast<v8::Isolate*>(isolate()))
+      ->PostTask(MakeCancelableTask(isolate(), [this] {
+        DCHECK(AllowJavascriptExecution::IsAllowed(isolate()));
+        DCHECK(AllowGarbageCollection::IsAllowed());
+        // Immediately reset the flag guarding posting tasks here. This is
+        // necessary as the callbacks themselves may trigger GC and thus add
+        // more callbacks that require posting a task.
+        DCHECK(second_pass_callbacks_task_posted_);
+        second_pass_callbacks_task_posted_ = false;
+        CHECK(!second_pass_callbacks_.empty());
+
+        // All callbacks added till this point are being processed. Other
+        // callbacks are processed in the next task.
+        auto callbacks_to_process = std::move(second_pass_callbacks_);
+        second_pass_callbacks_.clear();
+
+        TRACE_EVENT0("v8", "V8.GCPhantomHandleProcessingCallback");
+        isolate()->heap()->CallGCPrologueCallbacks(
+            GCType::kGCTypeProcessWeakCallbacks, kNoGCCallbackFlags,
+            GCTracer::Scope::HEAP_EXTERNAL_PROLOGUE);
+        {
+          TRACE_GC(isolate_->heap()->tracer(),
+                   GCTracer::Scope::HEAP_EXTERNAL_SECOND_PASS_CALLBACKS);
+          for (auto& callback : callbacks_to_process) {
+            callback.Invoke(isolate(), PendingPhantomCallback::kSecondPass);
+          }
+        }
+        isolate()->heap()->CallGCEpilogueCallbacks(
+            GCType::kGCTypeProcessWeakCallbacks, kNoGCCallbackFlags,
+            GCTracer::Scope::HEAP_EXTERNAL_EPILOGUE);
+      }));
 }
 
 void GlobalHandles::IterateStrongRoots(RootVisitor* v) {
