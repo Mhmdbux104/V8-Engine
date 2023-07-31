@@ -80,6 +80,7 @@
       'V8 Linux64 - shared - builder': 'release_x64_shared_verify_heap',
       'V8 Linux64 - verify csa - builder': 'release_x64_verify_csa',
       'V8 Linux64 - no wasm - builder': 'release_x64_webassembly_disabled',
+      'V8 Linux64 - arm64 - no wasm - debug builder': 'release_arm64_webassembly_disabled',
       # Windows.
       'V8 Win32 - builder': 'release_x86_minimal_symbols',
       'V8 Win32 - builder (goma cache silo)': 'release_x86',
@@ -280,6 +281,7 @@
       'v8_linux64_shared_compile_rel': 'release_x64_shared_verify_heap',
       'v8_linux64_single_generation_compile_dbg': 'debug_x64_single_generation',
       'v8_linux64_no_wasm_compile_rel': 'release_x64_webassembly_disabled',
+      'v8_linux64_arm64_no_wasm_dbg': 'release_arm64_webassembly_disabled',
       'v8_linux64_verify_csa_compile_rel': 'release_x64_verify_csa',
       'v8_linux64_asan_compile_rel': 'release_x64_asan_minimal_symbols',
       'v8_linux64_cfi_compile_rel': 'release_x64_cfi',
@@ -623,6 +625,8 @@
       'release_bot', 'x64', 'v8_verify_deterministic'],
     'release_x64_webassembly_disabled': [
       'release_bot', 'x64', 'webassembly_disabled'],
+    'release_arm64_webassembly_disabled': [
+      'release_bot', 'arm64', 'webassembly_disabled'],
 
     # Official configs for x64.
     'official_x64': [
