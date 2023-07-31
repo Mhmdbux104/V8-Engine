@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdf757e7_4a92553d",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-07-31T11:33:00Z",
+      "side": 1,
+      "message": "arm64 builders are usually on the ports console in the arm64 category.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68dc4ba3_5f1b8028",
         "filename": "builders/multibranch/main.star",
         "patchSetId": 5
