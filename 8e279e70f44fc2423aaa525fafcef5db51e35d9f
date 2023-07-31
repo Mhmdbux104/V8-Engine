@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4503a309_327e101c",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-07-31T11:32:00Z",
+      "side": 1,
+      "message": "nit: arm64 builders are usually below in the client.v8.ports section. The naming there is slightly different, though I\u0027m ok with keeping the Linux64 including the additional 64.",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "8e279e70f44fc2423aaa525fafcef5db51e35d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a62b442_d6e3a832",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-07-31T11:32:00Z",
+      "side": 1,
+      "message": "nit: _compile_dbg",
+      "range": {
+        "startLine": 284,
+        "startChar": 31,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "8e279e70f44fc2423aaa525fafcef5db51e35d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
