@@ -133,6 +133,14 @@ in_category(
         notify_owners = ["clemensb@chromium.org"],
     ),
     experiment_builder(
+        name = "V8 Linux64 - arm64 - no wasm - debug builder",
+        dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
+        properties = {"target_arch": "arm", "target_bits": 64},
+        triggered_by = ["v8-trigger"],
+        use_remoteexec = RECLIENT.DEFAULT,
+        notify_owners = ["adamk@chromium.org"],
+    ),
+    experiment_builder(
         name = "V8 Linux64 - debug - fyi",
         parent_builder = "V8 Linux64 - debug builder",
         execution_timeout = 19800,
