@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37023a4b_b9d34f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T22:41:02Z",
+      "side": 1,
+      "message": "I have to admit that I don\u0027t understand the gcc error. I have basically pasted the whole representation hierarchy now into compiler explorer and it just seems to work even with ancient gcc versions: https://godbolt.org/z/1a5EKrP1b.",
+      "revId": "5bc7853a99403e29c2cc58c29cfc916e1f823f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
