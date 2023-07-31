@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17ea5417_af587a3c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Yeah, not sure if it makes the code easier to read but I agree that having consistent call-sites would be somewhat nice.\nI\u0027ll try this out in a follow-up CL.",
+      "parentUuid": "0b6a7de9_7ff4c7d2",
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28db42a7_3a6dc1c6",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 14
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-31T14:53:38Z",
       "side": 1,
       "message": "Now that we have `MaybeRegisterRepresentation::None()`, can we require the length to be the same? Avoids us forgetting to add the input rep when we change the arity. But feel free to just make this a TODO. I added a few comments below along the same lines, also feel free to ignore those for now.",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 866,
+        "endChar": 72
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d3b408_6fba021f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Yes, I think we can. I added a `TODO` as you are right assuming that I don\u0027t really want to re-iterate too many times over this CL. (I just had to add inputs_rep to 2 new operations when rebasing. 😊)",
+      "parentUuid": "28db42a7_3a6dc1c6",
       "range": {
         "startLine": 866,
         "startChar": 4,
@@ -54,6 +96,30 @@
       "writtenOn": "2023-07-31T14:53:38Z",
       "side": 1,
       "message": "Input count is always 1 here, so you could simplify it.",
+      "range": {
+        "startLine": 2050,
+        "startChar": 3,
+        "endLine": 2054,
+        "endChar": 35
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24087228_da7cdc10",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "28f41409_8734593f",
       "range": {
         "startLine": 2050,
         "startChar": 3,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5106ae1_a31d7002",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Hm, I guess, that\u0027ll be a future-me problem as right now we only check until the end of `inputs_rep` vector in our validation.",
+      "parentUuid": "4b3ef07b_b1b84a14",
+      "range": {
+        "startLine": 3004,
+        "startChar": 4,
+        "endLine": 3004,
+        "endChar": 22
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d56b9cf_609e7308",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 14
@@ -100,6 +190,30 @@
       "writtenOn": "2023-07-31T14:53:38Z",
       "side": 1,
       "message": "I guess this could be `MaybeRegisterRepresentation::None()`?",
+      "range": {
+        "startLine": 3141,
+        "startChar": 11,
+        "endLine": 3141,
+        "endChar": 13
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba79fa5_6c9d16e5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d56b9cf_609e7308",
       "range": {
         "startLine": 3141,
         "startChar": 11,
@@ -123,6 +237,30 @@
       "writtenOn": "2023-07-31T14:53:38Z",
       "side": 1,
       "message": "I\u0027d remove the parentheses, since this also applies to JS.",
+      "range": {
+        "startLine": 3221,
+        "startChar": 64,
+        "endLine": 3222,
+        "endChar": 33
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e863f39_9f7c93c5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3222,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab3b7bf_41b3e977",
       "range": {
         "startLine": 3221,
         "startChar": 64,
@@ -158,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4e313f2_22a0ea8c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s probably what I\u0027ll try in a follow-up change for the todo where we expect the inputs_rep to have the exact same size as the inputs.",
+      "parentUuid": "48fdc675_74e77b0c",
+      "range": {
+        "startLine": 3385,
+        "startChar": 11,
+        "endLine": 3385,
+        "endChar": 13
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3322df09_5fa786ff",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 14
@@ -169,6 +331,30 @@
       "writtenOn": "2023-07-31T14:53:38Z",
       "side": 1,
       "message": "nice, thanks!",
+      "range": {
+        "startLine": 5025,
+        "startChar": 25,
+        "endLine": 5025,
+        "endChar": 45
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f730da9_9d5cf94e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "3322df09_5fa786ff",
       "range": {
         "startLine": 5025,
         "startChar": 25,
@@ -192,6 +378,30 @@
       "writtenOn": "2023-07-31T14:53:38Z",
       "side": 1,
       "message": "This is not the same, and I don\u0027t think it initializes `value_`. And even if it does, it would be `kWord32`, which would be somewhat surprising.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "d9941562df91968e4ee87e0faeef5a785dd2ff29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4481582_9683cefe",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-31T17:12:55Z",
+      "side": 1,
+      "message": "Right, this is a mistake after changing the inheritance. When it inherited from `RegisterRepresentation` it would\u0027ve done the right thing. Done.",
+      "parentUuid": "c385435b_d1db2788",
       "range": {
         "startLine": 35,
         "startChar": 2,
