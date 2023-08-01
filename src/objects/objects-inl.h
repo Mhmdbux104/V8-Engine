@@ -225,6 +225,28 @@ void HeapObject::Relaxed_WriteField(size_t offset, T value) {
       static_cast<AtomicT>(value));
 }
 
+// static
+template <typename CompareAndSwapImpl>
+Object HeapObject::SeqCst_CompareAndSwapField(
+    Object expected, Object value, CompareAndSwapImpl compare_and_swap_impl) {
+  do {
+    Object old_value = compare_and_swap_impl(expected, value);
+    if (old_value == expected || !IsNumber(old_value) || !IsNumber(expected)) {
+      return old_value;
+    }
+    if (!Object::SameNumberValue(old_value.Number(), expected.Number())) {
+      return old_value;
+    }
+    // The pointer comparison failed, but the numbers are equal. This can
+    // happen even if both numbers are HeapNumbers with the same value.
+    // Exchange for the new value if the stored value has not changed.
+    Object old_number = compare_and_swap_impl(old_value, value);
+    if (old_number == old_value) {
+      return old_number;
+    }
+  } while (true);
+}
+
 bool HeapObject::InAnySharedSpace() const {
   return Tagged<HeapObject>(*this).InAnySharedSpace();
 }
