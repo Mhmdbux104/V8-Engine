@@ -80,7 +80,9 @@ class ExternalReferenceTable {
   ExternalReferenceTable() = default;
   ExternalReferenceTable(const ExternalReferenceTable&) = delete;
   ExternalReferenceTable& operator=(const ExternalReferenceTable&) = delete;
-  void Init(Isolate* isolate);
+
+  void EarlyInit();             // Step 1.
+  void Init(Isolate* isolate);  // Step 2.
 
  private:
   static void AddIsolateIndependent(Address address, int* index);
@@ -101,7 +103,11 @@ class ExternalReferenceTable {
   void AddNativeCodeStatsCounters(Isolate* isolate, int* index);
 
   static_assert(sizeof(Address) == kEntrySize);
+#ifdef DEBUG
+  Address ref_addr_[kSize] = {kNullAddress};
+#else
   Address ref_addr_[kSize];
+#endif  // DEBUG
   static const char* const ref_name_[kSize];
 
   // Not bool to guarantee deterministic size.

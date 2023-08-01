@@ -2077,7 +2077,7 @@ void V8FileLogger::LogAccessorCallbacks() {
     if (!IsAccessorInfo(obj)) continue;
     AccessorInfo ai = AccessorInfo::cast(obj);
     if (!IsName(ai->name())) continue;
-    Address getter_entry = ai->getter();
+    Address getter_entry = ai->getter(isolate_);
     HandleScope scope(isolate_);
     Handle<Name> name(Name::cast(ai->name()), isolate_);
     if (getter_entry != kNullAddress) {
@@ -2086,7 +2086,7 @@ void V8FileLogger::LogAccessorCallbacks() {
 #endif
       PROFILE(isolate_, GetterCallbackEvent(name, getter_entry));
     }
-    Address setter_entry = ai->setter();
+    Address setter_entry = ai->setter(isolate_);
     if (setter_entry != kNullAddress) {
 #if USES_FUNCTION_DESCRIPTORS
       setter_entry = *FUNCTION_ENTRYPOINT_ADDRESS(setter_entry);

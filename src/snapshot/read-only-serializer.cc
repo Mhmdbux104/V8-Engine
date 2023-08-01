@@ -15,9 +15,68 @@ namespace internal {
 
 namespace {
 
+class ObjectPostProcessor final {
+ public:
+  explicit ObjectPostProcessor(Isolate* isolate)
+      : isolate_(isolate), extref_encoder_(isolate) {}
+
+#define POST_PROCESS_TYPE_LIST(V) \
+  V(AccessorInfo)                 \
+  V(Code)
+
+  void PostProcessIfNeeded(HeapObject o) {
+    const InstanceType itype = o.map(isolate_).instance_type();
+#define V(TYPE)                               \
+  if (InstanceTypeChecker::Is##TYPE(itype)) { \
+    return PostProcess##TYPE(TYPE::cast(o));  \
+    /* NOLINTNEXTLINE(readability/braces) */  \
+  } else
+    POST_PROCESS_TYPE_LIST(V)
+    /* if { ... } else */ {
+      // No postprocessing needed for this object.
+    }
+#undef V
+  }
+#undef POST_PROCESS_TYPE_LIST
+
+ private:
+  void EncodeExternalPointerSlot(ExternalPointerSlot slot,
+                                 ExternalPointerTag tag) {
+    Address value = slot.load(isolate_, tag);
+    ExternalReferenceEncoder::Value encoder_value =
+        extref_encoder_.Encode(value);
+    DCHECK_LT(encoder_value.index(),
+              1UL << ro::EncodedExternalReference_t::kIndexBits);
+    ro::EncodedExternalReference_t encoded{encoder_value.is_from_api(),
+                                           encoder_value.index()};
+    // Constructing no_gc here is not the intended use pattern (instead we
+    // should pass it along the entire callchain); but there's little point of
+    // doing that here - all of the code in this file relies on GC being
+    // disabled, and that's guarded at entry points.
+    DisallowGarbageCollection no_gc;
+    slot.ReplaceContentWithIndexForSerialization(no_gc, encoded.ToUint32());
+  }
+  void PostProcessAccessorInfo(AccessorInfo o) {
+    if (USE_SIMULATOR_BOOL) o.remove_getter_redirection(isolate_);
+    EncodeExternalPointerSlot(
+        o.RawExternalPointerField(AccessorInfo::kMaybeRedirectedGetterOffset),
+        kAccessorInfoGetterTag);
+    EncodeExternalPointerSlot(
+        o.RawExternalPointerField(AccessorInfo::kSetterOffset),
+        kAccessorInfoSetterTag);
+  }
+  void PostProcessCode(Code o) {
+    o->ClearInstructionStartForSerialization(isolate_);
+  }
+
+  Isolate* const isolate_;
+  ExternalReferenceEncoder extref_encoder_;
+};
+
 struct ReadOnlySegmentForSerialization {
   ReadOnlySegmentForSerialization(Isolate* isolate, const ReadOnlyPage* page,
-                                  Address segment_start, size_t segment_size)
+                                  Address segment_start, size_t segment_size,
+                                  ObjectPostProcessor* post_processor)
       : page(page),
         segment_start(segment_start),
         segment_size(segment_size),
@@ -29,13 +88,13 @@ struct ReadOnlySegmentForSerialization {
 
     MemCopy(contents.get(), reinterpret_cast<void*>(segment_start),
             segment_size);
-    WipeCodeInstructionStart(isolate);
+    PostProcessSegment(post_processor);
     if (!V8_STATIC_ROOTS_BOOL) EncodeTaggedSlots(isolate);
   }
 
-  void WipeCodeInstructionStart(Isolate* isolate) {
-    // Iterate the RO page and the contents copy in lockstep, wiping fields
-    // in contents as we go along.
+  void PostProcessSegment(ObjectPostProcessor* post_processor) {
+    // Iterate the RO page and the contents copy in lockstep, postprocessing
+    // objects as we go along.
     //
     // See also ObjectSerializer::OutputRawData.
     DCHECK_GE(segment_start, page->area_start());
@@ -43,12 +102,9 @@ struct ReadOnlySegmentForSerialization {
     ReadOnlyPageObjectIterator it(page, segment_start);
     for (HeapObject o = it.Next(); !o.is_null(); o = it.Next()) {
       if (o.address() >= segment_end) break;
-      if (!IsCode(o)) continue;
-
       size_t o_offset = o.ptr() - segment_start;
       Address o_dst = reinterpret_cast<Address>(contents.get()) + o_offset;
-      Code code = Code::cast(Object(o_dst));
-      code->ClearInstructionStartForSerialization(isolate);
+      post_processor->PostProcessIfNeeded(HeapObject::cast(Object(o_dst)));
     }
   }
 
@@ -206,7 +262,7 @@ class ReadOnlyHeapImageSerializer {
   using Bytecode = ro::Bytecode;
 
   ReadOnlyHeapImageSerializer(Isolate* isolate, SnapshotByteSink* sink)
-      : isolate_(isolate), sink_(sink) {}
+      : isolate_(isolate), sink_(sink), post_processor_(isolate) {}
 
   void SerializeImpl(const std::vector<MemoryRegion>& unmapped_regions) {
     DCHECK_EQ(sink_->Position(), 0);
@@ -241,7 +297,7 @@ class ReadOnlyHeapImageSerializer {
       if (base::IsInRange(r->start, pos, page->HighWaterMark())) {
         size_t segment_size = r->start - pos;
         ReadOnlySegmentForSerialization segment(isolate_, page, pos,
-                                                segment_size);
+                                                segment_size, &post_processor_);
         WriteSegment(&segment);
         pos += segment_size + r->size;
       }
@@ -250,7 +306,8 @@ class ReadOnlyHeapImageSerializer {
     // Pages are shrunk, but memory at the end of the area is still
     // uninitialized and we do not want to include it in the snapshot.
     size_t segment_size = page->HighWaterMark() - pos;
-    ReadOnlySegmentForSerialization segment(isolate_, page, pos, segment_size);
+    ReadOnlySegmentForSerialization segment(isolate_, page, pos, segment_size,
+                                            &post_processor_);
     WriteSegment(&segment);
 
     sink_->Put(Bytecode::kFinalizePage, "page end");
@@ -287,6 +344,7 @@ class ReadOnlyHeapImageSerializer {
 
   Isolate* const isolate_;
   SnapshotByteSink* const sink_;
+  ObjectPostProcessor post_processor_;
 };
 
 std::vector<ReadOnlyHeapImageSerializer::MemoryRegion> GetUnmappedRegions(
