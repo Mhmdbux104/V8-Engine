@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9558cd46_dcfdb811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-01T14:45:58Z",
+      "side": 1,
+      "message": "Tobias, PTAL.\nThibaud, PTAL at src/wasm (related to exception values encoding/decoding).",
+      "revId": "8bc76ca16bc0b671f44599b2aadaacb3fb1d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
