@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9545c56_2803c917",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-01T14:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4711cc96_0afbc0aa",
+      "range": {
+        "startLine": 444,
+        "startChar": 10,
+        "endLine": 444,
+        "endChar": 12
+      },
+      "revId": "5426d4eaad700106997e8c934c3121ea6a1fc731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16c7bf8a_29ba2415",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-08-01T12:54:34Z",
       "side": 1,
       "message": "Couldn\u0027t this be a non-static function? Then you don\u0027t have to pass the ref around explicitly. Same for the other setters below.",
+      "revId": "5426d4eaad700106997e8c934c3121ea6a1fc731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dc6a1b_e0107d76",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-01T14:29:46Z",
+      "side": 1,
+      "message": "The problem is `SetCrossInstanceTableIndexAsCallOrigin` which may allocate a Tuple2 and thereby trigger a GC. If this is happening, then the `this` pointer would get invalidated. That\u0027s why I use static functions. for all `SetXXXAsCallOrigin`.\n\nWould you prefer if only `SetCrossInstanceTableIndexAsCallOrigin` was static, or is there a better way to do this?",
+      "parentUuid": "16c7bf8a_29ba2415",
       "revId": "5426d4eaad700106997e8c934c3121ea6a1fc731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8ad752_abd47e59",
+        "filename": "test/mjsunit/wasm/wasm-to-js-tierup.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-01T14:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6dbb2d_06e076e9",
+      "range": {
+        "startLine": 47,
+        "startChar": 39,
+        "endLine": 47,
+        "endChar": 50
+      },
+      "revId": "5426d4eaad700106997e8c934c3121ea6a1fc731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdd2b94b_fcdea9cf",
@@ -111,6 +177,30 @@
       "writtenOn": "2023-08-01T12:54:34Z",
       "side": 1,
       "message": "This is the index from the first module. I guess it happens to be 0 in both modules so it works, but I think it would be better if we update it two lines above: `table \u003d setBuilder.addImportedTable(...)`. Same in other tests below.",
+      "range": {
+        "startLine": 417,
+        "startChar": 67,
+        "endLine": 417,
+        "endChar": 72
+      },
+      "revId": "5426d4eaad700106997e8c934c3121ea6a1fc731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f23e25_1c6443e2",
+        "filename": "test/mjsunit/wasm/wasm-to-js-tierup.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-01T14:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdd2b94b_fcdea9cf",
       "range": {
         "startLine": 417,
         "startChar": 67,
