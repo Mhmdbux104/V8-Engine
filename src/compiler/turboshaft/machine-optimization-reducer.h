@@ -1106,7 +1106,7 @@ class MachineOptimizationReducer : public Next {
     if (Asm().template Is<ConstantOp>(right)) {
       if (Asm().template Is<ConstantOp>(left)) {
         // k1 == k2  =>  k
-        switch (rep) {
+        switch (rep.value()) {
           case RegisterRepresentation::Word32():
           case RegisterRepresentation::Word64(): {
             if (uint64_t k1, k2;
@@ -1229,7 +1229,7 @@ class MachineOptimizationReducer : public Next {
     // constant folding
     if (Asm().template Is<ConstantOp>(right) &&
         Asm().template Is<ConstantOp>(left)) {
-      switch (rep) {
+      switch (rep.value()) {
         case RegisterRepresentation::Word32():
         case RegisterRepresentation::Word64(): {
           if (kind ==
