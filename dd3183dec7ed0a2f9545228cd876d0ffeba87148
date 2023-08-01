@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "201f9146_9e8b512f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "I was sure there was a reason, but I don\u0027t see it anymore. I\u0027m pretty sure I was confused.",
+      "parentUuid": "c9614d6a_727eaf21",
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71fa5169_0c656db7",
@@ -82,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5cef30_1f1f6517",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38b85f7_6aae6414",
+      "range": {
+        "startLine": 155,
+        "startChar": 57,
+        "endLine": 155,
+        "endChar": 70
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54568c9a_df8fcf6a",
@@ -95,6 +137,30 @@
       "writtenOn": "2023-07-13T21:27:00Z",
       "side": 1,
       "message": "Let\u0027s remove the success outparam here as well and use pointer equality on the return value to check for success.",
+      "range": {
+        "startLine": 105,
+        "startChar": 57,
+        "endLine": 105,
+        "endChar": 76
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d768fb64_3f8ddfeb",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54568c9a_df8fcf6a",
       "range": {
         "startLine": 105,
         "startChar": 57,
@@ -122,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "126c843e_bf2f685e",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "There was a `no_gc` in `CompareAndSwapAtomic` but I rather have a single one at the top of this function.",
+      "parentUuid": "171b22e5_f433222e",
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aee16a39_41150e4e",
@@ -135,6 +219,30 @@
       "writtenOn": "2023-07-13T21:27:00Z",
       "side": 1,
       "message": "Naming nit: how about `AtomicFieldWrite`?",
+      "range": {
+        "startLine": 639,
+        "startChar": 7,
+        "endLine": 639,
+        "endChar": 18
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d491753_b2c9c647",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee16a39_41150e4e",
       "range": {
         "startLine": 639,
         "startChar": 7,
@@ -168,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f461cf4_21b7d319",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7388a5_0e396ef8",
+      "range": {
+        "startLine": 641,
+        "startChar": 57,
+        "endLine": 641,
+        "endChar": 77
+      },
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f9a9954_a0604ba9",
@@ -181,6 +313,24 @@
       "writtenOn": "2023-07-13T21:27:00Z",
       "side": 1,
       "message": "Don\u0027t need this `DCHECK`. `FromJust()` crashes with a fatal error if it\u0027s nothing. Can also use the alias `ToChecked()` to explicitly signal it\u0027s checked.",
+      "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e094acf_ef974605",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9a9954_a0604ba9",
       "revId": "dd3183dec7ed0a2f9545228cd876d0ffeba87148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

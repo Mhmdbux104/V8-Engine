@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6f967b_e9c17a0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "@syg@chromium.org sorry about the long delay, can you take another look? I addressed the feedback and also wrapped the number CAS comparison logic in a single place, just a little question in the open comment below.",
+      "revId": "be509819ae04cc961290036ad211760956d153b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b6ff4a_21a57f6e",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T01:58:08Z",
+      "side": 1,
+      "message": "This looks a little bit long/complex for a function in the `-inl.h` file, but I couldn\u0027t make the template syntax work with the `.cc` file. I can make it work by setting the type to `std::function\u003cObject(Object,Object)\u003e`, but looks like is not widely used in the codebase and I\u0027m not sure if there is any real difference.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 0
+      },
+      "revId": "be509819ae04cc961290036ad211760956d153b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
