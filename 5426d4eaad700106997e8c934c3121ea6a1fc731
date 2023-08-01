@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7f11b9_3c1e6340",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-01T14:36:33Z",
+      "side": 1,
+      "message": "I see... No, it\u0027s fine then, let\u0027s keep them static.",
+      "parentUuid": "99dc6a1b_e0107d76",
+      "revId": "5426d4eaad700106997e8c934c3121ea6a1fc731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b6dbb2d_06e076e9",
