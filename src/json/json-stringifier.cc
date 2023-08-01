@@ -1336,18 +1336,19 @@ void JsonStringifier::Extend() {
   if (part_length_ >= String::kMaxLength) overflowed_ = true;
   part_length_ *= kPartLengthGrowthFactor;
   if (encoding_ == String::ONE_BYTE_ENCODING) {
-    uint8_t* tmp_ptr = new uint8_t[part_length_];
-    memcpy(tmp_ptr, one_byte_ptr_, current_index_);
-    if (one_byte_ptr_ != one_byte_array_) delete[] one_byte_ptr_;
-    one_byte_ptr_ = tmp_ptr;
+    if (one_byte_ptr_ != one_byte_array_) {
+      one_byte_ptr_ = reinterpret_cast<uint8_t*>(
+          base::Realloc(one_byte_ptr_, part_length_));
+    } else {
+      uint8_t* tmp_ptr = new uint8_t[part_length_];
+      memcpy(tmp_ptr, one_byte_ptr_, current_index_);
+      if (one_byte_ptr_ != one_byte_array_) delete[] one_byte_ptr_;
+      one_byte_ptr_ = tmp_ptr;
+    }
     part_ptr_ = one_byte_ptr_;
   } else {
-    base::uc16* tmp_ptr = new base::uc16[part_length_];
-    for (int i = 0; i < current_index_; i++) {
-      tmp_ptr[i] = two_byte_ptr_[i];
-    }
-    delete[] two_byte_ptr_;
-    two_byte_ptr_ = tmp_ptr;
+    two_byte_ptr_ = reinterpret_cast<base::uc16*>(
+        base::Realloc(two_byte_ptr_, part_length_ * sizeof(base::uc16)));
     part_ptr_ = two_byte_ptr_;
   }
 }
