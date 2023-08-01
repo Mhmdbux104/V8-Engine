@@ -104,6 +104,24 @@
       "parentUuid": "f1b73d6c_6a33da7f",
       "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5640105_92e5f19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-08-01T18:19:07Z",
+      "side": 1,
+      "message": "Rookie question here, how could I debug `Builtins::Generate_ReflectApply`? How could I attach lldb into that?",
+      "parentUuid": "3140a2b4_afa59e55",
+      "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
