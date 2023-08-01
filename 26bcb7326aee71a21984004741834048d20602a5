@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54af1ea0_c4df967b",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2932,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T22:34:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "188fdcc6_812199b7",
+      "revId": "26bcb7326aee71a21984004741834048d20602a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a195a6c7_7d267ec0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-08T00:27:08Z",
       "side": 1,
       "message": "AFAICT this loop works and is still lock-free. My past concern is mainly about the performance expectation that `Atomics.Foo` methods are fast in the absolute sense, like, very few instructions.\n\nThat said, this concern is quite possibly overblown, and as a pure performance _expectation_ concern, I\u0027m happy to do this thing and let the actual users complain about misplaced expectations if they arise.",
+      "revId": "26bcb7326aee71a21984004741834048d20602a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd2c558_2b846dd7",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2944,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-08-01T22:34:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a195a6c7_7d267ec0",
       "revId": "26bcb7326aee71a21984004741834048d20602a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
