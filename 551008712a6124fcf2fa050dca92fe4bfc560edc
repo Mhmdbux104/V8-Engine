@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941a77e2_0e427a1c",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-02T15:36:38Z",
+      "side": 0,
+      "message": "I don\u0027t think we can build a verifier without fixing those :)",
+      "range": {
+        "startLine": 787,
+        "startChar": 4,
+        "endLine": 787,
+        "endChar": 15
+      },
+      "revId": "551008712a6124fcf2fa050dca92fe4bfc560edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
