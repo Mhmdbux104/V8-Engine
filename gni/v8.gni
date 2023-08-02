@@ -344,6 +344,10 @@ template("v8_executable") {
         ldflags = [ "-pie" ]
       }
       deps += [ v8_path_prefix + ":v8_dump_build_config" ]
+
+      if (is_win && !v8_enable_cet_shadow_stack) {
+        configs -= [ "//build/config/compiler:cet_shadow_stack" ]
+      }
     }
   }
 }
