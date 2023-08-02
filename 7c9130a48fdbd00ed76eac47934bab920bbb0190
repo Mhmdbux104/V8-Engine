@@ -39,6 +39,30 @@
       },
       "revId": "7c9130a48fdbd00ed76eac47934bab920bbb0190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e4c1ab_f82937ea",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-02T12:17:19Z",
+      "side": 1,
+      "message": "Yeah, I guess we should rather `DCHECK` that this is a `PendingLoopPhiOp` at this stage. In your case, this would then fail the `DCHECK` with a tuple... better than leaving the input pending loop phis in the graph. I changed this and also added some comments.",
+      "parentUuid": "5fd40422_2f36cc12",
+      "range": {
+        "startLine": 1066,
+        "startChar": 32,
+        "endLine": 1066,
+        "endChar": 47
+      },
+      "revId": "7c9130a48fdbd00ed76eac47934bab920bbb0190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
