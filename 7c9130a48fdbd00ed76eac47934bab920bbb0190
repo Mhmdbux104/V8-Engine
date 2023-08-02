@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3992b9c_8c39dcdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-02T10:40:50Z",
+      "side": 1,
+      "message": "LGTM % 1 clarification comment.",
+      "revId": "7c9130a48fdbd00ed76eac47934bab920bbb0190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd40422_2f36cc12",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-02T10:40:50Z",
+      "side": 1,
+      "message": "Wait, so what happens if my input `PhiOp` maps to multiple operations in the output graph? Not even necessarily multiple phis but already if the first operation isn\u0027t the `PendingLoopPhiOp`, it looks like this will just skip the other ops?",
+      "range": {
+        "startLine": 1066,
+        "startChar": 32,
+        "endLine": 1066,
+        "endChar": 47
+      },
+      "revId": "7c9130a48fdbd00ed76eac47934bab920bbb0190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
