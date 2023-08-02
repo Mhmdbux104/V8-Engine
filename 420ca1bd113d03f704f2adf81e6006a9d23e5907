@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20fe615e_76b76d58",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-02T17:24:34Z",
+      "side": 0,
+      "message": "See the commit description. The other question would be: Do we want to try inlining of small wasm functions not containing gc features?\nRight now the inlining doesn\u0027t really support non-gc functions so it\u0027s very unlikely for a function to be inlined (excluding an identity function)...",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 8
+      },
+      "revId": "420ca1bd113d03f704f2adf81e6006a9d23e5907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
