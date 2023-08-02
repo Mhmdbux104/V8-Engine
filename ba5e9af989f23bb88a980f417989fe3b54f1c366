@@ -281,6 +281,30 @@
       },
       "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce54132_1ea3659a",
+        "filename": "builders/try.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-08-02T08:48:17Z",
+      "side": 1,
+      "message": "You need to use the `first_branch_version` property here.",
+      "parentUuid": "ca0a9933_ecea858b",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 36
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
