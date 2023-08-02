@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2c15d6_14680508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-02T11:50:33Z",
+      "side": 1,
+      "message": "Another small optimization. Please let me know in case I shall offload the reviewing to someone else! Thanks in advance 😊",
+      "revId": "6af00f3fe5e22bec1fa552ec7ab2c9368b17f54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
