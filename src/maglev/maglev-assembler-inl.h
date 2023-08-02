@@ -658,7 +658,9 @@ inline void MaglevAssembler::SetMapAsRoot(Register object, RootIndex map) {
 inline void MaglevAssembler::SmiTagInt32AndJumpIfFail(
     Register dst, Register src, Label* fail, Label::Distance distance) {
   SmiTagInt32AndSetFlags(dst, src);
-  JumpIf(kOverflow, fail, distance);
+  if (!SmiValuesAre32Bits()) {
+    JumpIf(kOverflow, fail, distance);
+  }
 }
 
 inline void MaglevAssembler::SmiTagInt32AndJumpIfFail(
@@ -669,7 +671,9 @@ inline void MaglevAssembler::SmiTagInt32AndJumpIfFail(
 inline void MaglevAssembler::SmiTagInt32AndJumpIfSuccess(
     Register dst, Register src, Label* success, Label::Distance distance) {
   SmiTagInt32AndSetFlags(dst, src);
-  JumpIf(kNoOverflow, success, distance);
+  if (!SmiValuesAre32Bits()) {
+    JumpIf(kNoOverflow, success, distance);
+  }
 }
 
 inline void MaglevAssembler::SmiTagInt32AndJumpIfSuccess(
