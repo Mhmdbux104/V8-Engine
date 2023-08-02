@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2bef8d7_3df1c38c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-02T17:31:14Z",
+      "side": 1,
+      "message": "wow, this is smaller than expected and interestingly seems to clean up code generally. first round of comments.",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1010b8c_2bed7d61",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-02T17:31:14Z",
+      "side": 1,
+      "message": "SmiUntagField?",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b64105_285deadd",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-02T17:31:14Z",
+      "side": 1,
+      "message": "I wonder if it would make sense to make this method work for non compressed builds too and call it LoadMapAllowCompressed. Or LoadMapIdentityForCompare. This would be more uniform. Also, as a unrelated drive-by comment, I guess LoadCompressedMap should actually still undo map word packing if enabled, to get a consistent id?",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6d6675_d918e5fa",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-02T17:31:14Z",
+      "side": 1,
+      "message": "else { Jump(success) }",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17693db8_d82e6c4e",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-02T17:31:14Z",
+      "side": 1,
+      "message": "alternatively needs_compression could be reset on non compressed builds? not sure what is cleaner.",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ecf137e_9c2bf1fe",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-02T17:31:14Z",
+      "side": 1,
+      "message": "should we ifdef the instruction then?",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f118a94d_78e458fd",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-02T17:31:14Z",
+      "side": 1,
+      "message": "ok, I need to think about this a bit longer. gonna finish the review tomorrow...",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
