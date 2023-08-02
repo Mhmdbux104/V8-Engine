@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b873690d_61a25ef5",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:37:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf757e7_4a92553d",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68dc4ba3_5f1b8028",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-31T11:27:55Z",
       "side": 1,
       "message": "As usual when adding a main branch builder, you need a min milestone...\n\nAlso add close tree false for now. We can lift that later when making the trybot blocking.",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 62
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e165c534_b6f8ed3f",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:37:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68dc4ba3_5f1b8028",
       "range": {
         "startLine": 129,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e748ba8_a8293ed1",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:37:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e88e8f_c85ec667",
+      "range": {
+        "startLine": 134,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03bc95f0_0d6ea5a5",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-31T11:27:55Z",
       "side": 1,
       "message": "nit: _compile_dbg",
+      "range": {
+        "startLine": 199,
+        "startChar": 36,
+        "endLine": 199,
+        "endChar": 40
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b8392b_7c0e0612",
+        "filename": "builders/try.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:37:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bc95f0_0d6ea5a5",
       "range": {
         "startLine": 199,
         "startChar": 36,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd7c709_88c1d621",
+        "filename": "builders/try.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:37:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a5c87f_9489fa9a",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 28
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1812abac_937768f0",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-07-31T11:27:55Z",
       "side": 1,
       "message": "That can\u0027t work yet. This builder\u0027s configs don\u0027t exist on beta/stable yet.",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 36
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0a9933_ecea858b",
+        "filename": "builders/try.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:37:43Z",
+      "side": 1,
+      "message": "alright, as I understand then they should be removed? let me know if that is not the case",
+      "parentUuid": "1812abac_937768f0",
       "range": {
         "startLine": 202,
         "startChar": 4,
