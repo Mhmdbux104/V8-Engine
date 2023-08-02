@@ -2102,6 +2102,7 @@ Handle<Map> Factory::NewMap(InstanceType type, int instance_size,
                     InstanceTypeChecker::kNonJsReceiverMapLimit);
 #endif
   isolate()->counters()->maps_created()->Increment();
+  TRACE_COUNTER1("v8", "v8.maps_created", 1);
   return handle(InitializeMap(Map::cast(result), type, instance_size,
                               elements_kind, inobject_properties, roots),
                 isolate());
