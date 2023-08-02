@@ -305,6 +305,30 @@
       },
       "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bda306b_e2d054a3",
+        "filename": "builders/try.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:50:05Z",
+      "side": 1,
+      "message": "Acknowledged, it was added on the CI side",
+      "parentUuid": "7ce54132_1ea3659a",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 36
+      },
+      "revId": "ba5e9af989f23bb88a980f417989fe3b54f1c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
