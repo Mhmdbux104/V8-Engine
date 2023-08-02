@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64baee75_abe1764b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-02T15:10:49Z",
+      "side": 1,
+      "message": "@tebbi@chromium.org: PTAL\n@everyone else: FYI for adding you as `OWNERS`.",
+      "revId": "1768ab3cefb81126d3f41d5dfb4afefe63308e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a440c1e_3636c594",
+        "filename": "src/compiler/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-02T15:10:49Z",
+      "side": 1,
+      "message": "I can also add all wasm members but I\u0027m not sure if all of them feel OK with that.",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "1768ab3cefb81126d3f41d5dfb4afefe63308e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5895acbb_c62d1f43",
+        "filename": "src/compiler/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-02T15:10:49Z",
+      "side": 1,
+      "message": "I have not seen any `OWNERS` file using per-file for subfolders. I also realized that probably the `OWNERS` are taken from main, so changing `int64-lowering-reducer.h` in this CL can\u0027t validate if this entry works as expected.",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "1768ab3cefb81126d3f41d5dfb4afefe63308e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
