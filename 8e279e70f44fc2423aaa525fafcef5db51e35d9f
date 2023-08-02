@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "770ca5a3_ef313758",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4503a309_327e101c",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "8e279e70f44fc2423aaa525fafcef5db51e35d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a62b442_d6e3a832",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-31T11:32:00Z",
       "side": 1,
       "message": "nit: _compile_dbg",
+      "range": {
+        "startLine": 284,
+        "startChar": 31,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "8e279e70f44fc2423aaa525fafcef5db51e35d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc92553_a2b75baa",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-08-02T08:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a62b442_d6e3a832",
       "range": {
         "startLine": 284,
         "startChar": 31,
