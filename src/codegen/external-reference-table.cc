@@ -94,10 +94,14 @@ static Address ref_addr_isolate_independent_
 BUILTIN_LIST_C(FORWARD_DECLARE)
 #undef FORWARD_DECLARE
 
-void ExternalReferenceTable::Init(Isolate* isolate) {
+void ExternalReferenceTable::EarlyInit() {
   int index = 0;
-
   CopyIsolateIndependentReferences(&index);
+  CHECK_EQ(kSizeIsolateIndependent, index);
+}
+
+void ExternalReferenceTable::Init(Isolate* isolate) {
+  int index = kSizeIsolateIndependent;
 
   AddIsolateDependentReferences(isolate, &index);
   AddIsolateAddresses(isolate, &index);
