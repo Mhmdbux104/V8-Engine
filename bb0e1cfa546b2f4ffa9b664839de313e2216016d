@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016a9b7e_afafadff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-03T11:00:49Z",
+      "side": 1,
+      "message": "Hello syg!\n\nAdding you as reviewer since Igor is OOO and had suggested to add a reviewer who has made recent changes regarding sets. Some context on this CL in the present implementation of new Set() there is a fast path for arrays but no such path for new Set(another set) so here-in I have tried to implement the same, I have added certain helpers in the CSA builtin to fast iterate the incoming set. running the naive benchmark below on this patch:\n\n```js\nconst arr \u003d new Array(100).fill(0).map((_, i) \u003d\u003e i)\nconst s1 \u003d new Set(arr)\n\nconst start1 \u003d performance.now()\nlet s2;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s2 \u003d new Set(s1)\n}\nconsole.log(performance.now() - start1)\n\nconst start2 \u003d performance.now()\nlet s3;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s3 \u003d new Set(arr)\n}\nconsole.log(performance.now() - start2)\n\n```\n\nI get the results:\n\n```\n442.375\n1419.875\n```\n\nI also made sure to run test262 tests locally and noticed no failures relating to the Set tests!\n\nHoping for your review!\n\nThank You!\n\nRegards,\nDebadree",
+      "revId": "bb0e1cfa546b2f4ffa9b664839de313e2216016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
