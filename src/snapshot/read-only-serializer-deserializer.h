@@ -119,6 +119,22 @@ struct EncodedTagged_t {
 };
 static_assert(EncodedTagged_t::kSize == sizeof(EncodedTagged_t));
 
+struct EncodedExternalReference_t {
+  static constexpr int kIsApiReferenceBits = 1;
+  static constexpr int kIndexBits = 31;
+  static constexpr int kSize = kUInt32Size;
+
+  uint32_t ToUint32() const { return *reinterpret_cast<const uint32_t*>(this); }
+  static EncodedExternalReference_t FromUint32(uint32_t v) {
+    return *reinterpret_cast<EncodedExternalReference_t*>(&v);
+  }
+
+  bool is_api_reference : kIsApiReferenceBits;
+  uint32_t index : kIndexBits;
+};
+static_assert(EncodedExternalReference_t::kSize ==
+              sizeof(EncodedExternalReference_t));
+
 }  // namespace ro
 }  // namespace internal
 }  // namespace v8
