@@ -33,6 +33,24 @@
       "message": "According to the bug description the new dependency should be added without removing the old yet? Then after the consumers of the paths have all changed and that code got baked in, we can remove the old paths?",
       "revId": "5c5534db35a7dfc60a5c581dc3c0bb12b3286bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05ff3a7_b16cfab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2023-08-03T12:11:54Z",
+      "side": 1,
+      "message": "sry that\u0027s an out-of-date brainstorm that i never removed from the bug. \nfor v8 the plan should be\n1) pause auto-roller (which i\u0027ve done)\n2) land chromium/src CL https://chromium-review.googlesource.com/c/chromium/src/+/4666325?tab\u003dchecks (in progress)\n3) In this CL, manually roll\n   (a) buildtools \n   (b) build\n   (c) update llvm project source paths\n   (d) update these paths: https://source.chromium.org/search?q\u003dfile:v8%2F%20content:%22buildtools%2Fthird_party%2Flib%22\u0026ss\u003dchromium%2Fchromium%2Fsrc\u0026start\u003d1\n4) restart v8 auto-roller\n\n\nI\u0027m waiting for the chromium/src CL to land so I can update this CL for 3a and 3b. 3c is done here. I don\u0027t know how to do 3d.",
+      "parentUuid": "426204c9_cfb6f11b",
+      "revId": "5c5534db35a7dfc60a5c581dc3c0bb12b3286bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
