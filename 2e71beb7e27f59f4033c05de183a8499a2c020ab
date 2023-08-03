@@ -39,6 +39,30 @@
       },
       "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951eaf60_56806198",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-03T09:29:56Z",
+      "side": 1,
+      "message": "No, as far as I understand this should be the actual heap object, not the map. `PodArray` is a subclass of a `ByteArray`.",
+      "parentUuid": "b6656199_f98639a5",
+      "range": {
+        "startLine": 1516,
+        "startChar": 2,
+        "endLine": 1516,
+        "endChar": 12
+      },
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
