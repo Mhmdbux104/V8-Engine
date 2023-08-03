@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a685443a_23eda69f",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-03T14:15:42Z",
+      "side": 1,
+      "message": "How about not distinguishing different holes in the bitset types? Less precision means less chance to do things wrongly, and makes the code simpler.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 48
+      },
+      "revId": "425e846aa1e45a1e0a7ad15dcff260d3cd0cd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a325ffd0_93235aa1",
         "filename": "src/objects/ordered-hash-table.cc",
         "patchSetId": 2
