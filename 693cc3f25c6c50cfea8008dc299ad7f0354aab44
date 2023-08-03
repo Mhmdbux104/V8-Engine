@@ -22,6 +22,30 @@
       },
       "revId": "693cc3f25c6c50cfea8008dc299ad7f0354aab44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66b7d6c_16c24984",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-03T13:45:19Z",
+      "side": 1,
+      "message": "Oh, good point! You were right, I changed it to `std::sort` of only the candidates, which is even faster (-38% samples vs. main).",
+      "parentUuid": "a9a3caee_ddc0fc3f",
+      "range": {
+        "startLine": 4713,
+        "startChar": 0,
+        "endLine": 4714,
+        "endChar": 72
+      },
+      "revId": "693cc3f25c6c50cfea8008dc299ad7f0354aab44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
