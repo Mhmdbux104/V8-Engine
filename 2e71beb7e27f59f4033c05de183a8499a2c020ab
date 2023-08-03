@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "578950e6_7f941c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-03T12:21:54Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12facbe3_63368c2a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-03T12:21:54Z",
+      "side": 1,
+      "message": "maybe `2 * kSystemPointerSize` to make this 32-bit arch compatible?",
+      "range": {
+        "startLine": 1511,
+        "startChar": 33,
+        "endLine": 1511,
+        "endChar": 37
+      },
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6656199_f98639a5",
@@ -84,6 +124,52 @@
         "startChar": 2,
         "endLine": 1516,
         "endChar": 12
+      },
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb579243_93ea9cc2",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-03T12:21:54Z",
+      "side": 1,
+      "message": "nit: could save some indentation below by turning this into `if (!has_tagged_param) return;`. Just a suggestion, I don\u0027t feel strongly about it either way.",
+      "range": {
+        "startLine": 1547,
+        "startChar": 2,
+        "endLine": 1547,
+        "endChar": 25
+      },
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd22a31_25c0c196",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-03T12:21:54Z",
+      "side": 1,
+      "message": "nit: don\u0027t need `wasm::` any more. (Same in line 283.)",
+      "range": {
+        "startLine": 261,
+        "startChar": 19,
+        "endLine": 261,
+        "endChar": 25
       },
       "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
