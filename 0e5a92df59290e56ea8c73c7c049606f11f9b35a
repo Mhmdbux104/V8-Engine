@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf40f511_847bc61d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-03T08:15:44Z",
+      "side": 1,
+      "message": "second round",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1010b8c_2bed7d61",
@@ -105,6 +122,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff2edf66_e915a445",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-03T08:15:44Z",
+      "side": 1,
+      "message": "kSmiTagBits \u003c\u003c 1",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f118a94d_78e458fd",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 2
@@ -116,6 +150,58 @@
       "writtenOn": "2023-08-02T17:31:14Z",
       "side": 1,
       "message": "ok, I need to think about this a bit longer. gonna finish the review tomorrow...",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a7e8f7_d8bd1ecf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-03T08:15:44Z",
+      "side": 1,
+      "message": "quite beautiful",
+      "parentUuid": "f118a94d_78e458fd",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7827897a_af3b0088",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-03T08:15:44Z",
+      "side": 1,
+      "message": "maybe also a static_assert that the double tag bit is where you expect it to be?",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fcb164_2f311d7b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-03T08:15:44Z",
+      "side": 1,
+      "message": "we could give this 1 a name? e.g. kDoubleBitPosition",
       "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
