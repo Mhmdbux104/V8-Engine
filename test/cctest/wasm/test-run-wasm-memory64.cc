@@ -16,7 +16,8 @@ class Memory64Runner : public WasmRunner<ReturnType, ParamTypes...> {
  public:
   explicit Memory64Runner(TestExecutionTier execution_tier)
       : WasmRunner<ReturnType, ParamTypes...>(execution_tier, kWasmOrigin,
-                                              nullptr, "main") {
+                                              nullptr, "main",
+                                              kNoRuntimeExceptionSupport) {
     this->builder().EnableFeature(kFeature_memory64);
   }
 
