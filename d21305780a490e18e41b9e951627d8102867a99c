@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ee5f69_de5993bc",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-03T13:03:56Z",
+      "side": 1,
+      "message": "Ah, right, this does not make sense here any more. Removing it.",
+      "parentUuid": "9f650cc2_15720afe",
+      "revId": "d21305780a490e18e41b9e951627d8102867a99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04702e48_39939a40",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-08-03T13:01:01Z",
       "side": 1,
       "message": "Why do we use `thrower_-\u003eLinkError` here and not `ReportLinkError` as above?",
+      "range": {
+        "startLine": 2211,
+        "startChar": 16,
+        "endLine": 2211,
+        "endChar": 25
+      },
+      "revId": "d21305780a490e18e41b9e951627d8102867a99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25f03b1_1a8a9234",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-03T13:03:56Z",
+      "side": 1,
+      "message": "`ReportLinkError` does not support format strings. So we have to choose between including the import index and names, or generating a more descriptive error message. I added a TODO now to fix this eventually.",
+      "parentUuid": "04702e48_39939a40",
       "range": {
         "startLine": 2211,
         "startChar": 16,
