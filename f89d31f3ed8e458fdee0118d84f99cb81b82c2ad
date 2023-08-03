@@ -56,6 +56,30 @@
       },
       "revId": "f89d31f3ed8e458fdee0118d84f99cb81b82c2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65cc11f_e8fc1e01",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-03T10:36:41Z",
+      "side": 1,
+      "message": "Ouch, good point.",
+      "parentUuid": "16403c08_c9d15e3e",
+      "range": {
+        "startLine": 868,
+        "startChar": 2,
+        "endLine": 868,
+        "endChar": 23
+      },
+      "revId": "f89d31f3ed8e458fdee0118d84f99cb81b82c2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
