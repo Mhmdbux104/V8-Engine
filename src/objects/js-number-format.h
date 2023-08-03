@@ -43,26 +43,26 @@ class JSNumberFormat
     : public TorqueGeneratedJSNumberFormat<JSNumberFormat, JSObject> {
  public:
   // ecma402/#sec-initializenumberformat
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSNumberFormat> New(
-      Isolate* isolate, Handle<Map> map, Handle<Object> locales,
-      Handle<Object> options, const char* service);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSNumberFormat> New(
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<Object> locales,
+      DirectHandle<Object> options, const char* service);
 
   // ecma402/#sec-unwrapnumberformat
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSNumberFormat> UnwrapNumberFormat(
-      Isolate* isolate, Handle<JSReceiver> format_holder);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSNumberFormat> UnwrapNumberFormat(
+      Isolate* isolate, DirectHandle<JSReceiver> format_holder);
 
   // #sec-number-format-functions
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> NumberFormatFunction(
-      Isolate* isolate, Handle<JSNumberFormat> number_format,
-      Handle<Object> numeric_obj);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> NumberFormatFunction(
+      Isolate* isolate, DirectHandle<JSNumberFormat> number_format,
+      DirectHandle<Object> numeric_obj);
 
   // ecma402/#sec-intl.numberformat.prototype.resolvedoptions
-  static Handle<JSObject> ResolvedOptions(Isolate* isolate,
-                                          Handle<JSNumberFormat> number_format);
+  static DirectHandle<JSObject> ResolvedOptions(Isolate* isolate,
+                                          DirectHandle<JSNumberFormat> number_format);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> FormatToParts(
-      Isolate* isolate, Handle<JSNumberFormat> number_format,
-      Handle<Object> numeric_obj);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSArray> FormatToParts(
+      Isolate* isolate, DirectHandle<JSNumberFormat> number_format,
+      DirectHandle<Object> numeric_obj);
 
   // ecma402/#sec-formatnumericrange
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatNumericRange(
@@ -74,10 +74,10 @@ class JSNumberFormat
       Isolate* isolate, Handle<JSNumberFormat> number_format, Handle<Object> x,
       Handle<Object> y);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatNumeric(
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> FormatNumeric(
       Isolate* isolate,
       const icu::number::LocalizedNumberFormatter& number_format,
-      Handle<Object> numeric_obj);
+      DirectHandle<Object> numeric_obj);
 
   V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
 
@@ -121,7 +121,7 @@ class V8_NODISCARD IntlMathematicalValue {
   V8_EXPORT_PRIVATE bool IsNaN() const;
 
   V8_EXPORT_PRIVATE static Maybe<IntlMathematicalValue> From(
-      Isolate* isolate, Handle<Object> value);
+      Isolate* isolate, DirectHandle<Object> value);
 
   static Maybe<icu::number::FormattedNumber> FormatNumeric(
       Isolate* isolate,
@@ -135,9 +135,9 @@ class V8_NODISCARD IntlMathematicalValue {
 
  private:
   double approx_;
-  Handle<Object> value_;  // Number, BigInt or String
+  DirectHandle<Object> value_;  // Number, BigInt or String
   Maybe<icu::Formattable> ToFormattable(Isolate* isolate) const;
-  MaybeHandle<String> ToString(Isolate* isolate) const;
+  MaybeDirectHandle<String> ToString(Isolate* isolate) const;
 };
 
 }  // namespace internal

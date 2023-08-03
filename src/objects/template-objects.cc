@@ -26,7 +26,7 @@ bool CachedTemplateMatches(Isolate* isolate, NativeContext native_context,
            template_object->slot_id() == slot_id;
   }
 
-  Handle<JSArray> entry_handle(entry, isolate);
+  DirectHandle<JSArray> entry_handle(entry, isolate);
   Smi cached_function_literal_id = Smi::cast(*JSReceiver::GetDataProperty(
       isolate, entry_handle,
       isolate->factory()->template_literal_function_literal_id_symbol()));
@@ -42,17 +42,17 @@ bool CachedTemplateMatches(Isolate* isolate, NativeContext native_context,
 }  // namespace
 
 // static
-Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
-    Isolate* isolate, Handle<NativeContext> native_context,
-    Handle<TemplateObjectDescription> description,
-    Handle<SharedFunctionInfo> shared_info, int slot_id) {
+DirectHandle<JSArray> TemplateObjectDescription::GetTemplateObject(
+    Isolate* isolate, DirectHandle<NativeContext> native_context,
+    DirectHandle<TemplateObjectDescription> description,
+    DirectHandle<SharedFunctionInfo> shared_info, int slot_id) {
   int function_literal_id = shared_info->function_literal_id();
 
   // Check the template weakmap to see if the template object already exists.
-  Handle<Script> script(Script::cast(shared_info->script(isolate)), isolate);
+  DirectHandle<Script> script(Script::cast(shared_info->script(isolate)), isolate);
   int32_t hash =
       EphemeronHashTable::ShapeT::Hash(ReadOnlyRoots(isolate), script);
-  MaybeHandle<ArrayList> maybe_cached_templates;
+  MaybeDirectHandle<ArrayList> maybe_cached_templates;
 
   if (!IsUndefined(native_context->template_weakmap(), isolate)) {
     DisallowGarbageCollection no_gc;
@@ -82,14 +82,14 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   }
 
   // Create the raw object from the {raw_strings}.
-  Handle<FixedArray> raw_strings(description->raw_strings(), isolate);
-  Handle<FixedArray> cooked_strings(description->cooked_strings(), isolate);
-  Handle<JSArray> template_object =
+  DirectHandle<FixedArray> raw_strings(description->raw_strings(), isolate);
+  DirectHandle<FixedArray> cooked_strings(description->cooked_strings(), isolate);
+  DirectHandle<JSArray> template_object =
       isolate->factory()->NewJSArrayForTemplateLiteralArray(
           cooked_strings, raw_strings, function_literal_id, slot_id);
 
   // Insert the template object into the cached template array list.
-  Handle<ArrayList> cached_templates;
+  DirectHandle<ArrayList> cached_templates;
   if (!maybe_cached_templates.ToHandle(&cached_templates)) {
     cached_templates = isolate->factory()->NewArrayList(1);
   }
@@ -97,11 +97,11 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
 
   // Compare the cached_templates to the original maybe_cached_templates loaded
   // from the weakmap -- if it doesn't match, we need to update the weakmap.
-  Handle<ArrayList> old_cached_templates;
+  DirectHandle<ArrayList> old_cached_templates;
   if (!maybe_cached_templates.ToHandle(&old_cached_templates) ||
       *old_cached_templates != *cached_templates) {
     HeapObject maybe_template_weakmap = native_context->template_weakmap();
-    Handle<EphemeronHashTable> template_weakmap;
+    DirectHandle<EphemeronHashTable> template_weakmap;
     if (IsUndefined(maybe_template_weakmap)) {
       template_weakmap = EphemeronHashTable::New(isolate, 1);
     } else {

@@ -68,16 +68,16 @@ class OrderedHashTable : public FixedArray {
  public:
   // Returns an OrderedHashTable (possibly |table|) with enough space
   // to add at least one new element.
-  static MaybeHandle<Derived> EnsureCapacityForAdding(Isolate* isolate,
-                                                      Handle<Derived> table);
+  static MaybeDirectHandle<Derived> EnsureCapacityForAdding(Isolate* isolate,
+                                                      DirectHandle<Derived> table);
 
   // Returns an OrderedHashTable (possibly |table|) that's shrunken
   // if possible.
-  static Handle<Derived> Shrink(Isolate* isolate, Handle<Derived> table);
+  static DirectHandle<Derived> Shrink(Isolate* isolate, DirectHandle<Derived> table);
 
   // Returns a new empty OrderedHashTable and records the clearing so that
   // existing iterators can be updated.
-  static Handle<Derived> Clear(Isolate* isolate, Handle<Derived> table);
+  static DirectHandle<Derived> Clear(Isolate* isolate, DirectHandle<Derived> table);
 
   // Returns true if the OrderedHashTable contains the key
   static bool HasKey(Isolate* isolate, Derived table, Object key);
@@ -200,16 +200,16 @@ class OrderedHashTable : public FixedArray {
 
  protected:
   // Returns an OrderedHashTable with a capacity of at least |capacity|.
-  static MaybeHandle<Derived> Allocate(
+  static MaybeDirectHandle<Derived> Allocate(
       Isolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
 
-  static MaybeHandle<Derived> AllocateEmpty(Isolate* isolate,
+  static MaybeDirectHandle<Derived> AllocateEmpty(Isolate* isolate,
                                             AllocationType allocation,
                                             RootIndex root_ndex);
 
-  static MaybeHandle<Derived> Rehash(Isolate* isolate, Handle<Derived> table);
-  static MaybeHandle<Derived> Rehash(Isolate* isolate, Handle<Derived> table,
+  static MaybeDirectHandle<Derived> Rehash(Isolate* isolate, DirectHandle<Derived> table);
+  static MaybeDirectHandle<Derived> Rehash(Isolate* isolate, DirectHandle<Derived> table,
                                      int new_capacity);
 
   int HashToEntryRaw(int hash) {
@@ -272,28 +272,28 @@ class V8_EXPORT_PRIVATE OrderedHashSet
   DECL_CAST(OrderedHashSet)
   DECL_PRINTER(OrderedHashSet)
 
-  static MaybeHandle<OrderedHashSet> Add(Isolate* isolate,
-                                         Handle<OrderedHashSet> table,
-                                         Handle<Object> value);
-  static Handle<FixedArray> ConvertToKeysArray(Isolate* isolate,
-                                               Handle<OrderedHashSet> table,
+  static MaybeDirectHandle<OrderedHashSet> Add(Isolate* isolate,
+                                         DirectHandle<OrderedHashSet> table,
+                                         DirectHandle<Object> value);
+  static DirectHandle<FixedArray> ConvertToKeysArray(Isolate* isolate,
+                                               DirectHandle<OrderedHashSet> table,
                                                GetKeysConversion convert);
-  static MaybeHandle<OrderedHashSet> Rehash(Isolate* isolate,
-                                            Handle<OrderedHashSet> table,
+  static MaybeDirectHandle<OrderedHashSet> Rehash(Isolate* isolate,
+                                            DirectHandle<OrderedHashSet> table,
                                             int new_capacity);
-  static MaybeHandle<OrderedHashSet> Rehash(Isolate* isolate,
-                                            Handle<OrderedHashSet> table);
+  static MaybeDirectHandle<OrderedHashSet> Rehash(Isolate* isolate,
+                                            DirectHandle<OrderedHashSet> table);
   template <typename IsolateT>
-  static MaybeHandle<OrderedHashSet> Allocate(
+  static MaybeDirectHandle<OrderedHashSet> Allocate(
       IsolateT* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
 
-  static MaybeHandle<OrderedHashSet> AllocateEmpty(
+  static MaybeDirectHandle<OrderedHashSet> AllocateEmpty(
       Isolate* isolate, AllocationType allocation = AllocationType::kReadOnly);
 
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static inline DirectHandle<Map> GetMap(ReadOnlyRoots roots);
+  static inline bool Is(DirectHandle<HeapObject> table);
   static const int kPrefixSize = 0;
 
   OBJECT_CONSTRUCTORS(OrderedHashSet, OrderedHashTable<OrderedHashSet, 1>);
@@ -309,24 +309,24 @@ class V8_EXPORT_PRIVATE OrderedHashMap
 
   // Returns a value if the OrderedHashMap contains the key, otherwise
   // returns undefined.
-  static MaybeHandle<OrderedHashMap> Add(Isolate* isolate,
-                                         Handle<OrderedHashMap> table,
-                                         Handle<Object> key,
-                                         Handle<Object> value);
+  static MaybeDirectHandle<OrderedHashMap> Add(Isolate* isolate,
+                                         DirectHandle<OrderedHashMap> table,
+                                         DirectHandle<Object> key,
+                                         DirectHandle<Object> value);
 
   template <typename IsolateT>
-  static MaybeHandle<OrderedHashMap> Allocate(
+  static MaybeDirectHandle<OrderedHashMap> Allocate(
       IsolateT* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
 
-  static MaybeHandle<OrderedHashMap> AllocateEmpty(
+  static MaybeDirectHandle<OrderedHashMap> AllocateEmpty(
       Isolate* isolate, AllocationType allocation = AllocationType::kReadOnly);
 
-  static MaybeHandle<OrderedHashMap> Rehash(Isolate* isolate,
-                                            Handle<OrderedHashMap> table,
+  static MaybeDirectHandle<OrderedHashMap> Rehash(Isolate* isolate,
+                                            DirectHandle<OrderedHashMap> table,
                                             int new_capacity);
-  static MaybeHandle<OrderedHashMap> Rehash(Isolate* isolate,
-                                            Handle<OrderedHashMap> table);
+  static MaybeDirectHandle<OrderedHashMap> Rehash(Isolate* isolate,
+                                            DirectHandle<OrderedHashMap> table);
 
   void SetEntry(InternalIndex entry, Object key, Object value);
 
@@ -337,8 +337,8 @@ class V8_EXPORT_PRIVATE OrderedHashMap
   static Address GetHash(Isolate* isolate, Address raw_key);
 
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static inline DirectHandle<Map> GetMap(ReadOnlyRoots roots);
+  static inline bool Is(DirectHandle<HeapObject> table);
 
   static const int kValueOffset = 1;
   static const int kPrefixSize = 0;
@@ -405,12 +405,12 @@ class SmallOrderedHashTable : public HeapObject {
 
   void Initialize(Isolate* isolate, int capacity);
 
-  static Handle<Derived> Allocate(
+  static DirectHandle<Derived> Allocate(
       Isolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
 
   // Returns a true if the OrderedHashTable contains the key
-  bool HasKey(Isolate* isolate, Handle<Object> key);
+  bool HasKey(Isolate* isolate, DirectHandle<Object> key);
 
   // Returns a true value if the table contains the key and
   // the key has been deleted. This does not shrink the table.
@@ -419,10 +419,10 @@ class SmallOrderedHashTable : public HeapObject {
   // Returns an SmallOrderedHashTable (possibly |table|) with enough
   // space to add at least one new element. Returns empty handle if
   // we've already reached MaxCapacity.
-  static MaybeHandle<Derived> Grow(Isolate* isolate, Handle<Derived> table);
+  static MaybeDirectHandle<Derived> Grow(Isolate* isolate, DirectHandle<Derived> table);
 
   InternalIndex FindEntry(Isolate* isolate, Object key);
-  static Handle<Derived> Shrink(Isolate* isolate, Handle<Derived> table);
+  static DirectHandle<Derived> Shrink(Isolate* isolate, DirectHandle<Derived> table);
 
   // Iterates only fields in the DataTable.
   class BodyDescriptor;
@@ -501,7 +501,7 @@ class SmallOrderedHashTable : public HeapObject {
   static const int kGrowthHack = 256;
 
  protected:
-  static Handle<Derived> Rehash(Isolate* isolate, Handle<Derived> table,
+  static DirectHandle<Derived> Rehash(Isolate* isolate, DirectHandle<Derived> table,
                                 int new_capacity);
 
   void SetDataEntry(int entry, int relative_index, Object value);
@@ -656,16 +656,16 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
   // Adds |value| to |table|, if the capacity isn't enough, a new
   // table is created. The original |table| is returned if there is
   // capacity to store |value| otherwise the new table is returned.
-  V8_EXPORT_PRIVATE static MaybeHandle<SmallOrderedHashSet> Add(
-      Isolate* isolate, Handle<SmallOrderedHashSet> table, Handle<Object> key);
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<SmallOrderedHashSet> Add(
+      Isolate* isolate, DirectHandle<SmallOrderedHashSet> table, DirectHandle<Object> key);
   V8_EXPORT_PRIVATE static bool Delete(Isolate* isolate,
                                        SmallOrderedHashSet table, Object key);
-  V8_EXPORT_PRIVATE bool HasKey(Isolate* isolate, Handle<Object> key);
+  V8_EXPORT_PRIVATE bool HasKey(Isolate* isolate, DirectHandle<Object> key);
 
-  static inline bool Is(Handle<HeapObject> table);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static Handle<SmallOrderedHashSet> Rehash(Isolate* isolate,
-                                            Handle<SmallOrderedHashSet> table,
+  static inline bool Is(DirectHandle<HeapObject> table);
+  static inline DirectHandle<Map> GetMap(ReadOnlyRoots roots);
+  static DirectHandle<SmallOrderedHashSet> Rehash(Isolate* isolate,
+                                            DirectHandle<SmallOrderedHashSet> table,
                                             int new_capacity);
   OBJECT_CONSTRUCTORS(SmallOrderedHashSet,
                       SmallOrderedHashTable<SmallOrderedHashSet>);
@@ -689,17 +689,17 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
   // Adds |value| to |table|, if the capacity isn't enough, a new
   // table is created. The original |table| is returned if there is
   // capacity to store |value| otherwise the new table is returned.
-  V8_EXPORT_PRIVATE static MaybeHandle<SmallOrderedHashMap> Add(
-      Isolate* isolate, Handle<SmallOrderedHashMap> table, Handle<Object> key,
-      Handle<Object> value);
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<SmallOrderedHashMap> Add(
+      Isolate* isolate, DirectHandle<SmallOrderedHashMap> table, DirectHandle<Object> key,
+      DirectHandle<Object> value);
   V8_EXPORT_PRIVATE static bool Delete(Isolate* isolate,
                                        SmallOrderedHashMap table, Object key);
-  V8_EXPORT_PRIVATE bool HasKey(Isolate* isolate, Handle<Object> key);
-  static inline bool Is(Handle<HeapObject> table);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  V8_EXPORT_PRIVATE bool HasKey(Isolate* isolate, DirectHandle<Object> key);
+  static inline bool Is(DirectHandle<HeapObject> table);
+  static inline DirectHandle<Map> GetMap(ReadOnlyRoots roots);
 
-  static Handle<SmallOrderedHashMap> Rehash(Isolate* isolate,
-                                            Handle<SmallOrderedHashMap> table,
+  static DirectHandle<SmallOrderedHashMap> Rehash(Isolate* isolate,
+                                            DirectHandle<SmallOrderedHashMap> table,
                                             int new_capacity);
 
   OBJECT_CONSTRUCTORS(SmallOrderedHashMap,
@@ -718,11 +718,11 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) OrderedHashTableHandler {
  public:
   using Entry = int;
 
-  static MaybeHandle<HeapObject> Allocate(Isolate* isolate, int capacity);
-  static bool Delete(Isolate* isolate, Handle<HeapObject> table,
-                     Handle<Object> key);
-  static bool HasKey(Isolate* isolate, Handle<HeapObject> table,
-                     Handle<Object> key);
+  static MaybeDirectHandle<HeapObject> Allocate(Isolate* isolate, int capacity);
+  static bool Delete(Isolate* isolate, DirectHandle<HeapObject> table,
+                     DirectHandle<Object> key);
+  static bool HasKey(Isolate* isolate, DirectHandle<HeapObject> table,
+                     DirectHandle<Object> key);
 
   // TODO(gsathya): Move this to OrderedHashTable
   static const int OrderedHashTableMinSize =
@@ -735,10 +735,10 @@ extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
 class V8_EXPORT_PRIVATE OrderedHashMapHandler
     : public OrderedHashTableHandler<SmallOrderedHashMap, OrderedHashMap> {
  public:
-  static MaybeHandle<HeapObject> Add(Isolate* isolate, Handle<HeapObject> table,
-                                     Handle<Object> key, Handle<Object> value);
-  static MaybeHandle<OrderedHashMap> AdjustRepresentation(
-      Isolate* isolate, Handle<SmallOrderedHashMap> table);
+  static MaybeDirectHandle<HeapObject> Add(Isolate* isolate, DirectHandle<HeapObject> table,
+                                     DirectHandle<Object> key, DirectHandle<Object> value);
+  static MaybeDirectHandle<OrderedHashMap> AdjustRepresentation(
+      Isolate* isolate, DirectHandle<SmallOrderedHashMap> table);
 };
 
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
@@ -747,10 +747,10 @@ extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
 class V8_EXPORT_PRIVATE OrderedHashSetHandler
     : public OrderedHashTableHandler<SmallOrderedHashSet, OrderedHashSet> {
  public:
-  static MaybeHandle<HeapObject> Add(Isolate* isolate, Handle<HeapObject> table,
-                                     Handle<Object> key);
-  static MaybeHandle<OrderedHashSet> AdjustRepresentation(
-      Isolate* isolate, Handle<SmallOrderedHashSet> table);
+  static MaybeDirectHandle<HeapObject> Add(Isolate* isolate, DirectHandle<HeapObject> table,
+                                     DirectHandle<Object> key);
+  static MaybeDirectHandle<OrderedHashSet> AdjustRepresentation(
+      Isolate* isolate, DirectHandle<SmallOrderedHashSet> table);
 };
 
 class V8_EXPORT_PRIVATE OrderedNameDictionary
@@ -761,9 +761,9 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
   DECL_CAST(OrderedNameDictionary)
   DECL_PRINTER(OrderedNameDictionary)
 
-  static MaybeHandle<OrderedNameDictionary> Add(
-      Isolate* isolate, Handle<OrderedNameDictionary> table, Handle<Name> key,
-      Handle<Object> value, PropertyDetails details);
+  static MaybeDirectHandle<OrderedNameDictionary> Add(
+      Isolate* isolate, DirectHandle<OrderedNameDictionary> table, DirectHandle<Name> key,
+      DirectHandle<Object> value, PropertyDetails details);
 
   void SetEntry(InternalIndex entry, Object key, Object value,
                 PropertyDetails details);
@@ -773,27 +773,27 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
 
   // This is to make the interfaces of NameDictionary::FindEntry and
   // OrderedNameDictionary::FindEntry compatible.
-  // TODO(emrich) clean this up: NameDictionary uses Handle<Object>
+  // TODO(emrich) clean this up: NameDictionary uses DirectHandle<Object>
   // for FindEntry keys due to its Key typedef, but that's also used
   // for adding, where we do need handles.
   template <typename IsolateT>
-  InternalIndex FindEntry(IsolateT* isolate, Handle<Object> key) {
+  InternalIndex FindEntry(IsolateT* isolate, DirectHandle<Object> key) {
     return FindEntry(isolate, *key);
   }
 
-  static Handle<OrderedNameDictionary> DeleteEntry(
-      Isolate* isolate, Handle<OrderedNameDictionary> table,
+  static DirectHandle<OrderedNameDictionary> DeleteEntry(
+      Isolate* isolate, DirectHandle<OrderedNameDictionary> table,
       InternalIndex entry);
 
-  static MaybeHandle<OrderedNameDictionary> Allocate(
+  static MaybeDirectHandle<OrderedNameDictionary> Allocate(
       Isolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
 
-  static MaybeHandle<OrderedNameDictionary> AllocateEmpty(
+  static MaybeDirectHandle<OrderedNameDictionary> AllocateEmpty(
       Isolate* isolate, AllocationType allocation = AllocationType::kReadOnly);
 
-  static MaybeHandle<OrderedNameDictionary> Rehash(
-      Isolate* isolate, Handle<OrderedNameDictionary> table, int new_capacity);
+  static MaybeDirectHandle<OrderedNameDictionary> Rehash(
+      Isolate* isolate, DirectHandle<OrderedNameDictionary> table, int new_capacity);
 
   // Returns the value for entry.
   inline Object ValueAt(InternalIndex entry);
@@ -814,8 +814,8 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
   inline int Hash();
 
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static inline DirectHandle<Map> GetMap(ReadOnlyRoots roots);
+  static inline bool Is(DirectHandle<HeapObject> table);
 
   static const int kValueOffset = 1;
   static const int kPropertyDetailsOffset = 2;
@@ -836,13 +836,13 @@ class V8_EXPORT_PRIVATE OrderedNameDictionaryHandler
     : public OrderedHashTableHandler<SmallOrderedNameDictionary,
                                      OrderedNameDictionary> {
  public:
-  static MaybeHandle<HeapObject> Add(Isolate* isolate, Handle<HeapObject> table,
-                                     Handle<Name> key, Handle<Object> value,
+  static MaybeDirectHandle<HeapObject> Add(Isolate* isolate, DirectHandle<HeapObject> table,
+                                     DirectHandle<Name> key, DirectHandle<Object> value,
                                      PropertyDetails details);
-  static Handle<HeapObject> Shrink(Isolate* isolate, Handle<HeapObject> table);
+  static DirectHandle<HeapObject> Shrink(Isolate* isolate, DirectHandle<HeapObject> table);
 
-  static Handle<HeapObject> DeleteEntry(Isolate* isolate,
-                                        Handle<HeapObject> table,
+  static DirectHandle<HeapObject> DeleteEntry(Isolate* isolate,
+                                        DirectHandle<HeapObject> table,
                                         InternalIndex entry);
   static InternalIndex FindEntry(Isolate* isolate, HeapObject table, Name key);
   static void SetEntry(HeapObject table, InternalIndex entry, Object key,
@@ -870,8 +870,8 @@ class V8_EXPORT_PRIVATE OrderedNameDictionaryHandler
   static int Capacity(HeapObject table);
 
  protected:
-  static MaybeHandle<OrderedNameDictionary> AdjustRepresentation(
-      Isolate* isolate, Handle<SmallOrderedNameDictionary> table);
+  static MaybeDirectHandle<OrderedNameDictionary> AdjustRepresentation(
+      Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table);
 };
 
 class SmallOrderedNameDictionary
@@ -885,12 +885,12 @@ class SmallOrderedNameDictionary
   // Returns the value for entry.
   inline Object ValueAt(InternalIndex entry);
 
-  static Handle<SmallOrderedNameDictionary> Rehash(
-      Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
+  static DirectHandle<SmallOrderedNameDictionary> Rehash(
+      Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table,
       int new_capacity);
 
-  V8_EXPORT_PRIVATE static Handle<SmallOrderedNameDictionary> DeleteEntry(
-      Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
+  V8_EXPORT_PRIVATE static DirectHandle<SmallOrderedNameDictionary> DeleteEntry(
+      Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table,
       InternalIndex entry);
 
   // Set the value for entry.
@@ -914,15 +914,15 @@ class SmallOrderedNameDictionary
   // Adds |value| to |table|, if the capacity isn't enough, a new
   // table is created. The original |table| is returned if there is
   // capacity to store |value| otherwise the new table is returned.
-  V8_EXPORT_PRIVATE static MaybeHandle<SmallOrderedNameDictionary> Add(
-      Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
-      Handle<Name> key, Handle<Object> value, PropertyDetails details);
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<SmallOrderedNameDictionary> Add(
+      Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table,
+      DirectHandle<Name> key, DirectHandle<Object> value, PropertyDetails details);
 
   V8_EXPORT_PRIVATE void SetEntry(InternalIndex entry, Object key, Object value,
                                   PropertyDetails details);
 
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static inline DirectHandle<Map> GetMap(ReadOnlyRoots roots);
+  static inline bool Is(DirectHandle<HeapObject> table);
 
   OBJECT_CONSTRUCTORS(SmallOrderedNameDictionary,
                       SmallOrderedHashTable<SmallOrderedNameDictionary>);

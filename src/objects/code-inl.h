@@ -297,7 +297,7 @@ uintptr_t Code::GetBaselinePCForNextExecutedBytecode(int bytecode_offset,
   CHECK_EQ(kind(), CodeKind::BASELINE);
   baseline::BytecodeOffsetIterator offset_iterator(
       ByteArray::cast(bytecode_offset_table()), bytecodes);
-  Handle<BytecodeArray> bytecodes_handle(
+  ExplicitHandle<BytecodeArray> bytecodes_handle(
       reinterpret_cast<Address*>(&bytecodes));
   interpreter::BytecodeArrayIterator bytecode_iterator(bytecodes_handle,
                                                        bytecode_offset);

@@ -18,56 +18,56 @@ namespace v8 {
 namespace internal {
 
 struct StringHandleHash {
-  V8_INLINE size_t operator()(Handle<String> string) const {
+  V8_INLINE size_t operator()(ExplicitHandle<String> string) const {
     return string->EnsureHash();
   }
 };
 
 struct StringHandleEqual {
-  V8_INLINE bool operator()(Handle<String> lhs, Handle<String> rhs) const {
+  V8_INLINE bool operator()(ExplicitHandle<String> lhs, ExplicitHandle<String> rhs) const {
     return lhs->Equals(*rhs);
   }
 };
 
 class UnorderedStringSet
-    : public std::unordered_set<Handle<String>, StringHandleHash,
+    : public std::unordered_set<ExplicitHandle<String>, StringHandleHash,
                                 StringHandleEqual,
-                                ZoneAllocator<Handle<String>>> {
+                                ZoneAllocator<ExplicitHandle<String>>> {
  public:
   explicit UnorderedStringSet(Zone* zone)
-      : std::unordered_set<Handle<String>, StringHandleHash, StringHandleEqual,
-                           ZoneAllocator<Handle<String>>>(
+      : std::unordered_set<ExplicitHandle<String>, StringHandleHash, StringHandleEqual,
+                           ZoneAllocator<ExplicitHandle<String>>>(
             2 /* bucket count */, StringHandleHash(), StringHandleEqual(),
-            ZoneAllocator<Handle<String>>(zone)) {}
+            ZoneAllocator<ExplicitHandle<String>>(zone)) {}
 };
 
 class UnorderedStringMap
     : public std::unordered_map<
-          Handle<String>, Handle<Object>, StringHandleHash, StringHandleEqual,
-          ZoneAllocator<std::pair<const Handle<String>, Handle<Object>>>> {
+          ExplicitHandle<String>, ExplicitHandle<Object>, StringHandleHash, StringHandleEqual,
+          ZoneAllocator<std::pair<const ExplicitHandle<String>, ExplicitHandle<Object>>>> {
  public:
   explicit UnorderedStringMap(Zone* zone)
       : std::unordered_map<
-            Handle<String>, Handle<Object>, StringHandleHash, StringHandleEqual,
-            ZoneAllocator<std::pair<const Handle<String>, Handle<Object>>>>(
+            ExplicitHandle<String>, ExplicitHandle<Object>, StringHandleHash, StringHandleEqual,
+            ZoneAllocator<std::pair<const ExplicitHandle<String>, ExplicitHandle<Object>>>>(
             2 /* bucket count */, StringHandleHash(), StringHandleEqual(),
-            ZoneAllocator<std::pair<const Handle<String>, Handle<Object>>>(
+            ZoneAllocator<std::pair<const ExplicitHandle<String>, ExplicitHandle<Object>>>(
                 zone)) {}
 };
 
 class Module::ResolveSet
     : public std::unordered_map<
-          Handle<Module>, UnorderedStringSet*, ModuleHandleHash,
+          ExplicitHandle<Module>, UnorderedStringSet*, ModuleHandleHash,
           ModuleHandleEqual,
-          ZoneAllocator<std::pair<const Handle<Module>, UnorderedStringSet*>>> {
+          ZoneAllocator<std::pair<const ExplicitHandle<Module>, UnorderedStringSet*>>> {
  public:
   explicit ResolveSet(Zone* zone)
-      : std::unordered_map<Handle<Module>, UnorderedStringSet*,
+      : std::unordered_map<ExplicitHandle<Module>, UnorderedStringSet*,
                            ModuleHandleHash, ModuleHandleEqual,
-                           ZoneAllocator<std::pair<const Handle<Module>,
+                           ZoneAllocator<std::pair<const ExplicitHandle<Module>,
                                                    UnorderedStringSet*>>>(
             2 /* bucket count */, ModuleHandleHash(), ModuleHandleEqual(),
-            ZoneAllocator<std::pair<const Handle<Module>, UnorderedStringSet*>>(
+            ZoneAllocator<std::pair<const ExplicitHandle<Module>, UnorderedStringSet*>>(
                 zone)),
         zone_(zone) {}
 
@@ -78,8 +78,8 @@ class Module::ResolveSet
 };
 
 struct SourceTextModule::AsyncEvaluatingOrdinalCompare {
-  bool operator()(Handle<SourceTextModule> lhs,
-                  Handle<SourceTextModule> rhs) const {
+  bool operator()(ExplicitHandle<SourceTextModule> lhs,
+                  ExplicitHandle<SourceTextModule> rhs) const {
     DCHECK(lhs->IsAsyncEvaluating());
     DCHECK(rhs->IsAsyncEvaluating());
     return lhs->async_evaluating_ordinal() < rhs->async_evaluating_ordinal();
@@ -123,24 +123,24 @@ int SourceTextModule::ImportIndex(int cell_index) {
 }
 
 void SourceTextModule::CreateIndirectExport(
-    Isolate* isolate, Handle<SourceTextModule> module, Handle<String> name,
-    Handle<SourceTextModuleInfoEntry> entry) {
-  Handle<ObjectHashTable> exports(module->exports(), isolate);
+    Isolate* isolate, Handle<SourceTextModule> module, ExplicitHandle<String> name,
+    ExplicitHandle<SourceTextModuleInfoEntry> entry) {
+  ExplicitHandle<ObjectHashTable> exports(module->exports(), isolate);
   DCHECK(IsTheHole(exports->Lookup(name), isolate));
   exports = ObjectHashTable::Put(exports, name, entry);
   module->set_exports(*exports);
 }
 
 void SourceTextModule::CreateExport(Isolate* isolate,
-                                    Handle<SourceTextModule> module,
-                                    int cell_index, Handle<FixedArray> names) {
+                                    ExplicitHandle<SourceTextModule> module,
+                                    int cell_index, ExplicitHandle<FixedArray> names) {
   DCHECK_LT(0, names->length());
-  Handle<Cell> cell = isolate->factory()->NewCell();
+  ExplicitHandle<Cell> cell = isolate->factory()->NewCell();
   module->regular_exports()->set(ExportIndex(cell_index), *cell);
 
-  Handle<ObjectHashTable> exports(module->exports(), isolate);
+  ExplicitHandle<ObjectHashTable> exports(module->exports(), isolate);
   for (int i = 0, n = names->length(); i < n; ++i) {
-    Handle<String> name(String::cast(names->get(i)), isolate);
+    ExplicitHandle<String> name(String::cast(names->get(i)), isolate);
     DCHECK(IsTheHole(exports->Lookup(name), isolate));
     exports = ObjectHashTable::Put(exports, name, cell);
   }
@@ -163,28 +163,28 @@ Cell SourceTextModule::GetCell(int cell_index) {
   return Cell::cast(cell);
 }
 
-Handle<Object> SourceTextModule::LoadVariable(Isolate* isolate,
-                                              Handle<SourceTextModule> module,
+ExplicitHandle<Object> SourceTextModule::LoadVariable(Isolate* isolate,
+                                              ExplicitHandle<SourceTextModule> module,
                                               int cell_index) {
   return handle(module->GetCell(cell_index)->value(), isolate);
 }
 
-void SourceTextModule::StoreVariable(Handle<SourceTextModule> module,
-                                     int cell_index, Handle<Object> value) {
+void SourceTextModule::StoreVariable(ExplicitHandle<SourceTextModule> module,
+                                     int cell_index, ExplicitHandle<Object> value) {
   DisallowGarbageCollection no_gc;
   DCHECK_EQ(SourceTextModuleDescriptor::GetCellIndexKind(cell_index),
             SourceTextModuleDescriptor::kExport);
   module->GetCell(cell_index)->set_value(*value);
 }
 
-MaybeHandle<Cell> SourceTextModule::ResolveExport(
+MaybeExplicitHandle<Cell> SourceTextModule::ResolveExport(
     Isolate* isolate, Handle<SourceTextModule> module,
-    Handle<String> module_specifier, Handle<String> export_name,
+    ExplicitHandle<String> module_specifier, ExplicitHandle<String> export_name,
     MessageLocation loc, bool must_resolve, Module::ResolveSet* resolve_set) {
-  Handle<Object> object(module->exports()->Lookup(export_name), isolate);
+  ExplicitHandle<Object> object(module->exports()->Lookup(export_name), isolate);
   if (IsCell(*object)) {
     // Already resolved (e.g. because it's a local export).
-    return Handle<Cell>::cast(object);
+    return ExplicitHandle<Cell>::cast(object);
   }
 
   // Check for cycle before recursing.
@@ -205,30 +205,30 @@ MaybeHandle<Cell> SourceTextModule::ResolveExport(
                 module_specifier),
             &loc);
       }
-      return MaybeHandle<Cell>();
+      return MaybeExplicitHandle<Cell>();
     }
     name_set->insert(export_name);
   }
 
   if (IsSourceTextModuleInfoEntry(*object)) {
     // Not yet resolved indirect export.
-    Handle<SourceTextModuleInfoEntry> entry =
-        Handle<SourceTextModuleInfoEntry>::cast(object);
-    Handle<String> import_name(String::cast(entry->import_name()), isolate);
-    Handle<Script> script(module->GetScript(), isolate);
+    ExplicitHandle<SourceTextModuleInfoEntry> entry =
+        ExplicitHandle<SourceTextModuleInfoEntry>::cast(object);
+    ExplicitHandle<String> import_name(String::cast(entry->import_name()), isolate);
+    ExplicitHandle<Script> script(module->GetScript(), isolate);
     MessageLocation new_loc(script, entry->beg_pos(), entry->end_pos());
 
-    Handle<Cell> cell;
+    ExplicitHandle<Cell> cell;
     if (!ResolveImport(isolate, module, import_name, entry->module_request(),
                        new_loc, true, resolve_set)
              .ToHandle(&cell)) {
       DCHECK(isolate->has_pending_exception());
-      return MaybeHandle<Cell>();
+      return MaybeExplicitHandle<Cell>();
     }
 
     // The export table may have changed but the entry in question should be
     // unchanged.
-    Handle<ObjectHashTable> exports(module->exports(), isolate);
+    ExplicitHandle<ObjectHashTable> exports(module->exports(), isolate);
     DCHECK(IsSourceTextModuleInfoEntry(exports->Lookup(export_name)));
 
     exports = ObjectHashTable::Put(exports, export_name, cell);
@@ -242,47 +242,47 @@ MaybeHandle<Cell> SourceTextModule::ResolveExport(
       resolve_set);
 }
 
-MaybeHandle<Cell> SourceTextModule::ResolveImport(
-    Isolate* isolate, Handle<SourceTextModule> module, Handle<String> name,
+MaybeExplicitHandle<Cell> SourceTextModule::ResolveImport(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module, ExplicitHandle<String> name,
     int module_request_index, MessageLocation loc, bool must_resolve,
     Module::ResolveSet* resolve_set) {
-  Handle<Module> requested_module(
+  ExplicitHandle<Module> requested_module(
       Module::cast(module->requested_modules()->get(module_request_index)),
       isolate);
-  Handle<ModuleRequest> module_request(
+  ExplicitHandle<ModuleRequest> module_request(
       ModuleRequest::cast(
           module->info()->module_requests()->get(module_request_index)),
       isolate);
-  Handle<String> module_specifier(String::cast(module_request->specifier()),
+  ExplicitHandle<String> module_specifier(String::cast(module_request->specifier()),
                                   isolate);
-  MaybeHandle<Cell> result =
+  MaybeExplicitHandle<Cell> result =
       Module::ResolveExport(isolate, requested_module, module_specifier, name,
                             loc, must_resolve, resolve_set);
   DCHECK_IMPLIES(isolate->has_pending_exception(), result.is_null());
   return result;
 }
 
-MaybeHandle<Cell> SourceTextModule::ResolveExportUsingStarExports(
-    Isolate* isolate, Handle<SourceTextModule> module,
-    Handle<String> module_specifier, Handle<String> export_name,
+MaybeExplicitHandle<Cell> SourceTextModule::ResolveExportUsingStarExports(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+    ExplicitHandle<String> module_specifier, ExplicitHandle<String> export_name,
     MessageLocation loc, bool must_resolve, Module::ResolveSet* resolve_set) {
   if (!export_name->Equals(ReadOnlyRoots(isolate).default_string())) {
     // Go through all star exports looking for the given name.  If multiple star
     // exports provide the name, make sure they all map it to the same cell.
-    Handle<Cell> unique_cell;
-    Handle<FixedArray> special_exports(module->info()->special_exports(),
+    ExplicitHandle<Cell> unique_cell;
+    ExplicitHandle<FixedArray> special_exports(module->info()->special_exports(),
                                        isolate);
     for (int i = 0, n = special_exports->length(); i < n; ++i) {
-      i::Handle<i::SourceTextModuleInfoEntry> entry(
+      i::ExplicitHandle<i::SourceTextModuleInfoEntry> entry(
           i::SourceTextModuleInfoEntry::cast(special_exports->get(i)), isolate);
       if (!IsUndefined(entry->export_name(), isolate)) {
         continue;  // Indirect export.
       }
 
-      Handle<Script> script(module->GetScript(), isolate);
+      ExplicitHandle<Script> script(module->GetScript(), isolate);
       MessageLocation new_loc(script, entry->beg_pos(), entry->end_pos());
 
-      Handle<Cell> cell;
+      ExplicitHandle<Cell> cell;
       if (ResolveImport(isolate, module, export_name, entry->module_request(),
                         new_loc, false, resolve_set)
               .ToHandle(&cell)) {
@@ -294,13 +294,13 @@ MaybeHandle<Cell> SourceTextModule::ResolveExportUsingStarExports(
                                         &loc);
         }
       } else if (isolate->has_pending_exception()) {
-        return MaybeHandle<Cell>();
+        return MaybeExplicitHandle<Cell>();
       }
     }
 
     if (!unique_cell.is_null()) {
       // Found a unique star export for this name.
-      Handle<ObjectHashTable> exports(module->exports(), isolate);
+      ExplicitHandle<ObjectHashTable> exports(module->exports(), isolate);
       DCHECK(IsTheHole(exports->Lookup(export_name), isolate));
       exports = ObjectHashTable::Put(exports, export_name, unique_cell);
       module->set_exports(*exports);
@@ -315,29 +315,29 @@ MaybeHandle<Cell> SourceTextModule::ResolveExportUsingStarExports(
                                            module_specifier, export_name),
         &loc);
   }
-  return MaybeHandle<Cell>();
+  return MaybeExplicitHandle<Cell>();
 }
 
 bool SourceTextModule::PrepareInstantiate(
-    Isolate* isolate, Handle<SourceTextModule> module,
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module,
     v8::Local<v8::Context> context, v8::Module::ResolveModuleCallback callback,
     Module::DeprecatedResolveCallback callback_without_import_assertions) {
   DCHECK_EQ(callback != nullptr, callback_without_import_assertions == nullptr);
   // Obtain requested modules.
-  Handle<SourceTextModuleInfo> module_info(module->info(), isolate);
-  Handle<FixedArray> module_requests(module_info->module_requests(), isolate);
-  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+  ExplicitHandle<SourceTextModuleInfo> module_info(module->info(), isolate);
+  ExplicitHandle<FixedArray> module_requests(module_info->module_requests(), isolate);
+  ExplicitHandle<FixedArray> requested_modules(module->requested_modules(), isolate);
   for (int i = 0, length = module_requests->length(); i < length; ++i) {
-    Handle<ModuleRequest> module_request(
+    ExplicitHandle<ModuleRequest> module_request(
         ModuleRequest::cast(module_requests->get(i)), isolate);
-    Handle<String> specifier(module_request->specifier(), isolate);
+    ExplicitHandle<String> specifier(module_request->specifier(), isolate);
     v8::Local<v8::Module> api_requested_module;
     if (callback) {
-      Handle<FixedArray> import_assertions(module_request->import_assertions(),
+      ExplicitHandle<FixedArray> import_assertions(module_request->import_assertions(),
                                            isolate);
       if (!callback(context, v8::Utils::ToLocal(specifier),
                     v8::Utils::FixedArrayToLocal(import_assertions),
-                    v8::Utils::ToLocal(Handle<Module>::cast(module)))
+                    v8::Utils::ToLocal(ExplicitHandle<Module>::cast(module)))
                .ToLocal(&api_requested_module)) {
         isolate->PromoteScheduledException();
         return false;
@@ -345,19 +345,19 @@ bool SourceTextModule::PrepareInstantiate(
     } else {
       if (!callback_without_import_assertions(
                context, v8::Utils::ToLocal(specifier),
-               v8::Utils::ToLocal(Handle<Module>::cast(module)))
+               v8::Utils::ToLocal(ExplicitHandle<Module>::cast(module)))
                .ToLocal(&api_requested_module)) {
         isolate->PromoteScheduledException();
         return false;
       }
     }
-    Handle<Module> requested_module = Utils::OpenHandle(*api_requested_module);
+    ExplicitHandle<Module> requested_module = Utils::OpenHandle(*api_requested_module);
     requested_modules->set(i, *requested_module);
   }
 
   // Recurse.
   for (int i = 0, length = requested_modules->length(); i < length; ++i) {
-    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+    ExplicitHandle<Module> requested_module(Module::cast(requested_modules->get(i)),
                                     isolate);
     if (!Module::PrepareInstantiate(isolate, requested_module, context,
                                     callback,
@@ -370,7 +370,7 @@ bool SourceTextModule::PrepareInstantiate(
   // TODO(neis): Create regular_exports array here instead of in factory method?
   for (int i = 0, n = module_info->RegularExportCount(); i < n; ++i) {
     int cell_index = module_info->RegularExportCellIndex(i);
-    Handle<FixedArray> export_names(module_info->RegularExportExportNames(i),
+    ExplicitHandle<FixedArray> export_names(module_info->RegularExportExportNames(i),
                                     isolate);
     CreateExport(isolate, module, cell_index, export_names);
   }
@@ -380,13 +380,13 @@ bool SourceTextModule::PrepareInstantiate(
   // table and store its SourceTextModuleInfoEntry there.  When we later find
   // the correct Cell in the module that actually provides the value, we replace
   // the SourceTextModuleInfoEntry by that Cell (see ResolveExport).
-  Handle<FixedArray> special_exports(module_info->special_exports(), isolate);
+  ExplicitHandle<FixedArray> special_exports(module_info->special_exports(), isolate);
   for (int i = 0, n = special_exports->length(); i < n; ++i) {
-    Handle<SourceTextModuleInfoEntry> entry(
+    ExplicitHandle<SourceTextModuleInfoEntry> entry(
         SourceTextModuleInfoEntry::cast(special_exports->get(i)), isolate);
-    Handle<Object> export_name(entry->export_name(), isolate);
+    ExplicitHandle<Object> export_name(entry->export_name(), isolate);
     if (IsUndefined(*export_name, isolate)) continue;  // Star export.
-    CreateIndirectExport(isolate, module, Handle<String>::cast(export_name),
+    CreateIndirectExport(isolate, module, ExplicitHandle<String>::cast(export_name),
                          entry);
   }
 
@@ -395,42 +395,42 @@ bool SourceTextModule::PrepareInstantiate(
 }
 
 bool SourceTextModule::RunInitializationCode(Isolate* isolate,
-                                             Handle<SourceTextModule> module) {
+                                             ExplicitHandle<SourceTextModule> module) {
   DCHECK_EQ(module->status(), kLinking);
-  Handle<JSFunction> function(JSFunction::cast(module->code()), isolate);
+  ExplicitHandle<JSFunction> function(JSFunction::cast(module->code()), isolate);
   DCHECK_EQ(MODULE_SCOPE, function->shared()->scope_info()->scope_type());
-  Handle<Object> receiver = isolate->factory()->undefined_value();
+  ExplicitHandle<Object> receiver = isolate->factory()->undefined_value();
 
-  Handle<ScopeInfo> scope_info(function->shared()->scope_info(), isolate);
-  Handle<Context> context = isolate->factory()->NewModuleContext(
+  ExplicitHandle<ScopeInfo> scope_info(function->shared()->scope_info(), isolate);
+  ExplicitHandle<Context> context = isolate->factory()->NewModuleContext(
       module, isolate->native_context(), scope_info);
   function->set_context(*context);
 
-  MaybeHandle<Object> maybe_generator =
+  MaybeExplicitHandle<Object> maybe_generator =
       Execution::Call(isolate, function, receiver, 0, {});
-  Handle<Object> generator;
+  ExplicitHandle<Object> generator;
   if (!maybe_generator.ToHandle(&generator)) {
     DCHECK(isolate->has_pending_exception());
     return false;
   }
-  DCHECK_EQ(*function, Handle<JSGeneratorObject>::cast(generator)->function());
+  DCHECK_EQ(*function, ExplicitHandle<JSGeneratorObject>::cast(generator)->function());
   module->set_code(JSGeneratorObject::cast(*generator));
   return true;
 }
 
 bool SourceTextModule::MaybeTransitionComponent(
-    Isolate* isolate, Handle<SourceTextModule> module,
-    ZoneForwardList<Handle<SourceTextModule>>* stack, Status new_status) {
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+    ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack, Status new_status) {
   DCHECK(new_status == kLinked || new_status == kEvaluated);
   SLOW_DCHECK(
       // {module} is on the {stack}.
       std::count_if(stack->begin(), stack->end(),
-                    [&](Handle<Module> m) { return *m == *module; }) == 1);
+                    [&](ExplicitHandle<Module> m) { return *m == *module; }) == 1);
   DCHECK_LE(module->dfs_ancestor_index(), module->dfs_index());
   if (module->dfs_ancestor_index() == module->dfs_index()) {
     // This is the root of its strongly connected component.
-    Handle<SourceTextModule> cycle_root = module;
-    Handle<SourceTextModule> ancestor;
+    ExplicitHandle<SourceTextModule> cycle_root = module;
+    ExplicitHandle<SourceTextModule> ancestor;
     do {
       ancestor = stack->front();
       stack->pop_front();
@@ -450,14 +450,14 @@ bool SourceTextModule::MaybeTransitionComponent(
 }
 
 bool SourceTextModule::FinishInstantiate(
-    Isolate* isolate, Handle<SourceTextModule> module,
-    ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index,
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+    ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack, unsigned* dfs_index,
     Zone* zone) {
   // Instantiate SharedFunctionInfo and mark module as instantiating for
   // the recursion.
-  Handle<SharedFunctionInfo> shared(SharedFunctionInfo::cast(module->code()),
+  ExplicitHandle<SharedFunctionInfo> shared(SharedFunctionInfo::cast(module->code()),
                                     isolate);
-  Handle<JSFunction> function =
+  ExplicitHandle<JSFunction> function =
       Factory::JSFunctionBuilder{isolate, shared, isolate->native_context()}
           .Build();
   module->set_code(*function);
@@ -468,9 +468,9 @@ bool SourceTextModule::FinishInstantiate(
   (*dfs_index)++;
 
   // Recurse.
-  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+  ExplicitHandle<FixedArray> requested_modules(module->requested_modules(), isolate);
   for (int i = 0, length = requested_modules->length(); i < length; ++i) {
-    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+    ExplicitHandle<Module> requested_module(Module::cast(requested_modules->get(i)),
                                     isolate);
     if (!Module::FinishInstantiate(isolate, requested_module, stack, dfs_index,
                                    zone)) {
@@ -482,7 +482,7 @@ bool SourceTextModule::FinishInstantiate(
     SLOW_DCHECK(
         // {requested_module} is instantiating iff it's on the {stack}.
         (requested_module->status() == kLinking) ==
-        std::count_if(stack->begin(), stack->end(), [&](Handle<Module> m) {
+        std::count_if(stack->begin(), stack->end(), [&](ExplicitHandle<Module> m) {
           return *m == *requested_module;
         }));
 
@@ -495,18 +495,18 @@ bool SourceTextModule::FinishInstantiate(
     }
   }
 
-  Handle<Script> script(module->GetScript(), isolate);
-  Handle<SourceTextModuleInfo> module_info(module->info(), isolate);
+  ExplicitHandle<Script> script(module->GetScript(), isolate);
+  ExplicitHandle<SourceTextModuleInfo> module_info(module->info(), isolate);
 
   // Resolve imports.
-  Handle<FixedArray> regular_imports(module_info->regular_imports(), isolate);
+  ExplicitHandle<FixedArray> regular_imports(module_info->regular_imports(), isolate);
   for (int i = 0, n = regular_imports->length(); i < n; ++i) {
-    Handle<SourceTextModuleInfoEntry> entry(
+    ExplicitHandle<SourceTextModuleInfoEntry> entry(
         SourceTextModuleInfoEntry::cast(regular_imports->get(i)), isolate);
-    Handle<String> name(String::cast(entry->import_name()), isolate);
+    ExplicitHandle<String> name(String::cast(entry->import_name()), isolate);
     MessageLocation loc(script, entry->beg_pos(), entry->end_pos());
     ResolveSet resolve_set(zone);
-    Handle<Cell> cell;
+    ExplicitHandle<Cell> cell;
     if (!ResolveImport(isolate, module, name, entry->module_request(), loc,
                        true, &resolve_set)
              .ToHandle(&cell)) {
@@ -516,16 +516,16 @@ bool SourceTextModule::FinishInstantiate(
   }
 
   // Resolve indirect exports.
-  Handle<FixedArray> special_exports(module_info->special_exports(), isolate);
+  ExplicitHandle<FixedArray> special_exports(module_info->special_exports(), isolate);
   for (int i = 0, n = special_exports->length(); i < n; ++i) {
-    Handle<SourceTextModuleInfoEntry> entry(
+    ExplicitHandle<SourceTextModuleInfoEntry> entry(
         SourceTextModuleInfoEntry::cast(special_exports->get(i)), isolate);
-    Handle<Object> name(entry->export_name(), isolate);
+    ExplicitHandle<Object> name(entry->export_name(), isolate);
     if (IsUndefined(*name, isolate)) continue;  // Star export.
     MessageLocation loc(script, entry->beg_pos(), entry->end_pos());
     ResolveSet resolve_set(zone);
-    if (ResolveExport(isolate, module, Handle<String>(),
-                      Handle<String>::cast(name), loc, true, &resolve_set)
+    if (ResolveExport(isolate, module, ExplicitHandle<String>(),
+                      ExplicitHandle<String>::cast(name), loc, true, &resolve_set)
             .is_null()) {
       return false;
     }
@@ -535,7 +535,7 @@ bool SourceTextModule::FinishInstantiate(
 }
 
 void SourceTextModule::FetchStarExports(Isolate* isolate,
-                                        Handle<SourceTextModule> module,
+                                        ExplicitHandle<SourceTextModule> module,
                                         Zone* zone,
                                         UnorderedModuleSet* visited) {
   DCHECK_GE(module->status(), Module::kLinking);
@@ -544,47 +544,47 @@ void SourceTextModule::FetchStarExports(Isolate* isolate,
 
   bool cycle = !visited->insert(module).second;
   if (cycle) return;
-  Handle<ObjectHashTable> exports(module->exports(), isolate);
+  ExplicitHandle<ObjectHashTable> exports(module->exports(), isolate);
   UnorderedStringMap more_exports(zone);
 
   // TODO(neis): Only allocate more_exports if there are star exports.
   // Maybe split special_exports into indirect_exports and star_exports.
 
   ReadOnlyRoots roots(isolate);
-  Handle<FixedArray> special_exports(module->info()->special_exports(),
+  ExplicitHandle<FixedArray> special_exports(module->info()->special_exports(),
                                      isolate);
   for (int i = 0, n = special_exports->length(); i < n; ++i) {
-    Handle<SourceTextModuleInfoEntry> entry(
+    ExplicitHandle<SourceTextModuleInfoEntry> entry(
         SourceTextModuleInfoEntry::cast(special_exports->get(i)), isolate);
     if (!IsUndefined(entry->export_name(), roots)) {
       continue;  // Indirect export.
     }
 
-    Handle<Module> requested_module(
+    ExplicitHandle<Module> requested_module(
         Module::cast(module->requested_modules()->get(entry->module_request())),
         isolate);
 
     // Recurse.
     if (IsSourceTextModule(*requested_module))
       FetchStarExports(isolate,
-                       Handle<SourceTextModule>::cast(requested_module), zone,
+                       ExplicitHandle<SourceTextModule>::cast(requested_module), zone,
                        visited);
 
     // Collect all of [requested_module]'s exports that must be added to
     // [module]'s exports (i.e. to [exports]).  We record these in
     // [more_exports].  Ambiguities (conflicting exports) are marked by mapping
     // the name to undefined instead of a Cell.
-    Handle<ObjectHashTable> requested_exports(requested_module->exports(),
+    ExplicitHandle<ObjectHashTable> requested_exports(requested_module->exports(),
                                               isolate);
     for (InternalIndex index : requested_exports->IterateEntries()) {
       Object key;
       if (!requested_exports->ToKey(roots, index, &key)) continue;
-      Handle<String> name(String::cast(key), isolate);
+      ExplicitHandle<String> name(String::cast(key), isolate);
 
       if (name->Equals(roots.default_string())) continue;
       if (!IsTheHole(exports->Lookup(name), roots)) continue;
 
-      Handle<Cell> cell(Cell::cast(requested_exports->ValueAt(index)), isolate);
+      ExplicitHandle<Cell> cell(Cell::cast(requested_exports->ValueAt(index)), isolate);
       auto insert_result = more_exports.insert(std::make_pair(name, cell));
       if (!insert_result.second) {
         auto it = insert_result.first;
@@ -612,15 +612,15 @@ void SourceTextModule::FetchStarExports(Isolate* isolate,
 }
 
 void SourceTextModule::GatherAsyncParentCompletions(
-    Isolate* isolate, Zone* zone, Handle<SourceTextModule> start,
+    Isolate* isolate, Zone* zone, ExplicitHandle<SourceTextModule> start,
     AsyncParentCompletionSet* exec_list) {
   // The spec algorithm is recursive. It is transformed to an equivalent
   // iterative one here.
-  ZoneStack<Handle<SourceTextModule>> worklist(zone);
+  ZoneStack<ExplicitHandle<SourceTextModule>> worklist(zone);
   worklist.push(start);
 
   while (!worklist.empty()) {
-    Handle<SourceTextModule> module = worklist.top();
+    ExplicitHandle<SourceTextModule> module = worklist.top();
     worklist.pop();
 
     // 1. Assert: module.[[Status]] is evaluated.
@@ -628,7 +628,7 @@ void SourceTextModule::GatherAsyncParentCompletions(
 
     // 2. For each Module m of module.[[AsyncParentModules]], do
     for (int i = module->AsyncParentModuleCount(); i-- > 0;) {
-      Handle<SourceTextModule> m = module->GetAsyncParentModule(isolate, i);
+      ExplicitHandle<SourceTextModule> m = module->GetAsyncParentModule(isolate, i);
 
       // a. If execList does not contain m and
       //    m.[[CycleRoot]].[[EvaluationError]] is empty, then
@@ -663,16 +663,16 @@ void SourceTextModule::GatherAsyncParentCompletions(
   // 3. Return undefined.
 }
 
-Handle<JSModuleNamespace> SourceTextModule::GetModuleNamespace(
-    Isolate* isolate, Handle<SourceTextModule> module, int module_request) {
-  Handle<Module> requested_module(
+ExplicitHandle<JSModuleNamespace> SourceTextModule::GetModuleNamespace(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module, int module_request) {
+  ExplicitHandle<Module> requested_module(
       Module::cast(module->requested_modules()->get(module_request)), isolate);
   return Module::GetModuleNamespace(isolate, requested_module);
 }
 
-MaybeHandle<JSObject> SourceTextModule::GetImportMeta(
-    Isolate* isolate, Handle<SourceTextModule> module) {
-  Handle<HeapObject> import_meta(module->import_meta(kAcquireLoad), isolate);
+MaybeExplicitHandle<JSObject> SourceTextModule::GetImportMeta(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module) {
+  ExplicitHandle<HeapObject> import_meta(module->import_meta(kAcquireLoad), isolate);
   if (IsTheHole(*import_meta, isolate)) {
     if (!isolate->RunHostInitializeImportMetaObjectCallback(module).ToHandle(
             &import_meta)) {
@@ -680,16 +680,16 @@ MaybeHandle<JSObject> SourceTextModule::GetImportMeta(
     }
     module->set_import_meta(*import_meta, kReleaseStore);
   }
-  return Handle<JSObject>::cast(import_meta);
+  return ExplicitHandle<JSObject>::cast(import_meta);
 }
 
 bool SourceTextModule::MaybeHandleEvaluationException(
-    Isolate* isolate, ZoneForwardList<Handle<SourceTextModule>>* stack) {
+    Isolate* isolate, ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack) {
   DisallowGarbageCollection no_gc;
   Object pending_exception = isolate->pending_exception();
   if (isolate->is_catchable_by_javascript(pending_exception)) {
     //  a. For each Cyclic Module Record m in stack, do
-    for (Handle<SourceTextModule>& descendant : *stack) {
+    for (ExplicitHandle<SourceTextModule>& descendant : *stack) {
       //   i. Assert: m.[[Status]] is "evaluating".
       CHECK_EQ(descendant->status(), kEvaluating);
       //  ii. Set m.[[Status]] to "evaluated".
@@ -703,7 +703,7 @@ bool SourceTextModule::MaybeHandleEvaluationException(
   // handle. The module's status should be set to kErrored and the
   // exception field should be set to `null`.
   RecordError(isolate, pending_exception);
-  for (Handle<SourceTextModule>& descendant : *stack) {
+  for (ExplicitHandle<SourceTextModule>& descendant : *stack) {
     descendant->RecordError(isolate, pending_exception);
   }
   CHECK_EQ(status(), kErrored);
@@ -711,17 +711,17 @@ bool SourceTextModule::MaybeHandleEvaluationException(
   return false;
 }
 
-MaybeHandle<Object> SourceTextModule::Evaluate(
-    Isolate* isolate, Handle<SourceTextModule> module) {
+MaybeExplicitHandle<Object> SourceTextModule::Evaluate(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module) {
   CHECK(module->status() == kLinked || module->status() == kEvaluated);
 
   // 5. Let stack be a new empty List.
   Zone zone(isolate->allocator(), ZONE_NAME);
-  ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
+  ZoneForwardList<ExplicitHandle<SourceTextModule>> stack(&zone);
   unsigned dfs_index = 0;
 
   // 6. Let capability be ! NewPromiseCapability(%Promise%).
-  Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
+  ExplicitHandle<JSPromise> capability = isolate->factory()->NewJSPromise();
 
   // 7. Set module.[[TopLevelCapability]] to capability.
   module->set_top_level_capability(*capability);
@@ -729,7 +729,7 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
 
   // 8. Let result be InnerModuleEvaluation(module, stack, 0).
   // 9. If result is an abrupt completion, then
-  Handle<Object> unused_result;
+  ExplicitHandle<Object> unused_result;
   if (!InnerModuleEvaluation(isolate, module, &stack, &dfs_index)
            .ToHandle(&unused_result)) {
     if (!module->MaybeHandleEvaluationException(isolate, &stack)) return {};
@@ -760,7 +760,7 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
 }
 
 Maybe<bool> SourceTextModule::AsyncModuleExecutionFulfilled(
-    Isolate* isolate, Handle<SourceTextModule> module) {
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module) {
   // 1. If module.[[Status]] is evaluated, then
   if (module->status() == kErrored) {
     // a. Assert: module.[[EvaluationError]] is not empty.
@@ -782,7 +782,7 @@ Maybe<bool> SourceTextModule::AsyncModuleExecutionFulfilled(
     DCHECK_EQ(*module->GetCycleRoot(isolate), *module);
     //   i. Perform ! Call(module.[[TopLevelCapability]].[[Resolve]], undefined,
     //                     «undefined»).
-    Handle<JSPromise> capability(
+    ExplicitHandle<JSPromise> capability(
         JSPromise::cast(module->top_level_capability()), isolate);
     JSPromise::Resolve(capability, isolate->factory()->undefined_value())
         .ToHandleChecked();
@@ -806,7 +806,7 @@ Maybe<bool> SourceTextModule::AsyncModuleExecutionFulfilled(
   //    field set to true, [[PendingAsyncDependencies]] field set to 0 and
   //    [[EvaluationError]] field set to undefined.
 #ifdef DEBUG
-  for (Handle<SourceTextModule> m : exec_list) {
+  for (ExplicitHandle<SourceTextModule> m : exec_list) {
     DCHECK(m->IsAsyncEvaluating());
     DCHECK(!m->HasPendingAsyncDependencies());
     DCHECK_NE(m->status(), kErrored);
@@ -828,11 +828,11 @@ Maybe<bool> SourceTextModule::AsyncModuleExecutionFulfilled(
     } else {
       //  iii. Otherwise,
       //   a. Let _result_ be m.ExecuteModule().
-      Handle<Object> unused_result;
+      ExplicitHandle<Object> unused_result;
       //   b. If _result_ is an abrupt completion,
       if (!ExecuteModule(isolate, m).ToHandle(&unused_result)) {
         //    1. Perform ! AsyncModuleExecutionRejected(m, result.[[Value]]).
-        Handle<Object> exception(isolate->pending_exception(), isolate);
+        ExplicitHandle<Object> exception(isolate->pending_exception(), isolate);
         isolate->clear_pending_exception();
         AsyncModuleExecutionRejected(isolate, m, exception);
       } else {
@@ -848,7 +848,7 @@ Maybe<bool> SourceTextModule::AsyncModuleExecutionFulfilled(
 
           //  ii. Perform ! Call(m.[[TopLevelCapability]].[[Resolve]],
           //                     undefined, «undefined»).
-          Handle<JSPromise> capability(
+          ExplicitHandle<JSPromise> capability(
               JSPromise::cast(m->top_level_capability()), isolate);
           JSPromise::Resolve(capability, isolate->factory()->undefined_value())
               .ToHandleChecked();
@@ -863,7 +863,7 @@ Maybe<bool> SourceTextModule::AsyncModuleExecutionFulfilled(
 
 void SourceTextModule::AsyncModuleExecutionRejected(
     Isolate* isolate, Handle<SourceTextModule> module,
-    Handle<Object> exception) {
+    ExplicitHandle<Object> exception) {
   // 1. If module.[[Status]] is evaluated, then
   if (module->status() == kErrored) {
     // a. Assert: module.[[EvaluationError]] is not empty.
@@ -893,7 +893,7 @@ void SourceTextModule::AsyncModuleExecutionRejected(
 
   // 7. For each Module m of module.[[AsyncParentModules]], do
   for (int i = 0; i < module->AsyncParentModuleCount(); i++) {
-    Handle<SourceTextModule> m = module->GetAsyncParentModule(isolate, i);
+    ExplicitHandle<SourceTextModule> m = module->GetAsyncParentModule(isolate, i);
     // TODO(cbruni): update to match spec.
     //  a. If module.[[DFSIndex]] is not equal to module.[[DFSAncestorIndex]],
     //     then
@@ -912,7 +912,7 @@ void SourceTextModule::AsyncModuleExecutionRejected(
     DCHECK_EQ(*module->GetCycleRoot(isolate), *module);
     //  b. Perform ! Call(module.[[TopLevelCapability]].[[Reject]],
     //                    undefined, «error»).
-    Handle<JSPromise> capability(
+    ExplicitHandle<JSPromise> capability(
         JSPromise::cast(module->top_level_capability()), isolate);
     JSPromise::Reject(capability, exception);
   }
@@ -920,7 +920,7 @@ void SourceTextModule::AsyncModuleExecutionRejected(
 
 // static
 Maybe<bool> SourceTextModule::ExecuteAsyncModule(
-    Isolate* isolate, Handle<SourceTextModule> module) {
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module) {
   // 1. Assert: module.[[Status]] is "evaluating" or "evaluated".
   CHECK(module->status() == kEvaluating || module->status() == kEvaluated);
 
@@ -932,9 +932,9 @@ Maybe<bool> SourceTextModule::ExecuteAsyncModule(
       isolate->NextModuleAsyncEvaluatingOrdinal());
 
   // 4. Let capability be ! NewPromiseCapability(%Promise%).
-  Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
+  ExplicitHandle<JSPromise> capability = isolate->factory()->NewJSPromise();
 
-  Handle<Context> execute_async_module_context =
+  ExplicitHandle<Context> execute_async_module_context =
       isolate->factory()->NewBuiltinContext(
           isolate->native_context(),
           ExecuteAsyncModuleContextSlots::kContextLength);
@@ -945,7 +945,7 @@ Maybe<bool> SourceTextModule::ExecuteAsyncModule(
   // 6. Let onFulfilled be CreateBuiltinFunction(stepsFulfilled,
   //                                             «[[Module]]»).
   // 7. Set onFulfilled.[[Module]] to module.
-  Handle<JSFunction> on_fulfilled =
+  ExplicitHandle<JSFunction> on_fulfilled =
       Factory::JSFunctionBuilder{
           isolate,
           isolate->factory()
@@ -956,7 +956,7 @@ Maybe<bool> SourceTextModule::ExecuteAsyncModule(
   // 8. Let stepsRejected be the steps of a CallAsyncModuleRejected.
   // 9. Let onRejected be CreateBuiltinFunction(stepsRejected, «[[Module]]»).
   // 10. Set onRejected.[[Module]] to module.
-  Handle<JSFunction> on_rejected =
+  ExplicitHandle<JSFunction> on_rejected =
       Factory::JSFunctionBuilder{
           isolate,
           isolate->factory()
@@ -975,7 +975,7 @@ Maybe<bool> SourceTextModule::ExecuteAsyncModule(
   // Note: In V8 we have broken module.ExecuteModule into
   // ExecuteModule for synchronous module execution and
   // InnerExecuteAsyncModule for asynchronous execution.
-  MaybeHandle<Object> ret =
+  MaybeExplicitHandle<Object> ret =
       InnerExecuteAsyncModule(isolate, module, capability);
   if (ret.is_null()) {
     // The evaluation of async module can not throwing a JavaScript observable
@@ -989,18 +989,18 @@ Maybe<bool> SourceTextModule::ExecuteAsyncModule(
   return Just<bool>(true);
 }
 
-MaybeHandle<Object> SourceTextModule::InnerExecuteAsyncModule(
-    Isolate* isolate, Handle<SourceTextModule> module,
-    Handle<JSPromise> capability) {
+MaybeExplicitHandle<Object> SourceTextModule::InnerExecuteAsyncModule(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+    ExplicitHandle<JSPromise> capability) {
   // If we have an async module, then it has an associated
   // JSAsyncFunctionObject, which we then evaluate with the passed in promise
   // capability.
-  Handle<JSAsyncFunctionObject> async_function_object(
+  ExplicitHandle<JSAsyncFunctionObject> async_function_object(
       JSAsyncFunctionObject::cast(module->code()), isolate);
   async_function_object->set_promise(*capability);
-  Handle<JSFunction> resume(
+  ExplicitHandle<JSFunction> resume(
       isolate->native_context()->async_module_evaluate_internal(), isolate);
-  Handle<Object> result;
+  ExplicitHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
       Execution::TryCall(isolate, resume, async_function_object, 0, nullptr,
@@ -1010,14 +1010,14 @@ MaybeHandle<Object> SourceTextModule::InnerExecuteAsyncModule(
   return result;
 }
 
-MaybeHandle<Object> SourceTextModule::ExecuteModule(
-    Isolate* isolate, Handle<SourceTextModule> module) {
+MaybeExplicitHandle<Object> SourceTextModule::ExecuteModule(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module) {
   // Synchronous modules have an associated JSGeneratorObject.
-  Handle<JSGeneratorObject> generator(JSGeneratorObject::cast(module->code()),
+  ExplicitHandle<JSGeneratorObject> generator(JSGeneratorObject::cast(module->code()),
                                       isolate);
-  Handle<JSFunction> resume(
+  ExplicitHandle<JSFunction> resume(
       isolate->native_context()->generator_next_internal(), isolate);
-  Handle<Object> result;
+  ExplicitHandle<Object> result;
 
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
@@ -1030,10 +1030,10 @@ MaybeHandle<Object> SourceTextModule::ExecuteModule(
   return handle(JSIteratorResult::cast(*result)->value(), isolate);
 }
 
-MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
-    Isolate* isolate, Handle<SourceTextModule> module,
-    ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
-  STACK_CHECK(isolate, MaybeHandle<Object>());
+MaybeExplicitHandle<Object> SourceTextModule::InnerModuleEvaluation(
+    Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+    ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack, unsigned* dfs_index) {
+  STACK_CHECK(isolate, MaybeExplicitHandle<Object>());
   int module_status = module->status();
   // InnerModuleEvaluation(module, stack, index)
   // 2. If module.[[Status]] is "evaluated", then
@@ -1044,17 +1044,17 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
   }
 
   //    b. Otherwise return module.[[EvaluationError]].
-  //       (We throw on isolate and return a MaybeHandle<Object>
+  //       (We throw on isolate and return a MaybeExplicitHandle<Object>
   //        instead)
   if (module_status == kErrored) {
     isolate->Throw(module->exception());
-    return MaybeHandle<Object>();
+    return MaybeExplicitHandle<Object>();
   }
 
   // 4. Assert: module.[[Status]] is "linked".
   CHECK_EQ(module_status, kLinked);
 
-  Handle<FixedArray> requested_modules;
+  ExplicitHandle<FixedArray> requested_modules;
 
   {
     DisallowGarbageCollection no_gc;
@@ -1088,11 +1088,11 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
   // 12. For each String required that is an element of
   //     module.[[RequestedModules]], do
   for (int i = 0, length = requested_modules->length(); i < length; ++i) {
-    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+    ExplicitHandle<Module> requested_module(Module::cast(requested_modules->get(i)),
                                     isolate);
     //   d. If requiredModule is a Cyclic Module Record, then
     if (IsSourceTextModule(*requested_module)) {
-      Handle<SourceTextModule> required_module(
+      ExplicitHandle<SourceTextModule> required_module(
           SourceTextModule::cast(*requested_module), isolate);
       RETURN_ON_EXCEPTION(
           isolate,
@@ -1111,7 +1111,7 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
       //        only if requiredModule is in stack.
       SLOW_DCHECK(
           (requested_module->status() == kEvaluating) ==
-          std::count_if(stack->begin(), stack->end(), [&](Handle<Module> m) {
+          std::count_if(stack->begin(), stack->end(), [&](ExplicitHandle<Module> m) {
             return *m == *requested_module;
           }));
 
@@ -1139,10 +1139,10 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
         //          we would have already returned. This check handles the case
         //          where the AsyncCycleRoot has an error. Instead of returning
         //          the exception, we throw on isolate and return a
-        //          MaybeHandle<Object>)
+        //          MaybeExplicitHandle<Object>)
         if (required_module_status == kErrored) {
           isolate->Throw(required_module->exception());
-          return MaybeHandle<Object>();
+          return MaybeExplicitHandle<Object>();
         }
       }
       //     v. If requiredModule.[[AsyncEvaluating]] is true, then
@@ -1166,7 +1166,7 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
   // Before async modules v8 returned the value result from calling next
   // on the module's implicit iterator. We preserve this behavior for
   // synchronous modules, but return undefined for AsyncModules.
-  Handle<Object> result = isolate->factory()->undefined_value();
+  ExplicitHandle<Object> result = isolate->factory()->undefined_value();
 
   // 14. If module.[[PendingAsyncDependencies]] > 0 or module.[[Async]] is
   //     true, then
@@ -1187,7 +1187,7 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
     // raise the exception.
     if (!module->HasPendingAsyncDependencies()) {
       MAYBE_RETURN(SourceTextModule::ExecuteAsyncModule(isolate, module),
-                   MaybeHandle<Object>());
+                   MaybeExplicitHandle<Object>());
     }
   } else {
     // 15. Otherwise, perform ? module.ExecuteModule().
@@ -1200,16 +1200,16 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
 }
 
 void SourceTextModule::Reset(Isolate* isolate,
-                             Handle<SourceTextModule> module) {
+                             ExplicitHandle<SourceTextModule> module) {
   Factory* factory = isolate->factory();
 
   DCHECK(IsTheHole(module->import_meta(kAcquireLoad), isolate));
 
-  Handle<FixedArray> regular_exports =
+  ExplicitHandle<FixedArray> regular_exports =
       factory->NewFixedArray(module->regular_exports()->length());
-  Handle<FixedArray> regular_imports =
+  ExplicitHandle<FixedArray> regular_imports =
       factory->NewFixedArray(module->regular_imports()->length());
-  Handle<FixedArray> requested_modules =
+  ExplicitHandle<FixedArray> requested_modules =
       factory->NewFixedArray(module->requested_modules()->length());
 
   DisallowGarbageCollection no_gc;
@@ -1224,30 +1224,30 @@ void SourceTextModule::Reset(Isolate* isolate,
   raw_module->set_dfs_ancestor_index(-1);
 }
 
-std::vector<std::tuple<Handle<SourceTextModule>, Handle<JSMessageObject>>>
+std::vector<std::tuple<ExplicitHandle<SourceTextModule>, ExplicitHandle<JSMessageObject>>>
 SourceTextModule::GetStalledTopLevelAwaitMessage(Isolate* isolate) {
   Zone zone(isolate->allocator(), ZONE_NAME);
   UnorderedModuleSet visited(&zone);
-  std::vector<std::tuple<Handle<SourceTextModule>, Handle<JSMessageObject>>>
+  std::vector<std::tuple<ExplicitHandle<SourceTextModule>, ExplicitHandle<JSMessageObject>>>
       result;
-  std::vector<Handle<SourceTextModule>> stalled_modules;
+  std::vector<ExplicitHandle<SourceTextModule>> stalled_modules;
   InnerGetStalledTopLevelAwaitModule(isolate, &visited, &stalled_modules);
   size_t stalled_modules_size = stalled_modules.size();
   if (stalled_modules_size == 0) return result;
 
   result.reserve(stalled_modules_size);
   for (size_t i = 0; i < stalled_modules_size; ++i) {
-    Handle<SourceTextModule> found = stalled_modules[i];
+    ExplicitHandle<SourceTextModule> found = stalled_modules[i];
     CHECK(IsJSGeneratorObject(found->code()));
-    Handle<JSGeneratorObject> code(JSGeneratorObject::cast(found->code()),
+    ExplicitHandle<JSGeneratorObject> code(JSGeneratorObject::cast(found->code()),
                                    isolate);
-    Handle<SharedFunctionInfo> shared(found->GetSharedFunctionInfo(), isolate);
-    Handle<Object> script(shared->script(), isolate);
-    MessageLocation location = MessageLocation(Handle<Script>::cast(script),
+    ExplicitHandle<SharedFunctionInfo> shared(found->GetSharedFunctionInfo(), isolate);
+    ExplicitHandle<Object> script(shared->script(), isolate);
+    MessageLocation location = MessageLocation(ExplicitHandle<Script>::cast(script),
                                                shared, code->code_offset());
-    Handle<JSMessageObject> message = MessageHandler::MakeMessageObject(
+    ExplicitHandle<JSMessageObject> message = MessageHandler::MakeMessageObject(
         isolate, MessageTemplate::kTopLevelAwaitStalled, &location,
-        isolate->factory()->null_value(), Handle<FixedArray>());
+        isolate->factory()->null_value(), ExplicitHandle<FixedArray>());
     result.push_back(std::make_tuple(found, message));
   }
   return result;
@@ -1255,7 +1255,7 @@ SourceTextModule::GetStalledTopLevelAwaitMessage(Isolate* isolate) {
 
 void SourceTextModule::InnerGetStalledTopLevelAwaitModule(
     Isolate* isolate, UnorderedModuleSet* visited,
-    std::vector<Handle<SourceTextModule>>* result) {
+    std::vector<ExplicitHandle<SourceTextModule>>* result) {
   DisallowGarbageCollection no_gc;
   // If it's a module that is waiting for no other modules but itself,
   // it's what we are looking for. Add it to the results.

@@ -227,7 +227,7 @@ Object GlobalDictionaryShape::Unwrap(Object object) {
   return PropertyCell::cast(object)->name();
 }
 
-Handle<Map> GlobalDictionary::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> GlobalDictionary::GetMap(ReadOnlyRoots roots) {
   return roots.global_dictionary_map_handle();
 }
 
@@ -240,7 +240,7 @@ Name NameDictionary::NameAt(PtrComprCageBase cage_base, InternalIndex entry) {
   return Name::cast(KeyAt(cage_base, entry));
 }
 
-Handle<Map> NameDictionary::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> NameDictionary::GetMap(ReadOnlyRoots roots) {
   return roots.name_dictionary_map_handle();
 }
 
@@ -318,26 +318,26 @@ uint32_t NumberDictionaryBaseShape::HashForObject(ReadOnlyRoots roots,
 }
 
 template <AllocationType allocation>
-Handle<Object> NumberDictionaryBaseShape::AsHandle(Isolate* isolate,
+ExplicitHandle<Object> NumberDictionaryBaseShape::AsHandle(Isolate* isolate,
                                                    uint32_t key) {
   return isolate->factory()->NewNumberFromUint<allocation>(key);
 }
 
 template <AllocationType allocation>
-Handle<Object> NumberDictionaryBaseShape::AsHandle(LocalIsolate* isolate,
+ExplicitHandle<Object> NumberDictionaryBaseShape::AsHandle(LocalIsolate* isolate,
                                                    uint32_t key) {
   return isolate->factory()->NewNumberFromUint<allocation>(key);
 }
 
-Handle<Map> NumberDictionary::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> NumberDictionary::GetMap(ReadOnlyRoots roots) {
   return roots.number_dictionary_map_handle();
 }
 
-Handle<Map> SimpleNumberDictionary::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> SimpleNumberDictionary::GetMap(ReadOnlyRoots roots) {
   return roots.simple_number_dictionary_map_handle();
 }
 
-bool BaseNameDictionaryShape::IsMatch(Handle<Name> key, Object other) {
+bool BaseNameDictionaryShape::IsMatch(ExplicitHandle<Name> key, Object other) {
   DCHECK(IsTheHole(other) || IsUniqueName(Name::cast(other)));
   DCHECK(IsUniqueName(*key));
   return *key == other;
@@ -354,7 +354,7 @@ uint32_t BaseNameDictionaryShape::HashForObject(ReadOnlyRoots roots,
   return Name::cast(other)->hash();
 }
 
-bool GlobalDictionaryShape::IsMatch(Handle<Name> key, Object other) {
+bool GlobalDictionaryShape::IsMatch(ExplicitHandle<Name> key, Object other) {
   DCHECK(IsUniqueName(*key));
   DCHECK(IsUniqueName(PropertyCell::cast(other)->name()));
   return *key == PropertyCell::cast(other)->name();
@@ -366,9 +366,13 @@ uint32_t GlobalDictionaryShape::HashForObject(ReadOnlyRoots roots,
 }
 
 template <AllocationType allocation>
-Handle<Object> BaseNameDictionaryShape::AsHandle(Isolate* isolate,
-                                                 Handle<Name> key) {
+ExplicitHandle<Object> BaseNameDictionaryShape::AsHandle(Isolate* isolate,
+                                                 ExplicitHandle<Name> key) {
   DCHECK(IsUniqueName(*key));
+  Object o;
+  Name n;
+  USE(o);
+  USE(n);
   return key;
 }
 
@@ -376,7 +380,7 @@ template <AllocationType allocation>
 Handle<Object> BaseNameDictionaryShape::AsHandle(LocalIsolate* isolate,
                                                  Handle<Name> key) {
   DCHECK(IsUniqueName(*key));
-  return key;
+  return ExplicitHandle<Object>::cast(key);
 }
 
 template <typename Dictionary>

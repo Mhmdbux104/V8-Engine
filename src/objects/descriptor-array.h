@@ -65,8 +65,8 @@ class DescriptorArray
   void ClearEnumCache();
   inline void CopyEnumCacheFrom(DescriptorArray array);
   static void InitializeOrChangeEnumCache(
-      Handle<DescriptorArray> descriptors, Isolate* isolate,
-      Handle<FixedArray> keys, Handle<FixedArray> indices,
+      DirectHandle<DescriptorArray> descriptors, Isolate* isolate,
+      DirectHandle<FixedArray> keys, DirectHandle<FixedArray> indices,
       AllocationType allocation_if_initialize);
 
   // Accessors for fetching instance descriptor at descriptor number.
@@ -104,12 +104,12 @@ class DescriptorArray
   // array.
   inline void Append(Descriptor* desc);
 
-  static Handle<DescriptorArray> CopyUpTo(Isolate* isolate,
-                                          Handle<DescriptorArray> desc,
+  static DirectHandle<DescriptorArray> CopyUpTo(Isolate* isolate,
+                                          DirectHandle<DescriptorArray> desc,
                                           int enumeration_index, int slack = 0);
 
-  static Handle<DescriptorArray> CopyUpToAddAttributes(
-      Isolate* isolate, Handle<DescriptorArray> desc, int enumeration_index,
+  static DirectHandle<DescriptorArray> CopyUpToAddAttributes(
+      Isolate* isolate, DirectHandle<DescriptorArray> desc, int enumeration_index,
       PropertyAttributes attributes, int slack = 0);
 
   // Sort the instance descriptors by the hash codes of their keys.
@@ -145,7 +145,7 @@ class DescriptorArray
   // Allocates a DescriptorArray, but returns the singleton
   // empty descriptor array object if number_of_descriptors is 0.
   template <typename IsolateT>
-  V8_EXPORT_PRIVATE static Handle<DescriptorArray> Allocate(
+  V8_EXPORT_PRIVATE static ExplicitHandle<DescriptorArray> Allocate(
       IsolateT* isolate, int nof_descriptors, int slack,
       AllocationType allocation = AllocationType::kYoung);
 

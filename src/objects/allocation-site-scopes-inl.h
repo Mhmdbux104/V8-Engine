@@ -12,14 +12,14 @@
 namespace v8 {
 namespace internal {
 
-void AllocationSiteContext::InitializeTraversal(Handle<AllocationSite> site) {
+void AllocationSiteContext::InitializeTraversal(DirectHandle<AllocationSite> site) {
   top_ = site;
   // {current_} is updated in place to not create unnecessary Handles, hence
   // we initially need a separate handle.
-  current_ = Handle<AllocationSite>::New(*top_, isolate());
+  current_ = DirectHandle<AllocationSite>::New(*top_, isolate());
 }
 
-Handle<AllocationSite> AllocationSiteUsageContext::EnterNewScope() {
+DirectHandle<AllocationSite> AllocationSiteUsageContext::EnterNewScope() {
   if (top().is_null()) {
     InitializeTraversal(top_site_);
   } else {
@@ -28,17 +28,17 @@ Handle<AllocationSite> AllocationSiteUsageContext::EnterNewScope() {
     // Something is wrong if we advance to the end of the list here.
     update_current_site(AllocationSite::cast(nested_site));
   }
-  return Handle<AllocationSite>(*current(), isolate());
+  return DirectHandle<AllocationSite>(*current(), isolate());
 }
 
-void AllocationSiteUsageContext::ExitScope(Handle<AllocationSite> scope_site,
-                                           Handle<JSObject> object) {
+void AllocationSiteUsageContext::ExitScope(DirectHandle<AllocationSite> scope_site,
+                                           DirectHandle<JSObject> object) {
   // This assert ensures that we are pointing at the right sub-object in a
   // recursive walk of a nested literal.
   DCHECK(object.is_null() || *object == scope_site->boilerplate());
 }
 
-bool AllocationSiteUsageContext::ShouldCreateMemento(Handle<JSObject> object) {
+bool AllocationSiteUsageContext::ShouldCreateMemento(DirectHandle<JSObject> object) {
   if (activated_ && AllocationSite::CanTrack(object->map()->instance_type())) {
     if (v8_flags.allocation_site_pretenuring ||
         AllocationSite::ShouldTrack(object->GetElementsKind())) {

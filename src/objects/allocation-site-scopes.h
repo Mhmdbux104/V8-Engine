@@ -19,45 +19,45 @@ class AllocationSiteContext {
  public:
   explicit AllocationSiteContext(Isolate* isolate) { isolate_ = isolate; }
 
-  Handle<AllocationSite> top() { return top_; }
-  Handle<AllocationSite> current() { return current_; }
+  ExplicitHandle<AllocationSite> top() { return top_; }
+  ExplicitHandle<AllocationSite> current() { return current_; }
 
-  bool ShouldCreateMemento(Handle<JSObject> object) { return false; }
+  bool ShouldCreateMemento(DirectHandle<JSObject> object) { return false; }
 
   Isolate* isolate() { return isolate_; }
 
  protected:
   void update_current_site(AllocationSite site) { current_.PatchValue(site); }
 
-  inline void InitializeTraversal(Handle<AllocationSite> site);
+  inline void InitializeTraversal(DirectHandle<AllocationSite> site);
 
  private:
   Isolate* isolate_;
-  Handle<AllocationSite> top_;
-  Handle<AllocationSite> current_;
+  ExplicitHandle<AllocationSite> top_;
+  ExplicitHandle<AllocationSite> current_;
 };
 
 // AllocationSiteUsageContext aids in the creation of AllocationMementos placed
 // behind some/all components of a copied object literal.
 class AllocationSiteUsageContext : public AllocationSiteContext {
  public:
-  AllocationSiteUsageContext(Isolate* isolate, Handle<AllocationSite> site,
+  AllocationSiteUsageContext(Isolate* isolate, DirectHandle<AllocationSite> site,
                              bool activated)
       : AllocationSiteContext(isolate),
         top_site_(site),
         activated_(activated) {}
 
-  inline Handle<AllocationSite> EnterNewScope();
+  inline DirectHandle<AllocationSite> EnterNewScope();
 
-  inline void ExitScope(Handle<AllocationSite> scope_site,
-                        Handle<JSObject> object);
+  inline void ExitScope(DirectHandle<AllocationSite> scope_site,
+                        DirectHandle<JSObject> object);
 
-  inline bool ShouldCreateMemento(Handle<JSObject> object);
+  inline bool ShouldCreateMemento(DirectHandle<JSObject> object);
 
   static const bool kCopying = true;
 
  private:
-  Handle<AllocationSite> top_site_;
+  DirectHandle<AllocationSite> top_site_;
   bool activated_;
 };
 

@@ -28,8 +28,8 @@ class PrototypeInfo
   DECL_GETTER(object_create_map, MaybeObject)
   DECL_RELEASE_ACQUIRE_WEAK_ACCESSORS(object_create_map)
 
-  static inline void SetObjectCreateMap(Handle<PrototypeInfo> info,
-                                        Handle<Map> map);
+  static inline void SetObjectCreateMap(DirectHandle<PrototypeInfo> info,
+                                        DirectHandle<Map> map);
   inline Map ObjectCreateMap();
   inline bool HasObjectCreateMap();
 
@@ -53,9 +53,9 @@ class PrototypeInfo
 // new elements, we reuse the empty slots instead of growing the array.
 class V8_EXPORT_PRIVATE PrototypeUsers : public WeakArrayList {
  public:
-  static Handle<WeakArrayList> Add(Isolate* isolate,
-                                   Handle<WeakArrayList> array,
-                                   Handle<Map> value, int* assigned_index);
+  static DirectHandle<WeakArrayList> Add(Isolate* isolate,
+                                   DirectHandle<WeakArrayList> array,
+                                   DirectHandle<Map> value, int* assigned_index);
 
   static inline void MarkSlotEmpty(WeakArrayList array, int index);
 
@@ -65,7 +65,7 @@ class V8_EXPORT_PRIVATE PrototypeUsers : public WeakArrayList {
   using CompactionCallback = void (*)(HeapObject object, int from_index,
                                       int to_index);
   static WeakArrayList Compact(
-      Handle<WeakArrayList> array, Heap* heap, CompactionCallback callback,
+      DirectHandle<WeakArrayList> array, Heap* heap, CompactionCallback callback,
       AllocationType allocation = AllocationType::kYoung);
 
 #ifdef VERIFY_HEAP

@@ -21,6 +21,24 @@ template <typename T>
 MaybeHandle<T>::MaybeHandle(T object, LocalHeap* local_heap)
     : MaybeHandle(handle(object, local_heap)) {}
 
+template <typename T>
+template <typename S>
+MaybeHandle<T>::MaybeHandle(MaybeDirectHandle<S> maybe_handle)
+    : MaybeHandle(DirectHandle<S>(maybe_handle.location_)) {}
+
+template <typename T>
+template <typename S>
+bool MaybeHandle<T>::ToHandle(DirectHandle<S>* out) const {
+    if (location_ == nullptr) {
+      *out = DirectHandle<T>::null();
+      return false;
+    } else {
+      *out = DirectHandle<T>(Handle<T>(location_));
+      return true;
+    }
+}
+
+
 MaybeObjectHandle::MaybeObjectHandle(MaybeObject object, Isolate* isolate) {
   HeapObject heap_object;
   DCHECK(!object->IsCleared());

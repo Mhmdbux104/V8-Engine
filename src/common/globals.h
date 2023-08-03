@@ -927,6 +927,8 @@ class Context;
 #ifdef V8_ENABLE_DIRECT_HANDLE
 template <typename T>
 class DirectHandle;
+template <typename T>
+class MaybeDirectHandle;
 #endif
 class DeclarationScope;
 class Debug;
@@ -943,6 +945,8 @@ class FunctionTemplateInfo;
 class GlobalDictionary;
 template <typename T>
 class Handle;
+template <typename T>
+using ExplicitHandle = Handle<T>;
 class Heap;
 class HeapObject;
 class HeapObjectReference;

@@ -36,8 +36,8 @@ Map PrototypeInfo::ObjectCreateMap() {
 }
 
 // static
-void PrototypeInfo::SetObjectCreateMap(Handle<PrototypeInfo> info,
-                                       Handle<Map> map) {
+void PrototypeInfo::SetObjectCreateMap(DirectHandle<PrototypeInfo> info,
+                                       DirectHandle<Map> map) {
   info->set_object_create_map(HeapObjectReference::Weak(*map), kReleaseStore);
 }
 

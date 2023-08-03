@@ -49,23 +49,23 @@ namespace internal {
 // - If the |old_map| had integrity level transition, create the new map for it.
 class V8_EXPORT_PRIVATE MapUpdater {
  public:
-  MapUpdater(Isolate* isolate, Handle<Map> old_map);
+  MapUpdater(Isolate* isolate, DirectHandle<Map> old_map);
 
   // Prepares for reconfiguring of a property at |descriptor| to data field
   // with given |attributes| and |representation|/|field_type| and
   // performs the steps 1-6.
-  Handle<Map> ReconfigureToDataField(InternalIndex descriptor,
+  DirectHandle<Map> ReconfigureToDataField(InternalIndex descriptor,
                                      PropertyAttributes attributes,
                                      PropertyConstness constness,
                                      Representation representation,
-                                     Handle<FieldType> field_type);
+                                     DirectHandle<FieldType> field_type);
 
   // Prepares for reconfiguring elements kind and performs the steps 1-6.
-  Handle<Map> ReconfigureElementsKind(ElementsKind elements_kind);
+  DirectHandle<Map> ReconfigureElementsKind(ElementsKind elements_kind);
 
   // Prepares for updating deprecated map to most up-to-date non-deprecated
   // version and performs the steps 1-6.
-  Handle<Map> Update();
+  DirectHandle<Map> Update();
 
   // As above but does not mutate maps; instead, we attempt to replay existing
   // transitions to find an updated map. No lock is taken.
@@ -73,18 +73,18 @@ class V8_EXPORT_PRIVATE MapUpdater {
                                              ConcurrencyMode cmode)
       V8_WARN_UNUSED_RESULT;
 
-  static Handle<Map> ReconfigureExistingProperty(Isolate* isolate,
-                                                 Handle<Map> map,
+  static DirectHandle<Map> ReconfigureExistingProperty(Isolate* isolate,
+                                                 DirectHandle<Map> map,
                                                  InternalIndex descriptor,
                                                  PropertyKind kind,
                                                  PropertyAttributes attributes,
                                                  PropertyConstness constness);
 
-  static void GeneralizeField(Isolate* isolate, Handle<Map> map,
+  static void GeneralizeField(Isolate* isolate, DirectHandle<Map> map,
                               InternalIndex modify_index,
                               PropertyConstness new_constness,
                               Representation new_representation,
-                              Handle<FieldType> new_field_type);
+                              DirectHandle<FieldType> new_field_type);
 
   // Completes inobject slack tracking for the transition tree starting at the
   // initial map.
@@ -100,14 +100,14 @@ class V8_EXPORT_PRIVATE MapUpdater {
   };
 
   // Updates map to the most up-to-date non-deprecated version.
-  static inline Handle<Map> UpdateMapNoLock(Isolate* isolate,
-                                            Handle<Map> old_map);
+  static inline DirectHandle<Map> UpdateMapNoLock(Isolate* isolate,
+                                            DirectHandle<Map> old_map);
 
   // Prepares for updating deprecated map to most up-to-date non-deprecated
   // version and performs the steps 1-6.
   // Unlike the Update() entry point it doesn't lock the map_updater_access
   // mutex.
-  Handle<Map> UpdateImpl();
+  DirectHandle<Map> UpdateImpl();
 
   // Try to reconfigure property in-place without rebuilding transition tree
   // and creating new maps. See implementation for details.
@@ -134,13 +134,13 @@ class V8_EXPORT_PRIVATE MapUpdater {
   //   descriptor array of the |target_map_|.
   // - Generalize the |modified_descriptor_| using |new_representation| and
   //   |new_field_type_|.
-  Handle<DescriptorArray> BuildDescriptorArray();
+  DirectHandle<DescriptorArray> BuildDescriptorArray();
 
   // Step 4.
   // - Walk the tree again starting from the root towards |target_map|. Stop at
   //   |split_map|, the first map whose descriptor array does not match the
   //   merged descriptor array.
-  Handle<Map> FindSplitMap(Handle<DescriptorArray> descriptors);
+  DirectHandle<Map> FindSplitMap(DirectHandle<DescriptorArray> descriptors);
 
   // Step 5.
   // - If |target_map| == |split_map|, |target_map| is in the expected state.
@@ -178,7 +178,7 @@ class V8_EXPORT_PRIVATE MapUpdater {
   // location then returns its field type, otherwise computes the optimal field
   // type for the descriptor's value and |representation|. The |location|
   // value must be a pre-fetched location for |descriptor|.
-  inline Handle<FieldType> GetOrComputeFieldType(
+  inline DirectHandle<FieldType> GetOrComputeFieldType(
       InternalIndex descriptor, PropertyLocation location,
       Representation representation) const;
 
@@ -186,40 +186,40 @@ class V8_EXPORT_PRIVATE MapUpdater {
   // location then returns its field type, otherwise computes the optimal field
   // type for the descriptor's value and |representation|.
   // The |location| value must be a pre-fetched location for |descriptor|.
-  inline Handle<FieldType> GetOrComputeFieldType(
-      Handle<DescriptorArray> descriptors, InternalIndex descriptor,
+  inline DirectHandle<FieldType> GetOrComputeFieldType(
+      DirectHandle<DescriptorArray> descriptors, InternalIndex descriptor,
       PropertyLocation location, Representation representation);
 
   // Update field type of the given descriptor to new representation and new
   // type. The type must be prepared for storing in descriptor array:
   // it must be either a simple type or a map wrapped in a weak cell.
-  static void UpdateFieldType(Isolate* isolate, Handle<Map> map,
+  static void UpdateFieldType(Isolate* isolate, DirectHandle<Map> map,
                               InternalIndex descriptor_number,
-                              Handle<Name> name,
+                              DirectHandle<Name> name,
                               PropertyConstness new_constness,
                               Representation new_representation,
-                              const MaybeObjectHandle& new_wrapped_type);
+                              const MaybeObjectDirectHandle& new_wrapped_type);
 
-  void GeneralizeField(Handle<Map> map, InternalIndex modify_index,
+  void GeneralizeField(DirectHandle<Map> map, InternalIndex modify_index,
                        PropertyConstness new_constness,
                        Representation new_representation,
-                       Handle<FieldType> new_field_type);
+                       DirectHandle<FieldType> new_field_type);
 
   bool TrySaveIntegrityLevelTransitions();
 
   Isolate* isolate_;
-  Handle<Map> old_map_;
-  Handle<DescriptorArray> old_descriptors_;
-  Handle<Map> root_map_;
-  Handle<Map> target_map_;
-  Handle<Map> result_map_;
+  DirectHandle<Map> old_map_;
+  DirectHandle<DescriptorArray> old_descriptors_;
+  DirectHandle<Map> root_map_;
+  DirectHandle<Map> target_map_;
+  DirectHandle<Map> result_map_;
   int old_nof_;
 
   // Information about integrity level transitions.
   bool has_integrity_level_transition_ = false;
   PropertyAttributes integrity_level_ = NONE;
-  Handle<Symbol> integrity_level_symbol_;
-  Handle<Map> integrity_source_map_;
+  DirectHandle<Symbol> integrity_level_symbol_;
+  DirectHandle<Map> integrity_source_map_;
 
   State state_ = kInitialized;
   ElementsKind new_elements_kind_;
@@ -235,10 +235,10 @@ class V8_EXPORT_PRIVATE MapUpdater {
   Representation new_representation_ = Representation::None();
 
   // Data specific to kField location.
-  Handle<FieldType> new_field_type_;
+  DirectHandle<FieldType> new_field_type_;
 
   // Data specific to kDescriptor location.
-  Handle<Object> new_value_;
+  DirectHandle<Object> new_value_;
 };
 
 }  // namespace internal

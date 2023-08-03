@@ -96,17 +96,17 @@ void Module::RecordError(Isolate* isolate, Object error) {
   }
 }
 
-void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
+void Module::ResetGraph(Isolate* isolate, ExplicitHandle<Module> module) {
   DCHECK_NE(module->status(), kEvaluating);
   if (module->status() != kPreLinking && module->status() != kLinking) {
     return;
   }
 
-  Handle<FixedArray> requested_modules =
+  ExplicitHandle<FixedArray> requested_modules =
       IsSourceTextModule(*module)
           ? Handle<FixedArray>(
                 SourceTextModule::cast(*module)->requested_modules(), isolate)
-          : Handle<FixedArray>();
+          : ExplicitHandle<FixedArray>();
   Reset(isolate, module);
 
   if (!IsSourceTextModule(*module)) {
@@ -114,16 +114,16 @@ void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
     return;
   }
   for (int i = 0; i < requested_modules->length(); ++i) {
-    Handle<Object> descendant(requested_modules->get(i), isolate);
+    ExplicitHandle<Object> descendant(requested_modules->get(i), isolate);
     if (IsModule(*descendant)) {
-      ResetGraph(isolate, Handle<Module>::cast(descendant));
+      ResetGraph(isolate, ExplicitHandle<Module>::cast(descendant));
     } else {
       DCHECK(IsUndefined(*descendant, isolate));
     }
   }
 }
 
-void Module::Reset(Isolate* isolate, Handle<Module> module) {
+void Module::Reset(Isolate* isolate, ExplicitHandle<Module> module) {
   DCHECK(module->status() == kPreLinking || module->status() == kLinking);
   DCHECK(IsTheHole(module->exception(), isolate));
   // The namespace object cannot exist, because it would have been created
@@ -134,10 +134,10 @@ void Module::Reset(Isolate* isolate, Handle<Module> module) {
       IsSourceTextModule(*module)
           ? SourceTextModule::cast(*module)->regular_exports()->length()
           : SyntheticModule::cast(*module)->export_names()->length();
-  Handle<ObjectHashTable> exports = ObjectHashTable::New(isolate, export_count);
+  ExplicitHandle<ObjectHashTable> exports = ObjectHashTable::New(isolate, export_count);
 
   if (IsSourceTextModule(*module)) {
-    SourceTextModule::Reset(isolate, Handle<SourceTextModule>::cast(module));
+    SourceTextModule::Reset(isolate, ExplicitHandle<SourceTextModule>::cast(module));
   }
 
   module->set_exports(*exports);
@@ -151,9 +151,9 @@ Object Module::GetException() {
   return exception();
 }
 
-MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
-                                        Handle<String> module_specifier,
-                                        Handle<String> export_name,
+MaybeExplicitHandle<Cell> Module::ResolveExport(Isolate* isolate, ExplicitHandle<Module> module,
+                                        ExplicitHandle<String> module_specifier,
+                                        ExplicitHandle<String> export_name,
                                         MessageLocation loc, bool must_resolve,
                                         Module::ResolveSet* resolve_set) {
   DCHECK_GE(module->status(), kPreLinking);
@@ -161,17 +161,17 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
 
   if (IsSourceTextModule(*module)) {
     return SourceTextModule::ResolveExport(
-        isolate, Handle<SourceTextModule>::cast(module), module_specifier,
+        isolate, ExplicitHandle<SourceTextModule>::cast(module), module_specifier,
         export_name, loc, must_resolve, resolve_set);
   } else {
     return SyntheticModule::ResolveExport(
-        isolate, Handle<SyntheticModule>::cast(module), module_specifier,
+        isolate, ExplicitHandle<SyntheticModule>::cast(module), module_specifier,
         export_name, loc, must_resolve);
   }
 }
 
 bool Module::Instantiate(
-    Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
+    Isolate* isolate, ExplicitHandle<Module> module, v8::Local<v8::Context> context,
     v8::Module::ResolveModuleCallback callback,
     DeprecatedResolveCallback callback_without_import_assertions) {
 #ifdef DEBUG
@@ -185,7 +185,7 @@ bool Module::Instantiate(
     return false;
   }
   Zone zone(isolate->allocator(), ZONE_NAME);
-  ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
+  ZoneForwardList<ExplicitHandle<SourceTextModule>> stack(&zone);
   unsigned dfs_index = 0;
   if (!FinishInstantiate(isolate, module, &stack, &dfs_index, &zone)) {
     ResetGraph(isolate, module);
@@ -199,7 +199,7 @@ bool Module::Instantiate(
 }
 
 bool Module::PrepareInstantiate(
-    Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
+    Isolate* isolate, ExplicitHandle<Module> module, v8::Local<v8::Context> context,
     v8::Module::ResolveModuleCallback callback,
     DeprecatedResolveCallback callback_without_import_assertions) {
   DCHECK_NE(module->status(), kEvaluating);
@@ -210,16 +210,16 @@ bool Module::PrepareInstantiate(
 
   if (IsSourceTextModule(*module)) {
     return SourceTextModule::PrepareInstantiate(
-        isolate, Handle<SourceTextModule>::cast(module), context, callback,
+        isolate, ExplicitHandle<SourceTextModule>::cast(module), context, callback,
         callback_without_import_assertions);
   } else {
     return SyntheticModule::PrepareInstantiate(
-        isolate, Handle<SyntheticModule>::cast(module), context);
+        isolate, ExplicitHandle<SyntheticModule>::cast(module), context);
   }
 }
 
-bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
-                               ZoneForwardList<Handle<SourceTextModule>>* stack,
+bool Module::FinishInstantiate(Isolate* isolate, ExplicitHandle<Module> module,
+                               ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack,
                                unsigned* dfs_index, Zone* zone) {
   DCHECK_NE(module->status(), kEvaluating);
   if (module->status() >= kLinking) return true;
@@ -228,15 +228,15 @@ bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
 
   if (IsSourceTextModule(*module)) {
     return SourceTextModule::FinishInstantiate(
-        isolate, Handle<SourceTextModule>::cast(module), stack, dfs_index,
+        isolate, ExplicitHandle<SourceTextModule>::cast(module), stack, dfs_index,
         zone);
   } else {
     return SyntheticModule::FinishInstantiate(
-        isolate, Handle<SyntheticModule>::cast(module));
+        isolate, ExplicitHandle<SyntheticModule>::cast(module));
   }
 }
 
-MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
+MaybeExplicitHandle<Object> Module::Evaluate(Isolate* isolate, ExplicitHandle<Module> module) {
 #ifdef DEBUG
   PrintStatusMessage(*module, "Evaluating module ");
 #endif  // DEBUG
@@ -248,13 +248,13 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
     // rejected, and return it here. Otherwise create a new promise and
     // reject it with the module's exception.
     if (IsJSPromise(module->top_level_capability())) {
-      Handle<JSPromise> top_level_capability(
+      ExplicitHandle<JSPromise> top_level_capability(
           JSPromise::cast(module->top_level_capability()), isolate);
       DCHECK(top_level_capability->status() == Promise::kRejected &&
              top_level_capability->result() == module->exception());
       return top_level_capability;
     }
-    Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
+    ExplicitHandle<JSPromise> capability = isolate->factory()->NewJSPromise();
     JSPromise::Reject(capability, handle(module->exception(), isolate));
     return capability;
   }
@@ -267,7 +267,7 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
   //    module.[[CycleRoot]].
   // A Synthetic Module has no children so it is its own cycle root.
   if (module_status == kEvaluated && IsSourceTextModule(*module)) {
-    module = Handle<SourceTextModule>::cast(module)->GetCycleRoot(isolate);
+    module = ExplicitHandle<SourceTextModule>::cast(module)->GetCycleRoot(isolate);
   }
 
   // 4. If module.[[TopLevelCapability]] is not undefined, then
@@ -279,20 +279,20 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
 
   if (IsSourceTextModule(*module)) {
     return SourceTextModule::Evaluate(isolate,
-                                      Handle<SourceTextModule>::cast(module));
+                                      ExplicitHandle<SourceTextModule>::cast(module));
   } else {
     return SyntheticModule::Evaluate(isolate,
-                                     Handle<SyntheticModule>::cast(module));
+                                     ExplicitHandle<SyntheticModule>::cast(module));
   }
 }
 
-Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
-                                                     Handle<Module> module) {
-  Handle<HeapObject> object(module->module_namespace(), isolate);
+ExplicitHandle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
+                                                     ExplicitHandle<Module> module) {
+  ExplicitHandle<HeapObject> object(module->module_namespace(), isolate);
   ReadOnlyRoots roots(isolate);
   if (!IsUndefined(*object, roots)) {
     // Namespace object already exists.
-    return Handle<JSModuleNamespace>::cast(object);
+    return ExplicitHandle<JSModuleNamespace>::cast(object);
   }
 
   // Collect the export names.
@@ -301,11 +301,11 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
 
   if (IsSourceTextModule(*module)) {
     SourceTextModule::FetchStarExports(
-        isolate, Handle<SourceTextModule>::cast(module), &zone, &visited);
+        isolate, ExplicitHandle<SourceTextModule>::cast(module), &zone, &visited);
   }
 
-  Handle<ObjectHashTable> exports(module->exports(), isolate);
-  ZoneVector<Handle<String>> names(&zone);
+  ExplicitHandle<ObjectHashTable> exports(module->exports(), isolate);
+  ZoneVector<ExplicitHandle<String>> names(&zone);
   names.reserve(exports->NumberOfElements());
   for (InternalIndex i : exports->IterateEntries()) {
     Object key;
@@ -316,13 +316,13 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
 
   // Sort them alphabetically.
   std::sort(names.begin(), names.end(),
-            [&isolate](Handle<String> a, Handle<String> b) {
+            [&isolate](ExplicitHandle<String> a, ExplicitHandle<String> b) {
               return String::Compare(isolate, a, b) ==
                      ComparisonResult::kLessThan;
             });
 
   // Create the namespace object (initially empty).
-  Handle<JSModuleNamespace> ns = isolate->factory()->NewJSModuleNamespace();
+  ExplicitHandle<JSModuleNamespace> ns = isolate->factory()->NewJSModuleNamespace();
   ns->set_module(*module);
   module->set_module_namespace(*ns);
 
@@ -355,25 +355,25 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
   //   Turbofan can use this for inlining the access.
   JSObject::OptimizeAsPrototype(ns);
 
-  Handle<PrototypeInfo> proto_info =
-      Map::GetOrCreatePrototypeInfo(Handle<JSObject>::cast(ns), isolate);
+  ExplicitHandle<PrototypeInfo> proto_info =
+      Map::GetOrCreatePrototypeInfo(ExplicitHandle<JSObject>::cast(ns), isolate);
   proto_info->set_module_namespace(*ns);
   return ns;
 }
 
-bool JSModuleNamespace::HasExport(Isolate* isolate, Handle<String> name) {
-  Handle<Object> object(module()->exports()->Lookup(name), isolate);
+bool JSModuleNamespace::HasExport(Isolate* isolate, ExplicitHandle<String> name) {
+  ExplicitHandle<Object> object(module()->exports()->Lookup(name), isolate);
   return !IsTheHole(*object, isolate);
 }
 
-MaybeHandle<Object> JSModuleNamespace::GetExport(Isolate* isolate,
-                                                 Handle<String> name) {
-  Handle<Object> object(module()->exports()->Lookup(name), isolate);
+MaybeExplicitHandle<Object> JSModuleNamespace::GetExport(Isolate* isolate,
+                                                 ExplicitHandle<String> name) {
+  ExplicitHandle<Object> object(module()->exports()->Lookup(name), isolate);
   if (IsTheHole(*object, isolate)) {
     return isolate->factory()->undefined_value();
   }
 
-  Handle<Object> value(Cell::cast(*object)->value(), isolate);
+  ExplicitHandle<Object> value(Cell::cast(*object)->value(), isolate);
   if (IsTheHole(*value, isolate)) {
     // According to https://tc39.es/ecma262/#sec-InnerModuleLinking
     // step 10 and
@@ -392,16 +392,16 @@ MaybeHandle<Object> JSModuleNamespace::GetExport(Isolate* isolate,
 
 Maybe<PropertyAttributes> JSModuleNamespace::GetPropertyAttributes(
     LookupIterator* it) {
-  Handle<JSModuleNamespace> object = it->GetHolder<JSModuleNamespace>();
-  Handle<String> name = Handle<String>::cast(it->GetName());
+  ExplicitHandle<JSModuleNamespace> object = it->GetHolder<JSModuleNamespace>();
+  ExplicitHandle<String> name = ExplicitHandle<String>::cast(it->GetName());
   DCHECK_EQ(it->state(), LookupIterator::ACCESSOR);
 
   Isolate* isolate = it->isolate();
 
-  Handle<Object> lookup(object->module()->exports()->Lookup(name), isolate);
+  ExplicitHandle<Object> lookup(object->module()->exports()->Lookup(name), isolate);
   if (IsTheHole(*lookup, isolate)) return Just(ABSENT);
 
-  Handle<Object> value(Handle<Cell>::cast(lookup)->value(), isolate);
+  ExplicitHandle<Object> value(Handle<Cell>::cast(lookup)->value(), isolate);
   if (IsTheHole(*value, isolate)) {
     isolate->Throw(*isolate->factory()->NewReferenceError(
         MessageTemplate::kNotDefined, name));
@@ -415,7 +415,7 @@ Maybe<PropertyAttributes> JSModuleNamespace::GetPropertyAttributes(
 // https://tc39.es/ecma262/#sec-module-namespace-exotic-objects-defineownproperty-p-desc
 // static
 Maybe<bool> JSModuleNamespace::DefineOwnProperty(
-    Isolate* isolate, Handle<JSModuleNamespace> object, Handle<Object> key,
+    Isolate* isolate, ExplicitHandle<JSModuleNamespace> object, ExplicitHandle<Object> key,
     PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw) {
   // 1. If Type(P) is Symbol, return OrdinaryDefineOwnProperty(O, P, Desc).
   if (IsSymbol(*key)) {

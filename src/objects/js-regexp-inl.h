@@ -89,7 +89,7 @@ Object JSRegExp::capture_name_map() {
   return value;
 }
 
-void JSRegExp::set_capture_name_map(Handle<FixedArray> capture_name_map) {
+void JSRegExp::set_capture_name_map(DirectHandle<FixedArray> capture_name_map) {
   if (capture_name_map.is_null()) {
     SetDataAt(JSRegExp::kIrregexpCaptureNameMapIndex, Smi::zero());
   } else {

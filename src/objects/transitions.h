@@ -54,28 +54,28 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 
   // Insert a new transition into |map|'s transition array, extending it
   // as necessary. This can trigger GC.
-  static void Insert(Isolate* isolate, Handle<Map> map, Handle<Name> name,
-                     Handle<Map> target, SimpleTransitionFlag flag);
+  static void Insert(Isolate* isolate, DirectHandle<Map> map, DirectHandle<Name> name,
+                     DirectHandle<Map> target, SimpleTransitionFlag flag);
 
   Map SearchTransition(Name name, PropertyKind kind,
                        PropertyAttributes attributes);
-  static inline MaybeHandle<Map> SearchTransition(
-      Isolate* isolate, Handle<Map> map, Name name, PropertyKind kind,
+  static inline MaybeDirectHandle<Map> SearchTransition(
+      Isolate* isolate, DirectHandle<Map> map, Name name, PropertyKind kind,
       PropertyAttributes attributes);
 
   Map SearchSpecial(Symbol name);
-  static inline MaybeHandle<Map> SearchSpecial(Isolate* isolate,
-                                               Handle<Map> map, Symbol name);
+  static inline MaybeDirectHandle<Map> SearchSpecial(Isolate* isolate,
+                                               DirectHandle<Map> map, Symbol name);
 
   // Returns true for non-property transitions like elements kind, or
   // or frozen/sealed transitions.
   static bool IsSpecialTransition(ReadOnlyRoots roots, Name name);
 
   enum RequestedLocation { kAnyLocation, kFieldOnly };
-  MaybeHandle<Map> FindTransitionToDataProperty(
-      Handle<Name> name, RequestedLocation requested_location = kAnyLocation);
+  MaybeDirectHandle<Map> FindTransitionToDataProperty(
+      DirectHandle<Name> name, RequestedLocation requested_location = kAnyLocation);
 
-  MaybeHandle<Map> FindTransitionToField(Handle<Name> name) {
+  MaybeDirectHandle<Map> FindTransitionToField(DirectHandle<Name> name) {
     return FindTransitionToDataProperty(name, kFieldOnly);
   }
 
@@ -87,8 +87,8 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   void ForEachTransitionTo(Name name, const ForEachTransitionCallback& callback,
                            DisallowGarbageCollection* no_gc);
 
-  inline Handle<String> ExpectedTransitionKey();
-  inline Handle<Map> ExpectedTransitionTarget();
+  inline DirectHandle<String> ExpectedTransitionKey();
+  inline DirectHandle<Map> ExpectedTransitionTarget();
 
   int NumberOfTransitions();
   // The size of transition arrays are limited so they do not end up in large
@@ -99,7 +99,7 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   inline Map GetTarget(int transition_number);
   static inline PropertyDetails GetTargetDetails(Name name, Map target);
 
-  static bool CanHaveMoreTransitions(Isolate* isolate, Handle<Map> map);
+  static bool CanHaveMoreTransitions(Isolate* isolate, DirectHandle<Map> map);
 
   static bool IsMatchingMap(Map target, Name name, PropertyKind kind,
                             PropertyAttributes attributes);
@@ -129,18 +129,18 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   // transitions are in the form of a map where the keys are prototype objects
   // and the values are the maps they transition to.
   // PutPrototypeTransition can trigger GC.
-  static void PutPrototypeTransition(Isolate* isolate, Handle<Map>,
-                                     Handle<Object> prototype,
-                                     Handle<Map> target_map);
-  static Handle<Map> GetPrototypeTransition(Isolate* isolate, Handle<Map> map,
-                                            Handle<Object> prototype);
+  static void PutPrototypeTransition(Isolate* isolate, DirectHandle<Map>,
+                                     DirectHandle<Object> prototype,
+                                     DirectHandle<Map> target_map);
+  static DirectHandle<Map> GetPrototypeTransition(Isolate* isolate, DirectHandle<Map> map,
+                                            DirectHandle<Object> prototype);
 
   // During the first-time Map::Update and Map::TryUpdate, the migration target
   // map could be cached in the raw_transitions slot of the old map that is
   // deprecated from the map transition tree. The next time old map is updated,
   // we will check this cache slot as a shortcut to get the migration target
   // map.
-  static void SetMigrationTarget(Isolate* isolate, Handle<Map> map,
+  static void SetMigrationTarget(Isolate* isolate, DirectHandle<Map> map,
                                  Map migration_target);
   Map GetMigrationTarget();
 
@@ -153,7 +153,7 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 #endif
 #if DEBUG
   static void CheckNewTransitionsAreConsistent(Isolate* isolate,
-                                               Handle<Map> map,
+                                               DirectHandle<Map> map,
                                                Object transitions);
   bool IsConsistentWithBackPointers();
   bool IsSortedNoDuplicates();
@@ -185,30 +185,30 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   static inline Encoding GetEncoding(Isolate* isolate,
                                      MaybeObject raw_transitions);
   static inline Encoding GetEncoding(Isolate* isolate, TransitionArray array);
-  static inline Encoding GetEncoding(Isolate* isolate, Handle<Map> map);
+  static inline Encoding GetEncoding(Isolate* isolate, DirectHandle<Map> map);
 
   static inline TransitionArray GetTransitionArray(Isolate* isolate,
                                                    MaybeObject raw_transitions);
   static inline TransitionArray GetTransitionArray(Isolate* isolate,
-                                                   Handle<Map> map);
+                                                   DirectHandle<Map> map);
 
-  static inline Map GetSimpleTransition(Isolate* isolate, Handle<Map> map);
+  static inline Map GetSimpleTransition(Isolate* isolate, DirectHandle<Map> map);
   static inline Name GetSimpleTransitionKey(Map transition);
   inline PropertyDetails GetSimpleTargetDetails(Map transition);
 
   static inline Map GetTargetFromRaw(MaybeObject raw);
 
-  static void EnsureHasFullTransitionArray(Isolate* isolate, Handle<Map> map);
-  static void SetPrototypeTransitions(Isolate* isolate, Handle<Map> map,
-                                      Handle<WeakFixedArray> proto_transitions);
+  static void EnsureHasFullTransitionArray(Isolate* isolate, DirectHandle<Map> map);
+  static void SetPrototypeTransitions(Isolate* isolate, DirectHandle<Map> map,
+                                      DirectHandle<WeakFixedArray> proto_transitions);
   static WeakFixedArray GetPrototypeTransitions(Isolate* isolate,
-                                                Handle<Map> map);
+                                                DirectHandle<Map> map);
 
-  static inline void ReplaceTransitions(Isolate* isolate, Handle<Map> map,
+  static inline void ReplaceTransitions(Isolate* isolate, DirectHandle<Map> map,
                                         MaybeObject new_transitions);
   static inline void ReplaceTransitions(
-      Isolate* isolate, Handle<Map> map,
-      Handle<TransitionArray> new_transitions);
+      Isolate* isolate, DirectHandle<Map> map,
+      DirectHandle<TransitionArray> new_transitions);
 
   bool HasSimpleTransitionTo(Map map);
 
@@ -361,8 +361,8 @@ class TransitionArray : public WeakFixedArray {
   static bool CompactPrototypeTransitionArray(Isolate* isolate,
                                               WeakFixedArray array);
 
-  static Handle<WeakFixedArray> GrowPrototypeTransitionArray(
-      Handle<WeakFixedArray> array, int new_capacity, Isolate* isolate);
+  static DirectHandle<WeakFixedArray> GrowPrototypeTransitionArray(
+      DirectHandle<WeakFixedArray> array, int new_capacity, Isolate* isolate);
 
   // Compares two tuples <key, kind, attributes>, returns -1 if
   // tuple1 is "less" than tuple2, 0 if tuple1 equal to tuple2 and 1 otherwise.

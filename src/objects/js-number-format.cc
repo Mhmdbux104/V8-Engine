@@ -352,7 +352,7 @@ bool IsWellFormedCurrencyCode(const std::string& currency) {
 }
 
 // Return the style as a String.
-Handle<String> StyleAsString(Isolate* isolate, Style style) {
+DirectHandle<String> StyleAsString(Isolate* isolate, Style style) {
   switch (style) {
     case Style::PERCENT:
       return ReadOnlyRoots(isolate).percent_string_handle();
@@ -367,7 +367,7 @@ Handle<String> StyleAsString(Isolate* isolate, Style style) {
 }
 
 // Parse the 'currencyDisplay' from the skeleton.
-Handle<String> CurrencyDisplayString(Isolate* isolate,
+DirectHandle<String> CurrencyDisplayString(Isolate* isolate,
                                      const icu::UnicodeString& skeleton) {
   // Ex: skeleton as
   // "currency/TWD .00 rounding-mode-half-up unit-width-iso-code"
@@ -388,7 +388,7 @@ Handle<String> CurrencyDisplayString(Isolate* isolate,
   return ReadOnlyRoots(isolate).symbol_string_handle();
 }
 
-Handle<Object> UseGroupingFromSkeleton(Isolate* isolate,
+DirectHandle<Object> UseGroupingFromSkeleton(Isolate* isolate,
                                        const icu::UnicodeString& skeleton) {
   Factory* factory = isolate->factory();
   static const char* group = "group-";
@@ -444,7 +444,7 @@ const icu::UnicodeString JSNumberFormat::NumberingSystemFromSkeleton(
 namespace {
 
 // Return CurrencySign as string based on skeleton.
-Handle<String> CurrencySignString(Isolate* isolate,
+DirectHandle<String> CurrencySignString(Isolate* isolate,
                                   const icu::UnicodeString& skeleton) {
   // Ex: skeleton as
   // "currency/TWD .00 rounding-mode-half-up sign-accounting-always" OR
@@ -456,7 +456,7 @@ Handle<String> CurrencySignString(Isolate* isolate,
 }
 
 // Return UnitDisplay as string based on skeleton.
-Handle<String> UnitDisplayString(Isolate* isolate,
+DirectHandle<String> UnitDisplayString(Isolate* isolate,
                                  const icu::UnicodeString& skeleton) {
   // Ex: skeleton as
   // "unit/length-meter .### rounding-mode-half-up unit-width-full-name"
@@ -496,7 +496,7 @@ Notation NotationFromSkeleton(const icu::UnicodeString& skeleton) {
   return Notation::STANDARD;
 }
 
-Handle<String> NotationAsString(Isolate* isolate, Notation notation) {
+DirectHandle<String> NotationAsString(Isolate* isolate, Notation notation) {
   switch (notation) {
     case Notation::SCIENTIFIC:
       return ReadOnlyRoots(isolate).scientific_string_handle();
@@ -511,7 +511,7 @@ Handle<String> NotationAsString(Isolate* isolate, Notation notation) {
 }
 
 // Return CompactString as string based on skeleton.
-Handle<String> CompactDisplayString(Isolate* isolate,
+DirectHandle<String> CompactDisplayString(Isolate* isolate,
                                     const icu::UnicodeString& skeleton) {
   // Ex: skeleton as
   // "compact-long .### rounding-mode-half-up"
@@ -525,7 +525,7 @@ Handle<String> CompactDisplayString(Isolate* isolate,
 }
 
 // Return SignDisplay as string based on skeleton.
-Handle<String> SignDisplayString(Isolate* isolate,
+DirectHandle<String> SignDisplayString(Isolate* isolate,
                                  const icu::UnicodeString& skeleton) {
   // Ex: skeleton as
   // "currency/TWD .00 rounding-mode-half-up sign-never"
@@ -557,7 +557,7 @@ Handle<String> SignDisplayString(Isolate* isolate,
 }
 
 // Return RoundingMode as string based on skeleton.
-Handle<String> RoundingModeString(Isolate* isolate,
+DirectHandle<String> RoundingModeString(Isolate* isolate,
                                   const icu::UnicodeString& skeleton) {
   static const char* rounding_mode = "rounding-mode-";
   int32_t start = skeleton.indexOf(rounding_mode);
@@ -611,7 +611,7 @@ Handle<String> RoundingModeString(Isolate* isolate,
   return ReadOnlyRoots(isolate).halfEven_string_handle();
 }
 
-Handle<Object> RoundingIncrement(Isolate* isolate,
+DirectHandle<Object> RoundingIncrement(Isolate* isolate,
                                  const icu::UnicodeString& skeleton) {
   int32_t cur = skeleton.indexOf(u"precision-increment/");
   if (cur < 0) return isolate->factory()->NewNumberFromInt(1);
@@ -627,7 +627,7 @@ Handle<Object> RoundingIncrement(Isolate* isolate,
 }
 
 // Return RoundingPriority as string based on skeleton.
-Handle<String> RoundingPriorityString(Isolate* isolate,
+DirectHandle<String> RoundingPriorityString(Isolate* isolate,
                                       const icu::UnicodeString& skeleton) {
   int32_t found;
   // If #r or @r is followed by a SPACE or in the end of line.
@@ -648,7 +648,7 @@ Handle<String> RoundingPriorityString(Isolate* isolate,
 }
 
 // Return trailingZeroDisplay as string based on skeleton.
-Handle<String> TrailingZeroDisplayString(Isolate* isolate,
+DirectHandle<String> TrailingZeroDisplayString(Isolate* isolate,
                                          const icu::UnicodeString& skeleton) {
   int32_t found;
   if ((found = skeleton.indexOf("/w")) >= 0) {
@@ -874,8 +874,8 @@ JSNumberFormat::SetDigitOptionsToFormatter(
 
 // static
 // ecma402 #sec-intl.numberformat.prototype.resolvedoptions
-Handle<JSObject> JSNumberFormat::ResolvedOptions(
-    Isolate* isolate, Handle<JSNumberFormat> number_format) {
+DirectHandle<JSObject> JSNumberFormat::ResolvedOptions(
+    Isolate* isolate, DirectHandle<JSNumberFormat> number_format) {
   Factory* factory = isolate->factory();
 
   UErrorCode status = U_ZERO_ERROR;
@@ -885,9 +885,9 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
   DCHECK(U_SUCCESS(status));
 
   // 4. Let options be ! ObjectCreate(%ObjectPrototype%).
-  Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
+  DirectHandle<JSObject> options = factory->NewJSObject(isolate->object_function());
 
-  Handle<String> locale = Handle<String>(number_format->locale(), isolate);
+  DirectHandle<String> locale = DirectHandle<String>(number_format->locale(), isolate);
   const icu::UnicodeString numberingSystem_ustr =
       JSNumberFormat::NumberingSystemFromSkeleton(skeleton);
   // 5. For each row of Table 4, except the header row, in table order, do
@@ -918,7 +918,7 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
                                        factory->locale_string(), locale,
                                        Just(kDontThrow))
             .FromJust());
-  Handle<String> numberingSystem_string;
+  DirectHandle<String> numberingSystem_string;
   CHECK(Intl::ToString(isolate, numberingSystem_ustr)
             .ToHandle(&numberingSystem_string));
   CHECK(JSReceiver::CreateDataProperty(isolate, options,
@@ -932,7 +932,7 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
             .FromJust());
   const icu::UnicodeString currency_ustr = CurrencyFromSkeleton(skeleton);
   if (!currency_ustr.isEmpty()) {
-    Handle<String> currency_string;
+    DirectHandle<String> currency_string;
     CHECK(Intl::ToString(isolate, currency_ustr).ToHandle(&currency_string));
     CHECK(JSReceiver::CreateDataProperty(isolate, options,
                                          factory->currency_string(),
@@ -1036,15 +1036,15 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
 }
 
 // ecma402/#sec-unwrapnumberformat
-MaybeHandle<JSNumberFormat> JSNumberFormat::UnwrapNumberFormat(
-    Isolate* isolate, Handle<JSReceiver> format_holder) {
+MaybeDirectHandle<JSNumberFormat> JSNumberFormat::UnwrapNumberFormat(
+    Isolate* isolate, DirectHandle<JSReceiver> format_holder) {
   // old code copy from NumberFormat::Unwrap that has no spec comment and
   // compiled but fail unit tests.
-  Handle<Context> native_context =
-      Handle<Context>(isolate->context()->native_context(), isolate);
-  Handle<JSFunction> constructor = Handle<JSFunction>(
+  DirectHandle<Context> native_context =
+      DirectHandle<Context>(isolate->context()->native_context(), isolate);
+  DirectHandle<JSFunction> constructor = DirectHandle<JSFunction>(
       JSFunction::cast(native_context->intl_number_format_function()), isolate);
-  Handle<Object> object;
+  DirectHandle<Object> object;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, object,
       Intl::LegacyUnwrapReceiver(isolate, format_holder, constructor,
@@ -1061,26 +1061,26 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::UnwrapNumberFormat(
                     JSNumberFormat);
   }
   // 5. Return nf.
-  return Handle<JSNumberFormat>::cast(object);
+  return DirectHandle<JSNumberFormat>::cast(object);
 }
 
 // static
-MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
-                                                Handle<Map> map,
-                                                Handle<Object> locales,
-                                                Handle<Object> options_obj,
+MaybeDirectHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
+                                                DirectHandle<Map> map,
+                                                DirectHandle<Object> locales,
+                                                DirectHandle<Object> options_obj,
                                                 const char* service) {
   Factory* factory = isolate->factory();
 
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
       Intl::CanonicalizeLocaleList(isolate, locales);
-  MAYBE_RETURN(maybe_requested_locales, Handle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_requested_locales, DirectHandle<JSNumberFormat>());
   std::vector<std::string> requested_locales =
       maybe_requested_locales.FromJust();
 
   // 2. Set options to ? CoerceOptionsToObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, CoerceOptionsToObject(isolate, options_obj, service),
       JSNumberFormat);
@@ -1091,7 +1091,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   // 5. Set opt.[[localeMatcher]] to matcher.
   Maybe<Intl::MatcherOption> maybe_locale_matcher =
       Intl::GetLocaleMatcher(isolate, options, service);
-  MAYBE_RETURN(maybe_locale_matcher, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_locale_matcher, MaybeDirectHandle<JSNumberFormat>());
   Intl::MatcherOption matcher = maybe_locale_matcher.FromJust();
 
   std::unique_ptr<char[]> numbering_system_str = nullptr;
@@ -1103,7 +1103,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   // 8. If _numberingSystem_ does not match the
   //    `(3*8alphanum) *("-" (3*8alphanum))` sequence, throw a *RangeError*
   //     exception.
-  MAYBE_RETURN(maybe_numberingSystem, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_numberingSystem, MaybeDirectHandle<JSNumberFormat>());
 
   // 9. Let localeData be %NumberFormat%.[[LocaleData]].
   // 10. Let r be ResolveLocale(%NumberFormat%.[[AvailableLocales]],
@@ -1132,8 +1132,8 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
 
   // 9. Set numberFormat.[[Locale]] to r.[[locale]].
   Maybe<std::string> maybe_locale_str = Intl::ToLanguageTag(icu_locale);
-  MAYBE_RETURN(maybe_locale_str, MaybeHandle<JSNumberFormat>());
-  Handle<String> locale_str = isolate->factory()->NewStringFromAsciiChecked(
+  MAYBE_RETURN(maybe_locale_str, MaybeDirectHandle<JSNumberFormat>());
+  DirectHandle<String> locale_str = isolate->factory()->NewStringFromAsciiChecked(
       maybe_locale_str.FromJust().c_str());
 
   if (numbering_system_str != nullptr &&
@@ -1168,7 +1168,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       {"decimal", "percent", "currency", "unit"},
       {Style::DECIMAL, Style::PERCENT, Style::CURRENCY, Style::UNIT},
       Style::DECIMAL);
-  MAYBE_RETURN(maybe_style, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_style, MaybeDirectHandle<JSNumberFormat>());
   Style style = maybe_style.FromJust();
 
   // 4. Set intlObj.[[Style]] to style.
@@ -1179,7 +1179,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   const std::vector<const char*> empty_values = {};
   Maybe<bool> found_currency = GetStringOption(
       isolate, options, "currency", empty_values, service, &currency_cstr);
-  MAYBE_RETURN(found_currency, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(found_currency, MaybeDirectHandle<JSNumberFormat>());
 
   std::string currency;
   // 6. If currency is not undefined, then
@@ -1213,7 +1213,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
           {CurrencyDisplay::CODE, CurrencyDisplay::SYMBOL,
            CurrencyDisplay::NAME, CurrencyDisplay::NARROW_SYMBOL},
           CurrencyDisplay::SYMBOL);
-  MAYBE_RETURN(maybe_currency_display, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_currency_display, MaybeDirectHandle<JSNumberFormat>());
   CurrencyDisplay currency_display = maybe_currency_display.FromJust();
 
   CurrencySign currency_sign = CurrencySign::STANDARD;
@@ -1223,7 +1223,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       isolate, options, "currencySign", service, {"standard", "accounting"},
       {CurrencySign::STANDARD, CurrencySign::ACCOUNTING},
       CurrencySign::STANDARD);
-  MAYBE_RETURN(maybe_currency_sign, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_currency_sign, MaybeDirectHandle<JSNumberFormat>());
   currency_sign = maybe_currency_sign.FromJust();
 
   // 10. Let unit be ? GetOption(options, "unit", "string", undefined,
@@ -1231,7 +1231,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   std::unique_ptr<char[]> unit_cstr;
   Maybe<bool> found_unit = GetStringOption(isolate, options, "unit",
                                            empty_values, service, &unit_cstr);
-  MAYBE_RETURN(found_unit, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(found_unit, MaybeDirectHandle<JSNumberFormat>());
 
   std::pair<icu::MeasureUnit, icu::MeasureUnit> unit_pair;
   // 11. If unit is not undefined, then
@@ -1269,7 +1269,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       isolate, options, "unitDisplay", service, {"short", "narrow", "long"},
       {UnitDisplay::SHORT, UnitDisplay::NARROW, UnitDisplay::LONG},
       UnitDisplay::SHORT);
-  MAYBE_RETURN(maybe_unit_display, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_unit_display, MaybeDirectHandle<JSNumberFormat>());
   UnitDisplay unit_display = maybe_unit_display.FromJust();
 
   // 14. If style is "currency", then
@@ -1287,7 +1287,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
 
     // 14.b. Set numberFormat.[[Currency]] to currency.
     if (!currency_ustr.isEmpty()) {
-      Handle<String> currency_string;
+      DirectHandle<String> currency_string;
       ASSIGN_RETURN_ON_EXCEPTION(isolate, currency_string,
                                  Intl::ToString(isolate, currency_ustr),
                                  JSNumberFormat);
@@ -1368,7 +1368,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
           {Notation::STANDARD, Notation::SCIENTIFIC, Notation::ENGINEERING,
            Notation::COMPACT},
           Notation::STANDARD),
-      Handle<JSNumberFormat>());
+      DirectHandle<JSNumberFormat>());
   // 22. Set numberFormat.[[Notation]] to notation.
 
   // 23. Perform ? SetNumberFormatDigitOptions(numberFormat, options,
@@ -1377,7 +1377,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       Intl::SetNumberFormatDigitOptions(isolate, options, mnfd_default,
                                         mxfd_default,
                                         notation == Notation::COMPACT, service);
-  MAYBE_RETURN(maybe_digit_options, Handle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_digit_options, DirectHandle<JSNumberFormat>());
   Intl::NumberFormatDigitOptions digit_options = maybe_digit_options.FromJust();
 
   // 13. If roundingIncrement is not 1, set mxfdDefault to mnfdDefault.
@@ -1396,7 +1396,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   Maybe<CompactDisplay> maybe_compact_display = GetStringOption<CompactDisplay>(
       isolate, options, "compactDisplay", service, {"short", "long"},
       {CompactDisplay::SHORT, CompactDisplay::LONG}, CompactDisplay::SHORT);
-  MAYBE_RETURN(maybe_compact_display, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_compact_display, MaybeDirectHandle<JSNumberFormat>());
   CompactDisplay compact_display = maybe_compact_display.FromJust();
 
   // The default notation in ICU is Simple, which mapped from STANDARD
@@ -1424,7 +1424,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       UseGrouping::ALWAYS,    // trueValue
       UseGrouping::OFF,       // falseValue
       default_use_grouping);  // fallbackValue
-  MAYBE_RETURN(maybe_use_grouping, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_use_grouping, MaybeDirectHandle<JSNumberFormat>());
   UseGrouping use_grouping = maybe_use_grouping.FromJust();
   // 31. Set numberFormat.[[UseGrouping]] to useGrouping.
   if (use_grouping != UseGrouping::AUTO) {
@@ -1440,7 +1440,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       {SignDisplay::AUTO, SignDisplay::NEVER, SignDisplay::ALWAYS,
        SignDisplay::EXCEPT_ZERO, SignDisplay::NEGATIVE},
       SignDisplay::AUTO);
-  MAYBE_RETURN(maybe_sign_display, MaybeHandle<JSNumberFormat>());
+  MAYBE_RETURN(maybe_sign_display, MaybeDirectHandle<JSNumberFormat>());
   SignDisplay sign_display = maybe_sign_display.FromJust();
 
   // 33. Set numberFormat.[[SignDisplay]] to signDisplay.
@@ -1468,13 +1468,13 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   //
   icu::number::LocalizedNumberFormatter fmt = settings.locale(icu_locale);
 
-  Handle<Managed<icu::number::LocalizedNumberFormatter>>
+  DirectHandle<Managed<icu::number::LocalizedNumberFormatter>>
       managed_number_formatter =
           Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
               isolate, 0, new icu::number::LocalizedNumberFormatter(fmt));
 
   // Now all properties are ready, so we can allocate the result object.
-  Handle<JSNumberFormat> number_format = Handle<JSNumberFormat>::cast(
+  DirectHandle<JSNumberFormat> number_format = DirectHandle<JSNumberFormat>::cast(
       isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
   DisallowGarbageCollection no_gc;
   number_format->set_locale(*locale_str);
@@ -1491,7 +1491,7 @@ namespace {
 icu::number::FormattedNumber FormatDecimalString(
     Isolate* isolate,
     const icu::number::LocalizedNumberFormatter& number_format,
-    Handle<String> string, UErrorCode& status) {
+    DirectHandle<String> string, UErrorCode& status) {
   string = String::Flatten(isolate, string);
   DisallowGarbageCollection no_gc;
   const String::FlatContent& flat = string->GetFlatContent(no_gc);
@@ -1509,29 +1509,29 @@ icu::number::FormattedNumber FormatDecimalString(
 
 bool IntlMathematicalValue::IsNaN() const { return i::IsNaN(*value_); }
 
-MaybeHandle<String> IntlMathematicalValue::ToString(Isolate* isolate) const {
-  Handle<String> string;
+MaybeDirectHandle<String> IntlMathematicalValue::ToString(Isolate* isolate) const {
+  DirectHandle<String> string;
   if (IsNumber(*value_)) {
     return isolate->factory()->NumberToString(value_);
   }
   if (IsBigInt(*value_)) {
-    return BigInt::ToString(isolate, Handle<BigInt>::cast(value_));
+    return BigInt::ToString(isolate, DirectHandle<BigInt>::cast(value_));
   }
   DCHECK(IsString(*value_));
-  return Handle<String>::cast(value_);
+  return DirectHandle<String>::cast(value_);
 }
 
 namespace {
 Maybe<icu::number::FormattedNumber> IcuFormatNumber(
     Isolate* isolate,
     const icu::number::LocalizedNumberFormatter& number_format,
-    Handle<Object> numeric_obj) {
+    DirectHandle<Object> numeric_obj) {
   icu::number::FormattedNumber formatted;
   // If it is BigInt, handle it differently.
   UErrorCode status = U_ZERO_ERROR;
   if (IsBigInt(*numeric_obj)) {
-    Handle<BigInt> big_int = Handle<BigInt>::cast(numeric_obj);
-    Handle<String> big_int_string;
+    DirectHandle<BigInt> big_int = DirectHandle<BigInt>::cast(numeric_obj);
+    DirectHandle<String> big_int_string;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, big_int_string,
                                      BigInt::ToString(isolate, big_int),
                                      Nothing<icu::number::FormattedNumber>());
@@ -1547,8 +1547,8 @@ Maybe<icu::number::FormattedNumber> IcuFormatNumber(
     if (IsString(*numeric_obj)) {
       // TODO(ftang) Correct the handling of string after the resolution of
       // https://github.com/tc39/proposal-intl-numberformat-v3/pull/82
-      Handle<String> string =
-          String::Flatten(isolate, Handle<String>::cast(numeric_obj));
+      DirectHandle<String> string =
+          String::Flatten(isolate, DirectHandle<String>::cast(numeric_obj));
       DisallowGarbageCollection no_gc;
       const String::FlatContent& flat = string->GetFlatContent(no_gc);
       int32_t length = string->length();
@@ -1589,7 +1589,7 @@ Maybe<icu::number::FormattedNumber> IntlMathematicalValue::FormatNumeric(
     const icu::number::LocalizedNumberFormatter& number_format,
     const IntlMathematicalValue& x) {
   if (IsString(*x.value_)) {
-    Handle<String> string;
+    DirectHandle<String> string;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, string, x.ToString(isolate),
                                      Nothing<icu::number::FormattedNumber>());
     UErrorCode status = U_ZERO_ERROR;
@@ -1657,8 +1657,8 @@ std::pair<int, int> FindLeadingAndTrailingWhiteSpaceOrLineTerminator(
   return std::make_pair(leading_end, trailing_start);
 }
 
-Handle<String> TrimWhiteSpaceOrLineTerminator(Isolate* isolate,
-                                              Handle<String> string) {
+DirectHandle<String> TrimWhiteSpaceOrLineTerminator(Isolate* isolate,
+                                              DirectHandle<String> string) {
   string = String::Flatten(isolate, string);
   std::pair<int, int> whitespace_offsets;
   {
@@ -1684,14 +1684,14 @@ Handle<String> TrimWhiteSpaceOrLineTerminator(Isolate* isolate,
 
 // #sec-tointlmathematicalvalue
 Maybe<IntlMathematicalValue> IntlMathematicalValue::From(Isolate* isolate,
-                                                         Handle<Object> value) {
+                                                         DirectHandle<Object> value) {
   Factory* factory = isolate->factory();
   // 1. Let primValue be ? ToPrimitive(value, number).
-  Handle<Object> prim_value;
+  DirectHandle<Object> prim_value;
   if (IsJSReceiver(*value)) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, prim_value,
-        JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(value),
+        JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(value),
                                 ToPrimitiveHint::kNumber),
         Nothing<IntlMathematicalValue>());
   } else {
@@ -1702,11 +1702,11 @@ Maybe<IntlMathematicalValue> IntlMathematicalValue::From(Isolate* isolate,
   // primValue.
   if (IsBigInt(*prim_value)) {
     result.value_ = prim_value;
-    result.approx_ = Handle<BigInt>::cast(prim_value)->AsInt64();
+    result.approx_ = DirectHandle<BigInt>::cast(prim_value)->AsInt64();
     return Just(result);
   }
   if (IsOddball(*prim_value)) {
-    prim_value = Oddball::ToNumber(isolate, Handle<Oddball>::cast(prim_value));
+    prim_value = Oddball::ToNumber(isolate, DirectHandle<Oddball>::cast(prim_value));
   }
   if (IsNumber(*prim_value)) {
     result.value_ = prim_value;
@@ -1721,7 +1721,7 @@ Maybe<IntlMathematicalValue> IntlMathematicalValue::From(Isolate* isolate,
     result.approx_ = Object::Number(*result.value_);
     return Just(result);
   }
-  Handle<String> string = Handle<String>::cast(prim_value);
+  DirectHandle<String> string = DirectHandle<String>::cast(prim_value);
 
   string = TrimWhiteSpaceOrLineTerminator(isolate, string);
   if (string->length() == 0) {
@@ -1742,7 +1742,7 @@ Maybe<IntlMathematicalValue> IntlMathematicalValue::From(Isolate* isolate,
         return Just(result);
       }
       // Otherwise return the BigInt
-      MaybeHandle<BigInt> maybe_bigint = StringToBigInt(isolate, string);
+      MaybeDirectHandle<BigInt> maybe_bigint = StringToBigInt(isolate, string);
       // If the parsing of BigInt fail, return nan
       if (maybe_bigint.is_null()) {
         isolate->clear_pending_exception();
@@ -1781,7 +1781,7 @@ Maybe<icu::Formattable> IntlMathematicalValue::ToFormattable(
   if (IsNumber(*value_)) {
     return Just(icu::Formattable(approx_));
   }
-  Handle<String> string;
+  DirectHandle<String> string;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, string, ToString(isolate),
                                    Nothing<icu::Formattable>());
   UErrorCode status = U_ZERO_ERROR;
@@ -1916,7 +1916,7 @@ std::vector<NumberFormatSpan> FlattenRegionsToParts(
 namespace {
 Maybe<int> ConstructParts(Isolate* isolate,
                           const icu::FormattedValue& formatted,
-                          Handle<JSArray> result, int start_index,
+                          DirectHandle<JSArray> result, int start_index,
                           bool style_is_unit, bool is_nan, bool output_source,
                           bool output_unit, Handle<String> unit) {
   UErrorCode status = U_ZERO_ERROR;
@@ -1956,7 +1956,7 @@ Maybe<int> ConstructParts(Isolate* isolate,
 
   for (auto it = parts.begin(); it < parts.end(); it++) {
     NumberFormatSpan part = *it;
-    Handle<String> field_type_string = isolate->factory()->literal_string();
+    DirectHandle<String> field_type_string = isolate->factory()->literal_string();
     if (part.field_id != -1) {
       if (style_is_unit && static_cast<UNumberFormatFields>(part.field_id) ==
                                UNUM_PERCENT_FIELD) {
@@ -1967,7 +1967,7 @@ Maybe<int> ConstructParts(Isolate* isolate,
             Intl::NumberFieldToType(isolate, part, formatted_text, is_nan);
       }
     }
-    Handle<String> substring;
+    DirectHandle<String> substring;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, substring,
         Intl::ToString(isolate, formatted_text, part.begin_pos, part.end_pos),
@@ -2006,24 +2006,24 @@ Maybe<int> Intl::AddNumberElements(Isolate* isolate,
 namespace {
 
 // #sec-partitionnumberrangepattern
-template <typename T, MaybeHandle<T> (*F)(
+template <typename T, MaybeDirectHandle<T> (*F)(
                           Isolate*, const icu::FormattedValue&,
                           const icu::number::LocalizedNumberFormatter&, bool)>
-MaybeHandle<T> PartitionNumberRangePattern(Isolate* isolate,
-                                           Handle<JSNumberFormat> number_format,
-                                           Handle<Object> start,
-                                           Handle<Object> end,
+MaybeDirectHandle<T> PartitionNumberRangePattern(Isolate* isolate,
+                                           DirectHandle<JSNumberFormat> number_format,
+                                           DirectHandle<Object> start,
+                                           DirectHandle<Object> end,
                                            const char* func_name) {
   Factory* factory = isolate->factory();
   // 4. Let x be ? ToIntlMathematicalValue(start).
   IntlMathematicalValue x;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, x, IntlMathematicalValue::From(isolate, start), Handle<T>());
+      isolate, x, IntlMathematicalValue::From(isolate, start), DirectHandle<T>());
 
   // 5. Let y be ? ToIntlMathematicalValue(end).
   IntlMathematicalValue y;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, y, IntlMathematicalValue::From(isolate, end), Handle<T>());
+      isolate, y, IntlMathematicalValue::From(isolate, end), DirectHandle<T>());
 
   // 1. If x is not-a-number or y is not-a-number, throw a RangeError exception.
   if (x.IsNaN()) {
@@ -2031,28 +2031,28 @@ MaybeHandle<T> PartitionNumberRangePattern(Isolate* isolate,
         isolate,
         NewRangeError(MessageTemplate::kInvalid,
                       factory->NewStringFromStaticChars("start"), start),
-        MaybeHandle<T>());
+        MaybeDirectHandle<T>());
   }
   if (y.IsNaN()) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
         NewRangeError(MessageTemplate::kInvalid,
                       factory->NewStringFromStaticChars("end"), end),
-        MaybeHandle<T>());
+        MaybeDirectHandle<T>());
   }
 
   Maybe<icu::number::LocalizedNumberRangeFormatter> maybe_range_formatter =
       JSNumberFormat::GetRangeFormatter(
           isolate, number_format->locale(),
           *number_format->icu_number_formatter()->raw());
-  MAYBE_RETURN(maybe_range_formatter, MaybeHandle<T>());
+  MAYBE_RETURN(maybe_range_formatter, MaybeDirectHandle<T>());
 
   icu::number::LocalizedNumberRangeFormatter nrfmt =
       maybe_range_formatter.FromJust();
 
   Maybe<icu::number::FormattedNumberRange> maybe_formatted =
       IntlMathematicalValue::FormatRange(isolate, nrfmt, x, y);
-  MAYBE_RETURN(maybe_formatted, Handle<T>());
+  MAYBE_RETURN(maybe_formatted, DirectHandle<T>());
   icu::number::FormattedNumberRange formatted =
       std::move(maybe_formatted).FromJust();
 
@@ -2060,7 +2060,7 @@ MaybeHandle<T> PartitionNumberRangePattern(Isolate* isolate,
            false /* is_nan */);
 }
 
-MaybeHandle<String> FormatToString(Isolate* isolate,
+MaybeDirectHandle<String> FormatToString(Isolate* isolate,
                                    const icu::FormattedValue& formatted,
                                    const icu::number::LocalizedNumberFormatter&,
                                    bool) {
@@ -2072,7 +2072,7 @@ MaybeHandle<String> FormatToString(Isolate* isolate,
   return Intl::ToString(isolate, result);
 }
 
-MaybeHandle<JSArray> FormatToJSArray(
+MaybeDirectHandle<JSArray> FormatToJSArray(
     Isolate* isolate, const icu::FormattedValue& formatted,
     const icu::number::LocalizedNumberFormatter& nfmt, bool is_nan,
     bool output_source) {
@@ -2081,20 +2081,20 @@ MaybeHandle<JSArray> FormatToJSArray(
   CHECK(U_SUCCESS(status));
 
   Factory* factory = isolate->factory();
-  Handle<JSArray> result = factory->NewJSArray(0);
+  DirectHandle<JSArray> result = factory->NewJSArray(0);
 
   int format_to_parts;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, format_to_parts,
       ConstructParts(isolate, formatted, result, 0, is_unit, is_nan,
                      output_source, false, Handle<String>()),
-      Handle<JSArray>());
+      DirectHandle<JSArray>());
   USE(format_to_parts);
 
   return result;
 }
 
-MaybeHandle<JSArray> FormatRangeToJSArray(
+MaybeDirectHandle<JSArray> FormatRangeToJSArray(
     Isolate* isolate, const icu::FormattedValue& formatted,
     const icu::number::LocalizedNumberFormatter& nfmt, bool is_nan) {
   return FormatToJSArray(isolate, formatted, nfmt, is_nan, true);
@@ -2122,21 +2122,21 @@ JSNumberFormat::GetRangeFormatter(
   return Just(range_formatter);
 }
 
-MaybeHandle<String> JSNumberFormat::FormatNumeric(
+MaybeDirectHandle<String> JSNumberFormat::FormatNumeric(
     Isolate* isolate,
     const icu::number::LocalizedNumberFormatter& number_format,
-    Handle<Object> numeric_obj) {
+    DirectHandle<Object> numeric_obj) {
   Maybe<icu::number::FormattedNumber> maybe_format =
       IcuFormatNumber(isolate, number_format, numeric_obj);
-  MAYBE_RETURN(maybe_format, Handle<String>());
+  MAYBE_RETURN(maybe_format, DirectHandle<String>());
   icu::number::FormattedNumber formatted = std::move(maybe_format).FromJust();
 
   return FormatToString(isolate, formatted, number_format, IsNaN(*numeric_obj));
 }
 
-MaybeHandle<String> JSNumberFormat::NumberFormatFunction(
-    Isolate* isolate, Handle<JSNumberFormat> number_format,
-    Handle<Object> value) {
+MaybeDirectHandle<String> JSNumberFormat::NumberFormatFunction(
+    Isolate* isolate, DirectHandle<JSNumberFormat> number_format,
+    DirectHandle<Object> value) {
   icu::number::LocalizedNumberFormatter* fmt =
       number_format->icu_number_formatter()->raw();
   CHECK_NOT_NULL(fmt);
@@ -2145,32 +2145,32 @@ MaybeHandle<String> JSNumberFormat::NumberFormatFunction(
   IntlMathematicalValue x;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, x, IntlMathematicalValue::From(isolate, value),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 5. Return FormatNumeric(nf, x).
   Maybe<icu::number::FormattedNumber> maybe_formatted =
       IntlMathematicalValue::FormatNumeric(isolate, *fmt, x);
-  MAYBE_RETURN(maybe_formatted, Handle<String>());
+  MAYBE_RETURN(maybe_formatted, DirectHandle<String>());
   icu::number::FormattedNumber formatted =
       std::move(maybe_formatted).FromJust();
 
   return FormatToString(isolate, formatted, *fmt, x.IsNaN());
 }
 
-MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
-    Isolate* isolate, Handle<JSNumberFormat> number_format,
-    Handle<Object> numeric_obj) {
+MaybeDirectHandle<JSArray> JSNumberFormat::FormatToParts(
+    Isolate* isolate, DirectHandle<JSNumberFormat> number_format,
+    DirectHandle<Object> numeric_obj) {
   icu::number::LocalizedNumberFormatter* fmt =
       number_format->icu_number_formatter()->raw();
   DCHECK_NOT_NULL(fmt);
   IntlMathematicalValue value;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, value, IntlMathematicalValue::From(isolate, numeric_obj),
-      Handle<JSArray>());
+      DirectHandle<JSArray>());
 
   Maybe<icu::number::FormattedNumber> maybe_formatted =
       IntlMathematicalValue::FormatNumeric(isolate, *fmt, value);
-  MAYBE_RETURN(maybe_formatted, Handle<JSArray>());
+  MAYBE_RETURN(maybe_formatted, DirectHandle<JSArray>());
   icu::number::FormattedNumber formatted =
       std::move(maybe_formatted).FromJust();
 

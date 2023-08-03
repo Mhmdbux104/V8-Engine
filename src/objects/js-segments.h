@@ -32,20 +32,20 @@ namespace internal {
 class JSSegments : public TorqueGeneratedJSSegments<JSSegments, JSObject> {
  public:
   // ecma402 #sec-createsegmentsobject
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSSegments> Create(
-      Isolate* isolate, Handle<JSSegmenter> segmenter, Handle<String> string);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSSegments> Create(
+      Isolate* isolate, DirectHandle<JSSegmenter> segmenter, DirectHandle<String> string);
 
   // ecma402 #sec-%segmentsprototype%.containing
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> Containing(
-      Isolate* isolate, Handle<JSSegments> segments_holder, double n);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> Containing(
+      Isolate* isolate, DirectHandle<JSSegments> segments_holder, double n);
 
   // ecma402 #sec-createsegmentdataobject
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> CreateSegmentDataObject(
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> CreateSegmentDataObject(
       Isolate* isolate, JSSegmenter::Granularity granularity,
       icu::BreakIterator* break_iterator, const icu::UnicodeString& string,
       int32_t start_index, int32_t end_index);
 
-  Handle<String> GranularityAsString(Isolate* isolate) const;
+  DirectHandle<String> GranularityAsString(Isolate* isolate) const;
 
   // SegmentIterator accessors.
   DECL_ACCESSORS(icu_break_iterator, Managed<icu::BreakIterator>)

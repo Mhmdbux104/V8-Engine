@@ -22,51 +22,51 @@
 namespace v8 {
 namespace internal {
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               Handle<Name> name, Configuration configuration)
+LookupIterator::LookupIterator(Isolate* isolate, DirectHandle<Object> receiver,
+                               DirectHandle<Name> name, Configuration configuration)
     : LookupIterator(isolate, receiver, name, kInvalidIndex, receiver,
                      configuration) {}
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               Handle<Name> name,
-                               Handle<Object> lookup_start_object,
+LookupIterator::LookupIterator(Isolate* isolate, DirectHandle<Object> receiver,
+                               DirectHandle<Name> name,
+                               DirectHandle<Object> lookup_start_object,
                                Configuration configuration)
     : LookupIterator(isolate, receiver, name, kInvalidIndex,
                      lookup_start_object, configuration) {}
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
+LookupIterator::LookupIterator(Isolate* isolate, DirectHandle<Object> receiver,
                                size_t index, Configuration configuration)
-    : LookupIterator(isolate, receiver, Handle<Name>(), index, receiver,
+    : LookupIterator(isolate, receiver, DirectHandle<Name>(), index, receiver,
                      configuration) {
   DCHECK_NE(index, kInvalidIndex);
 }
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               size_t index, Handle<Object> lookup_start_object,
+LookupIterator::LookupIterator(Isolate* isolate, DirectHandle<Object> receiver,
+                               size_t index, DirectHandle<Object> lookup_start_object,
                                Configuration configuration)
-    : LookupIterator(isolate, receiver, Handle<Name>(), index,
+    : LookupIterator(isolate, receiver, DirectHandle<Name>(), index,
                      lookup_start_object, configuration) {
   DCHECK_NE(index, kInvalidIndex);
 }
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
+LookupIterator::LookupIterator(Isolate* isolate, DirectHandle<Object> receiver,
                                const PropertyKey& key,
                                Configuration configuration)
     : LookupIterator(isolate, receiver, key.name(), key.index(), receiver,
                      configuration) {}
 
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
+LookupIterator::LookupIterator(Isolate* isolate, DirectHandle<Object> receiver,
                                const PropertyKey& key,
-                               Handle<Object> lookup_start_object,
+                               DirectHandle<Object> lookup_start_object,
                                Configuration configuration)
     : LookupIterator(isolate, receiver, key.name(), key.index(),
                      lookup_start_object, configuration) {}
 
 // This private constructor is the central bottleneck that all the other
 // constructors use.
-LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               Handle<Name> name, size_t index,
-                               Handle<Object> lookup_start_object,
+LookupIterator::LookupIterator(Isolate* isolate, DirectHandle<Object> receiver,
+                               DirectHandle<Name> name, size_t index,
+                               DirectHandle<Object> lookup_start_object,
                                Configuration configuration)
     : configuration_(ComputeConfiguration(isolate, configuration, name)),
       isolate_(isolate),
@@ -89,7 +89,7 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
       name_ = isolate->factory()->InternalizeName(name_);
     } else if (!name_.is_null() && !IsInternalizedString(*name_)) {
       // Maintain the invariant that if name_ is present, it is internalized.
-      name_ = Handle<Name>();
+      name_ = DirectHandle<Name>();
     }
     Start<true>();
   } else {
@@ -113,7 +113,7 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
 }
 
 LookupIterator::LookupIterator(Isolate* isolate, Configuration configuration,
-                               Handle<Object> receiver, Handle<Symbol> name)
+                               DirectHandle<Object> receiver, DirectHandle<Symbol> name)
     : configuration_(configuration),
       isolate_(isolate),
       name_(name),
@@ -146,7 +146,7 @@ PropertyKey::PropertyKey(Isolate* isolate, double index) {
 #endif
 }
 
-PropertyKey::PropertyKey(Isolate* isolate, Handle<Name> name, size_t index)
+PropertyKey::PropertyKey(Isolate* isolate, DirectHandle<Name> name, size_t index)
     : name_(name), index_(index) {
   DCHECK_IMPLIES(index_ == LookupIterator::kInvalidIndex, !name_.is_null());
 #if V8_TARGET_ARCH_32_BIT
@@ -169,7 +169,7 @@ PropertyKey::PropertyKey(Isolate* isolate, Handle<Name> name, size_t index)
 #endif
 }
 
-PropertyKey::PropertyKey(Isolate* isolate, Handle<Name> name) {
+PropertyKey::PropertyKey(Isolate* isolate, DirectHandle<Name> name) {
   if (name->AsIntegerIndex(&index_)) {
     name_ = name;
   } else {
@@ -178,7 +178,7 @@ PropertyKey::PropertyKey(Isolate* isolate, Handle<Name> name) {
   }
 }
 
-PropertyKey::PropertyKey(Isolate* isolate, Handle<Object> valid_key) {
+PropertyKey::PropertyKey(Isolate* isolate, DirectHandle<Object> valid_key) {
   DCHECK(IsName(*valid_key) || IsNumber(*valid_key));
   if (Object::ToIntegerIndex(*valid_key, &index_)) return;
   if (IsNumber(*valid_key)) {
@@ -186,7 +186,7 @@ PropertyKey::PropertyKey(Isolate* isolate, Handle<Object> valid_key) {
     valid_key = isolate->factory()->NumberToString(valid_key);
   }
   DCHECK(IsName(*valid_key));
-  name_ = Handle<Name>::cast(valid_key);
+  name_ = DirectHandle<Name>::cast(valid_key);
   if (!name_->AsIntegerIndex(&index_)) {
     index_ = LookupIterator::kInvalidIndex;
     name_ = isolate->factory()->InternalizeName(name_);
@@ -197,7 +197,7 @@ bool PropertyKey::is_element() const {
   return index_ != LookupIterator::kInvalidIndex;
 }
 
-Handle<Name> PropertyKey::GetName(Isolate* isolate) {
+DirectHandle<Name> PropertyKey::GetName(Isolate* isolate) {
   if (name_.is_null()) {
     DCHECK(is_element());
     name_ = isolate->factory()->SizeToString(index_);
@@ -205,12 +205,12 @@ Handle<Name> PropertyKey::GetName(Isolate* isolate) {
   return name_;
 }
 
-Handle<Name> LookupIterator::name() const {
+DirectHandle<Name> LookupIterator::name() const {
   DCHECK_IMPLIES(!holder_.is_null(), !IsElement(*holder_));
   return name_;
 }
 
-Handle<Name> LookupIterator::GetName() {
+DirectHandle<Name> LookupIterator::GetName() {
   if (name_.is_null()) {
     DCHECK(IsElement());
     name_ = factory()->SizeToString(index_);
@@ -236,23 +236,23 @@ bool LookupIterator::is_dictionary_holder() const {
   return !holder_->HasFastProperties(isolate_);
 }
 
-Handle<Map> LookupIterator::transition_map() const {
+DirectHandle<Map> LookupIterator::transition_map() const {
   DCHECK_EQ(TRANSITION, state_);
-  return Handle<Map>::cast(transition_);
+  return DirectHandle<Map>::cast(transition_);
 }
 
-Handle<PropertyCell> LookupIterator::transition_cell() const {
+DirectHandle<PropertyCell> LookupIterator::transition_cell() const {
   DCHECK_EQ(TRANSITION, state_);
-  return Handle<PropertyCell>::cast(transition_);
+  return DirectHandle<PropertyCell>::cast(transition_);
 }
 
 template <class T>
-Handle<T> LookupIterator::GetHolder() const {
+DirectHandle<T> LookupIterator::GetHolder() const {
   DCHECK(IsFound());
-  return Handle<T>::cast(holder_);
+  return DirectHandle<T>::cast(holder_);
 }
 
-bool LookupIterator::ExtendingNonExtensible(Handle<JSReceiver> receiver) {
+bool LookupIterator::ExtendingNonExtensible(DirectHandle<JSReceiver> receiver) {
   DCHECK(receiver.is_identical_to(GetStoreTarget<JSReceiver>()));
   // Shared objects have fixed layout. No properties may be added to them, not
   // even private symbols.
@@ -270,8 +270,8 @@ bool LookupIterator::IsCacheableTransition() {
 }
 
 // static
-void LookupIterator::UpdateProtector(Isolate* isolate, Handle<Object> receiver,
-                                     Handle<Name> name) {
+void LookupIterator::UpdateProtector(Isolate* isolate, DirectHandle<Object> receiver,
+                                     DirectHandle<Name> name) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kUpdateProtector);
   DCHECK(IsInternalizedString(*name) || IsSymbol(*name));
 
@@ -319,24 +319,24 @@ InternalIndex LookupIterator::dictionary_entry() const {
 
 // static
 LookupIterator::Configuration LookupIterator::ComputeConfiguration(
-    Isolate* isolate, Configuration configuration, Handle<Name> name) {
+    Isolate* isolate, Configuration configuration, DirectHandle<Name> name) {
   return (!name.is_null() && name->IsPrivate(isolate)) ? OWN_SKIP_INTERCEPTOR
                                                        : configuration;
 }
 
 // static
-MaybeHandle<JSReceiver> LookupIterator::GetRoot(
-    Isolate* isolate, Handle<Object> lookup_start_object, size_t index,
+MaybeDirectHandle<JSReceiver> LookupIterator::GetRoot(
+    Isolate* isolate, DirectHandle<Object> lookup_start_object, size_t index,
     Configuration configuration) {
   if (IsJSReceiver(*lookup_start_object, isolate)) {
-    return Handle<JSReceiver>::cast(lookup_start_object);
+    return DirectHandle<JSReceiver>::cast(lookup_start_object);
   }
   return GetRootForNonJSReceiver(isolate, lookup_start_object, index,
                                  configuration);
 }
 
 template <class T>
-Handle<T> LookupIterator::GetStoreTarget() const {
+DirectHandle<T> LookupIterator::GetStoreTarget() const {
   DCHECK(IsJSReceiver(*receiver_, isolate_));
   if (IsJSGlobalProxy(*receiver_, isolate_)) {
     HeapObject prototype =
@@ -345,7 +345,7 @@ Handle<T> LookupIterator::GetStoreTarget() const {
       return handle(JSGlobalObject::cast(prototype), isolate_);
     }
   }
-  return Handle<T>::cast(receiver_);
+  return DirectHandle<T>::cast(receiver_);
 }
 
 template <bool is_element>
@@ -357,7 +357,7 @@ InterceptorInfo LookupIterator::GetInterceptor(JSObject holder) const {
   }
 }
 
-inline Handle<InterceptorInfo> LookupIterator::GetInterceptor() const {
+inline DirectHandle<InterceptorInfo> LookupIterator::GetInterceptor() const {
   DCHECK_EQ(INTERCEPTOR, state_);
   JSObject holder = JSObject::cast(*holder_);
   InterceptorInfo result = IsElement(holder) ? GetInterceptor<true>(holder)

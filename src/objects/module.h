@@ -72,18 +72,18 @@ class Module : public TorqueGeneratedModule<Module, HeapObject> {
   // otherwise. (In the case where the callback throws an exception, that
   // exception is propagated.)
   static V8_WARN_UNUSED_RESULT bool Instantiate(
-      Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
+      Isolate* isolate, ExplicitHandle<Module> module, v8::Local<v8::Context> context,
       v8::Module::ResolveModuleCallback callback,
       DeprecatedResolveCallback callback_without_import_assertions);
 
   // Implementation of spec operation ModuleEvaluation.
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Object> Evaluate(
       Isolate* isolate, Handle<Module> module);
 
   // Get the namespace object for [module].  If it doesn't exist yet, it is
   // created.
-  static Handle<JSModuleNamespace> GetModuleNamespace(Isolate* isolate,
-                                                      Handle<Module> module);
+  static ExplicitHandle<JSModuleNamespace> GetModuleNamespace(Isolate* isolate,
+                                                      ExplicitHandle<Module> module);
 
   using BodyDescriptor =
       FixedBodyDescriptor<kExportsOffset, kHeaderSize, kHeaderSize>;
@@ -102,24 +102,24 @@ class Module : public TorqueGeneratedModule<Module, HeapObject> {
   // [must_resolve] is false, a null result may or may not indicate an
   // exception (so check manually!).
   class ResolveSet;
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Cell> ResolveExport(
-      Isolate* isolate, Handle<Module> module, Handle<String> module_specifier,
-      Handle<String> export_name, MessageLocation loc, bool must_resolve,
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Cell> ResolveExport(
+      Isolate* isolate, Handle<Module> module, ExplicitHandle<String> module_specifier,
+      ExplicitHandle<String> export_name, MessageLocation loc, bool must_resolve,
       ResolveSet* resolve_set);
 
   static V8_WARN_UNUSED_RESULT bool PrepareInstantiate(
-      Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
+      Isolate* isolate, ExplicitHandle<Module> module, v8::Local<v8::Context> context,
       v8::Module::ResolveModuleCallback callback,
       DeprecatedResolveCallback callback_without_import_assertions);
   static V8_WARN_UNUSED_RESULT bool FinishInstantiate(
-      Isolate* isolate, Handle<Module> module,
-      ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index,
+      Isolate* isolate, ExplicitHandle<Module> module,
+      ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack, unsigned* dfs_index,
       Zone* zone);
 
   // Set module's status back to kUnlinked and reset other internal state.
   // This is used when instantiation fails.
-  static void Reset(Isolate* isolate, Handle<Module> module);
-  static void ResetGraph(Isolate* isolate, Handle<Module> module);
+  static void Reset(Isolate* isolate, ExplicitHandle<Module> module);
+  static void ResetGraph(Isolate* isolate, ExplicitHandle<Module> module);
 
   // To set status to kErrored, RecordError should be used.
   void SetStatus(Status status);
@@ -140,10 +140,10 @@ class JSModuleNamespace
   // Retrieve the value exported by [module] under the given [name]. If there is
   // no such export, return Just(undefined). If the export is uninitialized,
   // schedule an exception and return Nothing.
-  V8_WARN_UNUSED_RESULT MaybeHandle<Object> GetExport(Isolate* isolate,
-                                                      Handle<String> name);
+  V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Object> GetExport(Isolate* isolate,
+                                                      ExplicitHandle<String> name);
 
-  bool HasExport(Isolate* isolate, Handle<String> name);
+  bool HasExport(Isolate* isolate, ExplicitHandle<String> name);
 
   // Return the (constant) property attributes for the referenced property,
   // which is assumed to correspond to an export. If the export is
@@ -152,7 +152,7 @@ class JSModuleNamespace
       LookupIterator* it);
 
   static V8_WARN_UNUSED_RESULT Maybe<bool> DefineOwnProperty(
-      Isolate* isolate, Handle<JSModuleNamespace> o, Handle<Object> key,
+      Isolate* isolate, ExplicitHandle<JSModuleNamespace> o, ExplicitHandle<Object> key,
       PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw);
 
   // In-object fields.

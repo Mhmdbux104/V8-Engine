@@ -344,7 +344,7 @@ int StringTable::NumberOfElements() const {
 // InternalizedStringKey carries a string/internalized-string object as key.
 class InternalizedStringKey final : public StringTableKey {
  public:
-  explicit InternalizedStringKey(Handle<String> string, uint32_t hash)
+  explicit InternalizedStringKey(ExplicitHandle<String> string, uint32_t hash)
       : StringTableKey(hash, string->length()), string_(string) {
     // When sharing the string table, it's possible that another thread already
     // internalized the key, in which case StringTable::LookupKey will perform a
@@ -417,8 +417,8 @@ class InternalizedStringKey final : public StringTableKey {
     }
   }
 
-  Handle<String> GetHandleForInsertion() {
-    Handle<Map> internalized_map;
+  ExplicitHandle<String> GetHandleForInsertion() {
+    ExplicitHandle<Map> internalized_map;
     // When preparing the string, the strategy was to in-place migrate it.
     if (maybe_internalized_map_.ToHandle(&internalized_map)) {
       // It is always safe to overwrite the map. The only transition possible
@@ -440,13 +440,13 @@ class InternalizedStringKey final : public StringTableKey {
   }
 
  private:
-  Handle<String> string_;
+  ExplicitHandle<String> string_;
   // Copy of the string to be internalized (only set if the string is not
   // in-place internalizable). We can't override the original string, as
   // internalized external strings don't set the resource directly (deferred to
   // MakeThin to ensure unique ownership of the resource), and thus would break
   // equality checks in case of hash collisions.
-  MaybeHandle<String> internalized_string_;
+  MaybeExplicitHandle<String> internalized_string_;
   MaybeHandle<Map> maybe_internalized_map_;
 };
 
@@ -496,8 +496,8 @@ void SetInternalizedReference(Isolate* isolate, String string,
 
 }  // namespace
 
-Handle<String> StringTable::LookupString(Isolate* isolate,
-                                         Handle<String> string) {
+ExplicitHandle<String> StringTable::LookupString(Isolate* isolate,
+                                         ExplicitHandle<String> string) {
   // When sharing the string table, internalization is allowed to be concurrent
   // from multiple Isolates, assuming that:
   //
@@ -526,7 +526,7 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
   //
   // For lookup hits, we use the StringForwardingTable for shared strings to
   // delay the transition into a ThinString to the next stop-the-world GC.
-  Handle<String> result = String::Flatten(isolate, string);
+  ExplicitHandle<String> result = String::Flatten(isolate, string);
   if (!IsInternalizedString(*result)) {
     uint32_t raw_hash_field = result->raw_hash_field(kAcquireLoad);
 
@@ -551,7 +551,7 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
 }
 
 template <typename StringTableKey, typename IsolateT>
-Handle<String> StringTable::LookupKey(IsolateT* isolate, StringTableKey* key) {
+ExplicitHandle<String> StringTable::LookupKey(IsolateT* isolate, StringTableKey* key) {
   // String table lookups are allowed to be concurrent, assuming that:
   //
   //   - The Heap access is allowed to be concurrent (using LocalHeap or
@@ -597,7 +597,7 @@ Handle<String> StringTable::LookupKey(IsolateT* isolate, StringTableKey* key) {
   // case we'll have a false miss.
   InternalIndex entry = current_data->FindEntry(isolate, key, key->hash());
   if (entry.is_found()) {
-    Handle<String> result(String::cast(current_data->Get(isolate, entry)),
+    ExplicitHandle<String> result(String::cast(current_data->Get(isolate, entry)),
                           isolate);
     DCHECK_IMPLIES(v8_flags.shared_string_table, Object::InSharedHeap(*result));
     return result;
@@ -618,7 +618,7 @@ Handle<String> StringTable::LookupKey(IsolateT* isolate, StringTableKey* key) {
     if (element == empty_element()) {
       // This entry is empty, so write it and register that we added an
       // element.
-      Handle<String> new_string = key->GetHandleForInsertion();
+      ExplicitHandle<String> new_string = key->GetHandleForInsertion();
       DCHECK_IMPLIES(v8_flags.shared_string_table, new_string->IsShared());
       data->Set(entry, *new_string);
       data->ElementAdded();
@@ -626,7 +626,7 @@ Handle<String> StringTable::LookupKey(IsolateT* isolate, StringTableKey* key) {
     } else if (element == deleted_element()) {
       // This entry was deleted, so overwrite it and register that we
       // overwrote a deleted element.
-      Handle<String> new_string = key->GetHandleForInsertion();
+      ExplicitHandle<String> new_string = key->GetHandleForInsertion();
       DCHECK_IMPLIES(v8_flags.shared_string_table, new_string->IsShared());
       data->Set(entry, *new_string);
       data->DeletedElementOverwritten();
@@ -638,23 +638,23 @@ Handle<String> StringTable::LookupKey(IsolateT* isolate, StringTableKey* key) {
   }
 }
 
-template Handle<String> StringTable::LookupKey(Isolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(Isolate* isolate,
                                                OneByteStringKey* key);
-template Handle<String> StringTable::LookupKey(Isolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(Isolate* isolate,
                                                TwoByteStringKey* key);
-template Handle<String> StringTable::LookupKey(Isolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(Isolate* isolate,
                                                SeqOneByteSubStringKey* key);
-template Handle<String> StringTable::LookupKey(Isolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(Isolate* isolate,
                                                SeqTwoByteSubStringKey* key);
 
-template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(LocalIsolate* isolate,
                                                OneByteStringKey* key);
-template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(LocalIsolate* isolate,
                                                TwoByteStringKey* key);
 
-template Handle<String> StringTable::LookupKey(Isolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(Isolate* isolate,
                                                StringTableInsertionKey* key);
-template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+template ExplicitHandle<String> StringTable::LookupKey(LocalIsolate* isolate,
                                                StringTableInsertionKey* key);
 
 StringTable::Data* StringTable::EnsureCapacity(PtrComprCageBase cage_base,

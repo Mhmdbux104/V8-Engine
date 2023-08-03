@@ -73,7 +73,7 @@ Object FixedArray::get(PtrComprCageBase cage_base, int index) const {
                                            OffsetOfElementAt(index));
 }
 
-Handle<Object> FixedArray::get(FixedArray array, int index, Isolate* isolate) {
+DirectHandle<Object> FixedArray::get(FixedArray array, int index, Isolate* isolate) {
   return handle(array->get(isolate, index), isolate);
 }
 
@@ -410,7 +410,7 @@ uint64_t FixedDoubleArray::get_representation(int index) {
   return base::ReadUnalignedValue<uint64_t>(field_address(offset));
 }
 
-Handle<Object> FixedDoubleArray::get(FixedDoubleArray array, int index,
+DirectHandle<Object> FixedDoubleArray::get(FixedDoubleArray array, int index,
                                      Isolate* isolate) {
   if (array->is_the_hole(index)) {
     return ReadOnlyRoots(isolate).the_hole_value_handle();
@@ -480,8 +480,8 @@ void WeakFixedArray::Set(int index, MaybeObject value, WriteBarrierMode mode) {
   set_objects(index, value, mode);
 }
 
-Handle<WeakFixedArray> WeakFixedArray::EnsureSpace(Isolate* isolate,
-                                                   Handle<WeakFixedArray> array,
+DirectHandle<WeakFixedArray> WeakFixedArray::EnsureSpace(Isolate* isolate,
+                                                   DirectHandle<WeakFixedArray> array,
                                                    int length) {
   if (array->length() < length) {
     int grow_by = length - array->length();
@@ -636,9 +636,9 @@ void FixedAddressArray::set_sandboxed_pointer(int offset, Address value) {
 }
 
 // static
-Handle<FixedAddressArray> FixedAddressArray::New(Isolate* isolate, int length,
+DirectHandle<FixedAddressArray> FixedAddressArray::New(Isolate* isolate, int length,
                                                  AllocationType allocation) {
-  return Handle<FixedAddressArray>::cast(
+  return DirectHandle<FixedAddressArray>::cast(
       FixedIntegerArray<Address>::New(isolate, length, allocation));
 }
 
@@ -695,11 +695,11 @@ CAST_ACCESSOR(FixedIntegerArray<T>)
 
 // static
 template <typename T>
-Handle<FixedIntegerArray<T>> FixedIntegerArray<T>::New(
+DirectHandle<FixedIntegerArray<T>> FixedIntegerArray<T>::New(
     Isolate* isolate, int length, AllocationType allocation) {
   int byte_length;
   CHECK(!base::bits::SignedMulOverflow32(length, sizeof(T), &byte_length));
-  return Handle<FixedIntegerArray<T>>::cast(
+  return DirectHandle<FixedIntegerArray<T>>::cast(
       isolate->factory()->NewByteArray(byte_length, allocation));
 }
 
@@ -755,20 +755,20 @@ CAST_ACCESSOR(PodArray<T>)
 
 // static
 template <class T>
-Handle<PodArray<T>> PodArray<T>::New(Isolate* isolate, int length,
+DirectHandle<PodArray<T>> PodArray<T>::New(Isolate* isolate, int length,
                                      AllocationType allocation) {
   int byte_length;
   CHECK(!base::bits::SignedMulOverflow32(length, sizeof(T), &byte_length));
-  return Handle<PodArray<T>>::cast(
+  return DirectHandle<PodArray<T>>::cast(
       isolate->factory()->NewByteArray(byte_length, allocation));
 }
 
 // static
 template <class T>
-Handle<PodArray<T>> PodArray<T>::New(LocalIsolate* isolate, int length) {
+DirectHandle<PodArray<T>> PodArray<T>::New(LocalIsolate* isolate, int length) {
   int byte_length;
   CHECK(!base::bits::SignedMulOverflow32(length, sizeof(T), &byte_length));
-  return Handle<PodArray<T>>::cast(
+  return DirectHandle<PodArray<T>>::cast(
       isolate->factory()->NewByteArray(byte_length, AllocationType::kOld));
 }
 

@@ -46,7 +46,7 @@ class Impl;
 //     // Returns the hash value for object.
 //     static uint32_t HashForObject(ReadOnlyRoots roots, Object object);
 //     // Convert key to an object.
-//     static inline Handle<Object> AsHandle(Isolate* isolate, Key key);
+//     static inline ExplicitHandle<Object> AsHandle(Isolate* isolate, Key key);
 //     // The prefix size indicates number of elements in the beginning
 //     // of the backing storage.
 //     static const int kPrefixSize = ..;
@@ -134,12 +134,12 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
 
   // Returns a new HashTable object.
   template <typename IsolateT>
-  V8_WARN_UNUSED_RESULT static Handle<Derived> New(
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> New(
       IsolateT* isolate, int at_least_space_for,
       AllocationType allocation = AllocationType::kYoung,
       MinimumCapacity capacity_option = USE_DEFAULT_MINIMUM_CAPACITY);
 
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static inline ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
 
   // Garbage collection support.
   void IteratePrefix(ObjectVisitor* visitor);
@@ -209,8 +209,8 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
 
   // Ensure enough space for n additional elements.
   template <typename IsolateT>
-  V8_WARN_UNUSED_RESULT static Handle<Derived> EnsureCapacity(
-      IsolateT* isolate, Handle<Derived> table, int n = 1,
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> EnsureCapacity(
+      IsolateT* isolate, ExplicitHandle<Derived> table, int n = 1,
       AllocationType allocation = AllocationType::kYoung);
 
   // Returns true if this table has sufficient capacity for adding n elements.
@@ -227,7 +227,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   friend class ObjectHashTable;
 
   template <typename IsolateT>
-  V8_WARN_UNUSED_RESULT static Handle<Derived> NewInternal(
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> NewInternal(
       IsolateT* isolate, int capacity, AllocationType allocation);
 
   // Find the entry at which to insert element with the given key that
@@ -243,8 +243,8 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
                                        int at_least_room_for);
 
   // Shrink the hash table.
-  V8_WARN_UNUSED_RESULT static Handle<Derived> Shrink(
-      Isolate* isolate, Handle<Derived> table, int additionalCapacity = 0);
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> Shrink(
+      Isolate* isolate, ExplicitHandle<Derived> table, int additionalCapacity = 0);
 
   // Rehashes this hash-table into the new table.
   void Rehash(PtrComprCageBase cage_base, Derived new_table);
@@ -281,18 +281,18 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)           \
       HashTable<class DERIVED, SHAPE>;                                       \
                                                                              \
-  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Handle<DERIVED> \
+  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED> \
   HashTable<DERIVED, SHAPE>::New(Isolate*, int, AllocationType,              \
                                  MinimumCapacity);                           \
-  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Handle<DERIVED> \
+  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED> \
   HashTable<DERIVED, SHAPE>::New(LocalIsolate*, int, AllocationType,         \
                                  MinimumCapacity);                           \
                                                                              \
-  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Handle<DERIVED> \
-  HashTable<DERIVED, SHAPE>::EnsureCapacity(Isolate*, Handle<DERIVED>, int,  \
+  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED> \
+  HashTable<DERIVED, SHAPE>::EnsureCapacity(Isolate*, ExplicitHandle<DERIVED>, int,  \
                                             AllocationType);                 \
-  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Handle<DERIVED> \
-  HashTable<DERIVED, SHAPE>::EnsureCapacity(LocalIsolate*, Handle<DERIVED>,  \
+  extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED> \
+  HashTable<DERIVED, SHAPE>::EnsureCapacity(LocalIsolate*, ExplicitHandle<DERIVED>,  \
                                             int, AllocationType);
 
 // HashTableKey is an abstract superclass for virtual key behavior.
@@ -318,12 +318,12 @@ class HashTableKey {
   uint32_t hash_ = 0;
 };
 
-class ObjectHashTableShape : public BaseShape<Handle<Object>> {
+class ObjectHashTableShape : public BaseShape<ExplicitHandle<Object>> {
  public:
-  static inline bool IsMatch(Handle<Object> key, Object other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, Handle<Object> key);
+  static inline bool IsMatch(ExplicitHandle<Object> key, Object other);
+  static inline uint32_t Hash(ReadOnlyRoots roots, ExplicitHandle<Object> key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
-  static inline Handle<Object> AsHandle(Handle<Object> key);
+  static inline ExplicitHandle<Object> AsHandle(ExplicitHandle<Object> key);
   static const int kPrefixSize = 0;
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
@@ -336,28 +336,28 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ObjectHashTableBase
  public:
   // Looks up the value associated with the given key. The hole value is
   // returned in case the key is not present.
-  Object Lookup(Handle<Object> key);
-  Object Lookup(Handle<Object> key, int32_t hash);
-  Object Lookup(PtrComprCageBase cage_base, Handle<Object> key, int32_t hash);
+  Object Lookup(ExplicitHandle<Object> key);
+  Object Lookup(ExplicitHandle<Object> key, int32_t hash);
+  Object Lookup(PtrComprCageBase cage_base, ExplicitHandle<Object> key, int32_t hash);
 
   // Returns the value at entry.
   Object ValueAt(InternalIndex entry);
 
   // Overwrite all keys and values with the hole value.
-  static void FillEntriesWithHoles(Handle<Derived>);
+  static void FillEntriesWithHoles(ExplicitHandle<Derived>);
 
   // Adds (or overwrites) the value associated with the given key.
-  static Handle<Derived> Put(Handle<Derived> table, Handle<Object> key,
-                             Handle<Object> value);
-  static Handle<Derived> Put(Isolate* isolate, Handle<Derived> table,
-                             Handle<Object> key, Handle<Object> value,
+  static ExplicitHandle<Derived> Put(ExplicitHandle<Derived> table, ExplicitHandle<Object> key,
+                             ExplicitHandle<Object> value);
+  static ExplicitHandle<Derived> Put(Isolate* isolate, ExplicitHandle<Derived> table,
+                             ExplicitHandle<Object> key, ExplicitHandle<Object> value,
                              int32_t hash);
 
   // Returns an ObjectHashTable (possibly |table|) where |key| has been removed.
-  static Handle<Derived> Remove(Isolate* isolate, Handle<Derived> table,
-                                Handle<Object> key, bool* was_present);
-  static Handle<Derived> Remove(Isolate* isolate, Handle<Derived> table,
-                                Handle<Object> key, bool* was_present,
+  static ExplicitHandle<Derived> Remove(Isolate* isolate, ExplicitHandle<Derived> table,
+                                ExplicitHandle<Object> key, bool* was_present);
+  static ExplicitHandle<Derived> Remove(Isolate* isolate, ExplicitHandle<Derived> table,
+                                ExplicitHandle<Object> key, bool* was_present,
                                 int32_t hash);
 
   // Returns the index to the value of an entry.
@@ -402,7 +402,7 @@ EXTERN_DECLARE_OBJECT_BASE_HASH_TABLE(EphemeronHashTable, ObjectHashTableShape)
 class V8_EXPORT_PRIVATE EphemeronHashTable
     : public ObjectHashTableBase<EphemeronHashTable, ObjectHashTableShape> {
  public:
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static inline ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
 
   DECL_CAST(EphemeronHashTable)
   DECL_PRINTER(EphemeronHashTable)
@@ -442,17 +442,17 @@ class ObjectMultiHashTableBase
 
   // Returns the values associated with the given key. Return an std::array of
   // holes if not found.
-  std::array<Object, N> Lookup(Handle<Object> key);
-  std::array<Object, N> Lookup(PtrComprCageBase cage_base, Handle<Object> key);
+  std::array<Object, N> Lookup(ExplicitHandle<Object> key);
+  std::array<Object, N> Lookup(PtrComprCageBase cage_base, ExplicitHandle<Object> key);
 
   // Adds or overwrites the values associated with the given key.
-  static Handle<Derived> Put(Isolate* isolate, Handle<Derived> table,
-                             Handle<Object> key,
-                             const std::array<Handle<Object>, N>& values);
+  static ExplicitHandle<Derived> Put(Isolate* isolate, ExplicitHandle<Derived> table,
+                             ExplicitHandle<Object> key,
+                             const std::array<ExplicitHandle<Object>, N>& values);
 
  private:
   void SetEntryValues(InternalIndex entry,
-                      const std::array<Handle<Object>, N>& values);
+                      const std::array<ExplicitHandle<Object>, N>& values);
 
   static constexpr inline int EntryToValueIndexStart(InternalIndex entry) {
     return HashTable<Derived, ObjectMultiHashTableShape<N>>::EntryToIndex(
@@ -484,11 +484,11 @@ EXTERN_DECLARE_HASH_TABLE(ObjectHashSet, ObjectHashSetShape)
 class V8_EXPORT_PRIVATE ObjectHashSet
     : public HashTable<ObjectHashSet, ObjectHashSetShape> {
  public:
-  static Handle<ObjectHashSet> Add(Isolate* isolate, Handle<ObjectHashSet> set,
-                                   Handle<Object> key);
+  static ExplicitHandle<ObjectHashSet> Add(Isolate* isolate, ExplicitHandle<ObjectHashSet> set,
+                                   ExplicitHandle<Object> key);
 
-  inline bool Has(Isolate* isolate, Handle<Object> key, int32_t hash);
-  inline bool Has(Isolate* isolate, Handle<Object> key);
+  inline bool Has(Isolate* isolate, ExplicitHandle<Object> key, int32_t hash);
+  inline bool Has(Isolate* isolate, ExplicitHandle<Object> key);
 
   DECL_CAST(ObjectHashSet)
 
@@ -496,12 +496,12 @@ class V8_EXPORT_PRIVATE ObjectHashSet
                       HashTable<ObjectHashSet, ObjectHashSetShape>);
 };
 
-class NameToIndexShape : public BaseShape<Handle<Name>> {
+class NameToIndexShape : public BaseShape<ExplicitHandle<Name>> {
  public:
-  static inline bool IsMatch(Handle<Name> key, Object other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, Handle<Name> key);
+  static inline bool IsMatch(ExplicitHandle<Name> key, Object other);
+  static inline uint32_t Hash(ReadOnlyRoots roots, ExplicitHandle<Name> key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
-  static inline Handle<Object> AsHandle(Handle<Name> key);
+  static inline ExplicitHandle<Object> AsHandle(ExplicitHandle<Name> key);
   static const int kPrefixSize = 0;
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
@@ -513,17 +513,17 @@ class V8_EXPORT_PRIVATE NameToIndexHashTable
  public:
   static const int kEntryValueIndex = NameToIndexShape::kEntryValueIndex;
 
-  inline static Handle<Map> GetMap(ReadOnlyRoots roots);
-  int Lookup(Handle<Name> key);
+  inline static ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
+  int Lookup(ExplicitHandle<Name> key);
 
   // Returns the value at entry.
   Object ValueAt(InternalIndex entry);
   int IndexAt(InternalIndex entry);
 
   template <typename IsolateT>
-  static Handle<NameToIndexHashTable> Add(IsolateT* isolate,
-                                          Handle<NameToIndexHashTable> table,
-                                          Handle<Name> key, int32_t value);
+  static ExplicitHandle<NameToIndexHashTable> Add(IsolateT* isolate,
+                                          ExplicitHandle<NameToIndexHashTable> table,
+                                          ExplicitHandle<Name> key, int32_t value);
 
   // Exposed for NameDictionaryLookupForwardedString slow path for forwarded
   // strings.
@@ -541,10 +541,10 @@ class V8_EXPORT_PRIVATE NameToIndexHashTable
   }
 };
 
-class RegisteredSymbolTableShape : public BaseShape<Handle<String>> {
+class RegisteredSymbolTableShape : public BaseShape<ExplicitHandle<String>> {
  public:
-  static inline bool IsMatch(Handle<String> key, Object other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, Handle<String> key);
+  static inline bool IsMatch(ExplicitHandle<String> key, Object other);
+  static inline uint32_t Hash(ReadOnlyRoots roots, ExplicitHandle<String> key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
   static const int kPrefixSize = 0;
   static const int kEntryValueIndex = 1;
@@ -560,11 +560,11 @@ class RegisteredSymbolTable
   // Returns the value at entry.
   Object ValueAt(InternalIndex entry);
 
-  inline static Handle<Map> GetMap(ReadOnlyRoots roots);
+  inline static ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
 
-  static Handle<RegisteredSymbolTable> Add(Isolate* isolate,
-                                           Handle<RegisteredSymbolTable> table,
-                                           Handle<String> key, Handle<Symbol>);
+  static ExplicitHandle<RegisteredSymbolTable> Add(Isolate* isolate,
+                                           ExplicitHandle<RegisteredSymbolTable> table,
+                                           ExplicitHandle<String> key, ExplicitHandle<Symbol>);
 
   DECL_CAST(RegisteredSymbolTable)
   DECL_PRINTER(RegisteredSymbolTable)

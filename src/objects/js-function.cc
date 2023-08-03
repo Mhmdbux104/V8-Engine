@@ -239,14 +239,14 @@ void JSFunction::SetInterruptBudget(
 // static
 Maybe<bool> JSFunctionOrBoundFunctionOrWrappedFunction::CopyNameAndLength(
     Isolate* isolate,
-    Handle<JSFunctionOrBoundFunctionOrWrappedFunction> function,
-    Handle<JSReceiver> target, Handle<String> prefix, int arg_count) {
+    DirectHandle<JSFunctionOrBoundFunctionOrWrappedFunction> function,
+    DirectHandle<JSReceiver> target, DirectHandle<String> prefix, int arg_count) {
   // Setup the "length" property based on the "length" of the {target}.
   // If the targets length is the default JSFunction accessor, we can keep the
   // accessor that's installed by default on the
   // JSBoundFunction/JSWrappedFunction. It lazily computes the value from the
   // underlying internal length.
-  Handle<AccessorInfo> function_length_accessor =
+  DirectHandle<AccessorInfo> function_length_accessor =
       isolate->factory()->function_length_accessor();
   LookupIterator length_lookup(isolate, target,
                                isolate->factory()->length_string(), target,
@@ -254,12 +254,12 @@ Maybe<bool> JSFunctionOrBoundFunctionOrWrappedFunction::CopyNameAndLength(
   if (!IsJSFunction(*target) ||
       length_lookup.state() != LookupIterator::ACCESSOR ||
       !length_lookup.GetAccessors().is_identical_to(function_length_accessor)) {
-    Handle<Object> length(Smi::zero(), isolate);
+    DirectHandle<Object> length(Smi::zero(), isolate);
     Maybe<PropertyAttributes> attributes =
         JSReceiver::GetPropertyAttributes(&length_lookup);
     if (attributes.IsNothing()) return Nothing<bool>();
     if (attributes.FromJust() != ABSENT) {
-      Handle<Object> target_length;
+      DirectHandle<Object> target_length;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, target_length,
                                        Object::GetProperty(&length_lookup),
                                        Nothing<bool>());
@@ -282,7 +282,7 @@ Maybe<bool> JSFunctionOrBoundFunctionOrWrappedFunction::CopyNameAndLength(
   // accessor that's installed by default on the
   // JSBoundFunction/JSWrappedFunction. It lazily computes the value from the
   // underlying internal name.
-  Handle<AccessorInfo> function_name_accessor =
+  DirectHandle<AccessorInfo> function_name_accessor =
       isolate->factory()->function_name_accessor();
   LookupIterator name_lookup(isolate, target, isolate->factory()->name_string(),
                              target);
@@ -290,15 +290,15 @@ Maybe<bool> JSFunctionOrBoundFunctionOrWrappedFunction::CopyNameAndLength(
       name_lookup.state() != LookupIterator::ACCESSOR ||
       !name_lookup.GetAccessors().is_identical_to(function_name_accessor) ||
       (name_lookup.IsFound() && !name_lookup.HolderIsReceiver())) {
-    Handle<Object> target_name;
+    DirectHandle<Object> target_name;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, target_name,
                                      Object::GetProperty(&name_lookup),
                                      Nothing<bool>());
-    Handle<String> name;
+    DirectHandle<String> name;
     if (IsString(*target_name)) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, name,
-          Name::ToFunctionName(isolate, Handle<String>::cast(target_name)),
+          Name::ToFunctionName(isolate, DirectHandle<String>::cast(target_name)),
           Nothing<bool>());
       if (!prefix.is_null()) {
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -322,10 +322,10 @@ Maybe<bool> JSFunctionOrBoundFunctionOrWrappedFunction::CopyNameAndLength(
 }
 
 // static
-MaybeHandle<String> JSBoundFunction::GetName(Isolate* isolate,
-                                             Handle<JSBoundFunction> function) {
-  Handle<String> prefix = isolate->factory()->bound__string();
-  Handle<String> target_name = prefix;
+MaybeDirectHandle<String> JSBoundFunction::GetName(Isolate* isolate,
+                                             DirectHandle<JSBoundFunction> function) {
+  DirectHandle<String> prefix = isolate->factory()->bound__string();
+  DirectHandle<String> target_name = prefix;
   Factory* factory = isolate->factory();
   // Concatenate the "bound " up to the last non-bound target.
   while (IsJSBoundFunction(function->bound_target_function())) {
@@ -336,17 +336,17 @@ MaybeHandle<String> JSBoundFunction::GetName(Isolate* isolate,
                       isolate);
   }
   if (IsJSWrappedFunction(function->bound_target_function())) {
-    Handle<JSWrappedFunction> target(
+    DirectHandle<JSWrappedFunction> target(
         JSWrappedFunction::cast(function->bound_target_function()), isolate);
-    Handle<String> name;
+    DirectHandle<String> name;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, name, JSWrappedFunction::GetName(isolate, target), String);
     return factory->NewConsString(target_name, name);
   }
   if (IsJSFunction(function->bound_target_function())) {
-    Handle<JSFunction> target(
+    DirectHandle<JSFunction> target(
         JSFunction::cast(function->bound_target_function()), isolate);
-    Handle<String> name = JSFunction::GetName(isolate, target);
+    DirectHandle<String> name = JSFunction::GetName(isolate, target);
     return factory->NewConsString(target_name, name);
   }
   // This will omit the proper target name for bound JSProxies.
@@ -355,7 +355,7 @@ MaybeHandle<String> JSBoundFunction::GetName(Isolate* isolate,
 
 // static
 Maybe<int> JSBoundFunction::GetLength(Isolate* isolate,
-                                      Handle<JSBoundFunction> function) {
+                                      DirectHandle<JSBoundFunction> function) {
   int nof_bound_arguments = function->bound_arguments()->length();
   while (IsJSBoundFunction(function->bound_target_function())) {
     function = handle(JSBoundFunction::cast(function->bound_target_function()),
@@ -371,7 +371,7 @@ Maybe<int> JSBoundFunction::GetLength(Isolate* isolate,
     }
   }
   if (IsJSWrappedFunction(function->bound_target_function())) {
-    Handle<JSWrappedFunction> target(
+    DirectHandle<JSWrappedFunction> target(
         JSWrappedFunction::cast(function->bound_target_function()), isolate);
     int target_length = 0;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -382,7 +382,7 @@ Maybe<int> JSBoundFunction::GetLength(Isolate* isolate,
   }
   // All non JSFunction targets get a direct property and don't use this
   // accessor.
-  Handle<JSFunction> target(JSFunction::cast(function->bound_target_function()),
+  DirectHandle<JSFunction> target(JSFunction::cast(function->bound_target_function()),
                             isolate);
   int target_length = target->length();
 
@@ -391,18 +391,18 @@ Maybe<int> JSBoundFunction::GetLength(Isolate* isolate,
 }
 
 // static
-Handle<String> JSBoundFunction::ToString(Handle<JSBoundFunction> function) {
+DirectHandle<String> JSBoundFunction::ToString(DirectHandle<JSBoundFunction> function) {
   Isolate* const isolate = function->GetIsolate();
   return isolate->factory()->function_native_code_string();
 }
 
 // static
-MaybeHandle<String> JSWrappedFunction::GetName(
-    Isolate* isolate, Handle<JSWrappedFunction> function) {
-  STACK_CHECK(isolate, MaybeHandle<String>());
+MaybeDirectHandle<String> JSWrappedFunction::GetName(
+    Isolate* isolate, DirectHandle<JSWrappedFunction> function) {
+  STACK_CHECK(isolate, MaybeDirectHandle<String>());
   Factory* factory = isolate->factory();
-  Handle<String> target_name = factory->empty_string();
-  Handle<JSReceiver> target =
+  DirectHandle<String> target_name = factory->empty_string();
+  DirectHandle<JSReceiver> target =
       handle(function->wrapped_target_function(), isolate);
   if (IsJSBoundFunction(*target)) {
     return JSBoundFunction::GetName(
@@ -420,9 +420,9 @@ MaybeHandle<String> JSWrappedFunction::GetName(
 
 // static
 Maybe<int> JSWrappedFunction::GetLength(Isolate* isolate,
-                                        Handle<JSWrappedFunction> function) {
+                                        DirectHandle<JSWrappedFunction> function) {
   STACK_CHECK(isolate, Nothing<int>());
-  Handle<JSReceiver> target =
+  DirectHandle<JSReceiver> target =
       handle(function->wrapped_target_function(), isolate);
   if (IsJSBoundFunction(*target)) {
     return JSBoundFunction::GetLength(
@@ -432,29 +432,29 @@ Maybe<int> JSWrappedFunction::GetLength(Isolate* isolate,
   }
   // All non JSFunction targets get a direct property and don't use this
   // accessor.
-  return Just(Handle<JSFunction>::cast(target)->length());
+  return Just(DirectHandle<JSFunction>::cast(target)->length());
 }
 
 // static
-Handle<String> JSWrappedFunction::ToString(Handle<JSWrappedFunction> function) {
+DirectHandle<String> JSWrappedFunction::ToString(DirectHandle<JSWrappedFunction> function) {
   Isolate* const isolate = function->GetIsolate();
   return isolate->factory()->function_native_code_string();
 }
 
 // static
-MaybeHandle<Object> JSWrappedFunction::Create(
-    Isolate* isolate, Handle<NativeContext> creation_context,
-    Handle<JSReceiver> value) {
+MaybeDirectHandle<Object> JSWrappedFunction::Create(
+    Isolate* isolate, DirectHandle<NativeContext> creation_context,
+    DirectHandle<JSReceiver> value) {
   // The value must be a callable according to the specification.
   DCHECK(IsCallable(*value));
   // The intermediate wrapped functions are not user-visible. And calling a
   // wrapped function won't cause a side effect in the creation realm.
   // Unwrap here to avoid nested unwrapping at the call site.
   if (IsJSWrappedFunction(*value)) {
-    Handle<JSWrappedFunction> target_wrapped =
-        Handle<JSWrappedFunction>::cast(value);
+    DirectHandle<JSWrappedFunction> target_wrapped =
+        DirectHandle<JSWrappedFunction>::cast(value);
     value =
-        Handle<JSReceiver>(target_wrapped->wrapped_target_function(), isolate);
+        DirectHandle<JSReceiver>(target_wrapped->wrapped_target_function(), isolate);
   }
 
   // 1. Let internalSlotsList be the internal slots listed in Table 2, plus
@@ -465,26 +465,26 @@ MaybeHandle<Object> JSWrappedFunction::Create(
   // 4. Set wrapped.[[Call]] as described in 2.1.
   // 5. Set wrapped.[[WrappedTargetFunction]] to Target.
   // 6. Set wrapped.[[Realm]] to callerRealm.
-  Handle<JSWrappedFunction> wrapped =
+  DirectHandle<JSWrappedFunction> wrapped =
       isolate->factory()->NewJSWrappedFunction(creation_context, value);
 
   // 7. Let result be CopyNameAndLength(wrapped, Target, "wrapped").
   Maybe<bool> is_abrupt =
       JSFunctionOrBoundFunctionOrWrappedFunction::CopyNameAndLength(
-          isolate, wrapped, value, Handle<String>(), 0);
+          isolate, wrapped, value, DirectHandle<String>(), 0);
 
   // 8. If result is an Abrupt Completion, throw a TypeError exception.
   if (is_abrupt.IsNothing()) {
     DCHECK(isolate->has_pending_exception());
-    Handle<Object> pending_exception =
-        Handle<Object>(isolate->pending_exception(), isolate);
+    DirectHandle<Object> pending_exception =
+        DirectHandle<Object>(isolate->pending_exception(), isolate);
     isolate->clear_pending_exception();
 
     // The TypeError thrown is created with creation Realm's TypeError
     // constructor instead of the executing Realm's.
-    Handle<JSFunction> type_error_function =
-        Handle<JSFunction>(creation_context->type_error_function(), isolate);
-    Handle<String> string =
+    DirectHandle<JSFunction> type_error_function =
+        DirectHandle<JSFunction>(creation_context->type_error_function(), isolate);
+    DirectHandle<String> string =
         Object::NoSideEffectsToString(isolate, pending_exception);
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
@@ -498,8 +498,8 @@ MaybeHandle<Object> JSWrappedFunction::Create(
 }
 
 // static
-Handle<String> JSFunction::GetName(Isolate* isolate,
-                                   Handle<JSFunction> function) {
+DirectHandle<String> JSFunction::GetName(Isolate* isolate,
+                                   DirectHandle<JSFunction> function) {
   if (function->shared()->name_should_print_as_anonymous()) {
     return isolate->factory()->anonymous_string();
   }
@@ -508,7 +508,7 @@ Handle<String> JSFunction::GetName(Isolate* isolate,
 
 // static
 void JSFunction::EnsureClosureFeedbackCellArray(
-    Handle<JSFunction> function, bool reset_budget_for_feedback_allocation) {
+    DirectHandle<JSFunction> function, bool reset_budget_for_feedback_allocation) {
   Isolate* const isolate = function->GetIsolate();
   DCHECK(function->shared()->is_compiled());
   DCHECK(function->shared()->HasFeedbackMetadata());
@@ -516,7 +516,7 @@ void JSFunction::EnsureClosureFeedbackCellArray(
   if (function->shared()->HasAsmWasmData()) return;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
+  DirectHandle<SharedFunctionInfo> shared(function->shared(), isolate);
   DCHECK(function->shared()->HasBytecodeArray());
 
   const bool has_closure_feedback_cell_array =
@@ -536,7 +536,7 @@ void JSFunction::EnsureClosureFeedbackCellArray(
     return;
   }
 
-  Handle<HeapObject> feedback_cell_array =
+  DirectHandle<HeapObject> feedback_cell_array =
       ClosureFeedbackCellArray::New(isolate, shared);
   // Many closure cell is used as a way to specify that there is no
   // feedback cell for this function and a new feedback cell has to be
@@ -545,7 +545,7 @@ void JSFunction::EnsureClosureFeedbackCellArray(
   // many_closure_cell to indicate this because in regular cases, it should
   // already have a feedback_vector / feedback cell array allocated.
   if (function->raw_feedback_cell() == isolate->heap()->many_closures_cell()) {
-    Handle<FeedbackCell> feedback_cell =
+    DirectHandle<FeedbackCell> feedback_cell =
         isolate->factory()->NewOneClosureCell(feedback_cell_array);
     function->set_raw_feedback_cell(*feedback_cell, kReleaseStore);
     function->SetInterruptBudget(isolate);
@@ -557,7 +557,7 @@ void JSFunction::EnsureClosureFeedbackCellArray(
 
 // static
 void JSFunction::EnsureFeedbackVector(Isolate* isolate,
-                                      Handle<JSFunction> function,
+                                      DirectHandle<JSFunction> function,
                                       IsCompiledScope* compiled_scope) {
   DCHECK(compiled_scope->is_compiled());
   DCHECK(function->shared()->HasFeedbackMetadata());
@@ -571,7 +571,7 @@ void JSFunction::EnsureFeedbackVector(Isolate* isolate,
 
 // static
 void JSFunction::CreateAndAttachFeedbackVector(
-    Isolate* isolate, Handle<JSFunction> function,
+    Isolate* isolate, DirectHandle<JSFunction> function,
     IsCompiledScope* compiled_scope) {
   DCHECK(compiled_scope->is_compiled());
   DCHECK(function->shared()->HasFeedbackMetadata());
@@ -580,13 +580,13 @@ void JSFunction::CreateAndAttachFeedbackVector(
   DCHECK(!function->shared()->HasAsmWasmData());
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
+  DirectHandle<SharedFunctionInfo> shared(function->shared(), isolate);
   DCHECK(function->shared()->HasBytecodeArray());
 
   EnsureClosureFeedbackCellArray(function, false);
-  Handle<ClosureFeedbackCellArray> closure_feedback_cell_array =
+  DirectHandle<ClosureFeedbackCellArray> closure_feedback_cell_array =
       handle(function->closure_feedback_cell_array(), isolate);
-  Handle<FeedbackVector> feedback_vector = FeedbackVector::New(
+  DirectHandle<FeedbackVector> feedback_vector = FeedbackVector::New(
       isolate, shared, closure_feedback_cell_array,
       handle(function->raw_feedback_cell(isolate), isolate), compiled_scope);
   USE(feedback_vector);
@@ -604,7 +604,7 @@ void JSFunction::CreateAndAttachFeedbackVector(
 
 // static
 void JSFunction::InitializeFeedbackCell(
-    Handle<JSFunction> function, IsCompiledScope* is_compiled_scope,
+    DirectHandle<JSFunction> function, IsCompiledScope* is_compiled_scope,
     bool reset_budget_for_feedback_allocation) {
   Isolate* const isolate = function->GetIsolate();
 #if V8_ENABLE_WEBASSEMBLY
@@ -659,8 +659,8 @@ void JSFunction::InitializeFeedbackCell(
 
 namespace {
 
-void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
-                          Handle<JSReceiver> value) {
+void SetInstancePrototype(Isolate* isolate, DirectHandle<JSFunction> function,
+                          DirectHandle<JSReceiver> value) {
   // Now some logic for the maps of the objects that are created by using this
   // function as a constructor.
   if (function->has_initial_map()) {
@@ -670,7 +670,7 @@ void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
     // still tracking the old copy.
     function->CompleteInobjectSlackTrackingIfActive();
 
-    Handle<Map> initial_map(function->initial_map(), isolate);
+    DirectHandle<Map> initial_map(function->initial_map(), isolate);
 
     if (!isolate->bootstrapper()->IsActive() &&
         initial_map->instance_type() == JS_OBJECT_TYPE) {
@@ -680,10 +680,10 @@ void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
       function->set_prototype_or_initial_map(*value, kReleaseStore);
       if (IsJSObjectThatCanBeTrackedAsPrototype(*value)) {
         // Optimize as prototype to detach it from its transition tree.
-        JSObject::OptimizeAsPrototype(Handle<JSObject>::cast(value));
+        JSObject::OptimizeAsPrototype(DirectHandle<JSObject>::cast(value));
       }
     } else {
-      Handle<Map> new_map =
+      DirectHandle<Map> new_map =
           Map::Copy(isolate, initial_map, "SetInstancePrototype");
       JSFunction::SetInitialMap(isolate, function, new_map, value);
       DCHECK_IMPLIES(!isolate->bootstrapper()->IsActive(),
@@ -700,19 +700,19 @@ void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
     function->set_prototype_or_initial_map(*value, kReleaseStore);
     if (IsJSObjectThatCanBeTrackedAsPrototype(*value)) {
       // Optimize as prototype to detach it from its transition tree.
-      JSObject::OptimizeAsPrototype(Handle<JSObject>::cast(value));
+      JSObject::OptimizeAsPrototype(DirectHandle<JSObject>::cast(value));
     }
   }
 }
 
 }  // anonymous namespace
 
-void JSFunction::SetPrototype(Handle<JSFunction> function,
-                              Handle<Object> value) {
+void JSFunction::SetPrototype(DirectHandle<JSFunction> function,
+                              DirectHandle<Object> value) {
   DCHECK(IsConstructor(*function) ||
          IsGeneratorFunction(function->shared()->kind()));
   Isolate* isolate = function->GetIsolate();
-  Handle<JSReceiver> construct_prototype;
+  DirectHandle<JSReceiver> construct_prototype;
 
   // If the value is not a JSReceiver, store the value in the map's
   // constructor field so it can be accessed.  Also, set the prototype
@@ -722,13 +722,13 @@ void JSFunction::SetPrototype(Handle<JSFunction> function,
     // Copy the map so this does not affect unrelated functions.
     // Remove map transitions because they point to maps with a
     // different prototype.
-    Handle<Map> new_map =
+    DirectHandle<Map> new_map =
         Map::Copy(isolate, handle(function->map(), isolate), "SetPrototype");
 
     // Create a new {constructor, non-instance_prototype} tuple and store it
     // in Map::constructor field.
-    Handle<Object> constructor(new_map->GetConstructor(), isolate);
-    Handle<Tuple2> non_instance_prototype_constructor_tuple =
+    DirectHandle<Object> constructor(new_map->GetConstructor(), isolate);
+    DirectHandle<Tuple2> non_instance_prototype_constructor_tuple =
         isolate->factory()->NewTuple2(constructor, value, AllocationType::kOld);
 
     new_map->set_has_non_instance_prototype(true);
@@ -737,9 +737,9 @@ void JSFunction::SetPrototype(Handle<JSFunction> function,
     JSObject::MigrateToMap(isolate, function, new_map);
 
     FunctionKind kind = function->shared()->kind();
-    Handle<Context> native_context(function->native_context(), isolate);
+    DirectHandle<Context> native_context(function->native_context(), isolate);
 
-    construct_prototype = Handle<JSReceiver>(
+    construct_prototype = DirectHandle<JSReceiver>(
         IsGeneratorFunction(kind)
             ? IsAsyncFunction(kind)
                   ? native_context->initial_async_generator_prototype()
@@ -747,34 +747,34 @@ void JSFunction::SetPrototype(Handle<JSFunction> function,
             : native_context->initial_object_prototype(),
         isolate);
   } else {
-    construct_prototype = Handle<JSReceiver>::cast(value);
+    construct_prototype = DirectHandle<JSReceiver>::cast(value);
     function->map()->set_has_non_instance_prototype(false);
   }
 
   SetInstancePrototype(isolate, function, construct_prototype);
 }
 
-void JSFunction::SetInitialMap(Isolate* isolate, Handle<JSFunction> function,
-                               Handle<Map> map, Handle<HeapObject> prototype) {
+void JSFunction::SetInitialMap(Isolate* isolate, DirectHandle<JSFunction> function,
+                               DirectHandle<Map> map, DirectHandle<HeapObject> prototype) {
   SetInitialMap(isolate, function, map, prototype, function);
 }
 
-void JSFunction::SetInitialMap(Isolate* isolate, Handle<JSFunction> function,
-                               Handle<Map> map, Handle<HeapObject> prototype,
-                               Handle<JSFunction> constructor) {
+void JSFunction::SetInitialMap(Isolate* isolate, DirectHandle<JSFunction> function,
+                               DirectHandle<Map> map, DirectHandle<HeapObject> prototype,
+                               DirectHandle<JSFunction> constructor) {
   if (map->prototype() != *prototype) {
     Map::SetPrototype(isolate, map, prototype);
   }
   map->SetConstructor(*constructor);
   function->set_prototype_or_initial_map(*map, kReleaseStore);
   if (v8_flags.log_maps) {
-    LOG(isolate, MapEvent("InitialMap", Handle<Map>(), map, "",
+    LOG(isolate, MapEvent("InitialMap", DirectHandle<Map>(), map, "",
                           SharedFunctionInfo::DebugName(
                               isolate, handle(function->shared(), isolate))));
   }
 }
 
-void JSFunction::EnsureHasInitialMap(Handle<JSFunction> function) {
+void JSFunction::EnsureHasInitialMap(DirectHandle<JSFunction> function) {
   DCHECK(function->has_prototype_slot());
   DCHECK(IsConstructor(*function) ||
          IsResumableFunction(function->shared()->kind()));
@@ -805,12 +805,12 @@ void JSFunction::EnsureHasInitialMap(Handle<JSFunction> function) {
   CalculateInstanceSizeHelper(instance_type, false, 0, expected_nof_properties,
                               &instance_size, &inobject_properties);
 
-  Handle<Map> map = isolate->factory()->NewMap(instance_type, instance_size,
+  DirectHandle<Map> map = isolate->factory()->NewMap(instance_type, instance_size,
                                                TERMINAL_FAST_ELEMENTS_KIND,
                                                inobject_properties);
 
   // Fetch or allocate prototype.
-  Handle<HeapObject> prototype;
+  DirectHandle<HeapObject> prototype;
   if (function->has_instance_prototype()) {
     prototype = handle(function->instance_prototype(), isolate);
     map->set_prototype(*prototype);
@@ -962,9 +962,9 @@ bool CanSubclassHaveInobjectProperties(InstanceType instance_type) {
 }
 #endif  // DEBUG
 
-bool FastInitializeDerivedMap(Isolate* isolate, Handle<JSFunction> new_target,
-                              Handle<JSFunction> constructor,
-                              Handle<Map> constructor_initial_map) {
+bool FastInitializeDerivedMap(Isolate* isolate, DirectHandle<JSFunction> new_target,
+                              DirectHandle<JSFunction> constructor,
+                              DirectHandle<Map> constructor_initial_map) {
   // Use the default intrinsic prototype instead.
   if (!new_target->has_prototype_slot()) return false;
   // Check that |function|'s initial map still in sync with the |constructor|,
@@ -1005,11 +1005,11 @@ bool FastInitializeDerivedMap(Isolate* isolate, Handle<JSFunction> new_target,
                       constructor_initial_map->UnusedPropertyFields();
   CHECK_LE(constructor_initial_map->UsedInstanceSize(), instance_size);
   int unused_property_fields = in_object_properties - pre_allocated;
-  Handle<Map> map =
+  DirectHandle<Map> map =
       Map::CopyInitialMap(isolate, constructor_initial_map, instance_size,
                           in_object_properties, unused_property_fields);
   map->set_new_target_is_base(false);
-  Handle<HeapObject> prototype(new_target->instance_prototype(), isolate);
+  DirectHandle<HeapObject> prototype(new_target->instance_prototype(), isolate);
   JSFunction::SetInitialMap(isolate, new_target, map, prototype, constructor);
   DCHECK(IsJSReceiver(new_target->instance_prototype()));
   map->set_construction_counter(Map::kNoSlackTracking);
@@ -1020,20 +1020,20 @@ bool FastInitializeDerivedMap(Isolate* isolate, Handle<JSFunction> new_target,
 }  // namespace
 
 // static
-MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
-                                           Handle<JSFunction> constructor,
-                                           Handle<JSReceiver> new_target) {
+MaybeDirectHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
+                                           DirectHandle<JSFunction> constructor,
+                                           DirectHandle<JSReceiver> new_target) {
   EnsureHasInitialMap(constructor);
 
-  Handle<Map> constructor_initial_map(constructor->initial_map(), isolate);
+  DirectHandle<Map> constructor_initial_map(constructor->initial_map(), isolate);
   if (*new_target == *constructor) return constructor_initial_map;
 
-  Handle<Map> result_map;
+  DirectHandle<Map> result_map;
   // Fast case, new.target is a subclass of constructor. The map is cacheable
   // (and may already have been cached). new.target.prototype is guaranteed to
   // be a JSReceiver.
   if (IsJSFunction(*new_target)) {
-    Handle<JSFunction> function = Handle<JSFunction>::cast(new_target);
+    DirectHandle<JSFunction> function = DirectHandle<JSFunction>::cast(new_target);
     if (FastInitializeDerivedMap(isolate, function, constructor,
                                  constructor_initial_map)) {
       return handle(function->initial_map(), isolate);
@@ -1043,9 +1043,9 @@ MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
   // Slow path, new.target is either a proxy or can't cache the map.
   // new.target.prototype is not guaranteed to be a JSReceiver, and may need to
   // fall back to the intrinsicDefaultProto.
-  Handle<Object> prototype;
+  DirectHandle<Object> prototype;
   if (IsJSFunction(*new_target)) {
-    Handle<JSFunction> function = Handle<JSFunction>::cast(new_target);
+    DirectHandle<JSFunction> function = DirectHandle<JSFunction>::cast(new_target);
     if (function->has_prototype_slot()) {
       // Make sure the new.target.prototype is cached.
       EnsureHasInitialMap(function);
@@ -1055,7 +1055,7 @@ MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
       prototype = isolate->factory()->undefined_value();
     }
   } else {
-    Handle<String> prototype_string = isolate->factory()->prototype_string();
+    DirectHandle<String> prototype_string = isolate->factory()->prototype_string();
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, prototype,
         JSReceiver::GetProperty(isolate, new_target, prototype_string), Map);
@@ -1070,25 +1070,25 @@ MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
   // constructor that points to the .prototype. This relies on
   // constructor.prototype being FROZEN for those constructors.
   if (!IsJSReceiver(*prototype)) {
-    Handle<Context> context;
+    DirectHandle<Context> context;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, context,
                                JSReceiver::GetFunctionRealm(new_target), Map);
     DCHECK(IsNativeContext(*context));
-    Handle<Object> maybe_index = JSReceiver::GetDataProperty(
+    DirectHandle<Object> maybe_index = JSReceiver::GetDataProperty(
         isolate, constructor,
         isolate->factory()->native_context_index_symbol());
     int index = IsSmi(*maybe_index) ? Smi::ToInt(*maybe_index)
                                     : Context::OBJECT_FUNCTION_INDEX;
-    Handle<JSFunction> realm_constructor(JSFunction::cast(context->get(index)),
+    DirectHandle<JSFunction> realm_constructor(JSFunction::cast(context->get(index)),
                                          isolate);
     prototype = handle(realm_constructor->prototype(), isolate);
   }
 
-  Handle<Map> map = Map::CopyInitialMap(isolate, constructor_initial_map);
+  DirectHandle<Map> map = Map::CopyInitialMap(isolate, constructor_initial_map);
   map->set_new_target_is_base(false);
   CHECK(IsJSReceiver(*prototype));
   if (map->prototype() != *prototype)
-    Map::SetPrototype(isolate, map, Handle<HeapObject>::cast(prototype));
+    Map::SetPrototype(isolate, map, DirectHandle<HeapObject>::cast(prototype));
   map->SetConstructor(*constructor);
   return map;
 }
@@ -1122,13 +1122,13 @@ int TypedArrayElementsKindToRabGsabCtorIndex(ElementsKind elements_kind) {
 
 }  // namespace
 
-MaybeHandle<Map> JSFunction::GetDerivedRabGsabTypedArrayMap(
-    Isolate* isolate, Handle<JSFunction> constructor,
-    Handle<JSReceiver> new_target) {
-  MaybeHandle<Map> maybe_map = GetDerivedMap(isolate, constructor, new_target);
-  Handle<Map> map;
+MaybeDirectHandle<Map> JSFunction::GetDerivedRabGsabTypedArrayMap(
+    Isolate* isolate, DirectHandle<JSFunction> constructor,
+    DirectHandle<JSReceiver> new_target) {
+  MaybeDirectHandle<Map> maybe_map = GetDerivedMap(isolate, constructor, new_target);
+  DirectHandle<Map> map;
   if (!maybe_map.ToHandle(&map)) {
-    return MaybeHandle<Map>();
+    return MaybeDirectHandle<Map>();
   }
   {
     DisallowHeapAllocation no_alloc;
@@ -1145,21 +1145,21 @@ MaybeHandle<Map> JSFunction::GetDerivedRabGsabTypedArrayMap(
   // This only happens when subclassing TypedArrays. Create a new map with the
   // corresponding RAB / GSAB ElementsKind. Note: the map is not cached and
   // reused -> every array gets a unique map, making ICs slow.
-  Handle<Map> rab_gsab_map = Map::Copy(isolate, map, "RAB / GSAB");
+  DirectHandle<Map> rab_gsab_map = Map::Copy(isolate, map, "RAB / GSAB");
   rab_gsab_map->set_elements_kind(
       GetCorrespondingRabGsabElementsKind(map->elements_kind()));
   return rab_gsab_map;
 }
 
-MaybeHandle<Map> JSFunction::GetDerivedRabGsabDataViewMap(
-    Isolate* isolate, Handle<JSReceiver> new_target) {
-  Handle<Context> context =
+MaybeDirectHandle<Map> JSFunction::GetDerivedRabGsabDataViewMap(
+    Isolate* isolate, DirectHandle<JSReceiver> new_target) {
+  DirectHandle<Context> context =
       handle(isolate->context()->native_context(), isolate);
-  Handle<JSFunction> constructor = handle(context->data_view_fun(), isolate);
-  MaybeHandle<Map> maybe_map = GetDerivedMap(isolate, constructor, new_target);
-  Handle<Map> map;
+  DirectHandle<JSFunction> constructor = handle(context->data_view_fun(), isolate);
+  MaybeDirectHandle<Map> maybe_map = GetDerivedMap(isolate, constructor, new_target);
+  DirectHandle<Map> map;
   if (!maybe_map.ToHandle(&map)) {
-    return MaybeHandle<Map>();
+    return MaybeDirectHandle<Map>();
   }
   if (*map == constructor->initial_map()) {
     return handle(Map::cast(context->js_rab_gsab_data_view_map()), isolate);
@@ -1168,7 +1168,7 @@ MaybeHandle<Map> JSFunction::GetDerivedRabGsabDataViewMap(
   // This only happens when subclassing DataViews. Create a new map with the
   // JS_RAB_GSAB_DATA_VIEW instance type. Note: the map is not cached and
   // reused -> every data view gets a unique map, making ICs slow.
-  Handle<Map> rab_gsab_map = Map::Copy(isolate, map, "RAB / GSAB");
+  DirectHandle<Map> rab_gsab_map = Map::Copy(isolate, map, "RAB / GSAB");
   rab_gsab_map->set_instance_type(JS_RAB_GSAB_DATA_VIEW_TYPE);
   return rab_gsab_map;
 }
@@ -1213,7 +1213,7 @@ bool UseFastFunctionNameLookup(Isolate* isolate, Map map) {
 
 }  // namespace
 
-Handle<String> JSFunction::GetDebugName(Handle<JSFunction> function) {
+DirectHandle<String> JSFunction::GetDebugName(DirectHandle<JSFunction> function) {
   // Below we use the same fast-path that we already established for
   // Function.prototype.bind(), where we avoid a slow "name" property
   // lookup if the DescriptorArray for the |function| still has the
@@ -1229,18 +1229,18 @@ Handle<String> JSFunction::GetDebugName(Handle<JSFunction> function) {
     // JSFunction where the "name" property is untouched, so we retain
     // that exact behavior and go with SharedFunctionInfo::DebugName()
     // in case of the fast-path.
-    Handle<Object> name =
+    DirectHandle<Object> name =
         GetDataProperty(isolate, function, isolate->factory()->name_string());
-    if (IsString(*name)) return Handle<String>::cast(name);
+    if (IsString(*name)) return DirectHandle<String>::cast(name);
   }
   return SharedFunctionInfo::DebugName(isolate,
                                        handle(function->shared(), isolate));
 }
 
-bool JSFunction::SetName(Handle<JSFunction> function, Handle<Name> name,
-                         Handle<String> prefix) {
+bool JSFunction::SetName(DirectHandle<JSFunction> function, DirectHandle<Name> name,
+                         DirectHandle<String> prefix) {
   Isolate* isolate = function->GetIsolate();
-  Handle<String> function_name;
+  DirectHandle<String> function_name;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, function_name,
                                    Name::ToFunctionName(isolate, name), false);
   if (prefix->length() > 0) {
@@ -1262,8 +1262,8 @@ bool JSFunction::SetName(Handle<JSFunction> function, Handle<Name> name,
 
 namespace {
 
-Handle<String> NativeCodeFunctionSourceString(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared_info) {
+DirectHandle<String> NativeCodeFunctionSourceString(
+    Isolate* isolate, DirectHandle<SharedFunctionInfo> shared_info) {
   IncrementalStringBuilder builder(isolate);
   builder.AppendCStringLiteral("function ");
   builder.AppendString(handle(shared_info->Name(), isolate));
@@ -1274,9 +1274,9 @@ Handle<String> NativeCodeFunctionSourceString(
 }  // namespace
 
 // static
-Handle<String> JSFunction::ToString(Handle<JSFunction> function) {
+DirectHandle<String> JSFunction::ToString(DirectHandle<JSFunction> function) {
   Isolate* const isolate = function->GetIsolate();
-  Handle<SharedFunctionInfo> shared_info(function->shared(), isolate);
+  DirectHandle<SharedFunctionInfo> shared_info(function->shared(), isolate);
 
   // Check if {function} should hide its source code.
   if (!shared_info->IsUserJavaScript()) {
@@ -1285,14 +1285,14 @@ Handle<String> JSFunction::ToString(Handle<JSFunction> function) {
 
   if (IsClassConstructor(shared_info->kind())) {
     // Check if we should print {function} as a class.
-    Handle<Object> maybe_class_positions = JSReceiver::GetDataProperty(
+    DirectHandle<Object> maybe_class_positions = JSReceiver::GetDataProperty(
         isolate, function, isolate->factory()->class_positions_symbol());
     if (IsClassPositions(*maybe_class_positions)) {
       ClassPositions class_positions =
           ClassPositions::cast(*maybe_class_positions);
       int start_position = class_positions->start();
       int end_position = class_positions->end();
-      Handle<String> script_source(
+      DirectHandle<String> script_source(
           String::cast(Script::cast(shared_info->script())->source()), isolate);
       return isolate->factory()->NewSubString(script_source, start_position,
                                               end_position);
@@ -1308,14 +1308,14 @@ Handle<String> JSFunction::ToString(Handle<JSFunction> function) {
   // information.
 #if V8_ENABLE_WEBASSEMBLY
   if (shared_info->HasWasmExportedFunctionData()) {
-    Handle<WasmExportedFunctionData> function_data(
+    DirectHandle<WasmExportedFunctionData> function_data(
         shared_info->wasm_exported_function_data(), isolate);
     const wasm::WasmModule* module = function_data->instance()->module();
     if (is_asmjs_module(module)) {
       std::pair<int, int> offsets =
           module->asm_js_offset_information->GetFunctionOffsets(
               declared_function_index(module, function_data->function_index()));
-      Handle<String> source(
+      DirectHandle<String> source(
           String::cast(Script::cast(shared_info->script())->source()), isolate);
       return isolate->factory()->NewSubString(source, offsets.first,
                                               offsets.second);
@@ -1331,23 +1331,23 @@ Handle<String> JSFunction::ToString(Handle<JSFunction> function) {
         v8::Isolate::UseCounterFeature::kFunctionTokenOffsetTooLongForToString);
     return NativeCodeFunctionSourceString(isolate, shared_info);
   }
-  return Handle<String>::cast(
+  return DirectHandle<String>::cast(
       SharedFunctionInfo::GetSourceCodeHarmony(isolate, shared_info));
 }
 
 // static
 int JSFunction::CalculateExpectedNofProperties(Isolate* isolate,
-                                               Handle<JSFunction> function) {
+                                               DirectHandle<JSFunction> function) {
   int expected_nof_properties = 0;
   for (PrototypeIterator iter(isolate, function, kStartAtReceiver);
        !iter.IsAtEnd(); iter.Advance()) {
-    Handle<JSReceiver> current =
+    DirectHandle<JSReceiver> current =
         PrototypeIterator::GetCurrent<JSReceiver>(iter);
     if (!IsJSFunction(*current)) break;
     Handle<JSFunction> func = Handle<JSFunction>::cast(current);
     // The super constructor should be compiled for the number of expected
     // properties to be available.
-    Handle<SharedFunctionInfo> shared(func->shared(), isolate);
+    DirectHandle<SharedFunctionInfo> shared(func->shared(), isolate);
     IsCompiledScope is_compiled_scope(shared->is_compiled_scope(isolate));
     if (is_compiled_scope.is_compiled() ||
         Compiler::Compile(isolate, func, Compiler::CLEAR_EXCEPTION,

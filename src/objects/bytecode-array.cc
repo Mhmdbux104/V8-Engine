@@ -21,7 +21,7 @@ void BytecodeArray::PrintJson(std::ostream& os) {
 
   Address base_address = GetFirstBytecodeAddress();
   BytecodeArray handle_storage = *this;
-  Handle<BytecodeArray> handle(reinterpret_cast<Address*>(&handle_storage));
+  DirectHandle<BytecodeArray> handle(reinterpret_cast<Address*>(&handle_storage));
   interpreter::BytecodeArrayIterator iterator(handle);
   bool first_data = true;
 
@@ -77,12 +77,12 @@ void BytecodeArray::Disassemble(std::ostream& os) {
   // Storage for backing the handle passed to the iterator. This handle won't be
   // updated by the gc, but that's ok because we've disallowed GCs anyway.
   BytecodeArray handle_storage = *this;
-  Handle<BytecodeArray> handle(reinterpret_cast<Address*>(&handle_storage));
+  DirectHandle<BytecodeArray> handle(reinterpret_cast<Address*>(&handle_storage));
   Disassemble(handle, os);
 }
 
 // static
-void BytecodeArray::Disassemble(Handle<BytecodeArray> handle,
+void BytecodeArray::Disassemble(DirectHandle<BytecodeArray> handle,
                                 std::ostream& os) {
   DisallowGarbageCollection no_gc;
 

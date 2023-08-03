@@ -95,7 +95,7 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
   }
 }
 
-Handle<FeedbackCell> ClosureFeedbackCellArray::GetFeedbackCell(int index) {
+ExplicitHandle<FeedbackCell> ClosureFeedbackCellArray::GetFeedbackCell(int index) {
   return handle(FeedbackCell::cast(get(index)), GetIsolate());
 }
 
@@ -265,7 +265,7 @@ MaybeObject FeedbackVector::Get(PtrComprCageBase cage_base,
   return value;
 }
 
-Handle<FeedbackCell> FeedbackVector::GetClosureFeedbackCell(int index) const {
+ExplicitHandle<FeedbackCell> FeedbackVector::GetClosureFeedbackCell(int index) const {
   DCHECK_GE(index, 0);
   return closure_feedback_cell_array()->GetFeedbackCell(index);
 }
@@ -402,15 +402,15 @@ ForInHint ForInHintFromFeedback(ForInFeedback type_feedback) {
   UNREACHABLE();
 }
 
-Handle<Symbol> FeedbackVector::UninitializedSentinel(Isolate* isolate) {
+ExplicitHandle<Symbol> FeedbackVector::UninitializedSentinel(Isolate* isolate) {
   return ReadOnlyRoots(isolate).uninitialized_symbol_handle();
 }
 
-Handle<Symbol> FeedbackVector::MegamorphicSentinel(Isolate* isolate) {
+ExplicitHandle<Symbol> FeedbackVector::MegamorphicSentinel(Isolate* isolate) {
   return ReadOnlyRoots(isolate).megamorphic_symbol_handle();
 }
 
-Handle<Symbol> FeedbackVector::MegaDOMSentinel(Isolate* isolate) {
+ExplicitHandle<Symbol> FeedbackVector::MegaDOMSentinel(Isolate* isolate) {
   return ReadOnlyRoots(isolate).mega_dom_symbol_handle();
 }
 

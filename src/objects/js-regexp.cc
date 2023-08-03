@@ -14,10 +14,10 @@
 namespace v8 {
 namespace internal {
 
-Handle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
-    Isolate* isolate, Handle<RegExpMatchInfo> match_info,
-    Handle<Object> maybe_names) {
-  Handle<JSRegExpResultIndices> indices(Handle<JSRegExpResultIndices>::cast(
+DirectHandle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
+    Isolate* isolate, DirectHandle<RegExpMatchInfo> match_info,
+    DirectHandle<Object> maybe_names) {
+  DirectHandle<JSRegExpResultIndices> indices(DirectHandle<JSRegExpResultIndices>::cast(
       isolate->factory()->NewJSObjectFromMap(
           isolate->regexp_result_indices_map())));
 
@@ -28,7 +28,7 @@ Handle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
   // Build indices array from RegExpMatchInfo.
   int num_indices = match_info->NumberOfCaptureRegisters();
   int num_results = num_indices >> 1;
-  Handle<FixedArray> indices_array =
+  DirectHandle<FixedArray> indices_array =
       isolate->factory()->NewFixedArray(num_results);
   JSArray::SetContent(indices, indices_array);
 
@@ -42,11 +42,11 @@ Handle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
     if (start_offset == -1) {
       indices_array->set(i, ReadOnlyRoots(isolate).undefined_value());
     } else {
-      Handle<FixedArray> indices_sub_array(
+      DirectHandle<FixedArray> indices_sub_array(
           isolate->factory()->NewFixedArray(2));
       indices_sub_array->set(0, Smi::FromInt(start_offset));
       indices_sub_array->set(1, Smi::FromInt(end_offset));
-      Handle<JSArray> indices_sub_jsarray =
+      DirectHandle<JSArray> indices_sub_jsarray =
           isolate->factory()->NewJSArrayWithElements(indices_sub_array,
                                                      PACKED_SMI_ELEMENTS, 2);
       indices_array->set(i, *indices_sub_jsarray);
@@ -64,9 +64,9 @@ Handle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
 
   // Create a groups property which returns a dictionary of named captures to
   // their corresponding capture indices.
-  Handle<FixedArray> names(Handle<FixedArray>::cast(maybe_names));
+  DirectHandle<FixedArray> names(DirectHandle<FixedArray>::cast(maybe_names));
   int num_names = names->length() >> 1;
-  Handle<HeapObject> group_names;
+  DirectHandle<HeapObject> group_names;
   if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
     group_names = isolate->factory()->NewSwissNameDictionary(num_names);
   } else {
@@ -76,30 +76,30 @@ Handle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
     int base_offset = i * 2;
     int name_offset = base_offset;
     int index_offset = base_offset + 1;
-    Handle<String> name(String::cast(names->get(name_offset)), isolate);
-    Handle<Smi> smi_index(Smi::cast(names->get(index_offset)), isolate);
-    Handle<Object> capture_indices(indices_array->get(smi_index->value()),
+    DirectHandle<String> name(String::cast(names->get(name_offset)), isolate);
+    DirectHandle<Smi> smi_index(Smi::cast(names->get(index_offset)), isolate);
+    DirectHandle<Object> capture_indices(indices_array->get(smi_index->value()),
                                    isolate);
     if (!IsUndefined(*capture_indices, isolate)) {
-      capture_indices = Handle<JSArray>::cast(capture_indices);
+      capture_indices = DirectHandle<JSArray>::cast(capture_indices);
     }
     if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       group_names = SwissNameDictionary::Add(
-          isolate, Handle<SwissNameDictionary>::cast(group_names), name,
+          isolate, DirectHandle<SwissNameDictionary>::cast(group_names), name,
           capture_indices, PropertyDetails::Empty());
     } else {
       group_names = NameDictionary::Add(
-          isolate, Handle<NameDictionary>::cast(group_names), name,
+          isolate, DirectHandle<NameDictionary>::cast(group_names), name,
           capture_indices, PropertyDetails::Empty());
     }
   }
 
   // Convert group_names to a JSObject and store at the groups property of the
   // result indices.
-  Handle<FixedArrayBase> elements = isolate->factory()->empty_fixed_array();
-  Handle<HeapObject> null =
-      Handle<HeapObject>::cast(isolate->factory()->null_value());
-  Handle<JSObject> js_group_names =
+  DirectHandle<FixedArrayBase> elements = isolate->factory()->empty_fixed_array();
+  DirectHandle<HeapObject> null =
+      DirectHandle<HeapObject>::cast(isolate->factory()->null_value());
+  DirectHandle<JSObject> js_group_names =
       isolate->factory()->NewSlowJSObjectWithPropertiesAndElements(
           null, group_names, elements);
   indices->FastPropertyAtPut(groups_index, *js_group_names);
@@ -113,7 +113,7 @@ uint32_t JSRegExp::backtrack_limit() const {
 
 // static
 base::Optional<JSRegExp::Flags> JSRegExp::FlagsFromString(
-    Isolate* isolate, Handle<String> flags) {
+    Isolate* isolate, DirectHandle<String> flags) {
   const int length = flags->length();
 
   // A longer flags string cannot be valid.
@@ -133,7 +133,7 @@ base::Optional<JSRegExp::Flags> JSRegExp::FlagsFromString(
 }
 
 // static
-Handle<String> JSRegExp::StringFromFlags(Isolate* isolate,
+DirectHandle<String> JSRegExp::StringFromFlags(Isolate* isolate,
                                          JSRegExp::Flags flags) {
   FlagsBuffer buffer;
   return isolate->factory()->NewStringFromAsciiChecked(
@@ -141,11 +141,11 @@ Handle<String> JSRegExp::StringFromFlags(Isolate* isolate,
 }
 
 // static
-MaybeHandle<JSRegExp> JSRegExp::New(Isolate* isolate, Handle<String> pattern,
+MaybeDirectHandle<JSRegExp> JSRegExp::New(Isolate* isolate, DirectHandle<String> pattern,
                                     Flags flags, uint32_t backtrack_limit) {
-  Handle<JSFunction> constructor = isolate->regexp_function();
-  Handle<JSRegExp> regexp =
-      Handle<JSRegExp>::cast(isolate->factory()->NewJSObject(constructor));
+  DirectHandle<JSFunction> constructor = isolate->regexp_function();
+  DirectHandle<JSRegExp> regexp =
+      DirectHandle<JSRegExp>::cast(isolate->factory()->NewJSObject(constructor));
 
   return JSRegExp::Initialize(regexp, pattern, flags, backtrack_limit);
 }
@@ -157,7 +157,7 @@ Object JSRegExp::code(bool is_latin1) const {
   return value;
 }
 
-void JSRegExp::set_code(bool is_latin1, Handle<Code> code) {
+void JSRegExp::set_code(bool is_latin1, DirectHandle<Code> code) {
   SetDataAt(code_index(is_latin1), *code);
 }
 
@@ -168,11 +168,11 @@ Object JSRegExp::bytecode(bool is_latin1) const {
 }
 
 void JSRegExp::set_bytecode_and_trampoline(Isolate* isolate,
-                                           Handle<ByteArray> bytecode) {
+                                           DirectHandle<ByteArray> bytecode) {
   SetDataAt(kIrregexpLatin1BytecodeIndex, *bytecode);
   SetDataAt(kIrregexpUC16BytecodeIndex, *bytecode);
 
-  Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpExperimentalTrampoline);
+  DirectHandle<Code> trampoline = BUILTIN_CODE(isolate, RegExpExperimentalTrampoline);
   SetDataAt(JSRegExp::kIrregexpLatin1CodeIndex, *trampoline);
   SetDataAt(JSRegExp::kIrregexpUC16CodeIndex, *trampoline);
 }
@@ -226,9 +226,9 @@ void JSRegExp::MarkTierUpForNextExec() {
 }
 
 // static
-MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
-                                           Handle<String> source,
-                                           Handle<String> flags_string) {
+MaybeDirectHandle<JSRegExp> JSRegExp::Initialize(DirectHandle<JSRegExp> regexp,
+                                           DirectHandle<String> source,
+                                           DirectHandle<String> flags_string) {
   Isolate* isolate = regexp->GetIsolate();
   base::Optional<Flags> flags =
       JSRegExp::FlagsFromString(isolate, flags_string);
@@ -253,7 +253,7 @@ bool IsLineTerminator(int c) {
 // WriteEscapedRegExpSource into a single function to deduplicate dispatch logic
 // and move related code closer to each other.
 template <typename Char>
-int CountAdditionalEscapeChars(Handle<String> source, bool* needs_escapes_out) {
+int CountAdditionalEscapeChars(DirectHandle<String> source, bool* needs_escapes_out) {
   DisallowGarbageCollection no_gc;
   int escapes = 0;
   bool needs_escapes = false;
@@ -307,8 +307,8 @@ void WriteStringToCharVector(base::Vector<Char> v, int* d, const char* string) {
 }
 
 template <typename Char, typename StringType>
-Handle<StringType> WriteEscapedRegExpSource(Handle<String> source,
-                                            Handle<StringType> result) {
+DirectHandle<StringType> WriteEscapedRegExpSource(DirectHandle<String> source,
+                                            DirectHandle<StringType> result) {
   DisallowGarbageCollection no_gc;
   base::Vector<const Char> src = source->GetCharVector<Char>(no_gc);
   base::Vector<Char> dst(result->GetChars(no_gc), result->length());
@@ -360,8 +360,8 @@ Handle<StringType> WriteEscapedRegExpSource(Handle<String> source,
   return result;
 }
 
-MaybeHandle<String> EscapeRegExpSource(Isolate* isolate,
-                                       Handle<String> source) {
+MaybeDirectHandle<String> EscapeRegExpSource(Isolate* isolate,
+                                       DirectHandle<String> source) {
   DCHECK(source->IsFlat());
   if (source->length() == 0) return isolate->factory()->query_colon_string();
   bool one_byte = String::IsOneByteRepresentationUnderneath(*source);
@@ -372,13 +372,13 @@ MaybeHandle<String> EscapeRegExpSource(Isolate* isolate,
   if (!needs_escapes) return source;
   int length = source->length() + additional_escape_chars;
   if (one_byte) {
-    Handle<SeqOneByteString> result;
+    DirectHandle<SeqOneByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
                                isolate->factory()->NewRawOneByteString(length),
                                String);
     return WriteEscapedRegExpSource<uint8_t>(source, result);
   } else {
-    Handle<SeqTwoByteString> result;
+    DirectHandle<SeqTwoByteString> result;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
                                isolate->factory()->NewRawTwoByteString(length),
                                String);
@@ -389,8 +389,8 @@ MaybeHandle<String> EscapeRegExpSource(Isolate* isolate,
 }  // namespace
 
 // static
-MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
-                                           Handle<String> source, Flags flags,
+MaybeDirectHandle<JSRegExp> JSRegExp::Initialize(DirectHandle<JSRegExp> regexp,
+                                           DirectHandle<String> source, Flags flags,
                                            uint32_t backtrack_limit) {
   Isolate* isolate = regexp->GetIsolate();
   Factory* factory = isolate->factory();
@@ -406,7 +406,7 @@ MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
                       backtrack_limit),
       JSRegExp);
 
-  Handle<String> escaped_source;
+  DirectHandle<String> escaped_source;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, escaped_source,
                              EscapeRegExpSource(isolate, source), JSRegExp);
 
@@ -427,7 +427,7 @@ MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
         isolate,
         Object::SetProperty(
             isolate, regexp, factory->lastIndex_string(),
-            Handle<Smi>(Smi::FromInt(kInitialLastIndexValue), isolate)),
+            DirectHandle<Smi>(Smi::FromInt(kInitialLastIndexValue), isolate)),
         JSRegExp);
   }
 

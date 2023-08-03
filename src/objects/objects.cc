@@ -214,13 +214,13 @@ std::ostream& operator<<(std::ostream& os, PropertyCellType type) {
 }
 
 // static
-Handle<FieldType> Object::OptimalType(Tagged<Object> obj, Isolate* isolate,
+DirectHandle<FieldType> Object::OptimalType(Tagged<Object> obj, Isolate* isolate,
                                       Representation representation) {
   if (representation.IsNone()) return FieldType::None(isolate);
   if (v8_flags.track_field_types) {
     if (representation.IsHeapObject() && IsHeapObject(obj)) {
       // We can track only JavaScript objects with stable maps.
-      Handle<Map> map(HeapObject::cast(obj)->map(), isolate);
+      DirectHandle<Map> map(HeapObject::cast(obj)->map(), isolate);
       if (map->is_stable() && IsJSReceiverMap(*map)) {
         return FieldType::Class(map, isolate);
       }
@@ -229,10 +229,10 @@ Handle<FieldType> Object::OptimalType(Tagged<Object> obj, Isolate* isolate,
   return FieldType::Any(isolate);
 }
 
-Handle<Object> Object::NewStorageFor(Isolate* isolate, Handle<Object> object,
+DirectHandle<Object> Object::NewStorageFor(Isolate* isolate, DirectHandle<Object> object,
                                      Representation representation) {
   if (!representation.IsDouble()) return object;
-  Handle<HeapNumber> result = isolate->factory()->NewHeapNumberWithHoleNaN();
+  DirectHandle<HeapNumber> result = isolate->factory()->NewHeapNumberWithHoleNaN();
   if (IsUninitialized(*object, isolate)) {
     result->set_value_as_bits(kHoleNanInt64, kRelaxedStore);
   } else if (IsHeapNumber(*object)) {
@@ -246,7 +246,7 @@ Handle<Object> Object::NewStorageFor(Isolate* isolate, Handle<Object> object,
 }
 
 template <AllocationType allocation_type, typename IsolateT>
-Handle<Object> Object::WrapForRead(IsolateT* isolate, Handle<Object> object,
+ExplicitHandle<Object> Object::WrapForRead(IsolateT* isolate, ExplicitHandle<Object> object,
                                    Representation representation) {
   DCHECK(!IsUninitialized(*object, isolate));
   if (!representation.IsDouble()) {
@@ -257,23 +257,23 @@ Handle<Object> Object::WrapForRead(IsolateT* isolate, Handle<Object> object,
       HeapNumber::cast(*object)->value_as_bits(kRelaxedLoad));
 }
 
-template Handle<Object> Object::WrapForRead<AllocationType::kYoung>(
-    Isolate* isolate, Handle<Object> object, Representation representation);
-template Handle<Object> Object::WrapForRead<AllocationType::kOld>(
-    LocalIsolate* isolate, Handle<Object> object,
+template ExplicitHandle<Object> Object::WrapForRead<AllocationType::kYoung>(
+    Isolate* isolate, ExplicitHandle<Object> object, Representation representation);
+template ExplicitHandle<Object> Object::WrapForRead<AllocationType::kOld>(
+    LocalIsolate* isolate, ExplicitHandle<Object> object,
     Representation representation);
 
-MaybeHandle<JSReceiver> Object::ToObjectImpl(Isolate* isolate,
-                                             Handle<Object> object,
+MaybeDirectHandle<JSReceiver> Object::ToObjectImpl(Isolate* isolate,
+                                             DirectHandle<Object> object,
                                              const char* method_name) {
   DCHECK(!IsJSReceiver(*object));  // Use ToObject() for fast path.
-  Handle<Context> native_context = isolate->native_context();
-  Handle<JSFunction> constructor;
+  DirectHandle<Context> native_context = isolate->native_context();
+  DirectHandle<JSFunction> constructor;
   if (IsSmi(*object)) {
     constructor = handle(native_context->number_function(), isolate);
   } else {
     int constructor_function_index =
-        Handle<HeapObject>::cast(object)->map()->GetConstructorFunctionIndex();
+        DirectHandle<HeapObject>::cast(object)->map()->GetConstructorFunctionIndex();
     if (constructor_function_index == Map::kNoConstructorFunctionIndex) {
       if (method_name != nullptr) {
         THROW_NEW_ERROR(
@@ -291,16 +291,16 @@ MaybeHandle<JSReceiver> Object::ToObjectImpl(Isolate* isolate,
         JSFunction::cast(native_context->get(constructor_function_index)),
         isolate);
   }
-  Handle<JSObject> result = isolate->factory()->NewJSObject(constructor);
-  Handle<JSPrimitiveWrapper>::cast(result)->set_value(*object);
+  DirectHandle<JSObject> result = isolate->factory()->NewJSObject(constructor);
+  DirectHandle<JSPrimitiveWrapper>::cast(result)->set_value(*object);
   return result;
 }
 
 // ES6 section 9.2.1.2, OrdinaryCallBindThis for sloppy callee.
 // static
-MaybeHandle<JSReceiver> Object::ConvertReceiver(Isolate* isolate,
-                                                Handle<Object> object) {
-  if (IsJSReceiver(*object)) return Handle<JSReceiver>::cast(object);
+MaybeDirectHandle<JSReceiver> Object::ConvertReceiver(Isolate* isolate,
+                                                DirectHandle<Object> object) {
+  if (IsJSReceiver(*object)) return DirectHandle<JSReceiver>::cast(object);
   if (IsNullOrUndefined(*object, isolate)) {
     return isolate->global_proxy();
   }
@@ -308,18 +308,18 @@ MaybeHandle<JSReceiver> Object::ConvertReceiver(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Object> Object::ConvertToNumberOrNumeric(Isolate* isolate,
-                                                     Handle<Object> input,
+MaybeDirectHandle<Object> Object::ConvertToNumberOrNumeric(Isolate* isolate,
+                                                     DirectHandle<Object> input,
                                                      Conversion mode) {
   while (true) {
     if (IsNumber(*input)) {
       return input;
     }
     if (IsString(*input)) {
-      return String::ToNumber(isolate, Handle<String>::cast(input));
+      return String::ToNumber(isolate, DirectHandle<String>::cast(input));
     }
     if (IsOddball(*input)) {
-      return Oddball::ToNumber(isolate, Handle<Oddball>::cast(input));
+      return Oddball::ToNumber(isolate, DirectHandle<Oddball>::cast(input));
     }
     if (IsSymbol(*input)) {
       THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kSymbolToNumber),
@@ -333,15 +333,15 @@ MaybeHandle<Object> Object::ConvertToNumberOrNumeric(Isolate* isolate,
     }
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, input,
-        JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(input),
+        JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(input),
                                 ToPrimitiveHint::kNumber),
         Object);
   }
 }
 
 // static
-MaybeHandle<Object> Object::ConvertToInteger(Isolate* isolate,
-                                             Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ConvertToInteger(Isolate* isolate,
+                                             DirectHandle<Object> input) {
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, input,
       ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumber), Object);
@@ -350,8 +350,8 @@ MaybeHandle<Object> Object::ConvertToInteger(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Object> Object::ConvertToInt32(Isolate* isolate,
-                                           Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ConvertToInt32(Isolate* isolate,
+                                           DirectHandle<Object> input) {
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, input,
       ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumber), Object);
@@ -361,8 +361,8 @@ MaybeHandle<Object> Object::ConvertToInt32(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Object> Object::ConvertToUint32(Isolate* isolate,
-                                            Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ConvertToUint32(Isolate* isolate,
+                                            DirectHandle<Object> input) {
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, input,
       ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumber), Object);
@@ -372,24 +372,24 @@ MaybeHandle<Object> Object::ConvertToUint32(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Name> Object::ConvertToName(Isolate* isolate,
-                                        Handle<Object> input) {
+MaybeDirectHandle<Name> Object::ConvertToName(Isolate* isolate,
+                                        DirectHandle<Object> input) {
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, input,
       Object::ToPrimitive(isolate, input, ToPrimitiveHint::kString), Name);
-  if (IsName(*input)) return Handle<Name>::cast(input);
+  if (IsName(*input)) return DirectHandle<Name>::cast(input);
   return ToString(isolate, input);
 }
 
 // ES6 7.1.14
 // static
-MaybeHandle<Object> Object::ConvertToPropertyKey(Isolate* isolate,
-                                                 Handle<Object> value) {
+MaybeDirectHandle<Object> Object::ConvertToPropertyKey(Isolate* isolate,
+                                                 DirectHandle<Object> value) {
   // 1. Let key be ToPrimitive(argument, hint String).
-  MaybeHandle<Object> maybe_key =
+  MaybeDirectHandle<Object> maybe_key =
       Object::ToPrimitive(isolate, value, ToPrimitiveHint::kString);
   // 2. ReturnIfAbrupt(key).
-  Handle<Object> key;
+  DirectHandle<Object> key;
   if (!maybe_key.ToHandle(&key)) return key;
   // 3. If Type(key) is Symbol, then return key.
   if (IsSymbol(*key)) return key;
@@ -407,11 +407,11 @@ MaybeHandle<Object> Object::ConvertToPropertyKey(Isolate* isolate,
 }
 
 // static
-MaybeHandle<String> Object::ConvertToString(Isolate* isolate,
-                                            Handle<Object> input) {
+MaybeDirectHandle<String> Object::ConvertToString(Isolate* isolate,
+                                            DirectHandle<Object> input) {
   while (true) {
     if (IsOddball(*input)) {
-      return handle(Handle<Oddball>::cast(input)->to_string(), isolate);
+      return handle(DirectHandle<Oddball>::cast(input)->to_string(), isolate);
     }
     if (IsNumber(*input)) {
       return isolate->factory()->NumberToString(input);
@@ -421,7 +421,7 @@ MaybeHandle<String> Object::ConvertToString(Isolate* isolate,
                       String);
     }
     if (IsBigInt(*input)) {
-      return BigInt::ToString(isolate, Handle<BigInt>::cast(input));
+      return BigInt::ToString(isolate, DirectHandle<BigInt>::cast(input));
     }
 #if V8_ENABLE_WEBASSEMBLY
     // We generally don't let the WasmNull escape into the JavaScript world,
@@ -432,39 +432,39 @@ MaybeHandle<String> Object::ConvertToString(Isolate* isolate,
 #endif
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, input,
-        JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(input),
+        JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(input),
                                 ToPrimitiveHint::kString),
         String);
     // The previous isString() check happened in Object::ToString and thus we
     // put it at the end of the loop in this helper.
     if (IsString(*input)) {
-      return Handle<String>::cast(input);
+      return DirectHandle<String>::cast(input);
     }
   }
 }
 
 namespace {
 
-bool IsErrorObject(Isolate* isolate, Handle<Object> object) {
+bool IsErrorObject(Isolate* isolate, DirectHandle<Object> object) {
   if (!IsJSObject(*object)) return false;
   return ErrorUtils::HasErrorStackSymbolOwnProperty(
-      isolate, Handle<JSObject>::cast(object));
+      isolate, DirectHandle<JSObject>::cast(object));
 }
 
-Handle<String> AsStringOrEmpty(Isolate* isolate, Handle<Object> object) {
+Handle<String> AsStringOrEmpty(Isolate* isolate, DirectHandle<Object> object) {
   return IsString(*object) ? Handle<String>::cast(object)
                            : isolate->factory()->empty_string();
 }
 
-Handle<String> NoSideEffectsErrorToString(Isolate* isolate,
-                                          Handle<JSReceiver> error) {
-  Handle<Name> name_key = isolate->factory()->name_string();
-  Handle<Object> name = JSReceiver::GetDataProperty(isolate, error, name_key);
-  Handle<String> name_str = AsStringOrEmpty(isolate, name);
+DirectHandle<String> NoSideEffectsErrorToString(Isolate* isolate,
+                                          DirectHandle<JSReceiver> error) {
+  DirectHandle<Name> name_key = isolate->factory()->name_string();
+  DirectHandle<Object> name = JSReceiver::GetDataProperty(isolate, error, name_key);
+  DirectHandle<String> name_str = AsStringOrEmpty(isolate, name);
 
-  Handle<Name> msg_key = isolate->factory()->message_string();
-  Handle<Object> msg = JSReceiver::GetDataProperty(isolate, error, msg_key);
-  Handle<String> msg_str = AsStringOrEmpty(isolate, msg);
+  DirectHandle<Name> msg_key = isolate->factory()->message_string();
+  DirectHandle<Object> msg = JSReceiver::GetDataProperty(isolate, error, msg_key);
+  DirectHandle<String> msg_str = AsStringOrEmpty(isolate, msg);
 
   if (name_str->length() == 0) return msg_str;
   if (msg_str->length() == 0) return name_str;
@@ -485,32 +485,32 @@ Handle<String> NoSideEffectsErrorToString(Isolate* isolate,
 }  // namespace
 
 // static
-MaybeHandle<String> Object::NoSideEffectsToMaybeString(Isolate* isolate,
-                                                       Handle<Object> input) {
+MaybeDirectHandle<String> Object::NoSideEffectsToMaybeString(Isolate* isolate,
+                                                       DirectHandle<Object> input) {
   DisallowJavascriptExecution no_js(isolate);
 
   if (IsString(*input) || IsNumber(*input) || IsOddball(*input)) {
     return Object::ToString(isolate, input).ToHandleChecked();
   } else if (IsJSProxy(*input)) {
-    Handle<Object> currInput = input;
+    DirectHandle<Object> currInput = input;
     do {
-      HeapObject target = Handle<JSProxy>::cast(currInput)->target(isolate);
-      currInput = Handle<Object>(target, isolate);
+      HeapObject target = DirectHandle<JSProxy>::cast(currInput)->target(isolate);
+      currInput = DirectHandle<Object>(target, isolate);
     } while (IsJSProxy(*currInput));
     return NoSideEffectsToString(isolate, currInput);
   } else if (IsBigInt(*input)) {
-    return BigInt::NoSideEffectsToString(isolate, Handle<BigInt>::cast(input));
+    return BigInt::NoSideEffectsToString(isolate, DirectHandle<BigInt>::cast(input));
   } else if (IsFunction(*input)) {
     // -- F u n c t i o n
-    Handle<String> fun_str;
+    DirectHandle<String> fun_str;
     if (IsJSBoundFunction(*input)) {
-      fun_str = JSBoundFunction::ToString(Handle<JSBoundFunction>::cast(input));
+      fun_str = JSBoundFunction::ToString(DirectHandle<JSBoundFunction>::cast(input));
     } else if (IsJSWrappedFunction(*input)) {
       fun_str =
-          JSWrappedFunction::ToString(Handle<JSWrappedFunction>::cast(input));
+          JSWrappedFunction::ToString(DirectHandle<JSWrappedFunction>::cast(input));
     } else {
       DCHECK(IsJSFunction(*input));
-      fun_str = JSFunction::ToString(Handle<JSFunction>::cast(input));
+      fun_str = JSFunction::ToString(DirectHandle<JSFunction>::cast(input));
     }
 
     if (fun_str->length() > 128) {
@@ -525,16 +525,16 @@ MaybeHandle<String> Object::NoSideEffectsToMaybeString(Isolate* isolate,
     return fun_str;
   } else if (IsSymbol(*input)) {
     // -- S y m b o l
-    Handle<Symbol> symbol = Handle<Symbol>::cast(input);
+    DirectHandle<Symbol> symbol = DirectHandle<Symbol>::cast(input);
 
     if (symbol->is_private_name()) {
-      return Handle<String>(String::cast(symbol->description()), isolate);
+      return DirectHandle<String>(String::cast(symbol->description()), isolate);
     }
 
     IncrementalStringBuilder builder(isolate);
     builder.AppendCStringLiteral("Symbol(");
     if (IsString(symbol->description())) {
-      Handle<String> description =
+      DirectHandle<String> description =
           handle(String::cast(symbol->description()), isolate);
       if (description->length() > 128) {
         builder.AppendString(
@@ -551,8 +551,8 @@ MaybeHandle<String> Object::NoSideEffectsToMaybeString(Isolate* isolate,
     return builder.Finish().ToHandleChecked();
   } else if (IsJSReceiver(*input)) {
     // -- J S R e c e i v e r
-    Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(input);
-    Handle<Object> to_string = JSReceiver::GetDataProperty(
+    DirectHandle<JSReceiver> receiver = DirectHandle<JSReceiver>::cast(input);
+    DirectHandle<Object> to_string = JSReceiver::GetDataProperty(
         isolate, receiver, isolate->factory()->toString_string());
 
     if (IsErrorObject(isolate, input) ||
@@ -561,19 +561,19 @@ MaybeHandle<String> Object::NoSideEffectsToMaybeString(Isolate* isolate,
       // version of Error.prototype.toString independent of the actually
       // installed toString method.
       return NoSideEffectsErrorToString(isolate,
-                                        Handle<JSReceiver>::cast(input));
+                                        DirectHandle<JSReceiver>::cast(input));
     } else if (*to_string == *isolate->object_to_string()) {
-      Handle<Object> ctor = JSReceiver::GetDataProperty(
+      DirectHandle<Object> ctor = JSReceiver::GetDataProperty(
           isolate, receiver, isolate->factory()->constructor_string());
       if (IsFunction(*ctor)) {
-        Handle<String> ctor_name;
+        DirectHandle<String> ctor_name;
         if (IsJSBoundFunction(*ctor)) {
           ctor_name = JSBoundFunction::GetName(
-                          isolate, Handle<JSBoundFunction>::cast(ctor))
+                          isolate, DirectHandle<JSBoundFunction>::cast(ctor))
                           .ToHandleChecked();
         } else if (IsJSFunction(*ctor)) {
           ctor_name =
-              JSFunction::GetName(isolate, Handle<JSFunction>::cast(ctor));
+              JSFunction::GetName(isolate, DirectHandle<JSFunction>::cast(ctor));
         }
 
         if (ctor_name->length() != 0) {
@@ -587,31 +587,31 @@ MaybeHandle<String> Object::NoSideEffectsToMaybeString(Isolate* isolate,
       }
     }
   }
-  return MaybeHandle<String>(kNullMaybeHandle);
+  return MaybeDirectHandle<String>(kNullMaybeHandle);
 }
 
 // static
-Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
-                                             Handle<Object> input) {
+DirectHandle<String> Object::NoSideEffectsToString(Isolate* isolate,
+                                             DirectHandle<Object> input) {
   DisallowJavascriptExecution no_js(isolate);
 
   // Try to convert input to a meaningful string.
-  MaybeHandle<String> maybe_string = NoSideEffectsToMaybeString(isolate, input);
-  Handle<String> string_handle;
+  MaybeDirectHandle<String> maybe_string = NoSideEffectsToMaybeString(isolate, input);
+  DirectHandle<String> string_handle;
   if (maybe_string.ToHandle(&string_handle)) {
     return string_handle;
   }
 
   // At this point, input is either none of the above or a JSReceiver.
 
-  Handle<JSReceiver> receiver;
+  DirectHandle<JSReceiver> receiver;
   if (IsJSReceiver(*input)) {
-    receiver = Handle<JSReceiver>::cast(input);
+    receiver = DirectHandle<JSReceiver>::cast(input);
   } else {
     // This is the only case where Object::ToObject throws.
     DCHECK(!IsSmi(*input));
     int constructor_function_index =
-        Handle<HeapObject>::cast(input)->map()->GetConstructorFunctionIndex();
+        DirectHandle<HeapObject>::cast(input)->map()->GetConstructorFunctionIndex();
     if (constructor_function_index == Map::kNoConstructorFunctionIndex) {
       return isolate->factory()->NewStringFromAsciiChecked("[object Unknown]");
     }
@@ -619,11 +619,11 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
     receiver = Object::ToObjectImpl(isolate, input).ToHandleChecked();
   }
 
-  Handle<String> builtin_tag = handle(receiver->class_name(), isolate);
-  Handle<Object> tag_obj = JSReceiver::GetDataProperty(
+  DirectHandle<String> builtin_tag = handle(receiver->class_name(), isolate);
+  DirectHandle<Object> tag_obj = JSReceiver::GetDataProperty(
       isolate, receiver, isolate->factory()->to_string_tag_symbol());
-  Handle<String> tag =
-      IsString(*tag_obj) ? Handle<String>::cast(tag_obj) : builtin_tag;
+  DirectHandle<String> tag =
+      IsString(*tag_obj) ? DirectHandle<String>::cast(tag_obj) : builtin_tag;
 
   IncrementalStringBuilder builder(isolate);
   builder.AppendCStringLiteral("[object ");
@@ -634,8 +634,8 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Object> Object::ConvertToLength(Isolate* isolate,
-                                            Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ConvertToLength(Isolate* isolate,
+                                            DirectHandle<Object> input) {
   ASSIGN_RETURN_ON_EXCEPTION(isolate, input, ToNumber(isolate, input), Object);
   if (IsSmi(*input)) {
     int value = std::max(Smi::ToInt(*input), 0);
@@ -651,14 +651,14 @@ MaybeHandle<Object> Object::ConvertToLength(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Object> Object::ConvertToIndex(Isolate* isolate,
-                                           Handle<Object> input,
+MaybeDirectHandle<Object> Object::ConvertToIndex(Isolate* isolate,
+                                           DirectHandle<Object> input,
                                            MessageTemplate error_index) {
   if (IsUndefined(*input, isolate)) return handle(Smi::zero(), isolate);
   ASSIGN_RETURN_ON_EXCEPTION(isolate, input, ToNumber(isolate, input), Object);
   if (IsSmi(*input) && Smi::ToInt(*input) >= 0) return input;
   double len = DoubleToInteger(Object::Number(*input));
-  Handle<Object> js_len = isolate->factory()->NewNumber(len);
+  DirectHandle<Object> js_len = isolate->factory()->NewNumber(len);
   if (len < 0.0 || len > kMaxSafeInteger) {
     THROW_NEW_ERROR(isolate, NewRangeError(error_index, js_len), Object);
   }
@@ -718,7 +718,7 @@ bool StrictNumberEquals(const Object x, const Object y) {
   return StrictNumberEquals(Object::Number(x), Object::Number(y));
 }
 
-bool StrictNumberEquals(Handle<Object> x, Handle<Object> y) {
+bool StrictNumberEquals(DirectHandle<Object> x, DirectHandle<Object> y) {
   return StrictNumberEquals(*x, *y);
 }
 
@@ -735,8 +735,8 @@ ComparisonResult Reverse(ComparisonResult result) {
 }  // anonymous namespace
 
 // static
-Maybe<ComparisonResult> Object::Compare(Isolate* isolate, Handle<Object> x,
-                                        Handle<Object> y) {
+Maybe<ComparisonResult> Object::Compare(Isolate* isolate, DirectHandle<Object> x,
+                                        DirectHandle<Object> y) {
   // ES6 section 7.2.11 Abstract Relational Comparison step 3 and 4.
   if (!Object::ToPrimitive(isolate, x, ToPrimitiveHint::kNumber).ToHandle(&x) ||
       !Object::ToPrimitive(isolate, y, ToPrimitiveHint::kNumber).ToHandle(&y)) {
@@ -744,16 +744,16 @@ Maybe<ComparisonResult> Object::Compare(Isolate* isolate, Handle<Object> x,
   }
   if (IsString(*x) && IsString(*y)) {
     // ES6 section 7.2.11 Abstract Relational Comparison step 5.
-    return Just(String::Compare(isolate, Handle<String>::cast(x),
-                                Handle<String>::cast(y)));
+    return Just(String::Compare(isolate, DirectHandle<String>::cast(x),
+                                DirectHandle<String>::cast(y)));
   }
   if (IsBigInt(*x) && IsString(*y)) {
-    return BigInt::CompareToString(isolate, Handle<BigInt>::cast(x),
-                                   Handle<String>::cast(y));
+    return BigInt::CompareToString(isolate, DirectHandle<BigInt>::cast(x),
+                                   DirectHandle<String>::cast(y));
   }
   if (IsString(*x) && IsBigInt(*y)) {
     Maybe<ComparisonResult> maybe_result = BigInt::CompareToString(
-        isolate, Handle<BigInt>::cast(y), Handle<String>::cast(x));
+        isolate, DirectHandle<BigInt>::cast(y), DirectHandle<String>::cast(x));
     ComparisonResult result;
     if (maybe_result.To(&result)) {
       return Just(Reverse(result));
@@ -772,18 +772,18 @@ Maybe<ComparisonResult> Object::Compare(Isolate* isolate, Handle<Object> x,
   if (x_is_number && y_is_number) {
     return Just(StrictNumberCompare(Object::Number(*x), Object::Number(*y)));
   } else if (!x_is_number && !y_is_number) {
-    return Just(BigInt::CompareToBigInt(Handle<BigInt>::cast(x),
-                                        Handle<BigInt>::cast(y)));
+    return Just(BigInt::CompareToBigInt(DirectHandle<BigInt>::cast(x),
+                                        DirectHandle<BigInt>::cast(y)));
   } else if (x_is_number) {
-    return Just(Reverse(BigInt::CompareToNumber(Handle<BigInt>::cast(y), x)));
+    return Just(Reverse(BigInt::CompareToNumber(DirectHandle<BigInt>::cast(y), x)));
   } else {
-    return Just(BigInt::CompareToNumber(Handle<BigInt>::cast(x), y));
+    return Just(BigInt::CompareToNumber(DirectHandle<BigInt>::cast(x), y));
   }
 }
 
 // static
-Maybe<bool> Object::Equals(Isolate* isolate, Handle<Object> x,
-                           Handle<Object> y) {
+Maybe<bool> Object::Equals(Isolate* isolate, DirectHandle<Object> x,
+                           DirectHandle<Object> y) {
   // This is the generic version of Abstract Equality Comparison. Must be in
   // sync with CodeStubAssembler::Equal.
   while (true) {
@@ -792,14 +792,14 @@ Maybe<bool> Object::Equals(Isolate* isolate, Handle<Object> x,
         return Just(StrictNumberEquals(x, y));
       } else if (IsBoolean(*y)) {
         return Just(
-            StrictNumberEquals(*x, Handle<Oddball>::cast(y)->to_number()));
+            StrictNumberEquals(*x, DirectHandle<Oddball>::cast(y)->to_number()));
       } else if (IsString(*y)) {
         return Just(StrictNumberEquals(
-            x, String::ToNumber(isolate, Handle<String>::cast(y))));
+            x, String::ToNumber(isolate, DirectHandle<String>::cast(y))));
       } else if (IsBigInt(*y)) {
-        return Just(BigInt::EqualToNumber(Handle<BigInt>::cast(y), x));
+        return Just(BigInt::EqualToNumber(DirectHandle<BigInt>::cast(y), x));
       } else if (IsJSReceiver(*y)) {
-        if (!JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(y))
+        if (!JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(y))
                  .ToHandle(&y)) {
           return Nothing<bool>();
         }
@@ -808,20 +808,20 @@ Maybe<bool> Object::Equals(Isolate* isolate, Handle<Object> x,
       }
     } else if (IsString(*x)) {
       if (IsString(*y)) {
-        return Just(String::Equals(isolate, Handle<String>::cast(x),
-                                   Handle<String>::cast(y)));
+        return Just(String::Equals(isolate, DirectHandle<String>::cast(x),
+                                   DirectHandle<String>::cast(y)));
       } else if (IsNumber(*y)) {
-        x = String::ToNumber(isolate, Handle<String>::cast(x));
+        x = String::ToNumber(isolate, DirectHandle<String>::cast(x));
         return Just(StrictNumberEquals(x, y));
       } else if (IsBoolean(*y)) {
-        x = String::ToNumber(isolate, Handle<String>::cast(x));
+        x = String::ToNumber(isolate, DirectHandle<String>::cast(x));
         return Just(
-            StrictNumberEquals(*x, Handle<Oddball>::cast(y)->to_number()));
+            StrictNumberEquals(*x, DirectHandle<Oddball>::cast(y)->to_number()));
       } else if (IsBigInt(*y)) {
-        return BigInt::EqualToString(isolate, Handle<BigInt>::cast(y),
-                                     Handle<String>::cast(x));
+        return BigInt::EqualToString(isolate, DirectHandle<BigInt>::cast(y),
+                                     DirectHandle<String>::cast(x));
       } else if (IsJSReceiver(*y)) {
-        if (!JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(y))
+        if (!JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(y))
                  .ToHandle(&y)) {
           return Nothing<bool>();
         }
@@ -833,20 +833,20 @@ Maybe<bool> Object::Equals(Isolate* isolate, Handle<Object> x,
         return Just(x.is_identical_to(y));
       } else if (IsNumber(*y)) {
         return Just(
-            StrictNumberEquals(Handle<Oddball>::cast(x)->to_number(), *y));
+            StrictNumberEquals(DirectHandle<Oddball>::cast(x)->to_number(), *y));
       } else if (IsString(*y)) {
-        y = String::ToNumber(isolate, Handle<String>::cast(y));
+        y = String::ToNumber(isolate, DirectHandle<String>::cast(y));
         return Just(
-            StrictNumberEquals(Handle<Oddball>::cast(x)->to_number(), *y));
+            StrictNumberEquals(DirectHandle<Oddball>::cast(x)->to_number(), *y));
       } else if (IsBigInt(*y)) {
-        x = Oddball::ToNumber(isolate, Handle<Oddball>::cast(x));
-        return Just(BigInt::EqualToNumber(Handle<BigInt>::cast(y), x));
+        x = Oddball::ToNumber(isolate, DirectHandle<Oddball>::cast(x));
+        return Just(BigInt::EqualToNumber(DirectHandle<BigInt>::cast(y), x));
       } else if (IsJSReceiver(*y)) {
-        if (!JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(y))
+        if (!JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(y))
                  .ToHandle(&y)) {
           return Nothing<bool>();
         }
-        x = Oddball::ToNumber(isolate, Handle<Oddball>::cast(x));
+        x = Oddball::ToNumber(isolate, DirectHandle<Oddball>::cast(x));
       } else {
         return Just(false);
       }
@@ -854,7 +854,7 @@ Maybe<bool> Object::Equals(Isolate* isolate, Handle<Object> x,
       if (IsSymbol(*y)) {
         return Just(x.is_identical_to(y));
       } else if (IsJSReceiver(*y)) {
-        if (!JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(y))
+        if (!JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(y))
                  .ToHandle(&y)) {
           return Nothing<bool>();
         }
@@ -872,8 +872,8 @@ Maybe<bool> Object::Equals(Isolate* isolate, Handle<Object> x,
       } else if (IsUndetectable(*y)) {
         return Just(IsUndetectable(*x));
       } else if (IsBoolean(*y)) {
-        y = Oddball::ToNumber(isolate, Handle<Oddball>::cast(y));
-      } else if (!JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(x))
+        y = Oddball::ToNumber(isolate, DirectHandle<Oddball>::cast(y));
+      } else if (!JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(x))
                       .ToHandle(&x)) {
         return Nothing<bool>();
       }
@@ -899,7 +899,7 @@ bool Object::StrictEquals(Tagged<Object> obj, Object that) {
 }
 
 // static
-Handle<String> Object::TypeOf(Isolate* isolate, Handle<Object> object) {
+DirectHandle<String> Object::TypeOf(Isolate* isolate, DirectHandle<Object> object) {
   if (IsNumber(*object)) return isolate->factory()->number_string();
   if (IsOddball(*object))
     return handle(Oddball::cast(*object)->type_of(), isolate);
@@ -914,14 +914,14 @@ Handle<String> Object::TypeOf(Isolate* isolate, Handle<Object> object) {
 }
 
 // static
-MaybeHandle<Object> Object::Add(Isolate* isolate, Handle<Object> lhs,
-                                Handle<Object> rhs) {
+MaybeDirectHandle<Object> Object::Add(Isolate* isolate, DirectHandle<Object> lhs,
+                                DirectHandle<Object> rhs) {
   if (IsNumber(*lhs) && IsNumber(*rhs)) {
     return isolate->factory()->NewNumber(Object::Number(*lhs) +
                                          Object::Number(*rhs));
   } else if (IsString(*lhs) && IsString(*rhs)) {
-    return isolate->factory()->NewConsString(Handle<String>::cast(lhs),
-                                             Handle<String>::cast(rhs));
+    return isolate->factory()->NewConsString(DirectHandle<String>::cast(lhs),
+                                             DirectHandle<String>::cast(rhs));
   }
   ASSIGN_RETURN_ON_EXCEPTION(isolate, lhs, Object::ToPrimitive(isolate, lhs),
                              Object);
@@ -932,8 +932,8 @@ MaybeHandle<Object> Object::Add(Isolate* isolate, Handle<Object> lhs,
                                Object);
     ASSIGN_RETURN_ON_EXCEPTION(isolate, lhs, Object::ToString(isolate, lhs),
                                Object);
-    return isolate->factory()->NewConsString(Handle<String>::cast(lhs),
-                                             Handle<String>::cast(rhs));
+    return isolate->factory()->NewConsString(DirectHandle<String>::cast(lhs),
+                                             DirectHandle<String>::cast(rhs));
   }
   ASSIGN_RETURN_ON_EXCEPTION(isolate, rhs, Object::ToNumber(isolate, rhs),
                              Object);
@@ -944,9 +944,9 @@ MaybeHandle<Object> Object::Add(Isolate* isolate, Handle<Object> lhs,
 }
 
 // static
-MaybeHandle<Object> Object::OrdinaryHasInstance(Isolate* isolate,
-                                                Handle<Object> callable,
-                                                Handle<Object> object) {
+MaybeDirectHandle<Object> Object::OrdinaryHasInstance(Isolate* isolate,
+                                                DirectHandle<Object> callable,
+                                                DirectHandle<Object> object) {
   // The {callable} must have a [[Call]] internal method.
   if (!IsCallable(*callable)) return isolate->factory()->false_value();
 
@@ -955,9 +955,9 @@ MaybeHandle<Object> Object::OrdinaryHasInstance(Isolate* isolate,
   if (IsJSBoundFunction(*callable)) {
     // Since there is a mutual recursion here, we might run out of stack
     // space for long chains of bound functions.
-    STACK_CHECK(isolate, MaybeHandle<Object>());
-    Handle<Object> bound_callable(
-        Handle<JSBoundFunction>::cast(callable)->bound_target_function(),
+    STACK_CHECK(isolate, MaybeDirectHandle<Object>());
+    DirectHandle<Object> bound_callable(
+        DirectHandle<JSBoundFunction>::cast(callable)->bound_target_function(),
         isolate);
     return Object::InstanceOf(isolate, object, bound_callable);
   }
@@ -966,7 +966,7 @@ MaybeHandle<Object> Object::OrdinaryHasInstance(Isolate* isolate,
   if (!IsJSReceiver(*object)) return isolate->factory()->false_value();
 
   // Get the "prototype" of {callable}; raise an error if it's not a receiver.
-  Handle<Object> prototype;
+  DirectHandle<Object> prototype;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, prototype,
       Object::GetProperty(isolate, callable,
@@ -981,14 +981,14 @@ MaybeHandle<Object> Object::OrdinaryHasInstance(Isolate* isolate,
 
   // Return whether or not {prototype} is in the prototype chain of {object}.
   Maybe<bool> result = JSReceiver::HasInPrototypeChain(
-      isolate, Handle<JSReceiver>::cast(object), prototype);
-  if (result.IsNothing()) return MaybeHandle<Object>();
+      isolate, DirectHandle<JSReceiver>::cast(object), prototype);
+  if (result.IsNothing()) return MaybeDirectHandle<Object>();
   return isolate->factory()->ToBoolean(result.FromJust());
 }
 
 // static
-MaybeHandle<Object> Object::InstanceOf(Isolate* isolate, Handle<Object> object,
-                                       Handle<Object> callable) {
+MaybeDirectHandle<Object> Object::InstanceOf(Isolate* isolate, DirectHandle<Object> object,
+                                       DirectHandle<Object> callable) {
   // The {callable} must be a receiver.
   if (!IsJSReceiver(*callable)) {
     THROW_NEW_ERROR(isolate,
@@ -997,18 +997,19 @@ MaybeHandle<Object> Object::InstanceOf(Isolate* isolate, Handle<Object> object,
   }
 
   // Lookup the @@hasInstance method on {callable}.
-  Handle<Object> inst_of_handler;
+  DirectHandle<Object> inst_of_handler;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, inst_of_handler,
-      Object::GetMethod(Handle<JSReceiver>::cast(callable),
+      Object::GetMethod(DirectHandle<JSReceiver>::cast(callable),
                         isolate->factory()->has_instance_symbol()),
       Object);
   if (!IsUndefined(*inst_of_handler, isolate)) {
     // Call the {inst_of_handler} on the {callable}.
-    Handle<Object> result;
+    DirectHandle<Object> result;
+    Handle<Object> obj_handle = object;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, result,
-        Execution::Call(isolate, inst_of_handler, callable, 1, &object),
+        Execution::Call(isolate, inst_of_handler, callable, 1, &obj_handle),
         Object);
     return isolate->factory()->ToBoolean(
         Object::BooleanValue(*result, isolate));
@@ -1022,7 +1023,7 @@ MaybeHandle<Object> Object::InstanceOf(Isolate* isolate, Handle<Object> object,
   }
 
   // Fall back to OrdinaryHasInstance with {callable} and {object}.
-  Handle<Object> result;
+  DirectHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result, Object::OrdinaryHasInstance(isolate, callable, object),
       Object);
@@ -1030,9 +1031,9 @@ MaybeHandle<Object> Object::InstanceOf(Isolate* isolate, Handle<Object> object,
 }
 
 // static
-MaybeHandle<Object> Object::GetMethod(Handle<JSReceiver> receiver,
-                                      Handle<Name> name) {
-  Handle<Object> func;
+MaybeDirectHandle<Object> Object::GetMethod(DirectHandle<JSReceiver> receiver,
+                                      DirectHandle<Name> name) {
+  DirectHandle<Object> func;
   Isolate* isolate = receiver->GetIsolate();
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, func, JSReceiver::GetProperty(isolate, receiver, name), Object);
@@ -1050,26 +1051,26 @@ MaybeHandle<Object> Object::GetMethod(Handle<JSReceiver> receiver,
 
 namespace {
 
-MaybeHandle<FixedArray> CreateListFromArrayLikeFastPath(
-    Isolate* isolate, Handle<Object> object, ElementTypes element_types) {
+MaybeDirectHandle<FixedArray> CreateListFromArrayLikeFastPath(
+    Isolate* isolate, DirectHandle<Object> object, ElementTypes element_types) {
   if (element_types == ElementTypes::kAll) {
     if (IsJSArray(*object)) {
-      Handle<JSArray> array = Handle<JSArray>::cast(object);
+      DirectHandle<JSArray> array = DirectHandle<JSArray>::cast(object);
       uint32_t length;
       if (!array->HasArrayPrototype(isolate) ||
           !Object::ToUint32(array->length(), &length) ||
           !array->HasFastElements() ||
           !JSObject::PrototypeHasNoElements(isolate, *array)) {
-        return MaybeHandle<FixedArray>();
+        return MaybeDirectHandle<FixedArray>();
       }
       return array->GetElementsAccessor()->CreateListFromArrayLike(
           isolate, array, length);
     } else if (IsJSTypedArray(*object)) {
-      Handle<JSTypedArray> array = Handle<JSTypedArray>::cast(object);
+      DirectHandle<JSTypedArray> array = DirectHandle<JSTypedArray>::cast(object);
       size_t length = array->GetLength();
       if (array->IsDetachedOrOutOfBounds() ||
           length > static_cast<size_t>(FixedArray::kMaxLength)) {
-        return MaybeHandle<FixedArray>();
+        return MaybeDirectHandle<FixedArray>();
       }
       static_assert(FixedArray::kMaxLength <=
                     std::numeric_limits<uint32_t>::max());
@@ -1077,16 +1078,16 @@ MaybeHandle<FixedArray> CreateListFromArrayLikeFastPath(
           isolate, array, static_cast<uint32_t>(length));
     }
   }
-  return MaybeHandle<FixedArray>();
+  return MaybeDirectHandle<FixedArray>();
 }
 
 }  // namespace
 
 // static
-MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
-    Isolate* isolate, Handle<Object> object, ElementTypes element_types) {
+MaybeDirectHandle<FixedArray> Object::CreateListFromArrayLike(
+    Isolate* isolate, DirectHandle<Object> object, ElementTypes element_types) {
   // Fast-path for JSArray and JSTypedArray.
-  MaybeHandle<FixedArray> fast_result =
+  MaybeDirectHandle<FixedArray> fast_result =
       CreateListFromArrayLikeFastPath(isolate, object, element_types);
   if (!fast_result.is_null()) return fast_result;
   // 1. ReturnIfAbrupt(object).
@@ -1101,8 +1102,8 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
   }
 
   // 4. Let len be ? ToLength(? Get(obj, "length")).
-  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
-  Handle<Object> raw_length_number;
+  DirectHandle<JSReceiver> receiver = DirectHandle<JSReceiver>::cast(object);
+  DirectHandle<Object> raw_length_number;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, raw_length_number,
                              Object::GetLengthFromArrayLike(isolate, receiver),
                              FixedArray);
@@ -1114,13 +1115,13 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
                     FixedArray);
   }
   // 5. Let list be an empty List.
-  Handle<FixedArray> list = isolate->factory()->NewFixedArray(len);
+  DirectHandle<FixedArray> list = isolate->factory()->NewFixedArray(len);
   // 6. Let index be 0.
   // 7. Repeat while index < len:
   for (uint32_t index = 0; index < len; ++index) {
     // 7a. Let indexName be ToString(index).
     // 7b. Let next be ? Get(obj, indexName).
-    Handle<Object> next;
+    DirectHandle<Object> next;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, next,
                                JSReceiver::GetElement(isolate, receiver, index),
                                FixedArray);
@@ -1138,7 +1139,7 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
         }
         // 7d. Append next as the last element of list.
         // Internalize on the fly so we can use pointer identity later.
-        next = isolate->factory()->InternalizeName(Handle<Name>::cast(next));
+        next = isolate->factory()->InternalizeName(DirectHandle<Name>::cast(next));
         break;
       }
     }
@@ -1150,17 +1151,17 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
 }
 
 // static
-MaybeHandle<Object> Object::GetLengthFromArrayLike(Isolate* isolate,
-                                                   Handle<JSReceiver> object) {
-  Handle<Object> val;
-  Handle<Name> key = isolate->factory()->length_string();
+MaybeDirectHandle<Object> Object::GetLengthFromArrayLike(Isolate* isolate,
+                                                   DirectHandle<JSReceiver> object) {
+  DirectHandle<Object> val;
+  DirectHandle<Name> key = isolate->factory()->length_string();
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, val, JSReceiver::GetProperty(isolate, object, key), Object);
   return Object::ToLength(isolate, val);
 }
 
 // static
-MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
+MaybeDirectHandle<Object> Object::GetProperty(LookupIterator* it,
                                         bool is_global_reference) {
   for (; it->IsFound(); it->Next()) {
     switch (it->state()) {
@@ -1169,7 +1170,7 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
         UNREACHABLE();
       case LookupIterator::JSPROXY: {
         bool was_found;
-        Handle<Object> receiver = it->GetReceiver();
+        DirectHandle<Object> receiver = it->GetReceiver();
         // In case of global IC, the receiver is the global object. Replace by
         // the global proxy.
         if (IsJSGlobalObject(*receiver)) {
@@ -1179,13 +1180,13 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
         if (is_global_reference) {
           Maybe<bool> maybe = JSProxy::HasProperty(
               it->isolate(), it->GetHolder<JSProxy>(), it->GetName());
-          if (maybe.IsNothing()) return MaybeHandle<Object>();
+          if (maybe.IsNothing()) return MaybeDirectHandle<Object>();
           if (!maybe.FromJust()) {
             it->NotFound();
             return it->isolate()->factory()->undefined_value();
           }
         }
-        MaybeHandle<Object> result =
+        MaybeDirectHandle<Object> result =
             JSProxy::GetProperty(it->isolate(), it->GetHolder<JSProxy>(),
                                  it->GetName(), receiver, &was_found);
         if (!was_found && !is_global_reference) it->NotFound();
@@ -1195,7 +1196,7 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
         return it->isolate()->factory()->undefined_value();
       case LookupIterator::INTERCEPTOR: {
         bool done;
-        Handle<Object> result;
+        DirectHandle<Object> result;
         ASSIGN_RETURN_ON_EXCEPTION(
             it->isolate(), result,
             JSObject::GetPropertyWithInterceptor(it, &done), Object);
@@ -1215,11 +1216,11 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
   }
 
   if (it->IsPrivateName()) {
-    Handle<Symbol> private_symbol = Handle<Symbol>::cast(it->name());
+    DirectHandle<Symbol> private_symbol = DirectHandle<Symbol>::cast(it->name());
     Handle<String> name_string(String::cast(private_symbol->description()),
                                it->isolate());
     if (private_symbol->is_private_brand()) {
-      Handle<String> class_name =
+      DirectHandle<String> class_name =
           (name_string->length() == 0)
               ? it->isolate()->factory()->anonymous_string()
               : name_string;
@@ -1239,19 +1240,19 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
 }
 
 // static
-MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
-                                         Handle<JSProxy> proxy,
-                                         Handle<Name> name,
-                                         Handle<Object> receiver,
+MaybeDirectHandle<Object> JSProxy::GetProperty(Isolate* isolate,
+                                         DirectHandle<JSProxy> proxy,
+                                         DirectHandle<Name> name,
+                                         DirectHandle<Object> receiver,
                                          bool* was_found) {
   *was_found = true;
 
   DCHECK(!name->IsPrivate());
-  STACK_CHECK(isolate, MaybeHandle<Object>());
-  Handle<Name> trap_name = isolate->factory()->get_string();
+  STACK_CHECK(isolate, MaybeDirectHandle<Object>());
+  DirectHandle<Name> trap_name = isolate->factory()->get_string();
   // 1. Assert: IsPropertyKey(P) is true.
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
-  Handle<Object> handler(proxy->handler(), isolate);
+  DirectHandle<Object> handler(proxy->handler(), isolate);
   // 3. If handler is null, throw a TypeError exception.
   // 4. Assert: Type(handler) is Object.
   if (proxy->IsRevoked()) {
@@ -1260,29 +1261,29 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
                     Object);
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
   // 6. Let trap be ? GetMethod(handler, "get").
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, trap,
-      Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name), Object);
+      Object::GetMethod(DirectHandle<JSReceiver>::cast(handler), trap_name), Object);
   // 7. If trap is undefined, then
   if (IsUndefined(*trap, isolate)) {
     // 7.a Return target.[[Get]](P, Receiver).
     PropertyKey key(isolate, name);
     LookupIterator it(isolate, receiver, key, target);
-    MaybeHandle<Object> result = Object::GetProperty(&it);
+    MaybeDirectHandle<Object> result = Object::GetProperty(&it);
     *was_found = it.IsFound();
     return result;
   }
   // 8. Let trapResult be ? Call(trap, handler, «target, P, Receiver»).
-  Handle<Object> trap_result;
+  DirectHandle<Object> trap_result;
   Handle<Object> args[] = {target, name, receiver};
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, trap_result,
       Execution::Call(isolate, trap, handler, arraysize(args), args), Object);
 
-  MaybeHandle<Object> result =
+  MaybeDirectHandle<Object> result =
       JSProxy::CheckGetSetTrapResult(isolate, name, target, trap_result, kGet);
   if (result.is_null()) {
     return result;
@@ -1293,10 +1294,10 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
-                                                   Handle<Name> name,
-                                                   Handle<JSReceiver> target,
-                                                   Handle<Object> trap_result,
+MaybeDirectHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
+                                                   DirectHandle<Name> name,
+                                                   DirectHandle<JSReceiver> target,
+                                                   DirectHandle<Object> trap_result,
                                                    AccessKind access_kind) {
   // 9. Let targetDesc be ? target.[[GetOwnProperty]](P).
   PropertyDescriptor target_desc;
@@ -1323,7 +1324,7 @@ MaybeHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
       } else {
         isolate->Throw(*isolate->factory()->NewTypeError(
             MessageTemplate::kProxySetFrozenData, name));
-        return MaybeHandle<Object>();
+        return MaybeDirectHandle<Object>();
       }
     }
     // 10.b. If IsAccessorDescriptor(targetDesc) and targetDesc.[[Configurable]]
@@ -1349,7 +1350,7 @@ MaybeHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
       } else {
         isolate->Throw(*isolate->factory()->NewTypeError(
             MessageTemplate::kProxySetFrozenAccessor, name));
-        return MaybeHandle<Object>();
+        return MaybeDirectHandle<Object>();
       }
     }
   }
@@ -1374,32 +1375,32 @@ bool Object::ToInt32(Tagged<Object> obj, int32_t* value) {
 }
 
 // static
-Handle<TemplateList> TemplateList::New(Isolate* isolate, int size) {
-  Handle<FixedArray> list = isolate->factory()->NewFixedArray(
+DirectHandle<TemplateList> TemplateList::New(Isolate* isolate, int size) {
+  DirectHandle<FixedArray> list = isolate->factory()->NewFixedArray(
       kLengthIndex + size, AllocationType::kOld);
   list->set(kLengthIndex, Smi::zero());
-  return Handle<TemplateList>::cast(list);
+  return DirectHandle<TemplateList>::cast(list);
 }
 
 // static
-Handle<TemplateList> TemplateList::Add(Isolate* isolate,
-                                       Handle<TemplateList> list,
-                                       Handle<i::Object> value) {
+DirectHandle<TemplateList> TemplateList::Add(Isolate* isolate,
+                                       DirectHandle<TemplateList> list,
+                                       DirectHandle<i::Object> value) {
   static_assert(kFirstElementIndex == 1);
   int index = list->length() + 1;
-  Handle<i::FixedArray> fixed_array = Handle<FixedArray>::cast(list);
+  DirectHandle<i::FixedArray> fixed_array = DirectHandle<FixedArray>::cast(list);
   fixed_array = FixedArray::SetAndGrow(isolate, fixed_array, index, value);
   fixed_array->set(kLengthIndex, Smi::FromInt(index));
-  return Handle<TemplateList>::cast(fixed_array);
+  return DirectHandle<TemplateList>::cast(fixed_array);
 }
 
 // ES6 9.5.1
 // static
-MaybeHandle<HeapObject> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
+MaybeDirectHandle<HeapObject> JSProxy::GetPrototype(DirectHandle<JSProxy> proxy) {
   Isolate* isolate = proxy->GetIsolate();
-  Handle<String> trap_name = isolate->factory()->getPrototypeOf_string();
+  DirectHandle<String> trap_name = isolate->factory()->getPrototypeOf_string();
 
-  STACK_CHECK(isolate, MaybeHandle<HeapObject>());
+  STACK_CHECK(isolate, MaybeDirectHandle<HeapObject>());
 
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot.
   // 2. If handler is null, throw a TypeError exception.
@@ -1410,11 +1411,11 @@ MaybeHandle<HeapObject> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
                     NewTypeError(MessageTemplate::kProxyRevoked, trap_name),
                     HeapObject);
   }
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  Handle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
 
   // 5. Let trap be ? GetMethod(handler, "getPrototypeOf").
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, trap,
                              Object::GetMethod(handler, trap_name), HeapObject);
   // 6. If trap is undefined, then return target.[[GetPrototypeOf]]().
@@ -1423,7 +1424,7 @@ MaybeHandle<HeapObject> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
   }
   // 7. Let handlerProto be ? Call(trap, handler, «target»).
   Handle<Object> argv[] = {target};
-  Handle<Object> handler_proto;
+  DirectHandle<Object> handler_proto;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, handler_proto,
       Execution::Call(isolate, trap, handler, arraysize(argv), argv),
@@ -1436,11 +1437,11 @@ MaybeHandle<HeapObject> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
   }
   // 9. Let extensibleTarget be ? IsExtensible(target).
   Maybe<bool> is_extensible = JSReceiver::IsExtensible(isolate, target);
-  MAYBE_RETURN(is_extensible, MaybeHandle<HeapObject>());
+  MAYBE_RETURN(is_extensible, MaybeDirectHandle<HeapObject>());
   // 10. If extensibleTarget is true, return handlerProto.
-  if (is_extensible.FromJust()) return Handle<HeapObject>::cast(handler_proto);
+  if (is_extensible.FromJust()) return DirectHandle<HeapObject>::cast(handler_proto);
   // 11. Let targetProto be ? target.[[GetPrototypeOf]]().
-  Handle<HeapObject> target_proto;
+  DirectHandle<HeapObject> target_proto;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, target_proto,
                              JSReceiver::GetPrototype(isolate, target),
                              HeapObject);
@@ -1452,13 +1453,13 @@ MaybeHandle<HeapObject> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
         HeapObject);
   }
   // 13. Return handlerProto.
-  return Handle<HeapObject>::cast(handler_proto);
+  return DirectHandle<HeapObject>::cast(handler_proto);
 }
 
-MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
+MaybeDirectHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
   Isolate* isolate = it->isolate();
-  Handle<Object> structure = it->GetAccessors();
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<Object> structure = it->GetAccessors();
+  DirectHandle<Object> receiver = it->GetReceiver();
   // In case of global IC, the receiver is the global object. Replace by the
   // global proxy.
   if (IsJSGlobalObject(*receiver)) {
@@ -1470,10 +1471,10 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
   DCHECK(!IsForeign(*structure));
 
   // API style callbacks.
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
   if (IsAccessorInfo(*structure)) {
-    Handle<Name> name = it->GetName();
-    Handle<AccessorInfo> info = Handle<AccessorInfo>::cast(structure);
+    DirectHandle<Name> name = it->GetName();
+    DirectHandle<AccessorInfo> info = DirectHandle<AccessorInfo>::cast(structure);
 
     if (!info->has_getter()) return isolate->factory()->undefined_value();
 
@@ -1485,10 +1486,10 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
 
     PropertyCallbackArguments args(isolate, info->data(), *receiver, *holder,
                                    Just(kDontThrow));
-    Handle<Object> result = args.CallAccessorGetter(info, name);
+    DirectHandle<Object> result = args.CallAccessorGetter(info, name);
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
     if (result.is_null()) return isolate->factory()->undefined_value();
-    Handle<Object> reboxed_result = handle(*result, isolate);
+    DirectHandle<Object> reboxed_result = handle(*result, isolate);
     if (info->replace_on_access() && IsJSReceiver(*receiver)) {
       RETURN_ON_EXCEPTION(isolate,
                           Accessors::ReplaceAccessorWithDataProperty(
@@ -1498,35 +1499,35 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
     return reboxed_result;
   }
 
-  Handle<AccessorPair> accessor_pair = Handle<AccessorPair>::cast(structure);
+  DirectHandle<AccessorPair> accessor_pair = DirectHandle<AccessorPair>::cast(structure);
   // AccessorPair with 'cached' private property.
   if (it->TryLookupCachedProperty(accessor_pair)) {
     return Object::GetProperty(it);
   }
 
   // Regular accessor.
-  Handle<Object> getter(accessor_pair->getter(), isolate);
+  DirectHandle<Object> getter(accessor_pair->getter(), isolate);
   if (IsFunctionTemplateInfo(*getter)) {
     SaveAndSwitchContext save(isolate,
                               *holder->GetCreationContext().ToHandleChecked());
     return Builtins::InvokeApiFunction(
-        isolate, false, Handle<FunctionTemplateInfo>::cast(getter), receiver, 0,
+        isolate, false, DirectHandle<FunctionTemplateInfo>::cast(getter), receiver, 0,
         nullptr, isolate->factory()->undefined_value());
   } else if (IsCallable(*getter)) {
     // TODO(rossberg): nicer would be to cast to some JSCallable here...
     return Object::GetPropertyWithDefinedGetter(
-        receiver, Handle<JSReceiver>::cast(getter));
+        receiver, DirectHandle<JSReceiver>::cast(getter));
   }
   // Getter is not a function.
   return isolate->factory()->undefined_value();
 }
 
 Maybe<bool> Object::SetPropertyWithAccessor(
-    LookupIterator* it, Handle<Object> value,
+    LookupIterator* it, DirectHandle<Object> value,
     Maybe<ShouldThrow> maybe_should_throw) {
   Isolate* isolate = it->isolate();
-  Handle<Object> structure = it->GetAccessors();
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<Object> structure = it->GetAccessors();
+  DirectHandle<Object> receiver = it->GetReceiver();
   // In case of global IC, the receiver is the global object. Replace by the
   // global proxy.
   if (IsJSGlobalObject(*receiver)) {
@@ -1538,10 +1539,10 @@ Maybe<bool> Object::SetPropertyWithAccessor(
   DCHECK(!IsForeign(*structure));
 
   // API style callbacks.
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
   if (IsAccessorInfo(*structure)) {
-    Handle<Name> name = it->GetName();
-    Handle<AccessorInfo> info = Handle<AccessorInfo>::cast(structure);
+    DirectHandle<Name> name = it->GetName();
+    DirectHandle<AccessorInfo> info = DirectHandle<AccessorInfo>::cast(structure);
 
     if (!info->has_setter()) {
       // TODO(verwaest): We should not get here anymore once all AccessorInfos
@@ -1564,7 +1565,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
     // its Call method.
     PropertyCallbackArguments args(isolate, info->data(), *receiver, *holder,
                                    maybe_should_throw);
-    Handle<Object> result = args.CallAccessorSetter(info, name, value);
+    DirectHandle<Object> result = args.CallAccessorSetter(info, name, value);
     // In the case of AccessorNameSetterCallback, we know that the result value
     // cannot have been set, so the result of Call will be null.  In the case of
     // AccessorNameBooleanSetterCallback, the result will either be null
@@ -1577,7 +1578,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
   }
 
   // Regular accessor.
-  Handle<Object> setter(AccessorPair::cast(*structure)->setter(), isolate);
+  DirectHandle<Object> setter(AccessorPair::cast(*structure)->setter(), isolate);
   if (IsFunctionTemplateInfo(*setter)) {
     SaveAndSwitchContext save(isolate,
                               *holder->GetCreationContext().ToHandleChecked());
@@ -1585,7 +1586,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
     RETURN_ON_EXCEPTION_VALUE(
         isolate,
         Builtins::InvokeApiFunction(isolate, false,
-                                    Handle<FunctionTemplateInfo>::cast(setter),
+                                    DirectHandle<FunctionTemplateInfo>::cast(setter),
                                     receiver, arraysize(argv), argv,
                                     isolate->factory()->undefined_value()),
         Nothing<bool>());
@@ -1593,7 +1594,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
   } else if (IsCallable(*setter)) {
     // TODO(rossberg): nicer would be to cast to some JSCallable here...
     return SetPropertyWithDefinedSetter(
-        receiver, Handle<JSReceiver>::cast(setter), value, maybe_should_throw);
+        receiver, DirectHandle<JSReceiver>::cast(setter), value, maybe_should_throw);
   }
 
   RETURN_FAILURE(isolate, GetShouldThrow(isolate, maybe_should_throw),
@@ -1601,8 +1602,8 @@ Maybe<bool> Object::SetPropertyWithAccessor(
                               it->GetName(), it->GetHolder<JSObject>()));
 }
 
-MaybeHandle<Object> Object::GetPropertyWithDefinedGetter(
-    Handle<Object> receiver, Handle<JSReceiver> getter) {
+MaybeDirectHandle<Object> Object::GetPropertyWithDefinedGetter(
+    DirectHandle<Object> receiver, DirectHandle<JSReceiver> getter) {
   Isolate* isolate = getter->GetIsolate();
 
   // Platforms with simulators like arm/arm64 expose a funny issue. If the
@@ -1616,14 +1617,14 @@ MaybeHandle<Object> Object::GetPropertyWithDefinedGetter(
   StackLimitCheck check(isolate);
   if (check.JsHasOverflowed()) {
     isolate->StackOverflow();
-    return MaybeHandle<Object>();
+    return MaybeDirectHandle<Object>();
   }
 
   return Execution::Call(isolate, getter, receiver, 0, nullptr);
 }
 
 Maybe<bool> Object::SetPropertyWithDefinedSetter(
-    Handle<Object> receiver, Handle<JSReceiver> setter, Handle<Object> value,
+    DirectHandle<Object> receiver, DirectHandle<JSReceiver> setter, DirectHandle<Object> value,
     Maybe<ShouldThrow> should_throw) {
   Isolate* isolate = setter->GetIsolate();
 
@@ -1693,16 +1694,16 @@ bool Object::SameValueZero(Tagged<Object> obj, Object other) {
   return false;
 }
 
-MaybeHandle<Object> Object::ArraySpeciesConstructor(
-    Isolate* isolate, Handle<Object> original_array) {
-  Handle<Object> default_species = isolate->array_function();
+MaybeDirectHandle<Object> Object::ArraySpeciesConstructor(
+    Isolate* isolate, DirectHandle<Object> original_array) {
+  DirectHandle<Object> default_species = isolate->array_function();
   if (!v8_flags.builtin_subclassing) return default_species;
   if (IsJSArray(*original_array) &&
-      Handle<JSArray>::cast(original_array)->HasArrayPrototype(isolate) &&
+      DirectHandle<JSArray>::cast(original_array)->HasArrayPrototype(isolate) &&
       Protectors::IsArraySpeciesLookupChainIntact(isolate)) {
     return default_species;
   }
-  Handle<Object> constructor = isolate->factory()->undefined_value();
+  DirectHandle<Object> constructor = isolate->factory()->undefined_value();
   Maybe<bool> is_array = IsArray(original_array);
   MAYBE_RETURN_NULL(is_array);
   if (is_array.FromJust()) {
@@ -1712,10 +1713,10 @@ MaybeHandle<Object> Object::ArraySpeciesConstructor(
                             isolate->factory()->constructor_string()),
         Object);
     if (IsConstructor(*constructor)) {
-      Handle<Context> constructor_context;
+      DirectHandle<Context> constructor_context;
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, constructor_context,
-          JSReceiver::GetFunctionRealm(Handle<JSReceiver>::cast(constructor)),
+          JSReceiver::GetFunctionRealm(DirectHandle<JSReceiver>::cast(constructor)),
           Object);
       if (*constructor_context != *isolate->native_context() &&
           *constructor == constructor_context->array_function()) {
@@ -1726,7 +1727,7 @@ MaybeHandle<Object> Object::ArraySpeciesConstructor(
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, constructor,
           JSReceiver::GetProperty(isolate,
-                                  Handle<JSReceiver>::cast(constructor),
+                                  DirectHandle<JSReceiver>::cast(constructor),
                                   isolate->factory()->species_symbol()),
           Object);
       if (IsNull(*constructor, isolate)) {
@@ -1747,10 +1748,10 @@ MaybeHandle<Object> Object::ArraySpeciesConstructor(
 }
 
 // ES6 section 7.3.20 SpeciesConstructor ( O, defaultConstructor )
-V8_WARN_UNUSED_RESULT MaybeHandle<Object> Object::SpeciesConstructor(
-    Isolate* isolate, Handle<JSReceiver> recv,
-    Handle<JSFunction> default_ctor) {
-  Handle<Object> ctor_obj;
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<Object> Object::SpeciesConstructor(
+    Isolate* isolate, DirectHandle<JSReceiver> recv,
+    DirectHandle<JSFunction> default_ctor) {
+  DirectHandle<Object> ctor_obj;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, ctor_obj,
       JSObject::GetProperty(isolate, recv,
@@ -1765,9 +1766,9 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Object::SpeciesConstructor(
                     Object);
   }
 
-  Handle<JSReceiver> ctor = Handle<JSReceiver>::cast(ctor_obj);
+  DirectHandle<JSReceiver> ctor = DirectHandle<JSReceiver>::cast(ctor_obj);
 
-  Handle<Object> species;
+  DirectHandle<Object> species;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, species,
       JSObject::GetProperty(isolate, ctor,
@@ -1793,7 +1794,7 @@ bool Object::IterationHasObservableEffects(Tagged<Object> obj) {
 
   // Check that we have the original ArrayPrototype.
   i::HandleScope handle_scope(isolate);
-  i::Handle<i::Context> context;
+  i::DirectHandle<i::Context> context;
   if (!array->GetCreationContext().ToHandle(&context)) return false;
   if (!IsJSObject(array->map()->prototype())) return true;
   JSObject array_proto = JSObject::cast(array->map()->prototype());
@@ -2532,8 +2533,8 @@ void DescriptorArray::GeneralizeAllFields() {
   }
 }
 
-MaybeHandle<Object> Object::SetProperty(Isolate* isolate, Handle<Object> object,
-                                        Handle<Name> name, Handle<Object> value,
+MaybeDirectHandle<Object> Object::SetProperty(Isolate* isolate, DirectHandle<Object> object,
+                                        DirectHandle<Name> name, DirectHandle<Object> value,
                                         StoreOrigin store_origin,
                                         Maybe<ShouldThrow> should_throw) {
   LookupIterator it(isolate, object, name);
@@ -2542,7 +2543,7 @@ MaybeHandle<Object> Object::SetProperty(Isolate* isolate, Handle<Object> object,
 }
 
 Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
-                                        Handle<Object> value,
+                                        DirectHandle<Object> value,
                                         Maybe<ShouldThrow> should_throw,
                                         StoreOrigin store_origin, bool* found) {
   it->UpdateProtector();
@@ -2565,7 +2566,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
                                                           should_throw);
 
       case LookupIterator::JSPROXY: {
-        Handle<Object> receiver = it->GetReceiver();
+        DirectHandle<Object> receiver = it->GetReceiver();
         // In case of global IC, the receiver is the global object. Replace by
         // the global proxy.
         if (IsJSGlobalObject(*receiver)) {
@@ -2619,7 +2620,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
         if (it->IsReadOnly()) {
           return WriteToReadOnlyProperty(it, value, should_throw);
         }
-        Handle<Object> accessors = it->GetAccessors();
+        DirectHandle<Object> accessors = it->GetAccessors();
         if (IsAccessorInfo(*accessors) &&
             !it->HolderIsReceiverOrHiddenPrototype() &&
             AccessorInfo::cast(*accessors)->is_special_data_property()) {
@@ -2633,8 +2634,8 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
         // the bounds check. The bounds check has already happened here, but
         // perform the possibly effectful ToNumber (or ToBigInt) operation
         // anyways.
-        Handle<JSTypedArray> holder = it->GetHolder<JSTypedArray>();
-        Handle<Object> throwaway_value;
+        DirectHandle<JSTypedArray> holder = it->GetHolder<JSTypedArray>();
+        DirectHandle<Object> throwaway_value;
         if (holder->type() == kExternalBigInt64Array ||
             holder->type() == kExternalBigUint64Array) {
           ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -2695,7 +2696,7 @@ bool Object::CheckContextualStoreToJSGlobalObject(
   return true;
 }
 
-Maybe<bool> Object::SetProperty(LookupIterator* it, Handle<Object> value,
+Maybe<bool> Object::SetProperty(LookupIterator* it, DirectHandle<Object> value,
                                 StoreOrigin store_origin,
                                 Maybe<ShouldThrow> should_throw) {
   if (it->IsFound()) {
@@ -2711,7 +2712,7 @@ Maybe<bool> Object::SetProperty(LookupIterator* it, Handle<Object> value,
   return AddDataProperty(it, value, NONE, should_throw, store_origin);
 }
 
-Maybe<bool> Object::SetSuperProperty(LookupIterator* it, Handle<Object> value,
+Maybe<bool> Object::SetSuperProperty(LookupIterator* it, DirectHandle<Object> value,
                                      StoreOrigin store_origin,
                                      Maybe<ShouldThrow> should_throw) {
   Isolate* isolate = it->isolate();
@@ -2731,7 +2732,7 @@ Maybe<bool> Object::SetSuperProperty(LookupIterator* it, Handle<Object> value,
   if (!IsJSReceiver(*it->GetReceiver())) {
     return WriteToReadOnlyProperty(it, value, should_throw);
   }
-  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(it->GetReceiver());
+  DirectHandle<JSReceiver> receiver = DirectHandle<JSReceiver>::cast(it->GetReceiver());
 
   // Note, the callers rely on the fact that this code is redoing the full own
   // lookup from scratch.
@@ -2808,9 +2809,9 @@ Maybe<bool> Object::SetSuperProperty(LookupIterator* it, Handle<Object> value,
 }
 
 Maybe<bool> Object::CannotCreateProperty(Isolate* isolate,
-                                         Handle<Object> receiver,
-                                         Handle<Object> name,
-                                         Handle<Object> value,
+                                         DirectHandle<Object> receiver,
+                                         DirectHandle<Object> name,
+                                         DirectHandle<Object> value,
                                          Maybe<ShouldThrow> should_throw) {
   RETURN_FAILURE(
       isolate, GetShouldThrow(isolate, should_throw),
@@ -2819,7 +2820,7 @@ Maybe<bool> Object::CannotCreateProperty(Isolate* isolate,
 }
 
 Maybe<bool> Object::WriteToReadOnlyProperty(
-    LookupIterator* it, Handle<Object> value,
+    LookupIterator* it, DirectHandle<Object> value,
     Maybe<ShouldThrow> maybe_should_throw) {
   ShouldThrow should_throw = GetShouldThrow(it->isolate(), maybe_should_throw);
   if (it->IsFound() && !it->HolderIsReceiver()) {
@@ -2836,9 +2837,9 @@ Maybe<bool> Object::WriteToReadOnlyProperty(
 }
 
 Maybe<bool> Object::WriteToReadOnlyProperty(Isolate* isolate,
-                                            Handle<Object> receiver,
-                                            Handle<Object> name,
-                                            Handle<Object> value,
+                                            DirectHandle<Object> receiver,
+                                            DirectHandle<Object> name,
+                                            DirectHandle<Object> value,
                                             ShouldThrow should_throw) {
   RETURN_FAILURE(isolate, should_throw,
                  NewTypeError(MessageTemplate::kStrictReadOnlyProperty, name,
@@ -2846,29 +2847,29 @@ Maybe<bool> Object::WriteToReadOnlyProperty(Isolate* isolate,
 }
 
 Maybe<bool> Object::RedefineIncompatibleProperty(
-    Isolate* isolate, Handle<Object> name, Handle<Object> value,
+    Isolate* isolate, DirectHandle<Object> name, DirectHandle<Object> value,
     Maybe<ShouldThrow> should_throw) {
   RETURN_FAILURE(isolate, GetShouldThrow(isolate, should_throw),
                  NewTypeError(MessageTemplate::kRedefineDisallowed, name));
 }
 
-Maybe<bool> Object::SetDataProperty(LookupIterator* it, Handle<Object> value) {
+Maybe<bool> Object::SetDataProperty(LookupIterator* it, DirectHandle<Object> value) {
   Isolate* isolate = it->isolate();
   DCHECK_IMPLIES(IsJSProxy(*it->GetReceiver(), isolate),
                  it->GetName()->IsPrivateName(isolate));
   DCHECK_IMPLIES(!it->IsElement() && it->GetName()->IsPrivateName(isolate),
                  it->state() == LookupIterator::DATA);
-  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(it->GetReceiver());
+  DirectHandle<JSReceiver> receiver = DirectHandle<JSReceiver>::cast(it->GetReceiver());
 
   // Store on the holder which may be hidden behind the receiver.
   DCHECK(it->HolderIsReceiverOrHiddenPrototype());
 
-  Handle<Object> to_assign = value;
+  DirectHandle<Object> to_assign = value;
   // Convert the incoming value to a number for storing into typed arrays.
   if (it->IsElement() && IsJSObject(*receiver, isolate) &&
       JSObject::cast(*receiver)->HasTypedArrayOrRabGsabTypedArrayElements(
           isolate)) {
-    Handle<JSTypedArray> receiver_ta = Handle<JSTypedArray>::cast(receiver);
+    DirectHandle<JSTypedArray> receiver_ta = DirectHandle<JSTypedArray>::cast(receiver);
     ElementsKind elements_kind = JSObject::cast(*receiver)->GetElementsKind();
     if (IsBigIntTypedArrayElementsKind(elements_kind)) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, to_assign,
@@ -2914,7 +2915,7 @@ Maybe<bool> Object::SetDataProperty(LookupIterator* it, Handle<Object> value) {
   return Just(true);
 }
 
-Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
+Maybe<bool> Object::AddDataProperty(LookupIterator* it, DirectHandle<Object> value,
                                     PropertyAttributes attributes,
                                     Maybe<ShouldThrow> should_throw,
                                     StoreOrigin store_origin,
@@ -2934,7 +2935,7 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
 
   DCHECK_NE(LookupIterator::INTEGER_INDEXED_EXOTIC, it->state());
 
-  Handle<JSReceiver> receiver = it->GetStoreTarget<JSReceiver>();
+  DirectHandle<JSReceiver> receiver = it->GetStoreTarget<JSReceiver>();
   DCHECK_IMPLIES(IsJSProxy(*receiver), it->GetName()->IsPrivateName());
   DCHECK_IMPLIES(IsJSProxy(*receiver),
                  it->state() == LookupIterator::NOT_FOUND);
@@ -2961,7 +2962,7 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
 
   if (it->IsElement(*receiver)) {
     if (IsJSArray(*receiver)) {
-      Handle<JSArray> array = Handle<JSArray>::cast(receiver);
+      DirectHandle<JSArray> array = DirectHandle<JSArray>::cast(receiver);
       if (JSArray::WouldChangeReadOnlyLength(array, it->array_index())) {
         RETURN_FAILURE(isolate, GetShouldThrow(it->isolate(), should_throw),
                        NewTypeError(MessageTemplate::kStrictReadOnlyProperty,
@@ -2970,7 +2971,7 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
       }
     }
 
-    Handle<JSObject> receiver_obj = Handle<JSObject>::cast(receiver);
+    DirectHandle<JSObject> receiver_obj = DirectHandle<JSObject>::cast(receiver);
     MAYBE_RETURN(JSObject::AddDataElement(receiver_obj, it->array_index(),
                                           value, attributes),
                  Nothing<bool>());
@@ -2984,9 +2985,9 @@ Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
 
 // static
 Maybe<bool> Object::TransitionAndWriteDataProperty(
-    LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
+    LookupIterator* it, DirectHandle<Object> value, PropertyAttributes attributes,
     Maybe<ShouldThrow> should_throw, StoreOrigin store_origin) {
-  Handle<JSReceiver> receiver = it->GetStoreTarget<JSReceiver>();
+  DirectHandle<JSReceiver> receiver = it->GetStoreTarget<JSReceiver>();
   it->UpdateProtector();
   // Migrate to the most up-to-date map that will be able to store |value|
   // under it->name() with |attributes|.
@@ -3007,8 +3008,8 @@ Maybe<bool> Object::TransitionAndWriteDataProperty(
     return Just(true);
 }
 // static
-MaybeHandle<Object> Object::ShareSlow(Isolate* isolate,
-                                      Handle<HeapObject> value,
+MaybeDirectHandle<Object> Object::ShareSlow(Isolate* isolate,
+                                      DirectHandle<HeapObject> value,
                                       ShouldThrow throw_if_cannot_be_shared) {
   // Use Object::Share() if value might already be shared.
     DCHECK(!IsShared(*value));
@@ -3016,7 +3017,7 @@ MaybeHandle<Object> Object::ShareSlow(Isolate* isolate,
     SharedObjectSafePublishGuard publish_guard;
 
     if (IsString(*value)) {
-    return String::Share(isolate, Handle<String>::cast(value));
+    return String::Share(isolate, DirectHandle<String>::cast(value));
     }
 
     if (IsHeapNumber(*value)) {
@@ -3029,13 +3030,13 @@ MaybeHandle<Object> Object::ShareSlow(Isolate* isolate,
     THROW_NEW_ERROR(
         isolate, NewTypeError(MessageTemplate::kCannotBeShared, value), Object);
   }
-  return MaybeHandle<Object>();
+  return MaybeDirectHandle<Object>();
 }
 
 template <class T>
 static int AppendUniqueCallbacks(Isolate* isolate,
-                                 Handle<TemplateList> callbacks,
-                                 Handle<typename T::Array> array,
+                                 DirectHandle<TemplateList> callbacks,
+                                 DirectHandle<typename T::Array> array,
                                  int valid_descriptors) {
   int nof_callbacks = callbacks->length();
 
@@ -3043,8 +3044,8 @@ static int AppendUniqueCallbacks(Isolate* isolate,
   // back to front so that the last callback with a given name takes
   // precedence over previously added callbacks with that name.
   for (int i = nof_callbacks - 1; i >= 0; i--) {
-    Handle<AccessorInfo> entry(AccessorInfo::cast(callbacks->get(i)), isolate);
-    Handle<Name> key(Name::cast(entry->name()), isolate);
+    DirectHandle<AccessorInfo> entry(AccessorInfo::cast(callbacks->get(i)), isolate);
+    DirectHandle<Name> key(Name::cast(entry->name()), isolate);
     DCHECK(IsUniqueName(*key));
     // Check if a descriptor with this name already exists before writing.
     if (!T::Contains(key, entry, valid_descriptors, array)) {
@@ -3058,30 +3059,30 @@ static int AppendUniqueCallbacks(Isolate* isolate,
 
 struct FixedArrayAppender {
   using Array = FixedArray;
-  static bool Contains(Handle<Name> key, Handle<AccessorInfo> entry,
-                       int valid_descriptors, Handle<FixedArray> array) {
+  static bool Contains(DirectHandle<Name> key, DirectHandle<AccessorInfo> entry,
+                       int valid_descriptors, DirectHandle<FixedArray> array) {
     for (int i = 0; i < valid_descriptors; i++) {
       if (*key == AccessorInfo::cast(array->get(i))->name()) return true;
     }
     return false;
   }
-  static void Insert(Handle<Name> key, Handle<AccessorInfo> entry,
-                     int valid_descriptors, Handle<FixedArray> array) {
+  static void Insert(DirectHandle<Name> key, DirectHandle<AccessorInfo> entry,
+                     int valid_descriptors, DirectHandle<FixedArray> array) {
     DisallowGarbageCollection no_gc;
     array->set(valid_descriptors, *entry);
   }
 };
 
-int AccessorInfo::AppendUnique(Isolate* isolate, Handle<Object> descriptors,
-                               Handle<FixedArray> array,
+int AccessorInfo::AppendUnique(Isolate* isolate, DirectHandle<Object> descriptors,
+                               DirectHandle<FixedArray> array,
                                int valid_descriptors) {
-  Handle<TemplateList> callbacks = Handle<TemplateList>::cast(descriptors);
+  DirectHandle<TemplateList> callbacks = DirectHandle<TemplateList>::cast(descriptors);
   DCHECK_GE(array->length(), callbacks->length() + valid_descriptors);
   return AppendUniqueCallbacks<FixedArrayAppender>(isolate, callbacks, array,
                                                    valid_descriptors);
 }
 
-void JSProxy::Revoke(Handle<JSProxy> proxy) {
+void JSProxy::Revoke(DirectHandle<JSProxy> proxy) {
   Isolate* isolate = proxy->GetIsolate();
   // ES#sec-proxy-revocation-functions
   if (!proxy->IsRevoked()) {
@@ -3094,11 +3095,11 @@ void JSProxy::Revoke(Handle<JSProxy> proxy) {
 }
 
 // static
-Maybe<bool> JSProxy::IsArray(Handle<JSProxy> proxy) {
+Maybe<bool> JSProxy::IsArray(DirectHandle<JSProxy> proxy) {
   Isolate* isolate = proxy->GetIsolate();
-  Handle<JSReceiver> object = Handle<JSReceiver>::cast(proxy);
+  DirectHandle<JSReceiver> object = DirectHandle<JSReceiver>::cast(proxy);
   for (int i = 0; i < JSProxy::kMaxIterationLimit; i++) {
-    proxy = Handle<JSProxy>::cast(object);
+    proxy = DirectHandle<JSProxy>::cast(object);
     if (proxy->IsRevoked()) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyRevoked,
@@ -3115,13 +3116,13 @@ Maybe<bool> JSProxy::IsArray(Handle<JSProxy> proxy) {
   return Nothing<bool>();
 }
 
-Maybe<bool> JSProxy::HasProperty(Isolate* isolate, Handle<JSProxy> proxy,
-                                 Handle<Name> name) {
+Maybe<bool> JSProxy::HasProperty(Isolate* isolate, DirectHandle<JSProxy> proxy,
+                                 DirectHandle<Name> name) {
   DCHECK(!name->IsPrivate());
   STACK_CHECK(isolate, Nothing<bool>());
   // 1. (Assert)
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
-  Handle<Object> handler(proxy->handler(), isolate);
+  DirectHandle<Object> handler(proxy->handler(), isolate);
   // 3. If handler is null, throw a TypeError exception.
   // 4. Assert: Type(handler) is Object.
   if (proxy->IsRevoked()) {
@@ -3130,12 +3131,12 @@ Maybe<bool> JSProxy::HasProperty(Isolate* isolate, Handle<JSProxy> proxy,
     return Nothing<bool>();
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
   // 6. Let trap be ? GetMethod(handler, "has").
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap,
-      Object::GetMethod(Handle<JSReceiver>::cast(handler),
+      Object::GetMethod(DirectHandle<JSReceiver>::cast(handler),
                         isolate->factory()->has_string()),
       Nothing<bool>());
   // 7. If trap is undefined, then
@@ -3144,7 +3145,7 @@ Maybe<bool> JSProxy::HasProperty(Isolate* isolate, Handle<JSProxy> proxy,
     return JSReceiver::HasProperty(isolate, target, name);
   }
   // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler, «target, P»)).
-  Handle<Object> trap_result_obj;
+  DirectHandle<Object> trap_result_obj;
   Handle<Object> args[] = {target, name};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result_obj,
@@ -3159,8 +3160,8 @@ Maybe<bool> JSProxy::HasProperty(Isolate* isolate, Handle<JSProxy> proxy,
   return Just(boolean_trap_result);
 }
 
-Maybe<bool> JSProxy::CheckHasTrap(Isolate* isolate, Handle<Name> name,
-                                  Handle<JSReceiver> target) {
+Maybe<bool> JSProxy::CheckHasTrap(Isolate* isolate, DirectHandle<Name> name,
+                                  DirectHandle<JSReceiver> target) {
   // 9a. Let targetDesc be ? target.[[GetOwnProperty]](P).
   PropertyDescriptor target_desc;
   Maybe<bool> target_found =
@@ -3188,24 +3189,24 @@ Maybe<bool> JSProxy::CheckHasTrap(Isolate* isolate, Handle<Name> name,
   return Just(true);
 }
 
-Maybe<bool> JSProxy::SetProperty(Handle<JSProxy> proxy, Handle<Name> name,
-                                 Handle<Object> value, Handle<Object> receiver,
+Maybe<bool> JSProxy::SetProperty(DirectHandle<JSProxy> proxy, DirectHandle<Name> name,
+                                 DirectHandle<Object> value, DirectHandle<Object> receiver,
                                  Maybe<ShouldThrow> should_throw) {
   DCHECK(!name->IsPrivate());
   Isolate* isolate = proxy->GetIsolate();
   STACK_CHECK(isolate, Nothing<bool>());
   Factory* factory = isolate->factory();
-  Handle<String> trap_name = factory->set_string();
+  DirectHandle<String> trap_name = factory->set_string();
 
   if (proxy->IsRevoked()) {
     isolate->Throw(
         *factory->NewTypeError(MessageTemplate::kProxyRevoked, trap_name));
     return Nothing<bool>();
   }
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  Handle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
 
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap, Object::GetMethod(handler, trap_name), Nothing<bool>());
   if (IsUndefined(*trap, isolate)) {
@@ -3216,7 +3217,7 @@ Maybe<bool> JSProxy::SetProperty(Handle<JSProxy> proxy, Handle<Name> name,
                                     should_throw);
   }
 
-  Handle<Object> trap_result;
+  DirectHandle<Object> trap_result;
   Handle<Object> args[] = {target, name, value, receiver};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result,
@@ -3228,7 +3229,7 @@ Maybe<bool> JSProxy::SetProperty(Handle<JSProxy> proxy, Handle<Name> name,
                                 trap_name, name));
   }
 
-  MaybeHandle<Object> result =
+  MaybeDirectHandle<Object> result =
       JSProxy::CheckGetSetTrapResult(isolate, name, target, value, kSet);
 
   if (result.is_null()) {
@@ -3237,8 +3238,8 @@ Maybe<bool> JSProxy::SetProperty(Handle<JSProxy> proxy, Handle<Name> name,
   return Just(true);
 }
 
-Maybe<bool> JSProxy::DeletePropertyOrElement(Handle<JSProxy> proxy,
-                                             Handle<Name> name,
+Maybe<bool> JSProxy::DeletePropertyOrElement(DirectHandle<JSProxy> proxy,
+                                             DirectHandle<Name> name,
                                              LanguageMode language_mode) {
   DCHECK(!name->IsPrivate());
   ShouldThrow should_throw =
@@ -3246,24 +3247,24 @@ Maybe<bool> JSProxy::DeletePropertyOrElement(Handle<JSProxy> proxy,
   Isolate* isolate = proxy->GetIsolate();
   STACK_CHECK(isolate, Nothing<bool>());
   Factory* factory = isolate->factory();
-  Handle<String> trap_name = factory->deleteProperty_string();
+  DirectHandle<String> trap_name = factory->deleteProperty_string();
 
   if (proxy->IsRevoked()) {
     isolate->Throw(
         *factory->NewTypeError(MessageTemplate::kProxyRevoked, trap_name));
     return Nothing<bool>();
   }
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  Handle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
 
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap, Object::GetMethod(handler, trap_name), Nothing<bool>());
   if (IsUndefined(*trap, isolate)) {
     return JSReceiver::DeletePropertyOrElement(target, name, language_mode);
   }
 
-  Handle<Object> trap_result;
+  DirectHandle<Object> trap_result;
   Handle<Object> args[] = {target, name};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result,
@@ -3279,8 +3280,8 @@ Maybe<bool> JSProxy::DeletePropertyOrElement(Handle<JSProxy> proxy,
   return JSProxy::CheckDeleteTrap(isolate, name, target);
 }
 
-Maybe<bool> JSProxy::CheckDeleteTrap(Isolate* isolate, Handle<Name> name,
-                                     Handle<JSReceiver> target) {
+Maybe<bool> JSProxy::CheckDeleteTrap(Isolate* isolate, DirectHandle<Name> name,
+                                     DirectHandle<JSReceiver> target) {
   // 10. Let targetDesc be ? target.[[GetOwnProperty]](P).
   PropertyDescriptor target_desc;
   Maybe<bool> target_found =
@@ -3308,8 +3309,8 @@ Maybe<bool> JSProxy::CheckDeleteTrap(Isolate* isolate, Handle<Name> name,
 }
 
 // static
-MaybeHandle<JSProxy> JSProxy::New(Isolate* isolate, Handle<Object> target,
-                                  Handle<Object> handler) {
+MaybeDirectHandle<JSProxy> JSProxy::New(Isolate* isolate, DirectHandle<Object> target,
+                                  DirectHandle<Object> handler) {
   if (!IsJSReceiver(*target)) {
     THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kProxyNonObject),
                     JSProxy);
@@ -3318,8 +3319,8 @@ MaybeHandle<JSProxy> JSProxy::New(Isolate* isolate, Handle<Object> target,
     THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kProxyNonObject),
                     JSProxy);
   }
-  return isolate->factory()->NewJSProxy(Handle<JSReceiver>::cast(target),
-                                        Handle<JSReceiver>::cast(handler));
+  return isolate->factory()->NewJSProxy(DirectHandle<JSReceiver>::cast(target),
+                                        DirectHandle<JSReceiver>::cast(handler));
 }
 
 Maybe<PropertyAttributes> JSProxy::GetPropertyAttributes(LookupIterator* it) {
@@ -3333,21 +3334,21 @@ Maybe<PropertyAttributes> JSProxy::GetPropertyAttributes(LookupIterator* it) {
 
 // TODO(jkummerow): Consider unification with FastAsArrayLength() in
 // accessors.cc.
-bool PropertyKeyToArrayLength(Handle<Object> value, uint32_t* length) {
+bool PropertyKeyToArrayLength(DirectHandle<Object> value, uint32_t* length) {
   DCHECK(IsNumber(*value) || IsName(*value));
   if (Object::ToArrayLength(*value, length)) return true;
   if (IsString(*value)) return String::cast(*value)->AsArrayIndex(length);
   return false;
 }
 
-bool PropertyKeyToArrayIndex(Handle<Object> index_obj, uint32_t* output) {
+bool PropertyKeyToArrayIndex(DirectHandle<Object> index_obj, uint32_t* output) {
   return PropertyKeyToArrayLength(index_obj, output) && *output != kMaxUInt32;
 }
 
 // ES6 9.4.2.1
 // static
-Maybe<bool> JSArray::DefineOwnProperty(Isolate* isolate, Handle<JSArray> o,
-                                       Handle<Object> name,
+Maybe<bool> JSArray::DefineOwnProperty(Isolate* isolate, DirectHandle<JSArray> o,
+                                       DirectHandle<Object> name,
                                        PropertyDescriptor* desc,
                                        Maybe<ShouldThrow> should_throw) {
   // 1. Assert: IsPropertyKey(P) is true. ("P" is |name|.)
@@ -3411,31 +3412,31 @@ Maybe<bool> JSArray::DefineOwnProperty(Isolate* isolate, Handle<JSArray> o,
 // Part of ES6 9.4.2.4 ArraySetLength.
 // static
 bool JSArray::AnythingToArrayLength(Isolate* isolate,
-                                    Handle<Object> length_object,
+                                    DirectHandle<Object> length_object,
                                     uint32_t* output) {
   // Fast path: check numbers and strings that can be converted directly
   // and unobservably.
   if (Object::ToArrayLength(*length_object, output)) return true;
   if (IsString(*length_object) &&
-      Handle<String>::cast(length_object)->AsArrayIndex(output)) {
+      DirectHandle<String>::cast(length_object)->AsArrayIndex(output)) {
     return true;
   }
   // Slow path: follow steps in ES6 9.4.2.4 "ArraySetLength".
   // 3. Let newLen be ToUint32(Desc.[[Value]]).
-  Handle<Object> uint32_v;
+  DirectHandle<Object> uint32_v;
   if (!Object::ToUint32(isolate, length_object).ToHandle(&uint32_v)) {
     // 4. ReturnIfAbrupt(newLen).
     return false;
   }
   // 5. Let numberLen be ToNumber(Desc.[[Value]]).
-  Handle<Object> number_v;
+  DirectHandle<Object> number_v;
   if (!Object::ToNumber(isolate, length_object).ToHandle(&number_v)) {
     // 6. ReturnIfAbrupt(newLen).
     return false;
   }
   // 7. If newLen != numberLen, throw a RangeError exception.
   if (Object::Number(*uint32_v) != Object::Number(*number_v)) {
-    Handle<Object> exception =
+    DirectHandle<Object> exception =
         isolate->factory()->NewRangeError(MessageTemplate::kInvalidArrayLength);
     isolate->Throw(*exception);
     return false;
@@ -3446,7 +3447,7 @@ bool JSArray::AnythingToArrayLength(Isolate* isolate,
 
 // ES6 9.4.2.4
 // static
-Maybe<bool> JSArray::ArraySetLength(Isolate* isolate, Handle<JSArray> a,
+Maybe<bool> JSArray::ArraySetLength(Isolate* isolate, DirectHandle<JSArray> a,
                                     PropertyDescriptor* desc,
                                     Maybe<ShouldThrow> should_throw) {
   // 1. If the [[Value]] field of Desc is absent, then
@@ -3539,21 +3540,21 @@ Maybe<bool> JSArray::ArraySetLength(Isolate* isolate, Handle<JSArray> a,
 
 // ES6 9.5.6
 // static
-Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
-                                       Handle<Object> key,
+Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, DirectHandle<JSProxy> proxy,
+                                       DirectHandle<Object> key,
                                        PropertyDescriptor* desc,
                                        Maybe<ShouldThrow> should_throw) {
   STACK_CHECK(isolate, Nothing<bool>());
-  if (IsSymbol(*key) && Handle<Symbol>::cast(key)->IsPrivate()) {
-    DCHECK(!Handle<Symbol>::cast(key)->IsPrivateName());
-    return JSProxy::SetPrivateSymbol(isolate, proxy, Handle<Symbol>::cast(key),
+  if (IsSymbol(*key) && DirectHandle<Symbol>::cast(key)->IsPrivate()) {
+    DCHECK(!DirectHandle<Symbol>::cast(key)->IsPrivateName());
+    return JSProxy::SetPrivateSymbol(isolate, proxy, DirectHandle<Symbol>::cast(key),
                                      desc, should_throw);
   }
-  Handle<String> trap_name = isolate->factory()->defineProperty_string();
+  DirectHandle<String> trap_name = isolate->factory()->defineProperty_string();
   // 1. Assert: IsPropertyKey(P) is true.
   DCHECK(IsName(*key) || IsNumber(*key));
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
-  Handle<Object> handler(proxy->handler(), isolate);
+  DirectHandle<Object> handler(proxy->handler(), isolate);
   // 3. If handler is null, throw a TypeError exception.
   // 4. Assert: Type(handler) is Object.
   if (proxy->IsRevoked()) {
@@ -3562,12 +3563,12 @@ Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
     return Nothing<bool>();
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
   // 6. Let trap be ? GetMethod(handler, "defineProperty").
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap,
-      Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name),
+      Object::GetMethod(DirectHandle<JSReceiver>::cast(handler), trap_name),
       Nothing<bool>());
   // 7. If trap is undefined, then:
   if (IsUndefined(*trap, isolate)) {
@@ -3576,16 +3577,16 @@ Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
                                          should_throw);
   }
   // 8. Let descObj be FromPropertyDescriptor(Desc).
-  Handle<Object> desc_obj = desc->ToObject(isolate);
+  DirectHandle<Object> desc_obj = desc->ToObject(isolate);
   // 9. Let booleanTrapResult be
   //    ToBoolean(? Call(trap, handler, «target, P, descObj»)).
-  Handle<Name> property_name =
+  DirectHandle<Name> property_name =
       IsName(*key)
-          ? Handle<Name>::cast(key)
-          : Handle<Name>::cast(isolate->factory()->NumberToString(key));
+          ? DirectHandle<Name>::cast(key)
+          : DirectHandle<Name>::cast(isolate->factory()->NumberToString(key));
   // Do not leak private property names.
   DCHECK(!property_name->IsPrivate());
-  Handle<Object> trap_result_obj;
+  DirectHandle<Object> trap_result_obj;
   Handle<Object> args[] = {target, property_name, desc_obj};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result_obj,
@@ -3665,8 +3666,8 @@ Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
 }
 
 // static
-Maybe<bool> JSProxy::SetPrivateSymbol(Isolate* isolate, Handle<JSProxy> proxy,
-                                      Handle<Symbol> private_name,
+Maybe<bool> JSProxy::SetPrivateSymbol(Isolate* isolate, DirectHandle<JSProxy> proxy,
+                                      DirectHandle<Symbol> private_name,
                                       PropertyDescriptor* desc,
                                       Maybe<ShouldThrow> should_throw) {
   // Despite the generic name, this can only add private data properties.
@@ -3676,10 +3677,10 @@ Maybe<bool> JSProxy::SetPrivateSymbol(Isolate* isolate, Handle<JSProxy> proxy,
                    NewTypeError(MessageTemplate::kProxyPrivate));
   }
   DCHECK(proxy->map()->is_dictionary_map());
-  Handle<Object> value =
+  DirectHandle<Object> value =
       desc->has_value()
           ? desc->value()
-          : Handle<Object>::cast(isolate->factory()->undefined_value());
+          : DirectHandle<Object>::cast(isolate->factory()->undefined_value());
 
   LookupIterator it(isolate, proxy, private_name, proxy);
 
@@ -3696,14 +3697,14 @@ Maybe<bool> JSProxy::SetPrivateSymbol(Isolate* isolate, Handle<JSProxy> proxy,
   PropertyDetails details(PropertyKind::kData, DONT_ENUM,
                           PropertyConstness::kMutable);
   if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-    Handle<SwissNameDictionary> dict(proxy->property_dictionary_swiss(),
+    DirectHandle<SwissNameDictionary> dict(proxy->property_dictionary_swiss(),
                                      isolate);
-    Handle<SwissNameDictionary> result =
+    DirectHandle<SwissNameDictionary> result =
         SwissNameDictionary::Add(isolate, dict, private_name, value, details);
     if (!dict.is_identical_to(result)) proxy->SetProperties(*result);
   } else {
-    Handle<NameDictionary> dict(proxy->property_dictionary(), isolate);
-    Handle<NameDictionary> result =
+    DirectHandle<NameDictionary> dict(proxy->property_dictionary(), isolate);
+    DirectHandle<NameDictionary> result =
         NameDictionary::Add(isolate, dict, private_name, value, details);
     if (!dict.is_identical_to(result)) proxy->SetProperties(*result);
   }
@@ -3713,17 +3714,17 @@ Maybe<bool> JSProxy::SetPrivateSymbol(Isolate* isolate, Handle<JSProxy> proxy,
 // ES6 9.5.5
 // static
 Maybe<bool> JSProxy::GetOwnPropertyDescriptor(Isolate* isolate,
-                                              Handle<JSProxy> proxy,
-                                              Handle<Name> name,
+                                              DirectHandle<JSProxy> proxy,
+                                              DirectHandle<Name> name,
                                               PropertyDescriptor* desc) {
   DCHECK(!name->IsPrivate());
   STACK_CHECK(isolate, Nothing<bool>());
 
-  Handle<String> trap_name =
+  DirectHandle<String> trap_name =
       isolate->factory()->getOwnPropertyDescriptor_string();
   // 1. (Assert)
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
-  Handle<Object> handler(proxy->handler(), isolate);
+  DirectHandle<Object> handler(proxy->handler(), isolate);
   // 3. If handler is null, throw a TypeError exception.
   // 4. Assert: Type(handler) is Object.
   if (proxy->IsRevoked()) {
@@ -3732,12 +3733,12 @@ Maybe<bool> JSProxy::GetOwnPropertyDescriptor(Isolate* isolate,
     return Nothing<bool>();
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
   // 6. Let trap be ? GetMethod(handler, "getOwnPropertyDescriptor").
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap,
-      Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name),
+      Object::GetMethod(DirectHandle<JSReceiver>::cast(handler), trap_name),
       Nothing<bool>());
   // 7. If trap is undefined, then
   if (IsUndefined(*trap, isolate)) {
@@ -3745,7 +3746,7 @@ Maybe<bool> JSProxy::GetOwnPropertyDescriptor(Isolate* isolate,
     return JSReceiver::GetOwnPropertyDescriptor(isolate, target, name, desc);
   }
   // 8. Let trapResultObj be ? Call(trap, handler, «target, P»).
-  Handle<Object> trap_result_obj;
+  DirectHandle<Object> trap_result_obj;
   Handle<Object> args[] = {target, name};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result_obj,
@@ -3838,29 +3839,29 @@ Maybe<bool> JSProxy::GetOwnPropertyDescriptor(Isolate* isolate,
   return Just(true);
 }
 
-Maybe<bool> JSProxy::PreventExtensions(Handle<JSProxy> proxy,
+Maybe<bool> JSProxy::PreventExtensions(DirectHandle<JSProxy> proxy,
                                        ShouldThrow should_throw) {
   Isolate* isolate = proxy->GetIsolate();
   STACK_CHECK(isolate, Nothing<bool>());
   Factory* factory = isolate->factory();
-  Handle<String> trap_name = factory->preventExtensions_string();
+  DirectHandle<String> trap_name = factory->preventExtensions_string();
 
   if (proxy->IsRevoked()) {
     isolate->Throw(
         *factory->NewTypeError(MessageTemplate::kProxyRevoked, trap_name));
     return Nothing<bool>();
   }
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  Handle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
 
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap, Object::GetMethod(handler, trap_name), Nothing<bool>());
   if (IsUndefined(*trap, isolate)) {
     return JSReceiver::PreventExtensions(isolate, target, should_throw);
   }
 
-  Handle<Object> trap_result;
+  DirectHandle<Object> trap_result;
   Handle<Object> args[] = {target};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result,
@@ -3883,28 +3884,28 @@ Maybe<bool> JSProxy::PreventExtensions(Handle<JSProxy> proxy,
   return Just(true);
 }
 
-Maybe<bool> JSProxy::IsExtensible(Handle<JSProxy> proxy) {
+Maybe<bool> JSProxy::IsExtensible(DirectHandle<JSProxy> proxy) {
   Isolate* isolate = proxy->GetIsolate();
   STACK_CHECK(isolate, Nothing<bool>());
   Factory* factory = isolate->factory();
-  Handle<String> trap_name = factory->isExtensible_string();
+  DirectHandle<String> trap_name = factory->isExtensible_string();
 
   if (proxy->IsRevoked()) {
     isolate->Throw(
         *factory->NewTypeError(MessageTemplate::kProxyRevoked, trap_name));
     return Nothing<bool>();
   }
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  Handle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
 
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap, Object::GetMethod(handler, trap_name), Nothing<bool>());
   if (IsUndefined(*trap, isolate)) {
     return JSReceiver::IsExtensible(isolate, target);
   }
 
-  Handle<Object> trap_result;
+  DirectHandle<Object> trap_result;
   Handle<Object> args[] = {target};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result,
@@ -3923,23 +3924,23 @@ Maybe<bool> JSProxy::IsExtensible(Handle<JSProxy> proxy) {
   return target_result;
 }
 
-Handle<DescriptorArray> DescriptorArray::CopyUpTo(Isolate* isolate,
-                                                  Handle<DescriptorArray> desc,
+DirectHandle<DescriptorArray> DescriptorArray::CopyUpTo(Isolate* isolate,
+                                                  DirectHandle<DescriptorArray> desc,
                                                   int enumeration_index,
                                                   int slack) {
   return DescriptorArray::CopyUpToAddAttributes(isolate, desc,
                                                 enumeration_index, NONE, slack);
 }
 
-Handle<DescriptorArray> DescriptorArray::CopyUpToAddAttributes(
-    Isolate* isolate, Handle<DescriptorArray> source_handle,
+DirectHandle<DescriptorArray> DescriptorArray::CopyUpToAddAttributes(
+    Isolate* isolate, DirectHandle<DescriptorArray> source_handle,
     int enumeration_index, PropertyAttributes attributes, int slack) {
   if (enumeration_index + slack == 0) {
     return isolate->factory()->empty_descriptor_array();
   }
 
   int size = enumeration_index;
-  Handle<DescriptorArray> copy_handle =
+  DirectHandle<DescriptorArray> copy_handle =
       DescriptorArray::Allocate(isolate, size, slack);
 
   DisallowGarbageCollection no_gc;
@@ -3993,9 +3994,9 @@ bool DescriptorArray::IsEqualUpTo(DescriptorArray desc, int nof_descriptors) {
   return true;
 }
 
-Handle<FixedArray> FixedArray::SetAndGrow(Isolate* isolate,
-                                          Handle<FixedArray> array, int index,
-                                          Handle<Object> value) {
+DirectHandle<FixedArray> FixedArray::SetAndGrow(Isolate* isolate,
+                                          DirectHandle<FixedArray> array, int index,
+                                          DirectHandle<Object> value) {
   int src_length = array->length();
   if (index < src_length) {
     array->set(index, *value);
@@ -4005,7 +4006,7 @@ Handle<FixedArray> FixedArray::SetAndGrow(Isolate* isolate,
   do {
     capacity = JSObject::NewElementsCapacity(capacity);
   } while (capacity <= index);
-  Handle<FixedArray> new_array = isolate->factory()->NewFixedArray(capacity);
+  DirectHandle<FixedArray> new_array = isolate->factory()->NewFixedArray(capacity);
 
   DisallowGarbageCollection no_gc;
   Tagged<FixedArray> raw_src = *array;
@@ -4018,8 +4019,8 @@ Handle<FixedArray> FixedArray::SetAndGrow(Isolate* isolate,
   return new_array;
 }
 
-Handle<FixedArray> FixedArray::ShrinkOrEmpty(Isolate* isolate,
-                                             Handle<FixedArray> array,
+DirectHandle<FixedArray> FixedArray::ShrinkOrEmpty(Isolate* isolate,
+                                             DirectHandle<FixedArray> array,
                                              int new_length) {
   if (new_length == 0) {
     return array->GetReadOnlyRoots().empty_fixed_array_handle();
@@ -4048,8 +4049,8 @@ void FixedArray::CopyTo(int pos, FixedArray dest, int dest_pos, int len) const {
 }
 
 // static
-Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
-                                 Handle<Object> obj,
+DirectHandle<ArrayList> ArrayList::Add(Isolate* isolate, DirectHandle<ArrayList> array,
+                                 DirectHandle<Object> obj,
                                  AllocationType allocation) {
   int length = array->Length();
   array = EnsureSpace(isolate, array, length + 1, allocation);
@@ -4064,7 +4065,7 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
   return array;
 }
 
-Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
+DirectHandle<ArrayList> ArrayList::Add(Isolate* isolate, DirectHandle<ArrayList> array,
                                  Smi obj1) {
   int length = array->Length();
   array = EnsureSpace(isolate, array, length + 1);
@@ -4080,8 +4081,8 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
 }
 
 // static
-Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
-                                 Handle<Object> obj1, Handle<Object> obj2) {
+DirectHandle<ArrayList> ArrayList::Add(Isolate* isolate, DirectHandle<ArrayList> array,
+                                 DirectHandle<Object> obj1, DirectHandle<Object> obj2) {
   int length = array->Length();
   array = EnsureSpace(isolate, array, length + 2);
   // Check that GC didn't remove elements from the array.
@@ -4096,8 +4097,8 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
   return array;
 }
 
-Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
-                                 Handle<Object> obj1, Smi obj2, Smi obj3,
+DirectHandle<ArrayList> ArrayList::Add(Isolate* isolate, DirectHandle<ArrayList> array,
+                                 DirectHandle<Object> obj1, Smi obj2, Smi obj3,
                                  Smi obj4) {
   int length = array->Length();
   array = EnsureSpace(isolate, array, length + 4);
@@ -4116,14 +4117,14 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
 }
 
 // static
-Handle<ArrayList> ArrayList::New(Isolate* isolate, int size) {
+DirectHandle<ArrayList> ArrayList::New(Isolate* isolate, int size) {
   return isolate->factory()->NewArrayList(size);
 }
 
-Handle<FixedArray> ArrayList::Elements(Isolate* isolate,
-                                       Handle<ArrayList> array) {
+DirectHandle<FixedArray> ArrayList::Elements(Isolate* isolate,
+                                       DirectHandle<ArrayList> array) {
   int length = array->Length();
-  Handle<FixedArray> result = isolate->factory()->NewFixedArray(length);
+  DirectHandle<FixedArray> result = isolate->factory()->NewFixedArray(length);
   // Do not copy the first entry, i.e., the length.
   array->CopyTo(kFirstIndex, *result, 0, length);
   return result;
@@ -4131,8 +4132,8 @@ Handle<FixedArray> ArrayList::Elements(Isolate* isolate,
 
 namespace {
 
-Handle<FixedArray> EnsureSpaceInFixedArray(Isolate* isolate,
-                                           Handle<FixedArray> array, int length,
+DirectHandle<FixedArray> EnsureSpaceInFixedArray(Isolate* isolate,
+                                           DirectHandle<FixedArray> array, int length,
                                            AllocationType allocation) {
   // Ensure calculation matches CodeStubAssembler::ArrayListEnsureSpace.
   int capacity = array->length();
@@ -4149,19 +4150,19 @@ Handle<FixedArray> EnsureSpaceInFixedArray(Isolate* isolate,
 }  // namespace
 
 // static
-Handle<ArrayList> ArrayList::EnsureSpace(Isolate* isolate,
-                                         Handle<ArrayList> array, int length,
+DirectHandle<ArrayList> ArrayList::EnsureSpace(Isolate* isolate,
+                                         DirectHandle<ArrayList> array, int length,
                                          AllocationType allocation) {
   DCHECK_LT(0, length);
-  Handle<ArrayList> new_array = Handle<ArrayList>::cast(EnsureSpaceInFixedArray(
+  DirectHandle<ArrayList> new_array = DirectHandle<ArrayList>::cast(EnsureSpaceInFixedArray(
       isolate, array, kFirstIndex + length, allocation));
   DCHECK_EQ(array->Length(), new_array->Length());
   return new_array;
 }
 
 // static
-Handle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
-                                              Handle<WeakArrayList> array,
+DirectHandle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
+                                              ExplicitHandle<WeakArrayList> array,
                                               MaybeObjectHandle value) {
   int length = array->length();
   array = EnsureSpace(isolate, array, length + 1);
@@ -4176,8 +4177,8 @@ Handle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
   return array;
 }
 
-Handle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
-                                              Handle<WeakArrayList> array,
+DirectHandle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
+                                              ExplicitHandle<WeakArrayList> array,
                                               MaybeObjectHandle value1,
                                               Smi value2) {
   int length = array->length();
@@ -4195,8 +4196,8 @@ Handle<WeakArrayList> WeakArrayList::AddToEnd(Isolate* isolate,
 }
 
 // static
-Handle<WeakArrayList> WeakArrayList::Append(Isolate* isolate,
-                                            Handle<WeakArrayList> array,
+ExplicitHandle<WeakArrayList> WeakArrayList::Append(Isolate* isolate,
+                                            ExplicitHandle<WeakArrayList> array,
                                             MaybeObjectHandle value,
                                             AllocationType allocation) {
   int length = 0;
@@ -4267,8 +4268,8 @@ void WeakArrayList::Compact(Isolate* isolate) {
 bool WeakArrayList::IsFull() const { return length() == capacity(); }
 
 // static
-Handle<WeakArrayList> WeakArrayList::EnsureSpace(Isolate* isolate,
-                                                 Handle<WeakArrayList> array,
+DirectHandle<WeakArrayList> WeakArrayList::EnsureSpace(Isolate* isolate,
+                                                 DirectHandle<WeakArrayList> array,
                                                  int length,
                                                  AllocationType allocation) {
   int capacity = array->capacity();
@@ -4323,9 +4324,9 @@ bool WeakArrayList::Contains(MaybeObject value) {
 }
 
 // static
-Handle<WeakArrayList> PrototypeUsers::Add(Isolate* isolate,
-                                          Handle<WeakArrayList> array,
-                                          Handle<Map> value,
+DirectHandle<WeakArrayList> PrototypeUsers::Add(Isolate* isolate,
+                                          DirectHandle<WeakArrayList> array,
+                                          DirectHandle<Map> value,
                                           int* assigned_index) {
   int length = array->length();
   if (length == 0) {
@@ -4386,7 +4387,7 @@ void PrototypeUsers::ScanForEmptySlots(WeakArrayList array) {
   }
 }
 
-WeakArrayList PrototypeUsers::Compact(Handle<WeakArrayList> array, Heap* heap,
+WeakArrayList PrototypeUsers::Compact(DirectHandle<WeakArrayList> array, Heap* heap,
                                       CompactionCallback callback,
                                       AllocationType allocation) {
   if (array->length() == 0) {
@@ -4397,7 +4398,7 @@ WeakArrayList PrototypeUsers::Compact(Handle<WeakArrayList> array, Heap* heap,
     return *array;
   }
 
-  Handle<WeakArrayList> new_array = WeakArrayList::EnsureSpace(
+  DirectHandle<WeakArrayList> new_array = WeakArrayList::EnsureSpace(
       heap->isolate(),
       handle(ReadOnlyRoots(heap).empty_weak_array_list(), heap->isolate()),
       new_length, allocation);
@@ -4419,28 +4420,28 @@ WeakArrayList PrototypeUsers::Compact(Handle<WeakArrayList> array, Heap* heap,
   return *new_array;
 }
 
-Handle<RegExpMatchInfo> RegExpMatchInfo::New(Isolate* isolate,
+DirectHandle<RegExpMatchInfo> RegExpMatchInfo::New(Isolate* isolate,
                                              int capture_count) {
-  Handle<RegExpMatchInfo> match_info = isolate->factory()->NewRegExpMatchInfo();
+  DirectHandle<RegExpMatchInfo> match_info = isolate->factory()->NewRegExpMatchInfo();
   return ReserveCaptures(isolate, match_info, capture_count);
 }
 
-Handle<RegExpMatchInfo> RegExpMatchInfo::ReserveCaptures(
-    Isolate* isolate, Handle<RegExpMatchInfo> match_info, int capture_count) {
+DirectHandle<RegExpMatchInfo> RegExpMatchInfo::ReserveCaptures(
+    Isolate* isolate, DirectHandle<RegExpMatchInfo> match_info, int capture_count) {
   DCHECK_GE(match_info->length(), kLastMatchOverhead);
 
   int capture_register_count =
       JSRegExp::RegistersForCaptureCount(capture_count);
   const int required_length = kFirstCaptureIndex + capture_register_count;
-  Handle<RegExpMatchInfo> result =
-      Handle<RegExpMatchInfo>::cast(EnsureSpaceInFixedArray(
+  DirectHandle<RegExpMatchInfo> result =
+      DirectHandle<RegExpMatchInfo>::cast(EnsureSpaceInFixedArray(
           isolate, match_info, required_length, AllocationType::kYoung));
   result->SetNumberOfCaptureRegisters(capture_register_count);
   return result;
 }
 
 template <typename IsolateT>
-Handle<DescriptorArray> DescriptorArray::Allocate(IsolateT* isolate,
+ExplicitHandle<DescriptorArray> DescriptorArray::Allocate(IsolateT* isolate,
                                                   int nof_descriptors,
                                                   int slack,
                                                   AllocationType allocation) {
@@ -4449,10 +4450,10 @@ Handle<DescriptorArray> DescriptorArray::Allocate(IsolateT* isolate,
              : isolate->factory()->NewDescriptorArray(nof_descriptors, slack,
                                                       allocation);
 }
-template Handle<DescriptorArray> DescriptorArray::Allocate(
+template ExplicitHandle<DescriptorArray> DescriptorArray::Allocate(
     Isolate* isolate, int nof_descriptors, int slack,
     AllocationType allocation);
-template Handle<DescriptorArray> DescriptorArray::Allocate(
+template ExplicitHandle<DescriptorArray> DescriptorArray::Allocate(
     LocalIsolate* isolate, int nof_descriptors, int slack,
     AllocationType allocation);
 
@@ -4482,8 +4483,8 @@ void DescriptorArray::Replace(InternalIndex index, Descriptor* descriptor) {
 
 // static
 void DescriptorArray::InitializeOrChangeEnumCache(
-    Handle<DescriptorArray> descriptors, Isolate* isolate,
-    Handle<FixedArray> keys, Handle<FixedArray> indices,
+    DirectHandle<DescriptorArray> descriptors, Isolate* isolate,
+    DirectHandle<FixedArray> keys, DirectHandle<FixedArray> indices,
     AllocationType allocation_if_initialize) {
   EnumCache enum_cache = descriptors->enum_cache();
   if (enum_cache == ReadOnlyRoots(isolate).empty_enum_cache()) {
@@ -4570,9 +4571,9 @@ void DescriptorArray::CheckNameCollisionDuringInsertion(Descriptor* desc,
   }
 }
 
-Handle<AccessorPair> AccessorPair::Copy(Isolate* isolate,
-                                        Handle<AccessorPair> pair) {
-  Handle<AccessorPair> copy = isolate->factory()->NewAccessorPair();
+DirectHandle<AccessorPair> AccessorPair::Copy(Isolate* isolate,
+                                        DirectHandle<AccessorPair> pair) {
+  DirectHandle<AccessorPair> copy = isolate->factory()->NewAccessorPair();
   DisallowGarbageCollection no_gc;
   Tagged<AccessorPair> raw_src = *pair;
   Tagged<AccessorPair> raw_copy = *copy;
@@ -4581,17 +4582,17 @@ Handle<AccessorPair> AccessorPair::Copy(Isolate* isolate,
   return copy;
 }
 
-Handle<Object> AccessorPair::GetComponent(Isolate* isolate,
-                                          Handle<NativeContext> native_context,
-                                          Handle<AccessorPair> accessor_pair,
+DirectHandle<Object> AccessorPair::GetComponent(Isolate* isolate,
+                                          DirectHandle<NativeContext> native_context,
+                                          DirectHandle<AccessorPair> accessor_pair,
                                           AccessorComponent component) {
-  Handle<Object> accessor(accessor_pair->get(component), isolate);
+  DirectHandle<Object> accessor(accessor_pair->get(component), isolate);
   if (IsFunctionTemplateInfo(*accessor)) {
     // TODO(v8:5962): pass the right name here: "get "/"set " + prop.
-    Handle<JSFunction> function =
+    DirectHandle<JSFunction> function =
         ApiNatives::InstantiateFunction(
             isolate, native_context,
-            Handle<FunctionTemplateInfo>::cast(accessor))
+            DirectHandle<FunctionTemplateInfo>::cast(accessor))
             .ToHandleChecked();
     accessor_pair->set(component, *function, kReleaseStore);
     return function;
@@ -4617,25 +4618,25 @@ bool DescriptorArray::IsEqualTo(DescriptorArray other) {
 #endif
 
 // static
-MaybeHandle<String> Name::ToFunctionName(Isolate* isolate, Handle<Name> name) {
-  if (IsString(*name)) return Handle<String>::cast(name);
+MaybeDirectHandle<String> Name::ToFunctionName(Isolate* isolate, DirectHandle<Name> name) {
+  if (IsString(*name)) return DirectHandle<String>::cast(name);
   // ES6 section 9.2.11 SetFunctionName, step 4.
-  Handle<Object> description(Handle<Symbol>::cast(name)->description(),
+  DirectHandle<Object> description(DirectHandle<Symbol>::cast(name)->description(),
                              isolate);
   if (IsUndefined(*description, isolate)) {
     return isolate->factory()->empty_string();
   }
   IncrementalStringBuilder builder(isolate);
   builder.AppendCharacter('[');
-  builder.AppendString(Handle<String>::cast(description));
+  builder.AppendString(DirectHandle<String>::cast(description));
   builder.AppendCharacter(']');
   return builder.Finish();
 }
 
 // static
-MaybeHandle<String> Name::ToFunctionName(Isolate* isolate, Handle<Name> name,
-                                         Handle<String> prefix) {
-  Handle<String> name_string;
+MaybeDirectHandle<String> Name::ToFunctionName(Isolate* isolate, DirectHandle<Name> name,
+                                         DirectHandle<String> prefix) {
+  DirectHandle<String> name_string;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, name_string,
                              ToFunctionName(isolate, name), String);
   IncrementalStringBuilder builder(isolate);
@@ -4859,16 +4860,16 @@ uint32_t StringHasher::MakeArrayIndexHash(uint32_t value, int length) {
 STATIC_ASSERT_FIELD_OFFSETS_EQUAL(HeapNumber::kValueOffset,
                                   Oddball::kToNumberRawOffset);
 
-void Oddball::Initialize(Isolate* isolate, Handle<Oddball> oddball,
-                         const char* to_string, Handle<Object> to_number,
+void Oddball::Initialize(Isolate* isolate, DirectHandle<Oddball> oddball,
+                         const char* to_string, DirectHandle<Object> to_number,
                          const char* type_of, uint8_t kind) {
-  Handle<String> internalized_to_string =
+  DirectHandle<String> internalized_to_string =
       isolate->factory()->InternalizeUtf8String(to_string);
-  Handle<String> internalized_type_of =
+  DirectHandle<String> internalized_type_of =
       isolate->factory()->InternalizeUtf8String(type_of);
   if (IsHeapNumber(*to_number)) {
     oddball->set_to_number_raw_as_bits(
-        Handle<HeapNumber>::cast(to_number)->value_as_bits(kRelaxedLoad));
+        DirectHandle<HeapNumber>::cast(to_number)->value_as_bits(kRelaxedLoad));
   } else {
     oddball->set_to_number_raw(Object::Number(*to_number));
   }
@@ -5111,7 +5112,7 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
   return true;
 }
 
-int Script::GetColumnNumber(Handle<Script> script, int code_pos) {
+int Script::GetColumnNumber(ExplicitHandle<Script> script, int code_pos) {
   PositionInfo info;
   GetPositionInfo(script, code_pos, &info);
   return info.column;
@@ -5123,7 +5124,7 @@ int Script::GetColumnNumber(int code_pos) const {
   return info.column;
 }
 
-int Script::GetLineNumber(Handle<Script> script, int code_pos) {
+int Script::GetLineNumber(ExplicitHandle<Script> script, int code_pos) {
   PositionInfo info;
   GetPositionInfo(script, code_pos, &info);
   return info.line;
@@ -5142,7 +5143,7 @@ Object Script::GetNameOrSourceURL() {
 }
 
 // static
-Handle<String> Script::GetScriptHash(Isolate* isolate, Handle<Script> script,
+ExplicitHandle<String> Script::GetScriptHash(Isolate* isolate, ExplicitHandle<Script> script,
                                      bool forceForInspector) {
   if (script->origin_options().IsOpaque() && !forceForInspector) {
     return isolate->factory()->empty_string();
@@ -5152,14 +5153,14 @@ Handle<String> Script::GetScriptHash(Isolate* isolate, Handle<Script> script,
   {
     Object maybe_source_hash = script->source_hash(cage_base);
     if (IsString(maybe_source_hash, cage_base)) {
-      Handle<String> precomputed(String::cast(maybe_source_hash), isolate);
+      ExplicitHandle<String> precomputed(String::cast(maybe_source_hash), isolate);
       if (precomputed->length() > 0) {
         return precomputed;
       }
     }
   }
 
-  Handle<String> src_text;
+  ExplicitHandle<String> src_text;
   {
     Object maybe_script_source = script->source(cage_base);
 
@@ -5179,7 +5180,7 @@ Handle<String> Script::GetScriptHash(Isolate* isolate, Handle<Script> script,
                    kSizeOfSha256Digest);
   formatted_hash[kSizeOfSha256Digest * 2] = '\0';
 
-  Handle<String> result =
+  ExplicitHandle<String> result =
       isolate->factory()->NewStringFromAsciiChecked(formatted_hash);
   script->set_source_hash(*result);
   return result;
@@ -5224,14 +5225,14 @@ Script Script::Iterator::Next() {
 }
 
 // static
-void JSArray::Initialize(Handle<JSArray> array, int capacity, int length) {
+void JSArray::Initialize(DirectHandle<JSArray> array, int capacity, int length) {
   DCHECK_GE(capacity, 0);
   array->GetIsolate()->factory()->NewJSArrayStorage(
       array, length, capacity,
       ArrayStorageAllocationMode::INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE);
 }
 
-Maybe<bool> JSArray::SetLength(Handle<JSArray> array, uint32_t new_length) {
+Maybe<bool> JSArray::SetLength(DirectHandle<JSArray> array, uint32_t new_length) {
   if (array->SetLengthWouldNormalize(new_length)) {
     JSObject::NormalizeElements(array);
   }
@@ -5240,15 +5241,15 @@ Maybe<bool> JSArray::SetLength(Handle<JSArray> array, uint32_t new_length) {
 
 // ES6: 9.5.2 [[SetPrototypeOf]] (V)
 // static
-Maybe<bool> JSProxy::SetPrototype(Isolate* isolate, Handle<JSProxy> proxy,
-                                  Handle<Object> value, bool from_javascript,
+Maybe<bool> JSProxy::SetPrototype(Isolate* isolate, DirectHandle<JSProxy> proxy,
+                                  DirectHandle<Object> value, bool from_javascript,
                                   ShouldThrow should_throw) {
   STACK_CHECK(isolate, Nothing<bool>());
-  Handle<Name> trap_name = isolate->factory()->setPrototypeOf_string();
+  DirectHandle<Name> trap_name = isolate->factory()->setPrototypeOf_string();
   // 1. Assert: Either Type(V) is Object or Type(V) is Null.
   DCHECK(IsJSReceiver(*value) || IsNull(*value, isolate));
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
-  Handle<Object> handler(proxy->handler(), isolate);
+  DirectHandle<Object> handler(proxy->handler(), isolate);
   // 3. If handler is null, throw a TypeError exception.
   // 4. Assert: Type(handler) is Object.
   if (proxy->IsRevoked()) {
@@ -5257,12 +5258,12 @@ Maybe<bool> JSProxy::SetPrototype(Isolate* isolate, Handle<JSProxy> proxy,
     return Nothing<bool>();
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot.
-  Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
+  DirectHandle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
   // 6. Let trap be ? GetMethod(handler, "getPrototypeOf").
-  Handle<Object> trap;
+  DirectHandle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap,
-      Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name),
+      Object::GetMethod(DirectHandle<JSReceiver>::cast(handler), trap_name),
       Nothing<bool>());
   // 7. If trap is undefined, then return target.[[SetPrototypeOf]]().
   if (IsUndefined(*trap, isolate)) {
@@ -5271,7 +5272,7 @@ Maybe<bool> JSProxy::SetPrototype(Isolate* isolate, Handle<JSProxy> proxy,
   }
   // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler, «target, V»)).
   Handle<Object> argv[] = {target, value};
-  Handle<Object> trap_result;
+  DirectHandle<Object> trap_result;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result,
       Execution::Call(isolate, trap, handler, arraysize(argv), argv),
@@ -5294,7 +5295,7 @@ Maybe<bool> JSProxy::SetPrototype(Isolate* isolate, Handle<JSProxy> proxy,
         NewTypeError(MessageTemplate::kProxyTrapReturnedFalsish, trap_name));
   }
   // 12. Let targetProto be ? target.[[GetPrototypeOf]]().
-  Handle<Object> target_proto;
+  DirectHandle<Object> target_proto;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, target_proto,
                                    JSReceiver::GetPrototype(isolate, target),
                                    Nothing<bool>());
@@ -5378,7 +5379,7 @@ bool JSArray::MayHaveReadOnlyLength(Map js_array_map) {
   return js_array_map->instance_descriptors()->GetDetails(first).IsReadOnly();
 }
 
-bool JSArray::HasReadOnlyLength(Handle<JSArray> array) {
+bool JSArray::HasReadOnlyLength(DirectHandle<JSArray> array) {
   Map map = array->map();
 
   // If map guarantees that there can't be a read-only length, we are done.
@@ -5392,7 +5393,7 @@ bool JSArray::HasReadOnlyLength(Handle<JSArray> array) {
   return it.IsReadOnly();
 }
 
-bool JSArray::WouldChangeReadOnlyLength(Handle<JSArray> array, uint32_t index) {
+bool JSArray::WouldChangeReadOnlyLength(DirectHandle<JSArray> array, uint32_t index) {
   uint32_t length = 0;
   CHECK(Object::ToArrayLength(array->length(), &length));
   if (length <= index) return HasReadOnlyLength(array);
@@ -5462,8 +5463,8 @@ void JSPromise::set_async_task_id(int id) {
 }
 
 // static
-Handle<Object> JSPromise::Fulfill(Handle<JSPromise> promise,
-                                  Handle<Object> value) {
+DirectHandle<Object> JSPromise::Fulfill(DirectHandle<JSPromise> promise,
+                                  DirectHandle<Object> value) {
   Isolate* const isolate = promise->GetIsolate();
 
 #ifdef V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
@@ -5478,7 +5479,7 @@ Handle<Object> JSPromise::Fulfill(Handle<JSPromise> promise,
   CHECK_EQ(Promise::kPending, promise->status());
 
   // 2. Let reactions be promise.[[PromiseFulfillReactions]].
-  Handle<Object> reactions(promise->reactions(), isolate);
+  DirectHandle<Object> reactions(promise->reactions(), isolate);
 
   // 3. Set promise.[[PromiseResult]] to value.
   // 4. Set promise.[[PromiseFulfillReactions]] to undefined.
@@ -5493,12 +5494,12 @@ Handle<Object> JSPromise::Fulfill(Handle<JSPromise> promise,
                                  PromiseReaction::kFulfill);
 }
 
-static void MoveMessageToPromise(Isolate* isolate, Handle<JSPromise> promise) {
+static void MoveMessageToPromise(Isolate* isolate, DirectHandle<JSPromise> promise) {
   if (!isolate->has_pending_message()) return;
 
   if (isolate->debug()->is_active()) {
-    Handle<Object> message = handle(isolate->pending_message(), isolate);
-    Handle<Symbol> key = isolate->factory()->promise_debug_message_symbol();
+    DirectHandle<Object> message = handle(isolate->pending_message(), isolate);
+    DirectHandle<Symbol> key = isolate->factory()->promise_debug_message_symbol();
     Object::SetProperty(isolate, promise, key, message,
                         StoreOrigin::kMaybeKeyed,
                         Just(ShouldThrow::kThrowOnError))
@@ -5511,8 +5512,8 @@ static void MoveMessageToPromise(Isolate* isolate, Handle<JSPromise> promise) {
 }
 
 // static
-Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
-                                 Handle<Object> reason, bool debug_event) {
+DirectHandle<Object> JSPromise::Reject(DirectHandle<JSPromise> promise,
+                                 DirectHandle<Object> reason, bool debug_event) {
   Isolate* const isolate = promise->GetIsolate();
   DCHECK(
       !reinterpret_cast<v8::Isolate*>(isolate)->GetCurrentContext().IsEmpty());
@@ -5527,7 +5528,7 @@ Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
   CHECK_EQ(Promise::kPending, promise->status());
 
   // 2. Let reactions be promise.[[PromiseRejectReactions]].
-  Handle<Object> reactions(promise->reactions(), isolate);
+  DirectHandle<Object> reactions(promise->reactions(), isolate);
 
   // 3. Set promise.[[PromiseResult]] to reason.
   // 4. Set promise.[[PromiseFulfillReactions]] to undefined.
@@ -5550,8 +5551,8 @@ Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
 
 // https://tc39.es/ecma262/#sec-promise-resolve-functions
 // static
-MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
-                                       Handle<Object> resolution) {
+MaybeDirectHandle<Object> JSPromise::Resolve(DirectHandle<JSPromise> promise,
+                                       DirectHandle<Object> resolution) {
   Isolate* const isolate = promise->GetIsolate();
   DCHECK(
       !reinterpret_cast<v8::Isolate*>(isolate)->GetCurrentContext().IsEmpty());
@@ -5560,9 +5561,9 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
                           isolate->factory()->undefined_value());
 
   // 7. If SameValue(resolution, promise) is true, then
-  if (promise.is_identical_to(resolution)) {
+  if (DirectHandle<Object>::cast(promise).is_identical_to(resolution)) {
     // a. Let selfResolutionError be a newly created TypeError object.
-    Handle<Object> self_resolution_error = isolate->factory()->NewTypeError(
+    DirectHandle<Object> self_resolution_error = isolate->factory()->NewTypeError(
         MessageTemplate::kPromiseCyclic, resolution);
     // b. Return RejectPromise(promise, selfResolutionError).
     return Reject(promise, self_resolution_error);
@@ -5575,8 +5576,8 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
   }
 
   // 9. Let then be Get(resolution, "then").
-  MaybeHandle<Object> then;
-  Handle<JSReceiver> receiver(Handle<JSReceiver>::cast(resolution));
+  MaybeDirectHandle<Object> then;
+  DirectHandle<JSReceiver> receiver(DirectHandle<JSReceiver>::cast(resolution));
 
   // Make sure a lookup of "then" on any JSPromise whose [[Prototype]] is the
   // initial %PromisePrototype% yields the initial method. In addition this
@@ -5598,7 +5599,7 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
   }
 
   // 10. If then is an abrupt completion, then
-  Handle<Object> then_action;
+  DirectHandle<Object> then_action;
   if (!then.ToHandle(&then_action)) {
     // The "then" lookup can cause termination.
     if (!isolate->is_catchable_by_javascript(isolate->pending_exception())) {
@@ -5606,7 +5607,7 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
     }
 
     // a. Return RejectPromise(promise, then.[[Value]]).
-    Handle<Object> reason(isolate->pending_exception(), isolate);
+    DirectHandle<Object> reason(isolate->pending_exception(), isolate);
     isolate->clear_pending_exception();
     return Reject(promise, reason, false);
   }
@@ -5620,16 +5621,16 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
 
   // 13. Let job be NewPromiseResolveThenableJob(promise, resolution,
   //                                             thenAction).
-  Handle<NativeContext> then_context;
-  if (!JSReceiver::GetContextForMicrotask(Handle<JSReceiver>::cast(then_action))
+  DirectHandle<NativeContext> then_context;
+  if (!JSReceiver::GetContextForMicrotask(DirectHandle<JSReceiver>::cast(then_action))
            .ToHandle(&then_context)) {
     then_context = isolate->native_context();
   }
 
-  Handle<PromiseResolveThenableJobTask> task =
+  DirectHandle<PromiseResolveThenableJobTask> task =
       isolate->factory()->NewPromiseResolveThenableJobTask(
-          promise, Handle<JSReceiver>::cast(resolution),
-          Handle<JSReceiver>::cast(then_action), then_context);
+          promise, DirectHandle<JSReceiver>::cast(resolution),
+          DirectHandle<JSReceiver>::cast(then_action), then_context);
   if (isolate->debug()->is_active() && IsJSPromise(*resolution)) {
     // Mark the dependency of the new {promise} on the {resolution}.
     Object::SetProperty(isolate, resolution,
@@ -5645,9 +5646,9 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
 }
 
 // static
-Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
-                                                  Handle<Object> reactions,
-                                                  Handle<Object> argument,
+DirectHandle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
+                                                  DirectHandle<Object> reactions,
+                                                  DirectHandle<Object> argument,
                                                   PromiseReaction::Type type) {
   CHECK(IsSmi(*reactions) || IsPromiseReaction(*reactions));
 
@@ -5669,17 +5670,17 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
   // Morph the {reactions} into PromiseReactionJobTasks
   // and push them onto the microtask queue.
   while (!IsSmi(*reactions)) {
-    Handle<HeapObject> task = Handle<HeapObject>::cast(reactions);
-    Handle<PromiseReaction> reaction = Handle<PromiseReaction>::cast(task);
+    DirectHandle<HeapObject> task = DirectHandle<HeapObject>::cast(reactions);
+    DirectHandle<PromiseReaction> reaction = DirectHandle<PromiseReaction>::cast(task);
     reactions = handle(reaction->next(), isolate);
 
     // According to HTML, we use the context of the appropriate handler as the
     // context of the microtask. See step 3 of HTML's EnqueueJob:
     // https://html.spec.whatwg.org/C/#enqueuejob(queuename,-job,-arguments)
-    Handle<NativeContext> handler_context;
+    DirectHandle<NativeContext> handler_context;
 
-    Handle<HeapObject> primary_handler;
-    Handle<HeapObject> secondary_handler;
+    DirectHandle<HeapObject> primary_handler;
+    DirectHandle<HeapObject> secondary_handler;
     if (type == PromiseReaction::kFulfill) {
       primary_handler = handle(reaction->fulfill_handler(), isolate);
       secondary_handler = handle(reaction->reject_handler(), isolate);
@@ -5691,12 +5692,12 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
     bool has_handler_context = false;
     if (IsJSReceiver(*primary_handler)) {
       has_handler_context = JSReceiver::GetContextForMicrotask(
-                                Handle<JSReceiver>::cast(primary_handler))
+                                DirectHandle<JSReceiver>::cast(primary_handler))
                                 .ToHandle(&handler_context);
     }
     if (!has_handler_context && IsJSReceiver(*secondary_handler)) {
       has_handler_context = JSReceiver::GetContextForMicrotask(
-                                Handle<JSReceiver>::cast(secondary_handler))
+                                DirectHandle<JSReceiver>::cast(secondary_handler))
                                 .ToHandle(&handler_context);
     }
     if (!has_handler_context) handler_context = isolate->native_context();
@@ -5709,9 +5710,9 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
       task->set_map(
           ReadOnlyRoots(isolate).promise_fulfill_reaction_job_task_map(),
           kReleaseStore);
-      Handle<PromiseFulfillReactionJobTask>::cast(task)->set_argument(
+      DirectHandle<PromiseFulfillReactionJobTask>::cast(task)->set_argument(
           *argument);
-      Handle<PromiseFulfillReactionJobTask>::cast(task)->set_context(
+      DirectHandle<PromiseFulfillReactionJobTask>::cast(task)->set_context(
           *handler_context);
       static_assert(
           static_cast<int>(PromiseReaction::kFulfillHandlerOffset) ==
@@ -5730,10 +5731,10 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
       task->set_map(
           ReadOnlyRoots(isolate).promise_reject_reaction_job_task_map(),
           kReleaseStore);
-      Handle<PromiseRejectReactionJobTask>::cast(task)->set_argument(*argument);
-      Handle<PromiseRejectReactionJobTask>::cast(task)->set_context(
+      DirectHandle<PromiseRejectReactionJobTask>::cast(task)->set_argument(*argument);
+      DirectHandle<PromiseRejectReactionJobTask>::cast(task)->set_context(
           *handler_context);
-      Handle<PromiseRejectReactionJobTask>::cast(task)->set_handler(
+      DirectHandle<PromiseRejectReactionJobTask>::cast(task)->set_handler(
           *primary_handler);
       static_assert(
           static_cast<int>(PromiseReaction::kPromiseOrCapabilityOffset) ==
@@ -5749,7 +5750,7 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
     MicrotaskQueue* microtask_queue = handler_context->microtask_queue();
     if (microtask_queue) {
       microtask_queue->EnqueueMicrotask(
-          *Handle<PromiseReactionJobTask>::cast(task));
+          *DirectHandle<PromiseReactionJobTask>::cast(task));
     }
   }
 
@@ -5769,7 +5770,7 @@ void HashTable<Derived, Shape>::IterateElements(ObjectVisitor* v) {
 
 template <typename Derived, typename Shape>
 template <typename IsolateT>
-Handle<Derived> HashTable<Derived, Shape>::New(
+ExplicitHandle<Derived> HashTable<Derived, Shape>::New(
     IsolateT* isolate, int at_least_space_for, AllocationType allocation,
     MinimumCapacity capacity_option) {
   DCHECK_LE(0, at_least_space_for);
@@ -5787,13 +5788,13 @@ Handle<Derived> HashTable<Derived, Shape>::New(
 
 template <typename Derived, typename Shape>
 template <typename IsolateT>
-Handle<Derived> HashTable<Derived, Shape>::NewInternal(
+ExplicitHandle<Derived> HashTable<Derived, Shape>::NewInternal(
     IsolateT* isolate, int capacity, AllocationType allocation) {
   auto* factory = isolate->factory();
   int length = EntryToIndex(InternalIndex(capacity));
-  Handle<FixedArray> array = factory->NewFixedArrayWithMap(
+  ExplicitHandle<FixedArray> array = factory->NewFixedArrayWithMap(
       Derived::GetMap(ReadOnlyRoots(isolate)), length, allocation);
-  Handle<Derived> table = Handle<Derived>::cast(array);
+  ExplicitHandle<Derived> table = ExplicitHandle<Derived>::cast(array);
   DisallowGarbageCollection no_gc;
   Tagged<Derived> raw_table = *table;
   raw_table->SetNumberOfElements(0);
@@ -5920,8 +5921,8 @@ void HashTable<Derived, Shape>::Rehash(PtrComprCageBase cage_base) {
 
 template <typename Derived, typename Shape>
 template <typename IsolateT>
-Handle<Derived> HashTable<Derived, Shape>::EnsureCapacity(
-    IsolateT* isolate, Handle<Derived> table, int n,
+ExplicitHandle<Derived> HashTable<Derived, Shape>::EnsureCapacity(
+    IsolateT* isolate, ExplicitHandle<Derived> table, int n,
     AllocationType allocation) {
   if (table->HasSufficientCapacityToAdd(n)) return table;
 
@@ -5931,7 +5932,7 @@ Handle<Derived> HashTable<Derived, Shape>::EnsureCapacity(
   bool should_pretenure = allocation == AllocationType::kOld ||
                           ((capacity > kMinCapacityForPretenure) &&
                            !Heap::InYoungGeneration(*table));
-  Handle<Derived> new_table = HashTable::New(
+  ExplicitHandle<Derived> new_table = HashTable::New(
       isolate, new_nof,
       should_pretenure ? AllocationType::kOld : AllocationType::kYoung);
 
@@ -5981,8 +5982,8 @@ int HashTable<Derived, Shape>::ComputeCapacityWithShrink(
 
 // static
 template <typename Derived, typename Shape>
-Handle<Derived> HashTable<Derived, Shape>::Shrink(Isolate* isolate,
-                                                  Handle<Derived> table,
+ExplicitHandle<Derived> HashTable<Derived, Shape>::Shrink(Isolate* isolate,
+                                                  ExplicitHandle<Derived> table,
                                                   int additional_capacity) {
   int new_capacity = ComputeCapacityWithShrink(
       table->Capacity(), table->NumberOfElements() + additional_capacity);
@@ -5991,7 +5992,7 @@ Handle<Derived> HashTable<Derived, Shape>::Shrink(Isolate* isolate,
 
   bool pretenure = (new_capacity > kMinCapacityForPretenure) &&
                    !Heap::InYoungGeneration(*table);
-  Handle<Derived> new_table =
+  ExplicitHandle<Derived> new_table =
       HashTable::New(isolate, new_capacity,
                      pretenure ? AllocationType::kOld : AllocationType::kYoung,
                      USE_CUSTOM_MINIMUM_CAPACITY);
@@ -6014,7 +6015,7 @@ InternalIndex HashTable<Derived, Shape>::FindInsertionEntry(
 
 base::Optional<PropertyCell>
 GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
-    Isolate* isolate, Handle<Name> name, RelaxedLoadTag tag) {
+    Isolate* isolate, ExplicitHandle<Name> name, RelaxedLoadTag tag) {
   // This reimplements HashTable::FindEntry for use in a concurrent setting.
   // 1) Atomic loads.
   // 2) IsPendingAllocation checks.
@@ -6042,12 +6043,12 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
   }
 }
 
-Handle<StringSet> StringSet::New(Isolate* isolate) {
+DirectHandle<StringSet> StringSet::New(Isolate* isolate) {
   return HashTable::New(isolate, 0);
 }
 
-Handle<StringSet> StringSet::Add(Isolate* isolate, Handle<StringSet> stringset,
-                                 Handle<String> name) {
+DirectHandle<StringSet> StringSet::Add(Isolate* isolate, DirectHandle<StringSet> stringset,
+                                 DirectHandle<String> name) {
   if (!stringset->Has(isolate, name)) {
     stringset = EnsureCapacity(isolate, stringset);
     uint32_t hash = ShapeT::Hash(ReadOnlyRoots(isolate), *name);
@@ -6058,13 +6059,13 @@ Handle<StringSet> StringSet::Add(Isolate* isolate, Handle<StringSet> stringset,
   return stringset;
 }
 
-bool StringSet::Has(Isolate* isolate, Handle<String> name) {
+bool StringSet::Has(Isolate* isolate, DirectHandle<String> name) {
   return FindEntry(isolate, *name).is_found();
 }
 
-Handle<RegisteredSymbolTable> RegisteredSymbolTable::Add(
-    Isolate* isolate, Handle<RegisteredSymbolTable> table, Handle<String> key,
-    Handle<Symbol> symbol) {
+ExplicitHandle<RegisteredSymbolTable> RegisteredSymbolTable::Add(
+    Isolate* isolate, ExplicitHandle<RegisteredSymbolTable> table, ExplicitHandle<String> key,
+    ExplicitHandle<Symbol> symbol) {
   // Validate that the key is absent.
   SLOW_DCHECK(table->FindEntry(isolate, key).is_not_found());
 
@@ -6079,11 +6080,11 @@ Handle<RegisteredSymbolTable> RegisteredSymbolTable::Add(
 
 template <typename Derived, typename Shape>
 template <typename IsolateT>
-Handle<Derived> BaseNameDictionary<Derived, Shape>::New(
+ExplicitHandle<Derived> BaseNameDictionary<Derived, Shape>::New(
     IsolateT* isolate, int at_least_space_for, AllocationType allocation,
     MinimumCapacity capacity_option) {
   DCHECK_LE(0, at_least_space_for);
-  Handle<Derived> dict = Dictionary<Derived, Shape>::New(
+  ExplicitHandle<Derived> dict = Dictionary<Derived, Shape>::New(
       isolate, at_least_space_for, allocation, capacity_option);
   dict->SetHash(PropertyArray::kNoHashSentinel);
   dict->set_next_enumeration_index(PropertyDetails::kInitialIndex);
@@ -6091,11 +6092,11 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::New(
 }
 
 template <typename IsolateT>
-Handle<NameDictionary> NameDictionary::New(IsolateT* isolate,
+ExplicitHandle<NameDictionary> NameDictionary::New(IsolateT* isolate,
                                            int at_least_space_for,
                                            AllocationType allocation,
                                            MinimumCapacity capacity_option) {
-  Handle<NameDictionary> dict =
+  ExplicitHandle<NameDictionary> dict =
       BaseNameDictionary<NameDictionary, NameDictionaryShape>::New(
           isolate, at_least_space_for, allocation, capacity_option);
   dict->set_flags(kFlagsDefault);
@@ -6104,12 +6105,12 @@ Handle<NameDictionary> NameDictionary::New(IsolateT* isolate,
 
 template <typename Derived, typename Shape>
 int BaseNameDictionary<Derived, Shape>::NextEnumerationIndex(
-    Isolate* isolate, Handle<Derived> dictionary) {
+    Isolate* isolate, ExplicitHandle<Derived> dictionary) {
   int index = dictionary->next_enumeration_index();
   // Check whether the next enumeration index is valid.
   if (!PropertyDetails::IsValidIndex(index)) {
     // If not, we generate new indices for the properties.
-    Handle<FixedArray> iteration_order = IterationIndices(isolate, dictionary);
+    ExplicitHandle<FixedArray> iteration_order = IterationIndices(isolate, dictionary);
     int length = iteration_order->length();
     DCHECK_LE(length, dictionary->NumberOfElements());
 
@@ -6136,8 +6137,8 @@ int BaseNameDictionary<Derived, Shape>::NextEnumerationIndex(
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> Dictionary<Derived, Shape>::DeleteEntry(
-    Isolate* isolate, Handle<Derived> dictionary, InternalIndex entry) {
+ExplicitHandle<Derived> Dictionary<Derived, Shape>::DeleteEntry(
+    Isolate* isolate, ExplicitHandle<Derived> dictionary, InternalIndex entry) {
   DCHECK(Shape::kEntrySize != 3 ||
          dictionary->DetailsAt(entry).IsConfigurable());
   dictionary->ClearEntry(entry);
@@ -6146,9 +6147,9 @@ Handle<Derived> Dictionary<Derived, Shape>::DeleteEntry(
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> Dictionary<Derived, Shape>::AtPut(Isolate* isolate,
-                                                  Handle<Derived> dictionary,
-                                                  Key key, Handle<Object> value,
+ExplicitHandle<Derived> Dictionary<Derived, Shape>::AtPut(Isolate* isolate,
+                                                  ExplicitHandle<Derived> dictionary,
+                                                  Key key, ExplicitHandle<Object> value,
                                                   PropertyDetails details) {
   InternalIndex entry = dictionary->FindEntry(isolate, key);
 
@@ -6165,8 +6166,8 @@ Handle<Derived> Dictionary<Derived, Shape>::AtPut(Isolate* isolate,
 
 template <typename Derived, typename Shape>
 void Dictionary<Derived, Shape>::UncheckedAtPut(Isolate* isolate,
-                                                Handle<Derived> dictionary,
-                                                Key key, Handle<Object> value,
+                                                ExplicitHandle<Derived> dictionary,
+                                                Key key, ExplicitHandle<Object> value,
                                                 PropertyDetails details) {
   InternalIndex entry = dictionary->FindEntry(isolate, key);
 
@@ -6182,18 +6183,18 @@ void Dictionary<Derived, Shape>::UncheckedAtPut(Isolate* isolate,
 
 template <typename Derived, typename Shape>
 template <typename IsolateT>
-Handle<Derived>
+ExplicitHandle<Derived>
 BaseNameDictionary<Derived, Shape>::AddNoUpdateNextEnumerationIndex(
-    IsolateT* isolate, Handle<Derived> dictionary, Key key,
-    Handle<Object> value, PropertyDetails details, InternalIndex* entry_out) {
+    IsolateT* isolate, ExplicitHandle<Derived> dictionary, Key key,
+    ExplicitHandle<Object> value, PropertyDetails details, InternalIndex* entry_out) {
   // Insert element at empty or deleted entry.
   return Dictionary<Derived, Shape>::Add(isolate, dictionary, key, value,
                                          details, entry_out);
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> BaseNameDictionary<Derived, Shape>::Add(
-    Isolate* isolate, Handle<Derived> dictionary, Key key, Handle<Object> value,
+ExplicitHandle<Derived> BaseNameDictionary<Derived, Shape>::Add(
+    Isolate* isolate, ExplicitHandle<Derived> dictionary, Key key, ExplicitHandle<Object> value,
     PropertyDetails details, InternalIndex* entry_out) {
   // Insert element at empty or deleted entry
   DCHECK_EQ(0, details.dictionary_index());
@@ -6211,9 +6212,9 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::Add(
 
 template <typename Derived, typename Shape>
 template <typename IsolateT, AllocationType key_allocation>
-Handle<Derived> Dictionary<Derived, Shape>::Add(IsolateT* isolate,
-                                                Handle<Derived> dictionary,
-                                                Key key, Handle<Object> value,
+ExplicitHandle<Derived> Dictionary<Derived, Shape>::Add(IsolateT* isolate,
+                                                ExplicitHandle<Derived> dictionary,
+                                                Key key, ExplicitHandle<Object> value,
                                                 PropertyDetails details,
                                                 InternalIndex* entry_out) {
   ReadOnlyRoots roots(isolate);
@@ -6224,7 +6225,7 @@ Handle<Derived> Dictionary<Derived, Shape>::Add(IsolateT* isolate,
   dictionary = Derived::EnsureCapacity(isolate, dictionary);
 
   // Compute the key object.
-  Handle<Object> k = Shape::template AsHandle<key_allocation>(isolate, key);
+  ExplicitHandle<Object> k = Shape::template AsHandle<key_allocation>(isolate, key);
 
   InternalIndex entry = dictionary->FindInsertionEntry(isolate, roots, hash);
   dictionary->SetEntry(entry, *k, *value, details);
@@ -6238,8 +6239,8 @@ Handle<Derived> Dictionary<Derived, Shape>::Add(IsolateT* isolate,
 template <typename Derived, typename Shape>
 template <typename IsolateT, AllocationType key_allocation>
 void Dictionary<Derived, Shape>::UncheckedAdd(IsolateT* isolate,
-                                              Handle<Derived> dictionary,
-                                              Key key, Handle<Object> value,
+                                              ExplicitHandle<Derived> dictionary,
+                                              Key key, ExplicitHandle<Object> value,
                                               PropertyDetails details) {
   ReadOnlyRoots roots(isolate);
   uint32_t hash = Shape::Hash(roots, key);
@@ -6248,7 +6249,7 @@ void Dictionary<Derived, Shape>::UncheckedAdd(IsolateT* isolate,
   DCHECK(dictionary->HasSufficientCapacityToAdd(1));
 
   // Compute the key object.
-  Handle<Object> k = Shape::template AsHandle<key_allocation>(isolate, key);
+  ExplicitHandle<Object> k = Shape::template AsHandle<key_allocation>(isolate, key);
 
   InternalIndex entry = dictionary->FindInsertionEntry(isolate, roots, hash);
   dictionary->SetEntry(entry, *k, *value, details);
@@ -6257,21 +6258,21 @@ void Dictionary<Derived, Shape>::UncheckedAdd(IsolateT* isolate,
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> Dictionary<Derived, Shape>::ShallowCopy(
-    Isolate* isolate, Handle<Derived> dictionary, AllocationType allocation) {
-  return Handle<Derived>::cast(isolate->factory()->CopyFixedArrayWithMap(
+ExplicitHandle<Derived> Dictionary<Derived, Shape>::ShallowCopy(
+    Isolate* isolate, ExplicitHandle<Derived> dictionary, AllocationType allocation) {
+  return ExplicitHandle<Derived>::cast(isolate->factory()->CopyFixedArrayWithMap(
       dictionary, Derived::GetMap(ReadOnlyRoots(isolate)), allocation));
 }
 
 // static
-Handle<SimpleNumberDictionary> SimpleNumberDictionary::Set(
-    Isolate* isolate, Handle<SimpleNumberDictionary> dictionary, uint32_t key,
-    Handle<Object> value) {
+ExplicitHandle<SimpleNumberDictionary> SimpleNumberDictionary::Set(
+    Isolate* isolate, ExplicitHandle<SimpleNumberDictionary> dictionary, uint32_t key,
+    ExplicitHandle<Object> value) {
   return AtPut(isolate, dictionary, key, value, PropertyDetails::Empty());
 }
 
 void NumberDictionary::UpdateMaxNumberKey(uint32_t key,
-                                          Handle<JSObject> dictionary_holder) {
+                                          ExplicitHandle<JSObject> dictionary_holder) {
   DisallowGarbageCollection no_gc;
   // If the dictionary requires slow elements an element has already
   // been added at a high index.
@@ -6293,14 +6294,14 @@ void NumberDictionary::UpdateMaxNumberKey(uint32_t key,
   }
 }
 
-Handle<NumberDictionary> NumberDictionary::Set(
-    Isolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
-    Handle<Object> value, Handle<JSObject> dictionary_holder,
+ExplicitHandle<NumberDictionary> NumberDictionary::Set(
+    Isolate* isolate, ExplicitHandle<NumberDictionary> dictionary, uint32_t key,
+    ExplicitHandle<Object> value, ExplicitHandle<JSObject> dictionary_holder,
     PropertyDetails details) {
   // We could call Set with empty dictionaries. UpdateMaxNumberKey doesn't
   // expect empty dictionaries so make sure to call AtPut that correctly handles
   // them by creating new dictionary when required.
-  Handle<NumberDictionary> new_dictionary =
+  ExplicitHandle<NumberDictionary> new_dictionary =
       AtPut(isolate, dictionary, key, value, details);
   new_dictionary->UpdateMaxNumberKey(key, dictionary_holder);
   return new_dictionary;
@@ -6308,8 +6309,8 @@ Handle<NumberDictionary> NumberDictionary::Set(
 
 // static
 void NumberDictionary::UncheckedSet(Isolate* isolate,
-                                    Handle<NumberDictionary> dictionary,
-                                    uint32_t key, Handle<Object> value) {
+                                    ExplicitHandle<NumberDictionary> dictionary,
+                                    uint32_t key, ExplicitHandle<Object> value) {
   UncheckedAtPut(isolate, dictionary, key, value, PropertyDetails::Empty());
 }
 
@@ -6343,9 +6344,9 @@ int Dictionary<Derived, Shape>::NumberOfEnumerableProperties() {
 }
 
 template <typename Derived, typename Shape>
-Handle<FixedArray> BaseNameDictionary<Derived, Shape>::IterationIndices(
-    Isolate* isolate, Handle<Derived> dictionary) {
-  Handle<FixedArray> array =
+ExplicitHandle<FixedArray> BaseNameDictionary<Derived, Shape>::IterationIndices(
+    Isolate* isolate, ExplicitHandle<Derived> dictionary) {
+  ExplicitHandle<FixedArray> array =
       isolate->factory()->NewFixedArray(dictionary->NumberOfElements());
   ReadOnlyRoots roots(isolate);
   int array_size = 0;
@@ -6391,7 +6392,7 @@ Object Dictionary<Derived, Shape>::SlowReverseLookup(Object value) {
 
 template <typename Derived, typename Shape>
 void ObjectHashTableBase<Derived, Shape>::FillEntriesWithHoles(
-    Handle<Derived> table) {
+    ExplicitHandle<Derived> table) {
   int length = table->length();
   for (int i = Derived::EntryToIndex(InternalIndex(0)); i < length; i++) {
     table->set_the_hole(i);
@@ -6400,7 +6401,7 @@ void ObjectHashTableBase<Derived, Shape>::FillEntriesWithHoles(
 
 template <typename Derived, typename Shape>
 Object ObjectHashTableBase<Derived, Shape>::Lookup(PtrComprCageBase cage_base,
-                                                   Handle<Object> key,
+                                                   ExplicitHandle<Object> key,
                                                    int32_t hash) {
   DisallowGarbageCollection no_gc;
   ReadOnlyRoots roots = this->GetReadOnlyRoots(cage_base);
@@ -6413,7 +6414,7 @@ Object ObjectHashTableBase<Derived, Shape>::Lookup(PtrComprCageBase cage_base,
 
 // The implementation should be in sync with
 // CodeStubAssembler::NameToIndexHashTableLookup.
-int NameToIndexHashTable::Lookup(Handle<Name> key) {
+int NameToIndexHashTable::Lookup(ExplicitHandle<Name> key) {
   DisallowGarbageCollection no_gc;
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   ReadOnlyRoots roots = this->GetReadOnlyRoots(cage_base);
@@ -6424,7 +6425,7 @@ int NameToIndexHashTable::Lookup(Handle<Name> key) {
 }
 
 template <typename Derived, typename Shape>
-Object ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key) {
+Object ObjectHashTableBase<Derived, Shape>::Lookup(ExplicitHandle<Object> key) {
   DisallowGarbageCollection no_gc;
 
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
@@ -6440,7 +6441,7 @@ Object ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key) {
 }
 
 template <typename Derived, typename Shape>
-Object ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key,
+Object ObjectHashTableBase<Derived, Shape>::Lookup(ExplicitHandle<Object> key,
                                                    int32_t hash) {
   return Lookup(GetPtrComprCageBase(*this), key, hash);
 }
@@ -6469,9 +6470,9 @@ int NameToIndexHashTable::IndexAt(InternalIndex entry) {
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Handle<Derived> table,
-                                                         Handle<Object> key,
-                                                         Handle<Object> value) {
+ExplicitHandle<Derived> ObjectHashTableBase<Derived, Shape>::Put(ExplicitHandle<Derived> table,
+                                                         ExplicitHandle<Object> key,
+                                                         ExplicitHandle<Object> value) {
   Isolate* isolate = Heap::FromWritableHeapObject(*table)->isolate();
   DCHECK(table->IsKey(ReadOnlyRoots(isolate), *key));
   DCHECK(!IsTheHole(*value, ReadOnlyRoots(isolate)));
@@ -6486,7 +6487,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Handle<Derived> table,
 namespace {
 
 template <typename T>
-void RehashObjectHashTableAndGCIfNeeded(Isolate* isolate, Handle<T> table) {
+void RehashObjectHashTableAndGCIfNeeded(Isolate* isolate, ExplicitHandle<T> table) {
   // Rehash if more than 33% of the entries are deleted entries.
   // TODO(verwaest): Consider to shrink the fixed array in place.
   if ((table->NumberOfDeletedElements() << 1) > table->NumberOfElements()) {
@@ -6510,10 +6511,10 @@ void RehashObjectHashTableAndGCIfNeeded(Isolate* isolate, Handle<T> table) {
 }  // namespace
 
 template <typename Derived, typename Shape>
-Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Isolate* isolate,
-                                                         Handle<Derived> table,
-                                                         Handle<Object> key,
-                                                         Handle<Object> value,
+ExplicitHandle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Isolate* isolate,
+                                                         ExplicitHandle<Derived> table,
+                                                         ExplicitHandle<Object> key,
+                                                         ExplicitHandle<Object> value,
                                                          int32_t hash) {
   ReadOnlyRoots roots(isolate);
   DCHECK(table->IsKey(roots, *key));
@@ -6536,8 +6537,8 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(Isolate* isolate,
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
-    Isolate* isolate, Handle<Derived> table, Handle<Object> key,
+ExplicitHandle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
+    Isolate* isolate, ExplicitHandle<Derived> table, ExplicitHandle<Object> key,
     bool* was_present) {
   DCHECK(table->IsKey(table->GetReadOnlyRoots(), *key));
 
@@ -6551,8 +6552,8 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
-    Isolate* isolate, Handle<Derived> table, Handle<Object> key,
+ExplicitHandle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
+    Isolate* isolate, ExplicitHandle<Derived> table, ExplicitHandle<Object> key,
     bool* was_present, int32_t hash) {
   ReadOnlyRoots roots = table->GetReadOnlyRoots();
   DCHECK(table->IsKey(roots, *key));
@@ -6586,13 +6587,13 @@ void ObjectHashTableBase<Derived, Shape>::RemoveEntry(InternalIndex entry) {
 
 template <typename Derived, int N>
 std::array<Object, N> ObjectMultiHashTableBase<Derived, N>::Lookup(
-    Handle<Object> key) {
+    ExplicitHandle<Object> key) {
   return Lookup(GetPtrComprCageBase(*this), key);
 }
 
 template <typename Derived, int N>
 std::array<Object, N> ObjectMultiHashTableBase<Derived, N>::Lookup(
-    PtrComprCageBase cage_base, Handle<Object> key) {
+    PtrComprCageBase cage_base, ExplicitHandle<Object> key) {
   DisallowGarbageCollection no_gc;
 
   ReadOnlyRoots roots = this->GetReadOnlyRoots(cage_base);
@@ -6621,9 +6622,9 @@ std::array<Object, N> ObjectMultiHashTableBase<Derived, N>::Lookup(
 
 // static
 template <typename Derived, int N>
-Handle<Derived> ObjectMultiHashTableBase<Derived, N>::Put(
-    Isolate* isolate, Handle<Derived> table, Handle<Object> key,
-    const std::array<Handle<Object>, N>& values) {
+ExplicitHandle<Derived> ObjectMultiHashTableBase<Derived, N>::Put(
+    Isolate* isolate, ExplicitHandle<Derived> table, ExplicitHandle<Object> key,
+    const std::array<ExplicitHandle<Object>, N>& values) {
   ReadOnlyRoots roots(isolate);
   DCHECK(table->IsKey(roots, *key));
 
@@ -6648,16 +6649,16 @@ Handle<Derived> ObjectMultiHashTableBase<Derived, N>::Put(
 
 template <typename Derived, int N>
 void ObjectMultiHashTableBase<Derived, N>::SetEntryValues(
-    InternalIndex entry, const std::array<Handle<Object>, N>& values) {
+    InternalIndex entry, const std::array<ExplicitHandle<Object>, N>& values) {
   int start_index = EntryToValueIndexStart(entry);
   for (int i = 0; i < N; i++) {
     this->set(start_index + i, *values[i]);
   }
 }
 
-Handle<ObjectHashSet> ObjectHashSet::Add(Isolate* isolate,
-                                         Handle<ObjectHashSet> set,
-                                         Handle<Object> key) {
+ExplicitHandle<ObjectHashSet> ObjectHashSet::Add(Isolate* isolate,
+                                         ExplicitHandle<ObjectHashSet> set,
+                                         ExplicitHandle<Object> key) {
   int32_t hash = Object::GetOrCreateHash(*key, isolate).value();
   if (!set->Has(isolate, key, hash)) {
     set = EnsureCapacity(isolate, set);
@@ -6668,57 +6669,57 @@ Handle<ObjectHashSet> ObjectHashSet::Add(Isolate* isolate,
   return set;
 }
 
-void JSSet::Initialize(Handle<JSSet> set, Isolate* isolate) {
-  Handle<OrderedHashSet> table = isolate->factory()->NewOrderedHashSet();
+void JSSet::Initialize(DirectHandle<JSSet> set, Isolate* isolate) {
+  DirectHandle<OrderedHashSet> table = isolate->factory()->NewOrderedHashSet();
   set->set_table(*table);
 }
 
-void JSSet::Clear(Isolate* isolate, Handle<JSSet> set) {
-  Handle<OrderedHashSet> table(OrderedHashSet::cast(set->table()), isolate);
+void JSSet::Clear(Isolate* isolate, DirectHandle<JSSet> set) {
+  DirectHandle<OrderedHashSet> table(OrderedHashSet::cast(set->table()), isolate);
   table = OrderedHashSet::Clear(isolate, table);
   set->set_table(*table);
 }
 
 void JSSet::Rehash(Isolate* isolate) {
-  Handle<OrderedHashSet> table_handle(OrderedHashSet::cast(table()), isolate);
-  Handle<OrderedHashSet> new_table =
+  DirectHandle<OrderedHashSet> table_handle(OrderedHashSet::cast(table()), isolate);
+  DirectHandle<OrderedHashSet> new_table =
       OrderedHashSet::Rehash(isolate, table_handle).ToHandleChecked();
   set_table(*new_table);
 }
 
-void JSMap::Initialize(Handle<JSMap> map, Isolate* isolate) {
-  Handle<OrderedHashMap> table = isolate->factory()->NewOrderedHashMap();
+void JSMap::Initialize(DirectHandle<JSMap> map, Isolate* isolate) {
+  DirectHandle<OrderedHashMap> table = isolate->factory()->NewOrderedHashMap();
   map->set_table(*table);
 }
 
-void JSMap::Clear(Isolate* isolate, Handle<JSMap> map) {
-  Handle<OrderedHashMap> table(OrderedHashMap::cast(map->table()), isolate);
+void JSMap::Clear(Isolate* isolate, DirectHandle<JSMap> map) {
+  DirectHandle<OrderedHashMap> table(OrderedHashMap::cast(map->table()), isolate);
   table = OrderedHashMap::Clear(isolate, table);
   map->set_table(*table);
 }
 
 void JSMap::Rehash(Isolate* isolate) {
-  Handle<OrderedHashMap> table_handle(OrderedHashMap::cast(table()), isolate);
-  Handle<OrderedHashMap> new_table =
+  DirectHandle<OrderedHashMap> table_handle(OrderedHashMap::cast(table()), isolate);
+  DirectHandle<OrderedHashMap> new_table =
       OrderedHashMap::Rehash(isolate, table_handle).ToHandleChecked();
   set_table(*new_table);
 }
 
-void JSWeakCollection::Initialize(Handle<JSWeakCollection> weak_collection,
+void JSWeakCollection::Initialize(DirectHandle<JSWeakCollection> weak_collection,
                                   Isolate* isolate) {
-  Handle<EphemeronHashTable> table = EphemeronHashTable::New(isolate, 0);
+  DirectHandle<EphemeronHashTable> table = EphemeronHashTable::New(isolate, 0);
   weak_collection->set_table(*table);
 }
 
-void JSWeakCollection::Set(Handle<JSWeakCollection> weak_collection,
-                           Handle<Object> key, Handle<Object> value,
+void JSWeakCollection::Set(DirectHandle<JSWeakCollection> weak_collection,
+                           DirectHandle<Object> key, DirectHandle<Object> value,
                            int32_t hash) {
   DCHECK(IsJSReceiver(*key) || IsSymbol(*key));
-  Handle<EphemeronHashTable> table(
+  DirectHandle<EphemeronHashTable> table(
       EphemeronHashTable::cast(weak_collection->table()),
       weak_collection->GetIsolate());
   DCHECK(table->IsKey(weak_collection->GetReadOnlyRoots(), *key));
-  Handle<EphemeronHashTable> new_table = EphemeronHashTable::Put(
+  DirectHandle<EphemeronHashTable> new_table = EphemeronHashTable::Put(
       weak_collection->GetIsolate(), table, key, value, hash);
   weak_collection->set_table(*new_table);
   if (*table != *new_table) {
@@ -6727,15 +6728,15 @@ void JSWeakCollection::Set(Handle<JSWeakCollection> weak_collection,
   }
 }
 
-bool JSWeakCollection::Delete(Handle<JSWeakCollection> weak_collection,
-                              Handle<Object> key, int32_t hash) {
+bool JSWeakCollection::Delete(DirectHandle<JSWeakCollection> weak_collection,
+                              DirectHandle<Object> key, int32_t hash) {
   DCHECK(IsJSReceiver(*key) || IsSymbol(*key));
-  Handle<EphemeronHashTable> table(
+  DirectHandle<EphemeronHashTable> table(
       EphemeronHashTable::cast(weak_collection->table()),
       weak_collection->GetIsolate());
   DCHECK(table->IsKey(weak_collection->GetReadOnlyRoots(), *key));
   bool was_present = false;
-  Handle<EphemeronHashTable> new_table = EphemeronHashTable::Remove(
+  DirectHandle<EphemeronHashTable> new_table = EphemeronHashTable::Remove(
       weak_collection->GetIsolate(), table, key, &was_present, hash);
   weak_collection->set_table(*new_table);
   if (*table != *new_table) {
@@ -6745,16 +6746,16 @@ bool JSWeakCollection::Delete(Handle<JSWeakCollection> weak_collection,
   return was_present;
 }
 
-Handle<JSArray> JSWeakCollection::GetEntries(Handle<JSWeakCollection> holder,
+DirectHandle<JSArray> JSWeakCollection::GetEntries(DirectHandle<JSWeakCollection> holder,
                                              int max_entries) {
   Isolate* isolate = holder->GetIsolate();
-  Handle<EphemeronHashTable> table(EphemeronHashTable::cast(holder->table()),
+  DirectHandle<EphemeronHashTable> table(EphemeronHashTable::cast(holder->table()),
                                    isolate);
   if (max_entries == 0 || max_entries > table->NumberOfElements()) {
     max_entries = table->NumberOfElements();
   }
   int values_per_entry = IsJSWeakMap(*holder) ? 2 : 1;
-  Handle<FixedArray> entries =
+  DirectHandle<FixedArray> entries =
       isolate->factory()->NewFixedArray(max_entries * values_per_entry);
   // Recompute max_values because GC could have removed elements from the table.
   if (max_entries > table->NumberOfElements()) {
@@ -6793,16 +6794,16 @@ void PropertyCell::ClearAndInvalidate(ReadOnlyRoots roots) {
 }
 
 // static
-Handle<PropertyCell> PropertyCell::InvalidateAndReplaceEntry(
-    Isolate* isolate, Handle<GlobalDictionary> dictionary, InternalIndex entry,
-    PropertyDetails new_details, Handle<Object> new_value) {
-  Handle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
-  Handle<Name> name(cell->name(), isolate);
+DirectHandle<PropertyCell> PropertyCell::InvalidateAndReplaceEntry(
+    Isolate* isolate, DirectHandle<GlobalDictionary> dictionary, InternalIndex entry,
+    PropertyDetails new_details, DirectHandle<Object> new_value) {
+  DirectHandle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
+  DirectHandle<Name> name(cell->name(), isolate);
   DCHECK(cell->property_details().IsConfigurable());
   DCHECK(!IsAnyHole(cell->value(), isolate));
 
   // Swap with a new property cell.
-  Handle<PropertyCell> new_cell =
+  DirectHandle<PropertyCell> new_cell =
       isolate->factory()->NewPropertyCell(name, new_details, new_value);
   dictionary->ValueAtPut(entry, *new_cell);
 
@@ -6853,9 +6854,9 @@ PropertyCellType PropertyCell::UpdatedType(Isolate* isolate, PropertyCell cell,
   }
 }
 
-Handle<PropertyCell> PropertyCell::PrepareForAndSetValue(
-    Isolate* isolate, Handle<GlobalDictionary> dictionary, InternalIndex entry,
-    Handle<Object> value, PropertyDetails details) {
+DirectHandle<PropertyCell> PropertyCell::PrepareForAndSetValue(
+    Isolate* isolate, DirectHandle<GlobalDictionary> dictionary, InternalIndex entry,
+    DirectHandle<Object> value, PropertyDetails details) {
   DCHECK(!IsAnyHole(*value, isolate));
   PropertyCell raw_cell = dictionary->CellAt(entry);
   CHECK(!IsAnyHole(raw_cell->value(), isolate));
@@ -6871,7 +6872,7 @@ Handle<PropertyCell> PropertyCell::PrepareForAndSetValue(
       UpdatedType(isolate, raw_cell, *value, original_details);
   details = details.set_cell_type(new_type);
 
-  Handle<PropertyCell> cell(raw_cell, isolate);
+  DirectHandle<PropertyCell> cell(raw_cell, isolate);
 
   if (invalidate) {
     cell = PropertyCell::InvalidateAndReplaceEntry(isolate, dictionary, entry,
@@ -6974,7 +6975,7 @@ int JSGeneratorObject::source_position() const {
 
 // static
 AccessCheckInfo AccessCheckInfo::Get(Isolate* isolate,
-                                     Handle<JSObject> receiver) {
+                                     DirectHandle<JSObject> receiver) {
   DisallowGarbageCollection no_gc;
   DCHECK(receiver->map()->is_access_check_needed());
   Object maybe_constructor = receiver->map()->GetConstructor();
@@ -7150,18 +7151,18 @@ bool MapWord::IsMapOrForwarded(Map map) {
   template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)                  \
       HashTable<DERIVED, SHAPE>;                                            \
                                                                             \
-  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
+  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED>        \
   HashTable<DERIVED, SHAPE>::New(Isolate*, int, AllocationType,             \
                                  MinimumCapacity);                          \
-  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
+  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED>        \
   HashTable<DERIVED, SHAPE>::New(LocalIsolate*, int, AllocationType,        \
                                  MinimumCapacity);                          \
                                                                             \
-  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
-  HashTable<DERIVED, SHAPE>::EnsureCapacity(Isolate*, Handle<DERIVED>, int, \
+  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED>        \
+  HashTable<DERIVED, SHAPE>::EnsureCapacity(Isolate*, ExplicitHandle<DERIVED>, int, \
                                             AllocationType);                \
-  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
-  HashTable<DERIVED, SHAPE>::EnsureCapacity(LocalIsolate*, Handle<DERIVED>, \
+  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) ExplicitHandle<DERIVED>        \
+  HashTable<DERIVED, SHAPE>::EnsureCapacity(LocalIsolate*, ExplicitHandle<DERIVED>, \
                                             int, AllocationType);
 
 #define EXTERN_DEFINE_OBJECT_BASE_HASH_TABLE(DERIVED, SHAPE) \
@@ -7179,11 +7180,11 @@ bool MapWord::IsMapOrForwarded(Map map) {
   template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)                     \
       Dictionary<DERIVED, SHAPE>;                                              \
                                                                                \
-  template V8_EXPORT_PRIVATE Handle<DERIVED> Dictionary<DERIVED, SHAPE>::Add(  \
-      Isolate* isolate, Handle<DERIVED>, Key, Handle<Object>, PropertyDetails, \
+  template V8_EXPORT_PRIVATE ExplicitHandle<DERIVED> Dictionary<DERIVED, SHAPE>::Add(  \
+      Isolate* isolate, ExplicitHandle<DERIVED>, Key, ExplicitHandle<Object>, PropertyDetails, \
       InternalIndex*);                                                         \
-  template V8_EXPORT_PRIVATE Handle<DERIVED> Dictionary<DERIVED, SHAPE>::Add(  \
-      LocalIsolate* isolate, Handle<DERIVED>, Key, Handle<Object>,             \
+  template V8_EXPORT_PRIVATE ExplicitHandle<DERIVED> Dictionary<DERIVED, SHAPE>::Add(  \
+      LocalIsolate* isolate, ExplicitHandle<DERIVED>, Key, ExplicitHandle<Object>,             \
       PropertyDetails, InternalIndex*);
 
 #define EXTERN_DEFINE_BASE_NAME_DICTIONARY(DERIVED, SHAPE)                     \
@@ -7191,20 +7192,20 @@ bool MapWord::IsMapOrForwarded(Map map) {
   template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)                     \
       BaseNameDictionary<DERIVED, SHAPE>;                                      \
                                                                                \
-  template V8_EXPORT_PRIVATE Handle<DERIVED>                                   \
+  template V8_EXPORT_PRIVATE ExplicitHandle<DERIVED>                                   \
   BaseNameDictionary<DERIVED, SHAPE>::New(Isolate*, int, AllocationType,       \
                                           MinimumCapacity);                    \
-  template V8_EXPORT_PRIVATE Handle<DERIVED>                                   \
+  template V8_EXPORT_PRIVATE ExplicitHandle<DERIVED>                                   \
   BaseNameDictionary<DERIVED, SHAPE>::New(LocalIsolate*, int, AllocationType,  \
                                           MinimumCapacity);                    \
                                                                                \
-  template Handle<DERIVED>                                                     \
+  template ExplicitHandle<DERIVED>                                                     \
   BaseNameDictionary<DERIVED, SHAPE>::AddNoUpdateNextEnumerationIndex(         \
-      Isolate* isolate, Handle<DERIVED>, Key, Handle<Object>, PropertyDetails, \
+      Isolate* isolate, ExplicitHandle<DERIVED>, Key, ExplicitHandle<Object>, PropertyDetails, \
       InternalIndex*);                                                         \
-  template Handle<DERIVED>                                                     \
+  template ExplicitHandle<DERIVED>                                                     \
   BaseNameDictionary<DERIVED, SHAPE>::AddNoUpdateNextEnumerationIndex(         \
-      LocalIsolate* isolate, Handle<DERIVED>, Key, Handle<Object>,             \
+      LocalIsolate* isolate, ExplicitHandle<DERIVED>, Key, ExplicitHandle<Object>,             \
       PropertyDetails, InternalIndex*);
 
 EXTERN_DEFINE_HASH_TABLE(StringSet, StringSetShape)
@@ -7223,14 +7224,14 @@ EXTERN_DEFINE_DICTIONARY(NumberDictionary, NumberDictionaryShape)
 
 template V8_EXPORT_PRIVATE void
 Dictionary<NumberDictionary, NumberDictionaryShape>::UncheckedAdd<
-    Isolate, AllocationType::kSharedOld>(Isolate*, Handle<NumberDictionary>,
-                                         uint32_t, Handle<Object>,
+    Isolate, AllocationType::kSharedOld>(Isolate*, ExplicitHandle<NumberDictionary>,
+                                         uint32_t, ExplicitHandle<Object>,
                                          PropertyDetails);
 
 EXTERN_DEFINE_BASE_NAME_DICTIONARY(NameDictionary, NameDictionaryShape)
-template V8_EXPORT_PRIVATE Handle<NameDictionary> NameDictionary::New(
+template V8_EXPORT_PRIVATE ExplicitHandle<NameDictionary> NameDictionary::New(
     Isolate*, int, AllocationType, MinimumCapacity);
-template V8_EXPORT_PRIVATE Handle<NameDictionary> NameDictionary::New(
+template V8_EXPORT_PRIVATE ExplicitHandle<NameDictionary> NameDictionary::New(
     LocalIsolate*, int, AllocationType, MinimumCapacity);
 
 EXTERN_DEFINE_BASE_NAME_DICTIONARY(GlobalDictionary, GlobalDictionaryShape)

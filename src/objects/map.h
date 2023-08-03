@@ -123,7 +123,7 @@ enum class ObjectFields {
   kMaybePointers,
 };
 
-using MapHandles = std::vector<Handle<Map>>;
+using MapHandles = std::vector<ExplicitHandle<Map>>;
 
 #include "torque-generated/src/objects/map-tq.inc"
 
@@ -471,12 +471,12 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   DECL_RELEASE_ACQUIRE_ACCESSORS(prototype_info, Object)
   // PrototypeInfo is created lazily using this helper (which installs it on
   // the given prototype's map).
-  static Handle<PrototypeInfo> GetOrCreatePrototypeInfo(
-      Handle<JSObject> prototype, Isolate* isolate);
-  static Handle<PrototypeInfo> GetOrCreatePrototypeInfo(
-      Handle<Map> prototype_map, Isolate* isolate);
+  static DirectHandle<PrototypeInfo> GetOrCreatePrototypeInfo(
+      DirectHandle<JSObject> prototype, Isolate* isolate);
+  static DirectHandle<PrototypeInfo> GetOrCreatePrototypeInfo(
+      DirectHandle<Map> prototype_map, Isolate* isolate);
   inline bool should_be_fast_prototype_map() const;
-  static void SetShouldBeFastPrototypeMap(Handle<Map> map, bool value,
+  static void SetShouldBeFastPrototypeMap(DirectHandle<Map> map, bool value,
                                           Isolate* isolate);
 
   // [prototype chain validity cell]: Associated with a prototype object,
@@ -485,7 +485,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // the prototype chain changes. When there's nothing to guard (for example,
   // when direct prototype is null or Proxy) this function returns Smi with
   // |kPrototypeChainValid| sentinel value.
-  static Handle<Object> GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
+  static DirectHandle<Object> GetOrCreatePrototypeChainValidityCell(DirectHandle<Map> map,
                                                               Isolate* isolate);
   static const int kPrototypeChainValid = 0;
   static const int kPrototypeChainInvalid = 1;
@@ -540,17 +540,17 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // fields with HeapObject representation and "Any" type back to "Class" type.
   static inline void GeneralizeIfCanHaveTransitionableFastElementsKind(
       Isolate* isolate, InstanceType instance_type,
-      Representation* representation, Handle<FieldType>* field_type);
+      Representation* representation, DirectHandle<FieldType>* field_type);
 
-  V8_EXPORT_PRIVATE static Handle<Map> PrepareForDataProperty(
-      Isolate* isolate, Handle<Map> old_map, InternalIndex descriptor_number,
-      PropertyConstness constness, Handle<Object> value);
+  V8_EXPORT_PRIVATE static DirectHandle<Map> PrepareForDataProperty(
+      Isolate* isolate, DirectHandle<Map> old_map, InternalIndex descriptor_number,
+      PropertyConstness constness, DirectHandle<Object> value);
 
-  V8_EXPORT_PRIVATE static Handle<Map> Normalize(
-      Isolate* isolate, Handle<Map> map, ElementsKind new_elements_kind,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> Normalize(
+      Isolate* isolate, DirectHandle<Map> map, ElementsKind new_elements_kind,
       PropertyNormalizationMode mode, bool use_cache, const char* reason);
-  V8_EXPORT_PRIVATE static Handle<Map> Normalize(Isolate* isolate,
-                                                 Handle<Map> map,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> Normalize(Isolate* isolate,
+                                                 DirectHandle<Map> map,
                                                  ElementsKind new_elements_kind,
                                                  PropertyNormalizationMode mode,
                                                  const char* reason) {
@@ -558,7 +558,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
     return Normalize(isolate, map, new_elements_kind, mode, kUseCache, reason);
   }
 
-  inline static Handle<Map> Normalize(Isolate* isolate, Handle<Map> fast_map,
+  inline static DirectHandle<Map> Normalize(Isolate* isolate, DirectHandle<Map> fast_map,
                                       PropertyNormalizationMode mode,
                                       const char* reason);
 
@@ -576,7 +576,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   DECL_ACCESSORS(prototype, HeapObject)
   // TODO(jkummerow): make set_prototype private.
   V8_EXPORT_PRIVATE static void SetPrototype(
-      Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype,
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<HeapObject> prototype,
       bool enable_prototype_setup_mode = true);
 
   // Sets prototype and constructor fields to null. Can be called during
@@ -704,79 +704,79 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // Returns a non-deprecated version of the input. If the input was not
   // deprecated, it is directly returned. Otherwise, the non-deprecated version
   // is found by re-transitioning from the root of the transition tree using the
-  // descriptor array of the map. Returns MaybeHandle<Map>() if no updated map
+  // descriptor array of the map. Returns MaybeDirectHandle<Map>() if no updated map
   // is found.
-  V8_EXPORT_PRIVATE static MaybeHandle<Map> TryUpdate(
-      Isolate* isolate, Handle<Map> map) V8_WARN_UNUSED_RESULT;
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<Map> TryUpdate(
+      Isolate* isolate, DirectHandle<Map> map) V8_WARN_UNUSED_RESULT;
 
   // Returns a non-deprecated version of the input. This method may deprecate
   // existing maps along the way if encodings conflict. Not for use while
   // gathering type feedback. Use TryUpdate in those cases instead.
-  V8_EXPORT_PRIVATE static Handle<Map> Update(Isolate* isolate,
-                                              Handle<Map> map);
+  V8_EXPORT_PRIVATE static DirectHandle<Map> Update(Isolate* isolate,
+                                              DirectHandle<Map> map);
 
-  static inline Handle<Map> CopyInitialMap(Isolate* isolate, Handle<Map> map);
-  V8_EXPORT_PRIVATE static Handle<Map> CopyInitialMap(
-      Isolate* isolate, Handle<Map> map, int instance_size,
+  static inline DirectHandle<Map> CopyInitialMap(Isolate* isolate, DirectHandle<Map> map);
+  V8_EXPORT_PRIVATE static DirectHandle<Map> CopyInitialMap(
+      Isolate* isolate, DirectHandle<Map> map, int instance_size,
       int in_object_properties, int unused_property_fields);
-  static Handle<Map> CopyInitialMapNormalized(
-      Isolate* isolate, Handle<Map> map,
+  static DirectHandle<Map> CopyInitialMapNormalized(
+      Isolate* isolate, DirectHandle<Map> map,
       PropertyNormalizationMode mode = CLEAR_INOBJECT_PROPERTIES);
-  static Handle<Map> CopyDropDescriptors(Isolate* isolate, Handle<Map> map);
-  V8_EXPORT_PRIVATE static Handle<Map> CopyInsertDescriptor(
-      Isolate* isolate, Handle<Map> map, Descriptor* descriptor,
+  static DirectHandle<Map> CopyDropDescriptors(Isolate* isolate, DirectHandle<Map> map);
+  V8_EXPORT_PRIVATE static DirectHandle<Map> CopyInsertDescriptor(
+      Isolate* isolate, DirectHandle<Map> map, Descriptor* descriptor,
       TransitionFlag flag);
 
-  static MaybeObjectHandle WrapFieldType(Isolate* isolate,
-                                         Handle<FieldType> type);
+  static MaybeObjectDirectHandle WrapFieldType(Isolate* isolate,
+                                         DirectHandle<FieldType> type);
   V8_EXPORT_PRIVATE static FieldType UnwrapFieldType(MaybeObject wrapped_type);
 
-  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Map> CopyWithField(
-      Isolate* isolate, Handle<Map> map, Handle<Name> name,
-      Handle<FieldType> type, PropertyAttributes attributes,
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Map> CopyWithField(
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<Name> name,
+      DirectHandle<FieldType> type, PropertyAttributes attributes,
       PropertyConstness constness, Representation representation,
       TransitionFlag flag);
 
-  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Map>
-  CopyWithConstant(Isolate* isolate, Handle<Map> map, Handle<Name> name,
-                   Handle<Object> constant, PropertyAttributes attributes,
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Map>
+  CopyWithConstant(Isolate* isolate, DirectHandle<Map> map, DirectHandle<Name> name,
+                   DirectHandle<Object> constant, PropertyAttributes attributes,
                    TransitionFlag flag);
 
   // Returns a new map with all transitions dropped from the given map and
   // the ElementsKind set.
-  static Handle<Map> TransitionElementsTo(Isolate* isolate, Handle<Map> map,
+  static DirectHandle<Map> TransitionElementsTo(Isolate* isolate, DirectHandle<Map> map,
                                           ElementsKind to_kind);
 
   static base::Optional<Map> TryAsElementsKind(Isolate* isolate,
-                                               Handle<Map> map,
+                                               DirectHandle<Map> map,
                                                ElementsKind kind,
                                                ConcurrencyMode cmode);
-  V8_EXPORT_PRIVATE static Handle<Map> AsElementsKind(Isolate* isolate,
-                                                      Handle<Map> map,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> AsElementsKind(Isolate* isolate,
+                                                      DirectHandle<Map> map,
                                                       ElementsKind kind);
 
-  static Handle<Map> CopyAsElementsKind(Isolate* isolate, Handle<Map> map,
+  static DirectHandle<Map> CopyAsElementsKind(Isolate* isolate, DirectHandle<Map> map,
                                         ElementsKind kind, TransitionFlag flag);
 
-  static Handle<Map> AsLanguageMode(Isolate* isolate, Handle<Map> initial_map,
-                                    Handle<SharedFunctionInfo> shared_info);
+  static DirectHandle<Map> AsLanguageMode(Isolate* isolate, DirectHandle<Map> initial_map,
+                                    DirectHandle<SharedFunctionInfo> shared_info);
 
-  V8_EXPORT_PRIVATE static Handle<Map> CopyForPreventExtensions(
-      Isolate* isolate, Handle<Map> map, PropertyAttributes attrs_to_add,
-      Handle<Symbol> transition_marker, const char* reason,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> CopyForPreventExtensions(
+      Isolate* isolate, DirectHandle<Map> map, PropertyAttributes attrs_to_add,
+      DirectHandle<Symbol> transition_marker, const char* reason,
       bool old_map_is_dictionary_elements_kind = false);
 
   // Maximal number of fast properties. Used to restrict the number of map
   // transitions to avoid an explosion in the number of maps for objects used as
   // dictionaries.
   inline bool TooManyFastProperties(StoreOrigin store_origin) const;
-  V8_EXPORT_PRIVATE static Handle<Map> TransitionToDataProperty(
-      Isolate* isolate, Handle<Map> map, Handle<Name> name,
-      Handle<Object> value, PropertyAttributes attributes,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> TransitionToDataProperty(
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<Name> name,
+      DirectHandle<Object> value, PropertyAttributes attributes,
       PropertyConstness constness, StoreOrigin store_origin);
-  V8_EXPORT_PRIVATE static Handle<Map> TransitionToAccessorProperty(
-      Isolate* isolate, Handle<Map> map, Handle<Name> name,
-      InternalIndex descriptor, Handle<Object> getter, Handle<Object> setter,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> TransitionToAccessorProperty(
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<Name> name,
+      InternalIndex descriptor, DirectHandle<Object> getter, DirectHandle<Object> setter,
       PropertyAttributes attributes);
 
   inline void AppendDescriptor(Isolate* isolate, Descriptor* desc);
@@ -784,14 +784,14 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // Returns a copy of the map, prepared for inserting into the transition
   // tree (if the |map| owns descriptors then the new one will share
   // descriptors with |map|).
-  static Handle<Map> CopyForElementsTransition(Isolate* isolate,
-                                               Handle<Map> map);
+  static DirectHandle<Map> CopyForElementsTransition(Isolate* isolate,
+                                               DirectHandle<Map> map);
 
   // Returns a copy of the map, with all transitions dropped from the
   // instance descriptors.
-  static Handle<Map> Copy(Isolate* isolate, Handle<Map> map,
+  static DirectHandle<Map> Copy(Isolate* isolate, DirectHandle<Map> map,
                           const char* reason);
-  V8_EXPORT_PRIVATE static Handle<Map> Create(Isolate* isolate,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> Create(Isolate* isolate,
                                               int inobject_properties);
 
   // Returns the next free property index (only valid for FAST MODE).
@@ -803,13 +803,13 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   static inline int SlackForArraySize(int old_size, int size_limit);
 
   V8_EXPORT_PRIVATE static void EnsureDescriptorSlack(Isolate* isolate,
-                                                      Handle<Map> map,
+                                                      DirectHandle<Map> map,
                                                       int slack);
 
   // Returns the map to be used for instances when the given {prototype} is
   // passed to an Object.create call. Might transition the given {prototype}.
-  static Handle<Map> GetObjectCreateMap(Isolate* isolate,
-                                        Handle<HeapObject> prototype);
+  static DirectHandle<Map> GetObjectCreateMap(Isolate* isolate,
+                                        DirectHandle<HeapObject> prototype);
 
   // Computes a hash value for this map, to be used in HashTables and such.
   int Hash();
@@ -856,11 +856,11 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
                : ObjectFields::kMaybePointers;
   }
 
-  V8_EXPORT_PRIVATE static Handle<Map> TransitionToPrototype(
-      Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype);
+  V8_EXPORT_PRIVATE static DirectHandle<Map> TransitionToPrototype(
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<HeapObject> prototype);
 
-  static Handle<Map> TransitionToImmutableProto(Isolate* isolate,
-                                                Handle<Map> map);
+  static DirectHandle<Map> TransitionToImmutableProto(Isolate* isolate,
+                                                DirectHandle<Map> map);
 
   static const int kMaxPreAllocatedPropertyFields = 255;
 
@@ -880,9 +880,9 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
 
   void PrintMapDetails(std::ostream& os);
 
-  static inline Handle<Map> AddMissingTransitionsForTesting(
-      Isolate* isolate, Handle<Map> split_map,
-      Handle<DescriptorArray> descriptors);
+  static inline DirectHandle<Map> AddMissingTransitionsForTesting(
+      Isolate* isolate, DirectHandle<Map> split_map,
+      DirectHandle<DescriptorArray> descriptors);
 
   // Fires when the layout of an object with a leaf map changes.
   // This includes adding transitions to the leaf map or changing
@@ -934,40 +934,40 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   Map TryReplayPropertyTransitions(Isolate* isolate, Map map,
                                    ConcurrencyMode cmode);
 
-  static void ConnectTransition(Isolate* isolate, Handle<Map> parent,
-                                Handle<Map> child, Handle<Name> name,
+  static void ConnectTransition(Isolate* isolate, DirectHandle<Map> parent,
+                                DirectHandle<Map> child, DirectHandle<Name> name,
                                 SimpleTransitionFlag flag);
 
   bool EquivalentToForTransition(const Map other, ConcurrencyMode cmode) const;
   bool EquivalentToForElementsKindTransition(const Map other,
                                              ConcurrencyMode cmode) const;
-  static Handle<Map> RawCopy(Isolate* isolate, Handle<Map> map,
+  static DirectHandle<Map> RawCopy(Isolate* isolate, DirectHandle<Map> map,
                              int instance_size, int inobject_properties);
-  static Handle<Map> ShareDescriptor(Isolate* isolate, Handle<Map> map,
-                                     Handle<DescriptorArray> descriptors,
+  static DirectHandle<Map> ShareDescriptor(Isolate* isolate, DirectHandle<Map> map,
+                                     DirectHandle<DescriptorArray> descriptors,
                                      Descriptor* descriptor);
-  V8_EXPORT_PRIVATE static Handle<Map> AddMissingTransitions(
-      Isolate* isolate, Handle<Map> map, Handle<DescriptorArray> descriptors);
-  static void InstallDescriptors(Isolate* isolate, Handle<Map> parent_map,
-                                 Handle<Map> child_map,
+  V8_EXPORT_PRIVATE static DirectHandle<Map> AddMissingTransitions(
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<DescriptorArray> descriptors);
+  static void InstallDescriptors(Isolate* isolate, DirectHandle<Map> parent_map,
+                                 DirectHandle<Map> child_map,
                                  InternalIndex new_descriptor,
-                                 Handle<DescriptorArray> descriptors);
-  static Handle<Map> CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
+                                 DirectHandle<DescriptorArray> descriptors);
+  static DirectHandle<Map> CopyAddDescriptor(Isolate* isolate, DirectHandle<Map> map,
                                        Descriptor* descriptor,
                                        TransitionFlag flag);
-  static Handle<Map> CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
-                                            Handle<DescriptorArray> descriptors,
+  static DirectHandle<Map> CopyReplaceDescriptors(Isolate* isolate, DirectHandle<Map> map,
+                                            DirectHandle<DescriptorArray> descriptors,
                                             TransitionFlag flag,
-                                            MaybeHandle<Name> maybe_name,
+                                            MaybeDirectHandle<Name> maybe_name,
                                             const char* reason,
                                             SimpleTransitionFlag simple_flag);
 
-  static Handle<Map> CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
-                                           Handle<DescriptorArray> descriptors,
+  static DirectHandle<Map> CopyReplaceDescriptor(Isolate* isolate, DirectHandle<Map> map,
+                                           DirectHandle<DescriptorArray> descriptors,
                                            Descriptor* descriptor,
                                            InternalIndex index,
                                            TransitionFlag flag);
-  static Handle<Map> CopyNormalized(Isolate* isolate, Handle<Map> map,
+  static DirectHandle<Map> CopyNormalized(Isolate* isolate, DirectHandle<Map> map,
                                     PropertyNormalizationMode mode);
 
   void DeprecateTransitionTree(Isolate* isolate);
@@ -1002,12 +1002,12 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
 class NormalizedMapCache : public WeakFixedArray {
  public:
   NEVER_READ_ONLY_SPACE
-  static Handle<NormalizedMapCache> New(Isolate* isolate);
+  static DirectHandle<NormalizedMapCache> New(Isolate* isolate);
 
-  V8_WARN_UNUSED_RESULT MaybeHandle<Map> Get(Handle<Map> fast_map,
+  V8_WARN_UNUSED_RESULT MaybeDirectHandle<Map> Get(DirectHandle<Map> fast_map,
                                              ElementsKind elements_kind,
                                              PropertyNormalizationMode mode);
-  void Set(Handle<Map> fast_map, Handle<Map> normalized_map);
+  void Set(DirectHandle<Map> fast_map, DirectHandle<Map> normalized_map);
 
   DECL_CAST(NormalizedMapCache)
   DECL_VERIFIER(NormalizedMapCache)
@@ -1018,7 +1018,7 @@ class NormalizedMapCache : public WeakFixedArray {
 
   static const int kEntries = 64;
 
-  static inline int GetIndex(Handle<Map> map);
+  static inline int GetIndex(DirectHandle<Map> map);
 
   // The following declarations hide base class methods.
   Object get(int index);

@@ -41,14 +41,14 @@ int SearchLiteralsMapEntry(CompilationCacheTable cache,
   return -1;
 }
 
-void AddToFeedbackCellsMap(Handle<CompilationCacheTable> cache,
+void AddToFeedbackCellsMap(DirectHandle<CompilationCacheTable> cache,
                            InternalIndex cache_entry,
-                           Handle<Context> native_context,
-                           Handle<FeedbackCell> feedback_cell) {
+                           DirectHandle<Context> native_context,
+                           DirectHandle<FeedbackCell> feedback_cell) {
   Isolate* isolate = native_context->GetIsolate();
   DCHECK(IsNativeContext(*native_context));
   static_assert(kLiteralEntryLength == 2);
-  Handle<WeakFixedArray> new_literals_map;
+  DirectHandle<WeakFixedArray> new_literals_map;
   int entry;
 
   Object obj = cache->EvalFeedbackValueAt(cache_entry);
@@ -61,7 +61,7 @@ void AddToFeedbackCellsMap(Handle<CompilationCacheTable> cache,
         kLiteralInitialLength, AllocationType::kOld);
     entry = 0;
   } else {
-    Handle<WeakFixedArray> old_literals_map(WeakFixedArray::cast(obj), isolate);
+    DirectHandle<WeakFixedArray> old_literals_map(WeakFixedArray::cast(obj), isolate);
     entry = SearchLiteralsMapEntry(*cache, cache_entry, *native_context);
     if (entry >= 0) {
       // Just set the code of the entry.
@@ -143,7 +143,7 @@ class EvalCacheKey : public HashTableKey {
   // * When positive, position is the position in the source where eval is
   //   called. When negative, position is the negation of the position in the
   //   dynamic function's effective source where the ')' ends the parameters.
-  EvalCacheKey(Handle<String> source, Handle<SharedFunctionInfo> shared,
+  EvalCacheKey(DirectHandle<String> source, DirectHandle<SharedFunctionInfo> shared,
                LanguageMode language_mode, int position)
       : HashTableKey(CompilationCacheShape::EvalHash(*source, *shared,
                                                      language_mode, position)),
@@ -172,8 +172,8 @@ class EvalCacheKey : public HashTableKey {
     return source->Equals(*source_);
   }
 
-  Handle<Object> AsHandle(Isolate* isolate) {
-    Handle<FixedArray> array = isolate->factory()->NewFixedArray(4);
+  ExplicitHandle<Object> AsHandle(Isolate* isolate) {
+    ExplicitHandle<FixedArray> array = isolate->factory()->NewFixedArray(4);
     array->set(0, *shared_);
     array->set(1, *source_);
     array->set(2, Smi::FromEnum(language_mode_));
@@ -183,8 +183,8 @@ class EvalCacheKey : public HashTableKey {
   }
 
  private:
-  Handle<String> source_;
-  Handle<SharedFunctionInfo> shared_;
+  DirectHandle<String> source_;
+  DirectHandle<SharedFunctionInfo> shared_;
   LanguageMode language_mode_;
   int position_;
 };
@@ -192,7 +192,7 @@ class EvalCacheKey : public HashTableKey {
 // RegExpKey carries the source and flags of a regular expression as key.
 class RegExpKey : public HashTableKey {
  public:
-  RegExpKey(Handle<String> string, JSRegExp::Flags flags)
+  RegExpKey(DirectHandle<String> string, JSRegExp::Flags flags)
       : HashTableKey(
             CompilationCacheShape::RegExpHash(*string, Smi::FromInt(flags))),
         string_(string),
@@ -208,7 +208,7 @@ class RegExpKey : public HashTableKey {
            (flags_ == val->get(JSRegExp::kFlagsIndex));
   }
 
-  Handle<String> string_;
+  DirectHandle<String> string_;
   Smi flags_;
 };
 
@@ -216,20 +216,20 @@ class RegExpKey : public HashTableKey {
 // Code object value.
 class CodeKey : public HashTableKey {
  public:
-  explicit CodeKey(Handle<SharedFunctionInfo> key)
+  explicit CodeKey(DirectHandle<SharedFunctionInfo> key)
       : HashTableKey(key->Hash()), key_(key) {}
 
   bool IsMatch(Object string) override { return *key_ == string; }
 
-  Handle<SharedFunctionInfo> key_;
+  DirectHandle<SharedFunctionInfo> key_;
 };
 
-Smi ScriptHash(String source, MaybeHandle<Object> maybe_name, int line_offset,
+Smi ScriptHash(String source, MaybeDirectHandle<Object> maybe_name, int line_offset,
                int column_offset, v8::ScriptOriginOptions origin_options,
                Isolate* isolate) {
   DisallowGarbageCollection no_gc;
   size_t hash = base::hash_combine(source->EnsureHash());
-  if (Handle<Object> name;
+  if (DirectHandle<Object> name;
       maybe_name.ToHandle(&name) && IsString(*name, isolate)) {
     hash =
         base::hash_combine(hash, String::cast(*name)->EnsureHash(), line_offset,
@@ -249,7 +249,7 @@ bool ScriptCacheKey::MatchesOrigin(Script script) {
 
   // If the script name isn't set, the boilerplate script should have
   // an undefined name to have the same origin.
-  Handle<Object> name;
+  DirectHandle<Object> name;
   if (!name_.ToHandle(&name)) {
     return IsUndefined(script->name(), isolate_);
   }
@@ -269,7 +269,7 @@ bool ScriptCacheKey::MatchesOrigin(Script script) {
   }
 
   // TODO(cbruni, chromium:1244145): Remove once migrated to the context
-  Handle<Object> maybe_host_defined_options;
+  DirectHandle<Object> maybe_host_defined_options;
   if (!host_defined_options_.ToHandle(&maybe_host_defined_options)) {
     maybe_host_defined_options = isolate_->factory()->empty_fixed_array();
   }
@@ -291,7 +291,7 @@ bool ScriptCacheKey::MatchesOrigin(Script script) {
   return true;
 }
 
-ScriptCacheKey::ScriptCacheKey(Handle<String> source,
+ScriptCacheKey::ScriptCacheKey(DirectHandle<String> source,
                                const ScriptDetails* script_details,
                                Isolate* isolate)
     : ScriptCacheKey(source, script_details->name_obj,
@@ -299,10 +299,10 @@ ScriptCacheKey::ScriptCacheKey(Handle<String> source,
                      script_details->origin_options,
                      script_details->host_defined_options, isolate) {}
 
-ScriptCacheKey::ScriptCacheKey(Handle<String> source, MaybeHandle<Object> name,
+ScriptCacheKey::ScriptCacheKey(DirectHandle<String> source, MaybeDirectHandle<Object> name,
                                int line_offset, int column_offset,
                                v8::ScriptOriginOptions origin_options,
-                               MaybeHandle<Object> host_defined_options,
+                               MaybeDirectHandle<Object> host_defined_options,
                                Isolate* isolate)
     : HashTableKey(static_cast<uint32_t>(ScriptHash(*source, name, line_offset,
                                                     column_offset,
@@ -340,9 +340,9 @@ bool ScriptCacheKey::IsMatch(Object other) {
   return other_source->Equals(*source_) && MatchesOrigin(other_script);
 }
 
-Handle<Object> ScriptCacheKey::AsHandle(Isolate* isolate,
-                                        Handle<SharedFunctionInfo> shared) {
-  Handle<WeakFixedArray> array = isolate->factory()->NewWeakFixedArray(kEnd);
+ExplicitHandle<Object> ScriptCacheKey::AsHandle(Isolate* isolate,
+                                        ExplicitHandle<SharedFunctionInfo> shared) {
+  ExplicitHandle<WeakFixedArray> array = isolate->factory()->NewWeakFixedArray(kEnd);
   // Any SharedFunctionInfo being stored in the script cache should have a
   // Script.
   DCHECK(IsScript(shared->script()));
@@ -356,10 +356,10 @@ Handle<Object> ScriptCacheKey::AsHandle(Isolate* isolate,
 CompilationCacheScriptLookupResult::RawObjects
 CompilationCacheScriptLookupResult::GetRawObjects() const {
   RawObjects result;
-  if (Handle<Script> script; script_.ToHandle(&script)) {
+  if (DirectHandle<Script> script; script_.ToHandle(&script)) {
     result.first = *script;
   }
-  if (Handle<SharedFunctionInfo> toplevel_sfi;
+  if (DirectHandle<SharedFunctionInfo> toplevel_sfi;
       toplevel_sfi_.ToHandle(&toplevel_sfi)) {
     result.second = *toplevel_sfi;
   }
@@ -383,7 +383,7 @@ CompilationCacheScriptLookupResult::FromRawObjects(
 }
 
 CompilationCacheScriptLookupResult CompilationCacheTable::LookupScript(
-    Handle<CompilationCacheTable> table, Handle<String> src,
+    DirectHandle<CompilationCacheTable> table, DirectHandle<String> src,
     const ScriptDetails& script_details, Isolate* isolate) {
   src = String::Flatten(isolate, src);
   ScriptCacheKey key(src, &script_details, isolate);
@@ -408,8 +408,8 @@ CompilationCacheScriptLookupResult CompilationCacheTable::LookupScript(
 }
 
 InfoCellPair CompilationCacheTable::LookupEval(
-    Handle<CompilationCacheTable> table, Handle<String> src,
-    Handle<SharedFunctionInfo> outer_info, Handle<Context> native_context,
+    DirectHandle<CompilationCacheTable> table, DirectHandle<String> src,
+    DirectHandle<SharedFunctionInfo> outer_info, DirectHandle<Context> native_context,
     LanguageMode language_mode, int position) {
   InfoCellPair empty_result;
   Isolate* isolate = native_context->GetIsolate();
@@ -429,18 +429,18 @@ InfoCellPair CompilationCacheTable::LookupEval(
   return InfoCellPair(isolate, SharedFunctionInfo::cast(obj), feedback_cell);
 }
 
-Handle<Object> CompilationCacheTable::LookupRegExp(Handle<String> src,
+DirectHandle<Object> CompilationCacheTable::LookupRegExp(DirectHandle<String> src,
                                                    JSRegExp::Flags flags) {
   Isolate* isolate = GetIsolate();
   DisallowGarbageCollection no_gc;
   RegExpKey key(src, flags);
   InternalIndex entry = FindEntry(isolate, &key);
   if (entry.is_not_found()) return isolate->factory()->undefined_value();
-  return Handle<Object>(PrimaryValueAt(entry), isolate);
+  return DirectHandle<Object>(PrimaryValueAt(entry), isolate);
 }
 
-Handle<CompilationCacheTable> CompilationCacheTable::EnsureScriptTableCapacity(
-    Isolate* isolate, Handle<CompilationCacheTable> cache) {
+DirectHandle<CompilationCacheTable> CompilationCacheTable::EnsureScriptTableCapacity(
+    Isolate* isolate, DirectHandle<CompilationCacheTable> cache) {
   if (cache->HasSufficientCapacityToAdd(1)) return cache;
 
   // Before resizing, delete are any entries whose keys contain cleared weak
@@ -462,21 +462,21 @@ Handle<CompilationCacheTable> CompilationCacheTable::EnsureScriptTableCapacity(
   return EnsureCapacity(isolate, cache);
 }
 
-Handle<CompilationCacheTable> CompilationCacheTable::PutScript(
-    Handle<CompilationCacheTable> cache, Handle<String> src,
-    Handle<SharedFunctionInfo> value, Isolate* isolate) {
+DirectHandle<CompilationCacheTable> CompilationCacheTable::PutScript(
+    DirectHandle<CompilationCacheTable> cache, DirectHandle<String> src,
+    DirectHandle<SharedFunctionInfo> value, Isolate* isolate) {
   src = String::Flatten(isolate, src);
-  Handle<Script> script = handle(Script::cast(value->script()), isolate);
-  MaybeHandle<Object> script_name;
+  DirectHandle<Script> script = handle(Script::cast(value->script()), isolate);
+  MaybeDirectHandle<Object> script_name;
   if (IsString(script->name(), isolate)) {
     script_name = handle(script->name(), isolate);
   }
-  Handle<FixedArray> host_defined_options(script->host_defined_options(),
+  DirectHandle<FixedArray> host_defined_options(script->host_defined_options(),
                                           isolate);
   ScriptCacheKey key(src, script_name, script->line_offset(),
                      script->column_offset(), script->origin_options(),
                      host_defined_options, isolate);
-  Handle<Object> k = key.AsHandle(isolate, value);
+  ExplicitHandle<Object> k = key.AsHandle(isolate, value);
 
   // Check whether there is already a matching entry. If so, we must overwrite
   // it. This allows an entry whose value is undefined to upgrade to contain a
@@ -505,10 +505,10 @@ Handle<CompilationCacheTable> CompilationCacheTable::PutScript(
   return cache;
 }
 
-Handle<CompilationCacheTable> CompilationCacheTable::PutEval(
-    Handle<CompilationCacheTable> cache, Handle<String> src,
-    Handle<SharedFunctionInfo> outer_info, Handle<SharedFunctionInfo> value,
-    Handle<Context> native_context, Handle<FeedbackCell> feedback_cell,
+DirectHandle<CompilationCacheTable> CompilationCacheTable::PutEval(
+    DirectHandle<CompilationCacheTable> cache, DirectHandle<String> src,
+    DirectHandle<SharedFunctionInfo> outer_info, DirectHandle<SharedFunctionInfo> value,
+    DirectHandle<Context> native_context, DirectHandle<FeedbackCell> feedback_cell,
     int position) {
   Isolate* isolate = native_context->GetIsolate();
   src = String::Flatten(isolate, src);
@@ -517,7 +517,7 @@ Handle<CompilationCacheTable> CompilationCacheTable::PutEval(
   // This block handles 'real' insertions, i.e. the initial dummy insert
   // (below) has already happened earlier.
   {
-    Handle<Object> k = key.AsHandle(isolate);
+    ExplicitHandle<Object> k = key.AsHandle(isolate);
     InternalIndex entry = cache->FindEntry(isolate, &key);
     if (entry.is_found()) {
       cache->SetKeyAt(entry, *k);
@@ -534,7 +534,7 @@ Handle<CompilationCacheTable> CompilationCacheTable::PutEval(
   // Create a dummy entry to mark that this key has already been inserted once.
   cache = EnsureCapacity(isolate, cache);
   InternalIndex entry = cache->FindInsertionEntry(isolate, key.Hash());
-  Handle<Object> k =
+  DirectHandle<Object> k =
       isolate->factory()->NewNumber(static_cast<double>(key.Hash()));
   cache->SetKeyAt(entry, *k);
   cache->SetPrimaryValueAt(entry, Smi::FromInt(kHashGenerations));
@@ -542,9 +542,9 @@ Handle<CompilationCacheTable> CompilationCacheTable::PutEval(
   return cache;
 }
 
-Handle<CompilationCacheTable> CompilationCacheTable::PutRegExp(
-    Isolate* isolate, Handle<CompilationCacheTable> cache, Handle<String> src,
-    JSRegExp::Flags flags, Handle<FixedArray> value) {
+DirectHandle<CompilationCacheTable> CompilationCacheTable::PutRegExp(
+    Isolate* isolate, DirectHandle<CompilationCacheTable> cache, DirectHandle<String> src,
+    JSRegExp::Flags flags, DirectHandle<FixedArray> value) {
   RegExpKey key(src, flags);
   cache = EnsureCapacity(isolate, cache);
   InternalIndex entry = cache->FindInsertionEntry(isolate, key.Hash());

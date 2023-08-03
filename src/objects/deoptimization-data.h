@@ -111,15 +111,15 @@ class DeoptimizationData : public FixedArray {
   class SharedFunctionInfo GetInlinedFunction(int index);
 
   // Allocates a DeoptimizationData.
-  static Handle<DeoptimizationData> New(Isolate* isolate, int deopt_entry_count,
+  static ExplicitHandle<DeoptimizationData> New(Isolate* isolate, int deopt_entry_count,
                                         AllocationType allocation);
-  static Handle<DeoptimizationData> New(LocalIsolate* isolate,
+  static ExplicitHandle<DeoptimizationData> New(LocalIsolate* isolate,
                                         int deopt_entry_count,
                                         AllocationType allocation);
 
   // Return an empty DeoptimizationData.
-  V8_EXPORT_PRIVATE static Handle<DeoptimizationData> Empty(Isolate* isolate);
-  V8_EXPORT_PRIVATE static Handle<DeoptimizationData> Empty(
+  V8_EXPORT_PRIVATE static ExplicitHandle<DeoptimizationData> Empty(Isolate* isolate);
+  V8_EXPORT_PRIVATE static ExplicitHandle<DeoptimizationData> Empty(
       LocalIsolate* isolate);
 
   DECL_CAST(DeoptimizationData)

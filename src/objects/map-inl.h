@@ -170,7 +170,7 @@ bool Map::IsDetached(Isolate* isolate) const {
 // static
 void Map::GeneralizeIfCanHaveTransitionableFastElementsKind(
     Isolate* isolate, InstanceType instance_type,
-    Representation* representation, Handle<FieldType>* field_type) {
+    Representation* representation, DirectHandle<FieldType>* field_type) {
   if (CanHaveFastTransitionableElementsKind(instance_type)) {
     // We don't support propagation of field generalization through elements
     // kind transitions because they are inserted into the transition tree
@@ -182,7 +182,7 @@ void Map::GeneralizeIfCanHaveTransitionableFastElementsKind(
   }
 }
 
-Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
+DirectHandle<Map> Map::Normalize(Isolate* isolate, DirectHandle<Map> fast_map,
                            PropertyNormalizationMode mode, const char* reason) {
   const bool kUseCache = true;
   return Normalize(isolate, fast_map, fast_map->elements_kind(), mode,
@@ -361,9 +361,9 @@ int Map::GetInObjectPropertyOffset(int index) const {
   return (GetInObjectPropertiesStartInWords() + index) * kTaggedSize;
 }
 
-Handle<Map> Map::AddMissingTransitionsForTesting(
-    Isolate* isolate, Handle<Map> split_map,
-    Handle<DescriptorArray> descriptors) {
+DirectHandle<Map> Map::AddMissingTransitionsForTesting(
+    Isolate* isolate, DirectHandle<Map> split_map,
+    DirectHandle<DescriptorArray> descriptors) {
   return AddMissingTransitions(isolate, split_map, descriptors);
 }
 
@@ -934,7 +934,7 @@ void Map::SetConstructor(Object constructor, WriteBarrierMode mode) {
   set_constructor_or_back_pointer(constructor, mode);
 }
 
-Handle<Map> Map::CopyInitialMap(Isolate* isolate, Handle<Map> map) {
+DirectHandle<Map> Map::CopyInitialMap(Isolate* isolate, DirectHandle<Map> map) {
   return CopyInitialMap(isolate, map, map->instance_size(),
                         map->GetInObjectProperties(),
                         map->UnusedPropertyFields());
@@ -974,7 +974,7 @@ OBJECT_CONSTRUCTORS_IMPL(NormalizedMapCache, WeakFixedArray)
 CAST_ACCESSOR(NormalizedMapCache)
 NEVER_READ_ONLY_SPACE_IMPL(NormalizedMapCache)
 
-int NormalizedMapCache::GetIndex(Handle<Map> map) {
+int NormalizedMapCache::GetIndex(DirectHandle<Map> map) {
   return map->Hash() % NormalizedMapCache::kEntries;
 }
 

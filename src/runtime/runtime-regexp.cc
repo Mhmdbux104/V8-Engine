@@ -998,16 +998,16 @@ class MatchInfoBackedMatch : public String::Match {
     }
   }
 
-  Handle<String> GetMatch() override {
+  DirectHandle<String> GetMatch() override {
     return RegExpUtils::GenericCaptureGetter(isolate_, match_info_, 0, nullptr);
   }
 
-  Handle<String> GetPrefix() override {
+  DirectHandle<String> GetPrefix() override {
     const int match_start = match_info_->Capture(0);
     return isolate_->factory()->NewSubString(subject_, 0, match_start);
   }
 
-  Handle<String> GetSuffix() override {
+  DirectHandle<String> GetSuffix() override {
     const int match_end = match_info_->Capture(1);
     return isolate_->factory()->NewSubString(subject_, match_end,
                                              subject_->length());
@@ -1019,14 +1019,14 @@ class MatchInfoBackedMatch : public String::Match {
     return match_info_->NumberOfCaptureRegisters() / 2;
   }
 
-  MaybeHandle<String> GetCapture(int i, bool* capture_exists) override {
-    Handle<Object> capture_obj = RegExpUtils::GenericCaptureGetter(
+  MaybeDirectHandle<String> GetCapture(int i, bool* capture_exists) override {
+    DirectHandle<Object> capture_obj = RegExpUtils::GenericCaptureGetter(
         isolate_, match_info_, i, capture_exists);
     return (*capture_exists) ? Object::ToString(isolate_, capture_obj)
                              : isolate_->factory()->empty_string();
   }
 
-  MaybeHandle<String> GetNamedCapture(Handle<String> name,
+  MaybeDirectHandle<String> GetNamedCapture(DirectHandle<String> name,
                                       CaptureState* state) override {
     DCHECK(has_named_captures_);
     const int capture_index = LookupNamedCapture(
@@ -1081,13 +1081,13 @@ class VectorBackedMatch : public String::Match {
     if (has_named_captures_) groups_obj_ = Handle<JSReceiver>::cast(groups_obj);
   }
 
-  Handle<String> GetMatch() override { return match_; }
+  DirectHandle<String> GetMatch() override { return match_; }
 
-  Handle<String> GetPrefix() override {
+  DirectHandle<String> GetPrefix() override {
     return isolate_->factory()->NewSubString(subject_, 0, match_position_);
   }
 
-  Handle<String> GetSuffix() override {
+  DirectHandle<String> GetSuffix() override {
     const int match_end_position = match_position_ + match_->length();
     return isolate_->factory()->NewSubString(subject_, match_end_position,
                                              subject_->length());
@@ -1097,8 +1097,8 @@ class VectorBackedMatch : public String::Match {
 
   int CaptureCount() override { return captures_.length(); }
 
-  MaybeHandle<String> GetCapture(int i, bool* capture_exists) override {
-    Handle<Object> capture_obj = captures_[i];
+  MaybeDirectHandle<String> GetCapture(int i, bool* capture_exists) override {
+    DirectHandle<Object> capture_obj = captures_[i];
     if (IsUndefined(*capture_obj, isolate_)) {
       *capture_exists = false;
       return isolate_->factory()->empty_string();
@@ -1107,7 +1107,7 @@ class VectorBackedMatch : public String::Match {
     return Object::ToString(isolate_, capture_obj);
   }
 
-  MaybeHandle<String> GetNamedCapture(Handle<String> name,
+  MaybeDirectHandle<String> GetNamedCapture(DirectHandle<String> name,
                                       CaptureState* state) override {
     DCHECK(has_named_captures_);
 

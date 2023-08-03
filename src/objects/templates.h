@@ -67,8 +67,8 @@ class FunctionTemplateInfo
 #define DECL_RARE_ACCESSORS(Name, CamelName, Type)                           \
   DECL_GETTER(Get##CamelName, Type)                                          \
   static inline void Set##CamelName(                                         \
-      Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info, \
-      Handle<Type> Name);
+      Isolate* isolate, DirectHandle<FunctionTemplateInfo> function_template_info, \
+      DirectHandle<Type> Name);
 
   // ObjectTemplateInfo or Undefined, used for the prototype property of the
   // resulting JSFunction instance of this FunctionTemplate.
@@ -139,13 +139,13 @@ class FunctionTemplateInfo
   inline int InstanceType() const;
   inline void SetInstanceType(int instance_type);
 
-  static Handle<SharedFunctionInfo> GetOrCreateSharedFunctionInfo(
-      Isolate* isolate, Handle<FunctionTemplateInfo> info,
-      MaybeHandle<Name> maybe_name);
+  static DirectHandle<SharedFunctionInfo> GetOrCreateSharedFunctionInfo(
+      Isolate* isolate, DirectHandle<FunctionTemplateInfo> info,
+      MaybeDirectHandle<Name> maybe_name);
 
-  static Handle<SharedFunctionInfo> GetOrCreateSharedFunctionInfo(
-      LocalIsolate* isolate, Handle<FunctionTemplateInfo> info,
-      Handle<Name> maybe_name) {
+  static DirectHandle<SharedFunctionInfo> GetOrCreateSharedFunctionInfo(
+      LocalIsolate* isolate, DirectHandle<FunctionTemplateInfo> info,
+      DirectHandle<Name> maybe_name) {
     // We don't support streaming compilation of scripts with natives, so we
     // don't need an off-thread implementation of this.
     UNREACHABLE();
@@ -189,10 +189,10 @@ class FunctionTemplateInfo
 
   static constexpr int kNoJSApiObjectType = 0;
   static inline FunctionTemplateRareData EnsureFunctionTemplateRareData(
-      Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info);
+      Isolate* isolate, DirectHandle<FunctionTemplateInfo> function_template_info);
 
   static FunctionTemplateRareData AllocateFunctionTemplateRareData(
-      Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info);
+      Isolate* isolate, DirectHandle<FunctionTemplateInfo> function_template_info);
 
   TQ_OBJECT_CONSTRUCTORS(FunctionTemplateInfo)
 };

@@ -76,54 +76,54 @@ void JSObject::set_elements(FixedArrayBase value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(*this, kElementsOffset, value, mode);
 }
 
-MaybeHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
-                                            Handle<JSReceiver> receiver,
-                                            Handle<Name> name) {
+MaybeDirectHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
+                                            DirectHandle<JSReceiver> receiver,
+                                            DirectHandle<Name> name) {
   LookupIterator it(isolate, receiver, name, receiver);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return Object::GetProperty(&it);
 }
 
-MaybeHandle<Object> JSReceiver::GetElement(Isolate* isolate,
-                                           Handle<JSReceiver> receiver,
+MaybeDirectHandle<Object> JSReceiver::GetElement(Isolate* isolate,
+                                           DirectHandle<JSReceiver> receiver,
                                            uint32_t index) {
   LookupIterator it(isolate, receiver, index, receiver);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return Object::GetProperty(&it);
 }
 
-Handle<Object> JSReceiver::GetDataProperty(Isolate* isolate,
-                                           Handle<JSReceiver> object,
-                                           Handle<Name> name) {
+DirectHandle<Object> JSReceiver::GetDataProperty(Isolate* isolate,
+                                           DirectHandle<JSReceiver> object,
+                                           DirectHandle<Name> name) {
   LookupIterator it(isolate, object, name, object,
                     LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return GetDataProperty(&it);
 }
 
-MaybeHandle<HeapObject> JSReceiver::GetPrototype(Isolate* isolate,
-                                                 Handle<JSReceiver> receiver) {
+MaybeDirectHandle<HeapObject> JSReceiver::GetPrototype(Isolate* isolate,
+                                                 DirectHandle<JSReceiver> receiver) {
   // We don't expect access checks to be needed on JSProxy objects.
   DCHECK(!IsAccessCheckNeeded(*receiver) || IsJSObject(*receiver));
 
   PrototypeIterator iter(isolate, receiver, kStartAtReceiver,
                          PrototypeIterator::END_AT_NON_HIDDEN);
   do {
-    if (!iter.AdvanceFollowingProxies()) return MaybeHandle<HeapObject>();
+    if (!iter.AdvanceFollowingProxies()) return MaybeDirectHandle<HeapObject>();
   } while (!iter.IsAtEnd());
   return PrototypeIterator::GetCurrent(iter);
 }
 
-MaybeHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
-                                            Handle<JSReceiver> receiver,
+MaybeDirectHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
+                                            DirectHandle<JSReceiver> receiver,
                                             const char* name) {
-  Handle<String> str = isolate->factory()->InternalizeUtf8String(name);
+  DirectHandle<String> str = isolate->factory()->InternalizeUtf8String(name);
   return GetProperty(isolate, receiver, str);
 }
 
 // static
-V8_WARN_UNUSED_RESULT MaybeHandle<FixedArray> JSReceiver::OwnPropertyKeys(
-    Isolate* isolate, Handle<JSReceiver> object) {
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<FixedArray> JSReceiver::OwnPropertyKeys(
+    Isolate* isolate, DirectHandle<JSReceiver> object) {
   return KeyAccumulator::GetKeys(isolate, object, KeyCollectionMode::kOwnOnly,
                                  ALL_PROPERTIES,
                                  GetKeysConversion::kConvertToString);
@@ -154,7 +154,7 @@ ACCESSORS(JSReceiver, raw_properties_or_hash, Object, kPropertiesOrHashOffset)
 RELAXED_ACCESSORS(JSReceiver, raw_properties_or_hash, Object,
                   kPropertiesOrHashOffset)
 
-void JSObject::EnsureCanContainHeapObjectElements(Handle<JSObject> object) {
+void JSObject::EnsureCanContainHeapObjectElements(DirectHandle<JSObject> object) {
   JSObject::ValidateElements(*object);
   ElementsKind elements_kind = object->map()->elements_kind();
   if (!IsObjectElementsKind(elements_kind)) {
@@ -167,7 +167,7 @@ void JSObject::EnsureCanContainHeapObjectElements(Handle<JSObject> object) {
 }
 
 template <typename TSlot>
-void JSObject::EnsureCanContainElements(Handle<JSObject> object, TSlot objects,
+void JSObject::EnsureCanContainElements(DirectHandle<JSObject> object, TSlot objects,
                                         uint32_t count,
                                         EnsureElementsMode mode) {
   static_assert(std::is_same<TSlot, FullObjectSlot>::value ||
@@ -209,8 +209,8 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object, TSlot objects,
   }
 }
 
-void JSObject::EnsureCanContainElements(Handle<JSObject> object,
-                                        Handle<FixedArrayBase> elements,
+void JSObject::EnsureCanContainElements(DirectHandle<JSObject> object,
+                                        DirectHandle<FixedArrayBase> elements,
                                         uint32_t length,
                                         EnsureElementsMode mode) {
   ReadOnlyRoots roots = object->GetReadOnlyRoots();
@@ -221,7 +221,7 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
       mode = DONT_ALLOW_DOUBLE_ELEMENTS;
     }
     ObjectSlot objects =
-        Handle<FixedArray>::cast(elements)->GetFirstElementAddress();
+        DirectHandle<FixedArray>::cast(elements)->GetFirstElementAddress();
     EnsureCanContainElements(object, objects, length, mode);
     return;
   }
@@ -230,8 +230,8 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
   if (object->GetElementsKind() == HOLEY_SMI_ELEMENTS) {
     TransitionElementsKind(object, HOLEY_DOUBLE_ELEMENTS);
   } else if (object->GetElementsKind() == PACKED_SMI_ELEMENTS) {
-    Handle<FixedDoubleArray> double_array =
-        Handle<FixedDoubleArray>::cast(elements);
+    DirectHandle<FixedDoubleArray> double_array =
+        DirectHandle<FixedDoubleArray>::cast(elements);
     for (uint32_t i = 0; i < length; ++i) {
       if (double_array->is_the_hole(i)) {
         TransitionElementsKind(object, HOLEY_DOUBLE_ELEMENTS);
@@ -242,8 +242,8 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
   }
 }
 
-void JSObject::SetMapAndElements(Handle<JSObject> object, Handle<Map> new_map,
-                                 Handle<FixedArrayBase> value) {
+void JSObject::SetMapAndElements(DirectHandle<JSObject> object, DirectHandle<Map> new_map,
+                                 DirectHandle<FixedArrayBase> value) {
   Isolate* isolate = object->GetIsolate();
   JSObject::MigrateToMap(isolate, object, new_map);
   DCHECK((object->map()->has_fast_smi_or_object_elements() ||
@@ -589,7 +589,7 @@ bool JSMessageObject::DidEnsureSourcePositionsAvailable() const {
 
 // static
 void JSMessageObject::EnsureSourcePositionsAvailable(
-    Isolate* isolate, Handle<JSMessageObject> message) {
+    Isolate* isolate, DirectHandle<JSMessageObject> message) {
   if (message->DidEnsureSourcePositionsAvailable()) {
     DCHECK(message->script()->has_line_ends());
   } else {
@@ -831,15 +831,15 @@ DEF_GETTER(JSReceiver, property_array, PropertyArray) {
   return PropertyArray::cast(prop);
 }
 
-Maybe<bool> JSReceiver::HasProperty(Isolate* isolate, Handle<JSReceiver> object,
-                                    Handle<Name> name) {
+Maybe<bool> JSReceiver::HasProperty(Isolate* isolate, DirectHandle<JSReceiver> object,
+                                    DirectHandle<Name> name) {
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key, object);
   return HasProperty(&it);
 }
 
 Maybe<bool> JSReceiver::HasOwnProperty(Isolate* isolate,
-                                       Handle<JSReceiver> object,
+                                       DirectHandle<JSReceiver> object,
                                        uint32_t index) {
   if (IsJSObject(*object)) {  // Shortcut.
     LookupIterator it(isolate, object, index, object, LookupIterator::OWN);
@@ -853,7 +853,7 @@ Maybe<bool> JSReceiver::HasOwnProperty(Isolate* isolate,
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetPropertyAttributes(
-    Handle<JSReceiver> object, Handle<Name> name) {
+    DirectHandle<JSReceiver> object, DirectHandle<Name> name) {
   Isolate* isolate = object->GetIsolate();
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key, object);
@@ -861,7 +861,7 @@ Maybe<PropertyAttributes> JSReceiver::GetPropertyAttributes(
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetOwnPropertyAttributes(
-    Handle<JSReceiver> object, Handle<Name> name) {
+    DirectHandle<JSReceiver> object, DirectHandle<Name> name) {
   Isolate* isolate = object->GetIsolate();
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key, object, LookupIterator::OWN);
@@ -869,27 +869,27 @@ Maybe<PropertyAttributes> JSReceiver::GetOwnPropertyAttributes(
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetOwnPropertyAttributes(
-    Handle<JSReceiver> object, uint32_t index) {
+    DirectHandle<JSReceiver> object, uint32_t index) {
   LookupIterator it(object->GetIsolate(), object, index, object,
                     LookupIterator::OWN);
   return GetPropertyAttributes(&it);
 }
 
-Maybe<bool> JSReceiver::HasElement(Isolate* isolate, Handle<JSReceiver> object,
+Maybe<bool> JSReceiver::HasElement(Isolate* isolate, DirectHandle<JSReceiver> object,
                                    uint32_t index) {
   LookupIterator it(isolate, object, index, object);
   return HasProperty(&it);
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetElementAttributes(
-    Handle<JSReceiver> object, uint32_t index) {
+    DirectHandle<JSReceiver> object, uint32_t index) {
   Isolate* isolate = object->GetIsolate();
   LookupIterator it(isolate, object, index, object);
   return GetPropertyAttributes(&it);
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetOwnElementAttributes(
-    Handle<JSReceiver> object, uint32_t index) {
+    DirectHandle<JSReceiver> object, uint32_t index) {
   Isolate* isolate = object->GetIsolate();
   LookupIterator it(isolate, object, index, object, LookupIterator::OWN);
   return GetPropertyAttributes(&it);

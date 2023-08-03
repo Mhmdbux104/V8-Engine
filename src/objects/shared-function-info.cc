@@ -169,7 +169,7 @@ SharedFunctionInfo::ScriptIterator::ScriptIterator(Isolate* isolate,
     : ScriptIterator(handle(script->shared_function_infos(), isolate)) {}
 
 SharedFunctionInfo::ScriptIterator::ScriptIterator(
-    Handle<WeakFixedArray> shared_function_infos)
+    ExplicitHandle<WeakFixedArray> shared_function_infos)
     : shared_function_infos_(shared_function_infos), index_(0) {}
 
 SharedFunctionInfo SharedFunctionInfo::ScriptIterator::Next() {
@@ -321,8 +321,8 @@ std::unique_ptr<char[]> SharedFunctionInfo::DebugNameCStr() const {
 }
 
 // static
-Handle<String> SharedFunctionInfo::DebugName(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+ExplicitHandle<String> SharedFunctionInfo::DebugName(
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared) {
 #if V8_ENABLE_WEBASSEMBLY
   if (shared->HasWasmExportedFunctionData()) {
     return isolate->factory()
@@ -391,15 +391,15 @@ void SharedFunctionInfo::DiscardCompiledMetadata(
 
 // static
 void SharedFunctionInfo::DiscardCompiled(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared_info) {
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared_info) {
   DCHECK(shared_info->CanDiscardCompiled());
 
-  Handle<String> inferred_name_val =
+  ExplicitHandle<String> inferred_name_val =
       handle(shared_info->inferred_name(), isolate);
   int start_position = shared_info->StartPosition();
   int end_position = shared_info->EndPosition();
 
-  MaybeHandle<UncompiledData> data;
+  MaybeExplicitHandle<UncompiledData> data;
   if (!shared_info->HasUncompiledDataWithPreparseData()) {
     // Create a new UncompiledData, without pre-parsed scope.
     data = isolate->factory()->NewUncompiledDataWithoutPreparseData(
@@ -427,38 +427,38 @@ void SharedFunctionInfo::DiscardCompiled(
 }
 
 // static
-Handle<Object> SharedFunctionInfo::GetSourceCode(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+ExplicitHandle<Object> SharedFunctionInfo::GetSourceCode(
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared) {
   if (!shared->HasSourceCode()) return isolate->factory()->undefined_value();
-  Handle<String> source(String::cast(Script::cast(shared->script())->source()),
+  ExplicitHandle<String> source(String::cast(Script::cast(shared->script())->source()),
                         isolate);
   return isolate->factory()->NewSubString(source, shared->StartPosition(),
                                           shared->EndPosition());
 }
 
 // static
-Handle<Object> SharedFunctionInfo::GetSourceCodeHarmony(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+ExplicitHandle<Object> SharedFunctionInfo::GetSourceCodeHarmony(
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared) {
   if (!shared->HasSourceCode()) return isolate->factory()->undefined_value();
-  Handle<String> script_source(
+  ExplicitHandle<String> script_source(
       String::cast(Script::cast(shared->script())->source()), isolate);
   int start_pos = shared->function_token_position();
   DCHECK_NE(start_pos, kNoSourcePosition);
-  Handle<String> source = isolate->factory()->NewSubString(
+  ExplicitHandle<String> source = isolate->factory()->NewSubString(
       script_source, start_pos, shared->EndPosition());
   if (!shared->is_wrapped()) return source;
 
   DCHECK(!shared->name_should_print_as_anonymous());
   IncrementalStringBuilder builder(isolate);
   builder.AppendCStringLiteral("function ");
-  builder.AppendString(Handle<String>(shared->Name(), isolate));
+  builder.AppendString(ExplicitHandle<String>(shared->Name(), isolate));
   builder.AppendCharacter('(');
-  Handle<FixedArray> args(Script::cast(shared->script())->wrapped_arguments(),
+  ExplicitHandle<FixedArray> args(Script::cast(shared->script())->wrapped_arguments(),
                           isolate);
   int argc = args->length();
   for (int i = 0; i < argc; i++) {
     if (i > 0) builder.AppendCStringLiteral(", ");
-    builder.AppendString(Handle<String>(String::cast(args->get(i)), isolate));
+    builder.AppendString(ExplicitHandle<String>(String::cast(args->get(i)), isolate));
   }
   builder.AppendCStringLiteral(") {\n");
   builder.AppendString(source);
@@ -525,7 +525,7 @@ void SharedFunctionInfo::DisableOptimization(Isolate* isolate,
 // static
 template <typename IsolateT>
 void SharedFunctionInfo::InitFromFunctionLiteral(
-    IsolateT* isolate, Handle<SharedFunctionInfo> shared_info,
+    IsolateT* isolate, ExplicitHandle<SharedFunctionInfo> shared_info,
     FunctionLiteral* lit, bool is_toplevel) {
   DCHECK(!IsScopeInfo(shared_info->name_or_scope_info(kAcquireLoad)));
   {
@@ -591,13 +591,13 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
 
 template <typename IsolateT>
 void SharedFunctionInfo::CreateAndSetUncompiledData(
-    IsolateT* isolate, Handle<SharedFunctionInfo> shared_info,
+    IsolateT* isolate, ExplicitHandle<SharedFunctionInfo> shared_info,
     FunctionLiteral* lit) {
   DCHECK(!shared_info->HasUncompiledData());
-  Handle<UncompiledData> data;
+  ExplicitHandle<UncompiledData> data;
   ProducedPreparseData* scope_data = lit->produced_preparse_data();
   if (scope_data != nullptr) {
-    Handle<PreparseData> preparse_data = scope_data->Serialize(isolate);
+    ExplicitHandle<PreparseData> preparse_data = scope_data->Serialize(isolate);
 
     if (lit->should_parallel_compile()) {
       data = isolate->factory()->NewUncompiledDataWithPreparseDataAndJob(
@@ -625,20 +625,20 @@ void SharedFunctionInfo::CreateAndSetUncompiledData(
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
     InitFromFunctionLiteral<Isolate>(Isolate* isolate,
-                                     Handle<SharedFunctionInfo> shared_info,
+                                     ExplicitHandle<SharedFunctionInfo> shared_info,
                                      FunctionLiteral* lit, bool is_toplevel);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
     InitFromFunctionLiteral<LocalIsolate>(
-        LocalIsolate* isolate, Handle<SharedFunctionInfo> shared_info,
+        LocalIsolate* isolate, ExplicitHandle<SharedFunctionInfo> shared_info,
         FunctionLiteral* lit, bool is_toplevel);
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
     CreateAndSetUncompiledData<Isolate>(Isolate* isolate,
-                                        Handle<SharedFunctionInfo> shared_info,
+                                        ExplicitHandle<SharedFunctionInfo> shared_info,
                                         FunctionLiteral* lit);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
     CreateAndSetUncompiledData<LocalIsolate>(
-        LocalIsolate* isolate, Handle<SharedFunctionInfo> shared_info,
+        LocalIsolate* isolate, ExplicitHandle<SharedFunctionInfo> shared_info,
         FunctionLiteral* lit);
 
 uint16_t SharedFunctionInfo::get_property_estimate_from_literal(
@@ -784,7 +784,7 @@ void SharedFunctionInfo::UpdateFromFunctionLiteralForLiveEdit(
 
 // static
 void SharedFunctionInfo::EnsureBytecodeArrayAvailable(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared_info,
     IsCompiledScope* is_compiled_scope, CreateSourcePositions flag) {
   if (!shared_info->HasBytecodeArray()) {
     if (!Compiler::Compile(isolate, shared_info, Compiler::CLEAR_EXCEPTION,
@@ -799,19 +799,19 @@ void SharedFunctionInfo::EnsureBytecodeArrayAvailable(
 
 // static
 void SharedFunctionInfo::EnsureSourcePositionsAvailable(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared_info) {
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared_info) {
   if (shared_info->CanCollectSourcePosition(isolate)) {
     Compiler::CollectSourcePositions(isolate, shared_info);
   }
 }
 
 // static
-void SharedFunctionInfo::InstallDebugBytecode(Handle<SharedFunctionInfo> shared,
+void SharedFunctionInfo::InstallDebugBytecode(ExplicitHandle<SharedFunctionInfo> shared,
                                               Isolate* isolate) {
   DCHECK(shared->HasBytecodeArray());
-  Handle<BytecodeArray> original_bytecode_array(
+  ExplicitHandle<BytecodeArray> original_bytecode_array(
       shared->GetBytecodeArray(isolate), isolate);
-  Handle<BytecodeArray> debug_bytecode_array =
+  ExplicitHandle<BytecodeArray> debug_bytecode_array =
       isolate->factory()->CopyBytecodeArray(original_bytecode_array);
 
   {

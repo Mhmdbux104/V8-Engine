@@ -79,50 +79,50 @@ bool SourceTextModuleInfo::Equals(SourceTextModuleInfo other) const {
 #endif
 
 struct ModuleHandleHash {
-  V8_INLINE size_t operator()(Handle<Module> module) const {
+  V8_INLINE size_t operator()(ExplicitHandle<Module> module) const {
     return module->hash();
   }
 };
 
 struct ModuleHandleEqual {
-  V8_INLINE bool operator()(Handle<Module> lhs, Handle<Module> rhs) const {
+  V8_INLINE bool operator()(ExplicitHandle<Module> lhs, ExplicitHandle<Module> rhs) const {
     return *lhs == *rhs;
   }
 };
 
 class UnorderedModuleSet
-    : public std::unordered_set<Handle<Module>, ModuleHandleHash,
+    : public std::unordered_set<ExplicitHandle<Module>, ModuleHandleHash,
                                 ModuleHandleEqual,
-                                ZoneAllocator<Handle<Module>>> {
+                                ZoneAllocator<ExplicitHandle<Module>>> {
  public:
   explicit UnorderedModuleSet(Zone* zone)
-      : std::unordered_set<Handle<Module>, ModuleHandleHash, ModuleHandleEqual,
-                           ZoneAllocator<Handle<Module>>>(
+      : std::unordered_set<ExplicitHandle<Module>, ModuleHandleHash, ModuleHandleEqual,
+                           ZoneAllocator<ExplicitHandle<Module>>>(
             2 /* bucket count */, ModuleHandleHash(), ModuleHandleEqual(),
-            ZoneAllocator<Handle<Module>>(zone)) {}
+            ZoneAllocator<ExplicitHandle<Module>>(zone)) {}
 };
 
-Handle<SourceTextModule> SourceTextModule::GetCycleRoot(
+ExplicitHandle<SourceTextModule> SourceTextModule::GetCycleRoot(
     Isolate* isolate) const {
   CHECK_GE(status(), kEvaluated);
   DCHECK(!IsTheHole(cycle_root(), isolate));
-  Handle<SourceTextModule> root(SourceTextModule::cast(cycle_root()), isolate);
+  ExplicitHandle<SourceTextModule> root(SourceTextModule::cast(cycle_root()), isolate);
   return root;
 }
 
 void SourceTextModule::AddAsyncParentModule(Isolate* isolate,
-                                            Handle<SourceTextModule> module,
-                                            Handle<SourceTextModule> parent) {
-  Handle<ArrayList> async_parent_modules(module->async_parent_modules(),
+                                            ExplicitHandle<SourceTextModule> module,
+                                            ExplicitHandle<SourceTextModule> parent) {
+  ExplicitHandle<ArrayList> async_parent_modules(module->async_parent_modules(),
                                          isolate);
-  Handle<ArrayList> new_array_list =
+  ExplicitHandle<ArrayList> new_array_list =
       ArrayList::Add(isolate, async_parent_modules, parent);
   module->set_async_parent_modules(*new_array_list);
 }
 
-Handle<SourceTextModule> SourceTextModule::GetAsyncParentModule(
+ExplicitHandle<SourceTextModule> SourceTextModule::GetAsyncParentModule(
     Isolate* isolate, int index) {
-  Handle<SourceTextModule> module(
+  ExplicitHandle<SourceTextModule> module(
       SourceTextModule::cast(async_parent_modules()->Get(index)), isolate);
   return module;
 }

@@ -32,7 +32,7 @@
 namespace v8 {
 namespace internal {
 
-Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
+DirectHandle<String> String::SlowFlatten(Isolate* isolate, DirectHandle<ConsString> cons,
                                    AllocationType allocation) {
   DCHECK_NE(cons->second()->length(), 0);
   DCHECK(!Object::InSharedHeap(*cons));
@@ -56,9 +56,9 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     allocation =
         ObjectInYoungGeneration(*cons) ? allocation : AllocationType::kOld;
   }
-  Handle<SeqString> result;
+  DirectHandle<SeqString> result;
   if (cons->IsOneByteRepresentation()) {
-    Handle<SeqOneByteString> flat =
+    DirectHandle<SeqOneByteString> flat =
         isolate->factory()
             ->NewRawOneByteString(length, allocation)
             .ToHandleChecked();
@@ -74,7 +74,7 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     WriteToFlat(*cons, flat->GetChars(no_gc), 0, length);
     result = flat;
   } else {
-    Handle<SeqTwoByteString> flat =
+    DirectHandle<SeqTwoByteString> flat =
         isolate->factory()
             ->NewRawTwoByteString(length, allocation)
             .ToHandleChecked();
@@ -100,9 +100,9 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
   return result;
 }
 
-Handle<String> String::SlowShare(Isolate* isolate, Handle<String> source) {
+DirectHandle<String> String::SlowShare(Isolate* isolate, DirectHandle<String> source) {
   DCHECK(v8_flags.shared_string_table);
-  Handle<String> flat = Flatten(isolate, source, AllocationType::kSharedOld);
+  DirectHandle<String> flat = Flatten(isolate, source, AllocationType::kSharedOld);
 
   // Do not recursively call Share, so directly compute the sharing strategy for
   // the flat string, which could already be a copy or an existing string from
@@ -123,13 +123,13 @@ Handle<String> String::SlowShare(Isolate* isolate, Handle<String> source) {
 
   int length = flat->length();
   if (flat->IsOneByteRepresentation()) {
-    Handle<SeqOneByteString> copy =
+    DirectHandle<SeqOneByteString> copy =
         isolate->factory()->NewRawSharedOneByteString(length).ToHandleChecked();
     DisallowGarbageCollection no_gc;
     WriteToFlat(*flat, copy->GetChars(no_gc), 0, length);
     return copy;
   }
-  Handle<SeqTwoByteString> copy =
+  DirectHandle<SeqTwoByteString> copy =
       isolate->factory()->NewRawSharedTwoByteString(length).ToHandleChecked();
   DisallowGarbageCollection no_gc;
   WriteToFlat(*flat, copy->GetChars(no_gc), 0, length);
@@ -731,7 +731,7 @@ int ParseDecimalInteger(const uint8_t* s, int from, int to) {
 }  // namespace
 
 // static
-Handle<Object> String::ToNumber(Isolate* isolate, Handle<String> subject) {
+DirectHandle<Object> String::ToNumber(Isolate* isolate, DirectHandle<String> subject) {
   // Flatten {subject} string first.
   subject = String::Flatten(isolate, subject);
 
@@ -748,7 +748,7 @@ Handle<Object> String::ToNumber(Isolate* isolate, Handle<String> subject) {
 
     DisallowGarbageCollection no_gc;
     uint8_t const* data =
-        Handle<SeqOneByteString>::cast(subject)->GetChars(no_gc);
+        DirectHandle<SeqOneByteString>::cast(subject)->GetChars(no_gc);
     bool minus = (data[0] == '-');
     int start_pos = (minus ? 1 : 0);
 
@@ -1017,8 +1017,8 @@ static void CalculateLineEndsImpl(
 }
 
 template <typename IsolateT>
-Handle<FixedArray> String::CalculateLineEnds(IsolateT* isolate,
-                                             Handle<String> src,
+DirectHandle<FixedArray> String::CalculateLineEnds(IsolateT* isolate,
+                                             DirectHandle<String> src,
                                              bool include_ending_line) {
   src = Flatten(isolate, src);
   // Rough estimate of line count based on a roughly estimated average
@@ -1040,7 +1040,7 @@ Handle<FixedArray> String::CalculateLineEnds(IsolateT* isolate,
     }
   }
   int line_count = static_cast<int>(line_ends.size());
-  Handle<FixedArray> array =
+  DirectHandle<FixedArray> array =
       isolate->factory()->NewFixedArray(line_count, AllocationType::kOld);
   {
     DisallowGarbageCollection no_gc;
@@ -1052,11 +1052,11 @@ Handle<FixedArray> String::CalculateLineEnds(IsolateT* isolate,
   return array;
 }
 
-template Handle<FixedArray> String::CalculateLineEnds(Isolate* isolate,
-                                                      Handle<String> src,
+template DirectHandle<FixedArray> String::CalculateLineEnds(Isolate* isolate,
+                                                      DirectHandle<String> src,
                                                       bool include_ending_line);
-template Handle<FixedArray> String::CalculateLineEnds(LocalIsolate* isolate,
-                                                      Handle<String> src,
+template DirectHandle<FixedArray> String::CalculateLineEnds(LocalIsolate* isolate,
+                                                      DirectHandle<String> src,
                                                       bool include_ending_line);
 
 bool String::SlowEquals(String other) const {
@@ -1128,8 +1128,8 @@ bool String::SlowEquals(
 }
 
 // static
-bool String::SlowEquals(Isolate* isolate, Handle<String> one,
-                        Handle<String> two) {
+bool String::SlowEquals(Isolate* isolate, DirectHandle<String> one,
+                        DirectHandle<String> two) {
   // Fast check: negative check with lengths.
   const int one_length = one->length();
   if (one_length != two->length()) return false;
@@ -1197,8 +1197,8 @@ bool String::SlowEquals(Isolate* isolate, Handle<String> one,
 }
 
 // static
-ComparisonResult String::Compare(Isolate* isolate, Handle<String> x,
-                                 Handle<String> y) {
+ComparisonResult String::Compare(Isolate* isolate, DirectHandle<String> x,
+                                 DirectHandle<String> y) {
   // A few fast case tests before we flatten.
   if (x.is_identical_to(y)) {
     return ComparisonResult::kEqual;
@@ -1270,19 +1270,19 @@ uint32_t ToValidIndex(String str, Object number) {
 
 }  // namespace
 
-Object String::IndexOf(Isolate* isolate, Handle<Object> receiver,
-                       Handle<Object> search, Handle<Object> position) {
+Object String::IndexOf(Isolate* isolate, DirectHandle<Object> receiver,
+                       DirectHandle<Object> search, DirectHandle<Object> position) {
   if (IsNullOrUndefined(*receiver, isolate)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kCalledOnNullOrUndefined,
                               isolate->factory()->NewStringFromAsciiChecked(
                                   "String.prototype.indexOf")));
   }
-  Handle<String> receiver_string;
+  DirectHandle<String> receiver_string;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver_string,
                                      Object::ToString(isolate, receiver));
 
-  Handle<String> search_string;
+  DirectHandle<String> search_string;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, search_string,
                                      Object::ToString(isolate, search));
 
@@ -1309,8 +1309,8 @@ int SearchString(Isolate* isolate, String::FlatContent receiver_content,
 
 }  // namespace
 
-int String::IndexOf(Isolate* isolate, Handle<String> receiver,
-                    Handle<String> search, int start_index) {
+int String::IndexOf(Isolate* isolate, DirectHandle<String> receiver,
+                    DirectHandle<String> search, int start_index) {
   DCHECK_LE(0, start_index);
   DCHECK(start_index <= receiver->length());
 
@@ -1339,8 +1339,8 @@ int String::IndexOf(Isolate* isolate, Handle<String> receiver,
                                         start_index);
 }
 
-MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
-                                            Handle<String> replacement,
+MaybeDirectHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
+                                            DirectHandle<String> replacement,
                                             int start_index) {
   DCHECK_GE(start_index, 0);
 
@@ -1351,7 +1351,7 @@ MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
 
   replacement = String::Flatten(isolate, replacement);
 
-  Handle<String> dollar_string =
+  DirectHandle<String> dollar_string =
       factory->LookupSingleCharacterStringFromCode('$');
   int next_dollar_ix =
       String::IndexOf(isolate, replacement, dollar_string, start_index);
@@ -1423,7 +1423,7 @@ MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
         }
 
         bool capture_exists;
-        Handle<String> capture;
+        DirectHandle<String> capture;
         ASSIGN_RETURN_ON_EXCEPTION(
             isolate, capture, match->GetCapture(scaled_index, &capture_exists),
             String);
@@ -1440,7 +1440,7 @@ MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
           break;
         }
 
-        Handle<String> bracket_string =
+        DirectHandle<String> bracket_string =
             factory->LookupSingleCharacterStringFromCode('>');
         const int closing_bracket_ix =
             String::IndexOf(isolate, replacement, bracket_string, peek_ix + 1);
@@ -1452,9 +1452,9 @@ MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
           break;
         }
 
-        Handle<String> capture_name =
+        DirectHandle<String> capture_name =
             factory->NewSubString(replacement, peek_ix + 1, closing_bracket_ix);
-        Handle<String> capture;
+        DirectHandle<String> capture;
         CaptureState capture_state;
         ASSIGN_RETURN_ON_EXCEPTION(
             isolate, capture,
@@ -1536,19 +1536,19 @@ int StringMatchBackwards(base::Vector<const schar> subject,
 
 }  // namespace
 
-Object String::LastIndexOf(Isolate* isolate, Handle<Object> receiver,
-                           Handle<Object> search, Handle<Object> position) {
+Object String::LastIndexOf(Isolate* isolate, DirectHandle<Object> receiver,
+                           DirectHandle<Object> search, DirectHandle<Object> position) {
   if (IsNullOrUndefined(*receiver, isolate)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kCalledOnNullOrUndefined,
                               isolate->factory()->NewStringFromAsciiChecked(
                                   "String.prototype.lastIndexOf")));
   }
-  Handle<String> receiver_string;
+  DirectHandle<String> receiver_string;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver_string,
                                      Object::ToString(isolate, receiver));
 
-  Handle<String> search_string;
+  DirectHandle<String> search_string;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, search_string,
                                      Object::ToString(isolate, search));
 
@@ -1635,7 +1635,7 @@ bool IsIdentifierVector(base::Vector<Char> vec) {
 }  // namespace
 
 // static
-bool String::IsIdentifier(Isolate* isolate, Handle<String> str) {
+bool String::IsIdentifier(Isolate* isolate, DirectHandle<String> str) {
   str = String::Flatten(isolate, str);
   DisallowGarbageCollection no_gc;
   String::FlatContent flat = str->GetFlatContent(no_gc);
@@ -1775,7 +1775,7 @@ void String::PrintOn(std::ostream& ostream) {
   }
 }
 
-Handle<String> SeqString::Truncate(Isolate* isolate, Handle<SeqString> string,
+DirectHandle<String> SeqString::Truncate(Isolate* isolate, DirectHandle<SeqString> string,
                                    int new_length) {
   if (new_length == 0) return string->GetReadOnlyRoots().empty_string_handle();
 
@@ -1903,7 +1903,7 @@ int ExternalString::ExternalPayloadSize() const {
   return length() * length_multiplier;
 }
 
-FlatStringReader::FlatStringReader(Isolate* isolate, Handle<String> str)
+FlatStringReader::FlatStringReader(Isolate* isolate, DirectHandle<String> str)
     : Relocatable(isolate), str_(str), length_(str->length()) {
 #if DEBUG
   // Check that this constructor is called only from the main thread.

@@ -19,12 +19,12 @@ FieldType FieldType::None() { return FieldType(Smi::FromInt(2).ptr()); }
 FieldType FieldType::Any() { return FieldType(Smi::FromInt(1).ptr()); }
 
 // static
-Handle<FieldType> FieldType::None(Isolate* isolate) {
+DirectHandle<FieldType> FieldType::None(Isolate* isolate) {
   return handle(None(), isolate);
 }
 
 // static
-Handle<FieldType> FieldType::Any(Isolate* isolate) {
+DirectHandle<FieldType> FieldType::Any(Isolate* isolate) {
   return handle(Any(), isolate);
 }
 
@@ -32,7 +32,7 @@ Handle<FieldType> FieldType::Any(Isolate* isolate) {
 FieldType FieldType::Class(Map map) { return FieldType::cast(map); }
 
 // static
-Handle<FieldType> FieldType::Class(Handle<Map> map, Isolate* isolate) {
+DirectHandle<FieldType> FieldType::Class(DirectHandle<Map> map, Isolate* isolate) {
   return handle(Class(*map), isolate);
 }
 
@@ -72,7 +72,7 @@ bool FieldType::Equals(FieldType other) const {
   return false;
 }
 
-bool FieldType::NowIs(Handle<FieldType> other) const { return NowIs(*other); }
+bool FieldType::NowIs(DirectHandle<FieldType> other) const { return NowIs(*other); }
 
 void FieldType::PrintTo(std::ostream& os) const {
   if (IsAny(*this)) {

@@ -103,7 +103,7 @@ inline constexpr uint16_t ToLatin1Upper(uint16_t ch) {
 
 template <typename Char>
 bool ToUpperFastASCII(base::Vector<const Char> src,
-                      Handle<SeqOneByteString> result) {
+                      DirectHandle<SeqOneByteString> result) {
   // Do a faster loop for the case where all the characters are ASCII.
   uint16_t ored = 0;
   int32_t index = 0;
@@ -145,7 +145,7 @@ bool ToUpperOneByte(base::Vector<const Char> src, uint8_t* dest,
 
 template <typename Char>
 void ToUpperWithSharpS(base::Vector<const Char> src,
-                       Handle<SeqOneByteString> result) {
+                       DirectHandle<SeqOneByteString> result) {
   int32_t dest_index = 0;
   for (auto it = src.begin(); it != src.end(); ++it) {
     uint16_t ch = static_cast<uint16_t>(*it);
@@ -184,10 +184,10 @@ const UChar* GetUCharBufferFromFlat(const String::FlatContent& flat,
 }
 
 template <typename T>
-MaybeHandle<T> New(Isolate* isolate, Handle<JSFunction> constructor,
-                   Handle<Object> locales, Handle<Object> options,
+MaybeDirectHandle<T> New(Isolate* isolate, DirectHandle<JSFunction> constructor,
+                   DirectHandle<Object> locales, DirectHandle<Object> options,
                    const char* method_name) {
-  Handle<Map> map;
+  DirectHandle<Map> map;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, map,
       JSFunction::GetDerivedMap(isolate, constructor, constructor), T);
@@ -198,7 +198,7 @@ MaybeHandle<T> New(Isolate* isolate, Handle<JSFunction> constructor,
 const uint8_t* Intl::ToLatin1LowerTable() { return &kToLower[0]; }
 
 icu::UnicodeString Intl::ToICUUnicodeString(Isolate* isolate,
-                                            Handle<String> string, int offset) {
+                                            DirectHandle<String> string, int offset) {
   DCHECK(string->IsFlat());
   DisallowGarbageCollection no_gc;
   std::unique_ptr<base::uc16[]> sap;
@@ -221,7 +221,7 @@ icu::UnicodeString Intl::ToICUUnicodeString(Isolate* isolate,
 
 namespace {
 
-icu::StringPiece ToICUStringPiece(Isolate* isolate, Handle<String> string,
+icu::StringPiece ToICUStringPiece(Isolate* isolate, DirectHandle<String> string,
                                   int offset = 0) {
   DCHECK(string->IsFlat());
   DisallowGarbageCollection no_gc;
@@ -239,13 +239,13 @@ icu::StringPiece ToICUStringPiece(Isolate* isolate, Handle<String> string,
   return icu::StringPiece(char_buffer + offset, length - offset);
 }
 
-MaybeHandle<String> LocaleConvertCase(Isolate* isolate, Handle<String> s,
+MaybeDirectHandle<String> LocaleConvertCase(Isolate* isolate, DirectHandle<String> s,
                                       bool is_to_upper, const char* lang) {
   auto case_converter = is_to_upper ? u_strToUpper : u_strToLower;
   int32_t src_length = s->length();
   int32_t dest_length = src_length;
   UErrorCode status;
-  Handle<SeqTwoByteString> result;
+  DirectHandle<SeqTwoByteString> result;
   std::unique_ptr<base::uc16[]> sap;
 
   if (dest_length == 0) return ReadOnlyRoots(isolate).empty_string_handle();
@@ -333,7 +333,7 @@ String Intl::ConvertOneByteToLower(String src, String dst) {
   return dst;
 }
 
-MaybeHandle<String> Intl::ConvertToLower(Isolate* isolate, Handle<String> s) {
+MaybeDirectHandle<String> Intl::ConvertToLower(Isolate* isolate, DirectHandle<String> s) {
   if (!s->IsOneByteRepresentation()) {
     // Use a slower implementation for strings with characters beyond U+00FF.
     return LocaleConvertCase(isolate, s, false, "");
@@ -358,16 +358,16 @@ MaybeHandle<String> Intl::ConvertToLower(Isolate* isolate, Handle<String> s) {
     if (is_lower_ascii) return s;
   }
 
-  Handle<SeqOneByteString> result =
+  DirectHandle<SeqOneByteString> result =
       isolate->factory()->NewRawOneByteString(length).ToHandleChecked();
 
-  return Handle<String>(Intl::ConvertOneByteToLower(*s, *result), isolate);
+  return DirectHandle<String>(Intl::ConvertOneByteToLower(*s, *result), isolate);
 }
 
-MaybeHandle<String> Intl::ConvertToUpper(Isolate* isolate, Handle<String> s) {
+MaybeDirectHandle<String> Intl::ConvertToUpper(Isolate* isolate, DirectHandle<String> s) {
   int32_t length = s->length();
   if (s->IsOneByteRepresentation() && length > 0) {
-    Handle<SeqOneByteString> result =
+    DirectHandle<SeqOneByteString> result =
         isolate->factory()->NewRawOneByteString(length).ToHandleChecked();
 
     DCHECK(s->IsFlat());
@@ -461,13 +461,13 @@ Maybe<icu::Locale> CreateICULocale(const std::string& bcp47_locale) {
 
 // static
 
-MaybeHandle<String> Intl::ToString(Isolate* isolate,
+MaybeDirectHandle<String> Intl::ToString(Isolate* isolate,
                                    const icu::UnicodeString& string) {
   return isolate->factory()->NewStringFromTwoByte(base::Vector<const uint16_t>(
       reinterpret_cast<const uint16_t*>(string.getBuffer()), string.length()));
 }
 
-MaybeHandle<String> Intl::ToString(Isolate* isolate,
+MaybeDirectHandle<String> Intl::ToString(Isolate* isolate,
                                    const icu::UnicodeString& string,
                                    int32_t begin, int32_t end) {
   return Intl::ToString(isolate, string.tempSubStringBetween(begin, end));
@@ -475,16 +475,16 @@ MaybeHandle<String> Intl::ToString(Isolate* isolate,
 
 namespace {
 
-Handle<JSObject> InnerAddElement(Isolate* isolate, Handle<JSArray> array,
-                                 int index, Handle<String> field_type_string,
-                                 Handle<String> value) {
+DirectHandle<JSObject> InnerAddElement(Isolate* isolate, DirectHandle<JSArray> array,
+                                 int index, DirectHandle<String> field_type_string,
+                                 DirectHandle<String> value) {
   // let element = $array[$index] = {
   //   type: $field_type_string,
   //   value: $value
   // }
   // return element;
   Factory* factory = isolate->factory();
-  Handle<JSObject> element = factory->NewJSObject(isolate->object_function());
+  DirectHandle<JSObject> element = factory->NewJSObject(isolate->object_function());
   JSObject::AddProperty(isolate, element, factory->type_string(),
                         field_type_string, NONE);
 
@@ -500,21 +500,21 @@ Handle<JSObject> InnerAddElement(Isolate* isolate, Handle<JSArray> array,
 
 }  // namespace
 
-void Intl::AddElement(Isolate* isolate, Handle<JSArray> array, int index,
-                      Handle<String> field_type_string, Handle<String> value) {
+void Intl::AddElement(Isolate* isolate, DirectHandle<JSArray> array, int index,
+                      DirectHandle<String> field_type_string, DirectHandle<String> value) {
   // Same as $array[$index] = {type: $field_type_string, value: $value};
   InnerAddElement(isolate, array, index, field_type_string, value);
 }
 
-void Intl::AddElement(Isolate* isolate, Handle<JSArray> array, int index,
-                      Handle<String> field_type_string, Handle<String> value,
-                      Handle<String> additional_property_name,
-                      Handle<String> additional_property_value) {
+void Intl::AddElement(Isolate* isolate, DirectHandle<JSArray> array, int index,
+                      DirectHandle<String> field_type_string, DirectHandle<String> value,
+                      DirectHandle<String> additional_property_name,
+                      DirectHandle<String> additional_property_value) {
   // Same as $array[$index] = {
   //   type: $field_type_string, value: $value,
   //   $additional_property_name: $additional_property_value
   // }
-  Handle<JSObject> element =
+  DirectHandle<JSObject> element =
       InnerAddElement(isolate, array, index, field_type_string, value);
   JSObject::AddProperty(isolate, element, additional_property_name,
                         additional_property_value, NONE);
@@ -614,11 +614,11 @@ Maybe<std::string> Intl::ToLanguageTag(const icu::Locale& locale) {
 }
 
 // See ecma402/#legacy-constructor.
-MaybeHandle<Object> Intl::LegacyUnwrapReceiver(Isolate* isolate,
-                                               Handle<JSReceiver> receiver,
-                                               Handle<JSFunction> constructor,
+MaybeDirectHandle<Object> Intl::LegacyUnwrapReceiver(Isolate* isolate,
+                                               DirectHandle<JSReceiver> receiver,
+                                               DirectHandle<JSFunction> constructor,
                                                bool has_initialized_slot) {
-  Handle<Object> obj_ordinary_has_instance;
+  DirectHandle<Object> obj_ordinary_has_instance;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, obj_ordinary_has_instance,
       Object::OrdinaryHasInstance(isolate, constructor, receiver), Object);
@@ -629,7 +629,7 @@ MaybeHandle<Object> Intl::LegacyUnwrapReceiver(Isolate* isolate,
   //    and ? OrdinaryHasInstance(constructor, receiver) is true, then
   if (!has_initialized_slot && ordinary_has_instance) {
     // 2. a. Let new_receiver be ? Get(receiver, %Intl%.[[FallbackSymbol]]).
-    Handle<Object> new_receiver;
+    DirectHandle<Object> new_receiver;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, new_receiver,
         JSReceiver::GetProperty(isolate, receiver,
@@ -740,8 +740,8 @@ Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
 }
 
 Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
-                                           Handle<Object> locale_in) {
-  Handle<String> locale_str;
+                                           DirectHandle<Object> locale_in) {
+  DirectHandle<String> locale_str;
   // This does part of the validity checking spec'ed in CanonicalizeLocaleList:
   // 7c ii. If Type(kValue) is not String or Object, throw a TypeError
   // exception.
@@ -750,7 +750,7 @@ Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
   // RangeError exception.
 
   if (IsString(*locale_in)) {
-    locale_str = Handle<String>::cast(locale_in);
+    locale_str = DirectHandle<String>::cast(locale_in);
   } else if (IsJSReceiver(*locale_in)) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, locale_str,
                                      Object::ToString(isolate, locale_in),
@@ -773,7 +773,7 @@ Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
 }  // anonymous namespace
 
 Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
-    Isolate* isolate, Handle<Object> locales, bool only_return_one_result) {
+    Isolate* isolate, DirectHandle<Object> locales, bool only_return_one_result) {
   // 1. If locales is undefined, then
   if (IsUndefined(*locales, isolate)) {
     // 1a. Return a new empty List.
@@ -787,7 +787,7 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
     // Since this value came from JSLocale, which is already went though the
     // CanonializeLanguageTag process once, therefore there are no need to
     // call CanonializeLanguageTag again.
-    seen.push_back(JSLocale::ToString(Handle<JSLocale>::cast(locales)));
+    seen.push_back(JSLocale::ToString(DirectHandle<JSLocale>::cast(locales)));
     return Just(seen);
   }
   if (IsString(*locales)) {
@@ -803,12 +803,12 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
   }
   // 4. Else,
   // 4a. Let O be ? ToObject(locales).
-  Handle<JSReceiver> o;
+  DirectHandle<JSReceiver> o;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, o,
                                    Object::ToObject(isolate, locales),
                                    Nothing<std::vector<std::string>>());
   // 5. Let len be ? ToLength(? Get(O, "length")).
-  Handle<Object> length_obj;
+  DirectHandle<Object> length_obj;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, length_obj,
                                    Object::GetLengthFromArrayLike(isolate, o),
                                    Nothing<std::vector<std::string>>());
@@ -830,7 +830,7 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
     // 7c. If kPresent is true, then
     if (!maybe_found.FromJust()) continue;
     // 7c i. Let kValue be ? Get(O, Pk).
-    Handle<Object> k_value;
+    DirectHandle<Object> k_value;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, k_value, Object::GetProperty(&it),
                                      Nothing<std::vector<std::string>>());
     // 7c ii. If Type(kValue) is not String or Object, throw a TypeError
@@ -840,7 +840,7 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
     std::string canonicalized_tag;
     if (IsJSLocale(*k_value)) {
       // 7c iii. 1. Let tag be kValue.[[Locale]].
-      canonicalized_tag = JSLocale::ToString(Handle<JSLocale>::cast(k_value));
+      canonicalized_tag = JSLocale::ToString(DirectHandle<JSLocale>::cast(k_value));
       // 7c iv. Else,
     } else {
       // 7c iv 1. Let tag be ? ToString(kValue).
@@ -866,13 +866,13 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
 
 // ecma402 #sup-string.prototype.tolocalelowercase
 // ecma402 #sup-string.prototype.tolocaleuppercase
-MaybeHandle<String> Intl::StringLocaleConvertCase(Isolate* isolate,
-                                                  Handle<String> s,
+MaybeDirectHandle<String> Intl::StringLocaleConvertCase(Isolate* isolate,
+                                                  DirectHandle<String> s,
                                                   bool to_upper,
-                                                  Handle<Object> locales) {
+                                                  DirectHandle<Object> locales) {
   std::vector<std::string> requested_locales;
   if (!CanonicalizeLocaleList(isolate, locales, true).To(&requested_locales)) {
-    return MaybeHandle<String>();
+    return MaybeDirectHandle<String>();
   }
   std::string requested_locale = requested_locales.size() == 0
                                      ? isolate->DefaultLocale()
@@ -915,7 +915,7 @@ MaybeHandle<String> Intl::StringLocaleConvertCase(Isolate* isolate,
 // static
 template <class IsolateT>
 Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
-    IsolateT* isolate, Handle<Object> locales, Handle<Object> options) {
+    IsolateT* isolate, DirectHandle<Object> locales, DirectHandle<Object> options) {
   if (!IsUndefined(*options, isolate)) {
     return CompareStringsOptions::kNone;
   }
@@ -947,7 +947,7 @@ Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
 
   if (!IsString(*locales)) return CompareStringsOptions::kNone;
 
-  Handle<String> locales_string = Handle<String>::cast(locales);
+  DirectHandle<String> locales_string = DirectHandle<String>::cast(locales);
   for (const char* fast_locale : kFastLocales) {
     if (locales_string->IsEqualTo(base::CStrVector(fast_locale), isolate)) {
       return CompareStringsOptions::kTryFastPath;
@@ -959,13 +959,13 @@ Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
 
 // Instantiations.
 template Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
-    Isolate*, Handle<Object>, Handle<Object>);
+    Isolate*, DirectHandle<Object>, DirectHandle<Object>);
 template Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
-    LocalIsolate*, Handle<Object>, Handle<Object>);
+    LocalIsolate*, DirectHandle<Object>, DirectHandle<Object>);
 
 base::Optional<int> Intl::StringLocaleCompare(
-    Isolate* isolate, Handle<String> string1, Handle<String> string2,
-    Handle<Object> locales, Handle<Object> options, const char* method_name) {
+    Isolate* isolate, DirectHandle<String> string1, DirectHandle<String> string2,
+    DirectHandle<Object> locales, DirectHandle<Object> options, const char* method_name) {
   // We only cache the instance when locales is a string/undefined and
   // options is undefined, as that is the only case when the specified
   // side-effects of examining those arguments are unobservable.
@@ -988,13 +988,13 @@ base::Optional<int> Intl::StringLocaleCompare(
     }
   }
 
-  Handle<JSFunction> constructor = Handle<JSFunction>(
+  DirectHandle<JSFunction> constructor = DirectHandle<JSFunction>(
       JSFunction::cast(
           isolate->context()->native_context()->intl_collator_function()),
       isolate);
 
-  Handle<JSCollator> collator;
-  MaybeHandle<JSCollator> maybe_collator =
+  DirectHandle<JSCollator> collator;
+  MaybeDirectHandle<JSCollator> maybe_collator =
       New<JSCollator>(isolate, constructor, locales, options, method_name);
   if (!maybe_collator.ToHandle(&collator)) return {};
   if (can_cache) {
@@ -1333,8 +1333,8 @@ bool CollatorAllowsFastComparison(const icu::Collator& icu_collator) {
 //   return UCOL_EQUAL;
 // }
 base::Optional<UCollationResult> TryFastCompareStrings(
-    Isolate* isolate, const icu::Collator& icu_collator, Handle<String> string1,
-    Handle<String> string2, int* processed_until_out) {
+    Isolate* isolate, const icu::Collator& icu_collator, DirectHandle<String> string1,
+    DirectHandle<String> string2, int* processed_until_out) {
   // TODO(jgruber): We could avoid the flattening (done by the caller) as well
   // by implementing comparison through string iteration. This has visible
   // performance benefits (e.g. 7% on CDJS) but complicates the code. Consider
@@ -1411,7 +1411,7 @@ const int Intl::kAsciiCollationWeightsLength = kCollationWeightsLength;
 
 // ecma402/#sec-collator-comparestrings
 int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
-                         Handle<String> string1, Handle<String> string2,
+                         DirectHandle<String> string1, DirectHandle<String> string2,
                          CompareStringsOptions compare_strings_options) {
   // Early return for identical strings.
   if (string1.is_identical_to(string2)) {
@@ -1455,12 +1455,12 @@ int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
 }
 
 // ecma402/#sup-properties-of-the-number-prototype-object
-MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
-                                               Handle<Object> num,
-                                               Handle<Object> locales,
-                                               Handle<Object> options,
+MaybeDirectHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
+                                               DirectHandle<Object> num,
+                                               DirectHandle<Object> locales,
+                                               DirectHandle<Object> options,
                                                const char* method_name) {
-  Handle<Object> numeric_obj;
+  DirectHandle<Object> numeric_obj;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, numeric_obj,
                              Object::ToNumeric(isolate, num), String);
 
@@ -1481,18 +1481,18 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
     }
   }
 
-  Handle<JSFunction> constructor = Handle<JSFunction>(
+  DirectHandle<JSFunction> constructor = DirectHandle<JSFunction>(
       JSFunction::cast(
           isolate->context()->native_context()->intl_number_format_function()),
       isolate);
-  Handle<JSNumberFormat> number_format;
+  DirectHandle<JSNumberFormat> number_format;
   // 2. Let numberFormat be ? Construct(%NumberFormat%, « locales, options »).
   StackLimitCheck stack_check(isolate);
   // New<JSNumberFormat>() requires a lot of stack space.
   const int kStackSpaceRequiredForNewJSNumberFormat = 16 * KB;
   if (stack_check.JsHasOverflowed(kStackSpaceRequiredForNewJSNumberFormat)) {
     isolate->StackOverflow();
-    return MaybeHandle<String>();
+    return MaybeDirectHandle<String>();
   }
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, number_format,
@@ -1543,7 +1543,7 @@ bool IsValidRoundingIncrement(int value) {
 }  // namespace
 
 Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
-    Isolate* isolate, Handle<JSReceiver> options, int mnfd_default,
+    Isolate* isolate, DirectHandle<JSReceiver> options, int mnfd_default,
     int mxfd_default, bool notation_is_compact, const char* service) {
   Factory* factory = isolate->factory();
   Intl::NumberFormatDigitOptions digit_options;
@@ -1558,7 +1558,7 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
   }
 
   // 2. Let mnfd be ? Get(options, "minimumFractionDigits").
-  Handle<Object> mnfd_obj;
+  DirectHandle<Object> mnfd_obj;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, mnfd_obj,
       JSReceiver::GetProperty(isolate, options,
@@ -1566,7 +1566,7 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
       Nothing<NumberFormatDigitOptions>());
 
   // 3. Let mxfd be ? Get(options, "maximumFractionDigits").
-  Handle<Object> mxfd_obj;
+  DirectHandle<Object> mxfd_obj;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, mxfd_obj,
       JSReceiver::GetProperty(isolate, options,
@@ -1574,7 +1574,7 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
       Nothing<NumberFormatDigitOptions>());
 
   // 4.  Let mnsd be ? Get(options, "minimumSignificantDigits").
-  Handle<Object> mnsd_obj;
+  DirectHandle<Object> mnsd_obj;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, mnsd_obj,
       JSReceiver::GetProperty(isolate, options,
@@ -1582,7 +1582,7 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
       Nothing<NumberFormatDigitOptions>());
 
   // 5. Let mxsd be ? Get(options, "maximumSignificantDigits").
-  Handle<Object> mxsd_obj;
+  DirectHandle<Object> mxsd_obj;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, mxsd_obj,
       JSReceiver::GetProperty(isolate, options,
@@ -1722,7 +1722,7 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
   if (need_fd) {
     // a. If hasFd is true, then
     if (has_fd) {
-      Handle<String> mnfd_str = factory->minimumFractionDigits_string();
+      DirectHandle<String> mnfd_str = factory->minimumFractionDigits_string();
       // i. Let mnfd be ? DefaultNumberOption(mnfd, 0, 100, undefined).
       int mnfd;
       if (!DefaultNumberOption(isolate, mnfd_obj, 0, 100, -1, mnfd_str)
@@ -2053,12 +2053,12 @@ std::vector<std::string> BestFitSupportedLocales(
 }
 
 // ecma262 #sec-createarrayfromlist
-MaybeHandle<JSArray> CreateArrayFromList(Isolate* isolate,
+MaybeDirectHandle<JSArray> CreateArrayFromList(Isolate* isolate,
                                          std::vector<std::string> elements,
                                          PropertyAttributes attr) {
   Factory* factory = isolate->factory();
   // Let array be ! ArrayCreate(0).
-  Handle<JSArray> array = factory->NewJSArray(0);
+  DirectHandle<JSArray> array = factory->NewJSArray(0);
 
   uint32_t length = static_cast<uint32_t>(elements.size());
   // 3. Let n be 0.
@@ -2066,26 +2066,26 @@ MaybeHandle<JSArray> CreateArrayFromList(Isolate* isolate,
   for (uint32_t i = 0; i < length; i++) {
     // a. Let status be CreateDataProperty(array, ! ToString(n), e).
     const std::string& part = elements[i];
-    Handle<String> value =
+    DirectHandle<String> value =
         factory->NewStringFromUtf8(base::CStrVector(part.c_str()))
             .ToHandleChecked();
     MAYBE_RETURN(JSObject::AddDataElement(array, i, value, attr),
-                 MaybeHandle<JSArray>());
+                 MaybeDirectHandle<JSArray>());
   }
   // 5. Return array.
-  return MaybeHandle<JSArray>(array);
+  return MaybeDirectHandle<JSArray>(array);
 }
 
 // ECMA 402 9.2.9 SupportedLocales(availableLocales, requestedLocales, options)
 // https://tc39.github.io/ecma402/#sec-supportedlocales
-MaybeHandle<JSObject> SupportedLocales(
+MaybeDirectHandle<JSObject> SupportedLocales(
     Isolate* isolate, const char* method_name,
     const std::set<std::string>& available_locales,
-    const std::vector<std::string>& requested_locales, Handle<Object> options) {
+    const std::vector<std::string>& requested_locales, DirectHandle<Object> options) {
   std::vector<std::string> supported_locales;
 
   // 1. Set options to ? CoerceOptionsToObject(options).
-  Handle<JSReceiver> options_obj;
+  DirectHandle<JSReceiver> options_obj;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options_obj,
       CoerceOptionsToObject(isolate, options, method_name), JSObject);
@@ -2094,7 +2094,7 @@ MaybeHandle<JSObject> SupportedLocales(
   //       « "lookup", "best fit" », "best fit").
   Maybe<Intl::MatcherOption> maybe_locale_matcher =
       Intl::GetLocaleMatcher(isolate, options_obj, method_name);
-  MAYBE_RETURN(maybe_locale_matcher, MaybeHandle<JSObject>());
+  MAYBE_RETURN(maybe_locale_matcher, MaybeDirectHandle<JSObject>());
   Intl::MatcherOption matcher = maybe_locale_matcher.FromJust();
 
   // 3. If matcher is "best fit", then
@@ -2120,12 +2120,12 @@ MaybeHandle<JSObject> SupportedLocales(
 }  // namespace
 
 // ecma-402 #sec-intl.getcanonicallocales
-MaybeHandle<JSArray> Intl::GetCanonicalLocales(Isolate* isolate,
-                                               Handle<Object> locales) {
+MaybeDirectHandle<JSArray> Intl::GetCanonicalLocales(Isolate* isolate,
+                                               DirectHandle<Object> locales) {
   // 1. Let ll be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_ll =
       CanonicalizeLocaleList(isolate, locales, false);
-  MAYBE_RETURN(maybe_ll, MaybeHandle<JSArray>());
+  MAYBE_RETURN(maybe_ll, MaybeDirectHandle<JSArray>());
 
   // 2. Return CreateArrayFromList(ll).
   return CreateArrayFromList(isolate, maybe_ll.FromJust(),
@@ -2134,7 +2134,7 @@ MaybeHandle<JSArray> Intl::GetCanonicalLocales(Isolate* isolate,
 
 namespace {
 
-MaybeHandle<JSArray> AvailableCollations(Isolate* isolate) {
+MaybeDirectHandle<JSArray> AvailableCollations(Isolate* isolate) {
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::StringEnumeration> enumeration(
       icu::Collator::getKeywordValues("collation", status));
@@ -2146,14 +2146,14 @@ MaybeHandle<JSArray> AvailableCollations(Isolate* isolate) {
                          Intl::RemoveCollation, true);
 }
 
-MaybeHandle<JSArray> VectorToJSArray(Isolate* isolate,
+MaybeDirectHandle<JSArray> VectorToJSArray(Isolate* isolate,
                                      const std::vector<std::string>& array) {
   Factory* factory = isolate->factory();
-  Handle<FixedArray> fixed_array =
+  DirectHandle<FixedArray> fixed_array =
       factory->NewFixedArray(static_cast<int32_t>(array.size()));
   int32_t index = 0;
   for (std::string item : array) {
-    Handle<String> str = factory->NewStringFromAsciiChecked(item.c_str());
+    DirectHandle<String> str = factory->NewStringFromAsciiChecked(item.c_str());
     fixed_array->set(index++, *str);
   }
   return factory->NewJSArrayWithElements(fixed_array);
@@ -2212,11 +2212,11 @@ const std::vector<std::string>& GetAvailableCurrencies() {
 }
 }  // namespace
 
-MaybeHandle<JSArray> AvailableCurrencies(Isolate* isolate) {
+MaybeDirectHandle<JSArray> AvailableCurrencies(Isolate* isolate) {
   return VectorToJSArray(isolate, GetAvailableCurrencies());
 }
 
-MaybeHandle<JSArray> AvailableNumberingSystems(Isolate* isolate) {
+MaybeDirectHandle<JSArray> AvailableNumberingSystems(Isolate* isolate) {
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::StringEnumeration> enumeration(
       icu::NumberingSystem::getAvailableNames(status));
@@ -2237,7 +2237,7 @@ MaybeHandle<JSArray> AvailableNumberingSystems(Isolate* isolate) {
       true);
 }
 
-MaybeHandle<JSArray> AvailableTimeZones(Isolate* isolate) {
+MaybeDirectHandle<JSArray> AvailableTimeZones(Isolate* isolate) {
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::StringEnumeration> enumeration(
       icu::TimeZone::createTimeZoneIDEnumeration(
@@ -2249,14 +2249,14 @@ MaybeHandle<JSArray> AvailableTimeZones(Isolate* isolate) {
   return Intl::ToJSArray(isolate, nullptr, enumeration.get(), nullptr, true);
 }
 
-MaybeHandle<JSArray> AvailableUnits(Isolate* isolate) {
+MaybeDirectHandle<JSArray> AvailableUnits(Isolate* isolate) {
   Factory* factory = isolate->factory();
   std::set<std::string> sanctioned(Intl::SanctionedSimpleUnits());
-  Handle<FixedArray> fixed_array =
+  DirectHandle<FixedArray> fixed_array =
       factory->NewFixedArray(static_cast<int32_t>(sanctioned.size()));
   int32_t index = 0;
   for (std::string item : sanctioned) {
-    Handle<String> str = factory->NewStringFromAsciiChecked(item.c_str());
+    DirectHandle<String> str = factory->NewStringFromAsciiChecked(item.c_str());
     fixed_array->set(index++, *str);
   }
   return factory->NewJSArrayWithElements(fixed_array);
@@ -2265,11 +2265,11 @@ MaybeHandle<JSArray> AvailableUnits(Isolate* isolate) {
 }  // namespace
 
 // ecma-402 #sec-intl.supportedvaluesof
-MaybeHandle<JSArray> Intl::SupportedValuesOf(Isolate* isolate,
-                                             Handle<Object> key_obj) {
+MaybeDirectHandle<JSArray> Intl::SupportedValuesOf(Isolate* isolate,
+                                             DirectHandle<Object> key_obj) {
   Factory* factory = isolate->factory();
   // 1. 1. Let key be ? ToString(key).
-  Handle<String> key_str;
+  DirectHandle<String> key_str;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, key_str,
                              Object::ToString(isolate, key_obj), JSArray);
   // 2. If key is "calendar", then
@@ -2314,16 +2314,16 @@ MaybeHandle<JSArray> Intl::SupportedValuesOf(Isolate* isolate,
 }
 
 // ECMA 402 Intl.*.supportedLocalesOf
-MaybeHandle<JSObject> Intl::SupportedLocalesOf(
+MaybeDirectHandle<JSObject> Intl::SupportedLocalesOf(
     Isolate* isolate, const char* method_name,
-    const std::set<std::string>& available_locales, Handle<Object> locales,
-    Handle<Object> options) {
+    const std::set<std::string>& available_locales, DirectHandle<Object> locales,
+    DirectHandle<Object> options) {
   // Let availableLocales be %Collator%.[[AvailableLocales]].
 
   // Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> requested_locales =
       CanonicalizeLocaleList(isolate, locales, false);
-  MAYBE_RETURN(requested_locales, MaybeHandle<JSObject>());
+  MAYBE_RETURN(requested_locales, MaybeDirectHandle<JSObject>());
 
   // Return ? SupportedLocales(availableLocales, requestedLocales, options).
   return SupportedLocales(isolate, method_name, available_locales,
@@ -2561,13 +2561,13 @@ Maybe<Intl::ResolvedLocale> Intl::ResolveLocale(
       Intl::ResolvedLocale{canonicalized_locale, icu_locale, extensions});
 }
 
-Handle<Managed<icu::UnicodeString>> Intl::SetTextToBreakIterator(
-    Isolate* isolate, Handle<String> text, icu::BreakIterator* break_iterator) {
+DirectHandle<Managed<icu::UnicodeString>> Intl::SetTextToBreakIterator(
+    Isolate* isolate, DirectHandle<String> text, icu::BreakIterator* break_iterator) {
   text = String::Flatten(isolate, text);
   icu::UnicodeString* u_text = static_cast<icu::UnicodeString*>(
       Intl::ToICUUnicodeString(isolate, text).clone());
 
-  Handle<Managed<icu::UnicodeString>> new_u_text =
+  DirectHandle<Managed<icu::UnicodeString>> new_u_text =
       Managed<icu::UnicodeString>::FromRawPtr(isolate, 0, u_text);
 
   break_iterator->setText(*u_text);
@@ -2575,8 +2575,8 @@ Handle<Managed<icu::UnicodeString>> Intl::SetTextToBreakIterator(
 }
 
 // ecma262 #sec-string.prototype.normalize
-MaybeHandle<String> Intl::Normalize(Isolate* isolate, Handle<String> string,
-                                    Handle<Object> form_input) {
+MaybeDirectHandle<String> Intl::Normalize(Isolate* isolate, DirectHandle<String> string,
+                                    DirectHandle<Object> form_input) {
   const char* form_name;
   UNormalization2Mode form_mode;
   if (IsUndefined(*form_input, isolate)) {
@@ -2584,7 +2584,7 @@ MaybeHandle<String> Intl::Normalize(Isolate* isolate, Handle<String> string,
     form_name = "nfc";
     form_mode = UNORM2_COMPOSE;
   } else {
-    Handle<String> form;
+    DirectHandle<String> form;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, form,
                                Object::ToString(isolate, form_input), String);
 
@@ -2604,7 +2604,7 @@ MaybeHandle<String> Intl::Normalize(Isolate* isolate, Handle<String> string,
       form_name = "nfkc";
       form_mode = UNORM2_DECOMPOSE;
     } else {
-      Handle<String> valid_forms =
+      DirectHandle<String> valid_forms =
           isolate->factory()->NewStringFromStaticChars("NFC, NFD, NFKC, NFKD");
       THROW_NEW_ERROR(
           isolate,
@@ -2737,7 +2737,7 @@ base::TimezoneCache* Intl::CreateTimeZoneCache() {
 }
 
 Maybe<Intl::MatcherOption> Intl::GetLocaleMatcher(Isolate* isolate,
-                                                  Handle<JSReceiver> options,
+                                                  DirectHandle<JSReceiver> options,
                                                   const char* method_name) {
   return GetStringOption<Intl::MatcherOption>(
       isolate, options, "localeMatcher", method_name, {"best fit", "lookup"},
@@ -2746,7 +2746,7 @@ Maybe<Intl::MatcherOption> Intl::GetLocaleMatcher(Isolate* isolate,
 }
 
 Maybe<bool> Intl::GetNumberingSystem(Isolate* isolate,
-                                     Handle<JSReceiver> options,
+                                     DirectHandle<JSReceiver> options,
                                      const char* method_name,
                                      std::unique_ptr<char[]>* result) {
   const std::vector<const char*> empty_values = {};
@@ -2791,7 +2791,7 @@ const std::set<std::string>& Intl::GetAvailableLocalesForDateFormat() {
 
 constexpr uint16_t kInfinityChar = 0x221e;
 
-Handle<String> Intl::NumberFieldToType(Isolate* isolate,
+DirectHandle<String> Intl::NumberFieldToType(Isolate* isolate,
                                        const NumberFormatSpan& part,
                                        const icu::UnicodeString& text,
                                        bool is_nan) {
@@ -2847,7 +2847,7 @@ Handle<String> Intl::NumberFieldToType(Isolate* isolate,
 }
 
 // A helper function to convert the FormattedValue for several Intl objects.
-MaybeHandle<String> Intl::FormattedToString(
+MaybeDirectHandle<String> Intl::FormattedToString(
     Isolate* isolate, const icu::FormattedValue& formatted) {
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString result = formatted.toString(status);
@@ -2857,7 +2857,7 @@ MaybeHandle<String> Intl::FormattedToString(
   return Intl::ToString(isolate, result);
 }
 
-MaybeHandle<JSArray> Intl::ToJSArray(
+MaybeDirectHandle<JSArray> Intl::ToJSArray(
     Isolate* isolate, const char* unicode_key,
     icu::StringEnumeration* enumeration,
     const std::function<bool(const char*)>& removes, bool sort) {
@@ -2913,8 +2913,8 @@ bool IsUnicodeStringValidTimeZoneName(const icu::UnicodeString& id) {
 }
 }  // namespace
 
-MaybeHandle<String> Intl::CanonicalizeTimeZoneName(Isolate* isolate,
-                                                   Handle<String> identifier) {
+MaybeDirectHandle<String> Intl::CanonicalizeTimeZoneName(Isolate* isolate,
+                                                   DirectHandle<String> identifier) {
   UErrorCode status = U_ZERO_ERROR;
   std::string time_zone =
       JSDateTimeFormat::CanonicalizeTimeZoneID(identifier->ToCString().get());
@@ -2927,7 +2927,7 @@ MaybeHandle<String> Intl::CanonicalizeTimeZoneName(Isolate* isolate,
   return JSDateTimeFormat::TimeZoneIdToString(isolate, canonical);
 }
 
-bool Intl::IsValidTimeZoneName(Isolate* isolate, Handle<String> id) {
+bool Intl::IsValidTimeZoneName(Isolate* isolate, DirectHandle<String> id) {
   std::string time_zone =
       JSDateTimeFormat::CanonicalizeTimeZoneID(id->ToCString().get());
   icu::UnicodeString time_zone_ustring =
@@ -2962,7 +2962,7 @@ std::string Intl::TimeZoneIdFromIndex(int32_t index) {
   return id;
 }
 
-int32_t Intl::GetTimeZoneIndex(Isolate* isolate, Handle<String> identifier) {
+int32_t Intl::GetTimeZoneIndex(Isolate* isolate, DirectHandle<String> identifier) {
   if (identifier->Equals(*isolate->factory()->UTC_string())) {
     return 0;
   }
@@ -3021,7 +3021,7 @@ bool Intl::FormatRangeSourceTracker::FieldContains(int32_t field, int32_t start,
          (start_[field] <= limit) && (limit <= limit_[field]);
 }
 
-Handle<String> Intl::SourceString(Isolate* isolate, FormatRangeSource source) {
+DirectHandle<String> Intl::SourceString(Isolate* isolate, FormatRangeSource source) {
   switch (source) {
     case FormatRangeSource::kShared:
       return ReadOnlyRoots(isolate).shared_string_handle();
@@ -3032,7 +3032,7 @@ Handle<String> Intl::SourceString(Isolate* isolate, FormatRangeSource source) {
   }
 }
 
-Handle<String> Intl::DefaultTimeZone(Isolate* isolate) {
+DirectHandle<String> Intl::DefaultTimeZone(Isolate* isolate) {
   icu::UnicodeString id;
   {
     std::unique_ptr<icu::TimeZone> tz(icu::TimeZone::createDefault());
@@ -3064,13 +3064,13 @@ const icu::BasicTimeZone* CreateBasicTimeZoneFromIndex(
 // need to ceil to the millisecond in the near future of the nanosecond_epoch.
 enum class Direction { kPast, kFuture };
 int64_t ApproximateMillisecondEpoch(Isolate* isolate,
-                                    Handle<BigInt> nanosecond_epoch,
+                                    DirectHandle<BigInt> nanosecond_epoch,
                                     Direction direction = Direction::kPast) {
-  Handle<BigInt> one_million = BigInt::FromUint64(isolate, 1000000);
+  DirectHandle<BigInt> one_million = BigInt::FromUint64(isolate, 1000000);
   int64_t ms = BigInt::Divide(isolate, nanosecond_epoch, one_million)
                    .ToHandleChecked()
                    ->AsInt64();
-  Handle<BigInt> remainder =
+  DirectHandle<BigInt> remainder =
       BigInt::Remainder(isolate, nanosecond_epoch, one_million)
           .ToHandleChecked();
   // If the nanosecond_epoch is not on the exact millisecond
@@ -3094,7 +3094,7 @@ int64_t ApproximateMillisecondEpoch(Isolate* isolate,
 
 // Helper function to convert the milliseconds in int64_t
 // to a BigInt in nanoseconds.
-Handle<BigInt> MillisecondToNanosecond(Isolate* isolate, int64_t ms) {
+DirectHandle<BigInt> MillisecondToNanosecond(Isolate* isolate, int64_t ms) {
   return BigInt::Multiply(isolate, BigInt::FromInt64(isolate, ms),
                           BigInt::FromUint64(isolate, 1000000))
       .ToHandleChecked();
@@ -3102,8 +3102,8 @@ Handle<BigInt> MillisecondToNanosecond(Isolate* isolate, int64_t ms) {
 
 }  // namespace
 
-Handle<Object> Intl::GetTimeZoneOffsetTransitionNanoseconds(
-    Isolate* isolate, int32_t time_zone_index, Handle<BigInt> nanosecond_epoch,
+DirectHandle<Object> Intl::GetTimeZoneOffsetTransitionNanoseconds(
+    Isolate* isolate, int32_t time_zone_index, DirectHandle<BigInt> nanosecond_epoch,
     Intl::Transition transition) {
   std::unique_ptr<const icu::BasicTimeZone> basic_time_zone(
       CreateBasicTimeZoneFromIndex(time_zone_index));
@@ -3146,9 +3146,9 @@ Handle<Object> Intl::GetTimeZoneOffsetTransitionNanoseconds(
   return MillisecondToNanosecond(isolate, time_ms);
 }
 
-std::vector<Handle<BigInt>> Intl::GetTimeZonePossibleOffsetNanoseconds(
+std::vector<ExplicitHandle<BigInt>> Intl::GetTimeZonePossibleOffsetNanoseconds(
     Isolate* isolate, int32_t time_zone_index,
-    Handle<BigInt> nanosecond_epoch) {
+    DirectHandle<BigInt> nanosecond_epoch) {
   std::unique_ptr<const icu::BasicTimeZone> basic_time_zone(
       CreateBasicTimeZoneFromIndex(time_zone_index));
   int64_t time_ms = ApproximateMillisecondEpoch(isolate, nanosecond_epoch);
@@ -3171,7 +3171,7 @@ std::vector<Handle<BigInt>> Intl::GetTimeZonePossibleOffsetNanoseconds(
   // transition
   int64_t offset_latter = raw_offset + dst_offset;
 
-  std::vector<Handle<BigInt>> result;
+  std::vector<ExplicitHandle<BigInt>> result;
   if (offset_former == offset_latter) {
     // For most of the time, when either interpretation are the same, we are not
     // in a moment of offset transition based on rule changing: Just return that
@@ -3194,7 +3194,7 @@ std::vector<Handle<BigInt>> Intl::GetTimeZonePossibleOffsetNanoseconds(
 
 int64_t Intl::GetTimeZoneOffsetNanoseconds(Isolate* isolate,
                                            int32_t time_zone_index,
-                                           Handle<BigInt> nanosecond_epoch) {
+                                           DirectHandle<BigInt> nanosecond_epoch) {
   std::unique_ptr<const icu::BasicTimeZone> basic_time_zone(
       CreateBasicTimeZoneFromIndex(time_zone_index));
   int64_t time_ms = ApproximateMillisecondEpoch(isolate, nanosecond_epoch);

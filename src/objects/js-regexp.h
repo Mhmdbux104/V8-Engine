@@ -45,16 +45,16 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   };
   DEFINE_TORQUE_GENERATED_JS_REG_EXP_FLAGS()
 
-  V8_EXPORT_PRIVATE static MaybeHandle<JSRegExp> New(
-      Isolate* isolate, Handle<String> source, Flags flags,
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<JSRegExp> New(
+      Isolate* isolate, DirectHandle<String> source, Flags flags,
       uint32_t backtrack_limit = kNoBacktrackLimit);
 
-  static MaybeHandle<JSRegExp> Initialize(
-      Handle<JSRegExp> regexp, Handle<String> source, Flags flags,
+  static MaybeDirectHandle<JSRegExp> Initialize(
+      DirectHandle<JSRegExp> regexp, DirectHandle<String> source, Flags flags,
       uint32_t backtrack_limit = kNoBacktrackLimit);
-  static MaybeHandle<JSRegExp> Initialize(Handle<JSRegExp> regexp,
-                                          Handle<String> source,
-                                          Handle<String> flags_string);
+  static MaybeDirectHandle<JSRegExp> Initialize(DirectHandle<JSRegExp> regexp,
+                                          DirectHandle<String> source,
+                                          DirectHandle<String> flags_string);
 
   DECL_ACCESSORS(last_index, Object)
 
@@ -68,18 +68,18 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   inline String atom_pattern() const;
   // This could be a Smi kUninitializedValue or InstructionStream.
   V8_EXPORT_PRIVATE Object code(bool is_latin1) const;
-  V8_EXPORT_PRIVATE void set_code(bool is_unicode, Handle<Code> code);
+  V8_EXPORT_PRIVATE void set_code(bool is_unicode, DirectHandle<Code> code);
   // This could be a Smi kUninitializedValue or ByteArray.
   V8_EXPORT_PRIVATE Object bytecode(bool is_latin1) const;
   // Sets the bytecode as well as initializing trampoline slots to the
   // RegExpInterpreterTrampoline.
   void set_bytecode_and_trampoline(Isolate* isolate,
-                                   Handle<ByteArray> bytecode);
+                                   DirectHandle<ByteArray> bytecode);
   inline int max_register_count() const;
   // Number of captures (without the match itself).
   inline int capture_count() const;
   inline Object capture_name_map();
-  inline void set_capture_name_map(Handle<FixedArray> capture_name_map);
+  inline void set_capture_name_map(DirectHandle<FixedArray> capture_name_map);
   uint32_t backtrack_limit() const;
 
   static constexpr Flag AsJSRegExpFlag(RegExpFlag f) {
@@ -117,9 +117,9 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   static_assert(kFlagCount == kRegExpFlagCount);
 
   static base::Optional<Flags> FlagsFromString(Isolate* isolate,
-                                               Handle<String> flags);
+                                               DirectHandle<String> flags);
 
-  V8_EXPORT_PRIVATE static Handle<String> StringFromFlags(Isolate* isolate,
+  V8_EXPORT_PRIVATE static DirectHandle<String> StringFromFlags(Isolate* isolate,
                                                           Flags flags);
 
   inline String EscapedPattern();
@@ -312,9 +312,9 @@ class JSRegExpResultIndices
     : public TorqueGeneratedJSRegExpResultIndices<JSRegExpResultIndices,
                                                   JSArray> {
  public:
-  static Handle<JSRegExpResultIndices> BuildIndices(
-      Isolate* isolate, Handle<RegExpMatchInfo> match_info,
-      Handle<Object> maybe_names);
+  static DirectHandle<JSRegExpResultIndices> BuildIndices(
+      Isolate* isolate, DirectHandle<RegExpMatchInfo> match_info,
+      DirectHandle<Object> maybe_names);
 
   // Indices of in-object properties.
   static constexpr int kGroupsIndex = 0;

@@ -45,33 +45,33 @@ namespace internal {
 class MutableBigInt : public FreshlyAllocatedBigInt {
  public:
   // Bottleneck for converting MutableBigInts to BigInts.
-  static MaybeHandle<BigInt> MakeImmutable(MaybeHandle<MutableBigInt> maybe);
+  static MaybeDirectHandle<BigInt> MakeImmutable(MaybeDirectHandle<MutableBigInt> maybe);
   template <typename Isolate = v8::internal::Isolate>
-  static Handle<BigInt> MakeImmutable(Handle<MutableBigInt> result);
+  static DirectHandle<BigInt> MakeImmutable(DirectHandle<MutableBigInt> result);
 
   static void Canonicalize(MutableBigInt result);
 
   // Allocation helpers.
   template <typename IsolateT>
-  static MaybeHandle<MutableBigInt> New(
+  static MaybeDirectHandle<MutableBigInt> New(
       IsolateT* isolate, int length,
       AllocationType allocation = AllocationType::kYoung);
-  static Handle<BigInt> NewFromInt(Isolate* isolate, int value);
-  static Handle<BigInt> NewFromDouble(Isolate* isolate, double value);
+  static DirectHandle<BigInt> NewFromInt(Isolate* isolate, int value);
+  static DirectHandle<BigInt> NewFromDouble(Isolate* isolate, double value);
   void InitializeDigits(int length, uint8_t value = 0);
-  static Handle<MutableBigInt> Copy(Isolate* isolate,
-                                    Handle<BigIntBase> source);
+  static DirectHandle<MutableBigInt> Copy(Isolate* isolate,
+                                    DirectHandle<BigIntBase> source);
   template <typename IsolateT>
-  static Handle<BigInt> Zero(
+  static DirectHandle<BigInt> Zero(
       IsolateT* isolate, AllocationType allocation = AllocationType::kYoung) {
     // TODO(jkummerow): Consider caching a canonical zero-BigInt.
     return MakeImmutable<IsolateT>(
         New(isolate, 0, allocation).ToHandleChecked());
   }
 
-  static Handle<MutableBigInt> Cast(Handle<FreshlyAllocatedBigInt> bigint) {
+  static DirectHandle<MutableBigInt> Cast(DirectHandle<FreshlyAllocatedBigInt> bigint) {
     SLOW_DCHECK(IsBigInt(*bigint));
-    return Handle<MutableBigInt>::cast(bigint);
+    return DirectHandle<MutableBigInt>::cast(bigint);
   }
   static MutableBigInt cast(Object o) {
     SLOW_DCHECK(IsBigInt(o));
@@ -82,25 +82,25 @@ class MutableBigInt : public FreshlyAllocatedBigInt {
   }
 
   // Internal helpers.
-  static MaybeHandle<MutableBigInt> AbsoluteAddOne(
-      Isolate* isolate, Handle<BigIntBase> x, bool sign,
+  static MaybeDirectHandle<MutableBigInt> AbsoluteAddOne(
+      Isolate* isolate, DirectHandle<BigIntBase> x, bool sign,
       MutableBigInt result_storage = MutableBigInt());
-  static Handle<MutableBigInt> AbsoluteSubOne(Isolate* isolate,
-                                              Handle<BigIntBase> x);
+  static DirectHandle<MutableBigInt> AbsoluteSubOne(Isolate* isolate,
+                                              DirectHandle<BigIntBase> x);
 
   // Specialized helpers for shift operations.
-  static MaybeHandle<BigInt> LeftShiftByAbsolute(Isolate* isolate,
-                                                 Handle<BigIntBase> x,
-                                                 Handle<BigIntBase> y);
-  static Handle<BigInt> RightShiftByAbsolute(Isolate* isolate,
-                                             Handle<BigIntBase> x,
-                                             Handle<BigIntBase> y);
-  static Handle<BigInt> RightShiftByMaximum(Isolate* isolate, bool sign);
-  static Maybe<digit_t> ToShiftAmount(Handle<BigIntBase> x);
+  static MaybeDirectHandle<BigInt> LeftShiftByAbsolute(Isolate* isolate,
+                                                 DirectHandle<BigIntBase> x,
+                                                 DirectHandle<BigIntBase> y);
+  static DirectHandle<BigInt> RightShiftByAbsolute(Isolate* isolate,
+                                             DirectHandle<BigIntBase> x,
+                                             DirectHandle<BigIntBase> y);
+  static DirectHandle<BigInt> RightShiftByMaximum(Isolate* isolate, bool sign);
+  static Maybe<digit_t> ToShiftAmount(DirectHandle<BigIntBase> x);
 
-  static double ToDouble(Handle<BigIntBase> x);
+  static double ToDouble(DirectHandle<BigIntBase> x);
   enum Rounding { kRoundDown, kTie, kRoundUp };
-  static Rounding DecideRounding(Handle<BigIntBase> x, int mantissa_bits_unset,
+  static Rounding DecideRounding(DirectHandle<BigIntBase> x, int mantissa_bits_unset,
                                  int digit_index, uint64_t current_digit);
 
   // Returns the least significant 64 bits, simulating two's complement
@@ -155,7 +155,7 @@ bigint::Digits GetDigits(BigIntBase bigint) {
           bigint.ptr() + BigIntBase::kDigitsOffset - kHeapObjectTag),
       bigint->length());
 }
-bigint::Digits GetDigits(Handle<BigIntBase> bigint) {
+bigint::Digits GetDigits(DirectHandle<BigIntBase> bigint) {
   return GetDigits(*bigint);
 }
 
@@ -165,12 +165,12 @@ bigint::RWDigits GetRWDigits(MutableBigInt bigint) {
           bigint.ptr() + BigIntBase::kDigitsOffset - kHeapObjectTag),
       bigint->length());
 }
-bigint::RWDigits GetRWDigits(Handle<MutableBigInt> bigint) {
+bigint::RWDigits GetRWDigits(DirectHandle<MutableBigInt> bigint) {
   return GetRWDigits(*bigint);
 }
 
 template <typename T, typename Isolate>
-MaybeHandle<T> ThrowBigIntTooBig(Isolate* isolate) {
+MaybeDirectHandle<T> ThrowBigIntTooBig(Isolate* isolate) {
   // If the result of a BigInt computation is truncated to 64 bit, Turbofan
   // can sometimes truncate intermediate results already, which can prevent
   // those from exceeding the maximum length, effectively preventing a
@@ -184,12 +184,12 @@ MaybeHandle<T> ThrowBigIntTooBig(Isolate* isolate) {
 }
 
 template <typename IsolateT>
-MaybeHandle<MutableBigInt> MutableBigInt::New(IsolateT* isolate, int length,
+MaybeDirectHandle<MutableBigInt> MutableBigInt::New(IsolateT* isolate, int length,
                                               AllocationType allocation) {
   if (length > BigInt::kMaxLength) {
     return ThrowBigIntTooBig<MutableBigInt>(isolate);
   }
-  Handle<MutableBigInt> result =
+  DirectHandle<MutableBigInt> result =
       Cast(isolate->factory()->NewBigInt(length, allocation));
   result->initialize_bitfield(false, length);
 #if DEBUG
@@ -198,9 +198,9 @@ MaybeHandle<MutableBigInt> MutableBigInt::New(IsolateT* isolate, int length,
   return result;
 }
 
-Handle<BigInt> MutableBigInt::NewFromInt(Isolate* isolate, int value) {
+DirectHandle<BigInt> MutableBigInt::NewFromInt(Isolate* isolate, int value) {
   if (value == 0) return Zero(isolate);
-  Handle<MutableBigInt> result = Cast(isolate->factory()->NewBigInt(1));
+  DirectHandle<MutableBigInt> result = Cast(isolate->factory()->NewBigInt(1));
   bool sign = value < 0;
   result->initialize_bitfield(sign, 1);
   if (!sign) {
@@ -216,7 +216,7 @@ Handle<BigInt> MutableBigInt::NewFromInt(Isolate* isolate, int value) {
   return MakeImmutable(result);
 }
 
-Handle<BigInt> MutableBigInt::NewFromDouble(Isolate* isolate, double value) {
+DirectHandle<BigInt> MutableBigInt::NewFromDouble(Isolate* isolate, double value) {
   DCHECK_EQ(value, std::floor(value));
   if (value == 0) return Zero(isolate);
 
@@ -229,7 +229,7 @@ Handle<BigInt> MutableBigInt::NewFromDouble(Isolate* isolate, double value) {
   DCHECK_GE(raw_exponent, 0x3FF);
   int exponent = raw_exponent - 0x3FF;
   int digits = exponent / kDigitBits + 1;
-  Handle<MutableBigInt> result = Cast(isolate->factory()->NewBigInt(digits));
+  DirectHandle<MutableBigInt> result = Cast(isolate->factory()->NewBigInt(digits));
   result->initialize_bitfield(sign, digits);
 
   // We construct a BigInt from the double {value} by shifting its mantissa
@@ -284,11 +284,11 @@ Handle<BigInt> MutableBigInt::NewFromDouble(Isolate* isolate, double value) {
   return MakeImmutable(result);
 }
 
-Handle<MutableBigInt> MutableBigInt::Copy(Isolate* isolate,
-                                          Handle<BigIntBase> source) {
+DirectHandle<MutableBigInt> MutableBigInt::Copy(Isolate* isolate,
+                                          DirectHandle<BigIntBase> source) {
   int length = source->length();
   // Allocating a BigInt of the same length as an existing BigInt cannot throw.
-  Handle<MutableBigInt> result = New(isolate, length).ToHandleChecked();
+  DirectHandle<MutableBigInt> result = New(isolate, length).ToHandleChecked();
   memcpy(reinterpret_cast<void*>(result->address() + BigIntBase::kHeaderSize),
          reinterpret_cast<void*>(source->address() + BigIntBase::kHeaderSize),
          BigInt::SizeFor(length) - BigIntBase::kHeaderSize);
@@ -300,17 +300,17 @@ void MutableBigInt::InitializeDigits(int length, uint8_t value) {
          length * kDigitSize);
 }
 
-MaybeHandle<BigInt> MutableBigInt::MakeImmutable(
-    MaybeHandle<MutableBigInt> maybe) {
-  Handle<MutableBigInt> result;
-  if (!maybe.ToHandle(&result)) return MaybeHandle<BigInt>();
+MaybeDirectHandle<BigInt> MutableBigInt::MakeImmutable(
+    MaybeDirectHandle<MutableBigInt> maybe) {
+  DirectHandle<MutableBigInt> result;
+  if (!maybe.ToHandle(&result)) return MaybeDirectHandle<BigInt>();
   return MakeImmutable(result);
 }
 
 template <typename IsolateT>
-Handle<BigInt> MutableBigInt::MakeImmutable(Handle<MutableBigInt> result) {
+DirectHandle<BigInt> MutableBigInt::MakeImmutable(DirectHandle<MutableBigInt> result) {
   MutableBigInt::Canonicalize(*result);
-  return Handle<BigInt>::cast(result);
+  return DirectHandle<BigInt>::cast(result);
 }
 
 void MutableBigInt::Canonicalize(MutableBigInt result) {
@@ -342,26 +342,26 @@ void MutableBigInt::Canonicalize(MutableBigInt result) {
 }
 
 template <typename IsolateT>
-Handle<BigInt> BigInt::Zero(IsolateT* isolate, AllocationType allocation) {
+DirectHandle<BigInt> BigInt::Zero(IsolateT* isolate, AllocationType allocation) {
   return MutableBigInt::Zero(isolate, allocation);
 }
-template Handle<BigInt> BigInt::Zero(Isolate* isolate,
+template DirectHandle<BigInt> BigInt::Zero(Isolate* isolate,
                                      AllocationType allocation);
-template Handle<BigInt> BigInt::Zero(LocalIsolate* isolate,
+template DirectHandle<BigInt> BigInt::Zero(LocalIsolate* isolate,
                                      AllocationType allocation);
 
-Handle<BigInt> BigInt::UnaryMinus(Isolate* isolate, Handle<BigInt> x) {
+DirectHandle<BigInt> BigInt::UnaryMinus(Isolate* isolate, DirectHandle<BigInt> x) {
   // Special case: There is no -0n.
   if (x->is_zero()) {
     return x;
   }
-  Handle<MutableBigInt> result = MutableBigInt::Copy(isolate, x);
+  DirectHandle<MutableBigInt> result = MutableBigInt::Copy(isolate, x);
   result->set_sign(!x->sign());
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::BitwiseNot(Isolate* isolate, Handle<BigInt> x) {
-  MaybeHandle<MutableBigInt> result;
+MaybeDirectHandle<BigInt> BigInt::BitwiseNot(Isolate* isolate, DirectHandle<BigInt> x) {
+  MaybeDirectHandle<MutableBigInt> result;
   if (x->sign()) {
     // ~(-x) == ~(~(x-1)) == x-1
     result = MutableBigInt::AbsoluteSubOne(isolate, x);
@@ -372,8 +372,8 @@ MaybeHandle<BigInt> BigInt::BitwiseNot(Isolate* isolate, Handle<BigInt> x) {
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::Exponentiate(Isolate* isolate, Handle<BigInt> base,
-                                         Handle<BigInt> exponent) {
+MaybeDirectHandle<BigInt> BigInt::Exponentiate(Isolate* isolate, DirectHandle<BigInt> base,
+                                         DirectHandle<BigInt> exponent) {
   // 1. If exponent is < 0, throw a RangeError exception.
   if (exponent->sign()) {
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kMustBePositive),
@@ -410,9 +410,9 @@ MaybeHandle<BigInt> BigInt::Exponentiate(Isolate* isolate, Handle<BigInt> base,
   if (base->length() == 1 && base->digit(0) == 2) {
     // Fast path for 2^n.
     int needed_digits = 1 + (n / kDigitBits);
-    Handle<MutableBigInt> result;
+    DirectHandle<MutableBigInt> result;
     if (!MutableBigInt::New(isolate, needed_digits).ToHandle(&result)) {
-      return MaybeHandle<BigInt>();
+      return MaybeDirectHandle<BigInt>();
     }
     result->InitializeDigits(needed_digits);
     // All bits are zero. Now set the n-th bit.
@@ -422,13 +422,13 @@ MaybeHandle<BigInt> BigInt::Exponentiate(Isolate* isolate, Handle<BigInt> base,
     if (base->sign()) result->set_sign((n & 1) != 0);
     return MutableBigInt::MakeImmutable(result);
   }
-  Handle<BigInt> result;
-  Handle<BigInt> running_square = base;
+  DirectHandle<BigInt> result;
+  DirectHandle<BigInt> running_square = base;
   // This implicitly sets the result's sign correctly.
   if (n & 1) result = base;
   n >>= 1;
   for (; n != 0; n >>= 1) {
-    MaybeHandle<BigInt> maybe_result =
+    MaybeDirectHandle<BigInt> maybe_result =
         Multiply(isolate, running_square, running_square);
     if (!maybe_result.ToHandle(&running_square)) return maybe_result;
     if (n & 1) {
@@ -443,14 +443,14 @@ MaybeHandle<BigInt> BigInt::Exponentiate(Isolate* isolate, Handle<BigInt> base,
   return result;
 }
 
-MaybeHandle<BigInt> BigInt::Multiply(Isolate* isolate, Handle<BigInt> x,
-                                     Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::Multiply(Isolate* isolate, DirectHandle<BigInt> x,
+                                     DirectHandle<BigInt> y) {
   if (x->is_zero()) return x;
   if (y->is_zero()) return y;
   int result_length = bigint::MultiplyResultLength(GetDigits(x), GetDigits(y));
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&result)) {
-    return MaybeHandle<BigInt>();
+    return MaybeDirectHandle<BigInt>();
   }
   DisallowGarbageCollection no_gc;
   bigint::Status status = isolate->bigint_processor()->Multiply(
@@ -464,8 +464,8 @@ MaybeHandle<BigInt> BigInt::Multiply(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::Divide(Isolate* isolate, Handle<BigInt> x,
-                                   Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::Divide(Isolate* isolate, DirectHandle<BigInt> x,
+                                   DirectHandle<BigInt> y) {
   // 1. If y is 0n, throw a RangeError exception.
   if (y->is_zero()) {
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kBigIntDivZero),
@@ -481,7 +481,7 @@ MaybeHandle<BigInt> BigInt::Divide(Isolate* isolate, Handle<BigInt> x,
   if (y->length() == 1 && y->digit(0) == 1) {
     return result_sign == x->sign() ? x : UnaryMinus(isolate, x);
   }
-  Handle<MutableBigInt> quotient;
+  DirectHandle<MutableBigInt> quotient;
   int result_length = bigint::DivideResultLength(GetDigits(x), GetDigits(y));
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&quotient)) {
     return {};
@@ -498,8 +498,8 @@ MaybeHandle<BigInt> BigInt::Divide(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(quotient);
 }
 
-MaybeHandle<BigInt> BigInt::Remainder(Isolate* isolate, Handle<BigInt> x,
-                                      Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::Remainder(Isolate* isolate, DirectHandle<BigInt> x,
+                                      DirectHandle<BigInt> y) {
   // 1. If y is 0n, throw a RangeError exception.
   if (y->is_zero()) {
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kBigIntDivZero),
@@ -509,7 +509,7 @@ MaybeHandle<BigInt> BigInt::Remainder(Isolate* isolate, Handle<BigInt> x,
   // See https://github.com/tc39/proposal-bigint/issues/84 though.
   if (bigint::Compare(GetDigits(x), GetDigits(y)) < 0) return x;
   if (y->length() == 1 && y->digit(0) == 1) return Zero(isolate);
-  Handle<MutableBigInt> remainder;
+  DirectHandle<MutableBigInt> remainder;
   int result_length = bigint::ModuloResultLength(GetDigits(y));
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&remainder)) {
     return {};
@@ -526,15 +526,15 @@ MaybeHandle<BigInt> BigInt::Remainder(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(remainder);
 }
 
-MaybeHandle<BigInt> BigInt::Add(Isolate* isolate, Handle<BigInt> x,
-                                Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::Add(Isolate* isolate, DirectHandle<BigInt> x,
+                                DirectHandle<BigInt> y) {
   if (x->is_zero()) return y;
   if (y->is_zero()) return x;
   bool xsign = x->sign();
   bool ysign = y->sign();
   int result_length =
       bigint::AddSignedResultLength(x->length(), y->length(), xsign == ysign);
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&result)) {
     // Allocation fails when {result_length} exceeds the max BigInt size.
     return {};
@@ -546,15 +546,15 @@ MaybeHandle<BigInt> BigInt::Add(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::Subtract(Isolate* isolate, Handle<BigInt> x,
-                                     Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::Subtract(Isolate* isolate, DirectHandle<BigInt> x,
+                                     DirectHandle<BigInt> y) {
   if (y->is_zero()) return x;
   if (x->is_zero()) return UnaryMinus(isolate, y);
   bool xsign = x->sign();
   bool ysign = y->sign();
   int result_length = bigint::SubtractSignedResultLength(
       x->length(), y->length(), xsign == ysign);
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&result)) {
     // Allocation fails when {result_length} exceeds the max BigInt size.
     return {};
@@ -566,23 +566,23 @@ MaybeHandle<BigInt> BigInt::Subtract(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::LeftShift(Isolate* isolate, Handle<BigInt> x,
-                                      Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::LeftShift(Isolate* isolate, DirectHandle<BigInt> x,
+                                      DirectHandle<BigInt> y) {
   if (y->is_zero() || x->is_zero()) return x;
   if (y->sign()) return MutableBigInt::RightShiftByAbsolute(isolate, x, y);
   return MutableBigInt::LeftShiftByAbsolute(isolate, x, y);
 }
 
-MaybeHandle<BigInt> BigInt::SignedRightShift(Isolate* isolate, Handle<BigInt> x,
-                                             Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::SignedRightShift(Isolate* isolate, DirectHandle<BigInt> x,
+                                             DirectHandle<BigInt> y) {
   if (y->is_zero() || x->is_zero()) return x;
   if (y->sign()) return MutableBigInt::LeftShiftByAbsolute(isolate, x, y);
   return MutableBigInt::RightShiftByAbsolute(isolate, x, y);
 }
 
-MaybeHandle<BigInt> BigInt::UnsignedRightShift(Isolate* isolate,
-                                               Handle<BigInt> x,
-                                               Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::UnsignedRightShift(Isolate* isolate,
+                                               DirectHandle<BigInt> x,
+                                               DirectHandle<BigInt> y) {
   THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kBigIntShr), BigInt);
 }
 
@@ -609,7 +609,7 @@ ComparisonResult AbsoluteLess(bool both_negative) {
 }  // namespace
 
 // (Never returns kUndefined.)
-ComparisonResult BigInt::CompareToBigInt(Handle<BigInt> x, Handle<BigInt> y) {
+ComparisonResult BigInt::CompareToBigInt(DirectHandle<BigInt> x, DirectHandle<BigInt> y) {
   bool x_sign = x->sign();
   if (x_sign != y->sign()) return UnequalSign(x_sign);
 
@@ -628,11 +628,11 @@ bool BigInt::EqualToBigInt(BigInt x, BigInt y) {
   return true;
 }
 
-MaybeHandle<BigInt> BigInt::BitwiseAnd(Isolate* isolate, Handle<BigInt> x,
-                                       Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::BitwiseAnd(Isolate* isolate, DirectHandle<BigInt> x,
+                                       DirectHandle<BigInt> y) {
   bool x_sign = x->sign();
   bool y_sign = y->sign();
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (!x_sign && !y_sign) {
     int result_length =
         bigint::BitwiseAnd_PosPos_ResultLength(x->length(), y->length());
@@ -657,11 +657,11 @@ MaybeHandle<BigInt> BigInt::BitwiseAnd(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::BitwiseXor(Isolate* isolate, Handle<BigInt> x,
-                                       Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::BitwiseXor(Isolate* isolate, DirectHandle<BigInt> x,
+                                       DirectHandle<BigInt> y) {
   bool x_sign = x->sign();
   bool y_sign = y->sign();
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (!x_sign && !y_sign) {
     int result_length =
         bigint::BitwiseXor_PosPos_ResultLength(x->length(), y->length());
@@ -687,12 +687,12 @@ MaybeHandle<BigInt> BigInt::BitwiseXor(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::BitwiseOr(Isolate* isolate, Handle<BigInt> x,
-                                      Handle<BigInt> y) {
+MaybeDirectHandle<BigInt> BigInt::BitwiseOr(Isolate* isolate, DirectHandle<BigInt> x,
+                                      DirectHandle<BigInt> y) {
   bool x_sign = x->sign();
   bool y_sign = y->sign();
   int result_length = bigint::BitwiseOrResultLength(x->length(), y->length());
-  Handle<MutableBigInt> result =
+  DirectHandle<MutableBigInt> result =
       MutableBigInt::New(isolate, result_length).ToHandleChecked();
   if (!x_sign && !y_sign) {
     bigint::BitwiseOr_PosPos(GetRWDigits(result), GetDigits(x), GetDigits(y));
@@ -708,9 +708,9 @@ MaybeHandle<BigInt> BigInt::BitwiseOr(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::Increment(Isolate* isolate, Handle<BigInt> x) {
+MaybeDirectHandle<BigInt> BigInt::Increment(Isolate* isolate, DirectHandle<BigInt> x) {
   if (x->sign()) {
-    Handle<MutableBigInt> result = MutableBigInt::AbsoluteSubOne(isolate, x);
+    DirectHandle<MutableBigInt> result = MutableBigInt::AbsoluteSubOne(isolate, x);
     result->set_sign(true);
     return MutableBigInt::MakeImmutable(result);
   } else {
@@ -719,8 +719,8 @@ MaybeHandle<BigInt> BigInt::Increment(Isolate* isolate, Handle<BigInt> x) {
   }
 }
 
-MaybeHandle<BigInt> BigInt::Decrement(Isolate* isolate, Handle<BigInt> x) {
-  MaybeHandle<MutableBigInt> result;
+MaybeDirectHandle<BigInt> BigInt::Decrement(Isolate* isolate, DirectHandle<BigInt> x) {
+  MaybeDirectHandle<MutableBigInt> result;
   if (x->sign()) {
     result = MutableBigInt::AbsoluteAddOne(isolate, x, true);
   } else if (x->is_zero()) {
@@ -733,12 +733,12 @@ MaybeHandle<BigInt> BigInt::Decrement(Isolate* isolate, Handle<BigInt> x) {
 }
 
 Maybe<ComparisonResult> BigInt::CompareToString(Isolate* isolate,
-                                                Handle<BigInt> x,
-                                                Handle<String> y) {
+                                                DirectHandle<BigInt> x,
+                                                DirectHandle<String> y) {
   // a. Let ny be StringToBigInt(y);
-  MaybeHandle<BigInt> maybe_ny = StringToBigInt(isolate, y);
+  MaybeDirectHandle<BigInt> maybe_ny = StringToBigInt(isolate, y);
   // b. If ny is NaN, return undefined.
-  Handle<BigInt> ny;
+  DirectHandle<BigInt> ny;
   if (!maybe_ny.ToHandle(&ny)) {
     if (isolate->has_pending_exception()) {
       return Nothing<ComparisonResult>();
@@ -750,12 +750,12 @@ Maybe<ComparisonResult> BigInt::CompareToString(Isolate* isolate,
   return Just(CompareToBigInt(x, ny));
 }
 
-Maybe<bool> BigInt::EqualToString(Isolate* isolate, Handle<BigInt> x,
-                                  Handle<String> y) {
+Maybe<bool> BigInt::EqualToString(Isolate* isolate, DirectHandle<BigInt> x,
+                                  DirectHandle<String> y) {
   // a. Let n be StringToBigInt(y).
-  MaybeHandle<BigInt> maybe_n = StringToBigInt(isolate, y);
+  MaybeDirectHandle<BigInt> maybe_n = StringToBigInt(isolate, y);
   // b. If n is NaN, return false.
-  Handle<BigInt> n;
+  DirectHandle<BigInt> n;
   if (!maybe_n.ToHandle(&n)) {
     if (isolate->has_pending_exception()) {
       return Nothing<bool>();
@@ -767,7 +767,7 @@ Maybe<bool> BigInt::EqualToString(Isolate* isolate, Handle<BigInt> x,
   return Just(EqualToBigInt(*x, *n));
 }
 
-bool BigInt::EqualToNumber(Handle<BigInt> x, Handle<Object> y) {
+bool BigInt::EqualToNumber(DirectHandle<BigInt> x, DirectHandle<Object> y) {
   DCHECK(IsNumber(*y));
   // a. If x or y are any of NaN, +∞, or -∞, return false.
   // b. If the mathematical value of x is equal to the mathematical value of y,
@@ -782,11 +782,11 @@ bool BigInt::EqualToNumber(Handle<BigInt> x, Handle<Object> y) {
             static_cast<digit_t>(std::abs(static_cast<int64_t>(value))));
   }
   DCHECK(IsHeapNumber(*y));
-  double value = Handle<HeapNumber>::cast(y)->value();
+  double value = DirectHandle<HeapNumber>::cast(y)->value();
   return CompareToDouble(x, value) == ComparisonResult::kEqual;
 }
 
-ComparisonResult BigInt::CompareToNumber(Handle<BigInt> x, Handle<Object> y) {
+ComparisonResult BigInt::CompareToNumber(DirectHandle<BigInt> x, DirectHandle<Object> y) {
   DCHECK(IsNumber(*y));
   if (IsSmi(*y)) {
     bool x_sign = x->sign();
@@ -810,11 +810,11 @@ ComparisonResult BigInt::CompareToNumber(Handle<BigInt> x, Handle<Object> y) {
     return ComparisonResult::kEqual;
   }
   DCHECK(IsHeapNumber(*y));
-  double value = Handle<HeapNumber>::cast(y)->value();
+  double value = DirectHandle<HeapNumber>::cast(y)->value();
   return CompareToDouble(x, value);
 }
 
-ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
+ComparisonResult BigInt::CompareToDouble(DirectHandle<BigInt> x, double y) {
   if (std::isnan(y)) return ComparisonResult::kUndefined;
   if (y == V8_INFINITY) return ComparisonResult::kLessThan;
   if (y == -V8_INFINITY) return ComparisonResult::kGreaterThan;
@@ -922,7 +922,7 @@ ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
 
 namespace {
 
-void RightTrimString(Isolate* isolate, Handle<SeqOneByteString> string,
+void RightTrimString(Isolate* isolate, DirectHandle<SeqOneByteString> string,
                      int chars_allocated, int chars_written) {
   DCHECK_LE(chars_written, chars_allocated);
   if (chars_written == chars_allocated) return;
@@ -939,7 +939,7 @@ void RightTrimString(Isolate* isolate, Handle<SeqOneByteString> string,
 
 }  // namespace
 
-MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
+MaybeDirectHandle<String> BigInt::ToString(Isolate* isolate, DirectHandle<BigInt> bigint,
                                      int radix, ShouldThrow should_throw) {
   if (bigint->is_zero()) {
     return isolate->factory()->zero_string();
@@ -947,7 +947,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
   const bool sign = bigint->sign();
   int chars_allocated;
   int chars_written;
-  Handle<SeqOneByteString> result;
+  DirectHandle<SeqOneByteString> result;
   if (bigint->length() == 1 && radix == 10) {
     // Fast path for the most common case, to avoid call/dispatch overhead.
     // The logic is the same as what the full implementation does below,
@@ -1025,8 +1025,8 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate, Handle<BigInt> bigint,
   return result;
 }
 
-Handle<String> BigInt::NoSideEffectsToString(Isolate* isolate,
-                                             Handle<BigInt> bigint) {
+DirectHandle<String> BigInt::NoSideEffectsToString(Isolate* isolate,
+                                             DirectHandle<BigInt> bigint) {
   if (bigint->is_zero()) {
     return isolate->factory()->zero_string();
   }
@@ -1041,7 +1041,7 @@ Handle<String> BigInt::NoSideEffectsToString(Isolate* isolate,
   int chars_allocated =
       bigint::ToStringResultLength(GetDigits(bigint), 10, bigint->sign());
   DCHECK_LE(chars_allocated, String::kMaxLength);
-  Handle<SeqOneByteString> result = isolate->factory()
+  DirectHandle<SeqOneByteString> result = isolate->factory()
                                         ->NewRawOneByteString(chars_allocated)
                                         .ToHandleChecked();
   int chars_written = chars_allocated;
@@ -1056,8 +1056,8 @@ Handle<String> BigInt::NoSideEffectsToString(Isolate* isolate,
   return result;
 }
 
-MaybeHandle<BigInt> BigInt::FromNumber(Isolate* isolate,
-                                       Handle<Object> number) {
+MaybeDirectHandle<BigInt> BigInt::FromNumber(Isolate* isolate,
+                                       DirectHandle<Object> number) {
   DCHECK(IsNumber(*number));
   if (IsSmi(*number)) {
     return MutableBigInt::NewFromInt(isolate, Smi::ToInt(*number));
@@ -1071,11 +1071,11 @@ MaybeHandle<BigInt> BigInt::FromNumber(Isolate* isolate,
   return MutableBigInt::NewFromDouble(isolate, value);
 }
 
-MaybeHandle<BigInt> BigInt::FromObject(Isolate* isolate, Handle<Object> obj) {
+MaybeDirectHandle<BigInt> BigInt::FromObject(Isolate* isolate, DirectHandle<Object> obj) {
   if (IsJSReceiver(*obj)) {
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, obj,
-        JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(obj),
+        JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(obj),
                                 ToPrimitiveHint::kNumber),
         BigInt);
   }
@@ -1085,21 +1085,21 @@ MaybeHandle<BigInt> BigInt::FromObject(Isolate* isolate, Handle<Object> obj) {
                                      Object::BooleanValue(*obj, isolate));
   }
   if (IsBigInt(*obj)) {
-    return Handle<BigInt>::cast(obj);
+    return DirectHandle<BigInt>::cast(obj);
   }
   if (IsString(*obj)) {
-    Handle<BigInt> n;
-    if (!StringToBigInt(isolate, Handle<String>::cast(obj)).ToHandle(&n)) {
+    DirectHandle<BigInt> n;
+    if (!StringToBigInt(isolate, DirectHandle<String>::cast(obj)).ToHandle(&n)) {
       if (isolate->has_pending_exception()) {
-        return MaybeHandle<BigInt>();
+        return MaybeDirectHandle<BigInt>();
       } else {
-        Handle<String> str = Handle<String>::cast(obj);
+        DirectHandle<String> str = DirectHandle<String>::cast(obj);
         constexpr int kMaxRenderedLength = 1000;
         if (str->length() > kMaxRenderedLength) {
           Factory* factory = isolate->factory();
-          Handle<String> prefix =
+          DirectHandle<String> prefix =
               factory->NewProperSubString(str, 0, kMaxRenderedLength);
-          Handle<SeqTwoByteString> ellipsis =
+          DirectHandle<SeqTwoByteString> ellipsis =
               factory->NewRawTwoByteString(1).ToHandleChecked();
           ellipsis->SeqTwoByteStringSet(0, 0x2026);
           str = factory->NewConsString(prefix, ellipsis).ToHandleChecked();
@@ -1116,18 +1116,18 @@ MaybeHandle<BigInt> BigInt::FromObject(Isolate* isolate, Handle<Object> obj) {
       isolate, NewTypeError(MessageTemplate::kBigIntFromObject, obj), BigInt);
 }
 
-Handle<Object> BigInt::ToNumber(Isolate* isolate, Handle<BigInt> x) {
-  if (x->is_zero()) return Handle<Smi>(Smi::zero(), isolate);
+DirectHandle<Object> BigInt::ToNumber(Isolate* isolate, DirectHandle<BigInt> x) {
+  if (x->is_zero()) return DirectHandle<Smi>(Smi::zero(), isolate);
   if (x->length() == 1 && x->digit(0) < Smi::kMaxValue) {
     int value = static_cast<int>(x->digit(0));
     if (x->sign()) value = -value;
-    return Handle<Smi>(Smi::FromInt(value), isolate);
+    return DirectHandle<Smi>(Smi::FromInt(value), isolate);
   }
   double result = MutableBigInt::ToDouble(x);
   return isolate->factory()->NewHeapNumber(result);
 }
 
-double MutableBigInt::ToDouble(Handle<BigIntBase> x) {
+double MutableBigInt::ToDouble(DirectHandle<BigIntBase> x) {
   if (x->is_zero()) return 0.0;
   int x_length = x->length();
   digit_t x_msd = x->digit(x_length - 1);
@@ -1184,7 +1184,7 @@ double MutableBigInt::ToDouble(Handle<BigIntBase> x) {
 
 // This is its own function to simplify control flow. The meaning of the
 // parameters is defined by {ToDouble}'s local variable usage.
-MutableBigInt::Rounding MutableBigInt::DecideRounding(Handle<BigIntBase> x,
+MutableBigInt::Rounding MutableBigInt::DecideRounding(DirectHandle<BigIntBase> x,
                                                       int mantissa_bits_unset,
                                                       int digit_index,
                                                       uint64_t current_digit) {
@@ -1234,8 +1234,8 @@ void BigInt::BigIntShortPrint(std::ostream& os) {
 // result, otherwise a new BigInt will be allocated for the result.
 // {result_storage} and {x} may refer to the same BigInt for in-place
 // modification.
-MaybeHandle<MutableBigInt> MutableBigInt::AbsoluteAddOne(
-    Isolate* isolate, Handle<BigIntBase> x, bool sign,
+MaybeDirectHandle<MutableBigInt> MutableBigInt::AbsoluteAddOne(
+    Isolate* isolate, DirectHandle<BigIntBase> x, bool sign,
     MutableBigInt result_storage) {
   int input_length = x->length();
   // The addition will overflow into a new digit if all existing digits are
@@ -1248,10 +1248,10 @@ MaybeHandle<MutableBigInt> MutableBigInt::AbsoluteAddOne(
     }
   }
   int result_length = input_length + will_overflow;
-  Handle<MutableBigInt> result(result_storage, isolate);
+  DirectHandle<MutableBigInt> result(result_storage, isolate);
   if (result_storage.is_null()) {
     if (!New(isolate, result_length).ToHandle(&result)) {
-      return MaybeHandle<MutableBigInt>();
+      return MaybeDirectHandle<MutableBigInt>();
     }
   } else {
     DCHECK(result->length() == result_length);
@@ -1268,11 +1268,11 @@ MaybeHandle<MutableBigInt> MutableBigInt::AbsoluteAddOne(
 }
 
 // Subtracts 1 from the absolute value of {x}. {x} must not be zero.
-Handle<MutableBigInt> MutableBigInt::AbsoluteSubOne(Isolate* isolate,
-                                                    Handle<BigIntBase> x) {
+DirectHandle<MutableBigInt> MutableBigInt::AbsoluteSubOne(Isolate* isolate,
+                                                    DirectHandle<BigIntBase> x) {
   DCHECK(!x->is_zero());
   int length = x->length();
-  Handle<MutableBigInt> result = New(isolate, length).ToHandleChecked();
+  DirectHandle<MutableBigInt> result = New(isolate, length).ToHandleChecked();
   if (length == 1) {
     result->set_digit(0, x->digit(0) - 1);
   } else {
@@ -1281,9 +1281,9 @@ Handle<MutableBigInt> MutableBigInt::AbsoluteSubOne(Isolate* isolate,
   return result;
 }
 
-MaybeHandle<BigInt> MutableBigInt::LeftShiftByAbsolute(Isolate* isolate,
-                                                       Handle<BigIntBase> x,
-                                                       Handle<BigIntBase> y) {
+MaybeDirectHandle<BigInt> MutableBigInt::LeftShiftByAbsolute(Isolate* isolate,
+                                                       DirectHandle<BigIntBase> x,
+                                                       DirectHandle<BigIntBase> y) {
   Maybe<digit_t> maybe_shift = ToShiftAmount(y);
   if (maybe_shift.IsNothing()) {
     return ThrowBigIntTooBig<BigInt>(isolate);
@@ -1294,18 +1294,18 @@ MaybeHandle<BigInt> MutableBigInt::LeftShiftByAbsolute(Isolate* isolate,
   if (result_length > kMaxLength) {
     return ThrowBigIntTooBig<BigInt>(isolate);
   }
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (!New(isolate, result_length).ToHandle(&result)) {
-    return MaybeHandle<BigInt>();
+    return MaybeDirectHandle<BigInt>();
   }
   bigint::LeftShift(GetRWDigits(result), GetDigits(x), shift);
   result->set_sign(x->sign());
   return MakeImmutable(result);
 }
 
-Handle<BigInt> MutableBigInt::RightShiftByAbsolute(Isolate* isolate,
-                                                   Handle<BigIntBase> x,
-                                                   Handle<BigIntBase> y) {
+DirectHandle<BigInt> MutableBigInt::RightShiftByAbsolute(Isolate* isolate,
+                                                   DirectHandle<BigIntBase> x,
+                                                   DirectHandle<BigIntBase> y) {
   const bool sign = x->sign();
   Maybe<digit_t> maybe_shift = ToShiftAmount(y);
   if (maybe_shift.IsNothing()) {
@@ -1319,13 +1319,13 @@ Handle<BigInt> MutableBigInt::RightShiftByAbsolute(Isolate* isolate,
   if (result_length <= 0) {
     return RightShiftByMaximum(isolate, sign);
   }
-  Handle<MutableBigInt> result = New(isolate, result_length).ToHandleChecked();
+  DirectHandle<MutableBigInt> result = New(isolate, result_length).ToHandleChecked();
   bigint::RightShift(GetRWDigits(result), GetDigits(x), shift, state);
   if (sign) result->set_sign(true);
   return MakeImmutable(result);
 }
 
-Handle<BigInt> MutableBigInt::RightShiftByMaximum(Isolate* isolate, bool sign) {
+DirectHandle<BigInt> MutableBigInt::RightShiftByMaximum(Isolate* isolate, bool sign) {
   if (sign) {
     // TODO(jkummerow): Consider caching a canonical -1n BigInt.
     return NewFromInt(isolate, -1);
@@ -1336,7 +1336,7 @@ Handle<BigInt> MutableBigInt::RightShiftByMaximum(Isolate* isolate, bool sign) {
 
 // Returns the value of {x} if it is less than the maximum bit length of
 // a BigInt, or Nothing otherwise.
-Maybe<BigInt::digit_t> MutableBigInt::ToShiftAmount(Handle<BigIntBase> x) {
+Maybe<BigInt::digit_t> MutableBigInt::ToShiftAmount(DirectHandle<BigIntBase> x) {
   if (x->length() > 1) return Nothing<digit_t>();
   digit_t value = x->digit(0);
   // The Torque builtin also depends on the assertion.
@@ -1350,12 +1350,12 @@ void Terminate(Isolate* isolate) { isolate->TerminateExecution(); }
 void Terminate(LocalIsolate* isolate) { UNREACHABLE(); }
 
 template <typename IsolateT>
-MaybeHandle<BigInt> BigInt::Allocate(IsolateT* isolate,
+MaybeDirectHandle<BigInt> BigInt::Allocate(IsolateT* isolate,
                                      bigint::FromStringAccumulator* accumulator,
                                      bool negative, AllocationType allocation) {
   int digits = accumulator->ResultLength();
   DCHECK_LE(digits, kMaxLength);
-  Handle<MutableBigInt> result =
+  DirectHandle<MutableBigInt> result =
       MutableBigInt::New(isolate, digits, allocation).ToHandleChecked();
   bigint::Status status =
       isolate->bigint_processor()->FromString(GetRWDigits(result), accumulator);
@@ -1366,10 +1366,10 @@ MaybeHandle<BigInt> BigInt::Allocate(IsolateT* isolate,
   if (digits > 0) result->set_sign(negative);
   return MutableBigInt::MakeImmutable(result);
 }
-template MaybeHandle<BigInt> BigInt::Allocate(Isolate*,
+template MaybeDirectHandle<BigInt> BigInt::Allocate(Isolate*,
                                               bigint::FromStringAccumulator*,
                                               bool, AllocationType);
-template MaybeHandle<BigInt> BigInt::Allocate(LocalIsolate*,
+template MaybeDirectHandle<BigInt> BigInt::Allocate(LocalIsolate*,
                                               bigint::FromStringAccumulator*,
                                               bool, AllocationType);
 
@@ -1409,7 +1409,7 @@ void BigInt::SerializeDigits(uint8_t* storage) {
 
 // The serialization format MUST NOT CHANGE without updating the format
 // version in value-serializer.cc!
-MaybeHandle<BigInt> BigInt::FromSerializedDigits(
+MaybeDirectHandle<BigInt> BigInt::FromSerializedDigits(
     Isolate* isolate, uint32_t bitfield,
     base::Vector<const uint8_t> digits_storage) {
   int bytelength = LengthBits::decode(bitfield);
@@ -1418,7 +1418,7 @@ MaybeHandle<BigInt> BigInt::FromSerializedDigits(
   int length = (bytelength + kDigitSize - 1) / kDigitSize;  // Round up.
   // There is no -0n. Reject corrupted serialized data.
   if (length == 0 && sign == true) return {};
-  Handle<MutableBigInt> result =
+  DirectHandle<MutableBigInt> result =
       MutableBigInt::Cast(isolate->factory()->NewBigInt(length));
   result->initialize_bitfield(sign, length);
   void* digits =
@@ -1453,13 +1453,13 @@ MaybeHandle<BigInt> BigInt::FromSerializedDigits(
   return MutableBigInt::MakeImmutable(result);
 }
 
-Handle<BigInt> BigInt::AsIntN(Isolate* isolate, uint64_t n, Handle<BigInt> x) {
+DirectHandle<BigInt> BigInt::AsIntN(Isolate* isolate, uint64_t n, DirectHandle<BigInt> x) {
   if (x->is_zero() || n > kMaxLengthBits) return x;
   if (n == 0) return MutableBigInt::Zero(isolate);
   int needed_length =
       bigint::AsIntNResultLength(GetDigits(x), x->sign(), static_cast<int>(n));
   if (needed_length == -1) return x;
-  Handle<MutableBigInt> result =
+  DirectHandle<MutableBigInt> result =
       MutableBigInt::New(isolate, needed_length).ToHandleChecked();
   bool negative = bigint::AsIntN(GetRWDigits(result), GetDigits(x), x->sign(),
                                  static_cast<int>(n));
@@ -1467,11 +1467,11 @@ Handle<BigInt> BigInt::AsIntN(Isolate* isolate, uint64_t n, Handle<BigInt> x) {
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::AsUintN(Isolate* isolate, uint64_t n,
-                                    Handle<BigInt> x) {
+MaybeDirectHandle<BigInt> BigInt::AsUintN(Isolate* isolate, uint64_t n,
+                                    DirectHandle<BigInt> x) {
   if (x->is_zero()) return x;
   if (n == 0) return MutableBigInt::Zero(isolate);
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (x->sign()) {
     if (n > kMaxLengthBits) {
       return ThrowBigIntTooBig<BigInt>(isolate);
@@ -1491,11 +1491,11 @@ MaybeHandle<BigInt> BigInt::AsUintN(Isolate* isolate, uint64_t n,
   return MutableBigInt::MakeImmutable(result);
 }
 
-Handle<BigInt> BigInt::FromInt64(Isolate* isolate, int64_t n) {
+DirectHandle<BigInt> BigInt::FromInt64(Isolate* isolate, int64_t n) {
   if (n == 0) return MutableBigInt::Zero(isolate);
   static_assert(kDigitBits == 64 || kDigitBits == 32);
   int length = 64 / kDigitBits;
-  Handle<MutableBigInt> result =
+  DirectHandle<MutableBigInt> result =
       MutableBigInt::Cast(isolate->factory()->NewBigInt(length));
   bool sign = n < 0;
   result->initialize_bitfield(sign, length);
@@ -1513,18 +1513,18 @@ Handle<BigInt> BigInt::FromInt64(Isolate* isolate, int64_t n) {
   return MutableBigInt::MakeImmutable(result);
 }
 
-Handle<BigInt> BigInt::FromUint64(Isolate* isolate, uint64_t n) {
+DirectHandle<BigInt> BigInt::FromUint64(Isolate* isolate, uint64_t n) {
   if (n == 0) return MutableBigInt::Zero(isolate);
   static_assert(kDigitBits == 64 || kDigitBits == 32);
   int length = 64 / kDigitBits;
-  Handle<MutableBigInt> result =
+  DirectHandle<MutableBigInt> result =
       MutableBigInt::Cast(isolate->factory()->NewBigInt(length));
   result->initialize_bitfield(false, length);
   result->set_64_bits(n);
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
+MaybeDirectHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
                                         int words64_count,
                                         const uint64_t* words) {
   if (words64_count < 0 || words64_count > kMaxLength / (64 / kDigitBits)) {
@@ -1536,9 +1536,9 @@ MaybeHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
   DCHECK_GT(length, 0);
   if (kDigitBits == 32 && words[words64_count - 1] <= (1ULL << 32)) length--;
 
-  Handle<MutableBigInt> result;
+  DirectHandle<MutableBigInt> result;
   if (!MutableBigInt::New(isolate, length).ToHandle(&result)) {
-    return MaybeHandle<BigInt>();
+    return MaybeDirectHandle<BigInt>();
   }
 
   result->set_sign(sign_bit);

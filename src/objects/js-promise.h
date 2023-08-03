@@ -56,14 +56,14 @@ class JSPromise
   void set_status(Promise::PromiseState status);
 
   // ES section #sec-fulfillpromise
-  V8_EXPORT_PRIVATE static Handle<Object> Fulfill(Handle<JSPromise> promise,
-                                                  Handle<Object> value);
+  V8_EXPORT_PRIVATE static DirectHandle<Object> Fulfill(DirectHandle<JSPromise> promise,
+                                                  DirectHandle<Object> value);
   // ES section #sec-rejectpromise
-  static Handle<Object> Reject(Handle<JSPromise> promise, Handle<Object> reason,
+  static DirectHandle<Object> Reject(DirectHandle<JSPromise> promise, DirectHandle<Object> reason,
                                bool debug_event = true);
   // ES section #sec-promise-resolve-functions
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> Resolve(
-      Handle<JSPromise> promise, Handle<Object> resolution);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> Resolve(
+      DirectHandle<JSPromise> promise, DirectHandle<Object> resolution);
 
   // Dispatched behavior.
   DECL_PRINTER(JSPromise)
@@ -81,9 +81,9 @@ class JSPromise
 
  private:
   // ES section #sec-triggerpromisereactions
-  static Handle<Object> TriggerPromiseReactions(Isolate* isolate,
-                                                Handle<Object> reactions,
-                                                Handle<Object> argument,
+  static DirectHandle<Object> TriggerPromiseReactions(Isolate* isolate,
+                                                DirectHandle<Object> reactions,
+                                                DirectHandle<Object> argument,
                                                 PromiseReaction::Type type);
 
   TQ_OBJECT_CONSTRUCTORS(JSPromise)

@@ -44,6 +44,14 @@ class MaybeHandle final {
   V8_INLINE MaybeHandle(MaybeHandle<S> maybe_handle)
       : location_(maybe_handle.location_) {}
 
+
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE MaybeHandle(DirectHandle<S> direct_handle) : MaybeHandle(Handle<T>(direct_handle)) {}
+
+  template <typename S>
+  V8_INLINE MaybeHandle(MaybeDirectHandle<S> maybe_handle);
+
   V8_INLINE MaybeHandle(T object, Isolate* isolate);
   V8_INLINE MaybeHandle(T object, LocalHeap* local_heap);
 
@@ -67,6 +75,9 @@ class MaybeHandle final {
     }
   }
 
+  template <typename S>
+  V8_WARN_UNUSED_RESULT V8_INLINE bool ToHandle(DirectHandle<S>* out) const;
+
   // Location equality.
   bool equals(MaybeHandle<T> other) const {
     return address() == other.address();
@@ -87,6 +98,8 @@ class MaybeHandle final {
   // other's location_.
   template <typename>
   friend class MaybeHandle;
+  template <typename>
+  friend class MaybeDirectHandle;
 };
 
 template <typename T>
@@ -142,6 +155,14 @@ class MaybeDirectHandle final {
   V8_INLINE MaybeDirectHandle(DirectHandle<S> handle)
       : location_(handle.address()) {}
 
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE MaybeDirectHandle(Handle<S> handle) : MaybeDirectHandle(DirectHandle<T>(handle)) {}
+
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE MaybeDirectHandle(MaybeHandle<S> maybe_handle) : location_(maybe_handle.location_ != nullptr ? *maybe_handle.location_ : kTaggedNullAddress) {}
+
   // Constructor for handling automatic up casting.
   // Ex. MaybeDirectHandle<JSArray> can be passed when DirectHandle<Object> is
   // expected.
@@ -172,6 +193,18 @@ class MaybeDirectHandle final {
     }
   }
 
+  // Convert to a Handle with a type that can be upcasted to.
+  template <typename S>
+  V8_WARN_UNUSED_RESULT V8_INLINE bool ToHandle(Handle<S>* out) const {
+    if (location_ == kTaggedNullAddress) {
+      *out = Handle<T>::null();
+      return false;
+    } else {
+      *out = Handle<T>(DirectHandle<T>(location_));
+      return true;
+    }
+  }
+
   // Returns the raw address where this direct handle is stored.
   V8_INLINE Address address() const { return location_; }
 
@@ -184,6 +217,8 @@ class MaybeDirectHandle final {
   // other's location_.
   template <typename>
   friend class MaybeDirectHandle;
+  template <typename>
+  friend class MaybeHandle;
 };
 
 class MaybeObjectDirectHandle {
@@ -222,6 +257,9 @@ using MaybeDirectHandle = MaybeHandle<T>;
 using MaybeObjectDirectHandle = MaybeObjectHandle;
 
 #endif  // V8_ENABLE_DIRECT_HANDLE
+
+template <typename T>
+using MaybeExplicitHandle = MaybeHandle<T>;
 
 }  // namespace internal
 }  // namespace v8

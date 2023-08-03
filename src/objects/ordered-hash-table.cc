@@ -16,7 +16,7 @@ namespace v8 {
 namespace internal {
 
 template <class Derived, int entrysize>
-MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Allocate(
+MaybeDirectHandle<Derived> OrderedHashTable<Derived, entrysize>::Allocate(
     Isolate* isolate, int capacity, AllocationType allocation) {
   // Capacity must be a power of two, since we depend on being able
   // to divide and multiple by 2 (kLoadFactor) to derive capacity
@@ -30,11 +30,11 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Allocate(
         isolate, NewRangeError(MessageTemplate::kTooManyProperties), {});
   }
   int num_buckets = capacity / kLoadFactor;
-  Handle<FixedArray> backing_store = isolate->factory()->NewFixedArrayWithMap(
+  DirectHandle<FixedArray> backing_store = isolate->factory()->NewFixedArrayWithMap(
       Derived::GetMap(ReadOnlyRoots(isolate)),
       HashTableStartIndex() + num_buckets + (capacity * kEntrySize),
       allocation);
-  Handle<Derived> table = Handle<Derived>::cast(backing_store);
+  DirectHandle<Derived> table = DirectHandle<Derived>::cast(backing_store);
   DisallowGarbageCollection no_gc;
   Tagged<Derived> raw_table = *table;
   for (int i = 0; i < num_buckets; ++i) {
@@ -47,17 +47,17 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Allocate(
 }
 
 template <class Derived, int entrysize>
-MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::AllocateEmpty(
+MaybeDirectHandle<Derived> OrderedHashTable<Derived, entrysize>::AllocateEmpty(
     Isolate* isolate, AllocationType allocation, RootIndex root_index) {
   // This is only supposed to be used to create the canonical empty versions
   // of each ordered structure, and should not be used afterwards.
   // Requires that the map has already been set up in the roots table.
   DCHECK(!ReadOnlyRoots(isolate).is_initialized(root_index));
 
-  Handle<FixedArray> backing_store = isolate->factory()->NewFixedArrayWithMap(
+  DirectHandle<FixedArray> backing_store = isolate->factory()->NewFixedArrayWithMap(
       Derived::GetMap(ReadOnlyRoots(isolate)), HashTableStartIndex(),
       allocation);
-  Handle<Derived> table = Handle<Derived>::cast(backing_store);
+  DirectHandle<Derived> table = DirectHandle<Derived>::cast(backing_store);
   DisallowHandleAllocation no_gc;
   Tagged<Derived> raw_table = *table;
   raw_table->SetNumberOfBuckets(0);
@@ -67,9 +67,9 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::AllocateEmpty(
 }
 
 template <class Derived, int entrysize>
-MaybeHandle<Derived>
+MaybeDirectHandle<Derived>
 OrderedHashTable<Derived, entrysize>::EnsureCapacityForAdding(
-    Isolate* isolate, Handle<Derived> table) {
+    Isolate* isolate, DirectHandle<Derived> table) {
   DCHECK(!table->IsObsolete());
 
   int nof = table->NumberOfElements();
@@ -94,8 +94,8 @@ OrderedHashTable<Derived, entrysize>::EnsureCapacityForAdding(
 }
 
 template <class Derived, int entrysize>
-Handle<Derived> OrderedHashTable<Derived, entrysize>::Shrink(
-    Isolate* isolate, Handle<Derived> table) {
+DirectHandle<Derived> OrderedHashTable<Derived, entrysize>::Shrink(
+    Isolate* isolate, DirectHandle<Derived> table) {
   DCHECK(!table->IsObsolete());
 
   int nof = table->NumberOfElements();
@@ -105,15 +105,15 @@ Handle<Derived> OrderedHashTable<Derived, entrysize>::Shrink(
 }
 
 template <class Derived, int entrysize>
-Handle<Derived> OrderedHashTable<Derived, entrysize>::Clear(
-    Isolate* isolate, Handle<Derived> table) {
+DirectHandle<Derived> OrderedHashTable<Derived, entrysize>::Clear(
+    Isolate* isolate, DirectHandle<Derived> table) {
   DCHECK(!table->IsObsolete());
 
   AllocationType allocation_type = Heap::InYoungGeneration(*table)
                                        ? AllocationType::kYoung
                                        : AllocationType::kOld;
 
-  Handle<Derived> new_table =
+  DirectHandle<Derived> new_table =
       Allocate(isolate, kInitialCapacity, allocation_type).ToHandleChecked();
 
   if (table->NumberOfBuckets() > 0) {
@@ -169,9 +169,9 @@ InternalIndex OrderedHashTable<Derived, entrysize>::FindEntry(Isolate* isolate,
   return InternalIndex::NotFound();
 }
 
-MaybeHandle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
-                                                Handle<OrderedHashSet> table,
-                                                Handle<Object> key) {
+MaybeDirectHandle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
+                                                DirectHandle<OrderedHashSet> table,
+                                                DirectHandle<Object> key) {
   int hash;
   {
     DisallowGarbageCollection no_gc;
@@ -190,7 +190,7 @@ MaybeHandle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
     }
   }
 
-  MaybeHandle<OrderedHashSet> table_candidate =
+  MaybeDirectHandle<OrderedHashSet> table_candidate =
       OrderedHashSet::EnsureCapacityForAdding(isolate, table);
   if (!table_candidate.ToHandle(&table)) {
     CHECK(isolate->has_pending_exception());
@@ -213,12 +213,12 @@ MaybeHandle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
   return table;
 }
 
-Handle<FixedArray> OrderedHashSet::ConvertToKeysArray(
-    Isolate* isolate, Handle<OrderedHashSet> table, GetKeysConversion convert) {
+DirectHandle<FixedArray> OrderedHashSet::ConvertToKeysArray(
+    Isolate* isolate, DirectHandle<OrderedHashSet> table, GetKeysConversion convert) {
   int length = table->NumberOfElements();
   int nof_buckets = table->NumberOfBuckets();
   // Convert the dictionary to a linear list.
-  Handle<FixedArray> result = Handle<FixedArray>::cast(table);
+  DirectHandle<FixedArray> result = DirectHandle<FixedArray>::cast(table);
   // From this point on table is no longer a valid OrderedHashSet.
   result->set_map(ReadOnlyRoots(isolate).fixed_array_map());
   int const kMaxStringTableEntries =
@@ -252,22 +252,22 @@ HeapObject OrderedHashMap::GetEmpty(ReadOnlyRoots ro_roots) {
 }
 
 template <class Derived, int entrysize>
-MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
-    Isolate* isolate, Handle<Derived> table) {
+MaybeDirectHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
+    Isolate* isolate, DirectHandle<Derived> table) {
   return OrderedHashTable<Derived, entrysize>::Rehash(isolate, table,
                                                       table->Capacity());
 }
 
 template <class Derived, int entrysize>
-MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
-    Isolate* isolate, Handle<Derived> table, int new_capacity) {
+MaybeDirectHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
+    Isolate* isolate, DirectHandle<Derived> table, int new_capacity) {
   DCHECK(!table->IsObsolete());
 
-  MaybeHandle<Derived> new_table_candidate =
+  MaybeDirectHandle<Derived> new_table_candidate =
       Derived::Allocate(isolate, new_capacity,
                         Heap::InYoungGeneration(*table) ? AllocationType::kYoung
                                                         : AllocationType::kOld);
-  Handle<Derived> new_table;
+  DirectHandle<Derived> new_table;
   if (!new_table_candidate.ToHandle(&new_table)) {
     return new_table_candidate;
   }
@@ -310,33 +310,33 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
   return new_table_candidate;
 }
 
-MaybeHandle<OrderedHashSet> OrderedHashSet::Rehash(Isolate* isolate,
-                                                   Handle<OrderedHashSet> table,
+MaybeDirectHandle<OrderedHashSet> OrderedHashSet::Rehash(Isolate* isolate,
+                                                   DirectHandle<OrderedHashSet> table,
                                                    int new_capacity) {
   return Base::Rehash(isolate, table, new_capacity);
 }
 
-MaybeHandle<OrderedHashSet> OrderedHashSet::Rehash(
-    Isolate* isolate, Handle<OrderedHashSet> table) {
+MaybeDirectHandle<OrderedHashSet> OrderedHashSet::Rehash(
+    Isolate* isolate, DirectHandle<OrderedHashSet> table) {
   return Base::Rehash(isolate, table);
 }
 
-MaybeHandle<OrderedHashMap> OrderedHashMap::Rehash(
-    Isolate* isolate, Handle<OrderedHashMap> table) {
+MaybeDirectHandle<OrderedHashMap> OrderedHashMap::Rehash(
+    Isolate* isolate, DirectHandle<OrderedHashMap> table) {
   return Base::Rehash(isolate, table);
 }
 
-MaybeHandle<OrderedHashMap> OrderedHashMap::Rehash(Isolate* isolate,
-                                                   Handle<OrderedHashMap> table,
+MaybeDirectHandle<OrderedHashMap> OrderedHashMap::Rehash(Isolate* isolate,
+                                                   DirectHandle<OrderedHashMap> table,
                                                    int new_capacity) {
   return Base::Rehash(isolate, table, new_capacity);
 }
 
-MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Rehash(
-    Isolate* isolate, Handle<OrderedNameDictionary> table, int new_capacity) {
-  MaybeHandle<OrderedNameDictionary> new_table_candidate =
+MaybeDirectHandle<OrderedNameDictionary> OrderedNameDictionary::Rehash(
+    Isolate* isolate, DirectHandle<OrderedNameDictionary> table, int new_capacity) {
+  MaybeDirectHandle<OrderedNameDictionary> new_table_candidate =
       Base::Rehash(isolate, table, new_capacity);
-  Handle<OrderedNameDictionary> new_table;
+  DirectHandle<OrderedNameDictionary> new_table;
   if (new_table_candidate.ToHandle(&new_table)) {
     new_table->SetHash(table->Hash());
   }
@@ -376,10 +376,10 @@ Address OrderedHashMap::GetHash(Isolate* isolate, Address raw_key) {
   return hash.ptr();
 }
 
-MaybeHandle<OrderedHashMap> OrderedHashMap::Add(Isolate* isolate,
-                                                Handle<OrderedHashMap> table,
-                                                Handle<Object> key,
-                                                Handle<Object> value) {
+MaybeDirectHandle<OrderedHashMap> OrderedHashMap::Add(Isolate* isolate,
+                                                DirectHandle<OrderedHashMap> table,
+                                                DirectHandle<Object> key,
+                                                DirectHandle<Object> value) {
   int hash = Object::GetOrCreateHash(*key, isolate).value();
   if (table->NumberOfElements() > 0) {
     int raw_entry = table->HashToEntryRaw(hash);
@@ -396,7 +396,7 @@ MaybeHandle<OrderedHashMap> OrderedHashMap::Add(Isolate* isolate,
     }
   }
 
-  MaybeHandle<OrderedHashMap> table_candidate =
+  MaybeDirectHandle<OrderedHashMap> table_candidate =
       OrderedHashMap::EnsureCapacityForAdding(isolate, table);
   if (!table_candidate.ToHandle(&table)) {
     return table_candidate;
@@ -455,13 +455,13 @@ InternalIndex OrderedNameDictionary::FindEntry(IsolateT* isolate, Object key) {
   return InternalIndex::NotFound();
 }
 
-MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
-    Isolate* isolate, Handle<OrderedNameDictionary> table, Handle<Name> key,
-    Handle<Object> value, PropertyDetails details) {
+MaybeDirectHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
+    Isolate* isolate, DirectHandle<OrderedNameDictionary> table, DirectHandle<Name> key,
+    DirectHandle<Object> value, PropertyDetails details) {
   DCHECK(IsUniqueName(*key));
   DCHECK(table->FindEntry(isolate, *key).is_not_found());
 
-  MaybeHandle<OrderedNameDictionary> table_candidate =
+  MaybeDirectHandle<OrderedNameDictionary> table_candidate =
       OrderedNameDictionary::EnsureCapacityForAdding(isolate, table);
   if (!table_candidate.ToHandle(&table)) {
     return table_candidate;
@@ -506,8 +506,8 @@ void OrderedNameDictionary::SetEntry(InternalIndex entry, Object key,
   this->set(index + kPropertyDetailsOffset, details.AsSmi());
 }
 
-Handle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
-    Isolate* isolate, Handle<OrderedNameDictionary> table,
+DirectHandle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
+    Isolate* isolate, DirectHandle<OrderedNameDictionary> table,
     InternalIndex entry) {
   DCHECK(entry.is_found());
 
@@ -524,46 +524,46 @@ Handle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
 }
 
 template <typename IsolateT>
-MaybeHandle<OrderedHashSet> OrderedHashSet::Allocate(
+MaybeDirectHandle<OrderedHashSet> OrderedHashSet::Allocate(
     IsolateT* isolate, int capacity, AllocationType allocation) {
   return Base::Allocate(isolate, capacity, allocation);
 }
 
 template <typename IsolateT>
-MaybeHandle<OrderedHashMap> OrderedHashMap::Allocate(
+MaybeDirectHandle<OrderedHashMap> OrderedHashMap::Allocate(
     IsolateT* isolate, int capacity, AllocationType allocation) {
   return Base::Allocate(isolate, capacity, allocation);
 }
 
-MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Allocate(
+MaybeDirectHandle<OrderedNameDictionary> OrderedNameDictionary::Allocate(
     Isolate* isolate, int capacity, AllocationType allocation) {
-  MaybeHandle<OrderedNameDictionary> table_candidate =
+  MaybeDirectHandle<OrderedNameDictionary> table_candidate =
       Base::Allocate(isolate, capacity, allocation);
-  Handle<OrderedNameDictionary> table;
+  DirectHandle<OrderedNameDictionary> table;
   if (table_candidate.ToHandle(&table)) {
     table->SetHash(PropertyArray::kNoHashSentinel);
   }
   return table_candidate;
 }
 
-MaybeHandle<OrderedHashSet> OrderedHashSet::AllocateEmpty(
+MaybeDirectHandle<OrderedHashSet> OrderedHashSet::AllocateEmpty(
     Isolate* isolate, AllocationType allocation) {
   RootIndex ri = RootIndex::kEmptyOrderedHashSet;
   return Base::AllocateEmpty(isolate, allocation, ri);
 }
 
-MaybeHandle<OrderedHashMap> OrderedHashMap::AllocateEmpty(
+MaybeDirectHandle<OrderedHashMap> OrderedHashMap::AllocateEmpty(
     Isolate* isolate, AllocationType allocation) {
   RootIndex ri = RootIndex::kEmptyOrderedHashMap;
   return Base::AllocateEmpty(isolate, allocation, ri);
 }
 
-MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::AllocateEmpty(
+MaybeDirectHandle<OrderedNameDictionary> OrderedNameDictionary::AllocateEmpty(
     Isolate* isolate, AllocationType allocation) {
   RootIndex ri = RootIndex::kEmptyOrderedPropertyDictionary;
-  MaybeHandle<OrderedNameDictionary> table_candidate =
+  MaybeDirectHandle<OrderedNameDictionary> table_candidate =
       Base::AllocateEmpty(isolate, allocation, ri);
-  Handle<OrderedNameDictionary> table;
+  DirectHandle<OrderedNameDictionary> table;
   if (table_candidate.ToHandle(&table)) {
     table->SetHash(PropertyArray::kNoHashSentinel);
   }
@@ -571,19 +571,19 @@ MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::AllocateEmpty(
   return table_candidate;
 }
 
-template V8_EXPORT_PRIVATE MaybeHandle<OrderedHashSet>
+template V8_EXPORT_PRIVATE MaybeDirectHandle<OrderedHashSet>
 OrderedHashTable<OrderedHashSet, 1>::EnsureCapacityForAdding(
-    Isolate* isolate, Handle<OrderedHashSet> table);
+    Isolate* isolate, DirectHandle<OrderedHashSet> table);
 
-template V8_EXPORT_PRIVATE Handle<OrderedHashSet>
+template V8_EXPORT_PRIVATE DirectHandle<OrderedHashSet>
 OrderedHashTable<OrderedHashSet, 1>::Shrink(Isolate* isolate,
-                                            Handle<OrderedHashSet> table);
+                                            DirectHandle<OrderedHashSet> table);
 
-template V8_EXPORT_PRIVATE Handle<OrderedHashSet>
+template V8_EXPORT_PRIVATE DirectHandle<OrderedHashSet>
 OrderedHashTable<OrderedHashSet, 1>::Clear(Isolate* isolate,
-                                           Handle<OrderedHashSet> table);
+                                           DirectHandle<OrderedHashSet> table);
 
-template V8_EXPORT_PRIVATE MaybeHandle<OrderedHashSet> OrderedHashSet::Allocate(
+template V8_EXPORT_PRIVATE MaybeDirectHandle<OrderedHashSet> OrderedHashSet::Allocate(
     Isolate* isolate, int capacity, AllocationType allocation);
 
 template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashSet, 1>::HasKey(
@@ -595,19 +595,19 @@ template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashSet, 1>::Delete(
 template V8_EXPORT_PRIVATE InternalIndex
 OrderedHashTable<OrderedHashSet, 1>::FindEntry(Isolate* isolate, Object key);
 
-template V8_EXPORT_PRIVATE MaybeHandle<OrderedHashMap>
+template V8_EXPORT_PRIVATE MaybeDirectHandle<OrderedHashMap>
 OrderedHashTable<OrderedHashMap, 2>::EnsureCapacityForAdding(
-    Isolate* isolate, Handle<OrderedHashMap> table);
+    Isolate* isolate, DirectHandle<OrderedHashMap> table);
 
-template V8_EXPORT_PRIVATE Handle<OrderedHashMap>
+template V8_EXPORT_PRIVATE DirectHandle<OrderedHashMap>
 OrderedHashTable<OrderedHashMap, 2>::Shrink(Isolate* isolate,
-                                            Handle<OrderedHashMap> table);
+                                            DirectHandle<OrderedHashMap> table);
 
-template V8_EXPORT_PRIVATE Handle<OrderedHashMap>
+template V8_EXPORT_PRIVATE DirectHandle<OrderedHashMap>
 OrderedHashTable<OrderedHashMap, 2>::Clear(Isolate* isolate,
-                                           Handle<OrderedHashMap> table);
+                                           DirectHandle<OrderedHashMap> table);
 
-template V8_EXPORT_PRIVATE MaybeHandle<OrderedHashMap> OrderedHashMap::Allocate(
+template V8_EXPORT_PRIVATE MaybeDirectHandle<OrderedHashMap> OrderedHashMap::Allocate(
     Isolate* isolate, int capacity, AllocationType allocation);
 
 template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashMap, 2>::HasKey(
@@ -619,13 +619,13 @@ template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashMap, 2>::Delete(
 template V8_EXPORT_PRIVATE InternalIndex
 OrderedHashTable<OrderedHashMap, 2>::FindEntry(Isolate* isolate, Object key);
 
-template V8_EXPORT_PRIVATE Handle<OrderedNameDictionary>
+template V8_EXPORT_PRIVATE DirectHandle<OrderedNameDictionary>
 OrderedHashTable<OrderedNameDictionary, 3>::Shrink(
-    Isolate* isolate, Handle<OrderedNameDictionary> table);
+    Isolate* isolate, DirectHandle<OrderedNameDictionary> table);
 
-template MaybeHandle<OrderedNameDictionary>
+template MaybeDirectHandle<OrderedNameDictionary>
 OrderedHashTable<OrderedNameDictionary, 3>::EnsureCapacityForAdding(
-    Isolate* isolate, Handle<OrderedNameDictionary> table);
+    Isolate* isolate, DirectHandle<OrderedNameDictionary> table);
 
 template V8_EXPORT_PRIVATE InternalIndex
 OrderedNameDictionary::FindEntry(Isolate* isolate, Object key);
@@ -634,21 +634,21 @@ template V8_EXPORT_PRIVATE InternalIndex
 OrderedNameDictionary::FindEntry(LocalIsolate* isolate, Object key);
 
 template <>
-Handle<SmallOrderedHashSet>
+DirectHandle<SmallOrderedHashSet>
 SmallOrderedHashTable<SmallOrderedHashSet>::Allocate(
     Isolate* isolate, int capacity, AllocationType allocation) {
   return isolate->factory()->NewSmallOrderedHashSet(capacity, allocation);
 }
 
 template <>
-Handle<SmallOrderedHashMap>
+DirectHandle<SmallOrderedHashMap>
 SmallOrderedHashTable<SmallOrderedHashMap>::Allocate(
     Isolate* isolate, int capacity, AllocationType allocation) {
   return isolate->factory()->NewSmallOrderedHashMap(capacity, allocation);
 }
 
 template <>
-Handle<SmallOrderedNameDictionary>
+DirectHandle<SmallOrderedNameDictionary>
 SmallOrderedHashTable<SmallOrderedNameDictionary>::Allocate(
     Isolate* isolate, int capacity, AllocationType allocation) {
   return isolate->factory()->NewSmallOrderedNameDictionary(capacity,
@@ -693,15 +693,15 @@ void SmallOrderedHashTable<Derived>::Initialize(Isolate* isolate,
 #endif  // DEBUG
 }
 
-MaybeHandle<SmallOrderedHashSet> SmallOrderedHashSet::Add(
-    Isolate* isolate, Handle<SmallOrderedHashSet> table, Handle<Object> key) {
+MaybeDirectHandle<SmallOrderedHashSet> SmallOrderedHashSet::Add(
+    Isolate* isolate, DirectHandle<SmallOrderedHashSet> table, DirectHandle<Object> key) {
   if (table->HasKey(isolate, key)) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
-    MaybeHandle<SmallOrderedHashSet> new_table =
+    MaybeDirectHandle<SmallOrderedHashSet> new_table =
         SmallOrderedHashSet::Grow(isolate, table);
     if (!new_table.ToHandle(&table)) {
-      return MaybeHandle<SmallOrderedHashSet>();
+      return MaybeDirectHandle<SmallOrderedHashSet>();
     }
   }
 
@@ -733,20 +733,20 @@ bool SmallOrderedHashSet::Delete(Isolate* isolate, SmallOrderedHashSet table,
                                                             key);
 }
 
-bool SmallOrderedHashSet::HasKey(Isolate* isolate, Handle<Object> key) {
+bool SmallOrderedHashSet::HasKey(Isolate* isolate, DirectHandle<Object> key) {
   return SmallOrderedHashTable<SmallOrderedHashSet>::HasKey(isolate, key);
 }
 
-MaybeHandle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
-    Isolate* isolate, Handle<SmallOrderedHashMap> table, Handle<Object> key,
-    Handle<Object> value) {
+MaybeDirectHandle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
+    Isolate* isolate, DirectHandle<SmallOrderedHashMap> table, DirectHandle<Object> key,
+    DirectHandle<Object> value) {
   if (table->HasKey(isolate, key)) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
-    MaybeHandle<SmallOrderedHashMap> new_table =
+    MaybeDirectHandle<SmallOrderedHashMap> new_table =
         SmallOrderedHashMap::Grow(isolate, table);
     if (!new_table.ToHandle(&table)) {
-      return MaybeHandle<SmallOrderedHashMap>();
+      return MaybeDirectHandle<SmallOrderedHashMap>();
     }
   }
   DisallowGarbageCollection no_gc;
@@ -778,7 +778,7 @@ bool SmallOrderedHashMap::Delete(Isolate* isolate, SmallOrderedHashMap table,
                                                             key);
 }
 
-bool SmallOrderedHashMap::HasKey(Isolate* isolate, Handle<Object> key) {
+bool SmallOrderedHashMap::HasKey(Isolate* isolate, DirectHandle<Object> key) {
   return SmallOrderedHashTable<SmallOrderedHashMap>::HasKey(isolate, key);
 }
 
@@ -803,17 +803,17 @@ SmallOrderedHashTable<SmallOrderedNameDictionary>::FindEntry(Isolate* isolate,
   return InternalIndex::NotFound();
 }
 
-MaybeHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Add(
-    Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
-    Handle<Name> key, Handle<Object> value, PropertyDetails details) {
+MaybeDirectHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Add(
+    Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table,
+    DirectHandle<Name> key, DirectHandle<Object> value, PropertyDetails details) {
   DCHECK(IsUniqueName(*key));
   DCHECK(table->FindEntry(isolate, *key).is_not_found());
 
   if (table->UsedCapacity() >= table->Capacity()) {
-    MaybeHandle<SmallOrderedNameDictionary> new_table =
+    MaybeDirectHandle<SmallOrderedNameDictionary> new_table =
         SmallOrderedNameDictionary::Grow(isolate, table);
     if (!new_table.ToHandle(&table)) {
-      return MaybeHandle<SmallOrderedNameDictionary>();
+      return MaybeDirectHandle<SmallOrderedNameDictionary>();
     }
   }
 
@@ -861,7 +861,7 @@ void SmallOrderedNameDictionary::SetEntry(InternalIndex entry, Object key,
 
 template <class Derived>
 bool SmallOrderedHashTable<Derived>::HasKey(Isolate* isolate,
-                                            Handle<Object> key) {
+                                            DirectHandle<Object> key) {
   DisallowGarbageCollection no_gc;
   return FindEntry(isolate, *key).is_found();
 }
@@ -887,8 +887,8 @@ bool SmallOrderedHashTable<Derived>::Delete(Isolate* isolate, Derived table,
   return true;
 }
 
-Handle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::DeleteEntry(
-    Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
+DirectHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::DeleteEntry(
+    Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table,
     InternalIndex entry) {
   DCHECK(entry.is_found());
   {
@@ -906,12 +906,12 @@ Handle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::DeleteEntry(
 }
 
 template <class Derived>
-Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
-                                                       Handle<Derived> table,
+DirectHandle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
+                                                       DirectHandle<Derived> table,
                                                        int new_capacity) {
   DCHECK_GE(kMaxCapacity, new_capacity);
 
-  Handle<Derived> new_table = SmallOrderedHashTable<Derived>::Allocate(
+  DirectHandle<Derived> new_table = SmallOrderedHashTable<Derived>::Allocate(
       isolate, new_capacity,
       Heap::InYoungGeneration(*table) ? AllocationType::kYoung
                                       : AllocationType::kOld);
@@ -943,22 +943,22 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
   return new_table;
 }
 
-Handle<SmallOrderedHashSet> SmallOrderedHashSet::Rehash(
-    Isolate* isolate, Handle<SmallOrderedHashSet> table, int new_capacity) {
+DirectHandle<SmallOrderedHashSet> SmallOrderedHashSet::Rehash(
+    Isolate* isolate, DirectHandle<SmallOrderedHashSet> table, int new_capacity) {
   return SmallOrderedHashTable<SmallOrderedHashSet>::Rehash(isolate, table,
                                                             new_capacity);
 }
 
-Handle<SmallOrderedHashMap> SmallOrderedHashMap::Rehash(
-    Isolate* isolate, Handle<SmallOrderedHashMap> table, int new_capacity) {
+DirectHandle<SmallOrderedHashMap> SmallOrderedHashMap::Rehash(
+    Isolate* isolate, DirectHandle<SmallOrderedHashMap> table, int new_capacity) {
   return SmallOrderedHashTable<SmallOrderedHashMap>::Rehash(isolate, table,
                                                             new_capacity);
 }
 
-Handle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Rehash(
-    Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
+DirectHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Rehash(
+    Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table,
     int new_capacity) {
-  Handle<SmallOrderedNameDictionary> new_table =
+  DirectHandle<SmallOrderedNameDictionary> new_table =
       SmallOrderedHashTable<SmallOrderedNameDictionary>::Rehash(isolate, table,
                                                                 new_capacity);
   new_table->SetHash(table->Hash());
@@ -966,8 +966,8 @@ Handle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Rehash(
 }
 
 template <class Derived>
-Handle<Derived> SmallOrderedHashTable<Derived>::Shrink(Isolate* isolate,
-                                                       Handle<Derived> table) {
+DirectHandle<Derived> SmallOrderedHashTable<Derived>::Shrink(Isolate* isolate,
+                                                       DirectHandle<Derived> table) {
   int nof = table->NumberOfElements();
   int capacity = table->Capacity();
   if (nof >= (capacity >> 2)) return table;
@@ -975,8 +975,8 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Shrink(Isolate* isolate,
 }
 
 template <class Derived>
-MaybeHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
-    Isolate* isolate, Handle<Derived> table) {
+MaybeDirectHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
+    Isolate* isolate, DirectHandle<Derived> table) {
   int capacity = table->Capacity();
   int new_capacity = capacity;
 
@@ -994,7 +994,7 @@ MaybeHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
 
     // We need to migrate to a bigger hash table.
     if (new_capacity > kMaxCapacity) {
-      return MaybeHandle<Derived>();
+      return MaybeDirectHandle<Derived>();
     }
   }
 
@@ -1022,16 +1022,16 @@ InternalIndex SmallOrderedHashTable<Derived>::FindEntry(Isolate* isolate,
 
 template bool EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     SmallOrderedHashTable<SmallOrderedHashSet>::HasKey(Isolate* isolate,
-                                                       Handle<Object> key);
-template V8_EXPORT_PRIVATE Handle<SmallOrderedHashSet>
+                                                       DirectHandle<Object> key);
+template V8_EXPORT_PRIVATE DirectHandle<SmallOrderedHashSet>
 SmallOrderedHashTable<SmallOrderedHashSet>::Rehash(
-    Isolate* isolate, Handle<SmallOrderedHashSet> table, int new_capacity);
-template V8_EXPORT_PRIVATE Handle<SmallOrderedHashSet>
+    Isolate* isolate, DirectHandle<SmallOrderedHashSet> table, int new_capacity);
+template V8_EXPORT_PRIVATE DirectHandle<SmallOrderedHashSet>
 SmallOrderedHashTable<SmallOrderedHashSet>::Shrink(
-    Isolate* isolate, Handle<SmallOrderedHashSet> table);
-template V8_EXPORT_PRIVATE MaybeHandle<SmallOrderedHashSet>
+    Isolate* isolate, DirectHandle<SmallOrderedHashSet> table);
+template V8_EXPORT_PRIVATE MaybeDirectHandle<SmallOrderedHashSet>
 SmallOrderedHashTable<SmallOrderedHashSet>::Grow(
-    Isolate* isolate, Handle<SmallOrderedHashSet> table);
+    Isolate* isolate, DirectHandle<SmallOrderedHashSet> table);
 template V8_EXPORT_PRIVATE void
 SmallOrderedHashTable<SmallOrderedHashSet>::Initialize(Isolate* isolate,
                                                        int capacity);
@@ -1041,16 +1041,16 @@ SmallOrderedHashTable<SmallOrderedHashSet>::Delete(Isolate* isolate,
                                                    Object key);
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) bool SmallOrderedHashTable<
-    SmallOrderedHashMap>::HasKey(Isolate* isolate, Handle<Object> key);
-template V8_EXPORT_PRIVATE Handle<SmallOrderedHashMap>
+    SmallOrderedHashMap>::HasKey(Isolate* isolate, DirectHandle<Object> key);
+template V8_EXPORT_PRIVATE DirectHandle<SmallOrderedHashMap>
 SmallOrderedHashTable<SmallOrderedHashMap>::Rehash(
-    Isolate* isolate, Handle<SmallOrderedHashMap> table, int new_capacity);
-template V8_EXPORT_PRIVATE Handle<SmallOrderedHashMap>
+    Isolate* isolate, DirectHandle<SmallOrderedHashMap> table, int new_capacity);
+template V8_EXPORT_PRIVATE DirectHandle<SmallOrderedHashMap>
 SmallOrderedHashTable<SmallOrderedHashMap>::Shrink(
-    Isolate* isolate, Handle<SmallOrderedHashMap> table);
-template V8_EXPORT_PRIVATE MaybeHandle<SmallOrderedHashMap>
+    Isolate* isolate, DirectHandle<SmallOrderedHashMap> table);
+template V8_EXPORT_PRIVATE MaybeDirectHandle<SmallOrderedHashMap>
 SmallOrderedHashTable<SmallOrderedHashMap>::Grow(
-    Isolate* isolate, Handle<SmallOrderedHashMap> table);
+    Isolate* isolate, DirectHandle<SmallOrderedHashMap> table);
 template V8_EXPORT_PRIVATE void
 SmallOrderedHashTable<SmallOrderedHashMap>::Initialize(Isolate* isolate,
                                                        int capacity);
@@ -1063,12 +1063,12 @@ SmallOrderedHashTable<SmallOrderedHashMap>::Delete(Isolate* isolate,
 template V8_EXPORT_PRIVATE void
 SmallOrderedHashTable<SmallOrderedNameDictionary>::Initialize(Isolate* isolate,
                                                               int capacity);
-template V8_EXPORT_PRIVATE Handle<SmallOrderedNameDictionary>
+template V8_EXPORT_PRIVATE DirectHandle<SmallOrderedNameDictionary>
 SmallOrderedHashTable<SmallOrderedNameDictionary>::Shrink(
-    Isolate* isolate, Handle<SmallOrderedNameDictionary> table);
+    Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table);
 
 template <class SmallTable, class LargeTable>
-MaybeHandle<HeapObject>
+MaybeDirectHandle<HeapObject>
 OrderedHashTableHandler<SmallTable, LargeTable>::Allocate(Isolate* isolate,
                                                           int capacity) {
   if (capacity < SmallTable::kMaxCapacity) {
@@ -1078,35 +1078,35 @@ OrderedHashTableHandler<SmallTable, LargeTable>::Allocate(Isolate* isolate,
   return LargeTable::Allocate(isolate, capacity);
 }
 
-template V8_EXPORT_PRIVATE MaybeHandle<HeapObject>
+template V8_EXPORT_PRIVATE MaybeDirectHandle<HeapObject>
 OrderedHashTableHandler<SmallOrderedHashSet, OrderedHashSet>::Allocate(
     Isolate* isolate, int capacity);
-template V8_EXPORT_PRIVATE MaybeHandle<HeapObject>
+template V8_EXPORT_PRIVATE MaybeDirectHandle<HeapObject>
 OrderedHashTableHandler<SmallOrderedHashMap, OrderedHashMap>::Allocate(
     Isolate* isolate, int capacity);
-template V8_EXPORT_PRIVATE MaybeHandle<HeapObject>
+template V8_EXPORT_PRIVATE MaybeDirectHandle<HeapObject>
 OrderedHashTableHandler<SmallOrderedNameDictionary,
                         OrderedNameDictionary>::Allocate(Isolate* isolate,
                                                          int capacity);
 
 template <class SmallTable, class LargeTable>
 bool OrderedHashTableHandler<SmallTable, LargeTable>::Delete(
-    Isolate* isolate, Handle<HeapObject> table, Handle<Object> key) {
+    Isolate* isolate, DirectHandle<HeapObject> table, DirectHandle<Object> key) {
   if (SmallTable::Is(table)) {
-    return SmallTable::Delete(isolate, *Handle<SmallTable>::cast(table), *key);
+    return SmallTable::Delete(isolate, *DirectHandle<SmallTable>::cast(table), *key);
   }
 
   DCHECK(LargeTable::Is(table));
   // Note: Once we migrate to the a big hash table, we never migrate
   // down to a smaller hash table.
-  return LargeTable::Delete(isolate, *Handle<LargeTable>::cast(table), *key);
+  return LargeTable::Delete(isolate, *DirectHandle<LargeTable>::cast(table), *key);
 }
 
 template <class SmallTable, class LargeTable>
 bool OrderedHashTableHandler<SmallTable, LargeTable>::HasKey(
-    Isolate* isolate, Handle<HeapObject> table, Handle<Object> key) {
+    Isolate* isolate, DirectHandle<HeapObject> table, DirectHandle<Object> key) {
   if (SmallTable::Is(table)) {
-    return Handle<SmallTable>::cast(table)->HasKey(isolate, key);
+    return DirectHandle<SmallTable>::cast(table)->HasKey(isolate, key);
   }
 
   DCHECK(LargeTable::Is(table));
@@ -1115,28 +1115,28 @@ bool OrderedHashTableHandler<SmallTable, LargeTable>::HasKey(
 
 template bool
 OrderedHashTableHandler<SmallOrderedHashSet, OrderedHashSet>::HasKey(
-    Isolate* isolate, Handle<HeapObject> table, Handle<Object> key);
+    Isolate* isolate, DirectHandle<HeapObject> table, DirectHandle<Object> key);
 template bool
 OrderedHashTableHandler<SmallOrderedHashMap, OrderedHashMap>::HasKey(
-    Isolate* isolate, Handle<HeapObject> table, Handle<Object> key);
+    Isolate* isolate, DirectHandle<HeapObject> table, DirectHandle<Object> key);
 
 template bool
 OrderedHashTableHandler<SmallOrderedHashSet, OrderedHashSet>::Delete(
-    Isolate* isolate, Handle<HeapObject> table, Handle<Object> key);
+    Isolate* isolate, DirectHandle<HeapObject> table, DirectHandle<Object> key);
 template bool
 OrderedHashTableHandler<SmallOrderedHashMap, OrderedHashMap>::Delete(
-    Isolate* isolate, Handle<HeapObject> table, Handle<Object> key);
+    Isolate* isolate, DirectHandle<HeapObject> table, DirectHandle<Object> key);
 template bool
 OrderedHashTableHandler<SmallOrderedNameDictionary,
                         OrderedNameDictionary>::Delete(Isolate* isolate,
-                                                       Handle<HeapObject> table,
-                                                       Handle<Object> key);
+                                                       DirectHandle<HeapObject> table,
+                                                       DirectHandle<Object> key);
 
-MaybeHandle<OrderedHashMap> OrderedHashMapHandler::AdjustRepresentation(
-    Isolate* isolate, Handle<SmallOrderedHashMap> table) {
-  MaybeHandle<OrderedHashMap> new_table_candidate =
+MaybeDirectHandle<OrderedHashMap> OrderedHashMapHandler::AdjustRepresentation(
+    Isolate* isolate, DirectHandle<SmallOrderedHashMap> table) {
+  MaybeDirectHandle<OrderedHashMap> new_table_candidate =
       OrderedHashMap::Allocate(isolate, OrderedHashTableMinSize);
-  Handle<OrderedHashMap> new_table;
+  DirectHandle<OrderedHashMap> new_table;
   if (!new_table_candidate.ToHandle(&new_table)) {
     return new_table_candidate;
   }
@@ -1145,9 +1145,9 @@ MaybeHandle<OrderedHashMap> OrderedHashMapHandler::AdjustRepresentation(
   // unhandlify this code as we preallocate the new backing store with
   // the proper capacity.
   for (InternalIndex entry : table->IterateEntries()) {
-    Handle<Object> key = handle(table->KeyAt(entry), isolate);
+    DirectHandle<Object> key = handle(table->KeyAt(entry), isolate);
     if (IsTheHole(*key, isolate)) continue;
-    Handle<Object> value = handle(
+    DirectHandle<Object> value = handle(
         table->GetDataEntry(entry.as_int(), SmallOrderedHashMap::kValueIndex),
         isolate);
     new_table_candidate = OrderedHashMap::Add(isolate, new_table, key, value);
@@ -1159,11 +1159,11 @@ MaybeHandle<OrderedHashMap> OrderedHashMapHandler::AdjustRepresentation(
   return new_table_candidate;
 }
 
-MaybeHandle<OrderedHashSet> OrderedHashSetHandler::AdjustRepresentation(
-    Isolate* isolate, Handle<SmallOrderedHashSet> table) {
-  MaybeHandle<OrderedHashSet> new_table_candidate =
+MaybeDirectHandle<OrderedHashSet> OrderedHashSetHandler::AdjustRepresentation(
+    Isolate* isolate, DirectHandle<SmallOrderedHashSet> table) {
+  MaybeDirectHandle<OrderedHashSet> new_table_candidate =
       OrderedHashSet::Allocate(isolate, OrderedHashTableMinSize);
-  Handle<OrderedHashSet> new_table;
+  DirectHandle<OrderedHashSet> new_table;
   if (!new_table_candidate.ToHandle(&new_table)) {
     return new_table_candidate;
   }
@@ -1172,7 +1172,7 @@ MaybeHandle<OrderedHashSet> OrderedHashSetHandler::AdjustRepresentation(
   // unhandlify this code as we preallocate the new backing store with
   // the proper capacity.
   for (InternalIndex entry : table->IterateEntries()) {
-    Handle<Object> key = handle(table->KeyAt(entry), isolate);
+    DirectHandle<Object> key = handle(table->KeyAt(entry), isolate);
     if (IsTheHole(*key, isolate)) continue;
     new_table_candidate = OrderedHashSet::Add(isolate, new_table, key);
     if (!new_table_candidate.ToHandle(&new_table)) {
@@ -1183,12 +1183,12 @@ MaybeHandle<OrderedHashSet> OrderedHashSetHandler::AdjustRepresentation(
   return new_table_candidate;
 }
 
-MaybeHandle<OrderedNameDictionary>
+MaybeDirectHandle<OrderedNameDictionary>
 OrderedNameDictionaryHandler::AdjustRepresentation(
-    Isolate* isolate, Handle<SmallOrderedNameDictionary> table) {
-  MaybeHandle<OrderedNameDictionary> new_table_candidate =
+    Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table) {
+  MaybeDirectHandle<OrderedNameDictionary> new_table_candidate =
       OrderedNameDictionary::Allocate(isolate, OrderedHashTableMinSize);
-  Handle<OrderedNameDictionary> new_table;
+  DirectHandle<OrderedNameDictionary> new_table;
   if (!new_table_candidate.ToHandle(&new_table)) {
     return new_table_candidate;
   }
@@ -1197,9 +1197,9 @@ OrderedNameDictionaryHandler::AdjustRepresentation(
   // unhandlify this code as we preallocate the new backing store with
   // the proper capacity.
   for (InternalIndex entry : table->IterateEntries()) {
-    Handle<Name> key(Name::cast(table->KeyAt(entry)), isolate);
+    DirectHandle<Name> key(Name::cast(table->KeyAt(entry)), isolate);
     if (IsTheHole(*key, isolate)) continue;
-    Handle<Object> value(table->ValueAt(entry), isolate);
+    DirectHandle<Object> value(table->ValueAt(entry), isolate);
     PropertyDetails details = table->DetailsAt(entry);
     new_table_candidate =
         OrderedNameDictionary::Add(isolate, new_table, key, value, details);
@@ -1211,20 +1211,20 @@ OrderedNameDictionaryHandler::AdjustRepresentation(
   return new_table_candidate;
 }
 
-MaybeHandle<HeapObject> OrderedHashMapHandler::Add(Isolate* isolate,
-                                                   Handle<HeapObject> table,
-                                                   Handle<Object> key,
-                                                   Handle<Object> value) {
+MaybeDirectHandle<HeapObject> OrderedHashMapHandler::Add(Isolate* isolate,
+                                                   DirectHandle<HeapObject> table,
+                                                   DirectHandle<Object> key,
+                                                   DirectHandle<Object> value) {
   if (IsSmallOrderedHashMap(*table)) {
-    Handle<SmallOrderedHashMap> small_map =
-        Handle<SmallOrderedHashMap>::cast(table);
-    MaybeHandle<SmallOrderedHashMap> new_map =
+    DirectHandle<SmallOrderedHashMap> small_map =
+        DirectHandle<SmallOrderedHashMap>::cast(table);
+    MaybeDirectHandle<SmallOrderedHashMap> new_map =
         SmallOrderedHashMap::Add(isolate, small_map, key, value);
     if (!new_map.is_null()) return new_map.ToHandleChecked();
 
     // We couldn't add to the small table, let's migrate to the
     // big table.
-    MaybeHandle<OrderedHashMap> table_candidate =
+    MaybeDirectHandle<OrderedHashMap> table_candidate =
         OrderedHashMapHandler::AdjustRepresentation(isolate, small_map);
     if (!table_candidate.ToHandle(&table)) {
       return table_candidate;
@@ -1232,23 +1232,23 @@ MaybeHandle<HeapObject> OrderedHashMapHandler::Add(Isolate* isolate,
   }
 
   DCHECK(IsOrderedHashMap(*table));
-  return OrderedHashMap::Add(isolate, Handle<OrderedHashMap>::cast(table), key,
+  return OrderedHashMap::Add(isolate, DirectHandle<OrderedHashMap>::cast(table), key,
                              value);
 }
 
-MaybeHandle<HeapObject> OrderedHashSetHandler::Add(Isolate* isolate,
-                                                   Handle<HeapObject> table,
-                                                   Handle<Object> key) {
+MaybeDirectHandle<HeapObject> OrderedHashSetHandler::Add(Isolate* isolate,
+                                                   DirectHandle<HeapObject> table,
+                                                   DirectHandle<Object> key) {
   if (IsSmallOrderedHashSet(*table)) {
-    Handle<SmallOrderedHashSet> small_set =
-        Handle<SmallOrderedHashSet>::cast(table);
-    MaybeHandle<SmallOrderedHashSet> new_set =
+    DirectHandle<SmallOrderedHashSet> small_set =
+        DirectHandle<SmallOrderedHashSet>::cast(table);
+    MaybeDirectHandle<SmallOrderedHashSet> new_set =
         SmallOrderedHashSet::Add(isolate, small_set, key);
     if (!new_set.is_null()) return new_set.ToHandleChecked();
 
     // We couldn't add to the small table, let's migrate to the
     // big table.
-    MaybeHandle<OrderedHashSet> table_candidate =
+    MaybeDirectHandle<OrderedHashSet> table_candidate =
         OrderedHashSetHandler::AdjustRepresentation(isolate, small_set);
     if (!table_candidate.ToHandle(&table)) {
       return table_candidate;
@@ -1256,23 +1256,23 @@ MaybeHandle<HeapObject> OrderedHashSetHandler::Add(Isolate* isolate,
   }
 
   DCHECK(IsOrderedHashSet(*table));
-  return OrderedHashSet::Add(isolate, Handle<OrderedHashSet>::cast(table), key);
+  return OrderedHashSet::Add(isolate, DirectHandle<OrderedHashSet>::cast(table), key);
 }
 
-MaybeHandle<HeapObject> OrderedNameDictionaryHandler::Add(
-    Isolate* isolate, Handle<HeapObject> table, Handle<Name> key,
-    Handle<Object> value, PropertyDetails details) {
+MaybeDirectHandle<HeapObject> OrderedNameDictionaryHandler::Add(
+    Isolate* isolate, DirectHandle<HeapObject> table, DirectHandle<Name> key,
+    DirectHandle<Object> value, PropertyDetails details) {
   if (IsSmallOrderedNameDictionary(*table)) {
-    Handle<SmallOrderedNameDictionary> small_dict =
-        Handle<SmallOrderedNameDictionary>::cast(table);
-    MaybeHandle<SmallOrderedNameDictionary> new_dict =
+    DirectHandle<SmallOrderedNameDictionary> small_dict =
+        DirectHandle<SmallOrderedNameDictionary>::cast(table);
+    MaybeDirectHandle<SmallOrderedNameDictionary> new_dict =
         SmallOrderedNameDictionary::Add(isolate, small_dict, key, value,
                                         details);
     if (!new_dict.is_null()) return new_dict.ToHandleChecked();
 
     // We couldn't add to the small table, let's migrate to the
     // big table.
-    MaybeHandle<OrderedNameDictionary> table_candidate =
+    MaybeDirectHandle<OrderedNameDictionary> table_candidate =
         OrderedNameDictionaryHandler::AdjustRepresentation(isolate, small_dict);
     if (!table_candidate.ToHandle(&table)) {
       return table_candidate;
@@ -1281,7 +1281,7 @@ MaybeHandle<HeapObject> OrderedNameDictionaryHandler::Add(
 
   DCHECK(IsOrderedNameDictionary(*table));
   return OrderedNameDictionary::Add(
-      isolate, Handle<OrderedNameDictionary>::cast(table), key, value, details);
+      isolate, DirectHandle<OrderedNameDictionary>::cast(table), key, value, details);
 }
 
 void OrderedNameDictionaryHandler::SetEntry(HeapObject table,
@@ -1398,30 +1398,30 @@ int OrderedNameDictionaryHandler::Capacity(HeapObject table) {
   return OrderedNameDictionary::cast(table)->Capacity();
 }
 
-Handle<HeapObject> OrderedNameDictionaryHandler::Shrink(
-    Isolate* isolate, Handle<HeapObject> table) {
+DirectHandle<HeapObject> OrderedNameDictionaryHandler::Shrink(
+    Isolate* isolate, DirectHandle<HeapObject> table) {
   if (IsSmallOrderedNameDictionary(*table)) {
-    Handle<SmallOrderedNameDictionary> small_dict =
-        Handle<SmallOrderedNameDictionary>::cast(table);
+    DirectHandle<SmallOrderedNameDictionary> small_dict =
+        DirectHandle<SmallOrderedNameDictionary>::cast(table);
     return SmallOrderedNameDictionary::Shrink(isolate, small_dict);
   }
 
-  Handle<OrderedNameDictionary> large_dict =
-      Handle<OrderedNameDictionary>::cast(table);
+  DirectHandle<OrderedNameDictionary> large_dict =
+      DirectHandle<OrderedNameDictionary>::cast(table);
   return OrderedNameDictionary::Shrink(isolate, large_dict);
 }
 
-Handle<HeapObject> OrderedNameDictionaryHandler::DeleteEntry(
-    Isolate* isolate, Handle<HeapObject> table, InternalIndex entry) {
+DirectHandle<HeapObject> OrderedNameDictionaryHandler::DeleteEntry(
+    Isolate* isolate, DirectHandle<HeapObject> table, InternalIndex entry) {
   DisallowGarbageCollection no_gc;
   if (IsSmallOrderedNameDictionary(*table)) {
-    Handle<SmallOrderedNameDictionary> small_dict =
-        Handle<SmallOrderedNameDictionary>::cast(table);
+    DirectHandle<SmallOrderedNameDictionary> small_dict =
+        DirectHandle<SmallOrderedNameDictionary>::cast(table);
     return SmallOrderedNameDictionary::DeleteEntry(isolate, small_dict, entry);
   }
 
-  Handle<OrderedNameDictionary> large_dict =
-      Handle<OrderedNameDictionary>::cast(table);
+  DirectHandle<OrderedNameDictionary> large_dict =
+      DirectHandle<OrderedNameDictionary>::cast(table);
   return OrderedNameDictionary::DeleteEntry(isolate, large_dict,
                                             InternalIndex(entry));
 }

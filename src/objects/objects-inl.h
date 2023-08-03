@@ -476,12 +476,12 @@ bool IsPrimitive(Tagged<Object> obj, PtrComprCageBase cage_base) {
 }
 
 // static
-Maybe<bool> Object::IsArray(Handle<Object> object) {
+Maybe<bool> Object::IsArray(DirectHandle<Object> object) {
   if (IsSmi(*object)) return Just(false);
-  Handle<HeapObject> heap_object = Handle<HeapObject>::cast(object);
+  DirectHandle<HeapObject> heap_object = DirectHandle<HeapObject>::cast(object);
   if (IsJSArray(*heap_object)) return Just(true);
   if (!IsJSProxy(*heap_object)) return Just(false);
-  return JSProxy::IsArray(Handle<JSProxy>::cast(object));
+  return JSProxy::IsArray(DirectHandle<JSProxy>::cast(object));
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsUndetectable) {
@@ -633,72 +633,72 @@ bool Object::ToUint32(Tagged<Object> obj, uint32_t* value) {
 }
 
 // static
-MaybeHandle<JSReceiver> Object::ToObject(Isolate* isolate,
-                                         Handle<Object> object,
+MaybeDirectHandle<JSReceiver> Object::ToObject(Isolate* isolate,
+                                         DirectHandle<Object> object,
                                          const char* method_name) {
-  if (IsJSReceiver(*object)) return Handle<JSReceiver>::cast(object);
+  if (IsJSReceiver(*object)) return DirectHandle<JSReceiver>::cast(object);
   return ToObjectImpl(isolate, object, method_name);
 }
 
 // static
-MaybeHandle<Name> Object::ToName(Isolate* isolate, Handle<Object> input) {
-  if (IsName(*input)) return Handle<Name>::cast(input);
+MaybeDirectHandle<Name> Object::ToName(Isolate* isolate, DirectHandle<Object> input) {
+  if (IsName(*input)) return DirectHandle<Name>::cast(input);
   return ConvertToName(isolate, input);
 }
 
 // static
-MaybeHandle<Object> Object::ToPropertyKey(Isolate* isolate,
-                                          Handle<Object> value) {
+MaybeDirectHandle<Object> Object::ToPropertyKey(Isolate* isolate,
+                                          DirectHandle<Object> value) {
   if (IsSmi(*value) || IsName(HeapObject::cast(*value))) return value;
   return ConvertToPropertyKey(isolate, value);
 }
 
 // static
-MaybeHandle<Object> Object::ToPrimitive(Isolate* isolate, Handle<Object> input,
+MaybeDirectHandle<Object> Object::ToPrimitive(Isolate* isolate, DirectHandle<Object> input,
                                         ToPrimitiveHint hint) {
   if (IsPrimitive(*input)) return input;
-  return JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(input),
+  return JSReceiver::ToPrimitive(isolate, DirectHandle<JSReceiver>::cast(input),
                                  hint);
 }
 
 // static
-MaybeHandle<Object> Object::ToNumber(Isolate* isolate, Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ToNumber(Isolate* isolate, DirectHandle<Object> input) {
   if (IsNumber(*input)) return input;  // Shortcut.
   return ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumber);
 }
 
 // static
-MaybeHandle<Object> Object::ToNumeric(Isolate* isolate, Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ToNumeric(Isolate* isolate, DirectHandle<Object> input) {
   if (IsNumber(*input) || IsBigInt(*input)) return input;  // Shortcut.
   return ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumeric);
 }
 
 // static
-MaybeHandle<Object> Object::ToInteger(Isolate* isolate, Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ToInteger(Isolate* isolate, DirectHandle<Object> input) {
   if (IsSmi(*input)) return input;
   return ConvertToInteger(isolate, input);
 }
 
 // static
-MaybeHandle<Object> Object::ToInt32(Isolate* isolate, Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ToInt32(Isolate* isolate, DirectHandle<Object> input) {
   if (IsSmi(*input)) return input;
   return ConvertToInt32(isolate, input);
 }
 
 // static
-MaybeHandle<Object> Object::ToUint32(Isolate* isolate, Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ToUint32(Isolate* isolate, DirectHandle<Object> input) {
   if (IsSmi(*input)) return handle(Smi::cast(*input).ToUint32Smi(), isolate);
   return ConvertToUint32(isolate, input);
 }
 
 // static
-MaybeHandle<String> Object::ToString(Isolate* isolate, Handle<Object> input) {
-  if (IsString(*input)) return Handle<String>::cast(input);
+MaybeDirectHandle<String> Object::ToString(Isolate* isolate, DirectHandle<Object> input) {
+  if (IsString(*input)) return DirectHandle<String>::cast(input);
   return ConvertToString(isolate, input);
 }
 
 // static
-MaybeHandle<Object> Object::ToLength(Isolate* isolate, Handle<Object> input) {
+MaybeDirectHandle<Object> Object::ToLength(Isolate* isolate, DirectHandle<Object> input) {
   if (IsSmi(*input)) {
     int value = std::max(Smi::ToInt(*input), 0);
     return handle(Smi::FromInt(value), isolate);
@@ -707,28 +707,28 @@ MaybeHandle<Object> Object::ToLength(Isolate* isolate, Handle<Object> input) {
 }
 
 // static
-MaybeHandle<Object> Object::ToIndex(Isolate* isolate, Handle<Object> input,
+MaybeDirectHandle<Object> Object::ToIndex(Isolate* isolate, DirectHandle<Object> input,
                                     MessageTemplate error_index) {
   if (IsSmi(*input) && Smi::ToInt(*input) >= 0) return input;
   return ConvertToIndex(isolate, input, error_index);
 }
 
-MaybeHandle<Object> Object::GetProperty(Isolate* isolate, Handle<Object> object,
-                                        Handle<Name> name) {
+MaybeDirectHandle<Object> Object::GetProperty(Isolate* isolate, DirectHandle<Object> object,
+                                        DirectHandle<Name> name) {
   LookupIterator it(isolate, object, name);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return GetProperty(&it);
 }
 
-MaybeHandle<Object> Object::GetElement(Isolate* isolate, Handle<Object> object,
+MaybeDirectHandle<Object> Object::GetElement(Isolate* isolate, DirectHandle<Object> object,
                                        uint32_t index) {
   LookupIterator it(isolate, object, index);
   if (!it.IsFound()) return it.factory()->undefined_value();
   return GetProperty(&it);
 }
 
-MaybeHandle<Object> Object::SetElement(Isolate* isolate, Handle<Object> object,
-                                       uint32_t index, Handle<Object> value,
+MaybeDirectHandle<Object> Object::SetElement(Isolate* isolate, DirectHandle<Object> object,
+                                       uint32_t index, DirectHandle<Object> value,
                                        ShouldThrow should_throw) {
   LookupIterator it(isolate, object, index);
   MAYBE_RETURN_NULL(
@@ -1182,8 +1182,8 @@ Address HeapObject::GetFieldAddress(int field_offset) const {
 }
 
 // static
-Maybe<bool> Object::GreaterThan(Isolate* isolate, Handle<Object> x,
-                                Handle<Object> y) {
+Maybe<bool> Object::GreaterThan(Isolate* isolate, DirectHandle<Object> x,
+                                DirectHandle<Object> y) {
   Maybe<ComparisonResult> result = Compare(isolate, x, y);
   if (result.IsJust()) {
     switch (result.FromJust()) {
@@ -1199,8 +1199,8 @@ Maybe<bool> Object::GreaterThan(Isolate* isolate, Handle<Object> x,
 }
 
 // static
-Maybe<bool> Object::GreaterThanOrEqual(Isolate* isolate, Handle<Object> x,
-                                       Handle<Object> y) {
+Maybe<bool> Object::GreaterThanOrEqual(Isolate* isolate, DirectHandle<Object> x,
+                                       DirectHandle<Object> y) {
   Maybe<ComparisonResult> result = Compare(isolate, x, y);
   if (result.IsJust()) {
     switch (result.FromJust()) {
@@ -1216,8 +1216,8 @@ Maybe<bool> Object::GreaterThanOrEqual(Isolate* isolate, Handle<Object> x,
 }
 
 // static
-Maybe<bool> Object::LessThan(Isolate* isolate, Handle<Object> x,
-                             Handle<Object> y) {
+Maybe<bool> Object::LessThan(Isolate* isolate, DirectHandle<Object> x,
+                             DirectHandle<Object> y) {
   Maybe<ComparisonResult> result = Compare(isolate, x, y);
   if (result.IsJust()) {
     switch (result.FromJust()) {
@@ -1233,8 +1233,8 @@ Maybe<bool> Object::LessThan(Isolate* isolate, Handle<Object> x,
 }
 
 // static
-Maybe<bool> Object::LessThanOrEqual(Isolate* isolate, Handle<Object> x,
-                                    Handle<Object> y) {
+Maybe<bool> Object::LessThanOrEqual(Isolate* isolate, DirectHandle<Object> x,
+                                    DirectHandle<Object> y) {
   Maybe<ComparisonResult> result = Compare(isolate, x, y);
   if (result.IsJust()) {
     switch (result.FromJust()) {
@@ -1249,17 +1249,17 @@ Maybe<bool> Object::LessThanOrEqual(Isolate* isolate, Handle<Object> x,
   return Nothing<bool>();
 }
 
-MaybeHandle<Object> Object::GetPropertyOrElement(Isolate* isolate,
-                                                 Handle<Object> object,
-                                                 Handle<Name> name) {
+MaybeDirectHandle<Object> Object::GetPropertyOrElement(Isolate* isolate,
+                                                 DirectHandle<Object> object,
+                                                 DirectHandle<Name> name) {
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key);
   return GetProperty(&it);
 }
 
-MaybeHandle<Object> Object::SetPropertyOrElement(
-    Isolate* isolate, Handle<Object> object, Handle<Name> name,
-    Handle<Object> value, Maybe<ShouldThrow> should_throw,
+MaybeDirectHandle<Object> Object::SetPropertyOrElement(
+    Isolate* isolate, DirectHandle<Object> object, DirectHandle<Name> name,
+    DirectHandle<Object> value, Maybe<ShouldThrow> should_throw,
     StoreOrigin store_origin) {
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key);
@@ -1267,9 +1267,9 @@ MaybeHandle<Object> Object::SetPropertyOrElement(
   return value;
 }
 
-MaybeHandle<Object> Object::GetPropertyOrElement(Handle<Object> receiver,
-                                                 Handle<Name> name,
-                                                 Handle<JSReceiver> holder) {
+MaybeDirectHandle<Object> Object::GetPropertyOrElement(DirectHandle<Object> receiver,
+                                                 DirectHandle<Name> name,
+                                                 DirectHandle<JSReceiver> holder) {
   Isolate* isolate = holder->GetIsolate();
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, receiver, key, holder);
@@ -1379,12 +1379,12 @@ bool IsShared(Tagged<Object> obj) {
 }
 
 // static
-MaybeHandle<Object> Object::Share(Isolate* isolate, Handle<Object> value,
+MaybeDirectHandle<Object> Object::Share(Isolate* isolate, DirectHandle<Object> value,
                                   ShouldThrow throw_if_cannot_be_shared) {
   // Sharing values requires the RO space be shared.
   DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
   if (IsShared(*value)) return value;
-  return ShareSlow(isolate, Handle<HeapObject>::cast(value),
+  return ShareSlow(isolate, DirectHandle<HeapObject>::cast(value),
                    throw_if_cannot_be_shared);
 }
 
@@ -1403,7 +1403,7 @@ bool Object::CanBeHeldWeakly(Tagged<Object> obj) {
   return IsSymbol(obj) && !Symbol::cast(obj)->is_in_public_symbol_table();
 }
 
-Handle<Object> ObjectHashTableShape::AsHandle(Handle<Object> key) {
+ExplicitHandle<Object> ObjectHashTableShape::AsHandle(ExplicitHandle<Object> key) {
   return key;
 }
 
@@ -1425,10 +1425,10 @@ static inline uint32_t ObjectAddressForHashing(Address object) {
   return value & kPageAlignmentMask;
 }
 
-static inline Handle<Object> MakeEntryPair(Isolate* isolate, size_t index,
-                                           Handle<Object> value) {
-  Handle<Object> key = isolate->factory()->SizeToString(index);
-  Handle<FixedArray> entry_storage = isolate->factory()->NewFixedArray(2);
+static inline DirectHandle<Object> MakeEntryPair(Isolate* isolate, size_t index,
+                                           DirectHandle<Object> value) {
+  DirectHandle<Object> key = isolate->factory()->SizeToString(index);
+  DirectHandle<FixedArray> entry_storage = isolate->factory()->NewFixedArray(2);
   {
     entry_storage->set(0, *key, SKIP_WRITE_BARRIER);
     entry_storage->set(1, *value, SKIP_WRITE_BARRIER);
@@ -1437,9 +1437,9 @@ static inline Handle<Object> MakeEntryPair(Isolate* isolate, size_t index,
                                                     PACKED_ELEMENTS, 2);
 }
 
-static inline Handle<Object> MakeEntryPair(Isolate* isolate, Handle<Object> key,
-                                           Handle<Object> value) {
-  Handle<FixedArray> entry_storage = isolate->factory()->NewFixedArray(2);
+static inline DirectHandle<Object> MakeEntryPair(Isolate* isolate, DirectHandle<Object> key,
+                                           DirectHandle<Object> value) {
+  DirectHandle<FixedArray> entry_storage = isolate->factory()->NewFixedArray(2);
   {
     entry_storage->set(0, *key, SKIP_WRITE_BARRIER);
     entry_storage->set(1, *value, SKIP_WRITE_BARRIER);

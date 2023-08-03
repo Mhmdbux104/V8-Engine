@@ -74,27 +74,27 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
   using Group = swiss_table::Group;
 
   template <typename IsolateT>
-  inline static Handle<SwissNameDictionary> Add(
-      IsolateT* isolate, Handle<SwissNameDictionary> table, Handle<Name> key,
-      Handle<Object> value, PropertyDetails details,
+  inline static DirectHandle<SwissNameDictionary> Add(
+      IsolateT* isolate, DirectHandle<SwissNameDictionary> table, DirectHandle<Name> key,
+      DirectHandle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);
 
-  static Handle<SwissNameDictionary> Shrink(Isolate* isolate,
-                                            Handle<SwissNameDictionary> table);
+  static DirectHandle<SwissNameDictionary> Shrink(Isolate* isolate,
+                                            DirectHandle<SwissNameDictionary> table);
 
-  static Handle<SwissNameDictionary> DeleteEntry(
-      Isolate* isolate, Handle<SwissNameDictionary> table, InternalIndex entry);
+  static DirectHandle<SwissNameDictionary> DeleteEntry(
+      Isolate* isolate, DirectHandle<SwissNameDictionary> table, InternalIndex entry);
 
   template <typename IsolateT>
   inline InternalIndex FindEntry(IsolateT* isolate, Object key);
 
   // This is to make the interfaces of NameDictionary::FindEntry and
   // OrderedNameDictionary::FindEntry compatible.
-  // TODO(emrich) clean this up: NameDictionary uses Handle<Object>
+  // TODO(emrich) clean this up: NameDictionary uses DirectHandle<Object>
   // for FindEntry keys due to its Key typedef, but that's also used
   // for adding, where we do need handles.
   template <typename IsolateT>
-  inline InternalIndex FindEntry(IsolateT* isolate, Handle<Object> key);
+  inline InternalIndex FindEntry(IsolateT* isolate, DirectHandle<Object> key);
 
   static inline bool IsKey(ReadOnlyRoots roots, Object key_candidate);
   inline bool ToKey(ReadOnlyRoots roots, InternalIndex entry, Object* out_key);
@@ -121,8 +121,8 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
   inline bool may_have_interesting_properties() { UNREACHABLE(); }
   inline void set_may_have_interesting_properties(bool value) { UNREACHABLE(); }
 
-  static Handle<SwissNameDictionary> ShallowCopy(
-      Isolate* isolate, Handle<SwissNameDictionary> table);
+  static DirectHandle<SwissNameDictionary> ShallowCopy(
+      Isolate* isolate, DirectHandle<SwissNameDictionary> table);
 
   // Strict in the sense that it checks that all used/initialized memory in
   // |this| and |other| is the same. The only exceptions are the meta table
@@ -134,8 +134,8 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
   void Initialize(IsolateT* isolate, ByteArray meta_table, int capacity);
 
   template <typename IsolateT>
-  static Handle<SwissNameDictionary> Rehash(IsolateT* isolate,
-                                            Handle<SwissNameDictionary> table,
+  static DirectHandle<SwissNameDictionary> Rehash(IsolateT* isolate,
+                                            DirectHandle<SwissNameDictionary> table,
                                             int new_capacity);
   template <typename IsolateT>
   void Rehash(IsolateT* isolate);
@@ -147,7 +147,7 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
 
   class IndexIterator {
    public:
-    inline IndexIterator(Handle<SwissNameDictionary> dict, int start);
+    inline IndexIterator(DirectHandle<SwissNameDictionary> dict, int start);
 
     inline IndexIterator& operator++();
 
@@ -162,12 +162,12 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
 
     // This may be an empty handle, but only if the capacity of the table is
     // 0 and pointer compression is disabled.
-    Handle<SwissNameDictionary> dict_;
+    DirectHandle<SwissNameDictionary> dict_;
   };
 
   class IndexIterable {
    public:
-    inline explicit IndexIterable(Handle<SwissNameDictionary> dict);
+    inline explicit IndexIterable(DirectHandle<SwissNameDictionary> dict);
 
     inline IndexIterator begin();
     inline IndexIterator end();
@@ -175,7 +175,7 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
    private:
     // This may be an empty handle, but only if the capacity of the table is
     // 0 and pointer compression is disabled.
-    Handle<SwissNameDictionary> dict_;
+    DirectHandle<SwissNameDictionary> dict_;
   };
 
   inline IndexIterable IterateEntriesOrdered();
@@ -271,8 +271,8 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
   using Ctrl = swiss_table::Ctrl;
 
   template <typename IsolateT>
-  inline static Handle<SwissNameDictionary> EnsureGrowable(
-      IsolateT* isolate, Handle<SwissNameDictionary> table);
+  inline static DirectHandle<SwissNameDictionary> EnsureGrowable(
+      IsolateT* isolate, DirectHandle<SwissNameDictionary> table);
 
   // Returns table of byte-encoded PropertyDetails (without enumeration index
   // stored in PropertyDetails).

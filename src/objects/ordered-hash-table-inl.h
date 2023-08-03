@@ -81,27 +81,27 @@ OBJECT_CONSTRUCTORS_IMPL(SmallOrderedHashMap,
 OBJECT_CONSTRUCTORS_IMPL(SmallOrderedNameDictionary,
                          SmallOrderedHashTable<SmallOrderedNameDictionary>)
 
-Handle<Map> OrderedHashSet::GetMap(ReadOnlyRoots roots) {
+DirectHandle<Map> OrderedHashSet::GetMap(ReadOnlyRoots roots) {
   return roots.ordered_hash_set_map_handle();
 }
 
-Handle<Map> OrderedHashMap::GetMap(ReadOnlyRoots roots) {
+DirectHandle<Map> OrderedHashMap::GetMap(ReadOnlyRoots roots) {
   return roots.ordered_hash_map_map_handle();
 }
 
-Handle<Map> OrderedNameDictionary::GetMap(ReadOnlyRoots roots) {
+DirectHandle<Map> OrderedNameDictionary::GetMap(ReadOnlyRoots roots) {
   return roots.ordered_name_dictionary_map_handle();
 }
 
-Handle<Map> SmallOrderedNameDictionary::GetMap(ReadOnlyRoots roots) {
+DirectHandle<Map> SmallOrderedNameDictionary::GetMap(ReadOnlyRoots roots) {
   return roots.small_ordered_name_dictionary_map_handle();
 }
 
-Handle<Map> SmallOrderedHashMap::GetMap(ReadOnlyRoots roots) {
+DirectHandle<Map> SmallOrderedHashMap::GetMap(ReadOnlyRoots roots) {
   return roots.small_ordered_hash_map_map_handle();
 }
 
-Handle<Map> SmallOrderedHashSet::GetMap(ReadOnlyRoots roots) {
+DirectHandle<Map> SmallOrderedHashSet::GetMap(ReadOnlyRoots roots) {
   return roots.small_ordered_hash_set_map_handle();
 }
 
@@ -177,27 +177,27 @@ inline void SmallOrderedNameDictionary::DetailsAtPut(InternalIndex entry,
   this->SetDataEntry(entry.as_int(), kPropertyDetailsIndex, value.AsSmi());
 }
 
-inline bool OrderedHashSet::Is(Handle<HeapObject> table) {
+inline bool OrderedHashSet::Is(DirectHandle<HeapObject> table) {
   return IsOrderedHashSet(*table);
 }
 
-inline bool OrderedHashMap::Is(Handle<HeapObject> table) {
+inline bool OrderedHashMap::Is(DirectHandle<HeapObject> table) {
   return IsOrderedHashMap(*table);
 }
 
-inline bool OrderedNameDictionary::Is(Handle<HeapObject> table) {
+inline bool OrderedNameDictionary::Is(DirectHandle<HeapObject> table) {
   return IsOrderedNameDictionary(*table);
 }
 
-inline bool SmallOrderedHashSet::Is(Handle<HeapObject> table) {
+inline bool SmallOrderedHashSet::Is(DirectHandle<HeapObject> table) {
   return IsSmallOrderedHashSet(*table);
 }
 
-inline bool SmallOrderedNameDictionary::Is(Handle<HeapObject> table) {
+inline bool SmallOrderedNameDictionary::Is(DirectHandle<HeapObject> table) {
   return IsSmallOrderedNameDictionary(*table);
 }
 
-inline bool SmallOrderedHashMap::Is(Handle<HeapObject> table) {
+inline bool SmallOrderedHashMap::Is(DirectHandle<HeapObject> table) {
   return IsSmallOrderedHashMap(*table);
 }
 

@@ -69,8 +69,8 @@ bool ScopeInfo::Equals(ScopeInfo other, bool is_live_edit_compare) const {
 
 // static
 template <typename IsolateT>
-Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
-                                    MaybeHandle<ScopeInfo> outer_scope) {
+ExplicitHandle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
+                                    MaybeExplicitHandle<ScopeInfo> outer_scope) {
   // Collect variables.
   int context_local_count = 0;
   int module_vars_count = 0;
@@ -167,7 +167,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
           : 0;
   const bool has_outer_scope_info = !outer_scope.is_null();
 
-  Handle<SourceTextModuleInfo> module_info;
+  ExplicitHandle<SourceTextModuleInfo> module_info;
   if (scope->is_module_scope()) {
     module_info = SourceTextModuleInfo::New(isolate, zone,
                                             scope->AsModuleScope()->module());
@@ -194,13 +194,13 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
                           : 0);
 
   // Create hash table if local names are not inlined.
-  Handle<NameToIndexHashTable> local_names_hashtable;
+  ExplicitHandle<NameToIndexHashTable> local_names_hashtable;
   if (!has_inlined_local_names) {
     local_names_hashtable = NameToIndexHashTable::New(
         isolate, context_local_count, AllocationType::kOld);
   }
 
-  Handle<ScopeInfo> scope_info_handle =
+  ExplicitHandle<ScopeInfo> scope_info_handle =
       isolate->factory()->NewScopeInfo(length);
   int index = kVariablePartIndex;
   {
@@ -289,7 +289,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
             scope_info->set(context_local_base + local_index, *var->name(),
                             mode);
           } else {
-            Handle<NameToIndexHashTable> new_table = NameToIndexHashTable::Add(
+            ExplicitHandle<NameToIndexHashTable> new_table = NameToIndexHashTable::Add(
                 isolate, local_names_hashtable, var->name(), local_index);
             DCHECK_EQ(*new_table, *local_names_hashtable);
             USE(new_table);
@@ -361,7 +361,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
       if (has_inlined_local_names) {
         local_index = class_variable->index();
       } else {
-        Handle<Name> name = class_variable->name();
+        ExplicitHandle<Name> name = class_variable->name();
         InternalIndex entry = local_names_hashtable->FindEntry(isolate, name);
         local_index = entry.as_int();
       }
@@ -423,22 +423,22 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone,
+    ExplicitHandle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone,
                                         Scope* scope,
-                                        MaybeHandle<ScopeInfo> outer_scope);
+                                        MaybeExplicitHandle<ScopeInfo> outer_scope);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
+    ExplicitHandle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
                                         Scope* scope,
-                                        MaybeHandle<ScopeInfo> outer_scope);
+                                        MaybeExplicitHandle<ScopeInfo> outer_scope);
 
 // static
-Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
-    Isolate* isolate, MaybeHandle<ScopeInfo> outer_scope) {
+ExplicitHandle<ScopeInfo> ScopeInfo::CreateForWithScope(
+    Isolate* isolate, MaybeExplicitHandle<ScopeInfo> outer_scope) {
   const bool has_outer_scope_info = !outer_scope.is_null();
   const int length = kVariablePartIndex + (has_outer_scope_info ? 1 : 0);
 
   Factory* factory = isolate->factory();
-  Handle<ScopeInfo> scope_info = factory->NewScopeInfo(length);
+  ExplicitHandle<ScopeInfo> scope_info = factory->NewScopeInfo(length);
 
   // Encode the flags.
   int flags =
@@ -478,28 +478,28 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
 }
 
 // static
-Handle<ScopeInfo> ScopeInfo::CreateGlobalThisBinding(Isolate* isolate) {
+ExplicitHandle<ScopeInfo> ScopeInfo::CreateGlobalThisBinding(Isolate* isolate) {
   return CreateForBootstrapping(isolate, BootstrappingType::kScript);
 }
 
 // static
-Handle<ScopeInfo> ScopeInfo::CreateForEmptyFunction(Isolate* isolate) {
+ExplicitHandle<ScopeInfo> ScopeInfo::CreateForEmptyFunction(Isolate* isolate) {
   return CreateForBootstrapping(isolate, BootstrappingType::kFunction);
 }
 
 // static
-Handle<ScopeInfo> ScopeInfo::CreateForNativeContext(Isolate* isolate) {
+ExplicitHandle<ScopeInfo> ScopeInfo::CreateForNativeContext(Isolate* isolate) {
   return CreateForBootstrapping(isolate, BootstrappingType::kNative);
 }
 
 // static
-Handle<ScopeInfo> ScopeInfo::CreateForShadowRealmNativeContext(
+ExplicitHandle<ScopeInfo> ScopeInfo::CreateForShadowRealmNativeContext(
     Isolate* isolate) {
   return CreateForBootstrapping(isolate, BootstrappingType::kShadowRealm);
 }
 
 // static
-Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
+ExplicitHandle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
                                                     BootstrappingType type) {
   const int parameter_count = 0;
   const bool is_empty_function = type == BootstrappingType::kFunction;
@@ -519,7 +519,7 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
                      (has_position_info ? kPositionInfoEntries : 0);
 
   Factory* factory = isolate->factory();
-  Handle<ScopeInfo> scope_info =
+  ExplicitHandle<ScopeInfo> scope_info =
       factory->NewScopeInfo(length, AllocationType::kReadOnly);
   DisallowGarbageCollection _nogc;
   // Encode the flags.
@@ -646,13 +646,13 @@ int ScopeInfo::length() const {
 }
 
 // static
-Handle<ScopeInfo> ScopeInfo::RecreateWithBlockList(
-    Isolate* isolate, Handle<ScopeInfo> original, Handle<StringSet> blocklist) {
+ExplicitHandle<ScopeInfo> ScopeInfo::RecreateWithBlockList(
+    Isolate* isolate, ExplicitHandle<ScopeInfo> original, ExplicitHandle<StringSet> blocklist) {
   DCHECK(!original.is_null());
   if (original->HasLocalsBlockList()) return original;
 
   int length = original->length() + 1;
-  Handle<ScopeInfo> scope_info = isolate->factory()->NewScopeInfo(length);
+  ExplicitHandle<ScopeInfo> scope_info = isolate->factory()->NewScopeInfo(length);
 
   // Copy the static part first and update the flags to include the
   // blocklist field, so {LocalsBlockListIndex} returns the correct value.
@@ -973,7 +973,7 @@ int ScopeInfo::InlinedLocalNamesLookup(String name) {
   return -1;
 }
 
-int ScopeInfo::ContextSlotIndex(Handle<String> name,
+int ScopeInfo::ContextSlotIndex(ExplicitHandle<String> name,
                                 VariableLookupResult* lookup_result) {
   DisallowGarbageCollection no_gc;
   DCHECK(IsInternalizedString(*name));
@@ -999,7 +999,7 @@ int ScopeInfo::ContextSlotIndex(Handle<String> name,
   return -1;
 }
 
-int ScopeInfo::ContextSlotIndex(Handle<String> name) {
+int ScopeInfo::ContextSlotIndex(ExplicitHandle<String> name) {
   VariableLookupResult lookup_result;
   return ContextSlotIndex(name, &lookup_result);
 }
@@ -1151,11 +1151,11 @@ std::ostream& operator<<(std::ostream& os, VariableAllocationInfo var_info) {
 }
 
 template <typename IsolateT>
-Handle<ModuleRequest> ModuleRequest::New(IsolateT* isolate,
-                                         Handle<String> specifier,
-                                         Handle<FixedArray> import_assertions,
+ExplicitHandle<ModuleRequest> ModuleRequest::New(IsolateT* isolate,
+                                         ExplicitHandle<String> specifier,
+                                         ExplicitHandle<FixedArray> import_assertions,
                                          int position) {
-  Handle<ModuleRequest> result = Handle<ModuleRequest>::cast(
+  ExplicitHandle<ModuleRequest> result = ExplicitHandle<ModuleRequest>::cast(
       isolate->factory()->NewStruct(MODULE_REQUEST_TYPE, AllocationType::kOld));
   DisallowGarbageCollection no_gc;
   Tagged<ModuleRequest> raw = *result;
@@ -1165,21 +1165,21 @@ Handle<ModuleRequest> ModuleRequest::New(IsolateT* isolate,
   return result;
 }
 
-template Handle<ModuleRequest> ModuleRequest::New(
-    Isolate* isolate, Handle<String> specifier,
-    Handle<FixedArray> import_assertions, int position);
-template Handle<ModuleRequest> ModuleRequest::New(
-    LocalIsolate* isolate, Handle<String> specifier,
-    Handle<FixedArray> import_assertions, int position);
+template ExplicitHandle<ModuleRequest> ModuleRequest::New(
+    Isolate* isolate, ExplicitHandle<String> specifier,
+    ExplicitHandle<FixedArray> import_assertions, int position);
+template ExplicitHandle<ModuleRequest> ModuleRequest::New(
+    LocalIsolate* isolate, ExplicitHandle<String> specifier,
+    ExplicitHandle<FixedArray> import_assertions, int position);
 
 template <typename IsolateT>
-Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
-    IsolateT* isolate, Handle<PrimitiveHeapObject> export_name,
-    Handle<PrimitiveHeapObject> local_name,
-    Handle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
+ExplicitHandle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
+    IsolateT* isolate, ExplicitHandle<PrimitiveHeapObject> export_name,
+    ExplicitHandle<PrimitiveHeapObject> local_name,
+    ExplicitHandle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
     int beg_pos, int end_pos) {
-  Handle<SourceTextModuleInfoEntry> result =
-      Handle<SourceTextModuleInfoEntry>::cast(isolate->factory()->NewStruct(
+  ExplicitHandle<SourceTextModuleInfoEntry> result =
+      ExplicitHandle<SourceTextModuleInfoEntry>::cast(isolate->factory()->NewStruct(
           SOURCE_TEXT_MODULE_INFO_ENTRY_TYPE, AllocationType::kOld));
   DisallowGarbageCollection no_gc;
   Tagged<SourceTextModuleInfoEntry> raw = *result;
@@ -1193,71 +1193,71 @@ Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
   return result;
 }
 
-template Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
-    Isolate* isolate, Handle<PrimitiveHeapObject> export_name,
-    Handle<PrimitiveHeapObject> local_name,
-    Handle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
+template ExplicitHandle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
+    Isolate* isolate, ExplicitHandle<PrimitiveHeapObject> export_name,
+    ExplicitHandle<PrimitiveHeapObject> local_name,
+    ExplicitHandle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
     int beg_pos, int end_pos);
-template Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
-    LocalIsolate* isolate, Handle<PrimitiveHeapObject> export_name,
-    Handle<PrimitiveHeapObject> local_name,
-    Handle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
+template ExplicitHandle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
+    LocalIsolate* isolate, ExplicitHandle<PrimitiveHeapObject> export_name,
+    ExplicitHandle<PrimitiveHeapObject> local_name,
+    ExplicitHandle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
     int beg_pos, int end_pos);
 
 template <typename IsolateT>
-Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
+ExplicitHandle<SourceTextModuleInfo> SourceTextModuleInfo::New(
     IsolateT* isolate, Zone* zone, SourceTextModuleDescriptor* descr) {
   // Serialize module requests.
   int size = static_cast<int>(descr->module_requests().size());
-  Handle<FixedArray> module_requests =
+  ExplicitHandle<FixedArray> module_requests =
       isolate->factory()->NewFixedArray(size, AllocationType::kOld);
   for (const auto& elem : descr->module_requests()) {
-    Handle<ModuleRequest> serialized_module_request = elem->Serialize(isolate);
+    ExplicitHandle<ModuleRequest> serialized_module_request = elem->Serialize(isolate);
     module_requests->set(elem->index(), *serialized_module_request);
   }
 
   // Serialize special exports.
-  Handle<FixedArray> special_exports = isolate->factory()->NewFixedArray(
+  ExplicitHandle<FixedArray> special_exports = isolate->factory()->NewFixedArray(
       static_cast<int>(descr->special_exports().size()), AllocationType::kOld);
   {
     int i = 0;
     for (auto entry : descr->special_exports()) {
-      Handle<SourceTextModuleInfoEntry> serialized_entry =
+      ExplicitHandle<SourceTextModuleInfoEntry> serialized_entry =
           entry->Serialize(isolate);
       special_exports->set(i++, *serialized_entry);
     }
   }
 
   // Serialize namespace imports.
-  Handle<FixedArray> namespace_imports = isolate->factory()->NewFixedArray(
+  ExplicitHandle<FixedArray> namespace_imports = isolate->factory()->NewFixedArray(
       static_cast<int>(descr->namespace_imports().size()),
       AllocationType::kOld);
   {
     int i = 0;
     for (auto entry : descr->namespace_imports()) {
-      Handle<SourceTextModuleInfoEntry> serialized_entry =
+      ExplicitHandle<SourceTextModuleInfoEntry> serialized_entry =
           entry->Serialize(isolate);
       namespace_imports->set(i++, *serialized_entry);
     }
   }
 
   // Serialize regular exports.
-  Handle<FixedArray> regular_exports =
+  ExplicitHandle<FixedArray> regular_exports =
       descr->SerializeRegularExports(isolate, zone);
 
   // Serialize regular imports.
-  Handle<FixedArray> regular_imports = isolate->factory()->NewFixedArray(
+  ExplicitHandle<FixedArray> regular_imports = isolate->factory()->NewFixedArray(
       static_cast<int>(descr->regular_imports().size()), AllocationType::kOld);
   {
     int i = 0;
     for (const auto& elem : descr->regular_imports()) {
-      Handle<SourceTextModuleInfoEntry> serialized_entry =
+      ExplicitHandle<SourceTextModuleInfoEntry> serialized_entry =
           elem.second->Serialize(isolate);
       regular_imports->set(i++, *serialized_entry);
     }
   }
 
-  Handle<SourceTextModuleInfo> result =
+  ExplicitHandle<SourceTextModuleInfo> result =
       isolate->factory()->NewSourceTextModuleInfo();
   result->set(kModuleRequestsIndex, *module_requests);
   result->set(kSpecialExportsIndex, *special_exports);
@@ -1266,9 +1266,9 @@ Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
   result->set(kRegularImportsIndex, *regular_imports);
   return result;
 }
-template Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
+template ExplicitHandle<SourceTextModuleInfo> SourceTextModuleInfo::New(
     Isolate* isolate, Zone* zone, SourceTextModuleDescriptor* descr);
-template Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
+template ExplicitHandle<SourceTextModuleInfo> SourceTextModuleInfo::New(
     LocalIsolate* isolate, Zone* zone, SourceTextModuleDescriptor* descr);
 
 int SourceTextModuleInfo::RegularExportCount() const {

@@ -74,18 +74,18 @@ class DebugInfo : public TorqueGeneratedDebugInfo<DebugInfo, Struct> {
   // Check if there is a break point at a source position.
   bool HasBreakPoint(Isolate* isolate, int source_position);
   // Attempt to clear a break point. Return true if successful.
-  static bool ClearBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
-                              Handle<BreakPoint> break_point);
+  static bool ClearBreakPoint(Isolate* isolate, DirectHandle<DebugInfo> debug_info,
+                              DirectHandle<BreakPoint> break_point);
   // Set a break point.
-  static void SetBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
+  static void SetBreakPoint(Isolate* isolate, DirectHandle<DebugInfo> debug_info,
                             int source_position,
-                            Handle<BreakPoint> break_point);
+                            DirectHandle<BreakPoint> break_point);
   // Get the break point objects for a source position.
-  Handle<Object> GetBreakPoints(Isolate* isolate, int source_position);
+  DirectHandle<Object> GetBreakPoints(Isolate* isolate, int source_position);
   // Find the break point info holding this break point object.
-  static Handle<Object> FindBreakPointInfo(Isolate* isolate,
-                                           Handle<DebugInfo> debug_info,
-                                           Handle<BreakPoint> break_point);
+  static DirectHandle<Object> FindBreakPointInfo(Isolate* isolate,
+                                           DirectHandle<DebugInfo> debug_info,
+                                           DirectHandle<BreakPoint> break_point);
   // Get the number of break points for this function.
   int GetBreakPointCount(Isolate* isolate);
 
@@ -149,22 +149,22 @@ class BreakPointInfo
     : public TorqueGeneratedBreakPointInfo<BreakPointInfo, Struct> {
  public:
   // Removes a break point.
-  static void ClearBreakPoint(Isolate* isolate, Handle<BreakPointInfo> info,
-                              Handle<BreakPoint> break_point);
+  static void ClearBreakPoint(Isolate* isolate, DirectHandle<BreakPointInfo> info,
+                              DirectHandle<BreakPoint> break_point);
   // Set a break point.
-  static void SetBreakPoint(Isolate* isolate, Handle<BreakPointInfo> info,
-                            Handle<BreakPoint> break_point);
+  static void SetBreakPoint(Isolate* isolate, DirectHandle<BreakPointInfo> info,
+                            DirectHandle<BreakPoint> break_point);
   // Check if break point info has this break point.
-  static bool HasBreakPoint(Isolate* isolate, Handle<BreakPointInfo> info,
-                            Handle<BreakPoint> break_point);
+  static bool HasBreakPoint(Isolate* isolate, DirectHandle<BreakPointInfo> info,
+                            DirectHandle<BreakPoint> break_point);
   // Check if break point info has break point with this id.
-  static MaybeHandle<BreakPoint> GetBreakPointById(Isolate* isolate,
-                                                   Handle<BreakPointInfo> info,
+  static MaybeDirectHandle<BreakPoint> GetBreakPointById(Isolate* isolate,
+                                                   DirectHandle<BreakPointInfo> info,
                                                    int breakpoint_id);
   // Get the number of break points for this code offset.
   int GetBreakPointCount(Isolate* isolate);
 
-  int GetStatementPosition(Handle<DebugInfo> debug_info);
+  int GetStatementPosition(DirectHandle<DebugInfo> debug_info);
 
   using BodyDescriptor = StructBodyDescriptor;
 
@@ -208,7 +208,7 @@ class StackFrameInfo
  public:
   NEVER_READ_ONLY_SPACE
 
-  static int GetSourcePosition(Handle<StackFrameInfo> info);
+  static int GetSourcePosition(DirectHandle<StackFrameInfo> info);
 
   // The script for the stack frame.
   inline Script script() const;
@@ -242,7 +242,7 @@ class ErrorStackData
   DECL_ACCESSORS(call_site_infos, FixedArray)
 
   static void EnsureStackFrameInfos(Isolate* isolate,
-                                    Handle<ErrorStackData> error_stack);
+                                    DirectHandle<ErrorStackData> error_stack);
 
   DECL_VERIFIER(ErrorStackData)
 
@@ -256,8 +256,8 @@ class PromiseOnStack
  public:
   NEVER_READ_ONLY_SPACE
 
-  static MaybeHandle<JSObject> GetPromise(
-      Handle<PromiseOnStack> promise_on_stack);
+  static MaybeDirectHandle<JSObject> GetPromise(
+      DirectHandle<PromiseOnStack> promise_on_stack);
 
   class BodyDescriptor;
 

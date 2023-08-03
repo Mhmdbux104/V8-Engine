@@ -87,8 +87,8 @@ class InfoCellPair {
 //    script may contain an uncompiled toplevel SharedFunctionInfo.
 class CompilationCacheScriptLookupResult {
  public:
-  MaybeHandle<Script> script() const { return script_; }
-  MaybeHandle<SharedFunctionInfo> toplevel_sfi() const { return toplevel_sfi_; }
+  MaybeDirectHandle<Script> script() const { return script_; }
+  MaybeDirectHandle<SharedFunctionInfo> toplevel_sfi() const { return toplevel_sfi_; }
   IsCompiledScope is_compiled_scope() const { return is_compiled_scope_; }
 
   using RawObjects = std::pair<Script, SharedFunctionInfo>;
@@ -99,8 +99,8 @@ class CompilationCacheScriptLookupResult {
                                                            Isolate* isolate);
 
  private:
-  MaybeHandle<Script> script_;
-  MaybeHandle<SharedFunctionInfo> toplevel_sfi_;
+  MaybeDirectHandle<Script> script_;
+  MaybeDirectHandle<SharedFunctionInfo> toplevel_sfi_;
   IsCompiledScope is_compiled_scope_;
 };
 
@@ -115,11 +115,11 @@ class CompilationCacheTable
   // SharedFunctionInfo has become old enough that its bytecode is flushed, the
   // entry is still present and can be used to get the Script.
   static CompilationCacheScriptLookupResult LookupScript(
-      Handle<CompilationCacheTable> table, Handle<String> src,
+      DirectHandle<CompilationCacheTable> table, DirectHandle<String> src,
       const ScriptDetails& script_details, Isolate* isolate);
-  static Handle<CompilationCacheTable> PutScript(
-      Handle<CompilationCacheTable> cache, Handle<String> src,
-      Handle<SharedFunctionInfo> value, Isolate* isolate);
+  static DirectHandle<CompilationCacheTable> PutScript(
+      DirectHandle<CompilationCacheTable> cache, DirectHandle<String> src,
+      DirectHandle<SharedFunctionInfo> value, Isolate* isolate);
 
   // Eval code only gets cached after a second probe for the
   // code object. To do so, on first "put" only a hash identifying the
@@ -132,22 +132,22 @@ class CompilationCacheTable
   // either the recompilation stub, or to "old" code. This avoids memory
   // leaks due to premature caching of eval strings that are
   // never needed later.
-  static InfoCellPair LookupEval(Handle<CompilationCacheTable> table,
-                                 Handle<String> src,
-                                 Handle<SharedFunctionInfo> shared,
-                                 Handle<Context> native_context,
+  static InfoCellPair LookupEval(DirectHandle<CompilationCacheTable> table,
+                                 DirectHandle<String> src,
+                                 DirectHandle<SharedFunctionInfo> shared,
+                                 DirectHandle<Context> native_context,
                                  LanguageMode language_mode, int position);
-  static Handle<CompilationCacheTable> PutEval(
-      Handle<CompilationCacheTable> cache, Handle<String> src,
-      Handle<SharedFunctionInfo> outer_info, Handle<SharedFunctionInfo> value,
-      Handle<Context> native_context, Handle<FeedbackCell> feedback_cell,
+  static DirectHandle<CompilationCacheTable> PutEval(
+      DirectHandle<CompilationCacheTable> cache, DirectHandle<String> src,
+      DirectHandle<SharedFunctionInfo> outer_info, DirectHandle<SharedFunctionInfo> value,
+      DirectHandle<Context> native_context, DirectHandle<FeedbackCell> feedback_cell,
       int position);
 
   // The RegExp cache contains JSRegExp::data fixed arrays.
-  Handle<Object> LookupRegExp(Handle<String> source, JSRegExp::Flags flags);
-  static Handle<CompilationCacheTable> PutRegExp(
-      Isolate* isolate, Handle<CompilationCacheTable> cache, Handle<String> src,
-      JSRegExp::Flags flags, Handle<FixedArray> value);
+  DirectHandle<Object> LookupRegExp(DirectHandle<String> source, JSRegExp::Flags flags);
+  static DirectHandle<CompilationCacheTable> PutRegExp(
+      Isolate* isolate, DirectHandle<CompilationCacheTable> cache, DirectHandle<String> src,
+      JSRegExp::Flags flags, DirectHandle<FixedArray> value);
 
   void Remove(Object value);
   void RemoveEntry(InternalIndex entry);
@@ -166,8 +166,8 @@ class CompilationCacheTable
   DECL_CAST(CompilationCacheTable)
 
  private:
-  static Handle<CompilationCacheTable> EnsureScriptTableCapacity(
-      Isolate* isolate, Handle<CompilationCacheTable> cache);
+  static DirectHandle<CompilationCacheTable> EnsureScriptTableCapacity(
+      Isolate* isolate, DirectHandle<CompilationCacheTable> cache);
 
   OBJECT_CONSTRUCTORS(CompilationCacheTable,
                       HashTable<CompilationCacheTable, CompilationCacheShape>);

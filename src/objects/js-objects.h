@@ -84,84 +84,84 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
   inline void initialize_properties(Isolate* isolate);
 
   // Deletes an existing named property in a normalized object.
-  static void DeleteNormalizedProperty(Handle<JSReceiver> object,
+  static void DeleteNormalizedProperty(DirectHandle<JSReceiver> object,
                                        InternalIndex entry);
 
   // ES6 section 7.1.1 ToPrimitive
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToPrimitive(
-      Isolate* isolate, Handle<JSReceiver> receiver,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> ToPrimitive(
+      Isolate* isolate, DirectHandle<JSReceiver> receiver,
       ToPrimitiveHint hint = ToPrimitiveHint::kDefault);
 
   // ES6 section 7.1.1.1 OrdinaryToPrimitive
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> OrdinaryToPrimitive(
-      Isolate* isolate, Handle<JSReceiver> receiver,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> OrdinaryToPrimitive(
+      Isolate* isolate, DirectHandle<JSReceiver> receiver,
       OrdinaryToPrimitiveHint hint);
 
-  static MaybeHandle<NativeContext> GetFunctionRealm(
-      Handle<JSReceiver> receiver);
-  V8_EXPORT_PRIVATE static MaybeHandle<NativeContext> GetContextForMicrotask(
-      Handle<JSReceiver> receiver);
+  static MaybeDirectHandle<NativeContext> GetFunctionRealm(
+      DirectHandle<JSReceiver> receiver);
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<NativeContext> GetContextForMicrotask(
+      DirectHandle<JSReceiver> receiver);
 
   // Get the first non-hidden prototype.
-  static inline MaybeHandle<HeapObject> GetPrototype(
-      Isolate* isolate, Handle<JSReceiver> receiver);
+  static inline MaybeDirectHandle<HeapObject> GetPrototype(
+      Isolate* isolate, DirectHandle<JSReceiver> receiver);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> HasInPrototypeChain(
-      Isolate* isolate, Handle<JSReceiver> object, Handle<Object> proto);
+      Isolate* isolate, DirectHandle<JSReceiver> object, DirectHandle<Object> proto);
 
   // Reads all enumerable own properties of source and adds them to
   // target, using either Set or CreateDataProperty depending on the
   // use_set argument. This only copies values not present in the
   // maybe_excluded_properties list.
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetOrCopyDataProperties(
-      Isolate* isolate, Handle<JSReceiver> target, Handle<Object> source,
+      Isolate* isolate, DirectHandle<JSReceiver> target, DirectHandle<Object> source,
       PropertiesEnumerationMode mode,
-      const base::ScopedVector<Handle<Object>>* excluded_properties = nullptr,
+      const base::ScopedVector<ExplicitHandle<Object>>* excluded_properties = nullptr,
       bool use_set = true);
 
   // Implementation of [[HasProperty]], ECMA-262 5th edition, section 8.12.6.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> HasProperty(
       LookupIterator* it);
   V8_WARN_UNUSED_RESULT static inline Maybe<bool> HasProperty(
-      Isolate* isolate, Handle<JSReceiver> object, Handle<Name> name);
+      Isolate* isolate, DirectHandle<JSReceiver> object, DirectHandle<Name> name);
   V8_WARN_UNUSED_RESULT static inline Maybe<bool> HasElement(
-      Isolate* isolate, Handle<JSReceiver> object, uint32_t index);
+      Isolate* isolate, DirectHandle<JSReceiver> object, uint32_t index);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> HasOwnProperty(
-      Isolate* isolate, Handle<JSReceiver> object, Handle<Name> name);
+      Isolate* isolate, DirectHandle<JSReceiver> object, DirectHandle<Name> name);
   V8_WARN_UNUSED_RESULT static inline Maybe<bool> HasOwnProperty(
-      Isolate* isolate, Handle<JSReceiver> object, uint32_t index);
+      Isolate* isolate, DirectHandle<JSReceiver> object, uint32_t index);
 
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
-      Isolate* isolate, Handle<JSReceiver> receiver, const char* key);
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
-      Isolate* isolate, Handle<JSReceiver> receiver, Handle<Name> name);
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetElement(
-      Isolate* isolate, Handle<JSReceiver> receiver, uint32_t index);
+  V8_WARN_UNUSED_RESULT static inline MaybeDirectHandle<Object> GetProperty(
+      Isolate* isolate, DirectHandle<JSReceiver> receiver, const char* key);
+  V8_WARN_UNUSED_RESULT static inline MaybeDirectHandle<Object> GetProperty(
+      Isolate* isolate, DirectHandle<JSReceiver> receiver, DirectHandle<Name> name);
+  V8_WARN_UNUSED_RESULT static inline MaybeDirectHandle<Object> GetElement(
+      Isolate* isolate, DirectHandle<JSReceiver> receiver, uint32_t index);
 
   // Implementation of ES6 [[Delete]]
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool>
-  DeletePropertyOrElement(Handle<JSReceiver> object, Handle<Name> name,
+  DeletePropertyOrElement(DirectHandle<JSReceiver> object, DirectHandle<Name> name,
                           LanguageMode language_mode = LanguageMode::kSloppy);
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> DeleteProperty(
-      Handle<JSReceiver> object, Handle<Name> name,
+      DirectHandle<JSReceiver> object, DirectHandle<Name> name,
       LanguageMode language_mode = LanguageMode::kSloppy);
   V8_WARN_UNUSED_RESULT static Maybe<bool> DeleteProperty(
       LookupIterator* it, LanguageMode language_mode);
   V8_WARN_UNUSED_RESULT static Maybe<bool> DeleteElement(
-      Handle<JSReceiver> object, uint32_t index,
+      DirectHandle<JSReceiver> object, uint32_t index,
       LanguageMode language_mode = LanguageMode::kSloppy);
 
   V8_WARN_UNUSED_RESULT static Object DefineProperty(Isolate* isolate,
-                                                     Handle<Object> object,
-                                                     Handle<Object> name,
-                                                     Handle<Object> attributes);
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> DefineProperties(
-      Isolate* isolate, Handle<Object> object, Handle<Object> properties);
+                                                     DirectHandle<Object> object,
+                                                     DirectHandle<Object> name,
+                                                     DirectHandle<Object> attributes);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> DefineProperties(
+      Isolate* isolate, DirectHandle<Object> object, DirectHandle<Object> properties);
 
   // "virtual" dispatcher to the correct [[DefineOwnProperty]] implementation.
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnProperty(
-      Isolate* isolate, Handle<JSReceiver> object, Handle<Object> key,
+      Isolate* isolate, DirectHandle<JSReceiver> object, DirectHandle<Object> key,
       PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw);
 
   // Check if private name property can be store on the object. It will return
@@ -172,25 +172,25 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
 
   // ES6 7.3.4 (when passed kDontThrow)
   V8_WARN_UNUSED_RESULT static Maybe<bool> CreateDataProperty(
-      Isolate* isolate, Handle<JSReceiver> object, Handle<Name> key,
-      Handle<Object> value, Maybe<ShouldThrow> should_throw);
+      Isolate* isolate, DirectHandle<JSReceiver> object, DirectHandle<Name> key,
+      DirectHandle<Object> value, Maybe<ShouldThrow> should_throw);
   V8_WARN_UNUSED_RESULT static Maybe<bool> CreateDataProperty(
-      LookupIterator* it, Handle<Object> value,
+      LookupIterator* it, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw);
 
   // Add private fields to the receiver, ignoring extensibility and the
   // traps. The caller should check that the private field does not already
   // exist on the receiver before calling this method.
   V8_WARN_UNUSED_RESULT static Maybe<bool> AddPrivateField(
-      LookupIterator* it, Handle<Object> value,
+      LookupIterator* it, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw);
 
   // ES6 9.1.6.1
   V8_WARN_UNUSED_RESULT static Maybe<bool> OrdinaryDefineOwnProperty(
-      Isolate* isolate, Handle<JSObject> object, Handle<Object> key,
+      Isolate* isolate, DirectHandle<JSObject> object, DirectHandle<Object> key,
       PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw);
   V8_WARN_UNUSED_RESULT static Maybe<bool> OrdinaryDefineOwnProperty(
-      Isolate* isolate, Handle<JSObject> object, const PropertyKey& key,
+      Isolate* isolate, DirectHandle<JSObject> object, const PropertyKey& key,
       PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw);
   V8_WARN_UNUSED_RESULT static Maybe<bool> OrdinaryDefineOwnProperty(
       LookupIterator* it, PropertyDescriptor* desc,
@@ -198,7 +198,7 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
   // ES6 9.1.6.2
   V8_WARN_UNUSED_RESULT static Maybe<bool> IsCompatiblePropertyDescriptor(
       Isolate* isolate, bool extensible, PropertyDescriptor* desc,
-      PropertyDescriptor* current, Handle<Name> property_name,
+      PropertyDescriptor* current, DirectHandle<Name> property_name,
       Maybe<ShouldThrow> should_throw);
   // ES6 9.1.6.3
   // |it| can be NULL in cases where the ES spec passes |undefined| as the
@@ -206,11 +206,11 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
   V8_WARN_UNUSED_RESULT static Maybe<bool> ValidateAndApplyPropertyDescriptor(
       Isolate* isolate, LookupIterator* it, bool extensible,
       PropertyDescriptor* desc, PropertyDescriptor* current,
-      Maybe<ShouldThrow> should_throw, Handle<Name> property_name);
+      Maybe<ShouldThrow> should_throw, DirectHandle<Name> property_name);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool>
-  GetOwnPropertyDescriptor(Isolate* isolate, Handle<JSReceiver> object,
-                           Handle<Object> key, PropertyDescriptor* desc);
+  GetOwnPropertyDescriptor(Isolate* isolate, DirectHandle<JSReceiver> object,
+                           DirectHandle<Object> key, PropertyDescriptor* desc);
   V8_WARN_UNUSED_RESULT static Maybe<bool> GetOwnPropertyDescriptor(
       LookupIterator* it, PropertyDescriptor* desc);
 
@@ -219,63 +219,63 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
   // ES6 7.3.14 (when passed kDontThrow)
   // 'level' must be SEALED or FROZEN.
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetIntegrityLevel(
-      Isolate* isolate, Handle<JSReceiver> object, IntegrityLevel lvl,
+      Isolate* isolate, DirectHandle<JSReceiver> object, IntegrityLevel lvl,
       ShouldThrow should_throw);
 
   // ES6 7.3.15
   // 'level' must be SEALED or FROZEN.
   V8_WARN_UNUSED_RESULT static Maybe<bool> TestIntegrityLevel(
-      Isolate* isolate, Handle<JSReceiver> object, IntegrityLevel lvl);
+      Isolate* isolate, DirectHandle<JSReceiver> object, IntegrityLevel lvl);
 
   // ES6 [[PreventExtensions]] (when passed kDontThrow)
   V8_WARN_UNUSED_RESULT static Maybe<bool> PreventExtensions(
-      Isolate* isolate, Handle<JSReceiver> object, ShouldThrow should_throw);
+      Isolate* isolate, DirectHandle<JSReceiver> object, ShouldThrow should_throw);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> IsExtensible(
-      Isolate* isolate, Handle<JSReceiver> object);
+      Isolate* isolate, DirectHandle<JSReceiver> object);
 
   // Returns the class name.
   V8_EXPORT_PRIVATE String class_name();
 
   // Returns the constructor (the function that was used to instantiate the
   // object).
-  static MaybeHandle<JSFunction> GetConstructor(Isolate* isolate,
-                                                Handle<JSReceiver> receiver);
+  static MaybeDirectHandle<JSFunction> GetConstructor(Isolate* isolate,
+                                                DirectHandle<JSReceiver> receiver);
 
   // Returns the constructor name (the (possibly inferred) name of the function
   // that was used to instantiate the object), if any. If a FunctionTemplate is
   // used to instantiate the object, the class_name of the FunctionTemplate is
   // returned instead.
-  static Handle<String> GetConstructorName(Isolate* isolate,
-                                           Handle<JSReceiver> receiver);
+  static DirectHandle<String> GetConstructorName(Isolate* isolate,
+                                           DirectHandle<JSReceiver> receiver);
 
   V8_EXPORT_PRIVATE base::Optional<NativeContext> GetCreationContextRaw();
-  V8_EXPORT_PRIVATE MaybeHandle<NativeContext> GetCreationContext();
+  V8_EXPORT_PRIVATE MaybeDirectHandle<NativeContext> GetCreationContext();
 
   V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
-  GetPropertyAttributes(Handle<JSReceiver> object, Handle<Name> name);
+  GetPropertyAttributes(DirectHandle<JSReceiver> object, DirectHandle<Name> name);
   V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
-  GetOwnPropertyAttributes(Handle<JSReceiver> object, Handle<Name> name);
+  GetOwnPropertyAttributes(DirectHandle<JSReceiver> object, DirectHandle<Name> name);
   V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
-  GetOwnPropertyAttributes(Handle<JSReceiver> object, uint32_t index);
+  GetOwnPropertyAttributes(DirectHandle<JSReceiver> object, uint32_t index);
 
   V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
-  GetElementAttributes(Handle<JSReceiver> object, uint32_t index);
+  GetElementAttributes(DirectHandle<JSReceiver> object, uint32_t index);
   V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
-  GetOwnElementAttributes(Handle<JSReceiver> object, uint32_t index);
+  GetOwnElementAttributes(DirectHandle<JSReceiver> object, uint32_t index);
 
   V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes> GetPropertyAttributes(
       LookupIterator* it);
 
   // Set the object's prototype (only JSReceiver and null are allowed values).
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> SetPrototype(
-      Isolate* isolate, Handle<JSReceiver> object, Handle<Object> value,
+      Isolate* isolate, DirectHandle<JSReceiver> object, DirectHandle<Object> value,
       bool from_javascript, ShouldThrow should_throw);
 
-  inline static Handle<Object> GetDataProperty(Isolate* isolate,
-                                               Handle<JSReceiver> object,
-                                               Handle<Name> name);
-  V8_EXPORT_PRIVATE static Handle<Object> GetDataProperty(
+  inline static DirectHandle<Object> GetDataProperty(Isolate* isolate,
+                                               DirectHandle<JSReceiver> object,
+                                               DirectHandle<Name> name);
+  V8_EXPORT_PRIVATE static DirectHandle<Object> GetDataProperty(
       LookupIterator* it, AllocationPolicy allocation_policy =
                               AllocationPolicy::kAllocationAllowed);
 
@@ -293,15 +293,15 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
   V8_EXPORT_PRIVATE void SetIdentityHash(int masked_hash);
 
   // ES6 [[OwnPropertyKeys]] (modulo return type)
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<FixedArray> OwnPropertyKeys(
-      Isolate* isolate, Handle<JSReceiver> object);
+  V8_WARN_UNUSED_RESULT static inline MaybeDirectHandle<FixedArray> OwnPropertyKeys(
+      Isolate* isolate, DirectHandle<JSReceiver> object);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<FixedArray> GetOwnValues(
-      Isolate* isolate, Handle<JSReceiver> object, PropertyFilter filter,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<FixedArray> GetOwnValues(
+      Isolate* isolate, DirectHandle<JSReceiver> object, PropertyFilter filter,
       bool try_fast_path = true);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<FixedArray> GetOwnEntries(
-      Isolate* isolate, Handle<JSReceiver> object, PropertyFilter filter,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<FixedArray> GetOwnEntries(
+      Isolate* isolate, DirectHandle<JSReceiver> object, PropertyFilter filter,
       bool try_fast_path = true);
 
   static const int kHashMask = PropertyArray::HashField::kMask;
@@ -327,18 +327,18 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
  public:
   static bool IsUnmodifiedApiObject(FullObjectSlot o);
 
-  V8_EXPORT_PRIVATE static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> New(
-      Handle<JSFunction> constructor, Handle<JSReceiver> new_target,
-      Handle<AllocationSite> site);
+  V8_EXPORT_PRIVATE static V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSObject> New(
+      DirectHandle<JSFunction> constructor, DirectHandle<JSReceiver> new_target,
+      DirectHandle<AllocationSite> site);
 
-  static MaybeHandle<JSObject> NewWithMap(Isolate* isolate,
-                                          Handle<Map> initial_map,
-                                          Handle<AllocationSite> site);
+  static MaybeDirectHandle<JSObject> NewWithMap(Isolate* isolate,
+                                          DirectHandle<Map> initial_map,
+                                          DirectHandle<AllocationSite> site);
 
   // 9.1.12 ObjectCreate ( proto [ , internalSlotsList ] )
   // Notice: This is NOT 19.1.2.2 Object.create ( O, Properties )
-  static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> ObjectCreate(
-      Isolate* isolate, Handle<Object> prototype);
+  static V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSObject> ObjectCreate(
+      Isolate* isolate, DirectHandle<Object> prototype);
 
   DECL_ACCESSORS(elements, FixedArrayBase)
   DECL_RELAXED_GETTER(elements, FixedArrayBase)
@@ -354,8 +354,8 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
                     WriteBarrierMode mode = UPDATE_WRITE_BARRIER) = delete;
 
   inline void initialize_elements();
-  static inline void SetMapAndElements(Handle<JSObject> object, Handle<Map> map,
-                                       Handle<FixedArrayBase> elements);
+  static inline void SetMapAndElements(DirectHandle<JSObject> object, DirectHandle<Map> map,
+                                       DirectHandle<FixedArrayBase> elements);
   DECL_GETTER(GetElementsKind, ElementsKind)
   DECL_GETTER(GetElementsAccessor, ElementsAccessor*)
 
@@ -414,106 +414,106 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   DECL_GETTER(element_dictionary, NumberDictionary)
 
   // Requires: HasFastElements().
-  static void EnsureWritableFastElements(Handle<JSObject> object);
+  static void EnsureWritableFastElements(DirectHandle<JSObject> object);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetPropertyWithInterceptor(
       LookupIterator* it, Maybe<ShouldThrow> should_throw,
-      Handle<Object> value);
+      DirectHandle<Object> value);
 
   // The API currently still wants DefineOwnPropertyIgnoreAttributes to convert
   // AccessorInfo objects to data fields. We allow FORCE_FIELD as an exception
   // to the default behavior that calls the setter.
   enum AccessorInfoHandling { FORCE_FIELD, DONT_FORCE_FIELD };
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object>
   DefineOwnPropertyIgnoreAttributes(
-      LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
+      LookupIterator* it, DirectHandle<Object> value, PropertyAttributes attributes,
       AccessorInfoHandling handling = DONT_FORCE_FIELD,
       EnforceDefineSemantics semantics = EnforceDefineSemantics::kSet);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnPropertyIgnoreAttributes(
-      LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
+      LookupIterator* it, DirectHandle<Object> value, PropertyAttributes attributes,
       Maybe<ShouldThrow> should_throw,
       AccessorInfoHandling handling = DONT_FORCE_FIELD,
       EnforceDefineSemantics semantics = EnforceDefineSemantics::kSet,
       StoreOrigin store_origin = StoreOrigin::kNamed);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> V8_EXPORT_PRIVATE
-  SetOwnPropertyIgnoreAttributes(Handle<JSObject> object, Handle<Name> name,
-                                 Handle<Object> value,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> V8_EXPORT_PRIVATE
+  SetOwnPropertyIgnoreAttributes(DirectHandle<JSObject> object, DirectHandle<Name> name,
+                                 DirectHandle<Object> value,
                                  PropertyAttributes attributes);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  SetOwnElementIgnoreAttributes(Handle<JSObject> object, size_t index,
-                                Handle<Object> value,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object>
+  SetOwnElementIgnoreAttributes(DirectHandle<JSObject> object, size_t index,
+                                DirectHandle<Object> value,
                                 PropertyAttributes attributes);
 
   // Equivalent to one of the above depending on whether |name| can be converted
   // to an array index.
-  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  DefinePropertyOrElementIgnoreAttributes(Handle<JSObject> object,
-                                          Handle<Name> name,
-                                          Handle<Object> value,
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object>
+  DefinePropertyOrElementIgnoreAttributes(DirectHandle<JSObject> object,
+                                          DirectHandle<Name> name,
+                                          DirectHandle<Object> value,
                                           PropertyAttributes attributes = NONE);
 
   // Adds or reconfigures a property to attributes NONE. It will fail when it
   // cannot.
   V8_WARN_UNUSED_RESULT static Maybe<bool> CreateDataProperty(
-      LookupIterator* it, Handle<Object> value,
+      LookupIterator* it, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw = Just(kDontThrow));
 
   V8_EXPORT_PRIVATE static void AddProperty(Isolate* isolate,
-                                            Handle<JSObject> object,
-                                            Handle<Name> name,
-                                            Handle<Object> value,
+                                            DirectHandle<JSObject> object,
+                                            DirectHandle<Name> name,
+                                            DirectHandle<Object> value,
                                             PropertyAttributes attributes);
 
   // {name} must be a UTF-8 encoded, null-terminated string.
-  static void AddProperty(Isolate* isolate, Handle<JSObject> object,
-                          const char* name, Handle<Object> value,
+  static void AddProperty(Isolate* isolate, DirectHandle<JSObject> object,
+                          const char* name, DirectHandle<Object> value,
                           PropertyAttributes attributes);
 
   V8_EXPORT_PRIVATE static Maybe<bool> AddDataElement(
-      Handle<JSObject> receiver, uint32_t index, Handle<Object> value,
+      DirectHandle<JSObject> receiver, uint32_t index, DirectHandle<Object> value,
       PropertyAttributes attributes);
 
   // Extend the receiver with a single fast property appeared first in the
   // passed map. This also extends the property backing store if necessary.
-  static void AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map);
+  static void AllocateStorageForMap(DirectHandle<JSObject> object, DirectHandle<Map> map);
 
   // Migrates the given object to a map whose field representations are the
   // lowest upper bound of all known representations for that field.
-  static void MigrateInstance(Isolate* isolate, Handle<JSObject> instance);
+  static void MigrateInstance(Isolate* isolate, DirectHandle<JSObject> instance);
 
   // Migrates the given object only if the target map is already available,
   // or returns false if such a map is not yet available.
-  static bool TryMigrateInstance(Isolate* isolate, Handle<JSObject> instance);
+  static bool TryMigrateInstance(Isolate* isolate, DirectHandle<JSObject> instance);
 
   // Sets the property value in a normalized object given (key, value, details).
   // Handles the special representation of JS global objects.
-  static void SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
-                                    Handle<Object> value,
+  static void SetNormalizedProperty(DirectHandle<JSObject> object, DirectHandle<Name> name,
+                                    DirectHandle<Object> value,
                                     PropertyDetails details);
-  static void SetNormalizedElement(Handle<JSObject> object, uint32_t index,
-                                   Handle<Object> value,
+  static void SetNormalizedElement(DirectHandle<JSObject> object, uint32_t index,
+                                   DirectHandle<Object> value,
                                    PropertyDetails details);
 
-  static void OptimizeAsPrototype(Handle<JSObject> object,
+  static void OptimizeAsPrototype(DirectHandle<JSObject> object,
                                   bool enable_setup_mode = true);
-  static void ReoptimizeIfPrototype(Handle<JSObject> object);
-  static void MakePrototypesFast(Handle<Object> receiver,
+  static void ReoptimizeIfPrototype(DirectHandle<JSObject> object);
+  static void MakePrototypesFast(DirectHandle<Object> receiver,
                                  WhereToStart where_to_start, Isolate* isolate);
-  static void LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate);
-  static void UpdatePrototypeUserRegistration(Handle<Map> old_map,
-                                              Handle<Map> new_map,
+  static void LazyRegisterPrototypeUser(DirectHandle<Map> user, Isolate* isolate);
+  static void UpdatePrototypeUserRegistration(DirectHandle<Map> old_map,
+                                              DirectHandle<Map> new_map,
                                               Isolate* isolate);
-  static bool UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate);
+  static bool UnregisterPrototypeUser(DirectHandle<Map> user, Isolate* isolate);
   static Map InvalidatePrototypeChains(Map map);
   static void InvalidatePrototypeValidityCell(JSGlobalObject global);
 
   // Updates prototype chain tracking information when an object changes its
   // map from |old_map| to |new_map|.
-  static void NotifyMapChange(Handle<Map> old_map, Handle<Map> new_map,
+  static void NotifyMapChange(DirectHandle<Map> old_map, DirectHandle<Map> new_map,
                               Isolate* isolate);
 
   // Utility used by many Array builtins and runtime functions
@@ -534,48 +534,48 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   GetPropertyAttributesWithFailedAccessCheck(LookupIterator* it);
 
   // Defines an AccessorPair property on the given object.
-  V8_EXPORT_PRIVATE static MaybeHandle<Object>
-  DefineOwnAccessorIgnoreAttributes(Handle<JSObject> object, Handle<Name> name,
-                                    Handle<Object> getter,
-                                    Handle<Object> setter,
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<Object>
+  DefineOwnAccessorIgnoreAttributes(DirectHandle<JSObject> object, DirectHandle<Name> name,
+                                    DirectHandle<Object> getter,
+                                    DirectHandle<Object> setter,
                                     PropertyAttributes attributes);
-  static MaybeHandle<Object> DefineOwnAccessorIgnoreAttributes(
-      LookupIterator* it, Handle<Object> getter, Handle<Object> setter,
+  static MaybeDirectHandle<Object> DefineOwnAccessorIgnoreAttributes(
+      LookupIterator* it, DirectHandle<Object> getter, DirectHandle<Object> setter,
       PropertyAttributes attributes);
 
   // Defines an AccessorInfo property on the given object.
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> SetAccessor(
-      Handle<JSObject> object, Handle<Name> name, Handle<AccessorInfo> info,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> SetAccessor(
+      DirectHandle<JSObject> object, DirectHandle<Name> name, DirectHandle<AccessorInfo> info,
       PropertyAttributes attributes);
 
   // Check if a data property can be created on the object. It will fail with
   // an error when it cannot.
   V8_WARN_UNUSED_RESULT static Maybe<bool> CheckIfCanDefineAsConfigurable(
-      Isolate* isolate, LookupIterator* it, Handle<Object> value,
+      Isolate* isolate, LookupIterator* it, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw);
 
   // The result must be checked first for exceptions. If there's no exception,
   // the output parameter |done| indicates whether the interceptor has a result
   // or not.
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetPropertyWithInterceptor(
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object> GetPropertyWithInterceptor(
       LookupIterator* it, bool* done);
 
   static void ValidateElements(JSObject object);
 
   // Makes sure that this object can contain HeapObject as elements.
-  static inline void EnsureCanContainHeapObjectElements(Handle<JSObject> obj);
+  static inline void EnsureCanContainHeapObjectElements(DirectHandle<JSObject> obj);
 
   // Makes sure that this object can contain the specified elements.
   // TSlot here is either ObjectSlot or FullObjectSlot.
   template <typename TSlot>
-  static inline void EnsureCanContainElements(Handle<JSObject> object,
+  static inline void EnsureCanContainElements(DirectHandle<JSObject> object,
                                               TSlot elements, uint32_t count,
                                               EnsureElementsMode mode);
-  static inline void EnsureCanContainElements(Handle<JSObject> object,
-                                              Handle<FixedArrayBase> elements,
+  static inline void EnsureCanContainElements(DirectHandle<JSObject> object,
+                                              DirectHandle<FixedArrayBase> elements,
                                               uint32_t length,
                                               EnsureElementsMode mode);
-  static void EnsureCanContainElements(Handle<JSObject> object,
+  static void EnsureCanContainElements(DirectHandle<JSObject> object,
                                        JavaScriptArguments* arguments,
                                        uint32_t arg_count,
                                        EnsureElementsMode mode);
@@ -595,7 +595,7 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // These methods do not perform access checks!
   template <AllocationSiteUpdateMode update_or_check =
                 AllocationSiteUpdateMode::kUpdate>
-  static bool UpdateAllocationSite(Handle<JSObject> object,
+  static bool UpdateAllocationSite(DirectHandle<JSObject> object,
                                    ElementsKind to_kind);
 
   // Lookup interceptors are used for handling properties controlled by host
@@ -605,11 +605,11 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   // Support functions for v8 api (needed for correct interceptor behavior).
   V8_WARN_UNUSED_RESULT static Maybe<bool> HasRealNamedProperty(
-      Isolate* isolate, Handle<JSObject> object, Handle<Name> name);
+      Isolate* isolate, DirectHandle<JSObject> object, DirectHandle<Name> name);
   V8_WARN_UNUSED_RESULT static Maybe<bool> HasRealElementProperty(
-      Isolate* isolate, Handle<JSObject> object, uint32_t index);
+      Isolate* isolate, DirectHandle<JSObject> object, uint32_t index);
   V8_WARN_UNUSED_RESULT static Maybe<bool> HasRealNamedCallbackProperty(
-      Isolate* isolate, Handle<JSObject> object, Handle<Name> name);
+      Isolate* isolate, DirectHandle<JSObject> object, DirectHandle<Name> name);
 
   // Get the header size for a JSObject.  Used to compute the index of
   // embedder fields as well as the number of embedder fields.
@@ -638,33 +638,33 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   // Returns a new map with all transitions dropped from the object's current
   // map and the ElementsKind set.
-  static Handle<Map> GetElementsTransitionMap(Handle<JSObject> object,
+  static DirectHandle<Map> GetElementsTransitionMap(DirectHandle<JSObject> object,
                                               ElementsKind to_kind);
-  V8_EXPORT_PRIVATE static void TransitionElementsKind(Handle<JSObject> object,
+  V8_EXPORT_PRIVATE static void TransitionElementsKind(DirectHandle<JSObject> object,
                                                        ElementsKind to_kind);
 
   // Always use this to migrate an object to a new map.
   // |expected_additional_properties| is only used for fast-to-slow transitions
   // and ignored otherwise.
   V8_EXPORT_PRIVATE static void MigrateToMap(
-      Isolate* isolate, Handle<JSObject> object, Handle<Map> new_map,
+      Isolate* isolate, DirectHandle<JSObject> object, DirectHandle<Map> new_map,
       int expected_additional_properties = 0);
 
   // Forces a prototype without any of the checks that the regular SetPrototype
   // would do.
-  static void ForceSetPrototype(Isolate* isolate, Handle<JSObject> object,
-                                Handle<HeapObject> proto);
+  static void ForceSetPrototype(Isolate* isolate, DirectHandle<JSObject> object,
+                                DirectHandle<HeapObject> proto);
 
   // Convert the object to use the canonical dictionary
   // representation. If the object is expected to have additional properties
   // added this number can be indicated to have the backing store allocated to
   // an initial capacity for holding these properties.
   V8_EXPORT_PRIVATE static void NormalizeProperties(
-      Isolate* isolate, Handle<JSObject> object, PropertyNormalizationMode mode,
+      Isolate* isolate, DirectHandle<JSObject> object, PropertyNormalizationMode mode,
       int expected_additional_properties, bool use_cache, const char* reason);
 
   V8_EXPORT_PRIVATE static void NormalizeProperties(
-      Isolate* isolate, Handle<JSObject> object, PropertyNormalizationMode mode,
+      Isolate* isolate, DirectHandle<JSObject> object, PropertyNormalizationMode mode,
       int expected_additional_properties, const char* reason) {
     const bool kUseCache = true;
     NormalizeProperties(isolate, object, mode, expected_additional_properties,
@@ -673,34 +673,34 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   // Convert and update the elements backing store to be a
   // NumberDictionary dictionary.  Returns the backing after conversion.
-  V8_EXPORT_PRIVATE static Handle<NumberDictionary> NormalizeElements(
-      Handle<JSObject> object);
+  V8_EXPORT_PRIVATE static DirectHandle<NumberDictionary> NormalizeElements(
+      DirectHandle<JSObject> object);
 
   void RequireSlowElements(NumberDictionary dictionary);
 
   // Transform slow named properties to fast variants.
-  V8_EXPORT_PRIVATE static void MigrateSlowToFast(Handle<JSObject> object,
+  V8_EXPORT_PRIVATE static void MigrateSlowToFast(DirectHandle<JSObject> object,
                                                   int unused_property_fields,
                                                   const char* reason);
 
   // Access property in dictionary mode object at the given dictionary index.
-  static Handle<Object> DictionaryPropertyAt(Isolate* isolate,
-                                             Handle<JSObject> object,
+  static DirectHandle<Object> DictionaryPropertyAt(Isolate* isolate,
+                                             DirectHandle<JSObject> object,
                                              InternalIndex dict_index);
   // Same as above, but it will return {} if we would be reading out of the
   // bounds of the object or if the dictionary is pending allocation. Use this
   // version for concurrent access.
-  static base::Optional<Object> DictionaryPropertyAt(Handle<JSObject> object,
+  static base::Optional<Object> DictionaryPropertyAt(DirectHandle<JSObject> object,
                                                      InternalIndex dict_index,
                                                      Heap* heap);
 
   // Access fast-case object properties at index.
-  static Handle<Object> FastPropertyAt(Isolate* isolate,
-                                       Handle<JSObject> object,
+  static DirectHandle<Object> FastPropertyAt(Isolate* isolate,
+                                       DirectHandle<JSObject> object,
                                        Representation representation,
                                        FieldIndex index);
-  static Handle<Object> FastPropertyAt(Isolate* isolate,
-                                       Handle<JSObject> object,
+  static DirectHandle<Object> FastPropertyAt(Isolate* isolate,
+                                       DirectHandle<JSObject> object,
                                        Representation representation,
                                        FieldIndex index, SeqCstAccessTag tag);
   inline Object RawFastPropertyAt(FieldIndex index) const;
@@ -742,12 +742,12 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   // Set the object's prototype (only JSReceiver and null are allowed values).
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetPrototype(
-      Isolate* isolate, Handle<JSObject> object, Handle<Object> value,
+      Isolate* isolate, DirectHandle<JSObject> object, DirectHandle<Object> value,
       bool from_javascript, ShouldThrow should_throw);
 
   // Makes the object prototype immutable
   // Never called from JavaScript
-  static void SetImmutableProto(Handle<JSObject> object);
+  static void SetImmutableProto(DirectHandle<JSObject> object);
 
   // Initializes the body starting at |start_offset|. It is responsibility of
   // the caller to initialize object header. Fill the pre-allocated fields with
@@ -762,15 +762,15 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   bool ReferencesObject(Object obj);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> TestIntegrityLevel(
-      Isolate* isolate, Handle<JSObject> object, IntegrityLevel lvl);
+      Isolate* isolate, DirectHandle<JSObject> object, IntegrityLevel lvl);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> PreventExtensions(
-      Isolate* isolate, Handle<JSObject> object, ShouldThrow should_throw);
+      Isolate* isolate, DirectHandle<JSObject> object, ShouldThrow should_throw);
 
-  static bool IsExtensible(Isolate* isolate, Handle<JSObject> object);
+  static bool IsExtensible(Isolate* isolate, DirectHandle<JSObject> object);
 
-  static MaybeHandle<Object> ReadFromOptionsBag(Handle<Object> options,
-                                                Handle<String> option_name,
+  static MaybeDirectHandle<Object> ReadFromOptionsBag(DirectHandle<Object> options,
+                                                DirectHandle<String> option_name,
                                                 Isolate* isolate);
 
   // Dispatched behavior.
@@ -785,11 +785,11 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   void PrintTransitions(std::ostream& os);
 #endif
 
-  static void PrintElementsTransition(FILE* file, Handle<JSObject> object,
+  static void PrintElementsTransition(FILE* file, DirectHandle<JSObject> object,
                                       ElementsKind from_kind,
-                                      Handle<FixedArrayBase> from_elements,
+                                      DirectHandle<FixedArrayBase> from_elements,
                                       ElementsKind to_kind,
-                                      Handle<FixedArrayBase> to_elements);
+                                      DirectHandle<FixedArrayBase> to_elements);
 
   void PrintInstanceMigration(FILE* file, Map original_map, Map new_map);
 
@@ -885,7 +885,7 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   template <typename Dictionary>
   static void ApplyAttributesToDictionary(Isolate* isolate, ReadOnlyRoots roots,
-                                          Handle<Dictionary> dictionary,
+                                          DirectHandle<Dictionary> dictionary,
                                           const PropertyAttributes attributes);
 
  private:
@@ -893,11 +893,11 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   friend class Object;
 
   // Used from Object::GetProperty().
-  V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<Object>
   GetPropertyWithFailedAccessCheck(LookupIterator* it);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetPropertyWithFailedAccessCheck(
-      LookupIterator* it, Handle<Object> value,
+      LookupIterator* it, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> DeletePropertyWithInterceptor(
@@ -910,7 +910,7 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // attrs is one of NONE, SEALED, or FROZEN (depending on the operation).
   template <PropertyAttributes attrs>
   V8_WARN_UNUSED_RESULT static Maybe<bool> PreventExtensionsWithTransition(
-      Isolate* isolate, Handle<JSObject> object, ShouldThrow should_throw);
+      Isolate* isolate, DirectHandle<JSObject> object, ShouldThrow should_throw);
 
   TQ_OBJECT_CONSTRUCTORS(JSObject)
 };
@@ -1083,8 +1083,8 @@ class JSGlobalObject
  public:
   DECL_RELEASE_ACQUIRE_ACCESSORS(global_dictionary, GlobalDictionary)
 
-  static void InvalidatePropertyCell(Handle<JSGlobalObject> object,
-                                     Handle<Name> name);
+  static void InvalidatePropertyCell(DirectHandle<JSGlobalObject> object,
+                                     DirectHandle<Name> name);
 
   inline bool IsDetached();
 
@@ -1115,8 +1115,8 @@ class DateCache;
 // Representation for JS date objects.
 class JSDate : public TorqueGeneratedJSDate<JSDate, JSObject> {
  public:
-  static V8_WARN_UNUSED_RESULT MaybeHandle<JSDate> New(
-      Handle<JSFunction> constructor, Handle<JSReceiver> new_target, double tv);
+  static V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSDate> New(
+      DirectHandle<JSFunction> constructor, DirectHandle<JSReceiver> new_target, double tv);
 
   // Returns the time value (UTC) identifying the current time in milliseconds.
   static int64_t CurrentTimeValue(Isolate* isolate);
@@ -1131,7 +1131,7 @@ class JSDate : public TorqueGeneratedJSDate<JSDate, JSObject> {
   static Address GetField(Isolate* isolate, Address raw_date,
                           Address smi_index);
 
-  static Handle<Object> SetValue(Handle<JSDate> date, double v);
+  static DirectHandle<Object> SetValue(DirectHandle<JSDate> date, double v);
 
   void SetValue(Object value, bool is_value_nan);
 
@@ -1196,7 +1196,7 @@ class JSMessageObject
   // source positions will be not be set and calling it again when there is more
   // stack space will not have any effect.
   static inline void EnsureSourcePositionsAvailable(
-      Isolate* isolate, Handle<JSMessageObject> message);
+      Isolate* isolate, DirectHandle<JSMessageObject> message);
 
   // Gets the start and end positions for the message.
   // EnsureSourcePositionsAvailable must have been called before calling these.
@@ -1218,7 +1218,7 @@ class JSMessageObject
   // Returns the source code line containing the given source
   // position, or the empty string if the position is invalid.
   // EnsureSourcePositionsAvailable must have been called before calling this.
-  Handle<String> GetSourceLine() const;
+  DirectHandle<String> GetSourceLine() const;
 
   DECL_INT_ACCESSORS(error_level)
 
@@ -1237,7 +1237,7 @@ class JSMessageObject
 
   inline bool DidEnsureSourcePositionsAvailable() const;
   static void V8_PRESERVE_MOST V8_EXPORT_PRIVATE
-  InitializeSourcePositions(Isolate* isolate, Handle<JSMessageObject> message);
+  InitializeSourcePositions(Isolate* isolate, DirectHandle<JSMessageObject> message);
 
   // [shared]: optional SharedFunctionInfo that can be used to reconstruct the
   // source position if not available when the message was generated.

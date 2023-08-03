@@ -49,6 +49,7 @@ class HandleBase {
  public:
   V8_INLINE explicit HandleBase(Address* location) : location_(location) {}
   V8_INLINE explicit HandleBase(Address object, Isolate* isolate);
+  V8_INLINE explicit HandleBase(Address object);
   V8_INLINE explicit HandleBase(Address object, LocalIsolate* isolate);
   V8_INLINE explicit HandleBase(Address object, LocalHeap* local_heap);
 
@@ -121,6 +122,9 @@ class Handle final : public HandleBase {
             typename = std::enable_if_t<std::is_convertible_v<S*, T*>>>
   V8_INLINE Handle(Handle<S> handle) : HandleBase(handle) {}
 
+  template <typename S>
+  V8_INLINE Handle(DirectHandle<S> handle);
+
   V8_INLINE Tagged<T> operator->() const { return **this; }
 
   V8_INLINE Tagged<T> operator*() const {
@@ -139,6 +143,9 @@ class Handle final : public HandleBase {
 
   template <typename S>
   inline static const Handle<T> cast(Handle<S> that);
+
+  template <typename S>
+  inline static const Handle<T> cast(DirectHandle<S> that);
 
   // Consider declaring values that contain empty handles as
   // MaybeHandle to force validation before being used as handles.
@@ -218,6 +225,9 @@ class V8_NODISCARD HandleScope {
 
   // Creates a new handle with the given value.
   V8_INLINE static Address* CreateHandle(Isolate* isolate, Address value);
+
+  // Creates a new handle with the given value.
+  static Address* CreateHandleForCurrent(Address value);
 
   // Deallocates any extensions used by the current scope.
   V8_EXPORT_PRIVATE static void DeleteExtensions(Isolate* isolate);
@@ -395,6 +405,9 @@ class DirectHandle final {
   // Consider declaring values that contain empty handles as
   // MaybeHandle to force validation before being used as handles.
   V8_INLINE static const DirectHandle<T> null() { return DirectHandle<T>(); }
+  //
+  // Location equality.
+  bool equals(DirectHandle<T> other) const { return address() == other.address(); }
 
   V8_INLINE Address address() const { return obj_; }
 
@@ -432,6 +445,9 @@ template <typename T>
 using DirectHandle = Handle<T>;
 
 #endif  // V8_ENABLE_DIRECT_HANDLE
+
+template <typename T>
+using ExplicitHandle = Handle<T>;
 
 }  // namespace internal
 }  // namespace v8

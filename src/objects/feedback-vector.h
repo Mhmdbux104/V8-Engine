@@ -79,8 +79,8 @@ enum class FeedbackSlotKind : uint8_t {
 static constexpr int kFeedbackSlotKindCount =
     static_cast<int>(FeedbackSlotKind::kLast) + 1;
 
-using MapAndHandler = std::pair<Handle<Map>, MaybeObjectHandle>;
-using MapAndFeedback = std::pair<Handle<Map>, MaybeObjectHandle>;
+using MapAndHandler = std::pair<ExplicitHandle<Map>, MaybeObjectHandle>;
+using MapAndFeedback = std::pair<ExplicitHandle<Map>, MaybeObjectHandle>;
 
 inline bool IsCallICKind(FeedbackSlotKind kind) {
   return kind == FeedbackSlotKind::kCall;
@@ -182,10 +182,10 @@ class ClosureFeedbackCellArray : public FixedArray {
 
   DECL_CAST(ClosureFeedbackCellArray)
 
-  V8_EXPORT_PRIVATE static Handle<ClosureFeedbackCellArray> New(
-      Isolate* isolate, Handle<SharedFunctionInfo> shared);
+  V8_EXPORT_PRIVATE static ExplicitHandle<ClosureFeedbackCellArray> New(
+      Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared);
 
-  inline Handle<FeedbackCell> GetFeedbackCell(int index);
+  inline ExplicitHandle<FeedbackCell> GetFeedbackCell(int index);
   inline FeedbackCell cell(int index);
 
   DECL_VERIFIER(ClosureFeedbackCellArray)
@@ -304,7 +304,7 @@ class FeedbackVector
 
   // Returns the feedback cell at |index| that is used to create the
   // closure.
-  inline Handle<FeedbackCell> GetClosureFeedbackCell(int index) const;
+  inline ExplicitHandle<FeedbackCell> GetClosureFeedbackCell(int index) const;
   inline FeedbackCell closure_feedback_cell(int index) const;
 
   // Gives access to raw memory which stores the array's data.
@@ -315,17 +315,17 @@ class FeedbackVector
   V8_EXPORT_PRIVATE FeedbackSlotKind GetKind(FeedbackSlot slot,
                                              AcquireLoadTag tag) const;
 
-  V8_EXPORT_PRIVATE static Handle<FeedbackVector> New(
-      Isolate* isolate, Handle<SharedFunctionInfo> shared,
-      Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
-      Handle<FeedbackCell> parent_feedback_cell,
+  V8_EXPORT_PRIVATE static ExplicitHandle<FeedbackVector> New(
+      Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared,
+      ExplicitHandle<ClosureFeedbackCellArray> closure_feedback_cell_array,
+      ExplicitHandle<FeedbackCell> parent_feedback_cell,
       IsCompiledScope* is_compiled_scope);
 
-  V8_EXPORT_PRIVATE static Handle<FeedbackVector> NewForTesting(
+  V8_EXPORT_PRIVATE static ExplicitHandle<FeedbackVector> NewForTesting(
       Isolate* isolate, const FeedbackVectorSpec* spec);
-  V8_EXPORT_PRIVATE static Handle<FeedbackVector>
+  V8_EXPORT_PRIVATE static ExplicitHandle<FeedbackVector>
   NewWithOneBinarySlotForTesting(Zone* zone, Isolate* isolate);
-  V8_EXPORT_PRIVATE static Handle<FeedbackVector>
+  V8_EXPORT_PRIVATE static ExplicitHandle<FeedbackVector>
   NewWithOneCompareSlotForTesting(Zone* zone, Isolate* isolate);
 
 #define DEFINE_SLOT_KIND_PREDICATE(Name) \
@@ -367,13 +367,13 @@ class FeedbackVector
   }
 
   // The object that indicates an uninitialized cache.
-  static inline Handle<Symbol> UninitializedSentinel(Isolate* isolate);
+  static inline ExplicitHandle<Symbol> UninitializedSentinel(Isolate* isolate);
 
   // The object that indicates a megamorphic state.
-  static inline Handle<Symbol> MegamorphicSentinel(Isolate* isolate);
+  static inline ExplicitHandle<Symbol> MegamorphicSentinel(Isolate* isolate);
 
   // The object that indicates a MegaDOM state.
-  static inline Handle<Symbol> MegaDOMSentinel(Isolate* isolate);
+  static inline ExplicitHandle<Symbol> MegaDOMSentinel(Isolate* isolate);
 
   // A raw version of the uninitialized sentinel that's safe to read during
   // garbage collection (e.g., for patching the cache).
@@ -394,7 +394,7 @@ class FeedbackVector
   bool ClearSlots(Isolate* isolate, ClearBehavior behavior);
 
   static void AddToVectorsForProfilingTools(Isolate* isolate,
-                                            Handle<FeedbackVector> vector);
+                                            ExplicitHandle<FeedbackVector> vector);
 
   // Private for initializing stores in FeedbackVector::New().
   inline void Set(FeedbackSlot slot, MaybeObject value,
@@ -589,7 +589,7 @@ class FeedbackMetadata : public HeapObject {
 
   // If {spec} is null, then it is considered empty.
   template <typename IsolateT>
-  V8_EXPORT_PRIVATE static Handle<FeedbackMetadata> New(
+  V8_EXPORT_PRIVATE static ExplicitHandle<FeedbackMetadata> New(
       IsolateT* isolate, const FeedbackVectorSpec* spec = nullptr);
 
   DECL_PRINTER(FeedbackMetadata)
@@ -649,7 +649,7 @@ static_assert(Name::kHashNotComputedMask == kHeapObjectTag);
 
 class FeedbackMetadataIterator {
  public:
-  explicit FeedbackMetadataIterator(Handle<FeedbackMetadata> metadata)
+  explicit FeedbackMetadataIterator(ExplicitHandle<FeedbackMetadata> metadata)
       : metadata_handle_(metadata),
         next_slot_(FeedbackSlot(0)),
         slot_kind_(FeedbackSlotKind::kInvalid) {}
@@ -680,7 +680,7 @@ class FeedbackMetadataIterator {
   // The reason for having a handle and a raw pointer to the meta data is
   // to have a single iterator implementation for both "handlified" and raw
   // pointer use cases.
-  Handle<FeedbackMetadata> metadata_handle_;
+  ExplicitHandle<FeedbackMetadata> metadata_handle_;
   Tagged<FeedbackMetadata> metadata_;
   FeedbackSlot cur_slot_;
   FeedbackSlot next_slot_;
@@ -720,7 +720,7 @@ class V8_EXPORT_PRIVATE NexusConfig {
 
   MaybeObjectHandle NewHandle(MaybeObject object) const;
   template <typename T>
-  Handle<T> NewHandle(T object) const;
+  ExplicitHandle<T> NewHandle(T object) const;
 
   bool can_write() const { return mode() == MainThread; }
 
@@ -751,16 +751,16 @@ class V8_EXPORT_PRIVATE NexusConfig {
 class V8_EXPORT_PRIVATE FeedbackNexus final {
  public:
   // For use on the main thread. A null {vector} is accepted as well.
-  FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot);
+  FeedbackNexus(ExplicitHandle<FeedbackVector> vector, FeedbackSlot slot);
   FeedbackNexus(FeedbackVector vector, FeedbackSlot slot);
 
   // For use on the main or background thread as configured by {config}.
   // {vector} must be valid.
-  FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot,
+  FeedbackNexus(ExplicitHandle<FeedbackVector> vector, FeedbackSlot slot,
                 const NexusConfig& config);
 
   const NexusConfig* config() const { return &config_; }
-  Handle<FeedbackVector> vector_handle() const {
+  ExplicitHandle<FeedbackVector> vector_handle() const {
     DCHECK(vector_.is_null());
     return vector_handle_;
   }
@@ -792,11 +792,11 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   // Used to obtain maps and the associated handlers stored in the feedback
   // vector. This should be called when we expect only a handler to be stored in
   // the extra feedback. This is used by ICs when updating the handlers.
-  using TryUpdateHandler = std::function<MaybeHandle<Map>(Handle<Map>)>;
+  using TryUpdateHandler = std::function<MaybeExplicitHandle<Map>(ExplicitHandle<Map>)>;
   int ExtractMapsAndHandlers(
       std::vector<MapAndHandler>* maps_and_handlers,
       TryUpdateHandler map_handler = TryUpdateHandler()) const;
-  MaybeObjectHandle FindHandlerForMap(Handle<Map> map) const;
+  MaybeObjectHandle FindHandlerForMap(ExplicitHandle<Map> map) const;
   // Used to obtain maps and the associated feedback stored in the feedback
   // vector. The returned feedback need not be always a handler. It could be a
   // name in the case of StoreDataInPropertyLiteral. This is used by TurboFan to
@@ -823,11 +823,11 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
 
   inline Isolate* GetIsolate() const;
 
-  void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map,
+  void ConfigureMonomorphic(ExplicitHandle<Name> name, ExplicitHandle<Map> receiver_map,
                             const MaybeObjectHandle& handler);
 
   void ConfigurePolymorphic(
-      Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers);
+      ExplicitHandle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers);
 
   void ConfigureMegaDOM(const MaybeObjectHandle& handler);
   MaybeObjectHandle ExtractMegaDOMHandler();
@@ -861,10 +861,10 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   using CallCountField = base::BitField<uint32_t, 2, 30>;
 
   // For InstanceOf ICs.
-  MaybeHandle<JSObject> GetConstructorFeedback() const;
+  MaybeExplicitHandle<JSObject> GetConstructorFeedback() const;
 
   // For Global Load and Store ICs.
-  void ConfigurePropertyCellMode(Handle<PropertyCell> cell);
+  void ConfigurePropertyCellMode(ExplicitHandle<PropertyCell> cell);
   // Returns false if given combination of indices is not allowed.
   bool ConfigureLexicalVarMode(int script_context_index, int context_slot_index,
                                bool immutable);
@@ -872,7 +872,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
 
   // For CloneObject ICs
   static constexpr int kCloneObjectPolymorphicEntrySize = 2;
-  void ConfigureCloneObject(Handle<Map> source_map,
+  void ConfigureCloneObject(ExplicitHandle<Map> source_map,
                             const MaybeObjectHandle& handler);
 
 // Bit positions in a smi that encodes lexical environment variable access.
@@ -901,7 +901,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   inline MaybeObject MegaDOMSentinel() const;
 
   // Create an array. The caller must install it in a feedback vector slot.
-  Handle<WeakFixedArray> CreateArrayOfSize(int length);
+  ExplicitHandle<WeakFixedArray> CreateArrayOfSize(int length);
 
   // Helpers to maintain feedback_cache_.
   inline MaybeObject FromHandle(MaybeObjectHandle slot) const;
@@ -911,7 +911,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   // should use handles during IC miss, but not during GC when we clear ICs. If
   // you have a handle to the vector that is better because more operations can
   // be done, like allocation.
-  Handle<FeedbackVector> vector_handle_;
+  ExplicitHandle<FeedbackVector> vector_handle_;
   Tagged<FeedbackVector> vector_;
   FeedbackSlot slot_;
   FeedbackSlotKind kind_;
@@ -952,7 +952,7 @@ class V8_EXPORT_PRIVATE FeedbackIterator final {
   void AdvancePolymorphic();
   enum State { kMonomorphic, kPolymorphic, kOther };
 
-  Handle<WeakFixedArray> polymorphic_feedback_;
+  ExplicitHandle<WeakFixedArray> polymorphic_feedback_;
   Map map_;
   MaybeObject handler_;
   bool done_;

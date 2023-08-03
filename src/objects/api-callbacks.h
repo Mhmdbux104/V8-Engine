@@ -61,14 +61,14 @@ class AccessorInfo
   inline void set_initial_property_attributes(PropertyAttributes attributes);
 
   // Checks whether the given receiver is compatible with this accessor.
-  static bool IsCompatibleReceiverMap(Handle<AccessorInfo> info,
-                                      Handle<Map> map);
+  static bool IsCompatibleReceiverMap(DirectHandle<AccessorInfo> info,
+                                      DirectHandle<Map> map);
   inline bool IsCompatibleReceiver(Object receiver);
 
   // Append all descriptors to the array that are not already there.
   // Return number added.
-  static int AppendUnique(Isolate* isolate, Handle<Object> descriptors,
-                          Handle<FixedArray> array, int valid_descriptors);
+  static int AppendUnique(Isolate* isolate, DirectHandle<Object> descriptors,
+                          DirectHandle<FixedArray> array, int valid_descriptors);
 
   DECL_PRINTER(AccessorInfo)
 
@@ -95,7 +95,7 @@ class AccessorInfo
 class AccessCheckInfo
     : public TorqueGeneratedAccessCheckInfo<AccessCheckInfo, Struct> {
  public:
-  static AccessCheckInfo Get(Isolate* isolate, Handle<JSObject> receiver);
+  static AccessCheckInfo Get(Isolate* isolate, DirectHandle<JSObject> receiver);
 
   using BodyDescriptor = StructBodyDescriptor;
 

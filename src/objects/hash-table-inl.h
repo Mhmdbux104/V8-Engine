@@ -147,22 +147,22 @@ void HashTableBase::SetNumberOfDeletedElements(int nod) {
 
 // static
 template <typename Derived, typename Shape>
-Handle<Map> HashTable<Derived, Shape>::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> HashTable<Derived, Shape>::GetMap(ReadOnlyRoots roots) {
   return roots.hash_table_map_handle();
 }
 
 // static
-Handle<Map> NameToIndexHashTable::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> NameToIndexHashTable::GetMap(ReadOnlyRoots roots) {
   return roots.name_to_index_hash_table_map_handle();
 }
 
 // static
-Handle<Map> RegisteredSymbolTable::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> RegisteredSymbolTable::GetMap(ReadOnlyRoots roots) {
   return roots.registered_symbol_table_map_handle();
 }
 
 // static
-Handle<Map> EphemeronHashTable::GetMap(ReadOnlyRoots roots) {
+ExplicitHandle<Map> EphemeronHashTable::GetMap(ReadOnlyRoots roots) {
   return roots.ephemeron_hash_table_map_handle();
 }
 
@@ -284,28 +284,28 @@ void HashTable<Derived, Shape>::SetCapacity(int capacity) {
   set(kCapacityIndex, Smi::FromInt(capacity));
 }
 
-bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key, int32_t hash) {
+bool ObjectHashSet::Has(Isolate* isolate, ExplicitHandle<Object> key, int32_t hash) {
   return FindEntry(isolate, ReadOnlyRoots(isolate), key, hash).is_found();
 }
 
-bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key) {
+bool ObjectHashSet::Has(Isolate* isolate, ExplicitHandle<Object> key) {
   Object hash = Object::GetHash(*key);
   if (!IsSmi(hash)) return false;
   return FindEntry(isolate, ReadOnlyRoots(isolate), key, Smi::ToInt(hash))
       .is_found();
 }
 
-bool ObjectHashTableShape::IsMatch(Handle<Object> key, Object other) {
+bool ObjectHashTableShape::IsMatch(ExplicitHandle<Object> key, Object other) {
   return Object::SameValue(*key, other);
 }
 
-bool RegisteredSymbolTableShape::IsMatch(Handle<String> key, Object value) {
+bool RegisteredSymbolTableShape::IsMatch(ExplicitHandle<String> key, Object value) {
   DCHECK(IsString(value));
   return key->Equals(String::cast(value));
 }
 
 uint32_t RegisteredSymbolTableShape::Hash(ReadOnlyRoots roots,
-                                          Handle<String> key) {
+                                          ExplicitHandle<String> key) {
   return key->EnsureHash();
 }
 
@@ -314,7 +314,7 @@ uint32_t RegisteredSymbolTableShape::HashForObject(ReadOnlyRoots roots,
   return String::cast(object)->EnsureHash();
 }
 
-bool NameToIndexShape::IsMatch(Handle<Name> key, Object other) {
+bool NameToIndexShape::IsMatch(ExplicitHandle<Name> key, Object other) {
   return *key == other;
 }
 
@@ -322,11 +322,11 @@ uint32_t NameToIndexShape::HashForObject(ReadOnlyRoots roots, Object other) {
   return Name::cast(other)->hash();
 }
 
-uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, Handle<Name> key) {
+uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, ExplicitHandle<Name> key) {
   return key->hash();
 }
 
-uint32_t ObjectHashTableShape::Hash(ReadOnlyRoots roots, Handle<Object> key) {
+uint32_t ObjectHashTableShape::Hash(ReadOnlyRoots roots, ExplicitHandle<Object> key) {
   return Smi::ToInt(Object::GetHash(*key));
 }
 
@@ -336,8 +336,8 @@ uint32_t ObjectHashTableShape::HashForObject(ReadOnlyRoots roots,
 }
 
 template <typename IsolateT>
-Handle<NameToIndexHashTable> NameToIndexHashTable::Add(
-    IsolateT* isolate, Handle<NameToIndexHashTable> table, Handle<Name> key,
+ExplicitHandle<NameToIndexHashTable> NameToIndexHashTable::Add(
+    IsolateT* isolate, ExplicitHandle<NameToIndexHashTable> table, ExplicitHandle<Name> key,
     int32_t index) {
   DCHECK_GE(index, 0);
   // Validate that the key is absent.

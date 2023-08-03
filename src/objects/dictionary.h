@@ -62,12 +62,12 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
   static const bool kIsOrderedDictionaryType = false;
 
   // Delete a property from the dictionary.
-  V8_WARN_UNUSED_RESULT static Handle<Derived> DeleteEntry(
-      Isolate* isolate, Handle<Derived> dictionary, InternalIndex entry);
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> DeleteEntry(
+      Isolate* isolate, ExplicitHandle<Derived> dictionary, InternalIndex entry);
 
   // Attempt to shrink the dictionary after deletion of key.
-  V8_WARN_UNUSED_RESULT static inline Handle<Derived> Shrink(
-      Isolate* isolate, Handle<Derived> dictionary) {
+  V8_WARN_UNUSED_RESULT static inline ExplicitHandle<Derived> Shrink(
+      Isolate* isolate, ExplicitHandle<Derived> dictionary) {
     return DerivedHashTable::Shrink(isolate, dictionary);
   }
 
@@ -89,9 +89,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
                                    std::is_same<IsolateT, Isolate>::value
                                        ? AllocationType::kYoung
                                        : AllocationType::kOld>
-  V8_WARN_UNUSED_RESULT static Handle<Derived> Add(
-      IsolateT* isolate, Handle<Derived> dictionary, Key key,
-      Handle<Object> value, PropertyDetails details,
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> Add(
+      IsolateT* isolate, ExplicitHandle<Derived> dictionary, Key key,
+      ExplicitHandle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);
 
   // This method is only safe to use when it is guaranteed that the dictionary
@@ -102,23 +102,23 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
                                    std::is_same<IsolateT, Isolate>::value
                                        ? AllocationType::kYoung
                                        : AllocationType::kOld>
-  static void UncheckedAdd(IsolateT* isolate, Handle<Derived> dictionary,
-                           Key key, Handle<Object> value,
+  static void UncheckedAdd(IsolateT* isolate, ExplicitHandle<Derived> dictionary,
+                           Key key, ExplicitHandle<Object> value,
                            PropertyDetails details);
 
-  static Handle<Derived> ShallowCopy(
-      Isolate* isolate, Handle<Derived> dictionary,
+  static ExplicitHandle<Derived> ShallowCopy(
+      Isolate* isolate, ExplicitHandle<Derived> dictionary,
       AllocationType allocation = AllocationType::kYoung);
 
  protected:
   // Generic at put operation.
-  V8_WARN_UNUSED_RESULT static Handle<Derived> AtPut(Isolate* isolate,
-                                                     Handle<Derived> dictionary,
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> AtPut(Isolate* isolate,
+                                                     ExplicitHandle<Derived> dictionary,
                                                      Key key,
-                                                     Handle<Object> value,
+                                                     ExplicitHandle<Object> value,
                                                      PropertyDetails details);
-  static void UncheckedAtPut(Isolate* isolate, Handle<Derived> dictionary,
-                             Key key, Handle<Object> value,
+  static void UncheckedAtPut(Isolate* isolate, ExplicitHandle<Derived> dictionary,
+                             Key key, ExplicitHandle<Object> value,
                              PropertyDetails details);
 
   OBJECT_CONSTRUCTORS(Dictionary, HashTable<Derived, Shape>);
@@ -141,16 +141,16 @@ class BaseDictionaryShape : public BaseShape<Key> {
                                   PropertyDetails value);
 };
 
-class BaseNameDictionaryShape : public BaseDictionaryShape<Handle<Name>> {
+class BaseNameDictionaryShape : public BaseDictionaryShape<ExplicitHandle<Name>> {
  public:
-  static inline bool IsMatch(Handle<Name> key, Object other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, Handle<Name> key);
+  static inline bool IsMatch(ExplicitHandle<Name> key, Object other);
+  static inline uint32_t Hash(ReadOnlyRoots roots, ExplicitHandle<Name> key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
   template <AllocationType allocation = AllocationType::kYoung>
-  static inline Handle<Object> AsHandle(Isolate* isolate, Handle<Name> key);
+  static inline ExplicitHandle<Object> AsHandle(Isolate* isolate, ExplicitHandle<Name> key);
   template <AllocationType allocation = AllocationType::kOld>
-  static inline Handle<Object> AsHandle(LocalIsolate* isolate,
-                                        Handle<Name> key);
+  static inline ExplicitHandle<Object> AsHandle(LocalIsolate* isolate,
+                                        ExplicitHandle<Name> key);
   static const int kEntryValueIndex = 1;
 };
 
@@ -177,31 +177,31 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
 
   // Creates a new dictionary.
   template <typename IsolateT>
-  V8_WARN_UNUSED_RESULT static Handle<Derived> New(
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> New(
       IsolateT* isolate, int at_least_space_for,
       AllocationType allocation = AllocationType::kYoung,
       MinimumCapacity capacity_option = USE_DEFAULT_MINIMUM_CAPACITY);
 
   // Allocate the next enumeration index. Possibly updates all enumeration
   // indices in the table.
-  static int NextEnumerationIndex(Isolate* isolate, Handle<Derived> dictionary);
+  static int NextEnumerationIndex(Isolate* isolate, ExplicitHandle<Derived> dictionary);
   // Accessors for next enumeration index.
   inline int next_enumeration_index();
   inline void set_next_enumeration_index(int index);
 
   // Return the key indices sorted by its enumeration index.
-  static Handle<FixedArray> IterationIndices(Isolate* isolate,
-                                             Handle<Derived> dictionary);
+  static ExplicitHandle<FixedArray> IterationIndices(Isolate* isolate,
+                                             ExplicitHandle<Derived> dictionary);
 
   template <typename IsolateT>
-  V8_WARN_UNUSED_RESULT static Handle<Derived> AddNoUpdateNextEnumerationIndex(
-      IsolateT* isolate, Handle<Derived> dictionary, Key key,
-      Handle<Object> value, PropertyDetails details,
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> AddNoUpdateNextEnumerationIndex(
+      IsolateT* isolate, ExplicitHandle<Derived> dictionary, Key key,
+      ExplicitHandle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);
 
-  V8_WARN_UNUSED_RESULT static Handle<Derived> Add(
-      Isolate* isolate, Handle<Derived> dictionary, Key key,
-      Handle<Object> value, PropertyDetails details,
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<Derived> Add(
+      Isolate* isolate, ExplicitHandle<Derived> dictionary, Key key,
+      ExplicitHandle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);
 
   // Exposed for NameDictionaryLookupForwardedString slow path for forwarded
@@ -221,7 +221,7 @@ EXTERN_DECLARE_BASE_NAME_DICTIONARY(NameDictionary, NameDictionaryShape)
 class V8_EXPORT_PRIVATE NameDictionary
     : public BaseNameDictionary<NameDictionary, NameDictionaryShape> {
  public:
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static inline ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
 
   DECL_CAST(NameDictionary)
   DECL_PRINTER(NameDictionary)
@@ -248,7 +248,7 @@ class V8_EXPORT_PRIVATE NameDictionary
 
   // Creates a new NameDictionary.
   template <typename IsolateT>
-  V8_WARN_UNUSED_RESULT static Handle<NameDictionary> New(
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<NameDictionary> New(
       IsolateT* isolate, int at_least_space_for,
       AllocationType allocation = AllocationType::kYoung,
       MinimumCapacity capacity_option = USE_DEFAULT_MINIMUM_CAPACITY);
@@ -259,7 +259,7 @@ class V8_EXPORT_PRIVATE NameDictionary
 
 class V8_EXPORT_PRIVATE GlobalDictionaryShape : public BaseNameDictionaryShape {
  public:
-  static inline bool IsMatch(Handle<Name> key, Object other);
+  static inline bool IsMatch(ExplicitHandle<Name> key, Object other);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
 
   static const bool kMatchNeedsHoleCheck = true;
@@ -281,7 +281,7 @@ EXTERN_DECLARE_BASE_NAME_DICTIONARY(GlobalDictionary, GlobalDictionaryShape)
 class V8_EXPORT_PRIVATE GlobalDictionary
     : public BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape> {
  public:
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static inline ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
 
   DECL_CAST(GlobalDictionary)
   DECL_PRINTER(GlobalDictionary)
@@ -298,7 +298,7 @@ class V8_EXPORT_PRIVATE GlobalDictionary
   inline void ValueAtPut(InternalIndex entry, Object value);
 
   base::Optional<PropertyCell> TryFindPropertyCellForConcurrentLookupIterator(
-      Isolate* isolate, Handle<Name> name, RelaxedLoadTag tag);
+      Isolate* isolate, ExplicitHandle<Name> name, RelaxedLoadTag tag);
 
   OBJECT_CONSTRUCTORS(
       GlobalDictionary,
@@ -309,9 +309,9 @@ class NumberDictionaryBaseShape : public BaseDictionaryShape<uint32_t> {
  public:
   static inline bool IsMatch(uint32_t key, Object other);
   template <AllocationType allocation = AllocationType::kYoung>
-  static inline Handle<Object> AsHandle(Isolate* isolate, uint32_t key);
+  static inline ExplicitHandle<Object> AsHandle(Isolate* isolate, uint32_t key);
   template <AllocationType allocation = AllocationType::kOld>
-  static inline Handle<Object> AsHandle(LocalIsolate* isolate, uint32_t key);
+  static inline ExplicitHandle<Object> AsHandle(LocalIsolate* isolate, uint32_t key);
 
   static inline uint32_t Hash(ReadOnlyRoots roots, uint32_t key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
@@ -350,13 +350,13 @@ EXTERN_DECLARE_DICTIONARY(SimpleNumberDictionary, SimpleNumberDictionaryShape)
 class SimpleNumberDictionary
     : public Dictionary<SimpleNumberDictionary, SimpleNumberDictionaryShape> {
  public:
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static inline ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
 
   DECL_CAST(SimpleNumberDictionary)
   // Type specific at put (default NONE attributes is used when adding).
-  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Handle<SimpleNumberDictionary>
-  Set(Isolate* isolate, Handle<SimpleNumberDictionary> dictionary, uint32_t key,
-      Handle<Object> value);
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static ExplicitHandle<SimpleNumberDictionary>
+  Set(Isolate* isolate, ExplicitHandle<SimpleNumberDictionary> dictionary, uint32_t key,
+      ExplicitHandle<Object> value);
 
   static const int kEntryValueIndex = 1;
 
@@ -372,16 +372,16 @@ EXTERN_DECLARE_DICTIONARY(NumberDictionary, NumberDictionaryShape)
 class NumberDictionary
     : public Dictionary<NumberDictionary, NumberDictionaryShape> {
  public:
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static inline ExplicitHandle<Map> GetMap(ReadOnlyRoots roots);
 
   DECL_CAST(NumberDictionary)
   DECL_PRINTER(NumberDictionary)
 
   // Type specific at put (default NONE attributes is used when adding).
-  V8_WARN_UNUSED_RESULT static Handle<NumberDictionary> Set(
-      Isolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
-      Handle<Object> value,
-      Handle<JSObject> dictionary_holder = Handle<JSObject>::null(),
+  V8_WARN_UNUSED_RESULT static ExplicitHandle<NumberDictionary> Set(
+      Isolate* isolate, ExplicitHandle<NumberDictionary> dictionary, uint32_t key,
+      ExplicitHandle<Object> value,
+      ExplicitHandle<JSObject> dictionary_holder = ExplicitHandle<JSObject>::null(),
       PropertyDetails details = PropertyDetails::Empty());
   // This method is only safe to use when it is guaranteed that the dictionary
   // doesn't need to grow.
@@ -389,11 +389,11 @@ class NumberDictionary
   // |SetInitialNumberOfElements| and |UpdateMaxNumberKey| to update the number
   // in one go.
   static void UncheckedSet(Isolate* isolate,
-                           Handle<NumberDictionary> dictionary, uint32_t key,
-                           Handle<Object> value);
+                           ExplicitHandle<NumberDictionary> dictionary, uint32_t key,
+                           ExplicitHandle<Object> value);
 
   static const int kMaxNumberKeyIndex = kPrefixStartIndex;
-  void UpdateMaxNumberKey(uint32_t key, Handle<JSObject> dictionary_holder);
+  void UpdateMaxNumberKey(uint32_t key, ExplicitHandle<JSObject> dictionary_holder);
 
   // Sorting support
   void CopyValuesTo(FixedArray elements);

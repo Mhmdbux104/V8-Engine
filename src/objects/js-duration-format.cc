@@ -45,7 +45,7 @@ struct DurationUnitOptions {
 };
 Maybe<DurationUnitOptions> GetDurationUnitOptions(
     Isolate* isolate, const char* unit, const char* display_field,
-    Handle<JSReceiver> options, JSDurationFormat::Style base_style,
+    DirectHandle<JSReceiver> options, JSDurationFormat::Style base_style,
     StylesList styles_list, JSDurationFormat::FieldStyle prev_style,
     UnitKind unit_kind, const char* method_name) {
   JSDurationFormat::FieldStyle style;
@@ -195,9 +195,9 @@ JSDurationFormat::Separator GetSeparator(const icu::Locale& l) {
 }
 
 }  // namespace
-MaybeHandle<JSDurationFormat> JSDurationFormat::New(
-    Isolate* isolate, Handle<Map> map, Handle<Object> locales,
-    Handle<Object> input_options) {
+MaybeDirectHandle<JSDurationFormat> JSDurationFormat::New(
+    Isolate* isolate, DirectHandle<Map> map, DirectHandle<Object> locales,
+    DirectHandle<Object> input_options) {
   Factory* factory = isolate->factory();
   const char* method_name = "Intl.DurationFormat";
 
@@ -206,10 +206,10 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, requested_locales,
       Intl::CanonicalizeLocaleList(isolate, locales),
-      Handle<JSDurationFormat>());
+      DirectHandle<JSDurationFormat>());
 
   // 4. Let options be ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, input_options, method_name),
       JSDurationFormat);
@@ -219,7 +219,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
   Intl::MatcherOption matcher;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, matcher, Intl::GetLocaleMatcher(isolate, options, method_name),
-      Handle<JSDurationFormat>());
+      DirectHandle<JSDurationFormat>());
 
   // 6. Let numberingSystem be ? GetOption(options, "numberingSystem", "string",
   // undefined, undefined).
@@ -236,7 +236,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
       isolate, get,
       Intl::GetNumberingSystem(isolate, options, method_name,
                                &numbering_system_str),
-      Handle<JSDurationFormat>());
+      DirectHandle<JSDurationFormat>());
 
   // 8. Let opt be the Record { [[localeMatcher]]: matcher, [[nu]]:
   // numberingSystem }.
@@ -249,7 +249,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
       isolate, r,
       Intl::ResolveLocale(isolate, JSDurationFormat::GetAvailableLocales(),
                           requested_locales, matcher, relevant_extension_keys),
-      Handle<JSDurationFormat>());
+      DirectHandle<JSDurationFormat>());
 
   // 10. Let locale be r.[[locale]].
   icu::Locale r_locale = r.icu_locale;
@@ -283,11 +283,11 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
           {"long", "short", "narrow", "digital"},
           {Style::kLong, Style::kShort, Style::kNarrow, Style::kDigital},
           Style::kShort),
-      Handle<JSDurationFormat>());
+      DirectHandle<JSDurationFormat>());
 
   // 14. Set durationFormat.[[Style]] to style.
   // 15. Set durationFormat.[[DataLocale]] to r.[[dataLocale]].
-  Handle<Managed<icu::Locale>> managed_locale =
+  DirectHandle<Managed<icu::Locale>> managed_locale =
       Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
   // 16. Let prevStyle be the empty String.
   FieldStyle prev_style = FieldStyle::kUndefined;
@@ -322,7 +322,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
       isolate, u##_option,                                                  \
       GetDurationUnitOptions(isolate, #u, #u "Display", options, style, sl, \
                              prev_style, uk, method_name),                  \
-      Handle<JSDurationFormat>());
+      DirectHandle<JSDurationFormat>());
   CALL_GET_DURATION_UNIT_OPTIONS(years, StylesList::k3Styles, UnitKind::kOthers)
   CALL_GET_DURATION_UNIT_OPTIONS(months, StylesList::k3Styles,
                                  UnitKind::kOthers)
@@ -352,7 +352,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
       isolate, fractional_digits,
       GetNumberOption(isolate, options, factory->fractionalDigits_string(), 0,
                       9, 0),
-      Handle<JSDurationFormat>());
+      DirectHandle<JSDurationFormat>());
 
   icu::number::LocalizedNumberFormatter fmt =
       icu::number::UnlocalizedNumberFormatter()
@@ -363,13 +363,13 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
         numbering_system.c_str(), status));
     DCHECK(U_SUCCESS(status));
   }
-  Handle<Managed<icu::number::LocalizedNumberFormatter>>
+  DirectHandle<Managed<icu::number::LocalizedNumberFormatter>>
       managed_number_formatter =
           Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
               isolate, 0, new icu::number::LocalizedNumberFormatter(fmt));
 
   // 19. Return durationFormat.
-  Handle<JSDurationFormat> duration_format = Handle<JSDurationFormat>::cast(
+  DirectHandle<JSDurationFormat> duration_format = DirectHandle<JSDurationFormat>::cast(
       factory->NewFastOrSlowJSObjectFromMap(map));
   duration_format->set_style_flags(0);
   duration_format->set_display_flags(0);
@@ -407,7 +407,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
 
 namespace {
 
-Handle<String> StyleToString(Isolate* isolate, JSDurationFormat::Style style) {
+DirectHandle<String> StyleToString(Isolate* isolate, JSDurationFormat::Style style) {
   switch (style) {
     case JSDurationFormat::Style::kLong:
       return ReadOnlyRoots(isolate).long_string_handle();
@@ -420,7 +420,7 @@ Handle<String> StyleToString(Isolate* isolate, JSDurationFormat::Style style) {
   }
 }
 
-Handle<String> StyleToString(Isolate* isolate,
+DirectHandle<String> StyleToString(Isolate* isolate,
                              JSDurationFormat::FieldStyle style) {
   switch (style) {
     case JSDurationFormat::FieldStyle::kLong:
@@ -438,7 +438,7 @@ Handle<String> StyleToString(Isolate* isolate,
   }
 }
 
-Handle<String> DisplayToString(Isolate* isolate,
+DirectHandle<String> DisplayToString(Isolate* isolate,
                                JSDurationFormat::Display display) {
   switch (display) {
     case JSDurationFormat::Display::kAuto:
@@ -450,24 +450,24 @@ Handle<String> DisplayToString(Isolate* isolate,
 
 }  // namespace
 
-Handle<JSObject> JSDurationFormat::ResolvedOptions(
-    Isolate* isolate, Handle<JSDurationFormat> format) {
+DirectHandle<JSObject> JSDurationFormat::ResolvedOptions(
+    Isolate* isolate, DirectHandle<JSDurationFormat> format) {
   Factory* factory = isolate->factory();
-  Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
+  DirectHandle<JSObject> options = factory->NewJSObject(isolate->object_function());
 
-  Handle<String> locale = factory->NewStringFromAsciiChecked(
+  DirectHandle<String> locale = factory->NewStringFromAsciiChecked(
       Intl::ToLanguageTag(*format->icu_locale()->raw()).FromJust().c_str());
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString skeleton =
       format->icu_number_formatter()->raw()->toSkeleton(status);
   DCHECK(U_SUCCESS(status));
 
-  Handle<String> numbering_system;
+  DirectHandle<String> numbering_system;
   CHECK(Intl::ToString(isolate,
                        JSNumberFormat::NumberingSystemFromSkeleton(skeleton))
             .ToHandle(&numbering_system));
 
-  Handle<Smi> fractional_digits =
+  DirectHandle<Smi> fractional_digits =
       handle(Smi::FromInt(format->fractional_digits()), isolate);
 
   bool created;
@@ -477,7 +477,7 @@ Handle<JSObject> JSDurationFormat::ResolvedOptions(
       isolate, created,                                                 \
       JSReceiver::CreateDataProperty(isolate, options, factory->s(), f, \
                                      Just(kDontThrow)),                 \
-      Handle<JSObject>());                                              \
+      DirectHandle<JSObject>());                                              \
   CHECK(created);
 #define OUTPUT_STYLE_PROPERTY(p) \
   OUTPUT_PROPERTY(p##_string, StyleToString(isolate, format->p##_style()))
@@ -624,7 +624,7 @@ void Output5Styles(const char* type, double value,
 }
 
 void DurationRecordToListOfFormattedNumber(
-    Handle<JSDurationFormat> df,
+    DirectHandle<JSDurationFormat> df,
     const icu::number::LocalizedNumberFormatter& fmt,
     const DurationRecord& record, std::vector<std::vector<Part>>* parts,
     std::vector<icu::UnicodeString>* strings) {
@@ -729,11 +729,11 @@ UListFormatterWidth StyleToWidth(JSDurationFormat::Style style) {
 // for Format function to output detail structure and not needed if the
 // Format only needs to output a String.
 template <typename T, bool Details,
-          MaybeHandle<T> (*Format)(Isolate*, const icu::FormattedValue&,
+          MaybeDirectHandle<T> (*Format)(Isolate*, const icu::FormattedValue&,
                                    const std::vector<std::vector<Part>>*,
                                    JSDurationFormat::Separator separator)>
-MaybeHandle<T> PartitionDurationFormatPattern(Isolate* isolate,
-                                              Handle<JSDurationFormat> df,
+MaybeDirectHandle<T> PartitionDurationFormatPattern(Isolate* isolate,
+                                              DirectHandle<JSDurationFormat> df,
                                               const DurationRecord& record,
                                               const char* method_name) {
   // 4. Let lfOpts be ! OrdinaryObjectCreate(null).
@@ -770,7 +770,7 @@ MaybeHandle<T> PartitionDurationFormatPattern(Isolate* isolate,
 // except:
 // 1) In the beginning it will throw RangeError if the type of input is String,
 // 2) In the end it will throw RangeError if IsValidDurationRecord return false.
-Maybe<DurationRecord> ToDurationRecord(Isolate* isolate, Handle<Object> input,
+Maybe<DurationRecord> ToDurationRecord(Isolate* isolate, DirectHandle<Object> input,
                                        const DurationRecord& default_value) {
   // 1-a. If Type(input) is String, throw a RangeError exception.
   if (IsString(*input)) {
@@ -799,11 +799,11 @@ Maybe<DurationRecord> ToDurationRecord(Isolate* isolate, Handle<Object> input,
 }
 
 template <typename T, bool Details,
-          MaybeHandle<T> (*Format)(Isolate*, const icu::FormattedValue&,
+          MaybeDirectHandle<T> (*Format)(Isolate*, const icu::FormattedValue&,
                                    const std::vector<std::vector<Part>>*,
                                    JSDurationFormat::Separator)>
-MaybeHandle<T> FormatCommon(Isolate* isolate, Handle<JSDurationFormat> df,
-                            Handle<Object> duration, const char* method_name) {
+MaybeDirectHandle<T> FormatCommon(Isolate* isolate, DirectHandle<JSDurationFormat> df,
+                            DirectHandle<Object> duration, const char* method_name) {
   // 1. Let df be this value.
   // 2. Perform ? RequireInternalSlot(df, [[InitializedDurationFormat]]).
   // 3. Let record be ? ToDurationRecord(duration).
@@ -811,7 +811,7 @@ MaybeHandle<T> FormatCommon(Isolate* isolate, Handle<JSDurationFormat> df,
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, record,
       ToDurationRecord(isolate, duration, {0, 0, 0, {0, 0, 0, 0, 0, 0, 0}}),
-      Handle<T>());
+      DirectHandle<T>());
   // 5. Let parts be ! PartitionDurationFormatPattern(df, record).
   return PartitionDurationFormatPattern<T, Details, Format>(isolate, df, record,
                                                             method_name);
@@ -819,20 +819,20 @@ MaybeHandle<T> FormatCommon(Isolate* isolate, Handle<JSDurationFormat> df,
 
 }  // namespace
 
-MaybeHandle<String> FormattedToString(
+MaybeDirectHandle<String> FormattedToString(
     Isolate* isolate, const icu::FormattedValue& formatted,
     const std::vector<std::vector<Part>>* parts, JSDurationFormat::Separator) {
   DCHECK_NULL(parts);
   return Intl::FormattedToString(isolate, formatted);
 }
 
-MaybeHandle<JSArray> FormattedListToJSArray(
+MaybeDirectHandle<JSArray> FormattedListToJSArray(
     Isolate* isolate, const icu::FormattedValue& formatted,
     const std::vector<std::vector<Part>>* parts,
     JSDurationFormat::Separator separator) {
   DCHECK_NOT_NULL(parts);
   Factory* factory = isolate->factory();
-  Handle<JSArray> array = factory->NewJSArray(0);
+  DirectHandle<JSArray> array = factory->NewJSArray(0);
   icu::ConstrainedFieldPosition cfpos;
   cfpos.constrainCategory(UFIELD_CATEGORY_LIST);
   int index = 0;
@@ -878,16 +878,16 @@ MaybeHandle<JSArray> FormattedListToJSArray(
   return array;
 }
 
-MaybeHandle<String> JSDurationFormat::Format(Isolate* isolate,
-                                             Handle<JSDurationFormat> df,
-                                             Handle<Object> duration) {
+MaybeDirectHandle<String> JSDurationFormat::Format(Isolate* isolate,
+                                             DirectHandle<JSDurationFormat> df,
+                                             DirectHandle<Object> duration) {
   const char* method_name = "Intl.DurationFormat.prototype.format";
   return FormatCommon<String, false, FormattedToString>(isolate, df, duration,
                                                         method_name);
 }
 
-MaybeHandle<JSArray> JSDurationFormat::FormatToParts(
-    Isolate* isolate, Handle<JSDurationFormat> df, Handle<Object> duration) {
+MaybeDirectHandle<JSArray> JSDurationFormat::FormatToParts(
+    Isolate* isolate, DirectHandle<JSDurationFormat> df, DirectHandle<Object> duration) {
   const char* method_name = "Intl.DurationFormat.prototype.formatToParts";
   return FormatCommon<JSArray, true, FormattedListToJSArray>(
       isolate, df, duration, method_name);

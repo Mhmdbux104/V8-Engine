@@ -23,14 +23,14 @@ DependentCode DependentCode::GetDependentCode(HeapObject object) {
   UNREACHABLE();
 }
 
-void DependentCode::SetDependentCode(Handle<HeapObject> object,
-                                     Handle<DependentCode> dep) {
+void DependentCode::SetDependentCode(DirectHandle<HeapObject> object,
+                                     DirectHandle<DependentCode> dep) {
   if (IsMap(*object)) {
-    Handle<Map>::cast(object)->set_dependent_code(*dep);
+    DirectHandle<Map>::cast(object)->set_dependent_code(*dep);
   } else if (IsPropertyCell(*object)) {
-    Handle<PropertyCell>::cast(object)->set_dependent_code(*dep);
+    DirectHandle<PropertyCell>::cast(object)->set_dependent_code(*dep);
   } else if (IsAllocationSite(*object)) {
-    Handle<AllocationSite>::cast(object)->set_dependent_code(*dep);
+    DirectHandle<AllocationSite>::cast(object)->set_dependent_code(*dep);
   } else {
     UNREACHABLE();
   }
@@ -50,8 +50,8 @@ void PrintDependencyGroups(DependentCode::DependencyGroups groups) {
 
 }  // namespace
 
-void DependentCode::InstallDependency(Isolate* isolate, Handle<Code> code,
-                                      Handle<HeapObject> object,
+void DependentCode::InstallDependency(Isolate* isolate, DirectHandle<Code> code,
+                                      DirectHandle<HeapObject> object,
                                       DependencyGroups groups) {
   if (V8_UNLIKELY(v8_flags.trace_compilation_dependencies)) {
     StdoutStream{} << "Installing dependency of [" << code << "] on [" << object
@@ -59,9 +59,9 @@ void DependentCode::InstallDependency(Isolate* isolate, Handle<Code> code,
     PrintDependencyGroups(groups);
     StdoutStream{} << "]\n";
   }
-  Handle<DependentCode> old_deps(DependentCode::GetDependentCode(*object),
+  DirectHandle<DependentCode> old_deps(DependentCode::GetDependentCode(*object),
                                  isolate);
-  Handle<DependentCode> new_deps =
+  DirectHandle<DependentCode> new_deps =
       InsertWeakCode(isolate, old_deps, groups, code);
 
   // Update the list head if necessary.
@@ -70,16 +70,16 @@ void DependentCode::InstallDependency(Isolate* isolate, Handle<Code> code,
   }
 }
 
-Handle<DependentCode> DependentCode::InsertWeakCode(
-    Isolate* isolate, Handle<DependentCode> entries, DependencyGroups groups,
-    Handle<Code> code) {
+DirectHandle<DependentCode> DependentCode::InsertWeakCode(
+    Isolate* isolate, DirectHandle<DependentCode> entries, DependencyGroups groups,
+    DirectHandle<Code> code) {
   if (entries->length() == entries->capacity()) {
     // We'd have to grow - try to compact first.
     entries->IterateAndCompact([](Code, DependencyGroups) { return false; });
   }
 
   MaybeObjectHandle code_slot(HeapObjectReference::Weak(*code), isolate);
-  entries = Handle<DependentCode>::cast(WeakArrayList::AddToEnd(
+  entries = DirectHandle<DependentCode>::cast(WeakArrayList::AddToEnd(
       isolate, entries, code_slot, Smi::FromInt(groups)));
   return entries;
 }

@@ -30,8 +30,8 @@ class JSFunctionOrBoundFunctionOrWrappedFunction
   // https://tc39.es/proposal-shadowrealm/#sec-copynameandlength
   static Maybe<bool> CopyNameAndLength(
       Isolate* isolate,
-      Handle<JSFunctionOrBoundFunctionOrWrappedFunction> function,
-      Handle<JSReceiver> target, Handle<String> prefix, int arg_count);
+      DirectHandle<JSFunctionOrBoundFunctionOrWrappedFunction> function,
+      DirectHandle<JSReceiver> target, DirectHandle<String> prefix, int arg_count);
 
   static_assert(kHeaderSize == JSObject::kHeaderSize);
   TQ_OBJECT_CONSTRUCTORS(JSFunctionOrBoundFunctionOrWrappedFunction)
@@ -42,10 +42,10 @@ class JSBoundFunction
     : public TorqueGeneratedJSBoundFunction<
           JSBoundFunction, JSFunctionOrBoundFunctionOrWrappedFunction> {
  public:
-  static MaybeHandle<String> GetName(Isolate* isolate,
-                                     Handle<JSBoundFunction> function);
+  static MaybeDirectHandle<String> GetName(Isolate* isolate,
+                                     DirectHandle<JSBoundFunction> function);
   static Maybe<int> GetLength(Isolate* isolate,
-                              Handle<JSBoundFunction> function);
+                              DirectHandle<JSBoundFunction> function);
 
   // Dispatched behavior.
   DECL_PRINTER(JSBoundFunction)
@@ -53,7 +53,7 @@ class JSBoundFunction
 
   // The bound function's string representation implemented according
   // to ES6 section 19.2.3.5 Function.prototype.toString ( ).
-  static Handle<String> ToString(Handle<JSBoundFunction> function);
+  static DirectHandle<String> ToString(DirectHandle<JSBoundFunction> function);
 
   TQ_OBJECT_CONSTRUCTORS(JSBoundFunction)
 };
@@ -63,14 +63,14 @@ class JSWrappedFunction
     : public TorqueGeneratedJSWrappedFunction<
           JSWrappedFunction, JSFunctionOrBoundFunctionOrWrappedFunction> {
  public:
-  static MaybeHandle<String> GetName(Isolate* isolate,
-                                     Handle<JSWrappedFunction> function);
+  static MaybeDirectHandle<String> GetName(Isolate* isolate,
+                                     DirectHandle<JSWrappedFunction> function);
   static Maybe<int> GetLength(Isolate* isolate,
-                              Handle<JSWrappedFunction> function);
+                              DirectHandle<JSWrappedFunction> function);
   // https://tc39.es/proposal-shadowrealm/#sec-wrappedfunctioncreate
-  static MaybeHandle<Object> Create(Isolate* isolate,
-                                    Handle<NativeContext> creation_context,
-                                    Handle<JSReceiver> value);
+  static MaybeDirectHandle<Object> Create(Isolate* isolate,
+                                    DirectHandle<NativeContext> creation_context,
+                                    DirectHandle<JSReceiver> value);
 
   // Dispatched behavior.
   DECL_PRINTER(JSWrappedFunction)
@@ -78,7 +78,7 @@ class JSWrappedFunction
 
   // The wrapped function's string representation implemented according
   // to ES6 section 19.2.3.5 Function.prototype.toString ( ).
-  static Handle<String> ToString(Handle<JSWrappedFunction> function);
+  static DirectHandle<String> ToString(DirectHandle<JSWrappedFunction> function);
 
   TQ_OBJECT_CONSTRUCTORS(JSWrappedFunction)
 };
@@ -109,7 +109,7 @@ class JSFunction : public TorqueGeneratedJSFunction<
   inline NativeContext native_context();
   inline int length();
 
-  static Handle<String> GetName(Isolate* isolate, Handle<JSFunction> function);
+  static DirectHandle<String> GetName(Isolate* isolate, DirectHandle<JSFunction> function);
 
   // [code]: The generated code object for this function.  Executed
   // when the function is invoked, e.g. foo() or new foo(). See
@@ -222,10 +222,10 @@ class JSFunction : public TorqueGeneratedJSFunction<
   DECL_GETTER(feedback_vector, FeedbackVector)
   DECL_GETTER(has_feedback_vector, bool)
   V8_EXPORT_PRIVATE static void EnsureFeedbackVector(
-      Isolate* isolate, Handle<JSFunction> function,
+      Isolate* isolate, DirectHandle<JSFunction> function,
       IsCompiledScope* compiled_scope);
   static void CreateAndAttachFeedbackVector(Isolate* isolate,
-                                            Handle<JSFunction> function,
+                                            DirectHandle<JSFunction> function,
                                             IsCompiledScope* compiled_scope);
 
   // Functions related to closure feedback cell array that holds feedback cells
@@ -235,13 +235,13 @@ class JSFunction : public TorqueGeneratedJSFunction<
   inline bool has_closure_feedback_cell_array() const;
   inline ClosureFeedbackCellArray closure_feedback_cell_array() const;
   static void EnsureClosureFeedbackCellArray(
-      Handle<JSFunction> function, bool reset_budget_for_feedback_allocation);
+      DirectHandle<JSFunction> function, bool reset_budget_for_feedback_allocation);
 
   // Initializes the feedback cell of |function|. In lite mode, this would be
   // initialized to the closure feedback cell array that holds the feedback
   // cells for create closure calls from this function. In the regular mode,
   // this allocates feedback vector.
-  static void InitializeFeedbackCell(Handle<JSFunction> function,
+  static void InitializeFeedbackCell(DirectHandle<JSFunction> function,
                                      IsCompiledScope* compiled_scope,
                                      bool reset_budget_for_feedback_allocation);
 
@@ -270,32 +270,32 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // The initial map for an object created by this constructor.
   DECL_GETTER(initial_map, Map)
 
-  static void SetInitialMap(Isolate* isolate, Handle<JSFunction> function,
-                            Handle<Map> map, Handle<HeapObject> prototype);
-  static void SetInitialMap(Isolate* isolate, Handle<JSFunction> function,
-                            Handle<Map> map, Handle<HeapObject> prototype,
-                            Handle<JSFunction> constructor);
+  static void SetInitialMap(Isolate* isolate, DirectHandle<JSFunction> function,
+                            DirectHandle<Map> map, DirectHandle<HeapObject> prototype);
+  static void SetInitialMap(Isolate* isolate, DirectHandle<JSFunction> function,
+                            DirectHandle<Map> map, DirectHandle<HeapObject> prototype,
+                            DirectHandle<JSFunction> constructor);
 
   DECL_GETTER(has_initial_map, bool)
   V8_EXPORT_PRIVATE static void EnsureHasInitialMap(
-      Handle<JSFunction> function);
+      DirectHandle<JSFunction> function);
 
   // Creates a map that matches the constructor's initial map, but with
   // [[prototype]] being new.target.prototype. Because new.target can be a
   // JSProxy, this can call back into JavaScript.
-  V8_EXPORT_PRIVATE static V8_WARN_UNUSED_RESULT MaybeHandle<Map> GetDerivedMap(
-      Isolate* isolate, Handle<JSFunction> constructor,
-      Handle<JSReceiver> new_target);
+  V8_EXPORT_PRIVATE static V8_WARN_UNUSED_RESULT MaybeDirectHandle<Map> GetDerivedMap(
+      Isolate* isolate, DirectHandle<JSFunction> constructor,
+      DirectHandle<JSReceiver> new_target);
 
   // Like GetDerivedMap, but returns a map with a RAB / GSAB ElementsKind.
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Map> GetDerivedRabGsabTypedArrayMap(
-      Isolate* isolate, Handle<JSFunction> constructor,
-      Handle<JSReceiver> new_target);
+  static V8_WARN_UNUSED_RESULT MaybeDirectHandle<Map> GetDerivedRabGsabTypedArrayMap(
+      Isolate* isolate, DirectHandle<JSFunction> constructor,
+      DirectHandle<JSReceiver> new_target);
 
   // Like GetDerivedMap, but can be used for DataViews for retrieving / creating
   // a map with a JS_RAB_GSAB_DATA_VIEW instance type.
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Map> GetDerivedRabGsabDataViewMap(
-      Isolate* isolate, Handle<JSReceiver> new_target);
+  static V8_WARN_UNUSED_RESULT MaybeDirectHandle<Map> GetDerivedRabGsabDataViewMap(
+      Isolate* isolate, DirectHandle<JSReceiver> new_target);
 
   // Get and set the prototype property on a JSFunction. If the
   // function has an initial map the prototype is set on the initial
@@ -307,7 +307,7 @@ class JSFunction : public TorqueGeneratedJSFunction<
   DECL_GETTER(instance_prototype, HeapObject)
   DECL_GETTER(has_prototype_property, bool)
   DECL_GETTER(PrototypeRequiresRuntimeLookup, bool)
-  static void SetPrototype(Handle<JSFunction> function, Handle<Object> value);
+  static void SetPrototype(DirectHandle<JSFunction> function, DirectHandle<Object> value);
 
   // Returns if this function has been compiled to native code yet.
   inline bool is_compiled() const;
@@ -323,7 +323,7 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // Calculate the instance size and in-object properties count.
   // {CalculateExpectedNofProperties} can trigger compilation.
   static V8_WARN_UNUSED_RESULT int CalculateExpectedNofProperties(
-      Isolate* isolate, Handle<JSFunction> function);
+      Isolate* isolate, DirectHandle<JSFunction> function);
   static void CalculateInstanceSizeHelper(InstanceType instance_type,
                                           bool has_prototype_slot,
                                           int requested_embedder_fields,
@@ -335,23 +335,23 @@ class JSFunction : public TorqueGeneratedJSFunction<
   DECL_PRINTER(JSFunction)
   DECL_VERIFIER(JSFunction)
 
-  static Handle<String> GetName(Handle<JSFunction> function);
+  static DirectHandle<String> GetName(DirectHandle<JSFunction> function);
 
   // ES6 section 9.2.11 SetFunctionName
   // Because of the way this abstract operation is used in the spec,
   // it should never fail, but in practice it will fail if the generated
   // function name's length exceeds String::kMaxLength.
-  static V8_WARN_UNUSED_RESULT bool SetName(Handle<JSFunction> function,
-                                            Handle<Name> name,
-                                            Handle<String> prefix);
+  static V8_WARN_UNUSED_RESULT bool SetName(DirectHandle<JSFunction> function,
+                                            DirectHandle<Name> name,
+                                            DirectHandle<String> prefix);
 
   // The function's name if it is configured, otherwise shared function info
   // debug name.
-  static Handle<String> GetDebugName(Handle<JSFunction> function);
+  static DirectHandle<String> GetDebugName(DirectHandle<JSFunction> function);
 
   // The function's string representation implemented according to
   // ES6 section 19.2.3.5 Function.prototype.toString ( ).
-  static Handle<String> ToString(Handle<JSFunction> function);
+  static DirectHandle<String> ToString(DirectHandle<JSFunction> function);
 
   class BodyDescriptor;
 

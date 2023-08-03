@@ -19,11 +19,11 @@ namespace internal {
 // Implements SetSyntheticModuleBinding:
 // https://heycam.github.io/webidl/#setsyntheticmoduleexport
 Maybe<bool> SyntheticModule::SetExport(Isolate* isolate,
-                                       Handle<SyntheticModule> module,
-                                       Handle<String> export_name,
-                                       Handle<Object> export_value) {
-  Handle<ObjectHashTable> exports(module->exports(), isolate);
-  Handle<Object> export_object(exports->Lookup(export_name), isolate);
+                                       DirectHandle<SyntheticModule> module,
+                                       DirectHandle<String> export_name,
+                                       DirectHandle<Object> export_value) {
+  DirectHandle<ObjectHashTable> exports(module->exports(), isolate);
+  DirectHandle<Object> export_object(exports->Lookup(export_name), isolate);
 
   if (!IsCell(*export_object)) {
     isolate->Throw(*isolate->factory()->NewReferenceError(
@@ -38,11 +38,11 @@ Maybe<bool> SyntheticModule::SetExport(Isolate* isolate,
 }
 
 void SyntheticModule::SetExportStrict(Isolate* isolate,
-                                      Handle<SyntheticModule> module,
-                                      Handle<String> export_name,
-                                      Handle<Object> export_value) {
-  Handle<ObjectHashTable> exports(module->exports(), isolate);
-  Handle<Object> export_object(exports->Lookup(export_name), isolate);
+                                      DirectHandle<SyntheticModule> module,
+                                      DirectHandle<String> export_name,
+                                      DirectHandle<Object> export_value) {
+  DirectHandle<ObjectHashTable> exports(module->exports(), isolate);
+  DirectHandle<Object> export_object(exports->Lookup(export_name), isolate);
   CHECK(IsCell(*export_object));
   Maybe<bool> set_export_result =
       SetExport(isolate, module, export_name, export_value);
@@ -51,14 +51,14 @@ void SyntheticModule::SetExportStrict(Isolate* isolate,
 
 // Implements Synthetic Module Record's ResolveExport concrete method:
 // https://heycam.github.io/webidl/#smr-resolveexport
-MaybeHandle<Cell> SyntheticModule::ResolveExport(
-    Isolate* isolate, Handle<SyntheticModule> module,
-    Handle<String> module_specifier, Handle<String> export_name,
+MaybeDirectHandle<Cell> SyntheticModule::ResolveExport(
+    Isolate* isolate, DirectHandle<SyntheticModule> module,
+    DirectHandle<String> module_specifier, DirectHandle<String> export_name,
     MessageLocation loc, bool must_resolve) {
-  Handle<Object> object(module->exports()->Lookup(export_name), isolate);
-  if (IsCell(*object)) return Handle<Cell>::cast(object);
+  DirectHandle<Object> object(module->exports()->Lookup(export_name), isolate);
+  if (IsCell(*object)) return DirectHandle<Cell>::cast(object);
 
-  if (!must_resolve) return MaybeHandle<Cell>();
+  if (!must_resolve) return MaybeDirectHandle<Cell>();
 
   return isolate->ThrowAt<Cell>(
       isolate->factory()->NewSyntaxError(MessageTemplate::kUnresolvableExport,
@@ -69,16 +69,16 @@ MaybeHandle<Cell> SyntheticModule::ResolveExport(
 // Implements Synthetic Module Record's Instantiate concrete method :
 // https://heycam.github.io/webidl/#smr-instantiate
 bool SyntheticModule::PrepareInstantiate(Isolate* isolate,
-                                         Handle<SyntheticModule> module,
+                                         DirectHandle<SyntheticModule> module,
                                          v8::Local<v8::Context> context) {
-  Handle<ObjectHashTable> exports(module->exports(), isolate);
-  Handle<FixedArray> export_names(module->export_names(), isolate);
+  DirectHandle<ObjectHashTable> exports(module->exports(), isolate);
+  DirectHandle<FixedArray> export_names(module->export_names(), isolate);
   // Spec step 7: For each export_name in module->export_names...
   for (int i = 0, n = export_names->length(); i < n; ++i) {
     // Spec step 7.1: Create a new mutable binding for export_name.
     // Spec step 7.2: Initialize the new mutable binding to undefined.
-    Handle<Cell> cell = isolate->factory()->NewCell();
-    Handle<String> name(String::cast(export_names->get(i)), isolate);
+    DirectHandle<Cell> cell = isolate->factory()->NewCell();
+    DirectHandle<String> name(String::cast(export_names->get(i)), isolate);
     CHECK(IsTheHole(exports->Lookup(name), isolate));
     exports = ObjectHashTable::Put(exports, name, cell);
   }
@@ -90,15 +90,15 @@ bool SyntheticModule::PrepareInstantiate(Isolate* isolate,
 // as there are no imports or indirect exports to resolve;
 // just update status.
 bool SyntheticModule::FinishInstantiate(Isolate* isolate,
-                                        Handle<SyntheticModule> module) {
+                                        DirectHandle<SyntheticModule> module) {
   module->SetStatus(kLinked);
   return true;
 }
 
 // Implements Synthetic Module Record's Evaluate concrete method:
 // https://heycam.github.io/webidl/#smr-evaluate
-MaybeHandle<Object> SyntheticModule::Evaluate(Isolate* isolate,
-                                              Handle<SyntheticModule> module) {
+MaybeDirectHandle<Object> SyntheticModule::Evaluate(Isolate* isolate,
+                                              DirectHandle<SyntheticModule> module) {
   module->SetStatus(kEvaluating);
 
   v8::Module::SyntheticModuleEvaluationSteps evaluation_steps =
@@ -106,20 +106,20 @@ MaybeHandle<Object> SyntheticModule::Evaluate(Isolate* isolate,
           module->evaluation_steps()->foreign_address());
   v8::Local<v8::Value> result;
   if (!evaluation_steps(Utils::ToLocal(isolate->native_context()),
-                        Utils::ToLocal(Handle<Module>::cast(module)))
+                        Utils::ToLocal(DirectHandle<Module>::cast(module), isolate))
            .ToLocal(&result)) {
     isolate->PromoteScheduledException();
     module->RecordError(isolate, isolate->pending_exception());
-    return MaybeHandle<Object>();
+    return MaybeDirectHandle<Object>();
   }
 
   module->SetStatus(kEvaluated);
 
-  Handle<Object> result_from_callback = Utils::OpenHandle(*result);
+  DirectHandle<Object> result_from_callback = Utils::OpenHandle(*result);
 
-  Handle<JSPromise> capability;
+  DirectHandle<JSPromise> capability;
   if (IsJSPromise(*result_from_callback)) {
-    capability = Handle<JSPromise>::cast(result_from_callback);
+    capability = DirectHandle<JSPromise>::cast(result_from_callback);
   } else {
     // The host's evaluation steps should have returned a resolved Promise,
     // but as an allowance to hosts that have not yet finished the migration

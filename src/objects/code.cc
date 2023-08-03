@@ -106,13 +106,13 @@ void Code::RelocateFromDesc(Heap* heap, const CodeDesc& desc) {
   for (RelocIterator it(*this, mode_mask); !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     if (RelocInfo::IsEmbeddedObjectMode(mode)) {
-      Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
+      DirectHandle<HeapObject> p = it.rinfo()->target_object_handle(origin);
       it.rinfo()->set_target_object(istream, *p, UPDATE_WRITE_BARRIER,
                                     SKIP_ICACHE_FLUSH);
     } else if (RelocInfo::IsCodeTargetMode(mode)) {
       // Rewrite code handles to direct pointers to the first instruction in the
       // code object.
-      Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
+      DirectHandle<HeapObject> p = it.rinfo()->target_object_handle(origin);
       DCHECK(IsCode(*p));
       InstructionStream target_istream = Code::cast(*p)->instruction_stream();
       it.rinfo()->set_target_address(istream,

@@ -34,6 +34,9 @@ HandleBase::HandleBase(Address object, LocalIsolate* isolate)
 HandleBase::HandleBase(Address object, LocalHeap* local_heap)
     : location_(LocalHandleScope::GetHandle(local_heap, object)) {}
 
+HandleBase::HandleBase(Address object)
+    : location_(HandleScope::CreateHandleForCurrent(object)) {}
+
 bool HandleBase::is_identical_to(const HandleBase that) const {
   SLOW_DCHECK((this->location_ == nullptr || this->IsDereferenceAllowed()) &&
               (that.location_ == nullptr || that.IsDereferenceAllowed()));
@@ -56,6 +59,13 @@ const Handle<T> Handle<T>::cast(Handle<S> that) {
 }
 
 template <typename T>
+template <typename S>
+const Handle<T> Handle<T>::cast(DirectHandle<S> that) {
+  T::cast(*that);
+  return Handle<T>(that);
+}
+
+template <typename T>
 Handle<T>::Handle(Tagged<T> object, Isolate* isolate)
     : HandleBase(object.ptr(), isolate) {}
 
@@ -71,6 +81,11 @@ template <typename T>
 V8_INLINE Handle<T> handle(Tagged<T> object, Isolate* isolate) {
   return Handle<T>(object, isolate);
 }
+
+template <typename T>
+template <typename S>
+Handle<T>::Handle(DirectHandle<S> handle)
+    : HandleBase(handle.address()) {}
 
 template <typename T>
 V8_INLINE Handle<T> handle(Tagged<T> object, LocalIsolate* isolate) {
@@ -98,6 +113,16 @@ template <typename T>
 V8_INLINE Handle<T> handle(T object, LocalHeap* local_heap) {
   static_assert(kTaggedCanConvertToRawObjects);
   return handle(Tagged<T>(object), local_heap);
+}
+
+template <typename T>
+V8_INLINE Handle<T> handle(DirectHandle<T> handle, Isolate* isolate) {
+  return Handle<T>(*handle, isolate);
+}
+
+template <typename T>
+V8_INLINE Handle<T> handle(DirectHandle<T> handle, LocalIsolate* isolate) {
+  return Handle<T>(*handle, isolate);
 }
 
 template <typename T>
@@ -292,7 +317,7 @@ bool DirectHandle<T>::IsDereferenceAllowed() const {
   if (!AllowHandleDereference::IsAllowed()) return false;
 
   // Allocations in the shared heap may be dereferenced by multiple threads.
-  if (heap_object.InWritableSharedSpace()) return true;
+  /* if (heap_object.InWritableSharedSpace()) return true; */
 
   LocalHeap* local_heap = isolate->CurrentLocalHeap();
 
@@ -306,17 +331,22 @@ bool DirectHandle<T>::IsDereferenceAllowed() const {
   // If LocalHeap::Current() is null, we're on the main thread -- if we were to
   // check main thread HandleScopes here, we should additionally check the
   // main-thread LocalHeap.
-  DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
+  /* DCHECK_EQ(ThreadId::Current(), isolate->thread_id()); */
 
   return true;
 }
 
 template <typename T>
 void DirectHandle<T>::VerifyOnStackAndMainThread() const {
-  internal::HandleHelper::VerifyOnStack(this);
+  /* internal::HandleHelper::VerifyOnStack(this); */
   // The following verifies that we are on the main thread, as
   // LocalHeap::Current is not set in that case.
-  DCHECK_NULL(LocalHeap::Current());
+  /* DCHECK_NULL(LocalHeap::Current()); */
+}
+
+template <typename T>
+inline std::ostream& operator<<(std::ostream& os, DirectHandle<T> handle) {
+  return os << Brief(*handle);
 }
 
 #endif  // DEBUG

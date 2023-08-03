@@ -57,17 +57,17 @@ UListFormatterType GetIcuType(JSListFormat::Type type) {
 
 }  // namespace
 
-MaybeHandle<JSListFormat> JSListFormat::New(Isolate* isolate, Handle<Map> map,
-                                            Handle<Object> locales,
-                                            Handle<Object> input_options) {
+MaybeDirectHandle<JSListFormat> JSListFormat::New(Isolate* isolate, DirectHandle<Map> map,
+                                            DirectHandle<Object> locales,
+                                            DirectHandle<Object> input_options) {
   // 3. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
       Intl::CanonicalizeLocaleList(isolate, locales);
-  MAYBE_RETURN(maybe_requested_locales, Handle<JSListFormat>());
+  MAYBE_RETURN(maybe_requested_locales, DirectHandle<JSListFormat>());
   std::vector<std::string> requested_locales =
       maybe_requested_locales.FromJust();
 
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   const char* service = "Intl.ListFormat";
   // 4. Let options be GetOptionsObject(_options_).
   ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
@@ -81,7 +81,7 @@ MaybeHandle<JSListFormat> JSListFormat::New(Isolate* isolate, Handle<Map> map,
   // "lookup", "best fit" », "best fit").
   Maybe<Intl::MatcherOption> maybe_locale_matcher =
       Intl::GetLocaleMatcher(isolate, options, service);
-  MAYBE_RETURN(maybe_locale_matcher, MaybeHandle<JSListFormat>());
+  MAYBE_RETURN(maybe_locale_matcher, MaybeDirectHandle<JSListFormat>());
 
   // 8. Set opt.[[localeMatcher]] to matcher.
   Intl::MatcherOption matcher = maybe_locale_matcher.FromJust();
@@ -96,7 +96,7 @@ MaybeHandle<JSListFormat> JSListFormat::New(Isolate* isolate, Handle<Map> map,
                     JSListFormat);
   }
   Intl::ResolvedLocale r = maybe_resolve_locale.FromJust();
-  Handle<String> locale_str =
+  DirectHandle<String> locale_str =
       isolate->factory()->NewStringFromAsciiChecked(r.locale.c_str());
 
   // 12. Let t be GetOption(options, "type", "string", «"conjunction",
@@ -104,7 +104,7 @@ MaybeHandle<JSListFormat> JSListFormat::New(Isolate* isolate, Handle<Map> map,
   Maybe<Type> maybe_type = GetStringOption<Type>(
       isolate, options, "type", service, {"conjunction", "disjunction", "unit"},
       {Type::CONJUNCTION, Type::DISJUNCTION, Type::UNIT}, Type::CONJUNCTION);
-  MAYBE_RETURN(maybe_type, MaybeHandle<JSListFormat>());
+  MAYBE_RETURN(maybe_type, MaybeDirectHandle<JSListFormat>());
   Type type_enum = maybe_type.FromJust();
 
   // 14. Let s be ? GetOption(options, "style", "string",
@@ -112,7 +112,7 @@ MaybeHandle<JSListFormat> JSListFormat::New(Isolate* isolate, Handle<Map> map,
   Maybe<Style> maybe_style = GetStringOption<Style>(
       isolate, options, "style", service, {"long", "short", "narrow"},
       {Style::LONG, Style::SHORT, Style::NARROW}, Style::LONG);
-  MAYBE_RETURN(maybe_style, MaybeHandle<JSListFormat>());
+  MAYBE_RETURN(maybe_style, MaybeDirectHandle<JSListFormat>());
   Style style_enum = maybe_style.FromJust();
 
   icu::Locale icu_locale = r.icu_locale;
@@ -125,11 +125,11 @@ MaybeHandle<JSListFormat> JSListFormat::New(Isolate* isolate, Handle<Map> map,
                     JSListFormat);
   }
 
-  Handle<Managed<icu::ListFormatter>> managed_formatter =
+  DirectHandle<Managed<icu::ListFormatter>> managed_formatter =
       Managed<icu::ListFormatter>::FromRawPtr(isolate, 0, formatter);
 
   // Now all properties are ready, so we can allocate the result object.
-  Handle<JSListFormat> list_format = Handle<JSListFormat>::cast(
+  DirectHandle<JSListFormat> list_format = DirectHandle<JSListFormat>::cast(
       isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
   DisallowGarbageCollection no_gc;
   list_format->set_flags(0);
@@ -148,11 +148,11 @@ MaybeHandle<JSListFormat> JSListFormat::New(Isolate* isolate, Handle<Map> map,
 }
 
 // ecma402 #sec-intl.pluralrules.prototype.resolvedoptions
-Handle<JSObject> JSListFormat::ResolvedOptions(Isolate* isolate,
-                                               Handle<JSListFormat> format) {
+DirectHandle<JSObject> JSListFormat::ResolvedOptions(Isolate* isolate,
+                                               DirectHandle<JSListFormat> format) {
   Factory* factory = isolate->factory();
   // 4. Let options be ! ObjectCreate(%ObjectPrototype%).
-  Handle<JSObject> result = factory->NewJSObject(isolate->object_function());
+  DirectHandle<JSObject> result = factory->NewJSObject(isolate->object_function());
 
   // 5.  For each row of Table 1, except the header row, do
   //  Table 1: Resolved Options of ListFormat Instances
@@ -160,7 +160,7 @@ Handle<JSObject> JSListFormat::ResolvedOptions(Isolate* isolate,
   //  [[Locale]]       "locale"
   //  [[Type]]         "type"
   //  [[Style]]        "style"
-  Handle<String> locale(format->locale(), isolate);
+  DirectHandle<String> locale(format->locale(), isolate);
   JSObject::AddProperty(isolate, result, factory->locale_string(), locale,
                         NONE);
   JSObject::AddProperty(isolate, result, factory->type_string(),
@@ -171,7 +171,7 @@ Handle<JSObject> JSListFormat::ResolvedOptions(Isolate* isolate,
   return result;
 }
 
-Handle<String> JSListFormat::StyleAsString() const {
+DirectHandle<String> JSListFormat::StyleAsString() const {
   switch (style()) {
     case Style::LONG:
       return GetReadOnlyRoots().long_string_handle();
@@ -183,7 +183,7 @@ Handle<String> JSListFormat::StyleAsString() const {
   UNREACHABLE();
 }
 
-Handle<String> JSListFormat::TypeAsString() const {
+DirectHandle<String> JSListFormat::TypeAsString() const {
   switch (type()) {
     case Type::CONJUNCTION:
       return GetReadOnlyRoots().conjunction_string_handle();
@@ -199,13 +199,13 @@ namespace {
 
 // Extract String from FixedArray into array of UnicodeString
 Maybe<std::vector<icu::UnicodeString>> ToUnicodeStringArray(
-    Isolate* isolate, Handle<FixedArray> array) {
+    Isolate* isolate, DirectHandle<FixedArray> array) {
   int length = array->length();
   std::vector<icu::UnicodeString> result;
   for (int i = 0; i < length; i++) {
-    Handle<Object> item = FixedArray::get(*array, i, isolate);
+    DirectHandle<Object> item = FixedArray::get(*array, i, isolate);
     DCHECK(IsString(*item));
-    Handle<String> item_str = Handle<String>::cast(item);
+    DirectHandle<String> item_str = DirectHandle<String>::cast(item);
     if (!item_str->IsFlat()) item_str = String::Flatten(isolate, item_str);
     result.push_back(Intl::ToICUUnicodeString(isolate, item_str));
   }
@@ -213,14 +213,14 @@ Maybe<std::vector<icu::UnicodeString>> ToUnicodeStringArray(
 }
 
 template <typename T>
-MaybeHandle<T> FormatListCommon(
-    Isolate* isolate, Handle<JSListFormat> format, Handle<FixedArray> list,
-    const std::function<MaybeHandle<T>(Isolate*, const icu::FormattedValue&)>&
+MaybeDirectHandle<T> FormatListCommon(
+    Isolate* isolate, DirectHandle<JSListFormat> format, DirectHandle<FixedArray> list,
+    const std::function<MaybeDirectHandle<T>(Isolate*, const icu::FormattedValue&)>&
         formatToResult) {
   DCHECK(!IsUndefined(*list));
   Maybe<std::vector<icu::UnicodeString>> maybe_array =
       ToUnicodeStringArray(isolate, list);
-  MAYBE_RETURN(maybe_array, Handle<T>());
+  MAYBE_RETURN(maybe_array, DirectHandle<T>());
   std::vector<icu::UnicodeString> array = maybe_array.FromJust();
 
   icu::ListFormatter* formatter = format->icu_formatter()->raw();
@@ -235,7 +235,7 @@ MaybeHandle<T> FormatListCommon(
   return formatToResult(isolate, formatted);
 }
 
-Handle<String> IcuFieldIdToType(Isolate* isolate, int32_t field_id) {
+DirectHandle<String> IcuFieldIdToType(Isolate* isolate, int32_t field_id) {
   switch (field_id) {
     case ULISTFMT_LITERAL_FIELD:
       return isolate->factory()->literal_string();
@@ -247,16 +247,16 @@ Handle<String> IcuFieldIdToType(Isolate* isolate, int32_t field_id) {
 }
 
 // A helper function to convert the FormattedList to a
-// MaybeHandle<JSArray> for the implementation of formatToParts.
-MaybeHandle<JSArray> FormattedListToJSArray(
+// MaybeDirectHandle<JSArray> for the implementation of formatToParts.
+MaybeDirectHandle<JSArray> FormattedListToJSArray(
     Isolate* isolate, const icu::FormattedValue& formatted) {
-  Handle<JSArray> array = isolate->factory()->NewJSArray(0);
+  DirectHandle<JSArray> array = isolate->factory()->NewJSArray(0);
   icu::ConstrainedFieldPosition cfpos;
   cfpos.constrainCategory(UFIELD_CATEGORY_LIST);
   int index = 0;
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString string = formatted.toString(status);
-  Handle<String> substring;
+  DirectHandle<String> substring;
   while (formatted.nextPosition(cfpos, status) && U_SUCCESS(status)) {
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, substring,
@@ -275,16 +275,16 @@ MaybeHandle<JSArray> FormattedListToJSArray(
 }  // namespace
 
 // ecma402 #sec-formatlist
-MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
-                                             Handle<JSListFormat> format,
-                                             Handle<FixedArray> list) {
+MaybeDirectHandle<String> JSListFormat::FormatList(Isolate* isolate,
+                                             DirectHandle<JSListFormat> format,
+                                             DirectHandle<FixedArray> list) {
   return FormatListCommon<String>(isolate, format, list,
                                   Intl::FormattedToString);
 }
 
 // ecma42 #sec-formatlisttoparts
-MaybeHandle<JSArray> JSListFormat::FormatListToParts(
-    Isolate* isolate, Handle<JSListFormat> format, Handle<FixedArray> list) {
+MaybeDirectHandle<JSArray> JSListFormat::FormatListToParts(
+    Isolate* isolate, DirectHandle<JSListFormat> format, DirectHandle<FixedArray> list) {
   return FormatListCommon<JSArray>(isolate, format, list,
                                    FormattedListToJSArray);
 }

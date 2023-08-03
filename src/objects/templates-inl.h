@@ -57,7 +57,7 @@ void FunctionTemplateInfo::set_relaxed_flag(int32_t flags) {
 
 // static
 FunctionTemplateRareData FunctionTemplateInfo::EnsureFunctionTemplateRareData(
-    Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info) {
+    Isolate* isolate, DirectHandle<FunctionTemplateInfo> function_template_info) {
   HeapObject extra = function_template_info->rare_data(isolate, kAcquireLoad);
   if (IsUndefined(extra, isolate)) {
     return AllocateFunctionTemplateRareData(isolate, function_template_info);
@@ -74,8 +74,8 @@ FunctionTemplateRareData FunctionTemplateInfo::EnsureFunctionTemplateRareData(
                               : FunctionTemplateRareData::cast(extra)->Name(); \
   }                                                                            \
   inline void FunctionTemplateInfo::Set##CamelName(                            \
-      Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info,   \
-      Handle<Type> Name) {                                                     \
+      Isolate* isolate, DirectHandle<FunctionTemplateInfo> function_template_info,   \
+      DirectHandle<Type> Name) {                                                     \
     FunctionTemplateRareData rare_data =                                       \
         EnsureFunctionTemplateRareData(isolate, function_template_info);       \
     rare_data->set_##Name(*Name);                                              \

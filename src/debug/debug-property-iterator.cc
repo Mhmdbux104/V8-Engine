@@ -161,11 +161,11 @@ v8::Maybe<v8::debug::PropertyDescriptor> DebugPropertyIterator::descriptor() {
       descriptor.enumerable(), descriptor.has_enumerable(),
       descriptor.configurable(), descriptor.has_configurable(),
       descriptor.writable(), descriptor.has_writable(),
-      descriptor.has_value() ? Utils::ToLocal(descriptor.value())
+      descriptor.has_value() ? Utils::ToLocal(descriptor.value(), isolate_)
                              : v8::Local<v8::Value>(),
-      descriptor.has_get() ? Utils::ToLocal(descriptor.get())
+      descriptor.has_get() ? Utils::ToLocal(descriptor.get(), isolate_)
                            : v8::Local<v8::Value>(),
-      descriptor.has_set() ? Utils::ToLocal(descriptor.set())
+      descriptor.has_set() ? Utils::ToLocal(descriptor.set(), isolate_)
                            : v8::Local<v8::Value>(),
   });
 }

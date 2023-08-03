@@ -36,27 +36,27 @@ class JSListFormat
  public:
   // Creates relative time format object with properties derived from input
   // locales and options.
-  static MaybeHandle<JSListFormat> New(Isolate* isolate, Handle<Map> map,
-                                       Handle<Object> locales,
-                                       Handle<Object> options);
+  static MaybeDirectHandle<JSListFormat> New(Isolate* isolate, DirectHandle<Map> map,
+                                       DirectHandle<Object> locales,
+                                       DirectHandle<Object> options);
 
-  static Handle<JSObject> ResolvedOptions(Isolate* isolate,
-                                          Handle<JSListFormat> format_holder);
+  static DirectHandle<JSObject> ResolvedOptions(Isolate* isolate,
+                                          DirectHandle<JSListFormat> format_holder);
 
   // ecma402 #sec-formatlist
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatList(
-      Isolate* isolate, Handle<JSListFormat> format_holder,
-      Handle<FixedArray> list);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> FormatList(
+      Isolate* isolate, DirectHandle<JSListFormat> format_holder,
+      DirectHandle<FixedArray> list);
 
   // ecma42 #sec-formatlisttoparts
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> FormatListToParts(
-      Isolate* isolate, Handle<JSListFormat> format_holder,
-      Handle<FixedArray> list);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSArray> FormatListToParts(
+      Isolate* isolate, DirectHandle<JSListFormat> format_holder,
+      DirectHandle<FixedArray> list);
 
   V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
 
-  Handle<String> StyleAsString() const;
-  Handle<String> TypeAsString() const;
+  DirectHandle<String> StyleAsString() const;
+  DirectHandle<String> TypeAsString() const;
 
   // ListFormat accessors.
   DECL_ACCESSORS(icu_formatter, Managed<icu::ListFormatter>)

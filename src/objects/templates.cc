@@ -22,17 +22,17 @@ bool FunctionTemplateInfo::HasInstanceType() {
   return instance_type() != kNoJSApiObjectType;
 }
 
-Handle<SharedFunctionInfo> FunctionTemplateInfo::GetOrCreateSharedFunctionInfo(
-    Isolate* isolate, Handle<FunctionTemplateInfo> info,
-    MaybeHandle<Name> maybe_name) {
+DirectHandle<SharedFunctionInfo> FunctionTemplateInfo::GetOrCreateSharedFunctionInfo(
+    Isolate* isolate, DirectHandle<FunctionTemplateInfo> info,
+    MaybeDirectHandle<Name> maybe_name) {
   Object current_info = info->shared_function_info();
   if (IsSharedFunctionInfo(current_info)) {
     return handle(SharedFunctionInfo::cast(current_info), isolate);
   }
-  Handle<Name> name;
-  Handle<String> name_string;
+  DirectHandle<Name> name;
+  DirectHandle<String> name_string;
   if (maybe_name.ToHandle(&name) && IsString(*name)) {
-    name_string = Handle<String>::cast(name);
+    name_string = DirectHandle<String>::cast(name);
   } else if (IsString(info->class_name())) {
     name_string = handle(String::cast(info->class_name()), isolate);
   } else {
@@ -44,7 +44,7 @@ Handle<SharedFunctionInfo> FunctionTemplateInfo::GetOrCreateSharedFunctionInfo(
   } else {
     function_kind = FunctionKind::kNormalFunction;
   }
-  Handle<SharedFunctionInfo> sfi =
+  DirectHandle<SharedFunctionInfo> sfi =
       isolate->factory()->NewSharedFunctionInfoForApiFunction(name_string, info,
                                                               function_kind);
   {
@@ -122,9 +122,9 @@ bool FunctionTemplateInfo::IsLeafTemplateForApiObject(Object object) const {
 
 // static
 FunctionTemplateRareData FunctionTemplateInfo::AllocateFunctionTemplateRareData(
-    Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info) {
+    Isolate* isolate, DirectHandle<FunctionTemplateInfo> function_template_info) {
   DCHECK(IsUndefined(function_template_info->rare_data(kAcquireLoad), isolate));
-  Handle<FunctionTemplateRareData> rare_data =
+  DirectHandle<FunctionTemplateRareData> rare_data =
       isolate->factory()->NewFunctionTemplateRareData();
   function_template_info->set_rare_data(*rare_data, kReleaseStore);
   return *rare_data;

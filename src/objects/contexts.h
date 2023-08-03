@@ -402,8 +402,8 @@ class ScriptContextTable : public FixedArray {
 
   DECL_RELEASE_ACQUIRE_INT_ACCESSORS(used)
 
-  static inline Handle<Context> GetContext(Isolate* isolate,
-                                           Handle<ScriptContextTable> table,
+  static inline DirectHandle<Context> GetContext(Isolate* isolate,
+                                           DirectHandle<ScriptContextTable> table,
                                            int i);
   inline Context get_context(int i) const;
   inline Context get_context(int i, AcquireLoadTag tag) const;
@@ -412,8 +412,8 @@ class ScriptContextTable : public FixedArray {
 
   // Adds local names from `script_context` to the hash table.
   static void AddLocalNamesFromContext(
-      Isolate* isolate, Handle<ScriptContextTable> script_context_table,
-      Handle<Context> script_context, bool ignore_duplicates,
+      Isolate* isolate, DirectHandle<ScriptContextTable> script_context_table,
+      DirectHandle<Context> script_context, bool ignore_duplicates,
       int script_context_index);
 
   // Lookup a variable `name` in a ScriptContextTable.
@@ -421,13 +421,13 @@ class ScriptContextTable : public FixedArray {
   // valid information about its location.
   // If it returns false, `result` is untouched.
   V8_WARN_UNUSED_RESULT
-  V8_EXPORT_PRIVATE bool Lookup(Handle<String> name,
+  V8_EXPORT_PRIVATE bool Lookup(DirectHandle<String> name,
                                 VariableLookupResult* result);
 
   V8_WARN_UNUSED_RESULT
-  V8_EXPORT_PRIVATE static Handle<ScriptContextTable> Extend(
-      Isolate* isolate, Handle<ScriptContextTable> table,
-      Handle<Context> script_context, bool ignore_duplicates = false);
+  V8_EXPORT_PRIVATE static DirectHandle<ScriptContextTable> Extend(
+      Isolate* isolate, DirectHandle<ScriptContextTable> table,
+      DirectHandle<Context> script_context, bool ignore_duplicates = false);
 
   static const int kHashTableIndex = 0;
   static const int kUsedSlotIndex = 1;
@@ -647,10 +647,10 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
   inline bool HasSameSecurityTokenAs(Context that) const;
 
-  Handle<Object> ErrorMessageForCodeGenerationFromStrings();
-  Handle<Object> ErrorMessageForWasmCodeGeneration();
+  DirectHandle<Object> ErrorMessageForCodeGenerationFromStrings();
+  DirectHandle<Object> ErrorMessageForWasmCodeGeneration();
 
-  static int IntrinsicIndexForName(Handle<String> name);
+  static int IntrinsicIndexForName(DirectHandle<String> name);
   static int IntrinsicIndexForName(const unsigned char* name, int length);
 
 #define NATIVE_CONTEXT_FIELD_ACCESSORS(index, type, name) \
@@ -682,7 +682,7 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   // 4) result.is_null():
   //    There was no binding found, *index is always -1 and *attributes is
   //    always ABSENT.
-  static Handle<Object> Lookup(Handle<Context> context, Handle<String> name,
+  static DirectHandle<Object> Lookup(DirectHandle<Context> context, DirectHandle<String> name,
                                ContextLookupFlags flags, int* index,
                                PropertyAttributes* attributes,
                                InitializationFlag* init_flag,
@@ -794,8 +794,8 @@ class NativeContext : public Context {
   int GetErrorsThrown();
 
 #ifdef V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
-  void RunPromiseHook(PromiseHookType type, Handle<JSPromise> promise,
-                      Handle<Object> parent);
+  void RunPromiseHook(PromiseHookType type, DirectHandle<JSPromise> promise,
+                      DirectHandle<Object> parent);
 #endif
 
  private:

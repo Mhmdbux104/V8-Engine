@@ -45,11 +45,11 @@ class SourceTextModule
   inline SourceTextModuleInfo info() const;
 
   Cell GetCell(int cell_index);
-  static Handle<Object> LoadVariable(Isolate* isolate,
-                                     Handle<SourceTextModule> module,
+  static ExplicitHandle<Object> LoadVariable(Isolate* isolate,
+                                     ExplicitHandle<SourceTextModule> module,
                                      int cell_index);
-  static void StoreVariable(Handle<SourceTextModule> module, int cell_index,
-                            Handle<Object> value);
+  static void StoreVariable(ExplicitHandle<SourceTextModule> module, int cell_index,
+                            ExplicitHandle<Object> value);
 
   static int ImportIndex(int cell_index);
   static int ExportIndex(int cell_index);
@@ -58,20 +58,20 @@ class SourceTextModule
   // with async SourceTextModules. Return Nothing if the execution is
   // terminated.
   static Maybe<bool> AsyncModuleExecutionFulfilled(
-      Isolate* isolate, Handle<SourceTextModule> module);
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module);
   static void AsyncModuleExecutionRejected(Isolate* isolate,
-                                           Handle<SourceTextModule> module,
-                                           Handle<Object> exception);
+                                           ExplicitHandle<SourceTextModule> module,
+                                           ExplicitHandle<Object> exception);
 
   // Get the namespace object for [module_request] of [module].  If it doesn't
   // exist yet, it is created.
-  static Handle<JSModuleNamespace> GetModuleNamespace(
-      Isolate* isolate, Handle<SourceTextModule> module, int module_request);
+  static ExplicitHandle<JSModuleNamespace> GetModuleNamespace(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module, int module_request);
 
   // Get the import.meta object of [module].  If it doesn't exist yet, it is
   // created and passed to the embedder callback for initialization.
-  V8_EXPORT_PRIVATE static MaybeHandle<JSObject> GetImportMeta(
-      Isolate* isolate, Handle<SourceTextModule> module);
+  V8_EXPORT_PRIVATE static MaybeExplicitHandle<JSObject> GetImportMeta(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module);
 
   using BodyDescriptor =
       SubclassBodyDescriptor<Module::BodyDescriptor,
@@ -85,7 +85,7 @@ class SourceTextModule
   };
 
   V8_EXPORT_PRIVATE
-  std::vector<std::tuple<Handle<SourceTextModule>, Handle<JSMessageObject>>>
+  std::vector<std::tuple<ExplicitHandle<SourceTextModule>, ExplicitHandle<JSMessageObject>>>
   GetStalledTopLevelAwaitMessage(Isolate* isolate);
 
  private:
@@ -94,20 +94,20 @@ class SourceTextModule
 
   struct AsyncEvaluatingOrdinalCompare;
   using AsyncParentCompletionSet =
-      ZoneSet<Handle<SourceTextModule>, AsyncEvaluatingOrdinalCompare>;
+      ZoneSet<ExplicitHandle<SourceTextModule>, AsyncEvaluatingOrdinalCompare>;
 
   // Appends a tuple of module and generator to the async parent modules
   // ArrayList.
   inline static void AddAsyncParentModule(Isolate* isolate,
-                                          Handle<SourceTextModule> module,
-                                          Handle<SourceTextModule> parent);
+                                          ExplicitHandle<SourceTextModule> module,
+                                          ExplicitHandle<SourceTextModule> parent);
 
   // Get the non-hole cycle root. Only valid when status >= kEvaluated.
-  inline Handle<SourceTextModule> GetCycleRoot(Isolate* isolate) const;
+  inline ExplicitHandle<SourceTextModule> GetCycleRoot(Isolate* isolate) const;
 
   // Returns a SourceTextModule, the
   // ith parent in depth first traversal order of a given async child.
-  inline Handle<SourceTextModule> GetAsyncParentModule(Isolate* isolate,
+  inline ExplicitHandle<SourceTextModule> GetAsyncParentModule(Isolate* isolate,
                                                        int index);
 
   // Returns the number of async parent modules for a given async child.
@@ -148,85 +148,85 @@ class SourceTextModule
   DECL_ACCESSORS(async_parent_modules, ArrayList)
 
   // Helpers for Instantiate and Evaluate.
-  static void CreateExport(Isolate* isolate, Handle<SourceTextModule> module,
-                           int cell_index, Handle<FixedArray> names);
+  static void CreateExport(Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+                           int cell_index, ExplicitHandle<FixedArray> names);
   static void CreateIndirectExport(Isolate* isolate,
-                                   Handle<SourceTextModule> module,
-                                   Handle<String> name,
-                                   Handle<SourceTextModuleInfoEntry> entry);
+                                   ExplicitHandle<SourceTextModule> module,
+                                   ExplicitHandle<String> name,
+                                   ExplicitHandle<SourceTextModuleInfoEntry> entry);
 
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Cell> ResolveExport(
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Cell> ResolveExport(
       Isolate* isolate, Handle<SourceTextModule> module,
-      Handle<String> module_specifier, Handle<String> export_name,
+      ExplicitHandle<String> module_specifier, ExplicitHandle<String> export_name,
       MessageLocation loc, bool must_resolve, ResolveSet* resolve_set);
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Cell> ResolveImport(
-      Isolate* isolate, Handle<SourceTextModule> module, Handle<String> name,
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Cell> ResolveImport(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module, ExplicitHandle<String> name,
       int module_request_index, MessageLocation loc, bool must_resolve,
       ResolveSet* resolve_set);
 
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Cell> ResolveExportUsingStarExports(
-      Isolate* isolate, Handle<SourceTextModule> module,
-      Handle<String> module_specifier, Handle<String> export_name,
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Cell> ResolveExportUsingStarExports(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+      ExplicitHandle<String> module_specifier, ExplicitHandle<String> export_name,
       MessageLocation loc, bool must_resolve, ResolveSet* resolve_set);
 
   static V8_WARN_UNUSED_RESULT bool PrepareInstantiate(
-      Isolate* isolate, Handle<SourceTextModule> module,
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module,
       v8::Local<v8::Context> context,
       v8::Module::ResolveModuleCallback callback,
       Module::DeprecatedResolveCallback callback_without_import_assertions);
   static V8_WARN_UNUSED_RESULT bool FinishInstantiate(
-      Isolate* isolate, Handle<SourceTextModule> module,
-      ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index,
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+      ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack, unsigned* dfs_index,
       Zone* zone);
   static V8_WARN_UNUSED_RESULT bool RunInitializationCode(
-      Isolate* isolate, Handle<SourceTextModule> module);
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module);
 
   static void FetchStarExports(Isolate* isolate,
-                               Handle<SourceTextModule> module, Zone* zone,
+                               ExplicitHandle<SourceTextModule> module, Zone* zone,
                                UnorderedModuleSet* visited);
 
   static void GatherAsyncParentCompletions(Isolate* isolate, Zone* zone,
-                                           Handle<SourceTextModule> start,
+                                           ExplicitHandle<SourceTextModule> start,
                                            AsyncParentCompletionSet* exec_list);
 
   // Implementation of spec concrete method Evaluate.
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
-      Isolate* isolate, Handle<SourceTextModule> module);
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Object> Evaluate(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module);
 
   // Implementation of spec abstract operation InnerModuleEvaluation.
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> InnerModuleEvaluation(
-      Isolate* isolate, Handle<SourceTextModule> module,
-      ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index);
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Object> InnerModuleEvaluation(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+      ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack, unsigned* dfs_index);
 
   // Returns true if the evaluation exception was catchable by js, and false
   // for termination exceptions.
   bool MaybeHandleEvaluationException(
-      Isolate* isolate, ZoneForwardList<Handle<SourceTextModule>>* stack);
+      Isolate* isolate, ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack);
 
   static V8_WARN_UNUSED_RESULT bool MaybeTransitionComponent(
-      Isolate* isolate, Handle<SourceTextModule> module,
-      ZoneForwardList<Handle<SourceTextModule>>* stack, Status new_status);
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+      ZoneForwardList<ExplicitHandle<SourceTextModule>>* stack, Status new_status);
 
   // Implementation of spec ExecuteModule is broken up into
   // InnerExecuteAsyncModule for asynchronous modules and ExecuteModule
   // for synchronous modules.
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> InnerExecuteAsyncModule(
-      Isolate* isolate, Handle<SourceTextModule> module,
-      Handle<JSPromise> capability);
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Object> InnerExecuteAsyncModule(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module,
+      ExplicitHandle<JSPromise> capability);
 
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> ExecuteModule(
-      Isolate* isolate, Handle<SourceTextModule> module);
+  static V8_WARN_UNUSED_RESULT MaybeExplicitHandle<Object> ExecuteModule(
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module);
 
   // Implementation of spec ExecuteAsyncModule. Return Nothing if the execution
   // is been terminated.
   static V8_WARN_UNUSED_RESULT Maybe<bool> ExecuteAsyncModule(
-      Isolate* isolate, Handle<SourceTextModule> module);
+      Isolate* isolate, ExplicitHandle<SourceTextModule> module);
 
-  static void Reset(Isolate* isolate, Handle<SourceTextModule> module);
+  static void Reset(Isolate* isolate, ExplicitHandle<SourceTextModule> module);
 
   V8_EXPORT_PRIVATE void InnerGetStalledTopLevelAwaitModule(
       Isolate* isolate, UnorderedModuleSet* visited,
-      std::vector<Handle<SourceTextModule>>* result);
+      std::vector<ExplicitHandle<SourceTextModule>>* result);
 
   TQ_OBJECT_CONSTRUCTORS(SourceTextModule)
 };
@@ -238,7 +238,7 @@ class SourceTextModuleInfo : public FixedArray {
   DECL_CAST(SourceTextModuleInfo)
 
   template <typename IsolateT>
-  static Handle<SourceTextModuleInfo> New(IsolateT* isolate, Zone* zone,
+  static ExplicitHandle<SourceTextModuleInfo> New(IsolateT* isolate, Zone* zone,
                                           SourceTextModuleDescriptor* descr);
 
   inline FixedArray module_requests() const;
@@ -286,8 +286,8 @@ class ModuleRequest
   DECL_VERIFIER(ModuleRequest)
 
   template <typename IsolateT>
-  static Handle<ModuleRequest> New(IsolateT* isolate, Handle<String> specifier,
-                                   Handle<FixedArray> import_assertions,
+  static ExplicitHandle<ModuleRequest> New(IsolateT* isolate, ExplicitHandle<String> specifier,
+                                   ExplicitHandle<FixedArray> import_assertions,
                                    int position);
 
   // The number of entries in the import_assertions FixedArray that are used for
@@ -306,10 +306,10 @@ class SourceTextModuleInfoEntry
   DECL_VERIFIER(SourceTextModuleInfoEntry)
 
   template <typename IsolateT>
-  static Handle<SourceTextModuleInfoEntry> New(
-      IsolateT* isolate, Handle<PrimitiveHeapObject> export_name,
-      Handle<PrimitiveHeapObject> local_name,
-      Handle<PrimitiveHeapObject> import_name, int module_request,
+  static ExplicitHandle<SourceTextModuleInfoEntry> New(
+      IsolateT* isolate, ExplicitHandle<PrimitiveHeapObject> export_name,
+      ExplicitHandle<PrimitiveHeapObject> local_name,
+      ExplicitHandle<PrimitiveHeapObject> import_name, int module_request,
       int cell_index, int beg_pos, int end_pos);
 
   using BodyDescriptor = StructBodyDescriptor;

@@ -44,8 +44,8 @@ bool JSArray::SetLengthWouldNormalize(Heap* heap, uint32_t new_length) {
   return new_length > kMaxFastArrayLength;
 }
 
-void JSArray::SetContent(Handle<JSArray> array,
-                         Handle<FixedArrayBase> storage) {
+void JSArray::SetContent(DirectHandle<JSArray> array,
+                         DirectHandle<FixedArrayBase> storage) {
   EnsureCanContainElements(array, storage, storage->length(),
                            ALLOW_COPIED_DOUBLE_ELEMENTS);
 
@@ -55,7 +55,7 @@ void JSArray::SetContent(Handle<JSArray> array,
       ((storage->map() != array->GetReadOnlyRoots().fixed_double_array_map()) &&
        (IsObjectElementsKind(array->GetElementsKind()) ||
         (IsSmiElementsKind(array->GetElementsKind()) &&
-         Handle<FixedArray>::cast(storage)->ContainsOnlySmisOrHoles()))));
+         DirectHandle<FixedArray>::cast(storage)->ContainsOnlySmisOrHoles()))));
   array->set_elements(*storage);
   array->set_length(Smi::FromInt(storage->length()));
 }

@@ -21,8 +21,8 @@ namespace {
 // Helper function for ToPropertyDescriptor. Comments describe steps for
 // "enumerable", other properties are handled the same way.
 // Returns false if an exception was thrown.
-bool GetPropertyIfPresent(Handle<JSReceiver> receiver, Handle<String> name,
-                          Handle<Object>* value) {
+bool GetPropertyIfPresent(DirectHandle<JSReceiver> receiver, DirectHandle<String> name,
+                          DirectHandle<Object>* value) {
   LookupIterator it(receiver->GetIsolate(), receiver, name, receiver);
   // 4. Let hasEnumerable be HasProperty(Obj, "enumerable").
   Maybe<bool> has_property = JSReceiver::HasProperty(&it);
@@ -41,7 +41,7 @@ bool GetPropertyIfPresent(Handle<JSReceiver> receiver, Handle<String> name,
 // objects: nothing on the prototype chain, just own fast data properties.
 // Must not have observable side effects, because the slow path will restart
 // the entire conversion!
-bool ToPropertyDescriptorFastPath(Isolate* isolate, Handle<JSReceiver> obj,
+bool ToPropertyDescriptorFastPath(Isolate* isolate, DirectHandle<JSReceiver> obj,
                                   PropertyDescriptor* desc) {
   {
     DisallowGarbageCollection no_gc;
@@ -63,17 +63,17 @@ bool ToPropertyDescriptorFastPath(Isolate* isolate, Handle<JSReceiver> obj,
     if (raw_map->is_dictionary_map()) return false;
   }
 
-  Handle<Map> map(obj->map(isolate), isolate);
+  DirectHandle<Map> map(obj->map(isolate), isolate);
 
-  Handle<DescriptorArray> descs =
-      Handle<DescriptorArray>(map->instance_descriptors(isolate), isolate);
+  DirectHandle<DescriptorArray> descs =
+      DirectHandle<DescriptorArray>(map->instance_descriptors(isolate), isolate);
   ReadOnlyRoots roots(isolate);
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     PropertyDetails details = descs->GetDetails(i);
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (details.location() == PropertyLocation::kField) {
       if (details.kind() == PropertyKind::kData) {
-        value = JSObject::FastPropertyAt(isolate, Handle<JSObject>::cast(obj),
+        value = JSObject::FastPropertyAt(isolate, DirectHandle<JSObject>::cast(obj),
                                          details.representation(),
                                          FieldIndex::ForDetails(*map, details));
       } else {
@@ -119,8 +119,8 @@ bool ToPropertyDescriptorFastPath(Isolate* isolate, Handle<JSReceiver> obj,
   return true;
 }
 
-void CreateDataProperty(Handle<JSObject> object, Handle<String> name,
-                        Handle<Object> value) {
+void CreateDataProperty(DirectHandle<JSObject> object, DirectHandle<String> name,
+                        DirectHandle<Object> value) {
   LookupIterator it(object->GetIsolate(), object, name, object,
                     LookupIterator::OWN_SKIP_INTERCEPTOR);
   Maybe<bool> result = JSObject::CreateDataProperty(&it, value);
@@ -130,13 +130,13 @@ void CreateDataProperty(Handle<JSObject> object, Handle<String> name,
 }  // namespace
 
 // ES6 6.2.4.4 "FromPropertyDescriptor"
-Handle<Object> PropertyDescriptor::ToObject(Isolate* isolate) {
+DirectHandle<Object> PropertyDescriptor::ToObject(Isolate* isolate) {
   DCHECK(!(PropertyDescriptor::IsAccessorDescriptor(this) &&
            PropertyDescriptor::IsDataDescriptor(this)));
   Factory* factory = isolate->factory();
   if (IsRegularAccessorProperty()) {
     // Fast case for regular accessor properties.
-    Handle<JSObject> result = factory->NewJSObjectFromMap(
+    DirectHandle<JSObject> result = factory->NewJSObjectFromMap(
         isolate->accessor_property_descriptor_map());
     result->InObjectPropertyAtPut(JSAccessorPropertyDescriptor::kGetIndex,
                                   *get());
@@ -152,7 +152,7 @@ Handle<Object> PropertyDescriptor::ToObject(Isolate* isolate) {
   }
   if (IsRegularDataProperty()) {
     // Fast case for regular data properties.
-    Handle<JSObject> result =
+    DirectHandle<JSObject> result =
         factory->NewJSObjectFromMap(isolate->data_property_descriptor_map());
     result->InObjectPropertyAtPut(JSDataPropertyDescriptor::kValueIndex,
                                   *value());
@@ -164,7 +164,7 @@ Handle<Object> PropertyDescriptor::ToObject(Isolate* isolate) {
                                   isolate->heap()->ToBoolean(configurable()));
     return result;
   }
-  Handle<JSObject> result = factory->NewJSObject(isolate->object_function());
+  DirectHandle<JSObject> result = factory->NewJSObject(isolate->object_function());
   if (has_value()) {
     CreateDataProperty(result, factory->value_string(), value());
   }
@@ -193,7 +193,7 @@ Handle<Object> PropertyDescriptor::ToObject(Isolate* isolate) {
 // Returns false in case of exception.
 // static
 bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
-                                              Handle<Object> obj,
+                                              DirectHandle<Object> obj,
                                               PropertyDescriptor* desc) {
   // 1. ReturnIfAbrupt(Obj).
   // 2. If Type(Obj) is not Object, throw a TypeError exception.
@@ -205,13 +205,13 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
   // 3. Let desc be a new Property Descriptor that initially has no fields.
   DCHECK(desc->is_empty());
 
-  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(obj);
+  DirectHandle<JSReceiver> receiver = DirectHandle<JSReceiver>::cast(obj);
   if (ToPropertyDescriptorFastPath(isolate, receiver, desc)) {
     return true;
   }
 
   // enumerable?
-  Handle<Object> enumerable;
+  DirectHandle<Object> enumerable;
   // 4 through 6b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->enumerable_string(),
                             &enumerable)) {
@@ -223,7 +223,7 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
   }
 
   // configurable?
-  Handle<Object> configurable;
+  DirectHandle<Object> configurable;
   // 7 through 9b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->configurable_string(),
                             &configurable)) {
@@ -235,7 +235,7 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
   }
 
   // value?
-  Handle<Object> value;
+  DirectHandle<Object> value;
   // 10 through 12b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->value_string(),
                             &value)) {
@@ -245,7 +245,7 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
   if (!value.is_null()) desc->set_value(value);
 
   // writable?
-  Handle<Object> writable;
+  DirectHandle<Object> writable;
   // 13 through 15b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->writable_string(),
                             &writable)) {
@@ -256,7 +256,7 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     desc->set_writable(Object::BooleanValue(*writable, isolate));
 
   // getter?
-  Handle<Object> getter;
+  DirectHandle<Object> getter;
   // 16 through 18b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->get_string(),
                             &getter)) {
@@ -274,7 +274,7 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     desc->set_get(getter);
   }
   // setter?
-  Handle<Object> setter;
+  DirectHandle<Object> setter;
   // 19 through 21b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->set_string(),
                             &setter)) {
@@ -349,9 +349,9 @@ void PropertyDescriptor::CompletePropertyDescriptor(Isolate* isolate,
   // 8. Return Desc.
 }
 
-Handle<PropertyDescriptorObject> PropertyDescriptor::ToPropertyDescriptorObject(
+DirectHandle<PropertyDescriptorObject> PropertyDescriptor::ToPropertyDescriptorObject(
     Isolate* isolate) {
-  Handle<PropertyDescriptorObject> obj =
+  DirectHandle<PropertyDescriptorObject> obj =
       isolate->factory()->NewPropertyDescriptorObject();
 
   int flags =

@@ -259,7 +259,7 @@ class String : public TorqueGeneratedString<String, Name> {
       const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // ES6 section 7.1.3.1 ToNumber Applied to the String Type
-  static Handle<Object> ToNumber(Isolate* isolate, Handle<String> subject);
+  static DirectHandle<Object> ToNumber(Isolate* isolate, DirectHandle<String> subject);
 
   // Flattens the string.  Checks first inline to see if it is
   // necessary.  Does nothing if the string is not a cons string.
@@ -274,11 +274,11 @@ class String : public TorqueGeneratedString<String, Name> {
   // Degenerate cons strings are handled specially by the garbage
   // collector (see IsShortcutCandidate).
 
-  static V8_INLINE Handle<String> Flatten(
-      Isolate* isolate, Handle<String> string,
+  static V8_INLINE DirectHandle<String> Flatten(
+      Isolate* isolate, DirectHandle<String> string,
       AllocationType allocation = AllocationType::kYoung);
-  static V8_INLINE Handle<String> Flatten(
-      LocalIsolate* isolate, Handle<String> string,
+  static V8_INLINE ExplicitHandle<String> Flatten(
+      LocalIsolate* isolate, ExplicitHandle<String> string,
       AllocationType allocation = AllocationType::kYoung);
 
   // Tries to return the content of a flat string as a structure holding either
@@ -301,7 +301,7 @@ class String : public TorqueGeneratedString<String, Name> {
   // Shares the string. Checks inline if the string is already shared or can be
   // shared by transitioning its map in-place. If neither is possible, flattens
   // and copies into a new shared sequential string.
-  static inline Handle<String> Share(Isolate* isolate, Handle<String> string);
+  static inline ExplicitHandle<String> Share(Isolate* isolate, ExplicitHandle<String> string);
 
   // String relational comparison, implemented according to ES6 section 7.2.11
   // Abstract Relational Comparison (step 5): The comparison of Strings uses a
@@ -315,28 +315,28 @@ class String : public TorqueGeneratedString<String, Name> {
   // sequences of UTF-16 code unit values differs from that on sequences of code
   // point values.
   V8_WARN_UNUSED_RESULT static ComparisonResult Compare(Isolate* isolate,
-                                                        Handle<String> x,
-                                                        Handle<String> y);
+                                                        DirectHandle<String> x,
+                                                        DirectHandle<String> y);
 
   // Perform ES6 21.1.3.8, including checking arguments.
-  static Object IndexOf(Isolate* isolate, Handle<Object> receiver,
-                        Handle<Object> search, Handle<Object> position);
+  static Object IndexOf(Isolate* isolate, DirectHandle<Object> receiver,
+                        DirectHandle<Object> search, DirectHandle<Object> position);
   // Perform string match of pattern on subject, starting at start index.
   // Caller must ensure that 0 <= start_index <= sub->length(), as this does not
   // check any arguments.
-  static int IndexOf(Isolate* isolate, Handle<String> receiver,
-                     Handle<String> search, int start_index);
+  static int IndexOf(Isolate* isolate, DirectHandle<String> receiver,
+                     DirectHandle<String> search, int start_index);
 
-  static Object LastIndexOf(Isolate* isolate, Handle<Object> receiver,
-                            Handle<Object> search, Handle<Object> position);
+  static Object LastIndexOf(Isolate* isolate, DirectHandle<Object> receiver,
+                            DirectHandle<Object> search, DirectHandle<Object> position);
 
   // Encapsulates logic related to a match and its capture groups as required
   // by GetSubstitution.
   class Match {
    public:
-    virtual Handle<String> GetMatch() = 0;
-    virtual Handle<String> GetPrefix() = 0;
-    virtual Handle<String> GetSuffix() = 0;
+    virtual DirectHandle<String> GetMatch() = 0;
+    virtual DirectHandle<String> GetPrefix() = 0;
+    virtual DirectHandle<String> GetSuffix() = 0;
 
     // A named capture can be unmatched (either not specified in the pattern,
     // or specified but unmatched in the current string), or matched.
@@ -344,8 +344,8 @@ class String : public TorqueGeneratedString<String, Name> {
 
     virtual int CaptureCount() = 0;
     virtual bool HasNamedCaptures() = 0;
-    virtual MaybeHandle<String> GetCapture(int i, bool* capture_exists) = 0;
-    virtual MaybeHandle<String> GetNamedCapture(Handle<String> name,
+    virtual MaybeDirectHandle<String> GetCapture(int i, bool* capture_exists) = 0;
+    virtual MaybeDirectHandle<String> GetNamedCapture(DirectHandle<String> name,
                                                 CaptureState* state) = 0;
 
     virtual ~Match() = default;
@@ -357,14 +357,14 @@ class String : public TorqueGeneratedString<String, Name> {
   // the result.
   // A {start_index} can be passed to specify where to start scanning the
   // replacement string.
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> GetSubstitution(
-      Isolate* isolate, Match* match, Handle<String> replacement,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> GetSubstitution(
+      Isolate* isolate, Match* match, DirectHandle<String> replacement,
       int start_index = 0);
 
   // String equality operations.
   inline bool Equals(String other) const;
-  inline static bool Equals(Isolate* isolate, Handle<String> one,
-                            Handle<String> two);
+  inline static bool Equals(Isolate* isolate, DirectHandle<String> one,
+                            DirectHandle<String> two);
 
   enum class EqualityType { kWholeString, kPrefix, kNoLengthCheck };
 
@@ -397,7 +397,7 @@ class String : public TorqueGeneratedString<String, Name> {
   V8_EXPORT_PRIVATE inline bool IsOneByteEqualTo(base::Vector<const char> str);
 
   // Returns true if the |str| is a valid ECMAScript identifier.
-  static bool IsIdentifier(Isolate* isolate, Handle<String> str);
+  static bool IsIdentifier(Isolate* isolate, DirectHandle<String> str);
 
   // Return a UTF8 representation of the string.  The string is null
   // terminated but may optionally contain nulls.  Length is returned
@@ -531,7 +531,7 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Returns true if this string has no unpaired surrogates and false otherwise.
   static inline bool IsWellFormedUnicode(Isolate* isolate,
-                                         Handle<String> string);
+                                         DirectHandle<String> string);
 
   static inline bool IsAscii(const char* chars, int length) {
     return IsAscii(reinterpret_cast<const uint8_t*>(chars), length);
@@ -597,8 +597,8 @@ class String : public TorqueGeneratedString<String, Name> {
       const SharedStringAccessGuardIfNeeded& access_guard);
 
   template <typename IsolateT>
-  static Handle<FixedArray> CalculateLineEnds(IsolateT* isolate,
-                                              Handle<String> string,
+  static DirectHandle<FixedArray> CalculateLineEnds(IsolateT* isolate,
+                                              DirectHandle<String> string,
                                               bool include_ending_line);
 
   // Returns true if string can be internalized without copying. In such cases
@@ -634,8 +634,8 @@ class String : public TorqueGeneratedString<String, Name> {
       PtrComprCageBase cage_base,
       const SharedStringAccessGuardIfNeeded& access_guard);
 
-  V8_EXPORT_PRIVATE static Handle<String> SlowFlatten(
-      Isolate* isolate, Handle<ConsString> cons, AllocationType allocation);
+  V8_EXPORT_PRIVATE static DirectHandle<String> SlowFlatten(
+      Isolate* isolate, DirectHandle<ConsString> cons, AllocationType allocation);
 
   V8_EXPORT_PRIVATE V8_INLINE static base::Optional<FlatContent>
   TryGetFlatContentFromDirectString(PtrComprCageBase cage_base,
@@ -646,8 +646,8 @@ class String : public TorqueGeneratedString<String, Name> {
   SlowGetFlatContent(const DisallowGarbageCollection& no_gc,
                      const SharedStringAccessGuardIfNeeded&);
 
-  V8_EXPORT_PRIVATE static Handle<String> SlowShare(Isolate* isolate,
-                                                    Handle<String> source);
+  V8_EXPORT_PRIVATE static DirectHandle<String> SlowShare(Isolate* isolate,
+                                                    DirectHandle<String> source);
 
   // Slow case of String::Equals.  This implementation works on any strings
   // but it is most efficient on strings that are almost flat.
@@ -655,8 +655,8 @@ class String : public TorqueGeneratedString<String, Name> {
   V8_EXPORT_PRIVATE bool SlowEquals(
       String other, const SharedStringAccessGuardIfNeeded&) const;
 
-  V8_EXPORT_PRIVATE static bool SlowEquals(Isolate* isolate, Handle<String> one,
-                                           Handle<String> two);
+  V8_EXPORT_PRIVATE static bool SlowEquals(Isolate* isolate, DirectHandle<String> one,
+                                           DirectHandle<String> two);
 
   // Slow case of AsArrayIndex.
   V8_EXPORT_PRIVATE bool SlowAsArrayIndex(uint32_t* index);
@@ -708,8 +708,8 @@ class SeqString : public TorqueGeneratedSeqString<SeqString, String> {
   // Truncate the string in-place if possible and return the result.
   // In case of new_length == 0, the empty string is returned without
   // truncating the original string.
-  V8_WARN_UNUSED_RESULT static Handle<String> Truncate(Isolate* isolate,
-                                                       Handle<SeqString> string,
+  V8_WARN_UNUSED_RESULT static DirectHandle<String> Truncate(Isolate* isolate,
+                                                       DirectHandle<SeqString> string,
                                                        int new_length);
 
   struct DataAndPaddingSizes {
@@ -1064,7 +1064,7 @@ class ExternalTwoByteString
 // Not safe to use from concurrent background threads.
 class V8_EXPORT_PRIVATE FlatStringReader : public Relocatable {
  public:
-  FlatStringReader(Isolate* isolate, Handle<String> str);
+  FlatStringReader(Isolate* isolate, DirectHandle<String> str);
   void PostGarbageCollection() override;
   inline base::uc32 Get(int index) const;
   template <typename Char>
@@ -1072,7 +1072,7 @@ class V8_EXPORT_PRIVATE FlatStringReader : public Relocatable {
   int length() const { return length_; }
 
  private:
-  Handle<String> str_;
+  DirectHandle<String> str_;
   bool is_one_byte_;
   int const length_;
   const void* start_;

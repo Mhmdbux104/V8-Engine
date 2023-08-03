@@ -19,10 +19,10 @@ class FieldType : public Object {
  public:
   static FieldType None();
   static FieldType Any();
-  V8_EXPORT_PRIVATE static Handle<FieldType> None(Isolate* isolate);
-  V8_EXPORT_PRIVATE static Handle<FieldType> Any(Isolate* isolate);
+  V8_EXPORT_PRIVATE static DirectHandle<FieldType> None(Isolate* isolate);
+  V8_EXPORT_PRIVATE static DirectHandle<FieldType> Any(Isolate* isolate);
   V8_EXPORT_PRIVATE static FieldType Class(Map map);
-  V8_EXPORT_PRIVATE static Handle<FieldType> Class(Handle<Map> map,
+  V8_EXPORT_PRIVATE static DirectHandle<FieldType> Class(DirectHandle<Map> map,
                                                    Isolate* isolate);
   V8_EXPORT_PRIVATE static FieldType cast(Object object);
   static FieldType unchecked_cast(Object object) {
@@ -31,12 +31,12 @@ class FieldType : public Object {
 
   bool NowContains(Object value) const;
 
-  bool NowContains(Handle<Object> value) const { return NowContains(*value); }
+  bool NowContains(DirectHandle<Object> value) const { return NowContains(*value); }
 
   Map AsClass() const;
   bool NowStable() const;
   bool NowIs(FieldType other) const;
-  bool NowIs(Handle<FieldType> other) const;
+  bool NowIs(DirectHandle<FieldType> other) const;
 
   V8_EXPORT_PRIVATE bool Equals(FieldType other) const;
   V8_EXPORT_PRIVATE void PrintTo(std::ostream& os) const;

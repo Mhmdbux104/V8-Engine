@@ -76,31 +76,31 @@ using temporal::TimeRecord;
 
 struct DateRecordWithCalendar {
   DateRecord date;
-  Handle<Object> calendar;  // String or Undefined
+  DirectHandle<Object> calendar;  // String or Undefined
 };
 
 struct TimeRecordWithCalendar {
   TimeRecord time;
-  Handle<Object> calendar;  // String or Undefined
+  DirectHandle<Object> calendar;  // String or Undefined
 };
 
 struct TimeZoneRecord {
   bool z;
-  Handle<Object> offset_string;  // String or Undefined
-  Handle<Object> name;           // String or Undefined
+  DirectHandle<Object> offset_string;  // String or Undefined
+  DirectHandle<Object> name;           // String or Undefined
 };
 
 struct DateTimeRecordWithCalendar {
   DateRecord date;
   TimeRecord time;
   TimeZoneRecord time_zone;
-  Handle<Object> calendar;  // String or Undefined
+  DirectHandle<Object> calendar;  // String or Undefined
 };
 
 struct InstantRecord {
   DateRecord date;
   TimeRecord time;
-  Handle<Object> offset_string;  // String or Undefined
+  DirectHandle<Object> offset_string;  // String or Undefined
 };
 
 using temporal::DurationRecord;
@@ -126,7 +126,7 @@ struct DateDurationRecord {
 
 // Options
 
-V8_WARN_UNUSED_RESULT Handle<String> UnitToString(Isolate* isolate, Unit unit);
+V8_WARN_UNUSED_RESULT DirectHandle<String> UnitToString(Isolate* isolate, Unit unit);
 
 // #sec-temporal-totemporaldisambiguation
 enum class Disambiguation { kCompatible, kEarlier, kLater, kReject };
@@ -139,7 +139,7 @@ enum class ShowCalendar { kAuto, kAlways, kNever };
 // #sec-temporal-toshowtimezonenameoption
 enum class ShowTimeZone { kAuto, kNever };
 Maybe<ShowTimeZone> ToShowTimeZoneNameOption(Isolate* isolate,
-                                             Handle<JSReceiver> options,
+                                             DirectHandle<JSReceiver> options,
                                              const char* method_name) {
   // 1. Return ? GetOption(normalizedOptions, "timeZoneName", "string", «
   // "auto", "never" », "auto").
@@ -151,7 +151,7 @@ Maybe<ShowTimeZone> ToShowTimeZoneNameOption(Isolate* isolate,
 // #sec-temporal-toshowoffsetoption
 enum class ShowOffset { kAuto, kNever };
 Maybe<ShowOffset> ToShowOffsetOption(Isolate* isolate,
-                                     Handle<JSReceiver> options,
+                                     DirectHandle<JSReceiver> options,
                                      const char* method_name) {
   // 1. Return ? GetOption(normalizedOptions, "offset", "string", « "auto",
   // "never" », "auto").
@@ -170,7 +170,7 @@ enum class TimePreposition { kSince, kUntil };
 
 enum class Offset { kPrefer, kUse, kIgnore, kReject };
 V8_WARN_UNUSED_RESULT Maybe<Offset> ToTemporalOffset(Isolate* isolate,
-                                                     Handle<Object> options,
+                                                     DirectHandle<Object> options,
                                                      Offset fallback,
                                                      const char* method_name);
 
@@ -209,14 +209,14 @@ struct DifferenceSettings {
   Unit largest_unit;
   RoundingMode rounding_mode;
   double rounding_increment;
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
 };
 enum class DisallowedUnitsInDifferenceSettings {
   kNone,
   kWeekAndDay,
 };
 Maybe<DifferenceSettings> GetDifferenceSettings(
-    Isolate* isolate, TimePreposition operation, Handle<Object> options,
+    Isolate* isolate, TimePreposition operation, DirectHandle<Object> options,
     UnitGroup unit_group, DisallowedUnitsInDifferenceSettings disallowed_units,
     Unit fallback_smallest_unit, Unit smallest_largest_default_unit,
     const char* method_name);
@@ -225,55 +225,55 @@ Maybe<DifferenceSettings> GetDifferenceSettings(
 // ISO8601 String Parsing
 
 // #sec-temporal-parsetemporalcalendarstring
-V8_WARN_UNUSED_RESULT MaybeHandle<String> ParseTemporalCalendarString(
-    Isolate* isolate, Handle<String> iso_string);
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<String> ParseTemporalCalendarString(
+    Isolate* isolate, DirectHandle<String> iso_string);
 
 // #sec-temporal-parsetemporaldatetimestring
 V8_WARN_UNUSED_RESULT Maybe<DateTimeRecordWithCalendar>
-ParseTemporalDateTimeString(Isolate* isolate, Handle<String> iso_string);
+ParseTemporalDateTimeString(Isolate* isolate, DirectHandle<String> iso_string);
 
 // #sec-temporal-parsetemporaldatestring
 V8_WARN_UNUSED_RESULT Maybe<DateRecordWithCalendar> ParseTemporalDateString(
-    Isolate* isolate, Handle<String> iso_string);
+    Isolate* isolate, DirectHandle<String> iso_string);
 
 // #sec-temporal-parsetemporaltimestring
 Maybe<TimeRecordWithCalendar> ParseTemporalTimeString(
-    Isolate* isolate, Handle<String> iso_string);
+    Isolate* isolate, DirectHandle<String> iso_string);
 
 // #sec-temporal-parsetemporaldurationstring
 V8_WARN_UNUSED_RESULT Maybe<DurationRecord> ParseTemporalDurationString(
-    Isolate* isolate, Handle<String> iso_string);
+    Isolate* isolate, DirectHandle<String> iso_string);
 
 // #sec-temporal-parsetemporaltimezonestring
 V8_WARN_UNUSED_RESULT Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(
-    Isolate* isolate, Handle<String> iso_string);
+    Isolate* isolate, DirectHandle<String> iso_string);
 
 // #sec-temporal-parsetimezoneoffsetstring
 V8_WARN_UNUSED_RESULT Maybe<int64_t> ParseTimeZoneOffsetString(
-    Isolate* isolate, Handle<String> offset_string);
+    Isolate* isolate, DirectHandle<String> offset_string);
 
 // #sec-temporal-parsetemporalinstant
-V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> ParseTemporalInstant(
-    Isolate* isolate, Handle<String> iso_string);
-V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> ParseTemporalInstant(
-    Isolate* isolate, Handle<String> iso_string);
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<BigInt> ParseTemporalInstant(
+    Isolate* isolate, DirectHandle<String> iso_string);
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<BigInt> ParseTemporalInstant(
+    Isolate* isolate, DirectHandle<String> iso_string);
 
 DateRecord BalanceISODate(Isolate* isolate, const DateRecord& date);
 
 // Math and Misc
 
-V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> AddInstant(
-    Isolate* isolate, Handle<BigInt> epoch_nanoseconds,
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<BigInt> AddInstant(
+    Isolate* isolate, DirectHandle<BigInt> epoch_nanoseconds,
     const TimeDurationRecord& addend);
 
 // #sec-temporal-balanceduration
 V8_WARN_UNUSED_RESULT Maybe<TimeDurationRecord> BalanceDuration(
-    Isolate* isolate, Unit largest_unit, Handle<Object> relative_to,
+    Isolate* isolate, Unit largest_unit, DirectHandle<Object> relative_to,
     const TimeDurationRecord& duration, const char* method_name);
 // The special case of BalanceDuration while the nanosecond is a large value
 // and the rest are 0.
 V8_WARN_UNUSED_RESULT Maybe<TimeDurationRecord> BalanceDuration(
-    Isolate* isolate, Unit largest_unit, Handle<BigInt> nanoseconds,
+    Isolate* isolate, Unit largest_unit, DirectHandle<BigInt> nanoseconds,
     const char* method_name);
 // A special version of BalanceDuration which add two TimeDurationRecord
 // internally as BigInt to avoid overflow double.
@@ -293,7 +293,7 @@ struct BalancePossiblyInfiniteDurationResult {
 };
 V8_WARN_UNUSED_RESULT Maybe<BalancePossiblyInfiniteDurationResult>
 BalancePossiblyInfiniteDuration(Isolate* isolate, Unit largest_unit,
-                                Handle<Object> relative_to,
+                                DirectHandle<Object> relative_to,
                                 const TimeDurationRecord& duration,
                                 const char* method_name);
 
@@ -302,12 +302,12 @@ BalancePossiblyInfiniteDuration(Isolate* isolate, Unit largest_unit,
 // This version has no relative_to.
 V8_WARN_UNUSED_RESULT Maybe<BalancePossiblyInfiniteDurationResult>
 BalancePossiblyInfiniteDuration(Isolate* isolate, Unit largest_unit,
-                                Handle<Object> relative_to, double days,
-                                Handle<BigInt> nanoseconds,
+                                DirectHandle<Object> relative_to, double days,
+                                DirectHandle<BigInt> nanoseconds,
                                 const char* method_name);
 V8_WARN_UNUSED_RESULT Maybe<BalancePossiblyInfiniteDurationResult>
 BalancePossiblyInfiniteDuration(Isolate* isolate, Unit largest_unit,
-                                double days, Handle<BigInt> nanoseconds,
+                                double days, DirectHandle<BigInt> nanoseconds,
                                 const char* method_name) {
   return BalancePossiblyInfiniteDuration(isolate, largest_unit,
                                          isolate->factory()->undefined_value(),
@@ -316,30 +316,30 @@ BalancePossiblyInfiniteDuration(Isolate* isolate, Unit largest_unit,
 
 V8_WARN_UNUSED_RESULT Maybe<DurationRecord> DifferenceISODateTime(
     Isolate* isolate, const DateTimeRecord& date_time1,
-    const DateTimeRecord& date_time2, Handle<JSReceiver> calendar,
-    Unit largest_unit, Handle<JSReceiver> relative_to, const char* method_name);
+    const DateTimeRecord& date_time2, DirectHandle<JSReceiver> calendar,
+    Unit largest_unit, DirectHandle<JSReceiver> relative_to, const char* method_name);
 
 // #sec-temporal-adddatetime
 V8_WARN_UNUSED_RESULT Maybe<DateTimeRecord> AddDateTime(
     Isolate* isolate, const DateTimeRecord& date_time,
-    Handle<JSReceiver> calendar, const DurationRecord& addend,
-    Handle<Object> options);
+    DirectHandle<JSReceiver> calendar, const DurationRecord& addend,
+    DirectHandle<Object> options);
 
 // #sec-temporal-addzoneddatetime
-V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> AddZonedDateTime(
-    Isolate* isolate, Handle<BigInt> eopch_nanoseconds,
-    Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar,
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<BigInt> AddZonedDateTime(
+    Isolate* isolate, DirectHandle<BigInt> eopch_nanoseconds,
+    DirectHandle<JSReceiver> time_zone, DirectHandle<JSReceiver> calendar,
     const DurationRecord& addend, const char* method_name);
 
-V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> AddZonedDateTime(
-    Isolate* isolate, Handle<BigInt> eopch_nanoseconds,
-    Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar,
-    const DurationRecord& addend, Handle<Object> options,
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<BigInt> AddZonedDateTime(
+    Isolate* isolate, DirectHandle<BigInt> eopch_nanoseconds,
+    DirectHandle<JSReceiver> time_zone, DirectHandle<JSReceiver> calendar,
+    const DurationRecord& addend, DirectHandle<Object> options,
     const char* method_name);
 
 // #sec-temporal-isvalidepochnanoseconds
 bool IsValidEpochNanoseconds(Isolate* isolate,
-                             Handle<BigInt> epoch_nanoseconds);
+                             DirectHandle<BigInt> epoch_nanoseconds);
 
 struct NanosecondsToDaysResult {
   double days;
@@ -349,15 +349,15 @@ struct NanosecondsToDaysResult {
 
 // #sec-temporal-nanosecondstodays
 V8_WARN_UNUSED_RESULT Maybe<NanosecondsToDaysResult> NanosecondsToDays(
-    Isolate* isolate, Handle<BigInt> nanoseconds,
-    Handle<Object> relative_to_obj, const char* method_name);
+    Isolate* isolate, DirectHandle<BigInt> nanoseconds,
+    DirectHandle<Object> relative_to_obj, const char* method_name);
 
 // #sec-temporal-interpretisodatetimeoffset
 enum class OffsetBehaviour { kOption, kExact, kWall };
 
 // sec-temporal-totemporalroundingmode
 Maybe<RoundingMode> ToTemporalRoundingMode(Isolate* isolate,
-                                           Handle<JSReceiver> options,
+                                           DirectHandle<JSReceiver> options,
                                            RoundingMode fallback,
                                            const char* method_name) {
   // 1. Return ? GetOption(normalizedOptions, "roundingMode", "string", «
@@ -376,7 +376,7 @@ Maybe<RoundingMode> ToTemporalRoundingMode(Isolate* isolate,
 }
 
 V8_WARN_UNUSED_RESULT
-Handle<BigInt> GetEpochFromISOParts(Isolate* isolate,
+DirectHandle<BigInt> GetEpochFromISOParts(Isolate* isolate,
                                     const DateTimeRecord& date_time);
 
 int32_t DurationSign(Isolate* isolaet, const DurationRecord& dur);
@@ -412,67 +412,67 @@ V8_WARN_UNUSED_RESULT DateTimeRecord AddTime(Isolate* isolate,
                                              const TimeDurationRecord& addend);
 
 // #sec-temporal-totaldurationnanoseconds
-Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
+DirectHandle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
                                         const TimeDurationRecord& duration,
                                         double offset_shift);
 
 // #sec-temporal-totemporaltimerecord
 Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
-                                       Handle<JSReceiver> temporal_time_like,
+                                       DirectHandle<JSReceiver> temporal_time_like,
                                        const char* method_name);
 // Calendar Operations
 
 // #sec-temporal-calendardateadd
-V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
-    Handle<Object> durations, Handle<Object> options, Handle<Object> date_add);
-V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
-    Handle<Object> durations, Handle<Object> options);
-V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
-    Handle<Object> durations);
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSTemporalPlainDate> CalendarDateAdd(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<Object> date,
+    DirectHandle<Object> durations, DirectHandle<Object> options, DirectHandle<Object> date_add);
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSTemporalPlainDate> CalendarDateAdd(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<Object> date,
+    DirectHandle<Object> durations, DirectHandle<Object> options);
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSTemporalPlainDate> CalendarDateAdd(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<Object> date,
+    DirectHandle<Object> durations);
 
 // #sec-temporal-calendardateuntil
-V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalDuration> CalendarDateUntil(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> one,
-    Handle<Object> two, Handle<Object> options, Handle<Object> date_until);
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSTemporalDuration> CalendarDateUntil(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<Object> one,
+    DirectHandle<Object> two, DirectHandle<Object> options, DirectHandle<Object> date_until);
 
 // #sec-temporal-calendarfields
-MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
-                                       Handle<JSReceiver> calendar,
-                                       Handle<FixedArray> field_names);
+MaybeDirectHandle<FixedArray> CalendarFields(Isolate* isolate,
+                                       DirectHandle<JSReceiver> calendar,
+                                       DirectHandle<FixedArray> field_names);
 
 // #sec-temporal-getoffsetnanosecondsfor
 V8_WARN_UNUSED_RESULT Maybe<int64_t> GetOffsetNanosecondsFor(
-    Isolate* isolate, Handle<JSReceiver> time_zone, Handle<Object> instant,
+    Isolate* isolate, DirectHandle<JSReceiver> time_zone, DirectHandle<Object> instant,
     const char* method_name);
 
 // #sec-temporal-totemporalcalendarwithisodefault
-MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
-    Isolate* isolate, Handle<Object> temporal_calendar_like,
+MaybeDirectHandle<JSReceiver> ToTemporalCalendarWithISODefault(
+    Isolate* isolate, DirectHandle<Object> temporal_calendar_like,
     const char* method_name);
 
 // #sec-temporal-isbuiltincalendar
-bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id);
+bool IsBuiltinCalendar(Isolate* isolate, DirectHandle<String> id);
 
 // Internal Helper Function
-int32_t CalendarIndex(Isolate* isolate, Handle<String> id);
+int32_t CalendarIndex(Isolate* isolate, DirectHandle<String> id);
 
 // #sec-isvalidtimezonename
-bool IsValidTimeZoneName(Isolate* isolate, Handle<String> time_zone);
+bool IsValidTimeZoneName(Isolate* isolate, DirectHandle<String> time_zone);
 
 // #sec-canonicalizetimezonename
-Handle<String> CanonicalizeTimeZoneName(Isolate* isolate,
-                                        Handle<String> identifier);
+DirectHandle<String> CanonicalizeTimeZoneName(Isolate* isolate,
+                                        DirectHandle<String> identifier);
 
 // #sec-temporal-tointegerthrowoninfinity
-MaybeHandle<Object> ToIntegerThrowOnInfinity(Isolate* isolate,
-                                             Handle<Object> argument);
+MaybeDirectHandle<Object> ToIntegerThrowOnInfinity(Isolate* isolate,
+                                             DirectHandle<Object> argument);
 
 // #sec-temporal-topositiveinteger
-MaybeHandle<Object> ToPositiveInteger(Isolate* isolate,
-                                      Handle<Object> argument);
+MaybeDirectHandle<Object> ToPositiveInteger(Isolate* isolate,
+                                      DirectHandle<Object> argument);
 
 inline double modulo(double a, int32_t b) { return a - std::floor(a / b) * b; }
 
@@ -505,12 +505,12 @@ inline double modulo(double a, int32_t b) { return a - std::floor(a / b) * b; }
 
 // #sec-defaulttimezone
 #ifdef V8_INTL_SUPPORT
-Handle<String> DefaultTimeZone(Isolate* isolate) {
+DirectHandle<String> DefaultTimeZone(Isolate* isolate) {
   TEMPORAL_ENTER_FUNC();
   return Intl::DefaultTimeZone(isolate);
 }
 #else   //  V8_INTL_SUPPORT
-Handle<String> DefaultTimeZone(Isolate* isolate) {
+DirectHandle<String> DefaultTimeZone(Isolate* isolate) {
   TEMPORAL_ENTER_FUNC();
   return isolate->factory()->UTC_string();
 }
@@ -585,26 +585,26 @@ bool ISOYearMonthWithinLimits(int32_t year, int32_t month) {
 }
 
 #define ORDINARY_CREATE_FROM_CONSTRUCTOR(obj, target, new_target, T)       \
-  Handle<JSReceiver> new_target_receiver =                                 \
-      Handle<JSReceiver>::cast(new_target);                                \
-  Handle<Map> map;                                                         \
+  DirectHandle<JSReceiver> new_target_receiver =                                 \
+      DirectHandle<JSReceiver>::cast(new_target);                                \
+  DirectHandle<Map> map;                                                         \
   ASSIGN_RETURN_ON_EXCEPTION(                                              \
       isolate, map,                                                        \
       JSFunction::GetDerivedMap(isolate, target, new_target_receiver), T); \
-  Handle<T> object =                                                       \
-      Handle<T>::cast(isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
+  DirectHandle<T> object =                                                       \
+      DirectHandle<T>::cast(isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
 
 #define THROW_INVALID_RANGE(T) \
   THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), T);
 
 #define CONSTRUCTOR(name)                                                      \
-  Handle<JSFunction>(                                                          \
+  DirectHandle<JSFunction>(                                                          \
       JSFunction::cast(                                                        \
           isolate->context()->native_context()->temporal_##name##_function()), \
       isolate)
 
 // #sec-temporal-systemutcepochnanoseconds
-Handle<BigInt> SystemUTCEpochNanoseconds(Isolate* isolate) {
+DirectHandle<BigInt> SystemUTCEpochNanoseconds(Isolate* isolate) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let ns be the approximate current UTC date and time, in nanoseconds
   // since the epoch.
@@ -621,9 +621,9 @@ Handle<BigInt> SystemUTCEpochNanoseconds(Isolate* isolate) {
 }
 
 // #sec-temporal-createtemporalcalendar
-MaybeHandle<JSTemporalCalendar> CreateTemporalCalendar(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<String> identifier) {
+MaybeDirectHandle<JSTemporalCalendar> CreateTemporalCalendar(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<String> identifier) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: ! IsBuiltinCalendar(identifier) is true.
   // 2. If newTarget is not provided, set newTarget to %Temporal.Calendar%.
@@ -642,17 +642,17 @@ MaybeHandle<JSTemporalCalendar> CreateTemporalCalendar(
   return object;
 }
 
-MaybeHandle<JSTemporalCalendar> CreateTemporalCalendar(
-    Isolate* isolate, Handle<String> identifier) {
+MaybeDirectHandle<JSTemporalCalendar> CreateTemporalCalendar(
+    Isolate* isolate, DirectHandle<String> identifier) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalCalendar(isolate, CONSTRUCTOR(calendar),
                                 CONSTRUCTOR(calendar), identifier);
 }
 
 // #sec-temporal-createtemporaldate
-MaybeHandle<JSTemporalPlainDate> CreateTemporalDate(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    const DateRecord& date, Handle<JSReceiver> calendar) {
+MaybeDirectHandle<JSTemporalPlainDate> CreateTemporalDate(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    const DateRecord& date, DirectHandle<JSReceiver> calendar) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: isoYear is an integer.
   // 2. Assert: isoMonth is an integer.
@@ -688,17 +688,17 @@ MaybeHandle<JSTemporalPlainDate> CreateTemporalDate(
   return object;
 }
 
-MaybeHandle<JSTemporalPlainDate> CreateTemporalDate(
-    Isolate* isolate, const DateRecord& date, Handle<JSReceiver> calendar) {
+MaybeDirectHandle<JSTemporalPlainDate> CreateTemporalDate(
+    Isolate* isolate, const DateRecord& date, DirectHandle<JSReceiver> calendar) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalDate(isolate, CONSTRUCTOR(plain_date),
                             CONSTRUCTOR(plain_date), date, calendar);
 }
 
 // #sec-temporal-createtemporaldatetime
-MaybeHandle<JSTemporalPlainDateTime> CreateTemporalDateTime(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    const DateTimeRecord& date_time, Handle<JSReceiver> calendar) {
+MaybeDirectHandle<JSTemporalPlainDateTime> CreateTemporalDateTime(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    const DateTimeRecord& date_time, DirectHandle<JSReceiver> calendar) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: isoYear, isoMonth, isoDay, hour, minute, second, millisecond,
   // microsecond, and nanosecond are integers.
@@ -755,9 +755,9 @@ MaybeHandle<JSTemporalPlainDateTime> CreateTemporalDateTime(
   return object;
 }
 
-MaybeHandle<JSTemporalPlainDateTime> CreateTemporalDateTimeDefaultTarget(
+MaybeDirectHandle<JSTemporalPlainDateTime> CreateTemporalDateTimeDefaultTarget(
     Isolate* isolate, const DateTimeRecord& date_time,
-    Handle<JSReceiver> calendar) {
+    DirectHandle<JSReceiver> calendar) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalDateTime(isolate, CONSTRUCTOR(plain_date_time),
                                 CONSTRUCTOR(plain_date_time), date_time,
@@ -768,9 +768,9 @@ MaybeHandle<JSTemporalPlainDateTime> CreateTemporalDateTimeDefaultTarget(
 
 namespace temporal {
 
-MaybeHandle<JSTemporalPlainDateTime> CreateTemporalDateTime(
+MaybeDirectHandle<JSTemporalPlainDateTime> CreateTemporalDateTime(
     Isolate* isolate, const DateTimeRecord& date_time,
-    Handle<JSReceiver> calendar) {
+    DirectHandle<JSReceiver> calendar) {
   return CreateTemporalDateTimeDefaultTarget(isolate, date_time, calendar);
 }
 
@@ -778,8 +778,8 @@ MaybeHandle<JSTemporalPlainDateTime> CreateTemporalDateTime(
 
 namespace {
 // #sec-temporal-createtemporaltime
-MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+MaybeDirectHandle<JSTemporalPlainTime> CreateTemporalTime(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
     const TimeRecord& time) {
   TEMPORAL_ENTER_FUNC();
   // 2. If ! IsValidTime(hour, minute, second, millisecond, microsecond,
@@ -788,7 +788,7 @@ MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
     THROW_INVALID_RANGE(JSTemporalPlainTime);
   }
 
-  Handle<JSTemporalCalendar> calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSTemporalCalendar> calendar = temporal::GetISO8601Calendar(isolate);
 
   // 4. Let object be ? OrdinaryCreateFromConstructor(newTarget,
   // "%Temporal.PlainTime.prototype%", « [[InitializedTemporalTime]],
@@ -817,7 +817,7 @@ MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
   return object;
 }
 
-MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(Isolate* isolate,
+MaybeDirectHandle<JSTemporalPlainTime> CreateTemporalTime(Isolate* isolate,
                                                     const TimeRecord& time) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalTime(isolate, CONSTRUCTOR(plain_time),
@@ -825,9 +825,9 @@ MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(Isolate* isolate,
 }
 
 // #sec-temporal-createtemporalmonthday
-MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    int32_t iso_month, int32_t iso_day, Handle<JSReceiver> calendar,
+MaybeDirectHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    int32_t iso_month, int32_t iso_day, DirectHandle<JSReceiver> calendar,
     int32_t reference_iso_year) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: isoMonth, isoDay, and referenceISOYear are integers.
@@ -864,18 +864,18 @@ MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
   return object;
 }
 
-MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
+MaybeDirectHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
     Isolate* isolate, int32_t iso_month, int32_t iso_day,
-    Handle<JSReceiver> calendar, int32_t reference_iso_year) {
+    DirectHandle<JSReceiver> calendar, int32_t reference_iso_year) {
   return CreateTemporalMonthDay(isolate, CONSTRUCTOR(plain_month_day),
                                 CONSTRUCTOR(plain_month_day), iso_month,
                                 iso_day, calendar, reference_iso_year);
 }
 
 // #sec-temporal-createtemporalyearmonth
-MaybeHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    int32_t iso_year, int32_t iso_month, Handle<JSReceiver> calendar,
+MaybeDirectHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    int32_t iso_year, int32_t iso_month, DirectHandle<JSReceiver> calendar,
     int32_t reference_iso_day) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: isoYear, isoMonth, and referenceISODay are integers.
@@ -909,9 +909,9 @@ MaybeHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
   return object;
 }
 
-MaybeHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
+MaybeDirectHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
     Isolate* isolate, int32_t iso_year, int32_t iso_month,
-    Handle<JSReceiver> calendar, int32_t reference_iso_day) {
+    DirectHandle<JSReceiver> calendar, int32_t reference_iso_day) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalYearMonth(isolate, CONSTRUCTOR(plain_year_month),
                                  CONSTRUCTOR(plain_year_month), iso_year,
@@ -919,10 +919,10 @@ MaybeHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
 }
 
 // #sec-temporal-createtemporalzoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> CreateTemporalZonedDateTime(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<BigInt> epoch_nanoseconds, Handle<JSReceiver> time_zone,
-    Handle<JSReceiver> calendar) {
+MaybeDirectHandle<JSTemporalZonedDateTime> CreateTemporalZonedDateTime(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<BigInt> epoch_nanoseconds, DirectHandle<JSReceiver> time_zone,
+    DirectHandle<JSReceiver> calendar) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: Type(epochNanoseconds) is BigInt.
   // 2. Assert: ! IsValidEpochNanoseconds(epochNanoseconds) is true.
@@ -946,9 +946,9 @@ MaybeHandle<JSTemporalZonedDateTime> CreateTemporalZonedDateTime(
   return object;
 }
 
-MaybeHandle<JSTemporalZonedDateTime> CreateTemporalZonedDateTime(
-    Isolate* isolate, Handle<BigInt> epoch_nanoseconds,
-    Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar) {
+MaybeDirectHandle<JSTemporalZonedDateTime> CreateTemporalZonedDateTime(
+    Isolate* isolate, DirectHandle<BigInt> epoch_nanoseconds,
+    DirectHandle<JSReceiver> time_zone, DirectHandle<JSReceiver> calendar) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalZonedDateTime(isolate, CONSTRUCTOR(zoned_date_time),
                                      CONSTRUCTOR(zoned_date_time),
@@ -1027,8 +1027,8 @@ Maybe<DurationRecord> DurationRecord::Create(
 
 namespace {
 // #sec-temporal-createtemporalduration
-MaybeHandle<JSTemporalDuration> CreateTemporalDuration(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+MaybeDirectHandle<JSTemporalDuration> CreateTemporalDuration(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
     const DurationRecord& duration) {
   TEMPORAL_ENTER_FUNC();
   Factory* factory = isolate->factory();
@@ -1045,23 +1045,23 @@ MaybeHandle<JSTemporalDuration> CreateTemporalDuration(
   // [[Years]], [[Months]], [[Weeks]], [[Days]], [[Hours]], [[Minutes]],
   // [[Seconds]], [[Milliseconds]], [[Microseconds]], [[Nanoseconds]] »).
   const TimeDurationRecord& time_duration = duration.time_duration;
-  Handle<Object> years = factory->NewNumber(NormalizeMinusZero(duration.years));
-  Handle<Object> months =
+  DirectHandle<Object> years = factory->NewNumber(NormalizeMinusZero(duration.years));
+  DirectHandle<Object> months =
       factory->NewNumber(NormalizeMinusZero(duration.months));
-  Handle<Object> weeks = factory->NewNumber(NormalizeMinusZero(duration.weeks));
-  Handle<Object> days =
+  DirectHandle<Object> weeks = factory->NewNumber(NormalizeMinusZero(duration.weeks));
+  DirectHandle<Object> days =
       factory->NewNumber(NormalizeMinusZero(time_duration.days));
-  Handle<Object> hours =
+  DirectHandle<Object> hours =
       factory->NewNumber(NormalizeMinusZero(time_duration.hours));
-  Handle<Object> minutes =
+  DirectHandle<Object> minutes =
       factory->NewNumber(NormalizeMinusZero(time_duration.minutes));
-  Handle<Object> seconds =
+  DirectHandle<Object> seconds =
       factory->NewNumber(NormalizeMinusZero(time_duration.seconds));
-  Handle<Object> milliseconds =
+  DirectHandle<Object> milliseconds =
       factory->NewNumber(NormalizeMinusZero(time_duration.milliseconds));
-  Handle<Object> microseconds =
+  DirectHandle<Object> microseconds =
       factory->NewNumber(NormalizeMinusZero(time_duration.microseconds));
-  Handle<Object> nanoseconds =
+  DirectHandle<Object> nanoseconds =
       factory->NewNumber(NormalizeMinusZero(time_duration.nanoseconds));
   ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
                                    JSTemporalDuration)
@@ -1089,7 +1089,7 @@ MaybeHandle<JSTemporalDuration> CreateTemporalDuration(
   return object;
 }
 
-MaybeHandle<JSTemporalDuration> CreateTemporalDuration(
+MaybeDirectHandle<JSTemporalDuration> CreateTemporalDuration(
     Isolate* isolate, const DurationRecord& duration) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalDuration(isolate, CONSTRUCTOR(duration),
@@ -1101,9 +1101,9 @@ MaybeHandle<JSTemporalDuration> CreateTemporalDuration(
 namespace temporal {
 
 // #sec-temporal-createtemporalinstant
-MaybeHandle<JSTemporalInstant> CreateTemporalInstant(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<BigInt> epoch_nanoseconds) {
+MaybeDirectHandle<JSTemporalInstant> CreateTemporalInstant(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<BigInt> epoch_nanoseconds) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: Type(epochNanoseconds) is BigInt.
   // 2. Assert: ! IsValidEpochNanoseconds(epochNanoseconds) is true.
@@ -1119,8 +1119,8 @@ MaybeHandle<JSTemporalInstant> CreateTemporalInstant(
   return object;
 }
 
-MaybeHandle<JSTemporalInstant> CreateTemporalInstant(
-    Isolate* isolate, Handle<BigInt> epoch_nanoseconds) {
+MaybeDirectHandle<JSTemporalInstant> CreateTemporalInstant(
+    Isolate* isolate, DirectHandle<BigInt> epoch_nanoseconds) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalInstant(isolate, CONSTRUCTOR(instant),
                                CONSTRUCTOR(instant), epoch_nanoseconds);
@@ -1130,8 +1130,8 @@ MaybeHandle<JSTemporalInstant> CreateTemporalInstant(
 
 namespace {
 
-MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZoneFromIndex(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+MaybeDirectHandle<JSTemporalTimeZone> CreateTemporalTimeZoneFromIndex(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
     int32_t index) {
   TEMPORAL_ENTER_FUNC();
   ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
@@ -1144,26 +1144,26 @@ MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZoneFromIndex(
   return object;
 }
 
-Handle<JSTemporalTimeZone> CreateTemporalTimeZoneUTC(
-    Isolate* isolate, Handle<JSFunction> target,
-    Handle<HeapObject> new_target) {
+DirectHandle<JSTemporalTimeZone> CreateTemporalTimeZoneUTC(
+    Isolate* isolate, DirectHandle<JSFunction> target,
+    DirectHandle<HeapObject> new_target) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalTimeZoneFromIndex(isolate, target, new_target, 0)
       .ToHandleChecked();
 }
 
-Handle<JSTemporalTimeZone> CreateTemporalTimeZoneUTC(Isolate* isolate) {
+DirectHandle<JSTemporalTimeZone> CreateTemporalTimeZoneUTC(Isolate* isolate) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalTimeZoneUTC(isolate, CONSTRUCTOR(time_zone),
                                    CONSTRUCTOR(time_zone));
 }
 
-bool IsUTC(Isolate* isolate, Handle<String> time_zone);
+bool IsUTC(Isolate* isolate, DirectHandle<String> time_zone);
 
 // #sec-temporal-createtemporaltimezone
-MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<String> identifier) {
+MaybeDirectHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<String> identifier) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. If newTarget is not present, set it to %Temporal.TimeZone%.
@@ -1212,8 +1212,8 @@ MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
   // 6. Return object.
 }
 
-MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZoneDefaultTarget(
-    Isolate* isolate, Handle<String> identifier) {
+MaybeDirectHandle<JSTemporalTimeZone> CreateTemporalTimeZoneDefaultTarget(
+    Isolate* isolate, DirectHandle<String> identifier) {
   TEMPORAL_ENTER_FUNC();
   return CreateTemporalTimeZone(isolate, CONSTRUCTOR(time_zone),
                                 CONSTRUCTOR(time_zone), identifier);
@@ -1222,8 +1222,8 @@ MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZoneDefaultTarget(
 }  // namespace
 
 namespace temporal {
-MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
-    Isolate* isolate, Handle<String> identifier) {
+MaybeDirectHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
+    Isolate* isolate, DirectHandle<String> identifier) {
   return CreateTemporalTimeZoneDefaultTarget(isolate, identifier);
 }
 }  // namespace temporal
@@ -1231,31 +1231,31 @@ MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
 namespace {
 
 // #sec-temporal-systeminstant
-Handle<JSTemporalInstant> SystemInstant(Isolate* isolate) {
+DirectHandle<JSTemporalInstant> SystemInstant(Isolate* isolate) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let ns be ! SystemUTCEpochNanoseconds().
-  Handle<BigInt> ns = SystemUTCEpochNanoseconds(isolate);
+  DirectHandle<BigInt> ns = SystemUTCEpochNanoseconds(isolate);
   // 2. Return ? CreateTemporalInstant(ns).
   return temporal::CreateTemporalInstant(isolate, ns).ToHandleChecked();
 }
 
 // #sec-temporal-systemtimezone
-Handle<JSTemporalTimeZone> SystemTimeZone(Isolate* isolate) {
+DirectHandle<JSTemporalTimeZone> SystemTimeZone(Isolate* isolate) {
   TEMPORAL_ENTER_FUNC();
-  Handle<String> default_time_zone = DefaultTimeZone(isolate);
+  DirectHandle<String> default_time_zone = DefaultTimeZone(isolate);
   return temporal::CreateTemporalTimeZone(isolate, default_time_zone)
       .ToHandleChecked();
 }
 
 DateTimeRecord GetISOPartsFromEpoch(Isolate* isolate,
-                                    Handle<BigInt> epoch_nanoseconds) {
+                                    DirectHandle<BigInt> epoch_nanoseconds) {
   TEMPORAL_ENTER_FUNC();
   DateTimeRecord result;
   // 1. Assert: ! IsValidEpochNanoseconds(ℤ(epochNanoseconds)) is true.
   DCHECK(IsValidEpochNanoseconds(isolate, epoch_nanoseconds));
   // 2. Let remainderNs be epochNanoseconds modulo 10^6.
-  Handle<BigInt> million = BigInt::FromUint64(isolate, 1000000);
-  Handle<BigInt> remainder_ns =
+  DirectHandle<BigInt> million = BigInt::FromUint64(isolate, 1000000);
+  DirectHandle<BigInt> remainder_ns =
       BigInt::Remainder(isolate, epoch_nanoseconds, million).ToHandleChecked();
   // Need to do some remainder magic to negative remainder.
   if (remainder_ns->IsNegative()) {
@@ -1365,7 +1365,7 @@ double RoundTowardsZero(double x) {
 }
 
 // #sec-temporal-temporaldurationtostring
-Handle<String> TemporalDurationToString(Isolate* isolate,
+DirectHandle<String> TemporalDurationToString(Isolate* isolate,
                                         const DurationRecord& duration,
                                         Precision precision) {
   IncrementalStringBuilder builder(isolate);
@@ -1626,7 +1626,7 @@ void FormatSecondsStringPart(IncrementalStringBuilder* builder, int32_t second,
 }
 
 // #sec-temporal-temporaltimetostring
-Handle<String> TemporalTimeToString(Isolate* isolate, const TimeRecord& time,
+DirectHandle<String> TemporalTimeToString(Isolate* isolate, const TimeRecord& time,
                                     Precision precision) {
   // 1. Assert: hour, minute, second, millisecond, microsecond and nanosecond
   // are integers.
@@ -1645,8 +1645,8 @@ Handle<String> TemporalTimeToString(Isolate* isolate, const TimeRecord& time,
   return builder.Finish().ToHandleChecked();
 }
 
-Handle<String> TemporalTimeToString(Isolate* isolate,
-                                    Handle<JSTemporalPlainTime> temporal_time,
+DirectHandle<String> TemporalTimeToString(Isolate* isolate,
+                                    DirectHandle<JSTemporalPlainTime> temporal_time,
                                     Precision precision) {
   return TemporalTimeToString(
       isolate,
@@ -1659,9 +1659,9 @@ Handle<String> TemporalTimeToString(Isolate* isolate,
 }  // namespace
 
 namespace temporal {
-MaybeHandle<JSTemporalPlainDateTime> BuiltinTimeZoneGetPlainDateTimeFor(
-    Isolate* isolate, Handle<JSReceiver> time_zone,
-    Handle<JSTemporalInstant> instant, Handle<JSReceiver> calendar,
+MaybeDirectHandle<JSTemporalPlainDateTime> BuiltinTimeZoneGetPlainDateTimeFor(
+    Isolate* isolate, DirectHandle<JSReceiver> time_zone,
+    DirectHandle<JSTemporalInstant> instant, DirectHandle<JSReceiver> calendar,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let offsetNanoseconds be ? GetOffsetNanosecondsFor(timeZone, instant).
@@ -1669,7 +1669,7 @@ MaybeHandle<JSTemporalPlainDateTime> BuiltinTimeZoneGetPlainDateTimeFor(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_nanoseconds,
       GetOffsetNanosecondsFor(isolate, time_zone, instant, method_name),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
   // 2. Let result be ! GetISOPartsFromEpoch(instant.[[Nanoseconds]]).
   DateTimeRecord result =
       GetISOPartsFromEpoch(isolate, handle(instant->nanoseconds(), isolate));
@@ -1704,13 +1704,13 @@ MaybeHandle<JSTemporalPlainDateTime> BuiltinTimeZoneGetPlainDateTimeFor(
 
 namespace {
 // #sec-temporal-getpossibleinstantsfor
-MaybeHandle<FixedArray> GetPossibleInstantsFor(Isolate* isolate,
-                                               Handle<JSReceiver> time_zone,
-                                               Handle<Object> date_time) {
+MaybeDirectHandle<FixedArray> GetPossibleInstantsFor(Isolate* isolate,
+                                               DirectHandle<JSReceiver> time_zone,
+                                               DirectHandle<Object> date_time) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let possibleInstants be ? Invoke(timeZone, "getPossibleInstantsFor", «
   // dateTime »).
-  Handle<Object> function;
+  DirectHandle<Object> function;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, function,
       Object::GetProperty(isolate, time_zone,
@@ -1723,7 +1723,7 @@ MaybeHandle<FixedArray> GetPossibleInstantsFor(Isolate* isolate,
                      isolate->factory()->getPossibleInstantsFor_string()),
         FixedArray);
   }
-  Handle<Object> possible_instants;
+  DirectHandle<Object> possible_instants;
   {
     Handle<Object> argv[] = {date_time};
     ASSIGN_RETURN_ON_EXCEPTION(
@@ -1745,19 +1745,19 @@ MaybeHandle<FixedArray> GetPossibleInstantsFor(Isolate* isolate,
   }
   DCHECK(IsFixedArray(*possible_instants));
   // 7. Return list.
-  return Handle<FixedArray>::cast(possible_instants);
+  return DirectHandle<FixedArray>::cast(possible_instants);
 }
 
 // #sec-temporal-disambiguatepossibleinstants
-MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
-    Isolate* isolate, Handle<FixedArray> possible_instants,
-    Handle<JSReceiver> time_zone, Handle<Object> date_time_obj,
+MaybeDirectHandle<JSTemporalInstant> DisambiguatePossibleInstants(
+    Isolate* isolate, DirectHandle<FixedArray> possible_instants,
+    DirectHandle<JSReceiver> time_zone, DirectHandle<Object> date_time_obj,
     Disambiguation disambiguation, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: dateTime has an [[InitializedTemporalDateTime]] internal slot.
   DCHECK(IsJSTemporalPlainDateTime(*date_time_obj));
-  Handle<JSTemporalPlainDateTime> date_time =
-      Handle<JSTemporalPlainDateTime>::cast(date_time_obj);
+  DirectHandle<JSTemporalPlainDateTime> date_time =
+      DirectHandle<JSTemporalPlainDateTime>::cast(date_time_obj);
 
   // 2. Let n be possibleInstants's length.
   int32_t n = possible_instants->length();
@@ -1765,9 +1765,9 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
   // 3. If n = 1, then
   if (n == 1) {
     // a. Return possibleInstants[0].
-    Handle<Object> ret_obj = FixedArray::get(*possible_instants, 0, isolate);
+    DirectHandle<Object> ret_obj = FixedArray::get(*possible_instants, 0, isolate);
     DCHECK(IsJSTemporalInstant(*ret_obj));
-    return Handle<JSTemporalInstant>::cast(ret_obj);
+    return DirectHandle<JSTemporalInstant>::cast(ret_obj);
   }
   // 4. If n ≠ 0, then
   if (n != 0) {
@@ -1775,17 +1775,17 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
     if (disambiguation == Disambiguation::kEarlier ||
         disambiguation == Disambiguation::kCompatible) {
       // i. Return possibleInstants[0].
-      Handle<Object> ret_obj = FixedArray::get(*possible_instants, 0, isolate);
+      DirectHandle<Object> ret_obj = FixedArray::get(*possible_instants, 0, isolate);
       DCHECK(IsJSTemporalInstant(*ret_obj));
-      return Handle<JSTemporalInstant>::cast(ret_obj);
+      return DirectHandle<JSTemporalInstant>::cast(ret_obj);
     }
     // b. If disambiguation is "later", then
     if (disambiguation == Disambiguation::kLater) {
       // i. Return possibleInstants[n − 1].
-      Handle<Object> ret_obj =
+      DirectHandle<Object> ret_obj =
           FixedArray::get(*possible_instants, n - 1, isolate);
       DCHECK(IsJSTemporalInstant(*ret_obj));
-      return Handle<JSTemporalInstant>::cast(ret_obj);
+      return DirectHandle<JSTemporalInstant>::cast(ret_obj);
     }
     // c. Assert: disambiguation is "reject".
     DCHECK_EQ(disambiguation, Disambiguation::kReject);
@@ -1806,7 +1806,7 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
   // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
   // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
   // dateTime.[[ISONanosecond]]).
-  Handle<BigInt> epoch_nanoseconds = GetEpochFromISOParts(
+  DirectHandle<BigInt> epoch_nanoseconds = GetEpochFromISOParts(
       isolate,
       {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
        {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
@@ -1814,8 +1814,8 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
         date_time->iso_nanosecond()}});
 
   // 8. Let dayBeforeNs be epochNanoseconds - ℤ(nsPerDay).
-  Handle<BigInt> one_day_in_ns = BigInt::FromUint64(isolate, 86400000000000ULL);
-  Handle<BigInt> day_before_ns =
+  DirectHandle<BigInt> one_day_in_ns = BigInt::FromUint64(isolate, 86400000000000ULL);
+  DirectHandle<BigInt> day_before_ns =
       BigInt::Subtract(isolate, epoch_nanoseconds, one_day_in_ns)
           .ToHandleChecked();
   // 9. If ! IsValidEpochNanoseconds(dayBeforeNs) is false, throw a RangeError
@@ -1825,10 +1825,10 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
                     JSTemporalInstant);
   }
   // 10. Let dayBefore be ! CreateTemporalInstant(dayBeforeNs).
-  Handle<JSTemporalInstant> day_before =
+  DirectHandle<JSTemporalInstant> day_before =
       temporal::CreateTemporalInstant(isolate, day_before_ns).ToHandleChecked();
   // 11. Let dayAfterNs be epochNanoseconds + ℤ(nsPerDay).
-  Handle<BigInt> day_after_ns =
+  DirectHandle<BigInt> day_after_ns =
       BigInt::Add(isolate, epoch_nanoseconds, one_day_in_ns).ToHandleChecked();
   // 12. If ! IsValidEpochNanoseconds(dayAfterNs) is false, throw a RangeError
   // exception.
@@ -1837,20 +1837,20 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
                     JSTemporalInstant);
   }
   // 13. Let dayAfter be ! CreateTemporalInstant(dayAfterNs).
-  Handle<JSTemporalInstant> day_after =
+  DirectHandle<JSTemporalInstant> day_after =
       temporal::CreateTemporalInstant(isolate, day_after_ns).ToHandleChecked();
   // 10. Let offsetBefore be ? GetOffsetNanosecondsFor(timeZone, dayBefore).
   int64_t offset_before;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_before,
       GetOffsetNanosecondsFor(isolate, time_zone, day_before, method_name),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
   // 11. Let offsetAfter be ? GetOffsetNanosecondsFor(timeZone, dayAfter).
   int64_t offset_after;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_after,
       GetOffsetNanosecondsFor(isolate, time_zone, day_after, method_name),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
 
   // 12. Let nanoseconds be offsetAfter − offsetBefore.
   double nanoseconds = offset_after - offset_before;
@@ -1877,13 +1877,13 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
             handle(date_time->calendar(), isolate),
             {0, 0, 0, {0, 0, 0, 0, 0, 0, -nanoseconds}},
             isolate->factory()->undefined_value()),
-        Handle<JSTemporalInstant>());
+        DirectHandle<JSTemporalInstant>());
     // See https://github.com/tc39/proposal-temporal/issues/1816
     // b. Let earlierDateTime be ? CreateTemporalDateTime(earlier.[[Year]],
     // earlier.[[Month]], earlier.[[Day]], earlier.[[Hour]], earlier.[[Minute]],
     // earlier.[[Second]], earlier.[[Millisecond]], earlier.[[Microsecond]],
     // earlier.[[Nanosecond]], dateTime.[[Calendar]]).
-    Handle<JSTemporalPlainDateTime> earlier_date_time;
+    DirectHandle<JSTemporalPlainDateTime> earlier_date_time;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, earlier_date_time,
         temporal::CreateTemporalDateTime(
@@ -1903,9 +1903,9 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
                       JSTemporalInstant);
     }
     // e. Return possibleInstants[0].
-    Handle<Object> ret_obj = FixedArray::get(*possible_instants, 0, isolate);
+    DirectHandle<Object> ret_obj = FixedArray::get(*possible_instants, 0, isolate);
     DCHECK(IsJSTemporalInstant(*ret_obj));
-    return Handle<JSTemporalInstant>::cast(ret_obj);
+    return DirectHandle<JSTemporalInstant>::cast(ret_obj);
   }
   // 14. Assert: disambiguation is "compatible" or "later".
   DCHECK(disambiguation == Disambiguation::kCompatible ||
@@ -1927,7 +1927,7 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
                   handle(date_time->calendar(), isolate),
                   {0, 0, 0, {0, 0, 0, 0, 0, 0, nanoseconds}},
                   isolate->factory()->undefined_value()),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
 
   // See https://github.com/tc39/proposal-temporal/issues/1816
   // 16. Let laterDateTime be ? CreateTemporalDateTime(later.[[Year]],
@@ -1935,7 +1935,7 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
   // later.[[Second]], later.[[Millisecond]], later.[[Microsecond]],
   // later.[[Nanosecond]], dateTime.[[Calendar]]).
 
-  Handle<JSTemporalPlainDateTime> later_date_time;
+  DirectHandle<JSTemporalPlainDateTime> later_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, later_date_time,
       temporal::CreateTemporalDateTime(isolate, later,
@@ -1955,14 +1955,14 @@ MaybeHandle<JSTemporalInstant> DisambiguatePossibleInstants(
                     JSTemporalInstant);
   }
   // 20. Return possibleInstants[n − 1].
-  Handle<Object> ret_obj = FixedArray::get(*possible_instants, n - 1, isolate);
+  DirectHandle<Object> ret_obj = FixedArray::get(*possible_instants, n - 1, isolate);
   DCHECK(IsJSTemporalInstant(*ret_obj));
-  return Handle<JSTemporalInstant>::cast(ret_obj);
+  return DirectHandle<JSTemporalInstant>::cast(ret_obj);
 }
 
 // #sec-temporal-gettemporalcalendarwithisodefault
-MaybeHandle<JSReceiver> GetTemporalCalendarWithISODefault(
-    Isolate* isolate, Handle<JSReceiver> item, const char* method_name) {
+MaybeDirectHandle<JSReceiver> GetTemporalCalendarWithISODefault(
+    Isolate* isolate, DirectHandle<JSReceiver> item, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   Factory* factory = isolate->factory();
@@ -1972,30 +1972,30 @@ MaybeHandle<JSReceiver> GetTemporalCalendarWithISODefault(
   // [[InitializedTemporalZonedDateTime]] internal slot, then a. Return
   // item.[[Calendar]].
   if (IsJSTemporalPlainDate(*item)) {
-    return handle(Handle<JSTemporalPlainDate>::cast(item)->calendar(), isolate);
+    return handle(DirectHandle<JSTemporalPlainDate>::cast(item)->calendar(), isolate);
   }
   if (IsJSTemporalPlainDateTime(*item)) {
-    return handle(Handle<JSTemporalPlainDateTime>::cast(item)->calendar(),
+    return handle(DirectHandle<JSTemporalPlainDateTime>::cast(item)->calendar(),
                   isolate);
   }
   if (IsJSTemporalPlainMonthDay(*item)) {
-    return handle(Handle<JSTemporalPlainMonthDay>::cast(item)->calendar(),
+    return handle(DirectHandle<JSTemporalPlainMonthDay>::cast(item)->calendar(),
                   isolate);
   }
   if (IsJSTemporalPlainTime(*item)) {
-    return handle(Handle<JSTemporalPlainTime>::cast(item)->calendar(), isolate);
+    return handle(DirectHandle<JSTemporalPlainTime>::cast(item)->calendar(), isolate);
   }
   if (IsJSTemporalPlainYearMonth(*item)) {
-    return handle(Handle<JSTemporalPlainYearMonth>::cast(item)->calendar(),
+    return handle(DirectHandle<JSTemporalPlainYearMonth>::cast(item)->calendar(),
                   isolate);
   }
   if (IsJSTemporalZonedDateTime(*item)) {
-    return handle(Handle<JSTemporalZonedDateTime>::cast(item)->calendar(),
+    return handle(DirectHandle<JSTemporalZonedDateTime>::cast(item)->calendar(),
                   isolate);
   }
 
   // 2. Let calendar be ? Get(item, "calendar").
-  Handle<Object> calendar;
+  DirectHandle<Object> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       JSReceiver::GetProperty(isolate, item, factory->calendar_string()),
@@ -2015,23 +2015,23 @@ enum class RequiredFields {
 // The common part of PrepareTemporalFields and PreparePartialTemporalFields
 // #sec-temporal-preparetemporalfields
 // #sec-temporal-preparepartialtemporalfields
-V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> PrepareTemporalFieldsOrPartial(
-    Isolate* isolate, Handle<JSReceiver> fields, Handle<FixedArray> field_names,
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSReceiver> PrepareTemporalFieldsOrPartial(
+    Isolate* isolate, DirectHandle<JSReceiver> fields, DirectHandle<FixedArray> field_names,
     RequiredFields required, bool partial) {
   TEMPORAL_ENTER_FUNC();
 
   Factory* factory = isolate->factory();
   // 1. Let result be OrdinaryObjectCreate(null).
-  Handle<JSReceiver> result = isolate->factory()->NewJSObjectWithNullProto();
+  DirectHandle<JSReceiver> result = isolate->factory()->NewJSObjectWithNullProto();
   // 2. Let any be false.
   bool any = false;
   // 3. For each value property of fieldNames, do
   int length = field_names->length();
   for (int i = 0; i < length; i++) {
-    Handle<Object> property_obj = Handle<Object>(field_names->get(i), isolate);
-    Handle<String> property = Handle<String>::cast(property_obj);
+    DirectHandle<Object> property_obj = DirectHandle<Object>(field_names->get(i), isolate);
+    DirectHandle<String> property = DirectHandle<String>::cast(property_obj);
     // a. Let value be ? Get(fields, property).
-    Handle<Object> value;
+    DirectHandle<Object> value;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, value, JSReceiver::GetProperty(isolate, fields, property),
         JSObject);
@@ -2066,7 +2066,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> PrepareTemporalFieldsOrPartial(
           String::Equals(isolate, property, factory->millisecond_string()) ||
           String::Equals(isolate, property, factory->microsecond_string()) ||
           String::Equals(isolate, property, factory->nanosecond_string())) {
-        value = Handle<Object>(Smi::zero(), isolate);
+        value = DirectHandle<Object>(Smi::zero(), isolate);
       }
     } else {
       // For both PrepareTemporalFields and PreparePartialTemporalFields
@@ -2122,8 +2122,8 @@ V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> PrepareTemporalFieldsOrPartial(
 }
 
 // #sec-temporal-preparetemporalfields
-V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> PrepareTemporalFields(
-    Isolate* isolate, Handle<JSReceiver> fields, Handle<FixedArray> field_names,
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSReceiver> PrepareTemporalFields(
+    Isolate* isolate, DirectHandle<JSReceiver> fields, DirectHandle<FixedArray> field_names,
     RequiredFields required) {
   TEMPORAL_ENTER_FUNC();
 
@@ -2132,9 +2132,9 @@ V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> PrepareTemporalFields(
 }
 
 // #sec-temporal-preparepartialtemporalfields
-V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> PreparePartialTemporalFields(
-    Isolate* isolate, Handle<JSReceiver> fields,
-    Handle<FixedArray> field_names) {
+V8_WARN_UNUSED_RESULT MaybeDirectHandle<JSReceiver> PreparePartialTemporalFields(
+    Isolate* isolate, DirectHandle<JSReceiver> fields,
+    DirectHandle<FixedArray> field_names) {
   TEMPORAL_ENTER_FUNC();
 
   return PrepareTemporalFieldsOrPartial(isolate, fields, field_names,
@@ -2143,10 +2143,10 @@ V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> PreparePartialTemporalFields(
 
 // Template for DateFromFields, YearMonthFromFields, and MonthDayFromFields
 template <typename T>
-MaybeHandle<T> FromFields(Isolate* isolate, Handle<JSReceiver> calendar,
-                          Handle<JSReceiver> fields, Handle<Object> options,
-                          Handle<String> property, InstanceType type) {
-  Handle<Object> function;
+MaybeDirectHandle<T> FromFields(Isolate* isolate, DirectHandle<JSReceiver> calendar,
+                          DirectHandle<JSReceiver> fields, DirectHandle<Object> options,
+                          DirectHandle<String> property, InstanceType type) {
+  DirectHandle<Object> function;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, function, Object::GetProperty(isolate, calendar, property), T);
   if (!IsCallable(*function)) {
@@ -2155,7 +2155,7 @@ MaybeHandle<T> FromFields(Isolate* isolate, Handle<JSReceiver> calendar,
                     T);
   }
   Handle<Object> argv[] = {fields, options};
-  Handle<Object> result;
+  DirectHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result, Execution::Call(isolate, function, calendar, 2, argv),
       T);
@@ -2163,53 +2163,53 @@ MaybeHandle<T> FromFields(Isolate* isolate, Handle<JSReceiver> calendar,
       HeapObject::cast(*result)->map()->instance_type() != type) {
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(), T);
   }
-  return Handle<T>::cast(result);
+  return DirectHandle<T>::cast(result);
 }
 
 // #sec-temporal-datefromfields
-MaybeHandle<JSTemporalPlainDate> DateFromFields(Isolate* isolate,
-                                                Handle<JSReceiver> calendar,
-                                                Handle<JSReceiver> fields,
-                                                Handle<Object> options) {
+MaybeDirectHandle<JSTemporalPlainDate> DateFromFields(Isolate* isolate,
+                                                DirectHandle<JSReceiver> calendar,
+                                                DirectHandle<JSReceiver> fields,
+                                                DirectHandle<Object> options) {
   return FromFields<JSTemporalPlainDate>(
       isolate, calendar, fields, options,
       isolate->factory()->dateFromFields_string(), JS_TEMPORAL_PLAIN_DATE_TYPE);
 }
 
 // #sec-temporal-yearmonthfromfields
-MaybeHandle<JSTemporalPlainYearMonth> YearMonthFromFields(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> YearMonthFromFields(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<JSReceiver> fields,
+    DirectHandle<Object> options) {
   return FromFields<JSTemporalPlainYearMonth>(
       isolate, calendar, fields, options,
       isolate->factory()->yearMonthFromFields_string(),
       JS_TEMPORAL_PLAIN_YEAR_MONTH_TYPE);
 }
-MaybeHandle<JSTemporalPlainYearMonth> YearMonthFromFields(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> YearMonthFromFields(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<JSReceiver> fields) {
   // 1. If options is not present, set options to undefined.
   return YearMonthFromFields(isolate, calendar, fields,
                              isolate->factory()->undefined_value());
 }
 
 // #sec-temporal-monthdayfromfields
-MaybeHandle<JSTemporalPlainMonthDay> MonthDayFromFields(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> MonthDayFromFields(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<JSReceiver> fields,
+    DirectHandle<Object> options) {
   return FromFields<JSTemporalPlainMonthDay>(
       isolate, calendar, fields, options,
       isolate->factory()->monthDayFromFields_string(),
       JS_TEMPORAL_PLAIN_MONTH_DAY_TYPE);
 }
-MaybeHandle<JSTemporalPlainMonthDay> MonthDayFromFields(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> MonthDayFromFields(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<JSReceiver> fields) {
   // 1. If options is not present, set options to undefined.
   return MonthDayFromFields(isolate, calendar, fields,
                             isolate->factory()->undefined_value());
 }
 
 // #sec-temporal-totemporaloverflow
-Maybe<ShowOverflow> ToTemporalOverflow(Isolate* isolate, Handle<Object> options,
+Maybe<ShowOverflow> ToTemporalOverflow(Isolate* isolate, DirectHandle<Object> options,
                                        const char* method_name) {
   // 1. If options is undefined, return "constrain".
   if (IsUndefined(*options)) return Just(ShowOverflow::kConstrain);
@@ -2217,14 +2217,14 @@ Maybe<ShowOverflow> ToTemporalOverflow(Isolate* isolate, Handle<Object> options,
   // 2. Return ? GetOption(options, "overflow", « String », « "constrain",
   // "reject" », "constrain").
   return GetStringOption<ShowOverflow>(
-      isolate, Handle<JSReceiver>::cast(options), "overflow", method_name,
+      isolate, DirectHandle<JSReceiver>::cast(options), "overflow", method_name,
       {"constrain", "reject"},
       {ShowOverflow::kConstrain, ShowOverflow::kReject},
       ShowOverflow::kConstrain);
 }
 
 // #sec-temporal-totemporaloffset
-Maybe<Offset> ToTemporalOffset(Isolate* isolate, Handle<Object> options,
+Maybe<Offset> ToTemporalOffset(Isolate* isolate, DirectHandle<Object> options,
                                Offset fallback, const char* method_name) {
   // 1. If options is undefined, return fallback.
   if (IsUndefined(*options)) return Just(fallback);
@@ -2233,7 +2233,7 @@ Maybe<Offset> ToTemporalOffset(Isolate* isolate, Handle<Object> options,
   // 2. Return ? GetOption(options, "offset", « String », « "prefer", "use",
   // "ignore", "reject" », fallback).
   return GetStringOption<Offset>(
-      isolate, Handle<JSReceiver>::cast(options), "offset", method_name,
+      isolate, DirectHandle<JSReceiver>::cast(options), "offset", method_name,
       {"prefer", "use", "ignore", "reject"},
       {Offset::kPrefer, Offset::kUse, Offset::kIgnore, Offset::kReject},
       fallback);
@@ -2241,7 +2241,7 @@ Maybe<Offset> ToTemporalOffset(Isolate* isolate, Handle<Object> options,
 
 // #sec-temporal-totemporaldisambiguation
 Maybe<Disambiguation> ToTemporalDisambiguation(Isolate* isolate,
-                                               Handle<Object> options,
+                                               DirectHandle<Object> options,
                                                const char* method_name) {
   // 1. If options is undefined, return "compatible".
   if (IsUndefined(*options)) return Just(Disambiguation::kCompatible);
@@ -2249,7 +2249,7 @@ Maybe<Disambiguation> ToTemporalDisambiguation(Isolate* isolate,
   // 2. Return ? GetOption(options, "disambiguation", « String », «
   // "compatible", "earlier", "later", "reject" », "compatible").
   return GetStringOption<Disambiguation>(
-      isolate, Handle<JSReceiver>::cast(options), "disambiguation", method_name,
+      isolate, DirectHandle<JSReceiver>::cast(options), "disambiguation", method_name,
       {"compatible", "earlier", "later", "reject"},
       {Disambiguation::kCompatible, Disambiguation::kEarlier,
        Disambiguation::kLater, Disambiguation::kReject},
@@ -2257,14 +2257,14 @@ Maybe<Disambiguation> ToTemporalDisambiguation(Isolate* isolate,
 }
 
 // #sec-temporal-builtintimezonegetinstantfor
-MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
-    Isolate* isolate, Handle<JSReceiver> time_zone,
-    Handle<JSTemporalPlainDateTime> date_time, Disambiguation disambiguation,
+MaybeDirectHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
+    Isolate* isolate, DirectHandle<JSReceiver> time_zone,
+    DirectHandle<JSTemporalPlainDateTime> date_time, Disambiguation disambiguation,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: dateTime has an [[InitializedTemporalDateTime]] internal slot.
   // 2. Let possibleInstants be ? GetPossibleInstantsFor(timeZone, dateTime).
-  Handle<FixedArray> possible_instants;
+  DirectHandle<FixedArray> possible_instants;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, possible_instants,
       GetPossibleInstantsFor(isolate, time_zone, date_time), JSTemporalInstant);
@@ -2275,8 +2275,8 @@ MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
 }
 
 // #sec-temporal-totemporalinstant
-MaybeHandle<JSTemporalInstant> ToTemporalInstant(Isolate* isolate,
-                                                 Handle<Object> item,
+MaybeDirectHandle<JSTemporalInstant> ToTemporalInstant(Isolate* isolate,
+                                                 DirectHandle<Object> item,
                                                  const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -2284,23 +2284,23 @@ MaybeHandle<JSTemporalInstant> ToTemporalInstant(Isolate* isolate,
   // a. If item has an [[InitializedTemporalInstant]] internal slot, then
   if (IsJSTemporalInstant(*item)) {
     // i. Return item.
-    return Handle<JSTemporalInstant>::cast(item);
+    return DirectHandle<JSTemporalInstant>::cast(item);
   }
   // b. If item has an [[InitializedTemporalZonedDateTime]] internal slot, then
   if (IsJSTemporalZonedDateTime(*item)) {
     // i. Return ! CreateTemporalInstant(item.[[Nanoseconds]]).
-    Handle<BigInt> nanoseconds =
+    DirectHandle<BigInt> nanoseconds =
         handle(JSTemporalZonedDateTime::cast(*item)->nanoseconds(), isolate);
     return temporal::CreateTemporalInstant(isolate, nanoseconds)
         .ToHandleChecked();
   }
   // 2. Let string be ? ToString(item).
-  Handle<String> string;
+  DirectHandle<String> string;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, string, Object::ToString(isolate, item),
                              JSTemporalInstant);
 
   // 3. Let epochNanoseconds be ? ParseTemporalInstant(string).
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, epoch_nanoseconds,
                              ParseTemporalInstant(isolate, string),
                              JSTemporalInstant);
@@ -2313,8 +2313,8 @@ MaybeHandle<JSTemporalInstant> ToTemporalInstant(Isolate* isolate,
 
 namespace temporal {
 // #sec-temporal-totemporalcalendar
-MaybeHandle<JSReceiver> ToTemporalCalendar(
-    Isolate* isolate, Handle<Object> temporal_calendar_like,
+MaybeDirectHandle<JSReceiver> ToTemporalCalendar(
+    Isolate* isolate, DirectHandle<Object> temporal_calendar_like,
     const char* method_name) {
   Factory* factory = isolate->factory();
   // 1.If Type(temporalCalendarLike) is Object, then
@@ -2327,7 +2327,7 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
 
 #define EXTRACT_CALENDAR(T, obj)                                          \
   if (IsJSTemporal##T(*obj)) {                                            \
-    return handle(Handle<JSTemporal##T>::cast(obj)->calendar(), isolate); \
+    return handle(DirectHandle<JSTemporal##T>::cast(obj)->calendar(), isolate); \
   }
 
     EXTRACT_CALENDAR(PlainDate, temporal_calendar_like)
@@ -2338,7 +2338,7 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
     EXTRACT_CALENDAR(ZonedDateTime, temporal_calendar_like)
 
 #undef EXTRACT_CALENDAR
-    Handle<JSReceiver> obj = Handle<JSReceiver>::cast(temporal_calendar_like);
+    DirectHandle<JSReceiver> obj = DirectHandle<JSReceiver>::cast(temporal_calendar_like);
 
     // b. If ? HasProperty(temporalCalendarLike, "calendar") is false, return
     // temporalCalendarLike.
@@ -2346,7 +2346,7 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, has,
         JSReceiver::HasProperty(isolate, obj, factory->calendar_string()),
-        Handle<JSReceiver>());
+        DirectHandle<JSReceiver>());
     if (!has) {
       return obj;
     }
@@ -2357,12 +2357,12 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
         JSReceiver);
     // d. If Type(temporalCalendarLike) is Object
     if (IsJSReceiver(*temporal_calendar_like)) {
-      obj = Handle<JSReceiver>::cast(temporal_calendar_like);
+      obj = DirectHandle<JSReceiver>::cast(temporal_calendar_like);
       // and ? HasProperty(temporalCalendarLike, "calendar") is false,
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, has,
           JSReceiver::HasProperty(isolate, obj, factory->calendar_string()),
-          Handle<JSReceiver>());
+          DirectHandle<JSReceiver>());
       if (!has) {
         // return temporalCalendarLike.
         return obj;
@@ -2371,7 +2371,7 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
   }
 
   // 2. Let identifier be ? ToString(temporalCalendarLike).
-  Handle<String> identifier;
+  DirectHandle<String> identifier;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, identifier,
                              Object::ToString(isolate, temporal_calendar_like),
                              JSReceiver);
@@ -2394,8 +2394,8 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
 
 namespace {
 // #sec-temporal-totemporalcalendarwithisodefault
-MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
-    Isolate* isolate, Handle<Object> temporal_calendar_like,
+MaybeDirectHandle<JSReceiver> ToTemporalCalendarWithISODefault(
+    Isolate* isolate, DirectHandle<Object> temporal_calendar_like,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -2411,8 +2411,8 @@ MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
 
 // Create «  "day", "hour", "microsecond", "millisecond", "minute", "month",
 // "monthCode", "nanosecond", "second", "year" » in several AOs.
-Handle<FixedArray> All10UnitsInFixedArray(Isolate* isolate) {
-  Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(10);
+DirectHandle<FixedArray> All10UnitsInFixedArray(Isolate* isolate) {
+  DirectHandle<FixedArray> field_names = isolate->factory()->NewFixedArray(10);
   field_names->set(0, ReadOnlyRoots(isolate).day_string());
   field_names->set(1, ReadOnlyRoots(isolate).hour_string());
   field_names->set(2, ReadOnlyRoots(isolate).microsecond_string());
@@ -2427,8 +2427,8 @@ Handle<FixedArray> All10UnitsInFixedArray(Isolate* isolate) {
 }
 
 // Create « "day", "month", "monthCode", "year" » in several AOs.
-Handle<FixedArray> DayMonthMonthCodeYearInFixedArray(Isolate* isolate) {
-  Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(4);
+DirectHandle<FixedArray> DayMonthMonthCodeYearInFixedArray(Isolate* isolate) {
+  DirectHandle<FixedArray> field_names = isolate->factory()->NewFixedArray(4);
   field_names->set(0, ReadOnlyRoots(isolate).day_string());
   field_names->set(1, ReadOnlyRoots(isolate).month_string());
   field_names->set(2, ReadOnlyRoots(isolate).monthCode_string());
@@ -2437,8 +2437,8 @@ Handle<FixedArray> DayMonthMonthCodeYearInFixedArray(Isolate* isolate) {
 }
 
 // Create « "month", "monthCode", "year" » in several AOs.
-Handle<FixedArray> MonthMonthCodeYearInFixedArray(Isolate* isolate) {
-  Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(3);
+DirectHandle<FixedArray> MonthMonthCodeYearInFixedArray(Isolate* isolate) {
+  DirectHandle<FixedArray> field_names = isolate->factory()->NewFixedArray(3);
   field_names->set(0, ReadOnlyRoots(isolate).month_string());
   field_names->set(1, ReadOnlyRoots(isolate).monthCode_string());
   field_names->set(2, ReadOnlyRoots(isolate).year_string());
@@ -2446,17 +2446,17 @@ Handle<FixedArray> MonthMonthCodeYearInFixedArray(Isolate* isolate) {
 }
 
 // Create « "monthCode", "year" » in several AOs.
-Handle<FixedArray> MonthCodeYearInFixedArray(Isolate* isolate) {
-  Handle<FixedArray> field_names = isolate->factory()->NewFixedArray(2);
+DirectHandle<FixedArray> MonthCodeYearInFixedArray(Isolate* isolate) {
+  DirectHandle<FixedArray> field_names = isolate->factory()->NewFixedArray(2);
   field_names->set(0, ReadOnlyRoots(isolate).monthCode_string());
   field_names->set(1, ReadOnlyRoots(isolate).year_string());
   return field_names;
 }
 
 // #sec-temporal-totemporaldate
-MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
-                                                Handle<Object> item_obj,
-                                                Handle<Object> options,
+MaybeDirectHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
+                                                DirectHandle<Object> item_obj,
+                                                DirectHandle<Object> options,
                                                 const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -2464,11 +2464,11 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
   DCHECK(IsJSReceiver(*options) || IsUndefined(*options));
   // 3. If Type(item) is Object, then
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. If item has an [[InitializedTemporalDate]] internal slot, then
     // i. Return item.
     if (IsJSTemporalPlainDate(*item)) {
-      return Handle<JSTemporalPlainDate>::cast(item);
+      return DirectHandle<JSTemporalPlainDate>::cast(item);
     }
     // b. If item has an [[InitializedTemporalZonedDateTime]] internal slot,
     // then
@@ -2476,25 +2476,25 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
       // i. Perform ? ToTemporalOverflow(options).
       MAYBE_RETURN_ON_EXCEPTION_VALUE(
           isolate, ToTemporalOverflow(isolate, options, method_name),
-          Handle<JSTemporalPlainDate>());
+          DirectHandle<JSTemporalPlainDate>());
 
       // ii. Let instant be ! CreateTemporalInstant(item.[[Nanoseconds]]).
-      Handle<JSTemporalZonedDateTime> zoned_date_time =
-          Handle<JSTemporalZonedDateTime>::cast(item);
-      Handle<JSTemporalInstant> instant =
+      DirectHandle<JSTemporalZonedDateTime> zoned_date_time =
+          DirectHandle<JSTemporalZonedDateTime>::cast(item);
+      DirectHandle<JSTemporalInstant> instant =
           temporal::CreateTemporalInstant(
               isolate, handle(zoned_date_time->nanoseconds(), isolate))
               .ToHandleChecked();
       // iii. Let plainDateTime be ?
       // BuiltinTimeZoneGetPlainDateTimeFor(item.[[TimeZone]],
       // instant, item.[[Calendar]]).
-      Handle<JSTemporalPlainDateTime> plain_date_time;
+      DirectHandle<JSTemporalPlainDateTime> plain_date_time;
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, plain_date_time,
           temporal::BuiltinTimeZoneGetPlainDateTimeFor(
               isolate,
-              Handle<JSReceiver>(zoned_date_time->time_zone(), isolate),
-              instant, Handle<JSReceiver>(zoned_date_time->calendar(), isolate),
+              DirectHandle<JSReceiver>(zoned_date_time->time_zone(), isolate),
+              instant, DirectHandle<JSReceiver>(zoned_date_time->calendar(), isolate),
               method_name),
           JSTemporalPlainDate);
       // iv. Return ! CreateTemporalDate(plainDateTime.[[ISOYear]],
@@ -2514,10 +2514,10 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
       // i. Perform ? ToTemporalOverflow(options).
       MAYBE_RETURN_ON_EXCEPTION_VALUE(
           isolate, ToTemporalOverflow(isolate, options, method_name),
-          Handle<JSTemporalPlainDate>());
+          DirectHandle<JSTemporalPlainDate>());
       // ii. Return ! CreateTemporalDate(item.[[ISOYear]], item.[[ISOMonth]],
-      Handle<JSTemporalPlainDateTime> date_time =
-          Handle<JSTemporalPlainDateTime>::cast(item);
+      DirectHandle<JSTemporalPlainDateTime> date_time =
+          DirectHandle<JSTemporalPlainDateTime>::cast(item);
       return CreateTemporalDate(isolate,
                                 {date_time->iso_year(), date_time->iso_month(),
                                  date_time->iso_day()},
@@ -2526,20 +2526,20 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
     }
 
     // d. Let calendar be ? GetTemporalCalendarWithISODefault(item).
-    Handle<JSReceiver> calendar;
+    DirectHandle<JSReceiver> calendar;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, calendar,
         GetTemporalCalendarWithISODefault(isolate, item, method_name),
         JSTemporalPlainDate);
     // e. Let fieldNames be ? CalendarFields(calendar, « "day", "month",
     // "monthCode", "year" »).
-    Handle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
+    DirectHandle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
     ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                                CalendarFields(isolate, calendar, field_names),
                                JSTemporalPlainDate);
     // f. Let fields be ? PrepareTemporalFields(item,
     // fieldNames, «»).
-    Handle<JSReceiver> fields;
+    DirectHandle<JSReceiver> fields;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, fields,
                                PrepareTemporalFields(isolate, item, field_names,
                                                      RequiredFields::kNone),
@@ -2550,10 +2550,10 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
   // 4. Perform ? ToTemporalOverflow(options).
   MAYBE_RETURN_ON_EXCEPTION_VALUE(
       isolate, ToTemporalOverflow(isolate, options, method_name),
-      Handle<JSTemporalPlainDate>());
+      DirectHandle<JSTemporalPlainDate>());
 
   // 5. Let string be ? ToString(item).
-  Handle<String> string;
+  DirectHandle<String> string;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
                              Object::ToString(isolate, item_obj),
                              JSTemporalPlainDate);
@@ -2561,13 +2561,13 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
   DateRecordWithCalendar result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result, ParseTemporalDateString(isolate, string),
-      Handle<JSTemporalPlainDate>());
+      DirectHandle<JSTemporalPlainDate>());
 
   // 7. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
   // result.[[Day]]) is true.
   DCHECK(IsValidISODate(isolate, result.date));
   // 8. Let calendar be ? ToTemporalCalendarWithISODefault(result.[[Calendar]]).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, result.calendar, method_name),
@@ -2577,8 +2577,8 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
   return CreateTemporalDate(isolate, result.date, calendar);
 }
 
-MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
-                                                Handle<Object> item_obj,
+MaybeDirectHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
+                                                DirectHandle<Object> item_obj,
                                                 const char* method_name) {
   // 1. If options is not present, set options to undefined.
   return ToTemporalDate(isolate, item_obj,
@@ -2586,7 +2586,7 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
 }
 
 // #sec-isintegralnumber
-bool IsIntegralNumber(Isolate* isolate, Handle<Object> argument) {
+bool IsIntegralNumber(Isolate* isolate, DirectHandle<Object> argument) {
   // 1. If Type(argument) is not Number, return false.
   if (!IsNumber(*argument)) return false;
   // 2. If argument is NaN, +∞𝔽, or -∞𝔽, return false.
@@ -2600,9 +2600,9 @@ bool IsIntegralNumber(Isolate* isolate, Handle<Object> argument) {
 
 // #sec-temporal-tointegerwithoutrounding
 Maybe<double> ToIntegerWithoutRounding(Isolate* isolate,
-                                       Handle<Object> argument) {
+                                       DirectHandle<Object> argument) {
   // 1. Let number be ? ToNumber(argument).
-  Handle<Object> number;
+  DirectHandle<Object> number;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, number, Object::ToNumber(isolate, argument), Nothing<double>());
   // 2. If number is NaN, +0𝔽, or −0𝔽 return 0.
@@ -2661,40 +2661,40 @@ Maybe<TimeRecord> RegulateTime(Isolate* isolate, const TimeRecord& time,
 }
 
 // #sec-temporal-totemporaltime
-MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
-    Isolate* isolate, Handle<Object> item_obj, const char* method_name,
+MaybeDirectHandle<JSTemporalPlainTime> ToTemporalTime(
+    Isolate* isolate, DirectHandle<Object> item_obj, const char* method_name,
     ShowOverflow overflow = ShowOverflow::kConstrain) {
   Factory* factory = isolate->factory();
   TimeRecordWithCalendar result;
   // 2. Assert: overflow is either "constrain" or "reject".
   // 3. If Type(item) is Object, then
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. If item has an [[InitializedTemporalTime]] internal slot, then
     // i. Return item.
     if (IsJSTemporalPlainTime(*item)) {
-      return Handle<JSTemporalPlainTime>::cast(item);
+      return DirectHandle<JSTemporalPlainTime>::cast(item);
     }
     // b. If item has an [[InitializedTemporalZonedDateTime]] internal slot,
     // then
     if (IsJSTemporalZonedDateTime(*item)) {
       // i. Let instant be ! CreateTemporalInstant(item.[[Nanoseconds]]).
-      Handle<JSTemporalZonedDateTime> zoned_date_time =
-          Handle<JSTemporalZonedDateTime>::cast(item);
-      Handle<JSTemporalInstant> instant =
+      DirectHandle<JSTemporalZonedDateTime> zoned_date_time =
+          DirectHandle<JSTemporalZonedDateTime>::cast(item);
+      DirectHandle<JSTemporalInstant> instant =
           CreateTemporalInstant(isolate,
                                 handle(zoned_date_time->nanoseconds(), isolate))
               .ToHandleChecked();
       // ii. Set plainDateTime to ?
       // BuiltinTimeZoneGetPlainDateTimeFor(item.[[TimeZone]],
       // instant, item.[[Calendar]]).
-      Handle<JSTemporalPlainDateTime> plain_date_time;
+      DirectHandle<JSTemporalPlainDateTime> plain_date_time;
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, plain_date_time,
           BuiltinTimeZoneGetPlainDateTimeFor(
               isolate,
-              Handle<JSReceiver>(zoned_date_time->time_zone(), isolate),
-              instant, Handle<JSReceiver>(zoned_date_time->calendar(), isolate),
+              DirectHandle<JSReceiver>(zoned_date_time->time_zone(), isolate),
+              instant, DirectHandle<JSReceiver>(zoned_date_time->calendar(), isolate),
               method_name),
           JSTemporalPlainTime);
       // iii. Return !
@@ -2715,8 +2715,8 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
       // i. Return ! CreateTemporalTime(item.[[ISOHour]], item.[[ISOMinute]],
       // item.[[ISOSecond]], item.[[ISOMillisecond]], item.[[ISOMicrosecond]],
       // item.[[ISONanosecond]]).
-      Handle<JSTemporalPlainDateTime> date_time =
-          Handle<JSTemporalPlainDateTime>::cast(item);
+      DirectHandle<JSTemporalPlainDateTime> date_time =
+          DirectHandle<JSTemporalPlainDateTime>::cast(item);
       return CreateTemporalTime(
                  isolate,
                  {date_time->iso_hour(), date_time->iso_minute(),
@@ -2725,13 +2725,13 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
           .ToHandleChecked();
     }
     // d. Let calendar be ? GetTemporalCalendarWithISODefault(item).
-    Handle<JSReceiver> calendar;
+    DirectHandle<JSReceiver> calendar;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, calendar,
         GetTemporalCalendarWithISODefault(isolate, item, method_name),
         JSTemporalPlainTime);
     // e. If ? ToString(calendar) is not "iso8601", then
-    Handle<String> identifier;
+    DirectHandle<String> identifier;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, identifier,
                                Object::ToString(isolate, calendar),
                                JSTemporalPlainTime);
@@ -2743,24 +2743,24 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
     // f. Let result be ? ToTemporalTimeRecord(item).
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result.time, ToTemporalTimeRecord(isolate, item, method_name),
-        Handle<JSTemporalPlainTime>());
+        DirectHandle<JSTemporalPlainTime>());
     // g. Set result to ? RegulateTime(result.[[Hour]], result.[[Minute]],
     // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
     // result.[[Nanosecond]], overflow).
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result.time, RegulateTime(isolate, result.time, overflow),
-        Handle<JSTemporalPlainTime>());
+        DirectHandle<JSTemporalPlainTime>());
   } else {
     // 4. Else,
     // a. Let string be ? ToString(item).
-    Handle<String> string;
+    DirectHandle<String> string;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
                                Object::ToString(isolate, item_obj),
                                JSTemporalPlainTime);
     // b. Let result be ? ParseTemporalTimeString(string).
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result, ParseTemporalTimeString(isolate, string),
-        Handle<JSTemporalPlainTime>());
+        DirectHandle<JSTemporalPlainTime>());
     // c. Assert: ! IsValidTime(result.[[Hour]], result.[[Minute]],
     // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
     // result.[[Nanosecond]]) is true.
@@ -2768,7 +2768,7 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
     // d. If result.[[Calendar]] is not one of undefined or "iso8601", then
     DCHECK(IsUndefined(*result.calendar) || IsString(*result.calendar));
     if (!IsUndefined(*result.calendar) &&
-        !String::Equals(isolate, Handle<String>::cast(result.calendar),
+        !String::Equals(isolate, DirectHandle<String>::cast(result.calendar),
                         isolate->factory()->iso8601_string())) {
       // i. Throw a RangeError exception.
       THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
@@ -2787,13 +2787,13 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(
 // loop. It is designed to be used to implement the common part of
 // ToPartialDuration, ToTemporalDurationRecord
 Maybe<bool> IterateDurationRecordFieldsTable(
-    Isolate* isolate, Handle<JSReceiver> temporal_duration_like,
+    Isolate* isolate, DirectHandle<JSReceiver> temporal_duration_like,
     Maybe<bool> (*RowFunction)(Isolate*,
-                               Handle<JSReceiver> temporal_duration_like,
-                               Handle<String>, double*),
+                               DirectHandle<JSReceiver> temporal_duration_like,
+                               DirectHandle<String>, double*),
     DurationRecord* record) {
   Factory* factory = isolate->factory();
-  std::array<std::pair<Handle<String>, double*>, 10> table8 = {
+  std::array<std::pair<DirectHandle<String>, double*>, 10> table8 = {
       {{factory->days_string(), &record->time_duration.days},
        {factory->hours_string(), &record->time_duration.hours},
        {factory->microseconds_string(), &record->time_duration.microseconds},
@@ -2824,22 +2824,22 @@ Maybe<bool> IterateDurationRecordFieldsTable(
 
 // #sec-temporal-totemporaldurationrecord
 Maybe<DurationRecord> ToTemporalDurationRecord(
-    Isolate* isolate, Handle<Object> temporal_duration_like_obj,
+    Isolate* isolate, DirectHandle<Object> temporal_duration_like_obj,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. If Type(temporalDurationLike) is not Object, then
   if (!IsJSReceiver(*temporal_duration_like_obj)) {
     // a. Let string be ? ToString(temporalDurationLike).
-    Handle<String> string;
+    DirectHandle<String> string;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, string, Object::ToString(isolate, temporal_duration_like_obj),
         Nothing<DurationRecord>());
     // b. Let result be ? ParseTemporalDurationString(string).
     return ParseTemporalDurationString(isolate, string);
   }
-  Handle<JSReceiver> temporal_duration_like =
-      Handle<JSReceiver>::cast(temporal_duration_like_obj);
+  DirectHandle<JSReceiver> temporal_duration_like =
+      DirectHandle<JSReceiver>::cast(temporal_duration_like_obj);
   // 2. If temporalDurationLike has an [[InitializedTemporalDuration]] internal
   // slot, then
   if (IsJSTemporalDuration(*temporal_duration_like)) {
@@ -2850,8 +2850,8 @@ Maybe<DurationRecord> ToTemporalDurationRecord(
     // temporalDurationLike.[[Milliseconds]],
     // temporalDurationLike.[[Microseconds]],
     // temporalDurationLike.[[Nanoseconds]]).
-    Handle<JSTemporalDuration> duration =
-        Handle<JSTemporalDuration>::cast(temporal_duration_like);
+    DirectHandle<JSTemporalDuration> duration =
+        DirectHandle<JSTemporalDuration>::cast(temporal_duration_like);
     return DurationRecord::Create(
         isolate, Object::Number(duration->years()),
         Object::Number(duration->months()), Object::Number(duration->weeks()),
@@ -2873,11 +2873,11 @@ Maybe<DurationRecord> ToTemporalDurationRecord(
       isolate, any,
       IterateDurationRecordFieldsTable(
           isolate, temporal_duration_like,
-          [](Isolate* isolate, Handle<JSReceiver> temporal_duration_like,
-             Handle<String> prop, double* field) -> Maybe<bool> {
+          [](Isolate* isolate, DirectHandle<JSReceiver> temporal_duration_like,
+             DirectHandle<String> prop, double* field) -> Maybe<bool> {
             bool not_undefined = false;
             // a. Let prop be the Property value of the current row.
-            Handle<Object> val;
+            DirectHandle<Object> val;
             // b. Let val be ? Get(temporalDurationLike, prop).
             ASSIGN_RETURN_ON_EXCEPTION_VALUE(
                 isolate, val,
@@ -2925,8 +2925,8 @@ Maybe<DurationRecord> ToTemporalDurationRecord(
 }
 
 // #sec-temporal-totemporalduration
-MaybeHandle<JSTemporalDuration> ToTemporalDuration(Isolate* isolate,
-                                                   Handle<Object> item,
+MaybeDirectHandle<JSTemporalDuration> ToTemporalDuration(Isolate* isolate,
+                                                   DirectHandle<Object> item,
                                                    const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -2935,12 +2935,12 @@ MaybeHandle<JSTemporalDuration> ToTemporalDuration(Isolate* isolate,
   // internal slot, then
   if (IsJSTemporalDuration(*item)) {
     // a. Return item.
-    return Handle<JSTemporalDuration>::cast(item);
+    return DirectHandle<JSTemporalDuration>::cast(item);
   }
   // 2. Let result be ? ToTemporalDurationRecord(item).
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result, ToTemporalDurationRecord(isolate, item, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 3. Return ? CreateTemporalDuration(result.[[Years]], result.[[Months]],
   // result.[[Weeks]], result.[[Days]], result.[[Hours]], result.[[Minutes]],
@@ -2950,8 +2950,8 @@ MaybeHandle<JSTemporalDuration> ToTemporalDuration(Isolate* isolate,
 }
 
 // #sec-temporal-totemporaltimezone
-MaybeHandle<JSReceiver> ToTemporalTimeZone(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like,
+MaybeDirectHandle<JSReceiver> ToTemporalTimeZone(
+    Isolate* isolate, DirectHandle<Object> temporal_time_zone_like,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -2962,17 +2962,17 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
     // internal slot, then
     if (IsJSTemporalZonedDateTime(*temporal_time_zone_like)) {
       // i. Return temporalTimeZoneLike.[[TimeZone]].
-      Handle<JSTemporalZonedDateTime> zoned_date_time =
-          Handle<JSTemporalZonedDateTime>::cast(temporal_time_zone_like);
+      DirectHandle<JSTemporalZonedDateTime> zoned_date_time =
+          DirectHandle<JSTemporalZonedDateTime>::cast(temporal_time_zone_like);
       return handle(zoned_date_time->time_zone(), isolate);
     }
-    Handle<JSReceiver> obj = Handle<JSReceiver>::cast(temporal_time_zone_like);
+    DirectHandle<JSReceiver> obj = DirectHandle<JSReceiver>::cast(temporal_time_zone_like);
     // b. If ? HasProperty(temporalTimeZoneLike, "timeZone") is false,
     bool has;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, has,
         JSReceiver::HasProperty(isolate, obj, factory->timeZone_string()),
-        Handle<JSReceiver>());
+        DirectHandle<JSReceiver>());
     if (!has) {
       // return temporalTimeZoneLike.
       return obj;
@@ -2986,18 +2986,18 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
     // d. If Type(temporalTimeZoneLike)
     if (IsJSReceiver(*temporal_time_zone_like)) {
       // is Object and ? HasProperty(temporalTimeZoneLike, "timeZone") is false,
-      obj = Handle<JSReceiver>::cast(temporal_time_zone_like);
+      obj = DirectHandle<JSReceiver>::cast(temporal_time_zone_like);
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, has,
           JSReceiver::HasProperty(isolate, obj, factory->timeZone_string()),
-          Handle<JSReceiver>());
+          DirectHandle<JSReceiver>());
       if (!has) {
         // return temporalTimeZoneLike.
         return obj;
       }
     }
   }
-  Handle<String> identifier;
+  DirectHandle<String> identifier;
   // 2. Let identifier be ? ToString(temporalTimeZoneLike).
   ASSIGN_RETURN_ON_EXCEPTION(isolate, identifier,
                              Object::ToString(isolate, temporal_time_zone_like),
@@ -3007,13 +3007,13 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
   TimeZoneRecord parse_result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, parse_result, ParseTemporalTimeZoneString(isolate, identifier),
-      Handle<JSReceiver>());
+      DirectHandle<JSReceiver>());
 
   // 4. If parseResult.[[Name]] is not undefined, then
   if (!IsUndefined(*parse_result.name)) {
     DCHECK(IsString(*parse_result.name));
     // a. Let name be parseResult.[[Name]].
-    Handle<String> name = Handle<String>::cast(parse_result.name);
+    DirectHandle<String> name = DirectHandle<String>::cast(parse_result.name);
     // b. If ParseText(StringToCodePoints(name, TimeZoneNumericUTCOffset)) is
     // a List of errors, then
     base::Optional<ParsedISO8601Result> parsed_offset =
@@ -3038,19 +3038,19 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
   // 6. Return ! CreateTemporalTimeZone(parseResult.[[OffsetString]]).
   DCHECK(IsString(*parse_result.offset_string));
   return temporal::CreateTemporalTimeZone(
-      isolate, Handle<String>::cast(parse_result.offset_string));
+      isolate, DirectHandle<String>::cast(parse_result.offset_string));
 }
 
 }  // namespace temporal
 
 namespace {
 // #sec-temporal-systemdatetime
-MaybeHandle<JSTemporalPlainDateTime> SystemDateTime(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like,
-    Handle<Object> calendar_like, const char* method_name) {
+MaybeDirectHandle<JSTemporalPlainDateTime> SystemDateTime(
+    Isolate* isolate, DirectHandle<Object> temporal_time_zone_like,
+    DirectHandle<Object> calendar_like, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   // 1. 1. If temporalTimeZoneLike is undefined, then
   if (IsUndefined(*temporal_time_zone_like)) {
     // a. Let timeZone be ! SystemTimeZone().
@@ -3064,26 +3064,26 @@ MaybeHandle<JSTemporalPlainDateTime> SystemDateTime(
                                      method_name),
         JSTemporalPlainDateTime);
   }
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   // 3. Let calendar be ? ToTemporalCalendar(calendarLike).
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       temporal::ToTemporalCalendar(isolate, calendar_like, method_name),
       JSTemporalPlainDateTime);
   // 4. Let instant be ! SystemInstant().
-  Handle<JSTemporalInstant> instant = SystemInstant(isolate);
+  DirectHandle<JSTemporalInstant> instant = SystemInstant(isolate);
   // 5. Return ? BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant,
   // calendar).
   return temporal::BuiltinTimeZoneGetPlainDateTimeFor(
       isolate, time_zone, instant, calendar, method_name);
 }
 
-MaybeHandle<JSTemporalZonedDateTime> SystemZonedDateTime(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like,
-    Handle<Object> calendar_like, const char* method_name) {
+MaybeDirectHandle<JSTemporalZonedDateTime> SystemZonedDateTime(
+    Isolate* isolate, DirectHandle<Object> temporal_time_zone_like,
+    DirectHandle<Object> calendar_like, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   // 1. 1. If temporalTimeZoneLike is undefined, then
   if (IsUndefined(*temporal_time_zone_like)) {
     // a. Let timeZone be ! SystemTimeZone().
@@ -3097,14 +3097,14 @@ MaybeHandle<JSTemporalZonedDateTime> SystemZonedDateTime(
                                      method_name),
         JSTemporalZonedDateTime);
   }
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   // 3. Let calendar be ? ToTemporalCalendar(calendarLike).
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       temporal::ToTemporalCalendar(isolate, calendar_like, method_name),
       JSTemporalZonedDateTime);
   // 4. Let ns be ! SystemUTCEpochNanoseconds().
-  Handle<BigInt> ns = SystemUTCEpochNanoseconds(isolate);
+  DirectHandle<BigInt> ns = SystemUTCEpochNanoseconds(isolate);
   // Return ? CreateTemporalZonedDateTime(ns, timeZone, calendar).
   return CreateTemporalZonedDateTime(isolate, ns, time_zone, calendar);
 }
@@ -3115,7 +3115,7 @@ int CompareResultToSign(ComparisonResult r) {
 }
 
 // #sec-temporal-formattimezoneoffsetstring
-Handle<String> FormatTimeZoneOffsetString(Isolate* isolate,
+DirectHandle<String> FormatTimeZoneOffsetString(Isolate* isolate,
                                           int64_t offset_nanoseconds) {
   IncrementalStringBuilder builder(isolate);
   // 1. Assert: offsetNanoseconds is an integer.
@@ -3171,7 +3171,7 @@ double RoundNumberToIncrement(Isolate* isolate, double x, double increment,
                               RoundingMode rounding_mode);
 
 // #sec-temporal-formatisotimezoneoffsetstring
-Handle<String> FormatISOTimeZoneOffsetString(Isolate* isolate,
+DirectHandle<String> FormatISOTimeZoneOffsetString(Isolate* isolate,
                                              int64_t offset_nanoseconds) {
   IncrementalStringBuilder builder(isolate);
   // 1. Assert: offsetNanoseconds is an integer.
@@ -3237,7 +3237,7 @@ void PadISOYear(IncrementalStringBuilder* builder, int32_t y) {
 }
 
 // #sec-temporal-formatcalendarannotation
-Handle<String> FormatCalendarAnnotation(Isolate* isolate, Handle<String> id,
+DirectHandle<String> FormatCalendarAnnotation(Isolate* isolate, DirectHandle<String> id,
                                         ShowCalendar show_calendar) {
   // 1.Assert: showCalendar is "auto", "always", or "never".
   // 2. If showCalendar is "never", return the empty String.
@@ -3258,15 +3258,15 @@ Handle<String> FormatCalendarAnnotation(Isolate* isolate, Handle<String> id,
 }
 
 // #sec-temporal-maybeformatcalendarannotation
-MaybeHandle<String> MaybeFormatCalendarAnnotation(
-    Isolate* isolate, Handle<JSReceiver> calendar_object,
+MaybeDirectHandle<String> MaybeFormatCalendarAnnotation(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar_object,
     ShowCalendar show_calendar) {
   // 1. If showCalendar is "never", return the empty String.
   if (show_calendar == ShowCalendar::kNever) {
     return isolate->factory()->empty_string();
   }
   // 2. Let calendarID be ? ToString(calendarObject).
-  Handle<String> calendar_id;
+  DirectHandle<String> calendar_id;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar_id, Object::ToString(isolate, calendar_object), String);
   // 3. Return FormatCalendarAnnotation(calendarID, showCalendar).
@@ -3274,8 +3274,8 @@ MaybeHandle<String> MaybeFormatCalendarAnnotation(
 }
 
 // #sec-temporal-temporaldatetostring
-MaybeHandle<String> TemporalDateToString(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
+MaybeDirectHandle<String> TemporalDateToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
     ShowCalendar show_calendar) {
   IncrementalStringBuilder builder(isolate);
   // 1. Assert: Type(temporalDate) is Object.
@@ -3290,7 +3290,7 @@ MaybeHandle<String> TemporalDateToString(
   ToZeroPaddedDecimalString(&builder, temporal_date->iso_day(), 2);
   // 6. Let calendar be ?
   // MaybeFormatCalendarAnnotation(temporalDate.[[Calendar]], showCalendar).
-  Handle<String> calendar;
+  DirectHandle<String> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       MaybeFormatCalendarAnnotation(
@@ -3305,14 +3305,14 @@ MaybeHandle<String> TemporalDateToString(
 }
 
 // #sec-temporal-temporalmonthdaytostring
-MaybeHandle<String> TemporalMonthDayToString(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
+MaybeDirectHandle<String> TemporalMonthDayToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day,
     ShowCalendar show_calendar) {
   // 1. Assert: Type(monthDay) is Object.
   // 2. Assert: monthDay has an [[InitializedTemporalMonthDay]] internal slot.
   IncrementalStringBuilder builder(isolate);
   // 6. Let calendarID be ? ToString(monthDay.[[Calendar]]).
-  Handle<String> calendar_id;
+  DirectHandle<String> calendar_id;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar_id,
       Object::ToString(isolate, handle(month_day->calendar(), isolate)),
@@ -3336,7 +3336,7 @@ MaybeHandle<String> TemporalMonthDayToString(
   ToZeroPaddedDecimalString(&builder, month_day->iso_day(), 2);
   // 8. Let calendarString be ! FormatCalendarAnnotation(calendarID,
   // showCalendar).
-  Handle<String> calendar_string =
+  DirectHandle<String> calendar_string =
       FormatCalendarAnnotation(isolate, calendar_id, show_calendar);
   // 9. Set result to the string-concatenation of result and calendarString.
   builder.AppendString(calendar_string);
@@ -3345,8 +3345,8 @@ MaybeHandle<String> TemporalMonthDayToString(
 }
 
 // #sec-temporal-temporalyearmonthtostring
-MaybeHandle<String> TemporalYearMonthToString(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
+MaybeDirectHandle<String> TemporalYearMonthToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
     ShowCalendar show_calendar) {
   // 1. Assert: Type(yearMonth) is Object.
   // 2. Assert: yearMonth has an [[InitializedTemporalYearMonth]] internal slot.
@@ -3359,7 +3359,7 @@ MaybeHandle<String> TemporalYearMonthToString(
   builder.AppendCharacter('-');
   ToZeroPaddedDecimalString(&builder, year_month->iso_month(), 2);
   // 6. Let calendarID be ? ToString(yearMonth.[[Calendar]]).
-  Handle<String> calendar_id;
+  DirectHandle<String> calendar_id;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar_id,
       Object::ToString(isolate, handle(year_month->calendar(), isolate)),
@@ -3376,7 +3376,7 @@ MaybeHandle<String> TemporalYearMonthToString(
   }
   // 8. Let calendarString be ! FormatCalendarAnnotation(calendarID,
   // showCalendar).
-  Handle<String> calendar_string =
+  DirectHandle<String> calendar_string =
       FormatCalendarAnnotation(isolate, calendar_id, show_calendar);
   // 9. Set result to the string-concatenation of result and calendarString.
   builder.AppendString(calendar_string);
@@ -3385,16 +3385,16 @@ MaybeHandle<String> TemporalYearMonthToString(
 }
 
 // #sec-temporal-builtintimezonegetoffsetstringfor
-MaybeHandle<String> BuiltinTimeZoneGetOffsetStringFor(
-    Isolate* isolate, Handle<JSReceiver> time_zone,
-    Handle<JSTemporalInstant> instant, const char* method_name) {
+MaybeDirectHandle<String> BuiltinTimeZoneGetOffsetStringFor(
+    Isolate* isolate, DirectHandle<JSReceiver> time_zone,
+    DirectHandle<JSTemporalInstant> instant, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let offsetNanoseconds be ? GetOffsetNanosecondsFor(timeZone, instant).
   int64_t offset_nanoseconds;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_nanoseconds,
       GetOffsetNanosecondsFor(isolate, time_zone, instant, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 2. Return ! FormatTimeZoneOffsetString(offsetNanoseconds).
   return FormatTimeZoneOffsetString(isolate, offset_nanoseconds);
@@ -3402,7 +3402,7 @@ MaybeHandle<String> BuiltinTimeZoneGetOffsetStringFor(
 
 // #sec-temporal-parseisodatetime
 Maybe<DateTimeRecordWithCalendar> ParseISODateTime(
-    Isolate* isolate, Handle<String> iso_string,
+    Isolate* isolate, DirectHandle<String> iso_string,
     const ParsedISO8601Result& parsed);
 // Note: We split ParseISODateTime to two function because the spec text
 // repeates some parsing unnecessary. If a function is calling ParseISODateTime
@@ -3411,7 +3411,7 @@ Maybe<DateTimeRecordWithCalendar> ParseISODateTime(
 // TemporalYearMonthString, TemporalZonedDateTimeString. But for the usage in
 // ParseTemporalTimeZoneString, we use the following version.
 Maybe<DateTimeRecordWithCalendar> ParseISODateTime(Isolate* isolate,
-                                                   Handle<String> iso_string) {
+                                                   DirectHandle<String> iso_string) {
   // 2. For each nonterminal goal of « TemporalDateTimeString,
   // TemporalInstantString, TemporalMonthDayString, TemporalTimeString,
   // TemporalYearMonthString, TemporalZonedDateTimeString », do
@@ -3444,7 +3444,7 @@ Maybe<DateTimeRecordWithCalendar> ParseISODateTime(Isolate* isolate,
 }
 
 Maybe<DateTimeRecordWithCalendar> ParseISODateTime(
-    Isolate* isolate, Handle<String> iso_string,
+    Isolate* isolate, DirectHandle<String> iso_string,
     const ParsedISO8601Result& parsed) {
   TEMPORAL_ENTER_FUNC();
 
@@ -3581,7 +3581,7 @@ Maybe<DateTimeRecordWithCalendar> ParseISODateTime(
 
 // #sec-temporal-parsetemporaldatestring
 Maybe<DateRecordWithCalendar> ParseTemporalDateString(
-    Isolate* isolate, Handle<String> iso_string) {
+    Isolate* isolate, DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let parts be ? ParseTemporalDateTimeString(isoString).
   // 2. Return the Record { [[Year]]: parts.[[Year]], [[Month]]:
@@ -3597,7 +3597,7 @@ Maybe<DateRecordWithCalendar> ParseTemporalDateString(
 
 // #sec-temporal-parsetemporaltimestring
 Maybe<TimeRecordWithCalendar> ParseTemporalTimeString(
-    Isolate* isolate, Handle<String> iso_string) {
+    Isolate* isolate, DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: Type(isoString) is String.
@@ -3635,7 +3635,7 @@ Maybe<TimeRecordWithCalendar> ParseTemporalTimeString(
 
 // #sec-temporal-parsetemporalinstantstring
 Maybe<InstantRecord> ParseTemporalInstantString(Isolate* isolate,
-                                                Handle<String> iso_string) {
+                                                DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. If ParseText(StringToCodePoints(isoString), TemporalInstantString) is a
@@ -3655,7 +3655,7 @@ Maybe<InstantRecord> ParseTemporalInstantString(Isolate* isolate,
       Nothing<InstantRecord>());
 
   // 3. Let offsetString be result.[[TimeZone]].[[OffsetString]].
-  Handle<Object> offset_string = result.time_zone.offset_string;
+  DirectHandle<Object> offset_string = result.time_zone.offset_string;
 
   // 4. If result.[[TimeZone]].[[Z]] is true, then
   if (result.time_zone.z) {
@@ -3679,7 +3679,7 @@ Maybe<InstantRecord> ParseTemporalInstantString(Isolate* isolate,
 
 // #sec-temporal-parsetemporalrelativetostring
 Maybe<DateTimeRecordWithCalendar> ParseTemporalRelativeToString(
-    Isolate* isolate, Handle<String> iso_string) {
+    Isolate* isolate, DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. If ParseText(StringToCodePoints(isoString), TemporalDateTimeString) is a
@@ -3697,8 +3697,8 @@ Maybe<DateTimeRecordWithCalendar> ParseTemporalRelativeToString(
 }
 
 // #sec-temporal-parsetemporalinstant
-MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
-                                         Handle<String> iso_string) {
+MaybeDirectHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
+                                         DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: Type(isoString) is String.
@@ -3706,7 +3706,7 @@ MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
   InstantRecord result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result, ParseTemporalInstantString(isolate, iso_string),
-      Handle<BigInt>());
+      DirectHandle<BigInt>());
 
   // 3. Let offsetString be result.[[TimeZoneOffsetString]].
   // 4. Assert: offsetString is not undefined.
@@ -3715,7 +3715,7 @@ MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
   // 5. Let utc be ? GetEpochFromISOParts(result.[[Year]], result.[[Month]],
   // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
   // result.[[Millisecond]], result.[[Microsecond]], result.[[Nanosecond]]).
-  Handle<BigInt> utc =
+  DirectHandle<BigInt> utc =
       GetEpochFromISOParts(isolate, {result.date, result.time});
 
   // 6. Let offsetNanoseconds be ? ParseTimeZoneOffsetString(offsetString).
@@ -3724,11 +3724,11 @@ MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_nanoseconds,
       ParseTimeZoneOffsetString(isolate,
-                                Handle<String>::cast(result.offset_string)),
-      Handle<BigInt>());
+                                DirectHandle<String>::cast(result.offset_string)),
+      DirectHandle<BigInt>());
 
   // 7. Let result be utc - ℤ(offsetNanoseconds).
-  Handle<BigInt> result_value =
+  DirectHandle<BigInt> result_value =
       BigInt::Subtract(isolate, utc,
                        BigInt::FromInt64(isolate, offset_nanoseconds))
           .ToHandleChecked();
@@ -3743,7 +3743,7 @@ MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
 
 // #sec-temporal-parsetemporalzoneddatetimestring
 Maybe<DateTimeRecordWithCalendar> ParseTemporalZonedDateTimeString(
-    Isolate* isolate, Handle<String> iso_string) {
+    Isolate* isolate, DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
   // 1. If ParseText(StringToCodePoints(isoString), TemporalZonedDateTimeString)
   // is a List of errors, throw a RangeError exception.
@@ -3784,7 +3784,7 @@ inline double IfEmptyReturnZero(double value) {
 
 // #sec-temporal-parsetemporaldurationstring
 Maybe<DurationRecord> ParseTemporalDurationString(Isolate* isolate,
-                                                  Handle<String> iso_string) {
+                                                  DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
   // In this funciton, we use 'double' as type for all mathematical values
   // because in
@@ -3925,7 +3925,7 @@ Maybe<DurationRecord> ParseTemporalDurationString(Isolate* isolate,
 
 // #sec-temporal-parsetemporaltimezonestring
 Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(
-    Isolate* isolate, Handle<String> time_zone_string) {
+    Isolate* isolate, DirectHandle<String> time_zone_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Let parseResult be ParseText(StringToCodePoints(timeZoneString),
@@ -3961,7 +3961,7 @@ Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(
 }
 
 Maybe<int64_t> ParseTimeZoneOffsetString(Isolate* isolate,
-                                         Handle<String> iso_string) {
+                                         DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: Type(offsetString) is String.
@@ -4018,7 +4018,7 @@ Maybe<int64_t> ParseTimeZoneOffsetString(Isolate* isolate,
 }
 
 bool IsValidTimeZoneNumericUTCOffsetString(Isolate* isolate,
-                                           Handle<String> iso_string) {
+                                           DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   base::Optional<ParsedISO8601Result> parsed =
@@ -4027,8 +4027,8 @@ bool IsValidTimeZoneNumericUTCOffsetString(Isolate* isolate,
 }
 
 // #sec-temporal-parsetemporalcalendarstring
-MaybeHandle<String> ParseTemporalCalendarString(Isolate* isolate,
-                                                Handle<String> iso_string) {
+MaybeDirectHandle<String> ParseTemporalCalendarString(Isolate* isolate,
+                                                DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Let parseResult be Completion(ParseISODateTime(isoString)).
@@ -4037,14 +4037,14 @@ MaybeHandle<String> ParseTemporalCalendarString(Isolate* isolate,
   // 2. If parseResult is a normal completion, then
   if (parse_result.IsJust()) {
     // a. Let calendar be parseResult.[[Value]].[[Calendar]].
-    Handle<Object> calendar = parse_result.FromJust().calendar;
+    DirectHandle<Object> calendar = parse_result.FromJust().calendar;
     // b. If calendar is undefined, return "iso8601".
     if (IsUndefined(*calendar)) {
       return isolate->factory()->iso8601_string();
       // c. Else, return calendar.
     } else {
       CHECK(IsString(*calendar));
-      return Handle<String>::cast(calendar);
+      return DirectHandle<String>::cast(calendar);
     }
     // 3. Else,
   } else {
@@ -4066,18 +4066,18 @@ MaybeHandle<String> ParseTemporalCalendarString(Isolate* isolate,
 }
 
 // #sec-temporal-calendarequals
-Maybe<bool> CalendarEqualsBool(Isolate* isolate, Handle<JSReceiver> one,
-                               Handle<JSReceiver> two) {
+Maybe<bool> CalendarEqualsBool(Isolate* isolate, DirectHandle<JSReceiver> one,
+                               DirectHandle<JSReceiver> two) {
   // 1. If one and two are the same Object value, return true.
   if (one.is_identical_to(two)) {
     return Just(true);
   }
   // 2. Let calendarOne be ? ToString(one).
-  Handle<String> calendar_one;
+  DirectHandle<String> calendar_one;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, calendar_one, Object::ToString(isolate, one), Nothing<bool>());
   // 3. Let calendarTwo be ? ToString(two).
-  Handle<String> calendar_two;
+  DirectHandle<String> calendar_two;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, calendar_two, Object::ToString(isolate, two), Nothing<bool>());
   // 4. If calendarOne is calendarTwo, return true.
@@ -4087,27 +4087,27 @@ Maybe<bool> CalendarEqualsBool(Isolate* isolate, Handle<JSReceiver> one,
   // 5. Return false.
   return Just(false);
 }
-MaybeHandle<Oddball> CalendarEquals(Isolate* isolate, Handle<JSReceiver> one,
-                                    Handle<JSReceiver> two) {
+MaybeDirectHandle<Oddball> CalendarEquals(Isolate* isolate, DirectHandle<JSReceiver> one,
+                                    DirectHandle<JSReceiver> two) {
   bool result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, result,
                                          CalendarEqualsBool(isolate, one, two),
-                                         Handle<Oddball>());
+                                         DirectHandle<Oddball>());
   return isolate->factory()->ToBoolean(result);
 }
 
 // #sec-temporal-calendarfields
-MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
-                                       Handle<JSReceiver> calendar,
-                                       Handle<FixedArray> field_names) {
+MaybeDirectHandle<FixedArray> CalendarFields(Isolate* isolate,
+                                       DirectHandle<JSReceiver> calendar,
+                                       DirectHandle<FixedArray> field_names) {
   // 1. Let fields be ? GetMethod(calendar, "fields").
-  Handle<Object> fields;
+  DirectHandle<Object> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       Object::GetMethod(calendar, isolate->factory()->fields_string()),
       FixedArray);
   // 2. Let fieldsArray be ! CreateArrayFromList(fieldNames).
-  Handle<Object> fields_array =
+  DirectHandle<Object> fields_array =
       isolate->factory()->NewJSArrayWithElements(field_names);
   // 3. If fields is not undefined, then
   if (!IsUndefined(*fields)) {
@@ -4126,24 +4126,24 @@ MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
                              fields_array, 1, argv),
       FixedArray);
   DCHECK(IsFixedArray(*fields_array));
-  return Handle<FixedArray>::cast(fields_array);
+  return DirectHandle<FixedArray>::cast(fields_array);
 }
 
-MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(Isolate* isolate,
-                                                 Handle<JSReceiver> calendar,
-                                                 Handle<Object> date,
-                                                 Handle<Object> duration) {
+MaybeDirectHandle<JSTemporalPlainDate> CalendarDateAdd(Isolate* isolate,
+                                                 DirectHandle<JSReceiver> calendar,
+                                                 DirectHandle<Object> date,
+                                                 DirectHandle<Object> duration) {
   // 2. If options is not present, set options to undefined.
   return CalendarDateAdd(isolate, calendar, date, duration,
                          isolate->factory()->undefined_value());
 }
 
-MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(Isolate* isolate,
-                                                 Handle<JSReceiver> calendar,
-                                                 Handle<Object> date,
-                                                 Handle<Object> duration,
-                                                 Handle<Object> options) {
-  Handle<Object> date_add;
+MaybeDirectHandle<JSTemporalPlainDate> CalendarDateAdd(Isolate* isolate,
+                                                 DirectHandle<JSReceiver> calendar,
+                                                 DirectHandle<Object> date,
+                                                 DirectHandle<Object> duration,
+                                                 DirectHandle<Object> options) {
+  DirectHandle<Object> date_add;
   // 4. If dateAdd is not present, set dateAdd to ? GetMethod(calendar,
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_add,
@@ -4152,15 +4152,15 @@ MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(Isolate* isolate,
   return CalendarDateAdd(isolate, calendar, date, duration, options, date_add);
 }
 
-MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
-    Handle<Object> duration, Handle<Object> options, Handle<Object> date_add) {
+MaybeDirectHandle<JSTemporalPlainDate> CalendarDateAdd(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<Object> date,
+    DirectHandle<Object> duration, DirectHandle<Object> options, DirectHandle<Object> date_add) {
   // 1. Assert: Type(options) is Object or Undefined.
   DCHECK(IsJSReceiver(*options) || IsUndefined(*options));
 
   // 3. Let addedDate be ? Call(dateAdd, calendar, « date, duration, options »).
   Handle<Object> argv[] = {date, duration, options};
-  Handle<Object> added_date;
+  DirectHandle<Object> added_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, added_date,
       Execution::Call(isolate, date_add, calendar, arraysize(argv), argv),
@@ -4171,21 +4171,21 @@ MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
                     JSTemporalPlainDate);
   }
   // 5. Return addedDate.
-  return Handle<JSTemporalPlainDate>::cast(added_date);
+  return DirectHandle<JSTemporalPlainDate>::cast(added_date);
 }
 
-MaybeHandle<JSTemporalDuration> CalendarDateUntil(Isolate* isolate,
-                                                  Handle<JSReceiver> calendar,
-                                                  Handle<Object> one,
-                                                  Handle<Object> two,
-                                                  Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> CalendarDateUntil(Isolate* isolate,
+                                                  DirectHandle<JSReceiver> calendar,
+                                                  DirectHandle<Object> one,
+                                                  DirectHandle<Object> two,
+                                                  DirectHandle<Object> options) {
   return CalendarDateUntil(isolate, calendar, one, two, options,
                            isolate->factory()->undefined_value());
 }
 
-MaybeHandle<JSTemporalDuration> CalendarDateUntil(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> one,
-    Handle<Object> two, Handle<Object> options, Handle<Object> date_until) {
+MaybeDirectHandle<JSTemporalDuration> CalendarDateUntil(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<Object> one,
+    DirectHandle<Object> two, DirectHandle<Object> options, DirectHandle<Object> date_until) {
   // 1. Assert: Type(calendar) is Object.
   // 2. If dateUntil is not present, set dateUntil to ? GetMethod(calendar,
   // "dateUntil").
@@ -4197,7 +4197,7 @@ MaybeHandle<JSTemporalDuration> CalendarDateUntil(
   }
   // 3. Let duration be ? Call(dateUntil, calendar, « one, two, options »).
   Handle<Object> argv[] = {one, two, options};
-  Handle<Object> duration;
+  DirectHandle<Object> duration;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, duration,
       Execution::Call(isolate, date_until, calendar, arraysize(argv), argv),
@@ -4209,20 +4209,20 @@ MaybeHandle<JSTemporalDuration> CalendarDateUntil(
                     JSTemporalDuration);
   }
   // 5. Return duration.
-  return Handle<JSTemporalDuration>::cast(duration);
+  return DirectHandle<JSTemporalDuration>::cast(duration);
 }
 
 // #sec-temporal-defaultmergefields
-MaybeHandle<JSReceiver> DefaultMergeFields(
-    Isolate* isolate, Handle<JSReceiver> fields,
-    Handle<JSReceiver> additional_fields) {
+MaybeDirectHandle<JSReceiver> DefaultMergeFields(
+    Isolate* isolate, DirectHandle<JSReceiver> fields,
+    DirectHandle<JSReceiver> additional_fields) {
   Factory* factory = isolate->factory();
   // 1. Let merged be ! OrdinaryObjectCreate(%Object.prototype%).
-  Handle<JSObject> merged =
+  DirectHandle<JSObject> merged =
       isolate->factory()->NewJSObject(isolate->object_function());
 
   // 2. Let originalKeys be ? EnumerableOwnPropertyNames(fields, key).
-  Handle<FixedArray> original_keys;
+  DirectHandle<FixedArray> original_keys;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, original_keys,
       KeyAccumulator::GetKeys(isolate, fields, KeyCollectionMode::kOwnOnly,
@@ -4232,14 +4232,14 @@ MaybeHandle<JSReceiver> DefaultMergeFields(
   // 3. For each element nextKey of originalKeys, do
   for (int i = 0; i < original_keys->length(); i++) {
     // a. If nextKey is not "month" or "monthCode", then
-    Handle<Object> next_key(original_keys->get(i), isolate);
+    DirectHandle<Object> next_key(original_keys->get(i), isolate);
     DCHECK(IsString(*next_key));
-    Handle<String> next_key_string = Handle<String>::cast(next_key);
+    DirectHandle<String> next_key_string = DirectHandle<String>::cast(next_key);
     if (!(String::Equals(isolate, factory->month_string(), next_key_string) ||
           String::Equals(isolate, factory->monthCode_string(),
                          next_key_string))) {
       // i. Let propValue be ? Get(fields, nextKey).
-      Handle<Object> prop_value;
+      DirectHandle<Object> prop_value;
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, prop_value,
           JSReceiver::GetPropertyOrElement(isolate, fields, next_key_string),
@@ -4255,7 +4255,7 @@ MaybeHandle<JSReceiver> DefaultMergeFields(
     }
   }
   // 4. Let newKeys be ? EnumerableOwnPropertyNames(additionalFields, key).
-  Handle<FixedArray> new_keys;
+  DirectHandle<FixedArray> new_keys;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, new_keys,
       KeyAccumulator::GetKeys(isolate, additional_fields,
@@ -4265,11 +4265,11 @@ MaybeHandle<JSReceiver> DefaultMergeFields(
   bool new_keys_has_month_or_month_code = false;
   // 5. For each element nextKey of newKeys, do
   for (int i = 0; i < new_keys->length(); i++) {
-    Handle<Object> next_key(new_keys->get(i), isolate);
+    DirectHandle<Object> next_key(new_keys->get(i), isolate);
     DCHECK(IsString(*next_key));
-    Handle<String> next_key_string = Handle<String>::cast(next_key);
+    DirectHandle<String> next_key_string = DirectHandle<String>::cast(next_key);
     // a. Let propValue be ? Get(additionalFields, nextKey).
-    Handle<Object> prop_value;
+    DirectHandle<Object> prop_value;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, prop_value,
                                JSReceiver::GetPropertyOrElement(
                                    isolate, additional_fields, next_key_string),
@@ -4288,7 +4288,7 @@ MaybeHandle<JSReceiver> DefaultMergeFields(
   // 6. If newKeys does not contain either "month" or "monthCode", then
   if (!new_keys_has_month_or_month_code) {
     // a. Let month be ? Get(fields, "month").
-    Handle<Object> month;
+    DirectHandle<Object> month;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, month,
         JSReceiver::GetProperty(isolate, fields, factory->month_string()),
@@ -4302,7 +4302,7 @@ MaybeHandle<JSReceiver> DefaultMergeFields(
                 .FromJust());
     }
     // c. Let monthCode be ? Get(fields, "monthCode").
-    Handle<Object> month_code;
+    DirectHandle<Object> month_code;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, month_code,
         JSReceiver::GetProperty(isolate, fields, factory->monthCode_string()),
@@ -4322,13 +4322,13 @@ MaybeHandle<JSReceiver> DefaultMergeFields(
 
 // #sec-temporal-getoffsetnanosecondsfor
 Maybe<int64_t> GetOffsetNanosecondsFor(Isolate* isolate,
-                                       Handle<JSReceiver> time_zone_obj,
-                                       Handle<Object> instant,
+                                       DirectHandle<JSReceiver> time_zone_obj,
+                                       DirectHandle<Object> instant,
                                        const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let getOffsetNanosecondsFor be ? GetMethod(timeZone,
   // "getOffsetNanosecondsFor").
-  Handle<Object> get_offset_nanoseconds_for;
+  DirectHandle<Object> get_offset_nanoseconds_for;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, get_offset_nanoseconds_for,
       Object::GetMethod(time_zone_obj,
@@ -4341,7 +4341,7 @@ Maybe<int64_t> GetOffsetNanosecondsFor(Isolate* isolate,
                      isolate->factory()->getOffsetNanosecondsFor_string()),
         Nothing<int64_t>());
   }
-  Handle<Object> offset_nanoseconds_obj;
+  DirectHandle<Object> offset_nanoseconds_obj;
   // 3. Let offsetNanoseconds be ? Call(getOffsetNanosecondsFor, timeZone, «
   // instant »).
   Handle<Object> argv[] = {instant};
@@ -4377,8 +4377,8 @@ Maybe<int64_t> GetOffsetNanosecondsFor(Isolate* isolate,
 }
 
 // #sec-temporal-topositiveinteger
-MaybeHandle<Object> ToPositiveInteger(Isolate* isolate,
-                                      Handle<Object> argument) {
+MaybeDirectHandle<Object> ToPositiveInteger(Isolate* isolate,
+                                      DirectHandle<Object> argument) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Let integer be ? ToInteger(argument).
@@ -4395,15 +4395,15 @@ MaybeHandle<Object> ToPositiveInteger(Isolate* isolate,
 }  // namespace
 
 namespace temporal {
-MaybeHandle<Object> InvokeCalendarMethod(Isolate* isolate,
-                                         Handle<JSReceiver> calendar,
-                                         Handle<String> name,
-                                         Handle<JSReceiver> date_like) {
-  Handle<Object> result;
+MaybeDirectHandle<Object> InvokeCalendarMethod(Isolate* isolate,
+                                         DirectHandle<JSReceiver> calendar,
+                                         DirectHandle<String> name,
+                                         DirectHandle<JSReceiver> date_like) {
+  DirectHandle<Object> result;
   /* 1. Assert: Type(calendar) is Object. */
   DCHECK(calendar->TaggedImpl::IsObject());
   /* 2. Let result be ? Invoke(calendar, #name, « dateLike »). */
-  Handle<Object> function;
+  DirectHandle<Object> function;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, function, Object::GetProperty(isolate, calendar, name), Object);
   if (!IsCallable(*function)) {
@@ -4420,12 +4420,12 @@ MaybeHandle<Object> InvokeCalendarMethod(Isolate* isolate,
 }
 
 #define CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Name, name, Action)            \
-  MaybeHandle<Object> Calendar##Name(Isolate* isolate,                        \
-                                     Handle<JSReceiver> calendar,             \
-                                     Handle<JSReceiver> date_like) {          \
+  MaybeDirectHandle<Object> Calendar##Name(Isolate* isolate,                        \
+                                     DirectHandle<JSReceiver> calendar,             \
+                                     DirectHandle<JSReceiver> date_like) {          \
     /* 1. Assert: Type(calendar) is Object.   */                              \
     /* 2. Let result be ? Invoke(calendar, property, « dateLike »). */      \
-    Handle<Object> result;                                                    \
+    DirectHandle<Object> result;                                                    \
     ASSIGN_RETURN_ON_EXCEPTION(                                               \
         isolate, result,                                                      \
         InvokeCalendarMethod(isolate, calendar,                               \
@@ -4443,9 +4443,9 @@ MaybeHandle<Object> InvokeCalendarMethod(Isolate* isolate,
   }
 
 #define CALENDAR_ABSTRACT_OPERATION(Name, property)                      \
-  MaybeHandle<Object> Calendar##Name(Isolate* isolate,                   \
-                                     Handle<JSReceiver> calendar,        \
-                                     Handle<JSReceiver> date_like) {     \
+  MaybeDirectHandle<Object> Calendar##Name(Isolate* isolate,                   \
+                                     DirectHandle<JSReceiver> calendar,        \
+                                     DirectHandle<JSReceiver> date_like) {     \
     return InvokeCalendarMethod(isolate, calendar,                       \
                                 isolate->factory()->property##_string(), \
                                 date_like);                              \
@@ -4458,12 +4458,12 @@ CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Month, month, ToPositiveInteger)
 // #sec-temporal-calendarday
 CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Day, day, ToPositiveInteger)
 // #sec-temporal-calendarmonthcode
-MaybeHandle<Object> CalendarMonthCode(Isolate* isolate,
-                                      Handle<JSReceiver> calendar,
-                                      Handle<JSReceiver> date_like) {
+MaybeDirectHandle<Object> CalendarMonthCode(Isolate* isolate,
+                                      DirectHandle<JSReceiver> calendar,
+                                      DirectHandle<JSReceiver> date_like) {
   // 1. Assert: Type(calendar) is Object.
   // 2. Let result be ? Invoke(calendar, monthCode , « dateLike »).
-  Handle<Object> result;
+  DirectHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
       InvokeCalendarMethod(isolate, calendar,
@@ -4479,12 +4479,12 @@ MaybeHandle<Object> CalendarMonthCode(Isolate* isolate,
 
 #ifdef V8_INTL_SUPPORT
 // #sec-temporal-calendarerayear
-MaybeHandle<Object> CalendarEraYear(Isolate* isolate,
-                                    Handle<JSReceiver> calendar,
-                                    Handle<JSReceiver> date_like) {
+MaybeDirectHandle<Object> CalendarEraYear(Isolate* isolate,
+                                    DirectHandle<JSReceiver> calendar,
+                                    DirectHandle<JSReceiver> date_like) {
   // 1. Assert: Type(calendar) is Object.
   // 2. Let result be ? Invoke(calendar, eraYear , « dateLike »).
-  Handle<Object> result;
+  DirectHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
       InvokeCalendarMethod(isolate, calendar,
@@ -4500,11 +4500,11 @@ MaybeHandle<Object> CalendarEraYear(Isolate* isolate,
 }
 
 // #sec-temporal-calendarera
-MaybeHandle<Object> CalendarEra(Isolate* isolate, Handle<JSReceiver> calendar,
-                                Handle<JSReceiver> date_like) {
+MaybeDirectHandle<Object> CalendarEra(Isolate* isolate, DirectHandle<JSReceiver> calendar,
+                                DirectHandle<JSReceiver> date_like) {
   // 1. Assert: Type(calendar) is Object.
   // 2. Let result be ? Invoke(calendar, era , « dateLike »).
-  Handle<Object> result;
+  DirectHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
       InvokeCalendarMethod(isolate, calendar, isolate->factory()->era_string(),
@@ -4539,7 +4539,7 @@ CALENDAR_ABSTRACT_OPERATION(MonthsInYear, monthsInYear)
 CALENDAR_ABSTRACT_OPERATION(InLeapYear, inLeapYear)
 
 // #sec-temporal-getiso8601calendar
-Handle<JSTemporalCalendar> GetISO8601Calendar(Isolate* isolate) {
+DirectHandle<JSTemporalCalendar> GetISO8601Calendar(Isolate* isolate) {
   return CreateTemporalCalendar(isolate, isolate->factory()->iso8601_string())
       .ToHandleChecked();
 }
@@ -4548,7 +4548,7 @@ Handle<JSTemporalCalendar> GetISO8601Calendar(Isolate* isolate) {
 
 namespace {
 
-bool IsUTC(Isolate* isolate, Handle<String> time_zone) {
+bool IsUTC(Isolate* isolate, DirectHandle<String> time_zone) {
   // 1. Assert: Type(timeZone) is String.
   // 2. Let tzText be ! StringToCodePoints(timeZone).
   // 3. Let tzUpperText be the result of toUppercase(tzText), according to the
@@ -4606,7 +4606,7 @@ class CalendarMap final {
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(CalendarMap, GetCalendarMap)
 
-bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id) {
+bool IsBuiltinCalendar(Isolate* isolate, DirectHandle<String> id) {
   // 1. Let calendars be AvailableCalendars().
   // 2. If calendars contains the ASCII-lowercase of id, return true.
   // 3. Return false.
@@ -4615,34 +4615,34 @@ bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id) {
   return GetCalendarMap()->Contains(id->ToCString().get());
 }
 
-Handle<String> CalendarIdentifier(Isolate* isolate, int32_t index) {
+DirectHandle<String> CalendarIdentifier(Isolate* isolate, int32_t index) {
   return isolate->factory()->NewStringFromAsciiChecked(
       GetCalendarMap()->Id(index).c_str());
 }
 
-int32_t CalendarIndex(Isolate* isolate, Handle<String> id) {
+int32_t CalendarIndex(Isolate* isolate, DirectHandle<String> id) {
   id = Intl::ConvertToLower(isolate, String::Flatten(isolate, id))
            .ToHandleChecked();
   return GetCalendarMap()->Index(id->ToCString().get());
 }
 
-bool IsValidTimeZoneName(Isolate* isolate, Handle<String> time_zone) {
+bool IsValidTimeZoneName(Isolate* isolate, DirectHandle<String> time_zone) {
   return Intl::IsValidTimeZoneName(isolate, time_zone);
 }
 
-Handle<String> CanonicalizeTimeZoneName(Isolate* isolate,
-                                        Handle<String> identifier) {
+DirectHandle<String> CanonicalizeTimeZoneName(Isolate* isolate,
+                                        DirectHandle<String> identifier) {
   return Intl::CanonicalizeTimeZoneName(isolate, identifier).ToHandleChecked();
 }
 
 #else   // V8_INTL_SUPPORT
-Handle<String> CalendarIdentifier(Isolate* isolate, int32_t index) {
+DirectHandle<String> CalendarIdentifier(Isolate* isolate, int32_t index) {
   DCHECK_EQ(index, 0);
   return isolate->factory()->iso8601_string();
 }
 
 // #sec-temporal-isbuiltincalendar
-bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id) {
+bool IsBuiltinCalendar(Isolate* isolate, DirectHandle<String> id) {
   // Note: For build without intl support, the only item in AvailableCalendars()
   // is "iso8601".
   // 1. Let calendars be AvailableCalendars().
@@ -4663,14 +4663,14 @@ bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id) {
          flat.Get(4) == '6' && flat.Get(5) == '0' && flat.Get(6) == '1';
 }
 
-int32_t CalendarIndex(Isolate* isolate, Handle<String> id) { return 0; }
+int32_t CalendarIndex(Isolate* isolate, DirectHandle<String> id) { return 0; }
 // #sec-isvalidtimezonename
-bool IsValidTimeZoneName(Isolate* isolate, Handle<String> time_zone) {
+bool IsValidTimeZoneName(Isolate* isolate, DirectHandle<String> time_zone) {
   return IsUTC(isolate, time_zone);
 }
 // #sec-canonicalizetimezonename
-Handle<String> CanonicalizeTimeZoneName(Isolate* isolate,
-                                        Handle<String> identifier) {
+DirectHandle<String> CanonicalizeTimeZoneName(Isolate* isolate,
+                                        DirectHandle<String> identifier) {
   return isolate->factory()->UTC_string();
 }
 #endif  // V8_INTL_SUPPORT
@@ -4679,7 +4679,7 @@ Handle<String> CanonicalizeTimeZoneName(Isolate* isolate,
 // #sec-temporal-topartialtime
 // #sec-temporal-totemporaltimerecord
 Maybe<TimeRecord> ToTemporalTimeRecordOrPartialTime(
-    Isolate* isolate, Handle<JSReceiver> temporal_time_like,
+    Isolate* isolate, DirectHandle<JSReceiver> temporal_time_like,
     const TimeRecord& time, bool skip_undefined, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -4693,7 +4693,7 @@ Maybe<TimeRecord> ToTemporalTimeRecordOrPartialTime(
   // 3. Let _any_ be *false*.
   bool any = false;
   // 4. For each row of Table 4, except the header row, in table order, do
-  std::array<std::pair<Handle<String>, int32_t*>, 6> table4 = {
+  std::array<std::pair<DirectHandle<String>, int32_t*>, 6> table4 = {
       {{factory->hour_string(), &result.hour},
        {factory->microsecond_string(), &result.microsecond},
        {factory->millisecond_string(), &result.millisecond},
@@ -4701,7 +4701,7 @@ Maybe<TimeRecord> ToTemporalTimeRecordOrPartialTime(
        {factory->nanosecond_string(), &result.nanosecond},
        {factory->second_string(), &result.second}}};
   for (const auto& row : table4) {
-    Handle<Object> value;
+    DirectHandle<Object> value;
     // a. Let property be the Property value of the current row.
     // b. Let value be ? Get(temporalTimeLike, property).
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -4737,7 +4737,7 @@ Maybe<TimeRecord> ToTemporalTimeRecordOrPartialTime(
 
 // #sec-temporal-topartialtime
 Maybe<TimeRecord> ToPartialTime(Isolate* isolate,
-                                Handle<JSReceiver> temporal_time_like,
+                                DirectHandle<JSReceiver> temporal_time_like,
                                 const TimeRecord& time,
                                 const char* method_name) {
   return ToTemporalTimeRecordOrPartialTime(isolate, temporal_time_like, time,
@@ -4746,7 +4746,7 @@ Maybe<TimeRecord> ToPartialTime(Isolate* isolate,
 
 // #sec-temporal-totemporaltimerecord
 Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
-                                       Handle<JSReceiver> temporal_time_like,
+                                       DirectHandle<JSReceiver> temporal_time_like,
                                        const char* method_name) {
   return ToTemporalTimeRecordOrPartialTime(
       isolate, temporal_time_like,
@@ -4769,7 +4769,7 @@ Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
 // Unit::kNotPresent, Unit::kDay, and Unit::kAuto to cover all the possible
 // value for extraValues.
 Maybe<Unit> GetTemporalUnit(Isolate* isolate,
-                            Handle<JSReceiver> normalized_options,
+                            DirectHandle<JSReceiver> normalized_options,
                             const char* key, UnitGroup unit_group,
                             Unit default_value, bool default_is_required,
                             const char* method_name,
@@ -4907,12 +4907,12 @@ Maybe<Unit> GetTemporalUnit(Isolate* isolate,
 }
 
 // #sec-temporal-mergelargestunitoption
-MaybeHandle<JSReceiver> MergeLargestUnitOption(Isolate* isolate,
-                                               Handle<JSReceiver> options,
+MaybeDirectHandle<JSReceiver> MergeLargestUnitOption(Isolate* isolate,
+                                               DirectHandle<JSReceiver> options,
                                                Unit largest_unit) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let merged be OrdinaryObjectCreate(null).
-  Handle<JSReceiver> merged = isolate->factory()->NewJSObjectWithNullProto();
+  DirectHandle<JSReceiver> merged = isolate->factory()->NewJSObjectWithNullProto();
   // 2. Let keys be ? EnumerableOwnPropertyNames(options, key).
   // 3. For each element nextKey of keys, do
   // a. Let propValue be ? Get(options, nextKey).
@@ -4932,8 +4932,8 @@ MaybeHandle<JSReceiver> MergeLargestUnitOption(Isolate* isolate,
 }
 
 // #sec-temporal-tointegerthrowoninfinity
-MaybeHandle<Object> ToIntegerThrowOnInfinity(Isolate* isolate,
-                                             Handle<Object> argument) {
+MaybeDirectHandle<Object> ToIntegerThrowOnInfinity(Isolate* isolate,
+                                             DirectHandle<Object> argument) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Let integer be ? ToIntegerOrInfinity(argument).
@@ -4973,7 +4973,7 @@ Unit LargerOfTwoTemporalUnits(Unit u1, Unit u2) {
   return Unit::kNanosecond;
 }
 
-Handle<String> UnitToString(Isolate* isolate, Unit unit) {
+DirectHandle<String> UnitToString(Isolate* isolate, Unit unit) {
   switch (unit) {
     case Unit::kYear:
       return ReadOnlyRoots(isolate).year_string_handle();
@@ -5041,9 +5041,9 @@ DateRecord BalanceISODate(Isolate* isolate, const DateRecord& date) {
 // #sec-temporal-adddatetime
 Maybe<DateTimeRecord> AddDateTime(Isolate* isolate,
                                   const DateTimeRecord& date_time,
-                                  Handle<JSReceiver> calendar,
+                                  DirectHandle<JSReceiver> calendar,
                                   const DurationRecord& dur,
-                                  Handle<Object> options) {
+                                  DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: ISODateTimeWithinLimits(year, month, day, hour, minute, second,
@@ -5059,13 +5059,13 @@ Maybe<DateTimeRecord> AddDateTime(Isolate* isolate,
                time.microseconds, time.nanoseconds});
 
   // 3. Let datePart be ? CreateTemporalDate(year, month, day, calendar).
-  Handle<JSTemporalPlainDate> date_part;
+  DirectHandle<JSTemporalPlainDate> date_part;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, date_part, CreateTemporalDate(isolate, date_time.date, calendar),
       Nothing<DateTimeRecord>());
   // 4. Let dateDuration be ? CreateTemporalDuration(years, months, weeks, days
   // + timeResult.[[Days]], 0, 0, 0, 0, 0, 0).
-  Handle<JSTemporalDuration> date_duration;
+  DirectHandle<JSTemporalDuration> date_duration;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, date_duration,
       CreateTemporalDuration(
@@ -5077,7 +5077,7 @@ Maybe<DateTimeRecord> AddDateTime(Isolate* isolate,
       Nothing<DateTimeRecord>());
   // 5. Let addedDate be ? CalendarDateAdd(calendar, datePart, dateDuration,
   // options).
-  Handle<JSTemporalPlainDate> added_date;
+  DirectHandle<JSTemporalPlainDate> added_date;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, added_date,
       CalendarDateAdd(isolate, calendar, date_part, date_duration, options),
@@ -5106,7 +5106,7 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
 }
 
 Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
-                                          Handle<BigInt> nanoseconds,
+                                          DirectHandle<BigInt> nanoseconds,
                                           const char* method_name) {
   // 1. Let balanceResult be ? BalancePossiblyInfiniteDuration(days, hours,
   // minutes, seconds, milliseconds, microseconds, nanoseconds, largestUnit,
@@ -5136,7 +5136,7 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
                                           const TimeDurationRecord& dur2,
                                           const char* method_name) {
   // Add the two TimeDurationRecord as BigInt in nanoseconds.
-  Handle<BigInt> nanoseconds =
+  DirectHandle<BigInt> nanoseconds =
       BigInt::Add(isolate, TotalDurationNanoseconds(isolate, dur1, 0),
                   TotalDurationNanoseconds(isolate, dur2, 0))
           .ToHandleChecked();
@@ -5145,7 +5145,7 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
 
 // #sec-temporal-balanceduration
 Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
-                                          Handle<Object> relative_to_obj,
+                                          DirectHandle<Object> relative_to_obj,
                                           const TimeDurationRecord& value,
                                           const char* method_name) {
   // 1. Let balanceResult be ? BalancePossiblyInfiniteDuration(days, hours,
@@ -5173,21 +5173,21 @@ Maybe<TimeDurationRecord> BalanceDuration(Isolate* isolate, Unit largest_unit,
 
 // sec-temporal-balancepossiblyinfiniteduration
 Maybe<BalancePossiblyInfiniteDurationResult> BalancePossiblyInfiniteDuration(
-    Isolate* isolate, Unit largest_unit, Handle<Object> relative_to_obj,
+    Isolate* isolate, Unit largest_unit, DirectHandle<Object> relative_to_obj,
     const TimeDurationRecord& value, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   TimeDurationRecord duration = value;
-  Handle<BigInt> nanoseconds;
+  DirectHandle<BigInt> nanoseconds;
 
   // 2. If Type(relativeTo) is Object and relativeTo has an
   // [[InitializedTemporalZonedDateTime]] internal slot, then
   if (IsJSTemporalZonedDateTime(*relative_to_obj)) {
-    Handle<JSTemporalZonedDateTime> relative_to =
-        Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
+    DirectHandle<JSTemporalZonedDateTime> relative_to =
+        DirectHandle<JSTemporalZonedDateTime>::cast(relative_to_obj);
     // a. Let endNs be ? AddZonedDateTime(relativeTo.[[Nanoseconds]],
     // relativeTo.[[TimeZone]], relativeTo.[[Calendar]], 0, 0, 0, days, hours,
     // minutes, seconds, milliseconds, microseconds, nanoseconds).
-    Handle<BigInt> end_ns;
+    DirectHandle<BigInt> end_ns;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, end_ns,
         AddZonedDateTime(isolate, handle(relative_to->nanoseconds(), isolate),
@@ -5222,8 +5222,8 @@ Maybe<BalancePossiblyInfiniteDurationResult> BalancePossiblyInfiniteDuration(
 // large value and days contains non-zero values but the rest are 0.
 // This version has no relative_to.
 Maybe<BalancePossiblyInfiniteDurationResult> BalancePossiblyInfiniteDuration(
-    Isolate* isolate, Unit largest_unit, Handle<Object> relative_to_obj,
-    double days, Handle<BigInt> nanoseconds, const char* method_name) {
+    Isolate* isolate, Unit largest_unit, DirectHandle<Object> relative_to_obj,
+    double days, DirectHandle<BigInt> nanoseconds, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   // 4. If largestUnit is one of "year", "month", "week", or "day", then
@@ -5245,14 +5245,14 @@ Maybe<BalancePossiblyInfiniteDurationResult> BalancePossiblyInfiniteDuration(
     days = 0;
   }
   // 6. Set hours, minutes, seconds, milliseconds, and microseconds to 0.
-  Handle<BigInt> thousand = BigInt::FromInt64(isolate, 1000);
-  Handle<BigInt> sixty = BigInt::FromInt64(isolate, 60);
-  Handle<BigInt> zero = BigInt::FromInt64(isolate, 0);
-  Handle<BigInt> hours = zero;
-  Handle<BigInt> minutes = zero;
-  Handle<BigInt> seconds = zero;
-  Handle<BigInt> milliseconds = zero;
-  Handle<BigInt> microseconds = zero;
+  DirectHandle<BigInt> thousand = BigInt::FromInt64(isolate, 1000);
+  DirectHandle<BigInt> sixty = BigInt::FromInt64(isolate, 60);
+  DirectHandle<BigInt> zero = BigInt::FromInt64(isolate, 0);
+  DirectHandle<BigInt> hours = zero;
+  DirectHandle<BigInt> minutes = zero;
+  DirectHandle<BigInt> seconds = zero;
+  DirectHandle<BigInt> milliseconds = zero;
+  DirectHandle<BigInt> microseconds = zero;
 
   // 7. If nanoseconds < 0, let sign be −1; else, let sign be 1.
   // 8. Set nanoseconds to abs(nanoseconds).
@@ -5414,10 +5414,10 @@ Maybe<BalancePossiblyInfiniteDurationResult> BalancePossiblyInfiniteDuration(
 }
 
 // #sec-temporal-addzoneddatetime
-MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
-                                     Handle<BigInt> epoch_nanoseconds,
-                                     Handle<JSReceiver> time_zone,
-                                     Handle<JSReceiver> calendar,
+MaybeDirectHandle<BigInt> AddZonedDateTime(Isolate* isolate,
+                                     DirectHandle<BigInt> epoch_nanoseconds,
+                                     DirectHandle<JSReceiver> time_zone,
+                                     DirectHandle<JSReceiver> calendar,
                                      const DurationRecord& duration,
                                      const char* method_name) {
   TEMPORAL_ENTER_FUNC();
@@ -5429,12 +5429,12 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
 }
 
 // #sec-temporal-addzoneddatetime
-MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
-                                     Handle<BigInt> epoch_nanoseconds,
-                                     Handle<JSReceiver> time_zone,
-                                     Handle<JSReceiver> calendar,
+MaybeDirectHandle<BigInt> AddZonedDateTime(Isolate* isolate,
+                                     DirectHandle<BigInt> epoch_nanoseconds,
+                                     DirectHandle<JSReceiver> time_zone,
+                                     DirectHandle<JSReceiver> calendar,
                                      const DurationRecord& duration,
-                                     Handle<Object> options,
+                                     DirectHandle<Object> options,
                                      const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -5447,13 +5447,13 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
     return AddInstant(isolate, epoch_nanoseconds, time_duration);
   }
   // 3. Let instant be ! CreateTemporalInstant(epochNanoseconds).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(isolate, epoch_nanoseconds)
           .ToHandleChecked();
 
   // 4. Let temporalDateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant, calendar).
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
@@ -5461,7 +5461,7 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
       BigInt);
   // 5. Let datePart be ? CreateTemporalDate(temporalDateTime.[[ISOYear]],
   // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]], calendar).
-  Handle<JSTemporalPlainDate> date_part;
+  DirectHandle<JSTemporalPlainDate> date_part;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_part,
       CreateTemporalDate(
@@ -5472,7 +5472,7 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
       BigInt);
   // 6. Let dateDuration be ? CreateTemporalDuration(years, months, weeks, days,
   // 0, 0, 0, 0, 0, 0).
-  Handle<JSTemporalDuration> date_duration;
+  DirectHandle<JSTemporalDuration> date_duration;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_duration,
       CreateTemporalDuration(isolate, {duration.years,
@@ -5482,7 +5482,7 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
       BigInt);
   // 7. Let addedDate be ? CalendarDateAdd(calendar, datePart, dateDuration,
   // options).
-  Handle<JSTemporalPlainDate> added_date;
+  DirectHandle<JSTemporalPlainDate> added_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, added_date,
       CalendarDateAdd(isolate, calendar, date_part, date_duration, options),
@@ -5493,7 +5493,7 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
   // temporalDateTime.[[ISOMinute]], temporalDateTime.[[ISOSecond]],
   // temporalDateTime.[[ISOMillisecond]], temporalDateTime.[[ISOMicrosecond]],
   // temporalDateTime.[[ISONanosecond]], calendar).
-  Handle<JSTemporalPlainDateTime> intermediate_date_time;
+  DirectHandle<JSTemporalPlainDateTime> intermediate_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, intermediate_date_time,
       temporal::CreateTemporalDateTime(
@@ -5509,7 +5509,7 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
       BigInt);
   // 9. Let intermediateInstant be ? BuiltinTimeZoneGetInstantFor(timeZone,
   // intermediateDateTime, "compatible").
-  Handle<JSTemporalInstant> intermediate_instant;
+  DirectHandle<JSTemporalInstant> intermediate_instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, intermediate_instant,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, intermediate_date_time,
@@ -5524,13 +5524,13 @@ MaybeHandle<BigInt> AddZonedDateTime(Isolate* isolate,
 }
 
 Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
-                                                 Handle<BigInt> nanoseconds,
-                                                 Handle<Object> relative_to_obj,
+                                                 DirectHandle<BigInt> nanoseconds,
+                                                 DirectHandle<Object> relative_to_obj,
                                                  const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let dayLengthNs be nsPerDay.
   constexpr int64_t kDayLengthNs = 86400000000000LLU;
-  Handle<BigInt> day_length_ns = BigInt::FromInt64(isolate, kDayLengthNs);
+  DirectHandle<BigInt> day_length_ns = BigInt::FromInt64(isolate, kDayLengthNs);
   double sign;
   switch (BigInt::CompareToNumber(nanoseconds, handle(Smi::zero(), isolate))) {
     // 2. If nanoseconds = 0, then
@@ -5558,7 +5558,7 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
     if (sign == -1) {
       nanoseconds = BigInt::UnaryMinus(isolate, nanoseconds);
     }
-    Handle<BigInt> days_bigint;
+    DirectHandle<BigInt> days_bigint;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, days_bigint,
         BigInt::Divide(isolate, nanoseconds, day_length_ns),
@@ -5576,12 +5576,12 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
          Object::Number(*BigInt::ToNumber(isolate, nanoseconds)),
          kDayLengthNs}));
   }
-  Handle<JSTemporalZonedDateTime> relative_to =
-      Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
+  DirectHandle<JSTemporalZonedDateTime> relative_to =
+      DirectHandle<JSTemporalZonedDateTime>::cast(relative_to_obj);
   // 5. Let startNs be ℝ(relativeTo.[[Nanoseconds]]).
-  Handle<BigInt> start_ns = handle(relative_to->nanoseconds(), isolate);
+  DirectHandle<BigInt> start_ns = handle(relative_to->nanoseconds(), isolate);
   // 6. Let startInstant be ! CreateTemporalInstant(ℤ(sartNs)).
-  Handle<JSTemporalInstant> start_instant =
+  DirectHandle<JSTemporalInstant> start_instant =
       temporal::CreateTemporalInstant(
           isolate, handle(relative_to->nanoseconds(), isolate))
           .ToHandleChecked();
@@ -5589,11 +5589,11 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
   // 7. Let startDateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(relativeTo.[[TimeZone]],
   // startInstant, relativeTo.[[Calendar]]).
-  Handle<JSReceiver> time_zone =
-      Handle<JSReceiver>(relative_to->time_zone(), isolate);
-  Handle<JSReceiver> calendar =
-      Handle<JSReceiver>(relative_to->calendar(), isolate);
-  Handle<JSTemporalPlainDateTime> start_date_time;
+  DirectHandle<JSReceiver> time_zone =
+      DirectHandle<JSReceiver>(relative_to->time_zone(), isolate);
+  DirectHandle<JSReceiver> calendar =
+      DirectHandle<JSReceiver>(relative_to->calendar(), isolate);
+  DirectHandle<JSTemporalPlainDateTime> start_date_time;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, start_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(
@@ -5601,7 +5601,7 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
       Nothing<NanosecondsToDaysResult>());
 
   // 8. Let endNs be startNs + nanoseconds.
-  Handle<BigInt> end_ns;
+  DirectHandle<BigInt> end_ns;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, end_ns,
                                    BigInt::Add(isolate, start_ns, nanoseconds),
                                    Nothing<NanosecondsToDaysResult>());
@@ -5615,12 +5615,12 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
   }
 
   // 10. Let endInstant be ! CreateTemporalInstant(ℤ(endNs)).
-  Handle<JSTemporalInstant> end_instant =
+  DirectHandle<JSTemporalInstant> end_instant =
       temporal::CreateTemporalInstant(isolate, end_ns).ToHandleChecked();
   // 11. Let endDateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(relativeTo.[[TimeZone]],
   // endInstant, relativeTo.[[Calendar]]).
-  Handle<JSTemporalPlainDateTime> end_date_time;
+  DirectHandle<JSTemporalPlainDateTime> end_date_time;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, end_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(
@@ -5664,7 +5664,7 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
   // 14. Let intermediateNs be ℝ(? AddZonedDateTime(ℤ(startNs),
   // relativeTo.[[TimeZone]], relativeTo.[[Calendar]], 0, 0, 0, days, 0, 0, 0,
   // 0, 0, 0)).
-  Handle<BigInt> intermediate_ns;
+  DirectHandle<BigInt> intermediate_ns;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, intermediate_ns,
       AddZonedDateTime(isolate, start_ns, time_zone, calendar,
@@ -5702,7 +5702,7 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
     // a. Let oneDayFartherNs be ℝ(? AddZonedDateTime(ℤ(intermediateNs),
     // relativeTo.[[TimeZone]], relativeTo.[[Calendar]], 0, 0, 0, sign, 0, 0, 0,
     // 0, 0, 0)).
-    Handle<BigInt> one_day_farther_ns;
+    DirectHandle<BigInt> one_day_farther_ns;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, one_day_farther_ns,
         AddZonedDateTime(isolate, intermediate_ns, time_zone, calendar,
@@ -5748,8 +5748,8 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(Isolate* isolate,
 // #sec-temporal-differenceisodatetime
 Maybe<DurationRecord> DifferenceISODateTime(
     Isolate* isolate, const DateTimeRecord& date_time1,
-    const DateTimeRecord& date_time2, Handle<JSReceiver> calendar,
-    Unit largest_unit, Handle<JSReceiver> options, const char* method_name) {
+    const DateTimeRecord& date_time2, DirectHandle<JSReceiver> calendar,
+    Unit largest_unit, DirectHandle<JSReceiver> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: ISODateTimeWithinLimits(y1, mon1, d1, h1, min1, s1, ms1, mus1,
   // ns1) is true.
@@ -5795,24 +5795,24 @@ Maybe<DurationRecord> DifferenceISODateTime(
 
   // 8. Let date1 be ! CreateTemporalDate(adjustedDate.[[Year]],
   // adjustedDate.[[Month]], adjustedDate.[[Day]], calendar).
-  Handle<JSTemporalPlainDate> date1 =
+  DirectHandle<JSTemporalPlainDate> date1 =
       CreateTemporalDate(isolate, adjusted_date, calendar).ToHandleChecked();
 
   // 9. Let date2 be ! CreateTemporalDate(y2, mon2, d2, calendar).
-  Handle<JSTemporalPlainDate> date2 =
+  DirectHandle<JSTemporalPlainDate> date2 =
       CreateTemporalDate(isolate, date_time2.date, calendar).ToHandleChecked();
   // 10. Let dateLargestUnit be ! LargerOfTwoTemporalUnits("day", largestUnit).
   Unit date_largest_unit = LargerOfTwoTemporalUnits(Unit::kDay, largest_unit);
 
   // 11. Let untilOptions be ? MergeLargestUnitOption(options, dateLargestUnit).
-  Handle<JSReceiver> until_options;
+  DirectHandle<JSReceiver> until_options;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, until_options,
       MergeLargestUnitOption(isolate, options, date_largest_unit),
       Nothing<DurationRecord>());
   // 12. Let dateDifference be ? CalendarDateUntil(calendar, date1, date2,
   // untilOptions).
-  Handle<JSTemporalDuration> date_difference;
+  DirectHandle<JSTemporalDuration> date_difference;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, date_difference,
       CalendarDateUntil(isolate, calendar, date1, date2, until_options),
@@ -5844,8 +5844,8 @@ Maybe<DurationRecord> DifferenceISODateTime(
 }
 
 // #sec-temporal-addinstant
-MaybeHandle<BigInt> AddInstant(Isolate* isolate,
-                               Handle<BigInt> epoch_nanoseconds,
+MaybeDirectHandle<BigInt> AddInstant(Isolate* isolate,
+                               DirectHandle<BigInt> epoch_nanoseconds,
                                const TimeDurationRecord& addend) {
   TEMPORAL_ENTER_FUNC();
   Factory* factory = isolate->factory();
@@ -5857,7 +5857,7 @@ MaybeHandle<BigInt> AddInstant(Isolate* isolate,
   // ℤ(minutes) × 60ℤ × 10^9ℤ + ℤ(hours) × 3600ℤ × 10^9ℤ.
 
   // epochNanoseconds + ℤ(nanoseconds)
-  Handle<BigInt> result =
+  DirectHandle<BigInt> result =
       BigInt::Add(
           isolate, epoch_nanoseconds,
           BigInt::FromNumber(isolate, factory->NewNumber(addend.nanoseconds))
@@ -5865,7 +5865,7 @@ MaybeHandle<BigInt> AddInstant(Isolate* isolate,
           .ToHandleChecked();
 
   // + ℤ(microseconds) × 1000ℤ
-  Handle<BigInt> temp =
+  DirectHandle<BigInt> temp =
       BigInt::Multiply(
           isolate,
           BigInt::FromNumber(isolate, factory->NewNumber(addend.microseconds))
@@ -5921,7 +5921,7 @@ MaybeHandle<BigInt> AddInstant(Isolate* isolate,
 
 // #sec-temporal-isvalidepochnanoseconds
 bool IsValidEpochNanoseconds(Isolate* isolate,
-                             Handle<BigInt> epoch_nanoseconds) {
+                             DirectHandle<BigInt> epoch_nanoseconds) {
   TEMPORAL_ENTER_FUNC();
   // nsMinInstant = -nsMaxInstant = -8.64 × 10^21
   constexpr double kNsMinInstant = -8.64e21;
@@ -5943,7 +5943,7 @@ bool IsValidEpochNanoseconds(Isolate* isolate,
   return true;
 }
 
-Handle<BigInt> GetEpochFromISOParts(Isolate* isolate,
+DirectHandle<BigInt> GetEpochFromISOParts(Isolate* isolate,
                                     const DateTimeRecord& date_time) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: year, month, day, hour, minute, second, millisecond,
@@ -6302,14 +6302,14 @@ DateTimeRecord AddTime(Isolate* isolate, const TimeRecord& time,
 }
 
 // #sec-temporal-totaldurationnanoseconds
-Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
+DirectHandle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
                                         const TimeDurationRecord& value,
                                         double offset_shift) {
   TEMPORAL_ENTER_FUNC();
 
   TimeDurationRecord duration(value);
 
-  Handle<BigInt> nanoseconds =
+  DirectHandle<BigInt> nanoseconds =
       BigInt::FromNumber(isolate,
                          isolate->factory()->NewNumber(value.nanoseconds))
           .ToHandleChecked();
@@ -6327,12 +6327,12 @@ Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
                       .ToHandleChecked();
   }
 
-  Handle<BigInt> thousand = BigInt::FromInt64(isolate, 1000);
-  Handle<BigInt> sixty = BigInt::FromInt64(isolate, 60);
-  Handle<BigInt> twentyfour = BigInt::FromInt64(isolate, 24);
+  DirectHandle<BigInt> thousand = BigInt::FromInt64(isolate, 1000);
+  DirectHandle<BigInt> sixty = BigInt::FromInt64(isolate, 60);
+  DirectHandle<BigInt> twentyfour = BigInt::FromInt64(isolate, 24);
   // 4. Set hours to ℝ(hours) + ℝ(days) × 24.
 
-  Handle<BigInt> x =
+  DirectHandle<BigInt> x =
       BigInt::FromNumber(isolate, isolate->factory()->NewNumber(value.days))
           .ToHandleChecked();
   x = BigInt::Multiply(isolate, twentyfour, x).ToHandleChecked();
@@ -6378,18 +6378,18 @@ Handle<BigInt> TotalDurationNanoseconds(Isolate* isolate,
 
 Maybe<DateRecord> RegulateISODate(Isolate* isolate, ShowOverflow overflow,
                                   const DateRecord& date);
-Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields);
+Maybe<int32_t> ResolveISOMonth(Isolate* isolate, DirectHandle<JSReceiver> fields);
 
 // #sec-temporal-isomonthdayfromfields
 Maybe<DateRecord> ISOMonthDayFromFields(Isolate* isolate,
-                                        Handle<JSReceiver> fields,
-                                        Handle<JSReceiver> options,
+                                        DirectHandle<JSReceiver> fields,
+                                        DirectHandle<JSReceiver> options,
                                         const char* method_name) {
   Factory* factory = isolate->factory();
   // 1. Assert: Type(fields) is Object.
   // 2. Set fields to ? PrepareTemporalFields(fields, « "day", "month",
   // "monthCode", "year" », «"day"»).
-  Handle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, fields,
       PrepareTemporalFields(isolate, fields, field_names, RequiredFields::kDay),
@@ -6400,15 +6400,15 @@ Maybe<DateRecord> ISOMonthDayFromFields(Isolate* isolate,
       isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
       Nothing<DateRecord>());
   // 4. Let month be ! Get(fields, "month").
-  Handle<Object> month_obj =
+  DirectHandle<Object> month_obj =
       JSReceiver::GetProperty(isolate, fields, factory->month_string())
           .ToHandleChecked();
   // 5. Let monthCode be ! Get(fields, "monthCode").
-  Handle<Object> month_code_obj =
+  DirectHandle<Object> month_code_obj =
       JSReceiver::GetProperty(isolate, fields, factory->monthCode_string())
           .ToHandleChecked();
   // 6. Let year be ! Get(fields, "year").
-  Handle<Object> year_obj =
+  DirectHandle<Object> year_obj =
       JSReceiver::GetProperty(isolate, fields, factory->year_string())
           .ToHandleChecked();
   // 7. If month is not undefined, and monthCode and year are both undefined,
@@ -6427,7 +6427,7 @@ Maybe<DateRecord> ISOMonthDayFromFields(Isolate* isolate,
                                          Nothing<DateRecord>());
 
   // 9. Let day be ! Get(fields, "day").
-  Handle<Object> day_obj =
+  DirectHandle<Object> day_obj =
       JSReceiver::GetProperty(isolate, fields, factory->day_string())
           .ToHandleChecked();
   // 10. Assert: Type(day) is Number.
@@ -6461,12 +6461,12 @@ Maybe<DateRecord> ISOMonthDayFromFields(Isolate* isolate,
 }  // namespace
 
 // #sec-temporal.duration
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> years, Handle<Object> months, Handle<Object> weeks,
-    Handle<Object> days, Handle<Object> hours, Handle<Object> minutes,
-    Handle<Object> seconds, Handle<Object> milliseconds,
-    Handle<Object> microseconds, Handle<Object> nanoseconds) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> years, DirectHandle<Object> months, DirectHandle<Object> weeks,
+    DirectHandle<Object> days, DirectHandle<Object> hours, DirectHandle<Object> minutes,
+    DirectHandle<Object> seconds, DirectHandle<Object> milliseconds,
+    DirectHandle<Object> microseconds, DirectHandle<Object> nanoseconds) {
   const char* method_name = "Temporal.Duration";
   // 1. If NewTarget is undefined, then
   if (IsUndefined(*new_target)) {
@@ -6481,61 +6481,61 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Constructor(
   double y;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, y, ToIntegerWithoutRounding(isolate, years),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 3. Let mo be ? ToIntegerWithoutRounding(months).
   double mo;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, mo, ToIntegerWithoutRounding(isolate, months),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 4. Let w be ? ToIntegerWithoutRounding(weeks).
   double w;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, w, ToIntegerWithoutRounding(isolate, weeks),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 5. Let d be ? ToIntegerWithoutRounding(days).
   double d;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, d, ToIntegerWithoutRounding(isolate, days),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 6. Let h be ? ToIntegerWithoutRounding(hours).
   double h;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, h, ToIntegerWithoutRounding(isolate, hours),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 7. Let m be ? ToIntegerWithoutRounding(minutes).
   double m;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, m, ToIntegerWithoutRounding(isolate, minutes),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 8. Let s be ? ToIntegerWithoutRounding(seconds).
   double s;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, s, ToIntegerWithoutRounding(isolate, seconds),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 9. Let ms be ? ToIntegerWithoutRounding(milliseconds).
   double ms;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, ms, ToIntegerWithoutRounding(isolate, milliseconds),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 10. Let mis be ? ToIntegerWithoutRounding(microseconds).
   double mis;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, mis, ToIntegerWithoutRounding(isolate, microseconds),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 11. Let ns be ? ToIntegerWithoutRounding(nanoseconds).
   double ns;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, ns, ToIntegerWithoutRounding(isolate, nanoseconds),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 12. Return ? CreateTemporalDuration(y, mo, w, d, h, m, s, ms, mis, ns,
   // NewTarget).
@@ -6546,21 +6546,21 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Constructor(
 namespace {
 
 // #sec-temporal-torelativetemporalobject
-MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
-                                             Handle<JSReceiver> options,
+MaybeDirectHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
+                                             DirectHandle<JSReceiver> options,
                                              const char* method_name);
 
 // #sec-temporal-defaulttemporallargestunit
 Unit DefaultTemporalLargestUnit(const DurationRecord& dur);
 
 // #sec-temporal-roundtemporalinstant
-Handle<BigInt> RoundTemporalInstant(Isolate* isolate, Handle<BigInt> ns,
+DirectHandle<BigInt> RoundTemporalInstant(Isolate* isolate, DirectHandle<BigInt> ns,
                                     double increment, Unit unit,
                                     RoundingMode rounding_mode);
 
 // #sec-temporal-differenceinstant
-TimeDurationRecord DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
-                                     Handle<BigInt> ns2,
+TimeDurationRecord DifferenceInstant(Isolate* isolate, DirectHandle<BigInt> ns1,
+                                     DirectHandle<BigInt> ns2,
                                      double rounding_increment,
                                      Unit smallest_unit, Unit largest_unit,
                                      RoundingMode rounding_mode,
@@ -6568,14 +6568,14 @@ TimeDurationRecord DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
 
 // #sec-temporal-differencezoneddatetime
 Maybe<DurationRecord> DifferenceZonedDateTime(
-    Isolate* isolate, Handle<BigInt> ns1, Handle<BigInt> ns2,
-    Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar,
-    Unit largest_unit, Handle<JSReceiver> options, const char* method_name);
+    Isolate* isolate, DirectHandle<BigInt> ns1, DirectHandle<BigInt> ns2,
+    DirectHandle<JSReceiver> time_zone, DirectHandle<JSReceiver> calendar,
+    Unit largest_unit, DirectHandle<JSReceiver> options, const char* method_name);
 
 // #sec-temporal-addduration
 Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
                                   const DurationRecord& dur2,
-                                  Handle<Object> relative_to_obj,
+                                  DirectHandle<Object> relative_to_obj,
                                   const char* method_name);
 
 // #sec-temporal-adjustroundeddurationdays
@@ -6583,7 +6583,7 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
                                                 const DurationRecord& duration,
                                                 double increment, Unit unit,
                                                 RoundingMode rounding_mode,
-                                                Handle<Object> relative_to_obj,
+                                                DirectHandle<Object> relative_to_obj,
                                                 const char* method_name) {
   // 1. If Type(relativeTo) is not Object; or relativeTo does not have an
   // [[InitializedTemporalZonedDateTime]] internal slot; or unit is one of
@@ -6597,11 +6597,11 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
     // minutes, seconds, milliseconds, microseconds, nanoseconds).
     return Just(CreateDurationRecord(isolate, duration).ToChecked());
   }
-  Handle<JSTemporalZonedDateTime> relative_to =
-      Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
+  DirectHandle<JSTemporalZonedDateTime> relative_to =
+      DirectHandle<JSTemporalZonedDateTime>::cast(relative_to_obj);
   // 2. Let timeRemainderNs be ! TotalDurationNanoseconds(0, hours, minutes,
   // seconds, milliseconds, microseconds, nanoseconds, 0).
-  Handle<BigInt> time_remainder_ns = TotalDurationNanoseconds(
+  DirectHandle<BigInt> time_remainder_ns = TotalDurationNanoseconds(
       isolate,
       {0, duration.time_duration.hours, duration.time_duration.minutes,
        duration.time_duration.seconds, duration.time_duration.milliseconds,
@@ -6625,7 +6625,7 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
   // 6. Let dayStart be ? AddZonedDateTime(relativeTo.[[Nanoseconds]],
   // relativeTo.[[TimeZone]], relativeTo.[[Calendar]], years, months, weeks,
   // days, 0, 0, 0, 0, 0, 0).
-  Handle<BigInt> day_start;
+  DirectHandle<BigInt> day_start;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, day_start,
       AddZonedDateTime(isolate, handle(relative_to->nanoseconds(), isolate),
@@ -6639,7 +6639,7 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
       Nothing<DurationRecord>());
   // 7. Let dayEnd be ? AddZonedDateTime(dayStart, relativeTo.[[TimeZone]],
   // relativeTo.[[Calendar]], 0, 0, 0, direction, 0, 0, 0, 0, 0, 0).
-  Handle<BigInt> day_end;
+  DirectHandle<BigInt> day_end;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, day_end,
       AddZonedDateTime(isolate, day_start,
@@ -6648,10 +6648,10 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
                        {0, 0, 0, {direction, 0, 0, 0, 0, 0, 0}}, method_name),
       Nothing<DurationRecord>());
   // 8. Let dayLengthNs be ℝ(dayEnd - dayStart).
-  Handle<BigInt> day_length_ns =
+  DirectHandle<BigInt> day_length_ns =
       BigInt::Subtract(isolate, day_end, day_start).ToHandleChecked();
   // 9. If (timeRemainderNs - dayLengthNs) × direction < 0, then
-  Handle<BigInt> time_remainder_ns_minus_day_length_ns =
+  DirectHandle<BigInt> time_remainder_ns_minus_day_length_ns =
       BigInt::Subtract(isolate, time_remainder_ns, day_length_ns)
           .ToHandleChecked();
 
@@ -6702,7 +6702,7 @@ Maybe<DurationRecord> AdjustRoundedDurationDays(Isolate* isolate,
 
 // #sec-temporal-calculateoffsetshift
 Maybe<int64_t> CalculateOffsetShift(Isolate* isolate,
-                                    Handle<Object> relative_to_obj,
+                                    DirectHandle<Object> relative_to_obj,
                                     const DateDurationRecord& dur,
                                     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
@@ -6712,10 +6712,10 @@ Maybe<int64_t> CalculateOffsetShift(Isolate* isolate,
   if (!IsJSTemporalZonedDateTime(*relative_to_obj)) {
     return Just(static_cast<int64_t>(0));
   }
-  Handle<JSTemporalZonedDateTime> relative_to =
-      Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
+  DirectHandle<JSTemporalZonedDateTime> relative_to =
+      DirectHandle<JSTemporalZonedDateTime>::cast(relative_to_obj);
   // 2. Let instant be ! CreateTemporalInstant(relativeTo.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(relative_to->nanoseconds(), isolate))
           .ToHandleChecked();
@@ -6731,7 +6731,7 @@ Maybe<int64_t> CalculateOffsetShift(Isolate* isolate,
   // 4. Let after be ? AddZonedDateTime(relativeTo.[[Nanoseconds]],
   // relativeTo.[[TimeZone]], relativeTo.[[Calendar]], y, mon, w, d, 0, 0, 0, 0,
   // 0, 0).
-  Handle<BigInt> after;
+  DirectHandle<BigInt> after;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, after,
       AddZonedDateTime(
@@ -6742,7 +6742,7 @@ Maybe<int64_t> CalculateOffsetShift(Isolate* isolate,
           method_name),
       Nothing<int64_t>());
   // 5. Let instantAfter be ! CreateTemporalInstant(after).
-  Handle<JSTemporalInstant> instant_after =
+  DirectHandle<JSTemporalInstant> instant_after =
       temporal::CreateTemporalInstant(isolate, after).ToHandleChecked();
   // 6. Let offsetAfter be ? GetOffsetNanosecondsFor(relativeTo.[[TimeZone]],
   // instantAfter).
@@ -6759,18 +6759,18 @@ Maybe<int64_t> CalculateOffsetShift(Isolate* isolate,
 
 // #sec-temporal-moverelativedate
 struct MoveRelativeDateResult {
-  Handle<JSTemporalPlainDate> relative_to;
+  DirectHandle<JSTemporalPlainDate> relative_to;
   double days;
 };
 Maybe<MoveRelativeDateResult> MoveRelativeDate(
-    Isolate* isolate, Handle<JSReceiver> calendar,
-    Handle<JSTemporalPlainDate> relative_to,
-    Handle<JSTemporalDuration> duration, const char* method_name);
+    Isolate* isolate, DirectHandle<JSReceiver> calendar,
+    DirectHandle<JSTemporalPlainDate> relative_to,
+    DirectHandle<JSTemporalDuration> duration, const char* method_name);
 
 // #sec-temporal-unbalancedurationrelative
 Maybe<DateDurationRecord> UnbalanceDurationRelative(
     Isolate* isolate, const DateDurationRecord& dur, Unit largest_unit,
-    Handle<Object> relative_to_obj, const char* method_name) {
+    DirectHandle<Object> relative_to_obj, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   Factory* factory = isolate->factory();
@@ -6792,22 +6792,22 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
   DCHECK_NE(sign, 0);
   // 4. Let oneYear be ! CreateTemporalDuration(sign, 0, 0, 0, 0, 0, 0, 0, 0,
   // 0).
-  Handle<JSTemporalDuration> one_year =
+  DirectHandle<JSTemporalDuration> one_year =
       CreateTemporalDuration(isolate, {sign, 0, 0, {0, 0, 0, 0, 0, 0, 0}})
           .ToHandleChecked();
   // 5. Let oneMonth be ! CreateTemporalDuration(0, sign, 0, 0, 0, 0, 0, 0, 0,
   // 0).
-  Handle<JSTemporalDuration> one_month =
+  DirectHandle<JSTemporalDuration> one_month =
       CreateTemporalDuration(isolate, {0, sign, 0, {0, 0, 0, 0, 0, 0, 0}})
           .ToHandleChecked();
   // 6. Let oneWeek be ! CreateTemporalDuration(0, 0, sign, 0, 0, 0, 0, 0, 0,
   // 0).
-  Handle<JSTemporalDuration> one_week =
+  DirectHandle<JSTemporalDuration> one_week =
       CreateTemporalDuration(isolate, {0, 0, sign, {0, 0, 0, 0, 0, 0, 0}})
           .ToHandleChecked();
   // 7. If relativeTo is not undefined, then
-  Handle<JSTemporalPlainDate> relative_to;
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSTemporalPlainDate> relative_to;
+  DirectHandle<JSReceiver> calendar;
   if (!IsUndefined(*relative_to_obj)) {
     // a. Set relativeTo to ? ToTemporalDate(relativeTo).
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -6831,13 +6831,13 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
                                    Nothing<DateDurationRecord>());
     }
     // b. Let dateAdd be ? GetMethod(calendar, "dateAdd").
-    Handle<Object> date_add;
+    DirectHandle<Object> date_add;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_add,
         Object::GetMethod(calendar, factory->dateAdd_string()),
         Nothing<DateDurationRecord>());
     // c. Let dateUntil be ? GetMethod(calendar, "dateUntil").
-    Handle<Object> date_until;
+    DirectHandle<Object> date_until;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_until,
         Object::GetMethod(calendar, factory->dateUntil_string()),
@@ -6846,14 +6846,14 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
     while (result.years != 0) {
       // i. Let newRelativeTo be ? CalendarDateAdd(calendar, relativeTo,
       // oneYear, undefined, dateAdd).
-      Handle<JSTemporalPlainDate> new_relative_to;
+      DirectHandle<JSTemporalPlainDate> new_relative_to;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, new_relative_to,
           CalendarDateAdd(isolate, calendar, relative_to, one_year,
                           factory->undefined_value(), date_add),
           Nothing<DateDurationRecord>());
       // ii. Let untilOptions be ! OrdinaryObjectCreate(null).
-      Handle<JSObject> until_options = factory->NewJSObjectWithNullProto();
+      DirectHandle<JSObject> until_options = factory->NewJSObjectWithNullProto();
       // iii. Perform ! CreateDataPropertyOrThrow(untilOptions, "largestUnit",
       // "month").
       CHECK(JSReceiver::CreateDataProperty(
@@ -6862,7 +6862,7 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
                 .FromJust());
       // iv. Let untilResult be ? CalendarDateUntil(calendar, relativeTo,
       // newRelativeTo, untilOptions, dateUntil).
-      Handle<JSTemporalDuration> until_result;
+      DirectHandle<JSTemporalDuration> until_result;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, until_result,
           CalendarDateUntil(isolate, calendar, relative_to, new_relative_to,
@@ -6991,7 +6991,7 @@ Maybe<DateDurationRecord> UnbalanceDurationRelative(
 // #sec-temporal-balancedurationrelative
 Maybe<DateDurationRecord> BalanceDurationRelative(
     Isolate* isolate, const DateDurationRecord& dur, Unit largest_unit,
-    Handle<Object> relative_to_obj, const char* method_name) {
+    DirectHandle<Object> relative_to_obj, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   Factory* factory = isolate->factory();
@@ -7023,27 +7023,27 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
   DCHECK_NE(sign, 0);
   // 5. Let oneYear be ! CreateTemporalDuration(sign, 0, 0, 0, 0, 0, 0, 0, 0,
   // 0).
-  Handle<JSTemporalDuration> one_year =
+  DirectHandle<JSTemporalDuration> one_year =
       CreateTemporalDuration(isolate, {sign, 0, 0, {0, 0, 0, 0, 0, 0, 0}})
           .ToHandleChecked();
   // 6. Let oneMonth be ! CreateTemporalDuration(0, sign, 0, 0, 0, 0, 0, 0, 0,
   // 0).
-  Handle<JSTemporalDuration> one_month =
+  DirectHandle<JSTemporalDuration> one_month =
       CreateTemporalDuration(isolate, {0, sign, 0, {0, 0, 0, 0, 0, 0, 0}})
           .ToHandleChecked();
   // 7. Let oneWeek be ! CreateTemporalDuration(0, 0, sign, 0, 0, 0, 0, 0, 0,
   // 0).
-  Handle<JSTemporalDuration> one_week =
+  DirectHandle<JSTemporalDuration> one_week =
       CreateTemporalDuration(isolate, {0, 0, sign, {0, 0, 0, 0, 0, 0, 0}})
           .ToHandleChecked();
   // 8. Set relativeTo to ? ToTemporalDate(relativeTo).
-  Handle<JSTemporalPlainDate> relative_to;
+  DirectHandle<JSTemporalPlainDate> relative_to;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, relative_to,
       ToTemporalDate(isolate, relative_to_obj, method_name),
       Nothing<DateDurationRecord>());
   // 9. Let calendar be relativeTo.[[Calendar]].
-  Handle<JSReceiver> calendar(relative_to->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(relative_to->calendar(), isolate);
 
   DateDurationRecord result = dur;
   // 10.  If largestUnit is "year", then
@@ -7055,7 +7055,7 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
         MoveRelativeDate(isolate, calendar, relative_to, one_year, method_name),
         Nothing<DateDurationRecord>());
     // b. Let newRelativeTo be moveResult.[[RelativeTo]].
-    Handle<JSTemporalPlainDate> new_relative_to = move_result.relative_to;
+    DirectHandle<JSTemporalPlainDate> new_relative_to = move_result.relative_to;
     // c. Let oneYearDays be moveResult.[[Days]].
     double one_year_days = move_result.days;
     // d. Repeat, while abs(days) ≥ abs(oneYearDays),
@@ -7110,7 +7110,7 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
       one_month_days = move_result.days;
     }
     // i. Let dateAdd be ? GetMethod(calendar, "dateAdd").
-    Handle<Object> date_add;
+    DirectHandle<Object> date_add;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_add,
         Object::GetMethod(calendar, factory->dateAdd_string()),
@@ -7123,13 +7123,13 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
                         factory->undefined_value(), date_add),
         Nothing<DateDurationRecord>());
     // k. Let dateUntil be ? GetMethod(calendar, "dateUntil").
-    Handle<Object> date_until;
+    DirectHandle<Object> date_until;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_until,
         Object::GetMethod(calendar, factory->dateUntil_string()),
         Nothing<DateDurationRecord>());
     // l. Let untilOptions be OrdinaryObjectCreate(null).
-    Handle<JSObject> until_options = factory->NewJSObjectWithNullProto();
+    DirectHandle<JSObject> until_options = factory->NewJSObjectWithNullProto();
     // m. Perform ! CreateDataPropertyOrThrow(untilOptions, "largestUnit",
     // "month").
     CHECK(JSReceiver::CreateDataProperty(
@@ -7138,7 +7138,7 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
               .FromJust());
     // n. Let untilResult be ? CalendarDateUntil(calendar, relativeTo,
     // newRelativeTo, untilOptions, dateUntil).
-    Handle<JSTemporalDuration> until_result;
+    DirectHandle<JSTemporalDuration> until_result;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, until_result,
         CalendarDateUntil(isolate, calendar, relative_to, new_relative_to,
@@ -7189,7 +7189,7 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
                          method_name),
         Nothing<DateDurationRecord>());
     // b. Let newRelativeTo be moveResult.[[RelativeTo]].
-    Handle<JSTemporalPlainDate> new_relative_to = move_result.relative_to;
+    DirectHandle<JSTemporalPlainDate> new_relative_to = move_result.relative_to;
     // c. Let oneMonthDays be moveResult.[[Days]].
     double one_month_days = move_result.days;
     // d. Repeat, while abs(days) ≥ abs(oneMonthDays),
@@ -7223,7 +7223,7 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
         MoveRelativeDate(isolate, calendar, relative_to, one_week, method_name),
         Nothing<DateDurationRecord>());
     // c. Let newRelativeTo be moveResult.[[RelativeTo]].
-    Handle<JSTemporalPlainDate> new_relative_to = move_result.relative_to;
+    DirectHandle<JSTemporalPlainDate> new_relative_to = move_result.relative_to;
     // d. Let oneWeekDays be moveResult.[[Days]].
     double one_week_days = move_result.days;
     // e. Repeat, while abs(days) ≥ abs(oneWeekDays),
@@ -7255,28 +7255,28 @@ Maybe<DateDurationRecord> BalanceDurationRelative(
 }  // namespace
 
 // #sec-temporal.duration.compare
-MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
-                                             Handle<Object> one_obj,
-                                             Handle<Object> two_obj,
-                                             Handle<Object> options_obj) {
+MaybeDirectHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
+                                             DirectHandle<Object> one_obj,
+                                             DirectHandle<Object> two_obj,
+                                             DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.Duration.compare";
   // 1. Set one to ? ToTemporalDuration(one).
-  Handle<JSTemporalDuration> one;
+  DirectHandle<JSTemporalDuration> one;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, one, temporal::ToTemporalDuration(isolate, one_obj, method_name),
       Smi);
   // 2. Set two to ? ToTemporalDuration(two).
-  Handle<JSTemporalDuration> two;
+  DirectHandle<JSTemporalDuration> two;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, two, temporal::ToTemporalDuration(isolate, two_obj, method_name),
       Smi);
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       Smi);
   // 4. Let relativeTo be ? ToRelativeTemporalObject(options).
-  Handle<Object> relative_to;
+  DirectHandle<Object> relative_to;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, relative_to,
       ToRelativeTemporalObject(isolate, options, method_name), Smi);
@@ -7290,7 +7290,7 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
           {Object::Number(one->years()), Object::Number(one->months()),
            Object::Number(one->weeks()), Object::Number(one->days())},
           method_name),
-      Handle<Smi>());
+      DirectHandle<Smi>());
   // 6. Let shift2 be ? CalculateOffsetShift(relativeTo, two.[[Years]],
   // two.[[Months]], two.[[Weeks]], two.[[Days]]).
   int64_t shift2;
@@ -7301,7 +7301,7 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
           {Object::Number(two->years()), Object::Number(two->months()),
            Object::Number(two->weeks()), Object::Number(two->days())},
           method_name),
-      Handle<Smi>());
+      DirectHandle<Smi>());
   // 7. If any of one.[[Years]], two.[[Years]], one.[[Months]], two.[[Months]],
   // one.[[Weeks]], or two.[[Weeks]] are not 0, then
   double days1, days2;
@@ -7319,7 +7319,7 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
             {Object::Number(one->years()), Object::Number(one->months()),
              Object::Number(one->weeks()), Object::Number(one->days())},
             Unit::kDay, relative_to, method_name),
-        Handle<Smi>());
+        DirectHandle<Smi>());
     // b. Let unbalanceResult2 be ? UnbalanceDurationRelative(two.[[Years]],
     // two.[[Months]], two.[[Weeks]], two.[[Days]], "day", relativeTo).
     DateDurationRecord unbalance_result2;
@@ -7330,7 +7330,7 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
             {Object::Number(two->years()), Object::Number(two->months()),
              Object::Number(two->weeks()), Object::Number(two->days())},
             Unit::kDay, relative_to, method_name),
-        Handle<Smi>());
+        DirectHandle<Smi>());
     // c. Let days1 be unbalanceResult1.[[Days]].
     days1 = unbalance_result1.days;
     // d. Let days2 be unbalanceResult2.[[Days]].
@@ -7345,7 +7345,7 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
   // 9. Let ns1 be ! TotalDurationNanoseconds(days1, one.[[Hours]],
   // one.[[Minutes]], one.[[Seconds]], one.[[Milliseconds]],
   // one.[[Microseconds]], one.[[Nanoseconds]], shift1).
-  Handle<BigInt> ns1 = TotalDurationNanoseconds(
+  DirectHandle<BigInt> ns1 = TotalDurationNanoseconds(
       isolate,
       {days1, Object::Number(one->hours()), Object::Number(one->minutes()),
        Object::Number(one->seconds()), Object::Number(one->milliseconds()),
@@ -7354,7 +7354,7 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
   // 10. Let ns2 be ! TotalDurationNanoseconds(days2, two.[[Hours]],
   // two.[[Minutes]], two.[[Seconds]], two.[[Milliseconds]],
   // two.[[Microseconds]], two.[[Nanoseconds]], shift2).
-  Handle<BigInt> ns2 = TotalDurationNanoseconds(
+  DirectHandle<BigInt> ns2 = TotalDurationNanoseconds(
       isolate,
       {days2, Object::Number(two->hours()), Object::Number(two->minutes()),
        Object::Number(two->seconds()), Object::Number(two->milliseconds()),
@@ -7374,8 +7374,8 @@ MaybeHandle<Smi> JSTemporalDuration::Compare(Isolate* isolate,
 }
 
 // #sec-temporal.duration.from
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::From(Isolate* isolate,
-                                                         Handle<Object> item) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::From(Isolate* isolate,
+                                                         DirectHandle<Object> item) {
   //  1. If Type(item) is Object and item has an [[InitializedTemporalDuration]]
   //  internal slot, then
   if (IsJSTemporalDuration(*item)) {
@@ -7383,8 +7383,8 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::From(Isolate* isolate,
     // item.[[Weeks]], item.[[Days]], item.[[Hours]], item.[[Minutes]],
     // item.[[Seconds]], item.[[Milliseconds]], item.[[Microseconds]],
     // item.[[Nanoseconds]]).
-    Handle<JSTemporalDuration> duration =
-        Handle<JSTemporalDuration>::cast(item);
+    DirectHandle<JSTemporalDuration> duration =
+        DirectHandle<JSTemporalDuration>::cast(item);
     return CreateTemporalDuration(
         isolate,
         {Object::Number(duration->years()),
@@ -7410,14 +7410,14 @@ struct Maximum {
 Maximum MaximumTemporalDurationRoundingIncrement(Unit unit);
 // #sec-temporal-totemporalroundingincrement
 Maybe<double> ToTemporalRoundingIncrement(Isolate* isolate,
-                                          Handle<JSReceiver> normalized_options,
+                                          DirectHandle<JSReceiver> normalized_options,
                                           double dividend,
                                           bool dividend_is_defined,
                                           bool inclusive);
 
 // #sec-temporal-moverelativezoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> MoveRelativeZonedDateTime(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+MaybeDirectHandle<JSTemporalZonedDateTime> MoveRelativeZonedDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     const DateDurationRecord& duration, const char* method_name);
 
 // #sec-temporal-roundduration
@@ -7425,14 +7425,14 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
                                                  const DurationRecord& duration,
                                                  double increment, Unit unit,
                                                  RoundingMode rounding_mode,
-                                                 Handle<Object> relative_to,
+                                                 DirectHandle<Object> relative_to,
                                                  const char* method_name);
 }  // namespace
 
 // #sec-temporal.duration.prototype.round
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
-    Isolate* isolate, Handle<JSTemporalDuration> duration,
-    Handle<Object> round_to_obj) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Round(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
+    DirectHandle<Object> round_to_obj) {
   const char* method_name = "Temporal.Duration.prototype.round";
   Factory* factory = isolate->factory();
   // 1. Let duration be the this value.
@@ -7444,11 +7444,11 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalDuration);
   }
-  Handle<JSReceiver> round_to;
+  DirectHandle<JSReceiver> round_to;
   // 4. If Type(roundTo) is String, then
   if (IsString(*round_to_obj)) {
     // a. Let paramString be roundTo.
-    Handle<String> param_string = Handle<String>::cast(round_to_obj);
+    DirectHandle<String> param_string = DirectHandle<String>::cast(round_to_obj);
     // b. Set roundTo to ! OrdinaryObjectCreate(null).
     round_to = factory->NewJSObjectWithNullProto();
     // c. Perform ! CreateDataPropertyOrThrow(roundTo, "_smallestUnit_",
@@ -7474,7 +7474,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
       isolate, smallest_unit,
       GetTemporalUnit(isolate, round_to, "smallestUnit", UnitGroup::kDateTime,
                       Unit::kNotPresent, false, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 9. If smallestUnit is undefined, then
   if (smallest_unit == Unit::kNotPresent) {
     // a. Set smallestUnitPresent to false.
@@ -7509,7 +7509,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
       isolate, largest_unit,
       GetTemporalUnit(isolate, round_to, "largestUnit", UnitGroup::kDateTime,
                       Unit::kNotPresent, false, method_name, Unit::kAuto),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 13. If largestUnit is undefined, then
   if (largest_unit == Unit::kNotPresent) {
     // a. Set largestUnitPresent to false.
@@ -7539,7 +7539,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, round_to, RoundingMode::kHalfExpand,
                              method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 18. Let maximum be !
   // MaximumTemporalDurationRoundingIncrement(smallestUnit).
   Maximum maximum = MaximumTemporalDurationRoundingIncrement(smallest_unit);
@@ -7551,9 +7551,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
       isolate, rounding_increment,
       ToTemporalRoundingIncrement(isolate, round_to, maximum.value,
                                   maximum.defined, false),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 20. Let relativeTo be ? ToRelativeTemporalObject(roundTo).
-  Handle<Object> relative_to;
+  DirectHandle<Object> relative_to;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, relative_to,
       ToRelativeTemporalObject(isolate, round_to, method_name),
@@ -7570,7 +7570,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
            Object::Number(duration->months()),
            Object::Number(duration->weeks()), Object::Number(duration->days())},
           largest_unit, relative_to, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 22. Let roundResult be (? RoundDuration(unbalanceResult.[[Years]],
   // unbalanceResult.[[Months]], unbalanceResult.[[Weeks]],
   // unbalanceResult.[[Days]], duration.[[Hours]], duration.[[Minutes]],
@@ -7592,7 +7592,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
                       Object::Number(duration->nanoseconds())}},
                     rounding_increment, smallest_unit, rounding_mode,
                     relative_to, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 23. Let adjustResult be ? AdjustRoundedDurationDays(roundResult.[[Years]],
   // roundResult.[[Months]], roundResult.[[Weeks]], roundResult.[[Days]],
@@ -7606,7 +7606,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
       AdjustRoundedDurationDays(isolate, round_result.record,
                                 rounding_increment, smallest_unit,
                                 rounding_mode, relative_to, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 24. Let balanceResult be ? BalanceDurationRelative(adjustResult.[[Years]],
   // adjustResult.[[Months]], adjustResult.[[Weeks]], adjustResult.[[Days]],
   // largestUnit, relativeTo).
@@ -7618,7 +7618,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
           {adjust_result.years, adjust_result.months, adjust_result.weeks,
            adjust_result.time_duration.days},
           largest_unit, relative_to, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 25. If Type(relativeTo) is Object and relativeTo has an
   // [[InitializedTemporalZonedDateTime]] internal slot, then
   if (IsJSTemporalZonedDateTime(*relative_to)) {
@@ -7628,7 +7628,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, relative_to,
         MoveRelativeZonedDateTime(
-            isolate, Handle<JSTemporalZonedDateTime>::cast(relative_to),
+            isolate, DirectHandle<JSTemporalZonedDateTime>::cast(relative_to),
             {balance_result.years, balance_result.months, balance_result.weeks,
              0},
             method_name),
@@ -7649,7 +7649,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
                        adjust_result.time_duration.microseconds,
                        adjust_result.time_duration.nanoseconds},
                       method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 27. Return ! CreateTemporalDuration(balanceResult.[[Years]],
   // balanceResult.[[Months]], balanceResult.[[Weeks]], result.[[Days]],
   // result.[[Hours]], result.[[Minutes]], result.[[Seconds]],
@@ -7661,9 +7661,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Round(
 }
 
 // #sec-temporal.duration.prototype.total
-MaybeHandle<Object> JSTemporalDuration::Total(
-    Isolate* isolate, Handle<JSTemporalDuration> duration,
-    Handle<Object> total_of_obj) {
+MaybeDirectHandle<Object> JSTemporalDuration::Total(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
+    DirectHandle<Object> total_of_obj) {
   const char* method_name = "Temporal.Duration.prototype.total";
   Factory* factory = isolate->factory();
   // 1. Let duration be the this value.
@@ -7674,11 +7674,11 @@ MaybeHandle<Object> JSTemporalDuration::Total(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(), Object);
   }
 
-  Handle<JSReceiver> total_of;
+  DirectHandle<JSReceiver> total_of;
   // 4. If Type(totalOf) is String, then
   if (IsString(*total_of_obj)) {
     // a. Let paramString be totalOf.
-    Handle<String> param_string = Handle<String>::cast(total_of_obj);
+    DirectHandle<String> param_string = DirectHandle<String>::cast(total_of_obj);
     // b. Set totalOf to ! OrdinaryObjectCreate(null).
     total_of = factory->NewJSObjectWithNullProto();
     // c. Perform ! CreateDataPropertyOrThrow(total_of, "unit", paramString).
@@ -7694,7 +7694,7 @@ MaybeHandle<Object> JSTemporalDuration::Total(
   }
 
   // 6. Let relativeTo be ? ToRelativeTemporalObject(totalOf).
-  Handle<Object> relative_to;
+  DirectHandle<Object> relative_to;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, relative_to,
       ToRelativeTemporalObject(isolate, total_of, method_name), Object);
@@ -7704,7 +7704,7 @@ MaybeHandle<Object> JSTemporalDuration::Total(
       isolate, unit,
       GetTemporalUnit(isolate, total_of, "unit", UnitGroup::kDateTime,
                       Unit::kNotPresent, true, method_name),
-      Handle<Object>());
+      DirectHandle<Object>());
   // 8. Let unbalanceResult be ? UnbalanceDurationRelative(duration.[[Years]],
   // duration.[[Months]], duration.[[Weeks]], duration.[[Days]], unit,
   // relativeTo).
@@ -7717,10 +7717,10 @@ MaybeHandle<Object> JSTemporalDuration::Total(
            Object::Number(duration->months()),
            Object::Number(duration->weeks()), Object::Number(duration->days())},
           unit, relative_to, method_name),
-      Handle<Object>());
+      DirectHandle<Object>());
 
   // 9. Let intermediate be undefined.
-  Handle<Object> intermediate = factory->undefined_value();
+  DirectHandle<Object> intermediate = factory->undefined_value();
 
   // 8. If relativeTo has an [[InitializedTemporalZonedDateTime]] internal slot,
   // then
@@ -7731,7 +7731,7 @@ MaybeHandle<Object> JSTemporalDuration::Total(
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, intermediate,
         MoveRelativeZonedDateTime(
-            isolate, Handle<JSTemporalZonedDateTime>::cast(relative_to),
+            isolate, DirectHandle<JSTemporalZonedDateTime>::cast(relative_to),
             {unbalance_result.years, unbalance_result.months,
              unbalance_result.weeks, 0},
             method_name),
@@ -7755,7 +7755,7 @@ MaybeHandle<Object> JSTemporalDuration::Total(
            Object::Number(duration->microseconds()),
            Object::Number(duration->nanoseconds())},
           method_name),
-      Handle<Object>());
+      DirectHandle<Object>());
   // 12. If balanceResult is positive overflow, return +∞𝔽.
   if (balance_result.overflow == BalanceOverflow::kPositive) {
     return factory->infinity_value();
@@ -7779,7 +7779,7 @@ MaybeHandle<Object> JSTemporalDuration::Total(
                     {unbalance_result.years, unbalance_result.months,
                      unbalance_result.weeks, balance_result.value},
                     1, unit, RoundingMode::kTrunc, relative_to, method_name),
-      Handle<Object>());
+      DirectHandle<Object>());
   // 16. Let roundResult be roundRecord.[[DurationRecord]].
   DurationRecord& round_result = round_record.record;
 
@@ -7845,7 +7845,7 @@ MaybeHandle<Object> JSTemporalDuration::Total(
 namespace temporal {
 // #sec-temporal-topartialduration
 Maybe<DurationRecord> ToPartialDuration(
-    Isolate* isolate, Handle<Object> temporal_duration_like_obj,
+    Isolate* isolate, DirectHandle<Object> temporal_duration_like_obj,
     const DurationRecord& input) {
   // 1. If Type(temporalDurationLike) is not Object, then
   if (!IsJSReceiver(*temporal_duration_like_obj)) {
@@ -7853,8 +7853,8 @@ Maybe<DurationRecord> ToPartialDuration(
     THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                                  Nothing<DurationRecord>());
   }
-  Handle<JSReceiver> temporal_duration_like =
-      Handle<JSReceiver>::cast(temporal_duration_like_obj);
+  DirectHandle<JSReceiver> temporal_duration_like =
+      DirectHandle<JSReceiver>::cast(temporal_duration_like_obj);
 
   // 2. Let result be a new partial Duration Record with each field set to
   // undefined.
@@ -7870,11 +7870,11 @@ Maybe<DurationRecord> ToPartialDuration(
       isolate, any,
       IterateDurationRecordFieldsTable(
           isolate, temporal_duration_like,
-          [](Isolate* isolate, Handle<JSReceiver> temporal_duration_like,
-             Handle<String> prop, double* field) -> Maybe<bool> {
+          [](Isolate* isolate, DirectHandle<JSReceiver> temporal_duration_like,
+             DirectHandle<String> prop, double* field) -> Maybe<bool> {
             bool not_undefined = false;
             // a. Let prop be the Property value of the current row.
-            Handle<Object> val;
+            DirectHandle<Object> val;
             // b. Let val be ? Get(temporalDurationLike, prop).
             ASSIGN_RETURN_ON_EXCEPTION_VALUE(
                 isolate, val,
@@ -7909,9 +7909,9 @@ Maybe<DurationRecord> ToPartialDuration(
 }  // namespace temporal
 
 // #sec-temporal.duration.prototype.with
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::With(
-    Isolate* isolate, Handle<JSTemporalDuration> duration,
-    Handle<Object> temporal_duration_like) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::With(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
+    DirectHandle<Object> temporal_duration_like) {
   DurationRecord partial;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, partial,
@@ -7926,7 +7926,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::With(
             Object::Number(duration->milliseconds()),
             Object::Number(duration->microseconds()),
             Object::Number(duration->nanoseconds())}}),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 24. Return ? CreateTemporalDuration(years, months, weeks, days, hours,
   // minutes, seconds, milliseconds, microseconds, nanoseconds).
@@ -7934,8 +7934,8 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::With(
 }
 
 // #sec-get-temporal.duration.prototype.sign
-MaybeHandle<Smi> JSTemporalDuration::Sign(Isolate* isolate,
-                                          Handle<JSTemporalDuration> duration) {
+MaybeDirectHandle<Smi> JSTemporalDuration::Sign(Isolate* isolate,
+                                          DirectHandle<JSTemporalDuration> duration) {
   // 1. Let duration be the this value.
   // 2. Perform ? RequireInternalSlot(duration,
   // [[InitializedTemporalDuration]]).
@@ -7958,8 +7958,8 @@ MaybeHandle<Smi> JSTemporalDuration::Sign(Isolate* isolate,
 }
 
 // #sec-get-temporal.duration.prototype.blank
-MaybeHandle<Oddball> JSTemporalDuration::Blank(
-    Isolate* isolate, Handle<JSTemporalDuration> duration) {
+MaybeDirectHandle<Oddball> JSTemporalDuration::Blank(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration) {
   // 1. Let duration be the this value.
   // 2. Perform ? RequireInternalSlot(duration,
   // [[InitializedTemporalDuration]]).
@@ -8001,8 +8001,8 @@ Maybe<DurationRecord> CreateNegatedDurationRecord(
 }
 
 // #sec-temporal-createnegatedtemporalduration
-MaybeHandle<JSTemporalDuration> CreateNegatedTemporalDuration(
-    Isolate* isolate, Handle<JSTemporalDuration> duration) {
+MaybeDirectHandle<JSTemporalDuration> CreateNegatedTemporalDuration(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: Type(duration) is Object.
   // 2. Assert: duration has an [[InitializedTemporalDuration]] internal slot.
@@ -8028,8 +8028,8 @@ MaybeHandle<JSTemporalDuration> CreateNegatedTemporalDuration(
 }  // namespace
 
 // #sec-temporal.duration.prototype.negated
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::Negated(
-    Isolate* isolate, Handle<JSTemporalDuration> duration) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Negated(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration) {
   // Let duration be the this value.
   // 2. Perform ? RequireInternalSlot(duration,
   // [[InitializedTemporalDuration]]).
@@ -8039,8 +8039,8 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Negated(
 }
 
 // #sec-temporal.duration.prototype.abs
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::Abs(
-    Isolate* isolate, Handle<JSTemporalDuration> duration) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Abs(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration) {
   // 1. Let duration be the this value.
   // 2. Perform ? RequireInternalSlot(duration,
   // [[InitializedTemporalDuration]]).
@@ -8065,28 +8065,28 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Abs(
 namespace {
 
 // #sec-temporal-interpretisodatetimeoffset
-MaybeHandle<BigInt> InterpretISODateTimeOffset(
+MaybeDirectHandle<BigInt> InterpretISODateTimeOffset(
     Isolate* isolate, const DateTimeRecord& data,
     OffsetBehaviour offset_behaviour, int64_t offset_nanoseconds,
-    Handle<JSReceiver> time_zone, Disambiguation disambiguation,
+    DirectHandle<JSReceiver> time_zone, Disambiguation disambiguation,
     Offset offset_option, MatchBehaviour match_behaviour,
     const char* method_name);
 
 // #sec-temporal-interprettemporaldatetimefields
 Maybe<temporal::DateTimeRecord> InterpretTemporalDateTimeFields(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields,
-    Handle<Object> options, const char* method_name);
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<JSReceiver> fields,
+    DirectHandle<Object> options, const char* method_name);
 
 // #sec-temporal-torelativetemporalobject
-MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
-                                             Handle<JSReceiver> options,
+MaybeDirectHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
+                                             DirectHandle<JSReceiver> options,
                                              const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   Factory* factory = isolate->factory();
   // 1. Assert: Type(options) is Object.
   // 2. Let value be ? Get(options, "relativeTo").
-  Handle<Object> value_obj;
+  DirectHandle<Object> value_obj;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, value_obj,
       JSReceiver::GetProperty(isolate, options, factory->relativeTo_string()),
@@ -8102,13 +8102,13 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
   // 5. Let matchBehaviour be match exactly.
   MatchBehaviour match_behaviour = MatchBehaviour::kMatchExactly;
 
-  Handle<Object> time_zone_obj = factory->undefined_value();
-  Handle<Object> offset_string_obj;
+  DirectHandle<Object> time_zone_obj = factory->undefined_value();
+  DirectHandle<Object> offset_string_obj;
   temporal::DateTimeRecord result;
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   // 6. If Type(value) is Object, then
   if (IsJSReceiver(*value_obj)) {
-    Handle<JSReceiver> value = Handle<JSReceiver>::cast(value_obj);
+    DirectHandle<JSReceiver> value = DirectHandle<JSReceiver>::cast(value_obj);
     // a. If value has either an [[InitializedTemporalDate]] or
     // [[InitializedTemporalZonedDateTime]] internal slot, then
     if (IsJSTemporalPlainDate(*value) || IsJSTemporalZonedDateTime(*value)) {
@@ -8117,8 +8117,8 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     }
     // b. If value has an [[InitializedTemporalDateTime]] internal slot, then
     if (IsJSTemporalPlainDateTime(*value)) {
-      Handle<JSTemporalPlainDateTime> date_time_value =
-          Handle<JSTemporalPlainDateTime>::cast(value);
+      DirectHandle<JSTemporalPlainDateTime> date_time_value =
+          DirectHandle<JSTemporalPlainDateTime>::cast(value);
       // i. Return ? CreateTemporalDateTime(value.[[ISOYear]],
       // value.[[ISOMonth]], value.[[ISODay]],
       // value.[[Calendar]]).
@@ -8135,19 +8135,19 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     // d. Let fieldNames be ? CalendarFields(calendar, «  "day", "hour",
     // "microsecond", "millisecond", "minute", "month", "monthCode",
     // "nanosecond", "second", "year" »).
-    Handle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
+    DirectHandle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
     ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                                CalendarFields(isolate, calendar, field_names),
                                Object);
     // e. Let fields be ? PrepareTemporalFields(value, fieldNames, «»).
-    Handle<JSReceiver> fields;
+    DirectHandle<JSReceiver> fields;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, fields,
         PrepareTemporalFields(isolate, value, field_names,
                               RequiredFields::kNone),
         JSTemporalPlainDateTime);
     // f. Let dateOptions be ! OrdinaryObjectCreate(null).
-    Handle<JSObject> date_options = factory->NewJSObjectWithNullProto();
+    DirectHandle<JSObject> date_options = factory->NewJSObjectWithNullProto();
     // g. Perform ! CreateDataPropertyOrThrow(dateOptions, "overflow",
     // "constrain").
     CHECK(JSReceiver::CreateDataProperty(
@@ -8160,7 +8160,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
         isolate, result,
         InterpretTemporalDateTimeFields(isolate, calendar, fields, date_options,
                                         method_name),
-        Handle<Object>());
+        DirectHandle<Object>());
     // i. Let offsetString be ? Get(value, "offset").
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, offset_string_obj,
@@ -8174,7 +8174,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     // k. If timeZone is not undefined, then
     if (!IsUndefined(*time_zone_obj)) {
       // i. Set timeZone to ? ToTemporalTimeZone(timeZone).
-      Handle<JSReceiver> time_zone;
+      DirectHandle<JSReceiver> time_zone;
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, time_zone,
           temporal::ToTemporalTimeZone(isolate, time_zone_obj, method_name),
@@ -8190,14 +8190,14 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     // 6. Else,
   } else {
     // a. Let string be ? ToString(value).
-    Handle<String> string;
+    DirectHandle<String> string;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
                                Object::ToString(isolate, value_obj), Object);
     DateTimeRecordWithCalendar parsed_result;
     // b. Let result be ? ParseTemporalRelativeToString(string).
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, parsed_result, ParseTemporalRelativeToString(isolate, string),
-        Handle<Object>());
+        DirectHandle<Object>());
     result = {parsed_result.date, parsed_result.time};
     // c. Let calendar be ?
     // ToTemporalCalendarWithISODefault(result.[[Calendar]]).
@@ -8211,7 +8211,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     offset_string_obj = parsed_result.time_zone.offset_string;
 
     // e. Let timeZoneName be result.[[TimeZone]].[[Name]].
-    Handle<Object> time_zone_name_obj = parsed_result.time_zone.name;
+    DirectHandle<Object> time_zone_name_obj = parsed_result.time_zone.name;
 
     // f. If timeZoneName is undefined, then
     if (IsUndefined(*time_zone_name_obj)) {
@@ -8222,7 +8222,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
       // i. If ParseText(StringToCodePoints(timeZoneName),
       // TimeZoneNumericUTCOffset) is a List of errors, then
       DCHECK(IsString(*time_zone_name_obj));
-      Handle<String> time_zone_name = Handle<String>::cast(time_zone_name_obj);
+      DirectHandle<String> time_zone_name = DirectHandle<String>::cast(time_zone_name_obj);
       base::Optional<ParsedISO8601Result> parsed =
           TemporalParser::ParseTimeZoneNumericUTCOffset(isolate,
                                                         time_zone_name);
@@ -8232,13 +8232,13 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
         if (!IsValidTimeZoneName(isolate, time_zone_name)) {
           THROW_NEW_ERROR_RETURN_VALUE(isolate,
                                        NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
-                                       Handle<Object>());
+                                       DirectHandle<Object>());
         }
         // 2. Set timeZoneName to ! CanonicalizeTimeZoneName(timeZoneName).
         time_zone_name = CanonicalizeTimeZoneName(isolate, time_zone_name);
       }
       // ii. Let timeZone be ! CreateTemporalTimeZone(timeZoneName).
-      Handle<JSTemporalTimeZone> time_zone =
+      DirectHandle<JSTemporalTimeZone> time_zone =
           temporal::CreateTemporalTimeZone(isolate, time_zone_name)
               .ToHandleChecked();
       time_zone_obj = time_zone;
@@ -8263,19 +8263,19 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
     return CreateTemporalDate(isolate, result.date, calendar);
   }
   DCHECK(IsJSReceiver(*time_zone_obj));
-  Handle<JSReceiver> time_zone = Handle<JSReceiver>::cast(time_zone_obj);
+  DirectHandle<JSReceiver> time_zone = DirectHandle<JSReceiver>::cast(time_zone_obj);
   // 9. If offsetBehaviour is option, then
   int64_t offset_ns = 0;
   if (offset_behaviour == OffsetBehaviour::kOption) {
     // a. Set offsetString to ? ToString(offsetString).
-    Handle<String> offset_string;
+    DirectHandle<String> offset_string;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, offset_string,
                                Object::ToString(isolate, offset_string_obj),
                                Object);
     // b. Let offsetNs be ? ParseTimeZoneOffsetString(offset_string).
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, offset_ns, ParseTimeZoneOffsetString(isolate, offset_string),
-        Handle<Object>());
+        DirectHandle<Object>());
     // 10. Else,
   } else {
     // a. Let offsetNs be 0.
@@ -8286,7 +8286,7 @@ MaybeHandle<Object> ToRelativeTemporalObject(Isolate* isolate,
   // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
   // result.[[Nanosecond]], offsetBehaviour, offsetNs, timeZone, "compatible",
   // "reject", matchBehaviour).
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, epoch_nanoseconds,
       InterpretISODateTimeOffset(isolate, result, offset_behaviour, offset_ns,
@@ -8326,9 +8326,9 @@ Unit DefaultTemporalLargestUnit(const DurationRecord& dur) {
 
 // #sec-temporal-differencezoneddatetime
 Maybe<DurationRecord> DifferenceZonedDateTime(
-    Isolate* isolate, Handle<BigInt> ns1, Handle<BigInt> ns2,
-    Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar,
-    Unit largest_unit, Handle<JSReceiver> options, const char* method_name) {
+    Isolate* isolate, DirectHandle<BigInt> ns1, DirectHandle<BigInt> ns2,
+    DirectHandle<JSReceiver> time_zone, DirectHandle<JSReceiver> calendar,
+    Unit largest_unit, DirectHandle<JSReceiver> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. If ns1 is ns2, then
@@ -8338,24 +8338,24 @@ Maybe<DurationRecord> DifferenceZonedDateTime(
                     .ToChecked());
   }
   // 2. Let startInstant be ! CreateTemporalInstant(ns1).
-  Handle<JSTemporalInstant> start_instant =
+  DirectHandle<JSTemporalInstant> start_instant =
       temporal::CreateTemporalInstant(isolate, ns1).ToHandleChecked();
   // 3. Let startDateTime be ?
   // temporal::BuiltinTimeZoneGetPlainDateTimeFor(timeZone, startInstant,
   // calendar).
-  Handle<JSTemporalPlainDateTime> start_date_time;
+  DirectHandle<JSTemporalPlainDateTime> start_date_time;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, start_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(
           isolate, time_zone, start_instant, calendar, method_name),
       Nothing<DurationRecord>());
   // 4. Let endInstant be ! CreateTemporalInstant(ns2).
-  Handle<JSTemporalInstant> end_instant =
+  DirectHandle<JSTemporalInstant> end_instant =
       temporal::CreateTemporalInstant(isolate, ns2).ToHandleChecked();
   // 5. Let endDateTime be ?
   // temporal::BuiltinTimeZoneGetPlainDateTimeFor(timeZone, endInstant,
   // calendar).
-  Handle<JSTemporalPlainDateTime> end_date_time;
+  DirectHandle<JSTemporalPlainDateTime> end_date_time;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, end_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(
@@ -8393,7 +8393,7 @@ Maybe<DurationRecord> DifferenceZonedDateTime(
   // 7. Let intermediateNs be ? AddZonedDateTime(ns1, timeZone, calendar,
   // dateDifference.[[Years]], dateDifference.[[Months]],
   // dateDifference.[[Weeks]], 0, 0, 0, 0, 0, 0, 0).
-  Handle<BigInt> intermediate_ns;
+  DirectHandle<BigInt> intermediate_ns;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, intermediate_ns,
       AddZonedDateTime(isolate, ns1, time_zone, calendar,
@@ -8404,12 +8404,12 @@ Maybe<DurationRecord> DifferenceZonedDateTime(
                        method_name),
       Nothing<DurationRecord>());
   // 8. Let timeRemainderNs be ns2 − intermediateNs.
-  Handle<BigInt> time_remainder_ns =
+  DirectHandle<BigInt> time_remainder_ns =
       BigInt::Subtract(isolate, ns2, intermediate_ns).ToHandleChecked();
 
   // 9. Let intermediate be ? CreateTemporalZonedDateTime(intermediateNs,
   // timeZone, calendar).
-  Handle<JSTemporalZonedDateTime> intermediate =
+  DirectHandle<JSTemporalZonedDateTime> intermediate =
       CreateTemporalZonedDateTime(isolate, intermediate_ns, time_zone, calendar)
           .ToHandleChecked();
 
@@ -8441,7 +8441,7 @@ Maybe<DurationRecord> DifferenceZonedDateTime(
 
 Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
                                   const DurationRecord& dur2,
-                                  Handle<Object> relative_to_obj,
+                                  DirectHandle<Object> relative_to_obj,
                                   const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -8486,12 +8486,12 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
     // 5. If relativeTo has an [[InitializedTemporalDate]] internal slot, then
   } else if (IsJSTemporalPlainDate(*relative_to_obj)) {
     // a. Let calendar be relativeTo.[[Calendar]].
-    Handle<JSTemporalPlainDate> relative_to =
-        Handle<JSTemporalPlainDate>::cast(relative_to_obj);
-    Handle<JSReceiver> calendar(relative_to->calendar(), isolate);
+    DirectHandle<JSTemporalPlainDate> relative_to =
+        DirectHandle<JSTemporalPlainDate>::cast(relative_to_obj);
+    DirectHandle<JSReceiver> calendar(relative_to->calendar(), isolate);
     // b. Let dateDuration1 be ? CreateTemporalDuration(y1, mon1, w1, d1, 0, 0,
     // 0, 0, 0, 0).
-    Handle<JSTemporalDuration> date_duration1;
+    DirectHandle<JSTemporalDuration> date_duration1;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_duration1,
         CreateTemporalDuration(isolate,
@@ -8502,7 +8502,7 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
         Nothing<DurationRecord>());
     // c. Let dateDuration2 be ? CreateTemporalDuration(y2, mon2, w2, d2, 0, 0,
     // 0, 0, 0, 0).
-    Handle<JSTemporalDuration> date_duration2;
+    DirectHandle<JSTemporalDuration> date_duration2;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_duration2,
         CreateTemporalDuration(isolate,
@@ -8512,14 +8512,14 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
                                 {dur2.time_duration.days, 0, 0, 0, 0, 0, 0}}),
         Nothing<DurationRecord>());
     // d. Let dateAdd be ? GetMethod(calendar, "dateAdd").
-    Handle<Object> date_add;
+    DirectHandle<Object> date_add;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_add,
         Object::GetMethod(calendar, factory->dateAdd_string()),
         Nothing<DurationRecord>());
     // e. Let intermediate be ? CalendarDateAdd(calendar, relativeTo,
     // dateDuration1, undefined, dateAdd).
-    Handle<JSTemporalPlainDate> intermediate;
+    DirectHandle<JSTemporalPlainDate> intermediate;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, intermediate,
         CalendarDateAdd(isolate, calendar, relative_to, date_duration1,
@@ -8527,7 +8527,7 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
         Nothing<DurationRecord>());
     // f. Let end be ? CalendarDateAdd(calendar, intermediate, dateDuration2,
     // undefined, dateAdd).
-    Handle<JSTemporalPlainDate> end;
+    DirectHandle<JSTemporalPlainDate> end;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, end,
         CalendarDateAdd(isolate, calendar, intermediate, date_duration2,
@@ -8536,7 +8536,7 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
     // g. Let dateLargestUnit be ! LargerOfTwoTemporalUnits("day", largestUnit).
     Unit date_largest_unit = LargerOfTwoTemporalUnits(Unit::kDay, largest_unit);
     // h. Let differenceOptions be ! OrdinaryObjectCreate(null).
-    Handle<JSObject> difference_options = factory->NewJSObjectWithNullProto();
+    DirectHandle<JSObject> difference_options = factory->NewJSObjectWithNullProto();
     // i. Perform ! CreateDataPropertyOrThrow(differenceOptions, "largestUnit",
     // dateLargestUnit).
     CHECK(JSReceiver::CreateDataProperty(
@@ -8546,7 +8546,7 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
 
     // j. Let dateDifference be ? CalendarDateUntil(calendar, relativeTo, end,
     // differenceOptions).
-    Handle<JSTemporalDuration> date_difference;
+    DirectHandle<JSTemporalDuration> date_difference;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, date_difference,
         CalendarDateUntil(isolate, calendar, relative_to, end,
@@ -8580,15 +8580,15 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
   // 6. Assert: relativeTo has an [[InitializedTemporalZonedDateTime]]
   // internal slot.
   DCHECK(IsJSTemporalZonedDateTime(*relative_to_obj));
-  Handle<JSTemporalZonedDateTime> relative_to =
-      Handle<JSTemporalZonedDateTime>::cast(relative_to_obj);
+  DirectHandle<JSTemporalZonedDateTime> relative_to =
+      DirectHandle<JSTemporalZonedDateTime>::cast(relative_to_obj);
   // 7. Let timeZone be relativeTo.[[TimeZone]].
-  Handle<JSReceiver> time_zone(relative_to->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(relative_to->time_zone(), isolate);
   // 8. Let calendar be relativeTo.[[Calendar]].
-  Handle<JSReceiver> calendar(relative_to->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(relative_to->calendar(), isolate);
   // 9. Let intermediateNs be ? AddZonedDateTime(relativeTo.[[Nanoseconds]],
   // timeZone, calendar, y1, mon1, w1, d1, h1, min1, s1, ms1, mus1, ns1).
-  Handle<BigInt> intermediate_ns;
+  DirectHandle<BigInt> intermediate_ns;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, intermediate_ns,
       AddZonedDateTime(isolate, handle(relative_to->nanoseconds(), isolate),
@@ -8596,7 +8596,7 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
       Nothing<DurationRecord>());
   // 10. Let endNs be ? AddZonedDateTime(intermediateNs, timeZone, calendar,
   // y2, mon2, w2, d2, h2, min2, s2, ms2, mus2, ns2).
-  Handle<BigInt> end_ns;
+  DirectHandle<BigInt> end_ns;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, end_ns,
       AddZonedDateTime(isolate, intermediate_ns, time_zone, calendar, dur2,
@@ -8625,9 +8625,9 @@ Maybe<DurationRecord> AddDuration(Isolate* isolate, const DurationRecord& dur1,
       calendar, largest_unit, factory->NewJSObjectWithNullProto(), method_name);
 }
 
-MaybeHandle<JSTemporalDuration> AddDurationToOrSubtractDurationFromDuration(
-    Isolate* isolate, Arithmetic operation, Handle<JSTemporalDuration> duration,
-    Handle<Object> other_obj, Handle<Object> options_obj,
+MaybeDirectHandle<JSTemporalDuration> AddDurationToOrSubtractDurationFromDuration(
+    Isolate* isolate, Arithmetic operation, DirectHandle<JSTemporalDuration> duration,
+    DirectHandle<Object> other_obj, DirectHandle<Object> options_obj,
     const char* method_name) {
   // 1. If operation is subtract, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == Arithmetic::kSubtract ? -1.0 : 1.0;
@@ -8637,16 +8637,16 @@ MaybeHandle<JSTemporalDuration> AddDurationToOrSubtractDurationFromDuration(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, other,
       temporal::ToTemporalDurationRecord(isolate, other_obj, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalDuration);
 
   // 4. Let relativeTo be ? ToRelativeTemporalObject(options).
-  Handle<Object> relative_to;
+  DirectHandle<Object> relative_to;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, relative_to,
       ToRelativeTemporalObject(isolate, options, method_name),
@@ -8684,7 +8684,7 @@ MaybeHandle<JSTemporalDuration> AddDurationToOrSubtractDurationFromDuration(
             sign * other.time_duration.microseconds,
             sign * other.time_duration.nanoseconds}},
           relative_to, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 6. Return ! CreateTemporalDuration(result.[[Years]], result.[[Months]],
   // result.[[Weeks]], result.[[Days]], result.[[Hours]], result.[[Minutes]],
@@ -8696,26 +8696,26 @@ MaybeHandle<JSTemporalDuration> AddDurationToOrSubtractDurationFromDuration(
 }  // namespace
 
 // #sec-temporal.duration.prototype.add
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::Add(
-    Isolate* isolate, Handle<JSTemporalDuration> duration, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Add(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   return AddDurationToOrSubtractDurationFromDuration(
       isolate, Arithmetic::kAdd, duration, other, options,
       "Temporal.Duration.prototype.add");
 }
 
 // #sec-temporal.duration.prototype.subtract
-MaybeHandle<JSTemporalDuration> JSTemporalDuration::Subtract(
-    Isolate* isolate, Handle<JSTemporalDuration> duration, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalDuration::Subtract(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   return AddDurationToOrSubtractDurationFromDuration(
       isolate, Arithmetic::kSubtract, duration, other, options,
       "Temporal.Duration.prototype.subtract");
 }
 
 // #sec-temporal.duration.prototype.tojson
-MaybeHandle<String> JSTemporalDuration::ToJSON(
-    Isolate* isolate, Handle<JSTemporalDuration> duration) {
+MaybeDirectHandle<String> JSTemporalDuration::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration) {
   // 1. Let duration be the this value.
   // 2. Perform ? RequireInternalSlot(duration,
   // [[InitializedTemporalDuration]]).
@@ -8737,9 +8737,9 @@ MaybeHandle<String> JSTemporalDuration::ToJSON(
 }
 
 // #sec-temporal.duration.prototype.tolocalestring
-MaybeHandle<String> JSTemporalDuration::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalDuration> duration,
-    Handle<Object> locales, Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalDuration::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
+    DirectHandle<Object> locales, DirectHandle<Object> options) {
   // 1. Let duration be the this value.
   // 2. Perform ? RequireInternalSlot(duration,
   // [[InitializedTemporalDuration]]).
@@ -8764,13 +8764,13 @@ MaybeHandle<String> JSTemporalDuration::ToLocaleString(
 
 namespace {
 // #sec-temporal-moverelativezoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> MoveRelativeZonedDateTime(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+MaybeDirectHandle<JSTemporalZonedDateTime> MoveRelativeZonedDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     const DateDurationRecord& duration, const char* method_name) {
   // 1. Let intermediateNs be ? AddZonedDateTime(zonedDateTime.[[Nanoseconds]],
   // zonedDateTime.[[TimeZone]], zonedDateTime.[[Calendar]], years, months,
   // weeks, days, 0, 0, 0, 0, 0, 0).
-  Handle<BigInt> intermediate_ns;
+  DirectHandle<BigInt> intermediate_ns;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, intermediate_ns,
       AddZonedDateTime(isolate, handle(zoned_date_time->nanoseconds(), isolate),
@@ -8792,8 +8792,8 @@ MaybeHandle<JSTemporalZonedDateTime> MoveRelativeZonedDateTime(
 }
 
 // #sec-temporal-daysuntil
-double DaysUntil(Isolate* isolate, Handle<JSTemporalPlainDate> earlier,
-                 Handle<JSTemporalPlainDate> later, const char* method_name) {
+double DaysUntil(Isolate* isolate, DirectHandle<JSTemporalPlainDate> earlier,
+                 DirectHandle<JSTemporalPlainDate> later, const char* method_name) {
   // 1. Let epochDays1 be MakeDay(𝔽(earlier.[[ISOYear]]), 𝔽(earlier.[[ISOMonth]]
   // - 1), 𝔽(earlier.[[ISODay]])).
   double epoch_days1 = MakeDay(earlier->iso_year(), earlier->iso_month() - 1,
@@ -8810,11 +8810,11 @@ double DaysUntil(Isolate* isolate, Handle<JSTemporalPlainDate> earlier,
 
 // #sec-temporal-moverelativedate
 Maybe<MoveRelativeDateResult> MoveRelativeDate(
-    Isolate* isolate, Handle<JSReceiver> calendar,
-    Handle<JSTemporalPlainDate> relative_to,
-    Handle<JSTemporalDuration> duration, const char* method_name) {
+    Isolate* isolate, DirectHandle<JSReceiver> calendar,
+    DirectHandle<JSTemporalPlainDate> relative_to,
+    DirectHandle<JSTemporalDuration> duration, const char* method_name) {
   // 1. Let newDate be ? CalendarDateAdd(calendar, relativeTo, duration).
-  Handle<JSTemporalPlainDate> new_date;
+  DirectHandle<JSTemporalPlainDate> new_date;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, new_date,
       CalendarDateAdd(isolate, calendar, relative_to, duration),
@@ -8830,7 +8830,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
                                                  const DurationRecord& duration,
                                                  double increment, Unit unit,
                                                  RoundingMode rounding_mode,
-                                                 Handle<Object> relative_to,
+                                                 DirectHandle<Object> relative_to,
                                                  const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // optional argument relativeTo (undefined, a Temporal.PlainDate, or a
@@ -8851,9 +8851,9 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
   }
 
   // 3. Let zonedRelativeTo be undefined.
-  Handle<Object> zoned_relative_to = isolate->factory()->undefined_value();
+  DirectHandle<Object> zoned_relative_to = isolate->factory()->undefined_value();
 
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   // 5. If relativeTo is not undefined, then
   if (!IsUndefined(*relative_to)) {
     // a. If relativeTo has an [[InitializedTemporalZonedDateTime]] internal
@@ -8862,7 +8862,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       // i. Set zonedRelativeTo to relativeTo.
       zoned_relative_to = relative_to;
       // ii. Set relativeTo to ? ToTemporalDate(relativeTo).
-      Handle<JSTemporalPlainDate> date;
+      DirectHandle<JSTemporalPlainDate> date;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, date, ToTemporalDate(isolate, relative_to, method_name),
           Nothing<DurationRecordWithRemainder>());
@@ -8874,8 +8874,8 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       DCHECK(IsJSTemporalPlainDate(*relative_to));
     }
     // c. Let calendar be relativeTo.[[Calendar]].
-    calendar = Handle<JSReceiver>(
-        Handle<JSTemporalPlainDate>::cast(relative_to)->calendar(), isolate);
+    calendar = DirectHandle<JSReceiver>(
+        DirectHandle<JSTemporalPlainDate>::cast(relative_to)->calendar(), isolate);
     // 5. Else,
   } else {
     // a. NOTE: calendar will not be used below.
@@ -8888,11 +8888,11 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     // seconds, milliseconds, microseconds, nanoseconds, 0).
     TimeDurationRecord time_duration = duration.time_duration;
     time_duration.days = 0;
-    Handle<BigInt> nanoseconds =
+    DirectHandle<BigInt> nanoseconds =
         TotalDurationNanoseconds(isolate, time_duration, 0);
 
     // b. Let intermediate be undefined.
-    Handle<Object> intermediate = isolate->factory()->undefined_value();
+    DirectHandle<Object> intermediate = isolate->factory()->undefined_value();
 
     // c. If zonedRelativeTo is not undefined, then
     if (!IsUndefined(*zoned_relative_to)) {
@@ -8902,7 +8902,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, intermediate,
           MoveRelativeZonedDateTime(
-              isolate, Handle<JSTemporalZonedDateTime>::cast(zoned_relative_to),
+              isolate, DirectHandle<JSTemporalZonedDateTime>::cast(zoned_relative_to),
               {duration.years, duration.months, duration.weeks,
                duration.time_duration.days},
               method_name),
@@ -8948,13 +8948,13 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     case Unit::kYear: {
       // a. Let yearsDuration be ! CreateTemporalDuration(years, 0, 0, 0, 0, 0,
       // 0, 0, 0, 0).
-      Handle<JSTemporalDuration> years_duration =
+      DirectHandle<JSTemporalDuration> years_duration =
           CreateTemporalDuration(isolate,
                                  {duration.years, 0, 0, {0, 0, 0, 0, 0, 0, 0}})
               .ToHandleChecked();
 
       // b. Let dateAdd be ? GetMethod(calendar, "dateAdd").
-      Handle<Object> date_add;
+      DirectHandle<Object> date_add;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, date_add,
           Object::GetMethod(calendar, factory->dateAdd_string()),
@@ -8962,7 +8962,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // c. Let yearsLater be ? CalendarDateAdd(calendar, relativeTo,
       // yearsDuration, undefined, dateAdd).
-      Handle<JSTemporalPlainDate> years_later;
+      DirectHandle<JSTemporalPlainDate> years_later;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, years_later,
           CalendarDateAdd(isolate, calendar, relative_to, years_duration,
@@ -8971,7 +8971,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // d. Let yearsMonthsWeeks be ! CreateTemporalDuration(years, months,
       // weeks, 0, 0, 0, 0, 0, 0, 0).
-      Handle<JSTemporalDuration> years_months_weeks =
+      DirectHandle<JSTemporalDuration> years_months_weeks =
           CreateTemporalDuration(isolate, {duration.years,
                                            duration.months,
                                            duration.weeks,
@@ -8980,7 +8980,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // e. Let yearsMonthsWeeksLater be ? CalendarDateAdd(calendar, relativeTo,
       // yearsMonthsWeeks, undefined, dateAdd).
-      Handle<JSTemporalPlainDate> years_months_weeks_later;
+      DirectHandle<JSTemporalPlainDate> years_months_weeks_later;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, years_months_weeks_later,
           CalendarDateAdd(isolate, calendar, relative_to, years_months_weeks,
@@ -9000,7 +9000,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // i. Let daysDuration be ? CreateTemporalDuration(0, 0, 0, days, 0, 0, 0,
       // 0, 0, 0).
-      Handle<JSTemporalDuration> days_duration;
+      DirectHandle<JSTemporalDuration> days_duration;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, days_duration,
           CreateTemporalDuration(
@@ -9010,7 +9010,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // j. Let daysLater be ? CalendarDateAdd(calendar, relativeTo,
       // daysDuration, undefined, dateAdd).
-      Handle<JSTemporalPlainDate> days_later;
+      DirectHandle<JSTemporalPlainDate> days_later;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, days_later,
           CalendarDateAdd(isolate, calendar, relative_to, days_duration,
@@ -9018,7 +9018,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
           Nothing<DurationRecordWithRemainder>());
 
       // k. Let untilOptions be OrdinaryObjectCreate(null).
-      Handle<JSObject> until_options = factory->NewJSObjectWithNullProto();
+      DirectHandle<JSObject> until_options = factory->NewJSObjectWithNullProto();
 
       // l. Perform ! CreateDataPropertyOrThrow(untilOptions, "largestUnit",
       // "year").
@@ -9029,7 +9029,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // m. Let timePassed be ? CalendarDateUntil(calendar, relativeTo,
       // daysLater, untilOptions).
-      Handle<JSTemporalDuration> time_passed;
+      DirectHandle<JSTemporalDuration> time_passed;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, time_passed,
           CalendarDateUntil(isolate, calendar, relative_to, days_later,
@@ -9043,7 +9043,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       result.record.years += years_passed;
 
       // p. Let oldRelativeTo be relativeTo.
-      Handle<Object> old_relative_to = relative_to;
+      DirectHandle<Object> old_relative_to = relative_to;
 
       // q. Let yearsDuration be ? CreateTemporalDuration(yearsPassed, 0, 0, 0,
       // 0, 0, 0, 0, 0, 0).
@@ -9053,7 +9053,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // r. Set relativeTo to ? CalendarDateAdd(calendar, relativeTo,
       // yearsDuration, undefined, dateAdd).
-      Handle<JSTemporalPlainDate> years_added;
+      DirectHandle<JSTemporalPlainDate> years_added;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, years_added,
           CalendarDateAdd(isolate, calendar, relative_to, years_duration,
@@ -9065,8 +9065,8 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       DCHECK(IsJSTemporalPlainDate(*old_relative_to));
       DCHECK(IsJSTemporalPlainDate(*relative_to));
       double days_passed = DaysUntil(
-          isolate, Handle<JSTemporalPlainDate>::cast(old_relative_to),
-          Handle<JSTemporalPlainDate>::cast(relative_to), method_name);
+          isolate, DirectHandle<JSTemporalPlainDate>::cast(old_relative_to),
+          DirectHandle<JSTemporalPlainDate>::cast(relative_to), method_name);
 
       // t. Set days to days - daysPassed.
       result.record.time_duration.days -= days_passed;
@@ -9076,7 +9076,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // v. Let oneYear be ! CreateTemporalDuration(sign, 0, 0, 0, 0, 0, 0, 0,
       // 0, 0).
-      Handle<JSTemporalDuration> one_year =
+      DirectHandle<JSTemporalDuration> one_year =
           CreateTemporalDuration(isolate, {sign, 0, 0, {0, 0, 0, 0, 0, 0, 0}})
               .ToHandleChecked();
 
@@ -9086,7 +9086,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, move_result,
           MoveRelativeDate(isolate, calendar,
-                           Handle<JSTemporalPlainDate>::cast(relative_to),
+                           DirectHandle<JSTemporalPlainDate>::cast(relative_to),
                            one_year, method_name),
           Nothing<DurationRecordWithRemainder>());
 
@@ -9110,14 +9110,14 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
     case Unit::kMonth: {
       // a. Let yearsMonths be ! CreateTemporalDuration(years, months, 0, 0, 0,
       // 0, 0, 0, 0, 0).
-      Handle<JSTemporalDuration> years_months =
+      DirectHandle<JSTemporalDuration> years_months =
           CreateTemporalDuration(
               isolate,
               {duration.years, duration.months, 0, {0, 0, 0, 0, 0, 0, 0}})
               .ToHandleChecked();
 
       // b. Let dateAdd be ? GetMethod(calendar, "dateAdd").
-      Handle<Object> date_add;
+      DirectHandle<Object> date_add;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, date_add,
           Object::GetMethod(calendar, factory->dateAdd_string()),
@@ -9125,7 +9125,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // c. Let yearsMonthsLater be ? CalendarDateAdd(calendar, relativeTo,
       // yearsMonths, undefined, dateAdd).
-      Handle<JSTemporalPlainDate> years_months_later;
+      DirectHandle<JSTemporalPlainDate> years_months_later;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, years_months_later,
           CalendarDateAdd(isolate, calendar, relative_to, years_months,
@@ -9134,7 +9134,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // d. Let yearsMonthsWeeks be ! CreateTemporalDuration(years, months,
       // weeks, 0, 0, 0, 0, 0, 0, 0).
-      Handle<JSTemporalDuration> years_months_weeks =
+      DirectHandle<JSTemporalDuration> years_months_weeks =
           CreateTemporalDuration(isolate, {duration.years,
                                            duration.months,
                                            duration.weeks,
@@ -9143,7 +9143,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // e. Let yearsMonthsWeeksLater be ? CalendarDateAdd(calendar, relativeTo,
       // yearsMonthsWeeks, undefined, dateAdd).
-      Handle<JSTemporalPlainDate> years_months_weeks_later;
+      DirectHandle<JSTemporalPlainDate> years_months_weeks_later;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, years_months_weeks_later,
           CalendarDateAdd(isolate, calendar, relative_to, years_months_weeks,
@@ -9166,7 +9166,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
 
       // j. Let oneMonth be ! CreateTemporalDuration(0, sign, 0, 0, 0, 0, 0, 0,
       // 0, 0).
-      Handle<JSTemporalDuration> one_month =
+      DirectHandle<JSTemporalDuration> one_month =
           CreateTemporalDuration(isolate, {0, sign, 0, {0, 0, 0, 0, 0, 0, 0}})
               .ToHandleChecked();
 
@@ -9177,7 +9177,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, move_result,
           MoveRelativeDate(isolate, calendar,
-                           Handle<JSTemporalPlainDate>::cast(relative_to),
+                           DirectHandle<JSTemporalPlainDate>::cast(relative_to),
                            one_month, method_name),
           Nothing<DurationRecordWithRemainder>());
 
@@ -9200,7 +9200,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
         MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, move_result,
             MoveRelativeDate(isolate, calendar,
-                             Handle<JSTemporalPlainDate>::cast(relative_to),
+                             DirectHandle<JSTemporalPlainDate>::cast(relative_to),
                              one_month, method_name),
             Nothing<DurationRecordWithRemainder>());
         // iv. Set relativeTo to moveResult.[[RelativeTo]].
@@ -9227,7 +9227,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       double sign = result.record.time_duration.days < 0 ? -1 : 1;
       // b. Let oneWeek be ! CreateTemporalDuration(0, 0, sign, 0, 0, 0, 0, 0,
       // 0, 0).
-      Handle<JSTemporalDuration> one_week =
+      DirectHandle<JSTemporalDuration> one_week =
           CreateTemporalDuration(isolate, {0, 0, sign, {0, 0, 0, 0, 0, 0, 0}})
               .ToHandleChecked();
 
@@ -9237,7 +9237,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, move_result,
           MoveRelativeDate(isolate, calendar,
-                           Handle<JSTemporalPlainDate>::cast(relative_to),
+                           DirectHandle<JSTemporalPlainDate>::cast(relative_to),
                            one_week, method_name),
           Nothing<DurationRecordWithRemainder>());
 
@@ -9260,7 +9260,7 @@ Maybe<DurationRecordWithRemainder> RoundDuration(Isolate* isolate,
         MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, move_result,
             MoveRelativeDate(isolate, calendar,
-                             Handle<JSTemporalPlainDate>::cast(relative_to),
+                             DirectHandle<JSTemporalPlainDate>::cast(relative_to),
                              one_week, method_name),
             Nothing<DurationRecordWithRemainder>());
         // iv. Set relativeTo to moveResult.[[RelativeTo]].
@@ -9441,18 +9441,18 @@ struct StringPrecision {
 
 // #sec-temporal-tosecondsstringprecision
 Maybe<StringPrecision> ToSecondsStringPrecision(
-    Isolate* isolate, Handle<JSReceiver> normalized_options,
+    Isolate* isolate, DirectHandle<JSReceiver> normalized_options,
     const char* method_name);
 
 }  // namespace
 
 // #sec-temporal.duration.prototype.tostring
-MaybeHandle<String> JSTemporalDuration::ToString(
-    Isolate* isolate, Handle<JSTemporalDuration> duration,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<String> JSTemporalDuration::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
+    DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.Duration.prototype.toString";
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       String);
@@ -9461,7 +9461,7 @@ MaybeHandle<String> JSTemporalDuration::ToString(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, precision,
       ToSecondsStringPrecision(isolate, options, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 5. If precision.[[Unit]] is "minute", throw a RangeError exception.
   if (precision.unit == Unit::kMinute) {
@@ -9473,7 +9473,7 @@ MaybeHandle<String> JSTemporalDuration::ToString(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, options, RoundingMode::kTrunc,
                              method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 7. Let result be ? RoundDuration(duration.[[Years]], duration.[[Months]],
   // duration.[[Weeks]], duration.[[Days]], duration.[[Hours]],
@@ -9494,7 +9494,7 @@ MaybeHandle<String> JSTemporalDuration::ToString(
       isolate, result,
       RoundDuration(isolate, dur, precision.increment, precision.unit,
                     rounding_mode, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 8. Return ! TemporalDurationToString(result.[[Years]], result.[[Months]],
   // result.[[Weeks]], result.[[Days]], result.[[Hours]], result.[[Minutes]],
@@ -9505,9 +9505,9 @@ MaybeHandle<String> JSTemporalDuration::ToString(
 }
 
 // #sec-temporal.calendar
-MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> identifier_obj) {
+MaybeDirectHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> identifier_obj) {
   // 1. If NewTarget is undefined, then
   if (IsUndefined(*new_target, isolate)) {
     // a. Throw a TypeError exception.
@@ -9518,7 +9518,7 @@ MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
                     JSTemporalCalendar);
   }
   // 2. Set identifier to ? ToString(identifier).
-  Handle<String> identifier;
+  DirectHandle<String> identifier;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, identifier,
                              Object::ToString(isolate, identifier_obj),
                              JSTemporalCalendar);
@@ -9550,7 +9550,7 @@ int32_t ToISODayOfYear(Isolate* isolate, const DateRecord& date) {
 }
 
 bool IsPlainDatePlainDateTimeOrPlainYearMonth(
-    Handle<Object> temporal_date_like) {
+    DirectHandle<Object> temporal_date_like) {
   return IsJSTemporalPlainDate(*temporal_date_like) ||
          IsJSTemporalPlainDateTime(*temporal_date_like) ||
          IsJSTemporalPlainYearMonth(*temporal_date_like);
@@ -9648,14 +9648,14 @@ Maybe<int32_t> RegulateISOYearMonth(Isolate* isolate, ShowOverflow overflow,
 }
 
 // #sec-temporal-resolveisomonth
-Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
+Maybe<int32_t> ResolveISOMonth(Isolate* isolate, DirectHandle<JSReceiver> fields) {
   Factory* factory = isolate->factory();
   // 1. Let month be ! Get(fields, "month").
-  Handle<Object> month_obj =
+  DirectHandle<Object> month_obj =
       JSReceiver::GetProperty(isolate, fields, factory->month_string())
           .ToHandleChecked();
   // 2. Let monthCode be ! Get(fields, "monthCode").
-  Handle<Object> month_code_obj =
+  DirectHandle<Object> month_code_obj =
       JSReceiver::GetProperty(isolate, fields, factory->monthCode_string())
           .ToHandleChecked();
   // 3. If monthCode is undefined, then
@@ -9674,7 +9674,7 @@ Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
   }
   // 4. Assert: Type(monthCode) is String.
   DCHECK(IsString(*month_code_obj));
-  Handle<String> month_code;
+  DirectHandle<String> month_code;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, month_code,
                                    Object::ToString(isolate, month_code_obj),
                                    Nothing<int32_t>());
@@ -9724,15 +9724,15 @@ Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
 }
 
 // #sec-temporal-isodatefromfields
-Maybe<DateRecord> ISODateFromFields(Isolate* isolate, Handle<JSReceiver> fields,
-                                    Handle<JSReceiver> options,
+Maybe<DateRecord> ISODateFromFields(Isolate* isolate, DirectHandle<JSReceiver> fields,
+                                    DirectHandle<JSReceiver> options,
                                     const char* method_name) {
   Factory* factory = isolate->factory();
 
   // 1. Assert: Type(fields) is Object.
   // 2. Set fields to ? PrepareTemporalFields(fields, « "day", "month",
   // "monthCode", "year" », «"year", "day"»).
-  Handle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, fields,
       PrepareTemporalFields(isolate, fields, field_names,
@@ -9745,7 +9745,7 @@ Maybe<DateRecord> ISODateFromFields(Isolate* isolate, Handle<JSReceiver> fields,
       Nothing<DateRecord>());
 
   // 4. Let year be ! Get(fields, "year").
-  Handle<Object> year_obj =
+  DirectHandle<Object> year_obj =
       JSReceiver::GetProperty(isolate, fields, factory->year_string())
           .ToHandleChecked();
   // 5. Assert: Type(year) is Number.
@@ -9760,7 +9760,7 @@ Maybe<DateRecord> ISODateFromFields(Isolate* isolate, Handle<JSReceiver> fields,
       isolate, month, ResolveISOMonth(isolate, fields), Nothing<DateRecord>());
 
   // 7. Let day be ! Get(fields, "day").
-  Handle<Object> day_obj =
+  DirectHandle<Object> day_obj =
       JSReceiver::GetProperty(isolate, fields, factory->day_string())
           .ToHandleChecked();
   // 8. Assert: Type(day) is Number.
@@ -9996,14 +9996,14 @@ Maybe<DateDurationRecord> DifferenceISODate(Isolate* isolate,
 
 // #sec-temporal-isoyearmonthfromfields
 Maybe<DateRecord> ISOYearMonthFromFields(Isolate* isolate,
-                                         Handle<JSReceiver> fields,
-                                         Handle<JSReceiver> options,
+                                         DirectHandle<JSReceiver> fields,
+                                         DirectHandle<JSReceiver> options,
                                          const char* method_name) {
   Factory* factory = isolate->factory();
   // 1. Assert: Type(fields) is Object.
   // 2. Set fields to ? PrepareTemporalFields(fields, « "month", "monthCode",
   // "year" », «»).
-  Handle<FixedArray> field_names = factory->NewFixedArray(3);
+  DirectHandle<FixedArray> field_names = factory->NewFixedArray(3);
   field_names->set(0, ReadOnlyRoots(isolate).month_string());
   field_names->set(1, ReadOnlyRoots(isolate).monthCode_string());
   field_names->set(2, ReadOnlyRoots(isolate).year_string());
@@ -10019,7 +10019,7 @@ Maybe<DateRecord> ISOYearMonthFromFields(Isolate* isolate,
       Nothing<DateRecord>());
 
   // 4. Let year be ! Get(fields, "year").
-  Handle<Object> year_obj =
+  DirectHandle<Object> year_obj =
       JSReceiver::GetProperty(isolate, fields, factory->year_string())
           .ToHandleChecked();
   // 5. If year is undefined, throw a TypeError exception.
@@ -10108,30 +10108,30 @@ int32_t ToISOWeekOfYear(Isolate* isolate, const DateRecord& date) {
 }  // namespace
 
 // #sec-temporal.calendar.prototype.dateadd
-MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> date_obj, Handle<Object> duration_obj,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> date_obj, DirectHandle<Object> duration_obj,
+    DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.Calendar.prototype.dateAdd";
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
   // 3. Assert: calendar.[[Identifier]] is "iso8601".
   // 4. Set date to ? ToTemporalDate(date).
-  Handle<JSTemporalPlainDate> date;
+  DirectHandle<JSTemporalPlainDate> date;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, date,
                              ToTemporalDate(isolate, date_obj, method_name),
                              JSTemporalPlainDate);
 
   // 5. Set duration to ? ToTemporalDuration(duration).
-  Handle<JSTemporalDuration> duration;
+  DirectHandle<JSTemporalDuration> duration;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, duration,
       temporal::ToTemporalDuration(isolate, duration_obj, method_name),
       JSTemporalPlainDate);
 
   // 6. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDate);
@@ -10140,7 +10140,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
   ShowOverflow overflow;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
-      Handle<JSTemporalPlainDate>());
+      DirectHandle<JSTemporalPlainDate>());
 
   // 8. Let balanceResult be ? BalanceDuration(duration.[[Days]],
   // duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]],
@@ -10158,7 +10158,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
            Object::Number(duration->microseconds()),
            Object::Number(duration->nanoseconds())},
           method_name),
-      Handle<JSTemporalPlainDate>());
+      DirectHandle<JSTemporalPlainDate>());
 
   DateRecord result;
   // If calendar.[[Identifier]] is "iso8601", then
@@ -10174,7 +10174,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
                     Object::Number(duration->months()),
                     Object::Number(duration->weeks()), balance_result.days},
                    overflow),
-        Handle<JSTemporalPlainDate>());
+        DirectHandle<JSTemporalPlainDate>());
   } else {
 #ifdef V8_INTL_SUPPORT
     // TODO(ftang) add code for other calendar.
@@ -10189,9 +10189,9 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateAdd(
 }
 
 // #sec-temporal.calendar.prototype.daysinyear
-MaybeHandle<Smi> JSTemporalCalendar::DaysInYear(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::DaysInYear(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10211,14 +10211,14 @@ MaybeHandle<Smi> JSTemporalCalendar::DaysInYear(
   // a. Let daysInYear be ! ISODaysInYear(temporalDateLike.[[ISOYear]]).
   int32_t year;
   if (IsJSTemporalPlainDate(*temporal_date_like)) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
+    year = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
   } else if (IsJSTemporalPlainDateTime(*temporal_date_like)) {
     year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
   } else {
     DCHECK(IsJSTemporalPlainYearMonth(*temporal_date_like));
     year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
   }
   int32_t days_in_year = ISODaysInYear(isolate, year);
   // 6. Return 𝔽(daysInYear).
@@ -10226,9 +10226,9 @@ MaybeHandle<Smi> JSTemporalCalendar::DaysInYear(
 }
 
 // #sec-temporal.calendar.prototype.daysinmonth
-MaybeHandle<Smi> JSTemporalCalendar::DaysInMonth(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::DaysInMonth(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1 Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10250,27 +10250,27 @@ MaybeHandle<Smi> JSTemporalCalendar::DaysInMonth(
   int32_t year;
   int32_t month;
   if (IsJSTemporalPlainDate(*temporal_date_like)) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
-    month = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
+    year = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
+    month = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
   } else if (IsJSTemporalPlainDateTime(*temporal_date_like)) {
     year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
     month =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
+        DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
   } else {
     DCHECK(IsJSTemporalPlainYearMonth(*temporal_date_like));
     year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
     month =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
+        DirectHandle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
   }
   return handle(Smi::FromInt(ISODaysInMonth(isolate, year, month)), isolate);
 }
 
 // #sec-temporal.calendar.prototype.year
-MaybeHandle<Smi> JSTemporalCalendar::Year(Isolate* isolate,
-                                          Handle<JSTemporalCalendar> calendar,
-                                          Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::Year(Isolate* isolate,
+                                          DirectHandle<JSTemporalCalendar> calendar,
+                                          DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10291,14 +10291,14 @@ MaybeHandle<Smi> JSTemporalCalendar::Year(Isolate* isolate,
   // a. Let year be ! ISOYear(temporalDateLike).
   int32_t year;
   if (IsJSTemporalPlainDate(*temporal_date_like)) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
+    year = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
   } else if (IsJSTemporalPlainDateTime(*temporal_date_like)) {
     year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
   } else {
     DCHECK(IsJSTemporalPlainYearMonth(*temporal_date_like));
     year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
   }
 
   // 6. Return 𝔽(year).
@@ -10306,15 +10306,15 @@ MaybeHandle<Smi> JSTemporalCalendar::Year(Isolate* isolate,
 }
 
 // #sec-temporal.calendar.prototype.dayofyear
-MaybeHandle<Smi> JSTemporalCalendar::DayOfYear(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::DayOfYear(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
   // 3. Assert: calendar.[[Identifier]] is "iso8601".
   // 4. Let temporalDate be ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> temporal_date;
+  DirectHandle<JSTemporalPlainDate> temporal_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date,
       ToTemporalDate(isolate, temporal_date_like,
@@ -10329,15 +10329,15 @@ MaybeHandle<Smi> JSTemporalCalendar::DayOfYear(
 }
 
 // #sec-temporal.calendar.prototype.dayofweek
-MaybeHandle<Smi> JSTemporalCalendar::DayOfWeek(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::DayOfWeek(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
   // 3. Assert: calendar.[[Identifier]] is "iso8601".
   // 4. Let temporalDate be ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> temporal_date;
+  DirectHandle<JSTemporalPlainDate> temporal_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date,
       ToTemporalDate(isolate, temporal_date_like,
@@ -10352,9 +10352,9 @@ MaybeHandle<Smi> JSTemporalCalendar::DayOfWeek(
 }
 
 // #sec-temporal.calendar.prototype.monthsinyear
-MaybeHandle<Smi> JSTemporalCalendar::MonthsInYear(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::MonthsInYear(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10378,9 +10378,9 @@ MaybeHandle<Smi> JSTemporalCalendar::MonthsInYear(
 }
 
 // #sec-temporal.calendar.prototype.inleapyear
-MaybeHandle<Oddball> JSTemporalCalendar::InLeapYear(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Oddball> JSTemporalCalendar::InLeapYear(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10400,28 +10400,28 @@ MaybeHandle<Oddball> JSTemporalCalendar::InLeapYear(
   // a. Let inLeapYear be ! IsISOLeapYear(temporalDateLike.[[ISOYear]]).
   int32_t year;
   if (IsJSTemporalPlainDate(*temporal_date_like)) {
-    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
+    year = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
   } else if (IsJSTemporalPlainDateTime(*temporal_date_like)) {
     year =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_year();
   } else {
     DCHECK(IsJSTemporalPlainYearMonth(*temporal_date_like));
     year =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
+        DirectHandle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
   }
   return isolate->factory()->ToBoolean(IsISOLeapYear(isolate, year));
 }
 
 // #sec-temporal.calendar.prototype.daysinweek
-MaybeHandle<Smi> JSTemporalCalendar::DaysInWeek(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::DaysInWeek(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
   // 3. Assert: calendar.[[Identifier]] is "iso8601".
   // 4. Perform ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> date;
+  DirectHandle<JSTemporalPlainDate> date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date,
       ToTemporalDate(isolate, temporal_date_like,
@@ -10432,9 +10432,9 @@ MaybeHandle<Smi> JSTemporalCalendar::DaysInWeek(
 }
 
 // #sec-temporal.calendar.prototype.datefromfields
-MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> fields_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> fields_obj, DirectHandle<Object> options_obj) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10448,10 +10448,10 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
                                      method_name)),
                     JSTemporalPlainDate);
   }
-  Handle<JSReceiver> fields = Handle<JSReceiver>::cast(fields_obj);
+  DirectHandle<JSReceiver> fields = DirectHandle<JSReceiver>::cast(fields_obj);
 
   // 5. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDate);
@@ -10461,7 +10461,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result,
         ISODateFromFields(isolate, fields, options, method_name),
-        Handle<JSTemporalPlainDate>());
+        DirectHandle<JSTemporalPlainDate>());
     // 7. Return ? CreateTemporalDate(result.[[Year]], result.[[Month]],
     // result.[[Day]], calendar).
     return CreateTemporalDate(isolate, result, calendar);
@@ -10471,20 +10471,20 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
 }
 
 // #sec-temporal.calendar.prototype.mergefields
-MaybeHandle<JSReceiver> JSTemporalCalendar::MergeFields(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> fields_obj, Handle<Object> additional_fields_obj) {
+MaybeDirectHandle<JSReceiver> JSTemporalCalendar::MergeFields(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> fields_obj, DirectHandle<Object> additional_fields_obj) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
   // 3. Assert: calendar.[[Identifier]] is "iso8601".
   // 4. Set fields to ? ToObject(fields).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, fields,
                              Object::ToObject(isolate, fields_obj), JSReceiver);
 
   // 5. Set additionalFields to ? ToObject(additionalFields).
-  Handle<JSReceiver> additional_fields;
+  DirectHandle<JSReceiver> additional_fields;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, additional_fields,
                              Object::ToObject(isolate, additional_fields_obj),
                              JSReceiver);
@@ -10500,27 +10500,27 @@ MaybeHandle<JSReceiver> JSTemporalCalendar::MergeFields(
 }
 
 // #sec-temporal.calendar.prototype.dateuntil
-MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> one_obj, Handle<Object> two_obj,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> one_obj, DirectHandle<Object> two_obj,
+    DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.Calendar.prototype.dateUntil";
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
   // 3. Assert: calendar.[[Identifier]] is "iso8601".
   // 4. Set one to ? ToTemporalDate(one).
-  Handle<JSTemporalPlainDate> one;
+  DirectHandle<JSTemporalPlainDate> one;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, one,
                              ToTemporalDate(isolate, one_obj, method_name),
                              JSTemporalDuration);
   // 5. Set two to ? ToTemporalDate(two).
-  Handle<JSTemporalPlainDate> two;
+  DirectHandle<JSTemporalPlainDate> two;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, two,
                              ToTemporalDate(isolate, two_obj, method_name),
                              JSTemporalDuration);
   // 6. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalDuration);
@@ -10532,7 +10532,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
       isolate, largest_unit,
       GetTemporalUnit(isolate, options, "largestUnit", UnitGroup::kDate,
                       Unit::kAuto, false, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 8. If largestUnit is "auto", set largestUnit to "day".
   if (largest_unit == Unit::kAuto) largest_unit = Unit::kDay;
 
@@ -10546,7 +10546,7 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
                         {one->iso_year(), one->iso_month(), one->iso_day()},
                         {two->iso_year(), two->iso_month(), two->iso_day()},
                         largest_unit, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 10. Return ! CreateTemporalDuration(result.[[Years]], result.[[Months]],
   // result.[[Weeks]], result.[[Days]], 0, 0, 0, 0, 0, 0).
@@ -10558,9 +10558,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalCalendar::DateUntil(
 }
 
 // #sec-temporal.calendar.prototype.day
-MaybeHandle<Smi> JSTemporalCalendar::Day(Isolate* isolate,
-                                         Handle<JSTemporalCalendar> calendar,
-                                         Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::Day(Isolate* isolate,
+                                         DirectHandle<JSTemporalCalendar> calendar,
+                                         DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10582,12 +10582,12 @@ MaybeHandle<Smi> JSTemporalCalendar::Day(Isolate* isolate,
   // 5. Let day be ! ISODay(temporalDateLike).
   int32_t day;
   if (IsJSTemporalPlainDate(*temporal_date_like)) {
-    day = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_day();
+    day = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_day();
   } else if (IsJSTemporalPlainDateTime(*temporal_date_like)) {
-    day = Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_day();
+    day = DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_day();
   } else {
     DCHECK(IsJSTemporalPlainMonthDay(*temporal_date_like));
-    day = Handle<JSTemporalPlainMonthDay>::cast(temporal_date_like)->iso_day();
+    day = DirectHandle<JSTemporalPlainMonthDay>::cast(temporal_date_like)->iso_day();
   }
 
   // 6. Return 𝔽(day).
@@ -10595,9 +10595,9 @@ MaybeHandle<Smi> JSTemporalCalendar::Day(Isolate* isolate,
 }
 
 // #sec-temporal.calendar.prototype.monthcode
-MaybeHandle<String> JSTemporalCalendar::MonthCode(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<String> JSTemporalCalendar::MonthCode(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10619,17 +10619,17 @@ MaybeHandle<String> JSTemporalCalendar::MonthCode(
   // 5. Return ! ISOMonthCode(temporalDateLike).
   int32_t month;
   if (IsJSTemporalPlainDate(*temporal_date_like)) {
-    month = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
+    month = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
   } else if (IsJSTemporalPlainDateTime(*temporal_date_like)) {
     month =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
+        DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
   } else if (IsJSTemporalPlainMonthDay(*temporal_date_like)) {
     month =
-        Handle<JSTemporalPlainMonthDay>::cast(temporal_date_like)->iso_month();
+        DirectHandle<JSTemporalPlainMonthDay>::cast(temporal_date_like)->iso_month();
   } else {
     DCHECK(IsJSTemporalPlainYearMonth(*temporal_date_like));
     month =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
+        DirectHandle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
   }
   IncrementalStringBuilder builder(isolate);
   builder.AppendCharacter('M');
@@ -10642,9 +10642,9 @@ MaybeHandle<String> JSTemporalCalendar::MonthCode(
 }
 
 // #sec-temporal.calendar.prototype.month
-MaybeHandle<Smi> JSTemporalCalendar::Month(Isolate* isolate,
-                                           Handle<JSTemporalCalendar> calendar,
-                                           Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::Month(Isolate* isolate,
+                                           DirectHandle<JSTemporalCalendar> calendar,
+                                           DirectHandle<Object> temporal_date_like) {
   // 4. If Type(temporalDateLike) is Object and temporalDateLike has an
   // [[InitializedTemporalMonthDay]] internal slot, then
   if (IsJSTemporalPlainMonthDay(*temporal_date_like)) {
@@ -10667,14 +10667,14 @@ MaybeHandle<Smi> JSTemporalCalendar::Month(Isolate* isolate,
   // 6. Return ! ISOMonth(temporalDateLike).
   int32_t month;
   if (IsJSTemporalPlainDate(*temporal_date_like)) {
-    month = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
+    month = DirectHandle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
   } else if (IsJSTemporalPlainDateTime(*temporal_date_like)) {
     month =
-        Handle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
+        DirectHandle<JSTemporalPlainDateTime>::cast(temporal_date_like)->iso_month();
   } else {
     DCHECK(IsJSTemporalPlainYearMonth(*temporal_date_like));
     month =
-        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
+        DirectHandle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
   }
 
   // 7. Return 𝔽(month).
@@ -10682,9 +10682,9 @@ MaybeHandle<Smi> JSTemporalCalendar::Month(Isolate* isolate,
 }
 
 // #sec-temporal.calendar.prototype.monthdayfromfields
-MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> fields_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> fields_obj, DirectHandle<Object> options_obj) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10698,9 +10698,9 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
                                      method_name)),
                     JSTemporalPlainMonthDay);
   }
-  Handle<JSReceiver> fields = Handle<JSReceiver>::cast(fields_obj);
+  DirectHandle<JSReceiver> fields = DirectHandle<JSReceiver>::cast(fields_obj);
   // 5. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainMonthDay);
@@ -10710,7 +10710,7 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result,
         ISOMonthDayFromFields(isolate, fields, options, method_name),
-        Handle<JSTemporalPlainMonthDay>());
+        DirectHandle<JSTemporalPlainMonthDay>());
     // 7. Return ? CreateTemporalMonthDay(result.[[Month]], result.[[Day]],
     // calendar, result.[[ReferenceISOYear]]).
     return CreateTemporalMonthDay(isolate, result.month, result.day, calendar,
@@ -10721,9 +10721,9 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalCalendar::MonthDayFromFields(
 }
 
 // #sec-temporal.calendar.prototype.yearmonthfromfields
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> fields_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> fields_obj, DirectHandle<Object> options_obj) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10737,9 +10737,9 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
                                      method_name)),
                     JSTemporalPlainYearMonth);
   }
-  Handle<JSReceiver> fields = Handle<JSReceiver>::cast(fields_obj);
+  DirectHandle<JSReceiver> fields = DirectHandle<JSReceiver>::cast(fields_obj);
   // 5. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainYearMonth);
@@ -10749,7 +10749,7 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, result,
         ISOYearMonthFromFields(isolate, fields, options, method_name),
-        Handle<JSTemporalPlainYearMonth>());
+        DirectHandle<JSTemporalPlainYearMonth>());
     // 7. Return ? CreateTemporalYearMonth(result.[[Year]], result.[[Month]],
     // calendar, result.[[ReferenceISODay]]).
     return CreateTemporalYearMonth(isolate, result.year, result.month, calendar,
@@ -10761,9 +10761,9 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalCalendar::YearMonthFromFields(
 
 #ifdef V8_INTL_SUPPORT
 // #sup-temporal.calendar.prototype.era
-MaybeHandle<Object> JSTemporalCalendar::Era(Isolate* isolate,
-                                            Handle<JSTemporalCalendar> calendar,
-                                            Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Object> JSTemporalCalendar::Era(Isolate* isolate,
+                                            DirectHandle<JSTemporalCalendar> calendar,
+                                            DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10790,9 +10790,9 @@ MaybeHandle<Object> JSTemporalCalendar::Era(Isolate* isolate,
 }
 
 // #sup-temporal.calendar.prototype.erayear
-MaybeHandle<Object> JSTemporalCalendar::EraYear(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Object> JSTemporalCalendar::EraYear(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
@@ -10825,15 +10825,15 @@ MaybeHandle<Object> JSTemporalCalendar::EraYear(
 #endif  // V8_INTL_SUPPORT
 
 // #sec-temporal.calendar.prototype.weekofyear
-MaybeHandle<Smi> JSTemporalCalendar::WeekOfYear(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<Smi> JSTemporalCalendar::WeekOfYear(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let calendar be the this value.
   // 2. Perform ? RequireInternalSlot(calendar,
   // [[InitializedTemporalCalendar]]).
   // 3. Assert: calendar.[[Identifier]] is "iso8601".
   // 4. Let temporalDate be ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> temporal_date;
+  DirectHandle<JSTemporalPlainDate> temporal_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date,
       ToTemporalDate(isolate, temporal_date_like,
@@ -10848,21 +10848,21 @@ MaybeHandle<Smi> JSTemporalCalendar::WeekOfYear(
 }
 
 // #sec-temporal.calendar.prototype.tostring
-MaybeHandle<String> JSTemporalCalendar::ToString(
-    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+MaybeDirectHandle<String> JSTemporalCalendar::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalCalendar> calendar,
     const char* method_name) {
   return CalendarIdentifier(isolate, calendar->calendar_index());
 }
 
 // #sec-temporal.now.timezone
-MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Now(Isolate* isolate) {
+MaybeDirectHandle<JSTemporalTimeZone> JSTemporalTimeZone::Now(Isolate* isolate) {
   return SystemTimeZone(isolate);
 }
 
 // #sec-temporal.timezone
-MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> identifier_obj) {
+MaybeDirectHandle<JSTemporalTimeZone> JSTemporalTimeZone::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> identifier_obj) {
   // 1. If NewTarget is undefined, then
   if (IsUndefined(*new_target, isolate)) {
     // a. Throw a TypeError exception.
@@ -10873,11 +10873,11 @@ MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Constructor(
                     JSTemporalTimeZone);
   }
   // 2. Set identifier to ? ToString(identifier).
-  Handle<String> identifier;
+  DirectHandle<String> identifier;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, identifier,
                              Object::ToString(isolate, identifier_obj),
                              JSTemporalTimeZone);
-  Handle<String> canonical;
+  DirectHandle<String> canonical;
   // 3. If identifier satisfies the syntax of a TimeZoneNumericUTCOffset
   // (see 13.33), then
   if (IsValidTimeZoneNumericUTCOffsetString(isolate, identifier)) {
@@ -10886,7 +10886,7 @@ MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Constructor(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, offset_nanoseconds,
         ParseTimeZoneOffsetString(isolate, identifier),
-        Handle<JSTemporalTimeZone>());
+        DirectHandle<JSTemporalTimeZone>());
 
     // b. Let canonical be ! FormatTimeZoneOffsetString(offsetNanoseconds).
     canonical = FormatTimeZoneOffsetString(isolate, offset_nanoseconds);
@@ -10908,12 +10908,12 @@ MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Constructor(
 
 namespace {
 
-MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
-    Isolate* isolate, Handle<Object> item_obj, Handle<Object> options,
+MaybeDirectHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
+    Isolate* isolate, DirectHandle<Object> item_obj, DirectHandle<Object> options,
     const char* method_name);
 
-MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
-    Isolate* isolate, Handle<Object> item_obj, const char* method_name) {
+MaybeDirectHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
+    Isolate* isolate, DirectHandle<Object> item_obj, const char* method_name) {
   // 1. If options is not present, set options to undefined.
   return ToTemporalDateTime(isolate, item_obj,
                             isolate->factory()->undefined_value(), method_name);
@@ -10922,22 +10922,22 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
 }  // namespace
 
 // #sec-temporal.timezone.prototype.getinstantfor
-MaybeHandle<JSTemporalInstant> JSTemporalTimeZone::GetInstantFor(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
-    Handle<Object> date_time_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalTimeZone::GetInstantFor(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
+    DirectHandle<Object> date_time_obj, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.TimeZone.prototype.getInstantFor";
   // 1. Let timeZone be the this value.
   // 2. Perform ? RequireInternalSlot(timeZone,
   // [[InitializedTemporalTimeZone]]).
   // 3. Set dateTime to ? ToTemporalDateTime(dateTime).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time,
       ToTemporalDateTime(isolate, date_time_obj, method_name),
       JSTemporalInstant);
 
   // 4. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalInstant);
@@ -10947,7 +10947,7 @@ MaybeHandle<JSTemporalInstant> JSTemporalTimeZone::GetInstantFor(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, disambiguation,
       ToTemporalDisambiguation(isolate, options, method_name),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
 
   // 6. Return ? BuiltinTimeZoneGetInstantFor(timeZone, dateTime,
   // disambiguation).
@@ -10958,8 +10958,8 @@ MaybeHandle<JSTemporalInstant> JSTemporalTimeZone::GetInstantFor(
 namespace {
 
 #ifdef V8_INTL_SUPPORT
-Handle<Object> GetIANATimeZoneTransition(Isolate* isolate,
-                                         Handle<BigInt> nanoseconds,
+DirectHandle<Object> GetIANATimeZoneTransition(Isolate* isolate,
+                                         DirectHandle<BigInt> nanoseconds,
                                          int32_t time_zone_index,
                                          Intl::Transition transition) {
   if (time_zone_index == JSTemporalTimeZone::kUTCTimeZoneIndex) {
@@ -10969,22 +10969,22 @@ Handle<Object> GetIANATimeZoneTransition(Isolate* isolate,
                                                       nanoseconds, transition);
 }
 // #sec-temporal-getianatimezonenexttransition
-Handle<Object> GetIANATimeZoneNextTransition(Isolate* isolate,
-                                             Handle<BigInt> nanoseconds,
+DirectHandle<Object> GetIANATimeZoneNextTransition(Isolate* isolate,
+                                             DirectHandle<BigInt> nanoseconds,
                                              int32_t time_zone_index) {
   return GetIANATimeZoneTransition(isolate, nanoseconds, time_zone_index,
                                    Intl::Transition::kNext);
 }
 // #sec-temporal-getianatimezoneprevioustransition
-Handle<Object> GetIANATimeZonePreviousTransition(Isolate* isolate,
-                                                 Handle<BigInt> nanoseconds,
+DirectHandle<Object> GetIANATimeZonePreviousTransition(Isolate* isolate,
+                                                 DirectHandle<BigInt> nanoseconds,
                                                  int32_t time_zone_index) {
   return GetIANATimeZoneTransition(isolate, nanoseconds, time_zone_index,
                                    Intl::Transition::kPrevious);
 }
 
-Handle<Object> GetIANATimeZoneOffsetNanoseconds(Isolate* isolate,
-                                                Handle<BigInt> nanoseconds,
+DirectHandle<Object> GetIANATimeZoneOffsetNanoseconds(Isolate* isolate,
+                                                DirectHandle<BigInt> nanoseconds,
                                                 int32_t time_zone_index) {
   if (time_zone_index == JSTemporalTimeZone::kUTCTimeZoneIndex) {
     return handle(Smi::zero(), isolate);
@@ -10996,17 +10996,17 @@ Handle<Object> GetIANATimeZoneOffsetNanoseconds(Isolate* isolate,
 }
 #else   // V8_INTL_SUPPORT
 // #sec-temporal-getianatimezonenexttransition
-Handle<Object> GetIANATimeZoneNextTransition(Isolate* isolate, Handle<BigInt>,
+DirectHandle<Object> GetIANATimeZoneNextTransition(Isolate* isolate, DirectHandle<BigInt>,
                                              int32_t) {
   return isolate->factory()->null_value();
 }
 // #sec-temporal-getianatimezoneprevioustransition
-Handle<Object> GetIANATimeZonePreviousTransition(Isolate* isolate,
-                                                 Handle<BigInt>, int32_t) {
+DirectHandle<Object> GetIANATimeZonePreviousTransition(Isolate* isolate,
+                                                 DirectHandle<BigInt>, int32_t) {
   return isolate->factory()->null_value();
 }
-Handle<Object> GetIANATimeZoneOffsetNanoseconds(Isolate* isolate,
-                                                Handle<BigInt>,
+DirectHandle<Object> GetIANATimeZoneOffsetNanoseconds(Isolate* isolate,
+                                                DirectHandle<BigInt>,
                                                 int32_t time_zone_index) {
   DCHECK_EQ(time_zone_index, JSTemporalTimeZone::kUTCTimeZoneIndex);
   return handle(Smi::zero(), isolate);
@@ -11016,21 +11016,21 @@ Handle<Object> GetIANATimeZoneOffsetNanoseconds(Isolate* isolate,
 }  // namespace
 
 // #sec-temporal.timezone.prototype.getplaindatetimefor
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalTimeZone::GetPlainDateTimeFor(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
-    Handle<Object> instant_obj, Handle<Object> calendar_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalTimeZone::GetPlainDateTimeFor(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
+    DirectHandle<Object> instant_obj, DirectHandle<Object> calendar_like) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.TimeZone.prototype.getPlainDateTimeFor";
   // 1. 1. Let timeZone be the this value.
   // 2. Perform ? RequireInternalSlot(timeZone,
   // [[InitializedTemporalTimeZone]]).
   // 3. Set instant to ? ToTemporalInstant(instant).
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant, ToTemporalInstant(isolate, instant_obj, method_name),
       JSTemporalPlainDateTime);
   // 4. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, calendar_like, method_name),
@@ -11044,17 +11044,17 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalTimeZone::GetPlainDateTimeFor(
 
 // template for shared code of Temporal.TimeZone.prototype.getNextTransition and
 // Temporal.TimeZone.prototype.getPreviousTransition
-template <Handle<Object> (*iana_func)(Isolate*, Handle<BigInt>, int32_t)>
-MaybeHandle<Object> GetTransition(Isolate* isolate,
-                                  Handle<JSTemporalTimeZone> time_zone,
-                                  Handle<Object> starting_point_obj,
+template <DirectHandle<Object> (*iana_func)(Isolate*, DirectHandle<BigInt>, int32_t)>
+MaybeDirectHandle<Object> GetTransition(Isolate* isolate,
+                                  DirectHandle<JSTemporalTimeZone> time_zone,
+                                  DirectHandle<Object> starting_point_obj,
                                   const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let timeZone be the this value.
   // 2. Perform ? RequireInternalSlot(timeZone,
   // [[InitializedTemporalTimeZone]]).
   // 3. Set startingPoint to ? ToTemporalInstant(startingPoint).
-  Handle<JSTemporalInstant> starting_point;
+  DirectHandle<JSTemporalInstant> starting_point;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, starting_point,
       ToTemporalInstant(isolate, starting_point_obj, method_name), Object);
@@ -11065,7 +11065,7 @@ MaybeHandle<Object> GetTransition(Isolate* isolate,
   // 5. Let transition be ?
   // GetIANATimeZoneNextTransition(startingPoint.[[Nanoseconds]],
   // timeZone.[[Identifier]]).
-  Handle<Object> transition_obj =
+  DirectHandle<Object> transition_obj =
       iana_func(isolate, handle(starting_point->nanoseconds(), isolate),
                 time_zone->time_zone_index());
   // 6. If transition is null, return null.
@@ -11073,23 +11073,23 @@ MaybeHandle<Object> GetTransition(Isolate* isolate,
     return isolate->factory()->null_value();
   }
   DCHECK(IsBigInt(*transition_obj));
-  Handle<BigInt> transition = Handle<BigInt>::cast(transition_obj);
+  DirectHandle<BigInt> transition = DirectHandle<BigInt>::cast(transition_obj);
   // 7. Return ! CreateTemporalInstant(transition).
   return temporal::CreateTemporalInstant(isolate, transition).ToHandleChecked();
 }
 
 // #sec-temporal.timezone.prototype.getnexttransition
-MaybeHandle<Object> JSTemporalTimeZone::GetNextTransition(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
-    Handle<Object> starting_point_obj) {
+MaybeDirectHandle<Object> JSTemporalTimeZone::GetNextTransition(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
+    DirectHandle<Object> starting_point_obj) {
   return GetTransition<GetIANATimeZoneNextTransition>(
       isolate, time_zone, starting_point_obj,
       "Temporal.TimeZone.prototype.getNextTransition");
 }
 // #sec-temporal.timezone.prototype.getprevioustransition
-MaybeHandle<Object> JSTemporalTimeZone::GetPreviousTransition(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
-    Handle<Object> starting_point_obj) {
+MaybeDirectHandle<Object> JSTemporalTimeZone::GetPreviousTransition(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
+    DirectHandle<Object> starting_point_obj) {
   return GetTransition<GetIANATimeZonePreviousTransition>(
       isolate, time_zone, starting_point_obj,
       "Temporal.TimeZone.prototype.getPreviousTransition");
@@ -11097,12 +11097,12 @@ MaybeHandle<Object> JSTemporalTimeZone::GetPreviousTransition(
 
 // #sec-temporal.timezone.prototype.getpossibleinstantsfor
 // #sec-temporal-getianatimezoneepochvalue
-MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstantForUTC(
+MaybeDirectHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstantForUTC(
     Isolate* isolate, const DateTimeRecord& date_time) {
   Factory* factory = isolate->factory();
   // 6. Let possibleInstants be a new empty List.
-  Handle<BigInt> epoch_nanoseconds = GetEpochFromISOParts(isolate, date_time);
-  Handle<FixedArray> fixed_array = factory->NewFixedArray(1);
+  DirectHandle<BigInt> epoch_nanoseconds = GetEpochFromISOParts(isolate, date_time);
+  DirectHandle<FixedArray> fixed_array = factory->NewFixedArray(1);
   // 7. For each value epochNanoseconds in possibleEpochNanoseconds, do
   // a. If ! IsValidEpochNanoseconds(epochNanoseconds) is false, throw a
   // RangeError exception.
@@ -11110,7 +11110,7 @@ MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstantForUTC(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), JSArray);
   }
   // b. Let instant be ! CreateTemporalInstant(epochNanoseconds).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(isolate, epoch_nanoseconds)
           .ToHandleChecked();
   // c. Append instant to possibleInstants.
@@ -11120,7 +11120,7 @@ MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstantForUTC(
 }
 
 #ifdef V8_INTL_SUPPORT
-MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
+MaybeDirectHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
     Isolate* isolate, int32_t time_zone_index,
     const DateTimeRecord& date_time) {
   Factory* factory = isolate->factory();
@@ -11129,18 +11129,18 @@ MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
   }
 
   // For TimeZone other than UTC, call ICU indirectly from Intl
-  Handle<BigInt> nanoseconds_in_local_time =
+  DirectHandle<BigInt> nanoseconds_in_local_time =
       GetEpochFromISOParts(isolate, date_time);
 
-  std::vector<Handle<BigInt>> possible_offset =
+  std::vector<ExplicitHandle<BigInt>> possible_offset =
       Intl::GetTimeZonePossibleOffsetNanoseconds(isolate, time_zone_index,
                                                  nanoseconds_in_local_time);
 
   int32_t array_length = static_cast<int32_t>(possible_offset.size());
-  Handle<FixedArray> fixed_array = factory->NewFixedArray(array_length);
+  DirectHandle<FixedArray> fixed_array = factory->NewFixedArray(array_length);
 
   for (int32_t i = 0; i < array_length; i++) {
-    Handle<BigInt> epoch_nanoseconds =
+    DirectHandle<BigInt> epoch_nanoseconds =
         BigInt::Subtract(isolate, nanoseconds_in_local_time, possible_offset[i])
             .ToHandleChecked();
     // a. If ! IsValidEpochNanoseconds(epochNanoseconds) is false, throw a
@@ -11149,7 +11149,7 @@ MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
       THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(), JSArray);
     }
     // b. Let instant be ! CreateTemporalInstant(epochNanoseconds).
-    Handle<JSTemporalInstant> instant =
+    DirectHandle<JSTemporalInstant> instant =
         temporal::CreateTemporalInstant(isolate, epoch_nanoseconds)
             .ToHandleChecked();
     // b. Append instant to possibleInstants.
@@ -11162,7 +11162,7 @@ MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
 
 #else   //  V8_INTL_SUPPORT
 
-MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
+MaybeDirectHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
     Isolate* isolate, int32_t time_zone_index,
     const DateTimeRecord& date_time) {
   DCHECK_EQ(time_zone_index, JSTemporalTimeZone::kUTCTimeZoneIndex);
@@ -11171,15 +11171,15 @@ MaybeHandle<JSArray> GetIANATimeZoneEpochValueAsArrayOfInstant(
 #endif  // V8_INTL_SUPPORT
 
 // #sec-temporal.timezone.prototype.getpossibleinstantsfor
-MaybeHandle<JSArray> JSTemporalTimeZone::GetPossibleInstantsFor(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
-    Handle<Object> date_time_obj) {
+MaybeDirectHandle<JSArray> JSTemporalTimeZone::GetPossibleInstantsFor(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
+    DirectHandle<Object> date_time_obj) {
   Factory* factory = isolate->factory();
   // 1. Let timeZone be the this value.
   // 2. Perform ? RequireInternalSlot(timeZone,
   // [[InitializedTemporalTimezone]]).
   // 3. Set dateTime to ? ToTemporalDateTime(dateTime).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time,
       ToTemporalDateTime(isolate, date_time_obj,
@@ -11197,7 +11197,7 @@ MaybeHandle<JSArray> JSTemporalTimeZone::GetPossibleInstantsFor(
     // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
     // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
     // dateTime.[[ISONanosecond]]).
-    Handle<BigInt> epoch_nanoseconds =
+    DirectHandle<BigInt> epoch_nanoseconds =
         GetEpochFromISOParts(isolate, date_time_record);
     // b. Let possibleEpochNanoseconds be « epochNanoseconds -
     // ℤ(timeZone.[[OffsetNanoseconds]]) ».
@@ -11218,11 +11218,11 @@ MaybeHandle<JSArray> JSTemporalTimeZone::GetPossibleInstantsFor(
 
     // b. Let instant be ! CreateTemporalInstant(epochNanoseconds).
 
-    Handle<JSTemporalInstant> instant =
+    DirectHandle<JSTemporalInstant> instant =
         temporal::CreateTemporalInstant(isolate, epoch_nanoseconds)
             .ToHandleChecked();
     // c. Return ! CreateArrayFromList(« instant »).
-    Handle<FixedArray> fixed_array = factory->NewFixedArray(1);
+    DirectHandle<FixedArray> fixed_array = factory->NewFixedArray(1);
     fixed_array->set(0, *instant);
     return factory->NewJSArrayWithElements(fixed_array);
   }
@@ -11241,15 +11241,15 @@ MaybeHandle<JSArray> JSTemporalTimeZone::GetPossibleInstantsFor(
 }
 
 // #sec-temporal.timezone.prototype.getoffsetnanosecondsfor
-MaybeHandle<Object> JSTemporalTimeZone::GetOffsetNanosecondsFor(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
-    Handle<Object> instant_obj) {
+MaybeDirectHandle<Object> JSTemporalTimeZone::GetOffsetNanosecondsFor(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
+    DirectHandle<Object> instant_obj) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let timeZone be the this value.
   // 2. Perform ? RequireInternalSlot(timeZone,
   // [[InitializedTemporalTimeZone]]).
   // 3. Set instant to ? ToTemporalInstant(instant).
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant,
       ToTemporalInstant(isolate, instant_obj,
@@ -11269,16 +11269,16 @@ MaybeHandle<Object> JSTemporalTimeZone::GetOffsetNanosecondsFor(
 }
 
 // #sec-temporal.timezone.prototype.getoffsetstringfor
-MaybeHandle<String> JSTemporalTimeZone::GetOffsetStringFor(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
-    Handle<Object> instant_obj) {
+MaybeDirectHandle<String> JSTemporalTimeZone::GetOffsetStringFor(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
+    DirectHandle<Object> instant_obj) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.TimeZone.prototype.getOffsetStringFor";
   // 1. Let timeZone be the this value.
   // 2. Perform ? RequireInternalSlot(timeZone,
   // [[InitializedTemporalTimeZone]]).
   // 3. Set instant to ? ToTemporalInstant(instant).
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant, ToTemporalInstant(isolate, instant_obj, method_name),
       String);
@@ -11288,8 +11288,8 @@ MaybeHandle<String> JSTemporalTimeZone::GetOffsetStringFor(
 }
 
 // #sec-temporal.timezone.prototype.tostring
-MaybeHandle<Object> JSTemporalTimeZone::ToString(
-    Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+MaybeDirectHandle<Object> JSTemporalTimeZone::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalTimeZone> time_zone,
     const char* method_name) {
   return time_zone->id(isolate);
 }
@@ -11311,7 +11311,7 @@ void JSTemporalTimeZone::set_offset_nanoseconds(int64_t ns) {
   this->set_offset_sub_milliseconds(static_cast<int32_t>(ns % 1000000));
 }
 
-MaybeHandle<String> JSTemporalTimeZone::id(Isolate* isolate) const {
+MaybeDirectHandle<String> JSTemporalTimeZone::id(Isolate* isolate) const {
   if (is_offset()) {
     return FormatTimeZoneOffsetString(isolate, offset_nanoseconds());
   }
@@ -11325,10 +11325,10 @@ MaybeHandle<String> JSTemporalTimeZone::id(Isolate* isolate) const {
 #endif  // V8_INTL_SUPPORT
 }
 
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> iso_year_obj, Handle<Object> iso_month_obj,
-    Handle<Object> iso_day_obj, Handle<Object> calendar_like) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> iso_year_obj, DirectHandle<Object> iso_month_obj,
+    DirectHandle<Object> iso_day_obj, DirectHandle<Object> calendar_like) {
   const char* method_name = "Temporal.PlainDate";
   // 1. If NewTarget is undefined, throw a TypeError exception.
   if (IsUndefined(*new_target)) {
@@ -11341,7 +11341,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
 #define TO_INT_THROW_ON_INFTY(name, T)                                        \
   int32_t name;                                                               \
   {                                                                           \
-    Handle<Object> number_##name;                                             \
+    DirectHandle<Object> number_##name;                                             \
     /* x. Let name be ? ToIntegerThrowOnInfinity(name). */                    \
     ASSIGN_RETURN_ON_EXCEPTION(isolate, number_##name,                        \
                                ToIntegerThrowOnInfinity(isolate, name##_obj), \
@@ -11354,7 +11354,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
   TO_INT_THROW_ON_INFTY(iso_day, JSTemporalPlainDate);
 
   // 8. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, calendar_like, method_name),
@@ -11366,36 +11366,36 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
 }
 
 // #sec-temporal.plaindate.compare
-MaybeHandle<Smi> JSTemporalPlainDate::Compare(Isolate* isolate,
-                                              Handle<Object> one_obj,
-                                              Handle<Object> two_obj) {
+MaybeDirectHandle<Smi> JSTemporalPlainDate::Compare(Isolate* isolate,
+                                              DirectHandle<Object> one_obj,
+                                              DirectHandle<Object> two_obj) {
   const char* method_name = "Temporal.PlainDate.compare";
   // 1. Set one to ? ToTemporalDate(one).
-  Handle<JSTemporalPlainDate> one;
+  DirectHandle<JSTemporalPlainDate> one;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, one, ToTemporalDate(isolate, one_obj, method_name), Smi);
   // 2. Set two to ? ToTemporalDate(two).
-  Handle<JSTemporalPlainDate> two;
+  DirectHandle<JSTemporalPlainDate> two;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, two, ToTemporalDate(isolate, two_obj, method_name), Smi);
   // 3. Return 𝔽(! CompareISODate(one.[[ISOYear]], one.[[ISOMonth]],
   // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]])).
-  return Handle<Smi>(Smi::FromInt(CompareISODate(
+  return DirectHandle<Smi>(Smi::FromInt(CompareISODate(
                          {one->iso_year(), one->iso_month(), one->iso_day()},
                          {two->iso_year(), two->iso_month(), two->iso_day()})),
                      isolate);
 }
 
 // #sec-temporal.plaindate.prototype.equals
-MaybeHandle<Oddball> JSTemporalPlainDate::Equals(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> other_obj) {
+MaybeDirectHandle<Oddball> JSTemporalPlainDate::Equals(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> other_obj) {
   Factory* factory = isolate->factory();
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
   // 3. Set other to ? ToTemporalDate(other).
-  Handle<JSTemporalPlainDate> other;
+  DirectHandle<JSTemporalPlainDate> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other,
       ToTemporalDate(isolate, other_obj, "Temporal.PlainDate.prototype.equals"),
@@ -11418,15 +11418,15 @@ MaybeHandle<Oddball> JSTemporalPlainDate::Equals(
 }
 
 // #sec-temporal.plaindate.prototype.withcalendar
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::WithCalendar(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> calendar_like) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::WithCalendar(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> calendar_like) {
   const char* method_name = "Temporal.PlainDate.prototype.withCalendar";
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
   // 3. Let calendar be ? ToTemporalCalendar(calendar).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       temporal::ToTemporalCalendar(isolate, calendar_like, method_name),
@@ -11447,23 +11447,23 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::WithCalendar(
 // #sec-temporal.plaindatetime.prototype.toplainmonthday
 // #sec-temporal.plaindatetime.prototype.toplainyearmonth
 template <typename T, typename R,
-          MaybeHandle<R> (*from_fields)(Isolate*, Handle<JSReceiver>,
-                                        Handle<JSReceiver>, Handle<Object>)>
-MaybeHandle<R> ToPlain(Isolate* isolate, Handle<T> t, Handle<String> f1,
-                       Handle<String> f2) {
+          MaybeDirectHandle<R> (*from_fields)(Isolate*, DirectHandle<JSReceiver>,
+                                        DirectHandle<JSReceiver>, DirectHandle<Object>)>
+MaybeDirectHandle<R> ToPlain(Isolate* isolate, DirectHandle<T> t, DirectHandle<String> f1,
+                       DirectHandle<String> f2) {
   Factory* factory = isolate->factory();
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(t, [[InitializedTemporalDate]]).
   // 3. Let calendar be t.[[Calendar]].
-  Handle<JSReceiver> calendar(t->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(t->calendar(), isolate);
   // 4. Let fieldNames be ? CalendarFields(calendar, « f1 , f2 »).
-  Handle<FixedArray> field_names = factory->NewFixedArray(2);
+  DirectHandle<FixedArray> field_names = factory->NewFixedArray(2);
   field_names->set(0, *f1);
   field_names->set(1, *f2);
   ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                              CalendarFields(isolate, calendar, field_names), R);
   // 5. Let fields be ? PrepareTemporalFields(t, fieldNames, «»).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       PrepareTemporalFields(isolate, t, field_names, RequiredFields::kNone), R);
@@ -11473,8 +11473,8 @@ MaybeHandle<R> ToPlain(Isolate* isolate, Handle<T> t, Handle<String> f1,
 }
 
 // #sec-temporal.plaindate.prototype.toplainyearmonth
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainDate::ToPlainYearMonth(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalPlainDate::ToPlainYearMonth(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date) {
   return ToPlain<JSTemporalPlainDate, JSTemporalPlainYearMonth,
                  YearMonthFromFields>(isolate, temporal_date,
                                       isolate->factory()->monthCode_string(),
@@ -11482,8 +11482,8 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainDate::ToPlainYearMonth(
 }
 
 // #sec-temporal.plaindate.prototype.toplainmonthday
-MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainDate::ToPlainMonthDay(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalPlainDate::ToPlainMonthDay(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date) {
   return ToPlain<JSTemporalPlainDate, JSTemporalPlainMonthDay,
                  MonthDayFromFields>(isolate, temporal_date,
                                      isolate->factory()->day_string(),
@@ -11491,9 +11491,9 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainDate::ToPlainMonthDay(
 }
 
 // #sec-temporal.plaindate.prototype.toplaindatetime
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDate::ToPlainDateTime(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> temporal_time_obj) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDate::ToPlainDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> temporal_time_obj) {
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
@@ -11507,10 +11507,10 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDate::ToPlainDateTime(
         {{temporal_date->iso_year(), temporal_date->iso_month(),
           temporal_date->iso_day()},
          {0, 0, 0, 0, 0, 0}},
-        Handle<JSReceiver>(temporal_date->calendar(), isolate));
+        DirectHandle<JSReceiver>(temporal_date->calendar(), isolate));
   }
   // 4. Set temporalTime to ? ToTemporalTime(temporalTime).
-  Handle<JSTemporalPlainTime> temporal_time;
+  DirectHandle<JSTemporalPlainTime> temporal_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_time,
       temporal::ToTemporalTime(isolate, temporal_time_obj,
@@ -11529,14 +11529,14 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDate::ToPlainDateTime(
        {temporal_time->iso_hour(), temporal_time->iso_minute(),
         temporal_time->iso_second(), temporal_time->iso_millisecond(),
         temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()}},
-      Handle<JSReceiver>(temporal_date->calendar(), isolate));
+      DirectHandle<JSReceiver>(temporal_date->calendar(), isolate));
 }
 
 namespace {
 
 // #sec-temporal-rejectobjectwithcalendarortimezone
 Maybe<bool> RejectObjectWithCalendarOrTimeZone(Isolate* isolate,
-                                               Handle<JSReceiver> object) {
+                                               DirectHandle<JSReceiver> object) {
   TEMPORAL_ENTER_FUNC();
 
   Factory* factory = isolate->factory();
@@ -11554,7 +11554,7 @@ Maybe<bool> RejectObjectWithCalendarOrTimeZone(Isolate* isolate,
                                  Nothing<bool>());
   }
   // 3. Let calendarProperty be ? Get(object, "calendar").
-  Handle<Object> calendar_property;
+  DirectHandle<Object> calendar_property;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, calendar_property,
       JSReceiver::GetProperty(isolate, object, factory->calendar_string()),
@@ -11566,7 +11566,7 @@ Maybe<bool> RejectObjectWithCalendarOrTimeZone(Isolate* isolate,
                                  Nothing<bool>());
   }
   // 5. Let timeZoneProperty be ? Get(object, "timeZone").
-  Handle<Object> time_zone_property;
+  DirectHandle<Object> time_zone_property;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, time_zone_property,
       JSReceiver::GetProperty(isolate, object, factory->timeZone_string()),
@@ -11581,11 +11581,11 @@ Maybe<bool> RejectObjectWithCalendarOrTimeZone(Isolate* isolate,
 }
 
 // #sec-temporal-calendarmergefields
-MaybeHandle<JSReceiver> CalendarMergeFields(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields,
-    Handle<JSReceiver> additional_fields) {
+MaybeDirectHandle<JSReceiver> CalendarMergeFields(
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<JSReceiver> fields,
+    DirectHandle<JSReceiver> additional_fields) {
   // 1. Let mergeFields be ? GetMethod(calendar, "mergeFields").
-  Handle<Object> merge_fields;
+  DirectHandle<Object> merge_fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, merge_fields,
       Object::GetMethod(calendar, isolate->factory()->mergeFields_string()),
@@ -11597,7 +11597,7 @@ MaybeHandle<JSReceiver> CalendarMergeFields(
   }
   // 3. Return ? Call(mergeFields, calendar, « fields, additionalFields »).
   Handle<Object> argv[] = {fields, additional_fields};
-  Handle<Object> result;
+  DirectHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
       Execution::Call(isolate, merge_fields, calendar, 2, argv), JSReceiver);
@@ -11606,16 +11606,16 @@ MaybeHandle<JSReceiver> CalendarMergeFields(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalDuration);
   }
-  return Handle<JSReceiver>::cast(result);
+  return DirectHandle<JSReceiver>::cast(result);
 }
 
 // Common code shared by Temporal.Plain(Date|YearMonth|MonthDay).prototype.with
 template <typename T,
-          MaybeHandle<T> (*from_fields_func)(
-              Isolate*, Handle<JSReceiver>, Handle<JSReceiver>, Handle<Object>)>
-MaybeHandle<T> PlainDateOrYearMonthOrMonthDayWith(
-    Isolate* isolate, Handle<T> temporal, Handle<Object> temporal_like_obj,
-    Handle<Object> options_obj, Handle<FixedArray> field_names,
+          MaybeDirectHandle<T> (*from_fields_func)(
+              Isolate*, DirectHandle<JSReceiver>, DirectHandle<JSReceiver>, DirectHandle<Object>)>
+MaybeDirectHandle<T> PlainDateOrYearMonthOrMonthDayWith(
+    Isolate* isolate, DirectHandle<T> temporal, DirectHandle<Object> temporal_like_obj,
+    DirectHandle<Object> options_obj, DirectHandle<FixedArray> field_names,
     const char* method_name) {
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
@@ -11625,30 +11625,30 @@ MaybeHandle<T> PlainDateOrYearMonthOrMonthDayWith(
     // a. Throw a TypeError exception.
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(), T);
   }
-  Handle<JSReceiver> temporal_like =
-      Handle<JSReceiver>::cast(temporal_like_obj);
+  DirectHandle<JSReceiver> temporal_like =
+      DirectHandle<JSReceiver>::cast(temporal_like_obj);
   // 4. Perform ? RejectObjectWithCalendarOrTimeZone(temporalXXXLike).
   MAYBE_RETURN(RejectObjectWithCalendarOrTimeZone(isolate, temporal_like),
-               Handle<T>());
+               DirectHandle<T>());
 
   // 5. Let calendar be temporalXXX.[[Calendar]].
-  Handle<JSReceiver> calendar(temporal->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(temporal->calendar(), isolate);
 
   // 6. Let fieldNames be ? CalendarFields(calendar, fieldNames).
   ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                              CalendarFields(isolate, calendar, field_names), T);
   // 7. Let partialDate be ? PreparePartialTemporalFields(temporalXXXLike,
   // fieldNames).
-  Handle<JSReceiver> partial_date;
+  DirectHandle<JSReceiver> partial_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, partial_date,
       PreparePartialTemporalFields(isolate, temporal_like, field_names), T);
   // 8. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name), T);
   // 9. Let fields be ? PrepareTemporalFields(temporalXXX, fieldNames, «»).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       PrepareTemporalFields(isolate, temporal, field_names,
@@ -11670,12 +11670,12 @@ MaybeHandle<T> PlainDateOrYearMonthOrMonthDayWith(
 }  // namespace
 
 // #sec-temporal.plaindate.prototype.with
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::With(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> temporal_date_like_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::With(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> temporal_date_like_obj, DirectHandle<Object> options_obj) {
   // 6. Let fieldNames be ? CalendarFields(calendar, « "day", "month",
   // "monthCode", "year" »).
-  Handle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
   return PlainDateOrYearMonthOrMonthDayWith<JSTemporalPlainDate,
                                             DateFromFields>(
       isolate, temporal_date, temporal_date_like_obj, options_obj, field_names,
@@ -11683,21 +11683,21 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::With(
 }
 
 // #sec-temporal.plaindate.prototype.tozoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> item_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> item_obj) {
   const char* method_name = "Temporal.PlainDate.prototype.toZonedDateTime";
   Factory* factory = isolate->factory();
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
   // 3. If Type(item) is Object, then
-  Handle<JSReceiver> time_zone;
-  Handle<Object> temporal_time_obj;
+  DirectHandle<JSReceiver> time_zone;
+  DirectHandle<Object> temporal_time_obj;
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. Let timeZoneLike be ? Get(item, "timeZone").
-    Handle<Object> time_zone_like;
+    DirectHandle<Object> time_zone_like;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, time_zone_like,
         JSReceiver::GetProperty(isolate, item, factory->timeZone_string()),
@@ -11735,8 +11735,8 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
     temporal_time_obj = factory->undefined_value();
   }
   // 5. If temporalTime is undefined, then
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
-  Handle<JSReceiver> calendar(temporal_date->calendar(), isolate);
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSReceiver> calendar(temporal_date->calendar(), isolate);
   if (IsUndefined(*temporal_time_obj)) {
     // a. Let temporalDateTime be ?
     // CreateTemporalDateTime(temporalDate.[[ISOYear]],
@@ -11753,7 +11753,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
         JSTemporalZonedDateTime);
     // 6. Else,
   } else {
-    Handle<JSTemporalPlainTime> temporal_time;
+    DirectHandle<JSTemporalPlainTime> temporal_time;
     // a. Set temporalTime to ? ToTemporalTime(temporalTime).
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, temporal_time,
@@ -11781,7 +11781,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
   }
   // 7. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone,
   // temporalDateTime, "compatible").
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, temporal_date_time,
@@ -11794,22 +11794,22 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDate::ToZonedDateTime(
 }
 
 // #sec-temporal.plaindate.prototype.add
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Add(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> temporal_duration_like, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::Add(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainDate.prototype.add";
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
   // 3. Let duration be ? ToTemporalDuration(temporalDurationLike).
-  Handle<JSTemporalDuration> duration;
+  DirectHandle<JSTemporalDuration> duration;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, duration,
                              temporal::ToTemporalDuration(
                                  isolate, temporal_duration_like, method_name),
                              JSTemporalPlainDate);
 
   // 4. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDate);
@@ -11820,28 +11820,28 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Add(
 }
 
 // #sec-temporal.plaindate.prototype.subtract
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Subtract(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> temporal_duration_like, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::Subtract(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainDate.prototype.subtract";
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
   // 3. Let duration be ? ToTemporalDuration(temporalDurationLike).
-  Handle<JSTemporalDuration> duration;
+  DirectHandle<JSTemporalDuration> duration;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, duration,
                              temporal::ToTemporalDuration(
                                  isolate, temporal_duration_like, method_name),
                              JSTemporalPlainDate);
 
   // 4. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDate);
 
   // 5. Let negatedDuration be ! CreateNegatedTemporalDuration(duration).
-  Handle<JSTemporalDuration> negated_duration =
+  DirectHandle<JSTemporalDuration> negated_duration =
       CreateNegatedTemporalDuration(isolate, duration).ToHandleChecked();
 
   // 6. Return ? CalendarDateAdd(temporalDate.[[Calendar]], temporalDate,
@@ -11852,15 +11852,15 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Subtract(
 
 namespace {
 // #sec-temporal-differencetemporalplandate
-MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
+MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
     Isolate* isolate, TimePreposition operation,
-    Handle<JSTemporalPlainDate> temporal_date, Handle<Object> other_obj,
-    Handle<Object> options, const char* method_name) {
+    DirectHandle<JSTemporalPlainDate> temporal_date, DirectHandle<Object> other_obj,
+    DirectHandle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == TimePreposition::kSince ? -1 : 1;
   // 2. Set other to ? ToTemporalDate(other).
-  Handle<JSTemporalPlainDate> other;
+  DirectHandle<JSTemporalPlainDate> other;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, other,
                              ToTemporalDate(isolate, other_obj, method_name),
                              JSTemporalDuration);
@@ -11871,7 +11871,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
       isolate, calendar_equals,
       CalendarEqualsBool(isolate, handle(temporal_date->calendar(), isolate),
                          handle(other->calendar(), isolate)),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   if (!calendar_equals) {
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                     JSTemporalDuration);
@@ -11885,22 +11885,22 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
       GetDifferenceSettings(isolate, operation, options, UnitGroup::kDate,
                             DisallowedUnitsInDifferenceSettings::kNone,
                             Unit::kDay, Unit::kDay, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 5. Let untilOptions be ? MergeLargestUnitOption(settings.[[Options]],
   // settings.[[LargestUnit]]).
-  Handle<JSReceiver> until_options;
+  DirectHandle<JSReceiver> until_options;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, until_options,
       MergeLargestUnitOption(isolate, settings.options, settings.largest_unit),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 6. Let result be ? CalendarDateUntil(temporalDate.[[Calendar]],
   // temporalDate, other, untilOptions).
-  Handle<JSTemporalDuration> result;
+  DirectHandle<JSTemporalDuration> result;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result,
       CalendarDateUntil(isolate, handle(temporal_date->calendar(), isolate),
                         temporal_date, other, until_options),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 7. If settings.[[SmallestUnit]] is not "day" or
   // settings.[[RoundingIncrement]] ≠ 1, then
   if (settings.smallest_unit != Unit::kDay ||
@@ -11919,7 +11919,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
                        {Object::Number(result->days()), 0, 0, 0, 0, 0, 0}},
                       settings.rounding_increment, settings.smallest_unit,
                       settings.rounding_mode, temporal_date, method_name),
-        Handle<JSTemporalDuration>());
+        DirectHandle<JSTemporalDuration>());
     // 8. Return ! CreateTemporalDuration(sign × result.[[Years]], sign ×
     // result.[[Months]], sign × result.[[Weeks]], sign × result.[[Days]], 0, 0,
     // 0, 0, 0, 0).
@@ -11951,9 +11951,9 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDate(
 }  // namespace
 
 // #sec-temporal.plaindate.prototype.until
-MaybeHandle<JSTemporalDuration> JSTemporalPlainDate::Until(
-    Isolate* isolate, Handle<JSTemporalPlainDate> handle, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDate::Until(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> handle, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainDate(isolate, TimePreposition::kUntil, handle,
                                      other, options,
@@ -11961,9 +11961,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainDate::Until(
 }
 
 // #sec-temporal.plaindate.prototype.since
-MaybeHandle<JSTemporalDuration> JSTemporalPlainDate::Since(
-    Isolate* isolate, Handle<JSTemporalPlainDate> handle, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDate::Since(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> handle, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainDate(isolate, TimePreposition::kSince, handle,
                                      other, options,
@@ -11971,12 +11971,12 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainDate::Since(
 }
 
 // #sec-temporal.now.plaindate
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Now(
-    Isolate* isolate, Handle<Object> calendar_like,
-    Handle<Object> temporal_time_zone_like) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::Now(
+    Isolate* isolate, DirectHandle<Object> calendar_like,
+    DirectHandle<Object> temporal_time_zone_like) {
   const char* method_name = "Temporal.Now.plainDate";
   // 1. Let dateTime be ? SystemDateTime(temporalTimeZoneLike, calendarLike).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, date_time,
                              SystemDateTime(isolate, temporal_time_zone_like,
                                             calendar_like, method_name),
@@ -11986,18 +11986,18 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Now(
   return CreateTemporalDate(isolate,
                             {date_time->iso_year(), date_time->iso_month(),
                              date_time->iso_day()},
-                            Handle<JSReceiver>(date_time->calendar(), isolate))
+                            DirectHandle<JSReceiver>(date_time->calendar(), isolate))
       .ToHandleChecked();
 }
 
 // #sec-temporal.now.plaindateiso
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::NowISO(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::NowISO(
+    Isolate* isolate, DirectHandle<Object> temporal_time_zone_like) {
   const char* method_name = "Temporal.Now.plainDateISO";
   // 1. Let calendar be ! GetISO8601Calendar().
-  Handle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
   // 2. Let dateTime be ? SystemDateTime(temporalTimeZoneLike, calendar).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time,
       SystemDateTime(isolate, temporal_time_zone_like, calendar, method_name),
@@ -12007,16 +12007,16 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::NowISO(
   return CreateTemporalDate(isolate,
                             {date_time->iso_year(), date_time->iso_month(),
                              date_time->iso_day()},
-                            Handle<JSReceiver>(date_time->calendar(), isolate))
+                            DirectHandle<JSReceiver>(date_time->calendar(), isolate))
       .ToHandleChecked();
 }
 
 // #sec-temporal.plaindate.from
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::From(
-    Isolate* isolate, Handle<Object> item, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDate::From(
+    Isolate* isolate, DirectHandle<Object> item, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainDate.from";
   // 1. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDate);
@@ -12026,13 +12026,13 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::From(
     // a. Perform ? ToTemporalOverflow(options).
     MAYBE_RETURN_ON_EXCEPTION_VALUE(
         isolate, ToTemporalOverflow(isolate, options, method_name),
-        Handle<JSTemporalPlainDate>());
+        DirectHandle<JSTemporalPlainDate>());
     // b. Return ? CreateTemporalDate(item.[[ISOYear]], item.[[ISOMonth]],
     // item.[[ISODay]], item.[[Calendar]]).
-    Handle<JSTemporalPlainDate> date = Handle<JSTemporalPlainDate>::cast(item);
+    DirectHandle<JSTemporalPlainDate> date = DirectHandle<JSTemporalPlainDate>::cast(item);
     return CreateTemporalDate(
         isolate, {date->iso_year(), date->iso_month(), date->iso_day()},
-        Handle<JSReceiver>(date->calendar(), isolate));
+        DirectHandle<JSReceiver>(date->calendar(), isolate));
   }
   // 3. Return ? ToTemporalDate(item, options).
   return ToTemporalDate(isolate, item, options, method_name);
@@ -12041,25 +12041,25 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::From(
 #define DEFINE_INT_FIELD(obj, str, field, item)                \
   CHECK(JSReceiver::CreateDataProperty(                        \
             isolate, obj, factory->str##_string(),             \
-            Handle<Smi>(Smi::FromInt(item->field()), isolate), \
+            DirectHandle<Smi>(Smi::FromInt(item->field()), isolate), \
             Just(kThrowOnError))                               \
             .FromJust());
 
 // #sec-temporal.plaindate.prototype.getisofields
-MaybeHandle<JSReceiver> JSTemporalPlainDate::GetISOFields(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date) {
+MaybeDirectHandle<JSReceiver> JSTemporalPlainDate::GetISOFields(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date) {
   Factory* factory = isolate->factory();
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
   // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
-  Handle<JSObject> fields =
+  DirectHandle<JSObject> fields =
       isolate->factory()->NewJSObject(isolate->object_function());
   // 4. Perform ! CreateDataPropertyOrThrow(fields, "calendar",
   // temporalDate.[[Calendar]]).
   CHECK(JSReceiver::CreateDataProperty(
             isolate, fields, factory->calendar_string(),
-            Handle<JSReceiver>(temporal_date->calendar(), isolate),
+            DirectHandle<JSReceiver>(temporal_date->calendar(), isolate),
             Just(kThrowOnError))
             .FromJust());
   // 5. Perform ! CreateDataPropertyOrThrow(fields, "isoDay",
@@ -12076,8 +12076,8 @@ MaybeHandle<JSReceiver> JSTemporalPlainDate::GetISOFields(
 }
 
 // #sec-temporal.plaindate.prototype.tojson
-MaybeHandle<String> JSTemporalPlainDate::ToJSON(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date) {
+MaybeDirectHandle<String> JSTemporalPlainDate::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date) {
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
@@ -12089,7 +12089,7 @@ namespace {
 
 // #sec-temporal-toshowcalendaroption
 Maybe<ShowCalendar> ToShowCalendarOption(Isolate* isolate,
-                                         Handle<JSReceiver> options,
+                                         DirectHandle<JSReceiver> options,
                                          const char* method_name) {
   // 1. Return ? GetOption(normalizedOptions, "calendarName", « String », «
   // "auto", "always", "never" », "auto").
@@ -12101,15 +12101,15 @@ Maybe<ShowCalendar> ToShowCalendarOption(Isolate* isolate,
 }
 
 template <typename T,
-          MaybeHandle<String> (*F)(Isolate*, Handle<T>, ShowCalendar)>
-MaybeHandle<String> TemporalToString(Isolate* isolate, Handle<T> temporal,
-                                     Handle<Object> options_obj,
+          MaybeDirectHandle<String> (*F)(Isolate*, DirectHandle<T>, ShowCalendar)>
+MaybeDirectHandle<String> TemporalToString(Isolate* isolate, DirectHandle<T> temporal,
+                                     DirectHandle<Object> options_obj,
                                      const char* method_name) {
   // 1. Let temporalDate be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDate,
   // [[InitializedTemporalDate]]).
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       String);
@@ -12117,24 +12117,24 @@ MaybeHandle<String> TemporalToString(Isolate* isolate, Handle<T> temporal,
   ShowCalendar show_calendar;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, show_calendar,
-      ToShowCalendarOption(isolate, options, method_name), Handle<String>());
+      ToShowCalendarOption(isolate, options, method_name), DirectHandle<String>());
   // 5. Return ? TemporalDateToString(temporalDate, showCalendar).
   return F(isolate, temporal, show_calendar);
 }
 }  // namespace
 
 // #sec-temporal.plaindate.prototype.tostring
-MaybeHandle<String> JSTemporalPlainDate::ToString(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainDate::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> options) {
   return TemporalToString<JSTemporalPlainDate, TemporalDateToString>(
       isolate, temporal_date, options, "Temporal.PlainDate.prototype.toString");
 }
 
 // #sup-temporal.plaindate.prototype.tolocalestring
-MaybeHandle<String> JSTemporalPlainDate::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
-    Handle<Object> locales, Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainDate::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDate> temporal_date,
+    DirectHandle<Object> locales, DirectHandle<Object> options) {
 #ifdef V8_INTL_SUPPORT
   return JSDateTimeFormat::TemporalToLocaleString(
       isolate, temporal_date, locales, options,
@@ -12145,13 +12145,13 @@ MaybeHandle<String> JSTemporalPlainDate::ToLocaleString(
 }
 
 // #sec-temporal-createtemporaldatetime
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> iso_year_obj, Handle<Object> iso_month_obj,
-    Handle<Object> iso_day_obj, Handle<Object> hour_obj,
-    Handle<Object> minute_obj, Handle<Object> second_obj,
-    Handle<Object> millisecond_obj, Handle<Object> microsecond_obj,
-    Handle<Object> nanosecond_obj, Handle<Object> calendar_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> iso_year_obj, DirectHandle<Object> iso_month_obj,
+    DirectHandle<Object> iso_day_obj, DirectHandle<Object> hour_obj,
+    DirectHandle<Object> minute_obj, DirectHandle<Object> second_obj,
+    DirectHandle<Object> millisecond_obj, DirectHandle<Object> microsecond_obj,
+    DirectHandle<Object> nanosecond_obj, DirectHandle<Object> calendar_like) {
   const char* method_name = "Temporal.PlainDateTime";
   // 1. If NewTarget is undefined, throw a TypeError exception.
   if (IsUndefined(*new_target)) {
@@ -12173,7 +12173,7 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Constructor(
   TO_INT_THROW_ON_INFTY(nanosecond, JSTemporalPlainDateTime);
 
   // 20. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, calendar_like, method_name),
@@ -12192,8 +12192,8 @@ namespace {
 
 // #sec-temporal-interprettemporaldatetimefields
 Maybe<temporal::DateTimeRecord> InterpretTemporalDateTimeFields(
-    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields,
-    Handle<Object> options, const char* method_name) {
+    Isolate* isolate, DirectHandle<JSReceiver> calendar, DirectHandle<JSReceiver> fields,
+    DirectHandle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Let timeResult be ? ToTemporalTimeRecord(fields).
@@ -12203,7 +12203,7 @@ Maybe<temporal::DateTimeRecord> InterpretTemporalDateTimeFields(
       Nothing<temporal::DateTimeRecord>());
 
   // 2. Let temporalDate be ? DateFromFields(calendar, fields, options).
-  Handle<JSTemporalPlainDate> temporal_date;
+  DirectHandle<JSTemporalPlainDate> temporal_date;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, temporal_date,
       DateFromFields(isolate, calendar, fields, options),
@@ -12238,7 +12238,7 @@ Maybe<temporal::DateTimeRecord> InterpretTemporalDateTimeFields(
 
 // #sec-temporal-parsetemporaldatetimestring
 Maybe<DateTimeRecordWithCalendar> ParseTemporalDateTimeString(
-    Isolate* isolate, Handle<String> iso_string) {
+    Isolate* isolate, DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
   // 1. Assert: Type(isoString) is String.
   // 2. If isoString does not satisfy the syntax of a TemporalDateTimeString
@@ -12266,22 +12266,22 @@ Maybe<DateTimeRecordWithCalendar> ParseTemporalDateTimeString(
 }
 
 // #sec-temporal-totemporaldatetime
-MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
-    Isolate* isolate, Handle<Object> item_obj, Handle<Object> options,
+MaybeDirectHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
+    Isolate* isolate, DirectHandle<Object> item_obj, DirectHandle<Object> options,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 2. Assert: Type(options) is Object or Undefined.
   DCHECK(IsJSReceiver(*options) || IsUndefined(*options));
 
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   temporal::DateTimeRecord result;
   // 2. If Type(item) is Object, then
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. If item has an [[InitializedTemporalDateTime]] internal slot, then
     // i. Return item.
     if (IsJSTemporalPlainDateTime(*item)) {
-      return Handle<JSTemporalPlainDateTime>::cast(item);
+      return DirectHandle<JSTemporalPlainDateTime>::cast(item);
     }
     // b. If item has an [[InitializedTemporalZonedDateTime]] internal slot,
     // then
@@ -12289,11 +12289,11 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
       // i. Perform ? ToTemporalOverflow(options).
       MAYBE_RETURN_ON_EXCEPTION_VALUE(
           isolate, ToTemporalOverflow(isolate, options, method_name),
-          Handle<JSTemporalPlainDateTime>());
+          DirectHandle<JSTemporalPlainDateTime>());
       // ii. Let instant be ! CreateTemporalInstant(item.[[Nanoseconds]]).
-      Handle<JSTemporalZonedDateTime> zoned_date_time =
-          Handle<JSTemporalZonedDateTime>::cast(item);
-      Handle<JSTemporalInstant> instant =
+      DirectHandle<JSTemporalZonedDateTime> zoned_date_time =
+          DirectHandle<JSTemporalZonedDateTime>::cast(item);
+      DirectHandle<JSTemporalInstant> instant =
           temporal::CreateTemporalInstant(
               isolate, handle(zoned_date_time->nanoseconds(), isolate))
               .ToHandleChecked();
@@ -12309,12 +12309,12 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
       // i. Perform ? ToTemporalOverflow(options).
       MAYBE_RETURN_ON_EXCEPTION_VALUE(
           isolate, ToTemporalOverflow(isolate, options, method_name),
-          Handle<JSTemporalPlainDateTime>());
+          DirectHandle<JSTemporalPlainDateTime>());
       // ii. Return ? CreateTemporalDateTime(item.[[ISOYear]],
       // item.[[ISOMonth]], item.[[ISODay]], 0, 0, 0, 0, 0, 0,
       // item.[[Calendar]]).
-      Handle<JSTemporalPlainDate> date =
-          Handle<JSTemporalPlainDate>::cast(item);
+      DirectHandle<JSTemporalPlainDate> date =
+          DirectHandle<JSTemporalPlainDate>::cast(item);
       return temporal::CreateTemporalDateTime(
           isolate,
           {{date->iso_year(), date->iso_month(), date->iso_day()},
@@ -12329,13 +12329,13 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
     // e. Let fieldNames be ? CalendarFields(calendar, « "day", "hour",
     // "microsecond", "millisecond", "minute", "month", "monthCode",
     // "nanosecond", "second", "year" »).
-    Handle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
+    DirectHandle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
     ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                                CalendarFields(isolate, calendar, field_names),
                                JSTemporalPlainDateTime);
     // f. Let fields be ? PrepareTemporalFields(item,
     // PrepareTemporalFields(item, fieldNames, «»).
-    Handle<JSReceiver> fields;
+    DirectHandle<JSReceiver> fields;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, fields,
                                PrepareTemporalFields(isolate, item, field_names,
                                                      RequiredFields::kNone),
@@ -12346,16 +12346,16 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
         isolate, result,
         InterpretTemporalDateTimeFields(isolate, calendar, fields, options,
                                         method_name),
-        Handle<JSTemporalPlainDateTime>());
+        DirectHandle<JSTemporalPlainDateTime>());
   } else {
     // 3. Else,
     // a. Perform ? ToTemporalOverflow(options).
     MAYBE_RETURN_ON_EXCEPTION_VALUE(
         isolate, ToTemporalOverflow(isolate, options, method_name),
-        Handle<JSTemporalPlainDateTime>());
+        DirectHandle<JSTemporalPlainDateTime>());
 
     // b. Let string be ? ToString(item).
-    Handle<String> string;
+    DirectHandle<String> string;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
                                Object::ToString(isolate, item_obj),
                                JSTemporalPlainDateTime);
@@ -12363,7 +12363,7 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
     DateTimeRecordWithCalendar parsed_result;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, parsed_result, ParseTemporalDateTimeString(isolate, string),
-        Handle<JSTemporalPlainDateTime>());
+        DirectHandle<JSTemporalPlainDateTime>());
     result = {parsed_result.date, parsed_result.time};
     // d. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
     // result.[[Day]]) is true.
@@ -12391,11 +12391,11 @@ MaybeHandle<JSTemporalPlainDateTime> ToTemporalDateTime(
 }  // namespace
 
 // #sec-temporal.plaindatetime.from
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::From(
-    Isolate* isolate, Handle<Object> item, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::From(
+    Isolate* isolate, DirectHandle<Object> item, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainDateTime.from";
   // 1. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDateTime);
@@ -12405,13 +12405,13 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::From(
     // a. Perform ? ToTemporalOverflow(options).
     MAYBE_RETURN_ON_EXCEPTION_VALUE(
         isolate, ToTemporalOverflow(isolate, options, method_name),
-        Handle<JSTemporalPlainDateTime>());
+        DirectHandle<JSTemporalPlainDateTime>());
     // b. Return ? CreateTemporalDateTime(item.[[ISYear]], item.[[ISOMonth]],
     // item.[[ISODay]], item.[[ISOHour]], item.[[ISOMinute]],
     // item.[[ISOSecond]], item.[[ISOMillisecond]], item.[[ISOMicrosecond]],
     // item.[[ISONanosecond]], item.[[Calendar]]).
-    Handle<JSTemporalPlainDateTime> date_time =
-        Handle<JSTemporalPlainDateTime>::cast(item);
+    DirectHandle<JSTemporalPlainDateTime> date_time =
+        DirectHandle<JSTemporalPlainDateTime>::cast(item);
     return temporal::CreateTemporalDateTime(
         isolate,
         {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
@@ -12425,16 +12425,16 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::From(
 }
 
 // #sec-temporal.plaindatetime.compare
-MaybeHandle<Smi> JSTemporalPlainDateTime::Compare(Isolate* isolate,
-                                                  Handle<Object> one_obj,
-                                                  Handle<Object> two_obj) {
+MaybeDirectHandle<Smi> JSTemporalPlainDateTime::Compare(Isolate* isolate,
+                                                  DirectHandle<Object> one_obj,
+                                                  DirectHandle<Object> two_obj) {
   const char* method_name = "Temporal.PlainDateTime.compare";
   // 1. Set one to ? ToTemporalDateTime(one).
-  Handle<JSTemporalPlainDateTime> one;
+  DirectHandle<JSTemporalPlainDateTime> one;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, one, ToTemporalDateTime(isolate, one_obj, method_name), Smi);
   // 2. Set two to ? ToTemporalDateTime(two).
-  Handle<JSTemporalPlainDateTime> two;
+  DirectHandle<JSTemporalPlainDateTime> two;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, two, ToTemporalDateTime(isolate, two_obj, method_name), Smi);
   // 3. Return 𝔽(! CompareISODateTime(one.[[ISOYear]], one.[[ISOMonth]],
@@ -12443,7 +12443,7 @@ MaybeHandle<Smi> JSTemporalPlainDateTime::Compare(Isolate* isolate,
   // two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]], two.[[ISOHour]],
   // two.[[ISOMinute]], two.[[ISOSecond]], two.[[ISOMillisecond]],
   // two.[[ISOMicrosecond]], two.[[ISONanosecond]])).
-  return Handle<Smi>(
+  return DirectHandle<Smi>(
       Smi::FromInt(CompareISODateTime(
           {
               {one->iso_year(), one->iso_month(), one->iso_day()},
@@ -12461,14 +12461,14 @@ MaybeHandle<Smi> JSTemporalPlainDateTime::Compare(Isolate* isolate,
 }
 
 // #sec-temporal.plaindatetime.prototype.equals
-MaybeHandle<Oddball> JSTemporalPlainDateTime::Equals(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> other_obj) {
+MaybeDirectHandle<Oddball> JSTemporalPlainDateTime::Equals(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> other_obj) {
   // 1. Let dateTime be the this value.
   // 2. Perform ? RequireInternalSlot(dateTime,
   // [[InitializedTemporalDateTime]]).
   // 3. Set other to ? ToTemporalDateTime(other).
-  Handle<JSTemporalPlainDateTime> other;
+  DirectHandle<JSTemporalPlainDateTime> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other,
       ToTemporalDateTime(isolate, other_obj,
@@ -12503,9 +12503,9 @@ MaybeHandle<Oddball> JSTemporalPlainDateTime::Equals(
 }
 
 // #sec-temporal.plaindatetime.prototype.with
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::With(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> temporal_date_time_like_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::With(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> temporal_date_time_like_obj, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainDateTime.prototype.with";
   // 1. Let dateTime be the this value.
   // 2. Perform ? RequireInternalSlot(dateTime,
@@ -12516,38 +12516,38 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::With(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalPlainDateTime);
   }
-  Handle<JSReceiver> temporal_date_time_like =
-      Handle<JSReceiver>::cast(temporal_date_time_like_obj);
+  DirectHandle<JSReceiver> temporal_date_time_like =
+      DirectHandle<JSReceiver>::cast(temporal_date_time_like_obj);
   // 4. Perform ? RejectObjectWithCalendarOrTimeZone(temporalTimeLike).
   MAYBE_RETURN(
       RejectObjectWithCalendarOrTimeZone(isolate, temporal_date_time_like),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
   // 5. Let calendar be dateTime.[[Calendar]].
-  Handle<JSReceiver> calendar =
-      Handle<JSReceiver>(date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar =
+      DirectHandle<JSReceiver>(date_time->calendar(), isolate);
   // 6. Let fieldNames be ? CalendarFields(calendar, « "day", "hour",
   // "microsecond", "millisecond", "minute", "month", "monthCode", "nanosecond",
   // "second", "year" »).
-  Handle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
   ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                              CalendarFields(isolate, calendar, field_names),
                              JSTemporalPlainDateTime);
 
   // 7. Let partialDateTime be ?
   // PreparePartialTemporalFields(temporalDateTimeLike, fieldNames).
-  Handle<JSReceiver> partial_date_time;
+  DirectHandle<JSReceiver> partial_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, partial_date_time,
                              PreparePartialTemporalFields(
                                  isolate, temporal_date_time_like, field_names),
                              JSTemporalPlainDateTime);
 
   // 8. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDateTime);
   // 9. Let fields be ? PrepareTemporalFields(dateTime, fieldNames, «»).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       PrepareTemporalFields(isolate, date_time, field_names,
@@ -12571,7 +12571,7 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::With(
       isolate, result,
       InterpretTemporalDateTimeFields(isolate, calendar, fields, options,
                                       method_name),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
   // 13. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
   // result.[[Day]]) is true.
   DCHECK(IsValidISODate(isolate, result.date));
@@ -12588,9 +12588,9 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::With(
 }
 
 // #sec-temporal.plaindatetime.prototype.withplaintime
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> plain_time_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> plain_time_like) {
   // 1. Let temporalDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDateTime,
   // [[InitializedTemporalDateTime]]).
@@ -12605,7 +12605,7 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
          {0, 0, 0, 0, 0, 0}},
         handle(date_time->calendar(), isolate));
   }
-  Handle<JSTemporalPlainTime> plain_time;
+  DirectHandle<JSTemporalPlainTime> plain_time;
   // 4. Let plainTime be ? ToTemporalTime(plainTimeLike).
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, plain_time,
@@ -12628,14 +12628,14 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
 }
 
 // #sec-temporal.plaindatetime.prototype.withcalendar
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> calendar_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> calendar_like) {
   // 1. Let temporalDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDateTime,
   // [[InitializedTemporalDateTime]]).
   // 3. Let calendar be ? ToTemporalCalendar(calendar).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       temporal::ToTemporalCalendar(
@@ -12658,8 +12658,8 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
 }
 
 // #sec-temporal.plaindatetime.prototype.toplainyearmonth
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainDateTime::ToPlainYearMonth(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalPlainDateTime::ToPlainYearMonth(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
   return ToPlain<JSTemporalPlainDateTime, JSTemporalPlainYearMonth,
                  YearMonthFromFields>(isolate, date_time,
                                       isolate->factory()->monthCode_string(),
@@ -12667,8 +12667,8 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainDateTime::ToPlainYearMonth(
 }
 
 // #sec-temporal.plaindatetime.prototype.toplainmonthday
-MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainDateTime::ToPlainMonthDay(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalPlainDateTime::ToPlainMonthDay(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
   return ToPlain<JSTemporalPlainDateTime, JSTemporalPlainMonthDay,
                  MonthDayFromFields>(isolate, date_time,
                                      isolate->factory()->day_string(),
@@ -12676,21 +12676,21 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainDateTime::ToPlainMonthDay(
 }
 
 // #sec-temporal.plaindatetime.prototype.tozoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDateTime::ToZonedDateTime(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> temporal_time_zone_like, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalPlainDateTime::ToZonedDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> temporal_time_zone_like, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainDateTime.prototype.toZonedDateTime";
   // 1. Let dateTime be the this value.
   // 2. Perform ? RequireInternalSlot(dateTime,
   // [[InitializedTemporalDateTime]]).
   // 3. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone,
                              temporal::ToTemporalTimeZone(
                                  isolate, temporal_time_zone_like, method_name),
                              JSTemporalZonedDateTime);
   // 4. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalZonedDateTime);
@@ -12699,11 +12699,11 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDateTime::ToZonedDateTime(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, disambiguation,
       ToTemporalDisambiguation(isolate, options, method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 6. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone, dateTime,
   // disambiguation).
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, date_time,
@@ -12714,25 +12714,25 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDateTime::ToZonedDateTime(
   // timeZone, dateTime.[[Calendar]]).
   return CreateTemporalZonedDateTime(
       isolate, handle(instant->nanoseconds(), isolate), time_zone,
-      Handle<JSReceiver>(date_time->calendar(), isolate));
+      DirectHandle<JSReceiver>(date_time->calendar(), isolate));
 }
 
 namespace {
 
 // #sec-temporal-consolidatecalendars
-MaybeHandle<JSReceiver> ConsolidateCalendars(Isolate* isolate,
-                                             Handle<JSReceiver> one,
-                                             Handle<JSReceiver> two) {
+MaybeDirectHandle<JSReceiver> ConsolidateCalendars(Isolate* isolate,
+                                             DirectHandle<JSReceiver> one,
+                                             DirectHandle<JSReceiver> two) {
   Factory* factory = isolate->factory();
   // 1. If one and two are the same Object value, return two.
   if (one.is_identical_to(two)) return two;
 
   // 2. Let calendarOne be ? ToString(one).
-  Handle<String> calendar_one;
+  DirectHandle<String> calendar_one;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_one,
                              Object::ToString(isolate, one), JSReceiver);
   // 3. Let calendarTwo be ? ToString(two).
-  Handle<String> calendar_two;
+  DirectHandle<String> calendar_two;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_two,
                              Object::ToString(isolate, two), JSReceiver);
   // 4. If calendarOne is calendarTwo, return two.
@@ -12754,14 +12754,14 @@ MaybeHandle<JSReceiver> ConsolidateCalendars(Isolate* isolate,
 }  // namespace
 
 // #sec-temporal.plaindatetime.prototype.withplaindate
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainDate(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainDate(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let temporalDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDateTime,
   // [[InitializedTemporalDateTime]]).
   // 3. Let plainDate be ? ToTemporalDate(plainDateLike).
-  Handle<JSTemporalPlainDate> plain_date;
+  DirectHandle<JSTemporalPlainDate> plain_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, plain_date,
       ToTemporalDate(isolate, temporal_date_like,
@@ -12769,7 +12769,7 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainDate(
       JSTemporalPlainDateTime);
   // 4. Let calendar be ? ConsolidateCalendars(temporalDateTime.[[Calendar]],
   // plainDate.[[Calendar]]).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ConsolidateCalendars(isolate, handle(date_time->calendar(), isolate),
@@ -12790,9 +12790,9 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainDate(
 }
 
 namespace {
-MaybeHandle<String> TemporalDateTimeToString(Isolate* isolate,
+MaybeDirectHandle<String> TemporalDateTimeToString(Isolate* isolate,
                                              const DateTimeRecord& date_time,
-                                             Handle<JSReceiver> calendar,
+                                             DirectHandle<JSReceiver> calendar,
                                              Precision precision,
                                              ShowCalendar show_calendar) {
   IncrementalStringBuilder builder(isolate);
@@ -12823,7 +12823,7 @@ MaybeHandle<String> TemporalDateTimeToString(Isolate* isolate,
       date_time.time.microsecond, date_time.time.nanosecond, precision);
   // 8. Let calendarString be ? MaybeFormatCalendarAnnotation(calendar,
   // showCalendar).
-  Handle<String> calendar_string;
+  DirectHandle<String> calendar_string;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar_string,
       MaybeFormatCalendarAnnotation(isolate, calendar, show_calendar), String);
@@ -12837,22 +12837,22 @@ MaybeHandle<String> TemporalDateTimeToString(Isolate* isolate,
 }  // namespace
 
 // #sec-temporal.plaindatetime.prototype.tojson
-MaybeHandle<String> JSTemporalPlainDateTime::ToJSON(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+MaybeDirectHandle<String> JSTemporalPlainDateTime::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
   return TemporalDateTimeToString(
       isolate,
       {{date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
        {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
         date_time->iso_millisecond(), date_time->iso_microsecond(),
         date_time->iso_nanosecond()}},
-      Handle<JSReceiver>(date_time->calendar(), isolate), Precision::kAuto,
+      DirectHandle<JSReceiver>(date_time->calendar(), isolate), Precision::kAuto,
       ShowCalendar::kAuto);
 }
 
 // #sec-temporal.plaindatetime.prototype.tolocalestring
-MaybeHandle<String> JSTemporalPlainDateTime::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> locales, Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainDateTime::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> locales, DirectHandle<Object> options) {
 #ifdef V8_INTL_SUPPORT
   return JSDateTimeFormat::TemporalToLocaleString(
       isolate, date_time, locales, options,
@@ -12864,7 +12864,7 @@ MaybeHandle<String> JSTemporalPlainDateTime::ToLocaleString(
        {date_time->iso_hour(), date_time->iso_minute(), date_time->iso_second(),
         date_time->iso_millisecond(), date_time->iso_microsecond(),
         date_time->iso_nanosecond()}},
-      Handle<JSReceiver>(date_time->calendar(), isolate), Precision::kAuto,
+      DirectHandle<JSReceiver>(date_time->calendar(), isolate), Precision::kAuto,
       ShowCalendar::kAuto);
 #endif  // V8_INTL_SUPPORT
 }
@@ -12915,15 +12915,15 @@ DateTimeRecord RoundISODateTime(
 }  // namespace
 
 // #sec-temporal.plaindatetime.prototype.tostring
-MaybeHandle<String> JSTemporalPlainDateTime::ToString(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<String> JSTemporalPlainDateTime::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainDateTime.prototype.toString";
   // 1. Let dateTime be the this value.
   // 2. Perform ? RequireInternalSlot(dateTime,
   // [[InitializedTemporalDateTime]]).
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       String);
@@ -12933,7 +12933,7 @@ MaybeHandle<String> JSTemporalPlainDateTime::ToString(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, precision,
       ToSecondsStringPrecision(isolate, options, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 5. Let roundingMode be ? ToTemporalRoundingMode(options, "trunc").
   RoundingMode rounding_mode;
@@ -12941,13 +12941,13 @@ MaybeHandle<String> JSTemporalPlainDateTime::ToString(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, options, RoundingMode::kTrunc,
                              method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 6. Let showCalendar be ? ToShowCalendarOption(options).
   ShowCalendar show_calendar;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, show_calendar,
-      ToShowCalendarOption(isolate, options, method_name), Handle<String>());
+      ToShowCalendarOption(isolate, options, method_name), DirectHandle<String>());
 
   // 7. Let result be ! RoundISODateTime(dateTime.[[ISOYear]],
   // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
@@ -12972,9 +12972,9 @@ MaybeHandle<String> JSTemporalPlainDateTime::ToString(
 }
 
 // #sec-temporal.now.plaindatetime
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Now(
-    Isolate* isolate, Handle<Object> calendar_like,
-    Handle<Object> temporal_time_zone_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Now(
+    Isolate* isolate, DirectHandle<Object> calendar_like,
+    DirectHandle<Object> temporal_time_zone_like) {
   const char* method_name = "Temporal.Now.plainDateTime";
   // 1. Return ? SystemDateTime(temporalTimeZoneLike, calendarLike).
   return SystemDateTime(isolate, temporal_time_zone_like, calendar_like,
@@ -12982,11 +12982,11 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Now(
 }
 
 // #sec-temporal.now.plaindatetimeiso
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::NowISO(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::NowISO(
+    Isolate* isolate, DirectHandle<Object> temporal_time_zone_like) {
   const char* method_name = "Temporal.Now.plainDateTimeISO";
   // 1. Let calendar be ! GetISO8601Calendar().
-  Handle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
   // 2. Return ? SystemDateTime(temporalTimeZoneLike, calendar).
   return SystemDateTime(isolate, temporal_time_zone_like, calendar,
                         method_name);
@@ -12996,7 +12996,7 @@ namespace {
 
 // #sec-temporal-totemporaldatetimeroundingincrement
 Maybe<double> ToTemporalDateTimeRoundingIncrement(
-    Isolate* isolate, Handle<JSReceiver> normalized_option,
+    Isolate* isolate, DirectHandle<JSReceiver> normalized_option,
     Unit smallest_unit) {
   Maximum maximum;
   // 1. If smallestUnit is "day", then
@@ -13020,9 +13020,9 @@ Maybe<double> ToTemporalDateTimeRoundingIncrement(
 }  // namespace
 
 // #sec-temporal.plaindatetime.prototype.round
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> round_to_obj) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> round_to_obj) {
   const char* method_name = "Temporal.PlainDateTime.prototype.round";
   Factory* factory = isolate->factory();
   // 1. Let temporalTime be the this value.
@@ -13035,11 +13035,11 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
                     JSTemporalPlainDateTime);
   }
 
-  Handle<JSReceiver> round_to;
+  DirectHandle<JSReceiver> round_to;
   // 4. If Type(roundTo) is String, then
   if (IsString(*round_to_obj)) {
     // a. Let paramString be roundTo.
-    Handle<String> param_string = Handle<String>::cast(round_to_obj);
+    DirectHandle<String> param_string = DirectHandle<String>::cast(round_to_obj);
     // b. Set roundTo to ! OrdinaryObjectCreate(null).
     round_to = factory->NewJSObjectWithNullProto();
     // c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
@@ -13063,7 +13063,7 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
       isolate, smallest_unit,
       GetTemporalUnit(isolate, round_to, "smallestUnit", UnitGroup::kTime,
                       Unit::kDay, true, method_name),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
 
   // 7. Let roundingMode be ? ToTemporalRoundingMode(roundTo, "halfExpand").
   RoundingMode rounding_mode;
@@ -13071,7 +13071,7 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, round_to, RoundingMode::kHalfExpand,
                              method_name),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
 
   // 8. Let roundingIncrement be ? ToTemporalDateTimeRoundingIncrement(roundTo,
   // smallestUnit).
@@ -13079,7 +13079,7 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, rounding_increment,
       ToTemporalDateTimeRoundingIncrement(isolate, round_to, smallest_unit),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
 
   // 9. Let result be ! RoundISODateTime(dateTime.[[ISOYear]],
   // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
@@ -13104,11 +13104,11 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
 
 namespace {
 
-MaybeHandle<JSTemporalPlainDateTime>
+MaybeDirectHandle<JSTemporalPlainDateTime>
 AddDurationToOrSubtractDurationFromPlainDateTime(
     Isolate* isolate, Arithmetic operation,
-    Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> temporal_duration_like, Handle<Object> options_obj,
+    DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options_obj,
     const char* method_name) {
   // 1. If operation is subtract, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == Arithmetic::kSubtract ? -1.0 : 1.0;
@@ -13118,12 +13118,12 @@ AddDurationToOrSubtractDurationFromPlainDateTime(
       isolate, duration,
       temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
                                          method_name),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
 
   TimeDurationRecord& time_duration = duration.time_duration;
 
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainDateTime);
@@ -13154,7 +13154,7 @@ AddDurationToOrSubtractDurationFromPlainDateTime(
                     sign * time_duration.microseconds,
                     sign * time_duration.nanoseconds}},
                   options),
-      Handle<JSTemporalPlainDateTime>());
+      DirectHandle<JSTemporalPlainDateTime>());
 
   // 5. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
   // result.[[Day]]) is true.
@@ -13174,18 +13174,18 @@ AddDurationToOrSubtractDurationFromPlainDateTime(
 }  // namespace
 
 // #sec-temporal.plaindatetime.prototype.add
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Add(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> temporal_duration_like, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Add(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options) {
   return AddDurationToOrSubtractDurationFromPlainDateTime(
       isolate, Arithmetic::kAdd, date_time, temporal_duration_like, options,
       "Temporal.PlainDateTime.prototype.add");
 }
 
 // #sec-temporal.plaindatetime.prototype.subtract
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Subtract(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
-    Handle<Object> temporal_duration_like, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Subtract(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options) {
   return AddDurationToOrSubtractDurationFromPlainDateTime(
       isolate, Arithmetic::kSubtract, date_time, temporal_duration_like,
       options, "Temporal.PlainDateTime.prototype.subtract");
@@ -13194,15 +13194,15 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Subtract(
 namespace {
 
 // #sec-temporal-differencetemporalplaindatetime
-MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
+MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
     Isolate* isolate, TimePreposition operation,
-    Handle<JSTemporalPlainDateTime> date_time, Handle<Object> other_obj,
-    Handle<Object> options, const char* method_name) {
+    DirectHandle<JSTemporalPlainDateTime> date_time, DirectHandle<Object> other_obj,
+    DirectHandle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == TimePreposition::kSince ? -1 : 1;
   // 2. Set other to ? ToTemporalDateTime(other).
-  Handle<JSTemporalPlainDateTime> other;
+  DirectHandle<JSTemporalPlainDateTime> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other, ToTemporalDateTime(isolate, other_obj, method_name),
       JSTemporalDuration);
@@ -13213,7 +13213,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
       isolate, calendar_equals,
       CalendarEqualsBool(isolate, handle(date_time->calendar(), isolate),
                          handle(other->calendar(), isolate)),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   if (!calendar_equals) {
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                     JSTemporalDuration);
@@ -13226,7 +13226,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
       GetDifferenceSettings(isolate, operation, options, UnitGroup::kDateTime,
                             DisallowedUnitsInDifferenceSettings::kNone,
                             Unit::kNanosecond, Unit::kDay, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 5. Let diff be ? DifferenceISODateTime(dateTime.[[ISOYear]],
   // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
   // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
@@ -13252,17 +13252,17 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
             other->iso_nanosecond()}},
           handle(date_time->calendar(), isolate), settings.largest_unit,
           settings.options, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 6. Let relativeTo be ! CreateTemporalDate(dateTime.[[ISOYear]],
   // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[Calendar]]).
-  Handle<JSTemporalPlainDate> relative_to;
+  DirectHandle<JSTemporalPlainDate> relative_to;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, relative_to,
       CreateTemporalDate(
           isolate,
           {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
           handle(date_time->calendar(), isolate)),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 7. Let roundResult be (? RoundDuration(diff.[[Years]], diff.[[Months]],
   // diff.[[Weeks]], diff.[[Days]], diff.[[Hours]], diff.[[Minutes]],
   // diff.[[Seconds]], diff.[[Milliseconds]], diff.[[Microseconds]],
@@ -13275,7 +13275,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
       RoundDuration(isolate, diff, settings.rounding_increment,
                     settings.smallest_unit, settings.rounding_mode, relative_to,
                     method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 8. Let result be ? BalanceDuration(roundResult.[[Days]],
   // roundResult.[[Hours]], roundResult.[[Minutes]], roundResult.[[Seconds]],
   // roundResult.[[Milliseconds]], roundResult.[[Microseconds]],
@@ -13284,7 +13284,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
       isolate, round_result.record.time_duration,
       BalanceDuration(isolate, settings.largest_unit,
                       round_result.record.time_duration, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 9. Return ! CreateTemporalDuration(sign × roundResult.[[Years]], sign ×
   // roundResult.[[Months]], sign × roundResult.[[Weeks]], sign ×
   // result.[[Days]], sign × result.[[Hours]], sign × result.[[Minutes]], sign ×
@@ -13307,9 +13307,9 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainDateTime(
 }  // namespace
 
 // #sec-temporal.plaindatetime.prototype.until
-MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Until(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
-    Handle<Object> other, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDateTime::Until(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> handle,
+    DirectHandle<Object> other, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainDateTime(
       isolate, TimePreposition::kUntil, handle, other, options,
@@ -13317,9 +13317,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Until(
 }
 
 // #sec-temporal.plaindatetime.prototype.since
-MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Since(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
-    Handle<Object> other, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainDateTime::Since(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> handle,
+    DirectHandle<Object> other, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainDateTime(
       isolate, TimePreposition::kSince, handle, other, options,
@@ -13327,20 +13327,20 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Since(
 }
 
 // #sec-temporal.plaindatetime.prototype.getisofields
-MaybeHandle<JSReceiver> JSTemporalPlainDateTime::GetISOFields(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+MaybeDirectHandle<JSReceiver> JSTemporalPlainDateTime::GetISOFields(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
   Factory* factory = isolate->factory();
   // 1. Let dateTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalDateTime,
   // [[InitializedTemporalDateTime]]).
   // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
-  Handle<JSObject> fields =
+  DirectHandle<JSObject> fields =
       isolate->factory()->NewJSObject(isolate->object_function());
   // 4. Perform ! CreateDataPropertyOrThrow(fields, "calendar",
   // temporalTime.[[Calendar]]).
   CHECK(JSReceiver::CreateDataProperty(
             isolate, fields, factory->calendar_string(),
-            Handle<JSReceiver>(date_time->calendar(), isolate),
+            DirectHandle<JSReceiver>(date_time->calendar(), isolate),
             Just(kThrowOnError))
             .FromJust());
   // 5. Perform ! CreateDataPropertyOrThrow(fields, "isoDay",
@@ -13375,8 +13375,8 @@ MaybeHandle<JSReceiver> JSTemporalPlainDateTime::GetISOFields(
 }
 
 // #sec-temporal.plaindatetime.prototype.toplaindate
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDateTime::ToPlainDate(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainDateTime::ToPlainDate(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
   // 1. Let dateTime be the this value.
   // 2. Perform ? RequireInternalSlot(dateTime,
   // [[InitializedTemporalDateTime]]).
@@ -13385,12 +13385,12 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDateTime::ToPlainDate(
   return CreateTemporalDate(
       isolate,
       {date_time->iso_year(), date_time->iso_month(), date_time->iso_day()},
-      Handle<JSReceiver>(date_time->calendar(), isolate));
+      DirectHandle<JSReceiver>(date_time->calendar(), isolate));
 }
 
 // #sec-temporal.plaindatetime.prototype.toplaintime
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainDateTime::ToPlainTime(
-    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainDateTime::ToPlainTime(
+    Isolate* isolate, DirectHandle<JSTemporalPlainDateTime> date_time) {
   // 1. Let dateTime be the this value.
   // 2. Perform ? RequireInternalSlot(dateTime,
   // [[InitializedTemporalDateTime]]).
@@ -13405,10 +13405,10 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainDateTime::ToPlainTime(
 }
 
 // #sec-temporal.plainmonthday
-MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> iso_month_obj, Handle<Object> iso_day_obj,
-    Handle<Object> calendar_like, Handle<Object> reference_iso_year_obj) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> iso_month_obj, DirectHandle<Object> iso_day_obj,
+    DirectHandle<Object> calendar_like, DirectHandle<Object> reference_iso_year_obj) {
   const char* method_name = "Temporal.PlainMonthDay";
   // 1. If NewTarget is undefined, throw a TypeError exception.
   if (IsUndefined(*new_target)) {
@@ -13424,7 +13424,7 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::Constructor(
   // 5. Let d be ? ToIntegerThrowOnInfinity(isoDay).
   TO_INT_THROW_ON_INFTY(iso_day, JSTemporalPlainMonthDay);
   // 7. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, calendar_like, method_name),
@@ -13449,7 +13449,7 @@ namespace {
 
 // #sec-temporal-parsetemporalmonthdaystring
 Maybe<DateRecordWithCalendar> ParseTemporalMonthDayString(
-    Isolate* isolate, Handle<String> iso_string) {
+    Isolate* isolate, DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: Type(isoString) is String.
@@ -13487,8 +13487,8 @@ Maybe<DateRecordWithCalendar> ParseTemporalMonthDayString(
 }
 
 // #sec-temporal-totemporalmonthday
-MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
-    Isolate* isolate, Handle<Object> item_obj, Handle<Object> options,
+MaybeDirectHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
+    Isolate* isolate, DirectHandle<Object> item_obj, DirectHandle<Object> options,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -13500,11 +13500,11 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
   constexpr int32_t kReferenceIsoYear = 1972;
   // 4. If Type(item) is Object, then
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. If item has an [[InitializedTemporalMonthDay]] internal slot, then
     // i. Return item.
     if (IsJSTemporalPlainMonthDay(*item_obj)) {
-      return Handle<JSTemporalPlainMonthDay>::cast(item_obj);
+      return DirectHandle<JSTemporalPlainMonthDay>::cast(item_obj);
     }
     bool calendar_absent = false;
     // b. If item has an [[InitializedTemporalDate]],
@@ -13513,27 +13513,27 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
     // internal slot, then
     // i. Let calendar be item.[[Calendar]].
     // ii. Let calendarAbsent be false.
-    Handle<JSReceiver> calendar;
+    DirectHandle<JSReceiver> calendar;
     if (IsJSTemporalPlainDate(*item_obj)) {
-      calendar = handle(Handle<JSTemporalPlainDate>::cast(item_obj)->calendar(),
+      calendar = handle(DirectHandle<JSTemporalPlainDate>::cast(item_obj)->calendar(),
                         isolate);
     } else if (IsJSTemporalPlainDateTime(*item_obj)) {
       calendar = handle(
-          Handle<JSTemporalPlainDateTime>::cast(item_obj)->calendar(), isolate);
+          DirectHandle<JSTemporalPlainDateTime>::cast(item_obj)->calendar(), isolate);
     } else if (IsJSTemporalPlainTime(*item_obj)) {
-      calendar = handle(Handle<JSTemporalPlainTime>::cast(item_obj)->calendar(),
+      calendar = handle(DirectHandle<JSTemporalPlainTime>::cast(item_obj)->calendar(),
                         isolate);
     } else if (IsJSTemporalPlainYearMonth(*item_obj)) {
       calendar =
-          handle(Handle<JSTemporalPlainYearMonth>::cast(item_obj)->calendar(),
+          handle(DirectHandle<JSTemporalPlainYearMonth>::cast(item_obj)->calendar(),
                  isolate);
     } else if (IsJSTemporalZonedDateTime(*item_obj)) {
       calendar = handle(
-          Handle<JSTemporalZonedDateTime>::cast(item_obj)->calendar(), isolate);
+          DirectHandle<JSTemporalZonedDateTime>::cast(item_obj)->calendar(), isolate);
       // c. Else,
     } else {
       // i. Let calendar be ? Get(item, "calendar").
-      Handle<Object> calendar_obj;
+      DirectHandle<Object> calendar_obj;
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, calendar_obj,
           JSReceiver::GetProperty(isolate, item, factory->calendar_string()),
@@ -13551,34 +13551,34 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
     }
     // d. Let fieldNames be ? CalendarFields(calendar, « "day", "month",
     // "monthCode", "year" »).
-    Handle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
+    DirectHandle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
     ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                                CalendarFields(isolate, calendar, field_names),
                                JSTemporalPlainMonthDay);
     // e. Let fields be ? PrepareTemporalFields(item, fieldNames, «»).
-    Handle<JSReceiver> fields;
+    DirectHandle<JSReceiver> fields;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, fields,
                                PrepareTemporalFields(isolate, item, field_names,
                                                      RequiredFields::kNone),
                                JSTemporalPlainMonthDay);
     // f. Let month be ? Get(fields, "month").
-    Handle<Object> month;
+    DirectHandle<Object> month;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, month,
         JSReceiver::GetProperty(isolate, fields, factory->month_string()),
-        Handle<JSTemporalPlainMonthDay>());
+        DirectHandle<JSTemporalPlainMonthDay>());
     // g. Let monthCode be ? Get(fields, "monthCode").
-    Handle<Object> month_code;
+    DirectHandle<Object> month_code;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, month_code,
         JSReceiver::GetProperty(isolate, fields, factory->monthCode_string()),
-        Handle<JSTemporalPlainMonthDay>());
+        DirectHandle<JSTemporalPlainMonthDay>());
     // h. Let year be ? Get(fields, "year").
-    Handle<Object> year;
+    DirectHandle<Object> year;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, year,
         JSReceiver::GetProperty(isolate, fields, factory->year_string()),
-        Handle<JSTemporalPlainMonthDay>());
+        DirectHandle<JSTemporalPlainMonthDay>());
     // i. If calendarAbsent is true, and month is not undefined, and monthCode
     // is undefined and year is undefined, then
     if (calendar_absent && !IsUndefined(*month) && IsUndefined(*month_code) &&
@@ -13597,10 +13597,10 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
   // 5. Perform ? ToTemporalOverflow(options).
   MAYBE_RETURN_ON_EXCEPTION_VALUE(
       isolate, ToTemporalOverflow(isolate, options, method_name),
-      Handle<JSTemporalPlainMonthDay>());
+      DirectHandle<JSTemporalPlainMonthDay>());
 
   // 6. Let string be ? ToString(item).
-  Handle<String> string;
+  DirectHandle<String> string;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
                              Object::ToString(isolate, item_obj),
                              JSTemporalPlainMonthDay);
@@ -13609,10 +13609,10 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
   DateRecordWithCalendar result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result, ParseTemporalMonthDayString(isolate, string),
-      Handle<JSTemporalPlainMonthDay>());
+      DirectHandle<JSTemporalPlainMonthDay>());
 
   // 8. Let calendar be ? ToTemporalCalendarWithISODefault(result.[[Calendar]]).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, result.calendar, method_name),
@@ -13627,7 +13627,7 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
                                   calendar, kReferenceIsoYear);
   }
 
-  Handle<JSTemporalPlainMonthDay> created_result;
+  DirectHandle<JSTemporalPlainMonthDay> created_result;
   // 10. Set result to ? CreateTemporalMonthDay(result.[[Month]],
   // result.[[Day]], calendar, referenceISOYear).
   ASSIGN_RETURN_ON_EXCEPTION(
@@ -13642,8 +13642,8 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
   return MonthDayFromFields(isolate, calendar, created_result);
 }
 
-MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
-    Isolate* isolate, Handle<Object> item_obj, const char* method_name) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
+    Isolate* isolate, DirectHandle<Object> item_obj, const char* method_name) {
   // 1. If options is not present, set options to undefined.
   return ToTemporalMonthDay(isolate, item_obj,
                             isolate->factory()->undefined_value(), method_name);
@@ -13652,11 +13652,11 @@ MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
 }  // namespace
 
 // #sec-temporal.plainmonthday.from
-MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::From(
-    Isolate* isolate, Handle<Object> item, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::From(
+    Isolate* isolate, DirectHandle<Object> item, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainMonthDay.from";
   // 1. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainMonthDay);
@@ -13666,11 +13666,11 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::From(
     // a. Perform ? ToTemporalOverflow(options).
     MAYBE_RETURN_ON_EXCEPTION_VALUE(
         isolate, ToTemporalOverflow(isolate, options, method_name),
-        Handle<JSTemporalPlainMonthDay>());
+        DirectHandle<JSTemporalPlainMonthDay>());
     // b. Return ? CreateTemporalMonthDay(item.[[ISOMonth]], item.[[ISODay]],
     // item.[[Calendar]], item.[[ISOYear]]).
-    Handle<JSTemporalPlainMonthDay> month_day =
-        Handle<JSTemporalPlainMonthDay>::cast(item);
+    DirectHandle<JSTemporalPlainMonthDay> month_day =
+        DirectHandle<JSTemporalPlainMonthDay>::cast(item);
     return CreateTemporalMonthDay(
         isolate, month_day->iso_month(), month_day->iso_day(),
         handle(month_day->calendar(), isolate), month_day->iso_year());
@@ -13680,14 +13680,14 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::From(
 }
 
 // #sec-temporal.plainyearmonth.prototype.equals
-MaybeHandle<Oddball> JSTemporalPlainMonthDay::Equals(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
-    Handle<Object> other_obj) {
+MaybeDirectHandle<Oddball> JSTemporalPlainMonthDay::Equals(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day,
+    DirectHandle<Object> other_obj) {
   // 1. Let monthDay be the this value.
   // 2. Perform ? RequireInternalSlot(monthDay,
   // [[InitializedTemporalMonthDay]]).
   // 3. Set other to ? ToTemporalMonthDay(other).
-  Handle<JSTemporalPlainMonthDay> other;
+  DirectHandle<JSTemporalPlainMonthDay> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other,
       ToTemporalMonthDay(isolate, other_obj,
@@ -13704,17 +13704,17 @@ MaybeHandle<Oddball> JSTemporalPlainMonthDay::Equals(
     return isolate->factory()->false_value();
   // 7. Return ? CalendarEquals(monthDay.[[Calendar]], other.[[Calendar]]).
   return CalendarEquals(isolate,
-                        Handle<JSReceiver>(month_day->calendar(), isolate),
-                        Handle<JSReceiver>(other->calendar(), isolate));
+                        DirectHandle<JSReceiver>(month_day->calendar(), isolate),
+                        DirectHandle<JSReceiver>(other->calendar(), isolate));
 }
 
 // #sec-temporal.plainmonthday.prototype.with
-MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::With(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> temporal_month_day,
-    Handle<Object> temporal_month_day_like_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::With(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> temporal_month_day,
+    DirectHandle<Object> temporal_month_day_like_obj, DirectHandle<Object> options_obj) {
   // 6. Let fieldNames be ? CalendarFields(calendar, « "day", "month",
   // "monthCode", "year" »).
-  Handle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = DayMonthMonthCodeYearInFixedArray(isolate);
   return PlainDateOrYearMonthOrMonthDayWith<JSTemporalPlainMonthDay,
                                             MonthDayFromFields>(
       isolate, temporal_month_day, temporal_month_day_like_obj, options_obj,
@@ -13725,10 +13725,10 @@ namespace {
 
 // Common code shared by PlainMonthDay and PlainYearMonth.prototype.toPlainDate
 template <typename T>
-MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
-    Isolate* isolate, Handle<T> temporal, Handle<Object> item_obj,
-    Handle<String> receiver_field_name_1, Handle<String> receiver_field_name_2,
-    Handle<String> input_field_name) {
+MaybeDirectHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
+    Isolate* isolate, DirectHandle<T> temporal, DirectHandle<Object> item_obj,
+    DirectHandle<String> receiver_field_name_1, DirectHandle<String> receiver_field_name_2,
+    DirectHandle<String> input_field_name) {
   Factory* factory = isolate->factory();
   // 1. Let monthDay be the this value.
   // 2. Perform ? RequireInternalSlot(monthDay,
@@ -13739,12 +13739,12 @@ MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalPlainDate);
   }
-  Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+  DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
   // 4. Let calendar be Xxx.[[Calendar]].
-  Handle<JSReceiver> calendar(temporal->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(temporal->calendar(), isolate);
   // 5. Let receiverFieldNames be ? CalendarFields(calendar, «
   // receiverFieldName1, receiverFieldName2 »).
-  Handle<FixedArray> receiver_field_names = factory->NewFixedArray(2);
+  DirectHandle<FixedArray> receiver_field_names = factory->NewFixedArray(2);
   receiver_field_names->set(0, *receiver_field_name_1);
   receiver_field_names->set(1, *receiver_field_name_2);
   ASSIGN_RETURN_ON_EXCEPTION(
@@ -13752,21 +13752,21 @@ MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
       CalendarFields(isolate, calendar, receiver_field_names),
       JSTemporalPlainDate);
   // 6. Let fields be ? PrepareTemporalFields(temporal, receiverFieldNames, «»).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       PrepareTemporalFields(isolate, temporal, receiver_field_names,
                             RequiredFields::kNone),
       JSTemporalPlainDate);
   // 7. Let inputFieldNames be ? CalendarFields(calendar, « inputFieldName »).
-  Handle<FixedArray> input_field_names = factory->NewFixedArray(1);
+  DirectHandle<FixedArray> input_field_names = factory->NewFixedArray(1);
   input_field_names->set(0, *input_field_name);
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, input_field_names,
       CalendarFields(isolate, calendar, input_field_names),
       JSTemporalPlainDate);
   // 8. Let inputFields be ? PrepareTemporalFields(item, inputFieldNames, «»).
-  Handle<JSReceiver> input_fields;
+  DirectHandle<JSReceiver> input_fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, input_fields,
       PrepareTemporalFields(isolate, item, input_field_names,
@@ -13774,7 +13774,7 @@ MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
       JSTemporalPlainDate);
   // 9. Let mergedFields be ? CalendarMergeFields(calendar, fields,
   // inputFields).
-  Handle<JSReceiver> merged_fields;
+  DirectHandle<JSReceiver> merged_fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, merged_fields,
       CalendarMergeFields(isolate, calendar, fields, input_fields),
@@ -13782,22 +13782,22 @@ MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
   // 10. Let mergedFieldNames be the List containing all the elements of
   // receiverFieldNames followed by all the elements of inputFieldNames, with
   // duplicate elements removed.
-  Handle<FixedArray> merged_field_names = factory->NewFixedArray(
+  DirectHandle<FixedArray> merged_field_names = factory->NewFixedArray(
       receiver_field_names->length() + input_field_names->length());
-  Handle<StringSet> added = StringSet::New(isolate);
+  DirectHandle<StringSet> added = StringSet::New(isolate);
   for (int i = 0; i < receiver_field_names->length(); i++) {
-    Handle<Object> item(receiver_field_names->get(i), isolate);
+    DirectHandle<Object> item(receiver_field_names->get(i), isolate);
     DCHECK(IsString(*item));
-    Handle<String> string = Handle<String>::cast(item);
+    DirectHandle<String> string = DirectHandle<String>::cast(item);
     if (!added->Has(isolate, string)) {
       merged_field_names->set(added->NumberOfElements(), *item);
       added = StringSet::Add(isolate, added, string);
     }
   }
   for (int i = 0; i < input_field_names->length(); i++) {
-    Handle<Object> item(input_field_names->get(i), isolate);
+    DirectHandle<Object> item(input_field_names->get(i), isolate);
     DCHECK(IsString(*item));
-    Handle<String> string = Handle<String>::cast(item);
+    DirectHandle<String> string = DirectHandle<String>::cast(item);
     if (!added->Has(isolate, string)) {
       merged_field_names->set(added->NumberOfElements(), *item);
       added = StringSet::Add(isolate, added, string);
@@ -13814,7 +13814,7 @@ MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
                             RequiredFields::kNone),
       JSTemporalPlainDate);
   // 12. Let options be ! OrdinaryObjectCreate(null).
-  Handle<JSObject> options = factory->NewJSObjectWithNullProto();
+  DirectHandle<JSObject> options = factory->NewJSObjectWithNullProto();
   // 13. Perform ! CreateDataPropertyOrThrow(options, "overflow", "reject").
   CHECK(JSReceiver::CreateDataProperty(
             isolate, options, factory->overflow_string(),
@@ -13827,9 +13827,9 @@ MaybeHandle<JSTemporalPlainDate> PlainMonthDayOrYearMonthToPlainDate(
 }  // namespace
 
 // #sec-temporal.plainmonthday.prototype.toplaindate
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainMonthDay::ToPlainDate(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
-    Handle<Object> item_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainMonthDay::ToPlainDate(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day,
+    DirectHandle<Object> item_obj) {
   Factory* factory = isolate->factory();
   // 5. Let receiverFieldNames be ? CalendarFields(calendar, « "day",
   // "monthCode" »).
@@ -13840,19 +13840,19 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainMonthDay::ToPlainDate(
 }
 
 // #sec-temporal.plainmonthday.prototype.getisofields
-MaybeHandle<JSReceiver> JSTemporalPlainMonthDay::GetISOFields(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day) {
+MaybeDirectHandle<JSReceiver> JSTemporalPlainMonthDay::GetISOFields(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day) {
   Factory* factory = isolate->factory();
   // 1. Let monthDay be the this value.
   // 2. Perform ? RequireInternalSlot(monthDay,
   // [[InitializedTemporalMonthDay]]).
   // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
-  Handle<JSObject> fields = factory->NewJSObject(isolate->object_function());
+  DirectHandle<JSObject> fields = factory->NewJSObject(isolate->object_function());
   // 4. Perform ! CreateDataPropertyOrThrow(fields, "calendar",
   // montyDay.[[Calendar]]).
   CHECK(JSReceiver::CreateDataProperty(
             isolate, fields, factory->calendar_string(),
-            Handle<JSReceiver>(month_day->calendar(), isolate),
+            DirectHandle<JSReceiver>(month_day->calendar(), isolate),
             Just(kThrowOnError))
             .FromJust());
 
@@ -13870,23 +13870,23 @@ MaybeHandle<JSReceiver> JSTemporalPlainMonthDay::GetISOFields(
 }
 
 // #sec-temporal.plainmonthday.prototype.tojson
-MaybeHandle<String> JSTemporalPlainMonthDay::ToJSON(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day) {
+MaybeDirectHandle<String> JSTemporalPlainMonthDay::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day) {
   return TemporalMonthDayToString(isolate, month_day, ShowCalendar::kAuto);
 }
 
 // #sec-temporal.plainmonthday.prototype.tostring
-MaybeHandle<String> JSTemporalPlainMonthDay::ToString(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
-    Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainMonthDay::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day,
+    DirectHandle<Object> options) {
   return TemporalToString<JSTemporalPlainMonthDay, TemporalMonthDayToString>(
       isolate, month_day, options, "Temporal.PlainMonthDay.prototype.toString");
 }
 
 // #sec-temporal.plainmonthday.prototype.tolocalestring
-MaybeHandle<String> JSTemporalPlainMonthDay::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
-    Handle<Object> locales, Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainMonthDay::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainMonthDay> month_day,
+    DirectHandle<Object> locales, DirectHandle<Object> options) {
 #ifdef V8_INTL_SUPPORT
   return JSDateTimeFormat::TemporalToLocaleString(
       isolate, month_day, locales, options,
@@ -13896,10 +13896,10 @@ MaybeHandle<String> JSTemporalPlainMonthDay::ToLocaleString(
 #endif  //  V8_INTL_SUPPORT
 }
 
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> iso_year_obj, Handle<Object> iso_month_obj,
-    Handle<Object> calendar_like, Handle<Object> reference_iso_day_obj) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> iso_year_obj, DirectHandle<Object> iso_month_obj,
+    DirectHandle<Object> calendar_like, DirectHandle<Object> reference_iso_day_obj) {
   const char* method_name = "Temporal.PlainYearMonth";
   // 1. If NewTarget is undefined, throw a TypeError exception.
   if (IsUndefined(*new_target)) {
@@ -13917,7 +13917,7 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Constructor(
   // 5. Let m be ? ToIntegerThrowOnInfinity(isoMonth).
   TO_INT_THROW_ON_INFTY(iso_month, JSTemporalPlainYearMonth);
   // 7. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, calendar_like, method_name),
@@ -13942,7 +13942,7 @@ namespace {
 
 // #sec-temporal-parsetemporalyearmonthstring
 Maybe<DateRecordWithCalendar> ParseTemporalYearMonthString(
-    Isolate* isolate, Handle<String> iso_string) {
+    Isolate* isolate, DirectHandle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: Type(isoString) is String.
@@ -13979,8 +13979,8 @@ Maybe<DateRecordWithCalendar> ParseTemporalYearMonthString(
 }
 
 // #sec-temporal-totemporalyearmonth
-MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
-    Isolate* isolate, Handle<Object> item_obj, Handle<Object> options,
+MaybeDirectHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
+    Isolate* isolate, DirectHandle<Object> item_obj, DirectHandle<Object> options,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -13988,27 +13988,27 @@ MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
   DCHECK(IsJSReceiver(*options) || IsUndefined(*options));
   // 3. If Type(item) is Object, then
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. If item has an [[InitializedTemporalYearMonth]] internal slot, then
     // i. Return item.
     if (IsJSTemporalPlainYearMonth(*item_obj)) {
-      return Handle<JSTemporalPlainYearMonth>::cast(item_obj);
+      return DirectHandle<JSTemporalPlainYearMonth>::cast(item_obj);
     }
 
     // b. Let calendar be ? GetTemporalCalendarWithISODefault(item).
-    Handle<JSReceiver> calendar;
+    DirectHandle<JSReceiver> calendar;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, calendar,
         GetTemporalCalendarWithISODefault(isolate, item, method_name),
         JSTemporalPlainYearMonth);
     // c. Let fieldNames be ? CalendarFields(calendar, « "month", "monthCode",
     // "year" »).
-    Handle<FixedArray> field_names = MonthMonthCodeYearInFixedArray(isolate);
+    DirectHandle<FixedArray> field_names = MonthMonthCodeYearInFixedArray(isolate);
     ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                                CalendarFields(isolate, calendar, field_names),
                                JSTemporalPlainYearMonth);
     // d. Let fields be ? PrepareTemporalFields(item, fieldNames, «»).
-    Handle<JSReceiver> fields;
+    DirectHandle<JSReceiver> fields;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, fields,
                                PrepareTemporalFields(isolate, item, field_names,
                                                      RequiredFields::kNone),
@@ -14019,9 +14019,9 @@ MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
   // 4. Perform ? ToTemporalOverflow(options).
   MAYBE_RETURN_ON_EXCEPTION_VALUE(
       isolate, ToTemporalOverflow(isolate, options, method_name),
-      Handle<JSTemporalPlainYearMonth>());
+      DirectHandle<JSTemporalPlainYearMonth>());
   // 5. Let string be ? ToString(item).
-  Handle<String> string;
+  DirectHandle<String> string;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
                              Object::ToString(isolate, item_obj),
                              JSTemporalPlainYearMonth);
@@ -14029,16 +14029,16 @@ MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
   DateRecordWithCalendar result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result, ParseTemporalYearMonthString(isolate, string),
-      Handle<JSTemporalPlainYearMonth>());
+      DirectHandle<JSTemporalPlainYearMonth>());
   // 7. Let calendar be ? ToTemporalCalendarWithISODefault(result.[[Calendar]]).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, result.calendar, method_name),
       JSTemporalPlainYearMonth);
   // 8. Set result to ? CreateTemporalYearMonth(result.[[Year]],
   // result.[[Month]], calendar, result.[[Day]]).
-  Handle<JSTemporalPlainYearMonth> created_result;
+  DirectHandle<JSTemporalPlainYearMonth> created_result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, created_result,
       CreateTemporalYearMonth(isolate, result.date.year, result.date.month,
@@ -14051,8 +14051,8 @@ MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
   return YearMonthFromFields(isolate, calendar, created_result);
 }
 
-MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
-    Isolate* isolate, Handle<Object> item_obj, const char* method_name) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
+    Isolate* isolate, DirectHandle<Object> item_obj, const char* method_name) {
   // 1. If options is not present, set options to undefined.
   return ToTemporalYearMonth(
       isolate, item_obj, isolate->factory()->undefined_value(), method_name);
@@ -14061,11 +14061,11 @@ MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
 }  // namespace
 
 // #sec-temporal.plainyearmonth.from
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::From(
-    Isolate* isolate, Handle<Object> item, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::From(
+    Isolate* isolate, DirectHandle<Object> item, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainYearMonth.from";
   // 1. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainYearMonth);
@@ -14075,11 +14075,11 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::From(
     // a. Perform ? ToTemporalOverflow(options).
     MAYBE_RETURN_ON_EXCEPTION_VALUE(
         isolate, ToTemporalOverflow(isolate, options, method_name),
-        Handle<JSTemporalPlainYearMonth>());
+        DirectHandle<JSTemporalPlainYearMonth>());
     // b. Return ? CreateTemporalYearMonth(item.[[ISOYear]], item.[[ISOMonth]],
     // item.[[Calendar]], item.[[ISODay]]).
-    Handle<JSTemporalPlainYearMonth> year_month =
-        Handle<JSTemporalPlainYearMonth>::cast(item);
+    DirectHandle<JSTemporalPlainYearMonth> year_month =
+        DirectHandle<JSTemporalPlainYearMonth>::cast(item);
     return CreateTemporalYearMonth(
         isolate, year_month->iso_year(), year_month->iso_month(),
         handle(year_month->calendar(), isolate), year_month->iso_day());
@@ -14089,16 +14089,16 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::From(
 }
 
 // #sec-temporal.plainyearmonth.compare
-MaybeHandle<Smi> JSTemporalPlainYearMonth::Compare(Isolate* isolate,
-                                                   Handle<Object> one_obj,
-                                                   Handle<Object> two_obj) {
+MaybeDirectHandle<Smi> JSTemporalPlainYearMonth::Compare(Isolate* isolate,
+                                                   DirectHandle<Object> one_obj,
+                                                   DirectHandle<Object> two_obj) {
   const char* method_name = "Temporal.PlainYearMonth.compare";
   // 1. Set one to ? ToTemporalYearMonth(one).
-  Handle<JSTemporalPlainYearMonth> one;
+  DirectHandle<JSTemporalPlainYearMonth> one;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, one, ToTemporalYearMonth(isolate, one_obj, method_name), Smi);
   // 2. Set two to ? ToTemporalYearMonth(two).
-  Handle<JSTemporalPlainYearMonth> two;
+  DirectHandle<JSTemporalPlainYearMonth> two;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, two, ToTemporalYearMonth(isolate, two_obj, method_name), Smi);
   // 3. Return 𝔽(! CompareISODate(one.[[ISOYear]], one.[[ISOMonth]],
@@ -14110,14 +14110,14 @@ MaybeHandle<Smi> JSTemporalPlainYearMonth::Compare(Isolate* isolate,
 }
 
 // #sec-temporal.plainyearmonth.prototype.equals
-MaybeHandle<Oddball> JSTemporalPlainYearMonth::Equals(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
-    Handle<Object> other_obj) {
+MaybeDirectHandle<Oddball> JSTemporalPlainYearMonth::Equals(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
+    DirectHandle<Object> other_obj) {
   // 1. Let yearMonth be the this value.
   // 2. Perform ? RequireInternalSlot(yearMonth,
   // [[InitializedTemporalYearMonth]]).
   // 3. Set other to ? ToTemporalYearMonth(other).
-  Handle<JSTemporalPlainYearMonth> other;
+  DirectHandle<JSTemporalPlainYearMonth> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other,
       ToTemporalYearMonth(isolate, other_obj,
@@ -14134,17 +14134,17 @@ MaybeHandle<Oddball> JSTemporalPlainYearMonth::Equals(
     return isolate->factory()->false_value();
   // 7. Return ? CalendarEquals(yearMonth.[[Calendar]], other.[[Calendar]]).
   return CalendarEquals(isolate,
-                        Handle<JSReceiver>(year_month->calendar(), isolate),
-                        Handle<JSReceiver>(other->calendar(), isolate));
+                        DirectHandle<JSReceiver>(year_month->calendar(), isolate),
+                        DirectHandle<JSReceiver>(other->calendar(), isolate));
 }
 
 namespace {
 
-MaybeHandle<JSTemporalPlainYearMonth>
+MaybeDirectHandle<JSTemporalPlainYearMonth>
 AddDurationToOrSubtractDurationFromPlainYearMonth(
     Isolate* isolate, Arithmetic operation,
-    Handle<JSTemporalPlainYearMonth> year_month,
-    Handle<Object> temporal_duration_like, Handle<Object> options_obj,
+    DirectHandle<JSTemporalPlainYearMonth> year_month,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options_obj,
     const char* method_name) {
   // 1. Let duration be ? ToTemporalDurationRecord(temporalDurationLike).
   DurationRecord duration;
@@ -14152,7 +14152,7 @@ AddDurationToOrSubtractDurationFromPlainYearMonth(
       isolate, duration,
       temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
                                          method_name),
-      Handle<JSTemporalPlainYearMonth>());
+      DirectHandle<JSTemporalPlainYearMonth>());
 
   // 2. If operation is subtract, then
   if (operation == Arithmetic::kSubtract) {
@@ -14167,24 +14167,24 @@ AddDurationToOrSubtractDurationFromPlainYearMonth(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, balance_result,
       BalanceDuration(isolate, Unit::kDay, duration.time_duration, method_name),
-      Handle<JSTemporalPlainYearMonth>());
+      DirectHandle<JSTemporalPlainYearMonth>());
   // 4. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainYearMonth);
   // 5. Let calendar be yearMonth.[[Calendar]].
-  Handle<JSReceiver> calendar(year_month->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(year_month->calendar(), isolate);
 
   // 6. Let fieldNames be ? CalendarFields(calendar, « "monthCode", "year" »).
   Factory* factory = isolate->factory();
-  Handle<FixedArray> field_names = MonthCodeYearInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = MonthCodeYearInFixedArray(isolate);
   ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                              CalendarFields(isolate, calendar, field_names),
                              JSTemporalPlainYearMonth);
 
   // 7. Let fields be ? PrepareTemporalFields(yearMonth, fieldNames, «»).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       PrepareTemporalFields(isolate, year_month, field_names,
@@ -14200,10 +14200,10 @@ AddDurationToOrSubtractDurationFromPlainYearMonth(
                              {balance_result.days, 0, 0, 0, 0, 0, 0}});
 
   // 9. If sign < 0, then
-  Handle<Object> day;
+  DirectHandle<Object> day;
   if (sign < 0) {
     // a. Let dayFromCalendar be ? CalendarDaysInMonth(calendar, yearMonth).
-    Handle<Object> day_from_calendar;
+    DirectHandle<Object> day_from_calendar;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, day_from_calendar,
         temporal::CalendarDaysInMonth(isolate, calendar, year_month),
@@ -14224,7 +14224,7 @@ AddDurationToOrSubtractDurationFromPlainYearMonth(
             .FromJust());
 
   // 12. Let date be ? CalendarDateFromFields(calendar, fields).
-  Handle<JSTemporalPlainDate> date;
+  DirectHandle<JSTemporalPlainDate> date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date,
       FromFields<JSTemporalPlainDate>(
@@ -14236,14 +14236,14 @@ AddDurationToOrSubtractDurationFromPlainYearMonth(
   // 13. Let durationToAdd be ! CreateTemporalDuration(duration.[[Years]],
   // duration.[[Months]], duration.[[Weeks]], balanceResult.[[Days]], 0, 0, 0,
   // 0, 0, 0).
-  Handle<JSTemporalDuration> duration_to_add =
+  DirectHandle<JSTemporalDuration> duration_to_add =
       CreateTemporalDuration(isolate, {duration.years,
                                        duration.months,
                                        duration.weeks,
                                        {balance_result.days, 0, 0, 0, 0, 0, 0}})
           .ToHandleChecked();
   // 14. Let optionsCopy be OrdinaryObjectCreate(null).
-  Handle<JSReceiver> options_copy =
+  DirectHandle<JSReceiver> options_copy =
       isolate->factory()->NewJSObjectWithNullProto();
 
   // 15. Let entries be ? EnumerableOwnPropertyNames(options, key+value).
@@ -14256,18 +14256,18 @@ AddDurationToOrSubtractDurationFromPlainYearMonth(
       JSReceiver::SetOrCopyDataProperties(
           isolate, options_copy, options,
           PropertiesEnumerationMode::kEnumerationOrder, nullptr, false),
-      Handle<JSTemporalPlainYearMonth>());
+      DirectHandle<JSTemporalPlainYearMonth>());
 
   // 17. Let addedDate be ? CalendarDateAdd(calendar, date, durationToAdd,
   // options).
-  Handle<JSTemporalPlainDate> added_date;
+  DirectHandle<JSTemporalPlainDate> added_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, added_date,
       CalendarDateAdd(isolate, calendar, date, duration_to_add, options),
       JSTemporalPlainYearMonth);
   // 18. Let addedDateFields be ? PrepareTemporalFields(addedDate, fieldNames,
   // «»).
-  Handle<JSReceiver> added_date_fields;
+  DirectHandle<JSReceiver> added_date_fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, added_date_fields,
       PrepareTemporalFields(isolate, added_date, field_names,
@@ -14284,18 +14284,18 @@ AddDurationToOrSubtractDurationFromPlainYearMonth(
 }  // namespace
 
 // #sec-temporal.plainyearmonth.prototype.add
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Add(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
-    Handle<Object> temporal_duration_like, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Add(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options) {
   return AddDurationToOrSubtractDurationFromPlainYearMonth(
       isolate, Arithmetic::kAdd, year_month, temporal_duration_like, options,
       "Temporal.PlainYearMonth.prototype.add");
 }
 
 // #sec-temporal.plainyearmonth.prototype.subtract
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Subtract(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
-    Handle<Object> temporal_duration_like, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Subtract(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options) {
   return AddDurationToOrSubtractDurationFromPlainYearMonth(
       isolate, Arithmetic::kSubtract, year_month, temporal_duration_like,
       options, "Temporal.PlainYearMonth.prototype.subtract");
@@ -14303,20 +14303,20 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Subtract(
 
 namespace {
 // #sec-temporal-differencetemporalplandyearmonth
-MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
+MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
     Isolate* isolate, TimePreposition operation,
-    Handle<JSTemporalPlainYearMonth> year_month, Handle<Object> other_obj,
-    Handle<Object> options, const char* method_name) {
+    DirectHandle<JSTemporalPlainYearMonth> year_month, DirectHandle<Object> other_obj,
+    DirectHandle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == TimePreposition::kSince ? -1 : 1;
   // 2. Set other to ? ToTemporalDateTime(other).
-  Handle<JSTemporalPlainYearMonth> other;
+  DirectHandle<JSTemporalPlainYearMonth> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other, ToTemporalYearMonth(isolate, other_obj, method_name),
       JSTemporalDuration);
   // 3. Let calendar be yearMonth.[[Calendar]].
-  Handle<JSReceiver> calendar(year_month->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(year_month->calendar(), isolate);
 
   // 4. If ? CalendarEquals(calendar, other.[[Calendar]]) is false, throw a
   // RangeError exception.
@@ -14324,7 +14324,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, calendar_equals,
       CalendarEqualsBool(isolate, calendar, handle(other->calendar(), isolate)),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   if (!calendar_equals) {
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
                     JSTemporalDuration);
@@ -14338,36 +14338,36 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
       GetDifferenceSettings(isolate, operation, options, UnitGroup::kDate,
                             DisallowedUnitsInDifferenceSettings::kWeekAndDay,
                             Unit::kMonth, Unit::kYear, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 6. Let fieldNames be ? CalendarFields(calendar, « "monthCode", "year" »).
   Factory* factory = isolate->factory();
-  Handle<FixedArray> field_names = MonthCodeYearInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = MonthCodeYearInFixedArray(isolate);
   ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                              CalendarFields(isolate, calendar, field_names),
                              JSTemporalDuration);
 
   // 7. Let otherFields be ? PrepareTemporalFields(other, fieldNames, «»).
-  Handle<JSReceiver> other_fields;
+  DirectHandle<JSReceiver> other_fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other_fields,
       PrepareTemporalFields(isolate, other, field_names, RequiredFields::kNone),
       JSTemporalDuration);
   // 8. Perform ! CreateDataPropertyOrThrow(otherFields, "day", 1𝔽).
-  Handle<Object> one = handle(Smi::FromInt(1), isolate);
+  DirectHandle<Object> one = handle(Smi::FromInt(1), isolate);
   CHECK(JSReceiver::CreateDataProperty(isolate, other_fields,
                                        factory->day_string(), one,
                                        Just(kThrowOnError))
             .FromJust());
   // 9. Let otherDate be ? CalendarDateFromFields(calendar, otherFields).
   //  DateFromFields(Isolate* isolate,
-  Handle<JSTemporalPlainDate> other_date;
+  DirectHandle<JSTemporalPlainDate> other_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other_date,
       DateFromFields(isolate, calendar, other_fields,
                      isolate->factory()->undefined_value()),
       JSTemporalDuration);
   // 10. Let thisFields be ? PrepareTemporalFields(yearMonth, fieldNames, «»).
-  Handle<JSReceiver> this_fields;
+  DirectHandle<JSReceiver> this_fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, this_fields,
       PrepareTemporalFields(isolate, year_month, field_names,
@@ -14379,7 +14379,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
                                        Just(kThrowOnError))
             .FromJust());
   // 12. Let thisDate be ? CalendarDateFromFields(calendar, thisFields).
-  Handle<JSTemporalPlainDate> this_date;
+  DirectHandle<JSTemporalPlainDate> this_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, this_date,
       DateFromFields(isolate, calendar, this_fields,
@@ -14387,14 +14387,14 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
       JSTemporalDuration);
   // 13. Let untilOptions be ? MergeLargestUnitOption(settings.[[Options]],
   // settings.[[LargestUnit]]).
-  Handle<JSReceiver> until_options;
+  DirectHandle<JSReceiver> until_options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, until_options,
       MergeLargestUnitOption(isolate, settings.options, settings.largest_unit),
       JSTemporalDuration);
   // 14. Let result be ? CalendarDateUntil(calendar, thisDate, otherDate,
   // untilOptions).
-  Handle<JSTemporalDuration> result;
+  DirectHandle<JSTemporalDuration> result;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
                              CalendarDateUntil(isolate, calendar, this_date,
                                                other_date, until_options),
@@ -14418,7 +14418,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
                        {0, 0, 0, 0, 0, 0, 0}},
                       settings.rounding_increment, settings.smallest_unit,
                       settings.rounding_mode, this_date, method_name),
-        Handle<JSTemporalDuration>());
+        DirectHandle<JSTemporalDuration>());
     // 16. Return ! CreateTemporalDuration(sign × result.[[Years]], sign ×
     // result.[[Months]], 0, 0, 0, 0, 0, 0, 0, 0).
     return CreateTemporalDuration(isolate, {round_result.record.years * sign,
@@ -14440,9 +14440,9 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainYearMonth(
 }  // namespace
 
 // #sec-temporal.plainyearmonth.prototype.until
-MaybeHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Until(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> handle,
-    Handle<Object> other, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Until(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> handle,
+    DirectHandle<Object> other, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainYearMonth(
       isolate, TimePreposition::kUntil, handle, other, options,
@@ -14450,9 +14450,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Until(
 }
 
 // #sec-temporal.plainyearmonth.prototype.since
-MaybeHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Since(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> handle,
-    Handle<Object> other, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Since(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> handle,
+    DirectHandle<Object> other, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainYearMonth(
       isolate, TimePreposition::kSince, handle, other, options,
@@ -14460,12 +14460,12 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainYearMonth::Since(
 }
 
 // #sec-temporal.plainyearmonth.prototype.with
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::With(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> temporal_year_month,
-    Handle<Object> temporal_year_month_like_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::With(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> temporal_year_month,
+    DirectHandle<Object> temporal_year_month_like_obj, DirectHandle<Object> options_obj) {
   // 6. Let fieldNames be ? CalendarFields(calendar, « "month", "monthCode",
   // "year" »).
-  Handle<FixedArray> field_names = MonthMonthCodeYearInFixedArray(isolate);
+  DirectHandle<FixedArray> field_names = MonthMonthCodeYearInFixedArray(isolate);
   return PlainDateOrYearMonthOrMonthDayWith<JSTemporalPlainYearMonth,
                                             YearMonthFromFields>(
       isolate, temporal_year_month, temporal_year_month_like_obj, options_obj,
@@ -14473,9 +14473,9 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::With(
 }
 
 // #sec-temporal.plainyearmonth.prototype.toplaindate
-MaybeHandle<JSTemporalPlainDate> JSTemporalPlainYearMonth::ToPlainDate(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
-    Handle<Object> item_obj) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalPlainYearMonth::ToPlainDate(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
+    DirectHandle<Object> item_obj) {
   Factory* factory = isolate->factory();
   // 5. Let receiverFieldNames be ? CalendarFields(calendar, « "monthCode",
   // "year" »).
@@ -14486,20 +14486,20 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainYearMonth::ToPlainDate(
 }
 
 // #sec-temporal.plainyearmonth.prototype.getisofields
-MaybeHandle<JSReceiver> JSTemporalPlainYearMonth::GetISOFields(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month) {
+MaybeDirectHandle<JSReceiver> JSTemporalPlainYearMonth::GetISOFields(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month) {
   Factory* factory = isolate->factory();
   // 1. Let yearMonth be the this value.
   // 2. Perform ? RequireInternalSlot(yearMonth,
   // [[InitializedTemporalYearMonth]]).
   // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
-  Handle<JSObject> fields =
+  DirectHandle<JSObject> fields =
       isolate->factory()->NewJSObject(isolate->object_function());
   // 4. Perform ! CreateDataPropertyOrThrow(fields, "calendar",
   // yearMonth.[[Calendar]]).
   CHECK(JSReceiver::CreateDataProperty(
             isolate, fields, factory->calendar_string(),
-            Handle<JSReceiver>(year_month->calendar(), isolate),
+            DirectHandle<JSReceiver>(year_month->calendar(), isolate),
             Just(kThrowOnError))
             .FromJust());
   // 5. Perform ! CreateDataPropertyOrThrow(fields, "isoDay",
@@ -14516,24 +14516,24 @@ MaybeHandle<JSReceiver> JSTemporalPlainYearMonth::GetISOFields(
 }
 
 // #sec-temporal.plainyearmonth.prototype.tojson
-MaybeHandle<String> JSTemporalPlainYearMonth::ToJSON(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month) {
+MaybeDirectHandle<String> JSTemporalPlainYearMonth::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month) {
   return TemporalYearMonthToString(isolate, year_month, ShowCalendar::kAuto);
 }
 
 // #sec-temporal.plainyearmonth.prototype.tostring
-MaybeHandle<String> JSTemporalPlainYearMonth::ToString(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
-    Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainYearMonth::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
+    DirectHandle<Object> options) {
   return TemporalToString<JSTemporalPlainYearMonth, TemporalYearMonthToString>(
       isolate, year_month, options,
       "Temporal.PlainYearMonth.prototype.toString");
 }
 
 // #sec-temporal.plainyearmonth.prototype.tolocalestring
-MaybeHandle<String> JSTemporalPlainYearMonth::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
-    Handle<Object> locales, Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainYearMonth::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainYearMonth> year_month,
+    DirectHandle<Object> locales, DirectHandle<Object> options) {
 #ifdef V8_INTL_SUPPORT
   return JSDateTimeFormat::TemporalToLocaleString(
       isolate, year_month, locales, options,
@@ -14544,11 +14544,11 @@ MaybeHandle<String> JSTemporalPlainYearMonth::ToLocaleString(
 }
 
 // #sec-temporal-plaintime-constructor
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> hour_obj, Handle<Object> minute_obj,
-    Handle<Object> second_obj, Handle<Object> millisecond_obj,
-    Handle<Object> microsecond_obj, Handle<Object> nanosecond_obj) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> hour_obj, DirectHandle<Object> minute_obj,
+    DirectHandle<Object> second_obj, DirectHandle<Object> millisecond_obj,
+    DirectHandle<Object> microsecond_obj, DirectHandle<Object> nanosecond_obj) {
   const char* method_name = "Temporal.PlainTime";
   // 1. If NewTarget is undefined, then
   // a. Throw a TypeError exception.
@@ -14576,9 +14576,9 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Constructor(
 }
 
 // #sec-temporal.plaintime.prototype.tozoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> item_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> item_obj) {
   const char* method_name = "Temporal.PlainTime.prototype.toZonedDateTime";
   Factory* factory = isolate->factory();
   // 1. Let temporalTime be the this value.
@@ -14590,9 +14590,9 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalZonedDateTime);
   }
-  Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+  DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
   // 4. Let temporalDateLike be ? Get(item, "plainDate").
-  Handle<Object> temporal_date_like;
+  DirectHandle<Object> temporal_date_like;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_like,
       JSReceiver::GetProperty(isolate, item, factory->plainDate_string()),
@@ -14604,13 +14604,13 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
                     JSTemporalZonedDateTime);
   }
   // 6. Let temporalDate be ? ToTemporalDate(temporalDateLike).
-  Handle<JSTemporalPlainDate> temporal_date;
+  DirectHandle<JSTemporalPlainDate> temporal_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date,
       ToTemporalDate(isolate, temporal_date_like, method_name),
       JSTemporalZonedDateTime);
   // 7. Let temporalTimeZoneLike be ? Get(item, "timeZone").
-  Handle<Object> temporal_time_zone_like;
+  DirectHandle<Object> temporal_time_zone_like;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_time_zone_like,
       JSReceiver::GetProperty(isolate, item, factory->timeZone_string()),
@@ -14622,7 +14622,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
                     JSTemporalZonedDateTime);
   }
   // 9. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone,
                              temporal::ToTemporalTimeZone(
                                  isolate, temporal_time_zone_like, method_name),
@@ -14633,8 +14633,8 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
   // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
   // temporalTime.[[ISOMillisecond]], temporalTime.[[ISOMicrosecond]],
   // temporalTime.[[ISONanosecond]], temporalDate.[[Calendar]]).
-  Handle<JSReceiver> calendar(temporal_date->calendar(), isolate);
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSReceiver> calendar(temporal_date->calendar(), isolate);
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       temporal::CreateTemporalDateTime(
@@ -14648,7 +14648,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
       JSTemporalZonedDateTime);
   // 11. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone,
   // temporalDateTime, "compatible").
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, temporal_date_time,
@@ -14697,17 +14697,17 @@ int32_t CompareTemporalTime(const TimeRecord& time1, const TimeRecord& time2) {
 }  // namespace
 
 // #sec-temporal.plaintime.compare
-MaybeHandle<Smi> JSTemporalPlainTime::Compare(Isolate* isolate,
-                                              Handle<Object> one_obj,
-                                              Handle<Object> two_obj) {
+MaybeDirectHandle<Smi> JSTemporalPlainTime::Compare(Isolate* isolate,
+                                              DirectHandle<Object> one_obj,
+                                              DirectHandle<Object> two_obj) {
   const char* method_name = "Temporal.PainTime.compare";
   // 1. Set one to ? ToTemporalTime(one).
-  Handle<JSTemporalPlainTime> one;
+  DirectHandle<JSTemporalPlainTime> one;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, one, temporal::ToTemporalTime(isolate, one_obj, method_name),
       Smi);
   // 2. Set two to ? ToTemporalTime(two).
-  Handle<JSTemporalPlainTime> two;
+  DirectHandle<JSTemporalPlainTime> two;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, two, temporal::ToTemporalTime(isolate, two_obj, method_name),
       Smi);
@@ -14727,14 +14727,14 @@ MaybeHandle<Smi> JSTemporalPlainTime::Compare(Isolate* isolate,
 }
 
 // #sec-temporal.plaintime.prototype.equals
-MaybeHandle<Oddball> JSTemporalPlainTime::Equals(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> other_obj) {
+MaybeDirectHandle<Oddball> JSTemporalPlainTime::Equals(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> other_obj) {
   // 1. Let temporalTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalTime,
   // [[InitializedTemporalTime]]).
   // 3. Set other to ? ToTemporalTime(other).
-  Handle<JSTemporalPlainTime> other;
+  DirectHandle<JSTemporalPlainTime> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other,
       temporal::ToTemporalTime(isolate, other_obj,
@@ -14800,9 +14800,9 @@ Maximum MaximumTemporalDurationRoundingIncrement(Unit unit) {
 }  // namespace
 
 // #sec-temporal.plaintime.prototype.round
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> round_to_obj) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> round_to_obj) {
   const char* method_name = "Temporal.PlainTime.prototype.round";
   Factory* factory = isolate->factory();
   // 1. Let temporalTime be the this value.
@@ -14815,11 +14815,11 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
                     JSTemporalPlainTime);
   }
 
-  Handle<JSReceiver> round_to;
+  DirectHandle<JSReceiver> round_to;
   // 4. If Type(roundTo) is String, then
   if (IsString(*round_to_obj)) {
     // a. Let paramString be roundTo.
-    Handle<String> param_string = Handle<String>::cast(round_to_obj);
+    DirectHandle<String> param_string = DirectHandle<String>::cast(round_to_obj);
     // b. Set roundTo to ! OrdinaryObjectCreate(null).
     round_to = factory->NewJSObjectWithNullProto();
     // c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
@@ -14842,7 +14842,7 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
       isolate, smallest_unit,
       GetTemporalUnit(isolate, round_to, "smallestUnit", UnitGroup::kTime,
                       Unit::kNotPresent, true, method_name),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
 
   // 7. Let roundingMode be ? ToTemporalRoundingMode(roundTo, "halfExpand").
   RoundingMode rounding_mode;
@@ -14850,7 +14850,7 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, round_to, RoundingMode::kHalfExpand,
                              method_name),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
 
   // 8. Let maximum be ! MaximumTemporalDurationRoundingIncrement(smallestUnit).
   Maximum maximum = MaximumTemporalDurationRoundingIncrement(smallest_unit);
@@ -14862,7 +14862,7 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
       isolate, rounding_increment,
       ToTemporalRoundingIncrement(isolate, round_to, maximum.value,
                                   maximum.defined, false),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
 
   // 12. Let result be ! RoundTime(temporalTime.[[ISOHour]],
   // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
@@ -14882,9 +14882,9 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
 }
 
 // #sec-temporal.plaintime.prototype.with
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> temporal_time_like_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> temporal_time_like_obj, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainTime.prototype.with";
   // 1. Let temporalTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalTime,
@@ -14895,11 +14895,11 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalPlainTime);
   }
-  Handle<JSReceiver> temporal_time_like =
-      Handle<JSReceiver>::cast(temporal_time_like_obj);
+  DirectHandle<JSReceiver> temporal_time_like =
+      DirectHandle<JSReceiver>::cast(temporal_time_like_obj);
   // 4. Perform ? RejectObjectWithCalendarOrTimeZone(temporalTimeLike).
   MAYBE_RETURN(RejectObjectWithCalendarOrTimeZone(isolate, temporal_time_like),
-               Handle<JSTemporalPlainTime>());
+               DirectHandle<JSTemporalPlainTime>());
   // 5. Let partialTime be ? ToPartialTime(temporalTimeLike).
   TimeRecord result;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -14910,10 +14910,10 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
            temporal_time->iso_second(), temporal_time->iso_millisecond(),
            temporal_time->iso_microsecond(), temporal_time->iso_nanosecond()},
           method_name),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
 
   // 6. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainTime);
@@ -14921,13 +14921,13 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
   ShowOverflow overflow;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
 
   // 20. Let result be ? RegulateTime(hour, minute, second, millisecond,
   // microsecond, nanosecond, overflow).
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, result, temporal::RegulateTime(isolate, result, overflow),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
   // 25. Return ? CreateTemporalTime(result.[[Hour]], result.[[Minute]],
   // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
   // result.[[Nanosecond]]).
@@ -14935,13 +14935,13 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
 }
 
 // #sec-temporal.now.plaintimeiso
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
+    Isolate* isolate, DirectHandle<Object> temporal_time_zone_like) {
   const char* method_name = "Temporal.Now.plainTimeISO";
   // 1. Let calendar be ! GetISO8601Calendar().
-  Handle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
   // 2. Let dateTime be ? SystemDateTime(temporalTimeZoneLike, calendar).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time,
       SystemDateTime(isolate, temporal_time_zone_like, calendar, method_name),
@@ -14959,11 +14959,11 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
 }
 
 // #sec-temporal.plaintime.from
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
-    Isolate* isolate, Handle<Object> item_obj, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
+    Isolate* isolate, DirectHandle<Object> item_obj, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainTime.from";
   // 1. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalPlainTime);
@@ -14971,15 +14971,15 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
   ShowOverflow overflow;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, overflow, ToTemporalOverflow(isolate, options, method_name),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
   // 3. If Type(item) is Object and item has an [[InitializedTemporalTime]]
   // internal slot, then
   if (IsJSTemporalPlainTime(*item_obj)) {
     // a. Return ? CreateTemporalTime(item.[[ISOHour]], item.[[ISOMinute]],
     // item.[[ISOSecond]], item.[[ISOMillisecond]], item.[[ISOMicrosecond]],
     // item.[[ISONanosecond]]).
-    Handle<JSTemporalPlainTime> item =
-        Handle<JSTemporalPlainTime>::cast(item_obj);
+    DirectHandle<JSTemporalPlainTime> item =
+        DirectHandle<JSTemporalPlainTime>::cast(item_obj);
     return CreateTemporalTime(
         isolate, {item->iso_hour(), item->iso_minute(), item->iso_second(),
                   item->iso_millisecond(), item->iso_microsecond(),
@@ -14990,14 +14990,14 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
 }
 
 // #sec-temporal.plaintime.prototype.toplaindatetime
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> temporal_date_like) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> temporal_date_like) {
   // 1. Let temporalTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalTime,
   // [[InitializedTemporalTime]]).
   // 3. Set temporalDate to ? ToTemporalDate(temporalDate).
-  Handle<JSTemporalPlainDate> temporal_date;
+  DirectHandle<JSTemporalPlainDate> temporal_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date,
       ToTemporalDate(isolate, temporal_date_like,
@@ -15022,10 +15022,10 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
 namespace {
 
 // #sec-temporal-adddurationtoorsubtractdurationfromplaintime
-MaybeHandle<JSTemporalPlainTime> AddDurationToOrSubtractDurationFromPlainTime(
+MaybeDirectHandle<JSTemporalPlainTime> AddDurationToOrSubtractDurationFromPlainTime(
     Isolate* isolate, Arithmetic operation,
-    Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> temporal_duration_like, const char* method_name) {
+    DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> temporal_duration_like, const char* method_name) {
   // 1. If operation is subtract, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == Arithmetic::kSubtract ? -1.0 : 1.0;
   // 2. Let duration be ? ToTemporalDurationRecord(temporalDurationLike).
@@ -15034,7 +15034,7 @@ MaybeHandle<JSTemporalPlainTime> AddDurationToOrSubtractDurationFromPlainTime(
       isolate, duration,
       temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
                                          method_name),
-      Handle<JSTemporalPlainTime>());
+      DirectHandle<JSTemporalPlainTime>());
   TimeDurationRecord& time_duration = duration.time_duration;
 
   // 3. Let result be ! AddTime(temporalTime.[[ISOHour]],
@@ -15065,18 +15065,18 @@ MaybeHandle<JSTemporalPlainTime> AddDurationToOrSubtractDurationFromPlainTime(
 }  // namespace
 
 // #sec-temporal.plaintime.prototype.add
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Add(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> temporal_duration_like) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::Add(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> temporal_duration_like) {
   return AddDurationToOrSubtractDurationFromPlainTime(
       isolate, Arithmetic::kAdd, temporal_time, temporal_duration_like,
       "Temporal.PlainTime.prototype.add");
 }
 
 // #sec-temporal.plaintime.prototype.subtract
-MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Subtract(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> temporal_duration_like) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalPlainTime::Subtract(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> temporal_duration_like) {
   return AddDurationToOrSubtractDurationFromPlainTime(
       isolate, Arithmetic::kSubtract, temporal_time, temporal_duration_like,
       "Temporal.PlainTime.prototype.subtract");
@@ -15084,15 +15084,15 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Subtract(
 
 namespace {
 // #sec-temporal-differencetemporalplantime
-MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainTime(
+MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalPlainTime(
     Isolate* isolate, TimePreposition operation,
-    Handle<JSTemporalPlainTime> temporal_time, Handle<Object> other_obj,
-    Handle<Object> options, const char* method_name) {
+    DirectHandle<JSTemporalPlainTime> temporal_time, DirectHandle<Object> other_obj,
+    DirectHandle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == TimePreposition::kSince ? -1 : 1;
   // 2. Set other to ? ToTemporalDate(other).
-  Handle<JSTemporalPlainTime> other;
+  DirectHandle<JSTemporalPlainTime> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other, temporal::ToTemporalTime(isolate, other_obj, method_name),
       JSTemporalDuration);
@@ -15105,7 +15105,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainTime(
       GetDifferenceSettings(isolate, operation, options, UnitGroup::kTime,
                             DisallowedUnitsInDifferenceSettings::kNone,
                             Unit::kNanosecond, Unit::kHour, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 4. Let result be ! DifferenceTime(temporalTime.[[ISOHour]],
   // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
   // temporalTime.[[ISOMillisecond]], temporalTime.[[ISOMicrosecond]],
@@ -15161,9 +15161,9 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalPlainTime(
 }  // namespace
 
 // #sec-temporal.plaintime.prototype.until
-MaybeHandle<JSTemporalDuration> JSTemporalPlainTime::Until(
-    Isolate* isolate, Handle<JSTemporalPlainTime> handle, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainTime::Until(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> handle, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainTime(isolate, TimePreposition::kUntil, handle,
                                      other, options,
@@ -15171,9 +15171,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainTime::Until(
 }
 
 // #sec-temporal.plaintime.prototype.since
-MaybeHandle<JSTemporalDuration> JSTemporalPlainTime::Since(
-    Isolate* isolate, Handle<JSTemporalPlainTime> handle, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalPlainTime::Since(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> handle, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalPlainTime(isolate, TimePreposition::kSince, handle,
                                      other, options,
@@ -15181,18 +15181,18 @@ MaybeHandle<JSTemporalDuration> JSTemporalPlainTime::Since(
 }
 
 // #sec-temporal.plaintime.prototype.getisofields
-MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time) {
+MaybeDirectHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time) {
   Factory* factory = isolate->factory();
   // 1. Let temporalTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalTime,
   // [[InitializedTemporalTime]]).
   // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
-  Handle<JSObject> fields =
+  DirectHandle<JSObject> fields =
       isolate->factory()->NewJSObject(isolate->object_function());
   // 4. Perform ! CreateDataPropertyOrThrow(fields, "calendar",
   // temporalTime.[[Calendar]]).
-  Handle<JSTemporalCalendar> iso8601_calendar =
+  DirectHandle<JSTemporalCalendar> iso8601_calendar =
       temporal::GetISO8601Calendar(isolate);
   CHECK(JSReceiver::CreateDataProperty(isolate, fields,
                                        factory->calendar_string(),
@@ -15222,15 +15222,15 @@ MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
 }
 
 // #sec-temporal.plaintime.prototype.tojson
-MaybeHandle<String> JSTemporalPlainTime::ToJSON(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time) {
+MaybeDirectHandle<String> JSTemporalPlainTime::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time) {
   return TemporalTimeToString(isolate, temporal_time, Precision::kAuto);
 }
 
 // #sup-temporal.plaintime.prototype.tolocalestring
-MaybeHandle<String> JSTemporalPlainTime::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> locales, Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalPlainTime::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> locales, DirectHandle<Object> options) {
 #ifdef V8_INTL_SUPPORT
   return JSDateTimeFormat::TemporalToLocaleString(
       isolate, temporal_time, locales, options,
@@ -15332,14 +15332,14 @@ double ApplyUnsignedRoundingMode(double x, double r1, double r2,
 }
 
 // #sec-temporal-applyunsignedroundingmode
-Handle<BigInt> ApplyUnsignedRoundingMode(
-    Isolate* isolate, Handle<BigInt> num, Handle<BigInt> increment,
-    Handle<BigInt> r1, Handle<BigInt> r2,
+DirectHandle<BigInt> ApplyUnsignedRoundingMode(
+    Isolate* isolate, DirectHandle<BigInt> num, DirectHandle<BigInt> increment,
+    DirectHandle<BigInt> r1, DirectHandle<BigInt> r2,
     UnsignedRoundingMode unsigned_rounding_mode) {
   // 1. If x is equal to r1, return r1.
-  Handle<BigInt> rr1 =
+  DirectHandle<BigInt> rr1 =
       BigInt::Multiply(isolate, increment, r1).ToHandleChecked();
-  Handle<BigInt> rr2 =
+  DirectHandle<BigInt> rr2 =
       BigInt::Multiply(isolate, increment, r2).ToHandleChecked();
   if (BigInt::EqualToBigInt(*num, *rr1)) return r1;
   // 2. Assert: r1 < x < r2.
@@ -15351,9 +15351,9 @@ Handle<BigInt> ApplyUnsignedRoundingMode(
   // 5. If unsignedRoundingMode is infinity, return r2.
   if (unsigned_rounding_mode == UnsignedRoundingMode::kInfinity) return r2;
   // 6. Let d1 be x – r1.
-  Handle<BigInt> dd1 = BigInt::Subtract(isolate, num, rr1).ToHandleChecked();
+  DirectHandle<BigInt> dd1 = BigInt::Subtract(isolate, num, rr1).ToHandleChecked();
   // 7. Let d2 be r2 – x.
-  Handle<BigInt> dd2 = BigInt::Subtract(isolate, rr2, num).ToHandleChecked();
+  DirectHandle<BigInt> dd2 = BigInt::Subtract(isolate, rr2, num).ToHandleChecked();
   // 8. If d1 < d2, return r1.
   if (BigInt::CompareToBigInt(dd1, dd2) == ComparisonResult::kLessThan) {
     return r1;
@@ -15371,7 +15371,7 @@ Handle<BigInt> ApplyUnsignedRoundingMode(
   // 13. Assert: unsignedRoundingMode is half-even.
   DCHECK_EQ(unsigned_rounding_mode, UnsignedRoundingMode::kHalfEven);
   // 14. Let cardinality be (r1 / (r2 – r1)) modulo 2.
-  Handle<BigInt> cardinality =
+  DirectHandle<BigInt> cardinality =
       BigInt::Remainder(isolate, r1, BigInt::FromInt64(isolate, 2))
           .ToHandleChecked();
   // 15. If cardinality is 0, return r1.
@@ -15422,8 +15422,8 @@ double RoundNumberToIncrement(Isolate* isolate, double x, double increment,
 }
 
 // #sec-temporal-roundnumbertoincrementasifpositive
-Handle<BigInt> RoundNumberToIncrementAsIfPositive(Isolate* isolate,
-                                                  Handle<BigInt> x,
+DirectHandle<BigInt> RoundNumberToIncrementAsIfPositive(Isolate* isolate,
+                                                  DirectHandle<BigInt> x,
                                                   double increment,
                                                   RoundingMode rounding_mode) {
   TEMPORAL_ENTER_FUNC();
@@ -15434,11 +15434,11 @@ Handle<BigInt> RoundNumberToIncrementAsIfPositive(Isolate* isolate,
   UnsignedRoundingMode unsigned_rounding_mode =
       GetUnsignedRoundingMode(rounding_mode, false);
 
-  Handle<BigInt> increment_bigint =
+  DirectHandle<BigInt> increment_bigint =
       BigInt::FromNumber(isolate, isolate->factory()->NewNumber(increment))
           .ToHandleChecked();
   // 3. Let r1 be the largest integer such that r1 ≤ quotient.
-  Handle<BigInt> r1 =
+  DirectHandle<BigInt> r1 =
       BigInt::Divide(isolate, x, increment_bigint).ToHandleChecked();
 
   // Adjust for negative quotient.
@@ -15449,13 +15449,13 @@ Handle<BigInt> RoundNumberToIncrementAsIfPositive(Isolate* isolate,
   }
 
   // 4. Let r2 be the smallest integer such that r2 > quotient.
-  Handle<BigInt> r2 = BigInt::Increment(isolate, r1).ToHandleChecked();
+  DirectHandle<BigInt> r2 = BigInt::Increment(isolate, r1).ToHandleChecked();
   // 5. Let rounded be ApplyUnsignedRoundingMode(quotient, r1, r2,
   // unsignedRoundingMode).
-  Handle<BigInt> rounded = ApplyUnsignedRoundingMode(
+  DirectHandle<BigInt> rounded = ApplyUnsignedRoundingMode(
       isolate, x, increment_bigint, r1, r2, unsigned_rounding_mode);
   // 6. Return rounded × increment.
-  Handle<BigInt> result =
+  DirectHandle<BigInt> result =
       BigInt::Multiply(isolate, rounded, increment_bigint).ToHandleChecked();
   return result;
 }
@@ -15582,7 +15582,7 @@ DateTimeRecord RoundTime(Isolate* isolate, const TimeRecord& time,
 
 // #sec-temporal-tosecondsstringprecision
 Maybe<StringPrecision> ToSecondsStringPrecision(
-    Isolate* isolate, Handle<JSReceiver> normalized_options,
+    Isolate* isolate, DirectHandle<JSReceiver> normalized_options,
     const char* method_name) {
   // 1. Let smallestUnit be ? GetTemporalUnit(normalizedOptions, "smallestUnit",
   // time, undefined).
@@ -15634,7 +15634,7 @@ Maybe<StringPrecision> ToSecondsStringPrecision(
   DCHECK(smallest_unit == Unit::kNotPresent);
   // 9. Let fractionalDigitsVal be ? Get(normalizedOptions,
   // "fractionalSecondDigits").
-  Handle<Object> fractional_digits_val;
+  DirectHandle<Object> fractional_digits_val;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, fractional_digits_val,
       JSReceiver::GetProperty(isolate, normalized_options,
@@ -15647,7 +15647,7 @@ Maybe<StringPrecision> ToSecondsStringPrecision(
     if (!IsUndefined(*fractional_digits_val)) {
       // i. If ? ToString(fractionalDigitsVal) is not "auto", throw a RangeError
       // exception.
-      Handle<String> string;
+      DirectHandle<String> string;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, string, Object::ToString(isolate, fractional_digits_val),
           Nothing<StringPrecision>());
@@ -15724,8 +15724,8 @@ Maybe<StringPrecision> ToSecondsStringPrecision(
 }
 
 // #sec-temporal-compareepochnanoseconds
-MaybeHandle<Smi> CompareEpochNanoseconds(Isolate* isolate, Handle<BigInt> one,
-                                         Handle<BigInt> two) {
+MaybeDirectHandle<Smi> CompareEpochNanoseconds(Isolate* isolate, DirectHandle<BigInt> one,
+                                         DirectHandle<BigInt> two) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. If epochNanosecondsOne > epochNanosecondsTwo, return 1.
@@ -15739,15 +15739,15 @@ MaybeHandle<Smi> CompareEpochNanoseconds(Isolate* isolate, Handle<BigInt> one,
 }  // namespace
 
 // #sec-temporal.plaintime.prototype.tostring
-MaybeHandle<String> JSTemporalPlainTime::ToString(
-    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<String> JSTemporalPlainTime::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalPlainTime> temporal_time,
+    DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.PlainTime.prototype.toString";
   // 1. Let temporalTime be the this value.
   // 2. Perform ? RequireInternalSlot(temporalTime,
   // [[InitializedTemporalTime]]).
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       String);
@@ -15757,7 +15757,7 @@ MaybeHandle<String> JSTemporalPlainTime::ToString(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, precision,
       ToSecondsStringPrecision(isolate, options, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 5. Let roundingMode be ? ToTemporalRoundingMode(options, "trunc").
   RoundingMode rounding_mode;
@@ -15765,7 +15765,7 @@ MaybeHandle<String> JSTemporalPlainTime::ToString(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, options, RoundingMode::kTrunc,
                              method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 6. Let roundResult be ! RoundTime(temporalTime.[[ISOHour]],
   // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
@@ -15787,10 +15787,10 @@ MaybeHandle<String> JSTemporalPlainTime::ToString(
 }
 
 // #sec-temporal.zoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> epoch_nanoseconds_obj, Handle<Object> time_zone_like,
-    Handle<Object> calendar_like) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> epoch_nanoseconds_obj, DirectHandle<Object> time_zone_like,
+    DirectHandle<Object> calendar_like) {
   const char* method_name = "Temporal.ZonedDateTime";
   // 1. If NewTarget is undefined, then
   if (IsUndefined(*new_target)) {
@@ -15802,7 +15802,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
                     JSTemporalZonedDateTime);
   }
   // 2. Set epochNanoseconds to ? ToBigInt(epochNanoseconds).
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, epoch_nanoseconds,
                              BigInt::FromObject(isolate, epoch_nanoseconds_obj),
                              JSTemporalZonedDateTime);
@@ -15814,14 +15814,14 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
   }
 
   // 4. Let timeZone be ? ToTemporalTimeZone(timeZoneLike).
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, time_zone,
       temporal::ToTemporalTimeZone(isolate, time_zone_like, method_name),
       JSTemporalZonedDateTime);
 
   // 5. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ToTemporalCalendarWithISODefault(isolate, calendar_like, method_name),
@@ -15834,28 +15834,28 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
 }
 
 // #sec-get-temporal.zoneddatetime.prototype.hoursinday
-MaybeHandle<Object> JSTemporalZonedDateTime::HoursInDay(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<Object> JSTemporalZonedDateTime::HoursInDay(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.hoursInDay";
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
 
   // 4. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
 
   // 5. Let isoCalendar be ! GetISO8601Calendar().
-  Handle<JSReceiver> iso_calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSReceiver> iso_calendar = temporal::GetISO8601Calendar(isolate);
 
   // 6. Let temporalDateTime be ? BuiltinTimeZoneGetPlainDateTimeFor(timeZone,
   // instant, isoCalendar).
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
@@ -15866,7 +15866,7 @@ MaybeHandle<Object> JSTemporalZonedDateTime::HoursInDay(
   // 9. Let day be temporalDateTime.[[ISODay]].
   // 10. Let today be ? CreateTemporalDateTime(year, month, day, 0, 0, 0, 0, 0,
   // 0, isoCalendar).
-  Handle<JSTemporalPlainDateTime> today;
+  DirectHandle<JSTemporalPlainDateTime> today;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, today,
       temporal::CreateTemporalDateTime(
@@ -15884,7 +15884,7 @@ MaybeHandle<Object> JSTemporalZonedDateTime::HoursInDay(
   // 12. Let tomorrow be ? CreateTemporalDateTime(tomorrowFields.[[Year]],
   // tomorrowFields.[[Month]], tomorrowFields.[[Day]], 0, 0, 0, 0, 0, 0,
   // isoCalendar).
-  Handle<JSTemporalPlainDateTime> tomorrow;
+  DirectHandle<JSTemporalPlainDateTime> tomorrow;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, tomorrow,
       temporal::CreateTemporalDateTime(
@@ -15892,7 +15892,7 @@ MaybeHandle<Object> JSTemporalZonedDateTime::HoursInDay(
       Smi);
   // 13. Let todayInstant be ? BuiltinTimeZoneGetInstantFor(timeZone, today,
   // "compatible").
-  Handle<JSTemporalInstant> today_instant;
+  DirectHandle<JSTemporalInstant> today_instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, today_instant,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, today,
@@ -15900,7 +15900,7 @@ MaybeHandle<Object> JSTemporalZonedDateTime::HoursInDay(
       Smi);
   // 14. Let tomorrowInstant be ? BuiltinTimeZoneGetInstantFor(timeZone,
   // tomorrow, "compatible").
-  Handle<JSTemporalInstant> tomorrow_instant;
+  DirectHandle<JSTemporalInstant> tomorrow_instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, tomorrow_instant,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, tomorrow,
@@ -15908,7 +15908,7 @@ MaybeHandle<Object> JSTemporalZonedDateTime::HoursInDay(
       Smi);
   // 15. Let diffNs be tomorrowInstant.[[Nanoseconds]] −
   // todayInstant.[[Nanoseconds]].
-  Handle<BigInt> diff_ns =
+  DirectHandle<BigInt> diff_ns =
       BigInt::Subtract(isolate,
                        handle(tomorrow_instant->nanoseconds(), isolate),
                        handle(today_instant->nanoseconds(), isolate))
@@ -15930,8 +15930,8 @@ MaybeHandle<Object> JSTemporalZonedDateTime::HoursInDay(
 namespace {
 
 // #sec-temporal-totemporalzoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
-    Isolate* isolate, Handle<Object> item_obj, Handle<Object> options,
+MaybeDirectHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
+    Isolate* isolate, DirectHandle<Object> item_obj, DirectHandle<Object> options,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
@@ -15943,20 +15943,20 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
   // 4. Let matchBehaviour be match exactly.
   MatchBehaviour match_behaviour = MatchBehaviour::kMatchExactly;
 
-  Handle<Object> offset_string;
-  Handle<JSReceiver> time_zone;
-  Handle<JSReceiver> calendar;
+  DirectHandle<Object> offset_string;
+  DirectHandle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> calendar;
 
   temporal::DateTimeRecord result;
 
   // 5. If Type(item) is Object, then
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. If item has an [[InitializedTemporalZonedDateTime]] internal slot,
     // then
     if (IsJSTemporalZonedDateTime(*item_obj)) {
       // i. Return item.
-      return Handle<JSTemporalZonedDateTime>::cast(item_obj);
+      return DirectHandle<JSTemporalZonedDateTime>::cast(item_obj);
     }
     // b. Let calendar be ? GetTemporalCalendarWithISODefault(item).
     ASSIGN_RETURN_ON_EXCEPTION(
@@ -15966,7 +15966,7 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
     // c. Let fieldNames be ? CalendarFields(calendar, « "day", "hour",
     // "microsecond", "millisecond", "minute", "month", "monthCode",
     // "nanosecond", "second", "year" »).
-    Handle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
+    DirectHandle<FixedArray> field_names = All10UnitsInFixedArray(isolate);
     ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                                CalendarFields(isolate, calendar, field_names),
                                JSTemporalZonedDateTime);
@@ -15983,14 +15983,14 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
 
     // f. Let fields be ? PrepareTemporalFields(item, fieldNames, « "timeZone"
     // »).
-    Handle<JSReceiver> fields;
+    DirectHandle<JSReceiver> fields;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, fields,
                                PrepareTemporalFields(isolate, item, field_names,
                                                      RequiredFields::kTimeZone),
                                JSTemporalZonedDateTime);
 
     // g. Let timeZone be ? Get(fields, "timeZone").
-    Handle<Object> time_zone_obj;
+    DirectHandle<Object> time_zone_obj;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, time_zone_obj,
         JSReceiver::GetProperty(isolate, fields, factory->timeZone_string()),
@@ -16025,15 +16025,15 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
         isolate, result,
         InterpretTemporalDateTimeFields(isolate, calendar, fields, options,
                                         method_name),
-        Handle<JSTemporalZonedDateTime>());
+        DirectHandle<JSTemporalZonedDateTime>());
     // 5. Else,
   } else {
     // a. Perform ? ToTemporalOverflow(options).
     MAYBE_RETURN_ON_EXCEPTION_VALUE(
         isolate, ToTemporalOverflow(isolate, options, method_name),
-        Handle<JSTemporalZonedDateTime>());
+        DirectHandle<JSTemporalZonedDateTime>());
     // b. Let string be ? ToString(item).
-    Handle<String> string;
+    DirectHandle<String> string;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
                                Object::ToString(isolate, item_obj),
                                JSTemporalZonedDateTime);
@@ -16042,14 +16042,14 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, parsed_result,
         ParseTemporalZonedDateTimeString(isolate, string),
-        Handle<JSTemporalZonedDateTime>());
+        DirectHandle<JSTemporalZonedDateTime>());
     result = {parsed_result.date, parsed_result.time};
 
     // d. Let timeZoneName be result.[[TimeZone]].[[Name]].
     // e. Assert: timeZoneName is not undefined.
     DCHECK(!IsUndefined(*parsed_result.time_zone.name));
-    Handle<String> time_zone_name =
-        Handle<String>::cast(parsed_result.time_zone.name);
+    DirectHandle<String> time_zone_name =
+        DirectHandle<String>::cast(parsed_result.time_zone.name);
 
     // f. If ParseText(StringToCodePoints(timeZoneName),
     // TimeZoneNumericUTCOffset) is a List of errors, then
@@ -16061,7 +16061,7 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
       if (!IsValidTimeZoneName(isolate, time_zone_name)) {
         THROW_NEW_ERROR_RETURN_VALUE(isolate,
                                      NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
-                                     Handle<JSTemporalZonedDateTime>());
+                                     DirectHandle<JSTemporalZonedDateTime>());
       }
       // ii. Set timeZoneName to ! CanonicalizeTimeZoneName(timeZoneName).
       time_zone_name = CanonicalizeTimeZoneName(isolate, time_zone_name);
@@ -16100,8 +16100,8 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
     DCHECK(IsString(*offset_string));
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, offset_nanoseconds,
-        ParseTimeZoneOffsetString(isolate, Handle<String>::cast(offset_string)),
-        Handle<JSTemporalZonedDateTime>());
+        ParseTimeZoneOffsetString(isolate, DirectHandle<String>::cast(offset_string)),
+        DirectHandle<JSTemporalZonedDateTime>());
   }
 
   // 7. Let disambiguation be ? ToTemporalDisambiguation(options).
@@ -16109,14 +16109,14 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, disambiguation,
       ToTemporalDisambiguation(isolate, options, method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 8. Let offset be ? ToTemporalOffset(options, "reject").
   enum Offset offset;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset,
       ToTemporalOffset(isolate, options, Offset::kReject, method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 9. Let epochNanoseconds be ? InterpretISODateTimeOffset(result.[[Year]],
   // result.[[Month]], result.[[Day]], result.[[Hour]], result.[[Minute]],
@@ -16124,7 +16124,7 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
   // result.[[Nanosecond]], offsetBehaviour, offsetNanoseconds, timeZone,
   // disambiguation, offset, matchBehaviour).
   //
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, epoch_nanoseconds,
       InterpretISODateTimeOffset(isolate, result, offset_behaviour,
@@ -16138,8 +16138,8 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
                                      calendar);
 }
 
-MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
-    Isolate* isolate, Handle<Object> item_obj, const char* method_name) {
+MaybeDirectHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
+    Isolate* isolate, DirectHandle<Object> item_obj, const char* method_name) {
   // 1. If options is not present, set options to undefined.
   return ToTemporalZonedDateTime(
       isolate, item_obj, isolate->factory()->undefined_value(), method_name);
@@ -16148,11 +16148,11 @@ MaybeHandle<JSTemporalZonedDateTime> ToTemporalZonedDateTime(
 }  // namespace
 
 // #sec-temporal.zoneddatetime.from
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::From(
-    Isolate* isolate, Handle<Object> item, Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::From(
+    Isolate* isolate, DirectHandle<Object> item, DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.ZonedDateTime.from";
   // 1. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalZonedDateTime);
@@ -16163,7 +16163,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::From(
     // a. Perform ? ToTemporalOverflow(options).
     MAYBE_RETURN_ON_EXCEPTION_VALUE(
         isolate, ToTemporalOverflow(isolate, options, method_name),
-        Handle<JSTemporalZonedDateTime>());
+        DirectHandle<JSTemporalZonedDateTime>());
 
     // b. Perform ? ToTemporalDisambiguation(options).
     {
@@ -16171,7 +16171,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::From(
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, disambiguation,
           ToTemporalDisambiguation(isolate, options, method_name),
-          Handle<JSTemporalZonedDateTime>());
+          DirectHandle<JSTemporalZonedDateTime>());
       USE(disambiguation);
     }
 
@@ -16181,14 +16181,14 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::From(
       MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, offset,
           ToTemporalOffset(isolate, options, Offset::kReject, method_name),
-          Handle<JSTemporalZonedDateTime>());
+          DirectHandle<JSTemporalZonedDateTime>());
       USE(offset);
     }
 
     // d. Return ? CreateTemporalZonedDateTime(item.[[Nanoseconds]],
     // item.[[TimeZone]], item.[[Calendar]]).
-    Handle<JSTemporalZonedDateTime> zoned_date_time =
-        Handle<JSTemporalZonedDateTime>::cast(item);
+    DirectHandle<JSTemporalZonedDateTime> zoned_date_time =
+        DirectHandle<JSTemporalZonedDateTime>::cast(item);
     return CreateTemporalZonedDateTime(
         isolate, handle(zoned_date_time->nanoseconds(), isolate),
         handle(zoned_date_time->time_zone(), isolate),
@@ -16199,18 +16199,18 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::From(
 }
 
 // #sec-temporal.zoneddatetime.compare
-MaybeHandle<Smi> JSTemporalZonedDateTime::Compare(Isolate* isolate,
-                                                  Handle<Object> one_obj,
-                                                  Handle<Object> two_obj) {
+MaybeDirectHandle<Smi> JSTemporalZonedDateTime::Compare(Isolate* isolate,
+                                                  DirectHandle<Object> one_obj,
+                                                  DirectHandle<Object> two_obj) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.compare";
   // 1. Set one to ? ToTemporalZonedDateTime(one).
-  Handle<JSTemporalZonedDateTime> one;
+  DirectHandle<JSTemporalZonedDateTime> one;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, one, ToTemporalZonedDateTime(isolate, one_obj, method_name),
       Smi);
   // 2. Set two to ? ToTemporalZonedDateTime(two).
-  Handle<JSTemporalZonedDateTime> two;
+  DirectHandle<JSTemporalZonedDateTime> two;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, two, ToTemporalZonedDateTime(isolate, two_obj, method_name),
       Smi);
@@ -16223,19 +16223,19 @@ MaybeHandle<Smi> JSTemporalZonedDateTime::Compare(Isolate* isolate,
 namespace {
 
 // #sec-temporal-timezoneequals
-Maybe<bool> TimeZoneEquals(Isolate* isolate, Handle<JSReceiver> one,
-                           Handle<JSReceiver> two) {
+Maybe<bool> TimeZoneEquals(Isolate* isolate, DirectHandle<JSReceiver> one,
+                           DirectHandle<JSReceiver> two) {
   // 1. If one and two are the same Object value, return true.
   if (one.is_identical_to(two)) {
     return Just(true);
   }
 
   // 2. Let timeZoneOne be ? ToString(one).
-  Handle<String> time_zone_one;
+  DirectHandle<String> time_zone_one;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, time_zone_one, Object::ToString(isolate, one), Nothing<bool>());
   // 3. Let timeZoneTwo be ? ToString(two).
-  Handle<String> time_zone_two;
+  DirectHandle<String> time_zone_two;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, time_zone_two, Object::ToString(isolate, two), Nothing<bool>());
   // 4. If timeZoneOne is timeZoneTwo, return true.
@@ -16249,9 +16249,9 @@ Maybe<bool> TimeZoneEquals(Isolate* isolate, Handle<JSReceiver> one,
 }  // namespace
 
 // #sec-temporal.zoneddatetime.prototype.equals
-MaybeHandle<Oddball> JSTemporalZonedDateTime::Equals(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> other_obj) {
+MaybeDirectHandle<Oddball> JSTemporalZonedDateTime::Equals(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> other_obj) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.equals";
   Factory* factory = isolate->factory();
@@ -16259,7 +16259,7 @@ MaybeHandle<Oddball> JSTemporalZonedDateTime::Equals(
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Set other to ? ToTemporalZonedDateTime(other).
-  Handle<JSTemporalZonedDateTime> other;
+  DirectHandle<JSTemporalZonedDateTime> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other, ToTemporalZonedDateTime(isolate, other_obj, method_name),
       Oddball);
@@ -16275,7 +16275,7 @@ MaybeHandle<Oddball> JSTemporalZonedDateTime::Equals(
       isolate, equals,
       TimeZoneEquals(isolate, handle(zoned_date_time->time_zone(), isolate),
                      handle(other->time_zone(), isolate)),
-      Handle<Oddball>());
+      DirectHandle<Oddball>());
   if (!equals) {
     return factory->false_value();
   }
@@ -16287,21 +16287,21 @@ MaybeHandle<Oddball> JSTemporalZonedDateTime::Equals(
 namespace {
 
 // #sec-temporal-interpretisodatetimeoffset
-MaybeHandle<BigInt> InterpretISODateTimeOffset(
+MaybeDirectHandle<BigInt> InterpretISODateTimeOffset(
     Isolate* isolate, const DateTimeRecord& data,
     OffsetBehaviour offset_behaviour, int64_t offset_nanoseconds,
-    Handle<JSReceiver> time_zone, Disambiguation disambiguation,
+    DirectHandle<JSReceiver> time_zone, Disambiguation disambiguation,
     Offset offset_option, MatchBehaviour match_behaviour,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
 
   // 1. Assert: offsetNanoseconds is an integer or undefined.
   // 2. Let calendar be ! GetISO8601Calendar().
-  Handle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
 
   // 3. Let dateTime be ? CreateTemporalDateTime(year, month, day, hour, minute,
   // second, millisecond, microsecond, nanosecond, calendar).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, date_time,
                              temporal::CreateTemporalDateTime(
                                  isolate, {data.date, data.time}, calendar),
@@ -16312,7 +16312,7 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
       offset_option == Offset::kIgnore) {
     // a. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone, dateTime,
     // disambiguation).
-    Handle<JSTemporalInstant> instant;
+    DirectHandle<JSTemporalInstant> instant;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, instant,
         BuiltinTimeZoneGetInstantFor(isolate, time_zone, date_time,
@@ -16326,7 +16326,7 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
       offset_option == Offset::kUse) {
     // a. Let epochNanoseconds be ? GetEpochFromISOParts(year, month, day, hour,
     // minute, second, millisecond, microsecond, nanosecond).
-    Handle<BigInt> epoch_nanoseconds =
+    DirectHandle<BigInt> epoch_nanoseconds =
         GetEpochFromISOParts(isolate, {data.date, data.time});
 
     // b. Set epochNanoseconds to epochNanoseconds - ℤ(offsetNanoseconds).
@@ -16347,7 +16347,7 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
   // 7. Assert: offsetOption is "prefer" or "reject".
   DCHECK(offset_option == Offset::kPrefer || offset_option == Offset::kReject);
   // 8. Let possibleInstants be ? GetPossibleInstantsFor(timeZone, dateTime).
-  Handle<FixedArray> possible_instants;
+  DirectHandle<FixedArray> possible_instants;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, possible_instants,
       GetPossibleInstantsFor(isolate, time_zone, date_time), BigInt);
@@ -16355,7 +16355,7 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
   // 9. For each element candidate of possibleInstants, do
   for (int i = 0; i < possible_instants->length(); i++) {
     DCHECK(IsJSTemporalInstant(possible_instants->get(i)));
-    Handle<JSTemporalInstant> candidate(
+    DirectHandle<JSTemporalInstant> candidate(
         JSTemporalInstant::cast(possible_instants->get(i)), isolate);
     // a. Let candidateNanoseconds be ? GetOffsetNanosecondsFor(timeZone,
     // candidate).
@@ -16363,11 +16363,11 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, candidate_nanoseconds,
         GetOffsetNanosecondsFor(isolate, time_zone, candidate, method_name),
-        Handle<BigInt>());
+        DirectHandle<BigInt>());
     // b. If candidateNanoseconds = offsetNanoseconds, then
     if (candidate_nanoseconds == offset_nanoseconds) {
       // i. Return candidate.[[Nanoseconds]].
-      return Handle<BigInt>(candidate->nanoseconds(), isolate);
+      return DirectHandle<BigInt>(candidate->nanoseconds(), isolate);
     }
     // c. If matchBehaviour is match minutes, then
     if (match_behaviour == MatchBehaviour::kMatchMinutes) {
@@ -16378,7 +16378,7 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
       // ii. If roundedCandidateNanoseconds = offsetNanoseconds, then
       if (rounded_candidate_nanoseconds == offset_nanoseconds) {
         // 1. Return candidate.[[Nanoseconds]].
-        return Handle<BigInt>(candidate->nanoseconds(), isolate);
+        return DirectHandle<BigInt>(candidate->nanoseconds(), isolate);
       }
     }
   }
@@ -16388,23 +16388,23 @@ MaybeHandle<BigInt> InterpretISODateTimeOffset(
   }
   // 11. Let instant be ? DisambiguatePossibleInstants(possibleInstants,
   // timeZone, dateTime, disambiguation).
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant,
       DisambiguatePossibleInstants(isolate, possible_instants, time_zone,
                                    date_time, disambiguation, method_name),
       BigInt);
   // 12. Return instant.[[Nanoseconds]].
-  return Handle<BigInt>(instant->nanoseconds(), isolate);
+  return DirectHandle<BigInt>(instant->nanoseconds(), isolate);
 }
 
 }  // namespace
 
 // #sec-temporal.zoneddatetime.prototype.with
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> temporal_zoned_date_time_like_obj,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> temporal_zoned_date_time_like_obj,
+    DirectHandle<Object> options_obj) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.with";
   Factory* factory = isolate->factory();
@@ -16417,20 +16417,20 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalZonedDateTime);
   }
-  Handle<JSReceiver> temporal_zoned_date_time_like =
-      Handle<JSReceiver>::cast(temporal_zoned_date_time_like_obj);
+  DirectHandle<JSReceiver> temporal_zoned_date_time_like =
+      DirectHandle<JSReceiver>::cast(temporal_zoned_date_time_like_obj);
   // 4. Perform ? RejectObjectWithCalendarOrTimeZone(temporalZonedDateTimeLike).
   MAYBE_RETURN(RejectObjectWithCalendarOrTimeZone(
                    isolate, temporal_zoned_date_time_like),
-               Handle<JSTemporalZonedDateTime>());
+               DirectHandle<JSTemporalZonedDateTime>());
 
   // 5. Let calendar be zonedDateTime.[[Calendar]].
-  Handle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
 
   // 6. Let fieldNames be ? CalendarFields(calendar, « "day", "hour",
   // "microsecond", "millisecond", "minute", "month", "monthCode", "nanosecond",
   // "second", "year" »).
-  Handle<FixedArray> field_names;
+  DirectHandle<FixedArray> field_names;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, field_names,
       CalendarFields(isolate, calendar, All10UnitsInFixedArray(isolate)),
@@ -16444,14 +16444,14 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
 
   // 8. Let partialZonedDateTime be ?
   // PreparePartialTemporalFields(temporalZonedDateTimeLike, fieldNames).
-  Handle<JSReceiver> partial_zoned_date_time;
+  DirectHandle<JSReceiver> partial_zoned_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, partial_zoned_date_time,
       PreparePartialTemporalFields(isolate, temporal_zoned_date_time_like,
                                    field_names),
       JSTemporalZonedDateTime);
   // 9. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalZonedDateTime);
@@ -16461,17 +16461,17 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, disambiguation,
       ToTemporalDisambiguation(isolate, options, method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 11. Let offset be ? ToTemporalOffset(options, "prefer").
   enum Offset offset;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset,
       ToTemporalOffset(isolate, options, Offset::kPrefer, method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 12. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
 
   // 13. Append "timeZone" to fieldNames.
   field_length = field_names->length();
@@ -16481,7 +16481,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
 
   // 14. Let fields be ? PrepareTemporalFields(zonedDateTime, fieldNames, «
   // "timeZone", "offset"»).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       PrepareTemporalFields(isolate, zoned_date_time, field_names,
@@ -16503,7 +16503,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
       JSTemporalZonedDateTime);
 
   // 17. Let offsetString be ? Get(fields, "offset").
-  Handle<Object> offset_string;
+  DirectHandle<Object> offset_string;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, offset_string,
       JSReceiver::GetProperty(isolate, fields, factory->offset_string()),
@@ -16519,14 +16519,14 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
       isolate, date_time_result,
       InterpretTemporalDateTimeFields(isolate, calendar, fields, options,
                                       method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 20. Let offsetNanoseconds be ? ParseTimeZoneOffsetString(offsetString).
   int64_t offset_nanoseconds;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_nanoseconds,
-      ParseTimeZoneOffsetString(isolate, Handle<String>::cast(offset_string)),
-      Handle<JSTemporalZonedDateTime>());
+      ParseTimeZoneOffsetString(isolate, DirectHandle<String>::cast(offset_string)),
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 21. Let epochNanoseconds be ?
   // InterpretISODateTimeOffset(dateTimeResult.[[Year]],
@@ -16535,7 +16535,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
   // dateTimeResult.[[Millisecond]], dateTimeResult.[[Microsecond]],
   // dateTimeResult.[[Nanosecond]], option, offsetNanoseconds, timeZone,
   // disambiguation, offset, match exactly).
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, epoch_nanoseconds,
       InterpretISODateTimeOffset(
@@ -16551,16 +16551,16 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::With(
 }
 
 // #sec-temporal.zoneddatetime.prototype.withcalendar
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithCalendar(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> calendar_like) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithCalendar(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> calendar_like) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.withCalendar";
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let calendar be ? ToTemporalCalendar(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       temporal::ToTemporalCalendar(isolate, calendar_like, method_name),
@@ -16568,31 +16568,31 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithCalendar(
 
   // 4. Return ? CreateTemporalZonedDateTime(zonedDateTime.[[Nanoseconds]],
   // zonedDateTime.[[TimeZone]], calendar).
-  Handle<BigInt> nanoseconds(zoned_date_time->nanoseconds(), isolate);
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<BigInt> nanoseconds(zoned_date_time->nanoseconds(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   return CreateTemporalZonedDateTime(isolate, nanoseconds, time_zone, calendar);
 }
 
 // #sec-temporal.zoneddatetime.prototype.withplaindate
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainDate(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> plain_date_like) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainDate(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> plain_date_like) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.withPlainDate";
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let plainDate be ? ToTemporalDate(plainDateLike).
-  Handle<JSTemporalPlainDate> plain_date;
+  DirectHandle<JSTemporalPlainDate> plain_date;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, plain_date,
       ToTemporalDate(isolate, plain_date_like, method_name),
       JSTemporalZonedDateTime);
 
   // 4. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 5. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
@@ -16600,7 +16600,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainDate(
   // 6. Let plainDateTime be ?
   // temporal::BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant,
   // zonedDateTime.[[Calendar]]).
-  Handle<JSTemporalPlainDateTime> plain_date_time;
+  DirectHandle<JSTemporalPlainDateTime> plain_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, plain_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(
@@ -16609,7 +16609,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainDate(
       JSTemporalZonedDateTime);
   // 7. Let calendar be ? ConsolidateCalendars(zonedDateTime.[[Calendar]],
   // plainDate.[[Calendar]]).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       ConsolidateCalendars(isolate,
@@ -16623,7 +16623,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainDate(
   // plainDateTime.[[ISOMinute]], plainDateTime.[[ISOSecond]],
   // plainDateTime.[[ISOMillisecond]], plainDateTime.[[ISOMicrosecond]],
   // plainDateTime.[[ISONanosecond]], calendar).
-  Handle<JSTemporalPlainDateTime> result_plain_date_time;
+  DirectHandle<JSTemporalPlainDateTime> result_plain_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result_plain_date_time,
       temporal::CreateTemporalDateTime(
@@ -16650,16 +16650,16 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainDate(
 }
 
 // #sec-temporal.zoneddatetime.prototype.withplaintime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainTime(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> plain_time_like) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainTime(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> plain_time_like) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.withPlainTime";
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. If plainTimeLike is undefined, then
-  Handle<JSTemporalPlainTime> plain_time;
+  DirectHandle<JSTemporalPlainTime> plain_time;
   if (IsUndefined(*plain_time_like)) {
     // a. Let plainTime be ? CreateTemporalTime(0, 0, 0, 0, 0, 0).
     ASSIGN_RETURN_ON_EXCEPTION(isolate, plain_time,
@@ -16674,17 +16674,17 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainTime(
         JSTemporalZonedDateTime);
   }
   // 5. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 6. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
   // 7. Let calendar be zonedDateTime.[[Calendar]].
-  Handle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
   // 8. Let plainDateTime be ?
   // temporal::BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant, calendar).
-  Handle<JSTemporalPlainDateTime> plain_date_time;
+  DirectHandle<JSTemporalPlainDateTime> plain_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, plain_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
@@ -16696,7 +16696,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainTime(
   // plainTime.[[ISOHour]], plainTime.[[ISOMinute]], plainTime.[[ISOSecond]],
   // plainTime.[[ISOMillisecond]], plainTime.[[ISOMicrosecond]],
   // plainTime.[[ISONanosecond]], calendar).
-  Handle<JSTemporalPlainDateTime> result_plain_date_time;
+  DirectHandle<JSTemporalPlainDateTime> result_plain_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result_plain_date_time,
       temporal::CreateTemporalDateTime(
@@ -16722,16 +16722,16 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithPlainTime(
 }
 
 // #sec-temporal.zoneddatetime.prototype.withtimezone
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithTimeZone(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> time_zone_like) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithTimeZone(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> time_zone_like) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.withTimeZone";
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let timeZone be ? ToTemporalTimeZone(timeZoneLike).
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, time_zone,
       temporal::ToTemporalTimeZone(isolate, time_zone_like, method_name),
@@ -16739,19 +16739,19 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithTimeZone(
 
   // 4. Return ? CreateTemporalZonedDateTime(zonedDateTime.[[Nanoseconds]],
   // timeZone, zonedDateTime.[[Calendar]]).
-  Handle<BigInt> nanoseconds(zoned_date_time->nanoseconds(), isolate);
-  Handle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
+  DirectHandle<BigInt> nanoseconds(zoned_date_time->nanoseconds(), isolate);
+  DirectHandle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
   return CreateTemporalZonedDateTime(isolate, nanoseconds, time_zone, calendar);
 }
 
 // Common code shared by ZonedDateTime.prototype.toPlainYearMonth and
 // toPlainMonthDay
 template <typename T,
-          MaybeHandle<T> (*from_fields_func)(
-              Isolate*, Handle<JSReceiver>, Handle<JSReceiver>, Handle<Object>)>
-MaybeHandle<T> ZonedDateTimeToPlainYearMonthOrMonthDay(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<String> field_name_1, Handle<String> field_name_2,
+          MaybeDirectHandle<T> (*from_fields_func)(
+              Isolate*, DirectHandle<JSReceiver>, DirectHandle<JSReceiver>, DirectHandle<Object>)>
+MaybeDirectHandle<T> ZonedDateTimeToPlainYearMonthOrMonthDay(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<String> field_name_1, DirectHandle<String> field_name_2,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   Factory* factory = isolate->factory();
@@ -16759,17 +16759,17 @@ MaybeHandle<T> ZonedDateTimeToPlainYearMonthOrMonthDay(
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 4. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
   // 5. Let calendar be zonedDateTime.[[Calendar]].
-  Handle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
   // 6. Let temporalDateTime be ?
   // temporal::BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant, calendar).
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
@@ -16777,13 +16777,13 @@ MaybeHandle<T> ZonedDateTimeToPlainYearMonthOrMonthDay(
       T);
   // 7. Let fieldNames be ? CalendarFields(calendar, « field_name_1,
   // field_name_2 »).
-  Handle<FixedArray> field_names = factory->NewFixedArray(2);
+  DirectHandle<FixedArray> field_names = factory->NewFixedArray(2);
   field_names->set(0, *field_name_1);
   field_names->set(1, *field_name_2);
   ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
                              CalendarFields(isolate, calendar, field_names), T);
   // 8. Let fields be ? PrepareTemporalFields(temporalDateTime, fieldNames, «»).
-  Handle<JSReceiver> fields;
+  DirectHandle<JSReceiver> fields;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, fields,
       PrepareTemporalFields(isolate, temporal_date_time, field_names,
@@ -16795,8 +16795,8 @@ MaybeHandle<T> ZonedDateTimeToPlainYearMonthOrMonthDay(
 }
 
 // #sec-temporal.zoneddatetime.prototype.toplainyearmonth
-MaybeHandle<JSTemporalPlainYearMonth> JSTemporalZonedDateTime::ToPlainYearMonth(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSTemporalPlainYearMonth> JSTemporalZonedDateTime::ToPlainYearMonth(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   return ZonedDateTimeToPlainYearMonthOrMonthDay<JSTemporalPlainYearMonth,
                                                  YearMonthFromFields>(
       isolate, zoned_date_time, isolate->factory()->monthCode_string(),
@@ -16805,8 +16805,8 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalZonedDateTime::ToPlainYearMonth(
 }
 
 // #sec-temporal.zoneddatetime.prototype.toplainmonthday
-MaybeHandle<JSTemporalPlainMonthDay> JSTemporalZonedDateTime::ToPlainMonthDay(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSTemporalPlainMonthDay> JSTemporalZonedDateTime::ToPlainMonthDay(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   return ZonedDateTimeToPlainYearMonthOrMonthDay<JSTemporalPlainMonthDay,
                                                  MonthDayFromFields>(
       isolate, zoned_date_time, isolate->factory()->day_string(),
@@ -16817,31 +16817,31 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalZonedDateTime::ToPlainMonthDay(
 namespace {
 
 // #sec-temporal-temporalzoneddatetimetostring
-MaybeHandle<String> TemporalZonedDateTimeToString(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+MaybeDirectHandle<String> TemporalZonedDateTimeToString(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     Precision precision, ShowCalendar show_calendar,
     ShowTimeZone show_time_zone, ShowOffset show_offset, double increment,
     Unit unit, RoundingMode rounding_mode, const char* method_name) {
   // 4. Let ns be ! RoundTemporalInstant(zonedDateTime.[[Nanoseconds]],
   // increment, unit, roundingMode).
-  Handle<BigInt> ns = RoundTemporalInstant(
+  DirectHandle<BigInt> ns = RoundTemporalInstant(
       isolate, handle(zoned_date_time->nanoseconds(), isolate), increment, unit,
       rounding_mode);
 
   // 5. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 6. Let instant be ! CreateTemporalInstant(ns).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(isolate, ns).ToHandleChecked();
 
   // 7. Let isoCalendar be ! GetISO8601Calendar().
-  Handle<JSTemporalCalendar> iso_calendar =
+  DirectHandle<JSTemporalCalendar> iso_calendar =
       temporal::GetISO8601Calendar(isolate);
 
   // 8. Let temporalDateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant,
   // isoCalendar).
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
@@ -16854,7 +16854,7 @@ MaybeHandle<String> TemporalZonedDateTimeToString(
   // temporalDateTime.[[ISOSecond]], temporalDateTime.[[ISOMillisecond]],
   // temporalDateTime.[[ISOMicrosecond]], temporalDateTime.[[ISONanosecond]],
   // isoCalendar, precision, "never").
-  Handle<String> date_time_string;
+  DirectHandle<String> date_time_string;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time_string,
       TemporalDateTimeToString(
@@ -16882,7 +16882,7 @@ MaybeHandle<String> TemporalZonedDateTimeToString(
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, offset_ns,
         GetOffsetNanosecondsFor(isolate, time_zone, instant, method_name),
-        Handle<String>());
+        DirectHandle<String>());
     // b. Let offsetString be ! FormatISOTimeZoneOffsetString(offsetNs).
     builder.AppendString(FormatISOTimeZoneOffsetString(isolate, offset_ns));
   }
@@ -16893,7 +16893,7 @@ MaybeHandle<String> TemporalZonedDateTimeToString(
     // 13. Else,
   } else {
     // a. Let timeZoneID be ? ToString(timeZone).
-    Handle<String> time_zone_id;
+    DirectHandle<String> time_zone_id;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone_id,
                                Object::ToString(isolate, time_zone), String);
     // b. Let timeZoneString be the string-concatenation of the code unit 0x005B
@@ -16905,7 +16905,7 @@ MaybeHandle<String> TemporalZonedDateTimeToString(
   }
   // 14. Let calendarString be ?
   // MaybeFormatCalendarAnnotation(zonedDateTime.[[Calendar]], showCalendar).
-  Handle<String> calendar_string;
+  DirectHandle<String> calendar_string;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar_string,
       MaybeFormatCalendarAnnotation(
@@ -16919,8 +16919,8 @@ MaybeHandle<String> TemporalZonedDateTimeToString(
 }
 
 // #sec-temporal-temporalzoneddatetimetostring
-MaybeHandle<String> TemporalZonedDateTimeToString(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+MaybeDirectHandle<String> TemporalZonedDateTimeToString(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     Precision precision, ShowCalendar show_calendar,
     ShowTimeZone show_time_zone, ShowOffset show_offset,
     const char* method_name) {
@@ -16936,8 +16936,8 @@ MaybeHandle<String> TemporalZonedDateTimeToString(
 
 }  // namespace
 // #sec-temporal.zoneddatetime.prototype.tojson
-MaybeHandle<String> JSTemporalZonedDateTime::ToJSON(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<String> JSTemporalZonedDateTime::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
@@ -16951,9 +16951,9 @@ MaybeHandle<String> JSTemporalZonedDateTime::ToJSON(
 }
 
 // #sec-temporal.zoneddatetime.prototype.tolocalestring
-MaybeHandle<String> JSTemporalZonedDateTime::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> locales, Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalZonedDateTime::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> locales, DirectHandle<Object> options) {
   const char* method_name = "Temporal.ZonedDateTime.prototype.toLocaleString";
 #ifdef V8_INTL_SUPPORT
   return JSDateTimeFormat::TemporalToLocaleString(
@@ -16966,15 +16966,15 @@ MaybeHandle<String> JSTemporalZonedDateTime::ToLocaleString(
 }
 
 // #sec-temporal.zoneddatetime.prototype.tostring
-MaybeHandle<String> JSTemporalZonedDateTime::ToString(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<String> JSTemporalZonedDateTime::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> options_obj) {
   const char* method_name = "Temporal.ZonedDateTime.prototype.toString";
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       String);
@@ -16984,7 +16984,7 @@ MaybeHandle<String> JSTemporalZonedDateTime::ToString(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, precision,
       ToSecondsStringPrecision(isolate, options, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 5. Let roundingMode be ? ToTemporalRoundingMode(options, "trunc").
   RoundingMode rounding_mode;
@@ -16992,26 +16992,26 @@ MaybeHandle<String> JSTemporalZonedDateTime::ToString(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, options, RoundingMode::kTrunc,
                              method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 6. Let showCalendar be ? ToShowCalendarOption(options).
   ShowCalendar show_calendar;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, show_calendar,
-      ToShowCalendarOption(isolate, options, method_name), Handle<String>());
+      ToShowCalendarOption(isolate, options, method_name), DirectHandle<String>());
 
   // 7. Let showTimeZone be ? ToShowTimeZoneNameOption(options).
   ShowTimeZone show_time_zone;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, show_time_zone,
       ToShowTimeZoneNameOption(isolate, options, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 8. Let showOffset be ? ToShowOffsetOption(options).
   ShowOffset show_offset;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, show_offset, ToShowOffsetOption(isolate, options, method_name),
-      Handle<String>());
+      DirectHandle<String>());
 
   // 9. Return ? TemporalZonedDateTimeToString(zonedDateTime,
   // precision.[[Precision]], showCalendar, showTimeZone, showOffset,
@@ -17023,9 +17023,9 @@ MaybeHandle<String> JSTemporalZonedDateTime::ToString(
 }
 
 // #sec-temporal.now.zoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Now(
-    Isolate* isolate, Handle<Object> calendar_like,
-    Handle<Object> temporal_time_zone_like) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Now(
+    Isolate* isolate, DirectHandle<Object> calendar_like,
+    DirectHandle<Object> temporal_time_zone_like) {
   const char* method_name = "Temporal.Now.zonedDateTime";
   // 1. Return ? SystemZonedDateTime(temporalTimeZoneLike, calendarLike).
   return SystemZonedDateTime(isolate, temporal_time_zone_like, calendar_like,
@@ -17033,21 +17033,21 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Now(
 }
 
 // #sec-temporal.now.zoneddatetimeiso
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::NowISO(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::NowISO(
+    Isolate* isolate, DirectHandle<Object> temporal_time_zone_like) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.Now.zonedDateTimeISO";
   // 1. Let calendar be ! GetISO8601Calendar().
-  Handle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSReceiver> calendar = temporal::GetISO8601Calendar(isolate);
   // 2. Return ? SystemZonedDateTime(temporalTimeZoneLike, calendar).
   return SystemZonedDateTime(isolate, temporal_time_zone_like, calendar,
                              method_name);
 }
 
 // #sec-temporal.zoneddatetime.prototype.round
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> round_to_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> round_to_obj) {
   const char* method_name = "Temporal.ZonedDateTime.prototype.round";
   Factory* factory = isolate->factory();
   // 1. Let temporalTime be the this value.
@@ -17060,11 +17060,11 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
                     JSTemporalZonedDateTime);
   }
 
-  Handle<JSReceiver> round_to;
+  DirectHandle<JSReceiver> round_to;
   // 4. If Type(roundTo) is String, then
   if (IsString(*round_to_obj)) {
     // a. Let paramString be roundTo.
-    Handle<String> param_string = Handle<String>::cast(round_to_obj);
+    DirectHandle<String> param_string = DirectHandle<String>::cast(round_to_obj);
     // b. Set roundTo to ! OrdinaryObjectCreate(null).
     round_to = factory->NewJSObjectWithNullProto();
     // c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
@@ -17088,7 +17088,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
       isolate, smallest_unit,
       GetTemporalUnit(isolate, round_to, "smallestUnit", UnitGroup::kTime,
                       Unit::kDay, true, method_name, Unit::kDay),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 7. Let roundingMode be ? ToTemporalRoundingMode(roundTo, "halfExpand").
   RoundingMode rounding_mode;
@@ -17096,7 +17096,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, round_to, RoundingMode::kHalfExpand,
                              method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 8. Let roundingIncrement be ? ToTemporalDateTimeRoundingIncrement(roundTo,
   // smallestUnit).
@@ -17104,32 +17104,32 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, rounding_increment,
       ToTemporalDateTimeRoundingIncrement(isolate, round_to, smallest_unit),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   // 9. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 10. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
   // 11. Let calendar be zonedDateTime.[[Calendar]].
-  Handle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
   // 12. Let temporalDateTime be ? BuiltinTimeZoneGetPlainDateTimeFor(timeZone,
   // instant, calendar).
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
                                                    calendar, method_name),
       JSTemporalZonedDateTime);
   // 13. Let isoCalendar be ! GetISO8601Calendar().
-  Handle<JSReceiver> iso_calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSReceiver> iso_calendar = temporal::GetISO8601Calendar(isolate);
 
   // 14. Let dtStart be ? CreateTemporalDateTime(temporalDateTime.[[ISOYear]],
   // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]], 0, 0, 0, 0, 0,
   // 0, isoCalendar).
-  Handle<JSTemporalPlainDateTime> dt_start;
+  DirectHandle<JSTemporalPlainDateTime> dt_start;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, dt_start,
       temporal::CreateTemporalDateTime(
@@ -17141,24 +17141,24 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
       JSTemporalZonedDateTime);
   // 15. Let instantStart be ? BuiltinTimeZoneGetInstantFor(timeZone, dtStart,
   // "compatible").
-  Handle<JSTemporalInstant> instant_start;
+  DirectHandle<JSTemporalInstant> instant_start;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant_start,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, dt_start,
                                    Disambiguation::kCompatible, method_name),
       JSTemporalZonedDateTime);
   // 16. Let startNs be instantStart.[[Nanoseconds]].
-  Handle<BigInt> start_ns(instant_start->nanoseconds(), isolate);
+  DirectHandle<BigInt> start_ns(instant_start->nanoseconds(), isolate);
   // 17. Let endNs be ? AddZonedDateTime(startNs, timeZone, calendar, 0, 0, 0,
   // 1, 0, 0, 0, 0, 0, 0).
-  Handle<BigInt> end_ns;
+  DirectHandle<BigInt> end_ns;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, end_ns,
       AddZonedDateTime(isolate, start_ns, time_zone, calendar,
                        {0, 0, 0, {1, 0, 0, 0, 0, 0, 0}}, method_name),
       JSTemporalZonedDateTime);
   // 18. Let dayLengthNs be ℝ(endNs - startNs).
-  Handle<BigInt> day_length_ns =
+  DirectHandle<BigInt> day_length_ns =
       BigInt::Subtract(isolate, end_ns, start_ns).ToHandleChecked();
   // 19. If dayLengthNs ≤ 0, then
   if (day_length_ns->IsNegative() || !day_length_ns->ToBoolean()) {
@@ -17187,14 +17187,14 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, offset_nanoseconds,
       GetOffsetNanosecondsFor(isolate, time_zone, instant, method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
   // 22. Let epochNanoseconds be ?
   // InterpretISODateTimeOffset(roundResult.[[Year]], roundResult.[[Month]],
   // roundResult.[[Day]], roundResult.[[Hour]], roundResult.[[Minute]],
   // roundResult.[[Second]], roundResult.[[Millisecond]],
   // roundResult.[[Microsecond]], roundResult.[[Nanosecond]], option,
   // offsetNanoseconds, timeZone, "compatible", "prefer", match exactly).
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, epoch_nanoseconds,
       InterpretISODateTimeOffset(
@@ -17213,11 +17213,11 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Round(
 namespace {
 
 // #sec-temporal-adddurationtoOrsubtractdurationfromzoneddatetime
-MaybeHandle<JSTemporalZonedDateTime>
+MaybeDirectHandle<JSTemporalZonedDateTime>
 AddDurationToOrSubtractDurationFromZonedDateTime(
     Isolate* isolate, Arithmetic operation,
-    Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> temporal_duration_like, Handle<Object> options_obj,
+    DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options_obj,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is subtract, let sign be -1. Otherwise, let sign be 1.
@@ -17228,20 +17228,20 @@ AddDurationToOrSubtractDurationFromZonedDateTime(
       isolate, duration,
       temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
                                          method_name),
-      Handle<JSTemporalZonedDateTime>());
+      DirectHandle<JSTemporalZonedDateTime>());
 
   TimeDurationRecord& time_duration = duration.time_duration;
 
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       JSTemporalZonedDateTime);
 
   // 4. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 5. Let calendar be zonedDateTime.[[Calendar]].
-  Handle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
   // 6. Let epochNanoseconds be ?
   // AddZonedDateTime(zonedDateTime.[[Nanoseconds]], timeZone, calendar,
   // sign x duration.[[Years]], sign x duration.[[Months]], sign x
@@ -17249,7 +17249,7 @@ AddDurationToOrSubtractDurationFromZonedDateTime(
   // sign x duration.[[Minutes]], sign x duration.[[Seconds]], sign x
   // duration.[[Milliseconds]], sign x duration.[[Microseconds]], sign x
   // duration.[[Nanoseconds]], options).
-  Handle<BigInt> nanoseconds(zoned_date_time->nanoseconds(), isolate);
+  DirectHandle<BigInt> nanoseconds(zoned_date_time->nanoseconds(), isolate);
   duration.years *= sign;
   duration.months *= sign;
   duration.weeks *= sign;
@@ -17260,7 +17260,7 @@ AddDurationToOrSubtractDurationFromZonedDateTime(
   time_duration.milliseconds *= sign;
   time_duration.microseconds *= sign;
   time_duration.nanoseconds *= sign;
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, epoch_nanoseconds,
       AddZonedDateTime(isolate, nanoseconds, time_zone, calendar, duration,
@@ -17276,18 +17276,18 @@ AddDurationToOrSubtractDurationFromZonedDateTime(
 }  // namespace
 
 // #sec-temporal.zoneddatetime.prototype.add
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Add(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> temporal_duration_like, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Add(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return AddDurationToOrSubtractDurationFromZonedDateTime(
       isolate, Arithmetic::kAdd, zoned_date_time, temporal_duration_like,
       options, "Temporal.ZonedDateTime.prototype.add");
 }
 // #sec-temporal.zoneddatetime.prototype.subtract
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Subtract(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
-    Handle<Object> temporal_duration_like, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Subtract(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    DirectHandle<Object> temporal_duration_like, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return AddDurationToOrSubtractDurationFromZonedDateTime(
       isolate, Arithmetic::kSubtract, zoned_date_time, temporal_duration_like,
@@ -17297,15 +17297,15 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Subtract(
 namespace {
 
 // #sec-temporal-differencetemporalzoneddatetime
-MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
+MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
     Isolate* isolate, TimePreposition operation,
-    Handle<JSTemporalZonedDateTime> zoned_date_time, Handle<Object> other_obj,
-    Handle<Object> options, const char* method_name) {
+    DirectHandle<JSTemporalZonedDateTime> zoned_date_time, DirectHandle<Object> other_obj,
+    DirectHandle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == TimePreposition::kSince ? -1 : 1;
   // 2. Set other to ? ToTemporalZonedDateTime(other).
-  Handle<JSTemporalZonedDateTime> other;
+  DirectHandle<JSTemporalZonedDateTime> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other, ToTemporalZonedDateTime(isolate, other_obj, method_name),
       JSTemporalDuration);
@@ -17316,7 +17316,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
       isolate, calendar_equals,
       CalendarEqualsBool(isolate, handle(zoned_date_time->calendar(), isolate),
                          handle(other->calendar(), isolate)),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   if (!calendar_equals) {
     // a. Throw a RangeError exception.
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
@@ -17330,7 +17330,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
       GetDifferenceSettings(isolate, operation, options, UnitGroup::kDateTime,
                             DisallowedUnitsInDifferenceSettings::kNone,
                             Unit::kNanosecond, Unit::kHour, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 5. If settings.[[LargestUnit]] is not one of "year", "month", "week", or
   // "day", then
@@ -17370,7 +17370,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
       isolate, equals,
       TimeZoneEquals(isolate, handle(zoned_date_time->time_zone(), isolate),
                      handle(other->time_zone(), isolate)),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   if (!equals) {
     // a. Throw a RangeError exception.
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
@@ -17378,7 +17378,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
   }
   // 7. Let untilOptions be ? MergeLargestUnitOption(settings.[[Options]],
   // settings.[[LargestUnit]]).
-  Handle<JSReceiver> until_options;
+  DirectHandle<JSReceiver> until_options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, until_options,
       MergeLargestUnitOption(isolate, settings.options, settings.largest_unit),
@@ -17396,7 +17396,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
           handle(zoned_date_time->time_zone(), isolate),
           handle(zoned_date_time->calendar(), isolate), settings.largest_unit,
           until_options, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 9. Let roundResult be (? RoundDuration(difference.[[Years]],
   // difference.[[Months]], difference.[[Weeks]], difference.[[Days]],
@@ -17411,7 +17411,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
       RoundDuration(isolate, difference, settings.rounding_increment,
                     settings.smallest_unit, settings.rounding_mode,
                     zoned_date_time, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 10. Let result be ? AdjustRoundedDurationDays(roundResult.[[Years]],
   // roundResult.[[Months]], roundResult.[[Weeks]], roundResult.[[Days]],
   // roundResult.[[Hours]], roundResult.[[Minutes]], roundResult.[[Seconds]],
@@ -17425,7 +17425,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
                                 settings.rounding_increment,
                                 settings.smallest_unit, settings.rounding_mode,
                                 zoned_date_time, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
 
   // 11. Return ! CreateTemporalDuration(sign × result.[[Years]], sign ×
   // result.[[Months]], sign × result.[[Weeks]], sign × result.[[Days]], sign ×
@@ -17449,9 +17449,9 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalZonedDateTime(
 }  // namespace
 
 // #sec-temporal.zoneddatetime.prototype.until
-MaybeHandle<JSTemporalDuration> JSTemporalZonedDateTime::Until(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> handle,
-    Handle<Object> other, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalZonedDateTime::Until(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> handle,
+    DirectHandle<Object> other, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalZonedDateTime(
       isolate, TimePreposition::kUntil, handle, other, options,
@@ -17459,9 +17459,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalZonedDateTime::Until(
 }
 
 // #sec-temporal.zoneddatetime.prototype.since
-MaybeHandle<JSTemporalDuration> JSTemporalZonedDateTime::Since(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> handle,
-    Handle<Object> other, Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalZonedDateTime::Since(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> handle,
+    DirectHandle<Object> other, DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalZonedDateTime(
       isolate, TimePreposition::kSince, handle, other, options,
@@ -17469,8 +17469,8 @@ MaybeHandle<JSTemporalDuration> JSTemporalZonedDateTime::Since(
 }
 
 // #sec-temporal.zoneddatetime.prototype.getisofields
-MaybeHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.getISOFields";
   Factory* factory = isolate->factory();
@@ -17478,13 +17478,13 @@ MaybeHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
-  Handle<JSObject> fields =
+  DirectHandle<JSObject> fields =
       isolate->factory()->NewJSObject(isolate->object_function());
   // 4. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone =
-      Handle<JSReceiver>(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone =
+      DirectHandle<JSReceiver>(zoned_date_time->time_zone(), isolate);
   // 5. Let instant be ? CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant;
+  DirectHandle<JSTemporalInstant> instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, instant,
       temporal::CreateTemporalInstant(
@@ -17492,18 +17492,18 @@ MaybeHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
       JSReceiver);
 
   // 6. Let calendar be zonedDateTime.[[Calendar]].
-  Handle<JSReceiver> calendar =
-      Handle<JSReceiver>(zoned_date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar =
+      DirectHandle<JSReceiver>(zoned_date_time->calendar(), isolate);
   // 7. Let dateTime be ? BuiltinTimeZoneGetPlainDateTimeFor(timeZone,
   // instant, calendar).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
                                                    calendar, method_name),
       JSReceiver);
   // 8. Let offset be ? BuiltinTimeZoneGetOffsetStringFor(timeZone, instant).
-  Handle<String> offset;
+  DirectHandle<String> offset;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, offset,
                              BuiltinTimeZoneGetOffsetStringFor(
                                  isolate, time_zone, instant, method_name),
@@ -17552,22 +17552,22 @@ MaybeHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
 }
 
 // #sec-temporal.now.instant
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::Now(Isolate* isolate) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Now(Isolate* isolate) {
   TEMPORAL_ENTER_FUNC();
   return SystemInstant(isolate);
 }
 
 // #sec-get-temporal.zoneddatetime.prototype.offsetnanoseconds
-MaybeHandle<Object> JSTemporalZonedDateTime::OffsetNanoseconds(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<Object> JSTemporalZonedDateTime::OffsetNanoseconds(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 4. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
@@ -17578,19 +17578,19 @@ MaybeHandle<Object> JSTemporalZonedDateTime::OffsetNanoseconds(
       GetOffsetNanosecondsFor(
           isolate, time_zone, instant,
           "Temporal.ZonedDateTime.prototype.offsetNanoseconds"),
-      Handle<Object>());
+      DirectHandle<Object>());
   return isolate->factory()->NewNumberFromInt64(result);
 }
 
 // #sec-get-temporal.zoneddatetime.prototype.offset
-MaybeHandle<String> JSTemporalZonedDateTime::Offset(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<String> JSTemporalZonedDateTime::Offset(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
@@ -17602,25 +17602,25 @@ MaybeHandle<String> JSTemporalZonedDateTime::Offset(
 }
 
 // #sec-temporal.zoneddatetime.prototype.startofday
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::StartOfDay(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::StartOfDay(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.ZonedDateTime.prototype.startOfDay";
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 4. Let calendar be zonedDateTime.[[Calendar]].
-  Handle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
+  DirectHandle<JSReceiver> calendar(zoned_date_time->calendar(), isolate);
   // 5. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
   // 6. Let temporalDateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant, calendar).
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
@@ -17630,7 +17630,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::StartOfDay(
   // CreateTemporalDateTime(temporalDateTime.[[ISOYear]],
   // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]], 0, 0, 0, 0, 0,
   // 0, calendar).
-  Handle<JSTemporalPlainDateTime> start_date_time;
+  DirectHandle<JSTemporalPlainDateTime> start_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, start_date_time,
       temporal::CreateTemporalDateTime(
@@ -17642,7 +17642,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::StartOfDay(
       JSTemporalZonedDateTime);
   // 8. Let startInstant be ? BuiltinTimeZoneGetInstantFor(timeZone,
   // startDateTime, "compatible").
-  Handle<JSTemporalInstant> start_instant;
+  DirectHandle<JSTemporalInstant> start_instant;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, start_instant,
       BuiltinTimeZoneGetInstantFor(isolate, time_zone, start_date_time,
@@ -17656,8 +17656,8 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::StartOfDay(
 }
 
 // #sec-temporal.zoneddatetime.prototype.toinstant
-MaybeHandle<JSTemporalInstant> JSTemporalZonedDateTime::ToInstant(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalZonedDateTime::ToInstant(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
@@ -17671,17 +17671,17 @@ MaybeHandle<JSTemporalInstant> JSTemporalZonedDateTime::ToInstant(
 namespace {
 
 // Function implment shared steps of toplaindate, toplaintime, toplaindatetime
-MaybeHandle<JSTemporalPlainDateTime> ZonedDateTimeToPlainDateTime(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+MaybeDirectHandle<JSTemporalPlainDateTime> ZonedDateTimeToPlainDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let zonedDateTime be the this value.
   // 2. Perform ? RequireInternalSlot(zonedDateTime,
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Let timeZone be zonedDateTime.[[TimeZone]].
-  Handle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
+  DirectHandle<JSReceiver> time_zone(zoned_date_time->time_zone(), isolate);
   // 4. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
-  Handle<JSTemporalInstant> instant =
+  DirectHandle<JSTemporalInstant> instant =
       temporal::CreateTemporalInstant(
           isolate, handle(zoned_date_time->nanoseconds(), isolate))
           .ToHandleChecked();
@@ -17695,10 +17695,10 @@ MaybeHandle<JSTemporalPlainDateTime> ZonedDateTimeToPlainDateTime(
 }  // namespace
 
 // #sec-temporal.zoneddatetime.prototype.toplaindate
-MaybeHandle<JSTemporalPlainDate> JSTemporalZonedDateTime::ToPlainDate(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSTemporalPlainDate> JSTemporalZonedDateTime::ToPlainDate(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   // Step 1-6 are the same as toplaindatetime
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       ZonedDateTimeToPlainDateTime(
@@ -17715,10 +17715,10 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalZonedDateTime::ToPlainDate(
 }
 
 // #sec-temporal.zoneddatetime.prototype.toplaintime
-MaybeHandle<JSTemporalPlainTime> JSTemporalZonedDateTime::ToPlainTime(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSTemporalPlainTime> JSTemporalZonedDateTime::ToPlainTime(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   // Step 1-6 are the same as toplaindatetime
-  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  DirectHandle<JSTemporalPlainDateTime> temporal_date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_date_time,
       ZonedDateTimeToPlainDateTime(
@@ -17738,17 +17738,17 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalZonedDateTime::ToPlainTime(
 }
 
 // #sec-temporal.zoneddatetime.prototype.toplaindatetime
-MaybeHandle<JSTemporalPlainDateTime> JSTemporalZonedDateTime::ToPlainDateTime(
-    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+MaybeDirectHandle<JSTemporalPlainDateTime> JSTemporalZonedDateTime::ToPlainDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time) {
   return ZonedDateTimeToPlainDateTime(
       isolate, zoned_date_time,
       "Temporal.ZonedDateTime.prototype.toPlainDateTime");
 }
 
 // #sec-temporal.instant
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
-    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
-    Handle<Object> epoch_nanoseconds_obj) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
+    Isolate* isolate, DirectHandle<JSFunction> target, DirectHandle<HeapObject> new_target,
+    DirectHandle<Object> epoch_nanoseconds_obj) {
   TEMPORAL_ENTER_FUNC();
   // 1. If NewTarget is undefined, then
   if (IsUndefined(*new_target)) {
@@ -17760,7 +17760,7 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
                     JSTemporalInstant);
   }
   // 2. Let epochNanoseconds be ? ToBigInt(epochNanoseconds).
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, epoch_nanoseconds,
                              BigInt::FromObject(isolate, epoch_nanoseconds_obj),
                              JSTemporalInstant);
@@ -17780,13 +17780,13 @@ namespace {
 // The logic in Temporal.Instant.fromEpochSeconds and fromEpochMilliseconds,
 // are the same except a scaling factor, code all of them into the follow
 // function.
-MaybeHandle<JSTemporalInstant> ScaleNumberToNanosecondsVerifyAndMake(
-    Isolate* isolate, Handle<BigInt> bigint, uint32_t scale) {
+MaybeDirectHandle<JSTemporalInstant> ScaleNumberToNanosecondsVerifyAndMake(
+    Isolate* isolate, DirectHandle<BigInt> bigint, uint32_t scale) {
   TEMPORAL_ENTER_FUNC();
   DCHECK(scale == 1 || scale == 1000 || scale == 1000000 ||
          scale == 1000000000);
   // 2. Let epochNanoseconds be epochXseconds × scaleℤ.
-  Handle<BigInt> epoch_nanoseconds;
+  DirectHandle<BigInt> epoch_nanoseconds;
   if (scale == 1) {
     epoch_nanoseconds = bigint;
   } else {
@@ -17804,26 +17804,26 @@ MaybeHandle<JSTemporalInstant> ScaleNumberToNanosecondsVerifyAndMake(
   return temporal::CreateTemporalInstant(isolate, epoch_nanoseconds);
 }
 
-MaybeHandle<JSTemporalInstant> ScaleNumberToNanosecondsVerifyAndMake(
-    Isolate* isolate, Handle<Object> epoch_Xseconds, uint32_t scale) {
+MaybeDirectHandle<JSTemporalInstant> ScaleNumberToNanosecondsVerifyAndMake(
+    Isolate* isolate, DirectHandle<Object> epoch_Xseconds, uint32_t scale) {
   TEMPORAL_ENTER_FUNC();
   // 1. Set epochXseconds to ? ToNumber(epochXseconds).
   ASSIGN_RETURN_ON_EXCEPTION(isolate, epoch_Xseconds,
                              Object::ToNumber(isolate, epoch_Xseconds),
                              JSTemporalInstant);
   // 2. Set epochMilliseconds to ? NumberToBigInt(epochMilliseconds).
-  Handle<BigInt> bigint;
+  DirectHandle<BigInt> bigint;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, bigint,
                              BigInt::FromNumber(isolate, epoch_Xseconds),
                              JSTemporalInstant);
   return ScaleNumberToNanosecondsVerifyAndMake(isolate, bigint, scale);
 }
 
-MaybeHandle<JSTemporalInstant> ScaleToNanosecondsVerifyAndMake(
-    Isolate* isolate, Handle<Object> epoch_Xseconds, uint32_t scale) {
+MaybeDirectHandle<JSTemporalInstant> ScaleToNanosecondsVerifyAndMake(
+    Isolate* isolate, DirectHandle<Object> epoch_Xseconds, uint32_t scale) {
   TEMPORAL_ENTER_FUNC();
   // 1. Set epochMicroseconds to ? ToBigInt(epochMicroseconds).
-  Handle<BigInt> bigint;
+  DirectHandle<BigInt> bigint;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, bigint,
                              BigInt::FromObject(isolate, epoch_Xseconds),
                              JSTemporalInstant);
@@ -17833,47 +17833,47 @@ MaybeHandle<JSTemporalInstant> ScaleToNanosecondsVerifyAndMake(
 }  // namespace
 
 // #sec-temporal.instant.fromepochseconds
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochSeconds(
-    Isolate* isolate, Handle<Object> epoch_seconds) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::FromEpochSeconds(
+    Isolate* isolate, DirectHandle<Object> epoch_seconds) {
   TEMPORAL_ENTER_FUNC();
   return ScaleNumberToNanosecondsVerifyAndMake(isolate, epoch_seconds,
                                                1000000000);
 }
 
 // #sec-temporal.instant.fromepochmilliseconds
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMilliseconds(
-    Isolate* isolate, Handle<Object> epoch_milliseconds) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMilliseconds(
+    Isolate* isolate, DirectHandle<Object> epoch_milliseconds) {
   TEMPORAL_ENTER_FUNC();
   return ScaleNumberToNanosecondsVerifyAndMake(isolate, epoch_milliseconds,
                                                1000000);
 }
 
 // #sec-temporal.instant.fromepochmicroseconds
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMicroseconds(
-    Isolate* isolate, Handle<Object> epoch_microseconds) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMicroseconds(
+    Isolate* isolate, DirectHandle<Object> epoch_microseconds) {
   TEMPORAL_ENTER_FUNC();
   return ScaleToNanosecondsVerifyAndMake(isolate, epoch_microseconds, 1000);
 }
 
 // #sec-temporal.instant.fromepochnanoeconds
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochNanoseconds(
-    Isolate* isolate, Handle<Object> epoch_nanoseconds) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::FromEpochNanoseconds(
+    Isolate* isolate, DirectHandle<Object> epoch_nanoseconds) {
   TEMPORAL_ENTER_FUNC();
   return ScaleToNanosecondsVerifyAndMake(isolate, epoch_nanoseconds, 1);
 }
 
 // #sec-temporal.instant.compare
-MaybeHandle<Smi> JSTemporalInstant::Compare(Isolate* isolate,
-                                            Handle<Object> one_obj,
-                                            Handle<Object> two_obj) {
+MaybeDirectHandle<Smi> JSTemporalInstant::Compare(Isolate* isolate,
+                                            DirectHandle<Object> one_obj,
+                                            DirectHandle<Object> two_obj) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.Instant.compare";
   // 1. Set one to ? ToTemporalInstant(one).
-  Handle<JSTemporalInstant> one;
+  DirectHandle<JSTemporalInstant> one;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, one, ToTemporalInstant(isolate, one_obj, method_name), Smi);
   // 2. Set two to ? ToTemporalInstant(two).
-  Handle<JSTemporalInstant> two;
+  DirectHandle<JSTemporalInstant> two;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, two, ToTemporalInstant(isolate, two_obj, method_name), Smi);
   // 3. Return 𝔽(! CompareEpochNanoseconds(one.[[Nanoseconds]],
@@ -17883,14 +17883,14 @@ MaybeHandle<Smi> JSTemporalInstant::Compare(Isolate* isolate,
 }
 
 // #sec-temporal.instant.prototype.equals
-MaybeHandle<Oddball> JSTemporalInstant::Equals(Isolate* isolate,
-                                               Handle<JSTemporalInstant> handle,
-                                               Handle<Object> other_obj) {
+MaybeDirectHandle<Oddball> JSTemporalInstant::Equals(Isolate* isolate,
+                                               DirectHandle<JSTemporalInstant> handle,
+                                               DirectHandle<Object> other_obj) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let instant be the this value.
   // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
   // 3. Set other to ? ToTemporalInstant(other).
-  Handle<JSTemporalInstant> other;
+  DirectHandle<JSTemporalInstant> other;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, other,
       ToTemporalInstant(isolate, other_obj,
@@ -17906,7 +17906,7 @@ namespace {
 
 // #sec-temporal-totemporalroundingincrement
 Maybe<double> ToTemporalRoundingIncrement(Isolate* isolate,
-                                          Handle<JSReceiver> normalized_options,
+                                          DirectHandle<JSReceiver> normalized_options,
                                           double dividend,
                                           bool dividend_is_defined,
                                           bool inclusive) {
@@ -17958,7 +17958,7 @@ Maybe<double> ToTemporalRoundingIncrement(Isolate* isolate,
 }
 
 // #sec-temporal-roundtemporalinstant
-Handle<BigInt> RoundTemporalInstant(Isolate* isolate, Handle<BigInt> ns,
+DirectHandle<BigInt> RoundTemporalInstant(Isolate* isolate, DirectHandle<BigInt> ns,
                                     double increment, Unit unit,
                                     RoundingMode rounding_mode) {
   TEMPORAL_ENTER_FUNC();
@@ -18008,9 +18008,9 @@ Handle<BigInt> RoundTemporalInstant(Isolate* isolate, Handle<BigInt> ns,
 }  // namespace
 
 // #sec-temporal.instant.prototype.round
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::Round(
-    Isolate* isolate, Handle<JSTemporalInstant> handle,
-    Handle<Object> round_to_obj) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Round(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
+    DirectHandle<Object> round_to_obj) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.Instant.prototype.round";
   Factory* factory = isolate->factory();
@@ -18022,11 +18022,11 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Round(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalInstant);
   }
-  Handle<JSReceiver> round_to;
+  DirectHandle<JSReceiver> round_to;
   // 4. If Type(roundTo) is String, then
   if (IsString(*round_to_obj)) {
     // a. Let paramString be roundTo.
-    Handle<String> param_string = Handle<String>::cast(round_to_obj);
+    DirectHandle<String> param_string = DirectHandle<String>::cast(round_to_obj);
     // b. Set roundTo to ! OrdinaryObjectCreate(null).
     round_to = factory->NewJSObjectWithNullProto();
     // c. Perform ! CreateDataPropertyOrThrow(roundTo, "smallestUnit",
@@ -18049,7 +18049,7 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Round(
       isolate, smallest_unit,
       GetTemporalUnit(isolate, round_to, "smallestUnit", UnitGroup::kTime,
                       Unit::kNotPresent, true, method_name),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
 
   // 7. Let roundingMode be ? ToTemporalRoundingMode(roundTo, "halfExpand").
   RoundingMode rounding_mode;
@@ -18057,7 +18057,7 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Round(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, round_to, RoundingMode::kHalfExpand,
                              method_name),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
   double maximum;
   switch (smallest_unit) {
     // 8. If smallestUnit is "hour", then
@@ -18100,19 +18100,19 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Round(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, rounding_increment,
       ToTemporalRoundingIncrement(isolate, round_to, maximum, true, true),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
   // 15. Let roundedNs be ! RoundTemporalInstant(instant.[[Nanoseconds]],
   // roundingIncrement, smallestUnit, roundingMode).
-  Handle<BigInt> rounded_ns = RoundTemporalInstant(
-      isolate, Handle<BigInt>(handle->nanoseconds(), isolate),
+  DirectHandle<BigInt> rounded_ns = RoundTemporalInstant(
+      isolate, DirectHandle<BigInt>(handle->nanoseconds(), isolate),
       rounding_increment, smallest_unit, rounding_mode);
   // 16. Return ! CreateTemporalInstant(roundedNs).
   return temporal::CreateTemporalInstant(isolate, rounded_ns).ToHandleChecked();
 }
 
 // #sec-temporal.instant.from
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::From(Isolate* isolate,
-                                                       Handle<Object> item) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::From(Isolate* isolate,
+                                                       DirectHandle<Object> item) {
   TEMPORAL_ENTER_FUNC();
   //  1. If Type(item) is Object and item has an [[InitializedTemporalInstant]]
   //  internal slot, then
@@ -18127,9 +18127,9 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::From(Isolate* isolate,
 }
 
 // #sec-temporal.instant.prototype.tozoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
-    Isolate* isolate, Handle<JSTemporalInstant> handle,
-    Handle<Object> item_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
+    DirectHandle<Object> item_obj) {
   TEMPORAL_ENTER_FUNC();
   const char* method_name = "Temporal.Instant.prototype.toZonedDateTime";
   Factory* factory = isolate->factory();
@@ -18141,9 +18141,9 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
     THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR(),
                     JSTemporalZonedDateTime);
   }
-  Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+  DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
   // 4. Let calendarLike be ? Get(item, "calendar").
-  Handle<Object> calendar_like;
+  DirectHandle<Object> calendar_like;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar_like,
       JSReceiver::GetProperty(isolate, item, factory->calendar_string()),
@@ -18155,14 +18155,14 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
                     JSTemporalZonedDateTime);
   }
   // 6. Let calendar be ? ToTemporalCalendar(calendarLike).
-  Handle<JSReceiver> calendar;
+  DirectHandle<JSReceiver> calendar;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, calendar,
       temporal::ToTemporalCalendar(isolate, calendar_like, method_name),
       JSTemporalZonedDateTime);
 
   // 7. Let temporalTimeZoneLike be ? Get(item, "timeZone").
-  Handle<Object> temporal_time_zone_like;
+  DirectHandle<Object> temporal_time_zone_like;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, temporal_time_zone_like,
       JSReceiver::GetProperty(isolate, item, factory->timeZone_string()),
@@ -18174,7 +18174,7 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
                     JSTemporalZonedDateTime);
   }
   // 9. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone,
                              temporal::ToTemporalTimeZone(
                                  isolate, temporal_time_zone_like, method_name),
@@ -18182,23 +18182,23 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
   // 10. Return ? CreateTemporalZonedDateTime(instant.[[Nanoseconds]], timeZone,
   // calendar).
   return CreateTemporalZonedDateTime(
-      isolate, Handle<BigInt>(handle->nanoseconds(), isolate), time_zone,
+      isolate, DirectHandle<BigInt>(handle->nanoseconds(), isolate), time_zone,
       calendar);
 }
 
 namespace {
 
 // #sec-temporal-temporalinstanttostring
-MaybeHandle<String> TemporalInstantToString(Isolate* isolate,
-                                            Handle<JSTemporalInstant> instant,
-                                            Handle<Object> time_zone_obj,
+MaybeDirectHandle<String> TemporalInstantToString(Isolate* isolate,
+                                            DirectHandle<JSTemporalInstant> instant,
+                                            DirectHandle<Object> time_zone_obj,
                                             Precision precision,
                                             const char* method_name) {
   IncrementalStringBuilder builder(isolate);
   // 1. Assert: Type(instant) is Object.
   // 2. Assert: instant has an [[InitializedTemporalInstant]] internal slot.
   // 3. Let outputTimeZone be timeZone.
-  Handle<JSReceiver> output_time_zone;
+  DirectHandle<JSReceiver> output_time_zone;
 
   // 4. If outputTimeZone is undefined, then
   if (IsUndefined(*time_zone_obj)) {
@@ -18206,16 +18206,16 @@ MaybeHandle<String> TemporalInstantToString(Isolate* isolate,
     output_time_zone = CreateTemporalTimeZoneUTC(isolate);
   } else {
     DCHECK(IsJSReceiver(*time_zone_obj));
-    output_time_zone = Handle<JSReceiver>::cast(time_zone_obj);
+    output_time_zone = DirectHandle<JSReceiver>::cast(time_zone_obj);
   }
 
   // 5. Let isoCalendar be ! GetISO8601Calendar().
-  Handle<JSTemporalCalendar> iso_calendar =
+  DirectHandle<JSTemporalCalendar> iso_calendar =
       temporal::GetISO8601Calendar(isolate);
   // 6. Let dateTime be ?
   // BuiltinTimeZoneGetPlainDateTimeFor(outputTimeZone, instant,
   // isoCalendar).
-  Handle<JSTemporalPlainDateTime> date_time;
+  DirectHandle<JSTemporalPlainDateTime> date_time;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time,
       temporal::BuiltinTimeZoneGetPlainDateTimeFor(
@@ -18227,7 +18227,7 @@ MaybeHandle<String> TemporalInstantToString(Isolate* isolate,
   // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
   // dateTime.[[ISONanosecond]], undefined, precision, "never").
 
-  Handle<String> date_time_string;
+  DirectHandle<String> date_time_string;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, date_time_string,
       TemporalDateTimeToString(
@@ -18249,16 +18249,16 @@ MaybeHandle<String> TemporalInstantToString(Isolate* isolate,
   } else {
     // 9. Else,
     DCHECK(IsJSReceiver(*time_zone_obj));
-    Handle<JSReceiver> time_zone = Handle<JSReceiver>::cast(time_zone_obj);
+    DirectHandle<JSReceiver> time_zone = DirectHandle<JSReceiver>::cast(time_zone_obj);
 
     // a. Let offsetNs be ? GetOffsetNanosecondsFor(timeZone, instant).
     int64_t offset_ns;
     MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, offset_ns,
         GetOffsetNanosecondsFor(isolate, time_zone, instant, method_name),
-        Handle<String>());
+        DirectHandle<String>());
     // b. Let timeZoneString be ! FormatISOTimeZoneOffsetString(offsetNs).
-    Handle<String> time_zone_string =
+    DirectHandle<String> time_zone_string =
         FormatISOTimeZoneOffsetString(isolate, offset_ns);
     builder.AppendString(time_zone_string);
   }
@@ -18270,8 +18270,8 @@ MaybeHandle<String> TemporalInstantToString(Isolate* isolate,
 }  // namespace
 
 // #sec-temporal.instant.prototype.tojson
-MaybeHandle<String> JSTemporalInstant::ToJSON(
-    Isolate* isolate, Handle<JSTemporalInstant> instant) {
+MaybeDirectHandle<String> JSTemporalInstant::ToJSON(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> instant) {
   TEMPORAL_ENTER_FUNC();
   // 1. Let instant be the this value.
   // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
@@ -18282,9 +18282,9 @@ MaybeHandle<String> JSTemporalInstant::ToJSON(
 }
 
 // #sec-temporal.instant.prototype.tolocalestring
-MaybeHandle<String> JSTemporalInstant::ToLocaleString(
-    Isolate* isolate, Handle<JSTemporalInstant> instant, Handle<Object> locales,
-    Handle<Object> options) {
+MaybeDirectHandle<String> JSTemporalInstant::ToLocaleString(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> instant, DirectHandle<Object> locales,
+    DirectHandle<Object> options) {
   const char* method_name = "Temporal.Instant.prototype.toLocaleString";
 #ifdef V8_INTL_SUPPORT
   return JSDateTimeFormat::TemporalToLocaleString(isolate, instant, locales,
@@ -18297,20 +18297,20 @@ MaybeHandle<String> JSTemporalInstant::ToLocaleString(
 }
 
 // #sec-temporal.instant.prototype.tostring
-MaybeHandle<String> JSTemporalInstant::ToString(
-    Isolate* isolate, Handle<JSTemporalInstant> instant,
-    Handle<Object> options_obj) {
+MaybeDirectHandle<String> JSTemporalInstant::ToString(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> instant,
+    DirectHandle<Object> options_obj) {
   Factory* factory = isolate->factory();
   const char* method_name = "Temporal.Instant.prototype.toString";
   // 1. Let instant be the this value.
   // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
   // 3. Set options to ? GetOptionsObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, GetOptionsObject(isolate, options_obj, method_name),
       String);
   // 4. Let timeZone be ? Get(options, "timeZone").
-  Handle<Object> time_zone;
+  DirectHandle<Object> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, time_zone,
       JSReceiver::GetProperty(isolate, options, factory->timeZone_string()),
@@ -18328,22 +18328,22 @@ MaybeHandle<String> JSTemporalInstant::ToString(
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, precision,
       ToSecondsStringPrecision(isolate, options, method_name),
-      Handle<String>());
+      DirectHandle<String>());
   // 7. Let roundingMode be ? ToTemporalRoundingMode(options, "trunc").
   RoundingMode rounding_mode;
   MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, rounding_mode,
       ToTemporalRoundingMode(isolate, options, RoundingMode::kTrunc,
                              method_name),
-      Handle<String>());
+      DirectHandle<String>());
   // 8. Let roundedNs be ! RoundTemporalInstant(instant.[[Nanoseconds]],
   // precision.[[Increment]], precision.[[Unit]], roundingMode).
-  Handle<BigInt> rounded_ns =
+  DirectHandle<BigInt> rounded_ns =
       RoundTemporalInstant(isolate, handle(instant->nanoseconds(), isolate),
                            precision.increment, precision.unit, rounding_mode);
 
   // 9. Let roundedInstant be ! CreateTemporalInstant(roundedNs).
-  Handle<JSTemporalInstant> rounded_instant =
+  DirectHandle<JSTemporalInstant> rounded_instant =
       temporal::CreateTemporalInstant(isolate, rounded_ns).ToHandleChecked();
 
   // 10. Return ? TemporalInstantToString(roundedInstant, timeZone,
@@ -18354,18 +18354,18 @@ MaybeHandle<String> JSTemporalInstant::ToString(
 }
 
 // #sec-temporal.instant.prototype.tozoneddatetimeiso
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTimeISO(
-    Isolate* isolate, Handle<JSTemporalInstant> handle,
-    Handle<Object> item_obj) {
+MaybeDirectHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTimeISO(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
+    DirectHandle<Object> item_obj) {
   TEMPORAL_ENTER_FUNC();
   Factory* factory = isolate->factory();
   // 1. Let instant be the this value.
   // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
   // 3. If Type(item) is Object, then
   if (IsJSReceiver(*item_obj)) {
-    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    DirectHandle<JSReceiver> item = DirectHandle<JSReceiver>::cast(item_obj);
     // a. Let timeZoneProperty be ? Get(item, "timeZone").
-    Handle<Object> time_zone_property;
+    DirectHandle<Object> time_zone_property;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, time_zone_property,
         JSReceiver::GetProperty(isolate, item, factory->timeZone_string()),
@@ -18377,27 +18377,27 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTimeISO(
     }
   }
   // 4. Let timeZone be ? ToTemporalTimeZone(item).
-  Handle<JSReceiver> time_zone;
+  DirectHandle<JSReceiver> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, time_zone,
       temporal::ToTemporalTimeZone(
           isolate, item_obj, "Temporal.Instant.prototype.toZonedDateTimeISO"),
       JSTemporalZonedDateTime);
   // 5. Let calendar be ! GetISO8601Calendar().
-  Handle<JSTemporalCalendar> calendar = temporal::GetISO8601Calendar(isolate);
+  DirectHandle<JSTemporalCalendar> calendar = temporal::GetISO8601Calendar(isolate);
   // 6. Return ? CreateTemporalZonedDateTime(instant.[[Nanoseconds]], timeZone,
   // calendar).
   return CreateTemporalZonedDateTime(
-      isolate, Handle<BigInt>(handle->nanoseconds(), isolate), time_zone,
+      isolate, DirectHandle<BigInt>(handle->nanoseconds(), isolate), time_zone,
       calendar);
 }
 
 namespace {
 
 // #sec-temporal-adddurationtoorsubtractdurationfrominstant
-MaybeHandle<JSTemporalInstant> AddDurationToOrSubtractDurationFromInstant(
-    Isolate* isolate, Arithmetic operation, Handle<JSTemporalInstant> handle,
-    Handle<Object> temporal_duration_like, const char* method_name) {
+MaybeDirectHandle<JSTemporalInstant> AddDurationToOrSubtractDurationFromInstant(
+    Isolate* isolate, Arithmetic operation, DirectHandle<JSTemporalInstant> handle,
+    DirectHandle<Object> temporal_duration_like, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is subtract, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == Arithmetic::kSubtract ? -1.0 : 1.0;
@@ -18409,25 +18409,25 @@ MaybeHandle<JSTemporalInstant> AddDurationToOrSubtractDurationFromInstant(
       isolate, duration,
       temporal::ToTemporalDurationRecord(isolate, temporal_duration_like,
                                          method_name),
-      Handle<JSTemporalInstant>());
+      DirectHandle<JSTemporalInstant>());
 
   TimeDurationRecord& time_duration = duration.time_duration;
   if (time_duration.days != 0 || duration.months != 0 || duration.weeks != 0 ||
       duration.years != 0) {
     THROW_NEW_ERROR_RETURN_VALUE(isolate,
                                  NEW_TEMPORAL_INVALID_ARG_RANGE_ERROR(),
-                                 Handle<JSTemporalInstant>());
+                                 DirectHandle<JSTemporalInstant>());
   }
 
   // 3. Let ns be ? AddInstant(instant.[[EpochNanoseconds]], sign x
   // duration.[[Hours]], sign x duration.[[Minutes]], sign x
   // duration.[[Seconds]], sign x duration.[[Milliseconds]], sign x
   // duration.[[Microseconds]], sign x duration.[[Nanoseconds]]).
-  Handle<BigInt> ns;
+  DirectHandle<BigInt> ns;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, ns,
       AddInstant(
-          isolate, Handle<BigInt>(handle->nanoseconds(), isolate),
+          isolate, DirectHandle<BigInt>(handle->nanoseconds(), isolate),
           {0, sign * time_duration.hours, sign * time_duration.minutes,
            sign * time_duration.seconds, sign * time_duration.milliseconds,
            sign * time_duration.microseconds,
@@ -18460,7 +18460,7 @@ RoundingMode NegateTemporalRoundingMode(RoundingMode rounding_mode) {
 
 // #sec-temporal-getdifferencesettings
 Maybe<DifferenceSettings> GetDifferenceSettings(
-    Isolate* isolate, TimePreposition operation, Handle<Object> options,
+    Isolate* isolate, TimePreposition operation, DirectHandle<Object> options,
     UnitGroup unit_group, DisallowedUnitsInDifferenceSettings disallowed_units,
     Unit fallback_smallest_unit, Unit smallest_largest_default_unit,
     const char* method_name) {
@@ -18569,8 +18569,8 @@ Maybe<DifferenceSettings> GetDifferenceSettings(
 }
 
 // #sec-temporal-differenceinstant
-TimeDurationRecord DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
-                                     Handle<BigInt> ns2,
+TimeDurationRecord DifferenceInstant(Isolate* isolate, DirectHandle<BigInt> ns1,
+                                     DirectHandle<BigInt> ns2,
                                      double rounding_increment,
                                      Unit smallest_unit, Unit largest_unit,
                                      RoundingMode rounding_mode,
@@ -18582,11 +18582,11 @@ TimeDurationRecord DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
 
   // 4. Let roundResult be ! RoundDuration(0, 0, 0, 0, 0, 0, 0, 0, 0, ns2 - ns1,
   // roundingIncrement, smallestUnit, roundingMode).[[DurationRecord]].
-  Handle<BigInt> diff = BigInt::Subtract(isolate, ns2, ns1).ToHandleChecked();
+  DirectHandle<BigInt> diff = BigInt::Subtract(isolate, ns2, ns1).ToHandleChecked();
   // Note: Since diff could be very big and over the precision of double can
   // hold, break diff into diff_hours and diff_nanoseconds before pass into
   // RoundDuration.
-  Handle<BigInt> nanoseconds_in_a_hour =
+  DirectHandle<BigInt> nanoseconds_in_a_hour =
       BigInt::FromUint64(isolate, 3600000000000);
   double diff_hours = Object::Number(*BigInt::ToNumber(
       isolate,
@@ -18612,15 +18612,15 @@ TimeDurationRecord DifferenceInstant(Isolate* isolate, Handle<BigInt> ns1,
 }
 
 // #sec-temporal-differencetemporalinstant
-MaybeHandle<JSTemporalDuration> DifferenceTemporalInstant(
+MaybeDirectHandle<JSTemporalDuration> DifferenceTemporalInstant(
     Isolate* isolate, TimePreposition operation,
-    Handle<JSTemporalInstant> instant, Handle<Object> other_obj,
-    Handle<Object> options, const char* method_name) {
+    DirectHandle<JSTemporalInstant> instant, DirectHandle<Object> other_obj,
+    DirectHandle<Object> options, const char* method_name) {
   TEMPORAL_ENTER_FUNC();
   // 1. If operation is since, let sign be -1. Otherwise, let sign be 1.
   double sign = operation == TimePreposition::kSince ? -1 : 1;
   // 2. Set other to ? ToTemporalInstant(other).
-  Handle<JSTemporalInstant> other;
+  DirectHandle<JSTemporalInstant> other;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, other,
                              ToTemporalInstant(isolate, other_obj, method_name),
                              JSTemporalDuration);
@@ -18632,7 +18632,7 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalInstant(
       GetDifferenceSettings(isolate, operation, options, UnitGroup::kTime,
                             DisallowedUnitsInDifferenceSettings::kNone,
                             Unit::kNanosecond, Unit::kSecond, method_name),
-      Handle<JSTemporalDuration>());
+      DirectHandle<JSTemporalDuration>());
   // 4. Let result be ! DifferenceInstant(instant.[[Nanoseconds]],
   // other.[[Nanoseconds]], settings.[[RoundingIncrement]],
   // settings.[[SmallestUnit]], settings.[[LargestUnit]],
@@ -18658,9 +18658,9 @@ MaybeHandle<JSTemporalDuration> DifferenceTemporalInstant(
 }  // namespace
 
 // #sec-temporal.instant.prototype.add
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::Add(
-    Isolate* isolate, Handle<JSTemporalInstant> handle,
-    Handle<Object> temporal_duration_like) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Add(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
+    DirectHandle<Object> temporal_duration_like) {
   TEMPORAL_ENTER_FUNC();
   return AddDurationToOrSubtractDurationFromInstant(
       isolate, Arithmetic::kAdd, handle, temporal_duration_like,
@@ -18668,9 +18668,9 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Add(
 }
 
 // #sec-temporal.instant.prototype.subtract
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::Subtract(
-    Isolate* isolate, Handle<JSTemporalInstant> handle,
-    Handle<Object> temporal_duration_like) {
+MaybeDirectHandle<JSTemporalInstant> JSTemporalInstant::Subtract(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
+    DirectHandle<Object> temporal_duration_like) {
   TEMPORAL_ENTER_FUNC();
   return AddDurationToOrSubtractDurationFromInstant(
       isolate, Arithmetic::kSubtract, handle, temporal_duration_like,
@@ -18678,9 +18678,9 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Subtract(
 }
 
 // #sec-temporal.instant.prototype.until
-MaybeHandle<JSTemporalDuration> JSTemporalInstant::Until(
-    Isolate* isolate, Handle<JSTemporalInstant> handle, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalInstant::Until(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> handle, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalInstant(isolate, TimePreposition::kUntil, handle,
                                    other, options,
@@ -18688,9 +18688,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalInstant::Until(
 }
 
 // #sec-temporal.instant.prototype.since
-MaybeHandle<JSTemporalDuration> JSTemporalInstant::Since(
-    Isolate* isolate, Handle<JSTemporalInstant> handle, Handle<Object> other,
-    Handle<Object> options) {
+MaybeDirectHandle<JSTemporalDuration> JSTemporalInstant::Since(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> handle, DirectHandle<Object> other,
+    DirectHandle<Object> options) {
   TEMPORAL_ENTER_FUNC();
   return DifferenceTemporalInstant(isolate, TimePreposition::kSince, handle,
                                    other, options,
@@ -18699,9 +18699,9 @@ MaybeHandle<JSTemporalDuration> JSTemporalInstant::Since(
 namespace temporal {
 
 // Step iii and iv of #sec-temporal.calendar.prototype.fields
-MaybeHandle<Oddball> IsInvalidTemporalCalendarField(
-    Isolate* isolate, Handle<String> next_value,
-    Handle<FixedArray> fields_name) {
+MaybeDirectHandle<Oddball> IsInvalidTemporalCalendarField(
+    Isolate* isolate, DirectHandle<String> next_value,
+    DirectHandle<FixedArray> fields_name) {
   Factory* factory = isolate->factory();
   // iii. iii. If fieldNames contains nextValue, then
   for (int i = 0; i < fields_name->length(); i++) {
@@ -18730,17 +18730,17 @@ MaybeHandle<Oddball> IsInvalidTemporalCalendarField(
 }
 
 // #sec-temporal-getbuiltincalendar
-MaybeHandle<JSTemporalCalendar> GetBuiltinCalendar(Isolate* isolate,
-                                                   Handle<String> id) {
+MaybeDirectHandle<JSTemporalCalendar> GetBuiltinCalendar(Isolate* isolate,
+                                                   DirectHandle<String> id) {
   return JSTemporalCalendar::Constructor(isolate, CONSTRUCTOR(calendar),
                                          CONSTRUCTOR(calendar), id);
 }
 
 // A simple conviention function to avoid the need to unnecessarily exposing
 // the definiation of enum Disambiguation.
-MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantForCompatible(
-    Isolate* isolate, Handle<JSReceiver> time_zone,
-    Handle<JSTemporalPlainDateTime> date_time, const char* method_name) {
+MaybeDirectHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantForCompatible(
+    Isolate* isolate, DirectHandle<JSReceiver> time_zone,
+    DirectHandle<JSTemporalPlainDateTime> date_time, const char* method_name) {
   return BuiltinTimeZoneGetInstantFor(isolate, time_zone, date_time,
                                       Disambiguation::kCompatible, method_name);
 }

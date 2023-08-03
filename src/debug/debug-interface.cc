@@ -141,7 +141,7 @@ Local<String> GetFunctionDescription(Local<Function> function) {
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   if (IsJSBoundFunction(*receiver)) {
     return Utils::ToLocal(i::JSBoundFunction::ToString(
-        i::Handle<i::JSBoundFunction>::cast(receiver)));
+        i::Handle<i::JSBoundFunction>::cast(receiver)), i_isolate);
   }
   if (IsJSFunction(*receiver)) {
     auto js_function = i::Handle<i::JSFunction>::cast(receiver);
@@ -167,7 +167,7 @@ Local<String> GetFunctionDescription(Local<Function> function) {
       }
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
-    return Utils::ToLocal(i::JSFunction::ToString(js_function));
+    return Utils::ToLocal(i::JSFunction::ToString(js_function), i_isolate);
   }
   return Utils::ToLocal(
       receiver->GetIsolate()->factory()->function_native_code_string());

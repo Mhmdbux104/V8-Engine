@@ -97,7 +97,7 @@ Accessors::ReplaceAccessorWithDataProperty(Isolate* isolate,
     CHECK(it.HasAccess());
     it.Next();
   }
-  DCHECK(holder.is_identical_to(it.GetHolder<JSObject>()));
+  DCHECK(holder.is_identical_to(handle(it.GetHolder<JSObject>(), isolate)));
   CHECK_EQ(LookupIterator::ACCESSOR, it.state());
   it.ReconfigureDataProperty(value, it.property_attributes());
   return value;

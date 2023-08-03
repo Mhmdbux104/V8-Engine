@@ -195,41 +195,41 @@ class BigInt : public BigIntBase {
   // Implementation of the Spec methods, see:
   // https://tc39.github.io/proposal-bigint/#sec-numeric-types
   // Sections 1.1.1 through 1.1.19.
-  static Handle<BigInt> UnaryMinus(Isolate* isolate, Handle<BigInt> x);
-  static MaybeHandle<BigInt> BitwiseNot(Isolate* isolate, Handle<BigInt> x);
-  static MaybeHandle<BigInt> Exponentiate(Isolate* isolate, Handle<BigInt> base,
-                                          Handle<BigInt> exponent);
-  static MaybeHandle<BigInt> Multiply(Isolate* isolate, Handle<BigInt> x,
-                                      Handle<BigInt> y);
-  static MaybeHandle<BigInt> Divide(Isolate* isolate, Handle<BigInt> x,
-                                    Handle<BigInt> y);
-  static MaybeHandle<BigInt> Remainder(Isolate* isolate, Handle<BigInt> x,
-                                       Handle<BigInt> y);
-  static MaybeHandle<BigInt> Add(Isolate* isolate, Handle<BigInt> x,
-                                 Handle<BigInt> y);
-  static MaybeHandle<BigInt> Subtract(Isolate* isolate, Handle<BigInt> x,
-                                      Handle<BigInt> y);
-  static MaybeHandle<BigInt> LeftShift(Isolate* isolate, Handle<BigInt> x,
-                                       Handle<BigInt> y);
-  static MaybeHandle<BigInt> SignedRightShift(Isolate* isolate,
-                                              Handle<BigInt> x,
-                                              Handle<BigInt> y);
-  static MaybeHandle<BigInt> UnsignedRightShift(Isolate* isolate,
-                                                Handle<BigInt> x,
-                                                Handle<BigInt> y);
+  static DirectHandle<BigInt> UnaryMinus(Isolate* isolate, DirectHandle<BigInt> x);
+  static MaybeDirectHandle<BigInt> BitwiseNot(Isolate* isolate, DirectHandle<BigInt> x);
+  static MaybeDirectHandle<BigInt> Exponentiate(Isolate* isolate, DirectHandle<BigInt> base,
+                                          DirectHandle<BigInt> exponent);
+  static MaybeDirectHandle<BigInt> Multiply(Isolate* isolate, DirectHandle<BigInt> x,
+                                      DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> Divide(Isolate* isolate, DirectHandle<BigInt> x,
+                                    DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> Remainder(Isolate* isolate, DirectHandle<BigInt> x,
+                                       DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> Add(Isolate* isolate, DirectHandle<BigInt> x,
+                                 DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> Subtract(Isolate* isolate, DirectHandle<BigInt> x,
+                                      DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> LeftShift(Isolate* isolate, DirectHandle<BigInt> x,
+                                       DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> SignedRightShift(Isolate* isolate,
+                                              DirectHandle<BigInt> x,
+                                              DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> UnsignedRightShift(Isolate* isolate,
+                                                DirectHandle<BigInt> x,
+                                                DirectHandle<BigInt> y);
   // More convenient version of "bool LessThan(x, y)".
-  static ComparisonResult CompareToBigInt(Handle<BigInt> x, Handle<BigInt> y);
+  static ComparisonResult CompareToBigInt(DirectHandle<BigInt> x, DirectHandle<BigInt> y);
   static bool EqualToBigInt(BigInt x, BigInt y);
-  static MaybeHandle<BigInt> BitwiseAnd(Isolate* isolate, Handle<BigInt> x,
-                                        Handle<BigInt> y);
-  static MaybeHandle<BigInt> BitwiseXor(Isolate* isolate, Handle<BigInt> x,
-                                        Handle<BigInt> y);
-  static MaybeHandle<BigInt> BitwiseOr(Isolate* isolate, Handle<BigInt> x,
-                                       Handle<BigInt> y);
+  static MaybeDirectHandle<BigInt> BitwiseAnd(Isolate* isolate, DirectHandle<BigInt> x,
+                                        DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> BitwiseXor(Isolate* isolate, DirectHandle<BigInt> x,
+                                        DirectHandle<BigInt> y);
+  static MaybeDirectHandle<BigInt> BitwiseOr(Isolate* isolate, DirectHandle<BigInt> x,
+                                       DirectHandle<BigInt> y);
 
   // Other parts of the public interface.
-  static MaybeHandle<BigInt> Increment(Isolate* isolate, Handle<BigInt> x);
-  static MaybeHandle<BigInt> Decrement(Isolate* isolate, Handle<BigInt> x);
+  static MaybeDirectHandle<BigInt> Increment(Isolate* isolate, DirectHandle<BigInt> x);
+  static MaybeDirectHandle<BigInt> Decrement(Isolate* isolate, DirectHandle<BigInt> x);
 
   bool ToBoolean() { return !is_zero(); }
   uint32_t Hash() {
@@ -239,25 +239,25 @@ class BigInt : public BigIntBase {
 
   bool IsNegative() const { return sign(); }
 
-  static Maybe<bool> EqualToString(Isolate* isolate, Handle<BigInt> x,
-                                   Handle<String> y);
-  static bool EqualToNumber(Handle<BigInt> x, Handle<Object> y);
+  static Maybe<bool> EqualToString(Isolate* isolate, DirectHandle<BigInt> x,
+                                   DirectHandle<String> y);
+  static bool EqualToNumber(DirectHandle<BigInt> x, DirectHandle<Object> y);
   static Maybe<ComparisonResult> CompareToString(Isolate* isolate,
-                                                 Handle<BigInt> x,
-                                                 Handle<String> y);
-  static ComparisonResult CompareToNumber(Handle<BigInt> x, Handle<Object> y);
+                                                 DirectHandle<BigInt> x,
+                                                 DirectHandle<String> y);
+  static ComparisonResult CompareToNumber(DirectHandle<BigInt> x, DirectHandle<Object> y);
   // Exposed for tests, do not call directly. Use CompareToNumber() instead.
-  V8_EXPORT_PRIVATE static ComparisonResult CompareToDouble(Handle<BigInt> x,
+  V8_EXPORT_PRIVATE static ComparisonResult CompareToDouble(DirectHandle<BigInt> x,
                                                             double y);
 
-  static Handle<BigInt> AsIntN(Isolate* isolate, uint64_t n, Handle<BigInt> x);
-  static MaybeHandle<BigInt> AsUintN(Isolate* isolate, uint64_t n,
-                                     Handle<BigInt> x);
+  static DirectHandle<BigInt> AsIntN(Isolate* isolate, uint64_t n, DirectHandle<BigInt> x);
+  static MaybeDirectHandle<BigInt> AsUintN(Isolate* isolate, uint64_t n,
+                                     DirectHandle<BigInt> x);
 
-  V8_EXPORT_PRIVATE static Handle<BigInt> FromInt64(Isolate* isolate,
+  V8_EXPORT_PRIVATE static DirectHandle<BigInt> FromInt64(Isolate* isolate,
                                                     int64_t n);
-  static Handle<BigInt> FromUint64(Isolate* isolate, uint64_t n);
-  static MaybeHandle<BigInt> FromWords64(Isolate* isolate, int sign_bit,
+  static DirectHandle<BigInt> FromUint64(Isolate* isolate, uint64_t n);
+  static MaybeDirectHandle<BigInt> FromWords64(Isolate* isolate, int sign_bit,
                                          int words64_count,
                                          const uint64_t* words);
   V8_EXPORT_PRIVATE int64_t AsInt64(bool* lossless = nullptr);
@@ -272,27 +272,27 @@ class BigInt : public BigIntBase {
     return kHeaderSize + length * kDigitSize;
   }
 
-  static MaybeHandle<String> ToString(Isolate* isolate, Handle<BigInt> bigint,
+  static MaybeDirectHandle<String> ToString(Isolate* isolate, DirectHandle<BigInt> bigint,
                                       int radix = 10,
                                       ShouldThrow should_throw = kThrowOnError);
   // Like the above, but adapted for the needs of producing error messages:
   // doesn't care about termination requests, and returns a default string
   // for inputs beyond a relatively low upper bound.
-  static Handle<String> NoSideEffectsToString(Isolate* isolate,
-                                              Handle<BigInt> bigint);
+  static DirectHandle<String> NoSideEffectsToString(Isolate* isolate,
+                                              DirectHandle<BigInt> bigint);
 
   // "The Number value for x", see:
   // https://tc39.github.io/ecma262/#sec-ecmascript-language-types-number-type
   // Returns a Smi or HeapNumber.
-  static Handle<Object> ToNumber(Isolate* isolate, Handle<BigInt> x);
+  static DirectHandle<Object> ToNumber(Isolate* isolate, DirectHandle<BigInt> x);
 
   // ECMAScript's NumberToBigInt
-  V8_EXPORT_PRIVATE static MaybeHandle<BigInt> FromNumber(
-      Isolate* isolate, Handle<Object> number);
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<BigInt> FromNumber(
+      Isolate* isolate, DirectHandle<Object> number);
 
   // ECMAScript's ToBigInt (throws for Number input)
-  V8_EXPORT_PRIVATE static MaybeHandle<BigInt> FromObject(Isolate* isolate,
-                                                          Handle<Object> obj);
+  V8_EXPORT_PRIVATE static MaybeDirectHandle<BigInt> FromObject(Isolate* isolate,
+                                                          DirectHandle<Object> obj);
 
   class BodyDescriptor;
 
@@ -304,10 +304,10 @@ class BigInt : public BigIntBase {
 
   // Special functions for StringToBigIntHelper:
   template <typename IsolateT>
-  static Handle<BigInt> Zero(
+  static DirectHandle<BigInt> Zero(
       IsolateT* isolate, AllocationType allocation = AllocationType::kYoung);
   template <typename IsolateT>
-  static MaybeHandle<BigInt> Allocate(
+  static MaybeDirectHandle<BigInt> Allocate(
       IsolateT* isolate, bigint::FromStringAccumulator* accumulator,
       bool negative, AllocationType allocation);
 
@@ -317,7 +317,7 @@ class BigInt : public BigIntBase {
   // Expects {storage} to have a length of at least
   // {DigitsByteLengthForBitfield(GetBitfieldForSerialization())}.
   void SerializeDigits(uint8_t* storage);
-  V8_WARN_UNUSED_RESULT static MaybeHandle<BigInt> FromSerializedDigits(
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<BigInt> FromSerializedDigits(
       Isolate* isolate, uint32_t bitfield,
       base::Vector<const uint8_t> digits_storage);
 

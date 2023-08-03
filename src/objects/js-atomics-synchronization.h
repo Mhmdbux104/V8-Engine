@@ -79,14 +79,14 @@ class JSAtomicsMutex
   // the LockGuard object is destructed.
   class V8_NODISCARD LockGuard final {
    public:
-    inline LockGuard(Isolate* isolate, Handle<JSAtomicsMutex> mutex);
+    inline LockGuard(Isolate* isolate, DirectHandle<JSAtomicsMutex> mutex);
     LockGuard(const LockGuard&) = delete;
     LockGuard& operator=(const LockGuard&) = delete;
     inline ~LockGuard();
 
    private:
     Isolate* isolate_;
-    Handle<JSAtomicsMutex> mutex_;
+    DirectHandle<JSAtomicsMutex> mutex_;
   };
 
   // A non-copyable wrapper class that provides an RAII-style mechanism for
@@ -97,7 +97,7 @@ class JSAtomicsMutex
   // TryLockGuard object is destructed.
   class V8_NODISCARD TryLockGuard final {
    public:
-    inline TryLockGuard(Isolate* isolate, Handle<JSAtomicsMutex> mutex);
+    inline TryLockGuard(Isolate* isolate, DirectHandle<JSAtomicsMutex> mutex);
     TryLockGuard(const TryLockGuard&) = delete;
     TryLockGuard& operator=(const TryLockGuard&) = delete;
     inline ~TryLockGuard();
@@ -105,7 +105,7 @@ class JSAtomicsMutex
 
    private:
     Isolate* isolate_;
-    Handle<JSAtomicsMutex> mutex_;
+    DirectHandle<JSAtomicsMutex> mutex_;
     bool locked_;
   };
 
@@ -114,7 +114,7 @@ class JSAtomicsMutex
   EXPORT_DECL_VERIFIER(JSAtomicsMutex)
 
   // Lock the mutex, blocking if it's currently owned by another thread.
-  static inline void Lock(Isolate* requester, Handle<JSAtomicsMutex> mutex);
+  static inline void Lock(Isolate* requester, DirectHandle<JSAtomicsMutex> mutex);
 
   V8_WARN_UNUSED_RESULT inline bool TryLock();
 
@@ -151,7 +151,7 @@ class JSAtomicsMutex
                                          StateT& expected);
 
   V8_EXPORT_PRIVATE static void LockSlowPath(Isolate* requester,
-                                             Handle<JSAtomicsMutex> mutex,
+                                             DirectHandle<JSAtomicsMutex> mutex,
                                              std::atomic<StateT>* state);
   V8_EXPORT_PRIVATE void UnlockSlowPath(Isolate* requester,
                                         std::atomic<StateT>* state);
@@ -183,8 +183,8 @@ class JSAtomicsCondition
   EXPORT_DECL_VERIFIER(JSAtomicsCondition)
 
   V8_EXPORT_PRIVATE static bool WaitFor(
-      Isolate* requester, Handle<JSAtomicsCondition> cv,
-      Handle<JSAtomicsMutex> mutex, base::Optional<base::TimeDelta> timeout);
+      Isolate* requester, DirectHandle<JSAtomicsCondition> cv,
+      DirectHandle<JSAtomicsMutex> mutex, base::Optional<base::TimeDelta> timeout);
 
   static constexpr uint32_t kAllWaiters = UINT32_MAX;
 

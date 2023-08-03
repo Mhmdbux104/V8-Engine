@@ -152,8 +152,8 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   template <typename ScopeInfoPtr>
   class LocalNamesRange;
 
-  static inline LocalNamesRange<Handle<ScopeInfo>> IterateLocalNames(
-      Handle<ScopeInfo> scope_info);
+  static inline LocalNamesRange<ExplicitHandle<ScopeInfo>> IterateLocalNames(
+      ExplicitHandle<ScopeInfo> scope_info);
 
   static inline LocalNamesRange<ScopeInfo*> IterateLocalNames(
       ScopeInfo* scope_info, const DisallowGarbageCollection& no_gc);
@@ -187,8 +187,8 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // returns a value < 0. The name must be an internalized string.
   // If the slot is present and mode != nullptr, sets *mode to the corresponding
   // mode for that variable.
-  int ContextSlotIndex(Handle<String> name);
-  int ContextSlotIndex(Handle<String> name,
+  int ContextSlotIndex(ExplicitHandle<String> name);
+  int ContextSlotIndex(ExplicitHandle<String> name,
                        VariableLookupResult* lookup_result);
 
   // Lookup metadata of a MODULE-allocated variable.  Return 0 if there is no
@@ -264,22 +264,22 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
 #endif
 
   template <typename IsolateT>
-  static Handle<ScopeInfo> Create(IsolateT* isolate, Zone* zone, Scope* scope,
-                                  MaybeHandle<ScopeInfo> outer_scope);
-  V8_EXPORT_PRIVATE static Handle<ScopeInfo> CreateForWithScope(
-      Isolate* isolate, MaybeHandle<ScopeInfo> outer_scope);
-  V8_EXPORT_PRIVATE static Handle<ScopeInfo> CreateForEmptyFunction(
+  static ExplicitHandle<ScopeInfo> Create(IsolateT* isolate, Zone* zone, Scope* scope,
+                                  MaybeExplicitHandle<ScopeInfo> outer_scope);
+  V8_EXPORT_PRIVATE static ExplicitHandle<ScopeInfo> CreateForWithScope(
+      Isolate* isolate, MaybeExplicitHandle<ScopeInfo> outer_scope);
+  V8_EXPORT_PRIVATE static ExplicitHandle<ScopeInfo> CreateForEmptyFunction(
       Isolate* isolate);
-  static Handle<ScopeInfo> CreateForNativeContext(Isolate* isolate);
-  static Handle<ScopeInfo> CreateForShadowRealmNativeContext(Isolate* isolate);
-  static Handle<ScopeInfo> CreateGlobalThisBinding(Isolate* isolate);
+  static ExplicitHandle<ScopeInfo> CreateForNativeContext(Isolate* isolate);
+  static ExplicitHandle<ScopeInfo> CreateForShadowRealmNativeContext(Isolate* isolate);
+  static ExplicitHandle<ScopeInfo> CreateGlobalThisBinding(Isolate* isolate);
 
   // Creates a copy of a {ScopeInfo} but with the provided locals blocklist
   // attached. Does nothing if the original {ScopeInfo} already has a field
   // for a blocklist reserved.
-  V8_EXPORT_PRIVATE static Handle<ScopeInfo> RecreateWithBlockList(
-      Isolate* isolate, Handle<ScopeInfo> original,
-      Handle<StringSet> blocklist);
+  V8_EXPORT_PRIVATE static ExplicitHandle<ScopeInfo> RecreateWithBlockList(
+      Isolate* isolate, ExplicitHandle<ScopeInfo> original,
+      ExplicitHandle<StringSet> blocklist);
 
   // Serializes empty scope info.
   V8_EXPORT_PRIVATE static ScopeInfo Empty(Isolate* isolate);
@@ -363,10 +363,10 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   }
 
   enum class BootstrappingType { kScript, kFunction, kNative, kShadowRealm };
-  static Handle<ScopeInfo> CreateForBootstrapping(Isolate* isolate,
+  static ExplicitHandle<ScopeInfo> CreateForBootstrapping(Isolate* isolate,
                                                   BootstrappingType type);
 
-  int Lookup(Handle<String> name, int start, int end, VariableMode* mode,
+  int Lookup(ExplicitHandle<String> name, int start, int end, VariableMode* mode,
              VariableLocation* location, InitializationFlag* init_flag,
              MaybeAssignedFlag* maybe_assigned_flag);
 

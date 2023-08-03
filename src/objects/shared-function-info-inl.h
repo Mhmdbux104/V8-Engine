@@ -548,7 +548,7 @@ IsCompiledScope::IsCompiledScope(const SharedFunctionInfo shared,
   } else if (shared->HasBytecodeArray()) {
     retain_code_ = handle(shared->GetBytecodeArray(isolate), isolate);
   } else {
-    retain_code_ = MaybeHandle<HeapObject>();
+    retain_code_ = MaybeExplicitHandle<HeapObject>();
   }
 
   DCHECK_IMPLIES(!retain_code_.is_null(), is_compiled());
@@ -564,7 +564,7 @@ IsCompiledScope::IsCompiledScope(const SharedFunctionInfo shared,
     retain_code_ =
         isolate->heap()->NewPersistentHandle(shared->GetBytecodeArray(isolate));
   } else {
-    retain_code_ = MaybeHandle<HeapObject>();
+    retain_code_ = MaybeExplicitHandle<HeapObject>();
   }
 
   DCHECK_IMPLIES(!retain_code_.is_null(), is_compiled());

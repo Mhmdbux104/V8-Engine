@@ -132,9 +132,9 @@ class ScopeInfo::LocalNamesRange {
 };
 
 // static
-ScopeInfo::LocalNamesRange<Handle<ScopeInfo>> ScopeInfo::IterateLocalNames(
-    Handle<ScopeInfo> scope_info) {
-  return LocalNamesRange<Handle<ScopeInfo>>(scope_info);
+ScopeInfo::LocalNamesRange<ExplicitHandle<ScopeInfo>> ScopeInfo::IterateLocalNames(
+    ExplicitHandle<ScopeInfo> scope_info) {
+  return LocalNamesRange<ExplicitHandle<ScopeInfo>>(scope_info);
 }
 
 // static

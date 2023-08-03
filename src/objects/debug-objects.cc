@@ -105,12 +105,12 @@ Object DebugInfo::GetBreakPointInfo(Isolate* isolate, int source_position) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-bool DebugInfo::ClearBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
-                                Handle<BreakPoint> break_point) {
+bool DebugInfo::ClearBreakPoint(Isolate* isolate, DirectHandle<DebugInfo> debug_info,
+                                DirectHandle<BreakPoint> break_point) {
   DCHECK(debug_info->HasBreakInfo());
   for (int i = 0; i < debug_info->break_points()->length(); i++) {
     if (IsUndefined(debug_info->break_points()->get(i), isolate)) continue;
-    Handle<BreakPointInfo> break_point_info = Handle<BreakPointInfo>(
+    DirectHandle<BreakPointInfo> break_point_info = DirectHandle<BreakPointInfo>(
         BreakPointInfo::cast(debug_info->break_points()->get(i)), isolate);
     if (BreakPointInfo::HasBreakPoint(isolate, break_point_info, break_point)) {
       BreakPointInfo::ClearBreakPoint(isolate, break_point_info, break_point);
@@ -120,15 +120,15 @@ bool DebugInfo::ClearBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
   return false;
 }
 
-void DebugInfo::SetBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
+void DebugInfo::SetBreakPoint(Isolate* isolate, DirectHandle<DebugInfo> debug_info,
                               int source_position,
-                              Handle<BreakPoint> break_point) {
+                              DirectHandle<BreakPoint> break_point) {
   DCHECK(debug_info->HasBreakInfo());
-  Handle<Object> break_point_info(
+  DirectHandle<Object> break_point_info(
       debug_info->GetBreakPointInfo(isolate, source_position), isolate);
   if (!IsUndefined(*break_point_info, isolate)) {
     BreakPointInfo::SetBreakPoint(
-        isolate, Handle<BreakPointInfo>::cast(break_point_info), break_point);
+        isolate, DirectHandle<BreakPointInfo>::cast(break_point_info), break_point);
     return;
   }
 
@@ -144,9 +144,9 @@ void DebugInfo::SetBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
   }
   if (index == kNoBreakPointInfo) {
     // No free slot - extend break point info array.
-    Handle<FixedArray> old_break_points =
-        Handle<FixedArray>(debug_info->break_points(), isolate);
-    Handle<FixedArray> new_break_points = isolate->factory()->NewFixedArray(
+    DirectHandle<FixedArray> old_break_points =
+        DirectHandle<FixedArray>(debug_info->break_points(), isolate);
+    DirectHandle<FixedArray> new_break_points = isolate->factory()->NewFixedArray(
         old_break_points->length() +
         DebugInfo::kEstimatedNofBreakPointsInFunction);
 
@@ -159,21 +159,21 @@ void DebugInfo::SetBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
   DCHECK_NE(index, kNoBreakPointInfo);
 
   // Allocate new BreakPointInfo object and set the break point.
-  Handle<BreakPointInfo> new_break_point_info =
+  DirectHandle<BreakPointInfo> new_break_point_info =
       isolate->factory()->NewBreakPointInfo(source_position);
   BreakPointInfo::SetBreakPoint(isolate, new_break_point_info, break_point);
   debug_info->break_points()->set(index, *new_break_point_info);
 }
 
 // Get the break point objects for a source position.
-Handle<Object> DebugInfo::GetBreakPoints(Isolate* isolate,
+DirectHandle<Object> DebugInfo::GetBreakPoints(Isolate* isolate,
                                          int source_position) {
   DCHECK(HasBreakInfo());
   Object break_point_info = GetBreakPointInfo(isolate, source_position);
   if (IsUndefined(break_point_info, isolate)) {
     return isolate->factory()->undefined_value();
   }
-  return Handle<Object>(BreakPointInfo::cast(break_point_info)->break_points(),
+  return DirectHandle<Object>(BreakPointInfo::cast(break_point_info)->break_points(),
                         isolate);
 }
 
@@ -191,13 +191,13 @@ int DebugInfo::GetBreakPointCount(Isolate* isolate) {
   return count;
 }
 
-Handle<Object> DebugInfo::FindBreakPointInfo(Isolate* isolate,
-                                             Handle<DebugInfo> debug_info,
-                                             Handle<BreakPoint> break_point) {
+DirectHandle<Object> DebugInfo::FindBreakPointInfo(Isolate* isolate,
+                                             DirectHandle<DebugInfo> debug_info,
+                                             DirectHandle<BreakPoint> break_point) {
   DCHECK(debug_info->HasBreakInfo());
   for (int i = 0; i < debug_info->break_points()->length(); i++) {
     if (!IsUndefined(debug_info->break_points()->get(i), isolate)) {
-      Handle<BreakPointInfo> break_point_info = Handle<BreakPointInfo>(
+      DirectHandle<BreakPointInfo> break_point_info = DirectHandle<BreakPointInfo>(
           BreakPointInfo::cast(debug_info->break_points()->get(i)), isolate);
       if (BreakPointInfo::HasBreakPoint(isolate, break_point_info,
                                         break_point)) {
@@ -239,8 +239,8 @@ bool IsEqual(BreakPoint break_point1, BreakPoint break_point2) {
 
 // Remove the specified break point object.
 void BreakPointInfo::ClearBreakPoint(Isolate* isolate,
-                                     Handle<BreakPointInfo> break_point_info,
-                                     Handle<BreakPoint> break_point) {
+                                     DirectHandle<BreakPointInfo> break_point_info,
+                                     DirectHandle<BreakPoint> break_point) {
   // If there are no break points just ignore.
   if (IsUndefined(break_point_info->break_points(), isolate)) return;
   // If there is a single break point clear it if it is the same.
@@ -254,9 +254,9 @@ void BreakPointInfo::ClearBreakPoint(Isolate* isolate,
   }
   // If there are multiple break points shrink the array
   DCHECK(IsFixedArray(break_point_info->break_points()));
-  Handle<FixedArray> old_array = Handle<FixedArray>(
+  DirectHandle<FixedArray> old_array = DirectHandle<FixedArray>(
       FixedArray::cast(break_point_info->break_points()), isolate);
-  Handle<FixedArray> new_array =
+  DirectHandle<FixedArray> new_array =
       isolate->factory()->NewFixedArray(old_array->length() - 1);
   int found_count = 0;
   for (int i = 0; i < old_array->length(); i++) {
@@ -273,8 +273,8 @@ void BreakPointInfo::ClearBreakPoint(Isolate* isolate,
 
 // Add the specified break point object.
 void BreakPointInfo::SetBreakPoint(Isolate* isolate,
-                                   Handle<BreakPointInfo> break_point_info,
-                                   Handle<BreakPoint> break_point) {
+                                   DirectHandle<BreakPointInfo> break_point_info,
+                                   DirectHandle<BreakPoint> break_point) {
   // If there was no break point objects before just set it.
   if (IsUndefined(break_point_info->break_points(), isolate)) {
     break_point_info->set_break_points(*break_point);
@@ -287,16 +287,16 @@ void BreakPointInfo::SetBreakPoint(Isolate* isolate,
           return;
     }
 
-    Handle<FixedArray> array = isolate->factory()->NewFixedArray(2);
+    DirectHandle<FixedArray> array = isolate->factory()->NewFixedArray(2);
     array->set(0, break_point_info->break_points());
     array->set(1, *break_point);
     break_point_info->set_break_points(*array);
     return;
   }
   // If there was more than one break point before extend array.
-  Handle<FixedArray> old_array = Handle<FixedArray>(
+  DirectHandle<FixedArray> old_array = DirectHandle<FixedArray>(
       FixedArray::cast(break_point_info->break_points()), isolate);
-  Handle<FixedArray> new_array =
+  DirectHandle<FixedArray> new_array =
       isolate->factory()->NewFixedArray(old_array->length() + 1);
   for (int i = 0; i < old_array->length(); i++) {
     // If the break point was there before just ignore.
@@ -309,8 +309,8 @@ void BreakPointInfo::SetBreakPoint(Isolate* isolate,
 }
 
 bool BreakPointInfo::HasBreakPoint(Isolate* isolate,
-                                   Handle<BreakPointInfo> break_point_info,
-                                   Handle<BreakPoint> break_point) {
+                                   DirectHandle<BreakPointInfo> break_point_info,
+                                   DirectHandle<BreakPoint> break_point) {
   // No break point.
   if (IsUndefined(break_point_info->break_points(), isolate)) {
     return false;
@@ -330,12 +330,12 @@ bool BreakPointInfo::HasBreakPoint(Isolate* isolate,
   return false;
 }
 
-MaybeHandle<BreakPoint> BreakPointInfo::GetBreakPointById(
-    Isolate* isolate, Handle<BreakPointInfo> break_point_info,
+MaybeDirectHandle<BreakPoint> BreakPointInfo::GetBreakPointById(
+    Isolate* isolate, DirectHandle<BreakPointInfo> break_point_info,
     int breakpoint_id) {
   // No break point.
   if (IsUndefined(break_point_info->break_points(), isolate)) {
-    return MaybeHandle<BreakPoint>();
+    return MaybeDirectHandle<BreakPoint>();
   }
   // Single break point.
   if (!IsFixedArray(break_point_info->break_points())) {
@@ -353,7 +353,7 @@ MaybeHandle<BreakPoint> BreakPointInfo::GetBreakPointById(
           }
     }
   }
-  return MaybeHandle<BreakPoint>();
+  return MaybeDirectHandle<BreakPoint>();
 }
 
 // Get the number of break points.
@@ -398,12 +398,12 @@ void CoverageInfo::CoverageInfoPrint(std::ostream& os,
 }
 
 // static
-int StackFrameInfo::GetSourcePosition(Handle<StackFrameInfo> info) {
+int StackFrameInfo::GetSourcePosition(DirectHandle<StackFrameInfo> info) {
   if (IsScript(info->shared_or_script())) {
     return info->bytecode_offset_or_source_position();
   }
   Isolate* isolate = info->GetIsolate();
-  Handle<SharedFunctionInfo> shared(
+  DirectHandle<SharedFunctionInfo> shared(
       SharedFunctionInfo::cast(info->shared_or_script()), isolate);
   SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate, shared);
   int source_position = shared->abstract_code(isolate)->SourcePosition(
@@ -415,27 +415,27 @@ int StackFrameInfo::GetSourcePosition(Handle<StackFrameInfo> info) {
 
 // static
 void ErrorStackData::EnsureStackFrameInfos(Isolate* isolate,
-                                           Handle<ErrorStackData> error_stack) {
+                                           DirectHandle<ErrorStackData> error_stack) {
   if (!IsSmi(error_stack->limit_or_stack_frame_infos())) {
     return;
   }
   int limit = Smi::cast(error_stack->limit_or_stack_frame_infos()).value();
-  Handle<FixedArray> call_site_infos(error_stack->call_site_infos(), isolate);
-  Handle<FixedArray> stack_frame_infos =
+  DirectHandle<FixedArray> call_site_infos(error_stack->call_site_infos(), isolate);
+  DirectHandle<FixedArray> stack_frame_infos =
       isolate->factory()->NewFixedArray(call_site_infos->length());
   int index = 0;
   for (int i = 0; i < call_site_infos->length(); ++i) {
-    Handle<CallSiteInfo> call_site_info(
+    DirectHandle<CallSiteInfo> call_site_info(
         CallSiteInfo::cast(call_site_infos->get(i)), isolate);
     if (call_site_info->IsAsync()) {
           break;
     }
-    Handle<Script> script;
+    DirectHandle<Script> script;
     if (!CallSiteInfo::GetScript(isolate, call_site_info).ToHandle(&script) ||
         !script->IsSubjectToDebugging()) {
       continue;
     }
-    Handle<StackFrameInfo> stack_frame_info =
+    DirectHandle<StackFrameInfo> stack_frame_info =
         isolate->factory()->NewStackFrameInfo(
             script, CallSiteInfo::GetSourcePosition(call_site_info),
             CallSiteInfo::GetFunctionDebugName(call_site_info),
@@ -459,8 +459,8 @@ void ErrorStackData::EnsureStackFrameInfos(Isolate* isolate,
 }
 
 // static
-MaybeHandle<JSObject> PromiseOnStack::GetPromise(
-    Handle<PromiseOnStack> promise_on_stack) {
+MaybeDirectHandle<JSObject> PromiseOnStack::GetPromise(
+    DirectHandle<PromiseOnStack> promise_on_stack) {
   HeapObject promise;
   Isolate* isolate = promise_on_stack->GetIsolate();
   if (promise_on_stack->promise()->GetHeapObjectIfWeak(isolate, &promise)) {

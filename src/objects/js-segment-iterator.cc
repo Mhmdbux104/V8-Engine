@@ -24,12 +24,12 @@
 namespace v8 {
 namespace internal {
 
-Handle<String> JSSegmentIterator::GranularityAsString(Isolate* isolate) const {
+DirectHandle<String> JSSegmentIterator::GranularityAsString(Isolate* isolate) const {
   return JSSegmenter::GetGranularityString(isolate, granularity());
 }
 
 // ecma402 #sec-createsegmentiterator
-MaybeHandle<JSSegmentIterator> JSSegmentIterator::Create(
+MaybeDirectHandle<JSSegmentIterator> JSSegmentIterator::Create(
     Isolate* isolate, icu::BreakIterator* break_iterator,
     JSSegmenter::Granularity granularity) {
   // Clone a copy for both the ownership and not sharing with containing and
@@ -38,26 +38,26 @@ MaybeHandle<JSSegmentIterator> JSSegmentIterator::Create(
   // JSSegmentIterator::Create and JSSegments::Containing.
   break_iterator = break_iterator->clone();
   DCHECK_NOT_NULL(break_iterator);
-  Handle<Map> map = Handle<Map>(
+  DirectHandle<Map> map = DirectHandle<Map>(
       isolate->native_context()->intl_segment_iterator_map(), isolate);
 
   // 5. Set iterator.[[IteratedStringNextSegmentCodeUnitIndex]] to 0.
   break_iterator->first();
-  Handle<Managed<icu::BreakIterator>> managed_break_iterator =
+  DirectHandle<Managed<icu::BreakIterator>> managed_break_iterator =
       Managed<icu::BreakIterator>::FromRawPtr(isolate, 0, break_iterator);
 
   icu::UnicodeString* string = new icu::UnicodeString();
   break_iterator->getText().getText(*string);
-  Handle<Managed<icu::UnicodeString>> unicode_string =
+  DirectHandle<Managed<icu::UnicodeString>> unicode_string =
       Managed<icu::UnicodeString>::FromRawPtr(isolate, 0, string);
 
   break_iterator->setText(*string);
 
   // Now all properties are ready, so we can allocate the result object.
-  Handle<JSObject> result = isolate->factory()->NewJSObjectFromMap(map);
+  DirectHandle<JSObject> result = isolate->factory()->NewJSObjectFromMap(map);
   DisallowGarbageCollection no_gc;
-  Handle<JSSegmentIterator> segment_iterator =
-      Handle<JSSegmentIterator>::cast(result);
+  DirectHandle<JSSegmentIterator> segment_iterator =
+      DirectHandle<JSSegmentIterator>::cast(result);
 
   segment_iterator->set_flags(0);
   segment_iterator->set_granularity(granularity);
@@ -68,8 +68,8 @@ MaybeHandle<JSSegmentIterator> JSSegmentIterator::Create(
 }
 
 // ecma402 #sec-%segmentiteratorprototype%.next
-MaybeHandle<JSReceiver> JSSegmentIterator::Next(
-    Isolate* isolate, Handle<JSSegmentIterator> segment_iterator) {
+MaybeDirectHandle<JSReceiver> JSSegmentIterator::Next(
+    Isolate* isolate, DirectHandle<JSSegmentIterator> segment_iterator) {
   Factory* factory = isolate->factory();
   icu::BreakIterator* icu_break_iterator =
       segment_iterator->icu_break_iterator()->raw();
@@ -93,7 +93,7 @@ MaybeHandle<JSReceiver> JSSegmentIterator::Next(
   icu::UnicodeString string;
   icu_break_iterator->getText().getText(string);
 
-  Handle<Object> segment_data;
+  DirectHandle<Object> segment_data;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, segment_data,
       JSSegments::CreateSegmentDataObject(

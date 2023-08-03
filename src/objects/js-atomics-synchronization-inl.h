@@ -34,7 +34,7 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(JSAtomicsMutex)
 CAST_ACCESSOR(JSAtomicsMutex)
 
 JSAtomicsMutex::LockGuard::LockGuard(Isolate* isolate,
-                                     Handle<JSAtomicsMutex> mutex)
+                                     DirectHandle<JSAtomicsMutex> mutex)
     : isolate_(isolate), mutex_(mutex) {
   JSAtomicsMutex::Lock(isolate, mutex);
 }
@@ -42,7 +42,7 @@ JSAtomicsMutex::LockGuard::LockGuard(Isolate* isolate,
 JSAtomicsMutex::LockGuard::~LockGuard() { mutex_->Unlock(isolate_); }
 
 JSAtomicsMutex::TryLockGuard::TryLockGuard(Isolate* isolate,
-                                           Handle<JSAtomicsMutex> mutex)
+                                           DirectHandle<JSAtomicsMutex> mutex)
     : isolate_(isolate), mutex_(mutex), locked_(mutex->TryLock()) {}
 
 JSAtomicsMutex::TryLockGuard::~TryLockGuard() {
@@ -50,7 +50,7 @@ JSAtomicsMutex::TryLockGuard::~TryLockGuard() {
 }
 
 // static
-void JSAtomicsMutex::Lock(Isolate* requester, Handle<JSAtomicsMutex> mutex) {
+void JSAtomicsMutex::Lock(Isolate* requester, DirectHandle<JSAtomicsMutex> mutex) {
   DisallowGarbageCollection no_gc;
   // First try to lock an uncontended mutex, which should be the common case. If
   // this fails, then go to the slow path to possibly put the current thread to

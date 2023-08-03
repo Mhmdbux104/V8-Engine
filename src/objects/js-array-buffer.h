@@ -110,8 +110,8 @@ class JSArrayBuffer
   // is used by the implementation of Wasm memory growth in order to bypass the
   // non-detachable check.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> Detach(
-      Handle<JSArrayBuffer> buffer, bool force_for_wasm_memory = false,
-      Handle<Object> key = Handle<Object>());
+      DirectHandle<JSArrayBuffer> buffer, bool force_for_wasm_memory = false,
+      DirectHandle<Object> key = DirectHandle<Object>());
 
   // Get a reference to backing store of this array buffer, if there is a
   // backing store. Returns nullptr if there is no backing store (e.g. detached
@@ -292,13 +292,13 @@ class JSTypedArray
 
   // ES6 9.4.5.3
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnProperty(
-      Isolate* isolate, Handle<JSTypedArray> o, Handle<Object> key,
+      Isolate* isolate, DirectHandle<JSTypedArray> o, DirectHandle<Object> key,
       PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw);
 
   ExternalArrayType type();
   V8_EXPORT_PRIVATE size_t element_size() const;
 
-  V8_EXPORT_PRIVATE Handle<JSArrayBuffer> GetBuffer();
+  V8_EXPORT_PRIVATE DirectHandle<JSArrayBuffer> GetBuffer();
 
   // The `DataPtr` is `base_ptr + external_pointer`, and `base_ptr` is nullptr
   // for off-heap typed arrays.
@@ -360,8 +360,8 @@ class JSTypedArray
   inline void AddExternalPointerCompensationForDeserialization(
       Isolate* isolate);
 
-  static inline MaybeHandle<JSTypedArray> Validate(Isolate* isolate,
-                                                   Handle<Object> receiver,
+  static inline MaybeDirectHandle<JSTypedArray> Validate(Isolate* isolate,
+                                                   DirectHandle<Object> receiver,
                                                    const char* method_name);
 
   // Dispatched behavior.

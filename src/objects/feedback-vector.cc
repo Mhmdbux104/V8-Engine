@@ -66,7 +66,7 @@ void FeedbackMetadata::SetKind(FeedbackSlot slot, FeedbackSlotKind kind) {
 
 // static
 template <typename IsolateT>
-Handle<FeedbackMetadata> FeedbackMetadata::New(IsolateT* isolate,
+ExplicitHandle<FeedbackMetadata> FeedbackMetadata::New(IsolateT* isolate,
                                                const FeedbackVectorSpec* spec) {
   auto* factory = isolate->factory();
 
@@ -89,7 +89,7 @@ Handle<FeedbackMetadata> FeedbackMetadata::New(IsolateT* isolate,
   }
 #endif
 
-  Handle<FeedbackMetadata> metadata =
+  ExplicitHandle<FeedbackMetadata> metadata =
       factory->NewFeedbackMetadata(slot_count, create_closure_slot_count);
 
   // Initialize the slots. The raw data section has already been pre-zeroed in
@@ -104,9 +104,9 @@ Handle<FeedbackMetadata> FeedbackMetadata::New(IsolateT* isolate,
   return metadata;
 }
 
-template Handle<FeedbackMetadata> FeedbackMetadata::New(
+template ExplicitHandle<FeedbackMetadata> FeedbackMetadata::New(
     Isolate* isolate, const FeedbackVectorSpec* spec);
-template Handle<FeedbackMetadata> FeedbackMetadata::New(
+template ExplicitHandle<FeedbackMetadata> FeedbackMetadata::New(
     LocalIsolate* isolate, const FeedbackVectorSpec* spec);
 
 bool FeedbackMetadata::SpecDiffersFrom(
@@ -194,18 +194,18 @@ FeedbackSlotKind FeedbackVector::GetKind(FeedbackSlot slot,
 }
 
 // static
-Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+ExplicitHandle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared) {
   Factory* factory = isolate->factory();
 
   int num_feedback_cells =
       shared->feedback_metadata()->create_closure_slot_count();
 
-  Handle<ClosureFeedbackCellArray> feedback_cell_array =
+  ExplicitHandle<ClosureFeedbackCellArray> feedback_cell_array =
       factory->NewClosureFeedbackCellArray(num_feedback_cells);
 
   for (int i = 0; i < num_feedback_cells; i++) {
-    Handle<FeedbackCell> cell =
+    ExplicitHandle<FeedbackCell> cell =
         factory->NewNoClosuresCell(factory->undefined_value());
     feedback_cell_array->set(i, *cell);
   }
@@ -213,19 +213,19 @@ Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
 }
 
 // static
-Handle<FeedbackVector> FeedbackVector::New(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared,
-    Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
-    Handle<FeedbackCell> parent_feedback_cell,
+ExplicitHandle<FeedbackVector> FeedbackVector::New(
+    Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared,
+    ExplicitHandle<ClosureFeedbackCellArray> closure_feedback_cell_array,
+    ExplicitHandle<FeedbackCell> parent_feedback_cell,
     IsCompiledScope* is_compiled_scope) {
   DCHECK(is_compiled_scope->is_compiled());
   Factory* factory = isolate->factory();
 
-  Handle<FeedbackMetadata> feedback_metadata(shared->feedback_metadata(),
+  ExplicitHandle<FeedbackMetadata> feedback_metadata(shared->feedback_metadata(),
                                              isolate);
   const int slot_count = feedback_metadata->slot_count();
 
-  Handle<FeedbackVector> vector = factory->NewFeedbackVector(
+  ExplicitHandle<FeedbackVector> vector = factory->NewFeedbackVector(
       shared, closure_feedback_cell_array, parent_feedback_cell);
 
   DCHECK_EQ(vector->length(), slot_count);
@@ -238,7 +238,7 @@ Handle<FeedbackVector> FeedbackVector::New(
   DCHECK(vector->maybe_optimized_code()->IsCleared());
 
   // Ensure we can skip the write barrier
-  Handle<Symbol> uninitialized_sentinel = UninitializedSentinel(isolate);
+  ExplicitHandle<Symbol> uninitialized_sentinel = UninitializedSentinel(isolate);
   DCHECK_EQ(ReadOnlyRoots(isolate).uninitialized_symbol(),
             *uninitialized_sentinel);
   for (int i = 0; i < slot_count;) {
@@ -301,18 +301,18 @@ Handle<FeedbackVector> FeedbackVector::New(
 }
 
 // static
-Handle<FeedbackVector> FeedbackVector::NewForTesting(
+ExplicitHandle<FeedbackVector> FeedbackVector::NewForTesting(
     Isolate* isolate, const FeedbackVectorSpec* spec) {
-  Handle<FeedbackMetadata> metadata = FeedbackMetadata::New(isolate, spec);
-  Handle<SharedFunctionInfo> shared =
+  ExplicitHandle<FeedbackMetadata> metadata = FeedbackMetadata::New(isolate, spec);
+  ExplicitHandle<SharedFunctionInfo> shared =
       isolate->factory()->NewSharedFunctionInfoForBuiltin(
           isolate->factory()->empty_string(), Builtin::kIllegal);
   // Set the raw feedback metadata to circumvent checks that we are not
   // overwriting existing metadata.
   shared->set_raw_outer_scope_info_or_feedback_metadata(*metadata);
-  Handle<ClosureFeedbackCellArray> closure_feedback_cell_array =
+  ExplicitHandle<ClosureFeedbackCellArray> closure_feedback_cell_array =
       ClosureFeedbackCellArray::New(isolate, shared);
-  Handle<FeedbackCell> parent_cell = isolate->factory()->NewNoClosuresCell(
+  ExplicitHandle<FeedbackCell> parent_cell = isolate->factory()->NewNoClosuresCell(
       isolate->factory()->undefined_value());
 
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope(isolate));
@@ -321,7 +321,7 @@ Handle<FeedbackVector> FeedbackVector::NewForTesting(
 }
 
 // static
-Handle<FeedbackVector> FeedbackVector::NewWithOneBinarySlotForTesting(
+ExplicitHandle<FeedbackVector> FeedbackVector::NewWithOneBinarySlotForTesting(
     Zone* zone, Isolate* isolate) {
   FeedbackVectorSpec one_slot(zone);
   one_slot.AddBinaryOpICSlot();
@@ -329,7 +329,7 @@ Handle<FeedbackVector> FeedbackVector::NewWithOneBinarySlotForTesting(
 }
 
 // static
-Handle<FeedbackVector> FeedbackVector::NewWithOneCompareSlotForTesting(
+ExplicitHandle<FeedbackVector> FeedbackVector::NewWithOneCompareSlotForTesting(
     Zone* zone, Isolate* isolate) {
   FeedbackVectorSpec one_slot(zone);
   one_slot.AddCompareICSlot();
@@ -338,10 +338,10 @@ Handle<FeedbackVector> FeedbackVector::NewWithOneCompareSlotForTesting(
 
 // static
 void FeedbackVector::AddToVectorsForProfilingTools(
-    Isolate* isolate, Handle<FeedbackVector> vector) {
+    Isolate* isolate, ExplicitHandle<FeedbackVector> vector) {
   DCHECK(!isolate->is_best_effort_code_coverage());
   if (!vector->shared_function_info()->IsSubjectToDebugging()) return;
-  Handle<ArrayList> list = Handle<ArrayList>::cast(
+  ExplicitHandle<ArrayList> list = ExplicitHandle<ArrayList>::cast(
       isolate->factory()->feedback_vectors_for_profiling_tools());
   list = ArrayList::Add(isolate, list, vector);
   isolate->SetFeedbackVectorsForProfilingTools(*list);
@@ -481,7 +481,7 @@ MaybeObjectHandle NexusConfig::NewHandle(MaybeObject object) const {
 }
 
 template <typename T>
-Handle<T> NexusConfig::NewHandle(T object) const {
+ExplicitHandle<T> NexusConfig::NewHandle(T object) const {
   if (mode() == Mode::MainThread) {
     return handle(object, isolate_);
   }
@@ -511,7 +511,7 @@ std::pair<MaybeObject, MaybeObject> NexusConfig::GetFeedbackPair(
   return std::make_pair(feedback, feedback_extra);
 }
 
-FeedbackNexus::FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot)
+FeedbackNexus::FeedbackNexus(ExplicitHandle<FeedbackVector> vector, FeedbackSlot slot)
     : vector_handle_(vector),
       slot_(slot),
       config_(NexusConfig::FromMainThread(
@@ -527,16 +527,16 @@ FeedbackNexus::FeedbackNexus(FeedbackVector vector, FeedbackSlot slot)
   kind_ = vector.is_null() ? FeedbackSlotKind::kInvalid : vector->GetKind(slot);
 }
 
-FeedbackNexus::FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot,
+FeedbackNexus::FeedbackNexus(ExplicitHandle<FeedbackVector> vector, FeedbackSlot slot,
                              const NexusConfig& config)
     : vector_handle_(vector),
       slot_(slot),
       kind_(vector->GetKind(slot, kAcquireLoad)),
       config_(config) {}
 
-Handle<WeakFixedArray> FeedbackNexus::CreateArrayOfSize(int length) {
+ExplicitHandle<WeakFixedArray> FeedbackNexus::CreateArrayOfSize(int length) {
   DCHECK(config()->can_write());
-  Handle<WeakFixedArray> array =
+  ExplicitHandle<WeakFixedArray> array =
       GetIsolate()->factory()->NewWeakFixedArray(length);
   return array;
 }
@@ -846,7 +846,7 @@ InlineCacheState FeedbackNexus::ic_state() const {
   return InlineCacheState::UNINITIALIZED;
 }
 
-void FeedbackNexus::ConfigurePropertyCellMode(Handle<PropertyCell> cell) {
+void FeedbackNexus::ConfigurePropertyCellMode(ExplicitHandle<PropertyCell> cell) {
   DCHECK(IsGlobalICKind(kind()));
   SetFeedback(HeapObjectReference::Weak(*cell), UPDATE_WRITE_BARRIER,
               UninitializedSentinel(), SKIP_WRITE_BARRIER);
@@ -880,7 +880,7 @@ void FeedbackNexus::ConfigureHandlerMode(const MaybeObjectHandle& handler) {
 }
 
 void FeedbackNexus::ConfigureCloneObject(
-    Handle<Map> source_map, const MaybeObjectHandle& handler_handle) {
+    ExplicitHandle<Map> source_map, const MaybeObjectHandle& handler_handle) {
   // TODO(olivf): Introduce a CloneHandler to deal with all the logic of this
   // state machine which is now spread between Runtime_CloneObjectIC_Miss and
   // this method.
@@ -890,7 +890,7 @@ void FeedbackNexus::ConfigureCloneObject(
   }
   DCHECK(config()->can_write());
   Isolate* isolate = GetIsolate();
-  Handle<HeapObject> feedback;
+  ExplicitHandle<HeapObject> feedback;
   {
     MaybeObject maybe_feedback = GetFeedback();
     if (maybe_feedback->IsStrongOrWeak()) {
@@ -912,7 +912,7 @@ void FeedbackNexus::ConfigureCloneObject(
                     UPDATE_WRITE_BARRIER, handler);
       } else {
         // Transition to POLYMORPHIC.
-        Handle<WeakFixedArray> array =
+        ExplicitHandle<WeakFixedArray> array =
             CreateArrayOfSize(2 * kCloneObjectPolymorphicEntrySize);
         DisallowGarbageCollection no_gc;
         Tagged<WeakFixedArray> raw_array = *array;
@@ -927,12 +927,12 @@ void FeedbackNexus::ConfigureCloneObject(
     case InlineCacheState::POLYMORPHIC: {
       const int kMaxElements = v8_flags.max_valid_polymorphic_map_count *
                                kCloneObjectPolymorphicEntrySize;
-      Handle<WeakFixedArray> array = Handle<WeakFixedArray>::cast(feedback);
+      ExplicitHandle<WeakFixedArray> array = ExplicitHandle<WeakFixedArray>::cast(feedback);
       int i = 0;
       for (; i < array->length(); i += kCloneObjectPolymorphicEntrySize) {
         MaybeObject feedback_map = array->Get(i);
         if (feedback_map->IsCleared()) break;
-        Handle<Map> cached_map(Map::cast(feedback_map->GetHeapObject()),
+        ExplicitHandle<Map> cached_map(Map::cast(feedback_map->GetHeapObject()),
                                isolate);
         if (cached_map.is_identical_to(source_map) ||
             cached_map->is_deprecated())
@@ -949,7 +949,7 @@ void FeedbackNexus::ConfigureCloneObject(
         }
 
         // Grow polymorphic feedback array.
-        Handle<WeakFixedArray> new_array = CreateArrayOfSize(
+        ExplicitHandle<WeakFixedArray> new_array = CreateArrayOfSize(
             array->length() + kCloneObjectPolymorphicEntrySize);
         for (int j = 0; j < array->length(); ++j) {
           new_array->Set(j, array->Get(j));
@@ -1020,8 +1020,8 @@ float FeedbackNexus::ComputeCallFrequency() {
   return static_cast<float>(call_count / invocation_count);
 }
 
-void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
-                                         Handle<Map> receiver_map,
+void FeedbackNexus::ConfigureMonomorphic(ExplicitHandle<Name> name,
+                                         ExplicitHandle<Map> receiver_map,
                                          const MaybeObjectHandle& handler) {
   DCHECK(handler.is_null() || IC::IsHandler(*handler));
   if (kind() == FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral) {
@@ -1032,7 +1032,7 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
       SetFeedback(HeapObjectReference::Weak(*receiver_map),
                   UPDATE_WRITE_BARRIER, *handler);
     } else {
-      Handle<WeakFixedArray> array = CreateArrayOfSize(2);
+      ExplicitHandle<WeakFixedArray> array = CreateArrayOfSize(2);
       array->Set(0, HeapObjectReference::Weak(*receiver_map));
       array->Set(1, *handler);
       SetFeedback(*name, UPDATE_WRITE_BARRIER, *array);
@@ -1041,13 +1041,13 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
 }
 
 void FeedbackNexus::ConfigurePolymorphic(
-    Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
+    ExplicitHandle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
   int receiver_count = static_cast<int>(maps_and_handlers.size());
   DCHECK_GT(receiver_count, 1);
-  Handle<WeakFixedArray> array = CreateArrayOfSize(receiver_count * 2);
+  ExplicitHandle<WeakFixedArray> array = CreateArrayOfSize(receiver_count * 2);
 
   for (int current = 0; current < receiver_count; ++current) {
-    Handle<Map> map = maps_and_handlers[current].first;
+    ExplicitHandle<Map> map = maps_and_handlers[current].first;
     array->Set(current * 2, HeapObjectReference::Weak(*map));
     MaybeObjectHandle handler = maps_and_handlers[current].second;
     DCHECK(IC::IsHandler(*handler));
@@ -1079,7 +1079,7 @@ int FeedbackNexus::ExtractMapsAndFeedback(
   int found = 0;
 
   for (FeedbackIterator it(this); !it.done(); it.Advance()) {
-    Handle<Map> map = config()->NewHandle(it.map());
+    ExplicitHandle<Map> map = config()->NewHandle(it.map());
     MaybeObject maybe_handler = it.handler();
     if (!maybe_handler->IsCleared()) {
       DCHECK(IC::IsHandler(maybe_handler) ||
@@ -1115,7 +1115,7 @@ int FeedbackNexus::ExtractMapsAndHandlers(
   int found = 0;
 
   for (FeedbackIterator it(this); !it.done(); it.Advance()) {
-    Handle<Map> map = config()->NewHandle(it.map());
+    ExplicitHandle<Map> map = config()->NewHandle(it.map());
     MaybeObject maybe_handler = it.handler();
     if (!maybe_handler->IsCleared()) {
       DCHECK(IC::IsHandler(maybe_handler));
@@ -1131,7 +1131,7 @@ int FeedbackNexus::ExtractMapsAndHandlers(
   return found;
 }
 
-MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
+MaybeObjectHandle FeedbackNexus::FindHandlerForMap(ExplicitHandle<Map> map) const {
   DCHECK(!IsStoreInArrayLiteralICKind(kind()));
 
   for (FeedbackIterator it(this); !it.done(); it.Advance()) {
@@ -1240,8 +1240,8 @@ KeyedAccessStoreMode FeedbackNexus::GetKeyedAccessStoreMode() const {
     // The first handler that isn't the slow handler will have the bits we need.
     Builtin builtin_handler = Builtin::kNoBuiltinId;
     if (IsStoreHandler(*maybe_code_handler.object())) {
-      Handle<StoreHandler> data_handler =
-          Handle<StoreHandler>::cast(maybe_code_handler.object());
+      ExplicitHandle<StoreHandler> data_handler =
+          ExplicitHandle<StoreHandler>::cast(maybe_code_handler.object());
 
       if (IsSmi(data_handler->smi_handler())) {
         // Decode the KeyedAccessStoreMode information from the Handler.
@@ -1321,14 +1321,14 @@ ForInHint FeedbackNexus::GetForInFeedback() const {
   return ForInHintFromFeedback(static_cast<ForInFeedback>(feedback));
 }
 
-MaybeHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {
+MaybeExplicitHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kInstanceOf);
   MaybeObject feedback = GetFeedback();
   HeapObject heap_object;
   if (feedback->GetHeapObjectIfWeak(&heap_object)) {
     return config()->NewHandle(JSObject::cast(heap_object));
   }
-  return MaybeHandle<JSObject>();
+  return MaybeExplicitHandle<JSObject>();
 }
 
 FeedbackIterator::FeedbackIterator(const FeedbackNexus* nexus)

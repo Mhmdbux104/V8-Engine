@@ -133,8 +133,8 @@ Maybe<bool> JSReceiver::HasProperty(LookupIterator* it) {
 
 // static
 Maybe<bool> JSReceiver::HasOwnProperty(Isolate* isolate,
-                                       Handle<JSReceiver> object,
-                                       Handle<Name> name) {
+                                       DirectHandle<JSReceiver> object,
+                                       DirectHandle<Name> name) {
   if (IsJSModuleNamespace(*object)) {
     PropertyDescriptor desc;
     return JSReceiver::GetOwnPropertyDescriptor(isolate, object, name, &desc);
@@ -152,7 +152,7 @@ Maybe<bool> JSReceiver::HasOwnProperty(Isolate* isolate,
   return Just(attributes.FromJust() != ABSENT);
 }
 
-Handle<Object> JSReceiver::GetDataProperty(LookupIterator* it,
+DirectHandle<Object> JSReceiver::GetDataProperty(LookupIterator* it,
                                            AllocationPolicy allocation_policy) {
   for (; it->IsFound(); it->Next()) {
     switch (it->state()) {
@@ -185,13 +185,13 @@ Handle<Object> JSReceiver::GetDataProperty(LookupIterator* it,
 
 // static
 Maybe<bool> JSReceiver::HasInPrototypeChain(Isolate* isolate,
-                                            Handle<JSReceiver> object,
-                                            Handle<Object> proto) {
+                                            DirectHandle<JSReceiver> object,
+                                            DirectHandle<Object> proto) {
   PrototypeIterator iter(isolate, object, kStartAtReceiver);
   while (true) {
     if (!iter.AdvanceFollowingProxies()) return Nothing<bool>();
     if (iter.IsAtEnd()) return Just(false);
-    if (PrototypeIterator::GetCurrent(iter).is_identical_to(proto)) {
+    if (PrototypeIterator::GetCurrent(iter).is_identical_to(DirectHandle<HeapObject>::cast(proto))) {
       return Just(true);
     }
   }
@@ -202,8 +202,8 @@ Maybe<bool> JSReceiver::CheckPrivateNameStore(LookupIterator* it,
                                               bool is_define) {
   DCHECK(it->GetName()->IsPrivateName());
   Isolate* isolate = it->isolate();
-  Handle<String> name_string(
-      String::cast(Handle<Symbol>::cast(it->GetName())->description()),
+  DirectHandle<String> name_string(
+      String::cast(DirectHandle<Symbol>::cast(it->GetName())->description()),
       isolate);
   for (; it->IsFound(); it->Next()) {
     switch (it->state()) {
@@ -217,7 +217,7 @@ Maybe<bool> JSReceiver::CheckPrivateNameStore(LookupIterator* it,
       case LookupIterator::ACCESS_CHECK:
         if (!it->HasAccess()) {
           isolate->ReportFailedAccessCheck(
-              Handle<JSObject>::cast(it->GetReceiver()));
+              DirectHandle<JSObject>::cast(it->GetReceiver()));
           RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate, Nothing<bool>());
           return Just(false);
         }
@@ -254,8 +254,8 @@ Maybe<bool> JSReceiver::CheckPrivateNameStore(LookupIterator* it,
 namespace {
 
 bool HasExcludedProperty(
-    const base::ScopedVector<Handle<Object>>* excluded_properties,
-    Handle<Object> search_element) {
+    const base::ScopedVector<ExplicitHandle<Object>>* excluded_properties,
+    DirectHandle<Object> search_element) {
   // TODO(gsathya): Change this to be a hashtable.
   for (int i = 0; i < excluded_properties->length(); i++) {
     if (Object::SameValue(*search_element, *excluded_properties->at(i))) {
@@ -267,9 +267,9 @@ bool HasExcludedProperty(
 }
 
 V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
-    Isolate* isolate, Handle<JSReceiver> target, Handle<Object> source,
+    Isolate* isolate, DirectHandle<JSReceiver> target, DirectHandle<Object> source,
     PropertiesEnumerationMode mode,
-    const base::ScopedVector<Handle<Object>>* excluded_properties,
+    const base::ScopedVector<ExplicitHandle<Object>>* excluded_properties,
     bool use_set) {
   // Non-empty strings are the only non-JSReceivers that need to be handled
   // explicitly by Object.assign.
@@ -282,15 +282,15 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
   // cached representation of the source. Preventively upgrade the target.
   // Do this on each iteration since any property load could cause deprecation.
   if (target->map()->is_deprecated()) {
-    JSObject::MigrateInstance(isolate, Handle<JSObject>::cast(target));
+    JSObject::MigrateInstance(isolate, DirectHandle<JSObject>::cast(target));
   }
 
-  Handle<Map> map(JSReceiver::cast(*source)->map(), isolate);
+  DirectHandle<Map> map(JSReceiver::cast(*source)->map(), isolate);
 
   if (!IsJSObjectMap(*map)) return Just(false);
   if (!map->OnlyHasSimpleProperties()) return Just(false);
 
-  Handle<JSObject> from = Handle<JSObject>::cast(source);
+  DirectHandle<JSObject> from = DirectHandle<JSObject>::cast(source);
   if (from->elements() != ReadOnlyRoots(isolate).empty_fixed_array()) {
     return Just(false);
   }
@@ -298,7 +298,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
   // We should never try to copy properties from an object itself.
   CHECK_IMPLIES(!use_set, !target.is_identical_to(from));
 
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
+  ExplicitHandle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
 
   bool stable = true;
@@ -310,7 +310,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
     for (InternalIndex i : map->IterateOwnDescriptors()) {
       HandleScope inner_scope(isolate);
 
-      Handle<Name> next_key(descriptors->GetKey(i), isolate);
+      DirectHandle<Name> next_key(descriptors->GetKey(i), isolate);
       if (mode == PropertiesEnumerationMode::kEnumerationOrder) {
         if (IsSymbol(*next_key)) {
           has_symbol = true;
@@ -319,7 +319,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
           if (process_symbol_only) continue;
         }
       }
-      Handle<Object> prop_value;
+      DirectHandle<Object> prop_value;
       // Directly decode from the descriptor array if |from| did not change
       // shape.
       if (stable) {
@@ -406,19 +406,19 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
 
 // static
 Maybe<bool> JSReceiver::SetOrCopyDataProperties(
-    Isolate* isolate, Handle<JSReceiver> target, Handle<Object> source,
+    Isolate* isolate, DirectHandle<JSReceiver> target, DirectHandle<Object> source,
     PropertiesEnumerationMode mode,
-    const base::ScopedVector<Handle<Object>>* excluded_properties,
+    const base::ScopedVector<ExplicitHandle<Object>>* excluded_properties,
     bool use_set) {
   Maybe<bool> fast_assign =
       FastAssign(isolate, target, source, mode, excluded_properties, use_set);
   if (fast_assign.IsNothing()) return Nothing<bool>();
   if (fast_assign.FromJust()) return Just(true);
 
-  Handle<JSReceiver> from = Object::ToObject(isolate, source).ToHandleChecked();
+  DirectHandle<JSReceiver> from = Object::ToObject(isolate, source).ToHandleChecked();
 
   // 3b. Let keys be ? from.[[OwnPropertyKeys]]().
-  Handle<FixedArray> keys;
+  DirectHandle<FixedArray> keys;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, keys,
       KeyAccumulator::GetKeys(isolate, from, KeyCollectionMode::kOwnOnly,
@@ -444,7 +444,7 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
           from->property_dictionary()->NumberOfEnumerableProperties();
     }
     if (source_length > kMaxNumberOfDescriptors) {
-      JSObject::NormalizeProperties(isolate, Handle<JSObject>::cast(target),
+      JSObject::NormalizeProperties(isolate, DirectHandle<JSObject>::cast(target),
                                     CLEAR_INOBJECT_PROPERTIES, source_length,
                                     "Copying data properties");
     }
@@ -452,7 +452,7 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
 
   // 4. Repeat for each element nextKey of keys in List order,
   for (int i = 0; i < keys->length(); ++i) {
-    Handle<Object> next_key(keys->get(i), isolate);
+    DirectHandle<Object> next_key(keys->get(i), isolate);
     if (excluded_properties != nullptr &&
         HasExcludedProperty(excluded_properties, next_key)) {
       continue;
@@ -466,14 +466,14 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
     // 4a ii. If desc is not undefined and desc.[[Enumerable]] is true, then
     if (found.FromJust() && desc.enumerable()) {
       // 4a ii 1. Let propValue be ? Get(from, nextKey).
-      Handle<Object> prop_value;
+      DirectHandle<Object> prop_value;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, prop_value,
           Runtime::GetObjectProperty(isolate, from, next_key), Nothing<bool>());
 
       if (use_set) {
         // 4c ii 2. Let status be ? Set(to, nextKey, propValue, true).
-        Handle<Object> status;
+        DirectHandle<Object> status;
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, status,
             Runtime::SetObjectProperty(isolate, target, next_key, prop_value,
@@ -551,20 +551,20 @@ String JSReceiver::class_name() {
 }
 
 namespace {
-std::pair<MaybeHandle<JSFunction>, Handle<String>> GetConstructorHelper(
-    Isolate* isolate, Handle<JSReceiver> receiver) {
+std::pair<MaybeDirectHandle<JSFunction>, DirectHandle<String>> GetConstructorHelper(
+    Isolate* isolate, DirectHandle<JSReceiver> receiver) {
   // If the object was instantiated simply with base == new.target, the
   // constructor on the map provides the most accurate name.
   // Don't provide the info for prototypes, since their constructors are
   // reclaimed and replaced by Object in OptimizeAsPrototype.
   if (!IsJSProxy(*receiver) && receiver->map()->new_target_is_base() &&
       !receiver->map()->is_prototype_map()) {
-    Handle<Object> maybe_constructor(receiver->map()->GetConstructor(),
+    DirectHandle<Object> maybe_constructor(receiver->map()->GetConstructor(),
                                      isolate);
     if (IsJSFunction(*maybe_constructor)) {
-      Handle<JSFunction> constructor =
-          Handle<JSFunction>::cast(maybe_constructor);
-      Handle<String> name = SharedFunctionInfo::DebugName(
+      DirectHandle<JSFunction> constructor =
+          DirectHandle<JSFunction>::cast(maybe_constructor);
+      DirectHandle<String> name = SharedFunctionInfo::DebugName(
           isolate, handle(constructor->shared(), isolate));
       if (name->length() != 0 &&
           !name->Equals(ReadOnlyRoots(isolate).Object_string())) {
@@ -583,8 +583,8 @@ std::pair<MaybeHandle<JSFunction>, Handle<String>> GetConstructorHelper(
     auto maybe_to_string_tag = JSReceiver::GetDataProperty(
         &it_to_string_tag, AllocationPolicy::kAllocationDisallowed);
     if (IsString(*maybe_to_string_tag)) {
-      return std::make_pair(MaybeHandle<JSFunction>(),
-                            Handle<String>::cast(maybe_to_string_tag));
+      return std::make_pair(MaybeDirectHandle<JSFunction>(),
+                            DirectHandle<String>::cast(maybe_to_string_tag));
     }
 
     // Consider the following example:
@@ -604,7 +604,7 @@ std::pair<MaybeHandle<JSFunction>, Handle<String>> GetConstructorHelper(
       auto maybe_constructor = JSReceiver::GetDataProperty(
           &it_constructor, AllocationPolicy::kAllocationDisallowed);
       if (IsJSFunction(*maybe_constructor)) {
-        auto constructor = Handle<JSFunction>::cast(maybe_constructor);
+        auto constructor = DirectHandle<JSFunction>::cast(maybe_constructor);
         auto name = SharedFunctionInfo::DebugName(
             isolate, handle(constructor->shared(), isolate));
 
@@ -616,20 +616,20 @@ std::pair<MaybeHandle<JSFunction>, Handle<String>> GetConstructorHelper(
     }
   }
 
-  return std::make_pair(MaybeHandle<JSFunction>(),
+  return std::make_pair(MaybeDirectHandle<JSFunction>(),
                         handle(receiver->class_name(), isolate));
 }
 }  // anonymous namespace
 
 // static
-MaybeHandle<JSFunction> JSReceiver::GetConstructor(
-    Isolate* isolate, Handle<JSReceiver> receiver) {
+MaybeDirectHandle<JSFunction> JSReceiver::GetConstructor(
+    Isolate* isolate, DirectHandle<JSReceiver> receiver) {
   return GetConstructorHelper(isolate, receiver).first;
 }
 
 // static
-Handle<String> JSReceiver::GetConstructorName(Isolate* isolate,
-                                              Handle<JSReceiver> receiver) {
+DirectHandle<String> JSReceiver::GetConstructorName(Isolate* isolate,
+                                              DirectHandle<JSReceiver> receiver) {
   return GetConstructorHelper(isolate, receiver).second;
 }
 
@@ -663,15 +663,15 @@ base::Optional<NativeContext> JSReceiver::GetCreationContextRaw() {
   return function->native_context();
 }
 
-MaybeHandle<NativeContext> JSReceiver::GetCreationContext() {
+MaybeDirectHandle<NativeContext> JSReceiver::GetCreationContext() {
   base::Optional<NativeContext> maybe_context = GetCreationContextRaw();
   if (!maybe_context.has_value()) return {};
   return handle(maybe_context.value(), GetIsolate());
 }
 
 // static
-MaybeHandle<NativeContext> JSReceiver::GetFunctionRealm(
-    Handle<JSReceiver> receiver) {
+MaybeDirectHandle<NativeContext> JSReceiver::GetFunctionRealm(
+    DirectHandle<JSReceiver> receiver) {
   Isolate* isolate = receiver->GetIsolate();
   // This is implemented as a loop because it's possible to construct very
   // long chains of bound functions or proxies where a recursive implementation
@@ -711,24 +711,24 @@ MaybeHandle<NativeContext> JSReceiver::GetFunctionRealm(
 }
 
 // static
-MaybeHandle<NativeContext> JSReceiver::GetContextForMicrotask(
-    Handle<JSReceiver> receiver) {
+MaybeDirectHandle<NativeContext> JSReceiver::GetContextForMicrotask(
+    DirectHandle<JSReceiver> receiver) {
   Isolate* isolate = receiver->GetIsolate();
   while (IsJSBoundFunction(*receiver) || IsJSProxy(*receiver)) {
     if (IsJSBoundFunction(*receiver)) {
       receiver = handle(
-          Handle<JSBoundFunction>::cast(receiver)->bound_target_function(),
+          DirectHandle<JSBoundFunction>::cast(receiver)->bound_target_function(),
           isolate);
     } else {
       DCHECK(IsJSProxy(*receiver));
-      Handle<Object> target(Handle<JSProxy>::cast(receiver)->target(), isolate);
-      if (!IsJSReceiver(*target)) return MaybeHandle<NativeContext>();
-      receiver = Handle<JSReceiver>::cast(target);
+      DirectHandle<Object> target(DirectHandle<JSProxy>::cast(receiver)->target(), isolate);
+      if (!IsJSReceiver(*target)) return MaybeDirectHandle<NativeContext>();
+      receiver = DirectHandle<JSReceiver>::cast(target);
     }
   }
 
-  if (!IsJSFunction(*receiver)) return MaybeHandle<NativeContext>();
-  return handle(Handle<JSFunction>::cast(receiver)->native_context(), isolate);
+  if (!IsJSFunction(*receiver)) return MaybeDirectHandle<NativeContext>();
+  return handle(DirectHandle<JSFunction>::cast(receiver)->native_context(), isolate);
 }
 
 Maybe<PropertyAttributes> JSReceiver::GetPropertyAttributes(
@@ -897,7 +897,7 @@ Smi JSReceiver::GetOrCreateIdentityHash(Isolate* isolate) {
   return JSReceiver::CreateIdentityHash(isolate, *this);
 }
 
-void JSReceiver::DeleteNormalizedProperty(Handle<JSReceiver> object,
+void JSReceiver::DeleteNormalizedProperty(DirectHandle<JSReceiver> object,
                                           InternalIndex entry) {
   DCHECK(!object->HasFastProperties());
   Isolate* isolate = object->GetIsolate();
@@ -906,13 +906,13 @@ void JSReceiver::DeleteNormalizedProperty(Handle<JSReceiver> object,
   if (IsJSGlobalObject(*object)) {
     // If we have a global object, invalidate the cell and remove it from the
     // global object's dictionary.
-    Handle<GlobalDictionary> dictionary(
+    DirectHandle<GlobalDictionary> dictionary(
         JSGlobalObject::cast(*object)->global_dictionary(kAcquireLoad),
         isolate);
 
-    Handle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
+    DirectHandle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
 
-    Handle<GlobalDictionary> new_dictionary =
+    DirectHandle<GlobalDictionary> new_dictionary =
         GlobalDictionary::DeleteEntry(isolate, dictionary, entry);
     JSGlobalObject::cast(*object)->set_global_dictionary(*new_dictionary,
                                                          kReleaseStore);
@@ -920,13 +920,13 @@ void JSReceiver::DeleteNormalizedProperty(Handle<JSReceiver> object,
     cell->ClearAndInvalidate(ReadOnlyRoots(isolate));
   } else {
     if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-      Handle<SwissNameDictionary> dictionary(
+      DirectHandle<SwissNameDictionary> dictionary(
           object->property_dictionary_swiss(), isolate);
 
       dictionary = SwissNameDictionary::DeleteEntry(isolate, dictionary, entry);
       object->SetProperties(*dictionary);
     } else {
-      Handle<NameDictionary> dictionary(object->property_dictionary(), isolate);
+      DirectHandle<NameDictionary> dictionary(object->property_dictionary(), isolate);
 
       dictionary = NameDictionary::DeleteEntry(isolate, dictionary, entry);
       object->SetProperties(*dictionary);
@@ -990,7 +990,7 @@ Maybe<bool> JSReceiver::DeleteProperty(LookupIterator* it,
         return Just(true);
       case LookupIterator::DATA:
       case LookupIterator::ACCESSOR: {
-        Handle<JSObject> holder = it->GetHolder<JSObject>();
+        DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
         if (!it->IsConfigurable() ||
             (IsJSTypedArray(*holder) && it->IsElement(*holder))) {
           // Fail if the property is not configurable if the property is a
@@ -1014,23 +1014,23 @@ Maybe<bool> JSReceiver::DeleteProperty(LookupIterator* it,
   return Just(true);
 }
 
-Maybe<bool> JSReceiver::DeleteElement(Handle<JSReceiver> object, uint32_t index,
+Maybe<bool> JSReceiver::DeleteElement(DirectHandle<JSReceiver> object, uint32_t index,
                                       LanguageMode language_mode) {
   LookupIterator it(object->GetIsolate(), object, index, object,
                     LookupIterator::OWN);
   return DeleteProperty(&it, language_mode);
 }
 
-Maybe<bool> JSReceiver::DeleteProperty(Handle<JSReceiver> object,
-                                       Handle<Name> name,
+Maybe<bool> JSReceiver::DeleteProperty(DirectHandle<JSReceiver> object,
+                                       DirectHandle<Name> name,
                                        LanguageMode language_mode) {
   LookupIterator it(object->GetIsolate(), object, name, object,
                     LookupIterator::OWN);
   return DeleteProperty(&it, language_mode);
 }
 
-Maybe<bool> JSReceiver::DeletePropertyOrElement(Handle<JSReceiver> object,
-                                                Handle<Name> name,
+Maybe<bool> JSReceiver::DeletePropertyOrElement(DirectHandle<JSReceiver> object,
+                                                DirectHandle<Name> name,
                                                 LanguageMode language_mode) {
   Isolate* isolate = object->GetIsolate();
   PropertyKey key(isolate, name);
@@ -1040,12 +1040,12 @@ Maybe<bool> JSReceiver::DeletePropertyOrElement(Handle<JSReceiver> object,
 
 // ES6 19.1.2.4
 // static
-Object JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
-                                  Handle<Object> key,
-                                  Handle<Object> attributes) {
+Object JSReceiver::DefineProperty(Isolate* isolate, DirectHandle<Object> object,
+                                  DirectHandle<Object> key,
+                                  DirectHandle<Object> attributes) {
   // 1. If Type(O) is not Object, throw a TypeError exception.
   if (!IsJSReceiver(*object)) {
-    Handle<String> fun_name =
+    DirectHandle<String> fun_name =
         isolate->factory()->InternalizeUtf8String("Object.defineProperty");
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kCalledOnNonObject, fun_name));
@@ -1062,7 +1062,7 @@ Object JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
   }
   // 6. Let success be DefinePropertyOrThrow(O,key, desc).
   Maybe<bool> success =
-      DefineOwnProperty(isolate, Handle<JSReceiver>::cast(object), key, &desc,
+      DefineOwnProperty(isolate, DirectHandle<JSReceiver>::cast(object), key, &desc,
                         Just(kThrowOnError));
   // 7. ReturnIfAbrupt(success).
   MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
@@ -1073,12 +1073,12 @@ Object JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
 
 // ES6 19.1.2.3.1
 // static
-MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
-                                                 Handle<Object> object,
-                                                 Handle<Object> properties) {
+MaybeDirectHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
+                                                 DirectHandle<Object> object,
+                                                 DirectHandle<Object> properties) {
   // 1. If Type(O) is not Object, throw a TypeError exception.
   if (!IsJSReceiver(*object)) {
-    Handle<String> fun_name =
+    DirectHandle<String> fun_name =
         isolate->factory()->InternalizeUtf8String("Object.defineProperties");
     THROW_NEW_ERROR(isolate,
                     NewTypeError(MessageTemplate::kCalledOnNonObject, fun_name),
@@ -1086,13 +1086,13 @@ MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
   }
   // 2. Let props be ToObject(Properties).
   // 3. ReturnIfAbrupt(props).
-  Handle<JSReceiver> props;
+  DirectHandle<JSReceiver> props;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, props,
                              Object::ToObject(isolate, properties), Object);
 
   // 4. Let keys be props.[[OwnPropertyKeys]]().
   // 5. ReturnIfAbrupt(keys).
-  Handle<FixedArray> keys;
+  DirectHandle<FixedArray> keys;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, keys,
       KeyAccumulator::GetKeys(isolate, props, KeyCollectionMode::kOwnOnly,
@@ -1104,27 +1104,27 @@ MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
   size_t descriptors_index = 0;
   // 7. Repeat for each element nextKey of keys in List order,
   for (int i = 0; i < keys->length(); ++i) {
-    Handle<Object> next_key(keys->get(i), isolate);
+    DirectHandle<Object> next_key(keys->get(i), isolate);
     // 7a. Let propDesc be props.[[GetOwnProperty]](nextKey).
     // 7b. ReturnIfAbrupt(propDesc).
     PropertyKey key(isolate, next_key);
     LookupIterator it(isolate, props, key, LookupIterator::OWN);
     Maybe<PropertyAttributes> maybe = JSReceiver::GetPropertyAttributes(&it);
-    if (maybe.IsNothing()) return MaybeHandle<Object>();
+    if (maybe.IsNothing()) return MaybeDirectHandle<Object>();
     PropertyAttributes attrs = maybe.FromJust();
     // 7c. If propDesc is not undefined and propDesc.[[Enumerable]] is true:
     if (attrs == ABSENT) continue;
     if (attrs & DONT_ENUM) continue;
     // 7c i. Let descObj be Get(props, nextKey).
     // 7c ii. ReturnIfAbrupt(descObj).
-    Handle<Object> desc_obj;
+    DirectHandle<Object> desc_obj;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, desc_obj, Object::GetProperty(&it),
                                Object);
     // 7c iii. Let desc be ToPropertyDescriptor(descObj).
     bool success = PropertyDescriptor::ToPropertyDescriptor(
         isolate, desc_obj, &descriptors[descriptors_index]);
     // 7c iv. ReturnIfAbrupt(desc).
-    if (!success) return MaybeHandle<Object>();
+    if (!success) return MaybeDirectHandle<Object>();
     // 7c v. Append the pair (a two element List) consisting of nextKey and
     //       desc to the end of descriptors.
     descriptors[descriptors_index].set_name(next_key);
@@ -1137,10 +1137,10 @@ MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
     // 8b. Let desc be the second element of pair.
     // 8c. Let status be DefinePropertyOrThrow(O, P, desc).
     Maybe<bool> status =
-        DefineOwnProperty(isolate, Handle<JSReceiver>::cast(object),
+        DefineOwnProperty(isolate, DirectHandle<JSReceiver>::cast(object),
                           desc->name(), desc, Just(kThrowOnError));
     // 8d. ReturnIfAbrupt(status).
-    if (status.IsNothing()) return MaybeHandle<Object>();
+    if (status.IsNothing()) return MaybeDirectHandle<Object>();
     CHECK(status.FromJust());
   }
   // 9. Return o.
@@ -1149,25 +1149,25 @@ MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
 
 // static
 Maybe<bool> JSReceiver::DefineOwnProperty(Isolate* isolate,
-                                          Handle<JSReceiver> object,
-                                          Handle<Object> key,
+                                          DirectHandle<JSReceiver> object,
+                                          DirectHandle<Object> key,
                                           PropertyDescriptor* desc,
                                           Maybe<ShouldThrow> should_throw) {
   if (IsJSArray(*object)) {
-    return JSArray::DefineOwnProperty(isolate, Handle<JSArray>::cast(object),
+    return JSArray::DefineOwnProperty(isolate, DirectHandle<JSArray>::cast(object),
                                       key, desc, should_throw);
   }
   if (IsJSProxy(*object)) {
-    return JSProxy::DefineOwnProperty(isolate, Handle<JSProxy>::cast(object),
+    return JSProxy::DefineOwnProperty(isolate, DirectHandle<JSProxy>::cast(object),
                                       key, desc, should_throw);
   }
   if (IsJSTypedArray(*object)) {
     return JSTypedArray::DefineOwnProperty(
-        isolate, Handle<JSTypedArray>::cast(object), key, desc, should_throw);
+        isolate, DirectHandle<JSTypedArray>::cast(object), key, desc, should_throw);
   }
   if (IsJSModuleNamespace(*object)) {
     return JSModuleNamespace::DefineOwnProperty(
-        isolate, Handle<JSModuleNamespace>::cast(object), key, desc,
+        isolate, DirectHandle<JSModuleNamespace>::cast(object), key, desc,
         should_throw);
   }
   if (IsWasmObject(*object)) {
@@ -1176,20 +1176,20 @@ Maybe<bool> JSReceiver::DefineOwnProperty(Isolate* isolate,
   }
   if (IsAlwaysSharedSpaceJSObject(*object)) {
     return AlwaysSharedSpaceJSObject::DefineOwnProperty(
-        isolate, Handle<AlwaysSharedSpaceJSObject>::cast(object), key, desc,
+        isolate, DirectHandle<AlwaysSharedSpaceJSObject>::cast(object), key, desc,
         should_throw);
   }
 
   // OrdinaryDefineOwnProperty, by virtue of calling
   // DefineOwnPropertyIgnoreAttributes, can handle arguments
   // (ES#sec-arguments-exotic-objects-defineownproperty-p-desc).
-  return OrdinaryDefineOwnProperty(isolate, Handle<JSObject>::cast(object), key,
+  return OrdinaryDefineOwnProperty(isolate, DirectHandle<JSObject>::cast(object), key,
                                    desc, should_throw);
 }
 
 // static
 Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(
-    Isolate* isolate, Handle<JSObject> object, Handle<Object> key,
+    Isolate* isolate, DirectHandle<JSObject> object, DirectHandle<Object> key,
     PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw) {
   DCHECK(IsName(*key) || IsNumber(*key));  // |key| is a PropertyKey.
   PropertyKey lookup_key(isolate, key);
@@ -1198,7 +1198,7 @@ Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(
 }
 
 Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(
-    Isolate* isolate, Handle<JSObject> object, const PropertyKey& key,
+    Isolate* isolate, DirectHandle<JSObject> object, const PropertyKey& key,
     PropertyDescriptor* desc, Maybe<ShouldThrow> should_throw) {
   LookupIterator it(isolate, object, key, LookupIterator::OWN);
 
@@ -1217,8 +1217,8 @@ Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(
 
 namespace {
 
-MaybeHandle<Object> GetPropertyWithInterceptorInternal(
-    LookupIterator* it, Handle<InterceptorInfo> interceptor, bool* done) {
+MaybeDirectHandle<Object> GetPropertyWithInterceptorInternal(
+    LookupIterator* it, DirectHandle<InterceptorInfo> interceptor, bool* done) {
   *done = false;
   Isolate* isolate = it->isolate();
   // Make sure that the top context does not change when doing callbacks or
@@ -1229,9 +1229,9 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
     return isolate->factory()->undefined_value();
   }
 
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
-  Handle<Object> result;
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<Object> result;
+  DirectHandle<Object> receiver = it->GetReceiver();
   if (!IsJSReceiver(*receiver)) {
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, receiver, Object::ConvertReceiver(isolate, receiver), Object);
@@ -1246,7 +1246,7 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
   }
 
   RETURN_VALUE_IF_SCHEDULED_EXCEPTION_DETECTOR(isolate, args,
-                                               MaybeHandle<Object>());
+                                               MaybeDirectHandle<Object>());
   if (result.is_null()) return isolate->factory()->undefined_value();
   *done = true;
   args.AcceptSideEffects();
@@ -1255,17 +1255,17 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
 }
 
 Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
-    LookupIterator* it, Handle<InterceptorInfo> interceptor) {
+    LookupIterator* it, DirectHandle<InterceptorInfo> interceptor) {
   Isolate* isolate = it->isolate();
   // Make sure that the top context does not change when doing
   // callbacks or interceptor calls.
   AssertNoContextChange ncc(isolate);
   HandleScope scope(isolate);
 
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
   DCHECK_IMPLIES(!it->IsElement(*holder) && IsSymbol(*it->name()),
                  interceptor->can_intercept_symbols());
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<Object> receiver = it->GetReceiver();
   if (!IsJSReceiver(*receiver)) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, receiver,
                                      Object::ConvertReceiver(isolate, receiver),
@@ -1274,7 +1274,7 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
   if (!IsUndefined(interceptor->query(), isolate)) {
-    Handle<Object> result;
+    DirectHandle<Object> result;
     if (it->IsElement(*holder)) {
       result = args.CallIndexedQuery(interceptor, it->array_index());
     } else {
@@ -1293,7 +1293,7 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
     }
   } else if (!IsUndefined(interceptor->getter(), isolate)) {
     // TODO(verwaest): Use GetPropertyWithInterceptor?
-    Handle<Object> result;
+    DirectHandle<Object> result;
     if (it->IsElement(*holder)) {
       result = args.CallIndexedGetter(interceptor, it->array_index());
     } else {
@@ -1311,8 +1311,8 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
 }
 
 Maybe<bool> SetPropertyWithInterceptorInternal(
-    LookupIterator* it, Handle<InterceptorInfo> interceptor,
-    Maybe<ShouldThrow> should_throw, Handle<Object> value) {
+    LookupIterator* it, DirectHandle<InterceptorInfo> interceptor,
+    Maybe<ShouldThrow> should_throw, DirectHandle<Object> value) {
   Isolate* isolate = it->isolate();
   // Make sure that the top context does not change when doing callbacks or
   // interceptor calls.
@@ -1320,9 +1320,9 @@ Maybe<bool> SetPropertyWithInterceptorInternal(
 
   if (IsUndefined(interceptor->setter(), isolate)) return Just(false);
 
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
   bool result;
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<Object> receiver = it->GetReceiver();
   if (!IsJSReceiver(*receiver)) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, receiver,
                                      Object::ConvertReceiver(isolate, receiver),
@@ -1347,7 +1347,7 @@ Maybe<bool> SetPropertyWithInterceptorInternal(
 }
 
 Maybe<bool> DefinePropertyWithInterceptorInternal(
-    LookupIterator* it, Handle<InterceptorInfo> interceptor,
+    LookupIterator* it, DirectHandle<InterceptorInfo> interceptor,
     Maybe<ShouldThrow> should_throw, PropertyDescriptor* desc) {
   Isolate* isolate = it->isolate();
   // Make sure that the top context does not change when doing callbacks or
@@ -1356,9 +1356,9 @@ Maybe<bool> DefinePropertyWithInterceptorInternal(
 
   if (IsUndefined(interceptor->definer(), isolate)) return Just(false);
 
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
   bool result;
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<Object> receiver = it->GetReceiver();
   if (!IsJSReceiver(*receiver)) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, receiver,
                                      Object::ConvertReceiver(isolate, receiver),
@@ -1368,31 +1368,31 @@ Maybe<bool> DefinePropertyWithInterceptorInternal(
   std::unique_ptr<v8::PropertyDescriptor> descriptor(
       new v8::PropertyDescriptor());
   if (PropertyDescriptor::IsAccessorDescriptor(desc)) {
-    Handle<Object> getter = desc->get();
+    DirectHandle<Object> getter = desc->get();
     if (!getter.is_null() && IsFunctionTemplateInfo(*getter)) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, getter,
           ApiNatives::InstantiateFunction(
-              Handle<FunctionTemplateInfo>::cast(getter), MaybeHandle<Name>()),
+              DirectHandle<FunctionTemplateInfo>::cast(getter), MaybeDirectHandle<Name>()),
           Nothing<bool>());
     }
-    Handle<Object> setter = desc->set();
+    DirectHandle<Object> setter = desc->set();
     if (!setter.is_null() && IsFunctionTemplateInfo(*setter)) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, setter,
           ApiNatives::InstantiateFunction(
-              Handle<FunctionTemplateInfo>::cast(setter), MaybeHandle<Name>()),
+              DirectHandle<FunctionTemplateInfo>::cast(setter), MaybeDirectHandle<Name>()),
           Nothing<bool>());
     }
-    descriptor.reset(new v8::PropertyDescriptor(v8::Utils::ToLocal(getter),
-                                                v8::Utils::ToLocal(setter)));
+    descriptor.reset(new v8::PropertyDescriptor(v8::Utils::ToLocal(getter, isolate),
+                                                v8::Utils::ToLocal(setter, isolate)));
   } else if (PropertyDescriptor::IsDataDescriptor(desc)) {
     if (desc->has_writable()) {
       descriptor.reset(new v8::PropertyDescriptor(
-          v8::Utils::ToLocal(desc->value()), desc->writable()));
+          v8::Utils::ToLocal(desc->value(), isolate), desc->writable()));
     } else {
       descriptor.reset(
-          new v8::PropertyDescriptor(v8::Utils::ToLocal(desc->value())));
+          new v8::PropertyDescriptor(v8::Utils::ToLocal(desc->value(), isolate)));
     }
   }
   if (desc->has_enumerable()) {
@@ -1452,18 +1452,18 @@ Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(
   // - handle accessors correctly (which might change the holder's map)
   it->Restart();
   // 3. Let extensible be the value of the [[Extensible]] internal slot of O.
-  Handle<JSObject> object = Handle<JSObject>::cast(it->GetReceiver());
+  DirectHandle<JSObject> object = DirectHandle<JSObject>::cast(it->GetReceiver());
   bool extensible = JSObject::IsExtensible(isolate, object);
 
   return ValidateAndApplyPropertyDescriptor(
-      isolate, it, extensible, desc, &current, should_throw, Handle<Name>());
+      isolate, it, extensible, desc, &current, should_throw, DirectHandle<Name>());
 }
 
 // ES6 9.1.6.2
 // static
 Maybe<bool> JSReceiver::IsCompatiblePropertyDescriptor(
     Isolate* isolate, bool extensible, PropertyDescriptor* desc,
-    PropertyDescriptor* current, Handle<Name> property_name,
+    PropertyDescriptor* current, DirectHandle<Name> property_name,
     Maybe<ShouldThrow> should_throw) {
   // 1. Return ValidateAndApplyPropertyDescriptor(undefined, undefined,
   //    Extensible, Desc, Current).
@@ -1476,11 +1476,11 @@ Maybe<bool> JSReceiver::IsCompatiblePropertyDescriptor(
 Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
     Isolate* isolate, LookupIterator* it, bool extensible,
     PropertyDescriptor* desc, PropertyDescriptor* current,
-    Maybe<ShouldThrow> should_throw, Handle<Name> property_name) {
+    Maybe<ShouldThrow> should_throw, DirectHandle<Name> property_name) {
   // We either need a LookupIterator, or a property name.
   DCHECK((it == nullptr) != property_name.is_null());
-  Handle<JSObject> object;
-  if (it != nullptr) object = Handle<JSObject>::cast(it->GetReceiver());
+  DirectHandle<JSObject> object;
+  if (it != nullptr) object = DirectHandle<JSObject>::cast(it->GetReceiver());
   bool desc_is_data_descriptor = PropertyDescriptor::IsDataDescriptor(desc);
   bool desc_is_accessor_descriptor =
       PropertyDescriptor::IsAccessorDescriptor(desc);
@@ -1510,11 +1510,11 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
         if (!desc->has_writable()) desc->set_writable(false);
         if (!desc->has_enumerable()) desc->set_enumerable(false);
         if (!desc->has_configurable()) desc->set_configurable(false);
-        Handle<Object> value(
+        DirectHandle<Object> value(
             desc->has_value()
                 ? desc->value()
-                : Handle<Object>::cast(isolate->factory()->undefined_value()));
-        MaybeHandle<Object> result =
+                : DirectHandle<Object>::cast(isolate->factory()->undefined_value()));
+        MaybeDirectHandle<Object> result =
             JSObject::DefineOwnPropertyIgnoreAttributes(it, value,
                                                         desc->ToAttributes());
         if (result.is_null()) return Nothing<bool>();
@@ -1530,15 +1530,15 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
       if (it != nullptr) {
         if (!desc->has_enumerable()) desc->set_enumerable(false);
         if (!desc->has_configurable()) desc->set_configurable(false);
-        Handle<Object> getter(
+        DirectHandle<Object> getter(
             desc->has_get()
                 ? desc->get()
-                : Handle<Object>::cast(isolate->factory()->null_value()));
-        Handle<Object> setter(
+                : DirectHandle<Object>::cast(isolate->factory()->null_value()));
+        DirectHandle<Object> setter(
             desc->has_set()
                 ? desc->set()
-                : Handle<Object>::cast(isolate->factory()->null_value()));
-        MaybeHandle<Object> result =
+                : DirectHandle<Object>::cast(isolate->factory()->null_value()));
+        MaybeDirectHandle<Object> result =
             JSObject::DefineOwnAccessorIgnoreAttributes(it, getter, setter,
                                                         desc->ToAttributes());
         if (result.is_null()) return Nothing<bool>();
@@ -1705,11 +1705,11 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
         attrs = static_cast<PropertyAttributes>(
             attrs | (current->writable() ? NONE : READ_ONLY));
       }
-      Handle<Object> value(
+      DirectHandle<Object> value(
           desc->has_value() ? desc->value()
                             : current->has_value()
                                   ? current->value()
-                                  : Handle<Object>::cast(
+                                  : DirectHandle<Object>::cast(
                                         isolate->factory()->undefined_value()));
       return JSObject::DefineOwnPropertyIgnoreAttributes(it, value, attrs,
                                                          should_throw);
@@ -1717,19 +1717,19 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
       DCHECK(desc_is_accessor_descriptor ||
              (desc_is_generic_descriptor &&
               PropertyDescriptor::IsAccessorDescriptor(current)));
-      Handle<Object> getter(
+      DirectHandle<Object> getter(
           desc->has_get()
               ? desc->get()
               : current->has_get()
                     ? current->get()
-                    : Handle<Object>::cast(isolate->factory()->null_value()));
-      Handle<Object> setter(
+                    : DirectHandle<Object>::cast(isolate->factory()->null_value()));
+      DirectHandle<Object> setter(
           desc->has_set()
               ? desc->set()
               : current->has_set()
                     ? current->set()
-                    : Handle<Object>::cast(isolate->factory()->null_value()));
-      MaybeHandle<Object> result = JSObject::DefineOwnAccessorIgnoreAttributes(
+                    : DirectHandle<Object>::cast(isolate->factory()->null_value()));
+      MaybeDirectHandle<Object> result = JSObject::DefineOwnAccessorIgnoreAttributes(
           it, getter, setter, attrs);
       if (result.is_null()) return Nothing<bool>();
     }
@@ -1741,9 +1741,9 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
 
 // static
 Maybe<bool> JSReceiver::CreateDataProperty(Isolate* isolate,
-                                           Handle<JSReceiver> object,
-                                           Handle<Name> key,
-                                           Handle<Object> value,
+                                           DirectHandle<JSReceiver> object,
+                                           DirectHandle<Name> key,
+                                           DirectHandle<Object> value,
                                            Maybe<ShouldThrow> should_throw) {
   PropertyKey lookup_key(isolate, key);
   LookupIterator it(isolate, object, lookup_key, LookupIterator::OWN);
@@ -1752,10 +1752,10 @@ Maybe<bool> JSReceiver::CreateDataProperty(Isolate* isolate,
 
 // static
 Maybe<bool> JSReceiver::CreateDataProperty(LookupIterator* it,
-                                           Handle<Object> value,
+                                           DirectHandle<Object> value,
                                            Maybe<ShouldThrow> should_throw) {
   DCHECK(!it->check_prototype_chain());
-  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(it->GetReceiver());
+  DirectHandle<JSReceiver> receiver = DirectHandle<JSReceiver>::cast(it->GetReceiver());
   Isolate* isolate = it->isolate();
 
   if (IsJSObject(*receiver)) {
@@ -1774,13 +1774,13 @@ Maybe<bool> JSReceiver::CreateDataProperty(LookupIterator* it,
 
 // static
 Maybe<bool> JSReceiver::AddPrivateField(LookupIterator* it,
-                                        Handle<Object> value,
+                                        DirectHandle<Object> value,
                                         Maybe<ShouldThrow> should_throw) {
-  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(it->GetReceiver());
+  DirectHandle<JSReceiver> receiver = DirectHandle<JSReceiver>::cast(it->GetReceiver());
   DCHECK(!IsAlwaysSharedSpaceJSObject(*receiver));
   Isolate* isolate = it->isolate();
   DCHECK(it->GetName()->IsPrivateName());
-  Handle<Symbol> symbol = Handle<Symbol>::cast(it->GetName());
+  DirectHandle<Symbol> symbol = DirectHandle<Symbol>::cast(it->GetName());
 
   switch (it->state()) {
     case LookupIterator::JSPROXY: {
@@ -1789,7 +1789,7 @@ Maybe<bool> JSReceiver::AddPrivateField(LookupIterator* it,
       new_desc.set_writable(true);
       new_desc.set_enumerable(true);
       new_desc.set_configurable(true);
-      return JSProxy::SetPrivateSymbol(isolate, Handle<JSProxy>::cast(receiver),
+      return JSProxy::SetPrivateSymbol(isolate, DirectHandle<JSProxy>::cast(receiver),
                                        symbol, &new_desc, should_throw);
     }
     case LookupIterator::WASM_OBJECT:
@@ -1821,8 +1821,8 @@ Maybe<bool> JSReceiver::AddPrivateField(LookupIterator* it,
 
 // static
 Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(Isolate* isolate,
-                                                 Handle<JSReceiver> object,
-                                                 Handle<Object> key,
+                                                 DirectHandle<JSReceiver> object,
+                                                 DirectHandle<Object> key,
                                                  PropertyDescriptor* desc) {
   DCHECK(IsName(*key) || IsNumber(*key));  // |key| is a PropertyKey.
   PropertyKey lookup_key(isolate, key);
@@ -1834,7 +1834,7 @@ namespace {
 
 Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
                                                  PropertyDescriptor* desc) {
-  Handle<InterceptorInfo> interceptor;
+  DirectHandle<InterceptorInfo> interceptor;
 
   if (it->state() == LookupIterator::ACCESS_CHECK) {
     if (it->HasAccess()) {
@@ -1857,10 +1857,10 @@ Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
   Isolate* isolate = it->isolate();
   if (IsUndefined(interceptor->descriptor(), isolate)) return Just(false);
 
-  Handle<Object> result;
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<Object> result;
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
 
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<Object> receiver = it->GetReceiver();
   if (!IsJSReceiver(*receiver)) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, receiver,
                                      Object::ConvertReceiver(isolate, receiver),
@@ -1930,7 +1930,7 @@ Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(LookupIterator* it,
                           IsAccessorPair(*it->GetAccessors());
   if (!is_accessor_pair) {
     // 5a. Set D.[[Value]] to the value of X's [[Value]] attribute.
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (!Object::GetProperty(it).ToHandle(&value)) {
       DCHECK(isolate->has_pending_exception());
       return Nothing<bool>();
@@ -1940,9 +1940,9 @@ Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(LookupIterator* it,
     desc->set_writable((attrs & READ_ONLY) == 0);
   } else {
     // 6. Else X is an accessor property, so
-    Handle<AccessorPair> accessors =
-        Handle<AccessorPair>::cast(it->GetAccessors());
-    Handle<NativeContext> native_context =
+    DirectHandle<AccessorPair> accessors =
+        DirectHandle<AccessorPair>::cast(it->GetAccessors());
+    DirectHandle<NativeContext> native_context =
         it->GetHolder<JSReceiver>()->GetCreationContext().ToHandleChecked();
     // 6a. Set D.[[Get]] to the value of X's [[Get]] attribute.
     desc->set_get(AccessorPair::GetComponent(isolate, native_context, accessors,
@@ -1962,13 +1962,13 @@ Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(LookupIterator* it,
   return Just(true);
 }
 Maybe<bool> JSReceiver::SetIntegrityLevel(Isolate* isolate,
-                                          Handle<JSReceiver> receiver,
+                                          DirectHandle<JSReceiver> receiver,
                                           IntegrityLevel level,
                                           ShouldThrow should_throw) {
   DCHECK(level == SEALED || level == FROZEN);
 
   if (IsJSObject(*receiver)) {
-    Handle<JSObject> object = Handle<JSObject>::cast(receiver);
+    DirectHandle<JSObject> object = DirectHandle<JSObject>::cast(receiver);
 
     if (!object->HasSloppyArgumentsElements() &&
         !IsJSModuleNamespace(*object)) {  // Fast path.
@@ -1990,7 +1990,7 @@ Maybe<bool> JSReceiver::SetIntegrityLevel(Isolate* isolate,
   MAYBE_RETURN(JSReceiver::PreventExtensions(isolate, receiver, should_throw),
                Nothing<bool>());
 
-  Handle<FixedArray> keys;
+  DirectHandle<FixedArray> keys;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, keys, JSReceiver::OwnPropertyKeys(isolate, receiver),
       Nothing<bool>());
@@ -2004,7 +2004,7 @@ Maybe<bool> JSReceiver::SetIntegrityLevel(Isolate* isolate,
 
   if (level == SEALED) {
     for (int i = 0; i < keys->length(); ++i) {
-      Handle<Object> key(keys->get(i), isolate);
+      DirectHandle<Object> key(keys->get(i), isolate);
       MAYBE_RETURN(DefineOwnProperty(isolate, receiver, key, &no_conf,
                                      Just(kThrowOnError)),
                    Nothing<bool>());
@@ -2013,7 +2013,7 @@ Maybe<bool> JSReceiver::SetIntegrityLevel(Isolate* isolate,
   }
 
   for (int i = 0; i < keys->length(); ++i) {
-    Handle<Object> key(keys->get(i), isolate);
+    DirectHandle<Object> key(keys->get(i), isolate);
     PropertyDescriptor current_desc;
     Maybe<bool> owned = JSReceiver::GetOwnPropertyDescriptor(
         isolate, receiver, key, &current_desc);
@@ -2033,7 +2033,7 @@ Maybe<bool> JSReceiver::SetIntegrityLevel(Isolate* isolate,
 
 namespace {
 Maybe<bool> GenericTestIntegrityLevel(Isolate* isolate,
-                                      Handle<JSReceiver> receiver,
+                                      DirectHandle<JSReceiver> receiver,
                                       PropertyAttributes level) {
   DCHECK(level == SEALED || level == FROZEN);
 
@@ -2041,13 +2041,13 @@ Maybe<bool> GenericTestIntegrityLevel(Isolate* isolate,
   MAYBE_RETURN(extensible, Nothing<bool>());
   if (extensible.FromJust()) return Just(false);
 
-  Handle<FixedArray> keys;
+  DirectHandle<FixedArray> keys;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, keys, JSReceiver::OwnPropertyKeys(isolate, receiver),
       Nothing<bool>());
 
   for (int i = 0; i < keys->length(); ++i) {
-    Handle<Object> key(keys->get(i), isolate);
+    DirectHandle<Object> key(keys->get(i), isolate);
     PropertyDescriptor current_desc;
     Maybe<bool> owned = JSReceiver::GetOwnPropertyDescriptor(
         isolate, receiver, key, &current_desc);
@@ -2067,20 +2067,20 @@ Maybe<bool> GenericTestIntegrityLevel(Isolate* isolate,
 }  // namespace
 
 Maybe<bool> JSReceiver::TestIntegrityLevel(Isolate* isolate,
-                                           Handle<JSReceiver> receiver,
+                                           DirectHandle<JSReceiver> receiver,
                                            IntegrityLevel level) {
   if (!IsCustomElementsReceiverMap(receiver->map())) {
     return JSObject::TestIntegrityLevel(
-        isolate, Handle<JSObject>::cast(receiver), level);
+        isolate, DirectHandle<JSObject>::cast(receiver), level);
   }
   return GenericTestIntegrityLevel(isolate, receiver, level);
 }
 
 Maybe<bool> JSReceiver::PreventExtensions(Isolate* isolate,
-                                          Handle<JSReceiver> object,
+                                          DirectHandle<JSReceiver> object,
                                           ShouldThrow should_throw) {
   if (IsJSProxy(*object)) {
-    return JSProxy::PreventExtensions(Handle<JSProxy>::cast(object),
+    return JSProxy::PreventExtensions(DirectHandle<JSProxy>::cast(object),
                                       should_throw);
   }
   if (IsWasmObject(*object)) {
@@ -2088,26 +2088,26 @@ Maybe<bool> JSReceiver::PreventExtensions(Isolate* isolate,
                    NewTypeError(MessageTemplate::kWasmObjectsAreOpaque));
   }
   DCHECK(IsJSObject(*object));
-  return JSObject::PreventExtensions(isolate, Handle<JSObject>::cast(object),
+  return JSObject::PreventExtensions(isolate, DirectHandle<JSObject>::cast(object),
                                      should_throw);
 }
 
 Maybe<bool> JSReceiver::IsExtensible(Isolate* isolate,
-                                     Handle<JSReceiver> object) {
+                                     DirectHandle<JSReceiver> object) {
   if (IsJSProxy(*object)) {
-    return JSProxy::IsExtensible(Handle<JSProxy>::cast(object));
+    return JSProxy::IsExtensible(DirectHandle<JSProxy>::cast(object));
   }
   if (IsWasmObject(*object)) {
     return Just(false);
   }
-  return Just(JSObject::IsExtensible(isolate, Handle<JSObject>::cast(object)));
+  return Just(JSObject::IsExtensible(isolate, DirectHandle<JSObject>::cast(object)));
 }
 
 // static
-MaybeHandle<Object> JSReceiver::ToPrimitive(Isolate* isolate,
-                                            Handle<JSReceiver> receiver,
+MaybeDirectHandle<Object> JSReceiver::ToPrimitive(Isolate* isolate,
+                                            DirectHandle<JSReceiver> receiver,
                                             ToPrimitiveHint hint) {
-  Handle<Object> exotic_to_prim;
+  DirectHandle<Object> exotic_to_prim;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, exotic_to_prim,
       Object::GetMethod(receiver, isolate->factory()->to_primitive_symbol()),
@@ -2115,7 +2115,7 @@ MaybeHandle<Object> JSReceiver::ToPrimitive(Isolate* isolate,
   if (!IsUndefined(*exotic_to_prim, isolate)) {
     Handle<Object> hint_string =
         isolate->factory()->ToPrimitiveHintString(hint);
-    Handle<Object> result;
+    DirectHandle<Object> result;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, result,
         Execution::Call(isolate, exotic_to_prim, receiver, 1, &hint_string),
@@ -2132,10 +2132,10 @@ MaybeHandle<Object> JSReceiver::ToPrimitive(Isolate* isolate,
 }
 
 // static
-MaybeHandle<Object> JSReceiver::OrdinaryToPrimitive(
-    Isolate* isolate, Handle<JSReceiver> receiver,
+MaybeDirectHandle<Object> JSReceiver::OrdinaryToPrimitive(
+    Isolate* isolate, DirectHandle<JSReceiver> receiver,
     OrdinaryToPrimitiveHint hint) {
-  Handle<String> method_names[2];
+  DirectHandle<String> method_names[2];
   switch (hint) {
     case OrdinaryToPrimitiveHint::kNumber:
       method_names[0] = isolate->factory()->valueOf_string();
@@ -2146,13 +2146,13 @@ MaybeHandle<Object> JSReceiver::OrdinaryToPrimitive(
       method_names[1] = isolate->factory()->valueOf_string();
       break;
   }
-  for (Handle<String> name : method_names) {
-    Handle<Object> method;
+  for (DirectHandle<String> name : method_names) {
+    DirectHandle<Object> method;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, method,
                                JSReceiver::GetProperty(isolate, receiver, name),
                                Object);
     if (IsCallable(*method)) {
-      Handle<Object> result;
+      DirectHandle<Object> result;
       ASSIGN_RETURN_ON_EXCEPTION(
           isolate, result,
           Execution::Call(isolate, method, receiver, 0, nullptr), Object);
@@ -2165,15 +2165,15 @@ MaybeHandle<Object> JSReceiver::OrdinaryToPrimitive(
 }
 
 V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
-    Isolate* isolate, Handle<JSReceiver> receiver, bool get_entries,
-    Handle<FixedArray>* result) {
-  Handle<Map> map(JSReceiver::cast(*receiver)->map(), isolate);
+    Isolate* isolate, DirectHandle<JSReceiver> receiver, bool get_entries,
+    DirectHandle<FixedArray>* result) {
+  DirectHandle<Map> map(JSReceiver::cast(*receiver)->map(), isolate);
 
   if (!IsJSObjectMap(*map)) return Just(false);
   if (!map->OnlyHasSimpleProperties()) return Just(false);
 
-  Handle<JSObject> object(JSObject::cast(*receiver), isolate);
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
+  DirectHandle<JSObject> object(JSObject::cast(*receiver), isolate);
+  ExplicitHandle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
 
   int number_of_own_descriptors = map->NumberOfOwnDescriptors();
@@ -2187,7 +2187,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
     return Nothing<bool>();
   }
   // The static cast is safe after the range check right above.
-  Handle<FixedArray> values_or_entries = isolate->factory()->NewFixedArray(
+  DirectHandle<FixedArray> values_or_entries = isolate->factory()->NewFixedArray(
       static_cast<int>(number_of_own_descriptors + number_of_own_elements));
   int count = 0;
 
@@ -2208,9 +2208,9 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
   for (InternalIndex index : InternalIndex::Range(number_of_own_descriptors)) {
     HandleScope inner_scope(isolate);
 
-    Handle<Name> next_key(descriptors->GetKey(index), isolate);
+    DirectHandle<Name> next_key(descriptors->GetKey(index), isolate);
     if (!IsString(*next_key)) continue;
-    Handle<Object> prop_value;
+    DirectHandle<Object> prop_value;
 
     // Directly decode from the descriptor array if |from| did not change shape.
     if (stable) {
@@ -2264,51 +2264,51 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
   return Just(true);
 }
 
-MaybeHandle<FixedArray> GetOwnValuesOrEntries(Isolate* isolate,
-                                              Handle<JSReceiver> object,
+MaybeDirectHandle<FixedArray> GetOwnValuesOrEntries(Isolate* isolate,
+                                              DirectHandle<JSReceiver> object,
                                               PropertyFilter filter,
                                               bool try_fast_path,
                                               bool get_entries) {
-  Handle<FixedArray> values_or_entries;
+  DirectHandle<FixedArray> values_or_entries;
   if (try_fast_path && filter == ENUMERABLE_STRINGS) {
     Maybe<bool> fast_values_or_entries = FastGetOwnValuesOrEntries(
         isolate, object, get_entries, &values_or_entries);
-    if (fast_values_or_entries.IsNothing()) return MaybeHandle<FixedArray>();
+    if (fast_values_or_entries.IsNothing()) return MaybeDirectHandle<FixedArray>();
     if (fast_values_or_entries.FromJust()) return values_or_entries;
   }
 
   PropertyFilter key_filter =
       static_cast<PropertyFilter>(filter & ~ONLY_ENUMERABLE);
 
-  Handle<FixedArray> keys;
+  DirectHandle<FixedArray> keys;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, keys,
       KeyAccumulator::GetKeys(isolate, object, KeyCollectionMode::kOwnOnly,
                               key_filter, GetKeysConversion::kConvertToString),
-      MaybeHandle<FixedArray>());
+      MaybeDirectHandle<FixedArray>());
 
   values_or_entries = isolate->factory()->NewFixedArray(keys->length());
   int length = 0;
 
   for (int i = 0; i < keys->length(); ++i) {
-    Handle<Name> key =
-        Handle<Name>::cast(handle(keys->get(isolate, i), isolate));
+    DirectHandle<Name> key =
+        DirectHandle<Name>::cast(handle(keys->get(isolate, i), isolate));
 
     if (filter & ONLY_ENUMERABLE) {
       PropertyDescriptor descriptor;
       Maybe<bool> did_get_descriptor = JSReceiver::GetOwnPropertyDescriptor(
           isolate, object, key, &descriptor);
-      MAYBE_RETURN(did_get_descriptor, MaybeHandle<FixedArray>());
+      MAYBE_RETURN(did_get_descriptor, MaybeDirectHandle<FixedArray>());
       if (!did_get_descriptor.FromJust() || !descriptor.enumerable()) continue;
     }
 
-    Handle<Object> value;
+    DirectHandle<Object> value;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, value, Object::GetPropertyOrElement(isolate, object, key),
-        MaybeHandle<FixedArray>());
+        MaybeDirectHandle<FixedArray>());
 
     if (get_entries) {
-      Handle<FixedArray> entry_storage = isolate->factory()->NewFixedArray(2);
+      DirectHandle<FixedArray> entry_storage = isolate->factory()->NewFixedArray(2);
       entry_storage->set(0, *key);
       entry_storage->set(1, *value);
       value = isolate->factory()->NewJSArrayWithElements(entry_storage,
@@ -2322,23 +2322,23 @@ MaybeHandle<FixedArray> GetOwnValuesOrEntries(Isolate* isolate,
   return FixedArray::ShrinkOrEmpty(isolate, values_or_entries, length);
 }
 
-MaybeHandle<FixedArray> JSReceiver::GetOwnValues(Isolate* isolate,
-                                                 Handle<JSReceiver> object,
+MaybeDirectHandle<FixedArray> JSReceiver::GetOwnValues(Isolate* isolate,
+                                                 DirectHandle<JSReceiver> object,
                                                  PropertyFilter filter,
                                                  bool try_fast_path) {
   return GetOwnValuesOrEntries(isolate, object, filter, try_fast_path, false);
 }
 
-MaybeHandle<FixedArray> JSReceiver::GetOwnEntries(Isolate* isolate,
-                                                  Handle<JSReceiver> object,
+MaybeDirectHandle<FixedArray> JSReceiver::GetOwnEntries(Isolate* isolate,
+                                                  DirectHandle<JSReceiver> object,
                                                   PropertyFilter filter,
                                                   bool try_fast_path) {
   return GetOwnValuesOrEntries(isolate, object, filter, try_fast_path, true);
 }
 
 Maybe<bool> JSReceiver::SetPrototype(Isolate* isolate,
-                                     Handle<JSReceiver> object,
-                                     Handle<Object> value, bool from_javascript,
+                                     DirectHandle<JSReceiver> object,
+                                     DirectHandle<Object> value, bool from_javascript,
                                      ShouldThrow should_throw) {
   if (IsWasmObject(*object)) {
     RETURN_FAILURE(isolate, should_throw,
@@ -2346,10 +2346,10 @@ Maybe<bool> JSReceiver::SetPrototype(Isolate* isolate,
   }
 
   if (IsJSProxy(*object)) {
-    return JSProxy::SetPrototype(isolate, Handle<JSProxy>::cast(object), value,
+    return JSProxy::SetPrototype(isolate, DirectHandle<JSProxy>::cast(object), value,
                                  from_javascript, should_throw);
   }
-  return JSObject::SetPrototype(isolate, Handle<JSObject>::cast(object), value,
+  return JSObject::SetPrototype(isolate, DirectHandle<JSObject>::cast(object), value,
                                 from_javascript, should_throw);
 }
 
@@ -2378,9 +2378,9 @@ bool JSReceiver::IsCodeLike(Isolate* isolate) const {
 }
 
 // static
-MaybeHandle<JSObject> JSObject::New(Handle<JSFunction> constructor,
-                                    Handle<JSReceiver> new_target,
-                                    Handle<AllocationSite> site) {
+MaybeDirectHandle<JSObject> JSObject::New(DirectHandle<JSFunction> constructor,
+                                    DirectHandle<JSReceiver> new_target,
+                                    DirectHandle<AllocationSite> site) {
   // If called through new, new.target can be:
   // - a subclass of constructor,
   // - a proxy wrapper around constructor, or
@@ -2393,54 +2393,54 @@ MaybeHandle<JSObject> JSObject::New(Handle<JSFunction> constructor,
          !InstanceTypeChecker::IsJSFunction(
              constructor->initial_map()->instance_type()));
 
-  Handle<Map> initial_map;
+  DirectHandle<Map> initial_map;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, initial_map,
       JSFunction::GetDerivedMap(isolate, constructor, new_target), JSObject);
   constexpr int initial_capacity = V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL
                                        ? SwissNameDictionary::kInitialCapacity
                                        : NameDictionary::kInitialCapacity;
-  Handle<JSObject> result = isolate->factory()->NewFastOrSlowJSObjectFromMap(
+  DirectHandle<JSObject> result = isolate->factory()->NewFastOrSlowJSObjectFromMap(
       initial_map, initial_capacity, AllocationType::kYoung, site);
   return result;
 }
 
 // static
-MaybeHandle<JSObject> JSObject::NewWithMap(Isolate* isolate,
-                                           Handle<Map> initial_map,
-                                           Handle<AllocationSite> site) {
+MaybeDirectHandle<JSObject> JSObject::NewWithMap(Isolate* isolate,
+                                           DirectHandle<Map> initial_map,
+                                           DirectHandle<AllocationSite> site) {
   int initial_capacity = V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL
                              ? SwissNameDictionary::kInitialCapacity
                              : NameDictionary::kInitialCapacity;
-  Handle<JSObject> result = isolate->factory()->NewFastOrSlowJSObjectFromMap(
+  DirectHandle<JSObject> result = isolate->factory()->NewFastOrSlowJSObjectFromMap(
       initial_map, initial_capacity, AllocationType::kYoung, site);
   return result;
 }
 
 // 9.1.12 ObjectCreate ( proto [ , internalSlotsList ] )
 // Notice: This is NOT 19.1.2.2 Object.create ( O, Properties )
-MaybeHandle<JSObject> JSObject::ObjectCreate(Isolate* isolate,
-                                             Handle<Object> prototype) {
+MaybeDirectHandle<JSObject> JSObject::ObjectCreate(Isolate* isolate,
+                                             DirectHandle<Object> prototype) {
   // Generate the map with the specified {prototype} based on the Object
   // function's initial map from the current native context.
   // TODO(bmeurer): Use a dedicated cache for Object.create; think about
   // slack tracking for Object.create.
-  Handle<Map> map =
-      Map::GetObjectCreateMap(isolate, Handle<HeapObject>::cast(prototype));
+  DirectHandle<Map> map =
+      Map::GetObjectCreateMap(isolate, DirectHandle<HeapObject>::cast(prototype));
 
   // Actually allocate the object.
   return isolate->factory()->NewFastOrSlowJSObjectFromMap(map);
 }
 
-void JSObject::EnsureWritableFastElements(Handle<JSObject> object) {
+void JSObject::EnsureWritableFastElements(DirectHandle<JSObject> object) {
   DCHECK(object->HasSmiOrObjectElements() ||
          object->HasFastStringWrapperElements() ||
          object->HasAnyNonextensibleElements());
   FixedArray raw_elems = FixedArray::cast(object->elements());
   Isolate* isolate = object->GetIsolate();
   if (raw_elems->map() != ReadOnlyRoots(isolate).fixed_cow_array_map()) return;
-  Handle<FixedArray> elems(raw_elems, isolate);
-  Handle<FixedArray> writable_elems = isolate->factory()->CopyFixedArrayWithMap(
+  DirectHandle<FixedArray> elems(raw_elems, isolate);
+  DirectHandle<FixedArray> writable_elems = isolate->factory()->CopyFixedArrayWithMap(
       elems, isolate->factory()->fixed_array_map());
   object->set_elements(*writable_elems);
 }
@@ -2681,11 +2681,11 @@ bool JSObject::AllCanRead(LookupIterator* it) {
   return false;
 }
 
-MaybeHandle<Object> JSObject::GetPropertyWithFailedAccessCheck(
+MaybeDirectHandle<Object> JSObject::GetPropertyWithFailedAccessCheck(
     LookupIterator* it) {
   Isolate* isolate = it->isolate();
-  Handle<JSObject> checked = it->GetHolder<JSObject>();
-  Handle<InterceptorInfo> interceptor =
+  DirectHandle<JSObject> checked = it->GetHolder<JSObject>();
+  DirectHandle<InterceptorInfo> interceptor =
       it->GetInterceptorForFailedAccessCheck();
   if (interceptor.is_null()) {
     while (AllCanRead(it)) {
@@ -2694,14 +2694,14 @@ MaybeHandle<Object> JSObject::GetPropertyWithFailedAccessCheck(
       }
       DCHECK_EQ(LookupIterator::INTERCEPTOR, it->state());
       bool done;
-      Handle<Object> result;
+      DirectHandle<Object> result;
       ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
                                  GetPropertyWithInterceptor(it, &done), Object);
       if (done) return result;
     }
 
   } else {
-    Handle<Object> result;
+    DirectHandle<Object> result;
     bool done;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, result,
@@ -2711,7 +2711,7 @@ MaybeHandle<Object> JSObject::GetPropertyWithFailedAccessCheck(
 
   // Cross-Origin [[Get]] of Well-Known Symbols does not throw, and returns
   // undefined.
-  Handle<Name> name = it->GetName();
+  DirectHandle<Name> name = it->GetName();
   if (IsSymbol(*name) && Symbol::cast(*name)->is_well_known_symbol()) {
     return it->factory()->undefined_value();
   }
@@ -2724,8 +2724,8 @@ MaybeHandle<Object> JSObject::GetPropertyWithFailedAccessCheck(
 Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithFailedAccessCheck(
     LookupIterator* it) {
   Isolate* isolate = it->isolate();
-  Handle<JSObject> checked = it->GetHolder<JSObject>();
-  Handle<InterceptorInfo> interceptor =
+  DirectHandle<JSObject> checked = it->GetHolder<JSObject>();
+  DirectHandle<InterceptorInfo> interceptor =
       it->GetInterceptorForFailedAccessCheck();
   if (interceptor.is_null()) {
     while (AllCanRead(it)) {
@@ -2755,7 +2755,7 @@ bool JSObject::AllCanWrite(LookupIterator* it) {
   }
   for (; it->IsFound() && it->state() != LookupIterator::JSPROXY; it->Next()) {
     if (it->state() == LookupIterator::ACCESSOR) {
-      Handle<Object> accessors = it->GetAccessors();
+      DirectHandle<Object> accessors = it->GetAccessors();
       if (IsAccessorInfo(*accessors)) {
         if (AccessorInfo::cast(*accessors)->all_can_write()) return true;
       }
@@ -2765,10 +2765,10 @@ bool JSObject::AllCanWrite(LookupIterator* it) {
 }
 
 Maybe<bool> JSObject::SetPropertyWithFailedAccessCheck(
-    LookupIterator* it, Handle<Object> value, Maybe<ShouldThrow> should_throw) {
+    LookupIterator* it, DirectHandle<Object> value, Maybe<ShouldThrow> should_throw) {
   Isolate* isolate = it->isolate();
-  Handle<JSObject> checked = it->GetHolder<JSObject>();
-  Handle<InterceptorInfo> interceptor =
+  DirectHandle<JSObject> checked = it->GetHolder<JSObject>();
+  DirectHandle<InterceptorInfo> interceptor =
       it->GetInterceptorForFailedAccessCheck();
   if (interceptor.is_null()) {
     if (AllCanWrite(it)) {
@@ -2785,8 +2785,8 @@ Maybe<bool> JSObject::SetPropertyWithFailedAccessCheck(
   return Just(true);
 }
 
-void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
-                                     Handle<Object> value,
+void JSObject::SetNormalizedProperty(DirectHandle<JSObject> object, DirectHandle<Name> name,
+                                     DirectHandle<Object> value,
                                      PropertyDetails details) {
   DCHECK(!object->HasFastProperties());
   DCHECK(IsUniqueName(*name));
@@ -2795,8 +2795,8 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
   uint32_t hash = name->hash();
 
   if (IsJSGlobalObject(*object)) {
-    Handle<JSGlobalObject> global_obj = Handle<JSGlobalObject>::cast(object);
-    Handle<GlobalDictionary> dictionary(
+    DirectHandle<JSGlobalObject> global_obj = DirectHandle<JSGlobalObject>::cast(object);
+    DirectHandle<GlobalDictionary> dictionary(
         global_obj->global_dictionary(kAcquireLoad), isolate);
     ReadOnlyRoots roots(isolate);
     InternalIndex entry = dictionary->FindEntry(isolate, roots, name, hash);
@@ -2818,7 +2818,7 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
     }
   } else {
     if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-      Handle<SwissNameDictionary> dictionary(
+      DirectHandle<SwissNameDictionary> dictionary(
           object->property_dictionary_swiss(), isolate);
       InternalIndex entry = dictionary->FindEntry(isolate, *name);
       if (entry.is_not_found()) {
@@ -2832,7 +2832,7 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
         dictionary->DetailsAtPut(entry, details);
       }
     } else {
-      Handle<NameDictionary> dictionary(object->property_dictionary(), isolate);
+      DirectHandle<NameDictionary> dictionary(object->property_dictionary(), isolate);
       InternalIndex entry = dictionary->FindEntry(isolate, name);
       if (entry.is_not_found()) {
         DCHECK_IMPLIES(object->map()->is_prototype_map(),
@@ -2855,14 +2855,14 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
   }
 }
 
-void JSObject::SetNormalizedElement(Handle<JSObject> object, uint32_t index,
-                                    Handle<Object> value,
+void JSObject::SetNormalizedElement(DirectHandle<JSObject> object, uint32_t index,
+                                    DirectHandle<Object> value,
                                     PropertyDetails details) {
   DCHECK_EQ(object->GetElementsKind(), DICTIONARY_ELEMENTS);
 
   Isolate* isolate = object->GetIsolate();
 
-  Handle<NumberDictionary> dictionary =
+  DirectHandle<NumberDictionary> dictionary =
       handle(NumberDictionary::cast(object->elements()), isolate);
   dictionary =
       NumberDictionary::Set(isolate, dictionary, index, value, object, details);
@@ -3014,11 +3014,11 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
   }
 }
 
-void JSObject::PrintElementsTransition(FILE* file, Handle<JSObject> object,
+void JSObject::PrintElementsTransition(FILE* file, DirectHandle<JSObject> object,
                                        ElementsKind from_kind,
-                                       Handle<FixedArrayBase> from_elements,
+                                       DirectHandle<FixedArrayBase> from_elements,
                                        ElementsKind to_kind,
-                                       Handle<FixedArrayBase> to_elements) {
+                                       DirectHandle<FixedArrayBase> to_elements) {
   if (from_kind != to_kind) {
     OFStream os(file);
     os << "elements transition [" << ElementsKindToString(from_kind) << " -> "
@@ -3086,8 +3086,8 @@ bool JSObject::IsUnmodifiedApiObject(FullObjectSlot o) {
 }
 
 // static
-void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
-                                               Handle<Map> new_map,
+void JSObject::UpdatePrototypeUserRegistration(DirectHandle<Map> old_map,
+                                               DirectHandle<Map> new_map,
                                                Isolate* isolate) {
   DCHECK(old_map->is_prototype_map());
   DCHECK(new_map->is_prototype_map());
@@ -3112,7 +3112,7 @@ void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
 }
 
 // static
-void JSObject::NotifyMapChange(Handle<Map> old_map, Handle<Map> new_map,
+void JSObject::NotifyMapChange(DirectHandle<Map> old_map, DirectHandle<Map> new_map,
                                Isolate* isolate) {
   if (!old_map->is_prototype_map()) return;
 
@@ -3143,9 +3143,9 @@ namespace {
 //     to temporarily store the inobject properties.
 //   * If there are properties left in the backing store, install the backing
 //     store.
-void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
-                       Handle<Map> new_map) {
-  Handle<Map> old_map(object->map(), isolate);
+void MigrateFastToFast(Isolate* isolate, DirectHandle<JSObject> object,
+                       DirectHandle<Map> new_map) {
+  DirectHandle<Map> old_map(object->map(), isolate);
   // In case of a regular transition.
   if (new_map->GetBackPointer(isolate) == *old_map) {
     // If the map does not add named properties, simply set the map.
@@ -3180,12 +3180,12 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
     // This migration is a transition from a map that has run out of property
     // space. Extend the backing store.
     int grow_by = new_map->UnusedPropertyFields() + 1;
-    Handle<PropertyArray> old_storage(object->property_array(isolate), isolate);
-    Handle<PropertyArray> new_storage =
+    DirectHandle<PropertyArray> old_storage(object->property_array(isolate), isolate);
+    DirectHandle<PropertyArray> new_storage =
         isolate->factory()->CopyPropertyArrayAndGrow(old_storage, grow_by);
 
     // Properly initialize newly added property.
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (details.representation().IsDouble()) {
       value = isolate->factory()->NewHeapNumberWithHoleNaN();
     } else {
@@ -3221,15 +3221,15 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
 
   int total_size = number_of_fields + unused;
   int external = total_size - inobject;
-  Handle<PropertyArray> array = isolate->factory()->NewPropertyArray(external);
+  DirectHandle<PropertyArray> array = isolate->factory()->NewPropertyArray(external);
 
   // We use this array to temporarily store the inobject properties.
-  Handle<FixedArray> inobject_props =
+  DirectHandle<FixedArray> inobject_props =
       isolate->factory()->NewFixedArray(inobject);
 
-  Handle<DescriptorArray> old_descriptors(
+  DirectHandle<DescriptorArray> old_descriptors(
       old_map->instance_descriptors(isolate), isolate);
-  Handle<DescriptorArray> new_descriptors(
+  DirectHandle<DescriptorArray> new_descriptors(
       new_map->instance_descriptors(isolate), isolate);
   int old_nof = old_map->NumberOfOwnDescriptors();
   int new_nof = new_map->NumberOfOwnDescriptors();
@@ -3245,7 +3245,7 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
     PropertyDetails old_details = old_descriptors->GetDetails(i);
     Representation old_representation = old_details.representation();
     Representation representation = details.representation();
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (old_details.location() == PropertyLocation::kDescriptor) {
       if (old_details.kind() == PropertyKind::kAccessor) {
         // In case of kAccessor -> kData property reconfiguration, the property
@@ -3286,7 +3286,7 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
     PropertyDetails details = new_descriptors->GetDetails(i);
     if (details.location() != PropertyLocation::kField) continue;
     DCHECK_EQ(PropertyKind::kData, details.kind());
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (details.representation().IsDouble()) {
       value = isolate->factory()->NewHeapNumberWithHoleNaN();
     } else {
@@ -3332,8 +3332,8 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
   object->set_map(*new_map, kReleaseStore);
 }
 
-void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
-                       Handle<Map> new_map,
+void MigrateFastToSlow(Isolate* isolate, DirectHandle<JSObject> object,
+                       DirectHandle<Map> new_map,
                        int expected_additional_properties) {
   // The global object is always normalized.
   DCHECK(!IsJSGlobalObject(*object, isolate));
@@ -3344,7 +3344,7 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
                  Map::IsPrototypeChainInvalidated(*new_map));
 
   HandleScope scope(isolate);
-  Handle<Map> map(object->map(isolate), isolate);
+  DirectHandle<Map> map(object->map(isolate), isolate);
 
   // Allocate new content.
   int real_size = map->NumberOfOwnDescriptors();
@@ -3359,26 +3359,26 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
     property_count += initial_capacity;
   }
 
-  Handle<NameDictionary> dictionary;
-  Handle<SwissNameDictionary> ord_dictionary;
+  DirectHandle<NameDictionary> dictionary;
+  DirectHandle<SwissNameDictionary> ord_dictionary;
   if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
     ord_dictionary = isolate->factory()->NewSwissNameDictionary(property_count);
   } else {
     dictionary = isolate->factory()->NewNameDictionary(property_count);
   }
 
-  Handle<DescriptorArray> descs(map->instance_descriptors(isolate), isolate);
+  DirectHandle<DescriptorArray> descs(map->instance_descriptors(isolate), isolate);
   for (InternalIndex i : InternalIndex::Range(real_size)) {
     PropertyDetails details = descs->GetDetails(i);
-    Handle<Name> key(descs->GetKey(isolate, i), isolate);
-    Handle<Object> value;
+    DirectHandle<Name> key(descs->GetKey(isolate, i), isolate);
+    DirectHandle<Object> value;
     if (details.location() == PropertyLocation::kField) {
       FieldIndex index = FieldIndex::ForDetails(*map, details);
       if (details.kind() == PropertyKind::kData) {
         value = handle(object->RawFastPropertyAt(isolate, index), isolate);
         if (details.representation().IsDouble()) {
           DCHECK(IsHeapNumber(*value, isolate));
-          double old_value = Handle<HeapNumber>::cast(value)->value();
+          double old_value = DirectHandle<HeapNumber>::cast(value)->value();
           value = isolate->factory()->NewHeapNumber(old_value);
         }
       } else {
@@ -3459,11 +3459,11 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
 
 }  // namespace
 
-void JSObject::MigrateToMap(Isolate* isolate, Handle<JSObject> object,
-                            Handle<Map> new_map,
+void JSObject::MigrateToMap(Isolate* isolate, DirectHandle<JSObject> object,
+                            DirectHandle<Map> new_map,
                             int expected_additional_properties) {
   if (object->map(isolate) == *new_map) return;
-  Handle<Map> old_map(object->map(isolate), isolate);
+  DirectHandle<Map> old_map(object->map(isolate), isolate);
   NotifyMapChange(old_map, new_map, isolate);
 
   if (old_map->is_dictionary_map()) {
@@ -3503,29 +3503,29 @@ void JSObject::MigrateToMap(Isolate* isolate, Handle<JSObject> object,
   // When adding code here, add a DisallowGarbageCollection too.
 }
 
-void JSObject::ForceSetPrototype(Isolate* isolate, Handle<JSObject> object,
-                                 Handle<HeapObject> proto) {
+void JSObject::ForceSetPrototype(Isolate* isolate, DirectHandle<JSObject> object,
+                                 DirectHandle<HeapObject> proto) {
   // object.__proto__ = proto;
-  Handle<Map> old_map = Handle<Map>(object->map(), isolate);
-  Handle<Map> new_map = Map::Copy(isolate, old_map, "ForceSetPrototype");
+  DirectHandle<Map> old_map = DirectHandle<Map>(object->map(), isolate);
+  DirectHandle<Map> new_map = Map::Copy(isolate, old_map, "ForceSetPrototype");
   Map::SetPrototype(isolate, new_map, proto);
   JSObject::MigrateToMap(isolate, object, new_map);
 }
 
 Maybe<bool> JSObject::SetPropertyWithInterceptor(
-    LookupIterator* it, Maybe<ShouldThrow> should_throw, Handle<Object> value) {
+    LookupIterator* it, Maybe<ShouldThrow> should_throw, DirectHandle<Object> value) {
   DCHECK_EQ(LookupIterator::INTERCEPTOR, it->state());
   return SetPropertyWithInterceptorInternal(it, it->GetInterceptor(),
                                             should_throw, value);
 }
 
-Handle<Map> JSObject::GetElementsTransitionMap(Handle<JSObject> object,
+DirectHandle<Map> JSObject::GetElementsTransitionMap(DirectHandle<JSObject> object,
                                                ElementsKind to_kind) {
-  Handle<Map> map(object->map(), object->GetIsolate());
+  DirectHandle<Map> map(object->map(), object->GetIsolate());
   return Map::TransitionElementsTo(object->GetIsolate(), map, to_kind);
 }
 
-void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
+void JSObject::AllocateStorageForMap(DirectHandle<JSObject> object, DirectHandle<Map> map) {
   DCHECK(object->map()->GetInObjectProperties() ==
          map->GetInObjectProperties());
   ElementsKind obj_kind = object->map()->elements_kind();
@@ -3552,11 +3552,11 @@ void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
   // have external properties, but is also necessary if we only have inobject
   // properties but don't unbox double fields.
 
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
+  DirectHandle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
-  Handle<FixedArray> storage = isolate->factory()->NewFixedArray(inobject);
+  DirectHandle<FixedArray> storage = isolate->factory()->NewFixedArray(inobject);
 
-  Handle<PropertyArray> array = isolate->factory()->NewPropertyArray(external);
+  DirectHandle<PropertyArray> array = isolate->factory()->NewPropertyArray(external);
 
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     PropertyDetails details = descriptors->GetDetails(i);
@@ -3580,9 +3580,9 @@ void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
   object->set_map(*map, kReleaseStore);
 }
 
-void JSObject::MigrateInstance(Isolate* isolate, Handle<JSObject> object) {
-  Handle<Map> original_map(object->map(), isolate);
-  Handle<Map> map = Map::Update(isolate, original_map);
+void JSObject::MigrateInstance(Isolate* isolate, DirectHandle<JSObject> object) {
+  DirectHandle<Map> original_map(object->map(), isolate);
+  DirectHandle<Map> map = Map::Update(isolate, original_map);
   map->set_is_migration_target(true);
   JSObject::MigrateToMap(isolate, object, map);
   if (v8_flags.trace_migration) {
@@ -3596,10 +3596,10 @@ void JSObject::MigrateInstance(Isolate* isolate, Handle<JSObject> object) {
 }
 
 // static
-bool JSObject::TryMigrateInstance(Isolate* isolate, Handle<JSObject> object) {
+bool JSObject::TryMigrateInstance(Isolate* isolate, DirectHandle<JSObject> object) {
   DisallowDeoptimization no_deoptimization(isolate);
-  Handle<Map> original_map(object->map(), isolate);
-  Handle<Map> new_map;
+  DirectHandle<Map> original_map(object->map(), isolate);
+  DirectHandle<Map> new_map;
   if (!Map::TryUpdate(isolate, original_map).ToHandle(&new_map)) {
     return false;
   }
@@ -3615,8 +3615,8 @@ bool JSObject::TryMigrateInstance(Isolate* isolate, Handle<JSObject> object) {
   return true;
 }
 
-void JSObject::AddProperty(Isolate* isolate, Handle<JSObject> object,
-                           Handle<Name> name, Handle<Object> value,
+void JSObject::AddProperty(Isolate* isolate, DirectHandle<JSObject> object,
+                           DirectHandle<Name> name, DirectHandle<Object> value,
                            PropertyAttributes attributes) {
   LookupIterator it(isolate, object, name, object,
                     LookupIterator::OWN_SKIP_INTERCEPTOR);
@@ -3636,8 +3636,8 @@ void JSObject::AddProperty(Isolate* isolate, Handle<JSObject> object,
             .IsJust());
 }
 
-void JSObject::AddProperty(Isolate* isolate, Handle<JSObject> object,
-                           const char* name, Handle<Object> value,
+void JSObject::AddProperty(Isolate* isolate, DirectHandle<JSObject> object,
+                           const char* name, DirectHandle<Object> value,
                            PropertyAttributes attributes) {
   JSObject::AddProperty(isolate, object,
                         isolate->factory()->InternalizeUtf8String(name), value,
@@ -3648,8 +3648,8 @@ void JSObject::AddProperty(Isolate* isolate, Handle<JSObject> object,
 // reconfigurable.
 // Requires a LookupIterator that does not look at the prototype chain beyond
 // hidden prototypes.
-MaybeHandle<Object> JSObject::DefineOwnPropertyIgnoreAttributes(
-    LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
+MaybeDirectHandle<Object> JSObject::DefineOwnPropertyIgnoreAttributes(
+    LookupIterator* it, DirectHandle<Object> value, PropertyAttributes attributes,
     AccessorInfoHandling handling, EnforceDefineSemantics semantics) {
   MAYBE_RETURN_NULL(DefineOwnPropertyIgnoreAttributes(
       it, value, attributes, Just(ShouldThrow::kThrowOnError), handling,
@@ -3658,7 +3658,7 @@ MaybeHandle<Object> JSObject::DefineOwnPropertyIgnoreAttributes(
 }
 
 Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
-    LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
+    LookupIterator* it, DirectHandle<Object> value, PropertyAttributes attributes,
     Maybe<ShouldThrow> should_throw, AccessorInfoHandling handling,
     EnforceDefineSemantics semantics, StoreOrigin store_origin) {
   it->UpdateProtector();
@@ -3718,7 +3718,7 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
         // The interceptor declined to handle the operation, so proceed defining
         // own property without the interceptor.
         Isolate* isolate = it->isolate();
-        Handle<Object> receiver = it->GetReceiver();
+        DirectHandle<Object> receiver = it->GetReceiver();
         LookupIterator own_lookup(isolate, receiver, it->GetKey(),
                                   LookupIterator::OWN_SKIP_INTERCEPTOR);
         return JSObject::DefineOwnPropertyIgnoreAttributes(
@@ -3727,7 +3727,7 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
       }
 
       case LookupIterator::ACCESSOR: {
-        Handle<Object> accessors = it->GetAccessors();
+        DirectHandle<Object> accessors = it->GetAccessors();
 
         // Special handling for AccessorInfo, which behaves like a data
         // property.
@@ -3761,7 +3761,7 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
         // The non-matching attribute case for JSTypedArrays has already been
         // handled by JSTypedArray::DefineOwnProperty.
         DCHECK(!it->IsElement() ||
-               !Handle<JSObject>::cast(it->GetReceiver())
+               !DirectHandle<JSObject>::cast(it->GetReceiver())
                     ->HasTypedArrayOrRabGsabTypedArrayElements());
         // Reconfigure the data property if the attributes mismatch.
         it->ReconfigureDataProperty(value, attributes);
@@ -3775,8 +3775,8 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
                                  store_origin, semantics);
 }
 
-MaybeHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
-    Handle<JSObject> object, Handle<Name> name, Handle<Object> value,
+MaybeDirectHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
+    DirectHandle<JSObject> object, DirectHandle<Name> name, DirectHandle<Object> value,
     PropertyAttributes attributes) {
   DCHECK(!IsTheHole(*value));
   LookupIterator it(object->GetIsolate(), object, name, object,
@@ -3784,8 +3784,8 @@ MaybeHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
   return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
 }
 
-MaybeHandle<Object> JSObject::SetOwnElementIgnoreAttributes(
-    Handle<JSObject> object, size_t index, Handle<Object> value,
+MaybeDirectHandle<Object> JSObject::SetOwnElementIgnoreAttributes(
+    DirectHandle<JSObject> object, size_t index, DirectHandle<Object> value,
     PropertyAttributes attributes) {
   DCHECK(!IsJSTypedArray(*object));
   Isolate* isolate = object->GetIsolate();
@@ -3793,8 +3793,8 @@ MaybeHandle<Object> JSObject::SetOwnElementIgnoreAttributes(
   return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
 }
 
-MaybeHandle<Object> JSObject::DefinePropertyOrElementIgnoreAttributes(
-    Handle<JSObject> object, Handle<Name> name, Handle<Object> value,
+MaybeDirectHandle<Object> JSObject::DefinePropertyOrElementIgnoreAttributes(
+    DirectHandle<JSObject> object, DirectHandle<Name> name, DirectHandle<Object> value,
     PropertyAttributes attributes) {
   Isolate* isolate = object->GetIsolate();
   PropertyKey key(isolate, name);
@@ -3807,21 +3807,21 @@ Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithInterceptor(
   return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor());
 }
 
-void JSObject::NormalizeProperties(Isolate* isolate, Handle<JSObject> object,
+void JSObject::NormalizeProperties(Isolate* isolate, DirectHandle<JSObject> object,
                                    PropertyNormalizationMode mode,
                                    int expected_additional_properties,
                                    bool use_cache, const char* reason) {
   if (!object->HasFastProperties()) return;
 
-  Handle<Map> map(object->map(), isolate);
-  Handle<Map> new_map = Map::Normalize(isolate, map, map->elements_kind(), mode,
+  DirectHandle<Map> map(object->map(), isolate);
+  DirectHandle<Map> new_map = Map::Normalize(isolate, map, map->elements_kind(), mode,
                                        use_cache, reason);
 
   JSObject::MigrateToMap(isolate, object, new_map,
                          expected_additional_properties);
 }
 
-void JSObject::MigrateSlowToFast(Handle<JSObject> object,
+void JSObject::MigrateSlowToFast(DirectHandle<JSObject> object,
                                  int unused_property_fields,
                                  const char* reason) {
   if (object->HasFastProperties()) return;
@@ -3829,8 +3829,8 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   Isolate* isolate = object->GetIsolate();
   Factory* factory = isolate->factory();
 
-  Handle<NameDictionary> dictionary;
-  Handle<SwissNameDictionary> swiss_dictionary;
+  DirectHandle<NameDictionary> dictionary;
+  DirectHandle<SwissNameDictionary> swiss_dictionary;
   int number_of_elements;
   if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
     swiss_dictionary = handle(object->property_dictionary_swiss(), isolate);
@@ -3844,7 +3844,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   // descriptors.
   if (number_of_elements > kMaxNumberOfDescriptors) return;
 
-  Handle<FixedArray> iteration_order;
+  DirectHandle<FixedArray> iteration_order;
   int iteration_length;
   if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
     // |iteration_order| remains empty handle, we don't need it.
@@ -3879,12 +3879,12 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
     }
   }
 
-  Handle<Map> old_map(object->map(), isolate);
+  DirectHandle<Map> old_map(object->map(), isolate);
 
   int inobject_props = old_map->GetInObjectProperties();
 
   // Allocate new map.
-  Handle<Map> new_map = Map::CopyDropDescriptors(isolate, old_map);
+  DirectHandle<Map> new_map = Map::CopyDropDescriptors(isolate, old_map);
   // We should not only set this bit if we need to. We should not retain the
   // old bit because turning a map into dictionary always sets this bit.
   new_map->set_may_have_interesting_properties(
@@ -3909,7 +3909,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   }
 
   // Allocate the instance descriptor.
-  Handle<DescriptorArray> descriptors =
+  DirectHandle<DescriptorArray> descriptors =
       DescriptorArray::Allocate(isolate, number_of_elements, 0);
 
   int number_of_allocated_fields =
@@ -3921,7 +3921,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   }
 
   // Allocate the property array for the fields.
-  Handle<PropertyArray> fields =
+  DirectHandle<PropertyArray> fields =
       factory->NewPropertyArray(number_of_allocated_fields);
 
   bool is_transitionable_elements_kind =
@@ -3956,7 +3956,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
     // Dictionary keys are internalized upon insertion.
     // TODO(jkummerow): Turn this into a DCHECK if it's not hit in the wild.
     CHECK(IsUniqueName(k));
-    Handle<Name> key(k, isolate);
+    DirectHandle<Name> key(k, isolate);
 
     // Properly mark the {new_map} if the {key} is an "interesting symbol".
     if (key->IsInteresting(isolate)) {
@@ -3981,7 +3981,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
       d = Descriptor::DataField(
           key, current_offset, details.attributes(), constness,
           // TODO(verwaest): value->OptimalRepresentation();
-          Representation::Tagged(), MaybeObjectHandle(FieldType::Any(isolate)));
+          Representation::Tagged(), MaybeObjectDirectHandle(FieldType::Any(isolate)));
     } else {
       DCHECK_EQ(PropertyKind::kAccessor, details.kind());
       d = Descriptor::AccessorConstant(key, handle(value, isolate),
@@ -4038,7 +4038,7 @@ void JSObject::RequireSlowElements(NumberDictionary dictionary) {
   }
 }
 
-Handle<NumberDictionary> JSObject::NormalizeElements(Handle<JSObject> object) {
+DirectHandle<NumberDictionary> JSObject::NormalizeElements(DirectHandle<JSObject> object) {
   DCHECK(!object->HasTypedArrayOrRabGsabTypedArrayElements());
   Isolate* isolate = object->GetIsolate();
   bool is_sloppy_arguments = object->HasSloppyArgumentsElements();
@@ -4060,7 +4060,7 @@ Handle<NumberDictionary> JSObject::NormalizeElements(Handle<JSObject> object) {
          object->HasFastStringWrapperElements() ||
          object->HasSealedElements() || object->HasNonextensibleElements());
 
-  Handle<NumberDictionary> dictionary =
+  DirectHandle<NumberDictionary> dictionary =
       object->GetElementsAccessor()->Normalize(object);
 
   // Switch to using the dictionary as the backing storage for elements.
@@ -4069,7 +4069,7 @@ Handle<NumberDictionary> JSObject::NormalizeElements(Handle<JSObject> object) {
                                  : object->HasFastStringWrapperElements()
                                        ? SLOW_STRING_WRAPPER_ELEMENTS
                                        : DICTIONARY_ELEMENTS;
-  Handle<Map> new_map = JSObject::GetElementsTransitionMap(object, target_kind);
+  DirectHandle<Map> new_map = JSObject::GetElementsTransitionMap(object, target_kind);
   // Set the new map first to satify the elements type assert in set_elements().
   JSObject::MigrateToMap(isolate, object, new_map);
 
@@ -4102,11 +4102,11 @@ Maybe<bool> JSObject::DeletePropertyWithInterceptor(LookupIterator* it,
   AssertNoContextChange ncc(isolate);
 
   DCHECK_EQ(LookupIterator::INTERCEPTOR, it->state());
-  Handle<InterceptorInfo> interceptor(it->GetInterceptor());
+  DirectHandle<InterceptorInfo> interceptor(it->GetInterceptor());
   if (IsUndefined(interceptor->deleter(), isolate)) return Nothing<bool>();
 
-  Handle<JSObject> holder = it->GetHolder<JSObject>();
-  Handle<Object> receiver = it->GetReceiver();
+  DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
+  DirectHandle<Object> receiver = it->GetReceiver();
   if (!IsJSReceiver(*receiver)) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, receiver,
                                      Object::ConvertReceiver(isolate, receiver),
@@ -4115,7 +4115,7 @@ Maybe<bool> JSObject::DeletePropertyWithInterceptor(LookupIterator* it,
 
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(should_throw));
-  Handle<Object> result;
+  DirectHandle<Object> result;
   if (it->IsElement(*holder)) {
     result = args.CallIndexedDeleter(interceptor, it->array_index());
   } else {
@@ -4132,7 +4132,7 @@ Maybe<bool> JSObject::DeletePropertyWithInterceptor(LookupIterator* it,
 }
 
 Maybe<bool> JSObject::CreateDataProperty(LookupIterator* it,
-                                         Handle<Object> value,
+                                         DirectHandle<Object> value,
                                          Maybe<ShouldThrow> should_throw) {
   DCHECK(IsJSObject(*it->GetReceiver()));
   Isolate* isolate = it->isolate();
@@ -4243,18 +4243,18 @@ bool FastTestIntegrityLevel(JSObject object, PropertyAttributes level) {
 }  // namespace
 
 Maybe<bool> JSObject::TestIntegrityLevel(Isolate* isolate,
-                                         Handle<JSObject> object,
+                                         DirectHandle<JSObject> object,
                                          IntegrityLevel level) {
   if (!IsCustomElementsReceiverMap(object->map()) &&
       !object->HasSloppyArgumentsElements()) {
     return Just(FastTestIntegrityLevel(*object, level));
   }
-  return GenericTestIntegrityLevel(isolate, Handle<JSReceiver>::cast(object),
+  return GenericTestIntegrityLevel(isolate, DirectHandle<JSReceiver>::cast(object),
                                    level);
 }
 
 Maybe<bool> JSObject::PreventExtensions(Isolate* isolate,
-                                        Handle<JSObject> object,
+                                        DirectHandle<JSObject> object,
                                         ShouldThrow should_throw) {
   if (!object->HasSloppyArgumentsElements()) {
     return PreventExtensionsWithTransition<NONE>(isolate, object, should_throw);
@@ -4287,7 +4287,7 @@ Maybe<bool> JSObject::PreventExtensions(Isolate* isolate,
   DCHECK(!object->HasTypedArrayOrRabGsabTypedArrayElements());
 
   // Normalize fast elements.
-  Handle<NumberDictionary> dictionary = NormalizeElements(object);
+  DirectHandle<NumberDictionary> dictionary = NormalizeElements(object);
   DCHECK(object->HasDictionaryElements() || object->HasSlowArgumentsElements());
 
   // Make sure that we never go back to fast case.
@@ -4298,7 +4298,7 @@ Maybe<bool> JSObject::PreventExtensions(Isolate* isolate,
   // Do a map transition, other objects with this map may still
   // be extensible.
   // TODO(adamk): Extend the NormalizedMapCache to handle non-extensible maps.
-  Handle<Map> new_map =
+  DirectHandle<Map> new_map =
       Map::Copy(isolate, handle(object->map(), isolate), "PreventExtensions");
 
   new_map->set_is_extensible(false);
@@ -4308,7 +4308,7 @@ Maybe<bool> JSObject::PreventExtensions(Isolate* isolate,
   return Just(true);
 }
 
-bool JSObject::IsExtensible(Isolate* isolate, Handle<JSObject> object) {
+bool JSObject::IsExtensible(Isolate* isolate, DirectHandle<JSObject> object) {
   if (IsAccessCheckNeeded(*object) &&
       !isolate->MayAccess(isolate->native_context(), object)) {
     return true;
@@ -4323,19 +4323,19 @@ bool JSObject::IsExtensible(Isolate* isolate, Handle<JSObject> object) {
 }
 
 // static
-MaybeHandle<Object> JSObject::ReadFromOptionsBag(Handle<Object> options,
-                                                 Handle<String> option_name,
+MaybeDirectHandle<Object> JSObject::ReadFromOptionsBag(DirectHandle<Object> options,
+                                                 DirectHandle<String> option_name,
                                                  Isolate* isolate) {
   if (IsJSReceiver(*options)) {
-    Handle<JSReceiver> js_options = Handle<JSReceiver>::cast(options);
+    DirectHandle<JSReceiver> js_options = DirectHandle<JSReceiver>::cast(options);
     return JSObject::GetProperty(isolate, js_options, option_name);
   }
-  return MaybeHandle<Object>(isolate->factory()->undefined_value());
+  return MaybeDirectHandle<Object>(isolate->factory()->undefined_value());
 }
 
 template <typename Dictionary>
 void JSObject::ApplyAttributesToDictionary(
-    Isolate* isolate, ReadOnlyRoots roots, Handle<Dictionary> dictionary,
+    Isolate* isolate, ReadOnlyRoots roots, DirectHandle<Dictionary> dictionary,
     const PropertyAttributes attributes) {
   for (InternalIndex i : dictionary->IterateEntries()) {
     Object k;
@@ -4354,28 +4354,28 @@ void JSObject::ApplyAttributesToDictionary(
 }
 
 template void JSObject::ApplyAttributesToDictionary(
-    Isolate* isolate, ReadOnlyRoots roots, Handle<NumberDictionary> dictionary,
+    Isolate* isolate, ReadOnlyRoots roots, DirectHandle<NumberDictionary> dictionary,
     const PropertyAttributes attributes);
 
-Handle<NumberDictionary> CreateElementDictionary(Isolate* isolate,
-                                                 Handle<JSObject> object) {
-  Handle<NumberDictionary> new_element_dictionary;
+DirectHandle<NumberDictionary> CreateElementDictionary(Isolate* isolate,
+                                                 DirectHandle<JSObject> object) {
+  DirectHandle<NumberDictionary> new_element_dictionary;
   if (!object->HasTypedArrayOrRabGsabTypedArrayElements() &&
       !object->HasDictionaryElements() &&
       !object->HasSlowStringWrapperElements()) {
     int length = IsJSArray(*object)
-                     ? Smi::ToInt(Handle<JSArray>::cast(object)->length())
+                     ? Smi::ToInt(DirectHandle<JSArray>::cast(object)->length())
                      : object->elements()->length();
     new_element_dictionary =
         length == 0 ? isolate->factory()->empty_slow_element_dictionary()
-                    : object->GetElementsAccessor()->Normalize(object);
+                    : handle(object->GetElementsAccessor()->Normalize(object), isolate);
   }
   return new_element_dictionary;
 }
 
 template <PropertyAttributes attrs>
 Maybe<bool> JSObject::PreventExtensionsWithTransition(
-    Isolate* isolate, Handle<JSObject> object, ShouldThrow should_throw) {
+    Isolate* isolate, DirectHandle<JSObject> object, ShouldThrow should_throw) {
   static_assert(attrs == NONE || attrs == SEALED || attrs == FROZEN);
 
   // Sealing/freezing sloppy arguments or namespace objects should be handled
@@ -4441,7 +4441,7 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
     RETURN_FAILURE(isolate, should_throw, NewTypeError(message));
   }
 
-  Handle<Symbol> transition_marker;
+  DirectHandle<Symbol> transition_marker;
   if (attrs == NONE) {
     transition_marker = isolate->factory()->nonextensible_symbol();
   } else if (attrs == SEALED) {
@@ -4473,12 +4473,12 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
 
   // Make sure we only use this element dictionary in case we can't transition
   // to sealed, frozen elements kind.
-  Handle<NumberDictionary> new_element_dictionary;
+  DirectHandle<NumberDictionary> new_element_dictionary;
 
-  Handle<Map> old_map(object->map(), isolate);
+  DirectHandle<Map> old_map(object->map(), isolate);
   old_map = Map::Update(isolate, old_map);
-  Handle<Map> transition_map;
-  MaybeHandle<Map> maybe_transition_map =
+  DirectHandle<Map> transition_map;
+  MaybeDirectHandle<Map> maybe_transition_map =
       TransitionsAccessor::SearchSpecial(isolate, old_map, *transition_marker);
   if (maybe_transition_map.ToHandle(&transition_map)) {
     DCHECK(transition_map->has_dictionary_elements() ||
@@ -4492,7 +4492,7 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
     JSObject::MigrateToMap(isolate, object, transition_map);
   } else if (TransitionsAccessor::CanHaveMoreTransitions(isolate, old_map)) {
     // Create a new descriptor array with the appropriate property attributes
-    Handle<Map> new_map = Map::CopyForPreventExtensions(
+    DirectHandle<Map> new_map = Map::CopyForPreventExtensions(
         isolate, old_map, attrs, transition_marker, "CopyForPreventExtensions");
     if (!new_map->has_any_nonextensible_elements()) {
       new_element_dictionary = CreateElementDictionary(isolate, object);
@@ -4506,7 +4506,7 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
 
     // Create a new map, since other objects with this map may be extensible.
     // TODO(adamk): Extend the NormalizedMapCache to handle non-extensible maps.
-    Handle<Map> new_map = Map::Copy(isolate, handle(object->map(), isolate),
+    DirectHandle<Map> new_map = Map::Copy(isolate, handle(object->map(), isolate),
                                     "SlowCopyForPreventExtensions");
     new_map->set_is_extensible(false);
     new_element_dictionary = CreateElementDictionary(isolate, object);
@@ -4522,18 +4522,18 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
     if (attrs != NONE) {
       ReadOnlyRoots roots(isolate);
       if (IsJSGlobalObject(*object)) {
-        Handle<GlobalDictionary> dictionary(
+        DirectHandle<GlobalDictionary> dictionary(
             JSGlobalObject::cast(*object)->global_dictionary(kAcquireLoad),
             isolate);
         JSObject::ApplyAttributesToDictionary(isolate, roots, dictionary,
                                               attrs);
       } else if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-        Handle<SwissNameDictionary> dictionary(
+        DirectHandle<SwissNameDictionary> dictionary(
             object->property_dictionary_swiss(), isolate);
         JSObject::ApplyAttributesToDictionary(isolate, roots, dictionary,
                                               attrs);
       } else {
-        Handle<NameDictionary> dictionary(object->property_dictionary(),
+        DirectHandle<NameDictionary> dictionary(object->property_dictionary(),
                                           isolate);
         JSObject::ApplyAttributesToDictionary(isolate, roots, dictionary,
                                               attrs);
@@ -4566,7 +4566,7 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
 
   if (object->elements() !=
       ReadOnlyRoots(isolate).empty_slow_element_dictionary()) {
-    Handle<NumberDictionary> dictionary(object->element_dictionary(), isolate);
+    DirectHandle<NumberDictionary> dictionary(object->element_dictionary(), isolate);
     // Make sure we never go back to the fast case
     object->RequireSlowElements(*dictionary);
     if (attrs != NONE) {
@@ -4578,25 +4578,25 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
   return Just(true);
 }
 
-Handle<Object> JSObject::FastPropertyAt(Isolate* isolate,
-                                        Handle<JSObject> object,
+DirectHandle<Object> JSObject::FastPropertyAt(Isolate* isolate,
+                                        DirectHandle<JSObject> object,
                                         Representation representation,
                                         FieldIndex index) {
-  Handle<Object> raw_value(object->RawFastPropertyAt(index), isolate);
+  DirectHandle<Object> raw_value(object->RawFastPropertyAt(index), isolate);
   return Object::WrapForRead(isolate, raw_value, representation);
 }
 
-Handle<Object> JSObject::FastPropertyAt(Isolate* isolate,
-                                        Handle<JSObject> object,
+DirectHandle<Object> JSObject::FastPropertyAt(Isolate* isolate,
+                                        DirectHandle<JSObject> object,
                                         Representation representation,
                                         FieldIndex index, SeqCstAccessTag tag) {
-  Handle<Object> raw_value(object->RawFastPropertyAt(index, tag), isolate);
+  DirectHandle<Object> raw_value(object->RawFastPropertyAt(index, tag), isolate);
   return Object::WrapForRead(isolate, raw_value, representation);
 }
 
 // static
-Handle<Object> JSObject::DictionaryPropertyAt(Isolate* isolate,
-                                              Handle<JSObject> object,
+DirectHandle<Object> JSObject::DictionaryPropertyAt(Isolate* isolate,
+                                              DirectHandle<JSObject> object,
                                               InternalIndex dict_index) {
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
   if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
@@ -4609,7 +4609,7 @@ Handle<Object> JSObject::DictionaryPropertyAt(Isolate* isolate,
 }
 
 // static
-base::Optional<Object> JSObject::DictionaryPropertyAt(Handle<JSObject> object,
+base::Optional<Object> JSObject::DictionaryPropertyAt(DirectHandle<JSObject> object,
                                                       InternalIndex dict_index,
                                                       Heap* heap) {
   Object backing_store = object->raw_properties_or_hash(kRelaxedLoad);
@@ -4712,9 +4712,9 @@ bool JSObject::HasEnumerableElements() {
   UNREACHABLE();
 }
 
-MaybeHandle<Object> JSObject::DefineOwnAccessorIgnoreAttributes(
-    Handle<JSObject> object, Handle<Name> name, Handle<Object> getter,
-    Handle<Object> setter, PropertyAttributes attributes) {
+MaybeDirectHandle<Object> JSObject::DefineOwnAccessorIgnoreAttributes(
+    DirectHandle<JSObject> object, DirectHandle<Name> name, DirectHandle<Object> getter,
+    DirectHandle<Object> setter, PropertyAttributes attributes) {
   Isolate* isolate = object->GetIsolate();
 
   PropertyKey key(isolate, name);
@@ -4722,8 +4722,8 @@ MaybeHandle<Object> JSObject::DefineOwnAccessorIgnoreAttributes(
   return DefineOwnAccessorIgnoreAttributes(&it, getter, setter, attributes);
 }
 
-MaybeHandle<Object> JSObject::DefineOwnAccessorIgnoreAttributes(
-    LookupIterator* it, Handle<Object> getter, Handle<Object> setter,
+MaybeDirectHandle<Object> JSObject::DefineOwnAccessorIgnoreAttributes(
+    LookupIterator* it, DirectHandle<Object> getter, DirectHandle<Object> setter,
     PropertyAttributes attributes) {
   Isolate* isolate = it->isolate();
 
@@ -4738,7 +4738,7 @@ MaybeHandle<Object> JSObject::DefineOwnAccessorIgnoreAttributes(
     it->Next();
   }
 
-  Handle<JSObject> object = Handle<JSObject>::cast(it->GetReceiver());
+  DirectHandle<JSObject> object = DirectHandle<JSObject>::cast(it->GetReceiver());
   // Ignore accessors on typed arrays.
   if (it->IsElement() && object->HasTypedArrayOrRabGsabTypedArrayElements()) {
     return it->factory()->undefined_value();
@@ -4753,9 +4753,9 @@ MaybeHandle<Object> JSObject::DefineOwnAccessorIgnoreAttributes(
   return isolate->factory()->undefined_value();
 }
 
-MaybeHandle<Object> JSObject::SetAccessor(Handle<JSObject> object,
-                                          Handle<Name> name,
-                                          Handle<AccessorInfo> info,
+MaybeDirectHandle<Object> JSObject::SetAccessor(DirectHandle<JSObject> object,
+                                          DirectHandle<Name> name,
+                                          DirectHandle<AccessorInfo> info,
                                           PropertyAttributes attributes) {
   Isolate* isolate = object->GetIsolate();
 
@@ -4793,7 +4793,7 @@ MaybeHandle<Object> JSObject::SetAccessor(Handle<JSObject> object,
 
 // static
 Maybe<bool> JSObject::CheckIfCanDefineAsConfigurable(
-    Isolate* isolate, LookupIterator* it, Handle<Object> value,
+    Isolate* isolate, LookupIterator* it, DirectHandle<Object> value,
     Maybe<ShouldThrow> should_throw) {
   DCHECK(IsJSObject(*it->GetReceiver()));
   if (it->IsFound()) {
@@ -4810,7 +4810,7 @@ Maybe<bool> JSObject::CheckIfCanDefineAsConfigurable(
     // Property does not exist, check object extensibility.
   }
   if (!JSObject::IsExtensible(isolate,
-                              Handle<JSObject>::cast(it->GetReceiver()))) {
+                              DirectHandle<JSObject>::cast(it->GetReceiver()))) {
     RETURN_FAILURE(
         isolate, GetShouldThrow(isolate, should_throw),
         NewTypeError(MessageTemplate::kDefineDisallowed, it->GetName()));
@@ -4870,22 +4870,22 @@ void JSObject::PrototypeRegistryCompactionCallback(HeapObject value,
 }
 
 // static
-void JSObject::MakePrototypesFast(Handle<Object> receiver,
+void JSObject::MakePrototypesFast(DirectHandle<Object> receiver,
                                   WhereToStart where_to_start,
                                   Isolate* isolate) {
   if (!IsJSReceiver(*receiver)) return;
-  for (PrototypeIterator iter(isolate, Handle<JSReceiver>::cast(receiver),
+  for (PrototypeIterator iter(isolate, DirectHandle<JSReceiver>::cast(receiver),
                               where_to_start);
        !iter.IsAtEnd(); iter.Advance()) {
-    Handle<Object> current = PrototypeIterator::GetCurrent(iter);
+    DirectHandle<Object> current = PrototypeIterator::GetCurrent(iter);
     if (!IsJSObjectThatCanBeTrackedAsPrototype(*current)) return;
-    Handle<JSObject> current_obj = Handle<JSObject>::cast(current);
+    DirectHandle<JSObject> current_obj = DirectHandle<JSObject>::cast(current);
     Map current_map = current_obj->map();
     if (current_map->is_prototype_map()) {
       // If the map is already marked as should be fast, we're done. Its
       // prototypes will have been marked already as well.
       if (current_map->should_be_fast_prototype_map()) return;
-      Handle<Map> map(current_map, isolate);
+      DirectHandle<Map> map(current_map, isolate);
       Map::SetShouldBeFastPrototypeMap(map, true, isolate);
       JSObject::OptimizeAsPrototype(current_obj);
     }
@@ -4904,7 +4904,7 @@ static bool PrototypeBenefitsFromNormalization(JSObject object) {
 }
 
 // static
-void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
+void JSObject::OptimizeAsPrototype(DirectHandle<JSObject> object,
                                    bool enable_setup_mode) {
   DCHECK(IsJSObjectThatCanBeTrackedAsPrototype(*object));
   if (IsJSGlobalObject(*object)) return;
@@ -4924,10 +4924,10 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
       JSObject::MigrateSlowToFast(object, 0, "OptimizeAsPrototype");
     }
   } else {
-    Handle<Map> new_map;
+    DirectHandle<Map> new_map;
     if (enable_setup_mode && PrototypeBenefitsFromNormalization(*object)) {
 #if DEBUG
-      Handle<Map> old_map = handle(object->map(isolate), isolate);
+      DirectHandle<Map> old_map = handle(object->map(isolate), isolate);
 #endif  // DEBUG
       // First normalize to ensure all JSFunctions are DATA_CONSTANT. Don't use
       // the cache, since we're going to use the normalized version directly,
@@ -5002,7 +5002,7 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
 }
 
 // static
-void JSObject::ReoptimizeIfPrototype(Handle<JSObject> object) {
+void JSObject::ReoptimizeIfPrototype(DirectHandle<JSObject> object) {
   {
     Map map = object->map();
     if (!map->is_prototype_map()) return;
@@ -5012,20 +5012,20 @@ void JSObject::ReoptimizeIfPrototype(Handle<JSObject> object) {
 }
 
 // static
-void JSObject::LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
+void JSObject::LazyRegisterPrototypeUser(DirectHandle<Map> user, Isolate* isolate) {
   // Contract: In line with InvalidatePrototypeChains()'s requirements,
   // leaf maps don't need to register as users, only prototypes do.
   DCHECK(user->is_prototype_map());
 
-  Handle<Map> current_user = user;
-  Handle<PrototypeInfo> current_user_info =
+  DirectHandle<Map> current_user = user;
+  DirectHandle<PrototypeInfo> current_user_info =
       Map::GetOrCreatePrototypeInfo(user, isolate);
   for (PrototypeIterator iter(isolate, user); !iter.IsAtEnd(); iter.Advance()) {
     // Walk up the prototype chain as far as links haven't been registered yet.
     if (current_user_info->registry_slot() != PrototypeInfo::UNREGISTERED) {
       break;
     }
-    Handle<Object> maybe_proto = PrototypeIterator::GetCurrent(iter);
+    DirectHandle<Object> maybe_proto = PrototypeIterator::GetCurrent(iter);
     // This checks for both proxies and shared objects.
     //
     // Proxies on the prototype chain are not supported. They make it
@@ -5036,17 +5036,17 @@ void JSObject::LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
     // anyway. Additionally, registering users of shared objects is not
     // threadsafe.
     if (!IsJSObjectThatCanBeTrackedAsPrototype(*maybe_proto)) continue;
-    Handle<JSObject> proto = Handle<JSObject>::cast(maybe_proto);
-    Handle<PrototypeInfo> proto_info =
+    DirectHandle<JSObject> proto = DirectHandle<JSObject>::cast(maybe_proto);
+    DirectHandle<PrototypeInfo> proto_info =
         Map::GetOrCreatePrototypeInfo(proto, isolate);
-    Handle<Object> maybe_registry(proto_info->prototype_users(), isolate);
-    Handle<WeakArrayList> registry =
+    DirectHandle<Object> maybe_registry(proto_info->prototype_users(), isolate);
+    DirectHandle<WeakArrayList> registry =
         IsSmi(*maybe_registry)
             ? handle(ReadOnlyRoots(isolate->heap()).empty_weak_array_list(),
                      isolate)
             : Handle<WeakArrayList>::cast(maybe_registry);
     int slot = 0;
-    Handle<WeakArrayList> new_array =
+    DirectHandle<WeakArrayList> new_array =
         PrototypeUsers::Add(isolate, registry, current_user, &slot);
     current_user_info->set_registry_slot(slot);
     if (!maybe_registry.is_identical_to(new_array)) {
@@ -5067,7 +5067,7 @@ void JSObject::LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
 // Can be called regardless of whether |user| was actually registered with
 // |prototype|. Returns true when there was a registration.
 // static
-bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
+bool JSObject::UnregisterPrototypeUser(DirectHandle<Map> user, Isolate* isolate) {
   DCHECK(user->is_prototype_map());
   // If it doesn't have a PrototypeInfo, it was never registered.
   if (!user->has_prototype_info()) return false;
@@ -5079,8 +5079,8 @@ bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
         PrototypeInfo::cast(user->prototype_info())->prototype_users();
     return IsWeakArrayList(users);
   }
-  Handle<JSObject> prototype(JSObject::cast(user->prototype()), isolate);
-  Handle<PrototypeInfo> user_info =
+  DirectHandle<JSObject> prototype(JSObject::cast(user->prototype()), isolate);
+  DirectHandle<PrototypeInfo> user_info =
       Map::GetOrCreatePrototypeInfo(user, isolate);
   int slot = user_info->registry_slot();
   if (slot == PrototypeInfo::UNREGISTERED) return false;
@@ -5088,9 +5088,9 @@ bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
   Object maybe_proto_info = prototype->map()->prototype_info();
   // User knows its registry slot, prototype info and user registry must exist.
   DCHECK(IsPrototypeInfo(maybe_proto_info));
-  Handle<PrototypeInfo> proto_info(PrototypeInfo::cast(maybe_proto_info),
+  DirectHandle<PrototypeInfo> proto_info(PrototypeInfo::cast(maybe_proto_info),
                                    isolate);
-  Handle<WeakArrayList> prototype_users(
+  DirectHandle<WeakArrayList> prototype_users(
       WeakArrayList::cast(proto_info->prototype_users()), isolate);
   DCHECK_EQ(prototype_users->Get(slot), HeapObjectReference::Weak(*user));
   PrototypeUsers::MarkSlotEmpty(*prototype_users, slot);
@@ -5202,8 +5202,8 @@ void JSObject::InvalidatePrototypeValidityCell(JSGlobalObject global) {
   InvalidateOnePrototypeValidityCellInternal(global->map());
 }
 
-Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
-                                   Handle<Object> value, bool from_javascript,
+Maybe<bool> JSObject::SetPrototype(Isolate* isolate, DirectHandle<JSObject> object,
+                                   DirectHandle<Object> value, bool from_javascript,
                                    ShouldThrow should_throw) {
 #ifdef DEBUG
   int size = object->Size();
@@ -5226,7 +5226,7 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
   if (!IsJSReceiver(*value) && !IsNull(*value, isolate)) return Just(true);
 
   bool all_extensible = object->map()->is_extensible();
-  Handle<JSObject> real_receiver = object;
+  DirectHandle<JSObject> real_receiver = object;
   if (from_javascript) {
     // Find the first object in the chain whose prototype object is not
     // hidden.
@@ -5240,14 +5240,14 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
       all_extensible = all_extensible && real_receiver->map()->is_extensible();
     }
   }
-  Handle<Map> map(real_receiver->map(), isolate);
+  DirectHandle<Map> map(real_receiver->map(), isolate);
 
   // Nothing to do if prototype is already set.
   if (map->prototype() == *value) return Just(true);
 
   bool immutable_proto = map->is_immutable_proto();
   if (immutable_proto) {
-    Handle<Object> msg;
+    DirectHandle<Object> msg;
     if (IsJSObjectPrototype(*object)) {  // is [[Object.prototype]]
       msg = isolate->factory()->Object_prototype_string();
     } else {
@@ -5292,8 +5292,8 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
   isolate->UpdateNumberStringNotRegexpLikeProtectorOnSetPrototype(
       real_receiver);
 
-  Handle<Map> new_map =
-      Map::TransitionToPrototype(isolate, map, Handle<HeapObject>::cast(value));
+  DirectHandle<Map> new_map =
+      Map::TransitionToPrototype(isolate, map, DirectHandle<HeapObject>::cast(value));
   DCHECK(new_map->prototype() == *value);
   JSObject::MigrateToMap(isolate, real_receiver, new_map);
 
@@ -5302,18 +5302,18 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
 }
 
 // static
-void JSObject::SetImmutableProto(Handle<JSObject> object) {
-  Handle<Map> map(object->map(), object->GetIsolate());
+void JSObject::SetImmutableProto(DirectHandle<JSObject> object) {
+  DirectHandle<Map> map(object->map(), object->GetIsolate());
 
   // Nothing to do if prototype is already set.
   if (map->is_immutable_proto()) return;
 
-  Handle<Map> new_map =
+  DirectHandle<Map> new_map =
       Map::TransitionToImmutableProto(object->GetIsolate(), map);
   object->set_map(*new_map, kReleaseStore);
 }
 
-void JSObject::EnsureCanContainElements(Handle<JSObject> object,
+void JSObject::EnsureCanContainElements(DirectHandle<JSObject> object,
                                         JavaScriptArguments* args,
                                         uint32_t arg_count,
                                         EnsureElementsMode mode) {
@@ -5393,8 +5393,8 @@ static ElementsKind BestFittingFastElementsKind(JSObject object) {
 }
 
 // static
-Maybe<bool> JSObject::AddDataElement(Handle<JSObject> object, uint32_t index,
-                                     Handle<Object> value,
+Maybe<bool> JSObject::AddDataElement(DirectHandle<JSObject> object, uint32_t index,
+                                     DirectHandle<Object> value,
                                      PropertyAttributes attributes) {
   Isolate* isolate = object->GetIsolate();
 
@@ -5442,7 +5442,7 @@ Maybe<bool> JSObject::AddDataElement(Handle<JSObject> object, uint32_t index,
                Nothing<bool>());
 
   if (IsJSArray(*object, isolate) && index >= old_length) {
-    Handle<Object> new_length =
+    DirectHandle<Object> new_length =
         isolate->factory()->NewNumberFromUint(index + 1);
     JSArray::cast(*object)->set_length(*new_length);
   }
@@ -5450,7 +5450,7 @@ Maybe<bool> JSObject::AddDataElement(Handle<JSObject> object, uint32_t index,
 }
 
 template <AllocationSiteUpdateMode update_or_check>
-bool JSObject::UpdateAllocationSite(Handle<JSObject> object,
+bool JSObject::UpdateAllocationSite(DirectHandle<JSObject> object,
                                     ElementsKind to_kind) {
   if (!IsJSArray(*object)) return false;
 
@@ -5458,7 +5458,7 @@ bool JSObject::UpdateAllocationSite(Handle<JSObject> object,
 
   if (Heap::IsLargeObject(*object)) return false;
 
-  Handle<AllocationSite> site;
+  DirectHandle<AllocationSite> site;
   {
     DisallowGarbageCollection no_gc;
 
@@ -5479,12 +5479,12 @@ bool JSObject::UpdateAllocationSite(Handle<JSObject> object,
 
 template bool
 JSObject::UpdateAllocationSite<AllocationSiteUpdateMode::kCheckOnly>(
-    Handle<JSObject> object, ElementsKind to_kind);
+    DirectHandle<JSObject> object, ElementsKind to_kind);
 
 template bool JSObject::UpdateAllocationSite<AllocationSiteUpdateMode::kUpdate>(
-    Handle<JSObject> object, ElementsKind to_kind);
+    DirectHandle<JSObject> object, ElementsKind to_kind);
 
-void JSObject::TransitionElementsKind(Handle<JSObject> object,
+void JSObject::TransitionElementsKind(DirectHandle<JSObject> object,
                                       ElementsKind to_kind) {
   ElementsKind from_kind = object->GetElementsKind();
 
@@ -5506,10 +5506,10 @@ void JSObject::TransitionElementsKind(Handle<JSObject> object,
       IsDoubleElementsKind(from_kind) == IsDoubleElementsKind(to_kind)) {
     // No change is needed to the elements() buffer, the transition
     // only requires a map change.
-    Handle<Map> new_map = GetElementsTransitionMap(object, to_kind);
+    DirectHandle<Map> new_map = GetElementsTransitionMap(object, to_kind);
     JSObject::MigrateToMap(isolate, object, new_map);
     if (v8_flags.trace_elements_transitions) {
-      Handle<FixedArrayBase> elms(object->elements(), isolate);
+      DirectHandle<FixedArrayBase> elms(object->elements(), isolate);
       PrintElementsTransition(stdout, object, from_kind, elms, to_kind, elms);
     }
   } else {
@@ -5583,22 +5583,22 @@ int JSObject::GetFastElementsUsage() {
   return 0;
 }
 
-MaybeHandle<Object> JSObject::GetPropertyWithInterceptor(LookupIterator* it,
+MaybeDirectHandle<Object> JSObject::GetPropertyWithInterceptor(LookupIterator* it,
                                                          bool* done) {
   DCHECK_EQ(LookupIterator::INTERCEPTOR, it->state());
   return GetPropertyWithInterceptorInternal(it, it->GetInterceptor(), done);
 }
 
 Maybe<bool> JSObject::HasRealNamedProperty(Isolate* isolate,
-                                           Handle<JSObject> object,
-                                           Handle<Name> name) {
+                                           DirectHandle<JSObject> object,
+                                           DirectHandle<Name> name) {
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key, LookupIterator::OWN_SKIP_INTERCEPTOR);
   return HasProperty(&it);
 }
 
 Maybe<bool> JSObject::HasRealElementProperty(Isolate* isolate,
-                                             Handle<JSObject> object,
+                                             DirectHandle<JSObject> object,
                                              uint32_t index) {
   LookupIterator it(isolate, object, index, object,
                     LookupIterator::OWN_SKIP_INTERCEPTOR);
@@ -5606,8 +5606,8 @@ Maybe<bool> JSObject::HasRealElementProperty(Isolate* isolate,
 }
 
 Maybe<bool> JSObject::HasRealNamedCallbackProperty(Isolate* isolate,
-                                                   Handle<JSObject> object,
-                                                   Handle<Name> name) {
+                                                   DirectHandle<JSObject> object,
+                                                   DirectHandle<Name> name) {
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key, LookupIterator::OWN_SKIP_INTERCEPTOR);
   Maybe<PropertyAttributes> maybe_result = GetPropertyAttributes(&it);
@@ -5619,8 +5619,8 @@ bool JSGlobalProxy::IsDetached() const {
   return IsNull(native_context(), GetIsolate());
 }
 
-void JSGlobalObject::InvalidatePropertyCell(Handle<JSGlobalObject> global,
-                                            Handle<Name> name) {
+void JSGlobalObject::InvalidatePropertyCell(DirectHandle<JSGlobalObject> global,
+                                            DirectHandle<Name> name) {
   Isolate* isolate = global->GetIsolate();
   // Regardless of whether the property is there or not invalidate
   // Load/StoreGlobalICs that load/store through global object's prototype.
@@ -5630,8 +5630,8 @@ void JSGlobalObject::InvalidatePropertyCell(Handle<JSGlobalObject> global,
   InternalIndex entry = dictionary->FindEntry(isolate, name);
   if (entry.is_not_found()) return;
 
-  Handle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
-  Handle<Object> value(cell->value(), isolate);
+  DirectHandle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
+  DirectHandle<Object> value(cell->value(), isolate);
   PropertyDetails details = cell->property_details();
   details = details.set_cell_type(PropertyCellType::kMutable);
   PropertyCell::InvalidateAndReplaceEntry(isolate, dictionary, entry, details,
@@ -5639,22 +5639,22 @@ void JSGlobalObject::InvalidatePropertyCell(Handle<JSGlobalObject> global,
 }
 
 // static
-MaybeHandle<JSDate> JSDate::New(Handle<JSFunction> constructor,
-                                Handle<JSReceiver> new_target, double tv) {
+MaybeDirectHandle<JSDate> JSDate::New(DirectHandle<JSFunction> constructor,
+                                DirectHandle<JSReceiver> new_target, double tv) {
   Isolate* const isolate = constructor->GetIsolate();
-  Handle<JSObject> result;
+  DirectHandle<JSObject> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result,
-      JSObject::New(constructor, new_target, Handle<AllocationSite>::null()),
+      JSObject::New(constructor, new_target, DirectHandle<AllocationSite>::null()),
       JSDate);
   if (-DateCache::kMaxTimeInMs <= tv && tv <= DateCache::kMaxTimeInMs) {
     tv = DoubleToInteger(tv) + 0.0;
   } else {
     tv = std::numeric_limits<double>::quiet_NaN();
   }
-  Handle<Object> value = isolate->factory()->NewNumber(tv);
-  Handle<JSDate>::cast(result)->SetValue(*value, std::isnan(tv));
-  return Handle<JSDate>::cast(result);
+  DirectHandle<Object> value = isolate->factory()->NewNumber(tv);
+  DirectHandle<JSDate>::cast(result)->SetValue(*value, std::isnan(tv));
+  return DirectHandle<JSDate>::cast(result);
 }
 
 // static
@@ -5782,9 +5782,9 @@ Object JSDate::GetUTCField(FieldIndex index, double value,
 }
 
 // static
-Handle<Object> JSDate::SetValue(Handle<JSDate> date, double v) {
+DirectHandle<Object> JSDate::SetValue(DirectHandle<JSDate> date, double v) {
   Isolate* const isolate = date->GetIsolate();
-  Handle<Object> value = isolate->factory()->NewNumber(v);
+  DirectHandle<Object> value = isolate->factory()->NewNumber(v);
   bool value_is_nan = std::isnan(v);
   date->SetValue(*value, value_is_nan);
   return value;
@@ -5828,7 +5828,7 @@ void JSDate::SetCachedFields(int64_t local_time_ms, DateCache* date_cache) {
 
 // static
 void JSMessageObject::InitializeSourcePositions(
-    Isolate* isolate, Handle<JSMessageObject> message) {
+    Isolate* isolate, DirectHandle<JSMessageObject> message) {
   DCHECK(!message->DidEnsureSourcePositionsAvailable());
   Script::InitLineEnds(isolate, handle(message->script(), isolate));
   if (message->shared_info() == Smi::FromInt(-1)) {
@@ -5837,7 +5837,7 @@ void JSMessageObject::InitializeSourcePositions(
   }
   DCHECK(IsSharedFunctionInfo(message->shared_info()));
   DCHECK_GE(message->bytecode_offset().value(), kFunctionEntryBytecodeOffset);
-  Handle<SharedFunctionInfo> shared_info(
+  DirectHandle<SharedFunctionInfo> shared_info(
       SharedFunctionInfo::cast(message->shared_info()), isolate);
   IsCompiledScope is_compiled_scope;
   SharedFunctionInfo::EnsureBytecodeArrayAvailable(
@@ -5858,7 +5858,7 @@ int JSMessageObject::GetLineNumber() const {
   if (start_position() == -1) return Message::kNoLineNumberInfo;
 
   DCHECK(script()->has_line_ends());
-  Handle<Script> the_script(script(), GetIsolate());
+  DirectHandle<Script> the_script(script(), GetIsolate());
   Script::PositionInfo info;
   if (!script()->GetPositionInfo(start_position(), &info)) {
     return Message::kNoLineNumberInfo;
@@ -5872,7 +5872,7 @@ int JSMessageObject::GetColumnNumber() const {
   if (start_position() == -1) return -1;
 
   DCHECK(script()->has_line_ends());
-  Handle<Script> the_script(script(), GetIsolate());
+  DirectHandle<Script> the_script(script(), GetIsolate());
   Script::PositionInfo info;
   if (!script()->GetPositionInfo(start_position(), &info)) {
     return -1;
@@ -5890,7 +5890,7 @@ String JSMessageObject::GetSource() const {
   return ReadOnlyRoots(GetIsolate()).empty_string();
 }
 
-Handle<String> JSMessageObject::GetSourceLine() const {
+DirectHandle<String> JSMessageObject::GetSourceLine() const {
   Isolate* isolate = GetIsolate();
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -5908,7 +5908,7 @@ Handle<String> JSMessageObject::GetSourceLine() const {
     }
   }
 
-  Handle<String> src = handle(String::cast(script()->source()), isolate);
+  DirectHandle<String> src = handle(String::cast(script()->source()), isolate);
   return isolate->factory()->NewSubString(src, info.line_start, info.line_end);
 }
 

@@ -12,8 +12,8 @@ namespace v8 {
 namespace internal {
 
 // static
-Handle<SwissNameDictionary> SwissNameDictionary::DeleteEntry(
-    Isolate* isolate, Handle<SwissNameDictionary> table, InternalIndex entry) {
+DirectHandle<SwissNameDictionary> SwissNameDictionary::DeleteEntry(
+    Isolate* isolate, DirectHandle<SwissNameDictionary> table, InternalIndex entry) {
   // GetCtrl() does the bounds check.
   DCHECK(IsFull(table->GetCtrl(entry.as_int())));
 
@@ -39,13 +39,13 @@ Handle<SwissNameDictionary> SwissNameDictionary::DeleteEntry(
 
 // static
 template <typename IsolateT>
-Handle<SwissNameDictionary> SwissNameDictionary::Rehash(
-    IsolateT* isolate, Handle<SwissNameDictionary> table, int new_capacity) {
+DirectHandle<SwissNameDictionary> SwissNameDictionary::Rehash(
+    IsolateT* isolate, DirectHandle<SwissNameDictionary> table, int new_capacity) {
   DCHECK(IsValidCapacity(new_capacity));
   DCHECK_LE(table->NumberOfElements(), MaxUsableCapacity(new_capacity));
   ReadOnlyRoots roots(isolate);
 
-  Handle<SwissNameDictionary> new_table =
+  DirectHandle<SwissNameDictionary> new_table =
       isolate->factory()->NewSwissNameDictionaryWithCapacity(
           new_capacity, Heap::InYoungGeneration(*table) ? AllocationType::kYoung
                                                         : AllocationType::kOld);
@@ -107,8 +107,8 @@ bool SwissNameDictionary::EqualsForTesting(SwissNameDictionary other) {
 }
 
 // static
-Handle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
-    Isolate* isolate, Handle<SwissNameDictionary> table) {
+DirectHandle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
+    Isolate* isolate, DirectHandle<SwissNameDictionary> table) {
   // TODO(v8:11388) Consider doing some cleanup during copying: For example, we
   // could turn kDeleted into kEmpty in certain situations. But this would
   // require tidying up the enumeration table in a similar fashion as would be
@@ -121,7 +121,7 @@ Handle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
   int capacity = table->Capacity();
   int used_capacity = table->UsedCapacity();
 
-  Handle<SwissNameDictionary> new_table =
+  DirectHandle<SwissNameDictionary> new_table =
       isolate->factory()->NewSwissNameDictionaryWithCapacity(
           capacity, Heap::InYoungGeneration(*table) ? AllocationType::kYoung
                                                     : AllocationType::kOld);
@@ -177,8 +177,8 @@ Handle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
 }
 
 // static
-Handle<SwissNameDictionary> SwissNameDictionary::Shrink(
-    Isolate* isolate, Handle<SwissNameDictionary> table) {
+DirectHandle<SwissNameDictionary> SwissNameDictionary::Shrink(
+    Isolate* isolate, DirectHandle<SwissNameDictionary> table) {
   // TODO(v8:11388) We're using the same logic to decide whether or not to
   // shrink as OrderedNameDictionary and NameDictionary here. We should compare
   // this with the logic used by Abseil's flat_hash_map, which has a heuristic
@@ -300,12 +300,12 @@ template V8_EXPORT_PRIVATE void SwissNameDictionary::Initialize(
 template V8_EXPORT_PRIVATE void SwissNameDictionary::Initialize(
     LocalIsolate* isolate, ByteArray meta_table, int capacity);
 
-template V8_EXPORT_PRIVATE Handle<SwissNameDictionary>
+template V8_EXPORT_PRIVATE DirectHandle<SwissNameDictionary>
 SwissNameDictionary::Rehash(LocalIsolate* isolate,
-                            Handle<SwissNameDictionary> table,
+                            DirectHandle<SwissNameDictionary> table,
                             int new_capacity);
-template V8_EXPORT_PRIVATE Handle<SwissNameDictionary>
-SwissNameDictionary::Rehash(Isolate* isolate, Handle<SwissNameDictionary> table,
+template V8_EXPORT_PRIVATE DirectHandle<SwissNameDictionary>
+SwissNameDictionary::Rehash(Isolate* isolate, DirectHandle<SwissNameDictionary> table,
                             int new_capacity);
 
 template V8_EXPORT_PRIVATE void SwissNameDictionary::Rehash(

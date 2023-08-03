@@ -69,8 +69,8 @@ class DependentCode : public WeakArrayList {
   // Register a dependency of {code} on {object}, of the kinds given by
   // {groups}.
   V8_EXPORT_PRIVATE static void InstallDependency(Isolate* isolate,
-                                                  Handle<Code> code,
-                                                  Handle<HeapObject> object,
+                                                  DirectHandle<Code> code,
+                                                  DirectHandle<HeapObject> object,
                                                   DependencyGroups groups);
 
   template <typename ObjectT>
@@ -101,13 +101,13 @@ class DependentCode : public WeakArrayList {
  private:
   // Get/Set {object}'s {DependentCode}.
   static DependentCode GetDependentCode(HeapObject object);
-  static void SetDependentCode(Handle<HeapObject> object,
-                               Handle<DependentCode> dep);
+  static void SetDependentCode(DirectHandle<HeapObject> object,
+                               DirectHandle<DependentCode> dep);
 
-  static Handle<DependentCode> InsertWeakCode(Isolate* isolate,
-                                              Handle<DependentCode> entries,
+  static DirectHandle<DependentCode> InsertWeakCode(Isolate* isolate,
+                                              DirectHandle<DependentCode> entries,
                                               DependencyGroups groups,
-                                              Handle<Code> code);
+                                              DirectHandle<Code> code);
 
   bool MarkCodeForDeoptimization(Isolate* isolate,
                                  DependencyGroups deopt_groups);

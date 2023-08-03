@@ -43,8 +43,8 @@ void Oddball::set_kind(uint8_t value) {
 }
 
 // static
-Handle<Object> Oddball::ToNumber(Isolate* isolate, Handle<Oddball> input) {
-  return Handle<Object>(input->to_number(), isolate);
+DirectHandle<Object> Oddball::ToNumber(Isolate* isolate, DirectHandle<Oddball> input) {
+  return DirectHandle<Object>(input->to_number(), isolate);
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsBoolean) {

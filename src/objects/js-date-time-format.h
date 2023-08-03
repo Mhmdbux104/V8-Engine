@@ -40,43 +40,43 @@ class JSDateTimeFormat
   enum class RequiredOption { kDate, kTime, kAny };
   enum class DefaultsOption { kDate, kTime, kAll };
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat> New(
-      Isolate* isolate, Handle<Map> map, Handle<Object> locales,
-      Handle<Object> options, const char* service);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSDateTimeFormat> New(
+      Isolate* isolate, DirectHandle<Map> map, DirectHandle<Object> locales,
+      DirectHandle<Object> options, const char* service);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat>
-  CreateDateTimeFormat(Isolate* isolate, Handle<Map> map,
-                       Handle<Object> locales, Handle<Object> options,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSDateTimeFormat>
+  CreateDateTimeFormat(Isolate* isolate, DirectHandle<Map> map,
+                       DirectHandle<Object> locales, DirectHandle<Object> options,
                        RequiredOption required, DefaultsOption defaults,
                        const char* service);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ResolvedOptions(
-      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSObject> ResolvedOptions(
+      Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format);
 
-  V8_WARN_UNUSED_RESULT static Handle<String> Calendar(
-      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
+  V8_WARN_UNUSED_RESULT static DirectHandle<String> Calendar(
+      Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format);
 
-  V8_WARN_UNUSED_RESULT static Handle<Object> TimeZone(
-      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
+  V8_WARN_UNUSED_RESULT static DirectHandle<Object> TimeZone(
+      Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format);
 
   // ecma402/#sec-unwrapdatetimeformat
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat>
-  UnwrapDateTimeFormat(Isolate* isolate, Handle<JSReceiver> format_holder);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSDateTimeFormat>
+  UnwrapDateTimeFormat(Isolate* isolate, DirectHandle<JSReceiver> format_holder);
 
   // Convert the options to ICU DateTimePatternGenerator skeleton.
   static Maybe<std::string> OptionsToSkeleton(Isolate* isolate,
-                                              Handle<JSReceiver> options);
+                                              DirectHandle<JSReceiver> options);
 
   // ecma402/#sec-datetime-format-functions
   // DateTime Format Functions
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> DateTimeFormat(
-      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
-      Handle<Object> date, const char* method_name);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> DateTimeFormat(
+      Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format,
+      DirectHandle<Object> date, const char* method_name);
 
   // ecma402/#sec-Intl.DateTimeFormat.prototype.formatToParts
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> FormatToParts(
-      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
-      Handle<Object> x, bool output_source, const char* method_name);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSArray> FormatToParts(
+      Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format,
+      DirectHandle<Object> x, bool output_source, const char* method_name);
 
   // ecma402/#sec-intl.datetimeformat.prototype.formatRange
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatRange(
@@ -90,20 +90,20 @@ class JSDateTimeFormat
       Handle<Object> x_date_value, Handle<Object> y_date_value,
       const char* method_name);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> ToLocaleDateTime(
-      Isolate* isolate, Handle<Object> date, Handle<Object> locales,
-      Handle<Object> options, RequiredOption required, DefaultsOption defaults,
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> ToLocaleDateTime(
+      Isolate* isolate, DirectHandle<Object> date, DirectHandle<Object> locales,
+      DirectHandle<Object> options, RequiredOption required, DefaultsOption defaults,
       const char* method_name);
 
   // Function to support Temporal
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> TemporalToLocaleString(
-      Isolate* isolate, Handle<JSReceiver> temporal, Handle<Object> locales,
-      Handle<Object> options, const char* method_name);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> TemporalToLocaleString(
+      Isolate* isolate, DirectHandle<JSReceiver> temporal, DirectHandle<Object> locales,
+      DirectHandle<Object> options, const char* method_name);
 
   V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
 
-  Handle<Object> static TimeZoneId(Isolate* isolate, const icu::TimeZone& tz);
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> TimeZoneIdToString(
+  DirectHandle<Object> static TimeZoneId(Isolate* isolate, const icu::TimeZone& tz);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> TimeZoneIdToString(
       Isolate* isolate, const icu::UnicodeString& id);
 
   std::unique_ptr<icu::TimeZone> static CreateTimeZone(const char* timezone);
@@ -111,7 +111,7 @@ class JSDateTimeFormat
   V8_EXPORT_PRIVATE static std::string CanonicalizeTimeZoneID(
       const std::string& input);
 
-  Handle<String> HourCycleAsString() const;
+  DirectHandle<String> HourCycleAsString() const;
 
   // ecma-402/#sec-properties-of-intl-datetimeformat-instances
   enum class DateTimeStyle { kUndefined, kFull, kLong, kMedium, kShort };

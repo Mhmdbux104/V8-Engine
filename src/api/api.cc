@@ -2476,14 +2476,14 @@ Maybe<bool> Module::SetSyntheticModuleExport(Isolate* v8_isolate,
 std::vector<std::tuple<Local<Module>, Local<Message>>>
 Module::GetStalledTopLevelAwaitMessage(Isolate* isolate) {
   auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  i::Handle<i::Module> self = Utils::OpenHandle(this);
+  i::ExplicitHandle<i::Module> self = Utils::OpenHandle(this);
   Utils::ApiCheck(i::IsSourceTextModule(*self),
                   "v8::Module::GetStalledTopLevelAwaitMessage",
                   "v8::Module::GetStalledTopLevelAwaitMessage must only be "
                   "called on a SourceTextModule");
   std::vector<
-      std::tuple<i::Handle<i::SourceTextModule>, i::Handle<i::JSMessageObject>>>
-      stalled_awaits = i::Handle<i::SourceTextModule>::cast(self)
+      std::tuple<i::ExplicitHandle<i::SourceTextModule>, i::ExplicitHandle<i::JSMessageObject>>>
+      stalled_awaits = i::ExplicitHandle<i::SourceTextModule>::cast(self)
                            ->GetStalledTopLevelAwaitMessage(i_isolate);
 
   std::vector<std::tuple<Local<Module>, Local<Message>>> result;
@@ -3224,7 +3224,7 @@ MaybeLocal<String> Message::GetSourceLine(Local<Context> context) const {
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   EscapableHandleScope handle_scope(reinterpret_cast<Isolate*>(i_isolate));
   i::JSMessageObject::EnsureSourcePositionsAvailable(i_isolate, self);
-  RETURN_ESCAPED(Utils::ToLocal(self->GetSourceLine()));
+  RETURN_ESCAPED(Utils::ToLocal(self->GetSourceLine(), i_isolate));
 }
 
 void Message::PrintCurrentStackTrace(Isolate* v8_isolate, std::ostream& out) {
@@ -3855,7 +3855,7 @@ MaybeLocal<String> Value::ToDetailString(Local<Context> context) const {
   if (i::IsString(*obj)) return ToApiHandle<String>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToDetailString, String);
   Local<String> result =
-      Utils::ToLocal(i::Object::NoSideEffectsToString(i_isolate, obj));
+      Utils::ToLocal(i::Object::NoSideEffectsToString(i_isolate, obj), i_isolate);
   RETURN_ON_FAILED_EXECUTION(String);
   RETURN_ESCAPED(result);
 }
@@ -4395,7 +4395,7 @@ Local<String> Value::TypeOf(v8::Isolate* external_isolate) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(external_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   API_RCS_SCOPE(i_isolate, Value, TypeOf);
-  return Utils::ToLocal(i::Object::TypeOf(i_isolate, Utils::OpenHandle(this)));
+  return Utils::ToLocal(i::Object::TypeOf(i_isolate, Utils::OpenHandle(this)), i_isolate);
 }
 
 Maybe<bool> Value::InstanceOf(v8::Local<v8::Context> context,
@@ -4533,17 +4533,17 @@ v8::PropertyDescriptor::~PropertyDescriptor() { delete private_; }
 
 v8::Local<Value> v8::PropertyDescriptor::value() const {
   DCHECK(private_->desc.has_value());
-  return Utils::ToLocal(private_->desc.value());
+  return Utils::ToLocal(i::Handle<i::AccessorPair>(private_->desc.value()));
 }
 
 v8::Local<Value> v8::PropertyDescriptor::get() const {
   DCHECK(private_->desc.has_get());
-  return Utils::ToLocal(private_->desc.get());
+  return Utils::ToLocal(i::Handle<i::AccessorPair>(private_->desc.get()));
 }
 
 v8::Local<Value> v8::PropertyDescriptor::set() const {
   DCHECK(private_->desc.has_set());
-  return Utils::ToLocal(private_->desc.set());
+  return Utils::ToLocal(i::Handle<i::AccessorPair>(private_->desc.set()));
 }
 
 bool v8::PropertyDescriptor::has_value() const {
@@ -4733,14 +4733,14 @@ MaybeLocal<Value> v8::Object::GetOwnPropertyDescriptor(Local<Context> context,
   if (!found.FromJust()) {
     return v8::Undefined(reinterpret_cast<v8::Isolate*>(i_isolate));
   }
-  RETURN_ESCAPED(Utils::ToLocal(desc.ToObject(i_isolate)));
+  RETURN_ESCAPED(Utils::ToLocal(desc.ToObject(i_isolate), i_isolate));
 }
 
 Local<Value> v8::Object::GetPrototype() {
   auto self = Utils::OpenHandle(this);
   auto i_isolate = self->GetIsolate();
   i::PrototypeIterator iter(i_isolate, self);
-  return Utils::ToLocal(i::PrototypeIterator::GetCurrent(iter));
+  return Utils::ToLocal(i::PrototypeIterator::GetCurrent(iter), i_isolate);
 }
 
 Maybe<bool> v8::Object::SetPrototype(Local<Context> context,
@@ -7640,6 +7640,15 @@ i::Handle<T> ToHandle(i::MaybeHandle<T> h) {
   return h.ToHandleChecked();
 }
 
+template <typename T>
+i::DirectHandle<T> ToHandle(i::DirectHandle<T> h) {
+  return h;
+}
+template <typename T>
+i::DirectHandle<T> ToHandle(i::MaybeDirectHandle<T> h) {
+  return h.ToHandleChecked();
+}
+
 template <typename Dictionary>
 void AddPropertiesAndElementsToObject(i::Isolate* i_isolate,
                                       i::Handle<Dictionary>& properties,
@@ -10371,7 +10380,7 @@ v8::MaybeLocal<v8::Array> v8::Object::PreviewEntries(bool* is_key_value) {
   if (i::IsJSWeakCollection(*object)) {
     *is_key_value = IsJSWeakMap(*object);
     return Utils::ToLocal(i::JSWeakCollection::GetEntries(
-        i::Handle<i::JSWeakCollection>::cast(object), 0));
+        i::Handle<i::JSWeakCollection>::cast(object), 0), i_isolate);
   }
   if (i::IsJSMapIterator(*object)) {
     i::Handle<i::JSMapIterator> it = i::Handle<i::JSMapIterator>::cast(object);

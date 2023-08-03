@@ -26,24 +26,24 @@ namespace v8 {
 namespace internal {
 
 // ecma402 #sec-createsegmentsobject
-MaybeHandle<JSSegments> JSSegments::Create(Isolate* isolate,
-                                           Handle<JSSegmenter> segmenter,
-                                           Handle<String> string) {
+MaybeDirectHandle<JSSegments> JSSegments::Create(Isolate* isolate,
+                                           DirectHandle<JSSegmenter> segmenter,
+                                           DirectHandle<String> string) {
   icu::BreakIterator* break_iterator =
       segmenter->icu_break_iterator()->raw()->clone();
   DCHECK_NOT_NULL(break_iterator);
 
-  Handle<Managed<icu::UnicodeString>> unicode_string =
+  DirectHandle<Managed<icu::UnicodeString>> unicode_string =
       Intl::SetTextToBreakIterator(isolate, string, break_iterator);
-  Handle<Managed<icu::BreakIterator>> managed_break_iterator =
+  DirectHandle<Managed<icu::BreakIterator>> managed_break_iterator =
       Managed<icu::BreakIterator>::FromRawPtr(isolate, 0, break_iterator);
 
   // 1. Let internalSlotsList be « [[SegmentsSegmenter]], [[SegmentsString]] ».
   // 2. Let segments be ! ObjectCreate(%Segments.prototype%, internalSlotsList).
-  Handle<Map> map(isolate->native_context()->intl_segments_map(), isolate);
-  Handle<JSObject> result = isolate->factory()->NewJSObjectFromMap(map);
+  DirectHandle<Map> map(isolate->native_context()->intl_segments_map(), isolate);
+  DirectHandle<JSObject> result = isolate->factory()->NewJSObjectFromMap(map);
 
-  Handle<JSSegments> segments = Handle<JSSegments>::cast(result);
+  DirectHandle<JSSegments> segments = DirectHandle<JSSegments>::cast(result);
   segments->set_flags(0);
 
   // 3. Set segments.[[SegmentsSegmenter]] to segmenter.
@@ -58,8 +58,8 @@ MaybeHandle<JSSegments> JSSegments::Create(Isolate* isolate,
 }
 
 // ecma402 #sec-%segmentsprototype%.containing
-MaybeHandle<Object> JSSegments::Containing(Isolate* isolate,
-                                           Handle<JSSegments> segments,
+MaybeDirectHandle<Object> JSSegments::Containing(Isolate* isolate,
+                                           DirectHandle<JSSegments> segments,
                                            double n_double) {
   // 5. Let len be the length of string.
   int32_t len = segments->unicode_string()->raw()->length();
@@ -104,7 +104,7 @@ bool CurrentSegmentIsWordLike(icu::BreakIterator* break_iterator) {
 }  // namespace
 
 // ecma402 #sec-createsegmentdataobject
-MaybeHandle<Object> JSSegments::CreateSegmentDataObject(
+MaybeDirectHandle<Object> JSSegments::CreateSegmentDataObject(
     Isolate* isolate, JSSegmenter::Granularity granularity,
     icu::BreakIterator* break_iterator, const icu::UnicodeString& string,
     int32_t start_index, int32_t end_index) {
@@ -119,12 +119,12 @@ MaybeHandle<Object> JSSegments::CreateSegmentDataObject(
   DCHECK_LT(start_index, end_index);
 
   // 5. Let result be ! ObjectCreate(%ObjectPrototype%).
-  Handle<JSObject> result = factory->NewJSObject(isolate->object_function());
+  DirectHandle<JSObject> result = factory->NewJSObject(isolate->object_function());
 
   // 6. Let segment be the String value equal to the substring of string
   // consisting of the code units at indices startIndex (inclusive) through
   // endIndex (exclusive).
-  Handle<String> segment;
+  DirectHandle<String> segment;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, segment, Intl::ToString(isolate, string, start_index, end_index),
       JSObject);
@@ -143,7 +143,7 @@ MaybeHandle<Object> JSSegments::CreateSegmentDataObject(
   USE(maybe_create_index);
 
   // 9. Perform ! CreateDataPropertyOrThrow(result, "input", string).
-  Handle<String> input_string;
+  DirectHandle<String> input_string;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, input_string,
                              Intl::ToString(isolate, string), JSObject);
   Maybe<bool> maybe_create_input = JSReceiver::CreateDataProperty(
@@ -151,7 +151,7 @@ MaybeHandle<Object> JSSegments::CreateSegmentDataObject(
   DCHECK(maybe_create_input.FromJust());
   USE(maybe_create_input);
 
-  Handle<Object> is_word_like;
+  DirectHandle<Object> is_word_like;
   // 10. Let granularity be segmenter.[[SegmenterGranularity]].
   // 11. If granularity is "word", then
   if (granularity == JSSegmenter::Granularity::WORD) {
@@ -169,7 +169,7 @@ MaybeHandle<Object> JSSegments::CreateSegmentDataObject(
   return result;
 }
 
-Handle<String> JSSegments::GranularityAsString(Isolate* isolate) const {
+DirectHandle<String> JSSegments::GranularityAsString(Isolate* isolate) const {
   return JSSegmenter::GetGranularityString(isolate, granularity());
 }
 

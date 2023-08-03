@@ -428,13 +428,13 @@ std::pair<uint8_t*, size_t> ValueSerializer::Release() {
 }
 
 void ValueSerializer::TransferArrayBuffer(uint32_t transfer_id,
-                                          Handle<JSArrayBuffer> array_buffer) {
+                                          DirectHandle<JSArrayBuffer> array_buffer) {
   DCHECK(!array_buffer_transfer_map_.Find(array_buffer));
   DCHECK(!array_buffer->is_shared());
   array_buffer_transfer_map_.Insert(array_buffer, transfer_id);
 }
 
-Maybe<bool> ValueSerializer::WriteObject(Handle<Object> object) {
+Maybe<bool> ValueSerializer::WriteObject(DirectHandle<Object> object) {
   // There is no sense in trying to proceed if we've previously run out of
   // memory. Bail immediately, as this likely implies that some write has
   // previously failed and so the buffer is corrupt.
@@ -466,11 +466,11 @@ Maybe<bool> ValueSerializer::WriteObject(Handle<Object> object) {
       // happen before we assign object IDs.
       // TODO(jbroman): It may be possible to avoid materializing a typed
       // array's buffer here.
-      Handle<JSArrayBufferView> view = Handle<JSArrayBufferView>::cast(object);
+      DirectHandle<JSArrayBufferView> view = DirectHandle<JSArrayBufferView>::cast(object);
       if (!id_map_.Find(view) && !treat_array_buffer_views_as_host_objects_) {
-        Handle<JSArrayBuffer> buffer(
+        DirectHandle<JSArrayBuffer> buffer(
             InstanceTypeChecker::IsJSTypedArray(instance_type)
-                ? Handle<JSTypedArray>::cast(view)->GetBuffer()
+                ? handle(Handle<JSTypedArray>::cast(view)->GetBuffer(), isolate_)
                 : handle(JSArrayBuffer::cast(view->buffer()), isolate_));
         if (!WriteJSReceiver(buffer).FromMaybe(false)) return Nothing<bool>();
       }
@@ -478,10 +478,10 @@ Maybe<bool> ValueSerializer::WriteObject(Handle<Object> object) {
     }
     default:
       if (InstanceTypeChecker::IsString(instance_type)) {
-        WriteString(Handle<String>::cast(object));
+        WriteString(DirectHandle<String>::cast(object));
         return ThrowIfOutOfMemory();
       } else if (InstanceTypeChecker::IsJSReceiver(instance_type)) {
-        return WriteJSReceiver(Handle<JSReceiver>::cast(object));
+        return WriteJSReceiver(DirectHandle<JSReceiver>::cast(object));
       } else {
         return ThrowDataCloneError(MessageTemplate::kDataCloneError, object);
       }
@@ -525,7 +525,7 @@ void ValueSerializer::WriteBigInt(BigInt bigint) {
   WriteBigIntContents(bigint);
 }
 
-void ValueSerializer::WriteString(Handle<String> string) {
+void ValueSerializer::WriteString(DirectHandle<String> string) {
   string = String::Flatten(isolate_, string);
   DisallowGarbageCollection no_gc;
   String::FlatContent flat = string->GetFlatContent(no_gc);
@@ -547,7 +547,7 @@ void ValueSerializer::WriteString(Handle<String> string) {
   }
 }
 
-Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
+Maybe<bool> ValueSerializer::WriteJSReceiver(DirectHandle<JSReceiver> receiver) {
   // If the object has already been serialized, just write its ID.
   auto find_result = id_map_.FindOrInsert(receiver);
   if (find_result.already_exists) {
@@ -573,7 +573,7 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
   HandleScope scope(isolate_);
   switch (instance_type) {
     case JS_ARRAY_TYPE:
-      return WriteJSArray(Handle<JSArray>::cast(receiver));
+      return WriteJSArray(DirectHandle<JSArray>::cast(receiver));
     case JS_ARRAY_ITERATOR_PROTOTYPE_TYPE:
     case JS_ITERATOR_PROTOTYPE_TYPE:
     case JS_MAP_ITERATOR_PROTOTYPE_TYPE:
@@ -586,7 +586,7 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
     case JS_STRING_ITERATOR_PROTOTYPE_TYPE:
     case JS_TYPED_ARRAY_PROTOTYPE_TYPE:
     case JS_API_OBJECT_TYPE: {
-      Handle<JSObject> js_object = Handle<JSObject>::cast(receiver);
+      DirectHandle<JSObject> js_object = DirectHandle<JSObject>::cast(receiver);
       Maybe<bool> is_host_object = IsHostObject(js_object);
       if (is_host_object.IsNothing()) {
         return is_host_object;
@@ -598,40 +598,40 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
       }
     }
     case JS_SPECIAL_API_OBJECT_TYPE:
-      return WriteHostObject(Handle<JSObject>::cast(receiver));
+      return WriteHostObject(DirectHandle<JSObject>::cast(receiver));
     case JS_DATE_TYPE:
       WriteJSDate(JSDate::cast(*receiver));
       return ThrowIfOutOfMemory();
     case JS_PRIMITIVE_WRAPPER_TYPE:
       return WriteJSPrimitiveWrapper(
-          Handle<JSPrimitiveWrapper>::cast(receiver));
+          DirectHandle<JSPrimitiveWrapper>::cast(receiver));
     case JS_REG_EXP_TYPE:
-      WriteJSRegExp(Handle<JSRegExp>::cast(receiver));
+      WriteJSRegExp(DirectHandle<JSRegExp>::cast(receiver));
       return ThrowIfOutOfMemory();
     case JS_MAP_TYPE:
-      return WriteJSMap(Handle<JSMap>::cast(receiver));
+      return WriteJSMap(DirectHandle<JSMap>::cast(receiver));
     case JS_SET_TYPE:
-      return WriteJSSet(Handle<JSSet>::cast(receiver));
+      return WriteJSSet(DirectHandle<JSSet>::cast(receiver));
     case JS_ARRAY_BUFFER_TYPE:
-      return WriteJSArrayBuffer(Handle<JSArrayBuffer>::cast(receiver));
+      return WriteJSArrayBuffer(DirectHandle<JSArrayBuffer>::cast(receiver));
     case JS_TYPED_ARRAY_TYPE:
     case JS_DATA_VIEW_TYPE:
     case JS_RAB_GSAB_DATA_VIEW_TYPE:
       return WriteJSArrayBufferView(JSArrayBufferView::cast(*receiver));
     case JS_ERROR_TYPE:
-      return WriteJSError(Handle<JSObject>::cast(receiver));
+      return WriteJSError(DirectHandle<JSObject>::cast(receiver));
     case JS_SHARED_ARRAY_TYPE:
-      return WriteJSSharedArray(Handle<JSSharedArray>::cast(receiver));
+      return WriteJSSharedArray(DirectHandle<JSSharedArray>::cast(receiver));
     case JS_SHARED_STRUCT_TYPE:
-      return WriteJSSharedStruct(Handle<JSSharedStruct>::cast(receiver));
+      return WriteJSSharedStruct(DirectHandle<JSSharedStruct>::cast(receiver));
     case JS_ATOMICS_MUTEX_TYPE:
     case JS_ATOMICS_CONDITION_TYPE:
       return WriteSharedObject(receiver);
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_MODULE_OBJECT_TYPE:
-      return WriteWasmModule(Handle<WasmModuleObject>::cast(receiver));
+      return WriteWasmModule(DirectHandle<WasmModuleObject>::cast(receiver));
     case WASM_MEMORY_OBJECT_TYPE:
-      return WriteWasmMemory(Handle<WasmMemoryObject>::cast(receiver));
+      return WriteWasmMemory(DirectHandle<WasmMemoryObject>::cast(receiver));
 #endif  // V8_ENABLE_WEBASSEMBLY
     default:
       break;
@@ -640,13 +640,13 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
   return ThrowDataCloneError(MessageTemplate::kDataCloneError, receiver);
 }
 
-Maybe<bool> ValueSerializer::WriteJSObject(Handle<JSObject> object) {
+Maybe<bool> ValueSerializer::WriteJSObject(DirectHandle<JSObject> object) {
   DCHECK(!IsCustomElementsReceiverMap(object->map()));
   const bool can_serialize_fast =
       object->HasFastProperties(isolate_) && object->elements()->length() == 0;
   if (!can_serialize_fast) return WriteJSObjectSlow(object);
 
-  Handle<Map> map(object->map(), isolate_);
+  DirectHandle<Map> map(object->map(), isolate_);
   WriteTag(SerializationTag::kBeginJSObject);
 
   // Write out fast properties as long as they are only data properties and the
@@ -654,13 +654,13 @@ Maybe<bool> ValueSerializer::WriteJSObject(Handle<JSObject> object) {
   uint32_t properties_written = 0;
   bool map_changed = false;
   for (InternalIndex i : map->IterateOwnDescriptors()) {
-    Handle<Name> key(map->instance_descriptors(isolate_)->GetKey(i), isolate_);
+    DirectHandle<Name> key(map->instance_descriptors(isolate_)->GetKey(i), isolate_);
     if (!IsString(*key, isolate_)) continue;
     PropertyDetails details =
         map->instance_descriptors(isolate_)->GetDetails(i);
     if (details.IsDontEnum()) continue;
 
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (V8_LIKELY(!map_changed)) map_changed = *map != object->map();
     if (V8_LIKELY(!map_changed &&
                   details.location() == PropertyLocation::kField)) {
@@ -689,9 +689,9 @@ Maybe<bool> ValueSerializer::WriteJSObject(Handle<JSObject> object) {
   return ThrowIfOutOfMemory();
 }
 
-Maybe<bool> ValueSerializer::WriteJSObjectSlow(Handle<JSObject> object) {
+Maybe<bool> ValueSerializer::WriteJSObjectSlow(DirectHandle<JSObject> object) {
   WriteTag(SerializationTag::kBeginJSObject);
-  Handle<FixedArray> keys;
+  DirectHandle<FixedArray> keys;
   uint32_t properties_written = 0;
   if (!KeyAccumulator::GetKeys(isolate_, object, KeyCollectionMode::kOwnOnly,
                                ENUMERABLE_STRINGS)
@@ -704,7 +704,7 @@ Maybe<bool> ValueSerializer::WriteJSObjectSlow(Handle<JSObject> object) {
   return ThrowIfOutOfMemory();
 }
 
-Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
+Maybe<bool> ValueSerializer::WriteJSArray(DirectHandle<JSArray> array) {
   PtrComprCageBase cage_base(isolate_);
   uint32_t length = 0;
   bool valid_length = Object::ToArrayLength(array->length(), &length);
@@ -748,14 +748,14 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
         break;
       }
       case PACKED_ELEMENTS: {
-        Handle<Object> old_length(array->length(cage_base), isolate_);
+        DirectHandle<Object> old_length(array->length(cage_base), isolate_);
         for (; i < length; i++) {
           if (array->length(cage_base) != *old_length ||
               array->GetElementsKind(cage_base) != PACKED_ELEMENTS) {
             // Fall back to slow path.
             break;
           }
-          Handle<Object> element(
+          DirectHandle<Object> element(
               FixedArray::cast(array->elements())->get(cage_base, i), isolate_);
           if (!WriteObject(element).FromMaybe(false)) return Nothing<bool>();
         }
@@ -770,7 +770,7 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
       // Serializing the array's elements can have arbitrary side effects, so we
       // cannot rely on still having fast elements, even if it did to begin
       // with.
-      Handle<Object> element;
+      DirectHandle<Object> element;
       LookupIterator it(isolate_, array, i, array, LookupIterator::OWN);
       if (!it.IsFound()) {
         // This can happen in the case where an array that was originally dense
@@ -785,7 +785,7 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
       }
     }
 
-    Handle<FixedArray> keys;
+    DirectHandle<FixedArray> keys;
     if (!KeyAccumulator::GetKeys(isolate_, array, KeyCollectionMode::kOwnOnly,
                                  ENUMERABLE_STRINGS,
                                  GetKeysConversion::kKeepNumbers, false, true)
@@ -803,7 +803,7 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
   } else {
     WriteTag(SerializationTag::kBeginSparseJSArray);
     WriteVarint<uint32_t>(length);
-    Handle<FixedArray> keys;
+    DirectHandle<FixedArray> keys;
     uint32_t properties_written = 0;
     if (!KeyAccumulator::GetKeys(isolate_, array, KeyCollectionMode::kOwnOnly,
                                  ENUMERABLE_STRINGS)
@@ -824,7 +824,7 @@ void ValueSerializer::WriteJSDate(JSDate date) {
 }
 
 Maybe<bool> ValueSerializer::WriteJSPrimitiveWrapper(
-    Handle<JSPrimitiveWrapper> value) {
+    DirectHandle<JSPrimitiveWrapper> value) {
   PtrComprCageBase cage_base(isolate_);
   {
     DisallowGarbageCollection no_gc;
@@ -851,17 +851,17 @@ Maybe<bool> ValueSerializer::WriteJSPrimitiveWrapper(
   return ThrowIfOutOfMemory();
 }
 
-void ValueSerializer::WriteJSRegExp(Handle<JSRegExp> regexp) {
+void ValueSerializer::WriteJSRegExp(DirectHandle<JSRegExp> regexp) {
   WriteTag(SerializationTag::kRegExp);
   WriteString(handle(regexp->source(), isolate_));
   WriteVarint(static_cast<uint32_t>(regexp->flags()));
 }
 
-Maybe<bool> ValueSerializer::WriteJSMap(Handle<JSMap> js_map) {
+Maybe<bool> ValueSerializer::WriteJSMap(DirectHandle<JSMap> js_map) {
   // First copy the key-value pairs, since getters could mutate them.
-  Handle<OrderedHashMap> table(OrderedHashMap::cast(js_map->table()), isolate_);
+  DirectHandle<OrderedHashMap> table(OrderedHashMap::cast(js_map->table()), isolate_);
   int length = table->NumberOfElements() * 2;
-  Handle<FixedArray> entries = isolate_->factory()->NewFixedArray(length);
+  DirectHandle<FixedArray> entries = isolate_->factory()->NewFixedArray(length);
   {
     DisallowGarbageCollection no_gc;
     OrderedHashMap raw_table = *table;
@@ -889,11 +889,11 @@ Maybe<bool> ValueSerializer::WriteJSMap(Handle<JSMap> js_map) {
   return ThrowIfOutOfMemory();
 }
 
-Maybe<bool> ValueSerializer::WriteJSSet(Handle<JSSet> js_set) {
+Maybe<bool> ValueSerializer::WriteJSSet(DirectHandle<JSSet> js_set) {
   // First copy the element pointers, since getters could mutate them.
-  Handle<OrderedHashSet> table(OrderedHashSet::cast(js_set->table()), isolate_);
+  DirectHandle<OrderedHashSet> table(OrderedHashSet::cast(js_set->table()), isolate_);
   int length = table->NumberOfElements();
-  Handle<FixedArray> entries = isolate_->factory()->NewFixedArray(length);
+  DirectHandle<FixedArray> entries = isolate_->factory()->NewFixedArray(length);
   {
     DisallowGarbageCollection no_gc;
     OrderedHashSet raw_table = *table;
@@ -921,7 +921,7 @@ Maybe<bool> ValueSerializer::WriteJSSet(Handle<JSSet> js_set) {
 }
 
 Maybe<bool> ValueSerializer::WriteJSArrayBuffer(
-    Handle<JSArrayBuffer> array_buffer) {
+    DirectHandle<JSArrayBuffer> array_buffer) {
   if (array_buffer->is_shared()) {
     if (!delegate_) {
       return ThrowDataCloneError(MessageTemplate::kDataCloneError,
@@ -1012,8 +1012,8 @@ Maybe<bool> ValueSerializer::WriteJSArrayBufferView(JSArrayBufferView view) {
   return ThrowIfOutOfMemory();
 }
 
-Maybe<bool> ValueSerializer::WriteJSError(Handle<JSObject> error) {
-  Handle<Object> stack;
+Maybe<bool> ValueSerializer::WriteJSError(DirectHandle<JSObject> error) {
+  DirectHandle<Object> stack;
   PropertyDescriptor message_desc;
   Maybe<bool> message_found = JSReceiver::GetOwnPropertyDescriptor(
       isolate_, error, isolate_->factory()->message_string(), &message_desc);
@@ -1024,11 +1024,11 @@ Maybe<bool> ValueSerializer::WriteJSError(Handle<JSObject> error) {
 
   WriteTag(SerializationTag::kError);
 
-  Handle<Object> name_object;
+  DirectHandle<Object> name_object;
   if (!JSObject::GetProperty(isolate_, error, "name").ToHandle(&name_object)) {
     return Nothing<bool>();
   }
-  Handle<String> name;
+  DirectHandle<String> name;
   if (!Object::ToString(isolate_, name_object).ToHandle(&name)) {
     return Nothing<bool>();
   }
@@ -1052,7 +1052,7 @@ Maybe<bool> ValueSerializer::WriteJSError(Handle<JSObject> error) {
 
   if (message_found.FromJust() &&
       PropertyDescriptor::IsDataDescriptor(&message_desc)) {
-    Handle<String> message;
+    DirectHandle<String> message;
     if (!Object::ToString(isolate_, message_desc.value()).ToHandle(&message)) {
       return Nothing<bool>();
     }
@@ -1062,7 +1062,7 @@ Maybe<bool> ValueSerializer::WriteJSError(Handle<JSObject> error) {
 
   if (cause_found.FromJust() &&
       PropertyDescriptor::IsDataDescriptor(&cause_desc)) {
-    Handle<Object> cause = cause_desc.value();
+    DirectHandle<Object> cause = cause_desc.value();
     WriteVarint(static_cast<uint8_t>(ErrorTag::kCause));
     if (!WriteObject(cause).FromMaybe(false)) {
       return Nothing<bool>();
@@ -1075,7 +1075,7 @@ Maybe<bool> ValueSerializer::WriteJSError(Handle<JSObject> error) {
   }
   if (IsString(*stack)) {
     WriteVarint(static_cast<uint8_t>(ErrorTag::kStack));
-    WriteString(Handle<String>::cast(stack));
+    WriteString(DirectHandle<String>::cast(stack));
   }
 
   WriteVarint(static_cast<uint8_t>(ErrorTag::kEnd));
@@ -1083,18 +1083,18 @@ Maybe<bool> ValueSerializer::WriteJSError(Handle<JSObject> error) {
 }
 
 Maybe<bool> ValueSerializer::WriteJSSharedStruct(
-    Handle<JSSharedStruct> shared_struct) {
+    DirectHandle<JSSharedStruct> shared_struct) {
   // TODO(v8:12547): Support copying serialization for shared structs as well.
   return WriteSharedObject(shared_struct);
 }
 
 Maybe<bool> ValueSerializer::WriteJSSharedArray(
-    Handle<JSSharedArray> shared_array) {
+    DirectHandle<JSSharedArray> shared_array) {
   return WriteSharedObject(shared_array);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
-Maybe<bool> ValueSerializer::WriteWasmModule(Handle<WasmModuleObject> object) {
+Maybe<bool> ValueSerializer::WriteWasmModule(DirectHandle<WasmModuleObject> object) {
   if (delegate_ == nullptr) {
     return ThrowDataCloneError(MessageTemplate::kDataCloneError, object);
   }
@@ -1103,7 +1103,7 @@ Maybe<bool> ValueSerializer::WriteWasmModule(Handle<WasmModuleObject> object) {
   Maybe<uint32_t> transfer_id = delegate_->GetWasmModuleTransferId(
       reinterpret_cast<v8::Isolate*>(isolate_),
       v8::Local<v8::WasmModuleObject>::Cast(
-          Utils::ToLocal(Handle<JSObject>::cast(object))));
+          Utils::ToLocal(DirectHandle<JSObject>::cast(object), isolate_)));
   RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
   uint32_t id = 0;
   if (transfer_id.To(&id)) {
@@ -1114,7 +1114,7 @@ Maybe<bool> ValueSerializer::WriteWasmModule(Handle<WasmModuleObject> object) {
   return ThrowIfOutOfMemory();
 }
 
-Maybe<bool> ValueSerializer::WriteWasmMemory(Handle<WasmMemoryObject> object) {
+Maybe<bool> ValueSerializer::WriteWasmMemory(DirectHandle<WasmMemoryObject> object) {
   if (!object->array_buffer()->is_shared()) {
     return ThrowDataCloneError(MessageTemplate::kDataCloneError, object);
   }
@@ -1124,11 +1124,11 @@ Maybe<bool> ValueSerializer::WriteWasmMemory(Handle<WasmMemoryObject> object) {
 
   WriteTag(SerializationTag::kWasmMemoryTransfer);
   WriteZigZag<int32_t>(object->maximum_pages());
-  return WriteJSReceiver(Handle<JSReceiver>(object->array_buffer(), isolate_));
+  return WriteJSReceiver(DirectHandle<JSReceiver>(object->array_buffer(), isolate_));
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-Maybe<bool> ValueSerializer::WriteSharedObject(Handle<HeapObject> object) {
+Maybe<bool> ValueSerializer::WriteSharedObject(DirectHandle<HeapObject> object) {
   if (!delegate_ || !isolate_->has_shared_space()) {
     return ThrowDataCloneError(MessageTemplate::kDataCloneError, object);
   }
@@ -1157,7 +1157,7 @@ Maybe<bool> ValueSerializer::WriteSharedObject(Handle<HeapObject> object) {
   return ThrowIfOutOfMemory();
 }
 
-Maybe<bool> ValueSerializer::WriteHostObject(Handle<JSObject> object) {
+Maybe<bool> ValueSerializer::WriteHostObject(DirectHandle<JSObject> object) {
   WriteTag(SerializationTag::kHostObject);
   if (!delegate_) {
     isolate_->Throw(*isolate_->factory()->NewError(
@@ -1166,7 +1166,7 @@ Maybe<bool> ValueSerializer::WriteHostObject(Handle<JSObject> object) {
   }
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   Maybe<bool> result =
-      delegate_->WriteHostObject(v8_isolate, Utils::ToLocal(object));
+      delegate_->WriteHostObject(v8_isolate, Utils::ToLocal(object, isolate_));
   RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
   USE(result);
   DCHECK(!result.IsNothing());
@@ -1175,15 +1175,15 @@ Maybe<bool> ValueSerializer::WriteHostObject(Handle<JSObject> object) {
 }
 
 Maybe<uint32_t> ValueSerializer::WriteJSObjectPropertiesSlow(
-    Handle<JSObject> object, Handle<FixedArray> keys) {
+    DirectHandle<JSObject> object, DirectHandle<FixedArray> keys) {
   uint32_t properties_written = 0;
   int length = keys->length();
   for (int i = 0; i < length; i++) {
-    Handle<Object> key(keys->get(i), isolate_);
+    DirectHandle<Object> key(keys->get(i), isolate_);
 
     PropertyKey lookup_key(isolate_, key);
     LookupIterator it(isolate_, object, lookup_key, LookupIterator::OWN);
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (!Object::GetProperty(&it).ToHandle(&value)) return Nothing<uint32_t>();
 
     // If the property is no longer found, do not serialize it.
@@ -1200,7 +1200,7 @@ Maybe<uint32_t> ValueSerializer::WriteJSObjectPropertiesSlow(
   return Just(properties_written);
 }
 
-Maybe<bool> ValueSerializer::IsHostObject(Handle<JSObject> js_object) {
+Maybe<bool> ValueSerializer::IsHostObject(DirectHandle<JSObject> js_object) {
   if (!has_custom_host_objects_) {
     return Just<bool>(
         JSObject::GetEmbedderFieldCount(js_object->map(isolate_)));
@@ -1209,7 +1209,7 @@ Maybe<bool> ValueSerializer::IsHostObject(Handle<JSObject> js_object) {
 
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   Maybe<bool> result =
-      delegate_->IsHostObject(v8_isolate, Utils::ToLocal(js_object));
+      delegate_->IsHostObject(v8_isolate, Utils::ToLocal(js_object, isolate_));
   RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
   DCHECK(!result.IsNothing());
 
@@ -1231,10 +1231,10 @@ Maybe<bool> ValueSerializer::ThrowDataCloneError(
 }
 
 Maybe<bool> ValueSerializer::ThrowDataCloneError(MessageTemplate index,
-                                                 Handle<Object> arg0) {
-  Handle<String> message = MessageFormatter::Format(isolate_, index, arg0);
+                                                 DirectHandle<Object> arg0) {
+  DirectHandle<String> message = MessageFormatter::Format(isolate_, index, arg0);
   if (delegate_) {
-    delegate_->ThrowDataCloneError(Utils::ToLocal(message));
+    delegate_->ThrowDataCloneError(Utils::ToLocal(message, isolate_));
   } else {
     isolate_->Throw(
         *isolate_->factory()->NewError(isolate_->error_function(), message));
@@ -1268,7 +1268,7 @@ ValueDeserializer::~ValueDeserializer() {
   DCHECK_LE(position_, end_);
   GlobalHandles::Destroy(id_map_.location());
 
-  Handle<Object> transfer_map_handle;
+  ExplicitHandle<Object> transfer_map_handle;
   if (array_buffer_transfer_map_.ToHandle(&transfer_map_handle)) {
     GlobalHandles::Destroy(transfer_map_handle.location());
   }
@@ -1463,14 +1463,14 @@ bool ValueDeserializer::ReadRawBytes(size_t length, const void** data) {
 }
 
 void ValueDeserializer::TransferArrayBuffer(
-    uint32_t transfer_id, Handle<JSArrayBuffer> array_buffer) {
+    uint32_t transfer_id, DirectHandle<JSArrayBuffer> array_buffer) {
   if (array_buffer_transfer_map_.is_null()) {
     array_buffer_transfer_map_ = isolate_->global_handles()->Create(
         *SimpleNumberDictionary::New(isolate_, 0));
   }
-  Handle<SimpleNumberDictionary> dictionary =
+  ExplicitHandle<SimpleNumberDictionary> dictionary =
       array_buffer_transfer_map_.ToHandleChecked();
-  Handle<SimpleNumberDictionary> new_dictionary = SimpleNumberDictionary::Set(
+  ExplicitHandle<SimpleNumberDictionary> new_dictionary = SimpleNumberDictionary::Set(
       isolate_, dictionary, transfer_id, array_buffer);
   if (!new_dictionary.is_identical_to(dictionary)) {
     GlobalHandles::Destroy(dictionary.location());
@@ -1479,14 +1479,14 @@ void ValueDeserializer::TransferArrayBuffer(
   }
 }
 
-MaybeHandle<Object> ValueDeserializer::ReadObjectWrapper() {
+MaybeDirectHandle<Object> ValueDeserializer::ReadObjectWrapper() {
   // We had a bug which produced invalid version 13 data (see
   // crbug.com/1284506). This compatibility mode tries to first read the data
   // normally, and if it fails, and the version is 13, tries to read the broken
   // format.
   const uint8_t* original_position = position_;
   suppress_deserialization_errors_ = true;
-  MaybeHandle<Object> result = ReadObject();
+  MaybeDirectHandle<Object> result = ReadObject();
 
   // The deserialization code doesn't throw errors for invalid data. It throws
   // errors for stack overflows, though, and in that case we won't retry.
@@ -1505,21 +1505,21 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectWrapper() {
   return result;
 }
 
-MaybeHandle<Object> ValueDeserializer::ReadObject() {
+MaybeDirectHandle<Object> ValueDeserializer::ReadObject() {
   DisallowJavascriptExecution no_js(isolate_);
   // If we are at the end of the stack, abort. This function may recurse.
-  STACK_CHECK(isolate_, MaybeHandle<Object>());
+  STACK_CHECK(isolate_, MaybeDirectHandle<Object>());
 
-  MaybeHandle<Object> result = ReadObjectInternal();
+  MaybeDirectHandle<Object> result = ReadObjectInternal();
 
   // ArrayBufferView is special in that it consumes the value before it, even
   // after format version 0.
-  Handle<Object> object;
+  DirectHandle<Object> object;
   SerializationTag tag;
   if (result.ToHandle(&object) && V8_UNLIKELY(IsJSArrayBuffer(*object)) &&
       PeekTag().To(&tag) && tag == SerializationTag::kArrayBufferView) {
     ConsumeTag(SerializationTag::kArrayBufferView);
-    result = ReadJSArrayBufferView(Handle<JSArrayBuffer>::cast(object));
+    result = ReadJSArrayBufferView(DirectHandle<JSArrayBuffer>::cast(object));
   }
 
   if (result.is_null() && !suppress_deserialization_errors_ &&
@@ -1537,13 +1537,13 @@ MaybeHandle<Object> ValueDeserializer::ReadObject() {
   return result;
 }
 
-MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
+MaybeDirectHandle<Object> ValueDeserializer::ReadObjectInternal() {
   SerializationTag tag;
-  if (!ReadTag().To(&tag)) return MaybeHandle<Object>();
+  if (!ReadTag().To(&tag)) return MaybeDirectHandle<Object>();
   switch (tag) {
     case SerializationTag::kVerifyObjectCount:
       // Read the count and ignore it.
-      if (ReadVarint<uint32_t>().IsNothing()) return MaybeHandle<Object>();
+      if (ReadVarint<uint32_t>().IsNothing()) return MaybeDirectHandle<Object>();
       return ReadObject();
     case SerializationTag::kUndefined:
       return isolate_->factory()->undefined_value();
@@ -1555,17 +1555,17 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       return isolate_->factory()->false_value();
     case SerializationTag::kInt32: {
       Maybe<int32_t> number = ReadZigZag<int32_t>();
-      if (number.IsNothing()) return MaybeHandle<Object>();
+      if (number.IsNothing()) return MaybeDirectHandle<Object>();
       return isolate_->factory()->NewNumberFromInt(number.FromJust());
     }
     case SerializationTag::kUint32: {
       Maybe<uint32_t> number = ReadVarint<uint32_t>();
-      if (number.IsNothing()) return MaybeHandle<Object>();
+      if (number.IsNothing()) return MaybeDirectHandle<Object>();
       return isolate_->factory()->NewNumberFromUint(number.FromJust());
     }
     case SerializationTag::kDouble: {
       Maybe<double> number = ReadDouble();
-      if (number.IsNothing()) return MaybeHandle<Object>();
+      if (number.IsNothing()) return MaybeDirectHandle<Object>();
       return isolate_->factory()->NewNumber(number.FromJust());
     }
     case SerializationTag::kBigInt:
@@ -1578,7 +1578,7 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       return ReadTwoByteString();
     case SerializationTag::kObjectReference: {
       uint32_t id;
-      if (!ReadVarint<uint32_t>().To(&id)) return MaybeHandle<Object>();
+      if (!ReadVarint<uint32_t>().To(&id)) return MaybeDirectHandle<Object>();
       return GetObjectWithID(id);
     }
     case SerializationTag::kBeginJSObject:
@@ -1641,31 +1641,31 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
         position_--;
         return ReadHostObject();
       }
-      return MaybeHandle<Object>();
+      return MaybeDirectHandle<Object>();
   }
 }
 
-MaybeHandle<String> ValueDeserializer::ReadString() {
+MaybeDirectHandle<String> ValueDeserializer::ReadString() {
   if (version_ < 12) return ReadUtf8String();
-  Handle<Object> object;
+  DirectHandle<Object> object;
   if (!ReadObject().ToHandle(&object) || !IsString(*object, isolate_)) {
-    return MaybeHandle<String>();
+    return MaybeDirectHandle<String>();
   }
-  return Handle<String>::cast(object);
+  return DirectHandle<String>::cast(object);
 }
 
-MaybeHandle<BigInt> ValueDeserializer::ReadBigInt() {
+MaybeDirectHandle<BigInt> ValueDeserializer::ReadBigInt() {
   uint32_t bitfield;
-  if (!ReadVarint<uint32_t>().To(&bitfield)) return MaybeHandle<BigInt>();
+  if (!ReadVarint<uint32_t>().To(&bitfield)) return MaybeDirectHandle<BigInt>();
   int bytelength = BigInt::DigitsByteLengthForBitfield(bitfield);
   base::Vector<const uint8_t> digits_storage;
   if (!ReadRawBytes(bytelength).To(&digits_storage)) {
-    return MaybeHandle<BigInt>();
+    return MaybeDirectHandle<BigInt>();
   }
   return BigInt::FromSerializedDigits(isolate_, bitfield, digits_storage);
 }
 
-MaybeHandle<String> ValueDeserializer::ReadUtf8String(
+MaybeDirectHandle<String> ValueDeserializer::ReadUtf8String(
     AllocationType allocation) {
   uint32_t utf8_length;
   if (!ReadVarint<uint32_t>().To(&utf8_length)) return {};
@@ -1676,7 +1676,7 @@ MaybeHandle<String> ValueDeserializer::ReadUtf8String(
       base::Vector<const char>::cast(utf8_bytes), allocation);
 }
 
-MaybeHandle<String> ValueDeserializer::ReadOneByteString(
+MaybeDirectHandle<String> ValueDeserializer::ReadOneByteString(
     AllocationType allocation) {
   uint32_t byte_length;
   base::Vector<const uint8_t> bytes;
@@ -1686,7 +1686,7 @@ MaybeHandle<String> ValueDeserializer::ReadOneByteString(
   return isolate_->factory()->NewStringFromOneByte(bytes, allocation);
 }
 
-MaybeHandle<String> ValueDeserializer::ReadTwoByteString(
+MaybeDirectHandle<String> ValueDeserializer::ReadTwoByteString(
     AllocationType allocation) {
   uint32_t byte_length;
   base::Vector<const uint8_t> bytes;
@@ -1694,17 +1694,17 @@ MaybeHandle<String> ValueDeserializer::ReadTwoByteString(
   // byte_length is checked in ReadRawBytes.
   if (byte_length % sizeof(base::uc16) != 0 ||
       !ReadRawBytes(byte_length).To(&bytes)) {
-    return MaybeHandle<String>();
+    return MaybeDirectHandle<String>();
   }
 
   // Allocate an uninitialized string so that we can do a raw memcpy into the
   // string on the heap (regardless of alignment).
   if (byte_length == 0) return isolate_->factory()->empty_string();
-  Handle<SeqTwoByteString> string;
+  DirectHandle<SeqTwoByteString> string;
   if (!isolate_->factory()
            ->NewRawTwoByteString(byte_length / sizeof(base::uc16), allocation)
            .ToHandle(&string)) {
-    return MaybeHandle<String>();
+    return MaybeDirectHandle<String>();
   }
 
   // Copy the bytes directly into the new string.
@@ -1714,7 +1714,7 @@ MaybeHandle<String> ValueDeserializer::ReadTwoByteString(
   return string;
 }
 
-bool ValueDeserializer::ReadExpectedString(Handle<String> expected) {
+bool ValueDeserializer::ReadExpectedString(DirectHandle<String> expected) {
   DisallowGarbageCollection no_gc;
   // In the case of failure, the position in the stream is reset.
   const uint8_t* original_position = position_;
@@ -1765,9 +1765,9 @@ bool ValueDeserializer::ReadExpectedString(Handle<String> expected) {
   return false;
 }
 
-MaybeHandle<JSObject> ValueDeserializer::ReadJSObject() {
+MaybeDirectHandle<JSObject> ValueDeserializer::ReadJSObject() {
   // If we are at the end of the stack, abort. This function may recurse.
-  STACK_CHECK(isolate_, MaybeHandle<JSObject>());
+  STACK_CHECK(isolate_, MaybeDirectHandle<JSObject>());
 
   uint32_t id = next_id_++;
   HandleScope scope(isolate_);
@@ -1781,25 +1781,25 @@ MaybeHandle<JSObject> ValueDeserializer::ReadJSObject() {
            .To(&num_properties) ||
       !ReadVarint<uint32_t>().To(&expected_num_properties) ||
       num_properties != expected_num_properties) {
-    return MaybeHandle<JSObject>();
+    return MaybeDirectHandle<JSObject>();
   }
 
   DCHECK(HasObjectWithID(id));
   return scope.CloseAndEscape(object);
 }
 
-MaybeHandle<JSArray> ValueDeserializer::ReadSparseJSArray() {
+MaybeDirectHandle<JSArray> ValueDeserializer::ReadSparseJSArray() {
   // If we are at the end of the stack, abort. This function may recurse.
-  STACK_CHECK(isolate_, MaybeHandle<JSArray>());
+  STACK_CHECK(isolate_, MaybeDirectHandle<JSArray>());
 
   uint32_t length;
-  if (!ReadVarint<uint32_t>().To(&length)) return MaybeHandle<JSArray>();
+  if (!ReadVarint<uint32_t>().To(&length)) return MaybeDirectHandle<JSArray>();
 
   uint32_t id = next_id_++;
   HandleScope scope(isolate_);
   Handle<JSArray> array =
       isolate_->factory()->NewJSArray(0, TERMINAL_FAST_ELEMENTS_KIND);
-  MAYBE_RETURN(JSArray::SetLength(array, length), MaybeHandle<JSArray>());
+  MAYBE_RETURN(JSArray::SetLength(array, length), MaybeDirectHandle<JSArray>());
   AddObjectWithID(id, array);
 
   uint32_t num_properties;
@@ -1810,16 +1810,16 @@ MaybeHandle<JSArray> ValueDeserializer::ReadSparseJSArray() {
       !ReadVarint<uint32_t>().To(&expected_num_properties) ||
       !ReadVarint<uint32_t>().To(&expected_length) ||
       num_properties != expected_num_properties || length != expected_length) {
-    return MaybeHandle<JSArray>();
+    return MaybeDirectHandle<JSArray>();
   }
 
   DCHECK(HasObjectWithID(id));
   return scope.CloseAndEscape(array);
 }
 
-MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
+MaybeDirectHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
   // If we are at the end of the stack, abort. This function may recurse.
-  STACK_CHECK(isolate_, MaybeHandle<JSArray>());
+  STACK_CHECK(isolate_, MaybeDirectHandle<JSArray>());
 
   // We shouldn't permit an array larger than the biggest we can request from
   // V8. As an additional sanity check, since each entry will take at least one
@@ -1828,7 +1828,7 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
   if (!ReadVarint<uint32_t>().To(&length) ||
       length > static_cast<uint32_t>(FixedArray::kMaxLength) ||
       length > static_cast<size_t>(end_ - position_)) {
-    return MaybeHandle<JSArray>();
+    return MaybeDirectHandle<JSArray>();
   }
 
   uint32_t id = next_id_++;
@@ -1838,7 +1838,7 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
       ArrayStorageAllocationMode::INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE);
   AddObjectWithID(id, array);
 
-  Handle<FixedArray> elements(FixedArray::cast(array->elements()), isolate_);
+  DirectHandle<FixedArray> elements(FixedArray::cast(array->elements()), isolate_);
   auto elements_length = static_cast<uint32_t>(elements->length());
   for (uint32_t i = 0; i < length; i++) {
     SerializationTag tag;
@@ -1847,8 +1847,8 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
       continue;
     }
 
-    Handle<Object> element;
-    if (!ReadObject().ToHandle(&element)) return MaybeHandle<JSArray>();
+    DirectHandle<Object> element;
+    if (!ReadObject().ToHandle(&element)) return MaybeDirectHandle<JSArray>();
 
     // Serialization versions less than 11 encode the hole the same as
     // undefined. For consistency with previous behavior, store these as the
@@ -1856,7 +1856,7 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
     if (version_ < 11 && IsUndefined(*element, isolate_)) continue;
 
     // Safety check.
-    if (i >= elements_length) return MaybeHandle<JSArray>();
+    if (i >= elements_length) return MaybeDirectHandle<JSArray>();
 
     elements->set(i, *element);
   }
@@ -1869,64 +1869,64 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
       !ReadVarint<uint32_t>().To(&expected_num_properties) ||
       !ReadVarint<uint32_t>().To(&expected_length) ||
       num_properties != expected_num_properties || length != expected_length) {
-    return MaybeHandle<JSArray>();
+    return MaybeDirectHandle<JSArray>();
   }
 
   DCHECK(HasObjectWithID(id));
   return scope.CloseAndEscape(array);
 }
 
-MaybeHandle<JSDate> ValueDeserializer::ReadJSDate() {
+MaybeDirectHandle<JSDate> ValueDeserializer::ReadJSDate() {
   double value;
-  if (!ReadDouble().To(&value)) return MaybeHandle<JSDate>();
+  if (!ReadDouble().To(&value)) return MaybeDirectHandle<JSDate>();
   uint32_t id = next_id_++;
-  Handle<JSDate> date;
+  DirectHandle<JSDate> date;
   if (!JSDate::New(isolate_->date_function(), isolate_->date_function(), value)
            .ToHandle(&date)) {
-    return MaybeHandle<JSDate>();
+    return MaybeDirectHandle<JSDate>();
   }
   AddObjectWithID(id, date);
   return date;
 }
 
-MaybeHandle<JSPrimitiveWrapper> ValueDeserializer::ReadJSPrimitiveWrapper(
+MaybeDirectHandle<JSPrimitiveWrapper> ValueDeserializer::ReadJSPrimitiveWrapper(
     SerializationTag tag) {
   uint32_t id = next_id_++;
-  Handle<JSPrimitiveWrapper> value;
+  DirectHandle<JSPrimitiveWrapper> value;
   switch (tag) {
     case SerializationTag::kTrueObject:
-      value = Handle<JSPrimitiveWrapper>::cast(
+      value = DirectHandle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->boolean_function()));
       value->set_value(ReadOnlyRoots(isolate_).true_value());
       break;
     case SerializationTag::kFalseObject:
-      value = Handle<JSPrimitiveWrapper>::cast(
+      value = DirectHandle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->boolean_function()));
       value->set_value(ReadOnlyRoots(isolate_).false_value());
       break;
     case SerializationTag::kNumberObject: {
       double number;
-      if (!ReadDouble().To(&number)) return MaybeHandle<JSPrimitiveWrapper>();
-      value = Handle<JSPrimitiveWrapper>::cast(
+      if (!ReadDouble().To(&number)) return MaybeDirectHandle<JSPrimitiveWrapper>();
+      value = DirectHandle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->number_function()));
-      Handle<Object> number_object = isolate_->factory()->NewNumber(number);
+      DirectHandle<Object> number_object = isolate_->factory()->NewNumber(number);
       value->set_value(*number_object);
       break;
     }
     case SerializationTag::kBigIntObject: {
-      Handle<BigInt> bigint;
+      DirectHandle<BigInt> bigint;
       if (!ReadBigInt().ToHandle(&bigint))
-        return MaybeHandle<JSPrimitiveWrapper>();
-      value = Handle<JSPrimitiveWrapper>::cast(
+        return MaybeDirectHandle<JSPrimitiveWrapper>();
+      value = DirectHandle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->bigint_function()));
       value->set_value(*bigint);
       break;
     }
     case SerializationTag::kStringObject: {
-      Handle<String> string;
+      DirectHandle<String> string;
       if (!ReadString().ToHandle(&string))
-        return MaybeHandle<JSPrimitiveWrapper>();
-      value = Handle<JSPrimitiveWrapper>::cast(
+        return MaybeDirectHandle<JSPrimitiveWrapper>();
+      value = DirectHandle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->string_function()));
       value->set_value(*string);
       break;
@@ -1938,14 +1938,14 @@ MaybeHandle<JSPrimitiveWrapper> ValueDeserializer::ReadJSPrimitiveWrapper(
   return value;
 }
 
-MaybeHandle<JSRegExp> ValueDeserializer::ReadJSRegExp() {
+MaybeDirectHandle<JSRegExp> ValueDeserializer::ReadJSRegExp() {
   uint32_t id = next_id_++;
-  Handle<String> pattern;
+  DirectHandle<String> pattern;
   uint32_t raw_flags;
-  Handle<JSRegExp> regexp;
+  DirectHandle<JSRegExp> regexp;
   if (!ReadString().ToHandle(&pattern) ||
       !ReadVarint<uint32_t>().To(&raw_flags)) {
-    return MaybeHandle<JSRegExp>();
+    return MaybeDirectHandle<JSRegExp>();
   }
 
   // Ensure the deserialized flags are valid.
@@ -1957,27 +1957,27 @@ MaybeHandle<JSRegExp> ValueDeserializer::ReadJSRegExp() {
   if ((raw_flags & bad_flags_mask) ||
       !JSRegExp::New(isolate_, pattern, static_cast<JSRegExp::Flags>(raw_flags))
            .ToHandle(&regexp)) {
-    return MaybeHandle<JSRegExp>();
+    return MaybeDirectHandle<JSRegExp>();
   }
 
   AddObjectWithID(id, regexp);
   return regexp;
 }
 
-MaybeHandle<JSMap> ValueDeserializer::ReadJSMap() {
+MaybeDirectHandle<JSMap> ValueDeserializer::ReadJSMap() {
   // If we are at the end of the stack, abort. This function may recurse.
-  STACK_CHECK(isolate_, MaybeHandle<JSMap>());
+  STACK_CHECK(isolate_, MaybeDirectHandle<JSMap>());
 
   HandleScope scope(isolate_);
   uint32_t id = next_id_++;
   Handle<JSMap> map = isolate_->factory()->NewJSMap();
   AddObjectWithID(id, map);
 
-  Handle<JSFunction> map_set = isolate_->map_set();
+  DirectHandle<JSFunction> map_set = isolate_->map_set();
   uint32_t length = 0;
   while (true) {
     SerializationTag tag;
-    if (!PeekTag().To(&tag)) return MaybeHandle<JSMap>();
+    if (!PeekTag().To(&tag)) return MaybeDirectHandle<JSMap>();
     if (tag == SerializationTag::kEndJSMap) {
       ConsumeTag(SerializationTag::kEndJSMap);
       break;
@@ -1985,13 +1985,13 @@ MaybeHandle<JSMap> ValueDeserializer::ReadJSMap() {
 
     Handle<Object> argv[2];
     if (!ReadObject().ToHandle(&argv[0]) || !ReadObject().ToHandle(&argv[1])) {
-      return MaybeHandle<JSMap>();
+      return MaybeDirectHandle<JSMap>();
     }
 
     AllowJavascriptExecution allow_js(isolate_);
     if (Execution::Call(isolate_, map_set, map, arraysize(argv), argv)
             .is_null()) {
-      return MaybeHandle<JSMap>();
+      return MaybeDirectHandle<JSMap>();
     }
     length += 2;
   }
@@ -1999,37 +1999,37 @@ MaybeHandle<JSMap> ValueDeserializer::ReadJSMap() {
   uint32_t expected_length;
   if (!ReadVarint<uint32_t>().To(&expected_length) ||
       length != expected_length) {
-    return MaybeHandle<JSMap>();
+    return MaybeDirectHandle<JSMap>();
   }
   DCHECK(HasObjectWithID(id));
   return scope.CloseAndEscape(map);
 }
 
-MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
+MaybeDirectHandle<JSSet> ValueDeserializer::ReadJSSet() {
   // If we are at the end of the stack, abort. This function may recurse.
-  STACK_CHECK(isolate_, MaybeHandle<JSSet>());
+  STACK_CHECK(isolate_, MaybeDirectHandle<JSSet>());
 
   HandleScope scope(isolate_);
   uint32_t id = next_id_++;
   Handle<JSSet> set = isolate_->factory()->NewJSSet();
   AddObjectWithID(id, set);
-  Handle<JSFunction> set_add = isolate_->set_add();
+  DirectHandle<JSFunction> set_add = isolate_->set_add();
   uint32_t length = 0;
   while (true) {
     SerializationTag tag;
-    if (!PeekTag().To(&tag)) return MaybeHandle<JSSet>();
+    if (!PeekTag().To(&tag)) return MaybeDirectHandle<JSSet>();
     if (tag == SerializationTag::kEndJSSet) {
       ConsumeTag(SerializationTag::kEndJSSet);
       break;
     }
 
     Handle<Object> argv[1];
-    if (!ReadObject().ToHandle(&argv[0])) return MaybeHandle<JSSet>();
+    if (!ReadObject().ToHandle(&argv[0])) return MaybeDirectHandle<JSSet>();
 
     AllowJavascriptExecution allow_js(isolate_);
     if (Execution::Call(isolate_, set_add, set, arraysize(argv), argv)
             .is_null()) {
-      return MaybeHandle<JSSet>();
+      return MaybeDirectHandle<JSSet>();
     }
     length++;
   }
@@ -2037,13 +2037,13 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
   uint32_t expected_length;
   if (!ReadVarint<uint32_t>().To(&expected_length) ||
       length != expected_length) {
-    return MaybeHandle<JSSet>();
+    return MaybeDirectHandle<JSSet>();
   }
   DCHECK(HasObjectWithID(id));
   return scope.CloseAndEscape(set);
 }
 
-MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
+MaybeDirectHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
     bool is_shared, bool is_resizable) {
   uint32_t id = next_id_++;
   if (is_shared) {
@@ -2055,24 +2055,24 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
                  reinterpret_cast<v8::Isolate*>(isolate_), clone_id)
              .ToLocal(&sab_value)) {
       RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSArrayBuffer);
-      return MaybeHandle<JSArrayBuffer>();
+      return MaybeDirectHandle<JSArrayBuffer>();
     }
-    Handle<JSArrayBuffer> array_buffer = Utils::OpenHandle(*sab_value);
+    DirectHandle<JSArrayBuffer> array_buffer = Utils::OpenHandle(*sab_value);
     DCHECK_EQ(is_shared, array_buffer->is_shared());
     AddObjectWithID(id, array_buffer);
     return array_buffer;
   }
   uint32_t byte_length;
   if (!ReadVarint<uint32_t>().To(&byte_length)) {
-    return MaybeHandle<JSArrayBuffer>();
+    return MaybeDirectHandle<JSArrayBuffer>();
   }
   uint32_t max_byte_length = byte_length;
   if (is_resizable) {
     if (!ReadVarint<uint32_t>().To(&max_byte_length)) {
-      return MaybeHandle<JSArrayBuffer>();
+      return MaybeDirectHandle<JSArrayBuffer>();
     }
     if (byte_length > max_byte_length) {
-      return MaybeHandle<JSArrayBuffer>();
+      return MaybeDirectHandle<JSArrayBuffer>();
     }
     if (!v8_flags.harmony_rab_gsab) {
       // Disable resizability. This ensures that no resizable buffers are
@@ -2083,15 +2083,15 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
     }
   }
   if (byte_length > static_cast<size_t>(end_ - position_)) {
-    return MaybeHandle<JSArrayBuffer>();
+    return MaybeDirectHandle<JSArrayBuffer>();
   }
-  MaybeHandle<JSArrayBuffer> result =
+  MaybeDirectHandle<JSArrayBuffer> result =
       isolate_->factory()->NewJSArrayBufferAndBackingStore(
           byte_length, max_byte_length, InitializedFlag::kUninitialized,
           is_resizable ? ResizableFlag::kResizable
                        : ResizableFlag::kNotResizable);
 
-  Handle<JSArrayBuffer> array_buffer;
+  DirectHandle<JSArrayBuffer> array_buffer;
   if (!result.ToHandle(&array_buffer)) return result;
 
   if (byte_length > 0) {
@@ -2102,26 +2102,26 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
   return array_buffer;
 }
 
-MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadTransferredJSArrayBuffer() {
+MaybeDirectHandle<JSArrayBuffer> ValueDeserializer::ReadTransferredJSArrayBuffer() {
   uint32_t id = next_id_++;
   uint32_t transfer_id;
-  Handle<SimpleNumberDictionary> transfer_map;
+  DirectHandle<SimpleNumberDictionary> transfer_map;
   if (!ReadVarint<uint32_t>().To(&transfer_id) ||
       !array_buffer_transfer_map_.ToHandle(&transfer_map)) {
-    return MaybeHandle<JSArrayBuffer>();
+    return MaybeDirectHandle<JSArrayBuffer>();
   }
   InternalIndex index = transfer_map->FindEntry(isolate_, transfer_id);
   if (index.is_not_found()) {
-    return MaybeHandle<JSArrayBuffer>();
+    return MaybeDirectHandle<JSArrayBuffer>();
   }
-  Handle<JSArrayBuffer> array_buffer(
+  DirectHandle<JSArrayBuffer> array_buffer(
       JSArrayBuffer::cast(transfer_map->ValueAt(index)), isolate_);
   AddObjectWithID(id, array_buffer);
   return array_buffer;
 }
 
-MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
-    Handle<JSArrayBuffer> buffer) {
+MaybeDirectHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
+    DirectHandle<JSArrayBuffer> buffer) {
   uint32_t buffer_byte_length = static_cast<uint32_t>(buffer->GetByteLength());
   uint8_t tag = 0;
   uint32_t byte_offset = 0;
@@ -2132,11 +2132,11 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
       !ReadVarint<uint32_t>().To(&byte_length) ||
       byte_offset > buffer_byte_length ||
       byte_length > buffer_byte_length - byte_offset) {
-    return MaybeHandle<JSArrayBufferView>();
+    return MaybeDirectHandle<JSArrayBufferView>();
   }
   const bool should_read_flags = version_ >= 14 || version_13_broken_data_mode_;
   if (should_read_flags && !ReadVarint<uint32_t>().To(&flags)) {
-    return MaybeHandle<JSArrayBufferView>();
+    return MaybeDirectHandle<JSArrayBufferView>();
   }
   uint32_t id = next_id_++;
   ExternalArrayType external_array_type = kExternalInt8Array;
@@ -2148,9 +2148,9 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
       bool is_backed_by_rab = false;
       if (!ValidateJSArrayBufferViewFlags(*buffer, flags, is_length_tracking,
                                           is_backed_by_rab)) {
-        return MaybeHandle<JSArrayBufferView>();
+        return MaybeDirectHandle<JSArrayBufferView>();
       }
-      Handle<JSDataViewOrRabGsabDataView> data_view =
+      DirectHandle<JSDataViewOrRabGsabDataView> data_view =
           isolate_->factory()->NewJSDataViewOrRabGsabDataView(
               buffer, byte_offset, byte_length, is_length_tracking);
       CHECK_EQ(is_backed_by_rab, data_view->is_backed_by_rab());
@@ -2168,15 +2168,15 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
   }
   if (element_size == 0 || byte_offset % element_size != 0 ||
       byte_length % element_size != 0) {
-    return MaybeHandle<JSArrayBufferView>();
+    return MaybeDirectHandle<JSArrayBufferView>();
   }
   bool is_length_tracking = false;
   bool is_backed_by_rab = false;
   if (!ValidateJSArrayBufferViewFlags(*buffer, flags, is_length_tracking,
                                       is_backed_by_rab)) {
-    return MaybeHandle<JSArrayBufferView>();
+    return MaybeDirectHandle<JSArrayBufferView>();
   }
-  Handle<JSTypedArray> typed_array = isolate_->factory()->NewJSTypedArray(
+  DirectHandle<JSTypedArray> typed_array = isolate_->factory()->NewJSTypedArray(
       external_array_type, buffer, byte_offset, byte_length / element_size,
       is_length_tracking);
   CHECK_EQ(is_length_tracking, typed_array->is_length_tracking());
@@ -2222,20 +2222,20 @@ bool ValueDeserializer::ValidateJSArrayBufferViewFlags(
   return true;
 }
 
-MaybeHandle<Object> ValueDeserializer::ReadJSError() {
+MaybeDirectHandle<Object> ValueDeserializer::ReadJSError() {
   uint32_t id = next_id_++;
 
-  Handle<Object> message = isolate_->factory()->undefined_value();
-  Handle<Object> options = isolate_->factory()->undefined_value();
-  Handle<Object> stack = isolate_->factory()->undefined_value();
-  Handle<Object> no_caller;
+  DirectHandle<Object> message = isolate_->factory()->undefined_value();
+  DirectHandle<Object> options = isolate_->factory()->undefined_value();
+  DirectHandle<Object> stack = isolate_->factory()->undefined_value();
+  DirectHandle<Object> no_caller;
   auto constructor = isolate_->error_function();
   bool done = false;
 
   while (!done) {
     uint8_t tag;
     if (!ReadVarint<uint8_t>().To(&tag)) {
-      return MaybeHandle<JSObject>();
+      return MaybeDirectHandle<JSObject>();
     }
     switch (static_cast<ErrorTag>(tag)) {
       case ErrorTag::kEvalErrorPrototype:
@@ -2257,31 +2257,31 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
         constructor = isolate_->uri_error_function();
         break;
       case ErrorTag::kMessage: {
-        Handle<String> message_string;
+        DirectHandle<String> message_string;
         if (!ReadString().ToHandle(&message_string)) {
-          return MaybeHandle<JSObject>();
+          return MaybeDirectHandle<JSObject>();
         }
         message = message_string;
         break;
       }
       case ErrorTag::kCause: {
-        Handle<Object> cause;
+        DirectHandle<Object> cause;
         if (!ReadObject().ToHandle(&cause)) {
-          return MaybeHandle<JSObject>();
+          return MaybeDirectHandle<JSObject>();
         }
         options = isolate_->factory()->NewJSObject(isolate_->object_function());
         if (JSObject::DefinePropertyOrElementIgnoreAttributes(
-                Handle<JSObject>::cast(options),
+                DirectHandle<JSObject>::cast(options),
                 isolate_->factory()->cause_string(), cause, DONT_ENUM)
                 .is_null()) {
-          return MaybeHandle<JSObject>();
+          return MaybeDirectHandle<JSObject>();
         }
         break;
       }
       case ErrorTag::kStack: {
-        Handle<String> stack_string;
+        DirectHandle<String> stack_string;
         if (!ReadString().ToHandle(&stack_string)) {
-          return MaybeHandle<JSObject>();
+          return MaybeDirectHandle<JSObject>();
         }
         stack = stack_string;
         break;
@@ -2290,16 +2290,16 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
         done = true;
         break;
       default:
-        return MaybeHandle<JSObject>();
+        return MaybeDirectHandle<JSObject>();
     }
   }
 
-  Handle<JSObject> error;
+  DirectHandle<JSObject> error;
   if (!ErrorUtils::Construct(isolate_, constructor, constructor, message,
                              options, SKIP_NONE, no_caller,
                              ErrorUtils::StackTraceCollection::kDisabled)
            .ToHandle(&error)) {
-    return MaybeHandle<Object>();
+    return MaybeDirectHandle<Object>();
   }
 
   ErrorUtils::SetFormattedStack(isolate_, error, stack);
@@ -2308,7 +2308,7 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
 }
 
 #if V8_ENABLE_WEBASSEMBLY
-MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
+MaybeDirectHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
   uint32_t transfer_id = 0;
   Local<Value> module_value;
   if (!ReadVarint<uint32_t>().To(&transfer_id) || delegate_ == nullptr ||
@@ -2317,30 +2317,30 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
                                  transfer_id)
            .ToLocal(&module_value)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSObject);
-    return MaybeHandle<JSObject>();
+    return MaybeDirectHandle<JSObject>();
   }
   uint32_t id = next_id_++;
-  Handle<JSObject> module =
-      Handle<JSObject>::cast(Utils::OpenHandle(*module_value));
+  DirectHandle<JSObject> module =
+      DirectHandle<JSObject>::cast(Utils::OpenHandle(*module_value));
   AddObjectWithID(id, module);
   return module;
 }
 
-MaybeHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
+MaybeDirectHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
   uint32_t id = next_id_++;
 
   int32_t maximum_pages;
   if (!ReadZigZag<int32_t>().To(&maximum_pages)) return {};
 
-  Handle<Object> buffer_object;
+  DirectHandle<Object> buffer_object;
   if (!ReadObject().ToHandle(&buffer_object)) return {};
   if (!IsJSArrayBuffer(*buffer_object)) return {};
 
-  Handle<JSArrayBuffer> buffer = Handle<JSArrayBuffer>::cast(buffer_object);
+  DirectHandle<JSArrayBuffer> buffer = DirectHandle<JSArrayBuffer>::cast(buffer_object);
   if (!buffer->is_shared()) return {};
 
   // TODO(14075): Fix postmessaging of memory64 memories.
-  Handle<WasmMemoryObject> result = WasmMemoryObject::New(
+  DirectHandle<WasmMemoryObject> result = WasmMemoryObject::New(
       isolate_, buffer, maximum_pages, WasmMemoryFlag::kWasmMemory32);
 
   AddObjectWithID(id, result);
@@ -2362,19 +2362,19 @@ void ThrowDeserializationExceptionIfNonePending(Isolate* isolate) {
 
 }  // namespace
 
-MaybeHandle<HeapObject> ValueDeserializer::ReadSharedObject() {
-  STACK_CHECK(isolate_, MaybeHandle<HeapObject>());
+MaybeDirectHandle<HeapObject> ValueDeserializer::ReadSharedObject() {
+  STACK_CHECK(isolate_, MaybeDirectHandle<HeapObject>());
   DCHECK_GE(version_, 15);
 
   uint32_t shared_object_id;
   if (!ReadVarint<uint32_t>().To(&shared_object_id)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, HeapObject);
-    return MaybeHandle<HeapObject>();
+    return MaybeDirectHandle<HeapObject>();
   }
 
   if (!delegate_) {
     ThrowDeserializationExceptionIfNonePending(isolate_);
-    return MaybeHandle<HeapObject>();
+    return MaybeDirectHandle<HeapObject>();
   }
 
   if (shared_object_conveyor_ == nullptr) {
@@ -2382,37 +2382,37 @@ MaybeHandle<HeapObject> ValueDeserializer::ReadSharedObject() {
         reinterpret_cast<v8::Isolate*>(isolate_));
     if (!conveyor) {
       RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, HeapObject);
-      return MaybeHandle<HeapObject>();
+      return MaybeDirectHandle<HeapObject>();
     }
     shared_object_conveyor_ = conveyor->private_.get();
   }
 
-  Handle<HeapObject> shared_object(
+  DirectHandle<HeapObject> shared_object(
       shared_object_conveyor_->GetPersisted(shared_object_id), isolate_);
   DCHECK(IsShared(*shared_object));
   return shared_object;
 }
 
-MaybeHandle<JSObject> ValueDeserializer::ReadHostObject() {
-  if (!delegate_) return MaybeHandle<JSObject>();
-  STACK_CHECK(isolate_, MaybeHandle<JSObject>());
+MaybeDirectHandle<JSObject> ValueDeserializer::ReadHostObject() {
+  if (!delegate_) return MaybeDirectHandle<JSObject>();
+  STACK_CHECK(isolate_, MaybeDirectHandle<JSObject>());
   uint32_t id = next_id_++;
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   v8::Local<v8::Object> object;
   if (!delegate_->ReadHostObject(v8_isolate).ToLocal(&object)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSObject);
-    return MaybeHandle<JSObject>();
+    return MaybeDirectHandle<JSObject>();
   }
-  Handle<JSObject> js_object =
-      Handle<JSObject>::cast(Utils::OpenHandle(*object));
+  DirectHandle<JSObject> js_object =
+      DirectHandle<JSObject>::cast(Utils::OpenHandle(*object));
   AddObjectWithID(id, js_object);
   return js_object;
 }
 
 // Copies a vector of property values into an object, given the map that should
 // be used.
-static void CommitProperties(Handle<JSObject> object, Handle<Map> map,
-                             const std::vector<Handle<Object>>& properties) {
+static void CommitProperties(DirectHandle<JSObject> object, DirectHandle<Map> map,
+                             const std::vector<ExplicitHandle<Object>>& properties) {
   JSObject::AllocateStorageForMap(object, map);
   DCHECK(!object->map()->is_dictionary_map());
 
@@ -2433,17 +2433,17 @@ static bool IsValidObjectKey(Object value, Isolate* isolate) {
 }
 
 Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
-    Handle<JSObject> object, SerializationTag end_tag,
+    DirectHandle<JSObject> object, SerializationTag end_tag,
     bool can_use_transitions) {
   uint32_t num_properties = 0;
 
   // Fast path (following map transitions).
   if (can_use_transitions) {
     bool transitioning = true;
-    Handle<Map> map(object->map(), isolate_);
+    DirectHandle<Map> map(object->map(), isolate_);
     DCHECK(!map->is_dictionary_map());
     DCHECK_EQ(0, map->instance_descriptors(isolate_)->number_of_descriptors());
-    std::vector<Handle<Object>> properties;
+    std::vector<ExplicitHandle<Object>> properties;
     properties.reserve(8);
 
     while (transitioning) {
@@ -2460,9 +2460,9 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
       // Determine the key to be used and the target map to transition to, if
       // possible. Transitioning may abort if the key is not a string, or if no
       // transition was found.
-      Handle<Object> key;
-      Handle<Map> target;
-      Handle<String> expected_key;
+      DirectHandle<Object> key;
+      DirectHandle<Map> target;
+      DirectHandle<String> expected_key;
       {
         TransitionsAccessor transitions(isolate_, *map);
         expected_key = transitions.ExpectedTransitionKey();
@@ -2478,10 +2478,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
         }
         if (IsString(*key, isolate_)) {
           key =
-              isolate_->factory()->InternalizeString(Handle<String>::cast(key));
+              isolate_->factory()->InternalizeString(DirectHandle<String>::cast(key));
           // Don't reuse |transitions| because it could be stale.
           transitioning = TransitionsAccessor(isolate_, *map)
-                              .FindTransitionToField(Handle<String>::cast(key))
+                              .FindTransitionToField(DirectHandle<String>::cast(key))
                               .ToHandle(&target);
         } else {
           transitioning = false;
@@ -2489,7 +2489,7 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
       }
 
       // Read the value that corresponds to it.
-      Handle<Object> value;
+      DirectHandle<Object> value;
       if (!ReadObject().ToHandle(&value)) return Nothing<uint32_t>();
 
       // If still transitioning and the value fits the field representation
@@ -2509,7 +2509,7 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
                 !target->instance_descriptors(isolate_)
                      ->GetFieldType(descriptor)
                      .NowContains(value)) {
-              Handle<FieldType> value_type = Object::OptimalType(
+              DirectHandle<FieldType> value_type = Object::OptimalType(
                   *value, isolate_, expected_representation);
               MapUpdater::GeneralizeField(isolate_, target, descriptor,
                                           details.constness(),
@@ -2561,11 +2561,11 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
       return Just(num_properties);
     }
 
-    Handle<Object> key;
+    DirectHandle<Object> key;
     if (!ReadObject().ToHandle(&key) || !IsValidObjectKey(*key, isolate_)) {
       return Nothing<uint32_t>();
     }
-    Handle<Object> value;
+    DirectHandle<Object> value;
     if (!ReadObject().ToHandle(&value)) return Nothing<uint32_t>();
 
     // We checked earlier that IsValidObjectKey(key).
@@ -2584,20 +2584,20 @@ bool ValueDeserializer::HasObjectWithID(uint32_t id) {
          !IsTheHole(id_map_->get(id), isolate_);
 }
 
-MaybeHandle<JSReceiver> ValueDeserializer::GetObjectWithID(uint32_t id) {
+MaybeDirectHandle<JSReceiver> ValueDeserializer::GetObjectWithID(uint32_t id) {
   if (id >= static_cast<unsigned>(id_map_->length())) {
-    return MaybeHandle<JSReceiver>();
+    return MaybeDirectHandle<JSReceiver>();
   }
   Object value = id_map_->get(id);
-  if (IsTheHole(value, isolate_)) return MaybeHandle<JSReceiver>();
+  if (IsTheHole(value, isolate_)) return MaybeDirectHandle<JSReceiver>();
   DCHECK(IsJSReceiver(value));
-  return Handle<JSReceiver>(JSReceiver::cast(value), isolate_);
+  return DirectHandle<JSReceiver>(JSReceiver::cast(value), isolate_);
 }
 
 void ValueDeserializer::AddObjectWithID(uint32_t id,
-                                        Handle<JSReceiver> object) {
+                                        DirectHandle<JSReceiver> object) {
   DCHECK(!HasObjectWithID(id));
-  Handle<FixedArray> new_array =
+  DirectHandle<FixedArray> new_array =
       FixedArray::SetAndGrow(isolate_, id_map_, id, object);
 
   // If the dictionary was reallocated, update the global handle.
@@ -2608,13 +2608,13 @@ void ValueDeserializer::AddObjectWithID(uint32_t id,
 }
 
 static Maybe<bool> SetPropertiesFromKeyValuePairs(Isolate* isolate,
-                                                  Handle<JSObject> object,
-                                                  Handle<Object>* data,
+                                                  DirectHandle<JSObject> object,
+                                                  ExplicitHandle<Object>* data,
                                                   uint32_t num_properties) {
   for (unsigned i = 0; i < 2 * num_properties; i += 2) {
-    Handle<Object> key = data[i];
+    DirectHandle<Object> key = data[i];
     if (!IsValidObjectKey(*key, isolate)) return Nothing<bool>();
-    Handle<Object> value = data[i + 1];
+    DirectHandle<Object> value = data[i + 1];
     PropertyKey lookup_key(isolate, key);
     LookupIterator it(isolate, object, lookup_key, LookupIterator::OWN);
     if (it.state() != LookupIterator::NOT_FOUND ||
@@ -2626,16 +2626,16 @@ static Maybe<bool> SetPropertiesFromKeyValuePairs(Isolate* isolate,
   return Just(true);
 }
 
-MaybeHandle<Object>
+MaybeDirectHandle<Object>
 ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
   DCHECK_EQ(version_, 0u);
   HandleScope scope(isolate_);
-  std::vector<Handle<Object>> stack;
+  std::vector<ExplicitHandle<Object>> stack;
   while (position_ < end_) {
     SerializationTag tag;
     if (!PeekTag().To(&tag)) break;
 
-    Handle<Object> new_object;
+    DirectHandle<Object> new_object;
     switch (tag) {
       case SerializationTag::kEndJSObject: {
         ConsumeTag(SerializationTag::kEndJSObject);
@@ -2647,19 +2647,19 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
             stack.size() / 2 < num_properties) {
           isolate_->Throw(*isolate_->factory()->NewError(
               MessageTemplate::kDataCloneDeserializationError));
-          return MaybeHandle<Object>();
+          return MaybeDirectHandle<Object>();
         }
 
         size_t begin_properties =
             stack.size() - 2 * static_cast<size_t>(num_properties);
-        Handle<JSObject> js_object =
+        DirectHandle<JSObject> js_object =
             isolate_->factory()->NewJSObject(isolate_->object_function());
         if (num_properties &&
             !SetPropertiesFromKeyValuePairs(
                  isolate_, js_object, &stack[begin_properties], num_properties)
                  .FromMaybe(false)) {
           ThrowDeserializationExceptionIfNonePending(isolate_);
-          return MaybeHandle<Object>();
+          return MaybeDirectHandle<Object>();
         }
 
         stack.resize(begin_properties);
@@ -2677,10 +2677,10 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
             stack.size() / 2 < num_properties) {
           isolate_->Throw(*isolate_->factory()->NewError(
               MessageTemplate::kDataCloneDeserializationError));
-          return MaybeHandle<Object>();
+          return MaybeDirectHandle<Object>();
         }
 
-        Handle<JSArray> js_array =
+        DirectHandle<JSArray> js_array =
             isolate_->factory()->NewJSArray(0, TERMINAL_FAST_ELEMENTS_KIND);
         MAYBE_RETURN_NULL(JSArray::SetLength(js_array, length));
         size_t begin_properties =
@@ -2690,7 +2690,7 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
                  isolate_, js_array, &stack[begin_properties], num_properties)
                  .FromMaybe(false)) {
           ThrowDeserializationExceptionIfNonePending(isolate_);
-          return MaybeHandle<Object>();
+          return MaybeDirectHandle<Object>();
         }
 
         stack.resize(begin_properties);
@@ -2701,10 +2701,10 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
         // This was already broken in Chromium, and apparently wasn't missed.
         isolate_->Throw(*isolate_->factory()->NewError(
             MessageTemplate::kDataCloneDeserializationError));
-        return MaybeHandle<Object>();
+        return MaybeDirectHandle<Object>();
       }
       default:
-        if (!ReadObject().ToHandle(&new_object)) return MaybeHandle<Object>();
+        if (!ReadObject().ToHandle(&new_object)) return MaybeDirectHandle<Object>();
         break;
     }
     stack.push_back(new_object);
@@ -2721,7 +2721,7 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
   if (stack.size() != 1) {
     isolate_->Throw(*isolate_->factory()->NewError(
         MessageTemplate::kDataCloneDeserializationError));
-    return MaybeHandle<Object>();
+    return MaybeDirectHandle<Object>();
   }
   return scope.CloseAndEscape(stack[0]);
 }

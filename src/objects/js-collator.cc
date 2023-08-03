@@ -43,7 +43,7 @@ enum class Sensitivity {
 // enum for "caseFirst" option.
 enum class CaseFirst { kUndefined, kUpper, kLower, kFalse };
 
-Maybe<CaseFirst> GetCaseFirst(Isolate* isolate, Handle<JSReceiver> options,
+Maybe<CaseFirst> GetCaseFirst(Isolate* isolate, DirectHandle<JSReceiver> options,
                               const char* method_name) {
   return GetStringOption<CaseFirst>(
       isolate, options, "caseFirst", method_name, {"upper", "lower", "false"},
@@ -52,10 +52,10 @@ Maybe<CaseFirst> GetCaseFirst(Isolate* isolate, Handle<JSReceiver> options,
 }
 
 // TODO(gsathya): Consider internalizing the value strings.
-void CreateDataPropertyForOptions(Isolate* isolate, Handle<JSObject> options,
-                                  Handle<String> key, const char* value) {
+void CreateDataPropertyForOptions(Isolate* isolate, DirectHandle<JSObject> options,
+                                  DirectHandle<String> key, const char* value) {
   DCHECK_NOT_NULL(value);
-  Handle<String> value_str =
+  DirectHandle<String> value_str =
       isolate->factory()->NewStringFromAsciiChecked(value);
 
   // This is a brand new JSObject that shouldn't already have the same
@@ -66,9 +66,9 @@ void CreateDataPropertyForOptions(Isolate* isolate, Handle<JSObject> options,
   USE(maybe);
 }
 
-void CreateDataPropertyForOptions(Isolate* isolate, Handle<JSObject> options,
-                                  Handle<String> key, bool value) {
-  Handle<Object> value_obj = isolate->factory()->ToBoolean(value);
+void CreateDataPropertyForOptions(Isolate* isolate, DirectHandle<JSObject> options,
+                                  DirectHandle<String> key, bool value) {
+  DirectHandle<Object> value_obj = isolate->factory()->ToBoolean(value);
 
   // This is a brand new JSObject that shouldn't already have the same
   // key so this shouldn't fail.
@@ -81,9 +81,9 @@ void CreateDataPropertyForOptions(Isolate* isolate, Handle<JSObject> options,
 }  // anonymous namespace
 
 // static
-Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
-                                             Handle<JSCollator> collator) {
-  Handle<JSObject> options =
+DirectHandle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
+                                             DirectHandle<JSCollator> collator) {
+  DirectHandle<JSObject> options =
       isolate->factory()->NewJSObject(isolate->object_function());
 
   icu::Collator* icu_collator = collator->icu_collator()->raw();
@@ -205,7 +205,7 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
   if (collator->locale()->length() != 0) {
     // Get the locale from collator->locale() since we know in some cases
     // collator won't be able to return the requested one, such as zh_CN.
-    Handle<String> locale_from_collator(collator->locale(), isolate);
+    DirectHandle<String> locale_from_collator(collator->locale(), isolate);
     Maybe<bool> maybe = JSReceiver::CreateDataProperty(
         isolate, options, isolate->factory()->locale_string(),
         locale_from_collator, Just(kDontThrow));
@@ -274,19 +274,19 @@ void SetCaseFirstOption(icu::Collator* icu_collator, CaseFirst case_first) {
 }  // anonymous namespace
 
 // static
-MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
-                                        Handle<Object> locales,
-                                        Handle<Object> options_obj,
+MaybeDirectHandle<JSCollator> JSCollator::New(Isolate* isolate, DirectHandle<Map> map,
+                                        DirectHandle<Object> locales,
+                                        DirectHandle<Object> options_obj,
                                         const char* service) {
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
       Intl::CanonicalizeLocaleList(isolate, locales);
-  MAYBE_RETURN(maybe_requested_locales, Handle<JSCollator>());
+  MAYBE_RETURN(maybe_requested_locales, DirectHandle<JSCollator>());
   std::vector<std::string> requested_locales =
       maybe_requested_locales.FromJust();
 
   // 2. Set options to ? CoerceOptionsToObject(options).
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, options, CoerceOptionsToObject(isolate, options_obj, service),
       JSCollator);
@@ -296,7 +296,7 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
   Maybe<Usage> maybe_usage = GetStringOption<Usage>(
       isolate, options, "usage", service, {"sort", "search"},
       {Usage::SORT, Usage::SEARCH}, Usage::SORT);
-  MAYBE_RETURN(maybe_usage, MaybeHandle<JSCollator>());
+  MAYBE_RETURN(maybe_usage, MaybeDirectHandle<JSCollator>());
   Usage usage = maybe_usage.FromJust();
 
   // 9. Let matcher be ? GetOption(options, "localeMatcher", "string",
@@ -304,7 +304,7 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
   // 10. Set opt.[[localeMatcher]] to matcher.
   Maybe<Intl::MatcherOption> maybe_locale_matcher =
       Intl::GetLocaleMatcher(isolate, options, service);
-  MAYBE_RETURN(maybe_locale_matcher, MaybeHandle<JSCollator>());
+  MAYBE_RETURN(maybe_locale_matcher, MaybeDirectHandle<JSCollator>());
   Intl::MatcherOption matcher = maybe_locale_matcher.FromJust();
 
   // x. Let _collation_ be ? GetOption(_options_, *"collation"*, *"string"*,
@@ -313,7 +313,7 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
   const std::vector<const char*> empty_values = {};
   Maybe<bool> maybe_collation = GetStringOption(
       isolate, options, "collation", empty_values, service, &collation_str);
-  MAYBE_RETURN(maybe_collation, MaybeHandle<JSCollator>());
+  MAYBE_RETURN(maybe_collation, MaybeDirectHandle<JSCollator>());
   // x. If _collation_ is not *undefined*, then
   if (maybe_collation.FromJust() && collation_str != nullptr) {
     // 1. If _collation_ does not match the Unicode Locale Identifier `type`
@@ -325,7 +325,7 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
                         isolate->factory()->collation_string(),
                         isolate->factory()->NewStringFromAsciiChecked(
                             collation_str.get())),
-          MaybeHandle<JSCollator>());
+          MaybeDirectHandle<JSCollator>());
     }
   }
   // x. Set _opt_.[[co]] to _collation_.
@@ -343,12 +343,12 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
   bool numeric;
   Maybe<bool> found_numeric =
       GetBoolOption(isolate, options, "numeric", service, &numeric);
-  MAYBE_RETURN(found_numeric, MaybeHandle<JSCollator>());
+  MAYBE_RETURN(found_numeric, MaybeDirectHandle<JSCollator>());
 
   // 14. Let caseFirst be ? GetOption(options, "caseFirst", "string",
   //     « "upper", "lower", "false" », undefined).
   Maybe<CaseFirst> maybe_case_first = GetCaseFirst(isolate, options, service);
-  MAYBE_RETURN(maybe_case_first, MaybeHandle<JSCollator>());
+  MAYBE_RETURN(maybe_case_first, MaybeDirectHandle<JSCollator>());
   CaseFirst case_first = maybe_case_first.FromJust();
 
   // The relevant unicode extensions accepted by Collator as specified here:
@@ -485,7 +485,7 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
                                    {Sensitivity::kBase, Sensitivity::kAccent,
                                     Sensitivity::kCase, Sensitivity::kVariant},
                                    Sensitivity::kUndefined);
-  MAYBE_RETURN(maybe_sensitivity, MaybeHandle<JSCollator>());
+  MAYBE_RETURN(maybe_sensitivity, MaybeDirectHandle<JSCollator>());
   Sensitivity sensitivity = maybe_sensitivity.FromJust();
 
   // 25. If sensitivity is undefined, then
@@ -522,7 +522,7 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
   bool ignore_punctuation;
   Maybe<bool> found_ignore_punctuation = GetBoolOption(
       isolate, options, "ignorePunctuation", service, &ignore_punctuation);
-  MAYBE_RETURN(found_ignore_punctuation, MaybeHandle<JSCollator>());
+  MAYBE_RETURN(found_ignore_punctuation, MaybeDirectHandle<JSCollator>());
 
   // 28. Set collator.[[IgnorePunctuation]] to ignorePunctuation.
   if (found_ignore_punctuation.FromJust() && ignore_punctuation) {
@@ -531,15 +531,15 @@ MaybeHandle<JSCollator> JSCollator::New(Isolate* isolate, Handle<Map> map,
     DCHECK(U_SUCCESS(status));
   }
 
-  Handle<Managed<icu::Collator>> managed_collator =
+  DirectHandle<Managed<icu::Collator>> managed_collator =
       Managed<icu::Collator>::FromUniquePtr(isolate, 0,
                                             std::move(icu_collator));
 
   // We only need to do so if it is different from the collator would return.
-  Handle<String> locale_str = isolate->factory()->NewStringFromAsciiChecked(
+  DirectHandle<String> locale_str = isolate->factory()->NewStringFromAsciiChecked(
       (collator_locale != icu_locale) ? r.locale.c_str() : "");
   // Now all properties are ready, so we can allocate the result object.
-  Handle<JSCollator> collator = Handle<JSCollator>::cast(
+  DirectHandle<JSCollator> collator = DirectHandle<JSCollator>::cast(
       isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
   DisallowGarbageCollection no_gc;
   collator->set_icu_collator(*managed_collator);

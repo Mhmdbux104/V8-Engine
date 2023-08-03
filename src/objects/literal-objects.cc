@@ -45,9 +45,9 @@ constexpr AccessorComponent ToAccessorComponent(
 
 template <typename IsolateT>
 void AddToDescriptorArrayTemplate(
-    IsolateT* isolate, Handle<DescriptorArray> descriptor_array_template,
-    Handle<Name> name, ClassBoilerplate::ValueKind value_kind,
-    Handle<Object> value) {
+    IsolateT* isolate, ExplicitHandle<DescriptorArray> descriptor_array_template,
+    ExplicitHandle<Name> name, ClassBoilerplate::ValueKind value_kind,
+    ExplicitHandle<Object> value) {
   InternalIndex entry = descriptor_array_template->Search(
       *name, descriptor_array_template->number_of_descriptors());
   // TODO(ishell): deduplicate properties at AST level, this will allow us to
@@ -60,7 +60,7 @@ void AddToDescriptorArrayTemplate(
     } else {
       DCHECK(value_kind == ClassBoilerplate::kGetter ||
              value_kind == ClassBoilerplate::kSetter);
-      Handle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
+      ExplicitHandle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
       pair->set(ToAccessorComponent(value_kind), *value);
       d = Descriptor::AccessorConstant(name, pair, DONT_ENUM);
     }
@@ -81,7 +81,7 @@ void AddToDescriptorArrayTemplate(
       if (IsAccessorPair(raw_accessor)) {
         pair = AccessorPair::cast(raw_accessor);
       } else {
-        Handle<AccessorPair> new_pair = isolate->factory()->NewAccessorPair();
+        ExplicitHandle<AccessorPair> new_pair = isolate->factory()->NewAccessorPair();
         Descriptor d = Descriptor::AccessorConstant(name, new_pair, DONT_ENUM);
         d.SetSortedKeyIndex(sorted_index);
         descriptor_array_template->Set(entry, &d);
@@ -93,18 +93,18 @@ void AddToDescriptorArrayTemplate(
 }
 
 template <typename IsolateT>
-Handle<NameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
-    IsolateT* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
-    Handle<Object> value, PropertyDetails details,
+ExplicitHandle<NameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
+    IsolateT* isolate, ExplicitHandle<NameDictionary> dictionary, ExplicitHandle<Name> name,
+    ExplicitHandle<Object> value, PropertyDetails details,
     InternalIndex* entry_out = nullptr) {
   return NameDictionary::AddNoUpdateNextEnumerationIndex(
       isolate, dictionary, name, value, details, entry_out);
 }
 
 template <typename IsolateT>
-Handle<SwissNameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
-    IsolateT* isolate, Handle<SwissNameDictionary> dictionary,
-    Handle<Name> name, Handle<Object> value, PropertyDetails details,
+ExplicitHandle<SwissNameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
+    IsolateT* isolate, ExplicitHandle<SwissNameDictionary> dictionary,
+    ExplicitHandle<Name> name, ExplicitHandle<Object> value, PropertyDetails details,
     InternalIndex* entry_out = nullptr) {
   // SwissNameDictionary does not maintain the enumeration order in property
   // details, so it's a normal Add().
@@ -112,9 +112,9 @@ Handle<SwissNameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
 }
 
 template <typename IsolateT>
-Handle<NumberDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
-    IsolateT* isolate, Handle<NumberDictionary> dictionary, uint32_t element,
-    Handle<Object> value, PropertyDetails details,
+ExplicitHandle<NumberDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
+    IsolateT* isolate, ExplicitHandle<NumberDictionary> dictionary, uint32_t element,
+    ExplicitHandle<Object> value, PropertyDetails details,
     InternalIndex* entry_out = nullptr) {
   // NumberDictionary does not maintain the enumeration order, so it's
   // a normal Add().
@@ -123,16 +123,16 @@ Handle<NumberDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
 }
 
 template <typename Dictionary>
-void DictionaryUpdateMaxNumberKey(Handle<Dictionary> dictionary,
-                                  Handle<Name> name) {
+void DictionaryUpdateMaxNumberKey(ExplicitHandle<Dictionary> dictionary,
+                                  ExplicitHandle<Name> name) {
   static_assert((std::is_same<Dictionary, SwissNameDictionary>::value ||
                  std::is_same<Dictionary, NameDictionary>::value));
   // No-op for (ordered) name dictionaries.
 }
 
-void DictionaryUpdateMaxNumberKey(Handle<NumberDictionary> dictionary,
+void DictionaryUpdateMaxNumberKey(ExplicitHandle<NumberDictionary> dictionary,
                                   uint32_t element) {
-  dictionary->UpdateMaxNumberKey(element, Handle<JSObject>());
+  dictionary->UpdateMaxNumberKey(element, ExplicitHandle<JSObject>());
   dictionary->set_requires_slow_elements();
 }
 
@@ -152,7 +152,7 @@ inline int GetExistingValueIndex(Object value) {
 }
 
 template <typename IsolateT, typename Dictionary, typename Key>
-void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
+void AddToDictionaryTemplate(IsolateT* isolate, ExplicitHandle<Dictionary> dictionary,
                              Key key, int key_index,
                              ClassBoilerplate::ValueKind value_kind,
                              Smi value) {
@@ -170,7 +170,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
         Dictionary::kIsOrderedDictionaryType || is_elements_dictionary
             ? kDummyEnumerationIndex
             : ComputeEnumerationIndex(key_index);
-    Handle<Object> value_handle;
+    ExplicitHandle<Object> value_handle;
     PropertyDetails details(
         value_kind != ClassBoilerplate::kData ? PropertyKind::kAccessor
                                               : PropertyKind::kData,
@@ -178,13 +178,13 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
     if (value_kind == ClassBoilerplate::kData) {
       value_handle = handle(value, isolate);
     } else {
-      Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
+      ExplicitHandle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
       pair->set(ToAccessorComponent(value_kind), value);
       value_handle = pair;
     }
 
     // Add value to the dictionary without updating next enumeration index.
-    Handle<Dictionary> dict = DictionaryAddNoUpdateNextEnumerationIndex(
+    ExplicitHandle<Dictionary> dict = DictionaryAddNoUpdateNextEnumerationIndex(
         isolate, dictionary, key, value_handle, details, &entry);
     // It is crucial to avoid dictionary reallocations because it may remove
     // potential gaps in enumeration indices values that are necessary for
@@ -339,7 +339,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
         if (!IsSmi(existing_value) || Smi::ToInt(existing_value) < key_index) {
           // Overwrite the existing data property because it was defined before
           // the computed accessor property.
-          Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
+          ExplicitHandle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
           pair->set(component, value);
           PropertyDetails details(
               PropertyKind::kAccessor, DONT_ENUM,
@@ -388,17 +388,17 @@ class ObjectDescriptor {
            (property_count_ + property_slack_) > kMaxNumberOfDescriptors;
   }
 
-  Handle<Object> properties_template() const {
+  ExplicitHandle<Object> properties_template() const {
     return HasDictionaryProperties()
                ? properties_dictionary_template_
-               : Handle<Object>::cast(descriptor_array_template_);
+               : ExplicitHandle<Object>::cast(descriptor_array_template_);
   }
 
-  Handle<NumberDictionary> elements_template() const {
+  ExplicitHandle<NumberDictionary> elements_template() const {
     return elements_dictionary_template_;
   }
 
-  Handle<FixedArray> computed_properties() const {
+  ExplicitHandle<FixedArray> computed_properties() const {
     return computed_properties_;
   }
 
@@ -444,7 +444,7 @@ class ObjectDescriptor {
     temp_handle_ = handle(Smi::zero(), isolate);
   }
 
-  void AddConstant(IsolateT* isolate, Handle<Name> name, Handle<Object> value,
+  void AddConstant(IsolateT* isolate, ExplicitHandle<Name> name, ExplicitHandle<Object> value,
                    PropertyAttributes attribs) {
     bool is_accessor = IsAccessorInfo(*value);
     DCHECK(!IsAccessorPair(*value));
@@ -475,7 +475,7 @@ class ObjectDescriptor {
     }
   }
 
-  void AddNamedProperty(IsolateT* isolate, Handle<Name> name,
+  void AddNamedProperty(IsolateT* isolate, ExplicitHandle<Name> name,
                         ClassBoilerplate::ValueKind value_kind,
                         int value_index) {
     Smi value = Smi::FromInt(value_index);
@@ -531,12 +531,12 @@ class ObjectDescriptor {
   }
 
  private:
-  Handle<NameDictionary> properties_dictionary_template() const {
-    return Handle<NameDictionary>::cast(properties_dictionary_template_);
+  ExplicitHandle<NameDictionary> properties_dictionary_template() const {
+    return ExplicitHandle<NameDictionary>::cast(properties_dictionary_template_);
   }
 
-  Handle<SwissNameDictionary> properties_ordered_dictionary_template() const {
-    return Handle<SwissNameDictionary>::cast(properties_dictionary_template_);
+  ExplicitHandle<SwissNameDictionary> properties_ordered_dictionary_template() const {
+    return ExplicitHandle<SwissNameDictionary>::cast(properties_dictionary_template_);
   }
 
   const int property_slack_;
@@ -546,50 +546,50 @@ class ObjectDescriptor {
   int computed_count_ = 0;
   int current_computed_index_ = 0;
 
-  Handle<DescriptorArray> descriptor_array_template_;
+  ExplicitHandle<DescriptorArray> descriptor_array_template_;
 
   // Is either a NameDictionary or SwissNameDictionary.
-  Handle<HeapObject> properties_dictionary_template_;
+  ExplicitHandle<HeapObject> properties_dictionary_template_;
 
-  Handle<NumberDictionary> elements_dictionary_template_;
-  Handle<FixedArray> computed_properties_;
+  ExplicitHandle<NumberDictionary> elements_dictionary_template_;
+  ExplicitHandle<FixedArray> computed_properties_;
   // This temporary handle is used for storing to descriptor array.
-  Handle<Object> temp_handle_;
+  ExplicitHandle<Object> temp_handle_;
 };
 
 template <typename IsolateT, typename PropertyDict>
 void ClassBoilerplate::AddToPropertiesTemplate(
-    IsolateT* isolate, Handle<PropertyDict> dictionary, Handle<Name> name,
+    IsolateT* isolate, ExplicitHandle<PropertyDict> dictionary, ExplicitHandle<Name> name,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value) {
   AddToDictionaryTemplate(isolate, dictionary, name, key_index, value_kind,
                           value);
 }
 template void ClassBoilerplate::AddToPropertiesTemplate(
-    Isolate* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
+    Isolate* isolate, ExplicitHandle<NameDictionary> dictionary, ExplicitHandle<Name> name,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value);
 template void ClassBoilerplate::AddToPropertiesTemplate(
-    LocalIsolate* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
+    LocalIsolate* isolate, ExplicitHandle<NameDictionary> dictionary, ExplicitHandle<Name> name,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value);
 template void ClassBoilerplate::AddToPropertiesTemplate(
-    Isolate* isolate, Handle<SwissNameDictionary> dictionary, Handle<Name> name,
+    Isolate* isolate, ExplicitHandle<SwissNameDictionary> dictionary, ExplicitHandle<Name> name,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value);
 
 template <typename IsolateT>
 void ClassBoilerplate::AddToElementsTemplate(
-    IsolateT* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
+    IsolateT* isolate, ExplicitHandle<NumberDictionary> dictionary, uint32_t key,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value) {
   AddToDictionaryTemplate(isolate, dictionary, key, key_index, value_kind,
                           value);
 }
 template void ClassBoilerplate::AddToElementsTemplate(
-    Isolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
+    Isolate* isolate, ExplicitHandle<NumberDictionary> dictionary, uint32_t key,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value);
 template void ClassBoilerplate::AddToElementsTemplate(
-    LocalIsolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
+    LocalIsolate* isolate, ExplicitHandle<NumberDictionary> dictionary, uint32_t key,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value);
 
 template <typename IsolateT>
-Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
+ExplicitHandle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
     IsolateT* isolate, ClassLiteral* expr) {
   // Create a non-caching handle scope to ensure that the temporary handle used
   // by ObjectDescriptor for passing Smis around does not corrupt handle cache
@@ -644,7 +644,7 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
                             factory->function_prototype_accessor(), attribs);
   }
   {
-    Handle<ClassPositions> class_positions = factory->NewClassPositions(
+    ExplicitHandle<ClassPositions> class_positions = factory->NewClassPositions(
         expr->start_position(), expr->end_position());
     static_desc.AddConstant(isolate, factory->class_positions_symbol(),
                             class_positions, DONT_ENUM);
@@ -655,7 +655,7 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   //
   instance_desc.CreateTemplates(isolate);
   {
-    Handle<Object> value(
+    ExplicitHandle<Object> value(
         Smi::FromInt(ClassBoilerplate::kConstructorArgumentIndex), isolate);
     instance_desc.AddConstant(isolate, factory->constructor_string(), value,
                               DONT_ENUM);
@@ -703,7 +703,7 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
       desc.AddIndexedProperty(isolate, index, value_kind, value_index);
 
     } else {
-      Handle<String> name = key_literal->AsRawPropertyName()->string();
+      ExplicitHandle<String> name = key_literal->AsRawPropertyName()->string();
       DCHECK(IsInternalizedString(*name));
       desc.AddNamedProperty(isolate, name, value_kind, value_index);
     }
@@ -734,9 +734,9 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   return scope.CloseAndEscape(class_boilerplate);
 }
 
-template Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
+template ExplicitHandle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
     Isolate* isolate, ClassLiteral* expr);
-template Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
+template ExplicitHandle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
     LocalIsolate* isolate, ClassLiteral* expr);
 
 void ArrayBoilerplateDescription::BriefPrintDetails(std::ostream& os) {

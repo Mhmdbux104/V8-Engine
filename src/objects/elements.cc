@@ -176,7 +176,7 @@ ELEMENTS_LIST(ELEMENTS_TRAITS)
 #undef ELEMENTS_TRAITS
 
 V8_WARN_UNUSED_RESULT
-MaybeHandle<Object> ThrowArrayLengthRangeError(Isolate* isolate) {
+MaybeDirectHandle<Object> ThrowArrayLengthRangeError(Isolate* isolate) {
   THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidArrayLength),
                   Object);
 }
@@ -296,8 +296,8 @@ void CopyDoubleToObjectElements(Isolate* isolate, FixedArrayBase from_base,
 
   // From here on, the code below could actually allocate. Therefore the raw
   // values are wrapped into handles.
-  Handle<FixedDoubleArray> from(FixedDoubleArray::cast(from_base), isolate);
-  Handle<FixedArray> to(FixedArray::cast(to_base), isolate);
+  DirectHandle<FixedDoubleArray> from(FixedDoubleArray::cast(from_base), isolate);
+  DirectHandle<FixedArray> to(FixedArray::cast(to_base), isolate);
 
   // Use an outer loop to not waste too much time on creating HandleScopes.
   // On the other hand we might overflow a single handle scope depending on
@@ -307,7 +307,7 @@ void CopyDoubleToObjectElements(Isolate* isolate, FixedArrayBase from_base,
     HandleScope scope(isolate);
     offset += 100;
     for (int i = offset - 100; i < offset && i < copy_size; ++i) {
-      Handle<Object> value =
+      DirectHandle<Object> value =
           FixedDoubleArray::get(*from, i + from_start, isolate);
       to->set(i + to_start, *value, UPDATE_WRITE_BARRIER);
     }
@@ -469,7 +469,7 @@ void CopyDictionaryToDoubleElements(Isolate* isolate, FixedArrayBase from_base,
   }
 }
 
-void SortIndices(Isolate* isolate, Handle<FixedArray> indices,
+void SortIndices(Isolate* isolate, DirectHandle<FixedArray> indices,
                  uint32_t sort_size) {
   if (sort_size == 0) return;
 
@@ -497,8 +497,8 @@ void SortIndices(Isolate* isolate, Handle<FixedArray> indices,
                                         ObjectSlot(end));
 }
 
-Maybe<bool> IncludesValueSlowPath(Isolate* isolate, Handle<JSObject> receiver,
-                                  Handle<Object> value, size_t start_from,
+Maybe<bool> IncludesValueSlowPath(Isolate* isolate, DirectHandle<JSObject> receiver,
+                                  DirectHandle<Object> value, size_t start_from,
                                   size_t length) {
   bool search_for_hole = IsUndefined(*value, isolate);
   for (size_t k = start_from; k < length; ++k) {
@@ -507,7 +507,7 @@ Maybe<bool> IncludesValueSlowPath(Isolate* isolate, Handle<JSObject> receiver,
       if (search_for_hole) return Just(true);
       continue;
     }
-    Handle<Object> element_k;
+    DirectHandle<Object> element_k;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, element_k,
                                      Object::GetProperty(&it), Nothing<bool>());
 
@@ -517,15 +517,15 @@ Maybe<bool> IncludesValueSlowPath(Isolate* isolate, Handle<JSObject> receiver,
   return Just(false);
 }
 
-Maybe<int64_t> IndexOfValueSlowPath(Isolate* isolate, Handle<JSObject> receiver,
-                                    Handle<Object> value, size_t start_from,
+Maybe<int64_t> IndexOfValueSlowPath(Isolate* isolate, DirectHandle<JSObject> receiver,
+                                    DirectHandle<Object> value, size_t start_from,
                                     size_t length) {
   for (size_t k = start_from; k < length; ++k) {
     LookupIterator it(isolate, receiver, k);
     if (!it.IsFound()) {
       continue;
     }
-    Handle<Object> element_k;
+    DirectHandle<Object> element_k;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, element_k, Object::GetProperty(&it), Nothing<int64_t>());
 
@@ -634,37 +634,37 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return false;
   }
 
-  Handle<Object> Get(Isolate* isolate, Handle<JSObject> holder,
+  DirectHandle<Object> Get(Isolate* isolate, DirectHandle<JSObject> holder,
                      InternalIndex entry) final {
     return Subclass::GetInternalImpl(isolate, holder, entry);
   }
 
-  static Handle<Object> GetInternalImpl(Isolate* isolate,
-                                        Handle<JSObject> holder,
+  static DirectHandle<Object> GetInternalImpl(Isolate* isolate,
+                                        DirectHandle<JSObject> holder,
                                         InternalIndex entry) {
     return Subclass::GetImpl(isolate, holder->elements(), entry);
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
+  static DirectHandle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
                                 InternalIndex entry) {
     return handle(BackingStore::cast(backing_store).get(entry.as_int()),
                   isolate);
   }
 
-  Handle<Object> GetAtomic(Isolate* isolate, Handle<JSObject> holder,
+  DirectHandle<Object> GetAtomic(Isolate* isolate, DirectHandle<JSObject> holder,
                            InternalIndex entry, SeqCstAccessTag tag) final {
     return Subclass::GetAtomicInternalImpl(isolate, holder->elements(), entry,
                                            tag);
   }
 
-  static Handle<Object> GetAtomicInternalImpl(Isolate* isolate,
+  static DirectHandle<Object> GetAtomicInternalImpl(Isolate* isolate,
                                               FixedArrayBase backing_store,
                                               InternalIndex entry,
                                               SeqCstAccessTag tag) {
     UNREACHABLE();
   }
 
-  void SetAtomic(Handle<JSObject> holder, InternalIndex entry, Object value,
+  void SetAtomic(DirectHandle<JSObject> holder, InternalIndex entry, Object value,
                  SeqCstAccessTag tag) final {
     Subclass::SetAtomicInternalImpl(holder->elements(), entry, value, tag);
   }
@@ -675,14 +675,14 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     UNREACHABLE();
   }
 
-  Handle<Object> SwapAtomic(Isolate* isolate, Handle<JSObject> holder,
+  DirectHandle<Object> SwapAtomic(Isolate* isolate, DirectHandle<JSObject> holder,
                             InternalIndex entry, Object value,
                             SeqCstAccessTag tag) final {
     return Subclass::SwapAtomicInternalImpl(isolate, holder->elements(), entry,
                                             value, tag);
   }
 
-  static Handle<Object> SwapAtomicInternalImpl(Isolate* isolate,
+  static DirectHandle<Object> SwapAtomicInternalImpl(Isolate* isolate,
                                                FixedArrayBase backing_store,
                                                InternalIndex entry,
                                                Object value,
@@ -690,81 +690,81 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     UNREACHABLE();
   }
 
-  void Set(Handle<JSObject> holder, InternalIndex entry, Object value) final {
+  void Set(DirectHandle<JSObject> holder, InternalIndex entry, Object value) final {
     Subclass::SetImpl(holder, entry, value);
   }
 
-  void Reconfigure(Handle<JSObject> object, Handle<FixedArrayBase> store,
-                   InternalIndex entry, Handle<Object> value,
+  void Reconfigure(DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> store,
+                   InternalIndex entry, DirectHandle<Object> value,
                    PropertyAttributes attributes) final {
     Subclass::ReconfigureImpl(object, store, entry, value, attributes);
   }
 
-  static void ReconfigureImpl(Handle<JSObject> object,
-                              Handle<FixedArrayBase> store, InternalIndex entry,
-                              Handle<Object> value,
+  static void ReconfigureImpl(DirectHandle<JSObject> object,
+                              DirectHandle<FixedArrayBase> store, InternalIndex entry,
+                              DirectHandle<Object> value,
                               PropertyAttributes attributes) {
     UNREACHABLE();
   }
 
-  Maybe<bool> Add(Handle<JSObject> object, uint32_t index, Handle<Object> value,
+  Maybe<bool> Add(DirectHandle<JSObject> object, uint32_t index, DirectHandle<Object> value,
                   PropertyAttributes attributes, uint32_t new_capacity) final {
     return Subclass::AddImpl(object, index, value, attributes, new_capacity);
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     UNREACHABLE();
   }
 
-  Maybe<uint32_t> Push(Handle<JSArray> receiver, BuiltinArguments* args,
+  Maybe<uint32_t> Push(DirectHandle<JSArray> receiver, BuiltinArguments* args,
                        uint32_t push_size) final {
     return Subclass::PushImpl(receiver, args, push_size);
   }
 
-  static Maybe<uint32_t> PushImpl(Handle<JSArray> receiver,
+  static Maybe<uint32_t> PushImpl(DirectHandle<JSArray> receiver,
                                   BuiltinArguments* args, uint32_t push_sized) {
     UNREACHABLE();
   }
 
-  Maybe<uint32_t> Unshift(Handle<JSArray> receiver, BuiltinArguments* args,
+  Maybe<uint32_t> Unshift(DirectHandle<JSArray> receiver, BuiltinArguments* args,
                           uint32_t unshift_size) final {
     return Subclass::UnshiftImpl(receiver, args, unshift_size);
   }
 
-  static Maybe<uint32_t> UnshiftImpl(Handle<JSArray> receiver,
+  static Maybe<uint32_t> UnshiftImpl(DirectHandle<JSArray> receiver,
                                      BuiltinArguments* args,
                                      uint32_t unshift_size) {
     UNREACHABLE();
   }
 
-  MaybeHandle<Object> Pop(Handle<JSArray> receiver) final {
+  MaybeDirectHandle<Object> Pop(DirectHandle<JSArray> receiver) final {
     return Subclass::PopImpl(receiver);
   }
 
-  static MaybeHandle<Object> PopImpl(Handle<JSArray> receiver) {
+  static MaybeDirectHandle<Object> PopImpl(DirectHandle<JSArray> receiver) {
     UNREACHABLE();
   }
 
-  MaybeHandle<Object> Shift(Handle<JSArray> receiver) final {
+  MaybeDirectHandle<Object> Shift(DirectHandle<JSArray> receiver) final {
     return Subclass::ShiftImpl(receiver);
   }
 
-  static MaybeHandle<Object> ShiftImpl(Handle<JSArray> receiver) {
+  static MaybeDirectHandle<Object> ShiftImpl(DirectHandle<JSArray> receiver) {
     UNREACHABLE();
   }
 
-  Maybe<bool> SetLength(Handle<JSArray> array, uint32_t length) final {
+  Maybe<bool> SetLength(DirectHandle<JSArray> array, uint32_t length) final {
     return Subclass::SetLengthImpl(
         array->GetIsolate(), array, length,
         handle(array->elements(), array->GetIsolate()));
   }
 
-  static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
+  static Maybe<bool> SetLengthImpl(Isolate* isolate, DirectHandle<JSArray> array,
                                    uint32_t length,
-                                   Handle<FixedArrayBase> backing_store) {
+                                   ExplicitHandle<FixedArrayBase> backing_store) {
     DCHECK(!array->SetLengthWouldNormalize(length));
     DCHECK(IsFastElementsKind(array->GetElementsKind()));
     uint32_t old_length = 0;
@@ -842,19 +842,19 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return Subclass::GetMaxIndex(receiver, elements);
   }
 
-  static MaybeHandle<FixedArrayBase> ConvertElementsWithCapacity(
-      Handle<JSObject> object, Handle<FixedArrayBase> old_elements,
+  static MaybeDirectHandle<FixedArrayBase> ConvertElementsWithCapacity(
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> old_elements,
       ElementsKind from_kind, uint32_t capacity) {
     return ConvertElementsWithCapacity(object, old_elements, from_kind,
                                        capacity, 0, 0);
   }
 
-  static MaybeHandle<FixedArrayBase> ConvertElementsWithCapacity(
-      Handle<JSObject> object, Handle<FixedArrayBase> old_elements,
+  static MaybeDirectHandle<FixedArrayBase> ConvertElementsWithCapacity(
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> old_elements,
       ElementsKind from_kind, uint32_t capacity, uint32_t src_index,
       uint32_t dst_index) {
     Isolate* isolate = object->GetIsolate();
-    Handle<FixedArrayBase> new_elements;
+    DirectHandle<FixedArrayBase> new_elements;
     // TODO(victorgomes): Retrieve native context in optimized code
     // and remove the check isolate->context().is_null().
     if (IsDoubleElementsKind(kind())) {
@@ -882,13 +882,13 @@ class ElementsAccessorBase : public InternalElementsAccessor {
                                from_kind, dst_index, packed_size,
                                kCopyToEndAndInitializeToHole);
 
-    return MaybeHandle<FixedArrayBase>(new_elements);
+    return MaybeDirectHandle<FixedArrayBase>(new_elements);
   }
 
-  static Maybe<bool> TransitionElementsKindImpl(Handle<JSObject> object,
-                                                Handle<Map> to_map) {
+  static Maybe<bool> TransitionElementsKindImpl(DirectHandle<JSObject> object,
+                                                DirectHandle<Map> to_map) {
     Isolate* isolate = object->GetIsolate();
-    Handle<Map> from_map = handle(object->map(), isolate);
+    DirectHandle<Map> from_map = handle(object->map(), isolate);
     ElementsKind from_kind = from_map->elements_kind();
     ElementsKind to_kind = to_map->elements_kind();
     if (IsHoleyElementsKind(from_kind)) {
@@ -900,7 +900,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       DCHECK(IsFastElementsKind(to_kind));
       DCHECK_NE(TERMINAL_FAST_ELEMENTS_KIND, from_kind);
 
-      Handle<FixedArrayBase> from_elements(object->elements(), isolate);
+      DirectHandle<FixedArrayBase> from_elements(object->elements(), isolate);
       if (object->elements() == ReadOnlyRoots(isolate).empty_fixed_array() ||
           IsDoubleElementsKind(from_kind) == IsDoubleElementsKind(to_kind)) {
         // No change is needed to the elements() buffer, the transition
@@ -911,7 +911,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
             (IsSmiElementsKind(from_kind) && IsDoubleElementsKind(to_kind)) ||
             (IsDoubleElementsKind(from_kind) && IsObjectElementsKind(to_kind)));
         uint32_t capacity = static_cast<uint32_t>(object->elements()->length());
-        Handle<FixedArrayBase> elements;
+        DirectHandle<FixedArrayBase> elements;
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             object->GetIsolate(), elements,
             ConvertElementsWithCapacity(object, from_elements, from_kind,
@@ -928,7 +928,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return Just(true);
   }
 
-  static Maybe<bool> GrowCapacityAndConvertImpl(Handle<JSObject> object,
+  static Maybe<bool> GrowCapacityAndConvertImpl(DirectHandle<JSObject> object,
                                                 uint32_t capacity) {
     ElementsKind from_kind = object->GetElementsKind();
     if (IsSmiOrObjectElementsKind(from_kind)) {
@@ -937,7 +937,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       // prototype object, make sure all of these optimizations are invalidated.
       object->GetIsolate()->UpdateNoElementsProtectorOnSetLength(object);
     }
-    Handle<FixedArrayBase> old_elements(object->elements(),
+    DirectHandle<FixedArrayBase> old_elements(object->elements(),
                                         object->GetIsolate());
     // This method should only be called if there's a reason to update the
     // elements.
@@ -949,9 +949,9 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   }
 
   static Maybe<bool> BasicGrowCapacityAndConvertImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> old_elements,
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> old_elements,
       ElementsKind from_kind, ElementsKind to_kind, uint32_t capacity) {
-    Handle<FixedArrayBase> elements;
+    DirectHandle<FixedArrayBase> elements;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         object->GetIsolate(), elements,
         ConvertElementsWithCapacity(object, old_elements, from_kind, capacity),
@@ -960,7 +960,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     if (IsHoleyElementsKind(from_kind)) {
       to_kind = GetHoleyElementsKind(to_kind);
     }
-    Handle<Map> new_map = JSObject::GetElementsTransitionMap(object, to_kind);
+    DirectHandle<Map> new_map = JSObject::GetElementsTransitionMap(object, to_kind);
     JSObject::SetMapAndElements(object, new_map, elements);
 
     // Transition through the allocation site as well if present.
@@ -973,24 +973,24 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return Just(true);
   }
 
-  Maybe<bool> TransitionElementsKind(Handle<JSObject> object,
-                                     Handle<Map> map) final {
+  Maybe<bool> TransitionElementsKind(DirectHandle<JSObject> object,
+                                     DirectHandle<Map> map) final {
     return Subclass::TransitionElementsKindImpl(object, map);
   }
 
-  Maybe<bool> GrowCapacityAndConvert(Handle<JSObject> object,
+  Maybe<bool> GrowCapacityAndConvert(DirectHandle<JSObject> object,
                                      uint32_t capacity) final {
     return Subclass::GrowCapacityAndConvertImpl(object, capacity);
   }
 
-  Maybe<bool> GrowCapacity(Handle<JSObject> object, uint32_t index) final {
+  Maybe<bool> GrowCapacity(DirectHandle<JSObject> object, uint32_t index) final {
     // This function is intended to be called from optimized code. We don't
     // want to trigger lazy deopts there, so refuse to handle cases that would.
     if (object->map()->is_prototype_map() ||
         object->WouldConvertToSlowElements(index)) {
       return Just(false);
     }
-    Handle<FixedArrayBase> old_elements(object->elements(),
+    DirectHandle<FixedArrayBase> old_elements(object->elements(),
                                         object->GetIsolate());
     uint32_t new_capacity = JSObject::NewElementsCapacity(index + 1);
     DCHECK(static_cast<uint32_t>(old_elements->length()) < new_capacity);
@@ -1000,7 +1000,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     if (new_capacity > kMaxLength) {
       return Just(false);
     }
-    Handle<FixedArrayBase> elements;
+    DirectHandle<FixedArrayBase> elements;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         object->GetIsolate(), elements,
         ConvertElementsWithCapacity(object, old_elements, kind(), new_capacity),
@@ -1017,7 +1017,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return Just(true);
   }
 
-  void Delete(Handle<JSObject> obj, InternalIndex entry) final {
+  void Delete(DirectHandle<JSObject> obj, InternalIndex entry) final {
     Subclass::DeleteImpl(obj, entry);
   }
 
@@ -1029,7 +1029,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   }
 
   void CopyElements(JSObject from_holder, uint32_t from_start,
-                    ElementsKind from_kind, Handle<FixedArrayBase> to,
+                    ElementsKind from_kind, DirectHandle<FixedArrayBase> to,
                     uint32_t to_start, int copy_size) final {
     int packed_size = kPackedSizeNotKnown;
     bool is_packed =
@@ -1054,9 +1054,9 @@ class ElementsAccessorBase : public InternalElementsAccessor {
                                from_kind, to_start, packed_size, copy_size);
   }
 
-  void CopyElements(Isolate* isolate, Handle<FixedArrayBase> source,
+  void CopyElements(Isolate* isolate, DirectHandle<FixedArrayBase> source,
                     ElementsKind source_kind,
-                    Handle<FixedArrayBase> destination, int size) override {
+                    DirectHandle<FixedArrayBase> destination, int size) override {
     Subclass::CopyElementsImpl(isolate, *source, 0, *destination, source_kind,
                                0, kPackedSizeNotKnown, size);
   }
@@ -1073,30 +1073,30 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     UNREACHABLE();
   }
 
-  Object CopyElements(Handle<Object> source, Handle<JSObject> destination,
+  Object CopyElements(DirectHandle<Object> source, DirectHandle<JSObject> destination,
                       size_t length, size_t offset) final {
     return Subclass::CopyElementsHandleImpl(source, destination, length,
                                             offset);
   }
 
-  static Object CopyElementsHandleImpl(Handle<Object> source,
-                                       Handle<JSObject> destination,
+  static Object CopyElementsHandleImpl(DirectHandle<Object> source,
+                                       DirectHandle<JSObject> destination,
                                        size_t length, size_t offset) {
     UNREACHABLE();
   }
 
-  Handle<NumberDictionary> Normalize(Handle<JSObject> object) final {
+  DirectHandle<NumberDictionary> Normalize(DirectHandle<JSObject> object) final {
     return Subclass::NormalizeImpl(
         object, handle(object->elements(), object->GetIsolate()));
   }
 
-  static Handle<NumberDictionary> NormalizeImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> elements) {
+  static DirectHandle<NumberDictionary> NormalizeImpl(
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> elements) {
     UNREACHABLE();
   }
 
-  Maybe<bool> CollectValuesOrEntries(Isolate* isolate, Handle<JSObject> object,
-                                     Handle<FixedArray> values_or_entries,
+  Maybe<bool> CollectValuesOrEntries(Isolate* isolate, DirectHandle<JSObject> object,
+                                     DirectHandle<FixedArray> values_or_entries,
                                      bool get_entries, int* nof_items,
                                      PropertyFilter filter) override {
     return Subclass::CollectValuesOrEntriesImpl(
@@ -1104,22 +1104,22 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   }
 
   static Maybe<bool> CollectValuesOrEntriesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
       PropertyFilter filter) {
     DCHECK_EQ(*nof_items, 0);
     KeyAccumulator accumulator(isolate, KeyCollectionMode::kOwnOnly,
                                ALL_PROPERTIES);
     RETURN_NOTHING_IF_NOT_SUCCESSFUL(Subclass::CollectElementIndicesImpl(
         object, handle(object->elements(), isolate), &accumulator));
-    Handle<FixedArray> keys = accumulator.GetKeys();
+    DirectHandle<FixedArray> keys = accumulator.GetKeys();
 
     int count = 0;
     int i = 0;
     ElementsKind original_elements_kind = object->GetElementsKind();
 
     for (; i < keys->length(); ++i) {
-      Handle<Object> key(keys->get(i), isolate);
+      DirectHandle<Object> key(keys->get(i), isolate);
       uint32_t index;
       if (!Object::ToUint32(*key, &index)) continue;
 
@@ -1129,7 +1129,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       if (entry.is_not_found()) continue;
       PropertyDetails details = Subclass::GetDetailsImpl(*object, entry);
 
-      Handle<Object> value;
+      DirectHandle<Object> value;
       if (details.kind() == PropertyKind::kData) {
         value = Subclass::GetInternalImpl(isolate, object, entry);
       } else {
@@ -1145,7 +1145,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
 
     // Slow path caused by changes in elements kind during iteration.
     for (; i < keys->length(); i++) {
-      Handle<Object> key(keys->get(i), isolate);
+      DirectHandle<Object> key(keys->get(i), isolate);
       uint32_t index;
       if (!Object::ToUint32(*key, &index)) continue;
 
@@ -1160,7 +1160,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
         if (!details.IsEnumerable()) continue;
       }
 
-      Handle<Object> value;
+      DirectHandle<Object> value;
       LookupIterator it(isolate, object, index, LookupIterator::OWN);
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, value, Object::GetProperty(&it),
                                        Nothing<bool>());
@@ -1174,14 +1174,14 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   }
 
   V8_WARN_UNUSED_RESULT ExceptionStatus CollectElementIndices(
-      Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) final {
     if (keys->filter() & ONLY_ALL_CAN_READ) return ExceptionStatus::kSuccess;
     return Subclass::CollectElementIndicesImpl(object, backing_store, keys);
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus CollectElementIndicesImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) {
     DCHECK_NE(DICTIONARY_ELEMENTS, kind());
     // Non-dictionary elements can't have all-can-read accessors.
@@ -1199,10 +1199,10 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return ExceptionStatus::kSuccess;
   }
 
-  static Handle<FixedArray> DirectCollectElementIndicesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArrayBase> backing_store, GetKeysConversion convert,
-      PropertyFilter filter, Handle<FixedArray> list, uint32_t* nof_indices,
+  static DirectHandle<FixedArray> DirectCollectElementIndicesImpl(
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArrayBase> backing_store, GetKeysConversion convert,
+      PropertyFilter filter, DirectHandle<FixedArray> list, uint32_t* nof_indices,
       uint32_t insertion_index = 0) {
     size_t length = Subclass::GetMaxIndex(*object, *backing_store);
     uint32_t const kMaxStringTableEntries =
@@ -1212,11 +1212,11 @@ class ElementsAccessorBase : public InternalElementsAccessor {
                                    filter)) {
         if (convert == GetKeysConversion::kConvertToString) {
           bool use_cache = i < kMaxStringTableEntries;
-          Handle<String> index_string =
+          DirectHandle<String> index_string =
               isolate->factory()->SizeToString(i, use_cache);
           list->set(insertion_index, *index_string);
         } else {
-          Handle<Object> number = isolate->factory()->NewNumberFromSize(i);
+          DirectHandle<Object> number = isolate->factory()->NewNumberFromSize(i);
           list->set(insertion_index, *number);
         }
         insertion_index++;
@@ -1226,17 +1226,17 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return list;
   }
 
-  MaybeHandle<FixedArray> PrependElementIndices(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArrayBase> backing_store, Handle<FixedArray> keys,
+  MaybeDirectHandle<FixedArray> PrependElementIndices(
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArrayBase> backing_store, DirectHandle<FixedArray> keys,
       GetKeysConversion convert, PropertyFilter filter) final {
     return Subclass::PrependElementIndicesImpl(isolate, object, backing_store,
                                                keys, convert, filter);
   }
 
-  static MaybeHandle<FixedArray> PrependElementIndicesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArrayBase> backing_store, Handle<FixedArray> keys,
+  static MaybeDirectHandle<FixedArray> PrependElementIndicesImpl(
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArrayBase> backing_store, DirectHandle<FixedArray> keys,
       GetKeysConversion convert, PropertyFilter filter) {
     uint32_t nof_property_keys = keys->length();
     size_t initial_list_length =
@@ -1250,9 +1250,9 @@ class ElementsAccessorBase : public InternalElementsAccessor {
 
     // Collect the element indices into a new list.
     DCHECK_LE(initial_list_length, std::numeric_limits<int>::max());
-    MaybeHandle<FixedArray> raw_array = isolate->factory()->TryNewFixedArray(
+    MaybeDirectHandle<FixedArray> raw_array = isolate->factory()->TryNewFixedArray(
         static_cast<int>(initial_list_length));
-    Handle<FixedArray> combined_keys;
+    DirectHandle<FixedArray> combined_keys;
 
     // If we have a holey backing store try to precisely estimate the backing
     // store size as a last emergency measure if we cannot allocate the big
@@ -1286,7 +1286,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       // sorting.
       if (convert == GetKeysConversion::kConvertToString) {
         for (uint32_t i = 0; i < nof_indices; i++) {
-          Handle<Object> index_string = isolate->factory()->Uint32ToString(
+          DirectHandle<Object> index_string = isolate->factory()->Uint32ToString(
               Object::Number(combined_keys->get(i)));
           combined_keys->set(i, *index_string);
         }
@@ -1312,7 +1312,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   }
 
   V8_WARN_UNUSED_RESULT ExceptionStatus AddElementsToKeyAccumulator(
-      Handle<JSObject> receiver, KeyAccumulator* accumulator,
+      DirectHandle<JSObject> receiver, KeyAccumulator* accumulator,
       AddKeyConversion convert) final {
     return Subclass::AddElementsToKeyAccumulatorImpl(receiver, accumulator,
                                                      convert);
@@ -1327,53 +1327,53 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return Subclass::GetCapacityImpl(holder, backing_store);
   }
 
-  static MaybeHandle<Object> FillImpl(Handle<JSObject> receiver,
-                                      Handle<Object> obj_value, size_t start,
+  static MaybeDirectHandle<Object> FillImpl(DirectHandle<JSObject> receiver,
+                                      DirectHandle<Object> obj_value, size_t start,
                                       size_t end) {
     UNREACHABLE();
   }
 
-  MaybeHandle<Object> Fill(Handle<JSObject> receiver, Handle<Object> obj_value,
+  MaybeDirectHandle<Object> Fill(DirectHandle<JSObject> receiver, DirectHandle<Object> obj_value,
                            size_t start, size_t end) override {
     return Subclass::FillImpl(receiver, obj_value, start, end);
   }
 
   static Maybe<bool> IncludesValueImpl(Isolate* isolate,
-                                       Handle<JSObject> receiver,
-                                       Handle<Object> value, size_t start_from,
+                                       DirectHandle<JSObject> receiver,
+                                       DirectHandle<Object> value, size_t start_from,
                                        size_t length) {
     return IncludesValueSlowPath(isolate, receiver, value, start_from, length);
   }
 
-  Maybe<bool> IncludesValue(Isolate* isolate, Handle<JSObject> receiver,
-                            Handle<Object> value, size_t start_from,
+  Maybe<bool> IncludesValue(Isolate* isolate, DirectHandle<JSObject> receiver,
+                            DirectHandle<Object> value, size_t start_from,
                             size_t length) final {
     return Subclass::IncludesValueImpl(isolate, receiver, value, start_from,
                                        length);
   }
 
   static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
-                                         Handle<JSObject> receiver,
-                                         Handle<Object> value,
+                                         DirectHandle<JSObject> receiver,
+                                         DirectHandle<Object> value,
                                          size_t start_from, size_t length) {
     return IndexOfValueSlowPath(isolate, receiver, value, start_from, length);
   }
 
-  Maybe<int64_t> IndexOfValue(Isolate* isolate, Handle<JSObject> receiver,
-                              Handle<Object> value, size_t start_from,
+  Maybe<int64_t> IndexOfValue(Isolate* isolate, DirectHandle<JSObject> receiver,
+                              DirectHandle<Object> value, size_t start_from,
                               size_t length) final {
     return Subclass::IndexOfValueImpl(isolate, receiver, value, start_from,
                                       length);
   }
 
-  static Maybe<int64_t> LastIndexOfValueImpl(Handle<JSObject> receiver,
-                                             Handle<Object> value,
+  static Maybe<int64_t> LastIndexOfValueImpl(DirectHandle<JSObject> receiver,
+                                             DirectHandle<Object> value,
                                              size_t start_from) {
     UNREACHABLE();
   }
 
-  Maybe<int64_t> LastIndexOfValue(Handle<JSObject> receiver,
-                                  Handle<Object> value,
+  Maybe<int64_t> LastIndexOfValue(DirectHandle<JSObject> receiver,
+                                  DirectHandle<Object> value,
                                   size_t start_from) final {
     return Subclass::LastIndexOfValueImpl(receiver, value, start_from);
   }
@@ -1425,14 +1425,14 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return Subclass::GetDetailsImpl(holder, entry);
   }
 
-  Handle<FixedArray> CreateListFromArrayLike(Isolate* isolate,
-                                             Handle<JSObject> object,
+  DirectHandle<FixedArray> CreateListFromArrayLike(Isolate* isolate,
+                                             DirectHandle<JSObject> object,
                                              uint32_t length) final {
     return Subclass::CreateListFromArrayLikeImpl(isolate, object, length);
   }
 
-  static Handle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
-                                                        Handle<JSObject> object,
+  static DirectHandle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
+                                                        DirectHandle<JSObject> object,
                                                         uint32_t length) {
     UNREACHABLE();
   }
@@ -1458,11 +1458,11 @@ class DictionaryElementsAccessor
     return dict->NumberOfElements();
   }
 
-  static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
+  static Maybe<bool> SetLengthImpl(Isolate* isolate, DirectHandle<JSArray> array,
                                    uint32_t length,
-                                   Handle<FixedArrayBase> backing_store) {
-    Handle<NumberDictionary> dict =
-        Handle<NumberDictionary>::cast(backing_store);
+                                   DirectHandle<FixedArrayBase> backing_store) {
+    DirectHandle<NumberDictionary> dict =
+        DirectHandle<NumberDictionary>::cast(backing_store);
     uint32_t old_length = 0;
     CHECK(Object::ToArrayLength(array->length(), &old_length));
     {
@@ -1509,7 +1509,7 @@ class DictionaryElementsAccessor
       }
     }
 
-    Handle<Object> length_obj = isolate->factory()->NewNumberFromUint(length);
+    DirectHandle<Object> length_obj = isolate->factory()->NewNumberFromUint(length);
     array->set_length(*length_obj);
     return Just(true);
   }
@@ -1521,8 +1521,8 @@ class DictionaryElementsAccessor
     UNREACHABLE();
   }
 
-  static void DeleteImpl(Handle<JSObject> obj, InternalIndex entry) {
-    Handle<NumberDictionary> dict(NumberDictionary::cast(obj->elements()),
+  static void DeleteImpl(DirectHandle<JSObject> obj, InternalIndex entry) {
+    DirectHandle<NumberDictionary> dict(NumberDictionary::cast(obj->elements()),
                                   obj->GetIsolate());
     dict = NumberDictionary::DeleteEntry(obj->GetIsolate(), dict, entry);
     obj->set_elements(*dict);
@@ -1548,12 +1548,12 @@ class DictionaryElementsAccessor
     return backing_store->ValueAt(entry);
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
+  static DirectHandle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
                                 InternalIndex entry) {
     return handle(GetRaw(backing_store, entry), isolate);
   }
 
-  static Handle<Object> GetAtomicInternalImpl(Isolate* isolate,
+  static DirectHandle<Object> GetAtomicInternalImpl(Isolate* isolate,
                                               FixedArrayBase backing_store,
                                               InternalIndex entry,
                                               SeqCstAccessTag tag) {
@@ -1561,7 +1561,7 @@ class DictionaryElementsAccessor
                   isolate);
   }
 
-  static inline void SetImpl(Handle<JSObject> holder, InternalIndex entry,
+  static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                              Object value) {
     SetImpl(holder->elements(), entry, value);
   }
@@ -1577,7 +1577,7 @@ class DictionaryElementsAccessor
     NumberDictionary::cast(backing_store)->ValueAtPut(entry, value, tag);
   }
 
-  static Handle<Object> SwapAtomicInternalImpl(Isolate* isolate,
+  static DirectHandle<Object> SwapAtomicInternalImpl(Isolate* isolate,
                                                FixedArrayBase backing_store,
                                                InternalIndex entry,
                                                Object value,
@@ -1587,9 +1587,9 @@ class DictionaryElementsAccessor
         isolate);
   }
 
-  static void ReconfigureImpl(Handle<JSObject> object,
-                              Handle<FixedArrayBase> store, InternalIndex entry,
-                              Handle<Object> value,
+  static void ReconfigureImpl(DirectHandle<JSObject> object,
+                              DirectHandle<FixedArrayBase> store, InternalIndex entry,
+                              DirectHandle<Object> value,
                               PropertyAttributes attributes) {
     NumberDictionary dictionary = NumberDictionary::cast(*store);
     if (attributes != NONE) object->RequireSlowElements(dictionary);
@@ -1602,18 +1602,18 @@ class DictionaryElementsAccessor
     dictionary->DetailsAtPut(entry, details);
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     PropertyDetails details(PropertyKind::kData, attributes,
                             PropertyCellType::kNoCell);
-    Handle<NumberDictionary> dictionary =
+    DirectHandle<NumberDictionary> dictionary =
         object->HasFastElements() || object->HasFastStringWrapperElements()
-            ? JSObject::NormalizeElements(object)
+            ? handle(JSObject::NormalizeElements(object), object->GetIsolate())
             : handle(NumberDictionary::cast(object->elements()),
                      object->GetIsolate());
-    Handle<NumberDictionary> new_dictionary = NumberDictionary::Add(
+    DirectHandle<NumberDictionary> new_dictionary = NumberDictionary::Add(
         object->GetIsolate(), dictionary, index, value, details);
     new_dictionary->UpdateMaxNumberKey(index, object);
     if (attributes != NONE) object->RequireSlowElements(*new_dictionary);
@@ -1657,7 +1657,7 @@ class DictionaryElementsAccessor
     return NumberDictionary::cast(backing_store)->DetailsAt(entry);
   }
 
-  static uint32_t FilterKey(Handle<NumberDictionary> dictionary,
+  static uint32_t FilterKey(DirectHandle<NumberDictionary> dictionary,
                             InternalIndex entry, Object raw_key,
                             PropertyFilter filter) {
     DCHECK(IsNumber(raw_key));
@@ -1669,7 +1669,7 @@ class DictionaryElementsAccessor
   }
 
   static uint32_t GetKeyForEntryImpl(Isolate* isolate,
-                                     Handle<NumberDictionary> dictionary,
+                                     DirectHandle<NumberDictionary> dictionary,
                                      InternalIndex entry,
                                      PropertyFilter filter) {
     DisallowGarbageCollection no_gc;
@@ -1679,13 +1679,13 @@ class DictionaryElementsAccessor
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus CollectElementIndicesImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
+      DirectHandle<JSObject> object, ExplicitHandle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) {
     if (keys->filter() & SKIP_STRINGS) return ExceptionStatus::kSuccess;
     Isolate* isolate = keys->isolate();
-    Handle<NumberDictionary> dictionary =
-        Handle<NumberDictionary>::cast(backing_store);
-    Handle<FixedArray> elements = isolate->factory()->NewFixedArray(
+    DirectHandle<NumberDictionary> dictionary =
+        DirectHandle<NumberDictionary>::cast(backing_store);
+    DirectHandle<FixedArray> elements = isolate->factory()->NewFixedArray(
         GetMaxNumberOfEntries(*object, *backing_store));
     int insertion_index = 0;
     PropertyFilter filter = keys->filter();
@@ -1710,20 +1710,20 @@ class DictionaryElementsAccessor
     return ExceptionStatus::kSuccess;
   }
 
-  static Handle<FixedArray> DirectCollectElementIndicesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArrayBase> backing_store, GetKeysConversion convert,
-      PropertyFilter filter, Handle<FixedArray> list, uint32_t* nof_indices,
+  static DirectHandle<FixedArray> DirectCollectElementIndicesImpl(
+      Isolate* isolate, DirectHandle<JSObject> object,
+      ExplicitHandle<FixedArrayBase> backing_store, GetKeysConversion convert,
+      PropertyFilter filter, DirectHandle<FixedArray> list, uint32_t* nof_indices,
       uint32_t insertion_index = 0) {
     if (filter & SKIP_STRINGS) return list;
     if (filter & ONLY_ALL_CAN_READ) return list;
 
-    Handle<NumberDictionary> dictionary =
-        Handle<NumberDictionary>::cast(backing_store);
+    DirectHandle<NumberDictionary> dictionary =
+        DirectHandle<NumberDictionary>::cast(backing_store);
     for (InternalIndex i : dictionary->IterateEntries()) {
       uint32_t key = GetKeyForEntryImpl(isolate, dictionary, i, filter);
       if (key == kMaxUInt32) continue;
-      Handle<Object> index = isolate->factory()->NewNumberFromUint(key);
+      DirectHandle<Object> index = isolate->factory()->NewNumberFromUint(key);
       list->set(insertion_index, *index);
       insertion_index++;
     }
@@ -1732,10 +1732,10 @@ class DictionaryElementsAccessor
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus AddElementsToKeyAccumulatorImpl(
-      Handle<JSObject> receiver, KeyAccumulator* accumulator,
+      DirectHandle<JSObject> receiver, KeyAccumulator* accumulator,
       AddKeyConversion convert) {
     Isolate* isolate = accumulator->isolate();
-    Handle<NumberDictionary> dictionary(
+    DirectHandle<NumberDictionary> dictionary(
         NumberDictionary::cast(receiver->elements()), isolate);
     ReadOnlyRoots roots(isolate);
     for (InternalIndex i : dictionary->IterateEntries()) {
@@ -1750,8 +1750,8 @@ class DictionaryElementsAccessor
     return ExceptionStatus::kSuccess;
   }
 
-  static bool IncludesValueFastPath(Isolate* isolate, Handle<JSObject> receiver,
-                                    Handle<Object> value, size_t start_from,
+  static bool IncludesValueFastPath(Isolate* isolate, DirectHandle<JSObject> receiver,
+                                    DirectHandle<Object> value, size_t start_from,
                                     size_t length, Maybe<bool>* result) {
     DisallowGarbageCollection no_gc;
     NumberDictionary dictionary = NumberDictionary::cast(receiver->elements());
@@ -1787,8 +1787,8 @@ class DictionaryElementsAccessor
   }
 
   static Maybe<bool> IncludesValueImpl(Isolate* isolate,
-                                       Handle<JSObject> receiver,
-                                       Handle<Object> value, size_t start_from,
+                                       DirectHandle<JSObject> receiver,
+                                       DirectHandle<Object> value, size_t start_from,
                                        size_t length) {
     DCHECK(JSObject::PrototypeHasNoElements(isolate, *receiver));
     bool search_for_hole = IsUndefined(*value, isolate);
@@ -1802,7 +1802,7 @@ class DictionaryElementsAccessor
     }
     ElementsKind original_elements_kind = receiver->GetElementsKind();
     USE(original_elements_kind);
-    Handle<NumberDictionary> dictionary(
+    DirectHandle<NumberDictionary> dictionary(
         NumberDictionary::cast(receiver->elements()), isolate);
     // Iterate through the entire range, as accessing elements out of order is
     // observable.
@@ -1827,7 +1827,7 @@ class DictionaryElementsAccessor
                             LookupIterator::OWN_SKIP_INTERCEPTOR);
           DCHECK(it.IsFound());
           DCHECK_EQ(it.state(), LookupIterator::ACCESSOR);
-          Handle<Object> element_k;
+          DirectHandle<Object> element_k;
 
           ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, element_k,
                                            Object::GetPropertyWithAccessor(&it),
@@ -1868,14 +1868,14 @@ class DictionaryElementsAccessor
   }
 
   static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
-                                         Handle<JSObject> receiver,
-                                         Handle<Object> value,
+                                         DirectHandle<JSObject> receiver,
+                                         DirectHandle<Object> value,
                                          size_t start_from, size_t length) {
     DCHECK(JSObject::PrototypeHasNoElements(isolate, *receiver));
 
     ElementsKind original_elements_kind = receiver->GetElementsKind();
     USE(original_elements_kind);
-    Handle<NumberDictionary> dictionary(
+    DirectHandle<NumberDictionary> dictionary(
         NumberDictionary::cast(receiver->elements()), isolate);
     // Iterate through entire range, as accessing elements out of order is
     // observable.
@@ -1901,7 +1901,7 @@ class DictionaryElementsAccessor
                             LookupIterator::OWN_SKIP_INTERCEPTOR);
           DCHECK(it.IsFound());
           DCHECK_EQ(it.state(), LookupIterator::ACCESSOR);
-          Handle<Object> element_k;
+          DirectHandle<Object> element_k;
 
           ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, element_k,
                                            Object::GetPropertyWithAccessor(&it),
@@ -1968,8 +1968,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
  public:
   using BackingStore = typename KindTraits::BackingStore;
 
-  static Handle<NumberDictionary> NormalizeImpl(Handle<JSObject> object,
-                                                Handle<FixedArrayBase> store) {
+  static DirectHandle<NumberDictionary> NormalizeImpl(DirectHandle<JSObject> object,
+                                                DirectHandle<FixedArrayBase> store) {
     Isolate* isolate = object->GetIsolate();
     ElementsKind kind = Subclass::kind();
 
@@ -1981,7 +1981,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     }
 
     int capacity = object->GetFastElementsUsage();
-    Handle<NumberDictionary> dictionary =
+    DirectHandle<NumberDictionary> dictionary =
         NumberDictionary::New(isolate, capacity);
 
     PropertyDetails details = PropertyDetails::Empty();
@@ -1992,7 +1992,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
         if (BackingStore::cast(*store).is_the_hole(isolate, i)) continue;
       }
       max_number_key = i;
-      Handle<Object> value =
+      DirectHandle<Object> value =
           Subclass::GetImpl(isolate, *store, InternalIndex(i));
       dictionary =
           NumberDictionary::Add(isolate, dictionary, i, value, details);
@@ -2006,8 +2006,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     return dictionary;
   }
 
-  static void DeleteAtEnd(Handle<JSObject> obj,
-                          Handle<BackingStore> backing_store, uint32_t entry) {
+  static void DeleteAtEnd(DirectHandle<JSObject> obj,
+                          ExplicitHandle<BackingStore> backing_store, uint32_t entry) {
     uint32_t length = static_cast<uint32_t>(backing_store->length());
     Isolate* isolate = obj->GetIsolate();
     for (; entry > 0; entry--) {
@@ -2028,12 +2028,12 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     isolate->heap()->RightTrimFixedArray(*backing_store, length - entry);
   }
 
-  static void DeleteCommon(Handle<JSObject> obj, uint32_t entry,
-                           Handle<FixedArrayBase> store) {
+  static void DeleteCommon(DirectHandle<JSObject> obj, uint32_t entry,
+                           DirectHandle<FixedArrayBase> store) {
     DCHECK(obj->HasSmiOrObjectElements() || obj->HasDoubleElements() ||
            obj->HasNonextensibleElements() || obj->HasFastArgumentsElements() ||
            obj->HasFastStringWrapperElements());
-    Handle<BackingStore> backing_store = Handle<BackingStore>::cast(store);
+    ExplicitHandle<BackingStore> backing_store = ExplicitHandle<BackingStore>::cast(store);
     if (!IsJSArray(*obj) &&
         entry == static_cast<uint32_t>(store->length()) - 1) {
       DeleteAtEnd(obj, backing_store, entry);
@@ -2098,19 +2098,19 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     JSObject::NormalizeElements(obj);
   }
 
-  static void ReconfigureImpl(Handle<JSObject> object,
-                              Handle<FixedArrayBase> store, InternalIndex entry,
-                              Handle<Object> value,
+  static void ReconfigureImpl(DirectHandle<JSObject> object,
+                              DirectHandle<FixedArrayBase> store, InternalIndex entry,
+                              DirectHandle<Object> value,
                               PropertyAttributes attributes) {
-    Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
+    DirectHandle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
     entry = InternalIndex(
         dictionary->FindEntry(object->GetIsolate(), entry.as_uint32()));
     DictionaryElementsAccessor::ReconfigureImpl(object, dictionary, entry,
                                                 value, attributes);
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     DCHECK_EQ(NONE, attributes);
@@ -2135,7 +2135,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     return Just(true);
   }
 
-  static void DeleteImpl(Handle<JSObject> obj, InternalIndex entry) {
+  static void DeleteImpl(DirectHandle<JSObject> obj, InternalIndex entry) {
     ElementsKind kind = KindTraits::Kind;
     if (IsFastPackedElementsKind(kind) ||
         kind == PACKED_NONEXTENSIBLE_ELEMENTS) {
@@ -2173,10 +2173,10 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus AddElementsToKeyAccumulatorImpl(
-      Handle<JSObject> receiver, KeyAccumulator* accumulator,
+      DirectHandle<JSObject> receiver, KeyAccumulator* accumulator,
       AddKeyConversion convert) {
     Isolate* isolate = accumulator->isolate();
-    Handle<FixedArrayBase> elements(receiver->elements(), isolate);
+    DirectHandle<FixedArrayBase> elements(receiver->elements(), isolate);
     size_t length = Subclass::GetMaxNumberOfEntries(*receiver, *elements);
     for (size_t i = 0; i < length; i++) {
       if (IsFastPackedElementsKind(KindTraits::Kind) ||
@@ -2227,33 +2227,33 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
 #endif
   }
 
-  static MaybeHandle<Object> PopImpl(Handle<JSArray> receiver) {
+  static MaybeDirectHandle<Object> PopImpl(DirectHandle<JSArray> receiver) {
     return Subclass::RemoveElement(receiver, AT_END);
   }
 
-  static MaybeHandle<Object> ShiftImpl(Handle<JSArray> receiver) {
+  static MaybeDirectHandle<Object> ShiftImpl(DirectHandle<JSArray> receiver) {
     return Subclass::RemoveElement(receiver, AT_START);
   }
 
-  static Maybe<uint32_t> PushImpl(Handle<JSArray> receiver,
+  static Maybe<uint32_t> PushImpl(DirectHandle<JSArray> receiver,
                                   BuiltinArguments* args, uint32_t push_size) {
-    Handle<FixedArrayBase> backing_store(receiver->elements(),
+    ExplicitHandle<FixedArrayBase> backing_store(receiver->elements(),
                                          receiver->GetIsolate());
     return Subclass::AddArguments(receiver, backing_store, args, push_size,
                                   AT_END);
   }
 
-  static Maybe<uint32_t> UnshiftImpl(Handle<JSArray> receiver,
+  static Maybe<uint32_t> UnshiftImpl(DirectHandle<JSArray> receiver,
                                      BuiltinArguments* args,
                                      uint32_t unshift_size) {
-    Handle<FixedArrayBase> backing_store(receiver->elements(),
+    ExplicitHandle<FixedArrayBase> backing_store(receiver->elements(),
                                          receiver->GetIsolate());
     return Subclass::AddArguments(receiver, backing_store, args, unshift_size,
                                   AT_START);
   }
 
-  static void MoveElements(Isolate* isolate, Handle<JSArray> receiver,
-                           Handle<FixedArrayBase> backing_store, int dst_index,
+  static void MoveElements(Isolate* isolate, DirectHandle<JSArray> receiver,
+                           ExplicitHandle<FixedArrayBase> backing_store, int dst_index,
                            int src_index, int len, int hole_start,
                            int hole_end) {
     DisallowGarbageCollection no_gc;
@@ -2279,8 +2279,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     }
   }
 
-  static MaybeHandle<Object> FillImpl(Handle<JSObject> receiver,
-                                      Handle<Object> obj_value, size_t start,
+  static MaybeDirectHandle<Object> FillImpl(DirectHandle<JSObject> receiver,
+                                      DirectHandle<Object> obj_value, size_t start,
                                       size_t end) {
     // Ensure indexes are within array bounds
     DCHECK_LE(0, start);
@@ -2303,12 +2303,12 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     for (size_t index = start; index < end; ++index) {
       Subclass::SetImpl(receiver, InternalIndex(index), *obj_value);
     }
-    return MaybeHandle<Object>(receiver);
+    return MaybeDirectHandle<Object>(receiver);
   }
 
   static Maybe<bool> IncludesValueImpl(Isolate* isolate,
-                                       Handle<JSObject> receiver,
-                                       Handle<Object> search_value,
+                                       DirectHandle<JSObject> receiver,
+                                       DirectHandle<Object> search_value,
                                        size_t start_from, size_t length) {
     DCHECK(JSObject::PrototypeHasNoElements(isolate, *receiver));
     DisallowGarbageCollection no_gc;
@@ -2448,25 +2448,25 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     }
   }
 
-  static Handle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
-                                                        Handle<JSObject> object,
+  static DirectHandle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
+                                                        DirectHandle<JSObject> object,
                                                         uint32_t length) {
-    Handle<FixedArray> result = isolate->factory()->NewFixedArray(length);
-    Handle<FixedArrayBase> elements(object->elements(), isolate);
+    DirectHandle<FixedArray> result = isolate->factory()->NewFixedArray(length);
+    DirectHandle<FixedArrayBase> elements(object->elements(), isolate);
     for (uint32_t i = 0; i < length; i++) {
       InternalIndex entry(i);
       if (!Subclass::HasEntryImpl(isolate, *elements, entry)) continue;
-      Handle<Object> value;
+      DirectHandle<Object> value;
       value = Subclass::GetImpl(isolate, *elements, entry);
       if (IsName(*value)) {
-        value = isolate->factory()->InternalizeName(Handle<Name>::cast(value));
+        value = isolate->factory()->InternalizeName(DirectHandle<Name>::cast(value));
       }
       result->set(i, *value);
     }
     return result;
   }
 
-  static MaybeHandle<Object> RemoveElement(Handle<JSArray> receiver,
+  static MaybeDirectHandle<Object> RemoveElement(DirectHandle<JSArray> receiver,
                                            Where remove_position) {
     Isolate* isolate = receiver->GetIsolate();
     ElementsKind kind = KindTraits::Kind;
@@ -2474,12 +2474,12 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
       HandleScope scope(isolate);
       JSObject::EnsureWritableFastElements(receiver);
     }
-    Handle<FixedArrayBase> backing_store(receiver->elements(), isolate);
+    ExplicitHandle<FixedArrayBase> backing_store(receiver->elements(), isolate);
     uint32_t length = static_cast<uint32_t>(Smi::ToInt(receiver->length()));
     DCHECK_GT(length, 0);
     int new_length = length - 1;
     int remove_index = remove_position == AT_START ? 0 : new_length;
-    Handle<Object> result =
+    DirectHandle<Object> result =
         Subclass::GetImpl(isolate, *backing_store, InternalIndex(remove_index));
     if (remove_position == AT_START) {
       Subclass::MoveElements(isolate, receiver, backing_store, 0, 1, new_length,
@@ -2491,11 +2491,11 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     if (IsHoleyElementsKind(kind) && IsTheHole(*result, isolate)) {
       return isolate->factory()->undefined_value();
     }
-    return MaybeHandle<Object>(result);
+    return MaybeDirectHandle<Object>(result);
   }
 
-  static Maybe<uint32_t> AddArguments(Handle<JSArray> receiver,
-                                      Handle<FixedArrayBase> backing_store,
+  static Maybe<uint32_t> AddArguments(DirectHandle<JSArray> receiver,
+                                      ExplicitHandle<FixedArrayBase> backing_store,
                                       BuiltinArguments* args, uint32_t add_size,
                                       Where add_position) {
     uint32_t length = Smi::ToInt(receiver->length());
@@ -2535,7 +2535,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
   }
 
   static void CopyArguments(BuiltinArguments* args,
-                            Handle<FixedArrayBase> dst_store,
+                            DirectHandle<FixedArrayBase> dst_store,
                             uint32_t copy_size, uint32_t src_index,
                             uint32_t dst_index) {
     // Add the provided values.
@@ -2555,7 +2555,7 @@ template <typename Subclass, typename KindTraits>
 class FastSmiOrObjectElementsAccessor
     : public FastElementsAccessor<Subclass, KindTraits> {
  public:
-  static inline void SetImpl(Handle<JSObject> holder, InternalIndex entry,
+  static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                              Object value) {
     SetImpl(holder->elements(), entry, value);
   }
@@ -2630,19 +2630,19 @@ class FastSmiOrObjectElementsAccessor
   }
 
   static Maybe<bool> CollectValuesOrEntriesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
       PropertyFilter filter) {
     int count = 0;
     if (get_entries) {
       // Collecting entries needs to allocate, so this code must be handlified.
-      Handle<FixedArray> elements(FixedArray::cast(object->elements()),
+      DirectHandle<FixedArray> elements(FixedArray::cast(object->elements()),
                                   isolate);
       uint32_t length = elements->length();
       for (uint32_t index = 0; index < length; ++index) {
         InternalIndex entry(index);
         if (!Subclass::HasEntryImpl(isolate, *elements, entry)) continue;
-        Handle<Object> value = Subclass::GetImpl(isolate, *elements, entry);
+        DirectHandle<Object> value = Subclass::GetImpl(isolate, *elements, entry);
         value = MakeEntryPair(isolate, index, value);
         values_or_entries->set(count++, *value);
       }
@@ -2663,8 +2663,8 @@ class FastSmiOrObjectElementsAccessor
   }
 
   static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
-                                         Handle<JSObject> receiver,
-                                         Handle<Object> search_value,
+                                         DirectHandle<JSObject> receiver,
+                                         DirectHandle<Object> search_value,
                                          size_t start_from, size_t length) {
     DCHECK(JSObject::PrototypeHasNoElements(isolate, *receiver));
     DisallowGarbageCollection no_gc;
@@ -2721,13 +2721,13 @@ class FastNonextensibleObjectElementsAccessor
  public:
   using BackingStore = typename KindTraits::BackingStore;
 
-  static Maybe<uint32_t> PushImpl(Handle<JSArray> receiver,
+  static Maybe<uint32_t> PushImpl(DirectHandle<JSArray> receiver,
                                   BuiltinArguments* args, uint32_t push_size) {
     UNREACHABLE();
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     UNREACHABLE();
@@ -2736,9 +2736,9 @@ class FastNonextensibleObjectElementsAccessor
   // TODO(duongn): refactor this due to code duplication of sealed version.
   // Consider using JSObject::NormalizeElements(). Also consider follow the fast
   // element logic instead of changing to dictionary mode.
-  static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
+  static Maybe<bool> SetLengthImpl(Isolate* isolate, DirectHandle<JSArray> array,
                                    uint32_t length,
-                                   Handle<FixedArrayBase> backing_store) {
+                                   ExplicitHandle<FixedArrayBase> backing_store) {
     uint32_t old_length = 0;
     CHECK(Object::ToArrayIndex(array->length(), &old_length));
     if (length == old_length) {
@@ -2748,12 +2748,12 @@ class FastNonextensibleObjectElementsAccessor
 
     // Transition to DICTIONARY_ELEMENTS.
     // Convert to dictionary mode.
-    Handle<NumberDictionary> new_element_dictionary =
+    DirectHandle<NumberDictionary> new_element_dictionary =
         old_length == 0 ? isolate->factory()->empty_slow_element_dictionary()
-                        : array->GetElementsAccessor()->Normalize(array);
+                        : handle(array->GetElementsAccessor()->Normalize(array), isolate);
 
     // Migrate map.
-    Handle<Map> new_map = Map::Copy(isolate, handle(array->map(), isolate),
+    DirectHandle<Map> new_map = Map::Copy(isolate, handle(array->map(), isolate),
                                     "SlowCopyForSetLengthImpl");
     new_map->set_is_extensible(false);
     new_map->set_elements_kind(DICTIONARY_ELEMENTS);
@@ -2765,7 +2765,7 @@ class FastNonextensibleObjectElementsAccessor
 
     if (array->elements() !=
         ReadOnlyRoots(isolate).empty_slow_element_dictionary()) {
-      Handle<NumberDictionary> dictionary(array->element_dictionary(), isolate);
+      DirectHandle<NumberDictionary> dictionary(array->element_dictionary(), isolate);
       // Make sure we never go back to the fast case
       array->RequireSlowElements(*dictionary);
       JSObject::ApplyAttributesToDictionary(isolate, ReadOnlyRoots(isolate),
@@ -2774,7 +2774,7 @@ class FastNonextensibleObjectElementsAccessor
     }
 
     // Set length.
-    Handle<FixedArrayBase> new_backing_store(array->elements(), isolate);
+    ExplicitHandle<FixedArrayBase> new_backing_store(array->elements(), isolate);
     return DictionaryElementsAccessor::SetLengthImpl(isolate, array, length,
                                                      new_backing_store);
   }
@@ -2796,36 +2796,36 @@ class FastSealedObjectElementsAccessor
  public:
   using BackingStore = typename KindTraits::BackingStore;
 
-  static Handle<Object> RemoveElement(Handle<JSArray> receiver,
+  static DirectHandle<Object> RemoveElement(DirectHandle<JSArray> receiver,
                                       Where remove_position) {
     UNREACHABLE();
   }
 
-  static void DeleteImpl(Handle<JSObject> obj, InternalIndex entry) {
+  static void DeleteImpl(DirectHandle<JSObject> obj, InternalIndex entry) {
     UNREACHABLE();
   }
 
-  static void DeleteAtEnd(Handle<JSObject> obj,
-                          Handle<BackingStore> backing_store, uint32_t entry) {
+  static void DeleteAtEnd(DirectHandle<JSObject> obj,
+                          ExplicitHandle<BackingStore> backing_store, uint32_t entry) {
     UNREACHABLE();
   }
 
-  static void DeleteCommon(Handle<JSObject> obj, uint32_t entry,
-                           Handle<FixedArrayBase> store) {
+  static void DeleteCommon(DirectHandle<JSObject> obj, uint32_t entry,
+                           DirectHandle<FixedArrayBase> store) {
     UNREACHABLE();
   }
 
-  static MaybeHandle<Object> PopImpl(Handle<JSArray> receiver) {
+  static MaybeDirectHandle<Object> PopImpl(DirectHandle<JSArray> receiver) {
     UNREACHABLE();
   }
 
-  static Maybe<uint32_t> PushImpl(Handle<JSArray> receiver,
+  static Maybe<uint32_t> PushImpl(DirectHandle<JSArray> receiver,
                                   BuiltinArguments* args, uint32_t push_size) {
     UNREACHABLE();
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     UNREACHABLE();
@@ -2834,9 +2834,9 @@ class FastSealedObjectElementsAccessor
   // TODO(duongn): refactor this due to code duplication of nonextensible
   // version. Consider using JSObject::NormalizeElements(). Also consider follow
   // the fast element logic instead of changing to dictionary mode.
-  static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
+  static Maybe<bool> SetLengthImpl(Isolate* isolate, DirectHandle<JSArray> array,
                                    uint32_t length,
-                                   Handle<FixedArrayBase> backing_store) {
+                                   ExplicitHandle<FixedArrayBase> backing_store) {
     uint32_t old_length = 0;
     CHECK(Object::ToArrayIndex(array->length(), &old_length));
     if (length == old_length) {
@@ -2846,12 +2846,12 @@ class FastSealedObjectElementsAccessor
 
     // Transition to DICTIONARY_ELEMENTS.
     // Convert to dictionary mode
-    Handle<NumberDictionary> new_element_dictionary =
+    DirectHandle<NumberDictionary> new_element_dictionary =
         old_length == 0 ? isolate->factory()->empty_slow_element_dictionary()
-                        : array->GetElementsAccessor()->Normalize(array);
+                        : handle(array->GetElementsAccessor()->Normalize(array), isolate);
 
     // Migrate map.
-    Handle<Map> new_map = Map::Copy(isolate, handle(array->map(), isolate),
+    DirectHandle<Map> new_map = Map::Copy(isolate, handle(array->map(), isolate),
                                     "SlowCopyForSetLengthImpl");
     new_map->set_is_extensible(false);
     new_map->set_elements_kind(DICTIONARY_ELEMENTS);
@@ -2863,7 +2863,7 @@ class FastSealedObjectElementsAccessor
 
     if (array->elements() !=
         ReadOnlyRoots(isolate).empty_slow_element_dictionary()) {
-      Handle<NumberDictionary> dictionary(array->element_dictionary(), isolate);
+      DirectHandle<NumberDictionary> dictionary(array->element_dictionary(), isolate);
       // Make sure we never go back to the fast case
       array->RequireSlowElements(*dictionary);
       JSObject::ApplyAttributesToDictionary(isolate, ReadOnlyRoots(isolate),
@@ -2872,7 +2872,7 @@ class FastSealedObjectElementsAccessor
     }
 
     // Set length
-    Handle<FixedArrayBase> new_backing_store(array->elements(), isolate);
+    ExplicitHandle<FixedArrayBase> new_backing_store(array->elements(), isolate);
     return DictionaryElementsAccessor::SetLengthImpl(isolate, array, length,
                                                      new_backing_store);
   }
@@ -2888,7 +2888,7 @@ class SharedArrayElementsAccessor
           SharedArrayElementsAccessor,
           ElementsKindTraits<SHARED_ARRAY_ELEMENTS>> {
  public:
-  static Handle<Object> GetAtomicInternalImpl(Isolate* isolate,
+  static DirectHandle<Object> GetAtomicInternalImpl(Isolate* isolate,
                                               FixedArrayBase backing_store,
                                               InternalIndex entry,
                                               SeqCstAccessTag tag) {
@@ -2902,7 +2902,7 @@ class SharedArrayElementsAccessor
     BackingStore::cast(backing_store)->set(entry.as_int(), value, tag);
   }
 
-  static Handle<Object> SwapAtomicInternalImpl(Isolate* isolate,
+  static DirectHandle<Object> SwapAtomicInternalImpl(Isolate* isolate,
                                                FixedArrayBase backing_store,
                                                InternalIndex entry,
                                                Object value,
@@ -2924,7 +2924,7 @@ class FastFrozenObjectElementsAccessor
  public:
   using BackingStore = typename KindTraits::BackingStore;
 
-  static inline void SetImpl(Handle<JSObject> holder, InternalIndex entry,
+  static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                              Object value) {
     UNREACHABLE();
   }
@@ -2939,50 +2939,50 @@ class FastFrozenObjectElementsAccessor
     UNREACHABLE();
   }
 
-  static Handle<Object> RemoveElement(Handle<JSArray> receiver,
+  static DirectHandle<Object> RemoveElement(DirectHandle<JSArray> receiver,
                                       Where remove_position) {
     UNREACHABLE();
   }
 
-  static void DeleteImpl(Handle<JSObject> obj, InternalIndex entry) {
+  static void DeleteImpl(DirectHandle<JSObject> obj, InternalIndex entry) {
     UNREACHABLE();
   }
 
-  static void DeleteAtEnd(Handle<JSObject> obj,
-                          Handle<BackingStore> backing_store, uint32_t entry) {
+  static void DeleteAtEnd(DirectHandle<JSObject> obj,
+                          ExplicitHandle<BackingStore> backing_store, uint32_t entry) {
     UNREACHABLE();
   }
 
-  static void DeleteCommon(Handle<JSObject> obj, uint32_t entry,
-                           Handle<FixedArrayBase> store) {
+  static void DeleteCommon(DirectHandle<JSObject> obj, uint32_t entry,
+                           DirectHandle<FixedArrayBase> store) {
     UNREACHABLE();
   }
 
-  static MaybeHandle<Object> PopImpl(Handle<JSArray> receiver) {
+  static MaybeDirectHandle<Object> PopImpl(DirectHandle<JSArray> receiver) {
     UNREACHABLE();
   }
 
-  static Maybe<uint32_t> PushImpl(Handle<JSArray> receiver,
+  static Maybe<uint32_t> PushImpl(DirectHandle<JSArray> receiver,
                                   BuiltinArguments* args, uint32_t push_size) {
     UNREACHABLE();
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     UNREACHABLE();
   }
 
-  static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
+  static Maybe<bool> SetLengthImpl(Isolate* isolate, DirectHandle<JSArray> array,
                                    uint32_t length,
-                                   Handle<FixedArrayBase> backing_store) {
+                                   ExplicitHandle<FixedArrayBase> backing_store) {
     UNREACHABLE();
   }
 
-  static void ReconfigureImpl(Handle<JSObject> object,
-                              Handle<FixedArrayBase> store, InternalIndex entry,
-                              Handle<Object> value,
+  static void ReconfigureImpl(DirectHandle<JSObject> object,
+                              DirectHandle<FixedArrayBase> store, InternalIndex entry,
+                              DirectHandle<Object> value,
                               PropertyAttributes attributes) {
     UNREACHABLE();
   }
@@ -3007,13 +3007,13 @@ template <typename Subclass, typename KindTraits>
 class FastDoubleElementsAccessor
     : public FastElementsAccessor<Subclass, KindTraits> {
  public:
-  static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
+  static DirectHandle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
                                 InternalIndex entry) {
     return FixedDoubleArray::get(FixedDoubleArray::cast(backing_store),
                                  entry.as_int(), isolate);
   }
 
-  static inline void SetImpl(Handle<JSObject> holder, InternalIndex entry,
+  static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                              Object value) {
     SetImpl(holder->elements(), entry, value);
   }
@@ -3079,17 +3079,17 @@ class FastDoubleElementsAccessor
   }
 
   static Maybe<bool> CollectValuesOrEntriesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
       PropertyFilter filter) {
-    Handle<FixedDoubleArray> elements(
+    DirectHandle<FixedDoubleArray> elements(
         FixedDoubleArray::cast(object->elements()), isolate);
     int count = 0;
     uint32_t length = elements->length();
     for (uint32_t index = 0; index < length; ++index) {
       InternalIndex entry(index);
       if (!Subclass::HasEntryImpl(isolate, *elements, entry)) continue;
-      Handle<Object> value = Subclass::GetImpl(isolate, *elements, entry);
+      DirectHandle<Object> value = Subclass::GetImpl(isolate, *elements, entry);
       if (get_entries) {
         value = MakeEntryPair(isolate, index, value);
       }
@@ -3100,8 +3100,8 @@ class FastDoubleElementsAccessor
   }
 
   static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
-                                         Handle<JSObject> receiver,
-                                         Handle<Object> search_value,
+                                         DirectHandle<JSObject> receiver,
+                                         DirectHandle<Object> search_value,
                                          size_t start_from, size_t length) {
     DCHECK(JSObject::PrototypeHasNoElements(isolate, *receiver));
     DisallowGarbageCollection no_gc;
@@ -3183,17 +3183,17 @@ class TypedElementsAccessor
       return FromScalar(Oddball::cast(value)->to_number_raw());
     }
   }
-  static ElementType FromHandle(Handle<Object> value,
+  static ElementType FromHandle(DirectHandle<Object> value,
                                 bool* lossless = nullptr) {
     return FromObject(*value, lossless);
   }
 
   // Conversion of scalar value to handlified object.
-  static Handle<Object> ToHandle(Isolate* isolate, ElementType value);
+  static DirectHandle<Object> ToHandle(Isolate* isolate, ElementType value);
 
-  static void SetImpl(Handle<JSObject> holder, InternalIndex entry,
+  static void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                       Object value) {
-    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(holder);
+    DirectHandle<JSTypedArray> typed_array = DirectHandle<JSTypedArray>::cast(holder);
     DCHECK_LE(entry.raw_value(), typed_array->GetLength());
     auto* entry_ptr =
         static_cast<ElementType*>(typed_array->DataPtr()) + entry.raw_value();
@@ -3248,10 +3248,10 @@ class TypedElementsAccessor
     }
   }
 
-  static Handle<Object> GetInternalImpl(Isolate* isolate,
-                                        Handle<JSObject> holder,
+  static DirectHandle<Object> GetInternalImpl(Isolate* isolate,
+                                        DirectHandle<JSObject> holder,
                                         InternalIndex entry) {
-    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(holder);
+    DirectHandle<JSTypedArray> typed_array = DirectHandle<JSTypedArray>::cast(holder);
     DCHECK_LT(entry.raw_value(), typed_array->GetLength());
     DCHECK(!typed_array->IsDetachedOrOutOfBounds());
     auto* element_ptr =
@@ -3261,7 +3261,7 @@ class TypedElementsAccessor
     return ToHandle(isolate, elem);
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
+  static DirectHandle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
                                 InternalIndex entry) {
     UNREACHABLE();
   }
@@ -3337,14 +3337,14 @@ class TypedElementsAccessor
     return false;
   }
 
-  static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
+  static Maybe<bool> SetLengthImpl(Isolate* isolate, DirectHandle<JSArray> array,
                                    uint32_t length,
-                                   Handle<FixedArrayBase> backing_store) {
+                                   ExplicitHandle<FixedArrayBase> backing_store) {
     // External arrays do not support changing their length.
     UNREACHABLE();
   }
 
-  static void DeleteImpl(Handle<JSObject> obj, InternalIndex entry) {
+  static void DeleteImpl(DirectHandle<JSObject> obj, InternalIndex entry) {
     // Do nothing.
     //
     // TypedArray elements are configurable to explain detaching, but cannot be
@@ -3371,13 +3371,13 @@ class TypedElementsAccessor
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus AddElementsToKeyAccumulatorImpl(
-      Handle<JSObject> receiver, KeyAccumulator* accumulator,
+      DirectHandle<JSObject> receiver, KeyAccumulator* accumulator,
       AddKeyConversion convert) {
     Isolate* isolate = receiver->GetIsolate();
-    Handle<FixedArrayBase> elements(receiver->elements(), isolate);
+    DirectHandle<FixedArrayBase> elements(receiver->elements(), isolate);
     size_t length = AccessorClass::GetCapacityImpl(*receiver, *elements);
     for (size_t i = 0; i < length; i++) {
-      Handle<Object> value =
+      DirectHandle<Object> value =
           AccessorClass::GetInternalImpl(isolate, receiver, InternalIndex(i));
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(accumulator->AddKey(value, convert));
     }
@@ -3385,15 +3385,15 @@ class TypedElementsAccessor
   }
 
   static Maybe<bool> CollectValuesOrEntriesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArray> values_or_entries, bool get_entries, int* nof_items,
       PropertyFilter filter) {
     int count = 0;
     if ((filter & ONLY_CONFIGURABLE) == 0) {
-      Handle<FixedArrayBase> elements(object->elements(), isolate);
+      DirectHandle<FixedArrayBase> elements(object->elements(), isolate);
       size_t length = AccessorClass::GetCapacityImpl(*object, *elements);
       for (size_t index = 0; index < length; ++index) {
-        Handle<Object> value = AccessorClass::GetInternalImpl(
+        DirectHandle<Object> value = AccessorClass::GetInternalImpl(
             isolate, object, InternalIndex(index));
         if (get_entries) {
           value = MakeEntryPair(isolate, index, value);
@@ -3405,10 +3405,10 @@ class TypedElementsAccessor
     return Just(true);
   }
 
-  static MaybeHandle<Object> FillImpl(Handle<JSObject> receiver,
-                                      Handle<Object> value, size_t start,
+  static MaybeDirectHandle<Object> FillImpl(DirectHandle<JSObject> receiver,
+                                      DirectHandle<Object> value, size_t start,
                                       size_t end) {
-    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(receiver);
+    DirectHandle<JSTypedArray> typed_array = DirectHandle<JSTypedArray>::cast(receiver);
     DCHECK(!typed_array->IsDetachedOrOutOfBounds());
     DCHECK_LE(start, end);
     DCHECK_LE(end, typed_array->GetLength());
@@ -3442,12 +3442,12 @@ class TypedElementsAccessor
     } else {
       std::fill(first, last, scalar);
     }
-    return MaybeHandle<Object>(typed_array);
+    return MaybeDirectHandle<Object>(typed_array);
   }
 
   static Maybe<bool> IncludesValueImpl(Isolate* isolate,
-                                       Handle<JSObject> receiver,
-                                       Handle<Object> value, size_t start_from,
+                                       DirectHandle<JSObject> receiver,
+                                       DirectHandle<Object> value, size_t start_from,
                                        size_t length) {
     DisallowGarbageCollection no_gc;
     JSTypedArray typed_array = JSTypedArray::cast(*receiver);
@@ -3520,8 +3520,8 @@ class TypedElementsAccessor
   }
 
   static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
-                                         Handle<JSObject> receiver,
-                                         Handle<Object> value,
+                                         DirectHandle<JSObject> receiver,
+                                         DirectHandle<Object> value,
                                          size_t start_from, size_t length) {
     DisallowGarbageCollection no_gc;
     JSTypedArray typed_array = JSTypedArray::cast(*receiver);
@@ -3583,8 +3583,8 @@ class TypedElementsAccessor
     return Just<int64_t>(-1);
   }
 
-  static Maybe<int64_t> LastIndexOfValueImpl(Handle<JSObject> receiver,
-                                             Handle<Object> value,
+  static Maybe<int64_t> LastIndexOfValueImpl(DirectHandle<JSObject> receiver,
+                                             DirectHandle<Object> value,
                                              size_t start_from) {
     DisallowGarbageCollection no_gc;
     JSTypedArray typed_array = JSTypedArray::cast(*receiver);
@@ -3673,13 +3673,13 @@ class TypedElementsAccessor
     }
   }
 
-  static Handle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
-                                                        Handle<JSObject> object,
+  static DirectHandle<FixedArray> CreateListFromArrayLikeImpl(Isolate* isolate,
+                                                        DirectHandle<JSObject> object,
                                                         uint32_t length) {
-    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(object);
-    Handle<FixedArray> result = isolate->factory()->NewFixedArray(length);
+    DirectHandle<JSTypedArray> typed_array = DirectHandle<JSTypedArray>::cast(object);
+    DirectHandle<FixedArray> result = isolate->factory()->NewFixedArray(length);
     for (uint32_t i = 0; i < length; i++) {
-      Handle<Object> value = AccessorClass::GetInternalImpl(
+      DirectHandle<Object> value = AccessorClass::GetInternalImpl(
           isolate, typed_array, InternalIndex(i));
       result->set(i, *value);
     }
@@ -3946,14 +3946,14 @@ class TypedElementsAccessor
   }
 
   // ES#sec-settypedarrayfromarraylike
-  static Object CopyElementsHandleSlow(Handle<Object> source,
-                                       Handle<JSTypedArray> destination,
+  static Object CopyElementsHandleSlow(DirectHandle<Object> source,
+                                       DirectHandle<JSTypedArray> destination,
                                        size_t length, size_t offset) {
     Isolate* isolate = destination->GetIsolate();
     // 8. Let k be 0.
     // 9. Repeat, while k < srcLength,
     for (size_t i = 0; i < length; i++) {
-      Handle<Object> elem;
+      DirectHandle<Object> elem;
       // a. Let Pk be ! ToString(𝔽(k)).
       // b. Let value be ? Get(src, Pk).
       LookupIterator it(isolate, source, i);
@@ -3997,14 +3997,14 @@ class TypedElementsAccessor
   // This doesn't guarantee that the destination array will be completely
   // filled. The caller must do this by passing a source with equal length, if
   // that is required.
-  static Object CopyElementsHandleImpl(Handle<Object> source,
-                                       Handle<JSObject> destination,
+  static Object CopyElementsHandleImpl(DirectHandle<Object> source,
+                                       DirectHandle<JSObject> destination,
                                        size_t length, size_t offset) {
     Isolate* isolate = destination->GetIsolate();
     if (length == 0) return *isolate->factory()->undefined_value();
 
-    Handle<JSTypedArray> destination_ta =
-        Handle<JSTypedArray>::cast(destination);
+    DirectHandle<JSTypedArray> destination_ta =
+        DirectHandle<JSTypedArray>::cast(destination);
 
     // All conversions from TypedArrays can be done without allocation.
     if (IsJSTypedArray(*source)) {
@@ -4013,7 +4013,7 @@ class TypedElementsAccessor
       CHECK_LE(offset + length,
                destination_ta->GetLengthOrOutOfBounds(out_of_bounds));
       CHECK(!out_of_bounds);
-      Handle<JSTypedArray> source_ta = Handle<JSTypedArray>::cast(source);
+      DirectHandle<JSTypedArray> source_ta = DirectHandle<JSTypedArray>::cast(source);
       ElementsKind source_kind = source_ta->GetElementsKind();
       bool source_is_bigint = IsBigIntTypedArrayElementsKind(source_kind);
       bool target_is_bigint = IsBigIntTypedArrayElementsKind(Kind);
@@ -4031,12 +4031,12 @@ class TypedElementsAccessor
                destination_ta->GetLengthOrOutOfBounds(out_of_bounds));
       CHECK(!out_of_bounds);
       // Fast cases for packed numbers kinds where we don't need to allocate.
-      Handle<JSArray> source_js_array = Handle<JSArray>::cast(source);
+      DirectHandle<JSArray> source_js_array = DirectHandle<JSArray>::cast(source);
       size_t current_length;
       DCHECK(IsNumber(source_js_array->length()));
       if (TryNumberToSize(source_js_array->length(), &current_length) &&
           length <= current_length) {
-        Handle<JSArray> source_array = Handle<JSArray>::cast(source);
+        DirectHandle<JSArray> source_array = DirectHandle<JSArray>::cast(source);
         if (TryCopyElementsFastNumber(isolate->context(), *source_array,
                                       *destination_ta, length, offset)) {
           return *isolate->factory()->undefined_value();
@@ -4052,42 +4052,42 @@ class TypedElementsAccessor
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<INT8_ELEMENTS, int8_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<INT8_ELEMENTS, int8_t>::ToHandle(
     Isolate* isolate, int8_t value) {
   return handle(Smi::FromInt(value), isolate);
 }
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<UINT8_ELEMENTS, uint8_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<UINT8_ELEMENTS, uint8_t>::ToHandle(
     Isolate* isolate, uint8_t value) {
   return handle(Smi::FromInt(value), isolate);
 }
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<INT16_ELEMENTS, int16_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<INT16_ELEMENTS, int16_t>::ToHandle(
     Isolate* isolate, int16_t value) {
   return handle(Smi::FromInt(value), isolate);
 }
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<UINT16_ELEMENTS, uint16_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<UINT16_ELEMENTS, uint16_t>::ToHandle(
     Isolate* isolate, uint16_t value) {
   return handle(Smi::FromInt(value), isolate);
 }
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<INT32_ELEMENTS, int32_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<INT32_ELEMENTS, int32_t>::ToHandle(
     Isolate* isolate, int32_t value) {
   return isolate->factory()->NewNumberFromInt(value);
 }
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<UINT32_ELEMENTS, uint32_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<UINT32_ELEMENTS, uint32_t>::ToHandle(
     Isolate* isolate, uint32_t value) {
   return isolate->factory()->NewNumberFromUint(value);
 }
@@ -4100,7 +4100,7 @@ float TypedElementsAccessor<FLOAT32_ELEMENTS, float>::FromScalar(double value) {
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<FLOAT32_ELEMENTS, float>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<FLOAT32_ELEMENTS, float>::ToHandle(
     Isolate* isolate, float value) {
   return isolate->factory()->NewNumber(value);
 }
@@ -4114,7 +4114,7 @@ double TypedElementsAccessor<FLOAT64_ELEMENTS, double>::FromScalar(
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<FLOAT64_ELEMENTS, double>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<FLOAT64_ELEMENTS, double>::ToHandle(
     Isolate* isolate, double value) {
   return isolate->factory()->NewNumber(value);
 }
@@ -4150,7 +4150,7 @@ uint8_t TypedElementsAccessor<UINT8_CLAMPED_ELEMENTS, uint8_t>::FromScalar(
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<UINT8_CLAMPED_ELEMENTS, uint8_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<UINT8_CLAMPED_ELEMENTS, uint8_t>::ToHandle(
     Isolate* isolate, uint8_t value) {
   return handle(Smi::FromInt(value), isolate);
 }
@@ -4199,7 +4199,7 @@ int64_t TypedElementsAccessor<BIGINT64_ELEMENTS, int64_t>::FromObject(
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<BIGINT64_ELEMENTS, int64_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<BIGINT64_ELEMENTS, int64_t>::ToHandle(
     Isolate* isolate, int64_t value) {
   return BigInt::FromInt64(isolate, value);
 }
@@ -4248,21 +4248,21 @@ uint64_t TypedElementsAccessor<BIGUINT64_ELEMENTS, uint64_t>::FromObject(
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<BIGUINT64_ELEMENTS, uint64_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<BIGUINT64_ELEMENTS, uint64_t>::ToHandle(
     Isolate* isolate, uint64_t value) {
   return BigInt::FromUint64(isolate, value);
 }
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_INT8_ELEMENTS, int8_t>::ToHandle(
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_INT8_ELEMENTS, int8_t>::ToHandle(
     Isolate* isolate, int8_t value) {
   return handle(Smi::FromInt(value), isolate);
 }
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT8_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_UINT8_ELEMENTS,
                                      uint8_t>::ToHandle(Isolate* isolate,
                                                         uint8_t value) {
   return handle(Smi::FromInt(value), isolate);
@@ -4270,7 +4270,7 @@ Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT8_ELEMENTS,
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_INT16_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_INT16_ELEMENTS,
                                      int16_t>::ToHandle(Isolate* isolate,
                                                         int16_t value) {
   return handle(Smi::FromInt(value), isolate);
@@ -4278,7 +4278,7 @@ Handle<Object> TypedElementsAccessor<RAB_GSAB_INT16_ELEMENTS,
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT16_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_UINT16_ELEMENTS,
                                      uint16_t>::ToHandle(Isolate* isolate,
                                                          uint16_t value) {
   return handle(Smi::FromInt(value), isolate);
@@ -4286,7 +4286,7 @@ Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT16_ELEMENTS,
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_INT32_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_INT32_ELEMENTS,
                                      int32_t>::ToHandle(Isolate* isolate,
                                                         int32_t value) {
   return isolate->factory()->NewNumberFromInt(value);
@@ -4294,7 +4294,7 @@ Handle<Object> TypedElementsAccessor<RAB_GSAB_INT32_ELEMENTS,
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT32_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_UINT32_ELEMENTS,
                                      uint32_t>::ToHandle(Isolate* isolate,
                                                          uint32_t value) {
   return isolate->factory()->NewNumberFromUint(value);
@@ -4309,7 +4309,7 @@ float TypedElementsAccessor<RAB_GSAB_FLOAT32_ELEMENTS, float>::FromScalar(
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_FLOAT32_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_FLOAT32_ELEMENTS,
                                      float>::ToHandle(Isolate* isolate,
                                                       float value) {
   return isolate->factory()->NewNumber(value);
@@ -4324,7 +4324,7 @@ double TypedElementsAccessor<RAB_GSAB_FLOAT64_ELEMENTS, double>::FromScalar(
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_FLOAT64_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_FLOAT64_ELEMENTS,
                                      double>::ToHandle(Isolate* isolate,
                                                        double value) {
   return isolate->factory()->NewNumber(value);
@@ -4361,7 +4361,7 @@ uint8_t TypedElementsAccessor<RAB_GSAB_UINT8_CLAMPED_ELEMENTS,
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT8_CLAMPED_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_UINT8_CLAMPED_ELEMENTS,
                                      uint8_t>::ToHandle(Isolate* isolate,
                                                         uint8_t value) {
   return handle(Smi::FromInt(value), isolate);
@@ -4411,7 +4411,7 @@ int64_t TypedElementsAccessor<RAB_GSAB_BIGINT64_ELEMENTS, int64_t>::FromObject(
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_BIGINT64_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_BIGINT64_ELEMENTS,
                                      int64_t>::ToHandle(Isolate* isolate,
                                                         int64_t value) {
   return BigInt::FromInt64(isolate, value);
@@ -4462,7 +4462,7 @@ uint64_t TypedElementsAccessor<RAB_GSAB_BIGUINT64_ELEMENTS,
 
 // static
 template <>
-Handle<Object> TypedElementsAccessor<RAB_GSAB_BIGUINT64_ELEMENTS,
+DirectHandle<Object> TypedElementsAccessor<RAB_GSAB_BIGUINT64_ELEMENTS,
                                      uint64_t>::ToHandle(Isolate* isolate,
                                                          uint64_t value) {
   return BigInt::FromUint64(isolate, value);
@@ -4479,13 +4479,13 @@ class SloppyArgumentsElementsAccessor
     : public ElementsAccessorBase<Subclass, KindTraits> {
  public:
   static void ConvertArgumentsStoreResult(
-      Handle<SloppyArgumentsElements> elements, Handle<Object> result) {
+      DirectHandle<SloppyArgumentsElements> elements, DirectHandle<Object> result) {
     UNREACHABLE();
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase parameters,
+  static DirectHandle<Object> GetImpl(Isolate* isolate, FixedArrayBase parameters,
                                 InternalIndex entry) {
-    Handle<SloppyArgumentsElements> elements(
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(parameters), isolate);
     uint32_t length = elements->length();
     if (entry.as_uint32() < length) {
@@ -4499,23 +4499,23 @@ class SloppyArgumentsElementsAccessor
       return handle(context->get(context_entry), isolate);
     } else {
       // Entry is not context mapped, defer to the arguments.
-      Handle<Object> result = ArgumentsAccessor::GetImpl(
+      DirectHandle<Object> result = ArgumentsAccessor::GetImpl(
           isolate, elements->arguments(), entry.adjust_down(length));
       return Subclass::ConvertArgumentsStoreResult(isolate, elements, result);
     }
   }
 
-  static Maybe<bool> TransitionElementsKindImpl(Handle<JSObject> object,
-                                                Handle<Map> map) {
+  static Maybe<bool> TransitionElementsKindImpl(DirectHandle<JSObject> object,
+                                                DirectHandle<Map> map) {
     UNREACHABLE();
   }
 
-  static Maybe<bool> GrowCapacityAndConvertImpl(Handle<JSObject> object,
+  static Maybe<bool> GrowCapacityAndConvertImpl(DirectHandle<JSObject> object,
                                                 uint32_t capacity) {
     UNREACHABLE();
   }
 
-  static inline void SetImpl(Handle<JSObject> holder, InternalIndex entry,
+  static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                              Object value) {
     SetImpl(holder->elements(), entry, value);
   }
@@ -4550,9 +4550,9 @@ class SloppyArgumentsElementsAccessor
     }
   }
 
-  static Maybe<bool> SetLengthImpl(Isolate* isolate, Handle<JSArray> array,
+  static Maybe<bool> SetLengthImpl(Isolate* isolate, DirectHandle<JSArray> array,
                                    uint32_t length,
-                                   Handle<FixedArrayBase> parameter_map) {
+                                   DirectHandle<FixedArrayBase> parameter_map) {
     // Sloppy arguments objects are not arrays.
     UNREACHABLE();
   }
@@ -4591,15 +4591,15 @@ class SloppyArgumentsElementsAccessor
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus AddElementsToKeyAccumulatorImpl(
-      Handle<JSObject> receiver, KeyAccumulator* accumulator,
+      DirectHandle<JSObject> receiver, KeyAccumulator* accumulator,
       AddKeyConversion convert) {
     Isolate* isolate = accumulator->isolate();
-    Handle<FixedArrayBase> elements(receiver->elements(), isolate);
+    DirectHandle<FixedArrayBase> elements(receiver->elements(), isolate);
     uint32_t length = GetCapacityImpl(*receiver, *elements);
     for (uint32_t index = 0; index < length; index++) {
       InternalIndex entry(index);
       if (!HasEntryImpl(isolate, *elements, entry)) continue;
-      Handle<Object> value = GetImpl(isolate, *elements, entry);
+      DirectHandle<Object> value = GetImpl(isolate, *elements, entry);
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(accumulator->AddKey(value, convert));
     }
     return ExceptionStatus::kSuccess;
@@ -4666,8 +4666,8 @@ class SloppyArgumentsElementsAccessor
         isolate);
   }
 
-  static void DeleteImpl(Handle<JSObject> obj, InternalIndex entry) {
-    Handle<SloppyArgumentsElements> elements(
+  static void DeleteImpl(DirectHandle<JSObject> obj, InternalIndex entry) {
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(obj->elements()), obj->GetIsolate());
     uint32_t length = elements->length();
     InternalIndex delete_or_entry = entry;
@@ -4683,19 +4683,19 @@ class SloppyArgumentsElementsAccessor
     }
   }
 
-  static void SloppyDeleteImpl(Handle<JSObject> obj,
-                               Handle<SloppyArgumentsElements> elements,
+  static void SloppyDeleteImpl(DirectHandle<JSObject> obj,
+                               DirectHandle<SloppyArgumentsElements> elements,
                                InternalIndex entry) {
     // Implemented in subclasses.
     UNREACHABLE();
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus CollectElementIndicesImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
+      DirectHandle<JSObject> object, ExplicitHandle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) {
     Isolate* isolate = keys->isolate();
     uint32_t nof_indices = 0;
-    Handle<FixedArray> indices = isolate->factory()->NewFixedArray(
+    DirectHandle<FixedArray> indices = isolate->factory()->NewFixedArray(
         GetCapacityImpl(*object, *backing_store));
     DirectCollectElementIndicesImpl(isolate, object, backing_store,
                                     GetKeysConversion::kKeepNumbers,
@@ -4707,20 +4707,20 @@ class SloppyArgumentsElementsAccessor
     return ExceptionStatus::kSuccess;
   }
 
-  static Handle<FixedArray> DirectCollectElementIndicesImpl(
-      Isolate* isolate, Handle<JSObject> object,
-      Handle<FixedArrayBase> backing_store, GetKeysConversion convert,
-      PropertyFilter filter, Handle<FixedArray> list, uint32_t* nof_indices,
+  static DirectHandle<FixedArray> DirectCollectElementIndicesImpl(
+      Isolate* isolate, DirectHandle<JSObject> object,
+      ExplicitHandle<FixedArrayBase> backing_store, GetKeysConversion convert,
+      PropertyFilter filter, DirectHandle<FixedArray> list, uint32_t* nof_indices,
       uint32_t insertion_index = 0) {
-    Handle<SloppyArgumentsElements> elements =
-        Handle<SloppyArgumentsElements>::cast(backing_store);
+    DirectHandle<SloppyArgumentsElements> elements =
+        DirectHandle<SloppyArgumentsElements>::cast(backing_store);
     uint32_t length = elements->length();
 
     for (uint32_t i = 0; i < length; ++i) {
       if (IsTheHole(elements->mapped_entries(i, kRelaxedLoad), isolate))
         continue;
       if (convert == GetKeysConversion::kConvertToString) {
-        Handle<String> index_string = isolate->factory()->Uint32ToString(i);
+        DirectHandle<String> index_string = isolate->factory()->Uint32ToString(i);
         list->set(insertion_index, *index_string);
       } else {
         list->set(insertion_index, Smi::FromInt(i));
@@ -4728,19 +4728,19 @@ class SloppyArgumentsElementsAccessor
       insertion_index++;
     }
 
-    Handle<FixedArray> store(elements->arguments(), isolate);
+    DirectHandle<FixedArray> store(elements->arguments(), isolate);
     return ArgumentsAccessor::DirectCollectElementIndicesImpl(
         isolate, object, store, convert, filter, list, nof_indices,
         insertion_index);
   }
 
   static Maybe<bool> IncludesValueImpl(Isolate* isolate,
-                                       Handle<JSObject> object,
-                                       Handle<Object> value, size_t start_from,
+                                       DirectHandle<JSObject> object,
+                                       DirectHandle<Object> value, size_t start_from,
                                        size_t length) {
     DCHECK(JSObject::PrototypeHasNoElements(isolate, *object));
-    Handle<Map> original_map(object->map(), isolate);
-    Handle<SloppyArgumentsElements> elements(
+    DirectHandle<Map> original_map(object->map(), isolate);
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(object->elements()), isolate);
     bool search_for_hole = IsUndefined(*value, isolate);
 
@@ -4753,7 +4753,7 @@ class SloppyArgumentsElementsAccessor
         continue;
       }
 
-      Handle<Object> element_k = Subclass::GetImpl(isolate, *elements, entry);
+      DirectHandle<Object> element_k = Subclass::GetImpl(isolate, *elements, entry);
 
       if (IsAccessorPair(*element_k)) {
         LookupIterator it(isolate, object, k, LookupIterator::OWN);
@@ -4777,12 +4777,12 @@ class SloppyArgumentsElementsAccessor
   }
 
   static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
-                                         Handle<JSObject> object,
-                                         Handle<Object> value,
+                                         DirectHandle<JSObject> object,
+                                         DirectHandle<Object> value,
                                          size_t start_from, size_t length) {
     DCHECK(JSObject::PrototypeHasNoElements(isolate, *object));
-    Handle<Map> original_map(object->map(), isolate);
-    Handle<SloppyArgumentsElements> elements(
+    DirectHandle<Map> original_map(object->map(), isolate);
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(object->elements()), isolate);
 
     for (size_t k = start_from; k < length; ++k) {
@@ -4793,7 +4793,7 @@ class SloppyArgumentsElementsAccessor
         continue;
       }
 
-      Handle<Object> element_k = Subclass::GetImpl(isolate, *elements, entry);
+      DirectHandle<Object> element_k = Subclass::GetImpl(isolate, *elements, entry);
 
       if (IsAccessorPair(*element_k)) {
         LookupIterator it(isolate, object, k, LookupIterator::OWN);
@@ -4824,9 +4824,9 @@ class SlowSloppyArgumentsElementsAccessor
           SlowSloppyArgumentsElementsAccessor, DictionaryElementsAccessor,
           ElementsKindTraits<SLOW_SLOPPY_ARGUMENTS_ELEMENTS>> {
  public:
-  static Handle<Object> ConvertArgumentsStoreResult(
-      Isolate* isolate, Handle<SloppyArgumentsElements> elements,
-      Handle<Object> result) {
+  static DirectHandle<Object> ConvertArgumentsStoreResult(
+      Isolate* isolate, DirectHandle<SloppyArgumentsElements> elements,
+      DirectHandle<Object> result) {
     // Elements of the arguments object in slow mode might be slow aliases.
     if (IsAliasedArgumentsEntry(*result)) {
       DisallowGarbageCollection no_gc;
@@ -4838,35 +4838,35 @@ class SlowSloppyArgumentsElementsAccessor
     }
     return result;
   }
-  static void SloppyDeleteImpl(Handle<JSObject> obj,
-                               Handle<SloppyArgumentsElements> elements,
+  static void SloppyDeleteImpl(DirectHandle<JSObject> obj,
+                               DirectHandle<SloppyArgumentsElements> elements,
                                InternalIndex entry) {
     // No need to delete a context mapped entry from the arguments elements.
     if (entry.is_not_found()) return;
     Isolate* isolate = obj->GetIsolate();
-    Handle<NumberDictionary> dict(NumberDictionary::cast(elements->arguments()),
+    DirectHandle<NumberDictionary> dict(NumberDictionary::cast(elements->arguments()),
                                   isolate);
     uint32_t length = elements->length();
     dict =
         NumberDictionary::DeleteEntry(isolate, dict, entry.adjust_down(length));
     elements->set_arguments(*dict);
   }
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     Isolate* isolate = object->GetIsolate();
-    Handle<SloppyArgumentsElements> elements(
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(object->elements()), isolate);
-    Handle<FixedArrayBase> old_arguments(
+    DirectHandle<FixedArrayBase> old_arguments(
         FixedArrayBase::cast(elements->arguments()), isolate);
-    Handle<NumberDictionary> dictionary =
+    DirectHandle<NumberDictionary> dictionary =
         IsNumberDictionary(*old_arguments)
-            ? Handle<NumberDictionary>::cast(old_arguments)
+            ? DirectHandle<NumberDictionary>::cast(old_arguments)
             : JSObject::NormalizeElements(object);
     PropertyDetails details(PropertyKind::kData, attributes,
                             PropertyCellType::kNoCell);
-    Handle<NumberDictionary> new_dictionary =
+    DirectHandle<NumberDictionary> new_dictionary =
         NumberDictionary::Add(isolate, dictionary, index, value, details);
     if (attributes != NONE) object->RequireSlowElements(*new_dictionary);
     if (*dictionary != *new_dictionary) {
@@ -4875,13 +4875,13 @@ class SlowSloppyArgumentsElementsAccessor
     return Just(true);
   }
 
-  static void ReconfigureImpl(Handle<JSObject> object,
-                              Handle<FixedArrayBase> store, InternalIndex entry,
-                              Handle<Object> value,
+  static void ReconfigureImpl(DirectHandle<JSObject> object,
+                              DirectHandle<FixedArrayBase> store, InternalIndex entry,
+                              DirectHandle<Object> value,
                               PropertyAttributes attributes) {
     Isolate* isolate = object->GetIsolate();
-    Handle<SloppyArgumentsElements> elements =
-        Handle<SloppyArgumentsElements>::cast(store);
+    DirectHandle<SloppyArgumentsElements> elements =
+        DirectHandle<SloppyArgumentsElements>::cast(store);
     uint32_t length = elements->length();
     if (entry.as_uint32() < length) {
       Object probe = elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
@@ -4901,7 +4901,7 @@ class SlowSloppyArgumentsElementsAccessor
 
       PropertyDetails details(PropertyKind::kData, attributes,
                               PropertyCellType::kNoCell);
-      Handle<NumberDictionary> arguments(
+      DirectHandle<NumberDictionary> arguments(
           NumberDictionary::cast(elements->arguments()), isolate);
       arguments = NumberDictionary::Add(isolate, arguments, entry.as_uint32(),
                                         value, details);
@@ -4911,7 +4911,7 @@ class SlowSloppyArgumentsElementsAccessor
       object->RequireSlowElements(*arguments);
       elements->set_arguments(*arguments);
     } else {
-      Handle<FixedArrayBase> arguments(elements->arguments(), isolate);
+      DirectHandle<FixedArrayBase> arguments(elements->arguments(), isolate);
       DictionaryElementsAccessor::ReconfigureImpl(
           object, arguments, entry.adjust_down(length), value, attributes);
     }
@@ -4923,30 +4923,30 @@ class FastSloppyArgumentsElementsAccessor
           FastSloppyArgumentsElementsAccessor, FastHoleyObjectElementsAccessor,
           ElementsKindTraits<FAST_SLOPPY_ARGUMENTS_ELEMENTS>> {
  public:
-  static Handle<Object> ConvertArgumentsStoreResult(
-      Isolate* isolate, Handle<SloppyArgumentsElements> paramtere_map,
-      Handle<Object> result) {
+  static DirectHandle<Object> ConvertArgumentsStoreResult(
+      Isolate* isolate, DirectHandle<SloppyArgumentsElements> paramtere_map,
+      DirectHandle<Object> result) {
     DCHECK(!IsAliasedArgumentsEntry(*result));
     return result;
   }
 
-  static Handle<FixedArray> GetArguments(Isolate* isolate,
+  static DirectHandle<FixedArray> GetArguments(Isolate* isolate,
                                          FixedArrayBase store) {
     SloppyArgumentsElements elements = SloppyArgumentsElements::cast(store);
-    return Handle<FixedArray>(elements->arguments(), isolate);
+    return DirectHandle<FixedArray>(elements->arguments(), isolate);
   }
 
-  static Handle<NumberDictionary> NormalizeImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> elements) {
-    Handle<FixedArray> arguments =
+  static DirectHandle<NumberDictionary> NormalizeImpl(
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> elements) {
+    DirectHandle<FixedArray> arguments =
         GetArguments(object->GetIsolate(), *elements);
     return FastHoleyObjectElementsAccessor::NormalizeImpl(object, arguments);
   }
 
-  static Handle<NumberDictionary> NormalizeArgumentsElements(
-      Handle<JSObject> object, Handle<SloppyArgumentsElements> elements,
+  static DirectHandle<NumberDictionary> NormalizeArgumentsElements(
+      DirectHandle<JSObject> object, DirectHandle<SloppyArgumentsElements> elements,
       InternalIndex* entry) {
-    Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
+    DirectHandle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
     elements->set_arguments(*dictionary);
     // kMaxUInt32 indicates that a context mapped element got deleted. In this
     // case we only normalize the elements (aka. migrate to SLOW_SLOPPY).
@@ -4961,23 +4961,23 @@ class FastSloppyArgumentsElementsAccessor
     return dictionary;
   }
 
-  static void SloppyDeleteImpl(Handle<JSObject> obj,
-                               Handle<SloppyArgumentsElements> elements,
+  static void SloppyDeleteImpl(DirectHandle<JSObject> obj,
+                               DirectHandle<SloppyArgumentsElements> elements,
                                InternalIndex entry) {
     // Always normalize element on deleting an entry.
     NormalizeArgumentsElements(obj, elements, &entry);
     SlowSloppyArgumentsElementsAccessor::SloppyDeleteImpl(obj, elements, entry);
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     DCHECK_EQ(NONE, attributes);
     Isolate* isolate = object->GetIsolate();
-    Handle<SloppyArgumentsElements> elements(
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(object->elements()), isolate);
-    Handle<FixedArray> old_arguments(elements->arguments(), isolate);
+    DirectHandle<FixedArray> old_arguments(elements->arguments(), isolate);
     if (IsNumberDictionary(*old_arguments) ||
         static_cast<uint32_t>(old_arguments->length()) < new_capacity) {
       MAYBE_RETURN(GrowCapacityAndConvertImpl(object, new_capacity),
@@ -4994,12 +4994,12 @@ class FastSloppyArgumentsElementsAccessor
     return Just(true);
   }
 
-  static void ReconfigureImpl(Handle<JSObject> object,
-                              Handle<FixedArrayBase> store, InternalIndex entry,
-                              Handle<Object> value,
+  static void ReconfigureImpl(DirectHandle<JSObject> object,
+                              DirectHandle<FixedArrayBase> store, InternalIndex entry,
+                              DirectHandle<Object> value,
                               PropertyAttributes attributes) {
     DCHECK_EQ(object->elements(), *store);
-    Handle<SloppyArgumentsElements> elements(
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(*store), object->GetIsolate());
     NormalizeArgumentsElements(object, elements, &entry);
     SlowSloppyArgumentsElementsAccessor::ReconfigureImpl(object, store, entry,
@@ -5021,24 +5021,24 @@ class FastSloppyArgumentsElementsAccessor
     }
   }
 
-  static Maybe<bool> GrowCapacityAndConvertImpl(Handle<JSObject> object,
+  static Maybe<bool> GrowCapacityAndConvertImpl(DirectHandle<JSObject> object,
                                                 uint32_t capacity) {
     Isolate* isolate = object->GetIsolate();
-    Handle<SloppyArgumentsElements> elements(
+    DirectHandle<SloppyArgumentsElements> elements(
         SloppyArgumentsElements::cast(object->elements()), isolate);
-    Handle<FixedArray> old_arguments(FixedArray::cast(elements->arguments()),
+    DirectHandle<FixedArray> old_arguments(FixedArray::cast(elements->arguments()),
                                      isolate);
     ElementsKind from_kind = object->GetElementsKind();
     // This method should only be called if there's a reason to update the
     // elements.
     DCHECK(from_kind == SLOW_SLOPPY_ARGUMENTS_ELEMENTS ||
            static_cast<uint32_t>(old_arguments->length()) < capacity);
-    Handle<FixedArrayBase> arguments;
+    DirectHandle<FixedArrayBase> arguments;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate, arguments,
         ConvertElementsWithCapacity(object, old_arguments, from_kind, capacity),
         Nothing<bool>());
-    Handle<Map> new_map = JSObject::GetElementsTransitionMap(
+    DirectHandle<Map> new_map = JSObject::GetElementsTransitionMap(
         object, FAST_SLOPPY_ARGUMENTS_ELEMENTS);
     JSObject::MigrateToMap(isolate, object, new_map);
     elements->set_arguments(FixedArray::cast(*arguments));
@@ -5051,15 +5051,15 @@ template <typename Subclass, typename BackingStoreAccessor, typename KindTraits>
 class StringWrapperElementsAccessor
     : public ElementsAccessorBase<Subclass, KindTraits> {
  public:
-  static Handle<Object> GetInternalImpl(Isolate* isolate,
-                                        Handle<JSObject> holder,
+  static DirectHandle<Object> GetInternalImpl(Isolate* isolate,
+                                        DirectHandle<JSObject> holder,
                                         InternalIndex entry) {
     return GetImpl(holder, entry);
   }
 
-  static Handle<Object> GetImpl(Handle<JSObject> holder, InternalIndex entry) {
+  static DirectHandle<Object> GetImpl(DirectHandle<JSObject> holder, InternalIndex entry) {
     Isolate* isolate = holder->GetIsolate();
-    Handle<String> string(GetString(*holder), isolate);
+    DirectHandle<String> string(GetString(*holder), isolate);
     uint32_t length = static_cast<uint32_t>(string->length());
     if (entry.as_uint32() < length) {
       return isolate->factory()->LookupSingleCharacterStringFromCode(
@@ -5069,7 +5069,7 @@ class StringWrapperElementsAccessor
                                          entry.adjust_down(length));
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase elements,
+  static DirectHandle<Object> GetImpl(Isolate* isolate, FixedArrayBase elements,
                                 InternalIndex entry) {
     UNREACHABLE();
   }
@@ -5099,7 +5099,7 @@ class StringWrapperElementsAccessor
     return backing_store_entry.adjust_up(length);
   }
 
-  static void DeleteImpl(Handle<JSObject> holder, InternalIndex entry) {
+  static void DeleteImpl(DirectHandle<JSObject> holder, InternalIndex entry) {
     uint32_t length = static_cast<uint32_t>(GetString(*holder)->length());
     if (entry.as_uint32() < length) {
       return;  // String contents can't be deleted.
@@ -5107,7 +5107,7 @@ class StringWrapperElementsAccessor
     BackingStoreAccessor::DeleteImpl(holder, entry.adjust_down(length));
   }
 
-  static void SetImpl(Handle<JSObject> holder, InternalIndex entry,
+  static void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
                       Object value) {
     uint32_t length = static_cast<uint32_t>(GetString(*holder)->length());
     if (entry.as_uint32() < length) {
@@ -5117,8 +5117,8 @@ class StringWrapperElementsAccessor
                                   value);
   }
 
-  static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
-                             Handle<Object> value,
+  static Maybe<bool> AddImpl(DirectHandle<JSObject> object, uint32_t index,
+                             DirectHandle<Object> value,
                              PropertyAttributes attributes,
                              uint32_t new_capacity) {
     DCHECK(index >= static_cast<uint32_t>(GetString(*object)->length()));
@@ -5136,9 +5136,9 @@ class StringWrapperElementsAccessor
     return Just(true);
   }
 
-  static void ReconfigureImpl(Handle<JSObject> object,
-                              Handle<FixedArrayBase> store, InternalIndex entry,
-                              Handle<Object> value,
+  static void ReconfigureImpl(DirectHandle<JSObject> object,
+                              DirectHandle<FixedArrayBase> store, InternalIndex entry,
+                              DirectHandle<Object> value,
                               PropertyAttributes attributes) {
     uint32_t length = static_cast<uint32_t>(GetString(*object)->length());
     if (entry.as_uint32() < length) {
@@ -5149,14 +5149,14 @@ class StringWrapperElementsAccessor
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus AddElementsToKeyAccumulatorImpl(
-      Handle<JSObject> receiver, KeyAccumulator* accumulator,
+      DirectHandle<JSObject> receiver, KeyAccumulator* accumulator,
       AddKeyConversion convert) {
     Isolate* isolate = receiver->GetIsolate();
-    Handle<String> string(GetString(*receiver), isolate);
+    DirectHandle<String> string(GetString(*receiver), isolate);
     string = String::Flatten(isolate, string);
     uint32_t length = static_cast<uint32_t>(string->length());
     for (uint32_t i = 0; i < length; i++) {
-      Handle<String> key =
+      DirectHandle<String> key =
           isolate->factory()->LookupSingleCharacterStringFromCode(
               string->Get(i));
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(accumulator->AddKey(key, convert));
@@ -5166,7 +5166,7 @@ class StringWrapperElementsAccessor
   }
 
   V8_WARN_UNUSED_RESULT static ExceptionStatus CollectElementIndicesImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
+      DirectHandle<JSObject> object, ExplicitHandle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) {
     uint32_t length = GetString(*object)->length();
     Factory* factory = keys->isolate()->factory();
@@ -5178,9 +5178,9 @@ class StringWrapperElementsAccessor
                                                            backing_store, keys);
   }
 
-  static Maybe<bool> GrowCapacityAndConvertImpl(Handle<JSObject> object,
+  static Maybe<bool> GrowCapacityAndConvertImpl(DirectHandle<JSObject> object,
                                                 uint32_t capacity) {
-    Handle<FixedArrayBase> old_elements(object->elements(),
+    DirectHandle<FixedArrayBase> old_elements(object->elements(),
                                         object->GetIsolate());
     ElementsKind from_kind = object->GetElementsKind();
     if (from_kind == FAST_STRING_WRAPPER_ELEMENTS) {
@@ -5235,8 +5235,8 @@ class FastStringWrapperElementsAccessor
           FastStringWrapperElementsAccessor, FastHoleyObjectElementsAccessor,
           ElementsKindTraits<FAST_STRING_WRAPPER_ELEMENTS>> {
  public:
-  static Handle<NumberDictionary> NormalizeImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> elements) {
+  static DirectHandle<NumberDictionary> NormalizeImpl(
+      DirectHandle<JSObject> object, DirectHandle<FixedArrayBase> elements) {
     return FastHoleyObjectElementsAccessor::NormalizeImpl(object, elements);
   }
 };
@@ -5253,8 +5253,8 @@ class SlowStringWrapperElementsAccessor
 
 }  // namespace
 
-MaybeHandle<Object> ArrayConstructInitializeElements(
-    Handle<JSArray> array, JavaScriptArguments* args) {
+MaybeDirectHandle<Object> ArrayConstructInitializeElements(
+    DirectHandle<JSArray> array, JavaScriptArguments* args) {
   if (args->length() == 0) {
     // Optimize the case where there are no parameters passed.
     JSArray::Initialize(array, JSArray::kPreallocatedArrayElements);
@@ -5295,12 +5295,12 @@ MaybeHandle<Object> ArrayConstructInitializeElements(
 
   // Allocate an appropriately typed elements array.
   ElementsKind elements_kind = array->GetElementsKind();
-  Handle<FixedArrayBase> elms;
+  DirectHandle<FixedArrayBase> elms;
   if (IsDoubleElementsKind(elements_kind)) {
-    elms = Handle<FixedArrayBase>::cast(
+    elms = DirectHandle<FixedArrayBase>::cast(
         factory->NewFixedDoubleArray(number_of_elements));
   } else {
-    elms = Handle<FixedArrayBase>::cast(
+    elms = DirectHandle<FixedArrayBase>::cast(
         factory->NewFixedArrayWithHoles(number_of_elements));
   }
 
@@ -5308,7 +5308,7 @@ MaybeHandle<Object> ArrayConstructInitializeElements(
   switch (elements_kind) {
     case HOLEY_SMI_ELEMENTS:
     case PACKED_SMI_ELEMENTS: {
-      Handle<FixedArray> smi_elms = Handle<FixedArray>::cast(elms);
+      DirectHandle<FixedArray> smi_elms = DirectHandle<FixedArray>::cast(elms);
       for (int entry = 0; entry < number_of_elements; entry++) {
         smi_elms->set(entry, (*args)[entry], SKIP_WRITE_BARRIER);
       }
@@ -5318,7 +5318,7 @@ MaybeHandle<Object> ArrayConstructInitializeElements(
     case PACKED_ELEMENTS: {
       DisallowGarbageCollection no_gc;
       WriteBarrierMode mode = elms->GetWriteBarrierMode(no_gc);
-      Handle<FixedArray> object_elms = Handle<FixedArray>::cast(elms);
+      DirectHandle<FixedArray> object_elms = DirectHandle<FixedArray>::cast(elms);
       for (int entry = 0; entry < number_of_elements; entry++) {
         object_elms->set(entry, (*args)[entry], mode);
       }
@@ -5326,8 +5326,8 @@ MaybeHandle<Object> ArrayConstructInitializeElements(
     }
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {
-      Handle<FixedDoubleArray> double_elms =
-          Handle<FixedDoubleArray>::cast(elms);
+      DirectHandle<FixedDoubleArray> double_elms =
+          DirectHandle<FixedDoubleArray>::cast(elms);
       for (int entry = 0; entry < number_of_elements; entry++) {
         double_elms->set(entry, Object::Number((*args)[entry]));
       }
@@ -5415,7 +5415,7 @@ void ElementsAccessor::TearDown() {
   elements_accessors_ = nullptr;
 }
 
-Handle<JSArray> ElementsAccessor::Concat(Isolate* isolate,
+DirectHandle<JSArray> ElementsAccessor::Concat(Isolate* isolate,
                                          BuiltinArguments* args,
                                          uint32_t concat_size,
                                          uint32_t result_len) {
@@ -5446,12 +5446,12 @@ Handle<JSArray> ElementsAccessor::Concat(Isolate* isolate,
       requires_double_boxing
           ? ArrayStorageAllocationMode::INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE
           : ArrayStorageAllocationMode::DONT_INITIALIZE_ARRAY_ELEMENTS;
-  Handle<JSArray> result_array = isolate->factory()->NewJSArray(
+  DirectHandle<JSArray> result_array = isolate->factory()->NewJSArray(
       result_elements_kind, result_len, result_len, mode);
   if (result_len == 0) return result_array;
 
   uint32_t insertion_index = 0;
-  Handle<FixedArrayBase> storage(result_array->elements(), isolate);
+  DirectHandle<FixedArrayBase> storage(result_array->elements(), isolate);
   ElementsAccessor* accessor = ElementsAccessor::ForKind(result_elements_kind);
   for (uint32_t i = 0; i < concat_size; i++) {
     // It is crucial to keep |array| in a raw pointer form to avoid

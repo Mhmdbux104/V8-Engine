@@ -639,7 +639,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   if (is_keyed() && state() != RECOMPUTE_HANDLER) {
     if (nexus()->GetName() != *name) return false;
   }
-  Handle<Map> map = lookup_start_object_map();
+  DirectHandle<Map> map = lookup_start_object_map();
 
   std::vector<MapAndHandler> maps_and_handlers;
   maps_and_handlers.reserve(v8_flags.max_valid_polymorphic_map_count);
@@ -652,7 +652,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
     for (FeedbackIterator it(nexus()); !it.done(); it.Advance()) {
       if (it.handler()->IsCleared()) continue;
       MaybeObjectHandle existing_handler = handle(it.handler(), isolate());
-      Handle<Map> existing_map = handle(it.map(), isolate());
+      DirectHandle<Map> existing_map = handle(it.map(), isolate());
 
       maps_and_handlers.push_back(
           MapAndHandler(existing_map, existing_handler));
@@ -862,7 +862,7 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
   Handle<Object> receiver = lookup->GetReceiver();
   ReadOnlyRoots roots(isolate());
 
-  Handle<Object> lookup_start_object = lookup->lookup_start_object();
+  DirectHandle<Object> lookup_start_object = lookup->lookup_start_object();
   // `in` cannot be called on strings, and will always return true for string
   // wrapper length and function prototypes. The latter two cases are given
   // LoadHandler::LoadNativeDataProperty below.
@@ -2347,7 +2347,7 @@ Handle<Object> KeyedStoreIC::StoreElementHandler(
 void KeyedStoreIC::StoreElementPolymorphicHandlers(
     std::vector<MapAndHandler>* receiver_maps_and_handlers,
     KeyedAccessStoreMode store_mode) {
-  std::vector<Handle<Map>> receiver_maps;
+  std::vector<ExplicitHandle<Map>> receiver_maps;
   for (size_t i = 0; i < receiver_maps_and_handlers->size(); i++) {
     receiver_maps.push_back(receiver_maps_and_handlers->at(i).first);
   }

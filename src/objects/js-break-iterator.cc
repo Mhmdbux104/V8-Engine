@@ -21,19 +21,19 @@ namespace {
 enum class Type { CHARACTER, WORD, SENTENCE, LINE };
 }  // anonymous namespace
 
-MaybeHandle<JSV8BreakIterator> JSV8BreakIterator::New(
-    Isolate* isolate, Handle<Map> map, Handle<Object> locales,
-    Handle<Object> options_obj, const char* service) {
+MaybeDirectHandle<JSV8BreakIterator> JSV8BreakIterator::New(
+    Isolate* isolate, DirectHandle<Map> map, DirectHandle<Object> locales,
+    DirectHandle<Object> options_obj, const char* service) {
   Factory* factory = isolate->factory();
 
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
       Intl::CanonicalizeLocaleList(isolate, locales);
-  MAYBE_RETURN(maybe_requested_locales, MaybeHandle<JSV8BreakIterator>());
+  MAYBE_RETURN(maybe_requested_locales, MaybeDirectHandle<JSV8BreakIterator>());
   std::vector<std::string> requested_locales =
       maybe_requested_locales.FromJust();
 
-  Handle<JSReceiver> options;
+  DirectHandle<JSReceiver> options;
   if (IsUndefined(*options_obj, isolate)) {
     options = factory->NewJSObjectWithNullProto();
   } else {
@@ -45,7 +45,7 @@ MaybeHandle<JSV8BreakIterator> JSV8BreakIterator::New(
   // Extract locale string
   Maybe<Intl::MatcherOption> maybe_locale_matcher =
       Intl::GetLocaleMatcher(isolate, options, service);
-  MAYBE_RETURN(maybe_locale_matcher, MaybeHandle<JSV8BreakIterator>());
+  MAYBE_RETURN(maybe_locale_matcher, MaybeDirectHandle<JSV8BreakIterator>());
   Intl::MatcherOption matcher = maybe_locale_matcher.FromJust();
 
   Maybe<Intl::ResolvedLocale> maybe_resolve_locale =
@@ -62,7 +62,7 @@ MaybeHandle<JSV8BreakIterator> JSV8BreakIterator::New(
       isolate, options, "type", service,
       {"word", "character", "sentence", "line"},
       {Type::WORD, Type::CHARACTER, Type::SENTENCE, Type::LINE}, Type::WORD);
-  MAYBE_RETURN(maybe_type, MaybeHandle<JSV8BreakIterator>());
+  MAYBE_RETURN(maybe_type, MaybeDirectHandle<JSV8BreakIterator>());
   Type type_enum = maybe_type.FromJust();
 
   icu::Locale icu_locale = r.icu_locale;
@@ -102,18 +102,18 @@ MaybeHandle<JSV8BreakIterator> JSV8BreakIterator::New(
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kBreakIterator);
 
   // Construct managed objects from pointers
-  Handle<Managed<icu::BreakIterator>> managed_break_iterator =
+  DirectHandle<Managed<icu::BreakIterator>> managed_break_iterator =
       Managed<icu::BreakIterator>::FromUniquePtr(isolate, 0,
                                                  std::move(break_iterator));
-  Handle<Managed<icu::UnicodeString>> managed_unicode_string =
+  DirectHandle<Managed<icu::UnicodeString>> managed_unicode_string =
       Managed<icu::UnicodeString>::FromRawPtr(isolate, 0, nullptr);
 
-  Handle<String> locale_str =
+  DirectHandle<String> locale_str =
       isolate->factory()->NewStringFromAsciiChecked(r.locale.c_str());
 
   // Now all properties are ready, so we can allocate the result object.
-  Handle<JSV8BreakIterator> break_iterator_holder =
-      Handle<JSV8BreakIterator>::cast(
+  DirectHandle<JSV8BreakIterator> break_iterator_holder =
+      DirectHandle<JSV8BreakIterator>::cast(
           isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
   DisallowGarbageCollection no_gc;
   break_iterator_holder->set_locale(*locale_str);
@@ -157,7 +157,7 @@ Type GetType(icu::BreakIterator* break_iterator) {
   }
 }
 
-Handle<String> TypeAsString(Isolate* isolate, Type type) {
+DirectHandle<String> TypeAsString(Isolate* isolate, Type type) {
   switch (type) {
     case Type::CHARACTER:
       return ReadOnlyRoots(isolate).character_string_handle();
@@ -173,14 +173,14 @@ Handle<String> TypeAsString(Isolate* isolate, Type type) {
 
 }  // anonymous namespace
 
-Handle<JSObject> JSV8BreakIterator::ResolvedOptions(
-    Isolate* isolate, Handle<JSV8BreakIterator> break_iterator) {
+DirectHandle<JSObject> JSV8BreakIterator::ResolvedOptions(
+    Isolate* isolate, DirectHandle<JSV8BreakIterator> break_iterator) {
   Factory* factory = isolate->factory();
 
   Type type = GetType(break_iterator->break_iterator()->raw());
 
-  Handle<JSObject> result = factory->NewJSObject(isolate->object_function());
-  Handle<String> locale(break_iterator->locale(), isolate);
+  DirectHandle<JSObject> result = factory->NewJSObject(isolate->object_function());
+  DirectHandle<String> locale(break_iterator->locale(), isolate);
 
   JSObject::AddProperty(isolate, result, factory->locale_string(), locale,
                         NONE);
@@ -190,36 +190,36 @@ Handle<JSObject> JSV8BreakIterator::ResolvedOptions(
 }
 
 void JSV8BreakIterator::AdoptText(
-    Isolate* isolate, Handle<JSV8BreakIterator> break_iterator_holder,
-    Handle<String> text) {
+    Isolate* isolate, DirectHandle<JSV8BreakIterator> break_iterator_holder,
+    DirectHandle<String> text) {
   icu::BreakIterator* break_iterator =
       break_iterator_holder->break_iterator()->raw();
   DCHECK_NOT_NULL(break_iterator);
-  Handle<Managed<icu::UnicodeString>> unicode_string =
+  DirectHandle<Managed<icu::UnicodeString>> unicode_string =
       Intl::SetTextToBreakIterator(isolate, text, break_iterator);
   break_iterator_holder->set_unicode_string(*unicode_string);
 }
 
-Handle<Object> JSV8BreakIterator::Current(
-    Isolate* isolate, Handle<JSV8BreakIterator> break_iterator) {
+DirectHandle<Object> JSV8BreakIterator::Current(
+    Isolate* isolate, DirectHandle<JSV8BreakIterator> break_iterator) {
   return isolate->factory()->NewNumberFromInt(
       break_iterator->break_iterator()->raw()->current());
 }
 
-Handle<Object> JSV8BreakIterator::First(
-    Isolate* isolate, Handle<JSV8BreakIterator> break_iterator) {
+DirectHandle<Object> JSV8BreakIterator::First(
+    Isolate* isolate, DirectHandle<JSV8BreakIterator> break_iterator) {
   return isolate->factory()->NewNumberFromInt(
       break_iterator->break_iterator()->raw()->first());
 }
 
-Handle<Object> JSV8BreakIterator::Next(
-    Isolate* isolate, Handle<JSV8BreakIterator> break_iterator) {
+DirectHandle<Object> JSV8BreakIterator::Next(
+    Isolate* isolate, DirectHandle<JSV8BreakIterator> break_iterator) {
   return isolate->factory()->NewNumberFromInt(
       break_iterator->break_iterator()->raw()->next());
 }
 
 String JSV8BreakIterator::BreakType(Isolate* isolate,
-                                    Handle<JSV8BreakIterator> break_iterator) {
+                                    DirectHandle<JSV8BreakIterator> break_iterator) {
   int32_t status = break_iterator->break_iterator()->raw()->getRuleStatus();
   // Keep return values in sync with JavaScript BreakType enum.
   if (status >= UBRK_WORD_NONE && status < UBRK_WORD_NONE_LIMIT) {

@@ -157,7 +157,7 @@ struct IndexedDebugProxy {
       descriptor.set_enumerable(true);
       descriptor.set_writable(false);
       descriptor.set_value(T::Get(isolate, provider, index));
-      info.GetReturnValue().Set(Utils::ToLocal(descriptor.ToObject(isolate)));
+      info.GetReturnValue().Set(Utils::ToLocal(descriptor.ToObject(isolate), isolate));
     }
   }
 

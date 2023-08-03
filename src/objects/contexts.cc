@@ -15,18 +15,18 @@ namespace v8 {
 namespace internal {
 
 void ScriptContextTable::AddLocalNamesFromContext(
-    Isolate* isolate, Handle<ScriptContextTable> script_context_table,
-    Handle<Context> script_context, bool ignore_duplicates,
+    Isolate* isolate, DirectHandle<ScriptContextTable> script_context_table,
+    DirectHandle<Context> script_context, bool ignore_duplicates,
     int script_context_index) {
   ReadOnlyRoots roots(isolate);
   PtrComprCageBase cage_base(isolate);
-  Handle<NameToIndexHashTable> names_table(
+  DirectHandle<NameToIndexHashTable> names_table(
       script_context_table->names_to_context_index(cage_base), isolate);
-  Handle<ScopeInfo> scope_info(script_context->scope_info(cage_base), isolate);
+  DirectHandle<ScopeInfo> scope_info(script_context->scope_info(cage_base), isolate);
   int local_count = scope_info->ContextLocalCount();
   names_table = names_table->EnsureCapacity(isolate, names_table, local_count);
   for (auto it : ScopeInfo::IterateLocalNames(scope_info)) {
-    Handle<Name> name(it->name(cage_base), isolate);
+    DirectHandle<Name> name(it->name(cage_base), isolate);
     if (ignore_duplicates) {
       int32_t hash = NameToIndexShape::Hash(roots, name);
       if (names_table->FindEntry(cage_base, roots, name, hash).is_found()) {
@@ -39,19 +39,19 @@ void ScriptContextTable::AddLocalNamesFromContext(
   script_context_table->set_names_to_context_index(*names_table);
 }
 
-Handle<ScriptContextTable> ScriptContextTable::Extend(
-    Isolate* isolate, Handle<ScriptContextTable> table,
-    Handle<Context> script_context, bool ignore_duplicates) {
-  Handle<ScriptContextTable> result;
+DirectHandle<ScriptContextTable> ScriptContextTable::Extend(
+    Isolate* isolate, DirectHandle<ScriptContextTable> table,
+    DirectHandle<Context> script_context, bool ignore_duplicates) {
+  DirectHandle<ScriptContextTable> result;
   int used = table->used(kAcquireLoad);
   int length = table->length();
   CHECK(used >= 0 && length > 0 && used < length);
   if (used + kFirstContextSlotIndex == length) {
     CHECK(length < Smi::kMaxValue / 2);
-    Handle<FixedArray> copy =
+    DirectHandle<FixedArray> copy =
         isolate->factory()->CopyFixedArrayAndGrow(table, length);
     copy->set_map(ReadOnlyRoots(isolate).script_context_table_map());
-    result = Handle<ScriptContextTable>::cast(copy);
+    result = DirectHandle<ScriptContextTable>::cast(copy);
   } else {
     result = table;
   }
@@ -73,7 +73,7 @@ void Context::Initialize(Isolate* isolate) {
   }
 }
 
-bool ScriptContextTable::Lookup(Handle<String> name,
+bool ScriptContextTable::Lookup(DirectHandle<String> name,
                                 VariableLookupResult* result) {
   DisallowGarbageCollection no_gc;
   int index = names_to_context_index()->Lookup(name);
@@ -171,18 +171,18 @@ static Maybe<bool> UnscopableLookup(LookupIterator* it, bool is_with_context) {
   Maybe<bool> found = JSReceiver::HasProperty(it);
   if (!is_with_context || found.IsNothing() || !found.FromJust()) return found;
 
-  Handle<Object> unscopables;
+  DirectHandle<Object> unscopables;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, unscopables,
       JSReceiver::GetProperty(isolate,
-                              Handle<JSReceiver>::cast(it->GetReceiver()),
+                              DirectHandle<JSReceiver>::cast(it->GetReceiver()),
                               isolate->factory()->unscopables_symbol()),
       Nothing<bool>());
   if (!IsJSReceiver(*unscopables)) return Just(true);
-  Handle<Object> blocklist;
+  DirectHandle<Object> blocklist;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, blocklist,
-      JSReceiver::GetProperty(isolate, Handle<JSReceiver>::cast(unscopables),
+      JSReceiver::GetProperty(isolate, DirectHandle<JSReceiver>::cast(unscopables),
                               it->name()),
       Nothing<bool>());
   return Just(!Object::BooleanValue(*blocklist, isolate));
@@ -194,7 +194,7 @@ static PropertyAttributes GetAttributesForMode(VariableMode mode) {
 }
 
 // static
-Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
+DirectHandle<Object> Context::Lookup(DirectHandle<Context> context, DirectHandle<String> name,
                                ContextLookupFlags flags, int* index,
                                PropertyAttributes* attributes,
                                InitializationFlag* init_flag,
@@ -234,7 +234,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
     if ((IsNativeContext(*context) || context->IsWithContext() ||
          context->IsFunctionContext() || context->IsBlockContext()) &&
         context->has_extension() && !context->extension_receiver().is_null()) {
-      Handle<JSReceiver> object(context->extension_receiver(), isolate);
+      DirectHandle<JSReceiver> object(context->extension_receiver(), isolate);
 
       if (IsNativeContext(*context)) {
         DisallowGarbageCollection no_gc;
@@ -292,7 +292,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
         }
       }
 
-      if (maybe.IsNothing()) return Handle<Object>();
+      if (maybe.IsNothing()) return DirectHandle<Object>();
       DCHECK(!isolate->has_pending_exception());
       *attributes = maybe.FromJust();
 
@@ -324,7 +324,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
         // script contexts will contain 'the hole' for that particular name.
         if (scope_info->IsReplModeScope() &&
             IsTheHole(context->get(slot_index), isolate)) {
-          context = Handle<Context>(context->previous(), isolate);
+          context = DirectHandle<Context>(context->previous(), isolate);
           continue;
         }
 
@@ -388,7 +388,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
       // Check materialized locals.
       Object ext = context->get(EXTENSION_INDEX);
       if (IsJSReceiver(ext)) {
-        Handle<JSReceiver> extension(JSReceiver::cast(ext), isolate);
+        DirectHandle<JSReceiver> extension(JSReceiver::cast(ext), isolate);
         LookupIterator it(isolate, extension, name, extension);
         Maybe<bool> found = JSReceiver::HasProperty(&it);
         if (found.FromMaybe(false)) {
@@ -400,8 +400,8 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
       // Check the original context, but do not follow its context chain.
       Object obj = context->get(WRAPPED_CONTEXT_INDEX);
       if (IsContext(obj)) {
-        Handle<Context> wrapped_context(Context::cast(obj), isolate);
-        Handle<Object> result =
+        DirectHandle<Context> wrapped_context(Context::cast(obj), isolate);
+        DirectHandle<Object> result =
             Context::Lookup(wrapped_context, name, DONT_FOLLOW_CHAINS, index,
                             attributes, init_flag, variable_mode);
         if (!result.is_null()) return result;
@@ -419,7 +419,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
     // `has_seen_debug_evaluate_context` will always be false.
     if (has_seen_debug_evaluate_context &&
         IsEphemeronHashTable(isolate->heap()->locals_block_list_cache())) {
-      Handle<ScopeInfo> scope_info = handle(context->scope_info(), isolate);
+      DirectHandle<ScopeInfo> scope_info = handle(context->scope_info(), isolate);
       Object maybe_outer_block_list =
           isolate->LocalsBlockListCacheGet(scope_info);
       if (IsStringSet(maybe_outer_block_list) &&
@@ -431,30 +431,30 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
       }
     }
 
-    context = Handle<Context>(context->previous(), isolate);
+    context = DirectHandle<Context>(context->previous(), isolate);
   } while (follow_context_chain);
 
   if (v8_flags.trace_contexts) {
     PrintF("=> no property/slot found\n");
   }
-  return Handle<Object>::null();
+  return DirectHandle<Object>::null();
 }
 
 bool NativeContext::HasTemplateLiteralObject(JSArray array) {
   return array->map() == js_array_template_literal_object_map();
 }
 
-Handle<Object> Context::ErrorMessageForCodeGenerationFromStrings() {
+DirectHandle<Object> Context::ErrorMessageForCodeGenerationFromStrings() {
   Isolate* isolate = GetIsolate();
-  Handle<Object> result(error_message_for_code_gen_from_strings(), isolate);
+  DirectHandle<Object> result(error_message_for_code_gen_from_strings(), isolate);
   if (!IsUndefined(*result, isolate)) return result;
   return isolate->factory()->NewStringFromStaticChars(
       "Code generation from strings disallowed for this context");
 }
 
-Handle<Object> Context::ErrorMessageForWasmCodeGeneration() {
+DirectHandle<Object> Context::ErrorMessageForWasmCodeGeneration() {
   Isolate* isolate = GetIsolate();
-  Handle<Object> result(error_message_for_wasm_code_gen(), isolate);
+  DirectHandle<Object> result(error_message_for_wasm_code_gen(), isolate);
   if (!IsUndefined(*result, isolate)) return result;
   return isolate->factory()->NewStringFromStaticChars(
       "Wasm code generation disallowed by embedder");
@@ -463,7 +463,7 @@ Handle<Object> Context::ErrorMessageForWasmCodeGeneration() {
 #define COMPARE_NAME(index, type, name) \
   if (string->IsOneByteEqualTo(base::StaticCharVector(#name))) return index;
 
-int Context::IntrinsicIndexForName(Handle<String> string) {
+int Context::IntrinsicIndexForName(DirectHandle<String> string) {
   NATIVE_CONTEXT_INTRINSIC_FUNCTIONS(COMPARE_NAME);
   return kNotFound;
 }
@@ -572,8 +572,8 @@ static_assert(NativeContext::kSize ==
 
 #ifdef V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
 void NativeContext::RunPromiseHook(PromiseHookType type,
-                                   Handle<JSPromise> promise,
-                                   Handle<Object> parent) {
+                                   DirectHandle<JSPromise> promise,
+                                   DirectHandle<Object> parent) {
   Isolate* isolate = promise->GetIsolate();
   DCHECK(isolate->HasContextPromiseHooks());
   int contextSlot;
@@ -595,16 +595,16 @@ void NativeContext::RunPromiseHook(PromiseHookType type,
       UNREACHABLE();
   }
 
-  Handle<Object> hook(isolate->native_context()->get(contextSlot), isolate);
+  DirectHandle<Object> hook(isolate->native_context()->get(contextSlot), isolate);
   if (IsUndefined(*hook)) return;
 
   int argc = type == PromiseHookType::kInit ? 2 : 1;
-  Handle<Object> argv[2] = {
-    Handle<Object>::cast(promise),
+  DirectHandle<Object> argv[2] = {
+    DirectHandle<Object>::cast(promise),
     parent
   };
 
-  Handle<Object> receiver = isolate->global_proxy();
+  DirectHandle<Object> receiver = isolate->global_proxy();
 
   StackLimitCheck check(isolate);
   bool failed = false;
@@ -616,10 +616,10 @@ void NativeContext::RunPromiseHook(PromiseHookType type,
   }
   if (failed) {
     DCHECK(isolate->has_pending_exception());
-    Handle<Object> exception(isolate->pending_exception(), isolate);
+    DirectHandle<Object> exception(isolate->pending_exception(), isolate);
 
     MessageLocation* no_location = nullptr;
-    Handle<JSMessageObject> message =
+    DirectHandle<JSMessageObject> message =
         isolate->CreateMessageOrAbort(exception, no_location);
     MessageHandler::ReportMessage(isolate, no_location, message);
 

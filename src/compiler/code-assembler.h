@@ -558,6 +558,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<Type> HeapConstant(Handle<Type> object) {
     return UncheckedCast<Type>(UntypedHeapConstant(object));
   }
+  template <class Type>
+  TNode<Type> HeapConstant(DirectHandle<Type> object) {
+    return UncheckedCast<Type>(UntypedHeapConstant(object));
+  }
   TNode<String> StringConstant(const char* str);
   TNode<Boolean> BooleanConstant(bool value);
   TNode<ExternalReference> ExternalConstant(ExternalReference address);

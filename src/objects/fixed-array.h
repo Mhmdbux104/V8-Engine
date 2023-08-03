@@ -104,13 +104,13 @@ class FixedArray
   inline Object get(int index) const;
   inline Object get(PtrComprCageBase cage_base, int index) const;
 
-  static inline Handle<Object> get(FixedArray array, int index,
+  static inline DirectHandle<Object> get(FixedArray array, int index,
                                    Isolate* isolate);
 
   // Return a grown copy if the index is bigger than the array's length.
-  V8_EXPORT_PRIVATE static Handle<FixedArray> SetAndGrow(
-      Isolate* isolate, Handle<FixedArray> array, int index,
-      Handle<Object> value);
+  V8_EXPORT_PRIVATE static DirectHandle<FixedArray> SetAndGrow(
+      Isolate* isolate, DirectHandle<FixedArray> array, int index,
+      DirectHandle<Object> value);
 
   // Relaxed accessors.
   inline Object get(int index, RelaxedLoadTag) const;
@@ -180,8 +180,8 @@ class FixedArray
   V8_EXPORT_PRIVATE void Shrink(Isolate* isolate, int new_length);
   // If {new_length} is 0, return the canonical empty FixedArray. Otherwise
   // like above.
-  static Handle<FixedArray> ShrinkOrEmpty(Isolate* isolate,
-                                          Handle<FixedArray> array,
+  static DirectHandle<FixedArray> ShrinkOrEmpty(Isolate* isolate,
+                                          DirectHandle<FixedArray> array,
                                           int new_length);
 
   // Copy a sub array from the receiver to dest.
@@ -246,7 +246,7 @@ class FixedDoubleArray
   // Setter and getter for elements.
   inline double get_scalar(int index);
   inline uint64_t get_representation(int index);
-  static inline Handle<Object> get(FixedDoubleArray array, int index,
+  static inline DirectHandle<Object> get(FixedDoubleArray array, int index,
                                    Isolate* isolate);
   inline void set(int index, double value);
   inline void set_the_hole(Isolate* isolate, int index);
@@ -298,8 +298,8 @@ class WeakFixedArray
       int index, MaybeObject value,
       WriteBarrierMode mode = WriteBarrierMode::UPDATE_WRITE_BARRIER);
 
-  static inline Handle<WeakFixedArray> EnsureSpace(Isolate* isolate,
-                                                   Handle<WeakFixedArray> array,
+  static inline DirectHandle<WeakFixedArray> EnsureSpace(Isolate* isolate,
+                                                   DirectHandle<WeakFixedArray> array,
                                                    int length);
 
   // Forward declare the non-atomic (set_)length defined in torque.
@@ -351,20 +351,20 @@ class WeakArrayList
   NEVER_READ_ONLY_SPACE
   DECL_PRINTER(WeakArrayList)
 
-  V8_EXPORT_PRIVATE static Handle<WeakArrayList> AddToEnd(
-      Isolate* isolate, Handle<WeakArrayList> array, MaybeObjectHandle value);
+  V8_EXPORT_PRIVATE static DirectHandle<WeakArrayList> AddToEnd(
+      Isolate* isolate, ExplicitHandle<WeakArrayList> array, MaybeObjectHandle value);
 
   // A version that adds to elements. This ensures that the elements are
   // inserted atomically w.r.t GC.
-  V8_EXPORT_PRIVATE static Handle<WeakArrayList> AddToEnd(
-      Isolate* isolate, Handle<WeakArrayList> array, MaybeObjectHandle value1,
+  V8_EXPORT_PRIVATE static DirectHandle<WeakArrayList> AddToEnd(
+      Isolate* isolate, ExplicitHandle<WeakArrayList> array, MaybeObjectHandle value1,
       Smi value2);
 
   // Appends an element to the array and possibly compacts and shrinks live weak
   // references to the start of the collection. Only use this method when
   // indices to elements can change.
-  static Handle<WeakArrayList> Append(
-      Isolate* isolate, Handle<WeakArrayList> array, MaybeObjectHandle value,
+  static ExplicitHandle<WeakArrayList> Append(
+      Isolate* isolate, ExplicitHandle<WeakArrayList> array, MaybeObjectHandle value,
       AllocationType allocation = AllocationType::kYoung);
 
   // Compact weak references to the beginning of the array.
@@ -403,8 +403,8 @@ class WeakArrayList
   static const int kMaxCapacity =
       (FixedArray::kMaxSize - kHeaderSize) / kTaggedSize;
 
-  static Handle<WeakArrayList> EnsureSpace(
-      Isolate* isolate, Handle<WeakArrayList> array, int length,
+  static DirectHandle<WeakArrayList> EnsureSpace(
+      Isolate* isolate, DirectHandle<WeakArrayList> array, int length,
       AllocationType allocation = AllocationType::kYoung);
 
   // Returns the number of non-cleaned weak references in the array.
@@ -455,21 +455,21 @@ class WeakArrayList::Iterator {
 // underlying FixedArray starting at kFirstIndex.
 class ArrayList : public TorqueGeneratedArrayList<ArrayList, FixedArray> {
  public:
-  V8_EXPORT_PRIVATE static Handle<ArrayList> Add(
-      Isolate* isolate, Handle<ArrayList> array, Handle<Object> obj,
+  V8_EXPORT_PRIVATE static DirectHandle<ArrayList> Add(
+      Isolate* isolate, DirectHandle<ArrayList> array, DirectHandle<Object> obj,
       AllocationType allocation = AllocationType::kYoung);
-  V8_EXPORT_PRIVATE static Handle<ArrayList> Add(Isolate* isolate,
-                                                 Handle<ArrayList> array,
-                                                 Handle<Object> obj1,
-                                                 Handle<Object> obj2);
-  V8_EXPORT_PRIVATE static Handle<ArrayList> Add(Isolate* isolate,
-                                                 Handle<ArrayList> array,
+  V8_EXPORT_PRIVATE static DirectHandle<ArrayList> Add(Isolate* isolate,
+                                                 DirectHandle<ArrayList> array,
+                                                 DirectHandle<Object> obj1,
+                                                 DirectHandle<Object> obj2);
+  V8_EXPORT_PRIVATE static DirectHandle<ArrayList> Add(Isolate* isolate,
+                                                 DirectHandle<ArrayList> array,
                                                  Smi obj1);
-  V8_EXPORT_PRIVATE static Handle<ArrayList> Add(Isolate* isolate,
-                                                 Handle<ArrayList> array,
-                                                 Handle<Object> obj1, Smi obj2,
+  V8_EXPORT_PRIVATE static DirectHandle<ArrayList> Add(Isolate* isolate,
+                                                 DirectHandle<ArrayList> array,
+                                                 DirectHandle<Object> obj1, Smi obj2,
                                                  Smi obj3, Smi obj4);
-  V8_EXPORT_PRIVATE static Handle<ArrayList> New(Isolate* isolate, int size);
+  V8_EXPORT_PRIVATE static DirectHandle<ArrayList> New(Isolate* isolate, int size);
 
   // Returns the number of elements in the list, not the allocated size, which
   // is length(). Lower and upper case length() return different results!
@@ -494,8 +494,8 @@ class ArrayList : public TorqueGeneratedArrayList<ArrayList, FixedArray> {
 
   // Return a copy of the list of size Length() without the first entry. The
   // number returned by Length() is stored in the first entry.
-  V8_EXPORT_PRIVATE static Handle<FixedArray> Elements(Isolate* isolate,
-                                                       Handle<ArrayList> array);
+  V8_EXPORT_PRIVATE static DirectHandle<FixedArray> Elements(Isolate* isolate,
+                                                       DirectHandle<ArrayList> array);
 
   static const int kHeaderFields = 1;
 
@@ -506,8 +506,8 @@ class ArrayList : public TorqueGeneratedArrayList<ArrayList, FixedArray> {
   DECL_VERIFIER(ArrayList)
 
  private:
-  static Handle<ArrayList> EnsureSpace(
-      Isolate* isolate, Handle<ArrayList> array, int length,
+  static DirectHandle<ArrayList> EnsureSpace(
+      Isolate* isolate, DirectHandle<ArrayList> array, int length,
       AllocationType allocation = AllocationType::kYoung);
   TQ_OBJECT_CONSTRUCTORS(ArrayList)
 };
@@ -589,7 +589,7 @@ class FixedIntegerArray : public ByteArray {
   static_assert(std::is_integral<T>::value);
 
  public:
-  static Handle<FixedIntegerArray<T>> New(
+  static DirectHandle<FixedIntegerArray<T>> New(
       Isolate* isolate, int length,
       AllocationType allocation = AllocationType::kYoung);
 
@@ -627,7 +627,7 @@ class FixedAddressArray : public FixedIntegerArray<Address> {
   inline Address get_sandboxed_pointer(int offset) const;
   inline void set_sandboxed_pointer(int offset, Address value);
 
-  static inline Handle<FixedAddressArray> New(
+  static inline DirectHandle<FixedAddressArray> New(
       Isolate* isolate, int length,
       AllocationType allocation = AllocationType::kYoung);
 
@@ -681,10 +681,10 @@ class ExternalPointerArray
 template <class T>
 class PodArray : public ByteArray {
  public:
-  static Handle<PodArray<T>> New(
+  static DirectHandle<PodArray<T>> New(
       Isolate* isolate, int length,
       AllocationType allocation = AllocationType::kYoung);
-  static Handle<PodArray<T>> New(LocalIsolate* isolate, int length);
+  static DirectHandle<PodArray<T>> New(LocalIsolate* isolate, int length);
 
   void copy_out(int index, T* result, int length) {
     ByteArray::copy_out(index * sizeof(T), reinterpret_cast<uint8_t*>(result),
@@ -726,13 +726,13 @@ class PodArray : public ByteArray {
 class TemplateList
     : public TorqueGeneratedTemplateList<TemplateList, FixedArray> {
  public:
-  static Handle<TemplateList> New(Isolate* isolate, int size);
+  static DirectHandle<TemplateList> New(Isolate* isolate, int size);
   inline int length() const;
   inline Object get(int index) const;
   inline Object get(PtrComprCageBase cage_base, int index) const;
   inline void set(int index, Object value);
-  static Handle<TemplateList> Add(Isolate* isolate, Handle<TemplateList> list,
-                                  Handle<Object> value);
+  static DirectHandle<TemplateList> Add(Isolate* isolate, DirectHandle<TemplateList> list,
+                                  DirectHandle<Object> value);
  private:
   static const int kLengthIndex = 0;
   static const int kFirstElementIndex = kLengthIndex + 1;

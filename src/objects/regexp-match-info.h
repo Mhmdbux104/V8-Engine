@@ -51,11 +51,11 @@ class RegExpMatchInfo
   inline void SetCapture(int i, int value);
 
   // Creates a new RegExpMatchInfo with space for capture_count captures.
-  static Handle<RegExpMatchInfo> New(Isolate* isolate, int capture_count);
+  static DirectHandle<RegExpMatchInfo> New(Isolate* isolate, int capture_count);
 
   // Reserves space for captures.
-  static Handle<RegExpMatchInfo> ReserveCaptures(
-      Isolate* isolate, Handle<RegExpMatchInfo> match_info, int capture_count);
+  static DirectHandle<RegExpMatchInfo> ReserveCaptures(
+      Isolate* isolate, DirectHandle<RegExpMatchInfo> match_info, int capture_count);
 
   static const int kNumberOfCapturesIndex = 0;
   static const int kLastSubjectIndex = 1;

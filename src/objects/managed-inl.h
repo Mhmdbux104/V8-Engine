@@ -14,7 +14,7 @@ namespace internal {
 // static
 template <class CppType>
 template <typename... Args>
-Handle<Managed<CppType>> Managed<CppType>::Allocate(Isolate* isolate,
+DirectHandle<Managed<CppType>> Managed<CppType>::Allocate(Isolate* isolate,
                                                     size_t estimated_size,
                                                     Args&&... args) {
   return FromSharedPtr(isolate, estimated_size,
@@ -23,7 +23,7 @@ Handle<Managed<CppType>> Managed<CppType>::Allocate(Isolate* isolate,
 
 // static
 template <class CppType>
-Handle<Managed<CppType>> Managed<CppType>::FromRawPtr(Isolate* isolate,
+DirectHandle<Managed<CppType>> Managed<CppType>::FromRawPtr(Isolate* isolate,
                                                       size_t estimated_size,
                                                       CppType* ptr) {
   return FromSharedPtr(isolate, estimated_size, std::shared_ptr<CppType>{ptr});
@@ -31,7 +31,7 @@ Handle<Managed<CppType>> Managed<CppType>::FromRawPtr(Isolate* isolate,
 
 // static
 template <class CppType>
-Handle<Managed<CppType>> Managed<CppType>::FromUniquePtr(
+DirectHandle<Managed<CppType>> Managed<CppType>::FromUniquePtr(
     Isolate* isolate, size_t estimated_size,
     std::unique_ptr<CppType> unique_ptr, AllocationType allocation_type) {
   return FromSharedPtr(isolate, estimated_size, std::move(unique_ptr),
@@ -40,7 +40,7 @@ Handle<Managed<CppType>> Managed<CppType>::FromUniquePtr(
 
 // static
 template <class CppType>
-Handle<Managed<CppType>> Managed<CppType>::FromSharedPtr(
+DirectHandle<Managed<CppType>> Managed<CppType>::FromSharedPtr(
     Isolate* isolate, size_t estimated_size,
     std::shared_ptr<CppType> shared_ptr, AllocationType allocation_type) {
   reinterpret_cast<v8::Isolate*>(isolate)
@@ -48,10 +48,10 @@ Handle<Managed<CppType>> Managed<CppType>::FromSharedPtr(
   auto destructor = new ManagedPtrDestructor(
       estimated_size, new std::shared_ptr<CppType>{std::move(shared_ptr)},
       Destructor);
-  Handle<Managed<CppType>> handle =
-      Handle<Managed<CppType>>::cast(isolate->factory()->NewForeign(
+  DirectHandle<Managed<CppType>> handle =
+      DirectHandle<Managed<CppType>>::cast(isolate->factory()->NewForeign(
           reinterpret_cast<Address>(destructor), allocation_type));
-  Handle<Object> global_handle = isolate->global_handles()->Create(*handle);
+  ExplicitHandle<Object> global_handle = isolate->global_handles()->Create(*handle);
   destructor->global_handle_location_ = global_handle.location();
   GlobalHandles::MakeWeak(destructor->global_handle_location_, destructor,
                           &ManagedObjectFinalizer,

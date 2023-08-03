@@ -209,13 +209,13 @@ Address AllocationMemento::GetAllocationSiteUnchecked() const {
 }
 
 template <AllocationSiteUpdateMode update_or_check>
-bool AllocationSite::DigestTransitionFeedback(Handle<AllocationSite> site,
+bool AllocationSite::DigestTransitionFeedback(DirectHandle<AllocationSite> site,
                                               ElementsKind to_kind) {
   Isolate* isolate = site->GetIsolate();
   bool result = false;
 
   if (site->PointsToLiteral() && IsJSArray(site->boilerplate())) {
-    Handle<JSArray> boilerplate(JSArray::cast(site->boilerplate()), isolate);
+    DirectHandle<JSArray> boilerplate(JSArray::cast(site->boilerplate()), isolate);
     ElementsKind kind = boilerplate->GetElementsKind();
     // if kind is holey ensure that to_kind is as well.
     if (IsHoleyElementsKind(kind)) {

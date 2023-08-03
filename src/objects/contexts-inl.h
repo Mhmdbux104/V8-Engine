@@ -42,8 +42,8 @@ ACCESSORS(ScriptContextTable, names_to_context_index, NameToIndexHashTable,
           kHashTableOffset)
 
 // static
-Handle<Context> ScriptContextTable::GetContext(Isolate* isolate,
-                                               Handle<ScriptContextTable> table,
+DirectHandle<Context> ScriptContextTable::GetContext(Isolate* isolate,
+                                               DirectHandle<ScriptContextTable> table,
                                                int i) {
   return handle(table->get_context(i), isolate);
 }

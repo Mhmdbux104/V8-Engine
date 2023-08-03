@@ -62,17 +62,17 @@ class ScriptCacheKey : public HashTableKey {
     kEnd,
   };
 
-  ScriptCacheKey(Handle<String> source, const ScriptDetails* script_details,
+  ScriptCacheKey(DirectHandle<String> source, const ScriptDetails* script_details,
                  Isolate* isolate);
-  ScriptCacheKey(Handle<String> source, MaybeHandle<Object> name,
+  ScriptCacheKey(DirectHandle<String> source, MaybeDirectHandle<Object> name,
                  int line_offset, int column_offset,
                  v8::ScriptOriginOptions origin_options,
-                 MaybeHandle<Object> host_defined_options, Isolate* isolate);
+                 MaybeDirectHandle<Object> host_defined_options, Isolate* isolate);
 
   bool IsMatch(Object other) override;
   bool MatchesOrigin(Script script);
 
-  Handle<Object> AsHandle(Isolate* isolate, Handle<SharedFunctionInfo> shared);
+  ExplicitHandle<Object> AsHandle(Isolate* isolate, ExplicitHandle<SharedFunctionInfo> shared);
 
   static base::Optional<String> SourceFromObject(Object obj) {
     DisallowGarbageCollection no_gc;
@@ -92,12 +92,12 @@ class ScriptCacheKey : public HashTableKey {
   }
 
  private:
-  Handle<String> source_;
-  MaybeHandle<Object> name_;
+  DirectHandle<String> source_;
+  MaybeDirectHandle<Object> name_;
   int line_offset_;
   int column_offset_;
   v8::ScriptOriginOptions origin_options_;
-  MaybeHandle<Object> host_defined_options_;
+  MaybeDirectHandle<Object> host_defined_options_;
   Isolate* isolate_;
 };
 

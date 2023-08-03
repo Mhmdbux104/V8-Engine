@@ -166,5 +166,13 @@ Address HandleScope::current_limit_address(Isolate* isolate) {
   return reinterpret_cast<Address>(&isolate->handle_scope_data()->limit);
 }
 
+Address* HandleScope::CreateHandleForCurrent(Address value) {
+  if (value == kTaggedNullAddress) {
+    return nullptr;
+  }
+  return HandleScope::CreateHandle(Isolate::Current(), value);
+}
+
+
 }  // namespace internal
 }  // namespace v8

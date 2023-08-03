@@ -47,7 +47,7 @@ class Tuple2 : public TorqueGeneratedTuple2<Tuple2, Struct> {
 class AccessorPair : public TorqueGeneratedAccessorPair<AccessorPair, Struct> {
  public:
   NEVER_READ_ONLY_SPACE
-  static Handle<AccessorPair> Copy(Isolate* isolate, Handle<AccessorPair> pair);
+  static DirectHandle<AccessorPair> Copy(Isolate* isolate, DirectHandle<AccessorPair> pair);
 
   inline Object get(AccessorComponent component);
   inline void set(AccessorComponent component, Object value);
@@ -63,9 +63,9 @@ class AccessorPair : public TorqueGeneratedAccessorPair<AccessorPair, Struct> {
   DECL_RELEASE_ACQUIRE_ACCESSORS(setter, Object)
 
   // Note: Returns undefined if the component is not set.
-  static Handle<Object> GetComponent(Isolate* isolate,
-                                     Handle<NativeContext> native_context,
-                                     Handle<AccessorPair> accessor_pair,
+  static DirectHandle<Object> GetComponent(Isolate* isolate,
+                                     DirectHandle<NativeContext> native_context,
+                                     DirectHandle<AccessorPair> accessor_pair,
                                      AccessorComponent component);
 
   // Set both components, skipping arguments which are a JavaScript null.

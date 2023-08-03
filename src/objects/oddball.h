@@ -35,8 +35,8 @@ class Oddball : public PrimitiveHeapObject {
   inline void set_kind(uint8_t kind);
 
   // ES6 section 7.1.3 ToNumber for Boolean, Null, Undefined.
-  V8_WARN_UNUSED_RESULT static inline Handle<Object> ToNumber(
-      Isolate* isolate, Handle<Oddball> input);
+  V8_WARN_UNUSED_RESULT static inline DirectHandle<Object> ToNumber(
+      Isolate* isolate, DirectHandle<Oddball> input);
 
   DECL_CAST(Oddball)
 
@@ -44,8 +44,8 @@ class Oddball : public PrimitiveHeapObject {
   DECL_VERIFIER(Oddball)
 
   // Initialize the fields.
-  static void Initialize(Isolate* isolate, Handle<Oddball> oddball,
-                         const char* to_string, Handle<Object> to_number,
+  static void Initialize(Isolate* isolate, DirectHandle<Oddball> oddball,
+                         const char* to_string, DirectHandle<Object> to_number,
                          const char* type_of, uint8_t kind);
 
   // Layout description.

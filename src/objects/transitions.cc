@@ -14,7 +14,7 @@ namespace internal {
 
 // static
 Map TransitionsAccessor::GetSimpleTransition(Isolate* isolate,
-                                             Handle<Map> map) {
+                                             DirectHandle<Map> map) {
   MaybeObject raw_transitions = map->raw_transitions(isolate, kAcquireLoad);
   switch (GetEncoding(isolate, raw_transitions)) {
     case kWeakRef:
@@ -38,8 +38,8 @@ bool TransitionsAccessor::HasSimpleTransitionTo(Map map) {
 }
 
 // static
-void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
-                                 Handle<Name> name, Handle<Map> target,
+void TransitionsAccessor::Insert(Isolate* isolate, DirectHandle<Map> map,
+                                 DirectHandle<Name> name, DirectHandle<Map> target,
                                  SimpleTransitionFlag flag) {
   Encoding encoding = GetEncoding(isolate, map);
   DCHECK_NE(kPrototypeInfo, encoding);
@@ -52,7 +52,7 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
       return;
     }
     // If the flag requires a full TransitionArray, allocate one.
-    Handle<TransitionArray> result =
+    DirectHandle<TransitionArray> result =
         isolate->factory()->NewTransitionArray(1, 0);
     result->Set(0, *name, HeapObjectReference::Weak(*target));
     ReplaceTransitions(isolate, map, result);
@@ -77,7 +77,7 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
     }
 
     // Otherwise allocate a full TransitionArray with slack for a new entry.
-    Handle<TransitionArray> result =
+    DirectHandle<TransitionArray> result =
         isolate->factory()->NewTransitionArray(1, 1);
 
     // Reload `simple_transition`. Allocations might have caused it to be
@@ -177,7 +177,7 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
   }
 
   // We're gonna need a bigger TransitionArray.
-  Handle<TransitionArray> result = isolate->factory()->NewTransitionArray(
+  DirectHandle<TransitionArray> result = isolate->factory()->NewTransitionArray(
       new_nof,
       Map::SlackForArraySize(number_of_transitions, kMaxNumberOfTransitions));
 
@@ -261,21 +261,21 @@ bool TransitionsAccessor::IsSpecialTransition(ReadOnlyRoots roots, Name name) {
          name == roots.strict_function_transition_symbol();
 }
 
-MaybeHandle<Map> TransitionsAccessor::FindTransitionToDataProperty(
-    Handle<Name> name, RequestedLocation requested_location) {
+MaybeDirectHandle<Map> TransitionsAccessor::FindTransitionToDataProperty(
+    DirectHandle<Name> name, RequestedLocation requested_location) {
   DCHECK(IsUniqueName(*name));
   DisallowGarbageCollection no_gc;
   PropertyAttributes attributes = name->IsPrivate() ? DONT_ENUM : NONE;
   Map target = SearchTransition(*name, PropertyKind::kData, attributes);
-  if (target.is_null()) return MaybeHandle<Map>();
+  if (target.is_null()) return MaybeDirectHandle<Map>();
   PropertyDetails details = target->GetLastDescriptorDetails(isolate_);
   DCHECK_EQ(attributes, details.attributes());
   DCHECK_EQ(PropertyKind::kData, details.kind());
   if (requested_location == kFieldOnly &&
       details.location() != PropertyLocation::kField) {
-    return MaybeHandle<Map>();
+    return MaybeDirectHandle<Map>();
   }
-  return Handle<Map>(target, isolate_);
+  return DirectHandle<Map>(target, isolate_);
 }
 
 void TransitionsAccessor::ForEachTransitionTo(
@@ -308,7 +308,7 @@ void TransitionsAccessor::ForEachTransitionTo(
 
 // static
 bool TransitionsAccessor::CanHaveMoreTransitions(Isolate* isolate,
-                                                 Handle<Map> map) {
+                                                 DirectHandle<Map> map) {
   if (map->is_dictionary_map()) return false;
   MaybeObject raw_transitions = map->raw_transitions(isolate, kAcquireLoad);
   if (GetEncoding(isolate, raw_transitions) == kFullTransitionArray) {
@@ -364,14 +364,14 @@ bool TransitionArray::CompactPrototypeTransitionArray(Isolate* isolate,
 }
 
 // static
-Handle<WeakFixedArray> TransitionArray::GrowPrototypeTransitionArray(
-    Handle<WeakFixedArray> array, int new_capacity, Isolate* isolate) {
+DirectHandle<WeakFixedArray> TransitionArray::GrowPrototypeTransitionArray(
+    DirectHandle<WeakFixedArray> array, int new_capacity, Isolate* isolate) {
   // Grow array by factor 2 up to MaxCachedPrototypeTransitions.
   int capacity = array->length() - kProtoTransitionHeaderSize;
   new_capacity = std::min({kMaxCachedPrototypeTransitions, new_capacity});
   DCHECK_GT(new_capacity, capacity);
   int grow_by = new_capacity - capacity;
-  Handle<WeakFixedArray> new_array =
+  DirectHandle<WeakFixedArray> new_array =
       isolate->factory()->CopyWeakFixedArrayAndGrow(array, grow_by);
   if (capacity < 0) {
     // There was no prototype transitions array before, so the size
@@ -383,9 +383,9 @@ Handle<WeakFixedArray> TransitionArray::GrowPrototypeTransitionArray(
 
 // static
 void TransitionsAccessor::PutPrototypeTransition(Isolate* isolate,
-                                                 Handle<Map> map,
-                                                 Handle<Object> prototype,
-                                                 Handle<Map> target_map) {
+                                                 DirectHandle<Map> map,
+                                                 DirectHandle<Object> prototype,
+                                                 DirectHandle<Map> target_map) {
   DCHECK(IsMap(HeapObject::cast(*prototype)->map()));
   // Don't cache prototype transition if this map is either shared, or a map of
   // a prototype.
@@ -394,7 +394,7 @@ void TransitionsAccessor::PutPrototypeTransition(Isolate* isolate,
 
   const int header = TransitionArray::kProtoTransitionHeaderSize;
 
-  Handle<WeakFixedArray> cache(GetPrototypeTransitions(isolate, map), isolate);
+  DirectHandle<WeakFixedArray> cache(GetPrototypeTransitions(isolate, map), isolate);
   int capacity = cache->length() - header;
   int transitions = TransitionArray::NumberOfPrototypeTransitions(*cache) + 1;
 
@@ -440,8 +440,8 @@ void TransitionsAccessor::PutPrototypeTransition(Isolate* isolate,
 }
 
 // static
-Handle<Map> TransitionsAccessor::GetPrototypeTransition(
-    Isolate* isolate, Handle<Map> map, Handle<Object> prototype) {
+DirectHandle<Map> TransitionsAccessor::GetPrototypeTransition(
+    Isolate* isolate, DirectHandle<Map> map, DirectHandle<Object> prototype) {
   DisallowGarbageCollection no_gc;
   WeakFixedArray cache = GetPrototypeTransitions(isolate, map);
   int length = TransitionArray::NumberOfPrototypeTransitions(cache);
@@ -457,12 +457,12 @@ Handle<Map> TransitionsAccessor::GetPrototypeTransition(
       }
     }
   }
-  return Handle<Map>();
+  return DirectHandle<Map>();
 }
 
 // static
 WeakFixedArray TransitionsAccessor::GetPrototypeTransitions(Isolate* isolate,
-                                                            Handle<Map> map) {
+                                                            DirectHandle<Map> map) {
   MaybeObject raw_transitions = map->raw_transitions(isolate, kAcquireLoad);
   if (GetEncoding(isolate, raw_transitions) != kFullTransitionArray) {
     return ReadOnlyRoots(isolate).empty_weak_fixed_array();
@@ -498,7 +498,7 @@ int TransitionsAccessor::NumberOfTransitions() {
 }
 
 // static
-void TransitionsAccessor::SetMigrationTarget(Isolate* isolate, Handle<Map> map,
+void TransitionsAccessor::SetMigrationTarget(Isolate* isolate, DirectHandle<Map> map,
                                              Map migration_target) {
   // We only cache the migration target for maps with empty transitions for GC's
   // sake.
@@ -516,7 +516,7 @@ Map TransitionsAccessor::GetMigrationTarget() {
 }
 
 // static
-void TransitionsAccessor::ReplaceTransitions(Isolate* isolate, Handle<Map> map,
+void TransitionsAccessor::ReplaceTransitions(Isolate* isolate, DirectHandle<Map> map,
                                              MaybeObject new_transitions) {
 #if DEBUG
   if (GetEncoding(isolate, map) == kFullTransitionArray) {
@@ -532,15 +532,15 @@ void TransitionsAccessor::ReplaceTransitions(Isolate* isolate, Handle<Map> map,
 
 // static
 void TransitionsAccessor::ReplaceTransitions(
-    Isolate* isolate, Handle<Map> map,
-    Handle<TransitionArray> new_transitions) {
+    Isolate* isolate, DirectHandle<Map> map,
+    DirectHandle<TransitionArray> new_transitions) {
   ReplaceTransitions(isolate, map, MaybeObject::FromObject(*new_transitions));
 }
 
 // static
 void TransitionsAccessor::SetPrototypeTransitions(
-    Isolate* isolate, Handle<Map> map,
-    Handle<WeakFixedArray> proto_transitions) {
+    Isolate* isolate, DirectHandle<Map> map,
+    DirectHandle<WeakFixedArray> proto_transitions) {
   EnsureHasFullTransitionArray(isolate, map);
   GetTransitionArray(isolate, map->raw_transitions(isolate, kAcquireLoad))
       ->SetPrototypeTransitions(*proto_transitions);
@@ -548,13 +548,13 @@ void TransitionsAccessor::SetPrototypeTransitions(
 
 // static
 void TransitionsAccessor::EnsureHasFullTransitionArray(Isolate* isolate,
-                                                       Handle<Map> map) {
+                                                       DirectHandle<Map> map) {
   Encoding encoding =
       GetEncoding(isolate, map->raw_transitions(isolate, kAcquireLoad));
   if (encoding == kFullTransitionArray) return;
   int nof =
       (encoding == kUninitialized || encoding == kMigrationTarget) ? 0 : 1;
-  Handle<TransitionArray> result = isolate->factory()->NewTransitionArray(nof);
+  DirectHandle<TransitionArray> result = isolate->factory()->NewTransitionArray(nof);
   // Reload encoding after possible GC.
   encoding = GetEncoding(isolate, map->raw_transitions(isolate, kAcquireLoad));
   if (nof == 1) {
@@ -630,7 +630,7 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
 #ifdef DEBUG
 // static
 void TransitionsAccessor::CheckNewTransitionsAreConsistent(Isolate* isolate,
-                                                           Handle<Map> map,
+                                                           DirectHandle<Map> map,
                                                            Object transitions) {
   // This function only handles full transition arrays.
   TransitionArray old_transitions = GetTransitionArray(isolate, map);

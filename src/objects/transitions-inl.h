@@ -27,7 +27,7 @@ TransitionArray TransitionsAccessor::GetTransitionArray(
 
 // static
 TransitionArray TransitionsAccessor::GetTransitionArray(Isolate* isolate,
-                                                        Handle<Map> map) {
+                                                        DirectHandle<Map> map) {
   MaybeObject raw_transitions = map->raw_transitions(isolate, kAcquireLoad);
   return GetTransitionArray(isolate, raw_transitions);
 }
@@ -248,28 +248,28 @@ TransitionsAccessor::Encoding TransitionsAccessor::GetEncoding(
 
 // static
 TransitionsAccessor::Encoding TransitionsAccessor::GetEncoding(
-    Isolate* isolate, Handle<Map> map) {
+    Isolate* isolate, DirectHandle<Map> map) {
   MaybeObject raw_transitions = map->raw_transitions(isolate, kAcquireLoad);
   return GetEncoding(isolate, raw_transitions);
 }
 
 // static
-MaybeHandle<Map> TransitionsAccessor::SearchTransition(
-    Isolate* isolate, Handle<Map> map, Name name, PropertyKind kind,
+MaybeDirectHandle<Map> TransitionsAccessor::SearchTransition(
+    Isolate* isolate, DirectHandle<Map> map, Name name, PropertyKind kind,
     PropertyAttributes attributes) {
   Map result = TransitionsAccessor(isolate, *map)
                    .SearchTransition(name, kind, attributes);
-  if (result.is_null()) return MaybeHandle<Map>();
-  return MaybeHandle<Map>(result, isolate);
+  if (result.is_null()) return MaybeDirectHandle<Map>();
+  return MaybeDirectHandle<Map>(result, isolate);
 }
 
 // static
-MaybeHandle<Map> TransitionsAccessor::SearchSpecial(Isolate* isolate,
-                                                    Handle<Map> map,
+MaybeDirectHandle<Map> TransitionsAccessor::SearchSpecial(Isolate* isolate,
+                                                    DirectHandle<Map> map,
                                                     Symbol name) {
   Map result = TransitionsAccessor(isolate, *map).SearchSpecial(name);
-  if (result.is_null()) return MaybeHandle<Map>();
-  return MaybeHandle<Map>(result, isolate);
+  if (result.is_null()) return MaybeDirectHandle<Map>();
+  return MaybeDirectHandle<Map>(result, isolate);
 }
 
 int TransitionArray::number_of_transitions() const {
@@ -339,30 +339,30 @@ void TransitionArray::SetNumberOfTransitions(int number_of_transitions) {
       MaybeObject::FromSmi(Smi::FromInt(number_of_transitions)));
 }
 
-Handle<String> TransitionsAccessor::ExpectedTransitionKey() {
+DirectHandle<String> TransitionsAccessor::ExpectedTransitionKey() {
   DisallowGarbageCollection no_gc;
   switch (encoding()) {
     case kPrototypeInfo:
     case kUninitialized:
     case kMigrationTarget:
     case kFullTransitionArray:
-      return Handle<String>::null();
+      return DirectHandle<String>::null();
     case kWeakRef: {
       Map target = Map::cast(raw_transitions_->GetHeapObjectAssumeWeak());
       PropertyDetails details = GetSimpleTargetDetails(target);
       if (details.location() != PropertyLocation::kField)
-        return Handle<String>::null();
+        return DirectHandle<String>::null();
       DCHECK_EQ(PropertyKind::kData, details.kind());
-      if (details.attributes() != NONE) return Handle<String>::null();
+      if (details.attributes() != NONE) return DirectHandle<String>::null();
       Name name = GetSimpleTransitionKey(target);
-      if (!IsString(name)) return Handle<String>::null();
+      if (!IsString(name)) return DirectHandle<String>::null();
       return handle(String::cast(name), isolate_);
     }
   }
   UNREACHABLE();
 }
 
-Handle<Map> TransitionsAccessor::ExpectedTransitionTarget() {
+DirectHandle<Map> TransitionsAccessor::ExpectedTransitionTarget() {
   DCHECK(!ExpectedTransitionKey().is_null());
   return handle(GetTarget(0), isolate_);
 }

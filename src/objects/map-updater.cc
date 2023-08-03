@@ -28,9 +28,9 @@ inline bool EqualImmutableValues(Object obj1, Object obj2) {
   return false;
 }
 
-V8_WARN_UNUSED_RESULT Handle<FieldType> GeneralizeFieldType(
-    Representation rep1, Handle<FieldType> type1, Representation rep2,
-    Handle<FieldType> type2, Isolate* isolate) {
+V8_WARN_UNUSED_RESULT DirectHandle<FieldType> GeneralizeFieldType(
+    Representation rep1, DirectHandle<FieldType> type1, Representation rep2,
+    DirectHandle<FieldType> type2, Isolate* isolate) {
   // Cleared field types need special treatment. They represent lost knowledge,
   // so we must be conservative, so their generalization with any other type
   // is "Any".
@@ -44,13 +44,13 @@ V8_WARN_UNUSED_RESULT Handle<FieldType> GeneralizeFieldType(
 }
 
 void PrintGeneralization(
-    Isolate* isolate, Handle<Map> map, FILE* file, const char* reason,
+    Isolate* isolate, DirectHandle<Map> map, FILE* file, const char* reason,
     InternalIndex modify_index, int split, int descriptors,
     bool descriptor_to_field, Representation old_representation,
     Representation new_representation, PropertyConstness old_constness,
-    PropertyConstness new_constness, MaybeHandle<FieldType> old_field_type,
-    MaybeHandle<Object> old_value, MaybeHandle<FieldType> new_field_type,
-    MaybeHandle<Object> new_value) {
+    PropertyConstness new_constness, MaybeDirectHandle<FieldType> old_field_type,
+    MaybeDirectHandle<Object> old_value, MaybeDirectHandle<FieldType> new_field_type,
+    MaybeDirectHandle<Object> new_value) {
   OFStream os(file);
   os << "[generalizing]";
   Name name = map->instance_descriptors(isolate)->GetKey(modify_index);
@@ -90,7 +90,7 @@ void PrintGeneralization(
 
 }  // namespace
 
-MapUpdater::MapUpdater(Isolate* isolate, Handle<Map> old_map)
+MapUpdater::MapUpdater(Isolate* isolate, DirectHandle<Map> old_map)
     : isolate_(isolate),
       old_map_(old_map),
       old_descriptors_(old_map->instance_descriptors(isolate), isolate_),
@@ -148,7 +148,7 @@ FieldType MapUpdater::GetFieldType(InternalIndex descriptor) const {
   return old_descriptors_->GetFieldType(descriptor);
 }
 
-Handle<FieldType> MapUpdater::GetOrComputeFieldType(
+DirectHandle<FieldType> MapUpdater::GetOrComputeFieldType(
     InternalIndex descriptor, PropertyLocation location,
     Representation representation) const {
   DCHECK(descriptor.is_found());
@@ -161,8 +161,8 @@ Handle<FieldType> MapUpdater::GetOrComputeFieldType(
   }
 }
 
-Handle<FieldType> MapUpdater::GetOrComputeFieldType(
-    Handle<DescriptorArray> descriptors, InternalIndex descriptor,
+DirectHandle<FieldType> MapUpdater::GetOrComputeFieldType(
+    DirectHandle<DescriptorArray> descriptors, InternalIndex descriptor,
     PropertyLocation location, Representation representation) {
   // |location| is just a pre-fetched GetDetails(descriptor).location().
   DCHECK_EQ(descriptors->GetDetails(descriptor).location(), location);
@@ -174,11 +174,11 @@ Handle<FieldType> MapUpdater::GetOrComputeFieldType(
   }
 }
 
-Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
+DirectHandle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
                                                PropertyAttributes attributes,
                                                PropertyConstness constness,
                                                Representation representation,
-                                               Handle<FieldType> field_type) {
+                                               DirectHandle<FieldType> field_type) {
   DCHECK_EQ(kInitialized, state_);
   DCHECK(descriptor.is_found());
   DCHECK(!old_map_->is_dictionary_map());
@@ -203,7 +203,7 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
     Representation old_representation = old_details.representation();
     new_representation_ = representation.generalize(old_representation);
 
-    Handle<FieldType> old_field_type =
+    DirectHandle<FieldType> old_field_type =
         GetOrComputeFieldType(old_descriptors_, modified_descriptor_,
                               old_details.location(), new_representation_);
 
@@ -233,7 +233,7 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
   return result_map_;
 }
 
-Handle<Map> MapUpdater::ReconfigureElementsKind(ElementsKind elements_kind) {
+DirectHandle<Map> MapUpdater::ReconfigureElementsKind(ElementsKind elements_kind) {
   DCHECK_EQ(kInitialized, state_);
 
   base::SharedMutexGuard<base::kExclusive> mutex_guard(
@@ -253,7 +253,7 @@ Handle<Map> MapUpdater::ReconfigureElementsKind(ElementsKind elements_kind) {
 }
 
 // static
-Handle<Map> MapUpdater::UpdateMapNoLock(Isolate* isolate, Handle<Map> map) {
+DirectHandle<Map> MapUpdater::UpdateMapNoLock(Isolate* isolate, DirectHandle<Map> map) {
   if (!map->is_deprecated()) return map;
   // TODO(ishell): support fast map updating if we enable it.
   CHECK(!v8_flags.fast_map_update);
@@ -262,13 +262,13 @@ Handle<Map> MapUpdater::UpdateMapNoLock(Isolate* isolate, Handle<Map> map) {
   return mu.UpdateImpl();
 }
 
-Handle<Map> MapUpdater::Update() {
+DirectHandle<Map> MapUpdater::Update() {
   base::SharedMutexGuard<base::kExclusive> mutex_guard(
       isolate_->map_updater_access());
   return UpdateImpl();
 }
 
-Handle<Map> MapUpdater::UpdateImpl() {
+DirectHandle<Map> MapUpdater::UpdateImpl() {
   DCHECK_EQ(kInitialized, state_);
   DCHECK(old_map_->is_deprecated());
 
@@ -402,10 +402,10 @@ base::Optional<Map> MapUpdater::TryUpdateNoLock(Isolate* isolate, Map old_map,
   return result;
 }
 
-void MapUpdater::GeneralizeField(Handle<Map> map, InternalIndex modify_index,
+void MapUpdater::GeneralizeField(DirectHandle<Map> map, InternalIndex modify_index,
                                  PropertyConstness new_constness,
                                  Representation new_representation,
-                                 Handle<FieldType> new_field_type) {
+                                 DirectHandle<FieldType> new_field_type) {
   GeneralizeField(isolate_, map, modify_index, new_constness,
                   new_representation, new_field_type);
 
@@ -496,7 +496,7 @@ MapUpdater::State MapUpdater::TryReconfigureToDataFieldInplace() {
         old_nof_, old_nof_, false, old_representation, new_representation_,
         old_details.constness(), new_constness_,
         handle(old_descriptors_->GetFieldType(modified_descriptor_), isolate_),
-        MaybeHandle<Object>(), new_field_type_, MaybeHandle<Object>());
+        MaybeDirectHandle<Object>(), new_field_type_, MaybeDirectHandle<Object>());
   }
   GeneralizeField(old_map_, modified_descriptor_, new_constness_,
                   new_representation_, new_field_type_);
@@ -515,7 +515,7 @@ MapUpdater::State MapUpdater::TryReconfigureToDataFieldInplace() {
 bool MapUpdater::TrySaveIntegrityLevelTransitions() {
   // Figure out the most restrictive integrity level transition (it should
   // be the last one in the transition tree).
-  Handle<Map> previous =
+  DirectHandle<Map> previous =
       handle(Map::cast(old_map_->GetBackPointer()), isolate_);
   Symbol integrity_level_symbol;
   TransitionsAccessor last_transitions(isolate_, *previous);
@@ -641,12 +641,12 @@ MapUpdater::State MapUpdater::FindTargetMap() {
   int root_nof = root_map_->NumberOfOwnDescriptors();
   for (InternalIndex i : InternalIndex::Range(root_nof, old_nof_)) {
     PropertyDetails old_details = GetDetails(i);
-    Handle<Map> tmp_map;
-    MaybeHandle<Map> maybe_tmp_map = TransitionsAccessor::SearchTransition(
+    DirectHandle<Map> tmp_map;
+    MaybeDirectHandle<Map> maybe_tmp_map = TransitionsAccessor::SearchTransition(
         isolate_, target_map_, GetKey(i), old_details.kind(),
         old_details.attributes());
     if (!maybe_tmp_map.ToHandle(&tmp_map)) break;
-    Handle<DescriptorArray> tmp_descriptors(
+    DirectHandle<DescriptorArray> tmp_descriptors(
         tmp_map->instance_descriptors(isolate_), isolate_);
 
     // Check if target map is incompatible.
@@ -674,7 +674,7 @@ MapUpdater::State MapUpdater::FindTargetMap() {
     }
 
     if (tmp_details.location() == PropertyLocation::kField) {
-      Handle<FieldType> old_field_type =
+      DirectHandle<FieldType> old_field_type =
           GetOrComputeFieldType(i, old_details.location(), tmp_representation);
       GeneralizeField(tmp_map, i, old_details.constness(), tmp_representation,
                       old_field_type);
@@ -726,7 +726,7 @@ MapUpdater::State MapUpdater::FindTargetMap() {
     }
 
     // We try to replay the integrity level transition here.
-    MaybeHandle<Map> maybe_transition = TransitionsAccessor::SearchSpecial(
+    MaybeDirectHandle<Map> maybe_transition = TransitionsAccessor::SearchSpecial(
         isolate_, target_map_, *integrity_level_symbol_);
     if (maybe_transition.ToHandle(&result_map_)) {
       state_ = kEnd;
@@ -737,12 +737,12 @@ MapUpdater::State MapUpdater::FindTargetMap() {
   // Find the last compatible target map in the transition tree.
   for (InternalIndex i : InternalIndex::Range(target_nof, old_nof_)) {
     PropertyDetails old_details = GetDetails(i);
-    Handle<Map> tmp_map;
-    MaybeHandle<Map> maybe_tmp_map = TransitionsAccessor::SearchTransition(
+    DirectHandle<Map> tmp_map;
+    MaybeDirectHandle<Map> maybe_tmp_map = TransitionsAccessor::SearchTransition(
         isolate_, target_map_, GetKey(i), old_details.kind(),
         old_details.attributes());
     if (!maybe_tmp_map.ToHandle(&tmp_map)) break;
-    Handle<DescriptorArray> tmp_descriptors(
+    DirectHandle<DescriptorArray> tmp_descriptors(
         tmp_map->instance_descriptors(isolate_), isolate_);
 #ifdef DEBUG
     // Check that target map is compatible.
@@ -763,10 +763,10 @@ MapUpdater::State MapUpdater::FindTargetMap() {
   return state_;  // Not done yet.
 }
 
-Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
+DirectHandle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
   InstanceType instance_type = old_map_->instance_type();
   int target_nof = target_map_->NumberOfOwnDescriptors();
-  Handle<DescriptorArray> target_descriptors(
+  DirectHandle<DescriptorArray> target_descriptors(
       target_map_->instance_descriptors(isolate_), isolate_);
 
   // Allocate a new descriptor array large enough to hold the required
@@ -775,7 +775,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
   int new_slack =
       std::max<int>(old_nof_, old_descriptors_->number_of_descriptors()) -
       old_nof_;
-  Handle<DescriptorArray> new_descriptors =
+  DirectHandle<DescriptorArray> new_descriptors =
       DescriptorArray::Allocate(isolate_, old_nof_, new_slack);
   DCHECK(new_descriptors->number_of_all_descriptors() >
              target_descriptors->number_of_all_descriptors() ||
@@ -797,7 +797,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
       current_offset += old_details.field_width_in_words();
     }
     Descriptor d(handle(GetKey(i), isolate_),
-                 MaybeObjectHandle(old_descriptors_->GetValue(i), isolate_),
+                 MaybeObjectDirectHandle(old_descriptors_->GetValue(i), isolate_),
                  old_details);
     new_descriptors->Set(i, &d);
   }
@@ -805,7 +805,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
   // Merge "updated" old_descriptor entries with target_descriptor entries.
   // |root_nof| -> |target_nof|
   for (InternalIndex i : InternalIndex::Range(root_nof, target_nof)) {
-    Handle<Name> key(GetKey(i), isolate_);
+    DirectHandle<Name> key(GetKey(i), isolate_);
     PropertyDetails old_details = GetDetails(i);
     PropertyDetails target_details = target_descriptors->GetDetails(i);
 
@@ -836,21 +836,21 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
             target_details.representation());
 
     if (next_location == PropertyLocation::kField) {
-      Handle<FieldType> old_field_type =
+      DirectHandle<FieldType> old_field_type =
           GetOrComputeFieldType(i, old_details.location(), next_representation);
 
-      Handle<FieldType> target_field_type =
+      DirectHandle<FieldType> target_field_type =
           GetOrComputeFieldType(target_descriptors, i,
                                 target_details.location(), next_representation);
 
-      Handle<FieldType> next_field_type =
+      DirectHandle<FieldType> next_field_type =
           GeneralizeFieldType(old_details.representation(), old_field_type,
                               next_representation, target_field_type, isolate_);
 
       Map::GeneralizeIfCanHaveTransitionableFastElementsKind(
           isolate_, instance_type, &next_representation, &next_field_type);
 
-      MaybeObjectHandle wrapped_type(
+      MaybeObjectDirectHandle wrapped_type(
           Map::WrapFieldType(isolate_, next_field_type));
       Descriptor d;
       if (next_kind == PropertyKind::kData) {
@@ -867,7 +867,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
       DCHECK_EQ(PropertyLocation::kDescriptor, next_location);
       DCHECK_EQ(PropertyConstness::kConst, next_constness);
 
-      Handle<Object> value(GetValue(i), isolate_);
+      DirectHandle<Object> value(GetValue(i), isolate_);
       DCHECK_EQ(PropertyKind::kAccessor, next_kind);
       Descriptor d = Descriptor::AccessorConstant(key, value, next_attributes);
       new_descriptors->Set(i, &d);
@@ -878,7 +878,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
   // |target_nof| -> |old_nof|
   for (InternalIndex i : InternalIndex::Range(target_nof, old_nof_)) {
     PropertyDetails old_details = GetDetails(i);
-    Handle<Name> key(GetKey(i), isolate_);
+    DirectHandle<Name> key(GetKey(i), isolate_);
 
     PropertyKind next_kind = old_details.kind();
     PropertyAttributes next_attributes = old_details.attributes();
@@ -887,7 +887,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
     Representation next_representation = old_details.representation();
 
     if (next_location == PropertyLocation::kField) {
-      Handle<FieldType> next_field_type =
+      DirectHandle<FieldType> next_field_type =
           GetOrComputeFieldType(i, old_details.location(), next_representation);
 
       // If the |new_elements_kind_| is still transitionable then the old map's
@@ -897,7 +897,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
           is_transitionable_fast_elements_kind_,
           Map::IsMostGeneralFieldType(next_representation, *next_field_type));
 
-      MaybeObjectHandle wrapped_type(
+      MaybeObjectDirectHandle wrapped_type(
           Map::WrapFieldType(isolate_, next_field_type));
       Descriptor d;
       if (next_kind == PropertyKind::kData) {
@@ -914,7 +914,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
       DCHECK_EQ(PropertyLocation::kDescriptor, next_location);
       DCHECK_EQ(PropertyConstness::kConst, next_constness);
 
-      Handle<Object> value(GetValue(i), isolate_);
+      DirectHandle<Object> value(GetValue(i), isolate_);
       Descriptor d;
       if (next_kind == PropertyKind::kData) {
         d = Descriptor::DataConstant(key, value, next_attributes);
@@ -930,7 +930,7 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
   return new_descriptors;
 }
 
-Handle<Map> MapUpdater::FindSplitMap(Handle<DescriptorArray> descriptors) {
+DirectHandle<Map> MapUpdater::FindSplitMap(DirectHandle<DescriptorArray> descriptors) {
   int root_nof = root_map_->NumberOfOwnDescriptors();
   Map current = *root_map_;
   for (InternalIndex i : InternalIndex::Range(root_nof, old_nof_)) {
@@ -966,9 +966,9 @@ Handle<Map> MapUpdater::FindSplitMap(Handle<DescriptorArray> descriptors) {
 }
 
 MapUpdater::State MapUpdater::ConstructNewMap() {
-  Handle<DescriptorArray> new_descriptors = BuildDescriptorArray();
+  DirectHandle<DescriptorArray> new_descriptors = BuildDescriptorArray();
 
-  Handle<Map> split_map = FindSplitMap(new_descriptors);
+  DirectHandle<Map> split_map = FindSplitMap(new_descriptors);
   int split_nof = split_map->NumberOfOwnDescriptors();
   if (old_nof_ == split_nof) {
     CHECK(has_integrity_level_transition_);
@@ -979,7 +979,7 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
   PropertyDetails split_details = GetDetails(split_index);
 
   // Invalidate a transition target at |key|.
-  MaybeHandle<Map> maybe_transition = TransitionsAccessor::SearchTransition(
+  MaybeDirectHandle<Map> maybe_transition = TransitionsAccessor::SearchTransition(
       isolate_, split_map, GetKey(split_index), split_details.kind(),
       split_details.attributes());
   if (!maybe_transition.is_null()) {
@@ -1001,10 +1001,10 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
         old_descriptors_->GetDetails(modified_descriptor_);
     PropertyDetails new_details =
         new_descriptors->GetDetails(modified_descriptor_);
-    MaybeHandle<FieldType> old_field_type;
-    MaybeHandle<FieldType> new_field_type;
-    MaybeHandle<Object> old_value;
-    MaybeHandle<Object> new_value;
+    MaybeDirectHandle<FieldType> old_field_type;
+    MaybeDirectHandle<FieldType> new_field_type;
+    MaybeDirectHandle<Object> old_value;
+    MaybeDirectHandle<Object> new_value;
     if (old_details.location() == PropertyLocation::kField) {
       old_field_type = handle(
           old_descriptors_->GetFieldType(modified_descriptor_), isolate_);
@@ -1030,7 +1030,7 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
         old_value, new_field_type, new_value);
   }
 
-  Handle<Map> new_map =
+  DirectHandle<Map> new_map =
       Map::AddMissingTransitions(isolate_, split_map, new_descriptors);
 
   // Deprecated part of the transition tree is no longer reachable, so replace
@@ -1068,7 +1068,7 @@ MapUpdater::State MapUpdater::ConstructNewMapWithIntegrityLevelTransition() {
 
 namespace {
 
-void PrintReconfiguration(Isolate* isolate, Handle<Map> map, FILE* file,
+void PrintReconfiguration(Isolate* isolate, DirectHandle<Map> map, FILE* file,
                           InternalIndex modify_index, PropertyKind kind,
                           PropertyAttributes attributes) {
   OFStream os(file);
@@ -1089,8 +1089,8 @@ void PrintReconfiguration(Isolate* isolate, Handle<Map> map, FILE* file,
 }  // namespace
 
 // static
-Handle<Map> MapUpdater::ReconfigureExistingProperty(
-    Isolate* isolate, Handle<Map> map, InternalIndex descriptor,
+DirectHandle<Map> MapUpdater::ReconfigureExistingProperty(
+    Isolate* isolate, DirectHandle<Map> map, InternalIndex descriptor,
     PropertyKind kind, PropertyAttributes attributes,
     PropertyConstness constness) {
   // Dictionaries have to be reconfigured in-place.
@@ -1114,11 +1114,11 @@ Handle<Map> MapUpdater::ReconfigureExistingProperty(
 }
 
 // static
-void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
-                                 InternalIndex descriptor, Handle<Name> name,
+void MapUpdater::UpdateFieldType(Isolate* isolate, DirectHandle<Map> map,
+                                 InternalIndex descriptor, DirectHandle<Name> name,
                                  PropertyConstness new_constness,
                                  Representation new_representation,
-                                 const MaybeObjectHandle& new_wrapped_type) {
+                                 const MaybeObjectDirectHandle& new_wrapped_type) {
   DCHECK(new_wrapped_type->IsSmi() || new_wrapped_type->IsWeak());
   // We store raw pointers in the queue, so no allocations are allowed.
   PropertyDetails details =
@@ -1165,20 +1165,20 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
 
 // TODO(jgruber): Lock the map-updater mutex.
 // static
-void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
+void MapUpdater::GeneralizeField(Isolate* isolate, DirectHandle<Map> map,
                                  InternalIndex modify_index,
                                  PropertyConstness new_constness,
                                  Representation new_representation,
-                                 Handle<FieldType> new_field_type) {
+                                 DirectHandle<FieldType> new_field_type) {
   DCHECK(!map->is_deprecated());
 
   // Check if we actually need to generalize the field type at all.
-  Handle<DescriptorArray> old_descriptors(map->instance_descriptors(isolate),
+  DirectHandle<DescriptorArray> old_descriptors(map->instance_descriptors(isolate),
                                           isolate);
   PropertyDetails old_details = old_descriptors->GetDetails(modify_index);
   PropertyConstness old_constness = old_details.constness();
   Representation old_representation = old_details.representation();
-  Handle<FieldType> old_field_type(old_descriptors->GetFieldType(modify_index),
+  DirectHandle<FieldType> old_field_type(old_descriptors->GetFieldType(modify_index),
                                    isolate);
 
   // Return if the current map is general enough to hold requested constness and
@@ -1196,8 +1196,8 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
   }
 
   // Determine the field owner.
-  Handle<Map> field_owner(map->FindFieldOwner(isolate, modify_index), isolate);
-  Handle<DescriptorArray> descriptors(
+  DirectHandle<Map> field_owner(map->FindFieldOwner(isolate, modify_index), isolate);
+  DirectHandle<DescriptorArray> descriptors(
       field_owner->instance_descriptors(isolate), isolate);
   DCHECK_EQ(*old_field_type, descriptors->GetFieldType(modify_index));
 
@@ -1208,9 +1208,9 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
   new_constness = GeneralizeConstness(old_constness, new_constness);
 
   PropertyDetails details = descriptors->GetDetails(modify_index);
-  Handle<Name> name(descriptors->GetKey(modify_index), isolate);
+  DirectHandle<Name> name(descriptors->GetKey(modify_index), isolate);
 
-  MaybeObjectHandle wrapped_type(Map::WrapFieldType(isolate, new_field_type));
+  MaybeObjectDirectHandle wrapped_type(Map::WrapFieldType(isolate, new_field_type));
   UpdateFieldType(isolate, field_owner, modify_index, name, new_constness,
                   new_representation, wrapped_type);
 
@@ -1233,8 +1233,8 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
         map->NumberOfOwnDescriptors(), map->NumberOfOwnDescriptors(), false,
         details.representation(),
         descriptors->GetDetails(modify_index).representation(), old_constness,
-        new_constness, old_field_type, MaybeHandle<Object>(), new_field_type,
-        MaybeHandle<Object>());
+        new_constness, old_field_type, MaybeDirectHandle<Object>(), new_field_type,
+        MaybeDirectHandle<Object>());
   }
 }
 

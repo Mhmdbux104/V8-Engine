@@ -329,7 +329,7 @@ bool JSAtomicsMutex::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
 
 // static
 void JSAtomicsMutex::LockSlowPath(Isolate* requester,
-                                  Handle<JSAtomicsMutex> mutex,
+                                  DirectHandle<JSAtomicsMutex> mutex,
                                   std::atomic<StateT>* state) {
   for (;;) {
     // Spin for a little bit to try to acquire the lock, so as to be fast under
@@ -449,8 +449,8 @@ bool JSAtomicsCondition::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
 
 // static
 bool JSAtomicsCondition::WaitFor(Isolate* requester,
-                                 Handle<JSAtomicsCondition> cv,
-                                 Handle<JSAtomicsMutex> mutex,
+                                 DirectHandle<JSAtomicsCondition> cv,
+                                 DirectHandle<JSAtomicsMutex> mutex,
                                  base::Optional<base::TimeDelta> timeout) {
   DisallowGarbageCollection no_gc;
 

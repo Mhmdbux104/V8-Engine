@@ -424,11 +424,11 @@ VisitorId Map::GetVisitorId(Map map) {
 }
 
 // static
-MaybeObjectHandle Map::WrapFieldType(Isolate* isolate, Handle<FieldType> type) {
+MaybeObjectDirectHandle Map::WrapFieldType(Isolate* isolate, DirectHandle<FieldType> type) {
   if (IsClass(*type)) {
-    return MaybeObjectHandle::Weak(type->AsClass(), isolate);
+    return MaybeObjectDirectHandle::Weak(type->AsClass(), isolate);
   }
-  return MaybeObjectHandle(type);
+  return MaybeObjectDirectHandle(type);
 }
 
 // static
@@ -443,8 +443,8 @@ FieldType Map::UnwrapFieldType(MaybeObject wrapped_type) {
   return wrapped_type->cast<FieldType>();
 }
 
-MaybeHandle<Map> Map::CopyWithField(Isolate* isolate, Handle<Map> map,
-                                    Handle<Name> name, Handle<FieldType> type,
+MaybeDirectHandle<Map> Map::CopyWithField(Isolate* isolate, DirectHandle<Map> map,
+                                    DirectHandle<Name> name, DirectHandle<FieldType> type,
                                     PropertyAttributes attributes,
                                     PropertyConstness constness,
                                     Representation representation,
@@ -455,7 +455,7 @@ MaybeHandle<Map> Map::CopyWithField(Isolate* isolate, Handle<Map> map,
 
   // Ensure the descriptor array does not get too big.
   if (map->NumberOfOwnDescriptors() >= kMaxNumberOfDescriptors) {
-    return MaybeHandle<Map>();
+    return MaybeDirectHandle<Map>();
   }
 
   // Compute the new index for new field.
@@ -470,28 +470,28 @@ MaybeHandle<Map> Map::CopyWithField(Isolate* isolate, Handle<Map> map,
         isolate, map->instance_type(), &representation, &type);
   }
 
-  MaybeObjectHandle wrapped_type = WrapFieldType(isolate, type);
+  MaybeObjectDirectHandle wrapped_type = WrapFieldType(isolate, type);
 
   Descriptor d = Descriptor::DataField(name, index, attributes, constness,
                                        representation, wrapped_type);
-  Handle<Map> new_map = Map::CopyAddDescriptor(isolate, map, &d, flag);
+  DirectHandle<Map> new_map = Map::CopyAddDescriptor(isolate, map, &d, flag);
   new_map->AccountAddedPropertyField();
   return new_map;
 }
 
-MaybeHandle<Map> Map::CopyWithConstant(Isolate* isolate, Handle<Map> map,
-                                       Handle<Name> name,
-                                       Handle<Object> constant,
+MaybeDirectHandle<Map> Map::CopyWithConstant(Isolate* isolate, DirectHandle<Map> map,
+                                       DirectHandle<Name> name,
+                                       DirectHandle<Object> constant,
                                        PropertyAttributes attributes,
                                        TransitionFlag flag) {
   // Ensure the descriptor array does not get too big.
   if (map->NumberOfOwnDescriptors() >= kMaxNumberOfDescriptors) {
-    return MaybeHandle<Map>();
+    return MaybeDirectHandle<Map>();
   }
 
   Representation representation =
       Object::OptimalRepresentation(*constant, isolate);
-  Handle<FieldType> type =
+  DirectHandle<FieldType> type =
       Object::OptimalType(*constant, isolate, representation);
   return CopyWithField(isolate, map, name, type, attributes,
                        PropertyConstness::kConst, representation, flag);
@@ -589,7 +589,7 @@ void Map::DeprecateTransitionTree(Isolate* isolate) {
   DCHECK(CanBeDeprecated());
   set_is_deprecated(true);
   if (v8_flags.log_maps) {
-    LOG(isolate, MapEvent("Deprecate", handle(*this, isolate), Handle<Map>()));
+    LOG(isolate, MapEvent("Deprecate", handle(*this, isolate), DirectHandle<Map>()));
   }
   DependentCode::DeoptimizeDependencyGroups(isolate, *this,
                                             DependentCode::kTransitionGroup);
@@ -700,7 +700,7 @@ Map SearchMigrationTarget(Isolate* isolate, Map old_map) {
 }  // namespace
 
 // static
-MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
+MaybeDirectHandle<Map> Map::TryUpdate(Isolate* isolate, DirectHandle<Map> old_map) {
   DisallowGarbageCollection no_gc;
   DisallowDeoptimization no_deoptimization(isolate);
 
@@ -715,7 +715,7 @@ MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
 
   base::Optional<Map> new_map = MapUpdater::TryUpdateNoLock(
       isolate, *old_map, ConcurrencyMode::kSynchronous);
-  if (!new_map.has_value()) return MaybeHandle<Map>();
+  if (!new_map.has_value()) return MaybeDirectHandle<Map>();
   if (v8_flags.fast_map_update) {
     TransitionsAccessor::SetMigrationTarget(isolate, old_map, new_map.value());
   }
@@ -793,7 +793,7 @@ Map Map::TryReplayPropertyTransitions(Isolate* isolate, Map old_map,
 }
 
 // static
-Handle<Map> Map::Update(Isolate* isolate, Handle<Map> map) {
+DirectHandle<Map> Map::Update(Isolate* isolate, DirectHandle<Map> map) {
   if (!map->is_deprecated()) return map;
   if (v8_flags.fast_map_update) {
     Map target_map = SearchMigrationTarget(isolate, *map);
@@ -805,16 +805,16 @@ Handle<Map> Map::Update(Isolate* isolate, Handle<Map> map) {
   return mu.Update();
 }
 
-void Map::EnsureDescriptorSlack(Isolate* isolate, Handle<Map> map, int slack) {
+void Map::EnsureDescriptorSlack(Isolate* isolate, DirectHandle<Map> map, int slack) {
   // Only supports adding slack to owned descriptors.
   DCHECK(map->owns_descriptors());
 
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
+  DirectHandle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
   int old_size = map->NumberOfOwnDescriptors();
   if (slack <= descriptors->number_of_slack_descriptors()) return;
 
-  Handle<DescriptorArray> new_descriptors =
+  DirectHandle<DescriptorArray> new_descriptors =
       DescriptorArray::CopyUpTo(isolate, descriptors, old_size, slack);
 
   DisallowGarbageCollection no_gc;
@@ -856,20 +856,20 @@ void Map::EnsureDescriptorSlack(Isolate* isolate, Handle<Map> map, int slack) {
 }
 
 // static
-Handle<Map> Map::GetObjectCreateMap(Isolate* isolate,
-                                    Handle<HeapObject> prototype) {
-  Handle<Map> map(isolate->native_context()->object_function()->initial_map(),
+DirectHandle<Map> Map::GetObjectCreateMap(Isolate* isolate,
+                                    DirectHandle<HeapObject> prototype) {
+  DirectHandle<Map> map(isolate->native_context()->object_function()->initial_map(),
                   isolate);
   if (map->prototype() == *prototype) return map;
   if (IsNull(*prototype, isolate)) {
     return isolate->slow_object_with_null_prototype_map();
   }
   if (IsJSObjectThatCanBeTrackedAsPrototype(*prototype)) {
-    Handle<JSObject> js_prototype = Handle<JSObject>::cast(prototype);
+    DirectHandle<JSObject> js_prototype = DirectHandle<JSObject>::cast(prototype);
     if (!js_prototype->map()->is_prototype_map()) {
       JSObject::OptimizeAsPrototype(js_prototype);
     }
-    Handle<PrototypeInfo> info =
+    DirectHandle<PrototypeInfo> info =
         Map::GetOrCreatePrototypeInfo(js_prototype, isolate);
     // TODO(verwaest): Use inobject slack tracking for this map.
     if (info->HasObjectCreateMap()) {
@@ -887,7 +887,7 @@ Handle<Map> Map::GetObjectCreateMap(Isolate* isolate,
 
 static bool ContainsMap(MapHandles const& maps, Map map) {
   DCHECK(!map.is_null());
-  for (Handle<Map> current : maps) {
+  for (DirectHandle<Map> current : maps) {
     if (!current.is_null() && *current == map) return true;
   }
   return false;
@@ -895,7 +895,7 @@ static bool ContainsMap(MapHandles const& maps, Map map) {
 
 static bool HasElementsKind(MapHandles const& maps,
                             ElementsKind elements_kind) {
-  for (Handle<Map> current : maps) {
+  for (DirectHandle<Map> current : maps) {
     if (!current.is_null() && current->elements_kind() == elements_kind)
       return true;
   }
@@ -985,7 +985,7 @@ bool Map::IsMapInArrayPrototypeChain(Isolate* isolate) const {
   return false;
 }
 
-Handle<Map> Map::TransitionElementsTo(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::TransitionElementsTo(Isolate* isolate, DirectHandle<Map> map,
                                       ElementsKind to_kind) {
   ElementsKind from_kind = map->elements_kind();
   if (from_kind == to_kind) return map;
@@ -1037,12 +1037,12 @@ Handle<Map> Map::TransitionElementsTo(Isolate* isolate, Handle<Map> map,
   return MapUpdater{isolate, map}.ReconfigureElementsKind(to_kind);
 }
 
-static Handle<Map> AddMissingElementsTransitions(Isolate* isolate,
-                                                 Handle<Map> map,
+static DirectHandle<Map> AddMissingElementsTransitions(Isolate* isolate,
+                                                 DirectHandle<Map> map,
                                                  ElementsKind to_kind) {
   DCHECK(IsTransitionElementsKind(map->elements_kind()));
 
-  Handle<Map> current_map = map;
+  DirectHandle<Map> current_map = map;
 
   ElementsKind kind = map->elements_kind();
   TransitionFlag flag;
@@ -1069,7 +1069,7 @@ static Handle<Map> AddMissingElementsTransitions(Isolate* isolate,
 }
 
 // static
-base::Optional<Map> Map::TryAsElementsKind(Isolate* isolate, Handle<Map> map,
+base::Optional<Map> Map::TryAsElementsKind(Isolate* isolate, DirectHandle<Map> map,
                                            ElementsKind kind,
                                            ConcurrencyMode cmode) {
   Map closest_map = FindClosestElementsTransition(isolate, *map, kind, cmode);
@@ -1078,9 +1078,9 @@ base::Optional<Map> Map::TryAsElementsKind(Isolate* isolate, Handle<Map> map,
 }
 
 // static
-Handle<Map> Map::AsElementsKind(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::AsElementsKind(Isolate* isolate, DirectHandle<Map> map,
                                 ElementsKind kind) {
-  Handle<Map> closest_map(
+  DirectHandle<Map> closest_map(
       FindClosestElementsTransition(isolate, *map, kind,
                                     ConcurrencyMode::kSynchronous),
       isolate);
@@ -1154,9 +1154,9 @@ bool Map::MayHaveReadOnlyElementsInPrototypeChain(Isolate* isolate) {
   return false;
 }
 
-Handle<Map> Map::RawCopy(Isolate* isolate, Handle<Map> src_handle,
+DirectHandle<Map> Map::RawCopy(Isolate* isolate, DirectHandle<Map> src_handle,
                          int instance_size, int inobject_properties) {
-  Handle<Map> result = isolate->factory()->NewMap(
+  DirectHandle<Map> result = isolate->factory()->NewMap(
       src_handle->instance_type(), instance_size, TERMINAL_FAST_ELEMENTS_KIND,
       inobject_properties);
   // We have to set the bitfields before any potential GCs could happen because
@@ -1184,26 +1184,26 @@ Handle<Map> Map::RawCopy(Isolate* isolate, Handle<Map> src_handle,
     raw->set_bit_field3(new_bit_field3);
     raw->clear_padding();
   }
-  Handle<HeapObject> prototype(src_handle->prototype(), isolate);
+  DirectHandle<HeapObject> prototype(src_handle->prototype(), isolate);
   Map::SetPrototype(isolate, result, prototype);
   return result;
 }
 
-Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
+DirectHandle<Map> Map::Normalize(Isolate* isolate, DirectHandle<Map> fast_map,
                            ElementsKind new_elements_kind,
                            PropertyNormalizationMode mode, bool use_cache,
                            const char* reason) {
   DCHECK(!fast_map->is_dictionary_map());
 
-  Handle<Object> maybe_cache(isolate->native_context()->normalized_map_cache(),
+  DirectHandle<Object> maybe_cache(isolate->native_context()->normalized_map_cache(),
                              isolate);
   if (fast_map->is_prototype_map() || IsUndefined(*maybe_cache, isolate)) {
     use_cache = false;
   }
-  Handle<NormalizedMapCache> cache;
-  if (use_cache) cache = Handle<NormalizedMapCache>::cast(maybe_cache);
+  DirectHandle<NormalizedMapCache> cache;
+  if (use_cache) cache = DirectHandle<NormalizedMapCache>::cast(maybe_cache);
 
-  Handle<Map> new_map;
+  DirectHandle<Map> new_map;
   if (use_cache &&
       cache->Get(fast_map, new_elements_kind, mode).ToHandle(&new_map)) {
 #ifdef VERIFY_HEAP
@@ -1214,7 +1214,7 @@ Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
       // The cached map should match newly created normalized map bit-by-bit,
       // except for the code cache, which can contain some ICs which can be
       // applied to the shared map, dependent code and weak cell cache.
-      Handle<Map> fresh = Map::CopyNormalized(isolate, fast_map, mode);
+      DirectHandle<Map> fresh = Map::CopyNormalized(isolate, fast_map, mode);
       fresh->set_elements_kind(new_elements_kind);
 
       static_assert(Map::kPrototypeValidityCellOffset ==
@@ -1267,14 +1267,14 @@ Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
   return new_map;
 }
 
-Handle<Map> Map::CopyNormalized(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::CopyNormalized(Isolate* isolate, DirectHandle<Map> map,
                                 PropertyNormalizationMode mode) {
   int new_instance_size = map->instance_size();
   if (mode == CLEAR_INOBJECT_PROPERTIES) {
     new_instance_size -= map->GetInObjectProperties() * kTaggedSize;
   }
 
-  Handle<Map> result = RawCopy(
+  DirectHandle<Map> result = RawCopy(
       isolate, map, new_instance_size,
       mode == CLEAR_INOBJECT_PROPERTIES ? 0 : map->GetInObjectProperties());
   {
@@ -1302,14 +1302,14 @@ Handle<Map> Map::CopyNormalized(Isolate* isolate, Handle<Map> map,
 // memory on the map transition tree.
 
 // static
-Handle<Map> Map::TransitionToImmutableProto(Isolate* isolate, Handle<Map> map) {
-  Handle<Map> new_map = Map::Copy(isolate, map, "ImmutablePrototype");
+DirectHandle<Map> Map::TransitionToImmutableProto(Isolate* isolate, DirectHandle<Map> map) {
+  DirectHandle<Map> new_map = Map::Copy(isolate, map, "ImmutablePrototype");
   new_map->set_is_immutable_proto(true);
   return new_map;
 }
 
 namespace {
-void EnsureInitialMap(Isolate* isolate, Handle<Map> map) {
+void EnsureInitialMap(Isolate* isolate, DirectHandle<Map> map) {
 #ifdef DEBUG
   Object maybe_constructor = map->GetConstructor();
   DCHECK((IsJSFunction(maybe_constructor) &&
@@ -1336,19 +1336,19 @@ void EnsureInitialMap(Isolate* isolate, Handle<Map> map) {
 }  // namespace
 
 // static
-Handle<Map> Map::CopyInitialMapNormalized(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::CopyInitialMapNormalized(Isolate* isolate, DirectHandle<Map> map,
                                           PropertyNormalizationMode mode) {
   EnsureInitialMap(isolate, map);
   return CopyNormalized(isolate, map, mode);
 }
 
 // static
-Handle<Map> Map::CopyInitialMap(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::CopyInitialMap(Isolate* isolate, DirectHandle<Map> map,
                                 int instance_size, int inobject_properties,
                                 int unused_property_fields) {
   EnsureInitialMap(isolate, map);
 
-  Handle<Map> result =
+  DirectHandle<Map> result =
       RawCopy(isolate, map, instance_size, inobject_properties);
 
   // Please note instance_type and instance_size are set when allocated.
@@ -1368,8 +1368,8 @@ Handle<Map> Map::CopyInitialMap(Isolate* isolate, Handle<Map> map,
   return result;
 }
 
-Handle<Map> Map::CopyDropDescriptors(Isolate* isolate, Handle<Map> map) {
-  Handle<Map> result =
+DirectHandle<Map> Map::CopyDropDescriptors(Isolate* isolate, DirectHandle<Map> map) {
+  DirectHandle<Map> result =
       RawCopy(isolate, map, map->instance_size(),
               IsJSObjectMap(*map) ? map->GetInObjectProperties() : 0);
 
@@ -1381,8 +1381,8 @@ Handle<Map> Map::CopyDropDescriptors(Isolate* isolate, Handle<Map> map) {
   return result;
 }
 
-Handle<Map> Map::ShareDescriptor(Isolate* isolate, Handle<Map> map,
-                                 Handle<DescriptorArray> descriptors,
+DirectHandle<Map> Map::ShareDescriptor(Isolate* isolate, DirectHandle<Map> map,
+                                 DirectHandle<DescriptorArray> descriptors,
                                  Descriptor* descriptor) {
   // Sanity check. This path is only to be taken if the map owns its descriptor
   // array, implying that its NumberOfOwnDescriptors equals the number of
@@ -1390,8 +1390,8 @@ Handle<Map> Map::ShareDescriptor(Isolate* isolate, Handle<Map> map,
   DCHECK_EQ(map->NumberOfOwnDescriptors(),
             map->instance_descriptors(isolate)->number_of_descriptors());
 
-  Handle<Map> result = CopyDropDescriptors(isolate, map);
-  Handle<Name> name = descriptor->GetKey();
+  DirectHandle<Map> result = CopyDropDescriptors(isolate, map);
+  DirectHandle<Name> name = descriptor->GetKey();
 
   // Properly mark the {result} if the {name} is an "interesting symbol".
   if (name->IsInteresting(isolate)) {
@@ -1422,8 +1422,8 @@ Handle<Map> Map::ShareDescriptor(Isolate* isolate, Handle<Map> map,
   return result;
 }
 
-void Map::ConnectTransition(Isolate* isolate, Handle<Map> parent,
-                            Handle<Map> child, Handle<Name> name,
+void Map::ConnectTransition(Isolate* isolate, DirectHandle<Map> parent,
+                            DirectHandle<Map> child, DirectHandle<Name> name,
                             SimpleTransitionFlag flag) {
   DCHECK_IMPLIES(name->IsInteresting(isolate),
                  child->may_have_interesting_properties());
@@ -1450,19 +1450,19 @@ void Map::ConnectTransition(Isolate* isolate, Handle<Map> parent,
   }
 }
 
-Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
-                                        Handle<DescriptorArray> descriptors,
+DirectHandle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, DirectHandle<Map> map,
+                                        DirectHandle<DescriptorArray> descriptors,
                                         TransitionFlag flag,
-                                        MaybeHandle<Name> maybe_name,
+                                        MaybeDirectHandle<Name> maybe_name,
                                         const char* reason,
                                         SimpleTransitionFlag simple_flag) {
   DCHECK(descriptors->IsSortedNoDuplicates());
 
-  Handle<Map> result = CopyDropDescriptors(isolate, map);
+  DirectHandle<Map> result = CopyDropDescriptors(isolate, map);
   bool is_connected = false;
 
   // Properly mark the {result} if the {name} is an "interesting symbol".
-  Handle<Name> name;
+  DirectHandle<Name> name;
   if (maybe_name.ToHandle(&name) && name->IsInteresting(isolate)) {
     result->set_may_have_interesting_properties(true);
   }
@@ -1486,7 +1486,7 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
   }
   if (v8_flags.log_maps && !is_connected) {
     LOG(isolate, MapEvent("ReplaceDescriptors", map, result, reason,
-                          maybe_name.is_null() ? Handle<HeapObject>() : name));
+                          maybe_name.is_null() ? DirectHandle<HeapObject>() : name));
   }
   return result;
 }
@@ -1495,8 +1495,8 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
 // starting from descriptor with index |split_map|.NumberOfOwnDescriptors().
 // The way how it is done is tricky because of GC and special descriptors
 // marking logic.
-Handle<Map> Map::AddMissingTransitions(Isolate* isolate, Handle<Map> split_map,
-                                       Handle<DescriptorArray> descriptors) {
+DirectHandle<Map> Map::AddMissingTransitions(Isolate* isolate, DirectHandle<Map> split_map,
+                                       DirectHandle<DescriptorArray> descriptors) {
   DCHECK(descriptors->IsSortedNoDuplicates());
   int split_nof = split_map->NumberOfOwnDescriptors();
   int nof_descriptors = descriptors->number_of_descriptors();
@@ -1511,7 +1511,7 @@ Handle<Map> Map::AddMissingTransitions(Isolate* isolate, Handle<Map> split_map,
   // Also the last map might have interesting symbols, we temporarily set
   // the flag and clear it right before the descriptors are installed. This
   // makes heap verification happy and ensures the flag ends up accurate.
-  Handle<Map> last_map = CopyDropDescriptors(isolate, split_map);
+  DirectHandle<Map> last_map = CopyDropDescriptors(isolate, split_map);
   last_map->InitializeDescriptors(isolate, *descriptors);
   last_map->SetInObjectUnusedPropertyFields(0);
   last_map->set_may_have_interesting_properties(true);
@@ -1521,9 +1521,9 @@ Handle<Map> Map::AddMissingTransitions(Isolate* isolate, Handle<Map> split_map,
   // we create here. But it is safe because GC never trims map's descriptors
   // if there are no dead transitions from that map and this is exactly the
   // case for all the intermediate maps we create here.
-  Handle<Map> map = split_map;
+  DirectHandle<Map> map = split_map;
   for (InternalIndex i : InternalIndex::Range(split_nof, nof_descriptors - 1)) {
-    Handle<Map> new_map = CopyDropDescriptors(isolate, map);
+    DirectHandle<Map> new_map = CopyDropDescriptors(isolate, map);
     InstallDescriptors(isolate, map, new_map, i, descriptors);
 
     map = new_map;
@@ -1537,9 +1537,9 @@ Handle<Map> Map::AddMissingTransitions(Isolate* isolate, Handle<Map> split_map,
 
 // Since this method is used to rewrite an existing transition tree, it can
 // always insert transitions without checking.
-void Map::InstallDescriptors(Isolate* isolate, Handle<Map> parent,
-                             Handle<Map> child, InternalIndex new_descriptor,
-                             Handle<DescriptorArray> descriptors) {
+void Map::InstallDescriptors(Isolate* isolate, DirectHandle<Map> parent,
+                             DirectHandle<Map> child, InternalIndex new_descriptor,
+                             DirectHandle<DescriptorArray> descriptors) {
   DCHECK(descriptors->IsSortedNoDuplicates());
 
   child->SetInstanceDescriptors(isolate, *descriptors,
@@ -1550,7 +1550,7 @@ void Map::InstallDescriptors(Isolate* isolate, Handle<Map> parent,
     child->AccountAddedPropertyField();
   }
 
-  Handle<Name> name = handle(descriptors->GetKey(new_descriptor), isolate);
+  DirectHandle<Name> name = handle(descriptors->GetKey(new_descriptor), isolate);
   if (parent->may_have_interesting_properties() ||
       name->IsInteresting(isolate)) {
     child->set_may_have_interesting_properties(true);
@@ -1558,7 +1558,7 @@ void Map::InstallDescriptors(Isolate* isolate, Handle<Map> parent,
   ConnectTransition(isolate, parent, child, name, SIMPLE_PROPERTY_TRANSITION);
 }
 
-Handle<Map> Map::CopyAsElementsKind(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::CopyAsElementsKind(Isolate* isolate, DirectHandle<Map> map,
                                     ElementsKind kind, TransitionFlag flag) {
   // Only certain objects are allowed to have non-terminal fast transitional
   // elements kinds.
@@ -1590,37 +1590,37 @@ Handle<Map> Map::CopyAsElementsKind(Isolate* isolate, Handle<Map> map,
       maybe_elements_transition_map.is_null();
 
   if (insert_transition) {
-    Handle<Map> new_map = CopyForElementsTransition(isolate, map);
+    DirectHandle<Map> new_map = CopyForElementsTransition(isolate, map);
     new_map->set_elements_kind(kind);
 
-    Handle<Name> name = isolate->factory()->elements_transition_symbol();
+    DirectHandle<Name> name = isolate->factory()->elements_transition_symbol();
     ConnectTransition(isolate, map, new_map, name, SPECIAL_TRANSITION);
     return new_map;
   }
 
   // Create a new free-floating map only if we are not allowed to store it.
-  Handle<Map> new_map = Copy(isolate, map, "CopyAsElementsKind");
+  DirectHandle<Map> new_map = Copy(isolate, map, "CopyAsElementsKind");
   new_map->set_elements_kind(kind);
   return new_map;
 }
 
-Handle<Map> Map::AsLanguageMode(Isolate* isolate, Handle<Map> initial_map,
-                                Handle<SharedFunctionInfo> shared_info) {
+DirectHandle<Map> Map::AsLanguageMode(Isolate* isolate, DirectHandle<Map> initial_map,
+                                DirectHandle<SharedFunctionInfo> shared_info) {
   DCHECK(InstanceTypeChecker::IsJSFunction(initial_map->instance_type()));
   // Initial map for sloppy mode function is stored in the function
   // constructor. Initial maps for strict mode are cached as special transitions
   // using |strict_function_transition_symbol| as a key.
   if (is_sloppy(shared_info->language_mode())) return initial_map;
 
-  Handle<Map> function_map(Map::cast(isolate->native_context()->get(
+  DirectHandle<Map> function_map(Map::cast(isolate->native_context()->get(
                                shared_info->function_map_index())),
                            isolate);
 
   static_assert(LanguageModeSize == 2);
   DCHECK_EQ(LanguageMode::kStrict, shared_info->language_mode());
-  Handle<Symbol> transition_symbol =
+  DirectHandle<Symbol> transition_symbol =
       isolate->factory()->strict_function_transition_symbol();
-  MaybeHandle<Map> maybe_transition = TransitionsAccessor::SearchSpecial(
+  MaybeDirectHandle<Map> maybe_transition = TransitionsAccessor::SearchSpecial(
       isolate, initial_map, *transition_symbol);
   if (!maybe_transition.is_null()) {
     return maybe_transition.ToHandleChecked();
@@ -1629,7 +1629,7 @@ Handle<Map> Map::AsLanguageMode(Isolate* isolate, Handle<Map> initial_map,
 
   // Create new map taking descriptors from the |function_map| and all
   // the other details from the |initial_map|.
-  Handle<Map> map =
+  DirectHandle<Map> map =
       Map::CopyInitialMap(isolate, function_map, initial_map->instance_size(),
                           initial_map->GetInObjectProperties(),
                           initial_map->UnusedPropertyFields());
@@ -1644,9 +1644,9 @@ Handle<Map> Map::AsLanguageMode(Isolate* isolate, Handle<Map> initial_map,
   return map;
 }
 
-Handle<Map> Map::CopyForElementsTransition(Isolate* isolate, Handle<Map> map) {
+DirectHandle<Map> Map::CopyForElementsTransition(Isolate* isolate, DirectHandle<Map> map) {
   DCHECK(!map->IsDetached(isolate));
-  Handle<Map> new_map = CopyDropDescriptors(isolate, map);
+  DirectHandle<Map> new_map = CopyDropDescriptors(isolate, map);
 
   if (map->owns_descriptors()) {
     // In case the map owned its own descriptors, share the descriptors and
@@ -1657,29 +1657,29 @@ Handle<Map> Map::CopyForElementsTransition(Isolate* isolate, Handle<Map> map) {
   } else {
     // In case the map did not own its own descriptors, a split is forced by
     // copying the map; creating a new descriptor array cell.
-    Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
+    DirectHandle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                         isolate);
     int number_of_own_descriptors = map->NumberOfOwnDescriptors();
-    Handle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
+    DirectHandle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
         isolate, descriptors, number_of_own_descriptors);
     new_map->InitializeDescriptors(isolate, *new_descriptors);
   }
   return new_map;
 }
 
-Handle<Map> Map::Copy(Isolate* isolate, Handle<Map> map, const char* reason) {
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
+DirectHandle<Map> Map::Copy(Isolate* isolate, DirectHandle<Map> map, const char* reason) {
+  DirectHandle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
   int number_of_own_descriptors = map->NumberOfOwnDescriptors();
-  Handle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
+  DirectHandle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
       isolate, descriptors, number_of_own_descriptors);
   return CopyReplaceDescriptors(isolate, map, new_descriptors, OMIT_TRANSITION,
-                                MaybeHandle<Name>(), reason,
+                                MaybeDirectHandle<Name>(), reason,
                                 SPECIAL_TRANSITION);
 }
 
-Handle<Map> Map::Create(Isolate* isolate, int inobject_properties) {
-  Handle<Map> copy_handle =
+DirectHandle<Map> Map::Create(Isolate* isolate, int inobject_properties) {
+  DirectHandle<Map> copy_handle =
       Copy(isolate, handle(isolate->object_function()->initial_map(), isolate),
            "MapCreate");
   DisallowGarbageCollection no_gc;
@@ -1705,18 +1705,18 @@ Handle<Map> Map::Create(Isolate* isolate, int inobject_properties) {
   return copy_handle;
 }
 
-Handle<Map> Map::CopyForPreventExtensions(
-    Isolate* isolate, Handle<Map> map, PropertyAttributes attrs_to_add,
-    Handle<Symbol> transition_marker, const char* reason,
+DirectHandle<Map> Map::CopyForPreventExtensions(
+    Isolate* isolate, DirectHandle<Map> map, PropertyAttributes attrs_to_add,
+    DirectHandle<Symbol> transition_marker, const char* reason,
     bool old_map_is_dictionary_elements_kind) {
   int num_descriptors = map->NumberOfOwnDescriptors();
-  Handle<DescriptorArray> new_desc = DescriptorArray::CopyUpToAddAttributes(
+  DirectHandle<DescriptorArray> new_desc = DescriptorArray::CopyUpToAddAttributes(
       isolate, handle(map->instance_descriptors(isolate), isolate),
       num_descriptors, attrs_to_add);
   // Do not track transitions during bootstrapping.
   TransitionFlag flag =
       isolate->bootstrapper()->IsActive() ? OMIT_TRANSITION : INSERT_TRANSITION;
-  Handle<Map> new_map =
+  DirectHandle<Map> new_map =
       CopyReplaceDescriptors(isolate, map, new_desc, flag, transition_marker,
                              reason, SPECIAL_TRANSITION);
   new_map->set_is_extensible(false);
@@ -1802,10 +1802,10 @@ bool CanHoldValue(DescriptorArray descriptors, InternalIndex descriptor,
   UNREACHABLE();
 }
 
-Handle<Map> UpdateDescriptorForValue(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> UpdateDescriptorForValue(Isolate* isolate, DirectHandle<Map> map,
                                      InternalIndex descriptor,
                                      PropertyConstness constness,
-                                     Handle<Object> value) {
+                                     DirectHandle<Object> value) {
   if (CanHoldValue(map->instance_descriptors(isolate), descriptor, constness,
                    *value)) {
     return map;
@@ -1815,7 +1815,7 @@ Handle<Map> UpdateDescriptorForValue(Isolate* isolate, Handle<Map> map,
       map->instance_descriptors(isolate)->GetDetails(descriptor).attributes();
   Representation representation =
       Object::OptimalRepresentation(*value, isolate);
-  Handle<FieldType> type = Object::OptimalType(*value, isolate, representation);
+  DirectHandle<FieldType> type = Object::OptimalType(*value, isolate, representation);
 
   MapUpdater mu(isolate, map);
   return mu.ReconfigureToDataField(descriptor, attributes, constness,
@@ -1825,10 +1825,10 @@ Handle<Map> UpdateDescriptorForValue(Isolate* isolate, Handle<Map> map,
 }  // namespace
 
 // static
-Handle<Map> Map::PrepareForDataProperty(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::PrepareForDataProperty(Isolate* isolate, DirectHandle<Map> map,
                                         InternalIndex descriptor,
                                         PropertyConstness constness,
-                                        Handle<Object> value) {
+                                        DirectHandle<Object> value) {
   // Update to the newest map before storing the property.
   map = Update(isolate, map);
   // Dictionaries can store any property value.
@@ -1836,9 +1836,9 @@ Handle<Map> Map::PrepareForDataProperty(Isolate* isolate, Handle<Map> map,
   return UpdateDescriptorForValue(isolate, map, descriptor, constness, value);
 }
 
-Handle<Map> Map::TransitionToDataProperty(Isolate* isolate, Handle<Map> map,
-                                          Handle<Name> name,
-                                          Handle<Object> value,
+DirectHandle<Map> Map::TransitionToDataProperty(Isolate* isolate, DirectHandle<Map> map,
+                                          DirectHandle<Name> name,
+                                          DirectHandle<Object> value,
                                           PropertyAttributes attributes,
                                           PropertyConstness constness,
                                           StoreOrigin store_origin) {
@@ -1853,9 +1853,9 @@ Handle<Map> Map::TransitionToDataProperty(Isolate* isolate, Handle<Map> map,
   // Migrate to the newest map before storing the property.
   map = Update(isolate, map);
 
-  MaybeHandle<Map> maybe_transition = TransitionsAccessor::SearchTransition(
+  MaybeDirectHandle<Map> maybe_transition = TransitionsAccessor::SearchTransition(
       isolate, map, *name, PropertyKind::kData, attributes);
-  Handle<Map> transition;
+  DirectHandle<Map> transition;
   if (maybe_transition.ToHandle(&transition)) {
     InternalIndex descriptor = transition->LastAdded();
 
@@ -1870,17 +1870,17 @@ Handle<Map> Map::TransitionToDataProperty(Isolate* isolate, Handle<Map> map,
   // Do not track transitions during bootstrapping.
   TransitionFlag flag =
       isolate->bootstrapper()->IsActive() ? OMIT_TRANSITION : INSERT_TRANSITION;
-  MaybeHandle<Map> maybe_map;
+  MaybeDirectHandle<Map> maybe_map;
   if (!map->TooManyFastProperties(store_origin)) {
     Representation representation =
         Object::OptimalRepresentation(*value, isolate);
-    Handle<FieldType> type =
+    DirectHandle<FieldType> type =
         Object::OptimalType(*value, isolate, representation);
     maybe_map = Map::CopyWithField(isolate, map, name, type, attributes,
                                    constness, representation, flag);
   }
 
-  Handle<Map> result;
+  DirectHandle<Map> result;
   if (!maybe_map.ToHandle(&result)) {
     const char* reason = "TooManyFastProperties";
 #if V8_TRACE_MAPS
@@ -1893,18 +1893,18 @@ Handle<Map> Map::TransitionToDataProperty(Isolate* isolate, Handle<Map> map,
       reason = buffer->begin();
     }
 #endif
-    Handle<Object> maybe_constructor(map->GetConstructor(), isolate);
+    DirectHandle<Object> maybe_constructor(map->GetConstructor(), isolate);
     if (v8_flags.feedback_normalization && map->new_target_is_base() &&
         IsJSFunction(*maybe_constructor) &&
         !JSFunction::cast(*maybe_constructor)->shared()->native()) {
-      Handle<JSFunction> constructor =
-          Handle<JSFunction>::cast(maybe_constructor);
+      DirectHandle<JSFunction> constructor =
+          DirectHandle<JSFunction>::cast(maybe_constructor);
       DCHECK_NE(*constructor, constructor->native_context()->object_function());
-      Handle<Map> initial_map(constructor->initial_map(), isolate);
+      DirectHandle<Map> initial_map(constructor->initial_map(), isolate);
       result = Map::Normalize(isolate, initial_map, CLEAR_INOBJECT_PROPERTIES,
                               reason);
       initial_map->DeprecateTransitionTree(isolate);
-      Handle<HeapObject> prototype(result->prototype(), isolate);
+      DirectHandle<HeapObject> prototype(result->prototype(), isolate);
       JSFunction::SetInitialMap(isolate, constructor, result, prototype);
 
       // Deoptimize all code that embeds the previous initial map.
@@ -1923,11 +1923,11 @@ Handle<Map> Map::TransitionToDataProperty(Isolate* isolate, Handle<Map> map,
   return result;
 }
 
-Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
-                                              Handle<Name> name,
+DirectHandle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, DirectHandle<Map> map,
+                                              DirectHandle<Name> name,
                                               InternalIndex descriptor,
-                                              Handle<Object> getter,
-                                              Handle<Object> setter,
+                                              DirectHandle<Object> getter,
+                                              DirectHandle<Object> setter,
                                               PropertyAttributes attributes) {
   RCS_SCOPE(
       isolate,
@@ -1949,9 +1949,9 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
                                        ? KEEP_INOBJECT_PROPERTIES
                                        : CLEAR_INOBJECT_PROPERTIES;
 
-  MaybeHandle<Map> maybe_transition = TransitionsAccessor::SearchTransition(
+  MaybeDirectHandle<Map> maybe_transition = TransitionsAccessor::SearchTransition(
       isolate, map, *name, PropertyKind::kAccessor, attributes);
-  Handle<Map> transition;
+  DirectHandle<Map> transition;
   if (maybe_transition.ToHandle(&transition)) {
     DescriptorArray descriptors = transition->instance_descriptors(isolate);
     InternalIndex last_descriptor = transition->LastAdded();
@@ -1962,14 +1962,14 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
     DCHECK_EQ(attributes,
               descriptors->GetDetails(last_descriptor).attributes());
 
-    Handle<Object> maybe_pair(descriptors->GetStrongValue(last_descriptor),
+    DirectHandle<Object> maybe_pair(descriptors->GetStrongValue(last_descriptor),
                               isolate);
     if (!IsAccessorPair(*maybe_pair)) {
       return Map::Normalize(isolate, map, mode,
                             "TransitionToAccessorFromNonPair");
     }
 
-    Handle<AccessorPair> pair = Handle<AccessorPair>::cast(maybe_pair);
+    DirectHandle<AccessorPair> pair = DirectHandle<AccessorPair>::cast(maybe_pair);
     if (!pair->Equals(*getter, *setter)) {
       return Map::Normalize(isolate, map, mode,
                             "TransitionToDifferentAccessor");
@@ -1978,7 +1978,7 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
     return transition;
   }
 
-  Handle<AccessorPair> pair;
+  DirectHandle<AccessorPair> pair;
   DescriptorArray old_descriptors = map->instance_descriptors(isolate);
   if (descriptor.is_found()) {
     if (descriptor != map->LastAdded()) {
@@ -1994,13 +1994,13 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
       return Map::Normalize(isolate, map, mode, "AccessorsWithAttributes");
     }
 
-    Handle<Object> maybe_pair(old_descriptors->GetStrongValue(descriptor),
+    DirectHandle<Object> maybe_pair(old_descriptors->GetStrongValue(descriptor),
                               isolate);
     if (!IsAccessorPair(*maybe_pair)) {
       return Map::Normalize(isolate, map, mode, "AccessorsOverwritingNonPair");
     }
 
-    Handle<AccessorPair> current_pair = Handle<AccessorPair>::cast(maybe_pair);
+    DirectHandle<AccessorPair> current_pair = DirectHandle<AccessorPair>::cast(maybe_pair);
     if (current_pair->Equals(*getter, *setter)) return map;
 
     bool overwriting_accessor = false;
@@ -2019,7 +2019,7 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
                             "AccessorsOverwritingAccessors");
     }
 
-    pair = AccessorPair::Copy(isolate, Handle<AccessorPair>::cast(maybe_pair));
+    pair = AccessorPair::Copy(isolate, DirectHandle<AccessorPair>::cast(maybe_pair));
   } else if (map->NumberOfOwnDescriptors() >= kMaxNumberOfDescriptors ||
              map->TooManyFastProperties(StoreOrigin::kNamed)) {
     return Map::Normalize(isolate, map, CLEAR_INOBJECT_PROPERTIES,
@@ -2037,10 +2037,10 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
   return Map::CopyInsertDescriptor(isolate, map, &d, flag);
 }
 
-Handle<Map> Map::CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::CopyAddDescriptor(Isolate* isolate, DirectHandle<Map> map,
                                    Descriptor* descriptor,
                                    TransitionFlag flag) {
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
+  DirectHandle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
 
   // Share descriptors only if map owns descriptors and it not an initial map.
@@ -2051,7 +2051,7 @@ Handle<Map> Map::CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
   }
 
   int nof = map->NumberOfOwnDescriptors();
-  Handle<DescriptorArray> new_descriptors =
+  DirectHandle<DescriptorArray> new_descriptors =
       DescriptorArray::CopyUpTo(isolate, descriptors, nof, 1);
   new_descriptors->Append(descriptor);
 
@@ -2060,10 +2060,10 @@ Handle<Map> Map::CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
                                 SIMPLE_PROPERTY_TRANSITION);
 }
 
-Handle<Map> Map::CopyInsertDescriptor(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::CopyInsertDescriptor(Isolate* isolate, DirectHandle<Map> map,
                                       Descriptor* descriptor,
                                       TransitionFlag flag) {
-  Handle<DescriptorArray> old_descriptors(map->instance_descriptors(isolate),
+  DirectHandle<DescriptorArray> old_descriptors(map->instance_descriptors(isolate),
                                           isolate);
 
   // We replace the key if it is already present.
@@ -2076,12 +2076,12 @@ Handle<Map> Map::CopyInsertDescriptor(Isolate* isolate, Handle<Map> map,
   return CopyAddDescriptor(isolate, map, descriptor, flag);
 }
 
-Handle<Map> Map::CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
-                                       Handle<DescriptorArray> descriptors,
+DirectHandle<Map> Map::CopyReplaceDescriptor(Isolate* isolate, DirectHandle<Map> map,
+                                       DirectHandle<DescriptorArray> descriptors,
                                        Descriptor* descriptor,
                                        InternalIndex insertion_index,
                                        TransitionFlag flag) {
-  Handle<Name> key = descriptor->GetKey();
+  DirectHandle<Name> key = descriptor->GetKey();
   DCHECK_EQ(*key, descriptors->GetKey(insertion_index));
   // This function does not support replacing property fields as
   // that would break property field counters.
@@ -2089,7 +2089,7 @@ Handle<Map> Map::CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
   DCHECK_NE(PropertyLocation::kField,
             descriptors->GetDetails(insertion_index).location());
 
-  Handle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
+  DirectHandle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
       isolate, descriptors, map->NumberOfOwnDescriptors());
 
   new_descriptors->Replace(insertion_index, descriptor);
@@ -2219,7 +2219,7 @@ void Map::SetInstanceDescriptors(Isolate* isolate, DescriptorArray descriptors,
 }
 
 // static
-Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<JSObject> prototype,
+DirectHandle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(DirectHandle<JSObject> prototype,
                                                     Isolate* isolate) {
   DCHECK(IsJSObjectThatCanBeTrackedAsPrototype(*prototype));
   {
@@ -2228,13 +2228,13 @@ Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<JSObject> prototype,
       return handle(prototype_info, isolate);
     }
   }
-  Handle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
+  DirectHandle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
   prototype->map()->set_prototype_info(*proto_info, kReleaseStore);
   return proto_info;
 }
 
 // static
-Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<Map> prototype_map,
+DirectHandle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(DirectHandle<Map> prototype_map,
                                                     Isolate* isolate) {
   {
     Object maybe_proto_info = prototype_map->prototype_info();
@@ -2242,13 +2242,13 @@ Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<Map> prototype_map,
       return handle(PrototypeInfo::cast(maybe_proto_info), isolate);
     }
   }
-  Handle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
+  DirectHandle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
   prototype_map->set_prototype_info(*proto_info, kReleaseStore);
   return proto_info;
 }
 
 // static
-void Map::SetShouldBeFastPrototypeMap(Handle<Map> map, bool value,
+void Map::SetShouldBeFastPrototypeMap(DirectHandle<Map> map, bool value,
                                       Isolate* isolate) {
   DCHECK(map->is_prototype_map());
   if (value == false && !map->has_prototype_info()) {
@@ -2259,9 +2259,9 @@ void Map::SetShouldBeFastPrototypeMap(Handle<Map> map, bool value,
 }
 
 // static
-Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
+DirectHandle<Object> Map::GetOrCreatePrototypeChainValidityCell(DirectHandle<Map> map,
                                                           Isolate* isolate) {
-  Handle<Object> maybe_prototype;
+  DirectHandle<Object> maybe_prototype;
   if (IsJSGlobalObjectMap(*map)) {
     DCHECK(map->is_prototype_map());
     // Global object is prototype of a global proxy and therefore we can
@@ -2274,7 +2274,7 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
   if (!IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
     return handle(Smi::FromInt(Map::kPrototypeChainValid), isolate);
   }
-  Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
+  DirectHandle<JSObject> prototype = DirectHandle<JSObject>::cast(maybe_prototype);
   // Ensure the prototype is registered with its own prototypes so its cell
   // will be invalidated when necessary.
   JSObject::LazyRegisterPrototypeUser(handle(prototype->map(), isolate),
@@ -2289,7 +2289,7 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
     }
   }
   // Otherwise create a new cell.
-  Handle<Cell> cell =
+  DirectHandle<Cell> cell =
       isolate->factory()->NewCell(Smi::FromInt(Map::kPrototypeChainValid));
   prototype->map()->set_prototype_validity_cell(*cell, kRelaxedStore);
   return cell;
@@ -2307,13 +2307,13 @@ bool Map::IsPrototypeChainInvalidated(Map map) {
 }
 
 // static
-void Map::SetPrototype(Isolate* isolate, Handle<Map> map,
-                       Handle<HeapObject> prototype,
+void Map::SetPrototype(Isolate* isolate, DirectHandle<Map> map,
+                       DirectHandle<HeapObject> prototype,
                        bool enable_prototype_setup_mode) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kMap_SetPrototype);
 
   if (IsJSObjectThatCanBeTrackedAsPrototype(*prototype)) {
-    Handle<JSObject> prototype_jsobj = Handle<JSObject>::cast(prototype);
+    DirectHandle<JSObject> prototype_jsobj = DirectHandle<JSObject>::cast(prototype);
     JSObject::OptimizeAsPrototype(prototype_jsobj, enable_prototype_setup_mode);
   } else {
     DCHECK(IsNull(*prototype, isolate) || IsJSProxy(*prototype) ||
@@ -2331,9 +2331,9 @@ void Map::StartInobjectSlackTracking() {
   set_construction_counter(Map::kSlackTrackingCounterStart);
 }
 
-Handle<Map> Map::TransitionToPrototype(Isolate* isolate, Handle<Map> map,
-                                       Handle<HeapObject> prototype) {
-  Handle<Map> new_map =
+DirectHandle<Map> Map::TransitionToPrototype(Isolate* isolate, DirectHandle<Map> map,
+                                       DirectHandle<HeapObject> prototype) {
+  DirectHandle<Map> new_map =
       TransitionsAccessor::GetPrototypeTransition(isolate, map, prototype);
   if (new_map.is_null()) {
     new_map = Copy(isolate, map, "TransitionToPrototype");
@@ -2344,31 +2344,31 @@ Handle<Map> Map::TransitionToPrototype(Isolate* isolate, Handle<Map> map,
   return new_map;
 }
 
-Handle<NormalizedMapCache> NormalizedMapCache::New(Isolate* isolate) {
-  Handle<WeakFixedArray> array(
+DirectHandle<NormalizedMapCache> NormalizedMapCache::New(Isolate* isolate) {
+  DirectHandle<WeakFixedArray> array(
       isolate->factory()->NewWeakFixedArray(kEntries, AllocationType::kOld));
-  return Handle<NormalizedMapCache>::cast(array);
+  return DirectHandle<NormalizedMapCache>::cast(array);
 }
 
-MaybeHandle<Map> NormalizedMapCache::Get(Handle<Map> fast_map,
+MaybeDirectHandle<Map> NormalizedMapCache::Get(DirectHandle<Map> fast_map,
                                          ElementsKind elements_kind,
                                          PropertyNormalizationMode mode) {
   DisallowGarbageCollection no_gc;
   MaybeObject value = WeakFixedArray::Get(GetIndex(fast_map));
   HeapObject heap_object;
   if (!value->GetHeapObjectIfWeak(&heap_object)) {
-    return MaybeHandle<Map>();
+    return MaybeDirectHandle<Map>();
   }
 
   Map normalized_map = Map::cast(heap_object);
   if (!normalized_map->EquivalentToForNormalization(*fast_map, elements_kind,
                                                     mode)) {
-    return MaybeHandle<Map>();
+    return MaybeDirectHandle<Map>();
   }
   return handle(normalized_map, GetIsolate());
 }
 
-void NormalizedMapCache::Set(Handle<Map> fast_map, Handle<Map> normalized_map) {
+void NormalizedMapCache::Set(DirectHandle<Map> fast_map, DirectHandle<Map> normalized_map) {
   DisallowGarbageCollection no_gc;
   DCHECK(normalized_map->is_dictionary_map());
   WeakFixedArray::Set(GetIndex(fast_map),

@@ -128,18 +128,18 @@ class ClassBoilerplate : public FixedArray {
 
   template <typename IsolateT, typename Dictionary>
   static void AddToPropertiesTemplate(IsolateT* isolate,
-                                      Handle<Dictionary> dictionary,
-                                      Handle<Name> name, int key_index,
+                                      ExplicitHandle<Dictionary> dictionary,
+                                      ExplicitHandle<Name> name, int key_index,
                                       ValueKind value_kind, Smi value);
 
   template <typename IsolateT>
   static void AddToElementsTemplate(IsolateT* isolate,
-                                    Handle<NumberDictionary> dictionary,
+                                    ExplicitHandle<NumberDictionary> dictionary,
                                     uint32_t key, int key_index,
                                     ValueKind value_kind, Smi value);
 
   template <typename IsolateT>
-  static Handle<ClassBoilerplate> BuildClassBoilerplate(IsolateT* isolate,
+  static ExplicitHandle<ClassBoilerplate> BuildClassBoilerplate(IsolateT* isolate,
                                                         ClassLiteral* expr);
 
   enum {
