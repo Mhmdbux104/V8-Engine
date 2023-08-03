@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33eaece1_c49a8289",
+        "filename": "test/mjsunit/regress/regress-1469634.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-03T12:02:37Z",
+      "side": 1,
+      "message": "pro tip: `{foo}` is a shorthand for `{foo: foo}` (see e.g. line 21 for an example).\n(Feel free to leave as is, I don\u0027t mind.)",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "9494eb6dc82b9865222e963947a9af25b7e900e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
