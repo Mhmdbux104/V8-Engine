@@ -16,6 +16,23 @@
       "message": "https://chromium-review.googlesource.com/c/chromium/src/+/4666325 is ready to be merged.\nI\u0027d expect this CL to pass CQ after it happens.\nbut I\u0027m not sure how/if i\u0027m supposed to updated all these files: \nhttps://source.chromium.org/search?q\u003dfile:v8%2F%20content:%22buildtools%2Fthird_party%2Flib%22\u0026ss\u003dchromium%2Fchromium%2Fsrc\u0026start\u003d1\ncould i get a pointer?",
       "revId": "5c5534db35a7dfc60a5c581dc3c0bb12b3286bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "426204c9_cfb6f11b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-08-03T12:01:54Z",
+      "side": 1,
+      "message": "According to the bug description the new dependency should be added without removing the old yet? Then after the consumers of the paths have all changed and that code got baked in, we can remove the old paths?",
+      "revId": "5c5534db35a7dfc60a5c581dc3c0bb12b3286bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
