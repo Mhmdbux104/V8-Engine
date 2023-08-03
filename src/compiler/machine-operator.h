@@ -320,6 +320,33 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
 V8_EXPORT_PRIVATE S128ImmediateParameter const& S128ImmediateParameterOf(
     Operator const* op) V8_WARN_UNUSED_RESULT;
 
+class S256ImmediateParameter {
+ public:
+  explicit S256ImmediateParameter(const uint8_t immediate[32]) {
+    std::copy(immediate, immediate + 32, immediate_.begin());
+  }
+  S256ImmediateParameter() = default;
+  const std::array<uint8_t, 32>& immediate() const { return immediate_; }
+  const uint8_t* data() const { return immediate_.data(); }
+  uint8_t operator[](int x) const { return immediate_[x]; }
+
+ private:
+  std::array<uint8_t, 32> immediate_;
+};
+
+V8_EXPORT_PRIVATE bool operator==(S256ImmediateParameter const& lhs,
+                                  S256ImmediateParameter const& rhs);
+bool operator!=(S256ImmediateParameter const& lhs,
+                S256ImmediateParameter const& rhs);
+
+size_t hash_value(S256ImmediateParameter const& p);
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           S256ImmediateParameter const&);
+
+V8_EXPORT_PRIVATE S256ImmediateParameter const& S256ImmediateParameterOf(
+    Operator const* op) V8_WARN_UNUSED_RESULT;
+
 StackCheckKind StackCheckKindOf(Operator const* op) V8_WARN_UNUSED_RESULT;
 
 // ShiftKind::kShiftOutZeros means that it is guaranteed that the bits shifted
@@ -1125,6 +1152,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* F64x4Pmax();
   const Operator* F64x4Splat();
   const Operator* F32x8Splat();
+  const Operator* I8x32Shuffle(const uint8_t shuffle[32]);
 
   const Operator* S256Zero();
   const Operator* S256And();

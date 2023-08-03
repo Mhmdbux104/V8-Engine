@@ -2564,11 +2564,38 @@ const Operator* MachineOperatorBuilder::S128Const(const uint8_t value[16]) {
       S128ImmediateParameter(value));
 }
 
+bool operator==(S256ImmediateParameter const& lhs,
+                S256ImmediateParameter const& rhs) {
+  return (lhs.immediate() == rhs.immediate());
+}
+
+bool operator!=(S256ImmediateParameter const& lhs,
+                S256ImmediateParameter const& rhs) {
+  return !(lhs == rhs);
+}
+
+size_t hash_value(S256ImmediateParameter const& p) {
+  return base::hash_range(p.immediate().begin(), p.immediate().end());
+}
+
+std::ostream& operator<<(std::ostream& os, S256ImmediateParameter const& p) {
+  for (int i = 0; i < 32; i++) {
+    const char* separator = (i < 31) ? "," : "";
+    os << static_cast<uint32_t>(p[i]) << separator;
+  }
+  return os;
+}
+
+S256ImmediateParameter const& S256ImmediateParameterOf(Operator const* op) {
+  DCHECK(IrOpcode::kI8x32Shuffle == op->opcode());
+  return OpParameter<S256ImmediateParameter>(op);
+}
+
 const Operator* MachineOperatorBuilder::I8x16Shuffle(
     const uint8_t shuffle[16]) {
   return zone_->New<Operator1<S128ImmediateParameter>>(
-      IrOpcode::kI8x16Shuffle, Operator::kPure, "Shuffle", 2, 0, 0, 1, 0, 0,
-      S128ImmediateParameter(shuffle));
+      IrOpcode::kI8x16Shuffle, Operator::kPure, "I8x16Shuffle", 2, 0, 0, 1, 0,
+      0, S128ImmediateParameter(shuffle));
 }
 
 const Operator* MachineOperatorBuilder::I8x16Swizzle(bool relaxed) {
@@ -2577,6 +2604,13 @@ const Operator* MachineOperatorBuilder::I8x16Swizzle(bool relaxed) {
   } else {
     return &cache_.kI8x16Swizzle;
   }
+}
+
+const Operator* MachineOperatorBuilder::I8x32Shuffle(
+    const uint8_t shuffle[32]) {
+  return zone_->New<Operator1<S256ImmediateParameter>>(
+      IrOpcode::kI8x32Shuffle, Operator::kPure, "I8x32Shuffle", 2, 0, 0, 1, 0,
+      0, S256ImmediateParameter(shuffle));
 }
 
 StackCheckKind StackCheckKindOf(Operator const* op) {
