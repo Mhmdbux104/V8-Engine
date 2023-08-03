@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe992cfe_2696fd6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-03T14:28:59Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: PTAL.\nPS 1 is the reland, 2, the fix for the `SmiConstant` and 3 just the updated commit message.",
+      "revId": "ba32b789e67cc3dd7f1414ab19c327a36bdf766e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
