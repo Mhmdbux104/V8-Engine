@@ -638,6 +638,10 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
     LoadTaggedField(destination, field_operand);
   }
 
+  void SmiUntagField(Register dst, const MemOperand& src) {
+    SmiUntag(dst, src);
+  }
+
   void StoreTaggedField(const Register& value,
                         const MemOperand& dst_field_operand) {
     str(value, dst_field_operand);
