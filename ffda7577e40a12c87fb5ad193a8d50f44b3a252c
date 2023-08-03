@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f913d17f_b4001e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-08-03T10:04:48Z",
+      "side": 1,
+      "message": "Hi Thibaud, PTAL, Thanks!",
+      "revId": "ffda7577e40a12c87fb5ad193a8d50f44b3a252c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
