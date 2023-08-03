@@ -16,6 +16,24 @@
       "message": "Do you know why that was a `ZoneDeque` to begin with? Did we add instructions at the front in the past? Or was this for memory savings with zone allocation? (I checked on JetStream2 and had \u003c1% max zone memory increase with `--turbo-stats`.)\n\n(This came up while looking at the register allocator profile, even though it will also effect instruction selection.)",
       "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725b7834_cbaa92b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-03T14:25:10Z",
+      "side": 1,
+      "message": "No, I don\u0027t know. A vector also makes more sense to me given the usage pattern.",
+      "parentUuid": "3a71390b_abd99c24",
+      "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
