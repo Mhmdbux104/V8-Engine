@@ -22,6 +22,30 @@
       },
       "revId": "9b97d8e90b3b4cfe2f2e9cf18975ef77ebaaee77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b845af_07380dc2",
+        "filename": "tools/clusterfuzz/foozzie/testdata/failure_output.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-03T14:58:08Z",
+      "side": 1,
+      "message": "--harmony will imply --js-staging until --harmony is removed (when the last specific --harmony-prefixed feature is shipped and the flag removed). So it won\u0027t be the case forever, but probably will be for a good while yet. To be most future-proof you should also add --js-staging.",
+      "parentUuid": "e0d09a0c_5c9bd462",
+      "range": {
+        "startLine": 12,
+        "startChar": 133,
+        "endLine": 12,
+        "endChar": 155
+      },
+      "revId": "9b97d8e90b3b4cfe2f2e9cf18975ef77ebaaee77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
