@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "f89d31f3ed8e458fdee0118d84f99cb81b82c2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1605c2_347c462d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-03T09:44:25Z",
+      "side": 1,
+      "message": "lgtm, nice find!",
+      "revId": "f89d31f3ed8e458fdee0118d84f99cb81b82c2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16403c08_c9d15e3e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-03T09:44:25Z",
+      "side": 1,
+      "message": "Can you move this into the `#ifdef` to make it clear that this is only needed in this specific configuration?",
+      "range": {
+        "startLine": 868,
+        "startChar": 2,
+        "endLine": 868,
+        "endChar": 23
+      },
+      "revId": "f89d31f3ed8e458fdee0118d84f99cb81b82c2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
