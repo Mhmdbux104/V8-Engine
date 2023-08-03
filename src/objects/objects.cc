@@ -1475,7 +1475,9 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
     Handle<Name> name = it->GetName();
     Handle<AccessorInfo> info = Handle<AccessorInfo>::cast(structure);
 
-    if (!info->has_getter()) return isolate->factory()->undefined_value();
+    if (!info->has_getter(isolate)) {
+      return isolate->factory()->undefined_value();
+    }
 
     if (info->is_sloppy() && !IsJSReceiver(*receiver)) {
       ASSIGN_RETURN_ON_EXCEPTION(isolate, receiver,
@@ -1543,7 +1545,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
     Handle<Name> name = it->GetName();
     Handle<AccessorInfo> info = Handle<AccessorInfo>::cast(structure);
 
-    if (!info->has_setter()) {
+    if (!info->has_setter(isolate)) {
       // TODO(verwaest): We should not get here anymore once all AccessorInfos
       // are marked as special_data_property. They cannot both be writable and
       // not have a setter.
@@ -2185,7 +2187,12 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
     case CALL_HANDLER_INFO_TYPE: {
       CallHandlerInfo info = CallHandlerInfo::cast(*this);
       os << "<CallHandlerInfo ";
-      os << "callback= " << reinterpret_cast<void*>(info->callback());
+      Isolate* isolate;
+      if (GetIsolateFromHeapObject(*this, &isolate)) {
+        os << "callback= " << reinterpret_cast<void*>(info->callback(isolate));
+      } else {
+        os << "callback= <unavailable>";
+      }
       os << ", data= " << Brief(info->data());
       if (info->IsSideEffectFreeCallHandlerInfo()) {
         os << ", side_effect_free= true>";
