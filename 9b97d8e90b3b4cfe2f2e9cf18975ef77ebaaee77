@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d09a0c_5c9bd462",
+        "filename": "tools/clusterfuzz/foozzie/testdata/failure_output.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-03T07:53:42Z",
+      "side": 1,
+      "message": "IIUC, --harmony implies --js-staging, correct? Will that always be the case? Fuzzilli always enables --harmony (see https://team.git.corp.google.com/v8-team/fuzzilli/+/refs/heads/main/Sources/FuzzilliCli/Profiles/V8Profile.swift#423) so should we also add --js-staging to its flags or is --harmony going to be enough?",
+      "range": {
+        "startLine": 12,
+        "startChar": 133,
+        "endLine": 12,
+        "endChar": 155
+      },
+      "revId": "9b97d8e90b3b4cfe2f2e9cf18975ef77ebaaee77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
