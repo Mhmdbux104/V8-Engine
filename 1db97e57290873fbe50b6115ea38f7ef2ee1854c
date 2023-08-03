@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e963f56b_cf8c7da4",
+        "filename": "src/compiler/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-03T09:35:55Z",
+      "side": 1,
+      "message": "Are you sure this `-` does what you want, compared to the `.` in the line above?",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "1db97e57290873fbe50b6115ea38f7ef2ee1854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
