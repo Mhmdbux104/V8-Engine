@@ -22,6 +22,30 @@
       },
       "revId": "1db97e57290873fbe50b6115ea38f7ef2ee1854c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e2db67_0ffc898b",
+        "filename": "src/compiler/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-03T12:18:53Z",
+      "side": 1,
+      "message": "No, it certainly doesn\u0027t, that\u0027s a copy-paste mistake on my side.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4747087",
+      "parentUuid": "e963f56b_cf8c7da4",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "1db97e57290873fbe50b6115ea38f7ef2ee1854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
