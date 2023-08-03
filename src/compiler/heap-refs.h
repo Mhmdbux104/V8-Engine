@@ -80,6 +80,7 @@ enum class HoleType : uint8_t {
   kNone,  // Not a Hole.
   kGeneric,
   kPropertyCell,
+  kHashTable,
 };
 
 enum class RefSerializationKind {

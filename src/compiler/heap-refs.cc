@@ -1836,6 +1836,8 @@ HoleType ObjectRef::HoleType() const {
     return HoleType::kGeneric;
   } else if (IsPropertyCellHole(*object())) {
     return HoleType::kPropertyCell;
+  } else if (IsHashTableHole(*object())) {
+    return HoleType::kHashTable;
   } else {
     return HoleType::kNone;
   }
