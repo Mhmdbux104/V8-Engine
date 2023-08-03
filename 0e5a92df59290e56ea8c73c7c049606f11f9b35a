@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "219e9e82_31c9f683",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "Nice, added a helper for it.",
+      "parentUuid": "f1010b8c_2bed7d61",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5b64105_285deadd",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-08-02T17:31:14Z",
       "side": 1,
       "message": "I wonder if it would make sense to make this method work for non compressed builds too and call it LoadMapAllowCompressed. Or LoadMapIdentityForCompare. This would be more uniform. Also, as a unrelated drive-by comment, I guess LoadCompressedMap should actually still undo map word packing if enabled, to get a consistent id?",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e243ee_6ceb48d1",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "MapWord packing doesn\u0027t work under pointer compression (it uses the top two bytes of the 64-bit map pointer).\n\nI was considering adding something similar to `LoadTaggedFieldWithoutDecompressing` (`LoadMapWithoutDecompressing`?) but this `PointerCompressionIsEnabled` check pairs nicely with the one in `MapCompare::GetMap` so I decided against it.",
+      "parentUuid": "b5b64105_285deadd",
       "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c704a9_bb63e32b",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "ee6d6675_d918e5fa",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17693db8_d82e6c4e",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-08-02T17:31:14Z",
       "side": 1,
       "message": "alternatively needs_compression could be reset on non compressed builds? not sure what is cleaner.",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75b251c_c9868659",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "I went one further, and made DecompressIfNeeded false on non-compressed builds.",
+      "parentUuid": "17693db8_d82e6c4e",
       "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8dbdbd_ca954346",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "This one is still valid, we need to check for the Smi bit.",
+      "parentUuid": "9ecf137e_9c2bf1fe",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2edf66_e915a445",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-08-03T08:15:44Z",
       "side": 1,
       "message": "kSmiTagBits \u003c\u003c 1",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09df397_34383356",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "oops, bad parens -- this was supposed to be left associative.",
+      "parentUuid": "ff2edf66_e915a445",
       "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea358f31_6b356382",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "how would I assert this?",
+      "parentUuid": "7827897a_af3b0088",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fcb164_2f311d7b",
@@ -202,6 +328,24 @@
       "writtenOn": "2023-08-03T08:15:44Z",
       "side": 1,
       "message": "we could give this 1 a name? e.g. kDoubleBitPosition",
+      "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "332b1f2c_05fd629c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-03T11:05:19Z",
+      "side": 1,
+      "message": "I considered this, but I wanted to keep it close to the derivation in the comment above.",
+      "parentUuid": "76fcb164_2f311d7b",
       "revId": "0e5a92df59290e56ea8c73c7c049606f11f9b35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
