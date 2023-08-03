@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b407e0_99056542",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-03T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12facbe3_63368c2a",
+      "range": {
+        "startLine": 1511,
+        "startChar": 33,
+        "endLine": 1511,
+        "endChar": 37
+      },
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6656199_f98639a5",
@@ -152,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368cf2ad_e243c2ef",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-03T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb579243_93ea9cc2",
+      "range": {
+        "startLine": 1547,
+        "startChar": 2,
+        "endLine": 1547,
+        "endChar": 25
+      },
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd22a31_25c0c196",
@@ -165,6 +213,30 @@
       "writtenOn": "2023-08-03T12:21:54Z",
       "side": 1,
       "message": "nit: don\u0027t need `wasm::` any more. (Same in line 283.)",
+      "range": {
+        "startLine": 261,
+        "startChar": 19,
+        "endLine": 261,
+        "endChar": 25
+      },
+      "revId": "2e71beb7e27f59f4033c05de183a8499a2c020ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b82f4a3_c0695f77",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-03T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd22a31_25c0c196",
       "range": {
         "startLine": 261,
         "startChar": 19,
