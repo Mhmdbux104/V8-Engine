@@ -128,6 +128,9 @@ DISABLE_ASAN
 DISABLE_TSAN
 void IteratePointersInStack(StackVisitor* visitor, const void* top,
                             const void* start, const void* asan_fake_stack) {
+#ifdef __aarch64__
+    __asm__ __volatile__(".arch_extension memtag \n msr tco, #1" ::: "memory");
+#endif
   for (const void* const* current = reinterpret_cast<const void* const*>(top);
        current < start; ++current) {
     // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
@@ -139,6 +142,9 @@ void IteratePointersInStack(StackVisitor* visitor, const void* top,
     IterateAsanFakeFrameIfNecessary(visitor, asan_fake_stack, start, top,
                                     address);
   }
+#ifdef __aarch64__
+    __asm__ __volatile__(".arch_extension memtag \n msr tco, #0" ::: "memory");
+#endif
 }
 
 }  // namespace
