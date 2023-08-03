@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a3caee_ddc0fc3f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-03T12:55:19Z",
+      "side": 1,
+      "message": "I suspect that this is not the reason for the speedup. This is essentially doing a heapsort instead of an `std::sort`, and they have the same asymptotic complexity. If anything, the heapsort is not in-place so it should be slower.\nThe main difference that I see is that you filtered out the ranges that we don\u0027t care about first (especially non-reference ranges, which is almost all of them for non-GC wasm for instance). Have you tried using an `std::sort` on `candidate_ranges` after the filtering? I would expect the same speedup if not more.",
+      "range": {
+        "startLine": 4713,
+        "startChar": 0,
+        "endLine": 4714,
+        "endChar": 72
+      },
+      "revId": "693cc3f25c6c50cfea8008dc299ad7f0354aab44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
