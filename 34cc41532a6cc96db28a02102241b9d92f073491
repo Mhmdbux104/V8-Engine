@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf8f80f_6ec32f5b",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-03T14:21:01Z",
+      "side": 1,
+      "message": "This seems to be the only insertion into `instructions_`, since the accessor `instructions()` returns a const reference.",
+      "revId": "34cc41532a6cc96db28a02102241b9d92f073491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
