@@ -20,6 +20,18 @@ void BranchIfIterableWithOriginalValueSetIterator(
     TNode<Context> context, compiler::CodeAssemblerLabel* if_true,
     compiler::CodeAssemblerLabel* if_false);
 
+TNode<BoolT> IsIterableWithOriginalValueSetIterator(
+    compiler::CodeAssemblerState* state, TNode<Object> iterable,
+    TNode<Context> context);
+
+TNode<OrderedHashSet> TransitionSetOrSetIteratorToOrderedHashSet(
+    compiler::CodeAssemblerState* state, TNode<Object> iterator);
+
+void StoreOrderedHashTableNewEntryForSetConstruction(
+    compiler::CodeAssemblerState* state, const TNode<OrderedHashSet> table,
+    const TNode<Object> key, const TNode<IntPtrT> number_of_buckets,
+    const TNode<IntPtrT> occupancy, const TNode<IntPtrT> entry_index);
+
 class BaseCollectionsAssembler : public CodeStubAssembler {
  public:
   explicit BaseCollectionsAssembler(compiler::CodeAssemblerState* state)
@@ -61,6 +73,11 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
       Variant variant, TNode<Context> context, TNode<Context> native_context,
       TNode<Object> collection, TNode<Object> iterable, Label* if_exception,
       TVariable<JSReceiver>* var_iterator, TVariable<Object>* var_exception);
+
+  void AddConstructorEntriesFromSet(Variant variant, TNode<Context> context,
+                                    TNode<Context> native_context,
+                                    TNode<Object> collection,
+                                    TNode<Object> entries);
 
   // Constructs a collection instance. Choosing a fast path when possible.
   TNode<JSObject> AllocateJSCollection(TNode<Context> context,
@@ -119,7 +136,8 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   // entries passed in the constructor. AllocateTable() can use this to avoid
   // the time of growing/rehashing when adding the constructor entries.
   TNode<IntPtrT> EstimatedInitialSize(TNode<Object> initial_entries,
-                                      TNode<BoolT> is_fast_jsarray);
+                                      TNode<BoolT> is_fast_jsarray,
+                                      TNode<BoolT> is_fast_jsset);
 
   // Determines whether the collection's prototype has been modified.
   TNode<BoolT> HasInitialCollectionPrototype(Variant variant,
@@ -161,6 +179,12 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                                     TNode<Context> context,
                                                     Label* if_true,
                                                     Label* if_false);
+
+  TNode<BoolT> IsIterableWithOriginalValueSetIterator(TNode<Object> iterable,
+                                                      TNode<Context> context);
+
+  TNode<OrderedHashSet> TransitionSetOrSetIteratorToOrderedHashSet(
+      TNode<Object> iterator);
 
   // Adds an element to a set if the element is not already in the set.
   TNode<OrderedHashSet> AddToSetTable(TNode<Object> context,
@@ -215,6 +239,11 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
   TNode<Smi> DeleteFromSetTable(const TNode<Object> context,
                                 TNode<OrderedHashSet> table, TNode<Object> key,
                                 Label* not_found);
+
+  void StoreOrderedHashTableNewEntryForSetConstruction(
+      const TNode<OrderedHashSet> table, const TNode<Object> key,
+      const TNode<IntPtrT> number_of_buckets, const TNode<IntPtrT> occupancy,
+      const TNode<IntPtrT> entry_index);
 
  protected:
   template <typename IteratorType>
