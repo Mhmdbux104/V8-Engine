@@ -1169,6 +1169,30 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
+class V8_NODISCARD BytecodeGenerator::ForInScope final {
+ public:
+  explicit ForInScope(BytecodeArrayBuilder* builder, Expression* each,
+                      int feedback_slot)
+      : builder_(builder) {
+    if (each->IsVariableProxy()) {
+      each_variable_index_ = each->AsVariableProxy()->var()->index();
+      builder_->RecordCurrentForInInfo(each_variable_index_, feedback_slot);
+    } else {
+      each_variable_index_ = InvalidIndex;
+    }
+  }
+
+  ~ForInScope() {
+    if (each_variable_index_ != InvalidIndex)
+      builder_->RemoveCurrentForInInfo(each_variable_index_);
+  }
+
+ private:
+  BytecodeArrayBuilder* const builder_;
+  const int InvalidIndex = -1;
+  int each_variable_index_;
+};
+
 namespace {
 
 template <typename PropertyT>
@@ -2564,9 +2588,12 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
       BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
     }
 
-    VisitIterationBody(stmt, &loop_builder);
-    builder()->ForInStep(index);
-    builder()->StoreAccumulatorInRegister(index);
+    {
+      ForInScope scope(builder(), stmt->each(), feedback_index(slot));
+      VisitIterationBody(stmt, &loop_builder);
+      builder()->ForInStep(index);
+      builder()->StoreAccumulatorInRegister(index);
+    }
   }
   builder()->Bind(&subject_undefined_label);
 }

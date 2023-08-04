@@ -307,12 +307,26 @@ class KeyedStoreIC : public StoreIC {
   }
 
   KeyedStoreIC(Isolate* isolate, Handle<FeedbackVector> vector,
-               FeedbackSlot slot, FeedbackSlotKind kind)
-      : StoreIC(isolate, vector, slot, kind) {}
+               FeedbackSlot slot, FeedbackSlotKind kind,
+               FeedbackSlot for_in_slot = FeedbackSlot::Invalid())
+      : StoreIC(isolate, vector, slot, kind) {
+    if (for_in_slot != FeedbackSlot::Invalid()) {
+      FeedbackNexus nexus(vector, for_in_slot);
+      ForInHint hint = nexus.GetForInFeedback();
+      if (hint == ForInHint::kEnumCacheKeysAndIndices ||
+          hint == ForInHint::kEnumCacheKeys) {
+        is_enumerated_key_ = true;
+        return;
+      }
+    }
+    is_enumerated_key_ = false;
+  }
 
   V8_WARN_UNUSED_RESULT MaybeHandle<Object> Store(Handle<Object> object,
                                                   Handle<Object> name,
                                                   Handle<Object> value);
+
+  bool IsEnumeratedKey() { return is_enumerated_key_; }
 
  protected:
   void UpdateStoreElement(Handle<Map> receiver_map,
@@ -331,6 +345,22 @@ class KeyedStoreIC : public StoreIC {
       std::vector<MapAndHandler>* receiver_maps_and_handlers,
       KeyedAccessStoreMode store_mode);
 
+  bool is_enumerated_key_;
+
+  friend class IC;
+};
+
+class EnumeratedKeyedStoreIC : public KeyedStoreIC {
+ public:
+  EnumeratedKeyedStoreIC(Isolate* isolate, Handle<FeedbackVector> vector,
+                         FeedbackSlot slot, FeedbackSlotKind kind,
+                         FeedbackSlot for_in_slot)
+      : KeyedStoreIC(isolate, vector, slot, kind) {
+    for_in_slot_ = for_in_slot;
+  }
+
+ private:
+  FeedbackSlot for_in_slot_;
   friend class IC;
 };
 

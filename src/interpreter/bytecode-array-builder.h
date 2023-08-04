@@ -81,6 +81,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   Register Parameter(int parameter_index) const;
   Register Receiver() const;
 
+  void RecordCurrentForInInfo(int each_variable_index, int feedback_slot);
+  void RemoveCurrentForInInfo(int each_variable_index);
+
   // Constant loads to accumulator.
   BytecodeArrayBuilder& LoadConstantPoolEntry(size_t entry);
   BytecodeArrayBuilder& LoadLiteral(Smi value);
@@ -556,7 +559,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
     return bytecode_array_writer_.RemainderOfBlockIsDead();
   }
 
+  enum SetKeyedPropertyMode { kNone, kEnumerable };
+
   // Returns the raw operand value for the given register or register list.
+  Register GetInputRegister(Register reg);
   uint32_t GetInputRegisterOperand(Register reg);
   uint32_t GetOutputRegisterOperand(Register reg);
   uint32_t GetInputRegisterListOperand(RegisterList reg_list);
@@ -601,6 +607,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   V8_INLINE void Output##Name(BytecodeLabel* label, Operands... operands);
   BYTECODE_LIST(DECLARE_BYTECODE_OUTPUT)
 #undef DECLARE_OPERAND_TYPE_INFO
+
+  V8_INLINE BytecodeArrayBuilder::SetKeyedPropertyMode OutputSetKeyedProperty(
+      Register object, Register key, int feedback_slot);
 
   V8_INLINE void OutputJumpLoop(BytecodeLoopHeader* loop_header, int loop_depth,
                                 int feedback_slot);
@@ -655,6 +664,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeRegisterOptimizer* register_optimizer_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
+  // We record (each_variable_index, feedback_slot) pair of a for-in statement.
+  ZoneMap<int, int> for_in_info_;
 };
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(

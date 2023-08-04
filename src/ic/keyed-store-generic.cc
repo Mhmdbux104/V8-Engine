@@ -54,6 +54,8 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
 
   void KeyedStoreGeneric();
 
+  void EnumeratedKeyedStoreGeneric();
+
   void StoreIC_NoFeedback();
 
   // Generates code for [[Set]] or [[CreateDataProperty]] operation,
@@ -83,9 +85,11 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
   enum UseStubCache { kUseStubCache, kDontUseStubCache };
 
   // Helper that is used by the public KeyedStoreGeneric and by StoreProperty.
-  void KeyedStoreGeneric(TNode<Context> context, TNode<Object> receiver,
-                         TNode<Object> key, TNode<Object> value,
-                         Maybe<LanguageMode> language_mode);
+  void KeyedStoreGeneric(
+      TNode<Context> context, TNode<Object> receiver, TNode<Object> key,
+      TNode<Object> value, Maybe<LanguageMode> language_mode,
+      base::Optional<TNode<TaggedIndex>> for_in_slot = base::nullopt,
+      base::Optional<TNode<Object>> vector = base::nullopt);
 
   void EmitGenericElementStore(TNode<JSObject> receiver,
                                TNode<Map> receiver_map,
@@ -192,6 +196,12 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
 void KeyedStoreGenericGenerator::Generate(compiler::CodeAssemblerState* state) {
   KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
   assembler.KeyedStoreGeneric();
+}
+
+void KeyedStoreGenericGenerator::GenerateEnumeratedKey(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
+  assembler.EnumeratedKeyedStoreGeneric();
 }
 
 void DefineKeyedOwnGenericGenerator::Generate(
@@ -1094,7 +1104,9 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 // Helper that is used by the public KeyedStoreGeneric and by StoreProperty.
 void KeyedStoreGenericAssembler::KeyedStoreGeneric(
     TNode<Context> context, TNode<Object> receiver_maybe_smi, TNode<Object> key,
-    TNode<Object> value, Maybe<LanguageMode> language_mode) {
+    TNode<Object> value, Maybe<LanguageMode> language_mode,
+    base::Optional<TNode<TaggedIndex>> for_in_slot,
+    base::Optional<TNode<Object>> vector) {
   TVARIABLE(IntPtrT, var_index);
   TVARIABLE(Name, var_unique);
   Label if_index(this, &var_index), if_unique_name(this),
@@ -1145,8 +1157,14 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
       // The DefineNamedOwnIC hacky reuse should never reach here.
       CSA_DCHECK(this, BoolConstant(!IsDefineNamedOwn()));
       Comment("KeyedStoreGeneric_slow");
-      TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
-                      value);
+      Print("KeyedStoreGeneric_slow");
+      if (!vector) {
+        TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
+                        value);
+      } else {
+        TailCallRuntime(Runtime::kSetEnumeratedKeyedProperty, context, receiver,
+                        key, value, *vector, *for_in_slot);
+      }
     } else if (IsDefineKeyedOwn()) {
       TailCallRuntime(Runtime::kDefineObjectOwnProperty, context, receiver, key,
                       value);
@@ -1171,6 +1189,20 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   KeyedStoreGeneric(context, receiver, name, value, Nothing<LanguageMode>());
+}
+
+void KeyedStoreGenericAssembler::EnumeratedKeyedStoreGeneric() {
+  using Descriptor = StoreWithVectorDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto vector = Parameter<Object>(Descriptor::kVector);
+
+  KeyedStoreGeneric(context, receiver, name, value, Nothing<LanguageMode>(),
+                    for_in_slot, vector);
 }
 
 void KeyedStoreGenericAssembler::StoreProperty(TNode<Context> context,

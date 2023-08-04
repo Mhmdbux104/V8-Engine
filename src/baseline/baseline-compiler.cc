@@ -971,6 +971,19 @@ void BaselineCompiler::VisitSetKeyedProperty() {
       IndexAsTagged(2));                // slot
 }
 
+void BaselineCompiler::VisitSetEnumeratedKeyedProperty() {
+  // KeyedStoreIC is currently a base class for multiple keyed property store
+  // operations and contains mixed logic for set and define operations,
+  // the paths are controlled by feedback.
+  // TODO(v8:12548): refactor SetKeyedIC as a subclass of KeyedStoreIC, which
+  // can be called here.
+  CallBuiltin<Builtin::kKeyedStoreICBaseline>(
+      RegisterOperand(0),               // object
+      RegisterOperand(1),               // key
+      kInterpreterAccumulatorRegister,  // value
+      IndexAsTagged(2));                // slot
+}
+
 void BaselineCompiler::VisitDefineKeyedOwnProperty() {
   CallBuiltin<Builtin::kDefineKeyedOwnICBaseline>(
       RegisterOperand(0),               // object
