@@ -34,6 +34,24 @@
       "parentUuid": "3a71390b_abd99c24",
       "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ef99ae_55dda59b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-04T15:53:19Z",
+      "side": 1,
+      "message": "I guess, the advantage is that with a `deque` you don\u0027t need to reallocate new space for the already existing instructions when reaching max capacity.\nSo this might help to reduce memory usage.\nA vector will grow let\u0027s say `4 -\u003e 8 -\u003e 16 -\u003e 32 -\u003e 64` and all the previous blocks excluding the most recent one will be unusable zone memory, so you\u0027ll end up with about twice as much zone memory than what is actually used iiuc, while for the deque there will only be a memory overhead for the unused entries in the last block which is a constant overhead even for very large programs.",
+      "parentUuid": "725b7834_cbaa92b5",
+      "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
