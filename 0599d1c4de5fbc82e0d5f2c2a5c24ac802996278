@@ -52,6 +52,24 @@
       "parentUuid": "725b7834_cbaa92b5",
       "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1a0986_cef59bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-04T16:03:33Z",
+      "side": 1,
+      "message": "I think that\u0027s what Daniel meant with memory savings with zone allocation. If this becomes a problem maybe we could try and reserve some initial capacity based on the size of the graph or so to avoid some reallocations, but it sounds like this is negligible for now.",
+      "parentUuid": "79ef99ae_55dda59b",
+      "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
