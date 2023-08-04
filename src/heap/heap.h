@@ -1678,11 +1678,12 @@ class Heap final {
            AllocationType::kOld == allocation;
   }
 
+ public:
 #define ROOT_ACCESSOR(type, name, CamelName) \
   inline void set_##name(Tagged<type> value);
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
-
+ private:
   int NumberOfScavengeTasks();
 
   // Checks whether a global GC is necessary

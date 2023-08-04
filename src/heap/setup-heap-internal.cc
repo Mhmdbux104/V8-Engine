@@ -247,6 +247,8 @@ bool Heap::CreateMutableHeapObjects() {
   set_dirty_js_finalization_registries_list(roots.undefined_value());
   set_dirty_js_finalization_registries_list_tail(roots.undefined_value());
 
+  set_derived_map_cache(*isolate()->factory()->empty_ordered_hash_map());
+
   return true;
 }
 

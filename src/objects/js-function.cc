@@ -1017,6 +1017,73 @@ bool FastInitializeDerivedMap(Isolate* isolate, Handle<JSFunction> new_target,
   return true;
 }
 
+static constexpr int kDerivedMapCacheMaxSize = 16;
+
+template <typename Function>
+inline Handle<Map> GetOrCreateCachedDerivedMap(
+    Isolate* isolate, Handle<JSFunction> constructor,
+    Handle<Map> constructor_initial_map, Handle<Object> prototype,
+    Function create) {
+  // The cache contains either one map or an array of maps. We search for a map
+  // with a matching constructor, prototype pair.
+  Tagged<OrderedHashMap> cache = isolate->heap()->derived_map_cache();
+  auto idx = cache->FindEntry(isolate, *constructor);
+  if (idx.is_found()) {
+    auto value = cache->ValueAt(idx);
+    if (IsMap(value)) {
+      auto map = Map::cast(value);
+      if (map->prototype() == *prototype) {
+        CHECK(map->constructor_or_back_pointer() == *constructor);
+        return handle(map, isolate);
+      }
+    } else {
+      auto maps = FixedArray::cast(value);
+      for (int idx = 0; idx < maps->length(); ++idx) {
+        auto map = Map::cast(maps->get(idx));
+        if (map->prototype() == *prototype) {
+          CHECK(map->constructor_or_back_pointer() == *constructor);
+          return handle(map, isolate);
+        }
+      }
+    }
+  }
+
+  Handle<Map> map =
+      create(isolate, constructor, constructor_initial_map, prototype);
+
+  // Cache the map
+  if (!idx.is_found()) {
+    auto maybe_updated =
+        OrderedHashMap::Add(isolate, handle(cache, isolate), constructor, map);
+    Handle<OrderedHashMap> updated;
+    if (maybe_updated.ToHandle(&updated)) {
+      isolate->heap()->set_derived_map_cache(*updated);
+    }
+  } else {
+    // Expand existing cache entry
+    auto old_value = cache->ValueAt(idx);
+    if (IsMap(old_value)) {
+      auto arr = isolate->factory()->NewFixedArray(2);
+      arr->set(0, old_value);
+      arr->set(1, *map);
+      cache->SetEntry(idx, *constructor, *arr);
+    } else {
+      auto maps = FixedArray::cast(old_value);
+      int len = maps->length();
+      if (len + 1 < kDerivedMapCacheMaxSize) {
+        auto copied_arr = isolate->factory()->NewFixedArray(len + 1);
+        for (int i = 0; i < len; ++i) {
+          copied_arr->set(i, maps->get(i));
+        }
+        copied_arr->set(len, *map);
+        cache->SetEntry(idx, *constructor, *copied_arr);
+      }
+    }
+  }
+
+  return map;
+}
+
 }  // namespace
 
 // static
@@ -1084,13 +1151,19 @@ MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
     prototype = handle(realm_constructor->prototype(), isolate);
   }
 
-  Handle<Map> map = Map::CopyInitialMap(isolate, constructor_initial_map);
-  map->set_new_target_is_base(false);
-  CHECK(IsJSReceiver(*prototype));
-  if (map->prototype() != *prototype)
-    Map::SetPrototype(isolate, map, Handle<HeapObject>::cast(prototype));
-  map->SetConstructor(*constructor);
-  return map;
+  return GetOrCreateCachedDerivedMap(
+      isolate, constructor, constructor_initial_map, prototype,
+      [](Isolate* isolate, Handle<JSFunction> constructor,
+         Handle<Map> constructor_initial_map, Handle<Object> prototype) {
+        Handle<Map> map = Map::CopyInitialMap(isolate, constructor_initial_map);
+        map->set_new_target_is_base(false);
+        CHECK(IsJSReceiver(*prototype));
+        if (map->prototype() != *prototype)
+          Map::SetPrototype(isolate, map, Handle<HeapObject>::cast(prototype));
+        map->SetConstructor(*constructor);
+
+        return map;
+      });
 }
 
 namespace {
