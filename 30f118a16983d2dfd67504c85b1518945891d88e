@@ -39,6 +39,30 @@
       },
       "revId": "30f118a16983d2dfd67504c85b1518945891d88e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff995c0_815de5bf",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-08-04T01:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24abab2a_13f580fe",
+      "range": {
+        "startLine": 276,
+        "startChar": 30,
+        "endLine": 276,
+        "endChar": 37
+      },
+      "revId": "30f118a16983d2dfd67504c85b1518945891d88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
