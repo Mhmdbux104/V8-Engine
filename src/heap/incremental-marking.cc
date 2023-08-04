@@ -671,7 +671,7 @@ bool IncrementalMarking::ShouldWaitForTask() {
     if (!incremental_marking_job()) {
       return false;
     }
-    incremental_marking_job()->ScheduleTask();
+
     completion_task_scheduled_ = true;
     if (!TryInitializeTaskTimeout()) {
       return false;
@@ -705,24 +705,29 @@ bool IncrementalMarking::TryInitializeTaskTimeout() {
                                 kAllowedOvershootPercentBasedOnWalltime));
   const auto optional_avg_time_to_marking_task =
       incremental_marking_job()->AverageTimeToTask();
-  // Only allowed to delay if the recorded average exists and is below the
-  // threshold.
-  bool delaying =
-      optional_avg_time_to_marking_task.has_value() &&
-      optional_avg_time_to_marking_task.value() <= allowed_overshoot;
-  const auto optional_time_to_current_task =
-      incremental_marking_job()->CurrentTimeToTask();
-  // Don't bother delaying if the currently scheduled task is already waiting
-  // too long.
-  delaying =
-      delaying && (!optional_time_to_current_task.has_value() ||
-                   optional_time_to_current_task.value() <= allowed_overshoot);
+  bool delaying = optional_avg_time_to_marking_task.has_value();
+  base::Optional<base::TimeDelta> optional_time_to_current_task;
+  // // Only allowed to delay if the recorded average exists and is below the
+  // // threshold.
+  // bool delaying =
+  //     optional_avg_time_to_marking_task.has_value() &&
+  //     optional_avg_time_to_marking_task.value() <= allowed_overshoot;
+  // const auto optional_time_to_current_task =
+  //     incremental_marking_job()->CurrentTimeToTask();
+  // // Don't bother delaying if the currently scheduled task is already waiting
+  // // too long.
+  // delaying =
+  //     delaying && (!optional_time_to_current_task.has_value() ||
+  //                  optional_time_to_current_task.value() <=
+  //                  allowed_overshoot);
   if (delaying) {
     const auto delta =
         !optional_time_to_current_task.has_value()
             ? allowed_overshoot
             : allowed_overshoot - optional_time_to_current_task.value();
     completion_task_timeout_ = now + delta;
+    incremental_marking_job()->ScheduleLowPriorityFinalizationTask(
+        allowed_overshoot);
   }
   if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
     isolate()->PrintWithTimestamp(
@@ -769,7 +774,8 @@ void IncrementalMarking::AdvanceAndFinalizeIfComplete() {
   const size_t max_bytes_to_process = GetScheduledBytes(StepOrigin::kTask);
   Step(GetMaxDuration(StepOrigin::kTask), max_bytes_to_process,
        StepOrigin::kTask);
-  if (IsMajorMarkingComplete()) {
+
+  if (IsMajorMarkingComplete() && !ShouldWaitForTask()) {
     heap()->FinalizeIncrementalMarkingAtomically(
         GarbageCollectionReason::kFinalizeMarkingViaTask);
   }
