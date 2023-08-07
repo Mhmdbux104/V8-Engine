@@ -70,6 +70,24 @@
       "parentUuid": "8788d5f3_04947597",
       "revId": "b14889b1947fcf18bb761d28feb3524210b2f2c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d7631f_12f33cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-07T15:10:46Z",
+      "side": 1,
+      "message": "Turns out that 28 use counters are dead in V8 according to codesearch: https://crrev.com/c/4756853",
+      "parentUuid": "a3b31427_d4b2da0d",
+      "revId": "b14889b1947fcf18bb761d28feb3524210b2f2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
