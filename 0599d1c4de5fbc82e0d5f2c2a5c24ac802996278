@@ -88,6 +88,24 @@
       "parentUuid": "7a1a0986_cef59bc2",
       "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d3e466_d9ce4110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-07T10:02:17Z",
+      "side": 1,
+      "message": "OK, thanks for clarifying. If we are convinced that for large functions the instruction storage isn\u0027t the main contributor to memory usage, I guess, this change makes sense if it improves performance.",
+      "parentUuid": "3129e329_34537541",
+      "revId": "0599d1c4de5fbc82e0d5f2c2a5c24ac802996278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
