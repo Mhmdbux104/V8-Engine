@@ -26,6 +26,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb57ebf5_d7cab30b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6370,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T14:25:05Z",
+      "side": 1,
+      "message": "It\u0027s the correct choice for operations that are partial and might only be safe to execute under certain preconditions expressed as control flow, such as loads and stores after a bounds check.",
+      "parentUuid": "76100cc9_1db2b052",
+      "range": {
+        "startLine": 6370,
+        "startChar": 6,
+        "endLine": 6370,
+        "endChar": 7
+      },
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e83b048_a264db43",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6387,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T14:25:05Z",
+      "side": 1,
+      "message": "What is the exact semantics of this operation? It would be nice to have a class comment similar to the existing one on `LoadOp`/`StoreOp`?",
+      "range": {
+        "startLine": 6386,
+        "startChar": 22,
+        "endLine": 6387,
+        "endChar": 77
+      },
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cced0ec1_7f970728",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6400,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T14:25:05Z",
+      "side": 1,
+      "message": "Checking the input reps is done automatically using `inputs_rep`, so we can drop it here.",
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6fda043_535f0c02",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 4
@@ -37,6 +101,47 @@
       "writtenOn": "2023-08-03T06:14:33Z",
       "side": 1,
       "message": "Why is the index PointerSized and not Word32? Or I guess the better question may be when are these ops validated?",
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b71694e_07234a62",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6403,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T14:25:05Z",
+      "side": 1,
+      "message": "Normal Turboshaft load and store operations also use `PointerSized` address operands, also for Wasm. I guess this is fine, if we want 32bit semantics we can explicitly sign- or zero-extend the inputs from 32bit values?",
+      "parentUuid": "b6fda043_535f0c02",
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1ed8de_eb5265b5",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T14:25:05Z",
+      "side": 1,
+      "message": "Why not place the offset in the offset parameter? We might need to use a bigger type for `Simd128LaneMemory::offset` then, but I guess that\u0027s worth it?",
+      "range": {
+        "startLine": 644,
+        "startChar": 49,
+        "endLine": 644,
+        "endChar": 59
+      },
       "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
