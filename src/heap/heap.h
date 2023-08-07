@@ -1682,7 +1682,6 @@ class Heap final {
   inline void set_##name(Tagged<type> value);
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
-
   int NumberOfScavengeTasks();
 
   // Checks whether a global GC is necessary

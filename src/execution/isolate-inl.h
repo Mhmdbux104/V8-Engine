@@ -245,6 +245,10 @@ void Isolate::DidFinishModuleAsyncEvaluation(unsigned ordinal) {
 NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSOR)
 #undef NATIVE_CONTEXT_FIELD_ACCESSOR
 
+void Isolate::set_derived_map_cache(Handle<OrderedHashMap> value) {
+  heap()->set_derived_map_cache(*value);
+}
+
 }  // namespace internal
 }  // namespace v8
 
