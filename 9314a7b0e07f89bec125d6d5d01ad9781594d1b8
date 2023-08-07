@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bed0da9_5154b4a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-07T08:58:18Z",
+      "side": 1,
+      "message": "PTAL - this makes memory1 as fast as memory0 for the SciMark2 benchmark.",
+      "revId": "9314a7b0e07f89bec125d6d5d01ad9781594d1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
