@@ -280,7 +280,7 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
   for (InternalIndex old_entry : table->IterateEntries()) {
     int old_entry_raw = old_entry.as_int();
     Object key = table->KeyAt(old_entry);
-    if (IsTheHole(key, isolate)) {
+    if (IsHashTableHole(key, isolate)) {
       table->SetRemovedIndexAt(removed_holes_index++, old_entry_raw);
       continue;
     }
@@ -354,9 +354,9 @@ bool OrderedHashTable<Derived, entrysize>::Delete(Isolate* isolate,
   int nod = table.NumberOfDeletedElements();
   int index = table.EntryToIndex(entry);
 
-  Object hole = ReadOnlyRoots(isolate).the_hole_value();
+  Hole hash_table_hole = ReadOnlyRoots(isolate).hash_table_hole_value();
   for (int i = 0; i < entrysize; ++i) {
-    table.set(index + i, hole);
+    table.set(index + i, hash_table_hole);
   }
 
   table.SetNumberOfElements(nof - 1);
@@ -443,7 +443,8 @@ InternalIndex OrderedNameDictionary::FindEntry(IsolateT* isolate, Object key) {
   while (raw_entry != kNotFound) {
     InternalIndex entry(raw_entry);
     Object candidate_key = KeyAt(entry);
-    DCHECK(IsTheHole(candidate_key) || IsUniqueName(Name::cast(candidate_key)));
+    DCHECK(IsHashTableHole(candidate_key) ||
+           IsUniqueName(Name::cast(candidate_key)));
     if (candidate_key == raw_key) return entry;
 
     // TODO(gsathya): This is loading the bucket count from the hash
@@ -494,7 +495,7 @@ MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
 void OrderedNameDictionary::SetEntry(InternalIndex entry, Object key,
                                      Object value, PropertyDetails details) {
   DisallowGarbageCollection gc;
-  DCHECK_IMPLIES(!IsName(key), IsTheHole(key));
+  DCHECK_IMPLIES(!IsName(key), IsHashTableHole(key));
   DisallowGarbageCollection no_gc;
   int index = EntryToIndex(entry);
   this->set(index, key);
@@ -511,9 +512,9 @@ Handle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
     InternalIndex entry) {
   DCHECK(entry.is_found());
 
-  Object hole = ReadOnlyRoots(isolate).the_hole_value();
+  Hole hash_table_hole = ReadOnlyRoots(isolate).hash_table_hole_value();
   PropertyDetails details = PropertyDetails::Empty();
-  table->SetEntry(entry, hole, hole, details);
+  table->SetEntry(entry, hash_table_hole, hash_table_hole, details);
 
   int nof = table->NumberOfElements();
   table->SetNumberOfElements(nof - 1);
@@ -876,9 +877,9 @@ bool SmallOrderedHashTable<Derived>::Delete(Isolate* isolate, Derived table,
   int nof = table.NumberOfElements();
   int nod = table.NumberOfDeletedElements();
 
-  Object hole = ReadOnlyRoots(isolate).the_hole_value();
+  Hole the_hole = ReadOnlyRoots(isolate).the_hole_value();
   for (int j = 0; j < Derived::kEntrySize; j++) {
-    table.SetDataEntry(entry.as_int(), j, hole);
+    table.SetDataEntry(entry.as_int(), j, the_hole);
   }
 
   table.SetNumberOfElements(nof - 1);
@@ -893,9 +894,9 @@ Handle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::DeleteEntry(
   DCHECK(entry.is_found());
   {
     DisallowGarbageCollection no_gc;
-    Object hole = ReadOnlyRoots(isolate).the_hole_value();
+    Hole the_hole = ReadOnlyRoots(isolate).the_hole_value();
     PropertyDetails details = PropertyDetails::Empty();
-    table->SetEntry(entry, hole, hole, details);
+    table->SetEntry(entry, the_hole, the_hole, details);
 
     int nof = table->NumberOfElements();
     table->SetNumberOfElements(nof - 1);
@@ -1471,7 +1472,7 @@ bool OrderedHashTableIterator<Derived, TableType>::HasMore() {
   int used_capacity = table.UsedCapacity();
 
   while (index < used_capacity &&
-         IsTheHole(table.KeyAt(InternalIndex(index)), ro_roots)) {
+         IsHashTableHole(table.KeyAt(InternalIndex(index)), ro_roots)) {
     index++;
   }
 
