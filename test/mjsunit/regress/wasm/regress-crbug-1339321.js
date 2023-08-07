@@ -34,7 +34,8 @@ builder.addFunction("crash", kSig_v_v).exportFunc().addBody([
   kExprRefNull, kAnyRefCode,
   kExprLoop, loop_type,
     kExprRefNull, kAnyRefCode,
-    kGCPrefix, kExprBrOnCast, 0, kI31RefCode,
+    ...wasmBrOnCast(
+        0, wasmRefNullType(kWasmAnyRef), wasmRefType(kWasmI31Ref)),
     kExprDrop,
     kExprDrop,
   kExprEnd,  // loop

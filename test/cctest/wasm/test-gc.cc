@@ -613,18 +613,6 @@ WASM_COMPILED_EXEC_TEST(BrOnCast) {
        WASM_GC_OP(kExprStructGet), type_index, 0, WASM_LOCAL_GET(0),
        kExprI32Add, kExprEnd});
 
-  const uint8_t kTestNullDeprecated = tester.DefineFunction(
-      tester.sigs.i_v(), {kWasmI32, kWasmStructRef},
-      {WASM_BLOCK_R(ValueType::RefNull(type_index),
-                    WASM_LOCAL_SET(0, WASM_I32V(111)),
-                    WASM_LOCAL_GET(1),  // Put a nullref onto the value stack.
-                    // Not taken for nullref.
-                    WASM_BR_ON_CAST(0, kStructRefCode, type_index),
-                    WASM_GC_OP(kExprRefCastDeprecated), type_index,
-
-                    WASM_LOCAL_SET(0, WASM_I32V(222))),  // Final result.
-       WASM_DROP, WASM_LOCAL_GET(0), kExprEnd});
-
   const uint8_t kTestNull = tester.DefineFunction(
       tester.sigs.i_v(), {kWasmI32, kWasmStructRef},
       {WASM_BLOCK_R(ValueType::RefNull(type_index),
@@ -665,7 +653,6 @@ WASM_COMPILED_EXEC_TEST(BrOnCast) {
   tester.CompileModule();
   tester.CheckResult(kTestStructStatic, 222);
   tester.CheckResult(kTestStructStaticNull, 222);
-  tester.CheckResult(kTestNullDeprecated, 222);
   tester.CheckHasThrown(kTestNull);
   tester.CheckResult(kTestNullNull, 111);
   tester.CheckResult(kTypedAfterBranch, 42);
@@ -1320,28 +1307,6 @@ WASM_COMPILED_EXEC_TEST(RefTrivialCastsStatic) {
                     WASM_RETURN(WASM_I32V(0))),
        WASM_DROP, WASM_I32V(1), WASM_END});
 
-  const uint8_t kBrOnCastUnrelatedNullable = tester.DefineFunction(
-      tester.sigs.i_v(), {refNull(subtype_index)},
-      {WASM_LOCAL_SET(0, WASM_STRUCT_NEW_DEFAULT(subtype_index)),
-       WASM_BLOCK_R(refNull(sig_index), WASM_LOCAL_GET(0),
-                    WASM_BR_ON_CAST_DEPRECATED(0, sig_index), WASM_DROP,
-                    WASM_RETURN(WASM_I32V(0))),
-       WASM_DROP, WASM_I32V(1), WASM_END});
-
-  const uint8_t kBrOnCastUnrelatedNull = tester.DefineFunction(
-      tester.sigs.i_v(), {},
-      {WASM_BLOCK_R(refNull(sig_index), WASM_REF_NULL(subtype_index),
-                    WASM_BR_ON_CAST_DEPRECATED(0, sig_index), WASM_DROP,
-                    WASM_RETURN(WASM_I32V(0))),
-       WASM_DROP, WASM_I32V(1), WASM_END});
-
-  const uint8_t kBrOnCastUnrelatedNonNullable = tester.DefineFunction(
-      tester.sigs.i_v(), {},
-      {WASM_BLOCK_R(refNull(sig_index), WASM_STRUCT_NEW_DEFAULT(subtype_index),
-                    WASM_BR_ON_CAST_DEPRECATED(0, sig_index), WASM_DROP,
-                    WASM_RETURN(WASM_I32V(0))),
-       WASM_DROP, WASM_I32V(1), WASM_END});
-
   const uint8_t kBrOnCastFailNull = tester.DefineFunction(
       tester.sigs.i_v(), {},
       {WASM_BLOCK_R(refNull(type_index), WASM_REF_NULL(type_index),
@@ -1366,29 +1331,6 @@ WASM_COMPILED_EXEC_TEST(RefTrivialCastsStatic) {
                     WASM_DROP, WASM_RETURN(WASM_I32V(0))),
        WASM_DROP, WASM_I32V(1), WASM_END});
 
-  const uint8_t kBrOnCastFailUnrelatedNullable = tester.DefineFunction(
-      tester.sigs.i_v(), {refNull(subtype_index)},
-      {WASM_LOCAL_SET(0, WASM_STRUCT_NEW_DEFAULT(subtype_index)),
-       WASM_BLOCK_R(refNull(subtype_index), WASM_LOCAL_GET(0),
-                    WASM_BR_ON_CAST_FAIL_DEPRECATED(0, sig_index), WASM_DROP,
-                    WASM_RETURN(WASM_I32V(0))),
-       WASM_DROP, WASM_I32V(1), WASM_END});
-
-  const uint8_t kBrOnCastFailUnrelatedNull = tester.DefineFunction(
-      tester.sigs.i_v(), {},
-      {WASM_BLOCK_R(refNull(subtype_index), WASM_REF_NULL(subtype_index),
-                    WASM_BR_ON_CAST_FAIL_DEPRECATED(0, sig_index), WASM_DROP,
-                    WASM_RETURN(WASM_I32V(0))),
-       WASM_DROP, WASM_I32V(1), WASM_END});
-
-  const uint8_t kBrOnCastFailUnrelatedNonNullable = tester.DefineFunction(
-      tester.sigs.i_v(), {},
-      {WASM_BLOCK_R(refNull(subtype_index),
-                    WASM_STRUCT_NEW_DEFAULT(subtype_index),
-                    WASM_BR_ON_CAST_FAIL_DEPRECATED(0, sig_index), WASM_DROP,
-                    WASM_RETURN(WASM_I32V(0))),
-       WASM_DROP, WASM_I32V(1), WASM_END});
-
   tester.CompileModule();
 
   tester.CheckResult(kRefTestNullDeprecated, 0);
@@ -1410,16 +1352,10 @@ WASM_COMPILED_EXEC_TEST(RefTrivialCastsStatic) {
   tester.CheckResult(kBrOnCastNull, 0);
   tester.CheckResult(kBrOnCastUpcast, 1);
   tester.CheckResult(kBrOnCastUpcastNull, 0);
-  tester.CheckResult(kBrOnCastUnrelatedNullable, 0);
-  tester.CheckResult(kBrOnCastUnrelatedNull, 0);
-  tester.CheckResult(kBrOnCastUnrelatedNonNullable, 0);
 
   tester.CheckResult(kBrOnCastFailNull, 1);
   tester.CheckResult(kBrOnCastFailUpcast, 0);
   tester.CheckResult(kBrOnCastFailUpcastNull, 1);
-  tester.CheckResult(kBrOnCastFailUnrelatedNullable, 1);
-  tester.CheckResult(kBrOnCastFailUnrelatedNull, 1);
-  tester.CheckResult(kBrOnCastFailUnrelatedNonNullable, 1);
 }
 
 WASM_COMPILED_EXEC_TEST(ArrayNewMap) {

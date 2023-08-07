@@ -80,7 +80,8 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     kExprBlock, kWasmRefNull, kI31RefCode,
       kExprLocalGet, 0,
       kGCPrefix, kExprExternInternalize,
-      kGCPrefix, kExprBrOnCastNull, 0, kI31RefCode,
+      ...wasmBrOnCast(
+          0, wasmRefNullType(kWasmAnyRef), wasmRefNullType(kWasmI31Ref)),
       // As null branches, the type here is guaranteed to be non-null.
       kExprCallFunction, consumeNonNull.index,
       kExprI32Const, 0,
@@ -97,7 +98,8 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     kExprBlock, kWasmRef, kI31RefCode,
       kExprLocalGet, 0,
       kGCPrefix, kExprExternInternalize,
-      kGCPrefix, kExprBrOnCast, 0, kI31RefCode,
+      ...wasmBrOnCast(
+        0, wasmRefNullType(kWasmAnyRef), wasmRefType(kWasmI31Ref)),
       kExprDrop,
       kExprI32Const, 0,
       kExprReturn,
@@ -135,7 +137,8 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     kExprBlock, kWasmRefNull, kAnyRefCode,
       kExprLocalGet, 0,
       kGCPrefix, kExprExternInternalize,
-      kGCPrefix, kExprBrOnCastFail, 0, kI31RefCode,
+      ...wasmBrOnCastFail(
+          0, wasmRefNullType(kWasmAnyRef), wasmRefType(kWasmI31Ref)),
       // As null branches, the type here is guaranteed to be non-null.
       kExprCallFunction, i31ToI32.index,
       kExprReturn,
@@ -152,7 +155,8 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     kExprBlock, kWasmRef, kAnyRefCode,
       kExprLocalGet, 0,
       kGCPrefix, kExprExternInternalize,
-      kGCPrefix, kExprBrOnCastFailNull, 0, kI31RefCode,
+      ...wasmBrOnCastFail(
+          0, wasmRefNullType(kWasmAnyRef), wasmRefNullType(kWasmI31Ref)),
       kGCPrefix, kExprI31GetS,
       kExprReturn,
     kExprEnd,

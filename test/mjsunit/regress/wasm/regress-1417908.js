@@ -7,13 +7,14 @@
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 
 const builder = new WasmModuleBuilder();
+let any = wasmRefNullType(kWasmAnyRef);
 builder.addFunction("testFailNull", makeSig([], [kWasmAnyRef]))
 .exportFunc()
 .addBody([
   kExprRefNull, kAnyRefCode,
-  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
-  kGCPrefix, kExprBrOnCastFailNull, 0, kNullRefCode,
-  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
+  ...wasmBrOnCast(0, any, wasmRefType(kWasmStructRef)),
+  ...wasmBrOnCastFail(0, any, wasmRefNullType(kWasmStructRef)),
+  ...wasmBrOnCast(0, any, wasmRefType(kWasmStructRef)),
   kExprUnreachable,
 ]);
 
@@ -21,9 +22,9 @@ builder.addFunction("testNull", makeSig([], [kWasmAnyRef]))
 .exportFunc()
 .addBody([
   kExprRefNull, kAnyRefCode,
-  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
-  kGCPrefix, kExprBrOnCastNull, 0, kNullRefCode,
-  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
+  ...wasmBrOnCast(0, any, wasmRefType(kWasmStructRef)),
+  ...wasmBrOnCast(0, any, wasmRefNullType(kWasmStructRef)),
+  ...wasmBrOnCast(0, any, wasmRefType(kWasmStructRef)),
   kExprUnreachable,
 ]);
 
