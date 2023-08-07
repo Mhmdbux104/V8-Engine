@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af1c039_6508fe73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-07T14:32:08Z",
+      "side": 1,
+      "message": "I actually wonder if this might not be less overhead, since we don\u0027t need to do all the lookahead stuff...",
+      "parentUuid": "ffac3f4f_e9eb8581",
+      "revId": "0a2034e0178645ef3b800de2124320b1921040d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "195fb283_9b124383",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-07T14:24:37Z",
       "side": 1,
       "message": "would it make sense to try and constant fold here if lhs is a constant too?\n\ndito for the comparisons.\n\nthough, feel free to land as is..",
+      "revId": "0a2034e0178645ef3b800de2124320b1921040d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706bb795_1d44d5e1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8505,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-07T14:32:08Z",
+      "side": 1,
+      "message": "My expectations is that then we wouldn\u0027t have emitted TaggedEquals at all, and would go down the `node is root constant` path in `BuildBranchIfTrue` (there should be a BuildTaggedEquals that ensures this though).",
+      "parentUuid": "195fb283_9b124383",
       "revId": "0a2034e0178645ef3b800de2124320b1921040d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
