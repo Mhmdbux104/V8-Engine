@@ -46,6 +46,30 @@
       },
       "revId": "9b97d8e90b3b4cfe2f2e9cf18975ef77ebaaee77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea01f0b6_76627cb5",
+        "filename": "tools/clusterfuzz/foozzie/testdata/failure_output.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-07T13:00:14Z",
+      "side": 1,
+      "message": "Great, thanks! We\u0027ll add --js-staging as well then",
+      "parentUuid": "b9b845af_07380dc2",
+      "range": {
+        "startLine": 12,
+        "startChar": 133,
+        "endLine": 12,
+        "endChar": 155
+      },
+      "revId": "9b97d8e90b3b4cfe2f2e9cf18975ef77ebaaee77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
