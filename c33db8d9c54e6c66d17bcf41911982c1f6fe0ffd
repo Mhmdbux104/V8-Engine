@@ -34,6 +34,24 @@
       "parentUuid": "249ea177_289e0537",
       "revId": "c33db8d9c54e6c66d17bcf41911982c1f6fe0ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a151e51f_e730c717",
+        "filename": "src/compiler/graph-visualizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2023-08-07T11:26:45Z",
+      "side": 1,
+      "message": "Node.js is currently compiled with C++17 flags. We are working on moving to C++20 but our infra is not ready for it yet. We understand that it will be mandatory at some point, and as long as it only affects debug builds, it\u0027s OK. Is there a V8 or Chromium issue that I can follow to know when the switch has been made?",
+      "parentUuid": "7d5f177e_b5ff4e1e",
+      "revId": "c33db8d9c54e6c66d17bcf41911982c1f6fe0ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
