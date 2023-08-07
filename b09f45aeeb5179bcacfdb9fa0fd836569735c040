@@ -16,6 +16,40 @@
       "message": "As Manos is OOO, can you PTAL Andreas?\nThis fixes a flake that Manos triggered by the Turboshaft work, but is a more general problem.",
       "revId": "b09f45aeeb5179bcacfdb9fa0fd836569735c040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e08373b_4fb888d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-07T12:38:53Z",
+      "side": 1,
+      "message": "PTAL with question",
+      "revId": "b09f45aeeb5179bcacfdb9fa0fd836569735c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db61bd00_24201bbc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-07T12:38:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the consequences of this code. The code here also changes production code, does it not? Is the change here also meaningful or at least not bad for production code?",
+      "revId": "b09f45aeeb5179bcacfdb9fa0fd836569735c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
