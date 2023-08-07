@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bac073e_cafae347",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-08-07T09:06:36Z",
+      "side": 1,
+      "message": "We are worried that if we have a single type in the compiler we would again have these overlapping meanings of holes, if a specialized hole would leak and then flow into the compiler it would lose its special meaning and it is not clear to us what implications this would have, i.e. if you could use this as an exploitation technique.\nI agree that it would make the code simpler but with the different types it would be clear what would be wrong and/or unsafe.",
+      "parentUuid": "a685443a_23eda69f",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 48
+      },
+      "revId": "425e846aa1e45a1e0a7ad15dcff260d3cd0cd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a325ffd0_93235aa1",
         "filename": "src/objects/ordered-hash-table.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-03T13:49:35Z",
       "side": 1,
       "message": "```suggestion\n  Hole hash_table_hole \u003d ReadOnlyRoots(isolate).hash_table_hole_value();\n```",
+      "range": {
+        "startLine": 515,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 8
+      },
+      "revId": "425e846aa1e45a1e0a7ad15dcff260d3cd0cd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f39d0f9_3d903249",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-08-07T09:06:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a325ffd0_93235aa1",
       "range": {
         "startLine": 515,
         "startChar": 2,
@@ -95,6 +143,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9884db6_e6fff60e",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-08-07T09:06:36Z",
+      "side": 1,
+      "message": "I wanted to keep this change as small as possible and it also seems like the SmallOrderedHashTables aren\u0027t actually used anywhere? So right now they would just work with TheHole, do you think I should change these too?",
+      "parentUuid": "873920e0_e948fbf9",
+      "range": {
+        "startLine": 880,
+        "startChar": 43,
+        "endLine": 880,
+        "endChar": 57
+      },
+      "revId": "425e846aa1e45a1e0a7ad15dcff260d3cd0cd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bfe250_293add5d",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-08-07T09:06:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1350bec5_cf408e67",
+      "range": {
+        "startLine": 880,
+        "startChar": 2,
+        "endLine": 880,
+        "endChar": 8
+      },
+      "revId": "425e846aa1e45a1e0a7ad15dcff260d3cd0cd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac475298_61fdb6ae",
         "filename": "src/objects/ordered-hash-table.cc",
         "patchSetId": 2
@@ -134,6 +230,30 @@
         "startChar": 45,
         "endLine": 897,
         "endChar": 59
+      },
+      "revId": "425e846aa1e45a1e0a7ad15dcff260d3cd0cd40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b546f8_658feaae",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-08-07T09:06:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ac475298_61fdb6ae",
+      "range": {
+        "startLine": 897,
+        "startChar": 4,
+        "endLine": 897,
+        "endChar": 10
       },
       "revId": "425e846aa1e45a1e0a7ad15dcff260d3cd0cd40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
