@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c44e196b_6ae33077",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T15:28:07Z",
+      "side": 1,
+      "message": "I actually mean there cannot even be a `kStateValues` node at this stage in the pipeline, so we could put an `UNREACHABLE();` in this case.",
+      "parentUuid": "b1964bc1_ac6b6124",
+      "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a08a1c96_8314ff0a",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 5
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbc46444_b6c76776",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T15:28:07Z",
+      "side": 1,
+      "message": "Yes, exactly. The machine types are stored in the operator itself, you can get them using `MachineTypesOf(node-\u003eop())`.",
+      "parentUuid": "a08a1c96_8314ff0a",
+      "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4b1c0e0_fce16699",
         "filename": "test/unittests/compiler/decompression-optimizer-unittest.cc",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-07T13:25:07Z",
       "side": 1,
       "message": "... if true, `constant_1` can not be reduced to `kCompressedHeapConstant` in this test.",
+      "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4034c792_f6d41692",
+        "filename": "test/unittests/compiler/decompression-optimizer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T15:28:07Z",
+      "side": 1,
+      "message": "Well, it can, if we initialize `types_for_state_values` with `MachineType::Tagged()`.",
+      "parentUuid": "a4b1c0e0_fce16699",
       "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
