@@ -16,6 +16,46 @@
       "message": "PTAL :)",
       "revId": "c3545b8b2df8eb15075abcd0c0356c9dcdf93ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b6d54e_7b4fcb38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-07T13:23:54Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "c3545b8b2df8eb15075abcd0c0356c9dcdf93ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9652af1e_99594dd5",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-07T13:23:54Z",
+      "side": 1,
+      "message": "nit: again recommending to use `rep` for consistency",
+      "range": {
+        "startLine": 270,
+        "startChar": 36,
+        "endLine": 270,
+        "endChar": 37
+      },
+      "revId": "c3545b8b2df8eb15075abcd0c0356c9dcdf93ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
