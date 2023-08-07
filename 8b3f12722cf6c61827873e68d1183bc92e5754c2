@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8404ca3f_36d12b5e",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-07T10:23:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d417a8_8e00d435",
+      "range": {
+        "startLine": 906,
+        "startChar": 4,
+        "endLine": 906,
+        "endChar": 6
+      },
+      "revId": "8b3f12722cf6c61827873e68d1183bc92e5754c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7535b2c3_93745103",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-07T10:02:01Z",
       "side": 1,
       "message": "Why do you need to advance the iterator for Turboshaft and not Turbofan?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 3,
+        "endLine": 1029,
+        "endChar": 3
+      },
+      "revId": "8b3f12722cf6c61827873e68d1183bc92e5754c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33019991_4ebb24f2",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-07T10:23:10Z",
+      "side": 1,
+      "message": "That\u0027s also what we do in Turbofan, but it is in `recreate-schedule.cc` where we always advance the iterator when translating back to Turbofan\u0027s FrameState representation.",
+      "parentUuid": "7535b2c3_93745103",
       "range": {
         "startLine": 1024,
         "startChar": 3,
