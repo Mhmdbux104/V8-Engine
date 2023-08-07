@@ -16,6 +16,23 @@
       "message": "PTAL.\nI\u0027ll wait 24h before submitting in case anyone voices concerns.",
       "revId": "f91f995da73c00fd79937b3b83bed21525c635e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d09f2b9_a96a29d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-07T15:05:26Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f91f995da73c00fd79937b3b83bed21525c635e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
