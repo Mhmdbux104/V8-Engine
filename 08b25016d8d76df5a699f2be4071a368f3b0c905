@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "08b25016d8d76df5a699f2be4071a368f3b0c905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb22a957_fcbae7e9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-07T14:04:08Z",
+      "side": 1,
+      "message": "this is only necessary if `slots_to_copy \u003d\u003d 0`, right? Since otherwise the value in the padding slot will be the last argument? In which case, maybe it\u0027s enough to `Cbz(slots_to_copy)`, and then while you\u0027re at it you can also skip over `CopyDoubleWords` for that case.",
+      "range": {
+        "startLine": 2544,
+        "startChar": 0,
+        "endLine": 2548,
+        "endChar": 37
+      },
+      "revId": "08b25016d8d76df5a699f2be4071a368f3b0c905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
