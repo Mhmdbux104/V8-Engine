@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ecfe4d_a5bf6d86",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T10:10:41Z",
+      "side": 1,
+      "message": "I think we should look at the MachineType in the `TypedStateValues` operator instead. For tagged values, we only observe 32bit, because the deoptimizer will decompress. For everything else, we can just say that we observe everything, that\u0027s clearly sound.\n`kStateValues` should be unreachable at this point anyway, and `FrameState` can mark things as `kOnly32BitsObserved` because it only has tagged inputs.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 79
+      },
+      "revId": "c2343b9a5b1fad8a156fdc43903e9a66502a3349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

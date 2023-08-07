@@ -33,6 +33,24 @@
       "message": "Do we need to reconsider the TODO here?",
       "revId": "1a444270a97fec2ad023c645b367baf3c65b6ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d18ed8_8c882592",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-07T10:10:41Z",
+      "side": 1,
+      "message": "I guess we can remove this `TODO` as we know the code matters now :)",
+      "parentUuid": "599b3e8d_45ce8c2f",
+      "revId": "1a444270a97fec2ad023c645b367baf3c65b6ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
