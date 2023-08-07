@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "98e78103_255395b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-07T14:34:04Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit too early for that. Modules produced via `wasm-merge` will only access a single memory per function anyway, so I think we will have to wait until we either have benchmarks with functions that access multiple memories, or we get reports that something is slow. Both is at least multiple quarters out.",
+      "parentUuid": "7b589e47_7bfb2583",
+      "range": {
+        "startLine": 17,
+        "startChar": 55,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "9314a7b0e07f89bec125d6d5d01ad9781594d1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6bed0da9_5154b4a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
