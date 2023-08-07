@@ -113,6 +113,7 @@ in_category(
         name = "V8 Android Arm64 - builder",
         triggering_policy = greedy_batching_of_1,
         triggered_by_gitiles = True,
+        execution_timeout = 3600,
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8.ports", "target_arch": "arm", "target_platform": "android", "binary_size_tracking": {"category": "android_arm64", "binary": "d8"}},
         use_remoteexec = RECLIENT.DEFAULT,
