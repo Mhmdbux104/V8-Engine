@@ -924,11 +924,9 @@ Type Type::Constant(JSHeapBroker* broker, ObjectRef ref, Zone* zone) {
     case HoleType::kNone:
       break;
     case HoleType::kGeneric:
-      return Type::TheHole();
     case HoleType::kPropertyCell:
-      return Type::PropertyCellHole();
     case HoleType::kHashTable:
-      return Type::HashTableHole();
+      return Type::Hole();
   }
   return HeapConstant(ref.AsHeapObject(), broker, zone);
 }
