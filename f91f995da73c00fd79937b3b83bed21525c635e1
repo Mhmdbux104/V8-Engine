@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45099ff_a70b4a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-07T13:46:31Z",
+      "side": 1,
+      "message": "PTAL.\nI\u0027ll wait 24h before submitting in case anyone voices concerns.",
+      "revId": "f91f995da73c00fd79937b3b83bed21525c635e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
