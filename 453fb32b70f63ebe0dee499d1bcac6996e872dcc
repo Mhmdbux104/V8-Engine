@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859341d6_73615ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-07T15:28:21Z",
+      "side": 1,
+      "message": "Very nice, LGTM :)",
+      "revId": "453fb32b70f63ebe0dee499d1bcac6996e872dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4822be_74697a76",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-07T15:28:21Z",
+      "side": 1,
+      "message": "Maybe also static_assert that the offset is less than sizeof(uint64_t), just to be safe?",
+      "range": {
+        "startLine": 907,
+        "startChar": 2,
+        "endLine": 907,
+        "endChar": 3
+      },
+      "revId": "453fb32b70f63ebe0dee499d1bcac6996e872dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
