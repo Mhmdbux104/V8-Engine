@@ -4055,6 +4055,10 @@ TEST(S128Load32x2S) {
 }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+#ifdef V8_ENABLE_WASM_SIMD256_REVEC
+TEST(RunWasmTurbofan_RevecLoadStoreOffsetCalc) { RunOffsetCalcRevecTest(); }
+#endif  // #ifdef V8_ENABLE_WASM_SIMD256_REVEC
+
 template <typename S, typename T>
 void RunLoadExtendTest(TestExecutionTier execution_tier, WasmOpcode op) {
   static_assert(sizeof(S) < sizeof(T),

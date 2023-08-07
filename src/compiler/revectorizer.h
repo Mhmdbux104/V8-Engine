@@ -11,8 +11,6 @@
 // main algorithm is based on the Superword Level Parallel (SLP) vectorization
 // technique.
 
-#include <vector>
-
 #include "src/base/small-vector.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/linear-scheduler.h"
@@ -29,10 +27,53 @@ namespace internal {
 namespace compiler {
 
 struct V8_EXPORT_PRIVATE MemoryOffsetComparer {
+  bool operator()(const std::pair<Node*, int64_t> lhs,
+                  const std::pair<Node*, int64_t> rhs) const;
+};
+
+struct V8_EXPORT_PRIVATE NodeIdComparer {
   bool operator()(const Node* lhs, const Node* rhs) const;
 };
 
-using StoreNodeSet = ZoneSet<Node*, MemoryOffsetComparer>;
+using NodeOffsetSet = ZoneSet<std::pair<Node*, int64_t>, MemoryOffsetComparer>;
+using IdSortedNodeSet = ZoneSet<Node*, NodeIdComparer>;
+
+struct V8_EXPORT_PRIVATE NodeSetComparer {
+  bool operator()(const IdSortedNodeSet lhs, const IdSortedNodeSet rhs) const;
+};
+
+// Dominator -> left_bases -> right_bases -> store_group
+using RightBasesMap = ZoneMap<IdSortedNodeSet, NodeOffsetSet, NodeSetComparer>;
+using LeftBasesMap = ZoneMap<IdSortedNodeSet, RightBasesMap*, NodeSetComparer>;
+using DominatorsMap = ZoneMap<Node*, LeftBasesMap*>;
+
+struct StoreLoadOffsetInfo {
+  explicit StoreLoadOffsetInfo(Zone* zone)
+      : left_bases(zone), right_bases(zone), offset(0) {}
+
+  IdSortedNodeSet left_bases;
+  IdSortedNodeSet right_bases;
+  int64_t offset;
+
+  bool HasSameBases(const StoreLoadOffsetInfo& other) {
+    return left_bases == other.left_bases && right_bases == other.right_bases;
+  }
+
+  void PrintBases() {
+    if (!v8_flags.trace_wasm_revectorize) return;
+    printf("Print left bases:\n");
+    for (Node* node : left_bases) {
+      printf("%d,", node->id());
+    }
+    printf("\n");
+
+    printf("Print right bases:\n");
+    for (Node* node : right_bases) {
+      printf("%d,", node->id());
+    }
+    printf("\n");
+  }
+};
 
 // A PackNode consists of a fixed number of isomorphic simd128 nodes which can
 // execute in parallel and convert to a 256-bit simd node later. The nodes in a
@@ -73,6 +114,8 @@ class PackNode final : public NON_EXPORTED_BASE(ZoneObject) {
   Node* revectorized_node_;
 };
 
+class Revectorizer;
+
 // An auxillary tree structure with a set of PackNodes based on the Superword
 // Level Parallelism (SLP) vectorization technique. The BuildTree method will
 // start from a selected root, e.g. a group of consecutive stores, and extend
@@ -87,9 +130,10 @@ class PackNode final : public NON_EXPORTED_BASE(ZoneObject) {
 //         [Store0, Store1]
 class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
  public:
-  explicit SLPTree(Zone* zone, Graph* graph)
+  explicit SLPTree(Zone* zone, Graph* graph, Revectorizer* revectorizer)
       : zone_(zone),
         graph_(graph),
+        revectorizer_(revectorizer),
         root_(nullptr),
         on_stack_(zone),
         stack_(zone),
@@ -145,6 +189,7 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
 
   Zone* const zone_;
   Graph* const graph_;
+  Revectorizer* const revectorizer_;
   PackNode* root_;
   LinearScheduler* scheduler_;
   ZoneSet<Node*> on_stack_;
@@ -165,13 +210,15 @@ class V8_EXPORT_PRIVATE Revectorizer final
   void DetectCPUFeatures();
   bool TryRevectorize(const char* name);
 
+  base::Optional<StoreLoadOffsetInfo> TryGetStoreLoadOffset(const Node* node);
+
  private:
   void CollectSeeds();
 
-  bool ReduceStoreChains(ZoneMap<Node*, StoreNodeSet>* store_chains);
-  bool ReduceStoreChain(const ZoneVector<Node*>& Stores);
+  bool ReduceStoreChains(RightBasesMap* store_chains);
+  bool ReduceStoreChain(const ZoneVector<Node*>&& stores);
 
-  void PrintStores(ZoneMap<Node*, StoreNodeSet>* store_chains);
+  void PrintGroupOfStores();
   Zone* zone() const { return zone_; }
   Graph* graph() const { return graph_; }
   MachineGraph* mcgraph() const { return mcgraph_; }
@@ -188,10 +235,17 @@ class V8_EXPORT_PRIVATE Revectorizer final
   Node* VectorizeTree(PackNode* pnode);
   void UpdateSources();
 
+  void StoreLoadOffset0(const Node* node,
+                        base::Optional<StoreLoadOffsetInfo>& info);
+  void StoreLoadOffset1(const Node* node,
+                        base::Optional<StoreLoadOffsetInfo>& info);
+  base::Optional<int64_t> CalcRefValueRecur(Node* node, IdSortedNodeSet& bases);
+
   Zone* const zone_;
   Graph* const graph_;
   MachineGraph* const mcgraph_;
-  ZoneMap<Node*, ZoneMap<Node*, StoreNodeSet>*> group_of_stores_;
+  // Dominator -> left_bases -> right_bases -> store_group
+  DominatorsMap group_of_stores_;
   std::unordered_set<Node*> sources_;
   SLPTree* slp_tree_;
 
