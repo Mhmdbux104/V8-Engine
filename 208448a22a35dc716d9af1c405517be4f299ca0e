@@ -16,6 +16,23 @@
       "message": "EPT-related changes LGTM!",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d5c268_7eb9431b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-07T14:31:59Z",
+      "side": 1,
+      "message": "I am a bit worried about the potential brittleness of a two step deserialization process. wdyt about having two r/o snapshots (or snapshot sections) instead, where we would first initialize stage 0 (the current r/o snapshot), then do the part of isolate initialization that is required to then deserialize stage 1?",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
