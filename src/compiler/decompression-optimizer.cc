@@ -182,8 +182,10 @@ void DecompressionOptimizer::MarkNodeInputs(Node* node) {
     case IrOpcode::kStateValues:  // Fall through.
     case IrOpcode::kTypedStateValues:
       for (int i = 0; i < node->op()->ValueInputCount(); ++i) {
-        MaybeMarkAndQueueForRevisit(node->InputAt(i),
-                                    State::kOnly32BitsObserved);
+        Node* input = node->InputAt(i);
+        State observed = IsWord64BitwiseOp(input) ? State::kEverythingObserved
+                                                  : State::kOnly32BitsObserved;
+        MaybeMarkAndQueueForRevisit(input, observed);
       }
       break;
     case IrOpcode::kPhi: {
