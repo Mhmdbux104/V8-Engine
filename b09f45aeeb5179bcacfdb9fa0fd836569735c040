@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f71b2b_e76dbf4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-07T12:19:46Z",
+      "side": 1,
+      "message": "As Manos is OOO, can you PTAL Andreas?\nThis fixes a flake that Manos triggered by the Turboshaft work, but is a more general problem.",
+      "revId": "b09f45aeeb5179bcacfdb9fa0fd836569735c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
