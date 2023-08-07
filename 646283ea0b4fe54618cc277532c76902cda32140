@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c85fbd_5540d11f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-07T08:21:19Z",
+      "side": 1,
+      "message": "Hey Nico, this is the changed I mentioned on crbug.com/1470641 to filter out these crashes for now. Can you take a look? Thanks!",
+      "revId": "646283ea0b4fe54618cc277532c76902cda32140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
