@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e361fd9_507a18d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-07T15:55:41Z",
+      "side": 1,
+      "message": "Looking forward to it!",
+      "revId": "5777b2a2c3e6fb7554882386a351fd853f7f38a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0a3069_aa84184a",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-07T15:55:41Z",
+      "side": 1,
+      "message": "We might want to add a `TODO` to drop the `--experimental-wasm-gc` from mjsunit and the `FlagScope` thingies for cctest / unittest.",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "5777b2a2c3e6fb7554882386a351fd853f7f38a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
