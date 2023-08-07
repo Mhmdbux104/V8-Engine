@@ -4453,40 +4453,6 @@ TEST_F(FunctionBodyDecoderTest, BrOnCastOrCastFail) {
       "of externref");
 }
 
-TEST_F(FunctionBodyDecoderTest, BrOnAbstractType) {
-  WASM_FEATURE_SCOPE(typed_funcref);
-  WASM_FEATURE_SCOPE(gc);
-
-  ValueType kNonNullableFunc = ValueType::Ref(HeapType::kFunc);
-
-  ExpectValidates(
-      FunctionSig::Build(this->zone(), {kWasmAnyRef}, {kWasmAnyRef}),
-      {WASM_LOCAL_GET(0), WASM_BR_ON_NON_STRUCT(0)});
-  ExpectValidates(
-      FunctionSig::Build(this->zone(), {kWasmAnyRef}, {kWasmAnyRef}),
-      {WASM_LOCAL_GET(0), WASM_BR_ON_NON_I31(0)});
-
-  // Wrong branch type.
-  ExpectFailure(FunctionSig::Build(this->zone(), {}, {kWasmAnyRef}),
-                {WASM_LOCAL_GET(0), WASM_BR_ON_STRUCT(0), WASM_UNREACHABLE},
-                kAppendEnd,
-                "br_on_struct must target a branch of arity at least 1");
-  ExpectFailure(
-      FunctionSig::Build(this->zone(), {kNonNullableFunc}, {kWasmAnyRef}),
-      {WASM_LOCAL_GET(0), WASM_BR_ON_NON_STRUCT(0)}, kAppendEnd,
-      "type error in branch[0] (expected (ref func), got anyref)");
-
-  // Wrong fallthrough type.
-  ExpectFailure(
-      FunctionSig::Build(this->zone(), {kWasmStructRef}, {kWasmAnyRef}),
-      {WASM_LOCAL_GET(0), WASM_BR_ON_STRUCT(0)}, kAppendEnd,
-      "type error in fallthru[0] (expected structref, got anyref)");
-  ExpectFailure(FunctionSig::Build(this->zone(), {kWasmAnyRef}, {kWasmAnyRef}),
-                {WASM_BLOCK_I(WASM_LOCAL_GET(0), WASM_BR_ON_NON_STRUCT(0))},
-                kAppendEnd,
-                "type error in branch[0] (expected i32, got anyref)");
-}
-
 TEST_F(FunctionBodyDecoderTest, BrWithBottom) {
   WASM_FEATURE_SCOPE(typed_funcref);
   WASM_FEATURE_SCOPE(gc);
