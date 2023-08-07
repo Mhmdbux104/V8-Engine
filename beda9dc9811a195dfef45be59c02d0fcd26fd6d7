@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1964bc1_ac6b6124",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-07T13:25:07Z",
+      "side": 1,
+      "message": "For `kStateValues`, do you means we can always mark things as `kOnly32BitsObserved `?",
+      "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08a1c96_8314ff0a",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-07T13:25:07Z",
+      "side": 1,
+      "message": "For `TypedStateValues`, do you mean we should look at the MachineTypes of the inputs of this operator...",
+      "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b1c0e0_fce16699",
+        "filename": "test/unittests/compiler/decompression-optimizer-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-07T13:25:07Z",
+      "side": 1,
+      "message": "... if true, `constant_1` can not be reduced to `kCompressedHeapConstant` in this test.",
+      "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
