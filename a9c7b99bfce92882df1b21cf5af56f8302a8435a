@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a53a92_2d17d46a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-07T14:12:47Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "a9c7b99bfce92882df1b21cf5af56f8302a8435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c94f236_4cb0bca2",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-07T14:12:47Z",
+      "side": 1,
+      "message": "As a micro-optimization, I\u0027d move this case earlier, right after the Smi-check (which is a necessary prerequisite), so you\u0027d have:\n```\nif (TaggedIsSmi(value)) { Throw... }\nif (IsString(UnsafeCast...)) return value;\nif (value \u003d\u003d Null) { ... }\n```\nI\u0027m aware that performance is not the topmost priority for the generic wrapper, but in this case there\u0027s no reason not to minimize the number of checks that the most common path needs to go through.",
+      "range": {
+        "startLine": 404,
+        "startChar": 8,
+        "endLine": 404,
+        "endChar": 16
+      },
+      "revId": "a9c7b99bfce92882df1b21cf5af56f8302a8435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d063f3_87d76cde",
+        "filename": "test/mjsunit/wasm/wasm-to-js.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-07T14:12:47Z",
+      "side": 1,
+      "message": "nit: unnecessary blank line",
+      "revId": "a9c7b99bfce92882df1b21cf5af56f8302a8435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
