@@ -3785,6 +3785,8 @@ void Isolate::Deinit() {
   }
 
 #ifdef V8_COMPRESS_POINTERS
+  external_pointer_table().TearDownSpace(
+      heap()->read_only_external_pointer_space());
   external_pointer_table().TearDownSpace(heap()->external_pointer_space());
   external_pointer_table().TearDown();
   if (owns_shareable_data()) {
@@ -4493,6 +4495,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #ifdef V8_COMPRESS_POINTERS
     external_pointer_table().Initialize();
     external_pointer_table().InitializeSpace(heap()->external_pointer_space());
+    external_pointer_table().InitializeSpace(
+        heap()->read_only_external_pointer_space());
 #endif  // V8_COMPRESS_POINTERS
   }
   ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);

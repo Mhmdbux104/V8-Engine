@@ -195,6 +195,35 @@ class ObjectPostProcessor final {
 #undef POST_PROCESS_TYPE_LIST
 
  private:
+  Address GetAnyExternalReferenceAt(int index, bool is_api_reference) const {
+    if (is_api_reference) {
+      const intptr_t* refs = isolate_->api_external_references();
+      Address address =
+          refs == nullptr
+              ? reinterpret_cast<Address>(NoExternalReferencesCallback)
+              : static_cast<Address>(refs[index]);
+      DCHECK_NE(address, kNullAddress);
+      return address;
+    }
+    // Note we allow `address` to be kNullAddress since some of our tests
+    // rely on this (e.g. when testing an incompletely initialized ER table).
+    return isolate_->external_reference_table_unsafe()->address(index);
+  }
+
+#ifdef V8_ENABLE_SANDBOX
+  // TODO: Name.
+  void RegisterExternalPointerTableEntry(ExternalPointerSlot slot,
+                                         ExternalPointerTag tag) const {
+    uint32_t index = slot.Relaxed_LoadHandle() >> kExternalPointerIndexShift;
+#if defined(LEAK_SANITIZER)
+    index /= 2;
+#endif  // LEAK_SANITIZER
+    printf("slot address %p handle %d tag %d\n",
+           reinterpret_cast<void*>(slot.address()), static_cast<int>(index),
+           static_cast<int>(tag));
+  }
+#endif  // V8_ENABLE_SANDBOX
+
   void DecodeExternalPointerSlot(ExternalPointerSlot slot,
                                  ExternalPointerTag tag) {
     // Constructing no_gc here is not the intended use pattern (instead we
@@ -204,21 +233,12 @@ class ObjectPostProcessor final {
     DisallowGarbageCollection no_gc;
     auto encoded = ro::EncodedExternalReference_t::FromUint32(
         slot.GetContentAsIndexAfterDeserialization(no_gc));
-    if (encoded.is_api_reference) {
-      Address address =
-          isolate_->api_external_references() == nullptr
-              ? reinterpret_cast<Address>(NoExternalReferencesCallback)
-              : static_cast<Address>(
-                    isolate_->api_external_references()[encoded.index]);
-      DCHECK_NE(address, kNullAddress);
-      slot.init(isolate_, address, tag);
-    } else {
-      Address address =
-          isolate_->external_reference_table_unsafe()->address(encoded.index);
-      // Note we allow `address` to be kNullAddress since some of our tests
-      // rely on this (e.g. when testing an incompletely initialized ER table).
-      slot.init(isolate_, address, tag);
-    }
+    Address slot_value =
+        GetAnyExternalReferenceAt(encoded.index, encoded.is_api_reference);
+    slot.init(isolate_, slot_value, tag);
+#ifdef V8_ENABLE_SANDBOX
+    RegisterExternalPointerTableEntry(slot, tag);
+#endif  // V8_ENABLE_SANDBOX
   }
   void PostProcessAccessorInfo(AccessorInfo o) {
     DecodeExternalPointerSlot(
