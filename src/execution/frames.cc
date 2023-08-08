@@ -1550,7 +1550,7 @@ void TypedFrame::IterateParamsOfWasmToJSWrapper(RootVisitor* v) const {
 
   if (!has_tagged_param) return;
 
-#if V8_TARGET_ARCH_ARM64
+#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM
   constexpr size_t size_of_sig = 2;
 #else
   constexpr size_t size_of_sig = 1;
