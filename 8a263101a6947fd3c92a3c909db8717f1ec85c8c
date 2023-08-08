@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2dea0e_4479d7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-08T14:40:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8a263101a6947fd3c92a3c909db8717f1ec85c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "892c235a_27063ecd",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-08-08T13:27:13Z",
       "side": 1,
       "message": "`val.first` (the key in the map) was already a `TopLevelLiveRange`.",
+      "revId": "8a263101a6947fd3c92a3c909db8717f1ec85c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4aa990_e8c0c04c",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-08T14:40:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "892c235a_27063ecd",
       "revId": "8a263101a6947fd3c92a3c909db8717f1ec85c8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
