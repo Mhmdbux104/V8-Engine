@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da83551d_2a43b966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-08T11:47:56Z",
+      "side": 1,
+      "message": "Thanks for the CL.\nHigh level comment: This CL only fixes exactly the test-case that was previously added.\nBut IIUC the same issue occurs with bounded quantifiers. e.g. `(?:a?b??){0,2}`. That behaviour is unchanged with this CL.",
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0e1cbb_92fa97dc",
@@ -54,6 +71,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bb7c03a_cc3ef365",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-08T11:47:56Z",
+      "side": 1,
+      "message": "+1 for splitting into two arrays.",
+      "parentUuid": "3c0e1cbb_92fa97dc",
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d78a14f_62e4c267",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-08T11:47:56Z",
+      "side": 1,
+      "message": "I would prefer if we changed this struct to a class with a proper constructor now to ensure that all members are initialized correctly.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 8
+      },
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0ac47c_157b4eb6",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-08T11:47:56Z",
+      "side": 1,
+      "message": "nit: Please end comments with a `.`.",
+      "range": {
+        "startLine": 224,
+        "startChar": 24,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347c10a3_3bfa72b2",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-08T11:47:56Z",
+      "side": 1,
+      "message": "nit: Instead of referring to a bug for a fixed behaviour, describing why we need the variable/what it\u0027s state is directly is preferred. I think in this case a small example is good enough.",
+      "range": {
+        "startLine": 223,
+        "startChar": 61,
+        "endLine": 224,
+        "endChar": 24
+      },
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c8c8ecc_70921d9a",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 1
@@ -65,6 +169,29 @@
       "writtenOn": "2023-08-08T10:11:34Z",
       "side": 1,
       "message": "I\u0027d suggest naming this according to the behavioral cause, not the result. For example: `current_loop_iteration_consumed_any_character`. Also please use an enum class instead of the bool (it\u0027s clearer at use sites than just `true/false`).",
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7654f1_a22b6a95",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-08T11:47:56Z",
+      "side": 1,
+      "message": "nit: Please end comments with a `.`.",
+      "range": {
+        "startLine": 338,
+        "startChar": 16,
+        "endLine": 338,
+        "endChar": 17
+      },
       "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +226,29 @@
       "writtenOn": "2023-08-08T10:11:34Z",
       "side": 1,
       "message": "Just remove the line (no need to mark PASS tests).",
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16940459_40e6f3e4",
+        "filename": "test/mjsunit/regexp-14098.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-08T11:47:56Z",
+      "side": 1,
+      "message": "nit: Please end comments with a `.`.",
+      "range": {
+        "startLine": 22,
+        "startChar": 43,
+        "endLine": 22,
+        "endChar": 44
+      },
       "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
