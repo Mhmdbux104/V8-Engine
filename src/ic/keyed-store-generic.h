@@ -15,6 +15,8 @@ class KeyedStoreGenericGenerator {
  public:
   static void Generate(compiler::CodeAssemblerState* state);
 
+  static void GenerateEnumeratedKey(compiler::CodeAssemblerState* state);
+
   // Building block for fast path of Object.assign implementation.
   static void SetProperty(compiler::CodeAssemblerState* state,
                           TNode<Context> context, TNode<JSReceiver> receiver,

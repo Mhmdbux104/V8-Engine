@@ -4041,8 +4041,14 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     BIND(&no_feedback);
     {
-      TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
-                      p->receiver(), p->name(), p->value(), p->slot());
+      if (p->IsEnumeratedKeyedStore()) {
+        TailCallBuiltin(Builtin::kEnumeratedKeyedStoreIC_Megamorphic,
+                        p->context(), p->receiver(), p->name(), p->value(),
+                        p->for_in_slot(), p->vector());
+      } else {
+        TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
+                        p->receiver(), p->name(), p->value(), p->slot());
+      }
     }
 
     BIND(&try_polymorphic_name);
@@ -4062,8 +4068,14 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   BIND(&miss);
   {
     Comment("KeyedStoreIC_miss");
-    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
-                    p->slot(), p->vector(), p->receiver(), p->name());
+    if (p->IsEnumeratedKeyedStore()) {
+      TailCallRuntime(Runtime::kEnumeratedKeyedStoreIC_Miss, p->context(),
+                      p->value(), p->slot(), p->for_in_slot(), p->vector(),
+                      p->receiver(), p->name());
+    } else {
+      TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
+                      p->slot(), p->vector(), p->receiver(), p->name());
+    }
   }
 }
 
@@ -4862,6 +4874,40 @@ void AccessorAssembler::GenerateKeyedStoreICBaseline() {
 
   TailCallBuiltin(Builtin::kKeyedStoreIC, context, receiver, name, value, slot,
                   vector);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedStoreIC() {
+  using Descriptor = EnumeratedKeyedStoreDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto flags = base::nullopt;
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  StoreICParameters p(context, receiver, name, value, flags, slot, vector,
+                      StoreICMode::kDefault, for_in_slot);
+  KeyedStoreIC(&p);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedStoreICBaseline() {
+  using Descriptor = EnumeratedKeyedStoreDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto flags = base::nullopt;
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  StoreICParameters p(context, receiver, name, value, flags, slot, vector,
+                      StoreICMode::kDefault, for_in_slot);
+  KeyedStoreIC(&p);
 }
 
 void AccessorAssembler::GenerateDefineKeyedOwnIC() {

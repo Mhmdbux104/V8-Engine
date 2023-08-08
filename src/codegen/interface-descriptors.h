@@ -126,6 +126,8 @@ namespace internal {
   V(StoreGlobalWithVector)                           \
   V(StoreTransition)                                 \
   V(StoreWithVector)                                 \
+  V(EnumeratedKeyedStore)                            \
+  V(EnumeratedKeyedStoreBaseline)                    \
   V(StringAtAsString)                                \
   V(StringSubstring)                                 \
   V(SuspendGeneratorBaseline)                        \
@@ -1017,6 +1019,38 @@ class StoreWithVectorDescriptor
   DECLARE_DESCRIPTOR(StoreWithVectorDescriptor)
 
   static constexpr inline Register VectorRegister();
+
+  static constexpr auto registers();
+};
+
+class EnumeratedKeyedStoreDescriptor
+    : public StaticCallInterfaceDescriptor<EnumeratedKeyedStoreDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kReceiver, kName, kValue, kSlot, kForInSlot, kVector)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),     // kReceiver
+                         MachineType::AnyTagged(),     // kName
+                         MachineType::AnyTagged(),     // kValue
+                         MachineType::TaggedSigned(),  // kSlot
+                         MachineType::TaggedSigned(),  // kForInSlot
+                         MachineType::AnyTagged())     // kVector
+  DECLARE_DESCRIPTOR(EnumeratedKeyedStoreDescriptor)
+
+  static constexpr inline Register ForInSlotRegister();
+
+  static constexpr auto registers();
+};
+
+class EnumeratedKeyedStoreBaselineDescriptor
+    : public StaticCallInterfaceDescriptor<
+          EnumeratedKeyedStoreBaselineDescriptor> {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kReceiver, kName, kValue, kSlot, kForInSlot)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),     // kReceiver
+                         MachineType::AnyTagged(),     // kName
+                         MachineType::AnyTagged(),     // kValue
+                         MachineType::TaggedSigned(),  // kSlot
+                         MachineType::TaggedSigned())  // kForInSlot
+  DECLARE_DESCRIPTOR(EnumeratedKeyedStoreBaselineDescriptor)
 
   static constexpr auto registers();
 };

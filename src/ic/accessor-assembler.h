@@ -71,6 +71,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateKeyedStoreIC();
   void GenerateKeyedStoreICTrampoline();
   void GenerateKeyedStoreICBaseline();
+  void GenerateEnumeratedKeyedStoreIC();
+  void GenerateEnumeratedKeyedStoreICBaseline();
 
   void GenerateDefineKeyedOwnIC();
   void GenerateDefineKeyedOwnICTrampoline();
@@ -219,11 +221,12 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     kDefineKeyedOwn,
   };
   struct StoreICParameters {
-    StoreICParameters(TNode<Context> context,
-                      base::Optional<TNode<Object>> receiver,
-                      TNode<Object> name, TNode<Object> value,
-                      base::Optional<TNode<Smi>> flags, TNode<TaggedIndex> slot,
-                      TNode<HeapObject> vector, StoreICMode mode)
+    StoreICParameters(
+        TNode<Context> context, base::Optional<TNode<Object>> receiver,
+        TNode<Object> name, TNode<Object> value,
+        base::Optional<TNode<Smi>> flags, TNode<TaggedIndex> slot,
+        TNode<HeapObject> vector, StoreICMode mode,
+        base::Optional<TNode<TaggedIndex>> for_in_slot = base::nullopt)
         : context_(context),
           receiver_(receiver),
           name_(name),
@@ -231,7 +234,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
           flags_(flags),
           slot_(slot),
           vector_(vector),
-          mode_(mode) {}
+          mode_(mode),
+          for_in_slot_(for_in_slot) {}
 
     TNode<Context> context() const { return context_; }
     TNode<Object> receiver() const { return receiver_.value(); }
@@ -239,6 +243,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<Object> value() const { return value_; }
     TNode<Smi> flags() const { return flags_.value(); }
     TNode<TaggedIndex> slot() const { return slot_; }
+    TNode<TaggedIndex> for_in_slot() const { return *for_in_slot_; }
     TNode<HeapObject> vector() const { return vector_; }
 
     TNode<Object> lookup_start_object() const { return receiver(); }
@@ -255,6 +260,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     bool IsAnyDefineOwn() const {
       return IsDefineNamedOwn() || IsDefineKeyedOwn();
     }
+    bool IsEnumeratedKeyedStore() const {
+      return for_in_slot_ != base::nullopt;
+    }
 
    private:
     TNode<Context> context_;
@@ -265,6 +273,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<TaggedIndex> slot_;
     TNode<HeapObject> vector_;
     StoreICMode mode_;
+    base::Optional<TNode<TaggedIndex>> for_in_slot_;
   };
 
   enum class LoadAccessMode { kLoad, kHas };

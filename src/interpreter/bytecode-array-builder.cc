@@ -54,7 +54,8 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
       register_allocator_(fixed_register_count()),
       bytecode_array_writer_(zone, &constant_array_builder_,
                              source_position_mode),
-      register_optimizer_(nullptr) {
+      register_optimizer_(nullptr),
+      for_in_info_(zone) {
   DCHECK_GE(parameter_count_, 0);
   DCHECK_GE(local_register_count_, 0);
 
@@ -377,6 +378,24 @@ class BytecodeNodeBuilder {
 BYTECODE_LIST(DEFINE_BYTECODE_OUTPUT)
 #undef DEFINE_BYTECODE_OUTPUT
 
+BytecodeArrayBuilder::SetKeyedPropertyMode
+BytecodeArrayBuilder::OutputSetKeyedProperty(Register object, Register key,
+                                             int feedback_slot) {
+  // The actural register might changed by BytecodeRegisterOptimizer
+  Register reg = GetInputRegister(key);
+  if (for_in_info_.find(reg.index()) != for_in_info_.end()) {
+    int for_in_feedback_slot = for_in_info_[reg.index()];
+    BytecodeNode node(CreateSetEnumeratedKeyedPropertyNode(
+        object, key, feedback_slot, for_in_feedback_slot));
+    Write(&node);
+    return SetKeyedPropertyMode::kEnumerable;
+  } else {
+    BytecodeNode node(CreateSetKeyedPropertyNode(object, key, feedback_slot));
+    Write(&node);
+    return SetKeyedPropertyMode::kNone;
+  }
+}
+
 void BytecodeArrayBuilder::OutputJumpLoop(BytecodeLoopHeader* loop_header,
                                           int loop_depth, int feedback_slot) {
   BytecodeNode node(CreateJumpLoopNode(0, loop_depth, feedback_slot));
@@ -390,6 +409,17 @@ void BytecodeArrayBuilder::OutputSwitchOnSmiNoFeedback(
       jump_table->case_value_base()));
   WriteSwitch(&node, jump_table);
 }
+
+void BytecodeArrayBuilder::RecordCurrentForInInfo(int each_variable_index,
+                                                  int feedback_slot) {
+  for_in_info_[each_variable_index] = feedback_slot;
+}
+
+void BytecodeArrayBuilder::RemoveCurrentForInInfo(int each_variable_index) {
+  for_in_info_.erase(each_variable_index);
+}
+
+void RemoveCurrentForInState();
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperation(Token::Value op,
                                                             Register reg,
@@ -1635,10 +1665,14 @@ void BytecodeArrayBuilder::PrepareToOutputBytecode() {
   }
 }
 
-uint32_t BytecodeArrayBuilder::GetInputRegisterOperand(Register reg) {
+Register BytecodeArrayBuilder::GetInputRegister(Register reg) {
   DCHECK(RegisterIsValid(reg));
   if (register_optimizer_) reg = register_optimizer_->GetInputRegister(reg);
-  return static_cast<uint32_t>(reg.ToOperand());
+  return reg;
+}
+
+uint32_t BytecodeArrayBuilder::GetInputRegisterOperand(Register reg) {
+  return static_cast<uint32_t>(GetInputRegister(reg).ToOperand());
 }
 
 uint32_t BytecodeArrayBuilder::GetOutputRegisterOperand(Register reg) {
