@@ -787,9 +787,6 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
       return StackFrame::TURBOFAN;
 #if V8_ENABLE_WEBASSEMBLY
     case CodeKind::JS_TO_WASM_FUNCTION:
-      if (lookup_result->builtin_id() == Builtin::kGenericJSToWasmWrapper) {
-        return StackFrame::JS_TO_WASM;
-      }
       return StackFrame::TURBOFAN_STUB_WITH_CONTEXT;
     case CodeKind::JS_TO_JS_FUNCTION:
       return StackFrame::TURBOFAN_STUB_WITH_CONTEXT;
@@ -2915,14 +2912,6 @@ WasmInstanceObject WasmToJsFrame::wasm_instance() const {
 }
 
 void JsToWasmFrame::Iterate(RootVisitor* v) const {
-  auto builtin = GetContainingCode(isolate(), pc())->builtin_id();
-  if (builtin == Builtin::kNewGenericJSToWasmWrapper) {
-    // This builtin does not have to scan anything.
-    return;
-  }
-
-  DCHECK_EQ(builtin, Builtin::kGenericJSToWasmWrapper);
-
   //  GenericJSToWasmWrapper stack layout
   //  ------+-----------------+----------------------
   //        |  return addr    |
@@ -2947,9 +2936,9 @@ void JsToWasmFrame::Iterate(RootVisitor* v) const {
       &Memory<Address>(sp() + scan_count * kSystemPointerSize));
   v->VisitRootPointers(Root::kStackRoots, nullptr, spill_slot_base,
                        spill_slot_limit);
-  FullObjectSlot function_data(&Memory<Address>(
-      fp() + BuiltinWasmWrapperConstants::kFunctionDataOffset));
-  v->VisitRootPointer(Root::kStackRoots, nullptr, function_data);
+  FullObjectSlot result_array(
+      &Memory<Address>(fp() + BuiltinWasmWrapperConstants::kResultArrayOffset));
+  v->VisitRootPointer(Root::kStackRoots, nullptr, result_array);
 }
 
 void StackSwitchFrame::Iterate(RootVisitor* v) const {
@@ -2967,12 +2956,15 @@ void StackSwitchFrame::Iterate(RootVisitor* v) const {
   v->VisitRootPointers(Root::kStackRoots, nullptr, spill_slot_base,
                        spill_slot_limit);
   // Also visit fixed spill slots that contain references.
-  FullObjectSlot suspender_slot(
-      &Memory<Address>(fp() + BuiltinWasmWrapperConstants::kSuspenderOffset));
-  v->VisitRootPointer(Root::kStackRoots, nullptr, suspender_slot);
-  FullObjectSlot function_data(&Memory<Address>(
-      fp() + BuiltinWasmWrapperConstants::kFunctionDataOffset));
-  v->VisitRootPointer(Root::kStackRoots, nullptr, function_data);
+  FullObjectSlot wrapper_buffer_slot(&Memory<Address>(
+      fp() + BuiltinWasmWrapperConstants::kWrapperBufferObjectOffset));
+  v->VisitRootPointer(Root::kStackRoots, nullptr, wrapper_buffer_slot);
+  FullObjectSlot instance_slot(
+      &Memory<Address>(fp() + BuiltinWasmWrapperConstants::kInstanceOffset));
+  v->VisitRootPointer(Root::kStackRoots, nullptr, instance_slot);
+  FullObjectSlot result_array_slot(
+      &Memory<Address>(fp() + BuiltinWasmWrapperConstants::kResultArrayOffset));
+  v->VisitRootPointer(Root::kStackRoots, nullptr, result_array_slot);
 }
 
 // static

@@ -3104,8 +3104,7 @@ void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
   __ Ret();
 }
 
-void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
-  // TODO(v8:10701): Implement for this platform.
+void Builtins::Generate_NewWasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   __ Trap();
 }
 
