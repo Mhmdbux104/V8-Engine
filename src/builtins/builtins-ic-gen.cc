@@ -147,6 +147,16 @@ void Builtins::Generate_KeyedStoreICBaseline(
   AccessorAssembler assembler(state);
   assembler.GenerateKeyedStoreICBaseline();
 }
+void Builtins::Generate_EnumeratedKeyedStoreIC(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateEnumeratedKeyedStoreIC();
+}
+void Builtins::Generate_EnumeratedKeyedStoreICBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateEnumeratedKeyedStoreICBaseline();
+}
 void Builtins::Generate_DefineKeyedOwnIC(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateDefineKeyedOwnIC();
