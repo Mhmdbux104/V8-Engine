@@ -78,7 +78,7 @@ void SandboxMemoryView(const v8::FunctionCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().Set(Utils::ToLocal(buffer));
 }
 
-// Sandbox.getAddressOf(object) -> Number
+// Sandbox.getAddressOf(Object) -> Number
 void SandboxGetAddressOf(const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(ValidateCallbackInfo(info));
   v8::Isolate* isolate = info.GetIsolate();
@@ -101,24 +101,112 @@ void SandboxGetAddressOf(const v8::FunctionCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().Set(v8::Integer::NewFromUnsigned(isolate, address));
 }
 
-// Sandbox.getSizeOf(object) -> Number
-void SandboxGetSizeOf(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(ValidateCallbackInfo(info));
+// The methods below exist in two variants: one expects a HeapObject as
+// argument, the other expects the address of a HeapObject (e.g. as returned
+// from getAddressOf, or read directly from the heap) as argument. We use a
+// common implementation for both variants and let each variant supply a
+// ArgumentObjectExtractorFunction to extract the argument object from the
+// provided arguments.
+using ArgumentObjectExtractorFunction = std::function<bool(
+    const v8::FunctionCallbackInfo<v8::Value>&, Tagged<HeapObject>* out)>;
+
+static bool ExtractHeapObjectFromReference(
+    const v8::FunctionCallbackInfo<v8::Value>& info, Tagged<HeapObject>* out) {
   v8::Isolate* isolate = info.GetIsolate();
 
   if (info.Length() == 0) {
     isolate->ThrowError("First argument must be provided");
-    return;
+    return false;
   }
 
   Handle<Object> arg = Utils::OpenHandle(*info[0]);
   if (!IsHeapObject(*arg)) {
     isolate->ThrowError("First argument must be a HeapObject");
+    return false;
+  }
+
+  *out = HeapObject::cast(*arg);
+  return true;
+}
+
+static bool ExtractHeapObjectFromAddress(
+    const v8::FunctionCallbackInfo<v8::Value>& info, Tagged<HeapObject>* out) {
+  Sandbox* sandbox = GetProcessWideSandbox();
+  v8::Isolate* isolate = info.GetIsolate();
+  Local<v8::Context> context = isolate->GetCurrentContext();
+
+  if (info.Length() == 0) {
+    isolate->ThrowError("First argument must be provided");
+    return false;
+  }
+
+  Local<v8::Uint32> arg1;
+  if (!info[0]->ToUint32(context).ToLocal(&arg1)) {
+    isolate->ThrowError("First argument must be the address of a HeapObject");
+    return false;
+  }
+
+  uint32_t address = arg1->Value();
+  // Allow tagged addresses by removing the kHeapObjectTag. This allows clients
+  // to just read tagged pointers from the heap and use them for these APIs.
+  address &= ~kHeapObjectTag;
+  *out = HeapObject::FromAddress(sandbox->base() + address);
+  return true;
+}
+
+static void SandboxGetSizeOfImpl(
+    const v8::FunctionCallbackInfo<v8::Value>& info,
+    ArgumentObjectExtractorFunction extractArgumentObject) {
+  DCHECK(ValidateCallbackInfo(info));
+  v8::Isolate* isolate = info.GetIsolate();
+
+  Tagged<HeapObject> obj;
+  if (!extractArgumentObject(info, &obj)) {
     return;
   }
 
-  int size = HeapObject::cast(*arg).Size();
+  int size = obj->Size();
   info.GetReturnValue().Set(v8::Integer::New(isolate, size));
+}
+
+// Sandbox.getSizeOf(Object) -> Number
+void SandboxGetSizeOf(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  SandboxGetSizeOfImpl(info, &ExtractHeapObjectFromReference);
+}
+
+// Sandbox.getSizeOfObjectAt(Number) -> Number
+void SandboxGetSizeOfObjectAt(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  SandboxGetSizeOfImpl(info, &ExtractHeapObjectFromAddress);
+}
+
+static void SandboxGetInstanceTypeOfImpl(
+    const v8::FunctionCallbackInfo<v8::Value>& info,
+    InputConverter getInputObject) {
+  DCHECK(ValidateCallbackInfo(info));
+  v8::Isolate* isolate = info.GetIsolate();
+
+  Tagged<HeapObject> obj;
+  if (!getInputObject(info, &obj)) {
+    return;
+  }
+
+  InstanceType type = obj->map()->instance_type();
+  std::stringstream out;
+  out << type;
+  MaybeLocal<v8::String> result =
+      v8::String::NewFromUtf8(isolate, out.str().c_str());
+  info.GetReturnValue().Set(result.ToLocalChecked());
+}
+
+// Sandbox.getInstanceTypeOfObjectAt(Object) -> String
+void SandboxGetInstanceTypeOf(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  SandboxGetInstanceTypeOfImpl(info, &ExtractHeapObjectFromReference);
+}
+
+// Sandbox.getInstanceTypeOfObjectAt(Number) -> String
+void SandboxGetInstanceTypeOfObjectAt(
+    const v8::FunctionCallbackInfo<v8::Value>& info) {
+  SandboxGetInstanceTypeOfImpl(info, &ExtractHeapObjectFromAddress);
 }
 
 Handle<FunctionTemplateInfo> NewFunctionTemplate(
@@ -197,6 +285,12 @@ void SandboxTesting::InstallMemoryCorruptionApi(Isolate* isolate) {
   InstallConstructor(isolate, sandbox, SandboxMemoryView, "MemoryView", 2);
   InstallFunction(isolate, sandbox, SandboxGetAddressOf, "getAddressOf", 1);
   InstallFunction(isolate, sandbox, SandboxGetSizeOf, "getSizeOf", 1);
+  InstallFunction(isolate, sandbox, SandboxGetSizeOfObjectAt,
+                  "getSizeOfObjectAt", 1);
+  InstallFunction(isolate, sandbox, SandboxGetInstanceTypeOf,
+                  "getInstanceTypeOf", 1);
+  InstallFunction(isolate, sandbox, SandboxGetInstanceTypeOfObjectAt,
+                  "getInstanceTypeOfObjectAt", 1);
 
   // Install the Sandbox object as property on the global object.
   Handle<JSGlobalObject> global = isolate->global_object();
