@@ -1084,12 +1084,28 @@ MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
     prototype = handle(realm_constructor->prototype(), isolate);
   }
 
+  // In case we already have a matching map for this constructor and prototype
+  // combination re-use that one.
+  auto cached_map = TransitionsAccessor::GetPrototypeTransition(
+      isolate, constructor_initial_map, prototype);
+  if (!cached_map.is_null()) {
+    CHECK_EQ(cached_map->prototype(), *prototype);
+    CHECK_EQ(cached_map->constructor_or_back_pointer(), *constructor);
+    CHECK(!cached_map->new_target_is_base());
+    return cached_map;
+  }
+
   Handle<Map> map = Map::CopyInitialMap(isolate, constructor_initial_map);
   map->set_new_target_is_base(false);
   CHECK(IsJSReceiver(*prototype));
-  if (map->prototype() != *prototype)
+  CHECK_EQ(map->constructor_or_back_pointer(), *constructor);
+  if (map->prototype() != *prototype) {
     Map::SetPrototype(isolate, map, Handle<HeapObject>::cast(prototype));
-  map->SetConstructor(*constructor);
+  }
+
+  TransitionsAccessor::PutPrototypeTransition(isolate, constructor_initial_map,
+                                              prototype, map);
+
   return map;
 }
 
