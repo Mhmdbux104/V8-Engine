@@ -886,6 +886,34 @@ RUNTIME_FUNCTION(Runtime_SetKeyedProperty) {
                                           StoreOrigin::kMaybeKeyed));
 }
 
+RUNTIME_FUNCTION(Runtime_SetEnumeratedKeyedProperty) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(5, args.length());
+
+  Handle<Object> object = args.at(0);
+  Handle<Object> key = args.at(1);
+  Handle<Object> value = args.at(2);
+  Handle<Object> maybe_vector = args.at(3);
+
+  StoreOrigin store_origin = StoreOrigin::kMaybeKeyed;
+  if (IsUndefined(*maybe_vector)) {
+    store_origin = StoreOrigin::kMaybeEnumeratedKeyedFromCache;
+  } else {
+    int for_in_slot_index = args.tagged_index_value_at(4);
+    Handle<FeedbackVector> vector = Handle<FeedbackVector>::cast(maybe_vector);
+    FeedbackNexus nexus(vector, FeedbackVector::ToSlot(for_in_slot_index));
+    ForInHint hint = nexus.GetForInFeedback();
+    if (hint == ForInHint::kEnumCacheKeysAndIndices ||
+        hint == ForInHint::kEnumCacheKeys) {
+      store_origin = StoreOrigin::kMaybeEnumeratedKeyedFromCache;
+    }
+  }
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      Runtime::SetObjectProperty(isolate, object, key, value, store_origin));
+}
+
 RUNTIME_FUNCTION(Runtime_DefineObjectOwnProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());

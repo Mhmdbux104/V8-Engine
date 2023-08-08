@@ -146,10 +146,14 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
                         LanguageMode::kSloppy)
       .SetKeyedProperty(reg, reg, sloppy_keyed_store_slot.ToInt(),
                         LanguageMode::kSloppy)
+      .SetEnumeratedKeyedProperty(reg, reg, sloppy_keyed_store_slot.ToInt(), 1,
+                                  LanguageMode::kSloppy)
       .SetNamedProperty(reg, name, strict_store_slot.ToInt(),
                         LanguageMode::kStrict)
       .SetKeyedProperty(reg, reg, strict_keyed_store_slot.ToInt(),
                         LanguageMode::kStrict)
+      .SetEnumeratedKeyedProperty(reg, reg, strict_keyed_store_slot.ToInt(), 1,
+                                  LanguageMode::kStrict)
       .DefineNamedOwnProperty(reg, name, define_named_own_slot.ToInt())
       .DefineKeyedOwnProperty(reg, reg, DefineKeyedOwnPropertyFlag::kNoFlags,
                               define_named_own_slot.ToInt())

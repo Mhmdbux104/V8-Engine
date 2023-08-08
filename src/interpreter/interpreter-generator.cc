@@ -667,6 +667,40 @@ IGNITION_HANDLER(SetKeyedProperty, InterpreterAssembler) {
   Dispatch();
 }
 
+// SetEnumeratedKeyedProperty <object> <key> <slot> <for-in slot>
+//
+// Calls the SetEnumeratedKeyedProperty at FeedbackVector slot <slot> for
+// <object> and the key <key> with the value in the accumulator. The key is
+// coming from the each target of a for-in loop. There is another slot <for-in
+// slot> refer to the corresponding for-in loop, which determines whether the
+// key is coming from Enum cache. This could trigger the setter and the set
+// traps if necessary.
+IGNITION_HANDLER(SetEnumeratedKeyedProperty, InterpreterAssembler) {
+  TNode<Object> object = LoadRegisterAtOperandIndex(0);
+  TNode<Object> name = LoadRegisterAtOperandIndex(1);
+  TNode<Object> value = GetAccumulator();
+  TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(2);
+  TNode<TaggedIndex> for_in_slot = BytecodeOperandIdxTaggedIndex(3);
+  TNode<HeapObject> maybe_vector = LoadFeedbackVector();
+  TNode<Context> context = GetContext();
+
+  // KeyedStoreIC is currently a base class for multiple keyed property store
+  // operations and contains mixed logic for set and define operations,
+  // the paths are controlled by feedback.
+  // TODO(v8:12548): refactor SetKeyedIC as a subclass of KeyedStoreIC, which
+  // can be called here.
+  TNode<Object> result =
+      CallBuiltin(Builtin::kEnumeratedKeyedStoreIC, context, object, name,
+                  value, slot, for_in_slot, maybe_vector);
+  // To avoid special logic in the deoptimizer to re-materialize the value in
+  // the accumulator, we clobber the accumulator after the IC call. It
+  // doesn't really matter what we write to the accumulator here, since we
+  // restore to the correct value on the outside. Storing the result means we
+  // don't need to keep unnecessary state alive across the callstub.
+  ClobberAccumulator(result);
+  Dispatch();
+}
+
 // DefineKeyedOwnProperty <object> <key> <flags> <slot>
 //
 // Calls the DefineKeyedOwnIC at FeedbackVector slot <slot> for <object> and

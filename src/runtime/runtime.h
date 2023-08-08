@@ -352,6 +352,7 @@ namespace internal {
   F(SetDataProperties, 2, 1)                                           \
   F(SetFunctionName, 2, 1)                                             \
   F(SetKeyedProperty, 3, 1)                                            \
+  F(SetEnumeratedKeyedProperty, 5, 1)                                  \
   F(DefineObjectOwnProperty, 3, 1)                                     \
   F(SetNamedProperty, 3, 1)                                            \
   F(SetOwnPropertyIgnoreAttributes, 4, 1)                              \
@@ -717,6 +718,7 @@ namespace internal {
   F(ElementsTransitionAndStoreIC_Miss, 6, 1) \
   F(KeyedLoadIC_Miss, 4, 1)                  \
   F(KeyedStoreIC_Miss, 5, 1)                 \
+  F(EnumeratedKeyedStoreIC_Miss, 6, 1)       \
   F(DefineKeyedOwnIC_Miss, 5, 1)             \
   F(StoreInArrayLiteralIC_Miss, 5, 1)        \
   F(DefineNamedOwnIC_Slow, 3, 1)             \

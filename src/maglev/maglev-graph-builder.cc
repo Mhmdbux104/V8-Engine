@@ -5141,6 +5141,42 @@ void MaglevGraphBuilder::VisitSetKeyedProperty() {
   AddNewNode<SetKeyedGeneric>({context, object, key, value}, feedback_source);
 }
 
+void MaglevGraphBuilder::VisitSetEnumeratedKeyedProperty() {
+  // SetEnumeratedKeyedProperty <object> <key> <slot> <slot>
+  ValueNode* object = LoadRegisterTagged(0);
+  FeedbackSlot slot = GetSlotOperand(2);
+  compiler::FeedbackSource feedback_source{feedback(), slot};
+
+  const compiler::ProcessedFeedback& processed_feedback =
+      broker()->GetFeedbackForPropertyAccess(
+          feedback_source, compiler::AccessMode::kLoad, base::nullopt);
+
+  switch (processed_feedback.kind()) {
+    case compiler::ProcessedFeedback::kInsufficient:
+      RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+          DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess));
+
+    case compiler::ProcessedFeedback::kElementAccess: {
+      // Get the key without conversion. TryBuildElementAccess will try to pick
+      // the best representation.
+      ValueNode* index =
+          current_interpreter_frame_.get(iterator_.GetRegisterOperand(1));
+      RETURN_VOID_IF_DONE(TryBuildElementAccess(
+          object, index, processed_feedback.AsElementAccess(),
+          feedback_source));
+    } break;
+
+    default:
+      break;
+  }
+
+  // Create a generic store in the fallthrough.
+  ValueNode* key = LoadRegisterTagged(1);
+  ValueNode* context = GetContext();
+  ValueNode* value = GetAccumulatorTagged();
+  AddNewNode<SetKeyedGeneric>({context, object, key, value}, feedback_source);
+}
+
 void MaglevGraphBuilder::VisitDefineKeyedOwnProperty() {
   // DefineKeyedOwnProperty <object> <key> <flags> <slot>
   ValueNode* object = LoadRegisterTagged(0);
