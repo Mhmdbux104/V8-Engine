@@ -573,7 +573,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 #if V8_TARGET_ARCH_ARM64
     return UniqueIntPtrConstant(16);
 #else
-    return UniqueIntPtrConstant(kSystemPointerSize);
+    return UniqueIntPtrConstant(kDoubleSize);
 #endif
   }
 
