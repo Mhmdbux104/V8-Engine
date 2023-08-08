@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d672d0_6ff1c729",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-08T12:09:43Z",
+      "side": 1,
+      "message": "nit, maybe:\n```\nif (ref.HoleType() !\u003d HoleType::kNone) {\n  return Type::Hole();\n}\n```",
+      "range": {
+        "startLine": 924,
+        "startChar": 9,
+        "endLine": 924,
+        "endChar": 24
+      },
+      "revId": "055cb99fe16666a836cfc8c8a17d3917f80108c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
