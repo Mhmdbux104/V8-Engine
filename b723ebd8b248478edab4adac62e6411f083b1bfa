@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b77030d_861990b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-08T09:13:36Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "b723ebd8b248478edab4adac62e6411f083b1bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef3212c_f2a5042e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2557,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-08T09:13:36Z",
+      "side": 1,
+      "message": "could you do this unconditionally, even for odd `len`? argc is zero so you won\u0027t be clobbering any existing values.",
+      "range": {
+        "startLine": 2555,
+        "startChar": 0,
+        "endLine": 2557,
+        "endChar": 26
+      },
+      "revId": "b723ebd8b248478edab4adac62e6411f083b1bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
