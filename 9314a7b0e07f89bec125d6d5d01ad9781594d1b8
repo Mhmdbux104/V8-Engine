@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d24b59f9_fabd0ea5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-08T11:12:02Z",
+      "side": 1,
+      "message": "If new wasm modules use multi-memory from the start, they wouldn\u0027t have a point of comparison and wouldn\u0027t notice that performance could be better, which is why I\u0027m a bit skeptical about waiting for external reports.\nBut I agree that this is not urgent if we know that toolchains don\u0027t even generate functions with multiple memories per function yet.",
+      "parentUuid": "98e78103_255395b1",
+      "range": {
+        "startLine": 17,
+        "startChar": 55,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "9314a7b0e07f89bec125d6d5d01ad9781594d1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6bed0da9_5154b4a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
