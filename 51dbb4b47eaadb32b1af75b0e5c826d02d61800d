@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a9b476_b8333d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2023-08-08T13:23:05Z",
+      "side": 1,
+      "message": "Thanks Patrick, and thanks Jakob.\n\nAbout your high-level comment: that\u0027s a very good point. In my own experiments, I didn\u0027t try this with bounded repetitions yet.\nAfter reading the semantics again, it seems to me that in `e{x,y}`, the `x` first repetitions are allowed to match the empty string, while the `y-x` following optional repetitions are not.\n\nIf that\u0027s correct, in my understanding it should be ok to add `BEGIN_LOOP` and `END_LOOP` instructions around the `\u003cbody\u003e` in the `CompileGreedyRepetition` and `CompileNonGreedyRepetition` functions.\n\nI will do a few more experiments to validate this.\nShould we add this in the same CL?",
+      "parentUuid": "da83551d_2a43b966",
+      "revId": "51dbb4b47eaadb32b1af75b0e5c826d02d61800d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0e1cbb_92fa97dc",
