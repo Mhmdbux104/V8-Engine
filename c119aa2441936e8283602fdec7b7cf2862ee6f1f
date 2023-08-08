@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979d3fda_a2d162ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-08T07:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef08b08_d3d5bae1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eea90ceb_50040686",
@@ -229,6 +253,30 @@
       "side": 1,
       "message": "I just copied what was done for `PromiseFulfillReactionJobTask` and `PromiseRejectReactionJobTask`. They both do the same thing.",
       "parentUuid": "08a24681_66288da6",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 79
+      },
+      "revId": "c119aa2441936e8283602fdec7b7cf2862ee6f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb76068_69ae5e78",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-08T07:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe4fe45_8644332c",
       "range": {
         "startLine": 316,
         "startChar": 0,
