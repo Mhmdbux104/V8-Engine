@@ -16,6 +16,23 @@
       "message": "Tests passing locally:\n\ntools/dev/gm.py x64.release.check\n# autoninja -C out/x64.release wasm_api_tests bigint_shell inspector-test unittests d8 cctest\nninja: Entering directory `out/x64.release\u0027\n[0/1] Regenerating ninja files\n[1806/1806] LINK ./cctest\n# \"/usr/bin/python3\" tools/run-tests.py --outdir\u003dout/x64.release debugger cctest message intl unittests mjsunit \nBuild found: /usr/local/google/home/rzanoni/projects/v8/out/x64.release\n\u003e\u003e\u003e Autodetected:\npointer_compression\npointer_compression_shared_cage\nsandbox\nwebassembly\n\u003e\u003e\u003e Running tests for x64.release\n\u003e\u003e\u003e Running with test processors\n10:58:42 No LUCI_CONTEXT found. No results will be sent to ResutDB.\n[00:34|%  97|+ 18748|-   0]: Done                                             \n\u003e\u003e\u003e 19312 base tests produced 18748 (97%) non-filtered tests\n\u003e\u003e\u003e 18748 tests ran",
       "revId": "9ba894b55c25e20c8afa642524d04bbaf3069954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0800fd8f_2039a31f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-08T08:43:28Z",
+      "side": 1,
+      "message": "Not LGTM.\nFirstly, as I mentioned in https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1462951#c33, M108 is not affected by the bug we fixed in newer branches, so no backmerge is necessary.\nSecondly, looking at the details of this CL, you\u0027re modifying `case kExprRefAsNonNull` here, which is (harmless but) unnecessary and unrelated to the original fix that\u0027s supposedly being ported here, which modified `case kExprExternExternalize` (see https://chromium-review.googlesource.com/c/v8/v8/+/4677662/2/src/wasm/baseline/liftoff-compiler.cc) -- which, as you can see, in its M108 version doesn\u0027t yet have the bug so the patch doesn\u0027t apply there.",
+      "revId": "9ba894b55c25e20c8afa642524d04bbaf3069954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
