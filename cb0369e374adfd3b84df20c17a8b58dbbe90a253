@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3d5adf_eeedeaad",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-08T12:52:56Z",
+      "side": 1,
+      "message": "why expose these and not a separate `objectAt` that combines with both `getSizeOf` and `getInstanceTypeOf`?",
+      "range": {
+        "startLine": 289,
+        "startChar": 19,
+        "endLine": 289,
+        "endChar": 36
+      },
+      "revId": "cb0369e374adfd3b84df20c17a8b58dbbe90a253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
