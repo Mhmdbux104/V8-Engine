@@ -33,6 +33,24 @@
       "message": "LGTM. Can we add a test for this? Even a flaky one would be better than nothing.",
       "revId": "6a38700929fb30993b708848840b1d8c995c89bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8fc48a_83ab70fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-08T08:36:17Z",
+      "side": 1,
+      "message": "I tried to write a test, but I couldn\u0027t find a setup where the issue would get triggered.",
+      "parentUuid": "479f598d_695dc40f",
+      "revId": "6a38700929fb30993b708848840b1d8c995c89bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
