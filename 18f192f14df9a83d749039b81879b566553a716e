@@ -92,6 +92,30 @@
       },
       "revId": "18f192f14df9a83d749039b81879b566553a716e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0de6d6d_117aed18",
+        "filename": "samples/process.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-08-08T18:49:28Z",
+      "side": 1,
+      "message": "Yes, we currently only provide direct downcasts from v8::Value to other JS types e.g. v8::External. v8::Data can only downcast to v8::Value.",
+      "parentUuid": "bece29bc_4ee97650",
+      "range": {
+        "startLine": 505,
+        "startChar": 51,
+        "endLine": 505,
+        "endChar": 76
+      },
+      "revId": "18f192f14df9a83d749039b81879b566553a716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
