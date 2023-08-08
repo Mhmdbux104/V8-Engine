@@ -33,6 +33,176 @@
       "message": "I am a bit worried about the potential brittleness of a two step deserialization process. wdyt about having two r/o snapshots (or snapshot sections) instead, where we would first initialize stage 0 (the current r/o snapshot), then do the part of isolate initialization that is required to then deserialize stage 1?",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b0a0ea_2eed82e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "ok, now that I finally understood what the postprocessor does (sorry my bad) this was actually easy to review. totally happy with the approach now.",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c51ab3_fab8be9e",
+        "filename": "src/codegen/external-reference-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "PreIsolateInit() ?",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b5855e_e197c78c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4492,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "So this happens also earlier in mksnapshot now. What would happen if setup-heap-internal were to create external references now? Would that be a problem or \"just work\"?",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee71dae_41a7d567",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "kUnavailableString",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2cdf36_40e4b39d",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "I find this kinda dangerous. so easy to get confused as to where the macro ends when adding more code here!\n\nJust remove the else, all cases return anyway. And add an empty line after the macro ends.",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c259e9_20e5b939",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "why `_t`? Is that a recommended style that I don\u0027t know of?",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b79d0e_a4232694",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "also assert it fits into the uint32_t?",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b40bfdd_e39488c1",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "dito",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6f230d_a50cde4c",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "I got really confused by your usage of preprocessing here (and the name of the class in general) as it actually does postprocessing (in the sense we first copy the bytes and then fix them up) :)",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dab5a4_777784b2",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-08T11:33:13Z",
+      "side": 1,
+      "message": "CHECK(ro::EncodedExternalReference_t::fromUint32(value).isValid()) ? (given a tbd \"isValid\" check).",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
