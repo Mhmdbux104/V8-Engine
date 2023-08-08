@@ -187,6 +187,7 @@ void ScheduleBuilder::ProcessOperation(const Operation& op) {
 TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
 TURBOSHAFT_OTHER_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
 TURBOSHAFT_WASM_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
+SHOULD_HAVE_BEEN_LOWERED(DebugPrint)
 #undef SHOULD_HAVE_BEEN_LOWERED
 
 Node* ScheduleBuilder::ProcessOperation(const WordBinopOp& op) {
@@ -1410,37 +1411,6 @@ Node* ScheduleBuilder::ProcessOperation(const SwitchOp& op) {
 
 Node* ScheduleBuilder::ProcessOperation(const DebugBreakOp& op) {
   return AddNode(machine.DebugBreak(), {});
-}
-
-Node* ScheduleBuilder::ProcessOperation(const DebugPrintOp& op) {
-  Node* input = GetNode(op.input());
-
-  base::Optional<Callable> callable;
-  switch (op.rep.value()) {
-    case RegisterRepresentation::PointerSized():
-      callable.emplace(Builtins::CallableFor(PipelineData::Get().isolate(),
-                                             Builtin::kDebugPrintWordPtr));
-      break;
-    case RegisterRepresentation::Float64():
-      callable.emplace(Builtins::CallableFor(PipelineData::Get().isolate(),
-                                             Builtin::kDebugPrintFloat64));
-      break;
-    default:
-      // TODO(nicohartmann@): Support other representations.
-      UNIMPLEMENTED();
-  }
-
-  const CallDescriptor* call_descriptor = Linkage::GetStubCallDescriptor(
-      graph_zone, callable->descriptor(),
-      callable->descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
-      Operator::kNoThrow | Operator::kNoDeopt);
-
-  base::SmallVector<Node*, 8> inputs;
-  inputs.push_back(AddNode(common.HeapConstant(callable->code()), {}));
-  inputs.push_back(input);
-  inputs.push_back(AddNode(common.Int32Constant(Context::kNoContext), {}));
-
-  return AddNode(common.Call(call_descriptor), base::VectorOf(inputs));
 }
 
 Node* ScheduleBuilder::ProcessOperation(const LoadRootRegisterOp& op) {

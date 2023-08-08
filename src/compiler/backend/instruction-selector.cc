@@ -4886,8 +4886,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       TURBOSHAFT_OTHER_OPERATION_LIST(UNREACHABLE_CASE)
       TURBOSHAFT_WASM_OPERATION_LIST(UNREACHABLE_CASE)
       TURBOSHAFT_SIMD_OPERATION_LIST(UNREACHABLE_CASE)
-      UNREACHABLE_CASE(Tuple)
+      UNREACHABLE_CASE(DebugPrint)
       UNREACHABLE_CASE(PendingLoopPhi)
+      UNREACHABLE_CASE(Tuple)
       UNREACHABLE();
 #undef UNREACHABLE_CASE
 
@@ -4898,7 +4899,6 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
     case Opcode::kSelect:
     case Opcode::kTrapIf:
     case Opcode::kDebugBreak:
-    case Opcode::kDebugPrint:
     case Opcode::kCheckTurboshaftTypeOf: {
       const std::string op_string = op.ToString();
       PrintF("\033[31mNo ISEL support for: %s\033[m\n", op_string.c_str());

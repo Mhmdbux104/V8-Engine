@@ -83,6 +83,7 @@
 #include "src/compiler/store-store-elimination.h"
 #include "src/compiler/turboshaft/build-graph-phase.h"
 #include "src/compiler/turboshaft/dead-code-elimination-phase.h"
+#include "src/compiler/turboshaft/debug-print-lowering-phase.h"
 #include "src/compiler/turboshaft/decompression-optimization-phase.h"
 #include "src/compiler/turboshaft/instruction-selection-phase.h"
 #include "src/compiler/turboshaft/machine-lowering-phase.h"
@@ -3114,6 +3115,13 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     }
 
     Run<turboshaft::DeadCodeEliminationPhase>();
+
+    if (V8_UNLIKELY(v8_flags.turboshaft_enable_debug_print)) {
+      // This phase has to run very late to allow all previous phases to use
+      // DebugPrint operations.
+      Run<turboshaft::DebugPrintLoweringPhase>();
+    }
+
     Run<turboshaft::DecompressionOptimizationPhase>();
 
     if (v8_flags.turboshaft_instruction_selection) {
