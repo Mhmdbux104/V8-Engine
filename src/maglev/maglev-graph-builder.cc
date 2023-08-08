@@ -2465,7 +2465,7 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyCellStore(
   if (!property_cell.Cache(broker())) return ReduceResult::Fail();
 
   compiler::ObjectRef property_cell_value = property_cell.value(broker());
-  if (property_cell_value.IsTheHole()) {
+  if (property_cell_value.IsPropertyCellHole()) {
     // The property cell is no longer valid.
     return EmitUnconditionalDeopt(
         DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess);
@@ -2573,7 +2573,7 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyCellLoad(
   if (!property_cell.Cache(broker())) return ReduceResult::Fail();
 
   compiler::ObjectRef property_cell_value = property_cell.value(broker());
-  if (property_cell_value.IsTheHole()) {
+  if (property_cell_value.IsPropertyCellHole()) {
     // The property cell is no longer valid.
     return EmitUnconditionalDeopt(
         DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess);
@@ -2686,8 +2686,9 @@ void MaglevGraphBuilder::VisitLdaLookupSlot() {
 void MaglevGraphBuilder::VisitLdaLookupContextSlot() {
   // LdaLookupContextSlot <name_index> <feedback_slot> <depth>
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
-  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
+  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth =
+      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(
       BuildCallBuiltin<Builtin::kLookupContextTrampoline>({name, depth, slot}));
 }
@@ -2695,8 +2696,9 @@ void MaglevGraphBuilder::VisitLdaLookupContextSlot() {
 void MaglevGraphBuilder::VisitLdaLookupGlobalSlot() {
   // LdaLookupGlobalSlot <name_index> <feedback_slot> <depth>
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
-  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
+  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth =
+      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   ValueNode* result;
   if (parent_) {
     ValueNode* vector = GetConstant(feedback());
@@ -2719,8 +2721,9 @@ void MaglevGraphBuilder::VisitLdaLookupSlotInsideTypeof() {
 void MaglevGraphBuilder::VisitLdaLookupContextSlotInsideTypeof() {
   // LdaLookupContextSlotInsideTypeof <name_index> <context_slot> <depth>
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
-  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
+  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth =
+      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   SetAccumulator(
       BuildCallBuiltin<Builtin::kLookupContextInsideTypeofTrampoline>(
           {name, depth, slot}));
@@ -2729,8 +2732,9 @@ void MaglevGraphBuilder::VisitLdaLookupContextSlotInsideTypeof() {
 void MaglevGraphBuilder::VisitLdaLookupGlobalSlotInsideTypeof() {
   // LdaLookupGlobalSlotInsideTypeof <name_index> <context_slot> <depth>
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
-  ValueNode* slot = GetSmiConstant(iterator_.GetIndexOperand(1));
-  ValueNode* depth = GetSmiConstant(iterator_.GetUnsignedImmediateOperand(2));
+  ValueNode* slot = GetTaggedIndexConstant(iterator_.GetIndexOperand(1));
+  ValueNode* depth =
+      GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   ValueNode* result;
   if (parent_) {
     ValueNode* vector = GetConstant(feedback());
@@ -4867,7 +4871,7 @@ void MaglevGraphBuilder::VisitDefineKeyedOwnPropertyInLiteral() {
   ValueNode* name = LoadRegisterTagged(1);
   ValueNode* value = GetAccumulatorTagged();
   ValueNode* flags = GetSmiConstant(GetFlag8Operand(2));
-  ValueNode* slot = GetSmiConstant(GetSlotOperand(3).ToInt());
+  ValueNode* slot = GetTaggedIndexConstant(GetSlotOperand(3).ToInt());
   ValueNode* feedback_vector = GetConstant(feedback());
   BuildCallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral,
                    {object, name, value, flags, feedback_vector, slot});
@@ -4959,7 +4963,7 @@ void MaglevGraphBuilder::VisitBitwiseNot() {
 }
 
 void MaglevGraphBuilder::VisitToBooleanLogicalNot() {
-  BuildToBoolean</* flip */ true>(GetAccumulatorTagged());
+  SetAccumulator(BuildToBoolean</* flip */ true>(GetAccumulatorTagged()));
 }
 
 void MaglevGraphBuilder::VisitLogicalNot() {
@@ -7440,24 +7444,21 @@ ReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
       // TODO(victorgomes): Propagate the case if we need to soft deopt.
     }
 
-    BuildToBoolean(GetTaggedValue(call_result));
-    return ReduceResult::Done();
+    return BuildToBoolean(GetTaggedValue(call_result));
   }
 
   return ReduceResult::Fail();
 }
 
 template <bool flip>
-void MaglevGraphBuilder::BuildToBoolean(ValueNode* value) {
+ValueNode* MaglevGraphBuilder::BuildToBoolean(ValueNode* value) {
   if (IsConstantNode(value->opcode())) {
-    SetAccumulator(
-        GetBooleanConstant(FromConstantToBool(local_isolate(), value) ^ flip));
-    return;
+    return GetBooleanConstant(FromConstantToBool(local_isolate(), value) ^
+                              flip);
   }
   NodeType value_type;
   if (CheckType(value, NodeType::kJSReceiver, &value_type)) {
-    SetAccumulator(GetBooleanConstant(!flip));
-    return;
+    return GetBooleanConstant(!flip);
   }
   ValueNode* falsy_value = nullptr;
   if (CheckType(value, NodeType::kString)) {
@@ -7466,21 +7467,17 @@ void MaglevGraphBuilder::BuildToBoolean(ValueNode* value) {
     falsy_value = GetSmiConstant(0);
   }
   if (falsy_value != nullptr) {
-    SetAccumulator(
-        AddNewNode<std::conditional_t<flip, TaggedEqual, TaggedNotEqual>>(
-            {value, falsy_value}));
-    return;
+    return AddNewNode<std::conditional_t<flip, TaggedEqual, TaggedNotEqual>>(
+        {value, falsy_value});
   }
   if (CheckType(value, NodeType::kBoolean)) {
     if (flip) {
       value = AddNewNode<LogicalNot>({value});
     }
-    SetAccumulator(value);
-    return;
+    return value;
   }
-  SetAccumulator(
-      AddNewNode<std::conditional_t<flip, ToBooleanLogicalNot, ToBoolean>>(
-          {value}, GetCheckType(value_type)));
+  return AddNewNode<std::conditional_t<flip, ToBooleanLogicalNot, ToBoolean>>(
+      {value}, GetCheckType(value_type));
 }
 
 ReduceResult MaglevGraphBuilder::TryBuildFastInstanceOfWithFeedback(
@@ -7640,7 +7637,7 @@ void MaglevGraphBuilder::VisitToString() {
 }
 
 void MaglevGraphBuilder::VisitToBoolean() {
-  BuildToBoolean(GetAccumulatorTagged());
+  SetAccumulator(BuildToBoolean(GetAccumulatorTagged()));
 }
 
 void FastObject::ClearFields() {
