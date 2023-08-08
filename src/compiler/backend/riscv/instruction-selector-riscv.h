@@ -277,7 +277,10 @@ static void VisitBinop(InstructionSelectorT<Adapter>* selector, Node* node,
 }
 
 template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitStackSlot(Node* node) {
+void InstructionSelectorT<Adapter>::VisitStackSlot(node_t node) {
+  if constexpr (Adapter::IsTurboshaft) {
+    UNIMPLEMENTED();
+  } else {
   StackSlotRepresentation rep = StackSlotRepresentationOf(node->op());
   int alignment = rep.alignment();
   int slot = frame_->AllocateSpillSlot(rep.size(), alignment);
@@ -286,6 +289,7 @@ void InstructionSelectorT<Adapter>::VisitStackSlot(Node* node) {
   Emit(kArchStackSlot, g.DefineAsRegister(node),
        sequence()->AddImmediate(Constant(slot)),
        sequence()->AddImmediate(Constant(alignment)), 0, nullptr);
+  }
 }
 
 template <typename Adapter>
