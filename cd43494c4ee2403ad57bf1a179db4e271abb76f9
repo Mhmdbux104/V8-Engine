@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7da4066_e47b6825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-09T14:37:44Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cd43494c4ee2403ad57bf1a179db4e271abb76f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2bd1cb_d01e603f",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-09T14:37:44Z",
+      "side": 1,
+      "message": "Same as on arm, please say why they have to have the same layout.",
+      "range": {
+        "startLine": 3326,
+        "startChar": 0,
+        "endLine": 3328,
+        "endChar": 71
+      },
+      "revId": "cd43494c4ee2403ad57bf1a179db4e271abb76f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
