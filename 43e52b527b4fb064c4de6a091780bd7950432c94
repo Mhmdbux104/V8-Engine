@@ -16,6 +16,23 @@
       "message": "Hi Camillo, would you please help take a look at this change? Thanks!",
       "revId": "43e52b527b4fb064c4de6a091780bd7950432c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affc4188_aab25d3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-09T10:03:21Z",
+      "side": 1,
+      "message": "I trust the vtune config works :) since I think we don\u0027t use it anywhere on our CQ.",
+      "revId": "43e52b527b4fb064c4de6a091780bd7950432c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
