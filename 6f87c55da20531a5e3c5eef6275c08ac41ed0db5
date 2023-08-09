@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10c8a64_12819594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-08-09T11:52:20Z",
+      "side": 1,
+      "message": "ptal.\nThe issue was already fixed in crrev.com/c/4765632",
+      "revId": "6f87c55da20531a5e3c5eef6275c08ac41ed0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
