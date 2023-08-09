@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee47d442_ed967d06",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T13:18:40Z",
+      "side": 1,
+      "message": "@all: Bike-shedding welcome. \nReasoning so far: The name should convey that this applies not just to the register allocator, but tracing elsewhere too. It should not confuse with Chrome tracing, hence `V8`. `EXPENSIVE` to make clear that we introduce the complexity of a build flag for performance reasons. I would prefer to keep `DEBUG` out of it in order to not wrongly associate this with debug/release builds (which this is independent of, except for the default).",
+      "revId": "374efe8008260a5b41673df37fe082ee96c12df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

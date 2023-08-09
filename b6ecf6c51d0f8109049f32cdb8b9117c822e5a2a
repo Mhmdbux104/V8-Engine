@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb85db0_1ae7b212",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T13:18:40Z",
+      "side": 1,
+      "message": "Drive-by typo fix",
+      "revId": "b6ecf6c51d0f8109049f32cdb8b9117c822e5a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0be3d2_4b423167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T13:18:40Z",
+      "side": 1,
+      "message": "@Thibaud: Could you take a look at `register-allocator.h`, `register-allocator.cc`, `live-range-unittest.cc`, `pipeline.cc`, and `BUILD.gn`?\n@Jakob: Could you give owner approval of `v8.cc`?\n@Tobias: Could you double check the Turbofan tracing flags I put behind the build flag besides `trace_turbo_alloc`, see `flag-definitions.h`.\n@all: Bike-shedding over the flag name welcome (just not too much please :D)",
+      "revId": "9b51525c110925c8fab5c86f7d452969aae933f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58011016_ac45f138",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T13:18:40Z",
+      "side": 1,
+      "message": "@Turbofan team: Does this selection of tracing flags to put behind the build flag look sensible to you? I picked those that seemed to be queried for many nodes or instructions, but I didn\u0027t measure the performance impact, except on register allocation.",
+      "revId": "9b51525c110925c8fab5c86f7d452969aae933f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

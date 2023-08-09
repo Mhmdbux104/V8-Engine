@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfcb1c9_ea5894de",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T13:18:40Z",
+      "side": 0,
+      "message": "@Thibaud: This became superfluous since we just use `TRACE` now everywhere.",
+      "revId": "5244d8ad6ebaaadd384e4789c295b28627614a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bceb10_f3eb48f8",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T13:18:40Z",
+      "side": 0,
+      "message": "@Thibaud: Since we now inspect `v8_flags.trace_turbo_alloc` directly in `TRACE`, this became superfluous.",
+      "revId": "5244d8ad6ebaaadd384e4789c295b28627614a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3485041_33fe616b",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T13:18:40Z",
+      "side": 0,
+      "message": "This (and `EnsureInterval`, `AddUseInterval`, `AddUsePosition`, `ShortenTo`) now check the flag internally instead of getting it passed in from the caller (which was probably an earlier performance optimization).\nThis slows them a bit down in case the build flag is enabled (e.g., debug builds), but is free in release builds.",
+      "revId": "5244d8ad6ebaaadd384e4789c295b28627614a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
