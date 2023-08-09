@@ -16,6 +16,63 @@
       "message": "Shu, can you please take a look? Thanks!",
       "revId": "bad821bcd4e4f5ae3ebd9f9cea9fbded19cc2010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ad7a0d_18b09f10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-09T23:50:53Z",
+      "side": 1,
+      "message": "lgtm % clearer test",
+      "revId": "bad821bcd4e4f5ae3ebd9f9cea9fbded19cc2010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a0f676_cec83374",
+        "filename": "src/builtins/set-difference.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-09T23:50:53Z",
+      "side": 1,
+      "message": "This is already stored as a `Smi`, and `LoadOrderedHashTableMetadata` is doing a conversion to int32. You can avoid the excess conversion by doing `numberOfElements \u003d UnsafeCast\u003cSmi\u003e(resultSetData.objects[kOrderedHashSetNumberOfElementsIndex])` directly.",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 172,
+        "endChar": 60
+      },
+      "revId": "bad821bcd4e4f5ae3ebd9f9cea9fbded19cc2010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05041eb8_009f7a62",
+        "filename": "test/mjsunit/harmony/regress/regress-crbug-1471048.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-09T23:50:53Z",
+      "side": 1,
+      "message": "The fix points to a simpler test case (subtracting an empty set from a non-empty set) instead of the one taken verbatim from the fuzzer. It\u0027d be nice to have a simpler test that shows the issue more clearly.",
+      "revId": "bad821bcd4e4f5ae3ebd9f9cea9fbded19cc2010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
