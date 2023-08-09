@@ -16,6 +16,23 @@
       "message": "PTAL, since you helped me fix the bug",
       "revId": "91b06886bf270f1eb56f53094b6390c3c1542266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c7d015_7ac90d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-08-09T11:08:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "91b06886bf270f1eb56f53094b6390c3c1542266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
