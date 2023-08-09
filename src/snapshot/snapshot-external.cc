@@ -37,6 +37,7 @@ void SetSnapshotFromFile(StartupData* snapshot_blob) {
 #endif
 }
 
+// static
 bool Snapshot::ShouldVerifyChecksum(const v8::StartupData* data) {
 #ifdef V8_TARGET_OS_ANDROID
   base::MutexGuard lock_guard(external_startup_data_mutex.Pointer());
@@ -53,6 +54,7 @@ bool Snapshot::ShouldVerifyChecksum(const v8::StartupData* data) {
 #endif
 }
 
+// static
 const v8::StartupData* Snapshot::DefaultSnapshotBlob() {
   base::MutexGuard lock_guard(external_startup_data_mutex.Pointer());
   return &external_startup_blob;
