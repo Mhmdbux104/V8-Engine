@@ -215,6 +215,9 @@ void V8::Initialize() {
     DISABLE_FLAG(trace_turbo);
     DISABLE_FLAG(trace_turbo_graph);
     DISABLE_FLAG(trace_turbo_scheduled);
+#ifdef V8_ENABLE_EXPENSIVE_TRACING
+    // If expensive tracing is disabled via a build flag, the following flags
+    // cannot be disabled.
     DISABLE_FLAG(trace_turbo_reduction);
     DISABLE_FLAG(trace_turbo_trimming);
     DISABLE_FLAG(trace_turbo_jt);
@@ -223,6 +226,7 @@ void V8::Initialize() {
     DISABLE_FLAG(trace_turbo_alloc);
     DISABLE_FLAG(trace_all_uses);
     DISABLE_FLAG(trace_representation);
+#endif
     DISABLE_FLAG(trace_turbo_stack_accesses);
   }
 
