@@ -334,14 +334,27 @@ void ScavengerCollector::CollectGarbage() {
     }
 
     std::vector<std::pair<ParallelWorkItem, MemoryChunk*>> memory_chunks;
-    OldGenerationMemoryChunkIterator::ForAll(
-        heap_, [&memory_chunks](MemoryChunk* chunk) {
-          if (chunk->slot_set<OLD_TO_NEW>() ||
-              chunk->typed_slot_set<OLD_TO_NEW>() ||
-              chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
-            memory_chunks.emplace_back(ParallelWorkItem{}, chunk);
-          }
-        });
+    // size_t chunk_count = 0;
+    // OldGenerationMemoryChunkIterator::ForAll(
+    //     heap_, [&](MemoryChunk* chunk) {
+    //       chunk_count++;
+    //       if (chunk->slot_set<OLD_TO_NEW>() ||
+    //           chunk->typed_slot_set<OLD_TO_NEW>() ||
+    //           chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
+    //         memory_chunks.emplace_back(ParallelWorkItem{}, chunk);
+    //       }
+    //     });
+    for (MemoryChunk* chunk : heap_->memory_chunks_with_slots) {
+      // chunk_count++;
+      if (chunk->slot_set<OLD_TO_NEW>() ||
+          chunk->typed_slot_set<OLD_TO_NEW>() ||
+          chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
+        // if (!chunk->InOldSpace()) continue;
+        memory_chunks.emplace_back(ParallelWorkItem{}, chunk);
+      }
+    }
+    //  std::cout << "chunk count: " << chunk_count << ", memory_chunks: " <<
+    //  memory_chunks.size() << " " << memory_chunks2.size() << "\n";
 
     RootScavengeVisitor root_scavenge_visitor(scavengers[kMainThreadId].get());
 

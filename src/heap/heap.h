@@ -202,6 +202,9 @@ class Heap final {
  public:
   enum class HeapGrowingMode { kSlow, kConservative, kMinimal, kDefault };
 
+  std::vector<MemoryChunk*> memory_chunks_with_slots;
+  base::Mutex memory_chunks_with_slots_mutex;
+
   enum HeapState {
     NOT_IN_GC,
     SCAVENGE,
@@ -2717,6 +2720,14 @@ class V8_NODISCARD CppClassNamesAsHeapObjectNameScope final {
  private:
   std::unique_ptr<cppgc::internal::ClassNameAsHeapObjectNameScope> scope_;
 };
+
+inline std::vector<MemoryChunk*>& memory_chunks_with_slots(Heap* heap) {
+  return heap->memory_chunks_with_slots;
+}
+
+inline base::Mutex* memory_chunks_with_slots_mutex(Heap* heap) {
+  return &heap->memory_chunks_with_slots_mutex;
+}
 
 }  // namespace internal
 }  // namespace v8
