@@ -34,6 +34,24 @@
       "parentUuid": "ee47d442_ed967d06",
       "revId": "374efe8008260a5b41673df37fe082ee96c12df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0a416d_1a8b51c8",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-09T14:56:57Z",
+      "side": 1,
+      "message": "Done: s/EXPENSIVE/SLOW/.\n\nRegarding which default to pick for the build flag: I am unsure about that. I agree that having to manually set a gn arg is a bit annoying, but at the same time it is also nice to keep V8 inside Chrome and outside of Chrome as similar as possible (e.g., because of other embedders, or because there are less surprises when debugging performance regressions). Regular Chrome users will get the binary savings regardless since that will be a non-debug build. If a V8 developer tries `--trace-turbo-alloc` without setting `v8_enable_slow_tracing \u003d true` first, one directly gets an error about an incompatible readonly flag, so I guess it\u0027s not too hard to discover/fix that either.",
+      "parentUuid": "23a5893e_72845c70",
+      "revId": "374efe8008260a5b41673df37fe082ee96c12df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
