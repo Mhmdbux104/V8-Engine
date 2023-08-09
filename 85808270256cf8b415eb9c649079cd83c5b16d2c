@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab84873_e41c5257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-09T12:11:46Z",
+      "side": 1,
+      "message": "frames.cc LGTM with nits, didn\u0027t look at the rest.",
+      "revId": "85808270256cf8b415eb9c649079cd83c5b16d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022350c4_cb8742db",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-09T12:11:46Z",
+      "side": 1,
+      "message": "nit: this is confusing to read, because there are two numbers in the previous sentence that it could be referring to. Maybe `s/If the number is odd, and/In that case, if/`?",
+      "range": {
+        "startLine": 1603,
+        "startChar": 57,
+        "endLine": 1603,
+        "endChar": 67
+      },
+      "revId": "85808270256cf8b415eb9c649079cd83c5b16d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b90358_66e8d007",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-09T12:11:46Z",
+      "side": 1,
+      "message": "nit: duplicate words",
+      "range": {
+        "startLine": 1604,
+        "startChar": 13,
+        "endLine": 1604,
+        "endChar": 20
+      },
+      "revId": "85808270256cf8b415eb9c649079cd83c5b16d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
