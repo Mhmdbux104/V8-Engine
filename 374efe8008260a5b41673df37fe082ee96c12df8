@@ -52,6 +52,24 @@
       "parentUuid": "23a5893e_72845c70",
       "revId": "374efe8008260a5b41673df37fe082ee96c12df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0372ffe_95cfaaa1",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-09T17:51:26Z",
+      "side": 1,
+      "message": "Ack, keeping `is_debug` as default makes sense.",
+      "parentUuid": "2b0a416d_1a8b51c8",
+      "revId": "374efe8008260a5b41673df37fe082ee96c12df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
