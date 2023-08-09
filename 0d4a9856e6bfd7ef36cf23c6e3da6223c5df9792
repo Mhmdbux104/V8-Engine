@@ -69,6 +69,24 @@
       "parentUuid": "67c5b1db_4d488d89",
       "revId": "0d4a9856e6bfd7ef36cf23c6e3da6223c5df9792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce303e80_0c738a07",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-09T14:04:27Z",
+      "side": 1,
+      "message": "As discussed offline, `zero` would be enough for both NaN and zero on x64, but this more generic code needs both comparisons. Let\u0027s think about how to make this more efficient on x64 in a followup.",
+      "parentUuid": "62467b7d_b9cccb42",
+      "revId": "0d4a9856e6bfd7ef36cf23c6e3da6223c5df9792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
