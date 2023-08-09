@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6139f3ee_3dcd0610",
+        "filename": "src/codegen/external-reference-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "Changed to InitIsolateIndependent.",
+      "parentUuid": "99c51ab3_fab8be9e",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b5855e_e197c78c",
@@ -117,6 +135,24 @@
       "writtenOn": "2023-08-08T11:33:13Z",
       "side": 1,
       "message": "So this happens also earlier in mksnapshot now. What would happen if setup-heap-internal were to create external references now? Would that be a problem or \"just work\"?",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64d18e2_44fcec02",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4492,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "SetupHeap/setup-heap-internal.cc is called after the extref table is fully initialized, so it\u0027s unaffected by this change.\n\nI think moving this isolate-independent init step up here is unproblematic, since the referenced addresses are \u0027isolate-independent\u0027 (\u003d mostly addresses of C functions).",
+      "parentUuid": "00b5855e_e197c78c",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddac665a_60a569e9",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "That\u0027s defined in objects-printer.cc. I\u0027ve moved this entire method impl there.",
+      "parentUuid": "4ee71dae_41a7d567",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce2cdf36_40e4b39d",
@@ -151,6 +205,24 @@
       "writtenOn": "2023-08-08T11:33:13Z",
       "side": 1,
       "message": "I find this kinda dangerous. so easy to get confused as to where the macro ends when adding more code here!\n\nJust remove the else, all cases return anyway. And add an empty line after the macro ends.",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edcfdb1f_a5e2dc97",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "Right in this case we can do a sequence of unchained if\u0027s, done. I didn\u0027t add the empty line since we don\u0027t do that anywhere else for this common macro-list pattern.",
+      "parentUuid": "ce2cdf36_40e4b39d",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +246,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "467c84fa_9300bd5e",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "Nah not really. I initially chose it for EncodedTagged_t to suggest similarity with primitive types (since it\u0027s a uint32_t underneath). If that\u0027s causing more confusion than clarity I can remove the suffix.",
+      "parentUuid": "e1c259e9_20e5b939",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60b79d0e_a4232694",
         "filename": "src/snapshot/read-only-serializer-deserializer.h",
         "patchSetId": 10
@@ -185,6 +275,24 @@
       "writtenOn": "2023-08-08T11:33:13Z",
       "side": 1,
       "message": "also assert it fits into the uint32_t?",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b7fb38_ecc97f95",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b79d0e_a4232694",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +314,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c182a2ce_c6f9dc97",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b40bfdd_e39488c1",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6f230d_a50cde4c",
@@ -223,6 +349,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ace2338_e2100024",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "Indeed I first had \u0027PostProcess\u0027 both here and in deserialization; but that felt strange as well. It makes sense if you approach it from the serialization perspective. We preprocess before serialization, and postprocess after deserialization.",
+      "parentUuid": "ab6f230d_a50cde4c",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69dab5a4_777784b2",
@@ -236,6 +380,24 @@
       "writtenOn": "2023-08-08T11:33:13Z",
       "side": 1,
       "message": "CHECK(ro::EncodedExternalReference_t::fromUint32(value).isValid()) ? (given a tbd \"isValid\" check).",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa1be5f_155a3a27",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T10:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69dab5a4_777784b2",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
