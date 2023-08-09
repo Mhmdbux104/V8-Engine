@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9f7bef_ce718658",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-09T14:24:24Z",
+      "side": 1,
+      "message": "Done. Yes, exactly, the `LocationAllocator` is shared.",
+      "parentUuid": "1b398c11_1191316b",
+      "range": {
+        "startLine": 2916,
+        "startChar": 33,
+        "endLine": 2918,
+        "endChar": 38
+      },
+      "revId": "85808270256cf8b415eb9c649079cd83c5b16d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "022350c4_cb8742db",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953e659d_e09c9ce6",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-09T14:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022350c4_cb8742db",
+      "range": {
+        "startLine": 1603,
+        "startChar": 57,
+        "endLine": 1603,
+        "endChar": 67
+      },
+      "revId": "85808270256cf8b415eb9c649079cd83c5b16d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3b90358_66e8d007",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-08-09T12:11:46Z",
       "side": 1,
       "message": "nit: duplicate words",
+      "range": {
+        "startLine": 1604,
+        "startChar": 13,
+        "endLine": 1604,
+        "endChar": 20
+      },
+      "revId": "85808270256cf8b415eb9c649079cd83c5b16d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c82c52_84683f8c",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-09T14:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b90358_66e8d007",
       "range": {
         "startLine": 1604,
         "startChar": 13,
