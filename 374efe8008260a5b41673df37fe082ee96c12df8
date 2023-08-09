@@ -16,6 +16,24 @@
       "message": "@all: Bike-shedding welcome. \nReasoning so far: The name should convey that this applies not just to the register allocator, but tracing elsewhere too. It should not confuse with Chrome tracing, hence `V8`. `EXPENSIVE` to make clear that we introduce the complexity of a build flag for performance reasons. I would prefer to keep `DEBUG` out of it in order to not wrongly associate this with debug/release builds (which this is independent of, except for the default).",
       "revId": "374efe8008260a5b41673df37fe082ee96c12df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a5893e_72845c70",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-09T13:42:16Z",
+      "side": 1,
+      "message": "I\u0027m OK with that name. Possibly s/EXPENSIVE/SLOW/ because it\u0027s shorter?\n\nI\u0027m wondering whether we should merge this flag into `v8_enable_debugging_features`, but I\u0027m unsure: some of the features enabled by that flag sound pretty heavyweight, so it might be useful to have tracing support without the rest of v8_enable_debugging_features.\n\nI find `!build_with_chromium` (e.g. on line 410) an interesting idea, probably or\u0027ed as `is_debug || !build_with_chromium`. That would give us the binary savings in Chrome without requiring V8 developers to manually add `v8_enable_expensive_tracing \u003d true` to their `args.gn`. WDYT?",
+      "parentUuid": "ee47d442_ed967d06",
+      "revId": "374efe8008260a5b41673df37fe082ee96c12df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

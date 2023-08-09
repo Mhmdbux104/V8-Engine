@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09b63ff_1b6dce5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-09T13:42:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "326c2b1fe134a40084f816dba4dbbd50ec5aa3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e860087_b8fdefb1",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-08-09T13:23:35Z",
       "side": 1,
       "message": "Alternatively, define a `DEFINE_EXPENSIVE_TRACING_BOOL` depending on `V8_ENABLE_EXPENSIVE_TRACING`, similar to `DEFINE_DEBUG_BOOL`. That should avoid some repetition.",
+      "revId": "326c2b1fe134a40084f816dba4dbbd50ec5aa3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8966fe7_a3117c08",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-09T13:42:16Z",
+      "side": 1,
+      "message": "+1, please avoid the repetition.",
+      "parentUuid": "6e860087_b8fdefb1",
       "revId": "326c2b1fe134a40084f816dba4dbbd50ec5aa3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
