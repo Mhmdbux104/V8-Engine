@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9965af8e_858d8e01",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-09T11:22:37Z",
+      "side": 1,
+      "message": "Ah yes, very good idea, thanks!",
+      "parentUuid": "54110da3_41169d04",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 28
+      },
+      "revId": "cb0369e374adfd3b84df20c17a8b58dbbe90a253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b3d5adf_eeedeaad",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I would expect internal pointers to still work (modulo GC), but I trust your intuition about what code behaves more like real exploits.",
       "parentUuid": "9267304b_396056d7",
+      "range": {
+        "startLine": 289,
+        "startChar": 19,
+        "endLine": 289,
+        "endChar": 36
+      },
+      "revId": "cb0369e374adfd3b84df20c17a8b58dbbe90a253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab428fc5_899f792f",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-09T11:22:37Z",
+      "side": 1,
+      "message": "I\u0027ve now implemented both (i.e. I\u0027ve added a `getObjectAt`) so that we can try both options and see which one works better.",
+      "parentUuid": "ace5803c_8a5f6b1d",
       "range": {
         "startLine": 289,
         "startChar": 19,
