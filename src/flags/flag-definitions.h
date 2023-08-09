@@ -129,12 +129,7 @@
 #define ENABLE_SPARKPLUG_BY_DEFAULT false
 #endif
 
-#if V8_ENABLE_MAGLEV && !defined(ANDROID)
-// Enable Maglev by default on desktop-only.
-#define ENABLE_MAGLEV_BY_DEFAULT true
-#else
 #define ENABLE_MAGLEV_BY_DEFAULT false
-#endif
 
 // Supported ARM configurations are:
 //  "armv6":       ARMv6 + VFPv2
