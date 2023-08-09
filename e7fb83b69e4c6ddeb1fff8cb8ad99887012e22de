@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84433ced_95038805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-08-09T01:15:03Z",
+      "side": 1,
+      "message": "What should I do about tests for this? As I said in my previous comment, no tests were added in the prior change which added this feature in the first place. Is there any particular reason tests were omitted before? Not sure what the policy is about exposing things in d8, but if we\u0027re fine exposing that there I could do that and write some mjsunit tests for it. Unclear what should and should not be exposed in d8 or if there should be any flag or something for that?\n\nIf you want tests for this let me know what you think that should look like and I\u0027ll see what I can do. Otherwise, is there anything else blocking this? Hoping to have this ready to land soon. 😊",
+      "revId": "e7fb83b69e4c6ddeb1fff8cb8ad99887012e22de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
