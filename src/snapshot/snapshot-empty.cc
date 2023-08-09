@@ -21,10 +21,14 @@ void ReadNatives() {}
 void DisposeNatives() {}
 #endif  // V8_USE_EXTERNAL_STARTUP_DATA
 
+// static
 const v8::StartupData* Snapshot::DefaultSnapshotBlob() { return nullptr; }
+// static
 bool Snapshot::ShouldVerifyChecksum(const v8::StartupData* data) {
   return false;
 }
+// static
+uint32_t Hash() { return 0UL; }
 
 }  // namespace internal
 }  // namespace v8
