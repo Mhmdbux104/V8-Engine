@@ -9,6 +9,7 @@
 #include "src/base/bits.h"
 #include "src/base/discriminated-union.h"
 #include "src/base/enum-set.h"
+#include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/small-vector.h"
@@ -1923,6 +1924,8 @@ class Node : public NodeBase {
 
   Node* NextNode() const { return next_; }
 
+  uint64_t value_number_seed() const { return 0; }
+
  protected:
   using NodeBase::NodeBase;
 
@@ -1945,6 +1948,8 @@ class ValueNode : public Node {
   using NextBitField = TaggedResultNeedsDecompressField::Next<T, size>;
 
  public:
+  uint64_t value_number = 0;
+
   ValueLocation& result() { return result_; }
   const ValueLocation& result() const { return result_; }
 
@@ -2343,6 +2348,8 @@ class Identity : public FixedInputValueNodeT<1, Identity> {
 
   explicit Identity(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   void VerifyInputs(MaglevGraphLabeller*) const {
     // Identity is valid for all input types.
   }
@@ -2367,6 +2374,10 @@ class UnaryWithFeedbackNode : public FixedInputValueNodeT<1, Derived> {
   static constexpr OpProperties kProperties = OpProperties::JSCall();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  uint64_t value_number_seed() const {
+    return base::hash_combine(Base::bitfield(), feedback_.index());
+  }
 
   static constexpr int kOperandIndex = 0;
   Input& operand_input() { return Node::input(kOperandIndex); }
@@ -2394,6 +2405,10 @@ class BinaryWithFeedbackNode : public FixedInputValueNodeT<2, Derived> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
+  uint64_t value_number_seed() const {
+    return base::hash_combine(Base::bitfield(), feedback_.index());
+  }
+
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
   Input& left_input() { return Node::input(kLeftIndex); }
@@ -2419,6 +2434,9 @@ class BinaryWithFeedbackNode : public FixedInputValueNodeT<2, Derived> {
    public:                                                            \
     Name(uint64_t bitfield, const compiler::FeedbackSource& feedback) \
         : Base(bitfield, feedback) {}                                 \
+    uint64_t value_number_seed() const {                              \
+      return base::hash_combine(Base::bitfield(), feedback_.index()); \
+    }                                                                 \
     int MaxCallStackArgs() const { return 0; }                        \
     void SetValueLocationConstraints();                               \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);      \
@@ -2446,6 +2464,10 @@ class Int32BinaryWithOverflowNode : public FixedInputValueNodeT<2, Derived> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kInt32};
 
+  uint64_t value_number_seed() const {
+    return base::hash_value(Base::bitfield());
+  }
+
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
   Input& left_input() { return Node::input(kLeftIndex); }
@@ -2463,6 +2485,9 @@ class Int32BinaryWithOverflowNode : public FixedInputValueNodeT<2, Derived> {
                                                                    \
    public:                                                         \
     explicit Name(uint64_t bitfield) : Base(bitfield) {}           \
+    uint64_t value_number_seed() const {                           \
+      return base::hash_value(bitfield());                         \
+    }                                                              \
     void SetValueLocationConstraints();                            \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);   \
     void PrintParams(std::ostream&, MaglevGraphLabeller*) const {} \
@@ -2486,6 +2511,10 @@ class Int32BinaryNode : public FixedInputValueNodeT<2, Derived> {
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kInt32};
+
+  uint64_t value_number_seed() const {
+    return base::hash_value(Base::bitfield());
+  }
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
@@ -2511,6 +2540,8 @@ class Int32BitwiseNot : public FixedInputValueNodeT<1, Int32BitwiseNot> {
  public:
   explicit Int32BitwiseNot(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
@@ -2532,6 +2563,10 @@ class Int32UnaryWithOverflowNode : public FixedInputValueNodeT<1, Derived> {
       OpProperties::EagerDeopt() | OpProperties::Int32();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
+
+  uint64_t value_number_seed() const {
+    return base::hash_value(Base::bitfield());
+  }
 
   static constexpr int kValueIndex = 0;
   Input& value_input() { return Node::input(kValueIndex); }
@@ -2555,6 +2590,8 @@ class Int32ShiftRightLogical
  public:
   explicit Int32ShiftRightLogical(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   // Unlike the other Int32 nodes, logical right shift returns a Uint32.
   static constexpr OpProperties kProperties = OpProperties::Uint32();
   static constexpr typename Base::InputTypes kInputTypes{
@@ -2576,6 +2613,10 @@ class Int32Compare : public FixedInputValueNodeT<2, Int32Compare> {
  public:
   explicit Int32Compare(uint64_t bitfield, Operation operation)
       : Base(OperationBitField::update(bitfield, operation)) {}
+
+  uint64_t value_number_seed() const {
+    return base::hash_combine(bitfield(), operation());
+  }
 
   static constexpr Base::InputTypes kInputTypes{ValueRepresentation::kInt32,
                                                 ValueRepresentation::kInt32};
@@ -2606,6 +2647,10 @@ class Float64BinaryNode : public FixedInputValueNodeT<2, Derived> {
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kHoleyFloat64, ValueRepresentation::kHoleyFloat64};
 
+  uint64_t value_number_seed() const {
+    return base::hash_value(Base::bitfield());
+  }
+
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
   Input& left_input() { return Node::input(kLeftIndex); }
@@ -2623,6 +2668,9 @@ class Float64BinaryNode : public FixedInputValueNodeT<2, Derived> {
                                                                    \
    public:                                                         \
     explicit Name(uint64_t bitfield) : Base(bitfield) {}           \
+    uint64_t value_number_seed() const {                           \
+      return base::hash_value(bitfield());                         \
+    }                                                              \
     int MaxCallStackArgs() const;                                  \
     void SetValueLocationConstraints();                            \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);   \
@@ -2638,6 +2686,10 @@ class Float64BinaryNodeWithCall : public FixedInputValueNodeT<2, Derived> {
       OpProperties::Float64() | OpProperties::Call();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kHoleyFloat64, ValueRepresentation::kHoleyFloat64};
+
+  uint64_t value_number_seed() const {
+    return base::hash_value(Base::bitfield());
+  }
 
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
@@ -2679,6 +2731,10 @@ class Float64Compare : public FixedInputValueNodeT<2, Float64Compare> {
   explicit Float64Compare(uint64_t bitfield, Operation operation)
       : Base(OperationBitField::update(bitfield, operation)) {}
 
+  uint64_t value_number_seed() const {
+    return base::hash_combine(bitfield(), operation());
+  }
+
   static constexpr Base::InputTypes kInputTypes{ValueRepresentation::kFloat64,
                                                 ValueRepresentation::kFloat64};
 
@@ -2704,6 +2760,8 @@ class Float64Negate : public FixedInputValueNodeT<1, Float64Negate> {
 
  public:
   explicit Float64Negate(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::Float64();
   static constexpr
@@ -2747,6 +2805,8 @@ class CheckInt32IsSmi : public FixedInputNodeT<1, CheckInt32IsSmi> {
  public:
   explicit CheckInt32IsSmi(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
@@ -2763,6 +2823,8 @@ class CheckUint32IsSmi : public FixedInputNodeT<1, CheckUint32IsSmi> {
 
  public:
   explicit CheckUint32IsSmi(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
@@ -2782,6 +2844,8 @@ class CheckHoleyFloat64IsSmi
  public:
   explicit CheckHoleyFloat64IsSmi(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
@@ -2798,6 +2862,8 @@ class CheckedSmiTagInt32 : public FixedInputValueNodeT<1, CheckedSmiTagInt32> {
 
  public:
   explicit CheckedSmiTagInt32(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::ConversionNode();
@@ -2818,6 +2884,8 @@ class CheckedSmiTagUint32
  public:
   explicit CheckedSmiTagUint32(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::ConversionNode();
   static constexpr
@@ -2836,6 +2904,8 @@ class UnsafeSmiTag : public FixedInputValueNodeT<1, UnsafeSmiTag> {
 
  public:
   explicit UnsafeSmiTag(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::ConversionNode();
 
@@ -2859,6 +2929,8 @@ class CheckedSmiUntag : public FixedInputValueNodeT<1, CheckedSmiUntag> {
 
  public:
   explicit CheckedSmiUntag(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
                                               OpProperties::Int32() |
@@ -2885,6 +2957,8 @@ class UnsafeSmiUntag : public FixedInputValueNodeT<1, UnsafeSmiUntag> {
  public:
   explicit UnsafeSmiUntag(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::Int32() | OpProperties::ConversionNode();
   static constexpr
@@ -2910,7 +2984,9 @@ class Int32Constant : public FixedInputValueNodeT<0, Int32Constant> {
   using OutputRegister = Register;
 
   explicit Int32Constant(uint64_t bitfield, int32_t value)
-      : Base(bitfield), value_(value) {}
+      : Base(bitfield), value_(value) {
+    value_number = base::hash_combine(opcode(), value_);
+  }
 
   static constexpr OpProperties kProperties = OpProperties::Int32();
 
@@ -2936,7 +3012,9 @@ class Float64Constant : public FixedInputValueNodeT<0, Float64Constant> {
   using OutputRegister = DoubleRegister;
 
   explicit Float64Constant(uint64_t bitfield, Float64 value)
-      : Base(bitfield), value_(value) {}
+      : Base(bitfield), value_(value) {
+    value_number = base::hash_combine(opcode(), value_.get_bits());
+  }
 
   static constexpr OpProperties kProperties = OpProperties::Float64();
 
@@ -2964,6 +3042,8 @@ class Int32ToUint8Clamped
  public:
   explicit Int32ToUint8Clamped(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
@@ -2981,6 +3061,8 @@ class Uint32ToUint8Clamped
 
  public:
   explicit Uint32ToUint8Clamped(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr
@@ -3000,6 +3082,8 @@ class Float64ToUint8Clamped
  public:
   explicit Float64ToUint8Clamped(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
@@ -3018,6 +3102,8 @@ class CheckedNumberToUint8Clamped
  public:
   explicit CheckedNumberToUint8Clamped(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::Int32();
   static constexpr
@@ -3035,6 +3121,8 @@ class Int32ToNumber : public FixedInputValueNodeT<1, Int32ToNumber> {
 
  public:
   explicit Int32ToNumber(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
                                               OpProperties::DeferredCall() |
@@ -3055,6 +3143,8 @@ class Uint32ToNumber : public FixedInputValueNodeT<1, Uint32ToNumber> {
 
  public:
   explicit Uint32ToNumber(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
                                               OpProperties::DeferredCall() |
@@ -3078,6 +3168,7 @@ class Float64ToTagged : public FixedInputValueNodeT<1, Float64ToTagged> {
   explicit Float64ToTagged(
       uint64_t bitfield, ConversionMode mode = ConversionMode::kCanonicalizeSmi)
       : Base(ConversionModeBitField::update(bitfield, mode)) {}
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kFloat64};
 
@@ -3093,7 +3184,7 @@ class Float64ToTagged : public FixedInputValueNodeT<1, Float64ToTagged> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
  private:
-  bool canonicalize_smi() {
+  bool canonicalize_smi() const {
     return ConversionModeBitField::decode(bitfield()) ==
            ConversionMode::kCanonicalizeSmi;
   }
@@ -3109,6 +3200,8 @@ class HoleyFloat64ToTagged
   explicit HoleyFloat64ToTagged(
       uint64_t bitfield, ConversionMode mode = ConversionMode::kCanonicalizeSmi)
       : Base(ConversionModeBitField::update(bitfield, mode)) {}
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
@@ -3137,6 +3230,8 @@ class CheckedSmiTagFloat64
 
  public:
   explicit CheckedSmiTagFloat64(uint64_t bitfield) : Base(bitfield) {}
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
@@ -3158,6 +3253,8 @@ class CheckedInt32ToUint32
  public:
   explicit CheckedInt32ToUint32(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties = OpProperties::Uint32() |
                                               OpProperties::ConversionNode() |
                                               OpProperties::EagerDeopt();
@@ -3177,6 +3274,8 @@ class CheckedUint32ToInt32
 
  public:
   explicit CheckedUint32ToInt32(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::Int32() |
                                               OpProperties::ConversionNode() |
@@ -3198,6 +3297,8 @@ class ChangeInt32ToFloat64
  public:
   explicit ChangeInt32ToFloat64(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::Float64() | OpProperties::ConversionNode();
   static constexpr
@@ -3217,6 +3318,8 @@ class ChangeUint32ToFloat64
  public:
   explicit ChangeUint32ToFloat64(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::Float64() | OpProperties::ConversionNode();
   static constexpr
@@ -3235,6 +3338,8 @@ class CheckedTruncateFloat64ToInt32
 
  public:
   explicit CheckedTruncateFloat64ToInt32(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
                                               OpProperties::Int32() |
@@ -3269,6 +3374,10 @@ class Float64Round : public FixedInputValueNodeT<1, Float64Round> {
   explicit Float64Round(uint64_t bitfield, Kind kind)
       : Base(bitfield), kind_(kind) {}
 
+  uint64_t value_number_seed() const {
+    return base::hash_combine(bitfield(), kind_);
+  }
+
   static constexpr OpProperties kProperties = OpProperties::Float64();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
@@ -3289,6 +3398,8 @@ class CheckedTruncateFloat64ToUint32
 
  public:
   explicit CheckedTruncateFloat64ToUint32(uint64_t bitfield) : Base(bitfield) {}
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
@@ -3309,6 +3420,10 @@ class CheckedTruncateFloat64ToUint32
                                                                    \
    public:                                                         \
     explicit name(uint64_t bitfield) : Base(bitfield) {}           \
+                                                                   \
+    uint64_t value_number_seed() const {                           \
+      return base::hash_value(bitfield());                         \
+    }                                                              \
                                                                    \
     static constexpr OpProperties kProperties = properties;        \
     static constexpr typename Base::InputTypes kInputTypes{        \
@@ -3339,6 +3454,8 @@ class CheckedNumberOrOddballToFloat64
       uint64_t bitfield, TaggedToFloat64ConversionType conversion_type)
       : Base(TaggedToFloat64ConversionTypeOffset::update(bitfield,
                                                          conversion_type)) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
                                               OpProperties::Float64() |
@@ -3371,6 +3488,8 @@ class UncheckedNumberOrOddballToFloat64
       : Base(TaggedToFloat64ConversionTypeOffset::update(bitfield,
                                                          conversion_type)) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::Float64() | OpProperties::ConversionNode();
   static constexpr
@@ -3398,6 +3517,8 @@ class CheckedHoleyFloat64ToFloat64
  public:
   explicit CheckedHoleyFloat64ToFloat64(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
                                               OpProperties::Float64() |
                                               OpProperties::ConversionNode();
@@ -3418,6 +3539,8 @@ class HoleyFloat64ToMaybeNanFloat64
 
  public:
   explicit HoleyFloat64ToMaybeNanFloat64(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::Float64();
   static constexpr
@@ -3440,6 +3563,8 @@ class TruncateNumberOrOddballToInt32
       uint64_t bitfield, TaggedToFloat64ConversionType conversion_type)
       : Base(TaggedToFloat64ConversionTypeOffset::update(bitfield,
                                                          conversion_type)) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties = OpProperties::Int32();
   static constexpr
@@ -3470,6 +3595,8 @@ class CheckedTruncateNumberOrOddballToInt32
       : Base(TaggedToFloat64ConversionTypeOffset::update(bitfield,
                                                          conversion_type)) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::Int32();
   static constexpr
@@ -3495,6 +3622,8 @@ class LogicalNot : public FixedInputValueNodeT<1, LogicalNot> {
 
  public:
   explicit LogicalNot(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -3532,6 +3661,8 @@ class ToBoolean : public FixedInputValueNodeT<1, ToBoolean> {
   explicit ToBoolean(uint64_t bitfield, CheckType check_type)
       : Base(CheckTypeBitField::update(bitfield, check_type)) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -3554,6 +3685,8 @@ class ToBooleanLogicalNot
   explicit ToBooleanLogicalNot(uint64_t bitfield, CheckType check_type)
       : Base(CheckTypeBitField::update(bitfield, check_type)) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -3573,6 +3706,8 @@ class StringEqual : public FixedInputValueNodeT<2, StringEqual> {
 
  public:
   explicit StringEqual(uint64_t bitfield) : Base(bitfield) {}
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::Call() | OpProperties::LazyDeopt();
 
@@ -3593,6 +3728,8 @@ class TaggedEqual : public FixedInputValueNodeT<2, TaggedEqual> {
 
  public:
   explicit TaggedEqual(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
@@ -3617,6 +3754,8 @@ class TaggedNotEqual : public FixedInputValueNodeT<2, TaggedNotEqual> {
  public:
   explicit TaggedNotEqual(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
@@ -3640,6 +3779,10 @@ class TestInstanceOf : public FixedInputValueNodeT<3, TestInstanceOf> {
  public:
   explicit TestInstanceOf(uint64_t bitfield, compiler::FeedbackSource feedback)
       : Base(bitfield), feedback_(feedback) {}
+
+  uint64_t value_number_seed() const {
+    return base::hash_combine(bitfield(), feedback_.index());
+  }
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties = OpProperties::JSCall();
@@ -3668,6 +3811,8 @@ class TestUndetectable : public FixedInputValueNodeT<1, TestUndetectable> {
   explicit TestUndetectable(uint64_t bitfield, CheckType check_type)
       : Base(CheckTypeBitField::update(bitfield, check_type)) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -3690,6 +3835,10 @@ class TestTypeOf : public FixedInputValueNodeT<1, TestTypeOf> {
                       interpreter::TestTypeOfFlags::LiteralFlag literal)
       : Base(bitfield), literal_(literal) {}
 
+  uint64_t value_number_seed() const {
+    return base::hash_combine(bitfield(), literal_);
+  }
+
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -3708,6 +3857,8 @@ class ToName : public FixedInputValueNodeT<2, ToName> {
 
  public:
   explicit ToName(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties = OpProperties::JSCall();
@@ -4028,6 +4179,8 @@ class NumberToString : public FixedInputValueNodeT<1, NumberToString> {
  public:
   explicit NumberToString(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::Call() | OpProperties::LazyDeopt();
   static constexpr
@@ -4106,7 +4259,9 @@ class SmiConstant : public FixedInputValueNodeT<0, SmiConstant> {
   using OutputRegister = Register;
 
   explicit SmiConstant(uint64_t bitfield, Tagged<Smi> value)
-      : Base(bitfield), value_(value) {}
+      : Base(bitfield), value_(value) {
+    value_number = base::hash_combine(opcode(), value_.value());
+  }
 
   Tagged<Smi> value() const { return value_; }
 
@@ -4185,7 +4340,9 @@ class Constant : public FixedInputValueNodeT<0, Constant> {
   using OutputRegister = Register;
 
   explicit Constant(uint64_t bitfield, compiler::HeapObjectRef object)
-      : Base(bitfield), object_(object) {}
+      : Base(bitfield), object_(object) {
+    value_number = base::hash_combine(opcode(), object_.hash_value());
+  }
 
   bool ToBoolean(LocalIsolate* local_isolate) const {
     return Object::BooleanValue(*object_.object(), local_isolate);
@@ -4217,7 +4374,9 @@ class RootConstant : public FixedInputValueNodeT<0, RootConstant> {
   using OutputRegister = Register;
 
   explicit RootConstant(uint64_t bitfield, RootIndex index)
-      : Base(bitfield), index_(index) {}
+      : Base(bitfield), index_(index) {
+    value_number = base::hash_combine(opcode(), static_cast<uint64_t>(index_));
+  }
 
   bool ToBoolean(LocalIsolate* local_isolate) const;
 
@@ -4507,6 +4666,13 @@ class CreateRegExpLiteral
                                const compiler::FeedbackSource& feedback,
                                int flags)
       : Base(bitfield), pattern_(pattern), feedback_(feedback), flags_(flags) {}
+
+  uint64_t value_number_seed() const {
+    return base::hash_combine(
+        bitfield(),
+        base::hash_combine(pattern_.hash_value(),
+                           base::hash_combine(feedback_.index(), flags_)));
+  }
 
   compiler::StringRef pattern() { return pattern_; }
   compiler::FeedbackSource feedback() const { return feedback_; }
@@ -5118,6 +5284,8 @@ class CheckedInternalizedString
     CHECK_EQ(properties().value_representation(), ValueRepresentation::kTagged);
   }
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::TaggedValue();
   static constexpr
@@ -5142,6 +5310,8 @@ class CheckedObjectToIndex
  public:
   explicit CheckedObjectToIndex(uint64_t bitfield, CheckType check_type)
       : Base(CheckTypeBitField::update(bitfield, check_type)) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::Int32() |
@@ -5232,6 +5402,8 @@ class BuiltinStringFromCharCode
  public:
   explicit BuiltinStringFromCharCode(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::CanAllocate() | OpProperties::DeferredCall();
   static constexpr
@@ -5260,6 +5432,10 @@ class BuiltinStringPrototypeCharCodeOrCodePointAt
   explicit BuiltinStringPrototypeCharCodeOrCodePointAt(uint64_t bitfield,
                                                        Mode mode)
       : Base(bitfield), mode_(mode) {}
+
+  uint64_t value_number_seed() const {
+    return base::hash_combine(bitfield(), mode_);
+  }
 
   static constexpr OpProperties kProperties =
       OpProperties::CanAllocate() | OpProperties::CanRead() |
@@ -6389,6 +6565,8 @@ class StringLength : public FixedInputValueNodeT<1, StringLength> {
  public:
   explicit StringLength(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   static constexpr OpProperties kProperties =
       OpProperties::CanRead() | OpProperties::Int32();
   static constexpr
@@ -6695,6 +6873,10 @@ class Phi : public ValueNodeT<Phi> {
         type_(NodeType::kUnknown),
         post_loop_type_(NodeType::kUnknown) {
     DCHECK_NOT_NULL(merge_state);
+  }
+
+  uint64_t value_number_seed() const {
+    return base::hash_combine(bitfield(), owner_.index());
   }
 
   interpreter::Register owner() const { return owner_; }
@@ -7462,6 +7644,8 @@ class CheckConstructResult
  public:
   explicit CheckConstructResult(uint64_t bitfield) : Base(bitfield) {}
 
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
+
   Input& construct_result_input() { return input(0); }
   Input& implicit_receiver_input() { return input(1); }
 
@@ -7480,6 +7664,8 @@ class CheckDerivedConstructResult
 
  public:
   explicit CheckDerivedConstructResult(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   Input& construct_result_input() { return input(0); }
 
@@ -7502,6 +7688,8 @@ class ConvertHoleToUndefined
 
  public:
   explicit ConvertHoleToUndefined(uint64_t bitfield) : Base(bitfield) {}
+
+  uint64_t value_number_seed() const { return base::hash_value(bitfield()); }
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
