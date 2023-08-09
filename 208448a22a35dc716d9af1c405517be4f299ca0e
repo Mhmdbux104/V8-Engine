@@ -264,6 +264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f96d15d4_c35b2f5e",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-09T11:57:55Z",
+      "side": 1,
+      "message": "Idk. I am myself a bit confused what the _t means.\n\nApparently POSIX claims it: https://stackoverflow.com/questions/231760/what-does-a-type-followed-by-t-underscore-t-represent/12727104#12727104\n\nAlso, the style guide says \"no underscores\": https://google.github.io/styleguide/cppguide.html#Type_Names",
+      "parentUuid": "467c84fa_9300bd5e",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60b79d0e_a4232694",
         "filename": "src/snapshot/read-only-serializer-deserializer.h",
         "patchSetId": 10
@@ -363,6 +381,24 @@
       "side": 1,
       "message": "Indeed I first had \u0027PostProcess\u0027 both here and in deserialization; but that felt strange as well. It makes sense if you approach it from the serialization perspective. We preprocess before serialization, and postprocess after deserialization.",
       "parentUuid": "ab6f230d_a50cde4c",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5166bc7e_33414a3b",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-09T11:57:55Z",
+      "side": 1,
+      "message": "Yes, after I understood what is going on I understood the name. But before that it was confusing me. Imho these should just be called ObjectSerializer and ObjectDeserializer.",
+      "parentUuid": "1ace2338_e2100024",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
