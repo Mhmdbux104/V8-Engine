@@ -227,6 +227,7 @@ SlotSet* MemoryChunk::AllocateSlotSet(RememberedSetType type) {
     new_slot_set = old_slot_set;
   }
   DCHECK_NOT_NULL(new_slot_set);
+  update_memory_chunks_with_slots();
   return new_slot_set;
 }
 
@@ -236,6 +237,7 @@ void MemoryChunk::ReleaseSlotSet(RememberedSetType type) {
     slot_set_[type] = nullptr;
     SlotSet::Delete(slot_set, buckets());
   }
+  update_memory_chunks_with_slots();
 }
 
 TypedSlotSet* MemoryChunk::AllocateTypedSlotSet(RememberedSetType type) {
@@ -246,6 +248,7 @@ TypedSlotSet* MemoryChunk::AllocateTypedSlotSet(RememberedSetType type) {
     delete typed_slot_set;
     typed_slot_set = old_value;
   }
+  update_memory_chunks_with_slots();
   DCHECK(typed_slot_set);
   return typed_slot_set;
 }
@@ -256,6 +259,7 @@ void MemoryChunk::ReleaseTypedSlotSet(RememberedSetType type) {
     typed_slot_set_[type] = nullptr;
     delete typed_slot_set;
   }
+  update_memory_chunks_with_slots();
 }
 
 bool MemoryChunk::ContainsAnySlots() const {

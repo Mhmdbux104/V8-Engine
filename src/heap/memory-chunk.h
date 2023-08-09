@@ -25,6 +25,10 @@ class Space;
 
 enum class MarkingMode { kNoMarking, kMinorMarking, kMajorMarking };
 
+class MemoryChunk;
+std::vector<MemoryChunk*>& memory_chunks_with_slots(Heap* heap);
+base::Mutex* memory_chunks_with_slots_mutex(Heap* heap);
+
 // MemoryChunk represents a memory region owned by a specific space.
 // It is divided into the header and the body. Chunk start is always
 // 1MB aligned. Start of the body is aligned so it can accommodate
@@ -143,7 +147,8 @@ class MemoryChunk : public BasicMemoryChunk {
     // Conditionally reset to nullptr (instead of e.g. using std::exchange) to
     // avoid data races when transitioning from nullptr to nullptr.
     if (slot_set) {
-      slot_set_[type] = nullptr;
+      set_slot_set<type, AccessMode::NON_ATOMIC>(nullptr);
+      // slot_set_[type] = nullptr;
     }
     return slot_set;
   }
@@ -154,7 +159,8 @@ class MemoryChunk : public BasicMemoryChunk {
     // Conditionally reset to nullptr (instead of e.g. using std::exchange) to
     // avoid data races when transitioning from nullptr to nullptr.
     if (typed_slot_set) {
-      typed_slot_set_[type] = nullptr;
+      set_slot_set<type, AccessMode::NON_ATOMIC>(nullptr);
+      // typed_slot_set_[type] = nullptr;
     }
     return typed_slot_set;
   }
@@ -284,9 +290,35 @@ class MemoryChunk : public BasicMemoryChunk {
   void set_slot_set(SlotSet* slot_set) {
     if (access_mode == AccessMode::ATOMIC) {
       base::AsAtomicPointer::Release_Store(&slot_set_[type], slot_set);
-      return;
+    } else {
+      slot_set_[type] = slot_set;
     }
-    slot_set_[type] = slot_set;
+    update_memory_chunks_with_slots();
+  }
+
+  bool has_slots() {
+    return slot_set<OLD_TO_NEW>() || typed_slot_set<OLD_TO_NEW>() ||
+           slot_set<OLD_TO_NEW_BACKGROUND>();
+  }
+
+  void update_memory_chunks_with_slots() {
+    base::LockGuard<base::Mutex> guard(memory_chunks_with_slots_mutex(heap_));
+    bool has_slots = this->has_slots();
+    if (index_in_memory_chunks_with_slots != -1 && !has_slots) {
+      DCHECK_NE(index_in_memory_chunks_with_slots, -1);
+      auto& v = memory_chunks_with_slots(heap_);
+      MemoryChunk* last = v.back();
+      last->index_in_memory_chunks_with_slots =
+          index_in_memory_chunks_with_slots;
+      v[index_in_memory_chunks_with_slots] = v.back();
+      v.pop_back();
+      index_in_memory_chunks_with_slots = -1;
+    } else if (index_in_memory_chunks_with_slots == -1 && has_slots) {
+      DCHECK_EQ(index_in_memory_chunks_with_slots, -1);
+      auto& v = memory_chunks_with_slots(heap_);
+      index_in_memory_chunks_with_slots = v.size();
+      v.push_back(this);
+    }
   }
 
   template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
@@ -294,9 +326,10 @@ class MemoryChunk : public BasicMemoryChunk {
     if (access_mode == AccessMode::ATOMIC) {
       base::AsAtomicPointer::Release_Store(&typed_slot_set_[type],
                                            typed_slot_set);
-      return;
+    } else {
+      typed_slot_set_[type] = typed_slot_set;
     }
-    typed_slot_set_[type] = typed_slot_set;
+    update_memory_chunks_with_slots();
   }
 
   // A single slot set for small pages (of size kPageSize) or an array of slot
@@ -318,6 +351,7 @@ class MemoryChunk : public BasicMemoryChunk {
   base::Mutex* mutex_;
   base::SharedMutex* shared_mutex_;
   base::Mutex* page_protection_change_mutex_;
+  intptr_t index_in_memory_chunks_with_slots = -1;
 
   std::atomic<ConcurrentSweepingState> concurrent_sweeping_{
       ConcurrentSweepingState::kDone};
