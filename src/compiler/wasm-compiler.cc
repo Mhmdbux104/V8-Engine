@@ -7001,6 +7001,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                                    target, value, context, frame_state)
                      : gasm_->Call(tagged_non_smi_to_int32_operator_.get(),
                                    target, value, context);
+    // For asm.js the error location can differ depending on whether an
+    // exception was thrown in imported JS code or an exception thrown in the
+    // ToNumber builtin when the result of the JS code. The source position
+    // allows asm.js to determine the correct error location. Source position 1
+    // encodes the call to ToNumber, source position 0 encodes the call to the
+    // imported JS code.
     SetSourcePosition(call, 1);
     gasm_->Goto(&done, call);
     gasm_->Bind(&done);
@@ -7914,6 +7920,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     }
     DCHECK_NOT_NULL(call);
 
+    // For asm.js the error location can differ depending on whether an
+    // exception was thrown in imported JS code or an exception thrown in the
+    // ToNumber builtin when the result of the JS code. The source position
+    // allows asm.js to determine the correct error location. Source position 1
+    // encodes the call to ToNumber, source position 0 encodes the call to the
+    // imported JS code.
     SetSourcePosition(call, 0);
 
     if (v8_flags.experimental_wasm_stack_switching) {
