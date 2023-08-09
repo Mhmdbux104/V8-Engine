@@ -280,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e1c7a6_ff237ae5",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T12:11:42Z",
+      "side": 1,
+      "message": "Yes good points, done.",
+      "parentUuid": "f96d15d4_c35b2f5e",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b79d0e_a4232694",
@@ -399,6 +417,24 @@
       "side": 1,
       "message": "Yes, after I understood what is going on I understood the name. But before that it was confusing me. Imho these should just be called ObjectSerializer and ObjectDeserializer.",
       "parentUuid": "1ace2338_e2100024",
+      "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a953c4e_337f43b0",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-09T12:11:42Z",
+      "side": 1,
+      "message": "Hm those names don\u0027t match my mental model. These classes don\u0027t (de)serialize, instead they pre/post-process before/after they are (de)serialized. Mind deferring this naming discussion? I\u0027ll keep the names for now and we can discuss more offline.",
+      "parentUuid": "5166bc7e_33414a3b",
       "revId": "208448a22a35dc716d9af1c405517be4f299ca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
