@@ -212,12 +212,13 @@ class BuiltinWasmWrapperConstants : public TypedFrameConstants {
   // be scanned by the GC.
   static constexpr int kGCScanSlotCountOffset =
       TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
-  // The number of parameters passed to this function.
-  static constexpr int kInParamCountOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
-  // The number of parameters according to the signature.
-  static constexpr int kParamCountOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
-  static constexpr int kSuspenderOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(3);
-  static constexpr int kFunctionDataOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(4);
+
+  static constexpr int kWrapperBufferOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+  static constexpr int kInstanceOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
+  static constexpr int kResultArrayOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(3);
+  static constexpr int kWrapperBufferObjectOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(4);
 };
 
 class ConstructFrameConstants : public TypedFrameConstants {
@@ -278,6 +279,10 @@ class JSToWasmWrapperConstants {
   static constexpr size_t kWrapperBufferCallTarget = 24;
   static constexpr size_t kWrapperBufferParamStart = 32;
   static constexpr size_t kWrapperBufferParamEnd = 40;
+  static constexpr size_t kWrapperBufferSuspenderPtr =
+      kWrapperBufferParamEnd + kSystemPointerSize;
+  static constexpr size_t kWrapperBufferObjectPtr =
+      kWrapperBufferSuspenderPtr + kSystemPointerSize;
 
   // Offsets into the wrapper buffer for values passed from the assembly builtin
   // to Torque.
@@ -290,7 +295,7 @@ class JSToWasmWrapperConstants {
 
   // Size of the wrapper buffer
   static constexpr int kWrapperBufferSize =
-      kWrapperBufferGPReturnRegister2 + kSystemPointerSize;
+      kWrapperBufferObjectPtr + kSystemPointerSize;
 };
 
 #endif  // V8_ENABLE_WEBASSEMBLY
