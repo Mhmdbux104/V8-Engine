@@ -181,10 +181,13 @@ void ClearDeadFallthroughRegisters(RegisterFrameState<RegisterT>& registers,
   }
 }
 
+#ifdef DEBUG
 bool IsDeadNodeToSkip(Node* node) {
   return node->Is<ValueNode>() && node->Cast<ValueNode>()->is_dead() &&
          !node->properties().is_required_when_unused();
 }
+#endif
+
 }  // namespace
 
 StraightForwardRegisterAllocator::StraightForwardRegisterAllocator(
@@ -452,10 +455,6 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
       // Firstly, make the phi live, and try to assign it to an input
       // location.
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this
-        // into a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         phi->SetNoSpill();
         TryAllocateToInput(phi);
       }
@@ -503,10 +502,6 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
       }
       // Secondly try to assign the phi to a free register.
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this into
-        // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         if (phi->result().operand().IsAllocated()) continue;
         if (phi->use_double_register()) {
           if (!double_registers_.UnblockedFreeIsEmpty()) {
@@ -537,10 +532,6 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
       }
       // Finally just use a stack slot.
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this into
-        // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         if (phi->result().operand().IsAllocated()) continue;
         AllocateSpillSlot(phi);
         // TODO(verwaest): Will this be used at all?
@@ -565,30 +556,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     node_it_ = block->nodes().begin();
     for (; node_it_ != block->nodes().end();) {
       Node* node = *node_it_;
-
-      if (IsDeadNodeToSkip(node)) {
-        // We remove unused pure nodes.
-        if (v8_flags.trace_maglev_regalloc) {
-          printing_visitor_->os()
-              << "Removing unused node "
-              << PrintNodeLabel(graph_labeller(), node) << "\n";
-        }
-
-        if (!node->Is<Identity>()) {
-          // Updating the uses of the inputs in order to free dead input
-          // registers. We don't do this for Identity nodes, because they were
-          // skipped during use marking, and their inputs are thus not aware
-          // that they were used by this node.
-          DCHECK(!node->properties().can_deopt());
-          node->ForAllInputsInRegallocAssignmentOrder(
-              [&](NodeBase::InputAllocationPolicy, Input* input) {
-                UpdateUse(input);
-              });
-        }
-
-        node_it_ = block->nodes().RemoveAt(node_it_);
-        continue;
-      }
+      DCHECK(!IsDeadNodeToSkip(node));
 
       AllocateNode(node);
       ++node_it_;
@@ -929,11 +897,6 @@ void StraightForwardRegisterAllocator::InitializeBranchTargetPhis(
   // state as the phi input.
   Phi::List* phis = target->phis();
   for (Phi* phi : *phis) {
-    // Ignore dead phis.
-    // TODO(leszeks): We should remove dead phis entirely and turn this into a
-    // DCHECK.
-    if (!phi->has_valid_live_range()) continue;
-
     Input& input = phi->input(predecessor_id);
     input.InjectLocation(input.node()->allocation());
   }
@@ -1500,15 +1463,10 @@ void StraightForwardRegisterAllocator::VerifyRegisterState() {
   for (BasicBlock* block : *graph_) {
     if (block->has_phi()) {
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this into
-        // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         ValidateValueNode(phi);
       }
     }
     for (Node* node : block->nodes()) {
-      if (IsDeadNodeToSkip(node)) continue;
       if (ValueNode* value_node = node->TryCast<ValueNode>()) {
         ValidateValueNode(value_node);
       }

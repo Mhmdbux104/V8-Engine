@@ -165,6 +165,85 @@ class MaxCallDepthProcessor {
   const MaglevCompilationUnit* last_seen_unit_ = nullptr;
 };
 
+class AnyUseMarkingProcessor {
+ public:
+  void PreProcessGraph(Graph* graph) {}
+  void PostProcessGraph(Graph* graph) {}
+  void PreProcessBasicBlock(BasicBlock* block) {}
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    if constexpr (IsValueNode(Node::opcode_of<NodeT>)) {
+      if constexpr (NodeT::kProperties.is_required_when_unused()) {
+        MarkUsed(node);
+      }
+      return ProcessResult::kContinue;
+    }
+
+    MarkInputs(node);
+    return ProcessResult::kContinue;
+  }
+
+ private:
+  void MarkUsed(ValueNode* node) {
+    DCHECK(!node->Is<Identity>());
+    if (node->is_used()) return;
+    node->set_is_used();
+    MarkInputs(node);
+  }
+  void MarkInputs(NodeBase* node) {
+    for (Input& input : *node) {
+      if (node->Is<Identity>()) {
+        input = Input(node->Cast<Identity>()->input(0).node());
+      }
+      MarkUsed(input.node());
+    }
+
+    if (node->properties().can_eager_deopt()) {
+      detail::DeepForEachInput(
+          node->eager_deopt_info(), [this](ValueNode*& node, InputLocation*) {
+            if (node->Is<Identity>()) {
+              node = node->Cast<Identity>()->input(0).node();
+            }
+            MarkUsed(node);
+          });
+    }
+    if (node->properties().can_lazy_deopt()) {
+      detail::DeepForEachInput(
+          node->lazy_deopt_info(), [this](ValueNode*& node, InputLocation*) {
+            if (node->Is<Identity>()) {
+              node = node->Cast<Identity>()->input(0).node();
+            }
+            MarkUsed(node);
+          });
+    }
+  }
+};
+
+class DeadNodeSweepingProcessor {
+ public:
+  void PreProcessGraph(Graph* graph) {}
+  void PostProcessGraph(Graph* graph) {}
+  void PreProcessBasicBlock(BasicBlock* block) {}
+
+  ProcessResult Process(NodeBase* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(ValueNode* node, const ProcessingState& state) {
+    if (!node->is_used()) {
+      // The UseMarkingProcessor will clear dead forward jump Phis eagerly, so
+      // the only dead phis that should remain are loop and exception phis.
+      DCHECK_IMPLIES(node->Is<Phi>(),
+                     node->Cast<Phi>()->is_loop_phi() ||
+                         node->Cast<Phi>()->is_exception_phi());
+      return ProcessResult::kRemove;
+    }
+    DCHECK(!node->Is<Identity>());
+    return ProcessResult::kContinue;
+  }
+};
+
 class UseMarkingProcessor {
  public:
   explicit UseMarkingProcessor(MaglevCompilationInfo* compilation_info)
@@ -235,6 +314,7 @@ class UseMarkingProcessor {
 
     if (target->has_phi()) {
       for (Phi* phi : *target->phis()) {
+        DCHECK(phi->is_used());
         ValueNode* input = phi->input(i).node();
         MarkUse(input, use, &phi->input(i), outer_loop_used_nodes);
       }
@@ -288,9 +368,20 @@ class UseMarkingProcessor {
     if (!target->has_phi()) return;
     uint32_t use = node->id();
     LoopUsedNodes* loop_used_nodes = GetCurrentLoopUsedNodes();
-    for (Phi* phi : *target->phis()) {
-      ValueNode* input = phi->input(i).node();
-      MarkUse(input, use, &phi->input(i), loop_used_nodes);
+    Phi::List& phis = *target->phis();
+    for (auto it = phis.begin(); it != phis.end();) {
+      Phi* phi = *it;
+      if (!phi->is_used()) {
+        // Skip unused phis -- we're processing phis out of order with the dead
+        // node sweeping processor, so we will still observe unused phis here.
+        // We can eagerly remove them while we're at it so that the dead node
+        // sweeping processor doesn't have to revisit them.
+        it = phis.RemoveAt(it);
+      } else {
+        ValueNode* input = phi->input(i).node();
+        MarkUse(input, use, &phi->input(i), loop_used_nodes);
+        ++it;
+      }
     }
   }
 
@@ -437,13 +528,33 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
 #endif
 
   {
+    // Post-hoc optimisation:
+    //   - Dead node marking
+    //   - Cleaning up identity nodes
+    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                 "V8.Maglev.DeadCodeMarking");
+    GraphMultiProcessor<AnyUseMarkingProcessor> processor;
+    processor.ProcessGraph(graph);
+  }
+
+#ifdef DEBUG
+  {
+    GraphProcessor<MaglevGraphVerifier> verifier(compilation_info);
+    verifier.ProcessGraph(graph);
+  }
+#endif
+
+  {
     // Preprocessing for register allocation and code gen:
+    //   - Remove dead nodes
     //   - Collect input/output location constraints
     //   - Find the maximum number of stack arguments passed to calls
     //   - Collect use information, for SSA liveness and next-use distance.
+    //   - Mark
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                  "V8.Maglev.NodeProcessing");
-    GraphMultiProcessor<ValueLocationConstraintProcessor, MaxCallDepthProcessor,
+    GraphMultiProcessor<DeadNodeSweepingProcessor,
+                        ValueLocationConstraintProcessor, MaxCallDepthProcessor,
                         UseMarkingProcessor, DecompressedUseMarkingProcessor>
         processor(UseMarkingProcessor{compilation_info});
     processor.ProcessGraph(graph);

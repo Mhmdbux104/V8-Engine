@@ -40,7 +40,7 @@ namespace maglev {
 //   // overloading as appropriate to group node processing.
 //   void Process(FooNode* node, const ProcessingState& state) {}
 //
-template <typename NodeProcessor, bool visit_identity_nodes = false>
+template <typename NodeProcessor>
 class GraphProcessor;
 
 enum class ProcessResult {
@@ -73,7 +73,7 @@ class ProcessingState {
   NodeIterator* node_it_;
 };
 
-template <typename NodeProcessor, bool visit_identity_nodes>
+template <typename NodeProcessor>
 class GraphProcessor {
  public:
   template <typename... Args>
@@ -85,34 +85,24 @@ class GraphProcessor {
 
     node_processor_.PreProcessGraph(graph);
 
-    for (const auto& [ref, constant] : graph->constants()) {
-      node_processor_.Process(constant, GetCurrentState());
-      USE(ref);
-    }
-    for (const auto& [index, constant] : graph->root()) {
-      node_processor_.Process(constant, GetCurrentState());
-      USE(index);
-    }
-    for (const auto& [index, constant] : graph->smi()) {
-      node_processor_.Process(constant, GetCurrentState());
-      USE(index);
-    }
-    for (const auto& [index, constant] : graph->tagged_index()) {
-      node_processor_.Process(constant, GetCurrentState());
-      USE(index);
-    }
-    for (const auto& [index, constant] : graph->int32()) {
-      node_processor_.Process(constant, GetCurrentState());
-      USE(index);
-    }
-    for (const auto& [index, constant] : graph->float64()) {
-      node_processor_.Process(constant, GetCurrentState());
-      USE(index);
-    }
-    for (const auto& [address, constant] : graph->external_references()) {
-      node_processor_.Process(constant, GetCurrentState());
-      USE(address);
-    }
+    auto process_constants = [&](auto& map) {
+      for (auto it = map.begin(); it != map.end();) {
+        ProcessResult result =
+            node_processor_.Process(it->second, GetCurrentState());
+        if (V8_UNLIKELY(result == ProcessResult::kRemove)) {
+          it = map.erase(it);
+        } else {
+          ++it;
+        }
+      }
+    };
+    process_constants(graph->constants());
+    process_constants(graph->root());
+    process_constants(graph->smi());
+    process_constants(graph->tagged_index());
+    process_constants(graph->int32());
+    process_constants(graph->float64());
+    process_constants(graph->external_references());
 
     for (block_it_ = graph->begin(); block_it_ != graph->end(); ++block_it_) {
       BasicBlock* block = *block_it_;
@@ -120,8 +110,16 @@ class GraphProcessor {
       node_processor_.PreProcessBasicBlock(block);
 
       if (block->has_phi()) {
-        for (Phi* phi : *block->phis()) {
-          node_processor_.Process(phi, GetCurrentState());
+        auto& phis = *block->phis();
+        for (auto it = phis.begin(); it != phis.end();) {
+          Phi* phi = *it;
+          ProcessResult result =
+              node_processor_.Process(phi, GetCurrentState());
+          if (V8_UNLIKELY(result == ProcessResult::kRemove)) {
+            it = phis.RemoveAt(it);
+          } else {
+            ++it;
+          }
         }
       }
 
@@ -152,13 +150,9 @@ class GraphProcessor {
 
   ProcessResult ProcessNodeBase(NodeBase* node, const ProcessingState& state) {
     switch (node->opcode()) {
-#define CASE(OPCODE)                                        \
-  case Opcode::k##OPCODE:                                   \
-    if constexpr (!visit_identity_nodes &&                  \
-                  Opcode::k##OPCODE == Opcode::kIdentity) { \
-      return ProcessResult::kContinue;                      \
-    }                                                       \
-    PreProcess(node->Cast<OPCODE>(), state);                \
+#define CASE(OPCODE)                         \
+  case Opcode::k##OPCODE:                    \
+    PreProcess(node->Cast<OPCODE>(), state); \
     return node_processor_.Process(node->Cast<OPCODE>(), state);
 
       NODE_BASE_LIST(CASE)

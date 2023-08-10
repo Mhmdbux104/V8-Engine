@@ -941,7 +941,7 @@ ProcessResult MaglevPrintingVisitor::Process(ControlNode* control_node,
 
 void PrintGraph(std::ostream& os, MaglevCompilationInfo* compilation_info,
                 Graph* const graph) {
-  GraphProcessor<MaglevPrintingVisitor, /*visit_identity_nodes*/ true> printer(
+  GraphProcessor<MaglevPrintingVisitor> printer(
       compilation_info->graph_labeller(), os);
   printer.ProcessGraph(graph);
 }
