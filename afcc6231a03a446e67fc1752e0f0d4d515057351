@@ -16,6 +16,24 @@
       "message": "Hi Andreas and Jakob,\n\nI just wanted to ask about wasm-to-js and its planned release dates.\nIs this related to the js-to-wasm wrapper and the work on enabling stack-switching (I\u0027ve already discussed it under this CL: crrev.com/c/4691285)\n\nIf it\u0027s a separate feature then are there due dates for 3rd party platforms to add support, or workaround will remain in place such as this block: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d1683\n\nThanks.",
       "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f9670f_af74bc9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-10T08:48:27Z",
+      "side": 1,
+      "message": "The generic wasm-to-js wrapper is not directly related to the work on stack switching.\nWe\u0027re planning to ship it soon, but we can keep the fallback around for a while; so there\u0027s no specific due date. Also, as you can see from this CL, we have designed the generic wrapper such that the per-platform work is minimal.\n\nMedium-term, we\u0027d like to remove the code to compile wrappers eagerly. We\u0027ll always keep the wrapper compilation code itself though, because the generic wrapper is only used initially, and is tiered up to compiled wrappers when it gets hot.",
+      "parentUuid": "86c88e47_0dbd53b7",
+      "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
