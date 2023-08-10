@@ -51,6 +51,24 @@
       "tag": "mailMessageId\u003d\u003cCAHNjccK0hSzptUT-_dsNo\u003dBsKsYqSTUAdD3c0hvAN5v5ORvHDA@mail.gmail.com\u003e",
       "revId": "a3adbfacfee6c0ac61b7bf4b8e2523cddd4efbc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cefd33b_14f20d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-10T15:10:29Z",
+      "side": 1,
+      "message": "Ok perfect! :)",
+      "parentUuid": "eeb47731_2daaf8fe",
+      "revId": "a3adbfacfee6c0ac61b7bf4b8e2523cddd4efbc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
