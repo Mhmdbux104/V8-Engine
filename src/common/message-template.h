@@ -75,6 +75,8 @@ namespace internal {
     "CallSite method % is unsupported inside ShadowRealms")                    \
   T(CallWrappedFunctionThrew, "WrappedFunction threw (%)")                     \
   T(CannotBeShared, "% cannot be shared")                                      \
+  T(CannotBeSharedStructPrototype,                                             \
+    "Shared struct prototypes must be null or a shared struct")                \
   T(CannotConvertToPrimitive, "Cannot convert object to primitive value")      \
   T(CannotPreventExt, "Cannot prevent extensions")                             \
   T(CannotFreeze, "Cannot freeze")                                             \
