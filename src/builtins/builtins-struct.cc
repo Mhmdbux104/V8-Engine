@@ -124,6 +124,7 @@ BUILTIN(SharedStructTypeConstructor) {
   DCHECK(v8_flags.shared_string_table);
 
   HandleScope scope(isolate);
+  ReadOnlyRoots roots(isolate);
   static const char method_name[] = "SharedStructType";
   auto* factory = isolate->factory();
 
@@ -148,7 +149,7 @@ BUILTIN(SharedStructTypeConstructor) {
     MAYBE_RETURN(CollectFieldsAndElements(isolate, property_names_arg,
                                           num_properties, &field_names_in_order,
                                           field_names_set, element_names),
-                 ReadOnlyRoots(isolate).exception());
+                 roots.exception());
 
     // Build the set of agent-local field names (if any).
     int num_agent_local_properties = 0;
@@ -169,7 +170,7 @@ BUILTIN(SharedStructTypeConstructor) {
                        isolate, agent_local_property_names_object,
                        num_agent_local_properties, nullptr,
                        agent_local_field_names_set, agent_local_element_names),
-                   ReadOnlyRoots(isolate).exception());
+                   roots.exception());
       if (!agent_local_element_names.empty()) {
         THROW_NEW_ERROR_RETURN_FAILURE(
             isolate,
@@ -213,12 +214,22 @@ BUILTIN(SharedStructTypeConstructor) {
         PropertyDetails details(PropertyKind::kData, SEALED,
                                 PropertyConstness::kMutable, 0);
         NumberDictionary::UncheckedAdd<Isolate, AllocationType::kSharedOld>(
-            isolate, elements_template, index,
-            ReadOnlyRoots(isolate).undefined_value_handle(), details);
+            isolate, elements_template, index, roots.undefined_value_handle(),
+            details);
       }
       elements_template->SetInitialNumberOfElements(nof_elements);
       DCHECK(elements_template->InAnySharedSpace());
     }
+  }
+
+  // Shared struct types may have either null or shared struct prototypes.
+  Handle<Object> prototype = args.atOrUndefined(isolate, 3);
+  if (IsUndefined(*prototype)) {
+    prototype = roots.null_value_handle();
+  }
+  if (!IsNull(*prototype) && !IsJSSharedStruct(*prototype)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kCannotBeSharedStructPrototype));
   }
 
   Handle<SharedFunctionInfo> info =
@@ -255,6 +266,11 @@ BUILTIN(SharedStructTypeConstructor) {
     instance_map->SetOutOfObjectUnusedPropertyFields(0);
   }
   constructor->set_prototype_or_initial_map(*instance_map, kReleaseStore);
+
+  if (IsJSSharedStruct(*prototype)) {
+    Map::SetPrototype(isolate, instance_map,
+                      Handle<JSSharedStruct>::cast(prototype));
+  }
 
   int num_elements = num_properties - num_fields;
   if (num_elements != 0) {
