@@ -250,6 +250,24 @@
       "parentUuid": "2c3dc7c9_729e0508",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9afc5e_d7b95879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-10T06:02:23Z",
+      "side": 1,
+      "message": "Hello hello!\nHope you are doing awesome so I did some homework It seems like the following things i found:\n\n- Seems like we can reduce the SIMD threshold to upto 32 beyond 32 not much of a improvement \n- The inlined call indeed improves performance but regresses performance for PACKED_ELEMENTS which seems weird maybe the code is inefficient or it is how it is?\n\n\nI used the following script to help:\n\n```js\nfunction generateArrayBench(type, arlen) {\n    const arr \u003d [];\n    switch (type) {\n        case \u0027PACKED_SMI_ELEMENTS\u0027:\n            for (let i \u003d 0; i \u003c arlen; i++) {\n                arr.push(i);\n            }\n            break;\n        case \u0027PACKED_DOUBLE_ELEMENTS\u0027:\n            for (let i \u003d 0; i \u003c arlen; i++) {\n                arr.push(i + 0.5);\n            }\n            break;\n        case \u0027PACKED_ELEMENTS\u0027:\n            for (let i \u003d 0; i \u003c arlen; i++) {\n                if (i%3 \u003d\u003d 0) {\n                    arr.push({key: i});\n                }\n                if (i%3 \u003d\u003d 1) {\n                    arr.push(i);\n                }\n                if (i%3 \u003d\u003d 2) {\n                    arr.push(`meow${i}`);\n                }\n            }\n            break;\n    }\n    let res;\n    const start \u003d performance.now();\n    for (let i \u003d 0; i \u003c 1e8; i++) {\n        res \u003d arr.includes(arr[i%arlen]);\n    }\n\n    const end \u003d performance.now();\n    print(`${type},${arlen},${end - start}`);\n    return {\n        arr,\n        res\n    };\n}\n\nprint(\"element_type,array_length,time\");\nfor (let i \u003d 5; i \u003c\u003d 100; i +\u003d 10) {\n    generateArrayBench(\u0027PACKED_SMI_ELEMENTS\u0027, i);\n}\nfor (let i \u003d 5; i \u003c\u003d 100; i +\u003d 10) {\n    generateArrayBench(\u0027PACKED_DOUBLE_ELEMENTS\u0027, i);\n}\nfor (let i \u003d 5; i \u003c\u003d 100; i +\u003d 10) {\n    generateArrayBench(\u0027PACKED_ELEMENTS\u0027, i);\n}\n```\nI made a sheet too just gather all the data in case you would want to take a look (I tried my best to visualise stuff but my google sheets skills is 0 :\u0027( ) https://docs.google.com/spreadsheets/d/1FbDTQ2jK4utOdIJj2hjg1m9G-JUSwpXpk-S-B8wBF4Q/edit?usp\u003dsharing\n\nThank you!\n\nRegards",
+      "parentUuid": "a87156cf_4c5d3ff8",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
