@@ -214,20 +214,8 @@ V8_INLINE bool YoungGenerationMarkingVisitor<marking_mode>::VisitObjectViaSlot(
 
   // Maps won't change in the atomic pause, so the map can be read without
   // atomics.
-  Map map;
-  map = Map::cast(*heap_object->map_slot());
-  const VisitorId visitor_id = map->visitor_id();
-  // Data-only objects don't require any body descriptor visitation at all and
-  // are always visited directly.
-  if (Map::ObjectFieldsFrom(visitor_id) == ObjectFields::kDataOnly) {
-    const int visited_size = heap_object->SizeFromMap(map);
-    IncrementLiveBytesCached(
-        MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
-        ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
-    return true;
-  }
+  Map map = Map::cast(*heap_object->map_slot());
   if constexpr (visitation_mode == ObjectVisitationMode::kVisitDirectly) {
-    // TODO(omerkatz): Why do I need `Parent::` here?
     const int visited_size = Parent::Visit(map, heap_object);
     if (visited_size) {
       IncrementLiveBytesCached(
