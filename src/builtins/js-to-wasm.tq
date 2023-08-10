@@ -14,6 +14,8 @@ extern runtime WasmCompileWrapper(NoContext, WasmExportedFunctionData): JSAny;
 namespace wasm {
 extern builtin NewGenericJSToWasmWrapper(
     RawPtr<intptr>, WasmInstanceObject, JSAny): JSAny;
+extern builtin NewWasmReturnPromiseOnSuspend(
+    RawPtr<intptr>, WasmInstanceObject, JSAny): JSAny;
 
 extern macro UniqueIntPtrConstant(constexpr intptr): intptr;
 
@@ -95,6 +97,10 @@ const kWrapperBufferParamEnd: constexpr intptr
 const kWrapperBufferStackReturnBufferStart: constexpr intptr
     generates 'JSToWasmWrapperConstants::kWrapperBufferStackReturnBufferStart'
     ;
+const kWrapperBufferSuspenderPtr: constexpr intptr
+    generates 'JSToWasmWrapperConstants::kWrapperBufferSuspenderPtr';
+const kWrapperBufferObjectPtr: constexpr intptr
+    generates 'JSToWasmWrapperConstants::kWrapperBufferObjectPtr';
 const kWrapperBufferFPReturnRegister1: constexpr intptr
     generates 'JSToWasmWrapperConstants::kWrapperBufferFPReturnRegister1';
 const kWrapperBufferFPReturnRegister2: constexpr intptr
@@ -420,16 +426,15 @@ macro JSToWasmObject(
       context, instanceOrUndefined, value, Convert<Smi>(targetType));
 }
 
-transitioning javascript builtin
-JSToWasmWrapper(
-    js-implicit context: NativeContext, receiver: JSAny,
-    target: JSFunction)(...arguments): JSAny {
+macro JSToWasmWrapperHelper(
+    context: NativeContext, _receiver: JSAny, target: JSFunction,
+    arguments: Arguments, switchStack: bool): never {
   const functionData = UnsafeCast<WasmExportedFunctionData>(
       target.shared_function_info.function_data);
 
   // Trigger a wrapper tier-up when this function got called often enough.
   functionData.wrapper_budget = functionData.wrapper_budget - 1;
-  if (functionData.wrapper_budget == 0) {
+  if (!switchStack && functionData.wrapper_budget == 0) {
     runtime::WasmCompileWrapper(kNoContext, functionData);
   }
 
@@ -533,9 +538,13 @@ JSToWasmWrapper(
   let locationAllocator = LocationAllocatorForParams(paramBuffer);
   let hasRefParam: bool = false;
 
+  let k: int32 = 0;
+  if (switchStack) {
+    k++;
+  }
   const items: Arguments = arguments;
-  for (let k: int32 = 0; k < paramCount; k++) {
-    const param = items[Convert<intptr>(k)];
+  for (let paramIndex: int32 = 0; paramIndex < paramCount; paramIndex++) {
+    const param = items[Convert<intptr>(paramIndex)];
     const paramType = *paramTypes.UncheckedAtIndex(Convert<intptr>(k));
     if (paramType == kWasmI32Type) {
       let toRef = locationAllocator.GetGPSlot();
@@ -576,12 +585,25 @@ JSToWasmWrapper(
       // primitive types are finished.
       hasRefParam = true;
     }
+    k++;
   }
+  let suspenderPtr: RawPtr = paramBuffer.GCUnsafeRawPtr();
   if (hasRefParam) {
     // Iterate over all parameters again and handle all those with ref types.
     const items: Arguments = arguments;
     let k: int32 = 0;
+    // For stack switching k and paramIndex diverges,
+    // because a suspender is not passed to wrapper as param.
+    let paramIndex: int32 = 0;
     locationAllocator.StartRefs();
+
+    if (switchStack) {
+      // Reserve slot for a suspender.
+      suspenderPtr = locationAllocator.GetGPSlot().GCUnsafeRawPtr();
+      // First param is suspender, so skip it in loop.
+      k++;
+    }
+
     // We are not using a `for` loop here because Torque does not support
     // `continue` in `for` loops.
     while (k < paramCount) {
@@ -589,14 +611,16 @@ JSToWasmWrapper(
       const paramKind = paramType & kValueTypeKindBitsMask;
       if (paramKind != ValueKind::kRef && paramKind != ValueKind::kRefNull) {
         k++;
+        paramIndex++;
         continue;
       }
-      const param = items[Convert<intptr>(k)];
+      const param = items[Convert<intptr>(paramIndex)];
       const convertedParam =
           JSToWasmObject(context, functionData.instance, paramType, param);
       let toRef = locationAllocator.GetGPSlot();
       *toRef = BitcastTaggedToWord(convertedParam);
       k++;
+      paramIndex++;
     }
   }
   const paramStart = paramBuffer.GCUnsafeRawPtr();
@@ -611,8 +635,21 @@ JSToWasmWrapper(
   // everything through registers. The stack area also contains slots for values
   // that get passed from `NewGenericJSToWasmWrapper` to
   // `JSToWasmHandleReturns`.
-  const wrapperBuffer = %RawDownCast<RawPtr<intptr>>(
-      StackSlotPtr(kWrapperBufferSize, torque_internal::SizeOf<intptr>()));
+  let wrapperBuffer: RawPtr<intptr>;
+  if (switchStack) {
+    const bufferSize =
+        Convert<intptr>(kWrapperBufferSize) * torque_internal::SizeOf<intptr>();
+    const array = AllocateByteArray(Convert<uintptr>(bufferSize));
+    const slice = &array.bytes;
+    wrapperBuffer = torque_internal::unsafe::NewReference<intptr>(
+                        slice.object, slice.offset)
+                        .GCUnsafeRawPtr();
+    *GetRefAt<RawPtr>(wrapperBuffer, kWrapperBufferObjectPtr) =
+        torque_internal::unsafe::GCUnsafeReferenceToRawPtr(array, 0);
+  } else {
+    wrapperBuffer = %RawDownCast<RawPtr<intptr>>(
+        StackSlotPtr(kWrapperBufferSize, torque_internal::SizeOf<intptr>()));
+  }
 
   *GetRefAt<int32>(wrapperBuffer, kWrapperBufferReturnCount) = returnCount;
   *GetRefAt<bool>(wrapperBuffer, kWrapperBufferRefReturnCount) = hasRefReturns;
@@ -623,12 +660,19 @@ JSToWasmWrapper(
   *GetRefAt<RawPtr<intptr>>(wrapperBuffer, kWrapperBufferParamStart) =
       paramStart;
   *GetRefAt<RawPtr>(wrapperBuffer, kWrapperBufferParamEnd) = paramEnd;
+  *GetRefAt<RawPtr>(wrapperBuffer, kWrapperBufferSuspenderPtr) = suspenderPtr;
 
   // Both `instance` and `resultArray` get passed separately as parameters to
   // make them GC-safe. They get passed over the stack so that they get scanned
   // by the GC as part of the outgoing parameters of this Torque builtin.
-  const result =
-      NewGenericJSToWasmWrapper(wrapperBuffer, instance, resultArray);
+  let result: JSAny;
+  if (switchStack) {
+    result =
+        NewWasmReturnPromiseOnSuspend(wrapperBuffer, instance, resultArray);
+  } else {
+    result = NewGenericJSToWasmWrapper(wrapperBuffer, instance, resultArray);
+  }
+
   // The normal return sequence of Torque-generated JavaScript builtins does not
   // consider the case where the caller may push additional "undefined"
   // parameters on the stack, and therefore does not generate code to pop these
@@ -645,6 +689,20 @@ JSToWasmWrapper(
   }
   // Also pop the receiver.
   PopAndReturn(popCount + 1, result);
+}
+
+transitioning javascript builtin
+JSToWasmWrapper(
+    js-implicit context: NativeContext, receiver: JSAny,
+    target: JSFunction)(...arguments): JSAny {
+  JSToWasmWrapperHelper(context, receiver, target, arguments, false);
+}
+
+transitioning javascript builtin
+WasmReturnPromiseOnSuspend(
+    js-implicit context: NativeContext, receiver: JSAny,
+    target: JSFunction)(...arguments): JSAny {
+  JSToWasmWrapperHelper(context, receiver, target, arguments, true);
 }
 
 macro WasmToJSObject(
