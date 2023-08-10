@@ -68,7 +68,8 @@ class JsonStringifier {
   }
 
   template <typename SrcChar, typename DestChar>
-  V8_INLINE void Append(SrcChar c) {
+  V8_INLINE void AppendUnsigned(SrcChar c) {
+    static_assert(std::is_unsigned<SrcChar>{}, "SrcChar must be unsigned");
     DCHECK_EQ(encoding_ == String::ONE_BYTE_ENCODING, sizeof(DestChar) == 1);
     if (sizeof(DestChar) == 1) {
       DCHECK_EQ(String::ONE_BYTE_ENCODING, encoding_);
@@ -78,6 +79,20 @@ class JsonStringifier {
       two_byte_ptr_[current_index_++] = c;
     }
     if V8_UNLIKELY (current_index_ == part_length_) Extend();
+  }
+
+  template <typename SrcChar, typename DestChar>
+  V8_INLINE void Append(
+      std::enable_if<!std::is_signed<SrcChar>::value, SrcChar>::type c) {
+    AppendUnsigned<SrcChar, DestChar>(c);
+  }
+
+  template <typename SrcChar, typename DestChar,
+            typename UnsignedSrcChar = std::make_unsigned<SrcChar>::type>
+  V8_INLINE void Append(
+      std::enable_if<std::is_signed<SrcChar>::value, SrcChar>::type c) {
+    UnsignedSrcChar unsigned_c = v8::base::bit_cast<UnsignedSrcChar>(c);
+    AppendUnsigned<UnsignedSrcChar, DestChar>(unsigned_c);
   }
 
   V8_INLINE void AppendCharacter(uint8_t c) {
