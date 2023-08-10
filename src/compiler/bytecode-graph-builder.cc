@@ -2127,6 +2127,11 @@ void BytecodeGraphBuilder::VisitSetKeyedProperty() {
   environment()->RecordAfterState(node, Environment::kAttachFrameState);
 }
 
+void BytecodeGraphBuilder::VisitSetEnumeratedKeyedProperty() {
+  // TODO(v8:14245): Utilize EnumCache once inline cache supports it.
+  VisitSetKeyedProperty();
+}
+
 void BytecodeGraphBuilder::VisitDefineKeyedOwnProperty() {
   PrepareEagerCheckpoint();
   Node* value = environment()->LookupAccumulator();

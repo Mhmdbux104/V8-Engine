@@ -971,6 +971,15 @@ void BaselineCompiler::VisitSetKeyedProperty() {
       IndexAsTagged(2));                // slot
 }
 
+void BaselineCompiler::VisitSetEnumeratedKeyedProperty() {
+  CallBuiltin<Builtin::kEnumeratedKeyedStoreICBaseline>(
+      RegisterOperand(0),               // object
+      RegisterOperand(1),               // key
+      kInterpreterAccumulatorRegister,  // value
+      IndexAsTagged(2),                 // slot
+      IndexAsTagged(3));                // for-in slot
+}
+
 void BaselineCompiler::VisitDefineKeyedOwnProperty() {
   CallBuiltin<Builtin::kDefineKeyedOwnICBaseline>(
       RegisterOperand(0),               // object

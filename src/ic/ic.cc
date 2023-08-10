@@ -100,6 +100,49 @@ const char* GetModifier(KeyedAccessStoreMode mode) {
   UNREACHABLE();
 }
 
+// void KeyedStoreIC_Miss(RuntimeArguments args, bool is_enumerated_key) {
+//   // Runtime functions don't follow the IC's calling convention.
+//   Handle<Object> value = args.at(0);
+//   Handle<TaggedIndex> slot = args.at<TaggedIndex>(1);
+//   Handle<HeapObject> maybe_vector = args.at<HeapObject>(2);
+//   Handle<Object> receiver = args.at(3);
+//   Handle<Object> key = args.at(4);
+//   FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot->value());
+
+//   // When the feedback vector is not valid the slot can only be of type
+//   // StoreKeyed. Storing in array literals falls back to
+//   // StoreInArrayLiterIC_Miss. This function is also used from store handlers
+//   // installed in feedback vectors. In such cases, we need to get the kind
+//   from
+//   // feedback vector slot since the handlers are used for both for StoreKeyed
+//   // and StoreInArrayLiteral kinds.
+//   FeedbackSlotKind kind = FeedbackSlotKind::kSetKeyedStrict;
+//   Handle<FeedbackVector> vector = Handle<FeedbackVector>();
+//   if (!IsUndefined(*maybe_vector, isolate)) {
+//     DCHECK(IsFeedbackVector(*maybe_vector));
+//     vector = Handle<FeedbackVector>::cast(maybe_vector);
+//     kind = vector->GetKind(vector_slot);
+//   }
+
+//   // The elements store stubs miss into this function, but they are shared by
+//   // different ICs.
+//   // TODO(v8:12548): refactor DefineKeyedOwnIC as a subclass of KeyedStoreIC,
+//   // which can be called here.
+//   if (IsKeyedStoreICKind(kind) || IsDefineKeyedOwnICKind(kind)) {
+//     KeyedStoreIC ic(isolate, vector, vector_slot, kind);
+//     ic.UpdateState(receiver, key);
+//     RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+//   } else {
+//     DCHECK(IsStoreInArrayLiteralICKind(kind));
+//     DCHECK(IsJSArray(*receiver));
+//     DCHECK(IsNumber(*key));
+//     StoreInArrayLiteralIC ic(isolate, vector, vector_slot);
+//     ic.UpdateState(receiver, key);
+//     RETURN_RESULT_OR_FAILURE(
+//         isolate, ic.Store(Handle<JSArray>::cast(receiver), key, value));
+//   }
+// }
+
 }  // namespace
 
 void IC::TraceIC(const char* type, Handle<Object> name) {
@@ -2466,10 +2509,12 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
   KeyType key_type = TryConvertKey(key, isolate(), &maybe_index, &maybe_name);
 
   if (key_type == kName) {
+    StoreOrigin store_origin = IsEnumeratedKey()
+                                   ? StoreOrigin::kMaybeEnumeratedKeyedFromCache
+                                   : StoreOrigin::kMaybeKeyed;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate(), store_handle,
-        StoreIC::Store(object, maybe_name, value, StoreOrigin::kMaybeKeyed),
-        Object);
+        StoreIC::Store(object, maybe_name, value, store_origin), Object);
     if (vector_needs_update()) {
       if (ConfigureVectorState(MEGAMORPHIC, key)) {
         set_slow_stub_reason("unhandled internalized string key");
@@ -2985,6 +3030,53 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
   // which can be called here.
   if (IsKeyedStoreICKind(kind) || IsDefineKeyedOwnICKind(kind)) {
     KeyedStoreIC ic(isolate, vector, vector_slot, kind);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+  } else {
+    DCHECK(IsStoreInArrayLiteralICKind(kind));
+    DCHECK(IsJSArray(*receiver));
+    DCHECK(IsNumber(*key));
+    StoreInArrayLiteralIC ic(isolate, vector, vector_slot);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(
+        isolate, ic.Store(Handle<JSArray>::cast(receiver), key, value));
+  }
+}
+
+RUNTIME_FUNCTION(Runtime_EnumeratedKeyedStoreIC_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(6, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> value = args.at(0);
+  Handle<TaggedIndex> slot = args.at<TaggedIndex>(1);
+  Handle<TaggedIndex> for_in_slot = args.at<TaggedIndex>(2);
+  Handle<HeapObject> maybe_vector = args.at<HeapObject>(3);
+  Handle<Object> receiver = args.at(4);
+  Handle<Object> key = args.at(5);
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot->value());
+  FeedbackSlot for_in_vector_slot =
+      FeedbackVector::ToSlot(for_in_slot->value());
+
+  // When the feedback vector is not valid the slot can only be of type
+  // StoreKeyed. Storing in array literals falls back to
+  // StoreInArrayLiterIC_Miss. This function is also used from store handlers
+  // installed in feedback vectors. In such cases, we need to get the kind from
+  // feedback vector slot since the handlers are used for both for StoreKeyed
+  // and StoreInArrayLiteral kinds.
+  FeedbackSlotKind kind = FeedbackSlotKind::kSetKeyedStrict;
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>();
+  if (!IsUndefined(*maybe_vector, isolate)) {
+    DCHECK(IsFeedbackVector(*maybe_vector));
+    vector = Handle<FeedbackVector>::cast(maybe_vector);
+    kind = vector->GetKind(vector_slot);
+  }
+
+  // The elements store stubs miss into this function, but they are shared by
+  // different ICs.
+  // TODO(v8:12548): refactor DefineKeyedOwnIC as a subclass of KeyedStoreIC,
+  // which can be called here.
+  if (IsKeyedStoreICKind(kind) || IsDefineKeyedOwnICKind(kind)) {
+    KeyedStoreIC ic(isolate, vector, vector_slot, kind, for_in_vector_slot);
     ic.UpdateState(receiver, key);
     RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
   } else {

@@ -197,7 +197,8 @@ bool Map::EquivalentToForNormalization(const Map other,
 bool Map::TooManyFastProperties(StoreOrigin store_origin) const {
   if (UnusedPropertyFields() != 0) return false;
   if (is_prototype_map()) return false;
-  if (store_origin == StoreOrigin::kNamed) {
+  if (store_origin == StoreOrigin::kNamed ||
+      store_origin == StoreOrigin::kMaybeEnumeratedKeyedFromCache) {
     int limit = std::max({kMaxFastProperties, GetInObjectProperties()});
     FieldCounts counts = GetFieldCounts();
     // Only count mutable fields so that objects with large numbers of

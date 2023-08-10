@@ -623,6 +623,21 @@ constexpr auto StoreWithVectorDescriptor::registers() {
 }
 
 // static
+constexpr auto EnumeratedKeyedStoreDescriptor::registers() {
+  return RegisterArray(
+      StoreDescriptor::ReceiverRegister(), StoreDescriptor::NameRegister(),
+      StoreDescriptor::ValueRegister(), StoreDescriptor::SlotRegister(),
+      ForInSlotRegister(), StoreWithVectorDescriptor::VectorRegister());
+}
+
+constexpr auto EnumeratedKeyedStoreBaselineDescriptor::registers() {
+  return RegisterArray(
+      StoreDescriptor::ReceiverRegister(), StoreDescriptor::NameRegister(),
+      StoreDescriptor::ValueRegister(), StoreDescriptor::SlotRegister(),
+      EnumeratedKeyedStoreDescriptor::ForInSlotRegister());
+}
+
+// static
 constexpr auto DefineKeyedOwnWithVectorDescriptor::registers() {
   return RegisterArray(StoreDescriptor::ReceiverRegister(),
                        StoreDescriptor::NameRegister(),
