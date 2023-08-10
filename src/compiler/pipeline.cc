@@ -3790,6 +3790,12 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
       pipeline.Run<turboshaft::Int64LoweringPhase>();
     }
 
+    // TODO(dmercadier): We shouldn't run this phase again but there is an issue
+    // in the recreate schedule. When the blocks are not ordered by id
+    // ascending, the phi inputs will be wrongly ordered in the recreated
+    // Turbofan graph.
+    pipeline.Run<turboshaft::WasmOptimizePhase>();
+
     auto [new_graph, new_schedule] =
         pipeline.Run<turboshaft::RecreateSchedulePhase>(&linkage);
     data.set_graph(new_graph);
