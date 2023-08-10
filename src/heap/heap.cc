@@ -71,6 +71,7 @@
 #include "src/heap/marking-barrier.h"
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/marking-state.h"
+#include "src/heap/memory-allocator.h"
 #include "src/heap/memory-balancer.h"
 #include "src/heap/memory-chunk-inl.h"
 #include "src/heap/memory-chunk-layout.h"
@@ -2317,7 +2318,10 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
 
-    memory_allocator()->unmapper()->EnsureUnmappingCompleted();
+    memory_allocator()->unmapper()->EnsureUnmappingCompleted(
+        ShouldReduceMemory()
+            ? MemoryAllocator::Unmapper::FreeMode::kFreePooled
+            : MemoryAllocator::Unmapper::FreeMode::kUncommitPooled);
   }
 
   base::Optional<SafepointScope> safepoint_scope;
