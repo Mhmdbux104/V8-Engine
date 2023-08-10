@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded22b92_c7027c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T08:13:48Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL at the failure in phi value ordering in recreate-schedule.cc. Please note that this CL currently fails on 32 bit platforms, probably only due to missing explicit truncations which I might investigate or wait for @nicohartmann@chromium.org \u0027s change to land.",
+      "revId": "bf2e6744069f9fe06d4b9fc7cd92abbdafca3442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35607d2a_3c5f11f2",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3793,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T08:13:48Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: Here is the empty phase you\u0027d want to remove.",
+      "range": {
+        "startLine": 3793,
+        "startChar": 7,
+        "endLine": 3793,
+        "endChar": 24
+      },
+      "revId": "bf2e6744069f9fe06d4b9fc7cd92abbdafca3442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
