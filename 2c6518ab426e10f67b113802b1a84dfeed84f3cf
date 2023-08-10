@@ -39,6 +39,30 @@
       },
       "revId": "2c6518ab426e10f67b113802b1a84dfeed84f3cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08395bf_5cc4366c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-10T12:52:36Z",
+      "side": 1,
+      "message": "As dicussed offline, we don\u0027t have that information when emitting that trace event and with our current support we would need to re-structure our internal logic for it.",
+      "parentUuid": "13df3569_7aa7059d",
+      "range": {
+        "startLine": 2360,
+        "startChar": 2,
+        "endLine": 2360,
+        "endChar": 15
+      },
+      "revId": "2c6518ab426e10f67b113802b1a84dfeed84f3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
