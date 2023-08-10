@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad8af34_dea67169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T17:05:06Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@dmercadier@chromium.org: Please component-review the `src/compiler` changes.",
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb36ff31_c80c9d31",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T17:05:06Z",
+      "side": 1,
+      "message": "Follow-up to https://chromium-review.googlesource.com/c/v8/v8/+/4769467/comment/7d9adbf5_33b11d69/ where I realized that `SmallVector` doesn\u0027t really have the same semantics as `std::vector` or any other `std` container type.",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace5d810_eac9f329",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T17:05:06Z",
+      "side": 1,
+      "message": "I\u0027m not really convinced that we technically need to differentiate between wasm-gc instructions and other ones but even just for readability it might help.",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de284cc3_a56aa220",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T17:05:06Z",
+      "side": 1,
+      "message": "This information is currently not used by anybody.\nRight now I\u0027m not planning to change that but I also don\u0027t want to lose this information when porting the graph builder, so this is maybe similar to the `OpEffects` that offer more details than currently used.",
+      "range": {
+        "startLine": 2455,
+        "startChar": 9,
+        "endLine": 2455,
+        "endChar": 21
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29190896_2363b72d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2488,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T17:05:06Z",
+      "side": 1,
+      "message": "This function is desperately waiting for the arrival of C++20, so it can be defaulted. 😊",
+      "range": {
+        "startLine": 2488,
+        "startChar": 9,
+        "endLine": 2488,
+        "endChar": 19
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c389cfb2_bffbdd53",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T17:05:06Z",
+      "side": 1,
+      "message": "To be removed in the next patch set.",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
