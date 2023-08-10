@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13ddad1_e3fabe79",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-10T13:17:28Z",
+      "side": 1,
+      "message": "do you want Smis to be valid objects too? and if not, what about heap numbers / other primitives? FWIW right now you\u0027ll get `isValidObject(1) -\u003e false` `isValidObject(1.1) -\u003e true`.",
+      "range": {
+        "startLine": 181,
+        "startChar": 33,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "21487d0fa246ed7058a13f1538d6110322d4749f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963a0d1d_605ca656",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-10T13:17:28Z",
+      "side": 1,
+      "message": "you may need to check `IsValidHeapObject(map)` first.",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "21487d0fa246ed7058a13f1538d6110322d4749f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
