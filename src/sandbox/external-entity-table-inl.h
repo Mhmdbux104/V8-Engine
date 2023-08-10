@@ -112,8 +112,10 @@ void ExternalEntityTable<Entry, size>::Initialize() {
 
   // Allocate the first segment of the table as read-only memory. This segment
   // will contain the null entry, which should always contain nullptr.
+  //
+  // TODO: Flip to kRead once initialized.
   auto first_segment = vas_->AllocatePages(
-      vas_->base(), kSegmentSize, kSegmentSize, PagePermissions::kRead);
+      vas_->base(), kSegmentSize, kSegmentSize, PagePermissions::kReadWrite);
   if (first_segment != vas_->base()) {
     V8::FatalProcessOutOfMemory(
         nullptr,
@@ -148,6 +150,46 @@ void ExternalEntityTable<Entry, size>::TearDownSpace(Space* space) {
   for (auto segment : space->segments_) {
     FreeTableSegment(segment);
   }
+  space->segments_.clear();
+}
+
+template <typename Entry, size_t size>
+void ExternalEntityTable<Entry, size>::AttachSpaceToReadOnlySegment(
+    Space* space) {
+  DCHECK(is_initialized());
+  DCHECK(space->BelongsTo(this));
+  FreelistHead freelist;
+  {
+    base::MutexGuard guard(&space->mutex_);
+    DCHECK_EQ(space->segments_.size(), 0);
+    static constexpr uint32_t kReadOnlySegmentOffset = 0;
+    freelist = Extend(space, Segment::At(kReadOnlySegmentOffset));
+  }
+
+  // Reserve the first entry as the 'nullptr entry'.
+  // TODO: Can't DCHECK because is_empty thinks offset 0 means 'empty'. Besides
+  // that, we could just call AllocateAndInitializeEntry
+  // DCHECK(!freelist.is_empty());
+  DCHECK_EQ(freelist.next(), 0);
+  DCHECK(space->Contains(freelist.next()));
+  Entry& null_entry = at(freelist.next());
+  uint32_t next_freelist_entry = null_entry.GetNextFreelistEntryIndex();
+  FreelistHead new_freelist(next_freelist_entry, freelist.length() - 1);
+  bool success = space->freelist_head_.compare_exchange_strong(
+      freelist, new_freelist, std::memory_order_relaxed);
+  CHECK(success);
+  null_entry.MakeExternalPointerEntry(kNullAddress, kExternalPointerNullTag);
+}
+
+template <typename Entry, size_t size>
+void ExternalEntityTable<Entry, size>::DetachSpaceFromReadOnlySegment(
+    Space* space) {
+  DCHECK(is_initialized());
+  DCHECK(space->BelongsTo(this));
+  // Remove the RO segment from the space's segment list without freeing it.
+  // The table itself manages the RO segment's lifecycle.
+  base::MutexGuard guard(&space->mutex_);
+  DCHECK_EQ(space->segments_.size(), 1);
   space->segments_.clear();
 }
 
@@ -251,8 +293,20 @@ ExternalEntityTable<Entry, size>::Extend(Space* space) {
 
   // Allocate the new segment.
   Segment segment = AllocateTableSegment();
+  return Extend(space, segment);
+}
+
+template <typename Entry, size_t size>
+typename ExternalEntityTable<Entry, size>::FreelistHead
+ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
+  // Freelist should be empty when calling this method.
+  DCHECK_EQ(space->freelist_length(), 0);
+  // The caller must lock the space's mutex before extending it.
+  space->mutex_.AssertHeld();
+
   space->segments_.insert(segment);
-  DCHECK_NE(segment.number(), 0);
+  // TODO
+  // DCHECK_NE(segment.number(), 0);
 
   // Refill the freelist with the entries in the newly allocated segment.
   uint32_t first = segment.first_entry();

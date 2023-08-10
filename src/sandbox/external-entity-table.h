@@ -237,6 +237,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // empty. It will then refill the freelist with all entries in the newly
   // allocated segment.
   FreelistHead Extend(Space* space);
+  FreelistHead Extend(Space* space, Segment segment);
 
   // Allocate a new segment in this table.
   //
@@ -270,6 +271,10 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
 
   // Deallocates all segments owned by the given space.
   void TearDownSpace(Space* space);
+
+  // TODO
+  void AttachSpaceToReadOnlySegment(Space* space);
+  void DetachSpaceFromReadOnlySegment(Space* space);
 
  private:
   // Required for Isolate::CheckIsolateLayout().

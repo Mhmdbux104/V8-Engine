@@ -5,6 +5,7 @@
 #include "src/sandbox/external-pointer-table.h"
 
 #include "src/execution/isolate.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/logging/counters.h"
 #include "src/sandbox/external-pointer-table-inl.h"
 
@@ -12,6 +13,15 @@
 
 namespace v8 {
 namespace internal {
+
+void ExternalPointerTable::SetUpFromReadOnlyArtifacts(
+    Space* read_only_space, const ReadOnlyArtifacts* artifacts) {
+  for (const auto& registry_entry : artifacts->external_pointer_registry()) {
+    ExternalPointerHandle handle = AllocateAndInitializeEntry(
+        read_only_space, registry_entry.value, registry_entry.tag);
+    CHECK_EQ(handle, registry_entry.handle);
+  }
+}
 
 uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
                                                Counters* counters) {
