@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f38ab2dd_f6722ea8",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-10T15:06:08Z",
+      "side": 1,
+      "message": "Yeah I think the masking already happens: the function uses `GetArgumentObjectPassedAsAddress`, which masks off any top bits, to essentially get a `HeapObject*` and then checks if that points into mapped memory and whether there\u0027s valid HeapObject at that address.",
+      "parentUuid": "35f2389f_cc2b72e5",
+      "range": {
+        "startLine": 181,
+        "startChar": 33,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "21487d0fa246ed7058a13f1538d6110322d4749f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "963a0d1d_605ca656",
         "filename": "src/sandbox/testing.cc",
         "patchSetId": 2
