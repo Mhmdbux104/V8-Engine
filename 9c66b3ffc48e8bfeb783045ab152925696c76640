@@ -105,6 +105,24 @@
       "parentUuid": "961ba73a_d2191b84",
       "revId": "9c66b3ffc48e8bfeb783045ab152925696c76640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4c57d0_effdf0eb",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-10T14:04:47Z",
+      "side": 1,
+      "message": "Good idea, I added the DCHECK.\n(and the crashes where because I forgot to pass a custom comparator to std::lower_bound, which was thus using pointers value for the comparison 😄)",
+      "parentUuid": "044a7e37_cf14a8fd",
+      "revId": "9c66b3ffc48e8bfeb783045ab152925696c76640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
