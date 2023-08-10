@@ -138,7 +138,7 @@ ControlNode* HighestPostDominatingHole(
 
 bool IsLiveAtTarget(ValueNode* node, ControlNode* source, BasicBlock* target) {
   DCHECK_NOT_NULL(node);
-  DCHECK(!node->is_dead());
+  DCHECK(!node->has_no_more_uses());
 
   // If we're looping, a value can only be live if it was live before the loop.
   if (target->control_node()->id() <= source->id()) {
@@ -181,10 +181,13 @@ void ClearDeadFallthroughRegisters(RegisterFrameState<RegisterT>& registers,
   }
 }
 
-bool IsDeadNodeToSkip(Node* node) {
-  return node->Is<ValueNode>() && node->Cast<ValueNode>()->is_dead() &&
+#ifdef DEBUG
+bool NodeIsSkippable(Node* node) {
+  return node->Is<ValueNode>() && node->Cast<ValueNode>()->has_no_more_uses() &&
          !node->properties().is_required_when_unused();
 }
+#endif
+
 }  // namespace
 
 StraightForwardRegisterAllocator::StraightForwardRegisterAllocator(
@@ -452,10 +455,6 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
       // Firstly, make the phi live, and try to assign it to an input
       // location.
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this
-        // into a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         phi->SetNoSpill();
         TryAllocateToInput(phi);
       }
@@ -468,7 +467,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
           DCHECK_EQ(phi->input_count(), 0);
           DCHECK(phi->is_exception_phi());
           if (phi->owner() == interpreter::Register::virtual_accumulator()) {
-            if (!phi->is_dead()) {
+            if (!phi->has_no_more_uses()) {
               phi->result().SetAllocated(ForceAllocate(kReturnRegister0, phi));
               if (v8_flags.trace_maglev_regalloc) {
                 printing_visitor_->Process(phi, ProcessingState(block_it_));
@@ -503,10 +502,6 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
       }
       // Secondly try to assign the phi to a free register.
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this into
-        // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         if (phi->result().operand().IsAllocated()) continue;
         if (phi->use_double_register()) {
           if (!double_registers_.UnblockedFreeIsEmpty()) {
@@ -537,10 +532,6 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
       }
       // Finally just use a stack slot.
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this into
-        // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         if (phi->result().operand().IsAllocated()) continue;
         AllocateSpillSlot(phi);
         // TODO(verwaest): Will this be used at all?
@@ -565,30 +556,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     node_it_ = block->nodes().begin();
     for (; node_it_ != block->nodes().end();) {
       Node* node = *node_it_;
-
-      if (IsDeadNodeToSkip(node)) {
-        // We remove unused pure nodes.
-        if (v8_flags.trace_maglev_regalloc) {
-          printing_visitor_->os()
-              << "Removing unused node "
-              << PrintNodeLabel(graph_labeller(), node) << "\n";
-        }
-
-        if (!node->Is<Identity>()) {
-          // Updating the uses of the inputs in order to free dead input
-          // registers. We don't do this for Identity nodes, because they were
-          // skipped during use marking, and their inputs are thus not aware
-          // that they were used by this node.
-          DCHECK(!node->properties().can_deopt());
-          node->ForAllInputsInRegallocAssignmentOrder(
-              [&](NodeBase::InputAllocationPolicy, Input* input) {
-                UpdateUse(input);
-              });
-        }
-
-        node_it_ = block->nodes().RemoveAt(node_it_);
-        continue;
-      }
+      DCHECK(!NodeIsSkippable(node));
 
       AllocateNode(node);
       ++node_it_;
@@ -612,12 +580,12 @@ void StraightForwardRegisterAllocator::UpdateUse(
         << "Using " << PrintNodeLabel(graph_labeller(), node) << "...\n";
   }
 
-  DCHECK(!node->is_dead());
+  DCHECK(!node->has_no_more_uses());
 
   // Update the next use.
-  node->set_next_use(input_location->next_use_id());
+  node->advance_next_use(input_location->next_use_id());
 
-  if (!node->is_dead()) return;
+  if (!node->has_no_more_uses()) return;
 
   if (v8_flags.trace_maglev_regalloc) {
     printing_visitor_->os()
@@ -862,7 +830,7 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
     DCHECK(node->has_register());
     FreeRegistersUsedBy(node);
     DCHECK(!node->has_register());
-    DCHECK(node->is_dead());
+    DCHECK(node->has_no_more_uses());
   }
 }
 
@@ -929,11 +897,6 @@ void StraightForwardRegisterAllocator::InitializeBranchTargetPhis(
   // state as the phi input.
   Phi::List* phis = target->phis();
   for (Phi* phi : *phis) {
-    // Ignore dead phis.
-    // TODO(leszeks): We should remove dead phis entirely and turn this into a
-    // DCHECK.
-    if (!phi->has_valid_live_range()) continue;
-
     Input& input = phi->input(predecessor_id);
     input.InjectLocation(input.node()->allocation());
   }
@@ -1355,7 +1318,7 @@ void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
   UpdateUse(&input);
   // Only need to mark the location as clobbered if the node wasn't already
   // killed by UpdateUse.
-  if (is_clobbered && !node->is_dead()) {
+  if (is_clobbered && !node->has_no_more_uses()) {
     MarkAsClobbered(node, location);
   }
   // Clobbered inputs should no longer be in the allocated location, as far as
@@ -1500,15 +1463,10 @@ void StraightForwardRegisterAllocator::VerifyRegisterState() {
   for (BasicBlock* block : *graph_) {
     if (block->has_phi()) {
       for (Phi* phi : *block->phis()) {
-        // Ignore dead phis.
-        // TODO(leszeks): We should remove dead phis entirely and turn this into
-        // a DCHECK.
-        if (!phi->has_valid_live_range()) continue;
         ValidateValueNode(phi);
       }
     }
     for (Node* node : block->nodes()) {
-      if (IsDeadNodeToSkip(node)) continue;
       if (ValueNode* value_node = node->TryCast<ValueNode>()) {
         ValidateValueNode(value_node);
       }
@@ -1627,7 +1585,7 @@ RegisterT StraightForwardRegisterAllocator::PickRegisterToFree(
       best = reg;
       break;
     }
-    int use = value->next_use();
+    int use = value->current_next_use();
     if (use > furthest_use) {
       furthest_use = use;
       best = reg;
@@ -2255,7 +2213,7 @@ void StraightForwardRegisterAllocator::MergeRegisterValues(ControlNode* control,
         // though).
         DCHECK_IMPLIES(
             !incoming->is_loadable() && !IsInRegister(target_state, incoming),
-            !IsForwardReachable(target, incoming->next_use(),
+            !IsForwardReachable(target, incoming->current_next_use(),
                                 incoming->live_range().end));
       }
 

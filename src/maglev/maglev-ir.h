@@ -845,7 +845,7 @@ class OpProperties {
   constexpr bool is_pure() const {
     return (bitfield_ & kPureMask) == kPureValue;
   }
-  constexpr bool is_required_when_unused() {
+  constexpr bool is_required_when_unused() const {
     if (is_conversion()) {
       // Calls in conversions are not counted as a side-effect as far as
       // is_required_when_unused is concerned, since they should always be to
@@ -1502,11 +1502,12 @@ class NodeBase : public ZoneObject {
   using NumDoubleTemporariesNeededField =
       NumTemporariesNeededField::Next<uint8_t, 1>;
   // Align input count to 32-bit.
-  using UnusedField = NumDoubleTemporariesNeededField::Next<uint8_t, 1>;
+  using UnusedField = NumDoubleTemporariesNeededField::Next<bool, 1>;
   using InputCountField = UnusedField::Next<size_t, 17>;
   static_assert(InputCountField::kShift == 32);
 
  protected:
+  using SingleSpareBitField = UnusedField;
   // Subclasses may use the remaining bitfield bits.
   template <class T, int size>
   using NextBitField = InputCountField::Next<T, size>;
@@ -1730,9 +1731,10 @@ class NodeBase : public ZoneObject {
   void set_bitfield(uint64_t new_bitfield) {
 #ifdef DEBUG
     // Make sure that all the base bitfield bits (all bits before the next
-    // bitfield start) are equal in the new value.s
+    // bitfield start, excluding any spare bits) are equal in the new value.
     const uint64_t base_bitfield_mask =
-        (uint64_t{1} << NextBitField<bool, 1>::kShift) - 1;
+        ((uint64_t{1} << NextBitField<bool, 1>::kShift) - 1) &
+        ~SingleSpareBitField::kMask;
     DCHECK_EQ(bitfield_ & base_bitfield_mask,
               new_bitfield & base_bitfield_mask);
 #endif
@@ -1937,9 +1939,11 @@ class Node : public NodeBase {
 // All non-control nodes with a result.
 class ValueNode : public Node {
  private:
+  using IsUsedField = NodeBase::SingleSpareBitField;
   using TaggedResultNeedsDecompressField = NextBitField<bool, 1>;
 
  protected:
+  using SingleSpareBitField = void;
   // Subclasses may use the remaining bitfield bits.
   template <class T, int size>
   using NextBitField = TaggedResultNeedsDecompressField::Next<T, size>;
@@ -1947,6 +1951,9 @@ class ValueNode : public Node {
  public:
   ValueLocation& result() { return result_; }
   const ValueLocation& result() const { return result_; }
+
+  bool is_used() const { return IsUsedField::decode(bitfield()); }
+  void set_is_used() { set_bitfield(IsUsedField::update(bitfield(), true)); }
 
   void SetHint(compiler::InstructionOperand hint);
 
@@ -2011,7 +2018,7 @@ class ValueNode : public Node {
     return spill_;
   }
 
-  void mark_use(NodeIdT id, InputLocation* input_location) {
+  void record_next_use(NodeIdT id, InputLocation* input_location) {
     DCHECK_EQ(state_, kLastUse);
     DCHECK_NE(id, kInvalidNodeId);
     DCHECK_LT(start_id(), id);
@@ -2029,14 +2036,13 @@ class ValueNode : public Node {
 
   bool has_valid_live_range() const { return end_id_ != 0; }
   LiveRange live_range() const { return {start_id(), end_id_}; }
-  NodeIdT next_use() const { return next_use_; }
+  NodeIdT current_next_use() const { return next_use_; }
 
   // The following metods should only be used during register allocation, to
   // mark the _current_ state of this Node according to the register allocator.
-  void set_next_use(NodeIdT use) { next_use_ = use; }
+  void advance_next_use(NodeIdT use) { next_use_ = use; }
 
-  // A node is dead once it has no more upcoming uses.
-  bool is_dead() const { return next_use_ == kInvalidNodeId; }
+  bool has_no_more_uses() const { return next_use_ == kInvalidNodeId; }
 
   constexpr bool use_double_register() const {
     return IsDoubleRepresentation(properties().value_representation());
