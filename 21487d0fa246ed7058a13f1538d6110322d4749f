@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a300d4a_71888188",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-10T14:24:05Z",
+      "side": 1,
+      "message": "So this API has to be invoked with an address, i.e. `Sandbox.isValidObjectAt(0x414140)` (or some argument that converts to a uint32_t, basically). The API should only return true if there\u0027s a HeapObject at that address (so that you can then e.g. do `getObjectAt`). It should return `false` if there is a Smi at that address.\nSo I think it behaves correctly right now. I guess we could call it `isValidHeapObjectAt`, but OTOH then we should probably also change the name of the other methods, e.g. `getHeapObjectAt`, `getSizeOfHeapObjectAt`, etc. and I think at least for those its unnecessarily verbose.",
+      "parentUuid": "f13ddad1_e3fabe79",
+      "range": {
+        "startLine": 181,
+        "startChar": 33,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "21487d0fa246ed7058a13f1538d6110322d4749f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "963a0d1d_605ca656",
         "filename": "src/sandbox/testing.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-10T13:17:28Z",
       "side": 1,
       "message": "you may need to check `IsValidHeapObject(map)` first.",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "21487d0fa246ed7058a13f1538d6110322d4749f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35f34e1_7600bf29",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-10T14:24:05Z",
+      "side": 1,
+      "message": "Ah yes, very good point, thanks!\nI think I really only need the `IsOutsideAllocatedSpace` here and above, the `IsValidHeapObject` doesn\u0027t add anything because it essentially just checks that the MemoryChunk containing the object is part of one of the Spaces associated with this heap. But I don\u0027t really care about that, `IsOutsideAllocatedSpace` in combination with the map test should be enough.",
+      "parentUuid": "963a0d1d_605ca656",
       "range": {
         "startLine": 184,
         "startChar": 17,
