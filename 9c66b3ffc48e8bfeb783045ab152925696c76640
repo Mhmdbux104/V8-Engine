@@ -69,6 +69,24 @@
       "parentUuid": "f7eca6d7_54ad878c",
       "revId": "9c66b3ffc48e8bfeb783045ab152925696c76640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961ba73a_d2191b84",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-10T13:00:02Z",
+      "side": 1,
+      "message": "I don\u0027t think the problem is that there is a `nullptr` in the inputs but that the index is somehow off (at least other issues point to that) and this leads to reading a out of bounds read of `nullptr` (in release)?\n\nPS: I\u0027m not against adding such a DCHECK.",
+      "parentUuid": "e8503684_3d0899fe",
+      "revId": "9c66b3ffc48e8bfeb783045ab152925696c76640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
