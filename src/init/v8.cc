@@ -255,6 +255,7 @@ void V8::Initialize() {
 
 #if defined(V8_CODE_POINTER_SANDBOXING)
   GetProcessWideCodePointerTable()->Initialize();
+  GetProcessWideCodePointerTable()->SealReadOnlySegment();
 #endif
 #endif
 
