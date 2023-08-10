@@ -2610,12 +2610,15 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadPropertyWithEnumeratedKey(
   Node* enum_indices = effect = graph()->NewNode(
       simplified()->LoadField(AccessBuilder::ForEnumCacheIndices()), enum_cache,
       effect, control);
+  Node* enum_keys = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForEnumCacheKeys()), enum_cache,
+      effect, control);
 
-  // Ensure that the {enum_indices} are valid.
-  Node* check = graph()->NewNode(
-      simplified()->BooleanNot(),
-      graph()->NewNode(simplified()->ReferenceEqual(), enum_indices,
-                       jsgraph()->EmptyFixedArrayConstant()));
+  // Ensure that we still have the same enum cache. We should probably compare
+  // `enum_cache`, but we just happen to have `enum_keys` from the `JSForInNext`
+  // node, so that works too.
+  Node* check = graph()->NewNode(simplified()->ReferenceEqual(), enum_keys,
+                                 name.cache_array());
   effect = graph()->NewNode(
       simplified()->CheckIf(DeoptimizeReason::kWrongEnumIndices), check, effect,
       control);
