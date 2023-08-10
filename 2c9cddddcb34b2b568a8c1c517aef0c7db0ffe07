@@ -16,6 +16,64 @@
       "message": "Hi Thibaud/Nico, PTAL, Thanks!",
       "revId": "2c9cddddcb34b2b568a8c1c517aef0c7db0ffe07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5df1f37_9aebc015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-10T15:25:34Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "parentUuid": "aa5d5cfc_5bf77257",
+      "revId": "2c9cddddcb34b2b568a8c1c517aef0c7db0ffe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2459a616_12507a8f",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-10T15:25:34Z",
+      "side": 1,
+      "message": "This seems trivially true since imm8 is a `uint8_t`?",
+      "revId": "2c9cddddcb34b2b568a8c1c517aef0c7db0ffe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fa1cbc_62914e49",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-10T15:25:34Z",
+      "side": 1,
+      "message": "`we don\u0027t care about the immediate value` (missing word).",
+      "range": {
+        "startLine": 270,
+        "startChar": 20,
+        "endLine": 270,
+        "endChar": 53
+      },
+      "revId": "2c9cddddcb34b2b568a8c1c517aef0c7db0ffe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
