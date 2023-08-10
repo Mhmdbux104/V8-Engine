@@ -294,7 +294,7 @@ constexpr bool RegisterRepresentation::AllowImplicitRepresentationChangeTo(
       // always produce explicit truncations.
       // We allow implicit 64- to 32-bit truncation.
       if (*this == RegisterRepresentation::Word64()) {
-        return true;
+        return false;
       }
       // We allow implicit tagged -> untagged conversions.
       // Even without pointer compression, we use `Word32And` for Smi-checks on
