@@ -39,6 +39,30 @@
       },
       "revId": "571883d4eca034317dd3f9702b537582fe04396c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e712c164_4aebbc63",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-10T14:54:09Z",
+      "side": 1,
+      "message": "Since I currently allocate at most on of this per register allocation phase, the memory saving would be negligible, but have more branches on insert and erase, so I would assume that\u0027s not worth it?",
+      "parentUuid": "d96ca42c_52f082a3",
+      "range": {
+        "startLine": 1616,
+        "startChar": 2,
+        "endLine": 1616,
+        "endChar": 12
+      },
+      "revId": "571883d4eca034317dd3f9702b537582fe04396c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
