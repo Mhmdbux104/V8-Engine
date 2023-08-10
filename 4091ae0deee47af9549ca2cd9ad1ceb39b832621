@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ece63c2_b67a268a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T15:10:40Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot!",
+      "revId": "4091ae0deee47af9549ca2cd9ad1ceb39b832621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9adbf5_33b11d69",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-10T15:10:40Z",
+      "side": 1,
+      "message": "Why doesn\u0027t `SmallVector` do this? \nThis is somewhat a weird design decision for a container type having size, capacity and a \"some elements may actually be uninitiialized\". :/\nAnyways, unrelated to this CL.",
+      "range": {
+        "startLine": 1147,
+        "startChar": 4,
+        "endLine": 1147,
+        "endChar": 53
+      },
+      "revId": "4091ae0deee47af9549ca2cd9ad1ceb39b832621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
