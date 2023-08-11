@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e900dd68_1ab0ddfd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-11T09:56:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0ba0146_523f664c",
+      "range": {
+        "startLine": 3198,
+        "startChar": 51,
+        "endLine": 3199,
+        "endChar": 17
+      },
+      "revId": "eb743af187144b0edd2ec8d84616e9883282f3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "922892b8_5fe4673b",
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "I think unfortunately not. this is what bit me here. Because the two maps can have a different GetInObjectPropertiesStartInWords.",
       "parentUuid": "922892b8_5fe4673b",
+      "range": {
+        "startLine": 3204,
+        "startChar": 6,
+        "endLine": 3204,
+        "endChar": 29
+      },
+      "revId": "eb743af187144b0edd2ec8d84616e9883282f3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a266490_2d665737",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3204,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-11T09:56:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d1fa4843_18a74e9b",
       "range": {
         "startLine": 3204,
         "startChar": 6,
