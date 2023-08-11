@@ -50,6 +50,24 @@
       "message": "LGTM.\n\nQuestion: where `sigaltstack` is used, are provisions made to register an alternate stack per thread, and if so, to clean up any allocated memory on thread destruction?",
       "revId": "bee8c81f428943b85621109aeebab9b52a66db28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa982998_6ffe4cfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-11T14:42:43Z",
+      "side": 1,
+      "message": "Thanks! So right now I think we would just reuse the alternate stack installed by Asan (if any) and trust that Asan sets things up correctly (or whoever else registered an alternate stack).\n\nWe do also have a special build now that registers an alternate stack (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/testing.cc;l\u003d489;drc\u003d3409e1d19ed484cef48e09f48f6d6f7b3a25a3c1), but only for the main thread (which is then never deallocated). This is probably good enough since its only used for fuzzing a very specific attack-surface/bug type. It is a good point though, I\u0027ll add a comment to that code to note that we\u0027d have to do further work if we ever need this on background threads.",
+      "parentUuid": "17b561d7_6a728a83",
+      "revId": "bee8c81f428943b85621109aeebab9b52a66db28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
