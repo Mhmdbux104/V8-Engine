@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c64cb17_8e37f0b1",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-08-11T04:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2459a616_12507a8f",
+      "revId": "2c9cddddcb34b2b568a8c1c517aef0c7db0ffe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67fa1cbc_62914e49",
@@ -66,6 +84,30 @@
       "writtenOn": "2023-08-10T15:25:34Z",
       "side": 1,
       "message": "`we don\u0027t care about the immediate value` (missing word).",
+      "range": {
+        "startLine": 270,
+        "startChar": 20,
+        "endLine": 270,
+        "endChar": 53
+      },
+      "revId": "2c9cddddcb34b2b568a8c1c517aef0c7db0ffe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75718c56_d314ac77",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-08-11T04:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67fa1cbc_62914e49",
       "range": {
         "startLine": 270,
         "startChar": 20,
