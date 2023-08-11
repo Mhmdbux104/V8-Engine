@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "409aa479_8e961614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-11T09:51:52Z",
+      "side": 1,
+      "message": "well, as I managed to not count them properly seems fitting...",
+      "parentUuid": "20cbeee5_e3a389c3",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "eb743af187144b0edd2ec8d84616e9883282f3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "60063fcc_cc15c828",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb0b2a3_f3ebdafc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-11T09:51:52Z",
+      "side": 1,
+      "message": "ugh, this had too many iterations. gonna remove it here.",
+      "parentUuid": "d96d9c9a_d80b1159",
+      "range": {
+        "startLine": 3193,
+        "startChar": 6,
+        "endLine": 3193,
+        "endChar": 63
+      },
+      "revId": "eb743af187144b0edd2ec8d84616e9883282f3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5ef7075_eb69c6b6",
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0ba0146_523f664c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-11T09:51:52Z",
+      "side": 1,
+      "message": "I could, for the price of an additional branch and loop in the ic. but it happens rarely. maybe a follow up if we see this causing problems?",
+      "parentUuid": "d5ef7075_eb69c6b6",
+      "range": {
+        "startLine": 3198,
+        "startChar": 51,
+        "endLine": 3199,
+        "endChar": 17
+      },
+      "revId": "eb743af187144b0edd2ec8d84616e9883282f3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "922892b8_5fe4673b",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2023-08-11T09:24:47Z",
       "side": 1,
       "message": "alternatively, keep the previous `instance_size` check and check `source_map-\u003eUsedInstanceSize() \u003e target_map-\u003einstance_size()`",
+      "range": {
+        "startLine": 3204,
+        "startChar": 6,
+        "endLine": 3204,
+        "endChar": 29
+      },
+      "revId": "eb743af187144b0edd2ec8d84616e9883282f3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fa4843_18a74e9b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3204,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-11T09:51:52Z",
+      "side": 1,
+      "message": "I think unfortunately not. this is what bit me here. Because the two maps can have a different GetInObjectPropertiesStartInWords.",
+      "parentUuid": "922892b8_5fe4673b",
       "range": {
         "startLine": 3204,
         "startChar": 6,
