@@ -16,6 +16,7 @@
 
 #ifdef V8_OS_LINUX
 #include <signal.h>
+#include <sys/mman.h>
 #include <unistd.h>
 #endif  // V8_OS_LINUX
 
@@ -385,6 +386,7 @@ struct sigaction g_old_sigbus_handler, g_old_sigsegv_handler;
 void SandboxSignalHandler(int signal, siginfo_t* info, void* void_context) {
   // NOTE: This code MUST be async-signal safe.
   // NO malloc or stdio is allowed here.
+  PrintToStderr("In signal handler...");
 
   if (signal == SIGABRT) {
     // SIGABRT typically indicates a failed CHECK which is harmless.
@@ -467,6 +469,8 @@ void SandboxSignalHandler(int signal, siginfo_t* info, void* void_context) {
     _exit(0);
   }
 
+  PrintToStderr("Restoring previous handler");
+
   // Otherwise it's a sandbox violation, so restore the original signal
   // handler, then return from this handler. The faulting instruction will be
   // re-executed and will again trigger the access violation, but now the
@@ -485,9 +489,20 @@ void SandboxSignalHandler(int signal, siginfo_t* info, void* void_context) {
 void SandboxTesting::InstallSandboxCrashFilter() {
   CHECK(GetProcessWideSandbox()->is_initialized());
 #ifdef V8_OS_LINUX
+  // Register an alternate stack for signal delivery so that signal handlers
+  // can run properly even if the default stack has been corrupted.
+  void* alternate_stack = malloc(SIGSTKSZ);
+  CHECK_NE(alternate_stack, nullptr);
+  stack_t signalstack = {
+      .ss_sp = alternate_stack,
+      .ss_flags = 0,
+      .ss_size = SIGSTKSZ,
+  };
+  CHECK_EQ(sigaltstack(&signalstack, nullptr), 0);
+
   struct sigaction action;
   memset(&action, 0, sizeof(action));
-  action.sa_flags = SA_RESETHAND | SA_SIGINFO;
+  action.sa_flags = SA_RESETHAND | SA_SIGINFO | SA_ONSTACK;
   action.sa_sigaction = &SandboxSignalHandler;
   sigemptyset(&action.sa_mask);
 
