@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e99ab21_1edec599",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-11T11:37:23Z",
+      "side": 1,
+      "message": "Maybe add a short description of what it\u0027s going to do later on (and so why it replaces the other method).",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6a87ea_29671d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-11T11:37:23Z",
+      "side": 1,
+      "message": "Looks good with some comments",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2aa623d_35c94cb5",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-11T11:37:23Z",
+      "side": 1,
+      "message": "Add a comment here that the order is very important... :)",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516736b7_063cf500",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-11T11:37:23Z",
+      "side": 1,
+      "message": "Maybe add something like \"Register a new InstructionStream allocation for tracking and return a writable reference to it.\"",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d2b0f6_6b505a61",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-11T11:37:23Z",
+      "side": 1,
+      "message": "Alternatively, and not sure if that\u0027s feasible, maybe you could tell the GC to rescan the entire HeapObject at `addr_` when locking the RWX region again? Then dealing with WriteBarriers wouldn\u0027t be necessary at all.",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad05961f_1eed71d7",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-11T11:37:23Z",
+      "side": 1,
+      "message": "If you wanted to, you could only unlock the region for the duration of the `WriteXYZ` methods in debug builds. Then you would immediately catch any code that writes directly to the object. Could also just leave a comment to potentially do something like that in the future.",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
