@@ -525,8 +525,7 @@ void LiftoffAssembler::LoadFullPointer(Register dst, Register src_addr,
 
 void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                                           Register offset_reg,
-                                          int32_t offset_imm,
-                                          LiftoffRegister src,
+                                          int32_t offset_imm, Register value,
                                           LiftoffRegList /* pinned */,
                                           SkipWriteBarrier skip_write_barrier) {
   UseScratchRegisterScope temps(this);
@@ -540,7 +539,7 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
     Add(effective_offset.W(), offset_reg.W(), offset_imm);
     offset_op = effective_offset;
   }
-  StoreTaggedField(src.gp(), MemOperand(dst_addr.X(), offset_op));
+  StoreTaggedField(value, MemOperand(dst_addr.X(), offset_op));
 
   if (skip_write_barrier || v8_flags.disable_write_barriers) return;
 
@@ -548,8 +547,8 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   Label exit;
   CheckPageFlag(dst_addr, MemoryChunk::kPointersFromHereAreInterestingMask,
                 kZero, &exit);
-  JumpIfSmi(src.gp(), &exit);
-  CheckPageFlag(src.gp(), MemoryChunk::kPointersToHereAreInterestingMask, eq,
+  JumpIfSmi(value, &exit);
+  CheckPageFlag(value, MemoryChunk::kPointersToHereAreInterestingMask, eq,
                 &exit);
   CallRecordWriteStubSaveRegisters(dst_addr, offset_op, SaveFPRegsMode::kSave,
                                    StubCallMode::kCallWasmRuntimeStub);
@@ -610,7 +609,7 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
 }
 
 void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
-                             uintptr_t offset_imm, LiftoffRegister src,
+                             uintptr_t offset_imm, LiftoffRegister value,
                              StoreType type, LiftoffRegList /* pinned */,
                              uint32_t* protected_store_pc,
                              bool /* is_store_mem */, bool i64_offset) {
@@ -621,27 +620,27 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   switch (type.value()) {
     case StoreType::kI32Store8:
     case StoreType::kI64Store8:
-      Strb(src.gp().W(), dst_op);
+      Strb(value.gp().W(), dst_op);
       break;
     case StoreType::kI32Store16:
     case StoreType::kI64Store16:
-      Strh(src.gp().W(), dst_op);
+      Strh(value.gp().W(), dst_op);
       break;
     case StoreType::kI32Store:
     case StoreType::kI64Store32:
-      Str(src.gp().W(), dst_op);
+      Str(value.gp().W(), dst_op);
       break;
     case StoreType::kI64Store:
-      Str(src.gp().X(), dst_op);
+      Str(value.gp().X(), dst_op);
       break;
     case StoreType::kF32Store:
-      Str(src.fp().S(), dst_op);
+      Str(value.fp().S(), dst_op);
       break;
     case StoreType::kF64Store:
-      Str(src.fp().D(), dst_op);
+      Str(value.fp().D(), dst_op);
       break;
     case StoreType::kS128Store:
-      Str(src.fp().Q(), dst_op);
+      Str(value.fp().Q(), dst_op);
       break;
   }
 }
@@ -889,7 +888,7 @@ void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
 }
 
 void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
-                                   uintptr_t offset_imm, LiftoffRegister src,
+                                   uintptr_t offset_imm, LiftoffRegister value,
                                    StoreType type, LiftoffRegList /* pinned */,
                                    bool /* i64_offset */) {
   UseScratchRegisterScope temps(this);
@@ -898,18 +897,18 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   switch (type.value()) {
     case StoreType::kI64Store8:
     case StoreType::kI32Store8:
-      Stlrb(src.gp().W(), dst_reg);
+      Stlrb(value.gp().W(), dst_reg);
       return;
     case StoreType::kI64Store16:
     case StoreType::kI32Store16:
-      Stlrh(src.gp().W(), dst_reg);
+      Stlrh(value.gp().W(), dst_reg);
       return;
     case StoreType::kI64Store32:
     case StoreType::kI32Store:
-      Stlr(src.gp().W(), dst_reg);
+      Stlr(value.gp().W(), dst_reg);
       return;
     case StoreType::kI64Store:
-      Stlr(src.gp().X(), dst_reg);
+      Stlr(value.gp().X(), dst_reg);
       return;
     default:
       UNREACHABLE();
