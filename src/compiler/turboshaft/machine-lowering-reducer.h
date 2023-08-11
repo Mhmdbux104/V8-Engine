@@ -2873,6 +2873,7 @@ class MachineLoweringReducer : public Next {
 
   // TODO(nicohartmann@): Should also make this an operation and lower in
   // TagUntagLoweringReducer.
+  // TODO(mliedtke): Use __ IsSmi() instead?
   V<Word32> IsSmi(V<Tagged> input) {
     return __ Word32Equal(
         __ Word32BitwiseAnd(V<Word32>::Cast(input),
