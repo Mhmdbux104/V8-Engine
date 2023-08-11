@@ -33,6 +33,24 @@
       "message": "@Turbofan team: Does this selection of tracing flags to put behind the build flag look sensible to you? I picked those that seemed to be queried for many nodes or instructions, but I didn\u0027t measure the performance impact, except on register allocation.",
       "revId": "9b51525c110925c8fab5c86f7d452969aae933f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdff19dc_95f830da",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-11T14:02:01Z",
+      "side": 1,
+      "message": "I think that\u0027s fine. These are rarely used tracing flags in my experience, so even if the savings are not too big, I think it\u0027s a good precedent to disable them by default.",
+      "parentUuid": "58011016_ac45f138",
+      "revId": "9b51525c110925c8fab5c86f7d452969aae933f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
