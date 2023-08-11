@@ -16,6 +16,23 @@
       "message": "I think this came from https://chromium-review.googlesource.com/c/v8/v8/+/4526149\n\nLeszek, PTAL. (With both ishell@ and verwaest@ OOO, not sure who to best flag for review.)",
       "revId": "274c0f78bb9c191700f67a88607ec88e1ad6bd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986aee9d_6d072268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-11T08:03:46Z",
+      "side": 1,
+      "message": "This seems reasonable to me, though without understanding the spooky effects at a distance that a missing constructor tuple here has. Could you add tests that match the regression tests in crrev.com/c/4526149, except operate on shared objects/constructors?",
+      "revId": "274c0f78bb9c191700f67a88607ec88e1ad6bd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
