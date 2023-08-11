@@ -50,6 +50,24 @@
       "message": "Works for me but doesn\u0027t `EnableConcurrentVisitation` perform the same check?",
       "revId": "618422c793dcc96fcd43b5e7a5176532f5dcf7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e82fe38_d66c2929",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-08-11T11:41:31Z",
+      "side": 1,
+      "message": "It does but I find it less clear from just reading the code.\nWithout looking at the .h file, you don\u0027t know what `EnableConcurrentVisitation` means (since it\u0027s not obvious imo that parallel visitor would set it to false).\nI think this explicit branch is more readable since you immediately know that one version is for concurrent and the other is for parallel.",
+      "parentUuid": "b77ef5fa_c98235d5",
+      "revId": "618422c793dcc96fcd43b5e7a5176532f5dcf7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
