@@ -16,6 +16,23 @@
       "message": "Hi! Could you take a look at this change? See the linked bug for some context.\nI think it probably makes sense to use SA_ONSTACK for signal handlers everywhere. I don\u0027t think we normally (outside of Asan builds) use `sigaltstack` though, so this change wouldn\u0027t change the behavior in those cases. But we could probably also consider always registering an alternate stack.",
       "revId": "bee8c81f428943b85621109aeebab9b52a66db28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9e24fb_aeb765d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-11T13:51:55Z",
+      "side": 1,
+      "message": "Makes sense to me! LGTM.",
+      "revId": "bee8c81f428943b85621109aeebab9b52a66db28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
