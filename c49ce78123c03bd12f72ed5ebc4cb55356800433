@@ -150,6 +150,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd72450e_0ffd4b6d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5879,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-11T13:13:03Z",
+      "side": 1,
+      "message": "It is if you know exactly where to look for it. I linked it and added a small comment.\nI am not fully convinced that they should be included in the wasm-gc spec as to my understanding they could be seen as an implementation detail but the main reason I think is that there is an expectation that there could be explicit RTTs in the future.",
+      "parentUuid": "8668bd38_8d797df4",
+      "range": {
+        "startLine": 5879,
+        "startChar": 7,
+        "endLine": 5879,
+        "endChar": 15
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fca33e1d_553713c2",
@@ -173,6 +197,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74805d2e_c06f51e4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5898,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-11T13:13:03Z",
+      "side": 1,
+      "message": "Input types are validated by `inputs_rep()` (I should start cleaning this up for other instructions, we don\u0027t need to validate twice).\nThe type index can\u0027t be validated as it requires the module to know if it\u0027s valid.\nThere really isn\u0027t anything I could think of that we\u0027d want to validate here. 😊",
+      "parentUuid": "fca33e1d_553713c2",
+      "range": {
+        "startLine": 5898,
+        "startChar": 42,
+        "endLine": 5898,
+        "endChar": 44
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f4651d_a19ffbee",
@@ -186,6 +234,30 @@
       "writtenOn": "2023-08-11T07:17:48Z",
       "side": 1,
       "message": "I think that you\u0027re missing `op.config`.",
+      "range": {
+        "startLine": 444,
+        "startChar": 42,
+        "endLine": 444,
+        "endChar": 43
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01840a7_f1a6b669",
+        "filename": "src/compiler/turboshaft/reduce-args-helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-11T13:13:03Z",
+      "side": 1,
+      "message": "Done, nicely spotted!",
+      "parentUuid": "27f4651d_a19ffbee",
       "range": {
         "startLine": 444,
         "startChar": 42,
@@ -242,6 +314,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b829d03_9807334d",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-11T13:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e5b7656_075f20a2",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "725c22c5_b9a5a531",
@@ -255,6 +351,30 @@
       "writtenOn": "2023-08-11T07:17:48Z",
       "side": 1,
       "message": "I think that you could use UntagSmi here instead (it\u0027s defined in Assembler).",
+      "range": {
+        "startLine": 274,
+        "startChar": 37,
+        "endLine": 276,
+        "endChar": 63
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2d778c_7375a19e",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-11T13:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725c22c5_b9a5a531",
       "range": {
         "startLine": 274,
         "startChar": 37,
