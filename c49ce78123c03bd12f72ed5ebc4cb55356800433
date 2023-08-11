@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "58eb73e1_72d655d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-11T07:17:48Z",
+      "side": 1,
+      "message": "turboshafty-wise, src/compiler LGTM :)",
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb36ff31_c80c9d31",
         "filename": "src/base/small-vector.h",
         "patchSetId": 5
@@ -110,6 +127,75 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8668bd38_8d797df4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5879,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-11T07:17:48Z",
+      "side": 1,
+      "message": "Can you add a small comment explaining what this Operation does? (if this comment can explain what and \"Rtt\" is, it would be nice; a quick Google search didn\u0027t help beyond showing that \"Rtt\" is an existing WASM GC thing :/ )",
+      "range": {
+        "startLine": 5879,
+        "startChar": 7,
+        "endLine": 5879,
+        "endChar": 15
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca33e1d_553713c2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5898,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-11T07:17:48Z",
+      "side": 1,
+      "message": "Is there nothing to validate, or do you plan on adding the validation later? If the latter, then maybe adding a TODO makes sense, unless there is already such a TODO somewhere else.",
+      "range": {
+        "startLine": 5898,
+        "startChar": 42,
+        "endLine": 5898,
+        "endChar": 44
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f4651d_a19ffbee",
+        "filename": "src/compiler/turboshaft/reduce-args-helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-11T07:17:48Z",
+      "side": 1,
+      "message": "I think that you\u0027re missing `op.config`.",
+      "range": {
+        "startLine": 444,
+        "startChar": 42,
+        "endLine": 444,
+        "endChar": 43
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c389cfb2_bffbdd53",
@@ -128,6 +214,52 @@
         "startChar": 7,
         "endLine": 88,
         "endChar": 22
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5b7656_075f20a2",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-11T07:17:48Z",
+      "side": 1,
+      "message": "There is also a similar IsSmi method in machine-lowering-reducer.h. Maybe put it in the Assembler instead?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725c22c5_b9a5a531",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-11T07:17:48Z",
+      "side": 1,
+      "message": "I think that you could use UntagSmi here instead (it\u0027s defined in Assembler).",
+      "range": {
+        "startLine": 274,
+        "startChar": 37,
+        "endLine": 276,
+        "endChar": 63
       },
       "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
