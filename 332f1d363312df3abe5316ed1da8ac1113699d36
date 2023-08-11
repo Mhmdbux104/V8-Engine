@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fef73730_0fa68f78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-11T12:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e99ab21_1edec599",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b6a87ea_29671d64",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "657e9f81_78af3894",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-11T12:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2aa623d_35c94cb5",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "516736b7_063cf500",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-08-11T11:37:23Z",
       "side": 1,
       "message": "Maybe add something like \"Register a new InstructionStream allocation for tracking and return a writable reference to it.\"",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a4cb6f_0393d74d",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-11T12:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "516736b7_063cf500",
       "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +153,24 @@
       "writtenOn": "2023-08-11T11:37:23Z",
       "side": 1,
       "message": "If you wanted to, you could only unlock the region for the duration of the `WriteXYZ` methods in debug builds. Then you would immediately catch any code that writes directly to the object. Could also just leave a comment to potentially do something like that in the future.",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d10f5aa_a50977ed",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-11T12:38:07Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "ad05961f_1eed71d7",
       "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
