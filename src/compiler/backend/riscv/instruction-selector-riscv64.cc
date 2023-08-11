@@ -2810,6 +2810,46 @@ void InstructionSelectorT<Adapter>::VisitSignExtendWord32ToInt64(Node* node) {
   }
 }
 
+// case kRiscvF64x2Min: {
+//   __ VU.set(kScratchReg, E64, m1);
+//   const int64_t kNaN = 0x7ff8000000000000L;
+//   __ vmfeq_vv(v0, i.InputSimd128Register(0), i.InputSimd128Register(0));
+//   __ vmfeq_vv(kSimd128ScratchReg, i.InputSimd128Register(1),
+//               i.InputSimd128Register(1));
+//   __ vand_vv(v0, v0, kSimd128ScratchReg);
+//   __ li(kScratchReg, kNaN);
+//   __ vmv_vx(kSimd128ScratchReg, kScratchReg);
+//   __ vfmin_vv(kSimd128ScratchReg, i.InputSimd128Register(1),
+//               i.InputSimd128Register(0), Mask);
+//   __ vmv_vv(i.OutputSimd128Register(), kSimd128ScratchReg);
+//   break;
+// }
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitF64x2Min(Node* node) {
+  RiscvOperandGeneratorT<Adapter> g(this);
+  InstructionOperand temp1 = g.TempFpRegister(v0);
+  InstructionOperand temp2 = g.TempFpRegister(kSimd128ScratchReg);
+  InstructionOperand mask_reg = g.TempFpRegister(v0);
+  this->Emit(kRiscvVmfeqVv, temp1, g.UseRegister(node->InputAt(0)),
+             g.UseRegister(node->InputAt(0)), g.UseImmediate(E64),
+             g.UseImmediate(m1));
+  this->Emit(kRiscvVmfeqVv, temp2, g.UseRegister(node->InputAt(1)),
+             g.UseRegister(node->InputAt(1)), g.UseImmediate(E64),
+             g.UseImmediate(m1));
+  this->Emit(kRiscvVandVv, mask_reg, temp2, temp1, g.UseImmediate(E64),
+             g.UseImmediate(m1));
+
+  InstructionOperand NaN = g.TempFpRegister(kSimd128ScratchReg);
+  InstructionOperand result = g.TempFpRegister(kSimd128ScratchReg);
+  this->Emit(kRiscvVmvVi, NaN, g.UseImmediate64(0x7ff8000000000000L),
+             g.UseImmediate(E64), g.UseImmediate(m1));
+  this->Emit(kRiscvVfminVv, result, g.UseRegister(node->InputAt(1)),
+             g.UseRegister(node->InputAt(0)), g.UseImmediate(E64),
+             g.UseImmediate(m1), g.UseImmediate(MaskType::Mask));
+  this->Emit(kRiscvVmvVv, g.DefineAsRegister(node), result, g.UseImmediate(E64),
+             g.UseImmediate(m1));
+}
+
 // static
 MachineOperatorBuilder::Flags
 InstructionSelector::SupportedMachineOperatorFlags() {

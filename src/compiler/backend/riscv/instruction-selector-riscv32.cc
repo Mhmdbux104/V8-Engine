@@ -1664,6 +1664,47 @@ void InstructionSelectorT<Adapter>::VisitWord32AtomicPairCompareExchange(
   Emit(code, output_count, outputs, arraysize(inputs), inputs, temp_count,
        temps);
 }
+
+// case kRiscvF64x2Min: {
+//   __ VU.set(kScratchReg, E64, m1);
+//   const int32_t kNaN = 0x7ff80000L, kNaNShift = 32;
+//   __ vmfeq_vv(v0, i.InputSimd128Register(0), i.InputSimd128Register(0));
+//   __ vmfeq_vv(kSimd128ScratchReg, i.InputSimd128Register(1),
+//               i.InputSimd128Register(1));
+//   __ vand_vv(v0, v0, kSimd128ScratchReg);
+//   __ li(kScratchReg, kNaN);
+//   __ li(kScratchReg2, kNaNShift);
+//   __ vmv_vx(kSimd128ScratchReg, kScratchReg);
+//   __ vsll_vx(kSimd128ScratchReg, kSimd128ScratchReg, kScratchReg2);
+//   __ vfmin_vv(kSimd128ScratchReg, i.InputSimd128Register(1),
+//               i.InputSimd128Register(0), Mask);
+//   __ vmv_vv(i.OutputSimd128Register(), kSimd128ScratchReg);
+//   break;
+// }
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitF64x2Min(Node* node) {
+  RiscvOperandGeneratorT<Adapter> g(this);
+  InstructionOperand temp1 = g.TempFpRegister(v0);
+  InstructionOperand mask_reg = g.TempFpRegister(v0);
+  InstructionOperand temp2 = g.TempFpRegister(kSimd128ScratchReg);
+  const int32_t kNaN = 0x7ff80000L, kNaNShift = 32;
+  this->Emit(kRiscvVmfeqVv, temp1, g.UseRegister(node->InputAt(0)),
+             g.UseRegister(node->InputAt(0)), g.UseImmediate(E64),
+             g.UseImmediate(m1));
+  this->Emit(kRiscvVmfeqVv, temp2, g.UseRegister(node->InputAt(1)),
+             g.UseRegister(node->InputAt(1)), g.UseImmediate(E64),
+             g.UseImmediate(m1));
+  this->Emit(kRiscvVandVv, mask_reg, temp2, temp1);
+
+  InstructionOperand temp3 = g.TempFpRegister(kSimd128ScratchReg);
+  InstructionOperand temp4 = g.TempFpRegister(kSimd128ScratchReg);
+  InstructionOperand temp5 = g.TempFpRegister(kSimd128ScratchReg);
+  this->Emit(kRiscvVmvVi, temp3, g.UseImmediate(kNaN));
+  this->Emit(kRiscvVsllVi, temp4, temp3, g.UseImmediate(kNaNShift));
+  this->Emit(kRiscvVfminVv, temp5, g.UseRegister(node->InputAt(1)),
+             g.UseRegister(node->InputAt(0)), g.UseImmediate(Mask));
+  this->Emit(kRiscvVmvVv, g.DefineAsRegister(node), temp5);
+}
 // static
 MachineOperatorBuilder::Flags
 InstructionSelector::SupportedMachineOperatorFlags() {
