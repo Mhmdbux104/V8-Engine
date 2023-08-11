@@ -1887,6 +1887,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     }
   }
 
+  // Specifies the callback called when an ETW tracing session starts.
+  void SetFilterETWSessionByURLCallback(FilterETWSessionByURLCallback callback);
+  bool RunFilterETWSessionByURLCallback(const std::string& payload);
+
   void SetRAILMode(RAILMode rail_mode);
 
   RAILMode rail_mode() { return rail_mode_.load(); }
@@ -2506,6 +2510,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       nullptr;
 
   PrepareStackTraceCallback prepare_stack_trace_callback_ = nullptr;
+
+  FilterETWSessionByURLCallback filter_etw_session_by_url_callback_ = nullptr;
 
   // TODO(kenton@cloudflare.com): This mutex can be removed if
   // thread_data_table_ is always accessed under the isolate lock. I do not

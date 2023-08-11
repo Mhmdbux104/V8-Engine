@@ -424,6 +424,12 @@ using PrepareStackTraceCallback = MaybeLocal<Value> (*)(Local<Context> context,
                                                         Local<Value> error,
                                                         Local<Array> sites);
 
+/**
+ * Callback to selectively enable ETW tracing based on the document URL.
+ */
+using FilterETWSessionByURLCallback = bool (*)(Local<Context> context,
+                                               const std::string& json_payload);
+
 }  // namespace v8
 
 #endif  // INCLUDE_V8_ISOLATE_CALLBACKS_H_
