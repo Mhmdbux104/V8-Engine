@@ -678,6 +678,11 @@ class V8_EXPORT Isolate {
   void SetPrepareStackTraceCallback(PrepareStackTraceCallback callback);
 
   /**
+   * This specifies the callback called when an ETW tracing session starts.
+   */
+  void SetFilterETWSessionByURLCallback(FilterETWSessionByURLCallback callback);
+
+  /**
    * Optional notification that the system is running low on memory.
    * V8 uses these notifications to guide heuristics.
    * It is allowed to call this function from another thread while
