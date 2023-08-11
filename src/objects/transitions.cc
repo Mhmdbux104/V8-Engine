@@ -441,7 +441,8 @@ void TransitionsAccessor::PutPrototypeTransition(Isolate* isolate,
 
 // static
 Handle<Map> TransitionsAccessor::GetPrototypeTransition(
-    Isolate* isolate, Handle<Map> map, Handle<Object> prototype) {
+    Isolate* isolate, Handle<Map> map, Handle<Object> prototype,
+    bool new_target_is_base) {
   DisallowGarbageCollection no_gc;
   WeakFixedArray cache = GetPrototypeTransitions(isolate, map);
   int length = TransitionArray::NumberOfPrototypeTransitions(cache);
@@ -452,7 +453,8 @@ Handle<Map> TransitionsAccessor::GetPrototypeTransition(
     HeapObject heap_object;
     if (target->GetHeapObjectIfWeak(&heap_object)) {
       Map target_map = Map::cast(heap_object);
-      if (target_map->prototype() == *prototype) {
+      if (target_map->prototype() == *prototype &&
+          target_map->new_target_is_base() == new_target_is_base) {
         return handle(target_map, isolate);
       }
     }
