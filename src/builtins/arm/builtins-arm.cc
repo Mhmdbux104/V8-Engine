@@ -2895,12 +2895,7 @@ void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
   __ Ret();
 }
 
-void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
-  // TODO(v8:10701): Implement for this platform.
-  __ Trap();
-}
-
-void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
+void Builtins::Generate_NewWasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // TODO(v8:12191): Implement for this platform.
   __ Trap();
 }
@@ -2946,12 +2941,34 @@ void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
   __ Trap();
 }
 
+void ResetStackSwitchFrameStackSlots(MacroAssembler* masm) {
+  constexpr int kLastSpillOffset =
+      BuiltinWasmWrapperConstants::kResultArrayOffset;
+  constexpr int kNumSpillSlots =
+      ((-TypedFrameConstants::kFixedFrameSizeFromFp - kLastSpillOffset) >>
+       kSystemPointerSizeLog2);
+
+  __ sub(sp, sp, Immediate(kNumSpillSlots * kSystemPointerSize));
+  Register undefined = r0;
+  __ LoadRoot(undefined, RootIndex::kUndefinedValue);
+  __ Str(undefined,
+         MemOperand(fp, BuiltinWasmWrapperConstants::kResultArrayOffset));
+  __ Str(undefined,
+         MemOperand(fp, BuiltinWasmWrapperConstants::kInstanceOffset));
+  __ Str(undefined,
+         MemOperand(fp, BuiltinWasmWrapperConstants::kWrapperBufferOffset));
+}
+
 void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   __ EnterFrame(StackFrame::JS_TO_WASM);
+
+  ResetStackSwitchFrameStackSlots(masm);
+
   Register wrapper_buffer =
       WasmNewJSToWasmWrapperDescriptor::WrapperBufferRegister();
   // Push the wrapper_buffer stack, it's needed later for the results.
-  __ Push(wrapper_buffer);
+  __ str(wrapper_buffer,
+         MemOperand(fp, BuiltinWasmWrapperConstants::kWrapperBufferOffset));
 
   Register result_size = r0;
   __ ldr(result_size,
@@ -3051,7 +3068,8 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   // `wrapper_buffer` is a parameter for `JSToWasmHandleReturns`, it therefore
   // has to be in r2.
   wrapper_buffer = r2;
-  __ ldr(wrapper_buffer, MemOperand(fp, -2 * kSystemPointerSize));
+  __ ldr(wrapper_buffer,
+         MemOperand(fp, BuiltinWasmWrapperConstants::kWrapperBufferOffset));
 
   __ vstr(
       wasm::kFpReturnRegisters[0],
