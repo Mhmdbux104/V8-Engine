@@ -51,6 +51,24 @@
       "parentUuid": "58011016_ac45f138",
       "revId": "9b51525c110925c8fab5c86f7d452969aae933f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa1387f_273fe0a3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-11T14:02:59Z",
+      "side": 1,
+      "message": "Recording offline discussion with Tobias: disabling these flags by default looks fine",
+      "parentUuid": "58011016_ac45f138",
+      "revId": "9b51525c110925c8fab5c86f7d452969aae933f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
