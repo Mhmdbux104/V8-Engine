@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9094b2_3cee199e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-11T15:47:54Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: Can you please component-review the assertion in base/small-vector.h? Note that it is unrelated to this change.",
+      "revId": "8fcbc5146aa4209369ff71b49861751d7d335284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
