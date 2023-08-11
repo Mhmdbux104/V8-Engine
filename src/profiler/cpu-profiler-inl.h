@@ -51,15 +51,6 @@ void ReportBuiltinEventRecord::UpdateCodeMap(
     entry->SetBuiltinId(builtin);
     return;
   }
-#if V8_ENABLE_WEBASSEMBLY
-  if (builtin == Builtin::kGenericJSToWasmWrapper) {
-    // Make sure to add the generic js-to-wasm wrapper builtin, because that
-    // one is supposed to show up in profiles.
-    entry = instruction_stream_map->code_entries().Create(
-        LogEventListener::CodeTag::kBuiltin, Builtins::name(builtin));
-    instruction_stream_map->AddCode(instruction_start, entry, instruction_size);
-  }
-#endif  // V8_ENABLE_WEBASSEMBLY
 }
 
 TickSample* SamplingEventsProcessor::StartTickSample() {
