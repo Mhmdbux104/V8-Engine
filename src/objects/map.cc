@@ -2333,13 +2333,37 @@ void Map::StartInobjectSlackTracking() {
 
 Handle<Map> Map::TransitionToPrototype(Isolate* isolate, Handle<Map> map,
                                        Handle<HeapObject> prototype) {
+  if (IsUndefined(map->constructor_or_back_pointer(), isolate)) {
+    return TransitionInitialMapToPrototype(isolate, map, prototype);
+  }
   Handle<Map> new_map =
       TransitionsAccessor::GetPrototypeTransition(isolate, map, prototype);
   if (new_map.is_null()) {
     new_map = Copy(isolate, map, "TransitionToPrototype");
     TransitionsAccessor::PutPrototypeTransition(isolate, map, prototype,
                                                 new_map);
-    Map::SetPrototype(isolate, new_map, prototype);
+    if (*prototype != map->prototype()) {
+      Map::SetPrototype(isolate, new_map, prototype);
+    }
+  }
+  return new_map;
+}
+
+Handle<Map> Map::TransitionInitialMapToPrototype(Isolate* isolate,
+                                                 Handle<Map> map,
+                                                 Handle<HeapObject> prototype) {
+  Handle<Map> new_map =
+      TransitionsAccessor::GetPrototypeTransition(isolate, map, prototype);
+  if (new_map.is_null()) {
+    new_map = CopyInitialMap(isolate, map);
+    TransitionsAccessor::PutPrototypeTransition(isolate, map, prototype,
+                                                new_map);
+    if (*prototype != map->prototype()) {
+      Map::SetPrototype(isolate, new_map, prototype);
+    }
+    if (!new_map->is_prototype_map()) {
+      new_map->set_new_target_is_base(false);
+    }
   }
   return new_map;
 }
