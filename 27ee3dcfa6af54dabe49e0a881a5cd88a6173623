@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d703a163_a80c101b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1591872
+      },
+      "writtenOn": "2023-08-11T16:47:36Z",
+      "side": 1,
+      "message": "I could not test it for 32 bit arm and other architectures but ia32.release.check worked fine. Not sure if it just skips 64bit memory tests.",
+      "revId": "27ee3dcfa6af54dabe49e0a881a5cd88a6173623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
