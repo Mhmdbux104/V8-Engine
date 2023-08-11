@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40be1bb_d382b722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-08-11T10:30:35Z",
+      "side": 1,
+      "message": "ptal.\nRunning jetstream on pinpoint indicates this is negligible in performance.",
+      "revId": "618422c793dcc96fcd43b5e7a5176532f5dcf7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
