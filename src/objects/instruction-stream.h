@@ -73,7 +73,6 @@ class InstructionStream : public HeapObject {
 
   // [relocation_info]: InstructionStream relocation information.
   inline ByteArray relocation_info() const;
-  inline void set_relocation_info(ByteArray value);
   // Unchecked accessor to be used during GC.
   inline ByteArray unchecked_relocation_info() const;
 
@@ -85,8 +84,6 @@ class InstructionStream : public HeapObject {
   // metadata.
   DECL_PRIMITIVE_ACCESSORS(body_size, int)
   inline Address body_end() const;
-
-  inline void clear_padding();
 
   static constexpr int TrailingPaddingSizeFor(int body_size) {
     return RoundUp<kCodeAlignment>(kHeaderSize + body_size) - kHeaderSize -
@@ -102,6 +99,8 @@ class InstructionStream : public HeapObject {
 
   // Relocate the code by delta bytes.
   void Relocate(intptr_t delta);
+
+  V8_INLINE void Initialize(int body_size, ByteArray reloc_info) const;
 
   DECL_CAST(InstructionStream)
   DECL_PRINTER(InstructionStream)
@@ -135,10 +134,6 @@ class InstructionStream : public HeapObject {
   class BodyDescriptor;
 
  private:
-  // During the Code initialization process, InstructionStream::code is briefly
-  // unset (the Code object has not been allocated yet). In this state it is
-  // only visible through heap iteration.
-  inline void initialize_code_to_smi_zero(ReleaseStoreTag);
   friend class Factory;
 
   // Must be used when loading any of InstructionStream's tagged fields.
