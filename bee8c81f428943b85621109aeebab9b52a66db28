@@ -68,6 +68,24 @@
       "parentUuid": "17b561d7_6a728a83",
       "revId": "bee8c81f428943b85621109aeebab9b52a66db28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50c61fa_b6e90f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-08-11T14:49:35Z",
+      "side": 1,
+      "message": "\u003e We do also have a special build now that registers an alternate stack (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/testing.cc;l\u003d489;drc\u003d3409e1d19ed484cef48e09f48f6d6f7b3a25a3c1), but only for the main thread (which is then never deallocated).\n\nThat’s fine, there isn’t any reason to deallocate the alternate stack for a thread whose lifetime is the same as the process’.",
+      "parentUuid": "aa982998_6ffe4cfe",
+      "revId": "bee8c81f428943b85621109aeebab9b52a66db28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
