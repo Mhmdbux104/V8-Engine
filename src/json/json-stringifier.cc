@@ -67,15 +67,17 @@ class JsonStringifier {
     return Serialize_<true>(object, deferred_comma, deferred_key);
   }
 
-  template <typename SrcChar, typename DestChar>
+  template <
+      typename SrcChar, typename DestChar,
+      typename UnsignedSrcChar = typename std::make_unsigned<SrcChar>::type>
   V8_INLINE void Append(SrcChar c) {
     DCHECK_EQ(encoding_ == String::ONE_BYTE_ENCODING, sizeof(DestChar) == 1);
     if (sizeof(DestChar) == 1) {
       DCHECK_EQ(String::ONE_BYTE_ENCODING, encoding_);
-      one_byte_ptr_[current_index_++] = c;
+      one_byte_ptr_[current_index_++] = v8::base::bit_cast<UnsignedSrcChar>(c);
     } else {
       DCHECK_EQ(String::TWO_BYTE_ENCODING, encoding_);
-      two_byte_ptr_[current_index_++] = c;
+      two_byte_ptr_[current_index_++] = v8::base::bit_cast<UnsignedSrcChar>(c);
     }
     if V8_UNLIKELY (current_index_ == part_length_) Extend();
   }
