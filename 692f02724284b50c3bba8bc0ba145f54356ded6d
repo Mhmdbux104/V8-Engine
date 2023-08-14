@@ -33,6 +33,24 @@
       "message": "I guess this change goes away with a rebase?",
       "revId": "692f02724284b50c3bba8bc0ba145f54356ded6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0ffb37_a9cbad2a",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1591872
+      },
+      "writtenOn": "2023-08-14T14:58:19Z",
+      "side": 1,
+      "message": "Yes. Rebased now",
+      "parentUuid": "8dff7c9d_85218033",
+      "revId": "692f02724284b50c3bba8bc0ba145f54356ded6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
