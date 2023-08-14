@@ -102,11 +102,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvDivU32:
     case kRiscvF64x2Abs:
     case kRiscvF64x2Sqrt:
-    case kRiscvF64x2Max:
-    case kRiscvF64x2Eq:
-    case kRiscvF64x2Ne:
-    case kRiscvF64x2Lt:
-    case kRiscvF64x2Le:
     case kRiscvF64x2Pmin:
     case kRiscvF64x2Pmax:
     case kRiscvF64x2ConvertLowI32x4S:
@@ -126,12 +121,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvI64x2ShrU:
     case kRiscvI64x2BitMask:
     case kRiscvF32x4Abs:
-    case kRiscvF32x4Eq:
     case kRiscvF32x4ExtractLane:
-    case kRiscvF32x4Lt:
-    case kRiscvF32x4Le:
-    case kRiscvF32x4Max:
-    case kRiscvF32x4Ne:
     case kRiscvF32x4Sqrt:
     case kRiscvF64x2Qfma:
     case kRiscvF64x2Qfms:
@@ -314,7 +304,12 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvVfmulVv:
     case kRiscvVfdivVv:
     case kRiscvVfminVv:
+    case kRiscvVfmaxVv:
     case kRiscvVmfeqVv:
+    case kRiscvVmfneVv:
+    case kRiscvVmfltVv:
+    case kRiscvVmfleVv:
+    case kRiscvVmergeVx:
     case kRiscvSar32:
     case kRiscvSignExtendByte:
     case kRiscvSignExtendShort:
