@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90b454e_26654e86",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-14T14:04:21Z",
+      "side": 0,
+      "message": "Note: This was the problem. We were continuing execution instead of returning if `index_maybe_value.ToLocal()` return false, which happens if `index_maybe_value.is_null`, which indicates that there was an exception when trying to get the value.",
+      "revId": "fec3cc20d4dd622a259ce4d4a49e4d2fba76668f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
