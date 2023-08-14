@@ -419,14 +419,13 @@ void LiftoffAssembler::LoadFullPointer(Register dst, Register src_addr,
 
 void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                                           Register offset_reg,
-                                          int32_t offset_imm,
-                                          LiftoffRegister src,
+                                          int32_t offset_imm, Register value,
                                           LiftoffRegList pinned,
                                           SkipWriteBarrier skip_write_barrier) {
   DCHECK_GE(offset_imm, 0);
   Operand dst_op = liftoff::GetMemOp(this, dst_addr, offset_reg,
                                      static_cast<uint32_t>(offset_imm));
-  StoreTaggedField(dst_op, src.gp());
+  StoreTaggedField(dst_op, value);
 
   if (skip_write_barrier || v8_flags.disable_write_barriers) return;
 
@@ -435,10 +434,9 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   CheckPageFlag(dst_addr, scratch,
                 MemoryChunk::kPointersFromHereAreInterestingMask, zero, &exit,
                 Label::kNear);
-  JumpIfSmi(src.gp(), &exit, Label::kNear);
-  CheckPageFlag(src.gp(), scratch,
-                MemoryChunk::kPointersToHereAreInterestingMask, zero, &exit,
-                Label::kNear);
+  JumpIfSmi(value, &exit, Label::kNear);
+  CheckPageFlag(value, scratch, MemoryChunk::kPointersToHereAreInterestingMask,
+                zero, &exit, Label::kNear);
   leaq(scratch, dst_op);
 
   CallRecordWriteStubSaveRegisters(dst_addr, scratch, SaveFPRegsMode::kSave,
@@ -509,7 +507,7 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
 }
 
 void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
-                             uintptr_t offset_imm, LiftoffRegister src,
+                             uintptr_t offset_imm, LiftoffRegister value,
                              StoreType type, LiftoffRegList /* pinned */,
                              uint32_t* protected_store_pc,
                              bool /* is_store_mem */, bool i64_offset) {
@@ -519,39 +517,39 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   switch (type.value()) {
     case StoreType::kI32Store8:
     case StoreType::kI64Store8:
-      movb(dst_op, src.gp());
+      movb(dst_op, value.gp());
       break;
     case StoreType::kI32Store16:
     case StoreType::kI64Store16:
-      movw(dst_op, src.gp());
+      movw(dst_op, value.gp());
       break;
     case StoreType::kI32Store:
     case StoreType::kI64Store32:
-      movl(dst_op, src.gp());
+      movl(dst_op, value.gp());
       break;
     case StoreType::kI64Store:
-      movq(dst_op, src.gp());
+      movq(dst_op, value.gp());
       break;
     case StoreType::kF32Store:
-      Movss(dst_op, src.fp());
+      Movss(dst_op, value.fp());
       break;
     case StoreType::kF64Store:
-      Movsd(dst_op, src.fp());
+      Movsd(dst_op, value.fp());
       break;
     case StoreType::kS128Store:
-      Movdqu(dst_op, src.fp());
+      Movdqu(dst_op, value.fp());
       break;
   }
 }
 
 void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
-                                   uintptr_t offset_imm, LiftoffRegister src,
+                                   uintptr_t offset_imm, LiftoffRegister value,
                                    StoreType type, LiftoffRegList /* pinned */,
                                    bool i64_offset) {
   if (offset_reg != no_reg && !i64_offset) AssertZeroExtended(offset_reg);
   Operand dst_op = liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm);
-  Register src_reg = src.gp();
-  if (cache_state()->is_used(src)) {
+  Register src_reg = value.gp();
+  if (cache_state()->is_used(value)) {
     movq(kScratchRegister, src_reg);
     src_reg = kScratchRegister;
   }

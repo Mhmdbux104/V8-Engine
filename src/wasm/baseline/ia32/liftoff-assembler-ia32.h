@@ -461,8 +461,7 @@ void LiftoffAssembler::LoadFullPointer(Register dst, Register src_addr,
 
 void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                                           Register offset_reg,
-                                          int32_t offset_imm,
-                                          LiftoffRegister src,
+                                          int32_t offset_imm, Register value,
                                           LiftoffRegList pinned,
                                           SkipWriteBarrier skip_write_barrier) {
   DCHECK_GE(offset_imm, 0);
@@ -471,7 +470,7 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   Operand dst_op = offset_reg == no_reg
                        ? Operand(dst_addr, offset_imm)
                        : Operand(dst_addr, offset_reg, times_1, offset_imm);
-  mov(dst_op, src.gp());
+  mov(dst_op, value);
 
   if (skip_write_barrier || v8_flags.disable_write_barriers) return;
 
@@ -480,10 +479,9 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   CheckPageFlag(dst_addr, scratch,
                 MemoryChunk::kPointersFromHereAreInterestingMask, zero, &exit,
                 Label::kNear);
-  JumpIfSmi(src.gp(), &exit, Label::kNear);
-  CheckPageFlag(src.gp(), scratch,
-                MemoryChunk::kPointersToHereAreInterestingMask, zero, &exit,
-                Label::kNear);
+  JumpIfSmi(value, &exit, Label::kNear);
+  CheckPageFlag(value, scratch, MemoryChunk::kPointersToHereAreInterestingMask,
+                zero, &exit, Label::kNear);
   lea(scratch, dst_op);
   CallRecordWriteStubSaveRegisters(dst_addr, scratch, SaveFPRegsMode::kSave,
                                    StubCallMode::kCallWasmRuntimeStub);
@@ -571,11 +569,11 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
 }
 
 void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
-                             uint32_t offset_imm, LiftoffRegister src,
+                             uint32_t offset_imm, LiftoffRegister value,
                              StoreType type, LiftoffRegList pinned,
                              uint32_t* protected_store_pc,
                              bool /* is_store_mem */, bool /* i64_offset */) {
-  DCHECK_EQ(type.value_type() == kWasmI64, src.is_gp_pair());
+  DCHECK_EQ(type.value_type() == kWasmI64, value.is_gp_pair());
   // Offsets >=2GB are statically OOB on 32-bit systems.
   DCHECK_LE(offset_imm, std::numeric_limits<int32_t>::max());
   Operand dst_op = offset_reg == no_reg
@@ -585,14 +583,14 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
 
   switch (type.value()) {
     case StoreType::kI64Store8:
-      src = src.low();
+      value = value.low();
       V8_FALLTHROUGH;
     case StoreType::kI32Store8:
       // Only the lower 4 registers can be addressed as 8-bit registers.
-      if (src.gp().is_byte_register()) {
-        mov_b(dst_op, src.gp());
+      if (value.gp().is_byte_register()) {
+        mov_b(dst_op, value.gp());
       } else {
-        // We know that {src} is not a byte register, so the only pinned byte
+        // We know that {value} is not a byte register, so the only pinned byte
         // registers (beside the outer {pinned}) are {dst_addr} and potentially
         // {offset_reg}.
         LiftoffRegList pinned_byte = pinned | LiftoffRegList{dst_addr};
@@ -600,7 +598,7 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
         LiftoffRegList candidates = liftoff::kByteRegs.MaskOut(pinned_byte);
         if (!candidates.is_empty()) {
           Register byte_src = GetUnusedRegister(candidates).gp();
-          mov(byte_src, src.gp());
+          mov(byte_src, value.gp());
           mov_b(dst_op, byte_src);
         } else {
           // We have no available byte register. We will temporarily push the
@@ -608,23 +606,23 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
           static_assert(kRootRegister == ebx);
           Register byte_src = kRootRegister;
           Push(byte_src);
-          mov(byte_src, src.gp());
+          mov(byte_src, value.gp());
           mov_b(dst_op, byte_src);
           Pop(byte_src);
         }
       }
       break;
     case StoreType::kI64Store16:
-      src = src.low();
+      value = value.low();
       V8_FALLTHROUGH;
     case StoreType::kI32Store16:
-      mov_w(dst_op, src.gp());
+      mov_w(dst_op, value.gp());
       break;
     case StoreType::kI64Store32:
-      src = src.low();
+      value = value.low();
       V8_FALLTHROUGH;
     case StoreType::kI32Store:
-      mov(dst_op, src.gp());
+      mov(dst_op, value.gp());
       break;
     case StoreType::kI64Store: {
       // Compute the operand for the store of the upper half.
@@ -634,18 +632,18 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
               : Operand(dst_addr, offset_reg, times_1, offset_imm + 4);
       // The high word has to be mov'ed first, such that this is the protected
       // instruction. The mov of the low word cannot segfault.
-      mov(upper_dst_op, src.high_gp());
-      mov(dst_op, src.low_gp());
+      mov(upper_dst_op, value.high_gp());
+      mov(dst_op, value.low_gp());
       break;
     }
     case StoreType::kF32Store:
-      movss(dst_op, src.fp());
+      movss(dst_op, value.fp());
       break;
     case StoreType::kF64Store:
-      movsd(dst_op, src.fp());
+      movsd(dst_op, value.fp());
       break;
     case StoreType::kS128Store:
-      Movdqu(dst_op, src.fp());
+      Movdqu(dst_op, value.fp());
       break;
   }
 }
@@ -671,7 +669,7 @@ void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
 }
 
 void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
-                                   uint32_t offset_imm, LiftoffRegister src,
+                                   uint32_t offset_imm, LiftoffRegister value,
                                    StoreType type, LiftoffRegList pinned,
                                    bool /* i64_offset */) {
   DCHECK_NE(offset_reg, no_reg);
@@ -681,8 +679,8 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   // i64 store uses a totally different approach, hence implement it separately.
   if (type.value() == StoreType::kI64Store) {
     auto scratch2 = GetUnusedRegister(kFpReg, pinned).fp();
-    movd(liftoff::kScratchDoubleReg, src.low().gp());
-    movd(scratch2, src.high().gp());
+    movd(liftoff::kScratchDoubleReg, value.low().gp());
+    movd(scratch2, value.high().gp());
     Punpckldq(liftoff::kScratchDoubleReg, scratch2);
     movsd(dst_op, liftoff::kScratchDoubleReg);
     // This lock+or is needed to achieve sequential consistency.
@@ -692,42 +690,42 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   }
 
   // Other i64 stores actually only use the low word.
-  if (src.is_pair()) src = src.low();
-  Register src_gp = src.gp();
+  if (value.is_pair()) value = value.low();
+  Register value_gp = value.gp();
 
   bool is_byte_store = type.size() == 1;
   LiftoffRegList src_candidates =
       is_byte_store ? liftoff::kByteRegs : kGpCacheRegList;
-  pinned = pinned | LiftoffRegList{dst_addr, src, offset_reg};
+  pinned = pinned | LiftoffRegList{dst_addr, value, offset_reg};
 
-  // Ensure that {src} is a valid and otherwise unused register.
-  if (!src_candidates.has(src) || cache_state_.is_used(src)) {
-    // If there are no unused candidate registers, but {src} is a candidate,
-    // then spill other uses of {src}. Otherwise spill any candidate register
+  // Ensure that {value} is a valid and otherwise unused register.
+  if (!src_candidates.has(value) || cache_state_.is_used(value)) {
+    // If there are no unused candidate registers, but {value} is a candidate,
+    // then spill other uses of {value}. Otherwise spill any candidate register
     // and use that.
     LiftoffRegList unpinned_candidates = src_candidates.MaskOut(pinned);
     if (!cache_state_.has_unused_register(unpinned_candidates) &&
-        src_candidates.has(src)) {
-      SpillRegister(src);
+        src_candidates.has(value)) {
+      SpillRegister(value);
     } else {
       Register safe_src = GetUnusedRegister(unpinned_candidates).gp();
-      mov(safe_src, src_gp);
-      src_gp = safe_src;
+      mov(safe_src, value_gp);
+      value_gp = safe_src;
     }
   }
 
   switch (type.value()) {
     case StoreType::kI64Store8:
     case StoreType::kI32Store8:
-      xchg_b(src_gp, dst_op);
+      xchg_b(value_gp, dst_op);
       return;
     case StoreType::kI64Store16:
     case StoreType::kI32Store16:
-      xchg_w(src_gp, dst_op);
+      xchg_w(value_gp, dst_op);
       return;
     case StoreType::kI64Store32:
     case StoreType::kI32Store:
-      xchg(src_gp, dst_op);
+      xchg(value_gp, dst_op);
       return;
     default:
       UNREACHABLE();
