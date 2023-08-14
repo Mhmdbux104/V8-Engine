@@ -1049,279 +1049,290 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
   // value's parse nodes. And we use this to construct the
   // JSObject's parse node and value snapshot.
   SmallVector<Handle<Object>> property_val_node_stack;
-  while (true) {
-    // Produce a json value.
-    //
-    // Iterate until a value is produced. Starting but not immediately finishing
-    // objects and arrays will cause the loop to continue until a first member
-    // is completed.
-    while (true) {
-      SkipWhitespace();
-      // The switch is immediately followed by 'break' so we can use 'break' to
-      // break out of the loop, and 'continue' to continue the loop.
 
-      if constexpr (should_track_json_source) {
-        start_position = position();
-      }
-      switch (peek()) {
-        case JsonToken::STRING:
-          Consume(JsonToken::STRING);
-          value = MakeString(ScanJsonString(false));
-          if constexpr (should_track_json_source) {
-            end_position = position();
-            val_node = isolate_->factory()->NewSubString(
-                source_, start_position, end_position);
-          }
-          break;
+  // All of the dispatch targets for producing the next value. Starting but not
+  // immediately finishing objects and arrays will cause these cases to dispatch
+  // to each other until a first member is completed.
+  const void* productionLabels[256] = {
+      &&numberLabel,      &&stringLabel,       &&lBraceLabel,
+      &&rBraceLabel,      &&lBrackLabel,       &&rBrackLabel,
+      &&trueLiteralLabel, &&falseLiteralLabel, &&nullLiteralLabel,
+      &&whitespaceLabel,  &&colonLabel,        &&commaLabel,
+      &&illegalLabel,     &&eosLabel,
+  };
+  // All of the dispatch targets for consuming the next value.
+  const void* consumptionLabels[4] = {&&returnLabel, &&objectPropertyLabel,
+                                      &&arrayElementLabel};
 
-        case JsonToken::NUMBER:
-          value = ParseJsonNumber();
-          if constexpr (should_track_json_source) {
-            end_position = position();
-            val_node = isolate_->factory()->NewSubString(
-                source_, start_position, end_position);
-          }
-          break;
+#define DISPATCH_PRODUCE()                                \
+  do {                                                    \
+    SkipWhitespace();                                     \
+    if constexpr (should_track_json_source) {             \
+      start_position = position();                        \
+    }                                                     \
+    goto* productionLabels[static_cast<uint8_t>(peek())]; \
+  } while (false)
 
-        case JsonToken::LBRACE: {
-          Consume(JsonToken::LBRACE);
-          if (Check(JsonToken::RBRACE)) {
-            // TODO(verwaest): Directly use the map instead.
-            value = factory()->NewJSObject(object_constructor_);
-            if constexpr (should_track_json_source) {
-              val_node = ObjectTwoHashTable::New(isolate_, 0);
-            }
-            break;
-          }
+#define DISPATCH_CONSUME()                                      \
+  do {                                                          \
+    goto* consumptionLabels[static_cast<uint8_t>(cont.type())]; \
+  } while (false)
 
-          // Start parsing an object with properties.
-          cont_stack.emplace_back(std::move(cont));
-          cont = JsonContinuation(isolate_, JsonContinuation::kObjectProperty,
-                                  property_stack.size());
+  // Produce a json value.
+  //
+  // Iterate until a value is produced. Starting but not immediately finishing
+  // objects and arrays will cause the loop to continue until a first member
+  // is completed.
+  // The switch is immediately followed by 'break' so we can use 'break' to
+  // break out of the loop, and 'continue' to continue the loop.
 
-          // Parse the property key.
-          ExpectNext(JsonToken::STRING,
-                     MessageTemplate::kJsonParseExpectedPropNameOrRBrace);
-          property_stack.emplace_back(ScanJsonPropertyKey(&cont));
-          if constexpr (should_track_json_source) {
-            property_val_node_stack.emplace_back(Handle<Object>());
-          }
+  // Enter the threaded system below. Past this point, any local variables must
+  // be declared within blocks before the next dispatch.
+  DISPATCH_PRODUCE();
 
-          ExpectNext(JsonToken::COLON,
-                     MessageTemplate::kJsonParseExpectedColonAfterPropertyName);
+stringLabel:
+  Consume(JsonToken::STRING);
+  value = MakeString(ScanJsonString(false));
+  if constexpr (should_track_json_source) {
+    end_position = position();
+    val_node = isolate_->factory()->NewSubString(source_, start_position,
+                                                 end_position);
+  }
+  DISPATCH_CONSUME();
 
-          // Continue to start producing the first property value.
-          continue;
-        }
+numberLabel:
+  value = ParseJsonNumber();
+  if constexpr (should_track_json_source) {
+    end_position = position();
+    val_node = isolate_->factory()->NewSubString(source_, start_position,
+                                                 end_position);
+  }
+  DISPATCH_CONSUME();
 
-        case JsonToken::LBRACK:
-          Consume(JsonToken::LBRACK);
-          if (Check(JsonToken::RBRACK)) {
-            value = factory()->NewJSArray(0, PACKED_SMI_ELEMENTS);
-            if constexpr (should_track_json_source) {
-              val_node = factory()->NewFixedArray(0);
-            }
-            break;
-          }
-
-          // Start parsing an array with elements.
-          cont_stack.emplace_back(std::move(cont));
-          cont = JsonContinuation(isolate_, JsonContinuation::kArrayElement,
-                                  element_stack.size());
-
-          // Continue to start producing the first array element.
-          continue;
-
-        case JsonToken::TRUE_LITERAL:
-          ScanLiteral("true");
-          value = factory()->true_value();
-          if constexpr (should_track_json_source) {
-            val_node = isolate_->factory()->true_string();
-          }
-          break;
-
-        case JsonToken::FALSE_LITERAL:
-          ScanLiteral("false");
-          value = factory()->false_value();
-          if constexpr (should_track_json_source) {
-            val_node = isolate_->factory()->false_string();
-          }
-          break;
-
-        case JsonToken::NULL_LITERAL:
-          ScanLiteral("null");
-          value = factory()->null_value();
-          if constexpr (should_track_json_source) {
-            val_node = isolate_->factory()->null_string();
-          }
-          break;
-
-        case JsonToken::COLON:
-        case JsonToken::COMMA:
-        case JsonToken::ILLEGAL:
-        case JsonToken::RBRACE:
-        case JsonToken::RBRACK:
-        case JsonToken::EOS:
-          ReportUnexpectedCharacter(CurrentCharacter());
-          // Pop the continuation stack to correctly tear down handle scopes.
-          while (!cont_stack.empty()) {
-            cont = std::move(cont_stack.back());
-            cont_stack.pop_back();
-          }
-          return MaybeHandle<Object>();
-
-        case JsonToken::WHITESPACE:
-          UNREACHABLE();
-      }
-      // Done producing a value, consume it.
-      break;
+lBraceLabel : {
+  Consume(JsonToken::LBRACE);
+  if (Check(JsonToken::RBRACE)) {
+    // TODO(verwaest): Directly use the map instead.
+    value = factory()->NewJSObject(object_constructor_);
+    if constexpr (should_track_json_source) {
+      val_node = ObjectTwoHashTable::New(isolate_, 0);
     }
+    DISPATCH_CONSUME();
+  }
 
-    // Consume a produced json value.
-    //
-    // Iterate as long as values are produced (arrays or object literals are
-    // finished).
-    while (true) {
-      // The switch is immediately followed by 'break' so we can use 'break' to
-      // break out of the loop, and 'continue' to continue the loop.
-      switch (cont.type()) {
-        case JsonContinuation::kReturn:
-          if constexpr (should_track_json_source) {
-            DCHECK(!val_node.is_null());
-            Tagged<Object> raw_value = *value;
-            parsed_val_node_ = cont.scope.CloseAndEscape(val_node);
-            return cont.scope.CloseAndEscape(handle(raw_value, isolate_));
-          } else {
-            return cont.scope.CloseAndEscape(value);
-          }
+  // Start parsing an object with properties.
+  cont_stack.emplace_back(std::move(cont));
+  cont = JsonContinuation(isolate_, JsonContinuation::kObjectProperty,
+                          property_stack.size());
 
-        case JsonContinuation::kObjectProperty: {
-          // Store the previous property value into its property info.
-          property_stack.back().value = value;
-          if constexpr (should_track_json_source) {
-            property_val_node_stack.back() = val_node;
-          }
+  // Parse the property key.
+  ExpectNext(JsonToken::STRING,
+             MessageTemplate::kJsonParseExpectedPropNameOrRBrace);
+  property_stack.emplace_back(ScanJsonPropertyKey(&cont));
+  if constexpr (should_track_json_source) {
+    property_val_node_stack.emplace_back(Handle<Object>());
+  }
 
-          if (V8_LIKELY(Check(JsonToken::COMMA))) {
-            // Parse the property key.
-            ExpectNext(
-                JsonToken::STRING,
-                MessageTemplate::kJsonParseExpectedDoubleQuotedPropertyName);
+  ExpectNext(JsonToken::COLON,
+             MessageTemplate::kJsonParseExpectedColonAfterPropertyName);
+}
+  // Continue to start producing the first property value.
+  DISPATCH_PRODUCE();
 
-            property_stack.emplace_back(ScanJsonPropertyKey(&cont));
-            if constexpr (should_track_json_source) {
-              property_val_node_stack.emplace_back(Handle<Object>());
-            }
-            ExpectNext(JsonToken::COLON);
+lBrackLabel:
+  Consume(JsonToken::LBRACK);
+  if (Check(JsonToken::RBRACK)) {
+    value = factory()->NewJSArray(0, PACKED_SMI_ELEMENTS);
+    if constexpr (should_track_json_source) {
+      val_node = factory()->NewFixedArray(0);
+    }
+    DISPATCH_CONSUME();
+  }
 
-            // Break to start producing the subsequent property value.
-            break;
-          }
+  // Start parsing an array with elements.
+  cont_stack.emplace_back(std::move(cont));
+  cont = JsonContinuation(isolate_, JsonContinuation::kArrayElement,
+                          element_stack.size());
 
-          Handle<Map> feedback;
-          if (cont_stack.size() > 0 &&
-              cont_stack.back().type() == JsonContinuation::kArrayElement &&
-              cont_stack.back().index < element_stack.size() &&
-              IsJSObject(*element_stack.back())) {
-            Map maybe_feedback = JSObject::cast(*element_stack.back())->map();
-            // Don't consume feedback from objects with a map that's detached
-            // from the transition tree.
-            if (!maybe_feedback->IsDetached(isolate_)) {
-              feedback = handle(maybe_feedback, isolate_);
-              if (maybe_feedback->is_deprecated()) {
-                feedback = Map::Update(isolate_, feedback);
-              }
-            }
-          }
-          value = BuildJsonObject(cont, property_stack, feedback);
-          Expect(JsonToken::RBRACE,
-                 MessageTemplate::kJsonParseExpectedCommaOrRBrace);
-          // Return the object.
-          if constexpr (should_track_json_source) {
-            size_t start = cont.index;
-            int num_properties =
-                static_cast<int>(property_stack.size() - start);
-            Handle<ObjectTwoHashTable> table =
-                ObjectTwoHashTable::New(isolate(), num_properties);
-            for (int i = 0; i < num_properties; i++) {
-              const JsonProperty& property = property_stack[start + i];
-              Handle<Object> property_val_node =
-                  property_val_node_stack[start + i];
-              Handle<Object> property_snapshot = property.value;
-              Handle<String> key;
-              if (property.string.is_index()) {
-                key = factory()->Uint32ToString(property.string.index());
-              } else {
-                key = MakeString(property.string);
-              }
-              table = ObjectTwoHashTable::Put(
-                  isolate(), table, key,
-                  {property_val_node, property_snapshot});
-            }
-            property_val_node_stack.resize_no_init(cont.index);
-            DisallowGarbageCollection no_gc;
-            Tagged<ObjectTwoHashTable> raw_table = *table;
-            value = cont.scope.CloseAndEscape(value);
-            val_node = cont.scope.CloseAndEscape(handle(raw_table, isolate_));
-          } else {
-            value = cont.scope.CloseAndEscape(value);
-          }
-          property_stack.resize_no_init(cont.index);
+  // Continue to start producing the first array element.
+  DISPATCH_PRODUCE();
 
-          // Pop the continuation.
-          cont = std::move(cont_stack.back());
-          cont_stack.pop_back();
-          // Consume to produced object.
-          continue;
-        }
+trueLiteralLabel:
+  ScanLiteral("true");
+  value = factory()->true_value();
+  if constexpr (should_track_json_source) {
+    val_node = isolate_->factory()->true_string();
+  }
+  DISPATCH_CONSUME();
 
-        case JsonContinuation::kArrayElement: {
-          // Store the previous element on the stack.
-          element_stack.emplace_back(value);
-          if constexpr (should_track_json_source) {
-            element_val_node_stack.emplace_back(val_node);
-          }
-          // Break to start producing the subsequent element value.
-          if (V8_LIKELY(Check(JsonToken::COMMA))) break;
+falseLiteralLabel:
+  ScanLiteral("false");
+  value = factory()->false_value();
+  if constexpr (should_track_json_source) {
+    val_node = isolate_->factory()->false_string();
+  }
+  DISPATCH_CONSUME();
 
-          value = BuildJsonArray(cont, element_stack);
-          Expect(JsonToken::RBRACK,
-                 MessageTemplate::kJsonParseExpectedCommaOrRBrack);
-          // Return the array.
-          if constexpr (should_track_json_source) {
-            size_t start = cont.index;
-            int num_elements = static_cast<int>(element_stack.size() - start);
-            Handle<FixedArray> val_node_and_snapshot_array =
-                factory()->NewFixedArray(num_elements * 2);
-            DisallowGarbageCollection no_gc;
-            Tagged<FixedArray> raw_val_node_and_snapshot_array =
-                *val_node_and_snapshot_array;
-            for (int i = 0; i < num_elements; i++) {
-              raw_val_node_and_snapshot_array->set(
-                  i * 2, *element_val_node_stack[start + i]);
-              raw_val_node_and_snapshot_array->set(i * 2 + 1,
-                                                   *element_stack[start + i]);
-            }
-            element_val_node_stack.resize_no_init(cont.index);
-            value = cont.scope.CloseAndEscape(value);
-            val_node = cont.scope.CloseAndEscape(
-                handle(raw_val_node_and_snapshot_array, isolate_));
-          } else {
-            value = cont.scope.CloseAndEscape(value);
-          }
-          element_stack.resize_no_init(cont.index);
-          // Pop the continuation.
-          cont = std::move(cont_stack.back());
-          cont_stack.pop_back();
-          // Consume the produced array.
-          continue;
-        }
+nullLiteralLabel:
+  ScanLiteral("null");
+  value = factory()->null_value();
+  if constexpr (should_track_json_source) {
+    val_node = isolate_->factory()->null_string();
+  }
+  DISPATCH_CONSUME();
+
+colonLabel:
+commaLabel:
+illegalLabel:
+rBraceLabel:
+rBrackLabel:
+eosLabel:
+  ReportUnexpectedCharacter(CurrentCharacter());
+  // Pop the continuation stack to correctly tear down handle scopes.
+  while (!cont_stack.empty()) {
+    cont = std::move(cont_stack.back());
+    cont_stack.pop_back();
+  }
+  return MaybeHandle<Object>();
+
+whitespaceLabel:
+  UNREACHABLE();
+
+  // Consume a produced json value.
+  //
+  // Iterate as long as values are produced (arrays or object literals are
+  // finished).
+
+  // The switch is immediately followed by 'break' so we can use 'break' to
+  // break out of the loop, and 'continue' to continue the loop.
+returnLabel:
+  if constexpr (should_track_json_source) {
+    DCHECK(!val_node.is_null());
+    Tagged<Object> raw_value = *value;
+    parsed_val_node_ = cont.scope.CloseAndEscape(val_node);
+    return cont.scope.CloseAndEscape(handle(raw_value, isolate_));
+  } else {
+    return cont.scope.CloseAndEscape(value);
+  }
+
+objectPropertyLabel : {
+  // Store the previous property value into its property info.
+  property_stack.back().value = value;
+  if constexpr (should_track_json_source) {
+    property_val_node_stack.back() = val_node;
+  }
+
+  if (V8_LIKELY(Check(JsonToken::COMMA))) {
+    // Parse the property key.
+    ExpectNext(JsonToken::STRING,
+               MessageTemplate::kJsonParseExpectedDoubleQuotedPropertyName);
+
+    property_stack.emplace_back(ScanJsonPropertyKey(&cont));
+    if constexpr (should_track_json_source) {
+      property_val_node_stack.emplace_back(Handle<Object>());
+    }
+    ExpectNext(JsonToken::COLON);
+
+    // Break to start producing the subsequent property value.
+    DISPATCH_PRODUCE();
+  }
+
+  Handle<Map> feedback;
+  if (cont_stack.size() > 0 &&
+      cont_stack.back().type() == JsonContinuation::kArrayElement &&
+      cont_stack.back().index < element_stack.size() &&
+      IsJSObject(*element_stack.back())) {
+    Map maybe_feedback = JSObject::cast(*element_stack.back())->map();
+    // Don't consume feedback from objects with a map that's detached
+    // from the transition tree.
+    if (!maybe_feedback->IsDetached(isolate_)) {
+      feedback = handle(maybe_feedback, isolate_);
+      if (maybe_feedback->is_deprecated()) {
+        feedback = Map::Update(isolate_, feedback);
       }
-
-      // Done consuming a value. Produce next value.
-      break;
     }
   }
+  value = BuildJsonObject(cont, property_stack, feedback);
+  Expect(JsonToken::RBRACE, MessageTemplate::kJsonParseExpectedCommaOrRBrace);
+  // Return the object.
+  if constexpr (should_track_json_source) {
+    size_t start = cont.index;
+    int num_properties = static_cast<int>(property_stack.size() - start);
+    Handle<ObjectTwoHashTable> table =
+        ObjectTwoHashTable::New(isolate(), num_properties);
+    for (int i = 0; i < num_properties; i++) {
+      const JsonProperty& property = property_stack[start + i];
+      Handle<Object> property_val_node = property_val_node_stack[start + i];
+      Handle<Object> property_snapshot = property.value;
+      Handle<String> key;
+      if (property.string.is_index()) {
+        key = factory()->Uint32ToString(property.string.index());
+      } else {
+        key = MakeString(property.string);
+      }
+      table = ObjectTwoHashTable::Put(isolate(), table, key,
+                                      {property_val_node, property_snapshot});
+    }
+    property_val_node_stack.resize_no_init(cont.index);
+    DisallowGarbageCollection no_gc;
+    Tagged<ObjectTwoHashTable> raw_table = *table;
+    value = cont.scope.CloseAndEscape(value);
+    val_node = cont.scope.CloseAndEscape(handle(raw_table, isolate_));
+  } else {
+    value = cont.scope.CloseAndEscape(value);
+  }
+  property_stack.resize_no_init(cont.index);
+
+  // Pop the continuation.
+  cont = std::move(cont_stack.back());
+  cont_stack.pop_back();
+}
+  // Consume to produced object.
+  DISPATCH_CONSUME();
+
+arrayElementLabel : {
+  // Store the previous element on the stack.
+  element_stack.emplace_back(value);
+  if constexpr (should_track_json_source) {
+    element_val_node_stack.emplace_back(val_node);
+  }
+  // Break to start producing the subsequent element value.
+  if (V8_LIKELY(Check(JsonToken::COMMA))) DISPATCH_PRODUCE();
+
+  value = BuildJsonArray(cont, element_stack);
+  Expect(JsonToken::RBRACK, MessageTemplate::kJsonParseExpectedCommaOrRBrack);
+  // Return the array.
+  if constexpr (should_track_json_source) {
+    size_t start = cont.index;
+    int num_elements = static_cast<int>(element_stack.size() - start);
+    Handle<FixedArray> val_node_and_snapshot_array =
+        factory()->NewFixedArray(num_elements * 2);
+    DisallowGarbageCollection no_gc;
+    Tagged<FixedArray> raw_val_node_and_snapshot_array =
+        *val_node_and_snapshot_array;
+    for (int i = 0; i < num_elements; i++) {
+      raw_val_node_and_snapshot_array->set(i * 2,
+                                           *element_val_node_stack[start + i]);
+      raw_val_node_and_snapshot_array->set(i * 2 + 1,
+                                           *element_stack[start + i]);
+    }
+    element_val_node_stack.resize_no_init(cont.index);
+    value = cont.scope.CloseAndEscape(value);
+    val_node = cont.scope.CloseAndEscape(
+        handle(raw_val_node_and_snapshot_array, isolate_));
+  } else {
+    value = cont.scope.CloseAndEscape(value);
+  }
+  element_stack.resize_no_init(cont.index);
+  // Pop the continuation.
+  cont = std::move(cont_stack.back());
+  cont_stack.pop_back();
+}
+  // Consume the produced array.
+  DISPATCH_CONSUME();
+
+#undef DISPATCH_CONSUME
+#undef DISPATCH_PRODUCE
 }
 
 template <typename Char>
