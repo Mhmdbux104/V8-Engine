@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacb3ca7_527a6516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-14T14:48:29Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "revId": "692f02724284b50c3bba8bc0ba145f54356ded6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dff7c9d_85218033",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-14T14:48:29Z",
+      "side": 1,
+      "message": "I guess this change goes away with a rebase?",
+      "revId": "692f02724284b50c3bba8bc0ba145f54356ded6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
