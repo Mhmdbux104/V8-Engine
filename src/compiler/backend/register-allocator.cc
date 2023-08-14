@@ -572,16 +572,21 @@ bool LiveRange::CanCover(LifetimePosition position) const {
 
 bool LiveRange::Covers(LifetimePosition position) {
   if (!CanCover(position)) return false;
-  for (UseIntervalVector::iterator interval =
-           FirstSearchIntervalForPosition(position);
-       interval != intervals().end(); ++interval) {
+  bool covers = false;
+  UseIntervalVector::iterator interval =
+      FirstSearchIntervalForPosition(position);
+  while (interval != intervals().end() && interval->start() <= position) {
+    // The list of `UseInterval`s shall be sorted.
     DCHECK(interval + 1 == intervals().end() ||
            interval[1].start() >= interval->start());
-    AdvanceLastProcessedMarker(interval, position);
-    if (interval->Contains(position)) return true;
-    if (interval->start() > position) return false;
+    if (interval->Contains(position)) {
+      covers = true;
+      break;
+    }
+    ++interval;
   }
-  return false;
+  AdvanceLastProcessedMarker(interval, position);
+  return covers;
 }
 
 LifetimePosition LiveRange::NextEndAfter(LifetimePosition position) {
@@ -3221,7 +3226,9 @@ void LinearScanAllocator::ComputeStateFromManyPredecessors(
   struct Vote {
     size_t count;
     int used_registers[RegisterConfiguration::kMaxRegisters];
-    Vote(int reg) : count(1), used_registers{0} { used_registers[reg] = 1; }
+    explicit Vote(int reg) : count(1), used_registers{0} {
+      used_registers[reg] = 1;
+    }
   };
   struct TopLevelLiveRangeComparator {
     bool operator()(const TopLevelLiveRange* lhs,
@@ -3868,9 +3875,16 @@ void LinearScanAllocator::ForwardStateTo(LifetimePosition position) {
         LiveRange* cur_inactive = *it;
         if (cur_inactive->End() <= position) {
           it = InactiveToHandled(it);
+          // std::cout << "\nexpired\n" << std::endl;
         } else if (cur_inactive->Covers(position)) {
           it = InactiveToActive(it, position);
+          // std::cout << "\ncovered\n" << std::endl;
         } else {
+          // if (cur_inactive->CanCover(position)) {
+          //   std::cout << "\nupdated (precise)\n" << std::endl;
+          // } else {
+          //   std::cout << "\nupdated (fastpath)\n" << std::endl;
+          // }
           next_inactive_ranges_change_ = std::min(
               next_inactive_ranges_change_,
               // This modifies `cur_inactive.next_start_` and thus
