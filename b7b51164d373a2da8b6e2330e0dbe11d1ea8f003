@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf379a5_cfa569f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-14T07:09:44Z",
+      "side": 1,
+      "message": "ptal. I don\u0027t have access to the issue linked in the original CL by leszek, so I can\u0027t really say if this change is problematic in regards to whatever the original was fixing....",
+      "revId": "b7b51164d373a2da8b6e2330e0dbe11d1ea8f003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
