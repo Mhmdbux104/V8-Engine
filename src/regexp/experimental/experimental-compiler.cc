@@ -84,9 +84,7 @@ class CanBeHandledVisitor final : private RegExpVisitor {
     return nullptr;
   }
 
-  void* VisitAtom(RegExpAtom* node, void*) override {
-    return nullptr;
-  }
+  void* VisitAtom(RegExpAtom* node, void*) override { return nullptr; }
 
   void* VisitText(RegExpText* node, void*) override {
     for (TextElement& el : *node->elements()) {
@@ -259,6 +257,10 @@ class BytecodeAssembler {
   void SetRegisterToCp(int32_t register_index) {
     code_.Add(RegExpInstruction::SetRegisterToCp(register_index), zone_);
   }
+
+  void BeginLoop() { code_.Add(RegExpInstruction::BeginLoop(), zone_); }
+
+  void EndLoop() { code_.Add(RegExpInstruction::EndLoop(), zone_); }
 
   void Bind(Label& target) {
     DCHECK_EQ(target.state_, Label::UNBOUND);
@@ -472,7 +474,9 @@ class CompileVisitor : private RegExpVisitor {
     //
     //   begin:
     //     FORK end
+    //     BEGIN_LOOP
     //     <body>
+    //     END_LOOP
     //     JMP begin
     //   end:
     //     ...
@@ -484,7 +488,9 @@ class CompileVisitor : private RegExpVisitor {
 
     assembler_.Bind(begin);
     assembler_.Fork(end);
+    assembler_.BeginLoop();
     emit_body();
+    assembler_.EndLoop();
     assembler_.Jmp(begin);
 
     assembler_.Bind(end);
@@ -498,7 +504,9 @@ class CompileVisitor : private RegExpVisitor {
     //     FORK body
     //     JMP end
     //   body:
+    //     BEGIN_LOOP
     //     <body>
+    //     END_LOOP
     //     FORK body
     //   end:
     //     ...
@@ -510,7 +518,9 @@ class CompileVisitor : private RegExpVisitor {
     assembler_.Jmp(end);
 
     assembler_.Bind(body);
+    assembler_.BeginLoop();
     emit_body();
+    assembler_.EndLoop();
     assembler_.Fork(body);
 
     assembler_.Bind(end);
@@ -522,20 +532,29 @@ class CompileVisitor : private RegExpVisitor {
     // This is compiled into
     //
     //     FORK end
+    //     BEGIN_LOOP
     //     <body>
+    //     END_LOOP
     //     FORK end
+    //     BEGIN_LOOP
     //     <body>
+    //     END_LOOP
     //     ...
     //     ...
     //     FORK end
     //     <body>
     //   end:
     //     ...
+    //
+    // We add `BEGIN_LOOP` and `END_LOOP` instructions because these optional
+    // repetitions of the body cannot match the empty string
 
     Label end;
     for (int i = 0; i != max_repetition_num; ++i) {
       assembler_.Fork(end);
+      assembler_.BeginLoop();
       emit_body();
+      assembler_.EndLoop();
     }
     assembler_.Bind(end);
   }
@@ -548,17 +567,27 @@ class CompileVisitor : private RegExpVisitor {
     //     FORK body0
     //     JMP end
     //   body0:
+    //     BEGIN_LOOP
     //     <body>
+    //     END_LOOP
+    //
     //     FORK body1
     //     JMP end
     //   body1:
+    //     BEGIN_LOOP
     //     <body>
+    //     END_LOOP
     //     ...
     //     ...
     //   body{max_repetition_num - 1}:
+    //     BEGIN_LOOP
     //     <body>
+    //     END_LOOP
     //   end:
     //     ...
+    //
+    // We add `BEGIN_LOOP` and `END_LOOP` instructions because these optional
+    // repetitions of the body cannot match the empty string
 
     Label end;
     for (int i = 0; i != max_repetition_num; ++i) {
@@ -567,7 +596,9 @@ class CompileVisitor : private RegExpVisitor {
       assembler_.Jmp(end);
 
       assembler_.Bind(body);
+      assembler_.BeginLoop();
       emit_body();
+      assembler_.EndLoop();
     }
     assembler_.Bind(end);
   }
