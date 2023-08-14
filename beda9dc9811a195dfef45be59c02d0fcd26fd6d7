@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "795013c0_63ec0f32",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-14T09:27:50Z",
+      "side": 1,
+      "message": "I guess we should handle it then for now. I think it\u0027s safe to assume that they are all tagged inputs, so we can treat them as `State::kOnly32BitsObserved` as before. So the change would then just be to look at the `MachineType` for `TypedStateValues`. wdyt?",
+      "parentUuid": "e9021f77_3d55115c",
+      "revId": "beda9dc9811a195dfef45be59c02d0fcd26fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a08a1c96_8314ff0a",
         "filename": "src/compiler/decompression-optimizer.cc",
         "patchSetId": 5
