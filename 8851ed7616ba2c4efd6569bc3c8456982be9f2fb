@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9f3c46_96459f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-14T12:44:33Z",
+      "side": 1,
+      "message": "Cool, yeah I think this would work.\nI\u0027m wondering if it\u0027d be nicer if we stopped treating segment zero as an internal segment. Right now you need a few workarounds (disabled DCHECKs, stuff like that) due to that.\nWhat if we did something like this:\n- No longer implicitly allocate the zeroth segment in ExternalEntityTable\u0027s initialization\n- Instead force the caller of ExternalPointerTable::Initialize to pass a reference to a Space, which is marked as RO space and which will get the first segment (i.e. make this segment\u0027s allocation explicit)\n- Add a ExternalEntityTable::SealSpace which makes the Space\u0027s pages RO and sets a flag on the Space struct that prevents it from ever getting Segments added or removed (we can probably just `CHECK` this flag in the `Extend` method\n- CHECK that we never Sweep a read-only Space of the table\n\nThen the zeroth segment is like any other segment (except that it contains the null entry) and we can drop some of the DCHECKs. As a small bonus, it should then be easy to add more segments to the RO space in the future if that is ever necessary.\nWDYT? Would that work?",
+      "revId": "8851ed7616ba2c4efd6569bc3c8456982be9f2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38045561_4473096b",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-14T12:44:33Z",
+      "side": 1,
+      "message": "Since there\u0027s now a legitimate use, we can probably change `is_empty()` to only check if `length` is zero.",
+      "revId": "8851ed7616ba2c4efd6569bc3c8456982be9f2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
