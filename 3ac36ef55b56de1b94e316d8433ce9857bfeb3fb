@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4df9763_318180d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-08-14T17:19:09Z",
+      "side": 1,
+      "message": "Hi Jakob, would you please take a look at this change? I\u0027m not entirely sure the speedup is worth the complexity, but I thought I might as well share it and see what others think 😊.",
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
