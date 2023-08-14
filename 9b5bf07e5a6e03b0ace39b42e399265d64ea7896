@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30795358_0b049db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-14T14:50:43Z",
+      "side": 1,
+      "message": "PTAL (little cleanup to prepare the follow-up CLs)",
+      "revId": "9b5bf07e5a6e03b0ace39b42e399265d64ea7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
