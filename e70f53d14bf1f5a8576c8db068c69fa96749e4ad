@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d723d26_ab4736be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "LGTM with questions to double check my understanding and optional suggestions to simplify the test.",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ff6cec_0e877272",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "Just to double check: This was the first early return that was missing...",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7ad0ee_6253964a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "Is it intended that it is `has_scheduled_exception` here and not `has_pending_exception`?",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed0a06e_6c482cc6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "...and this the second early return that was missing, right?",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e3cc7e_ea2a4b9c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "To double check: This access of the `shared` property did not swallow exceptions before, you just cleaned it up to be consistent with the fix above, right?",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32529eb2_719f8151",
+        "filename": "test/mjsunit/regress/wasm/regress-1472618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "Overall, I found this test quite hard to follow. Is it possible to somehow split or simplify it further? Concrete questions below.",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f94b4d_38b993ac",
+        "filename": "test/mjsunit/regress/wasm/regress-1472618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "Why the call to `WebAssembly.instantiate` here? Is this just to produce a failing promise (hence also no arguments)? Or is it somehow necessary to invoke a WebAssembly API function for the bug to trigger?\n\nIf this doesn\u0027t have to be a WebAssembly API function, I would propose to use `Promise.reject` or otherwise document that `WebAssembly.instantiate` here is just coincidental but not causal for the bug.",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19754009_b2449472",
+        "filename": "test/mjsunit/regress/wasm/regress-1472618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-15T09:54:24Z",
+      "side": 1,
+      "message": "Just to double check, the control-flow is as follows:\n1. The `WebAssembly.Memory` constructor gets property `index`, no exception yet (i.e. line 1325 in `wasm-js.cc` doesn\u0027t return early).\n2. The `WebAssembly.Memory` constructor invokes `toString` on the result, which calls `WebAssembly.instantiate`, which doesn\u0027t throw yet (but returns a promise that will ultimately reject).\n3. Now line 11 throws an exception, which causes line 1333-1335 in `wasm-js.cc` to return early.\n4. The resulting exception shall be your manually thrown `Error(\u0027foo\u0027)` and not any error produced by the `WebAssembly.Memory` constructor.\n\nIn particular, the `initial: boom` property is never read in the test, does not produce an exception, and is not triggering the bug here, correct? If yes, could you use a valid value, such as `initial: 0` to simplify the test?",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
