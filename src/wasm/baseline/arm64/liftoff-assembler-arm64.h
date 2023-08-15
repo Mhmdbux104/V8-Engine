@@ -3500,6 +3500,7 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
         } else {
           src = temps.AcquireW();
           Mov(src.W(), arg.i32_const());
+          Sw(src, MemOperand(sp, arg_offset));
         }
       } else {
         if (arg.i32_const() == 0) {
