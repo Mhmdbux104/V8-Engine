@@ -36,7 +36,7 @@ void Code::ClearEmbeddedObjects(Heap* heap) {
   int mode_mask = RelocInfo::EmbeddedObjectModeMask();
   {
     CodePageMemoryModificationScope memory_modification_scope(istream);
-    for (RelocIterator it(*this, mode_mask); !it.done(); it.next()) {
+    for (WritableRelocIterator it(*this, mode_mask); !it.done(); it.next()) {
       DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
       it.rinfo()->set_target_object(istream, undefined, SKIP_WRITE_BARRIER);
     }
@@ -103,7 +103,7 @@ void Code::RelocateFromDesc(Heap* heap, const CodeDesc& desc) {
   Assembler* origin = desc.origin;
   InstructionStream istream = instruction_stream();
   const int mode_mask = RelocInfo::PostCodegenRelocationMask();
-  for (RelocIterator it(*this, mode_mask); !it.done(); it.next()) {
+  for (WritableRelocIterator it(*this, mode_mask); !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     if (RelocInfo::IsEmbeddedObjectMode(mode)) {
       Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
