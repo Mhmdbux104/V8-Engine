@@ -16,6 +16,46 @@
       "message": "merge to 117, needs stamping",
       "revId": "257e27c43efe81f122281c4e718fc72c05971ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdb42de_5bdf5940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-15T07:06:01Z",
+      "side": 1,
+      "message": "Rubberstamp LGTM",
+      "revId": "257e27c43efe81f122281c4e718fc72c05971ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009a9b29_27585054",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-15T07:06:01Z",
+      "side": 1,
+      "message": "side-nide: Just noticed that we don\u0027t need Handles here.",
+      "range": {
+        "startLine": 3183,
+        "startChar": 0,
+        "endLine": 3184,
+        "endChar": 64
+      },
+      "revId": "257e27c43efe81f122281c4e718fc72c05971ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
