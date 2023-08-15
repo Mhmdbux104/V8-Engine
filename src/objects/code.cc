@@ -204,6 +204,8 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
     } else if (RelocInfo::IsRelativeSwitchTableEntry(it.rinfo()->rmode())) {
       CHECK(is_builtin());
       continue;
+    } else if (RelocInfo::IsInternalReference(it.rinfo()->rmode())) {
+      continue;
     }
     return false;
   }
