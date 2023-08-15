@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6429c1_870ea397",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-15T08:08:36Z",
+      "side": 1,
+      "message": "dinfuehr@ said we could do something similar to the range barrier:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d6973;drc\u003db86abfa407f3f35d3e5904e76b9a8d3a741bdc8b;bpv\u003d1;bpt\u003d1?q\u003dv8%2Fsrc%2Fheap%20RangeWrite\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nI\u0027ll work on this once all the writes use the new API",
+      "parentUuid": "14d2b0f6_6b505a61",
+      "revId": "332f1d363312df3abe5316ed1da8ac1113699d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad05961f_1eed71d7",
