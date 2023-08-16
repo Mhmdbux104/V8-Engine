@@ -16,6 +16,57 @@
       "message": "PTAL, I found this to be useful when debugging code cache rejections",
       "revId": "bde3d8a9a2aae97ff6edd1211e5904628803e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91b8081_8de2ac95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T05:36:21Z",
+      "side": 1,
+      "message": "lg with comments, thanks!",
+      "revId": "bde3d8a9a2aae97ff6edd1211e5904628803e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e310f7_af9681ae",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T05:36:21Z",
+      "side": 1,
+      "message": "nit: just `ToString(...)` should be fine",
+      "revId": "bde3d8a9a2aae97ff6edd1211e5904628803e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e06439_2bb1215d",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T05:36:21Z",
+      "side": 1,
+      "message": "version",
+      "revId": "bde3d8a9a2aae97ff6edd1211e5904628803e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
