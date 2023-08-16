@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed442cb_a6703acd",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-08-16T17:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e310f7_af9681ae",
+      "revId": "bde3d8a9a2aae97ff6edd1211e5904628803e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e06439_2bb1215d",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-08-16T05:36:21Z",
       "side": 1,
       "message": "version",
+      "revId": "bde3d8a9a2aae97ff6edd1211e5904628803e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc865ace_1ce0e03e",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-08-16T17:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e06439_2bb1215d",
       "revId": "bde3d8a9a2aae97ff6edd1211e5904628803e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
