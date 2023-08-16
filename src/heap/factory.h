@@ -1059,9 +1059,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
     Handle<ByteArray> NewByteArray(int length, AllocationType allocation);
     MaybeHandle<InstructionStream> NewInstructionStream(
-        bool retry_allocation_or_fail);
-    MaybeHandle<InstructionStream> AllocateInstructionStream(
-        bool retry_allocation_or_fail);
+        bool retry_allocation_or_fail, Handle<ByteArray> reloc_info);
+    Tagged<HeapObject> AllocateInstructionStream(bool retry_allocation_or_fail);
     Handle<Code> NewCode(const NewCodeOptions& options);
 
     Isolate* const isolate_;

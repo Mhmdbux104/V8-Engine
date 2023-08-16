@@ -100,7 +100,8 @@ class InstructionStream : public HeapObject {
   // Relocate the code by delta bytes.
   void Relocate(intptr_t delta);
 
-  V8_INLINE void Initialize(uint32_t body_size, ByteArray reloc_info) const;
+  V8_INLINE void Initialize(Tagged<Map> map, uint32_t body_size,
+                            ByteArray reloc_info) const;
 
   DECL_CAST(InstructionStream)
   DECL_PRINTER(InstructionStream)
