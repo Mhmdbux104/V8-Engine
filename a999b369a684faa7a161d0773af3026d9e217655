@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "916d61b4_3b739ac5",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "I\u0027m going to add a bunch of validation in a future CL. E.g. once I add the allocation types to the JitAllocation, I\u0027ll check the size against the minimum IStream size. Since the offsets are always static that should be unlikely to go wrong?",
+      "parentUuid": "554b08b6_9a6b2fbc",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e07944bf_d6b19477",
         "filename": "src/common/code-memory-access.h",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-16T06:07:40Z",
       "side": 1,
       "message": "Two comments: I\u0027d prefer `WriteHeaderSlot` as a clearer name; and if possible, it\u0027d be nice to merge this with WriteHeaderTagged using enable_if specializations. So we\u0027d end up with a single `WriteHeaderSlot` method that handles both tagged and untagged args and dispatches to the correct impl automatically.\n\nSee https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-heap-broker.h;l\u003d585;drc\u003d0d6e097c1e1aeaa0c4200d8e2b1d887d14f74a63 for an example.",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f3beee_72060522",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e07944bf_d6b19477",
       "revId": "a999b369a684faa7a161d0773af3026d9e217655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8bde44_a29341f0",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73691506_1c0dbfd2",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "122c801b_3122cc03",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-16T06:07:40Z",
       "side": 1,
       "message": "naming nit: address(), size()",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c066bb_511954c2",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122c801b_3122cc03",
       "revId": "a999b369a684faa7a161d0773af3026d9e217655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c5db9c_e4eb0e1e",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a760a5_16546088",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d2b9f43_6729de37",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-08-16T06:07:40Z",
       "side": 1,
       "message": "drive-by: let\u0027s please turn this slot into a uint32_t to clarify contents.",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d4dde5_58307140",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2b9f43_6729de37",
       "revId": "a999b369a684faa7a161d0773af3026d9e217655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf219f7b_f194a5b4",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ab6299_b22ea53c",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5b53d9_fd89f5fc",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-08-16T06:07:40Z",
       "side": 1,
       "message": "Why not use body_end (it reads a bit clearer imo)",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b536788_e76438b5",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-16T08:32:30Z",
+      "side": 1,
+      "message": "I\u0027d like to pass in an offset instead of the address. In that case it would be body_size() - address(), but I thought that looks worse then kHeaderSize + body_size.",
+      "parentUuid": "0b5b53d9_fd89f5fc",
       "revId": "a999b369a684faa7a161d0773af3026d9e217655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
