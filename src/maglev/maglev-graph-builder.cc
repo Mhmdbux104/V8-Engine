@@ -5687,21 +5687,19 @@ ReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompare(
 
   Handle<Object> locales_handle;
   ValueNode* locales_node;
-  if (args.count() > 1) {
-    if (compiler::OptionalHeapObjectRef maybe_locales =
-            TryGetConstant(args[1])) {
-      compiler::HeapObjectRef locales = maybe_locales.value();
-      if (locales.equals(undefined_ref)) {
-        locales_handle = factory->undefined_value();
-        locales_node = GetRootConstant(RootIndex::kUndefinedValue);
-      } else {
-        if (!locales.IsString()) return ReduceResult::Fail();
-        compiler::StringRef sref = locales.AsString();
-        if (base::Optional<Handle<String>> maybe_locales_handle =
-                sref.ObjectIfContentAccessible(broker())) {
-          locales_handle = *maybe_locales_handle;
-          locales_node = GetTaggedValue(args[1]);
-        }
+  compiler::OptionalHeapObjectRef maybe_locales;
+  if (args.count() > 1 && (maybe_locales = TryGetConstant(args[1]))) {
+    compiler::HeapObjectRef locales = maybe_locales.value();
+    if (locales.equals(undefined_ref)) {
+      locales_handle = factory->undefined_value();
+      locales_node = GetRootConstant(RootIndex::kUndefinedValue);
+    } else {
+      if (!locales.IsString()) return ReduceResult::Fail();
+      compiler::StringRef sref = locales.AsString();
+      if (base::Optional<Handle<String>> maybe_locales_handle =
+              sref.ObjectIfContentAccessible(broker())) {
+        locales_handle = *maybe_locales_handle;
+        locales_node = GetTaggedValue(args[1]);
       }
     }
   } else {
