@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50f1943_2d798f31",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-16T16:30:44Z",
+      "side": 1,
+      "message": "nit: please add a minimal documentation where `json_payload` (actually rather `etw_filter_payload` comes from)",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 72
+      },
+      "revId": "58ef35af53ef240277dbc72241975ec142850af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d735d1ac_f428d243",
+        "filename": "src/diagnostics/etw-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-16T16:30:44Z",
+      "side": 1,
+      "message": "Let\u0027s add a `DisallowJavascriptExecution no_js(isolate);` scope, since I think we should never call back into V8 here (and add that as a comment to the `FilterETWSessionByURLCallback`)",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "58ef35af53ef240277dbc72241975ec142850af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fbd95d_dc275d71",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-16T16:30:44Z",
+      "side": 1,
+      "message": "Let\u0027s move all the callback code behind `#ifdef V8_ENABLE_ETW_STACK_WALKING`",
+      "range": {
+        "startLine": 2514,
+        "startChar": 0,
+        "endLine": 2514,
+        "endChar": 78
+      },
+      "revId": "58ef35af53ef240277dbc72241975ec142850af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
