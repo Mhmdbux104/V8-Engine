@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44551b10_fe588b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T13:01:16Z",
+      "side": 1,
+      "message": "I had a shot at this before uploading last week, and again today, but the manual attach-detach pattern still feels the most reasonable to me. Currently, layering and the 3 different usage patterns (ECT, EPT, and the shared EPT) make any high-level solutions more awkward than the optional attach-detach.\n\nI did change default permissions back to kRead, and added an UnsealedScope. Wdyt?",
+      "parentUuid": "7c9f3c46_96459f73",
+      "revId": "8851ed7616ba2c4efd6569bc3c8456982be9f2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38045561_4473096b",
         "filename": "src/sandbox/external-entity-table-inl.h",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-14T12:44:33Z",
       "side": 1,
       "message": "Since there\u0027s now a legitimate use, we can probably change `is_empty()` to only check if `length` is zero.",
+      "revId": "8851ed7616ba2c4efd6569bc3c8456982be9f2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67d523c_763d9b9c",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T13:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38045561_4473096b",
       "revId": "8851ed7616ba2c4efd6569bc3c8456982be9f2fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
