@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2809af45_1d0f0eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-08-16T02:10:22Z",
+      "side": 1,
+      "message": "Hi Clemens and Thibaud, add both of you and wait your comments about whether the payload of NaNs should be propagated when handling the F32 value to F64 (Number) type conversion (by ToJS) in the js-to-wasm wrapper.\nThank you!",
+      "revId": "da2d24b76c41edfbf323bd525c9bd8cbd694e24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
