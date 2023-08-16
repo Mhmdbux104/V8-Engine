@@ -17,8 +17,8 @@ void InstructionStream::Relocate(intptr_t delta) {
   if (!TryGetCodeUnchecked(&code, kAcquireLoad)) return;
   // This is called during evacuation and code.instruction_stream() will point
   // to the old object. So pass *this directly to the RelocIterator.
-  for (RelocIterator it(code, *this, unchecked_relocation_info(),
-                        RelocInfo::kApplyMask);
+  for (WritableRelocIterator it(*this, code->constant_pool((*this)),
+                                RelocInfo::kApplyMask);
        !it.done(); it.next()) {
     it.rinfo()->apply(delta);
   }
