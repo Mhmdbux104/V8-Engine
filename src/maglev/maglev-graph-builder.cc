@@ -5686,7 +5686,7 @@ ReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompare(
   compiler::ObjectRef undefined_ref = broker()->undefined_value();
 
   Handle<Object> locales_handle;
-  ValueNode* locales_node;
+  ValueNode* locales_node = nullptr;
   if (args.count() > 1) {
     if (compiler::OptionalHeapObjectRef maybe_locales =
             TryGetConstant(args[1])) {
@@ -5704,11 +5704,7 @@ ReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompare(
         }
       }
     }
-  } else {
-    locales_handle = factory->undefined_value();
-    locales_node = GetRootConstant(RootIndex::kUndefinedValue);
   }
-
   if (args.count() > 2) {
     compiler::OptionalHeapObjectRef maybe_options = TryGetConstant(args[2]);
     if (!maybe_options) return ReduceResult::Fail();
@@ -5716,6 +5712,11 @@ ReduceResult MaglevGraphBuilder::TryReduceStringPrototypeLocaleCompare(
       return ReduceResult::Fail();
   }
 
+  if (locales_handle.is_null()) {
+    DCHECK_NULL(locales_node);
+    locales_handle = factory->undefined_value();
+    locales_node = GetRootConstant(RootIndex::kUndefinedValue);
+  }
   if (Intl::CompareStringsOptionsFor(local_isolate(), locales_handle,
                                      factory->undefined_value()) !=
       Intl::CompareStringsOptions::kTryFastPath) {
