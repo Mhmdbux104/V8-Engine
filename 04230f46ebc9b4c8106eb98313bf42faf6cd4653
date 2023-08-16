@@ -50,6 +50,24 @@
       "message": "lgtm",
       "revId": "04230f46ebc9b4c8106eb98313bf42faf6cd4653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd0e655_9463157d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T10:30:22Z",
+      "side": 1,
+      "message": "For CQ access, please see the guidelines: https://v8.dev/docs/become-committer",
+      "parentUuid": "f31e2304_b8043ea0",
+      "revId": "04230f46ebc9b4c8106eb98313bf42faf6cd4653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
