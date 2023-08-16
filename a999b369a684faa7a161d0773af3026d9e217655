@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554b08b6_9a6b2fbc",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "Here and below, wdyt about DCHECK_LT(offset, size_)?",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07944bf_d6b19477",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "Two comments: I\u0027d prefer `WriteHeaderSlot` as a clearer name; and if possible, it\u0027d be nice to merge this with WriteHeaderTagged using enable_if specializations. So we\u0027d end up with a single `WriteHeaderSlot` method that handles both tagged and untagged args and dispatches to the correct impl automatically.\n\nSee https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-heap-broker.h;l\u003d585;drc\u003d0d6e097c1e1aeaa0c4200d8e2b1d887d14f74a63 for an example.",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73691506_1c0dbfd2",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "optional: Perhaps `ClearBytes` to clarify len is the length in bytes.",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122c801b_3122cc03",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "naming nit: address(), size()",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a760a5_16546088",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "naming nit: address_\n\nCould address_ and size_ be const?",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2b9f43_6729de37",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "drive-by: let\u0027s please turn this slot into a uint32_t to clarify contents.",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ab6299_b22ea53c",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "What about the \u0027header padding\u0027 part of clear_padding? That still seems relevant for no-ptr-compr 64-bit builds.",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5b53d9_fd89f5fc",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T06:07:40Z",
+      "side": 1,
+      "message": "Why not use body_end (it reads a bit clearer imo)",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
