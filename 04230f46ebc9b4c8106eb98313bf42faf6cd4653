@@ -16,6 +16,23 @@
       "message": "Hi Leszek, is there any chance you nominate me for CQ access?",
       "revId": "04230f46ebc9b4c8106eb98313bf42faf6cd4653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31e2304_b8043ea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587762
+      },
+      "writtenOn": "2023-08-16T09:06:40Z",
+      "side": 1,
+      "message": "Hi Jakob, is there any change you can review this and nominate me for CQ access?\n\n(I first added Leszek, but didn\u0027t realize they might be OOO)",
+      "revId": "04230f46ebc9b4c8106eb98313bf42faf6cd4653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
