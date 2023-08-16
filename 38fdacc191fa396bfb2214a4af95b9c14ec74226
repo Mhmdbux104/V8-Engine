@@ -88,6 +88,24 @@
       "parentUuid": "d90f0936_10bb4e10",
       "revId": "38fdacc191fa396bfb2214a4af95b9c14ec74226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5657e55f_4b379844",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T12:25:29Z",
+      "side": 1,
+      "message": "Still lgtm :)",
+      "parentUuid": "d90f0936_10bb4e10",
+      "revId": "38fdacc191fa396bfb2214a4af95b9c14ec74226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
