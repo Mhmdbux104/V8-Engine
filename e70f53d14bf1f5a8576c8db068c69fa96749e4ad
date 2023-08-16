@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f81d78_3dfe88ec",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-16T10:35:29Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "42ff6cec_0e877272",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc7ad0ee_6253964a",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-15T09:54:24Z",
       "side": 1,
       "message": "Is it intended that it is `has_scheduled_exception` here and not `has_pending_exception`?",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15745882_89c46d6c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-16T10:35:29Z",
+      "side": 1,
+      "message": "Yes. There is a subtle difference between scheduled and pending exceptions, and in this case we will have a scheduled exception if `ToString` failed. That\u0027s because it fails in userspace and not in V8. It\u0027s not always obvious if scheduled or pending exceptions are set, tests or fuzzers will tell us if we get this wrong (it\u0027s only a DCHECK after all...).",
+      "parentUuid": "cc7ad0ee_6253964a",
       "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e46613_257b2dae",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-16T10:35:29Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "bed0a06e_6c482cc6",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e3cc7e_ea2a4b9c",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-08-15T09:54:24Z",
       "side": 1,
       "message": "To double check: This access of the `shared` property did not swallow exceptions before, you just cleaned it up to be consistent with the fix above, right?",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82eaedfc_61d39794",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-16T10:35:29Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "36e3cc7e_ea2a4b9c",
       "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adf374a_88b978c4",
+        "filename": "test/mjsunit/regress/wasm/regress-1472618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-16T10:35:29Z",
+      "side": 1,
+      "message": "As discussed offline, this is a simplified version of the reproducer that ClusterFuzz found. We should not try too hard to make it more readable, it\u0027s only a regression test.",
+      "parentUuid": "32529eb2_719f8151",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f94b4d_38b993ac",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30a08b7_17e29967",
+        "filename": "test/mjsunit/regress/wasm/regress-1472618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-16T10:35:29Z",
+      "side": 1,
+      "message": "This is how ClusterFuzz triggered the bug, because when we call that API we don\u0027t expect to have a pending exception. It didn\u0027t find a simpler way to trigger the DCHECK.",
+      "parentUuid": "71f94b4d_38b993ac",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19754009_b2449472",
@@ -133,6 +241,24 @@
       "writtenOn": "2023-08-15T09:54:24Z",
       "side": 1,
       "message": "Just to double check, the control-flow is as follows:\n1. The `WebAssembly.Memory` constructor gets property `index`, no exception yet (i.e. line 1325 in `wasm-js.cc` doesn\u0027t return early).\n2. The `WebAssembly.Memory` constructor invokes `toString` on the result, which calls `WebAssembly.instantiate`, which doesn\u0027t throw yet (but returns a promise that will ultimately reject).\n3. Now line 11 throws an exception, which causes line 1333-1335 in `wasm-js.cc` to return early.\n4. The resulting exception shall be your manually thrown `Error(\u0027foo\u0027)` and not any error produced by the `WebAssembly.Memory` constructor.\n\nIn particular, the `initial: boom` property is never read in the test, does not produce an exception, and is not triggering the bug here, correct? If yes, could you use a valid value, such as `initial: 0` to simplify the test?",
+      "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19ad4f1_fcb2b7a4",
+        "filename": "test/mjsunit/regress/wasm/regress-1472618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-16T10:35:29Z",
+      "side": 1,
+      "message": "As discussed, let\u0027s not put too much work into making this test perfect.\nRegarding the specific question: We need to invoke `boom.toString` two times, such that at the time when `WebAssembly.instantiate` is called, there already is a pending exception. If we return from `new WebAssembly.Memory`, then the pending exception will be handled by the CEntry stub and we don\u0027t reach a failing DCHECK.",
+      "parentUuid": "19754009_b2449472",
       "revId": "e70f53d14bf1f5a8576c8db068c69fa96749e4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
