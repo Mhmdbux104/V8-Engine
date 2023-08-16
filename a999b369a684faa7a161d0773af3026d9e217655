@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d4818f_55c66193",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T08:36:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "916d61b4_3b739ac5",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07944bf_d6b19477",
@@ -277,6 +295,24 @@
       "side": 1,
       "message": "I\u0027d like to pass in an offset instead of the address. In that case it would be body_size() - address(), but I thought that looks worse then kHeaderSize + body_size.",
       "parentUuid": "0b5b53d9_fd89f5fc",
+      "revId": "a999b369a684faa7a161d0773af3026d9e217655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26b4f99_5553b5a1",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-16T08:36:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b536788_e76438b5",
       "revId": "a999b369a684faa7a161d0773af3026d9e217655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
