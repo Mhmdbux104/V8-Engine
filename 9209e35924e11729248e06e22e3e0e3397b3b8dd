@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e55a1a_cebd157c",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-16T15:33:06Z",
+      "side": 1,
+      "message": "I think it\u0027d be a good idea to have the hole checking functions `DCHECK` that it\u0027s not another kind of hole.",
+      "range": {
+        "startLine": 1475,
+        "startChar": 9,
+        "endLine": 1475,
+        "endChar": 24
+      },
+      "revId": "9209e35924e11729248e06e22e3e0e3397b3b8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
