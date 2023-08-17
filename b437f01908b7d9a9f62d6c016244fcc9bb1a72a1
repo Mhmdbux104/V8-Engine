@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694a0bf5_db7d9948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-08-17T18:44:02Z",
+      "side": 1,
+      "message": "Hi Clemens, could you please review this when you have a chance, thank you.",
+      "revId": "b437f01908b7d9a9f62d6c016244fcc9bb1a72a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
