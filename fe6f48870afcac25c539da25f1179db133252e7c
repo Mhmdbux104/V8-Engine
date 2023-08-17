@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66050df2_dca06a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-17T16:25:58Z",
+      "side": 1,
+      "message": "The build roll needs to be rolled together with fuchsia-gn-sdk. We are working on that in a combined CL: https://chromium-review.googlesource.com/c/v8/v8/+/4778708",
+      "revId": "fe6f48870afcac25c539da25f1179db133252e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
