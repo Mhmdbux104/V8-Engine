@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c2b95e_dcc45c57",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-17T14:51:12Z",
+      "side": 0,
+      "message": "this is outdated right? I.e. the JIT is always writable now",
+      "range": {
+        "startLine": 248,
+        "startChar": 61,
+        "endLine": 248,
+        "endChar": 73
+      },
+      "revId": "09587a472311c0358c3ba1c3666a118d3e704d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
