@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb266ce_ee9655dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T06:07:29Z",
+      "side": 1,
+      "message": "Please describe changes in the reland here.",
+      "revId": "226f997d7b1d19a73f31ba650423ab23893d8c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "662cddec_df61edb1",
