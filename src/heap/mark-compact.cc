@@ -61,6 +61,7 @@
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/safepoint.h"
+#include "src/heap/shared-ephemerons.h"
 #include "src/heap/slot-set.h"
 #include "src/heap/spaces-inl.h"
 #include "src/heap/sweeper.h"
@@ -366,6 +367,8 @@ void MarkCompactCollector::StartMarking() {
       code_flush_mode(), heap_->cpp_heap_,
       heap_->ShouldCurrentGCKeepAgesUnchanged(),
       heap_->tracer()->CodeFlushingIncrease());
+  // Each marking phase rediscovers shared ephemerons, so clear the old entries.
+  heap_->discovered_shared_ephemerons()->Clear();
   // This method evicts SFIs with flushed bytecode from the cache before
   // iterating the compilation cache as part of the root set. SFIs that get
   // flushed in this GC cycle will get evicted out of the cache in the next GC
@@ -977,66 +980,14 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
   MarkCompactCollector* const collector_;
 };
 
-class MarkCompactCollector::SharedHeapObjectVisitor final
-    : public ObjectVisitorWithCageBases {
+class MarkCompactCollector::YoungToSharedHeapObjectVisitorDelegate final {
  public:
-  explicit SharedHeapObjectVisitor(MarkCompactCollector* collector)
-      : ObjectVisitorWithCageBases(collector->heap_->isolate()),
-        collector_(collector) {}
+  explicit YoungToSharedHeapObjectVisitorDelegate(
+      MarkCompactCollector* collector)
+      : collector_(collector) {}
 
-  void VisitPointer(HeapObject host, ObjectSlot p) final {
-    CheckForSharedObject(host, p, p.load(cage_base()));
-  }
-
-  void VisitPointer(HeapObject host, MaybeObjectSlot p) final {
-    MaybeObject object = p.load(cage_base());
-    HeapObject heap_object;
-    if (object.GetHeapObject(&heap_object))
-      CheckForSharedObject(host, ObjectSlot(p), heap_object);
-  }
-
-  void VisitMapPointer(HeapObject host) final {
-    CheckForSharedObject(host, host->map_slot(), host->map(cage_base()));
-  }
-
-  void VisitPointers(HeapObject host, ObjectSlot start, ObjectSlot end) final {
-    for (ObjectSlot p = start; p < end; ++p) {
-      // The map slot should be handled in VisitMapPointer.
-      DCHECK_NE(host->map_slot(), p);
-      DCHECK(!HasWeakHeapObjectTag(p.load(cage_base())));
-      CheckForSharedObject(host, p, p.load(cage_base()));
-    }
-  }
-
-  void VisitInstructionStreamPointer(Code host,
-                                     InstructionStreamSlot slot) override {
-    UNREACHABLE();
-  }
-
-  void VisitPointers(HeapObject host, MaybeObjectSlot start,
-                     MaybeObjectSlot end) final {
-    for (MaybeObjectSlot p = start; p < end; ++p) {
-      // The map slot should be handled in VisitMapPointer.
-      DCHECK_NE(host->map_slot(), ObjectSlot(p));
-      VisitPointer(host, p);
-    }
-  }
-
-  void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) override {
-    UNREACHABLE();
-  }
-
-  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) override {
-    UNREACHABLE();
-  }
-
- private:
-  V8_INLINE void CheckForSharedObject(HeapObject host, ObjectSlot slot,
-                                      Object object) {
-    DCHECK(!host.InAnySharedSpace());
-    if (!IsHeapObject(object)) return;
-    HeapObject heap_object = HeapObject::cast(object);
-    if (!heap_object.InWritableSharedSpace()) return;
+  V8_INLINE void VisitSharedObject(HeapObject host, ObjectSlot slot,
+                                   HeapObject heap_object) {
     DCHECK(heap_object.InWritableSharedSpace());
     MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
     DCHECK(host_chunk->InYoungGeneration());
@@ -1819,23 +1770,26 @@ void MarkCompactCollector::MarkRootsFromConservativeStack(
   }
 }
 
-void MarkCompactCollector::MarkObjectsFromClientHeaps() {
+void MarkCompactCollector::MarkObjectsAndPushEphemeronsFromClientHeaps() {
   Isolate* const isolate = heap_->isolate();
   if (!isolate->is_shared_space_isolate()) return;
 
   isolate->global_safepoint()->IterateClientIsolates(
       [collector = this](Isolate* client) {
-        collector->MarkObjectsFromClientHeap(client);
+        collector->MarkObjectsAndPushEphemeronsFromClientHeap(client);
       });
 }
 
-void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
+void MarkCompactCollector::MarkObjectsAndPushEphemeronsFromClientHeap(
+    Isolate* client) {
   // There is no OLD_TO_SHARED remembered set for the young generation. We
   // therefore need to iterate each object and check whether it points into the
   // shared heap. As an optimization and to avoid a second heap iteration in the
   // "update pointers" phase, all pointers into the shared heap are recorded in
   // the OLD_TO_SHARED remembered set as well.
-  SharedHeapObjectVisitor visitor(this);
+  YoungToSharedHeapObjectVisitorDelegate delegate(this);
+  SharedHeapObjectVisitor<YoungToSharedHeapObjectVisitorDelegate> visitor(
+      heap_->isolate(), &delegate);
 
   PtrComprCageBase cage_base(client);
   Heap* heap = client->heap();
@@ -1919,6 +1873,15 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
       &shared_table, shared_space);
   heap->external_string_table_.IterateAll(&external_string_visitor);
 #endif  // V8_ENABLE_SANDBOX
+
+  // Push shared ephemerons discovered during the most recent client GC.
+  for (Ephemeron& ephemeron :
+       heap->discovered_shared_ephemerons()->ephemerons) {
+    DCHECK(ephemeron.key.InWritableSharedSpace());
+    DCHECK(ephemeron.value.InWritableSharedSpace());
+    local_weak_objects()->discovered_ephemerons_local.Push(ephemeron);
+  }
+  heap->discovered_shared_ephemerons()->ephemerons.clear();
 }
 
 void MarkCompactCollector::MarkWaiterQueueNode(Isolate* isolate) {
@@ -2114,6 +2077,142 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
   local_weak_objects()->next_ephemerons_local.Publish();
 }
 
+class MarkCompactCollector::OldToSharedEphemeronVisitorDelegate final {
+ public:
+  explicit OldToSharedEphemeronVisitorDelegate(MarkCompactCollector* collector)
+      : collector_(collector) {}
+
+  void VisitSharedObject(HeapObject host, ObjectSlot slot,
+                         HeapObject heap_object) {
+    MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
+    // Treat young generation objects as unconditionally strong.
+    if (host_chunk->InYoungGeneration()) return;
+    // Remember the slot in OLD_TO_SHARED_EPHEMERON, which may be cleared by
+    // ClearWeakCollectionsInClientHeap during a shared GC.
+    RememberedSet<OLD_TO_SHARED_EPHEMERON>::Insert<AccessMode::NON_ATOMIC>(
+        host_chunk, slot.address());
+    // Since this slot has ephemeron semantics, remove it from the strong
+    // OLD_TO_SHARED remembered set.
+    RememberedSet<OLD_TO_SHARED>::Remove(host_chunk, slot.address());
+    // Remember the discovered shared ephemeron to be processed by the next
+    // shared GC.
+    Ephemeron ephemeron;
+    ephemeron.key = collector_->ephemeron_marking_.current_shared_space_key;
+    ephemeron.value = heap_object;
+    collector_->heap_->discovered_shared_ephemerons()->ephemerons.push_back(
+        ephemeron);
+  }
+
+ private:
+  MarkCompactCollector* collector_;
+};
+
+void MarkCompactCollector::
+    MarkTransitiveClosureAndDiscoverSharedEphemeronsLinear() {
+  TRACE_GC(heap_->tracer(),
+           GCTracer::Scope::MC_MARK_WEAK_CLOSURE_SHARED_EPHEMERON_LINEAR);
+
+  // This phase doesn't support parallel marking.
+  //
+  // At this point, all other marking is done in a client heap, so any newly
+  // discovered non-shared-space objects are only kept alive by ephemeron keys
+  // in shared-space. But it is not known whether those shared-space ephemeron
+  // keys are actually alive until we perform a shared GC. During this client
+  // GC, shared-space ephemeron keys are treated as strong but the set of
+  // reachable shared-space objects reachable are specially tracked.
+  //
+  // If none of the newly discovered non-shared-space objects point back into
+  // shared-space, then the shared GC will be able to mark and collect the
+  // shared-space ephemeron keys without iterating until fixpoint, as those keys
+  // being marked will not cause other shared-space objects to be newly
+  // discovered and marked.
+  //
+  // If any of the newly discovered non-shared-space objects points back into
+  // shared-space (i.e. a shared->shared cycle), then the shared GC will need
+  // iterate until fixpoint. However, during the shared GC, the client heap is
+  // not being marked, so we cannot discover the shared->client->shared cycles
+  // at that point. For this reason, the client heap discovers shared->shared
+  // ephemerons during its own marking phase and remembers them in
+  // heap->discovered_shared_ephemerons to be processed by the next shared GC.
+
+  DCHECK(heap_->concurrent_marking()->IsStopped());
+  DCHECK(local_marking_worklists_->IsEmpty());
+  DCHECK(
+      local_weak_objects()->current_ephemerons_local.IsLocalAndGlobalEmpty());
+  DCHECK(local_weak_objects()->next_ephemerons_local.IsLocalAndGlobalEmpty());
+
+  Ephemeron ephemeron;
+
+  OldToSharedEphemeronVisitorDelegate delegate(this);
+  SharedHeapObjectVisitor<OldToSharedEphemeronVisitorDelegate> visitor(
+      heap_->isolate(), &delegate);
+  ephemeron_marking_.shared_ephemeron_visitor = &visitor;
+
+  bool work_to_do = true;
+  while (work_to_do) {
+    // Unlike normal the ephemeron marking fixpoint iteration, one ephemeron
+    // with a shared-space key is processed at a time, with the marking worklist
+    // being exhausted before processing the next one. This is to track which
+    // values would be kept alive by which keys.
+    if (local_marking_worklists_->IsEmpty()) {
+      if (!local_weak_objects()
+               ->discovered_ephemerons_with_shared_space_keys_local.Pop(
+                   &ephemeron)) {
+        break;
+      }
+      if (ephemeron.value.InWritableSharedSpace()) {
+        heap_->discovered_shared_ephemerons()->ephemerons.push_back(ephemeron);
+      } else if (marking_state_->TryMark(ephemeron.value)) {
+        local_marking_worklists_->Push(ephemeron.value);
+      }
+      ephemeron_marking_.current_shared_space_key = ephemeron.key;
+    }
+
+    PerformWrapperTracing();
+
+    {
+      TRACE_GC(heap_->tracer(),
+               GCTracer::Scope::MC_MARK_WEAK_CLOSURE_SHARED_EPHEMERON_MARKING);
+      ProcessMarkingWorklist(
+          v8::base::TimeDelta::Max(), SIZE_MAX,
+          MarkingWorklistProcessingMode::kDiscoverSharedEphemerons);
+    }
+
+    while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
+      ProcessEphemeron(ephemeron.key, ephemeron.value);
+    }
+
+    local_weak_objects()->next_ephemerons_local.Publish();
+    weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
+      if (non_atomic_marking_state_->IsMarked(ephemeron.key) &&
+          non_atomic_marking_state_->TryMark(ephemeron.value)) {
+        local_marking_worklists_->Push(ephemeron.value);
+      }
+    });
+
+    work_to_do =
+        !local_marking_worklists_->IsEmpty() ||
+        !IsCppHeapMarkingFinished(heap_, local_marking_worklists_.get()) ||
+        !local_weak_objects()
+             ->discovered_ephemerons_with_shared_space_keys_local
+             .IsLocalAndGlobalEmpty();
+    CHECK(local_weak_objects()
+              ->discovered_ephemerons_local.IsLocalAndGlobalEmpty());
+  }
+
+  ephemeron_marking_.shared_ephemeron_visitor = nullptr;
+
+  CHECK(local_marking_worklists_->IsEmpty());
+
+  CHECK(weak_objects_.current_ephemerons.IsEmpty());
+  CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
+  CHECK(weak_objects_.discovered_ephemerons_with_shared_space_keys.IsEmpty());
+
+  // Flush local ephemerons for main task to global pool.
+  local_weak_objects()->ephemeron_hash_tables_local.Publish();
+  local_weak_objects()->next_ephemerons_local.Publish();
+}
+
 void MarkCompactCollector::PerformWrapperTracing() {
   auto* cpp_heap = CppHeap::From(heap_->cpp_heap_);
   if (!cpp_heap) return;
@@ -2168,11 +2267,14 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
     DCHECK(heap_->Contains(object));
     DCHECK(!(marking_state_->IsUnmarked(object)));
+    Map map = object->map(cage_base);
     if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
                     kTrackNewlyDiscoveredObjects) {
       AddNewlyDiscovered(object);
+    } else if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
+                           kDiscoverSharedEphemerons) {
+      DiscoverSharedEphemerons(map, object);
     }
-    Map map = object->map(cage_base);
     if (is_per_context_mode) {
       Address context;
       if (native_context_inferrer_.Infer(isolate, map, object, &context)) {
@@ -2204,10 +2306,6 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
 }
 
 bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
-  // Objects in the shared heap are prohibited from being used as keys in
-  // WeakMaps and WeakSets and therefore cannot be ephemeron keys, because that
-  // would enable thread local -> shared heap edges.
-  DCHECK(!key.InWritableSharedSpace());
   // Usually values that should not be marked are not added to the ephemeron
   // worklist. However, minor collection during incremental marking may promote
   // strings from the younger generation into the shared heap. This
@@ -2240,6 +2338,11 @@ void MarkCompactCollector::VerifyEphemeronMarking() {
 #endif  // VERIFY_HEAP
 }
 
+void MarkCompactCollector::DiscoverSharedEphemerons(Map map,
+                                                    HeapObject heap_object) {
+  heap_object.IterateFast(map, ephemeron_marking_.shared_ephemeron_visitor);
+}
+
 void MarkCompactCollector::MarkTransitiveClosure() {
   // Incremental marking might leave ephemerons in main task's local
   // buffer, flush it into global pool.
@@ -2250,6 +2353,16 @@ void MarkCompactCollector::MarkTransitiveClosure() {
     // guaranteed linear algorithm. But only in the final single-thread marking
     // phase.
     if (!parallel_marking_) MarkTransitiveClosureLinear();
+  }
+
+  // In the final single-thread marking phase, discover ephemerons where both
+  // the key and value are in shared-space.
+  if (parallel_marking_) return;
+  if (!local_weak_objects()
+           ->discovered_ephemerons_with_shared_space_keys_local
+           .IsLocalAndGlobalEmpty()) {
+    DCHECK(!heap_->isolate()->is_shared_space_isolate());
+    MarkTransitiveClosureAndDiscoverSharedEphemeronsLinear();
   }
 }
 
@@ -2403,7 +2516,7 @@ void MarkCompactCollector::MarkLiveObjects() {
 
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_CLIENT_HEAPS);
-    MarkObjectsFromClientHeaps();
+    MarkObjectsAndPushEphemeronsFromClientHeaps();
   }
 
   {
@@ -3337,6 +3450,85 @@ void MarkCompactCollector::ClearWeakCollections() {
       it = table_map->erase(it);
     } else {
       ++it;
+    }
+  }
+  ClearWeakCollectionsInClientHeaps();
+}
+
+void MarkCompactCollector::ClearWeakCollectionsInClientHeaps() {
+  Isolate* const isolate = heap_->isolate();
+  if (!isolate->is_shared_space_isolate()) return;
+
+  isolate->global_safepoint()->IterateClientIsolates(
+      [collector = this](Isolate* client) {
+        collector->ClearWeakCollectionsInClientHeap(client);
+      });
+}
+
+void MarkCompactCollector::ClearWeakCollectionsInClientHeap(Isolate* client) {
+  PtrComprCageBase cage_base(client);
+  Heap* heap = client->heap();
+
+  bool has_cleared_shared_ephemeron = false;
+  auto& tables = heap->discovered_shared_ephemerons()->tables;
+  for (EphemeronHashTable table : tables) {
+    for (InternalIndex i : table->IterateEntries()) {
+      HeapObject key = HeapObject::cast(table->KeyAt(i));
+      if (key.InWritableSharedSpace() &&
+          !non_atomic_marking_state_->IsMarked(key)) {
+        has_cleared_shared_ephemeron = true;
+        table->RemoveEntry(i);
+      }
+    }
+  }
+  tables.clear();
+
+  if (!has_cleared_shared_ephemeron) {
+#ifdef VERIFY_HEAP
+    if (v8_flags.verify_heap) {
+      MemoryChunkIterator chunk_iterator(heap);
+      while (chunk_iterator.HasNext()) {
+        MemoryChunk* chunk = chunk_iterator.Next();
+        RememberedSet<OLD_TO_SHARED_EPHEMERON>::Iterate(
+            chunk,
+            [collector = this, cage_base](MaybeObjectSlot slot) {
+              MaybeObject obj = slot.Relaxed_Load(cage_base);
+              HeapObject heap_object;
+
+              if (obj.GetHeapObject(&heap_object) &&
+                  heap_object.InWritableSharedSpace()) {
+                DCHECK(collector->non_atomic_marking_state_->IsMarked(
+                    heap_object));
+                return KEEP_SLOT;
+              }
+              return REMOVE_SLOT;
+            },
+            SlotSet::KEEP_EMPTY_BUCKETS);
+      }
+    }
+#endif
+    return;
+  }
+
+  MemoryChunkIterator chunk_iterator(heap);
+  while (chunk_iterator.HasNext()) {
+    MemoryChunk* chunk = chunk_iterator.Next();
+    const int slot_count = RememberedSet<OLD_TO_SHARED_EPHEMERON>::Iterate(
+        chunk,
+        [collector = this, cage_base](MaybeObjectSlot slot) {
+          MaybeObject obj = slot.Relaxed_Load(cage_base);
+          HeapObject heap_object;
+
+          if (obj.GetHeapObject(&heap_object) &&
+              heap_object.InWritableSharedSpace() &&
+              collector->non_atomic_marking_state_->IsMarked(heap_object)) {
+            return KEEP_SLOT;
+          }
+          return REMOVE_SLOT;
+        },
+        SlotSet::FREE_EMPTY_BUCKETS);
+    if (slot_count == 0) {
+      chunk->ReleaseSlotSet(OLD_TO_SHARED_EPHEMERON);
     }
   }
 }
@@ -4799,9 +4991,27 @@ class EphemeronTableUpdatingItem : public UpdatingItem {
         ++it;
       }
     }
+
+    if (!heap_->discovered_shared_ephemerons()->tables.empty()) {
+      ProcessDiscoveredSharedEphemeronTables();
+    }
   }
 
  private:
+  void ProcessDiscoveredSharedEphemeronTables() {
+    PtrComprCageBase cage_base(heap_->isolate());
+    auto* shared_ephemeron_tables =
+        &heap_->discovered_shared_ephemerons()->tables;
+    for (auto it = shared_ephemeron_tables->begin();
+         it != shared_ephemeron_tables->end(); ++it) {
+      EphemeronHashTable table = *it;
+      MapWord map_word = table->map_word(cage_base, kRelaxedLoad);
+      if (map_word.IsForwardingAddress()) {
+        *it = EphemeronHashTable::cast(map_word.ToForwardingAddress(table));
+      }
+    }
+  }
+
   Heap* const heap_;
 };
 
@@ -4891,6 +5101,27 @@ void MarkCompactCollector::UpdatePointersInClientHeaps() {
       [this](Isolate* client) { UpdatePointersInClientHeap(client); });
 }
 
+namespace {
+
+template <RememberedSetType type>
+void UpdateOldToShared(MemoryChunk* chunk, PtrComprCageBase cage_base) {
+  const auto slot_count = RememberedSet<type>::Iterate(
+      chunk,
+      [cage_base](MaybeObjectSlot slot) {
+        return UpdateOldToSharedSlot(cage_base, slot);
+      },
+      SlotSet::FREE_EMPTY_BUCKETS);
+
+  // The ephemeron remembered set is released because it is re-discovered each
+  // client GC.
+  if (slot_count == 0 || chunk->InYoungGeneration() ||
+      type == OLD_TO_SHARED_EPHEMERON) {
+    chunk->ReleaseSlotSet(type);
+  }
+}
+
+}  // namespace
+
 void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
   PtrComprCageBase cage_base(client);
   MemoryChunkIterator chunk_iterator(client->heap());
@@ -4899,15 +5130,8 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     MemoryChunk* chunk = chunk_iterator.Next();
     CodePageMemoryModificationScope unprotect_code_page(chunk);
 
-    const auto slot_count = RememberedSet<OLD_TO_SHARED>::Iterate(
-        chunk,
-        [cage_base](MaybeObjectSlot slot) {
-          return UpdateOldToSharedSlot(cage_base, slot);
-        },
-        SlotSet::FREE_EMPTY_BUCKETS);
-
-    if (slot_count == 0 || chunk->InYoungGeneration())
-      chunk->ReleaseSlotSet(OLD_TO_SHARED);
+    UpdateOldToShared<OLD_TO_SHARED>(chunk, cage_base);
+    UpdateOldToShared<OLD_TO_SHARED_EPHEMERON>(chunk, cage_base);
 
     const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
         chunk, [this](SlotType slot_type, Address slot) {

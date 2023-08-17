@@ -121,6 +121,7 @@ class RwxMemoryWriteScope;
 class SafepointScope;
 class Scavenger;
 class ScavengerCollector;
+class SharedEphemerons;
 class SharedLargeObjectSpace;
 class SharedReadOnlySpace;
 class SharedSpace;
@@ -393,6 +394,10 @@ class Heap final {
 
   EphemeronRememberedSet* ephemeron_remembered_set() {
     return ephemeron_remembered_set_.get();
+  }
+
+  SharedEphemerons* discovered_shared_ephemerons() {
+    return discovered_shared_ephemerons_.get();
   }
 
   // Notifies the heap that is ok to start marking or other activities that
@@ -2219,6 +2224,7 @@ class Heap final {
   std::unique_ptr<AllocationTrackerForDebugging>
       allocation_tracker_for_debugging_;
   std::unique_ptr<EphemeronRememberedSet> ephemeron_remembered_set_;
+  std::unique_ptr<SharedEphemerons> discovered_shared_ephemerons_;
 
   std::shared_ptr<v8::TaskRunner> task_runner_;
 

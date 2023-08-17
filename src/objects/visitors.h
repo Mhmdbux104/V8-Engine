@@ -10,6 +10,7 @@
 #include "src/objects/compressed-slots.h"
 #include "src/objects/foreign.h"
 #include "src/objects/instruction-stream.h"
+#include "src/objects/maybe-object.h"
 #include "src/objects/slots.h"
 
 namespace v8 {
@@ -323,6 +324,72 @@ class ClientObjectVisitor final : public ObjectVisitorWithCageBases {
   }
 
   Visitor* const actual_visitor_;
+};
+
+template <typename Delegate>
+class SharedHeapObjectVisitor final : public ObjectVisitorWithCageBases {
+ public:
+  SharedHeapObjectVisitor(Isolate* isolate, Delegate* delegate)
+      : ObjectVisitorWithCageBases(isolate), delegate_(delegate) {}
+
+  void VisitPointer(HeapObject host, ObjectSlot p) final {
+    CheckForSharedObject(host, p, p.load(cage_base()));
+  }
+
+  void VisitPointer(HeapObject host, MaybeObjectSlot p) final {
+    MaybeObject object = p.load(cage_base());
+    HeapObject heap_object;
+    if (object.GetHeapObject(&heap_object)) {
+      CheckForSharedObject(host, ObjectSlot(p), heap_object);
+    }
+  }
+
+  void VisitMapPointer(HeapObject host) final {
+    CheckForSharedObject(host, host->map_slot(), host->map(cage_base()));
+  }
+
+  void VisitPointers(HeapObject host, ObjectSlot start, ObjectSlot end) final {
+    for (ObjectSlot p = start; p < end; ++p) {
+      // The map slot should be handled in VisitMapPointer.
+      DCHECK_NE(host->map_slot(), p);
+      DCHECK(!HasWeakHeapObjectTag(p.load(cage_base())));
+      CheckForSharedObject(host, p, p.load(cage_base()));
+    }
+  }
+
+  void VisitInstructionStreamPointer(Code host,
+                                     InstructionStreamSlot slot) override {
+    UNREACHABLE();
+  }
+
+  void VisitPointers(HeapObject host, MaybeObjectSlot start,
+                     MaybeObjectSlot end) final {
+    for (MaybeObjectSlot p = start; p < end; ++p) {
+      // The map slot should be handled in VisitMapPointer.
+      DCHECK_NE(host->map_slot(), ObjectSlot(p));
+      VisitPointer(host, p);
+    }
+  }
+
+  void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) override {
+    UNREACHABLE();
+  }
+
+  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) override {
+    UNREACHABLE();
+  }
+
+ private:
+  V8_INLINE void CheckForSharedObject(HeapObject host, ObjectSlot slot,
+                                      Object object) {
+    DCHECK(!host.InAnySharedSpace());
+    if (!IsHeapObject(object)) return;
+    HeapObject heap_object = HeapObject::cast(object);
+    if (!heap_object.InWritableSharedSpace()) return;
+    delegate_->VisitSharedObject(host, slot, heap_object);
+  }
+
+  Delegate* const delegate_;
 };
 
 }  // namespace internal
