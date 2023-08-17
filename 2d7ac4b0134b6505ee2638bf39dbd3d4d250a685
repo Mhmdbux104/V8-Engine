@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b34adbf_223c9ecb",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T06:24:30Z",
+      "side": 1,
+      "message": "nit: update the flag name",
+      "revId": "2d7ac4b0134b6505ee2638bf39dbd3d4d250a685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
