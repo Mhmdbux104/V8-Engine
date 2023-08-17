@@ -301,6 +301,12 @@ base::Address ThreadIsolation::JitPageReference::StartOfAllocationAt(
   return it->first;
 }
 
+bool ThreadIsolation::JitPageReference::HasAllocation(base::Address address,
+                                                      size_t size) {
+  // TODO(sroettger): implement
+  return true;
+}
+
 // static
 void ThreadIsolation::RegisterJitPage(Address address, size_t size,
                                       AllocationSource source) {
@@ -439,7 +445,13 @@ void ThreadIsolation::RegisterJitAllocation(Address obj, size_t size) {
 ThreadIsolation::WritableJitAllocation
 ThreadIsolation::RegisterInstructionStreamAllocation(Address addr,
                                                      size_t size) {
-  return WritableJitAllocation(addr, size);
+  return WritableJitAllocation(addr, size, false);
+}
+
+// static
+ThreadIsolation::WritableJitAllocation ThreadIsolation::LookupJitAllocation(
+    Address addr, size_t size) {
+  return WritableJitAllocation(addr, size, true);
 }
 
 // static
