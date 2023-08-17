@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14dd17bc_630cbaa9",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:12:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "faa693b6_c1b5e620",
+      "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "943e9722_aa8e6808",
@@ -82,6 +100,24 @@
       "writtenOn": "2023-08-16T14:02:11Z",
       "side": 1,
       "message": "This is a bit odd here since we\u0027re in ExternalEntityTable, not ExternalPointerTable. I guess it only compiles because this code is never called for the CodePointerTable (whose Entry struct doesn\u0027t have this method)?\n\nIn combination with the above comment, I wonder if we should instead just skip the zeroth entry during freelist initialization (so that the first allocatable entry is index 1) and then rely on the fact that freshly mapped memory is zero initialized (plus a DCHECK somewhere that the zeroth entry really does contain zero). WDYT?",
+      "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde6451d_2e19b739",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:12:03Z",
+      "side": 1,
+      "message": "Sg, done.",
+      "parentUuid": "943e9722_aa8e6808",
       "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8a9208_a9703488",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95af949e_f00b7acf",
+      "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb51ec4c_189dc8e3",
@@ -116,6 +170,24 @@
       "writtenOn": "2023-08-16T14:02:11Z",
       "side": 1,
       "message": "Nit: technically the entity table doesn\u0027t know anything about Isolates. That only applies to the pointer table.",
+      "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f9d784_5d4fcc5c",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb51ec4c_189dc8e3",
       "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +222,24 @@
       "writtenOn": "2023-08-17T07:58:16Z",
       "side": 1,
       "message": "Nit: I guess we could pre-allocate the vector with the right size here.",
+      "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95af949e_e2e645e6",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c340f3d_a4c8c634",
       "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
