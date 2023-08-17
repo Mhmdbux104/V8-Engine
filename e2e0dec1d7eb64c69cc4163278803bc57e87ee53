@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd734d6_d5aa5e52",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T10:26:13Z",
+      "side": 1,
+      "message": "Maybe DCHECK_GT(js_frames, 0) then?",
+      "parentUuid": "c834c869_c7e4cf14",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f551feed_2d2ef3a0",
