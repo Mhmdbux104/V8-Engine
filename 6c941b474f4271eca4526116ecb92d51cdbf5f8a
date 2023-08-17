@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "6c941b474f4271eca4526116ecb92d51cdbf5f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d085ad10_efdb8bf8",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-17T08:20:49Z",
+      "side": 1,
+      "message": "Could we simplify this with a helper `ZeroExtendWord32(v, rep)` that is a no-op if `rep` is already Word32 or something similar?",
+      "range": {
+        "startLine": 914,
+        "startChar": 10,
+        "endLine": 917,
+        "endChar": 52
+      },
+      "revId": "6c941b474f4271eca4526116ecb92d51cdbf5f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
