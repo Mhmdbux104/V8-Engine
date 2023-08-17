@@ -1934,10 +1934,12 @@ class MaglevGraphBuilder {
         // complicated.
         if (loop_info.innermost() && !loop_info.resumable()) {
           DCHECK(!is_loop_peeling_iteration);
-          is_loop_peeling_iteration = true;
-          loop_headers_to_peel_.Add(iterator.current_offset());
-          peeled_loop_end = bytecode_analysis().GetLoopEndOffsetForInnermost(
-              iterator.current_offset());
+          if (loop_info.loop_end() - loop_info.loop_start() < 100) {
+            is_loop_peeling_iteration = true;
+            loop_headers_to_peel_.Add(iterator.current_offset());
+            peeled_loop_end = bytecode_analysis().GetLoopEndOffsetForInnermost(
+                iterator.current_offset());
+          }
         }
       }
       if (interpreter::Bytecodes::IsJump(bytecode)) {
