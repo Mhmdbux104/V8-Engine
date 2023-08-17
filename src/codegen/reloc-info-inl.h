@@ -16,7 +16,8 @@ void RelocInfo::set_target_object(InstructionStream host, HeapObject target,
                                   WriteBarrierMode write_barrier_mode,
                                   ICacheFlushMode icache_flush_mode) {
   set_target_object(target, icache_flush_mode);
-  if (!v8_flags.disable_write_barriers) {
+  if (!v8_flags.disable_write_barriers &&
+      write_barrier_mode != UNSAFE_SKIP_WRITE_BARRIER) {
     WriteBarrierForCode(host, this, target, write_barrier_mode);
   }
 }

@@ -67,6 +67,69 @@ InstructionStream InstructionStream::Initialize(Tagged<HeapObject> self,
   return InstructionStream::cast(self);
 }
 
+// Copy from compilation artifacts stored in CodeDesc to the target on-heap
+// objects.
+//
+// Note this is quite convoluted for historical reasons. The CodeDesc buffer
+// contains instructions, a part of inline metadata, and the relocation info.
+// Additionally, the unwinding_info is stored in a separate buffer
+// `desc.unwinding_info`. In this method, we copy all these parts into the
+// final on-heap representation.
+//
+// The off-heap representation:
+//
+// CodeDesc.buffer:
+//
+// +-------------------
+// | instructions
+// +-------------------
+// | inline metadata
+// | .. safepoint table
+// | .. handler table
+// | .. constant pool
+// | .. code comments
+// +-------------------
+// | reloc info
+// +-------------------
+//
+// CodeDesc.unwinding_info:  .. the unwinding info.
+//
+// This is transformed into the on-heap representation, where
+// InstructionStream contains all instructions and inline metadata, and a
+// pointer to the relocation info byte array.
+void InstructionStream::Finalize(Code code, ByteArray reloc_info, CodeDesc desc,
+                                 Heap* heap) {
+  // Copy the relocation info first before we unlock the Jit allocation.
+  // TODO(sroettger): reloc info should live in protected memory.
+  DCHECK_EQ(reloc_info->length(), desc.reloc_size);
+  CopyBytes(reloc_info->GetDataStartAddress(), desc.buffer + desc.reloc_offset,
+            static_cast<size_t>(desc.reloc_size));
+
+  {
+    ThreadIsolation::WritableJitAllocation writable_allocation =
+        ThreadIsolation::LookupJitAllocation(
+            this->address(), InstructionStream::SizeFor(body_size()));
+    writable_allocation.WriteHeaderSlot<Code, kCodeOffset>(code);
+
+    // Copy code and inline metadata.
+    static_assert(InstructionStream::kOnHeapBodyIsContiguous);
+    writable_allocation.CopyCode(kHeaderSize, desc.buffer,
+                                 static_cast<size_t>(desc.instr_size));
+    writable_allocation.CopyCode(kHeaderSize + desc.instr_size,
+                                 desc.unwinding_info,
+                                 static_cast<size_t>(desc.unwinding_info_size));
+    DCHECK_EQ(desc.body_size(), desc.instr_size + desc.unwinding_info_size);
+
+    RelocateFromDesc(heap, desc, code->constant_pool());
+  }
+
+  // Trigger the write barriers after we dropped  the JIT write permissions.
+  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, code, UPDATE_WRITE_BARRIER);
+  RelocateFromDescWriteBarriers(heap, desc, code->constant_pool());
+
+  code->FlushICache();
+}
+
 Address InstructionStream::body_end() const {
   static_assert(kOnHeapBodyIsContiguous);
   return instruction_start() + body_size();
