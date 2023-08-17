@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "b6820ed56f4dae1014d4d0ebbcac6b8cfd76f9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1acd154_a59dd963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-17T11:10:56Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "b6820ed56f4dae1014d4d0ebbcac6b8cfd76f9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb893fd_95962c90",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-17T11:10:56Z",
+      "side": 1,
+      "message": "if you indent these lines (ie 18-20 and similar below) it would be easier to understand.",
+      "revId": "b6820ed56f4dae1014d4d0ebbcac6b8cfd76f9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5db473_1a4c2d4e",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-17T11:10:56Z",
+      "side": 1,
+      "message": "maybe WriteAllocatePage",
+      "revId": "b6820ed56f4dae1014d4d0ebbcac6b8cfd76f9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
