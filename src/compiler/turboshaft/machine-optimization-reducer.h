@@ -911,8 +911,10 @@ class MachineOptimizationReducer : public Next {
         case WordBinopOp::Kind::kSignedDiv:
         case WordBinopOp::Kind::kUnsignedDiv: {
           OpIndex zero = Asm().WordConstant(0, rep);
-          return Asm().ChangeUint32ToUintPtr(
-              Asm().Word32Equal(Asm().Equal(left, zero, rep), 0));
+          V<Word32> result = Asm().Word32Equal(Asm().Equal(left, zero, rep), 0);
+          if (rep == WordRepresentation::Word32()) return result;
+          DCHECK_EQ(rep, WordRepresentation::Word64());
+          return Asm().ChangeUint32ToUint64(result);
         }
         case WordBinopOp::Kind::kAdd:
         case WordBinopOp::Kind::kMul:
