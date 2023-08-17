@@ -41,6 +41,11 @@ class DeoptimizationFrameTranslation : public ByteArray {
  public:
   DECL_CAST(DeoptimizationFrameTranslation)
 
+  struct FrameCount {
+    int total;
+    int js_frame;
+  };
+
   class Iterator;
 
 #ifdef V8_USE_ZLIB
@@ -70,7 +75,12 @@ class DeoptimizationFrameTranslation::Iterator {
 
   uint32_t NextOperandUnsigned();
 
+  DeoptimizationFrameTranslation::FrameCount EnterBeginOpcode();
+
   TranslationOpcode NextOpcode();
+
+  TranslationOpcode NextJSFrame();
+  TranslationOpcode NextFrame();
 
   bool HasNextOpcode() const;
 
@@ -166,7 +176,7 @@ class DeoptimizationData : public FixedArray {
 
 #undef DECL_ENTRY_ACCESSORS
 
-  inline BytecodeOffset GetBytecodeOffset(int i) const;
+  inline BytecodeOffset GetBytecodeOffsetOrBuiltinContinuationId(int i) const;
 
   inline void SetBytecodeOffset(int i, BytecodeOffset value);
 
