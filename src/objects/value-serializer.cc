@@ -866,11 +866,11 @@ Maybe<bool> ValueSerializer::WriteJSMap(Handle<JSMap> js_map) {
     DisallowGarbageCollection no_gc;
     OrderedHashMap raw_table = *table;
     FixedArray raw_entries = *entries;
-    Hole the_hole = ReadOnlyRoots(isolate_).the_hole_value();
+    Hole hash_table_hole = ReadOnlyRoots(isolate_).hash_table_hole_value();
     int result_index = 0;
     for (InternalIndex entry : raw_table->IterateEntries()) {
       Object key = raw_table->KeyAt(entry);
-      if (key == the_hole) continue;
+      if (key == hash_table_hole) continue;
       raw_entries->set(result_index++, key);
       raw_entries->set(result_index++, raw_table->ValueAt(entry));
     }
@@ -898,11 +898,11 @@ Maybe<bool> ValueSerializer::WriteJSSet(Handle<JSSet> js_set) {
     DisallowGarbageCollection no_gc;
     OrderedHashSet raw_table = *table;
     FixedArray raw_entries = *entries;
-    Hole the_hole = ReadOnlyRoots(isolate_).the_hole_value();
+    Hole hash_table_hole = ReadOnlyRoots(isolate_).hash_table_hole_value();
     int result_index = 0;
     for (InternalIndex entry : raw_table->IterateEntries()) {
       Object key = raw_table->KeyAt(entry);
-      if (key == the_hole) continue;
+      if (key == hash_table_hole) continue;
       raw_entries->set(result_index++, key);
     }
     DCHECK_EQ(result_index, length);
