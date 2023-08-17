@@ -135,6 +135,23 @@
       "message": "Cool, yeah I like this approach better than the mandatory `SealReadOnlySegment` you had before :)",
       "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c340f3d_a4c8c634",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-17T07:58:16Z",
+      "side": 1,
+      "message": "Nit: I guess we could pre-allocate the vector with the right size here.",
+      "revId": "130ef76349a9ad2ce1e73db8b3b393946bfba79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
