@@ -103,10 +103,9 @@ class InstructionStream : public HeapObject {
 
   static V8_INLINE InstructionStream Initialize(Tagged<HeapObject> self,
                                                 Tagged<Map> map,
-                                                uint32_t body_size,
-                                                ByteArray reloc_info);
-  V8_INLINE void Finalize(Code code, ByteArray reloc_info, CodeDesc desc,
-                          Heap* heap);
+                                                uint32_t body_size, Code code,
+                                                ByteArray reloc_info,
+                                                CodeDesc code_desc, Heap* heap);
 
   DECL_CAST(InstructionStream)
   DECL_PRINTER(InstructionStream)

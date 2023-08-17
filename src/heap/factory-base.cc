@@ -106,19 +106,9 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
         *options.bytecode_offsets_or_source_position_table);
   }
 
-  Handle<InstructionStream> istream;
-  if (options.instruction_stream.ToHandle(&istream)) {
-    CodePageHeaderModificationScope header_modification_scope(
-        "Setting the instruction_stream can trigger a write to the marking "
-        "bitmap.");
-    DCHECK_EQ(options.instruction_start, kNullAddress);
-    code->SetInstructionStreamAndInstructionStart(isolate_for_sandbox,
-                                                  *istream);
-  } else {
-    DCHECK_NE(options.instruction_start, kNullAddress);
-    code->set_raw_instruction_stream(Smi::zero(), SKIP_WRITE_BARRIER);
-    code->SetInstructionStartForOffHeapBuiltin(isolate_for_sandbox,
-                                               options.instruction_start);
+  code->set_raw_instruction_stream(Smi::zero(), SKIP_WRITE_BARRIER);
+  if (options.instruction_start != kNullAddress) {
+    code->SetInstructionStartForOffHeapBuiltin(options.instruction_start);
   }
 
   code->clear_padding();

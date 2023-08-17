@@ -603,21 +603,19 @@ void Code::init_instruction_start(Isolate* isolate, Address value) {
 #endif
 }
 
-void Code::set_instruction_start(Isolate* isolate, Address value) {
+void Code::set_instruction_start(Address value) {
   WriteCodeEntrypointField(kInstructionStartOffset, value);
 }
 
-void Code::SetInstructionStreamAndInstructionStart(Isolate* isolate_for_sandbox,
-                                                   InstructionStream code,
+void Code::SetInstructionStreamAndInstructionStart(InstructionStream code,
                                                    WriteBarrierMode mode) {
   set_raw_instruction_stream(code, mode);
-  set_instruction_start(isolate_for_sandbox, code->instruction_start());
+  set_instruction_start(code->instruction_start());
 }
 
-void Code::SetInstructionStartForOffHeapBuiltin(Isolate* isolate_for_sandbox,
-                                                Address entry) {
+void Code::SetInstructionStartForOffHeapBuiltin(Address entry) {
   DCHECK(!has_instruction_stream());
-  set_instruction_start(isolate_for_sandbox, entry);
+  set_instruction_start(entry);
 }
 
 void Code::ClearInstructionStartForSerialization(Isolate* isolate) {
@@ -632,7 +630,7 @@ void Code::ClearInstructionStartForSerialization(Isolate* isolate) {
 void Code::UpdateInstructionStart(Isolate* isolate_for_sandbox,
                                   InstructionStream istream) {
   DCHECK_EQ(raw_instruction_stream(), istream);
-  set_instruction_start(isolate_for_sandbox, istream->instruction_start());
+  set_instruction_start(istream->instruction_start());
 }
 
 void Code::clear_padding() {
