@@ -2214,7 +2214,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
         // fast elements (and we need to guard against changes to that below).
         if ((IsHoleyOrDictionaryElementsKind(receiver_map.elements_kind()) ||
              IsGrowStoreMode(feedback.keyed_mode().store_mode())) &&
-            !receiver_map.HasOnlyStablePrototypesWithFastElements(
+            !receiver_map.PrototypesAreReasonableForFastKeyedStore(
                 broker(), &prototype_maps)) {
           return NoChange();
         }

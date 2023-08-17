@@ -318,6 +318,11 @@ inline bool IsFastElementsKind(ElementsKind kind) {
   return kind <= LAST_FAST_ELEMENTS_KIND;
 }
 
+inline bool IsFastOrNonextensibleOrSealedElementsKind(ElementsKind kind) {
+  DCHECK_IMPLIES(kind <= HOLEY_SEALED_ELEMENTS, IsFastElementsKind(kind));
+  return kind <= HOLEY_SEALED_ELEMENTS;
+}
+
 inline bool IsTransitionElementsKind(ElementsKind kind) {
   return IsFastElementsKind(kind) ||
          IsTypedArrayOrRabGsabTypedArrayElementsKind(kind) ||
