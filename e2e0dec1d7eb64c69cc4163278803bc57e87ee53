@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9c7981_d2e89c69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "Please briefly describe the problem. What frames can we see on top besides JS frames?",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96363e74_b89246d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "lg with comments, thanks!",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09559d68_5bb18aa0",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "Can we see a continuation id here? If so, worth a comment.",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd0f152_cdbd35b5",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "\u0027The translation stores frames bottom-to-top.\u0027",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62504d7_88916dbb",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "Can we DCHECK_NE(offset, None) here?",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f551feed_2d2ef3a0",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "Can we see a continuation id here? If so, worth a comment.",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e11b848_30113ac1",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "nit: total_frame_count / js_frame_count (easier to read at use sites, `it.EnterBeginOpcode().js_frame`)",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133969a6_fd850c8b",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "suggestion: SkipUntilNextFoo or ForwardToNextFoo",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667c715b_a2dd14bc",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T08:59:02Z",
+      "side": 1,
+      "message": "This one is super weird.. even with codesearch it\u0027s hard to tell where the continuation ID comes from/flows to. Please add a comment explaining that special case.",
+      "revId": "e2e0dec1d7eb64c69cc4163278803bc57e87ee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
