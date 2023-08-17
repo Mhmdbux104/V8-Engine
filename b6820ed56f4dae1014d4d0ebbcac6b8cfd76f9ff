@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "046a9284_f2581274",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb893fd_95962c90",
+      "revId": "b6820ed56f4dae1014d4d0ebbcac6b8cfd76f9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b5db473_1a4c2d4e",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-08-17T11:10:56Z",
       "side": 1,
       "message": "maybe WriteAllocatePage",
+      "revId": "b6820ed56f4dae1014d4d0ebbcac6b8cfd76f9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6375ad84_bf33982e",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:15:24Z",
+      "side": 1,
+      "message": "Done - I changed \u0027low-level\u0027 method names to \u0027EmitFoo\u0027, and higher-level method names to \u0027SerializeFoo\u0027.",
+      "parentUuid": "3b5db473_1a4c2d4e",
       "revId": "b6820ed56f4dae1014d4d0ebbcac6b8cfd76f9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
