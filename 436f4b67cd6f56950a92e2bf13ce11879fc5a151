@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72706c25_6e573bd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "Please extend. Since the change is so large and nontrivial, a thorough explanation would be very helpful.",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ae72b5_fc1f1282",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "What\u0027s the tracking bug?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "680e2ae2_79151013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "Hi Ilya, is there some way of splitting up this CL? It\u0027s quite large and would be easier to review in smaller portions.",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804dab96_e1f05d9d",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "Could you explain the reasoning? How is \u0027suspend\u0027 related to \u0027stack switching\u0027? Why does stack-allocation work without stack-switching?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1edd20a_20b6fd96",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you do `* kIntPtrSize` here, since `kWrapperBufferSize` is already the size in bytes.",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72769cff_b7f3a9db",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "I\u0027m not convinced of the heap-object-masquerading-as-RawPtr design. The knowledge that the object may move becomes invisible at use sites (like in JSToWasmHandleReturns), and it\u0027s super easy to accidentally add code that could move the underlying object, invalidating the pointer.\n\nAlso you need all these awkward offset-translations everywhere, gc-visited stack slots, etc.\n\nWere there any alternative approaches? E.g. C++ heap allocation, or changing the non-stack-switching path to also use ByteArray?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07839b5c_c784385d",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "nit: Would you mind updating the offsets above and below to use kFooSize constants too? I\u0027d prefer not to mix the styles. Also, IMO all the constant names should be kFooOffset.\n\nPlease also add a big comment here that the \u0027wrapper buffer\u0027 object is sometimes allocated on the stack, and sometimes has ByteArray heap object backing.\n\nActually, I would strongly consider splitting these on/off-heap types into two separate classes. The on-heap type would be a normal HeapObject deriving from ByteArray, and would contain the constants. The stack-allocated type would have constants in some other appropriate spot. See also my other comment about wrapper buffer.",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702e2116_b06e6be6",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "`static_assert(kWrapperBufferSuspenderOffset + kSystemPointerSize \u003c kWrapperBufferSize)`",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0fbadb_70532dd5",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-17T12:00:55Z",
+      "side": 1,
+      "message": "What about kWrapperBufferOffset?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
