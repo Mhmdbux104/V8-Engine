@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_INSTRUCTION_STREAM_H_
 #define V8_OBJECTS_INSTRUCTION_STREAM_H_
 
+#include "src/codegen/code-desc.h"
 #include "src/objects/heap-object.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -104,6 +105,8 @@ class InstructionStream : public HeapObject {
                                                 Tagged<Map> map,
                                                 uint32_t body_size,
                                                 ByteArray reloc_info);
+  V8_INLINE void Finalize(Code code, ByteArray reloc_info, CodeDesc desc,
+                          Heap* heap);
 
   DECL_CAST(InstructionStream)
   DECL_PRINTER(InstructionStream)
@@ -138,6 +141,12 @@ class InstructionStream : public HeapObject {
 
  private:
   friend class Factory;
+
+  // Migrate code from desc without flushing the instruction cache.
+  void RelocateFromDesc(Heap* heap, const CodeDesc& desc,
+                        Address constant_pool);
+  void RelocateFromDescWriteBarriers(Heap* heap, const CodeDesc& desc,
+                                     Address constant_pool);
 
   // Must be used when loading any of InstructionStream's tagged fields.
   static inline PtrComprCageBase main_cage_base();

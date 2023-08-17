@@ -179,6 +179,7 @@ class V8_EXPORT ThreadIsolation {
   // WritableJitAllocation object.
   static WritableJitAllocation RegisterInstructionStreamAllocation(Address addr,
                                                                    size_t size);
+  static WritableJitAllocation LookupJitAllocation(Address addr, size_t size);
   static void UnregisterInstructionStreamsInPageExcept(
       MemoryChunk* chunk, const std::vector<Address>& keep);
   static void RegisterWasmAllocation(Address addr, size_t size);
@@ -264,6 +265,7 @@ class V8_EXPORT ThreadIsolation {
                                      const std::vector<base::Address>& addr);
 
     base::Address StartOfAllocationAt(base::Address inner_pointer);
+    bool HasAllocation(base::Address address, size_t size);
 
     bool Empty() const;
     void Shrink(class JitPage* tail);
@@ -295,13 +297,19 @@ class V8_EXPORT ThreadIsolation {
     template <typename T, size_t offset>
     V8_INLINE void WriteHeaderSlot(T value);
 
+    V8_INLINE void CopyCode(size_t dst_offset, const uint8_t* src,
+                            size_t num_bytes);
+
+    V8_INLINE void CopyData(size_t dst_offset, const uint8_t* src,
+                            size_t num_bytes);
+
     V8_INLINE void ClearBytes(size_t offset, size_t len);
 
     Address address() const { return address_; }
     size_t size() const { return size_; }
 
    private:
-    V8_INLINE WritableJitAllocation(Address addr, size_t size);
+    V8_INLINE WritableJitAllocation(Address addr, size_t size, bool existing);
 
     JitPageReference& page_ref() { return page_ref_; }
 
