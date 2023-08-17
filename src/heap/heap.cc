@@ -90,6 +90,7 @@
 #include "src/heap/remembered-set.h"
 #include "src/heap/safepoint.h"
 #include "src/heap/scavenger-inl.h"
+#include "src/heap/shared-ephemerons.h"
 #include "src/heap/stress-scavenge-observer.h"
 #include "src/heap/sweeper.h"
 #include "src/heap/zapping.h"
@@ -5464,6 +5465,7 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   scavenger_collector_.reset(new ScavengerCollector(this));
   minor_mark_sweep_collector_.reset(new MinorMarkSweepCollector(this));
   ephemeron_remembered_set_.reset(new EphemeronRememberedSet());
+  discovered_shared_ephemerons_.reset(new SharedEphemerons());
 
   incremental_marking_.reset(
       new IncrementalMarking(this, mark_compact_collector_->weak_objects()));
@@ -5914,6 +5916,7 @@ void Heap::TearDown() {
   memory_measurement_.reset();
   allocation_tracker_for_debugging_.reset();
   ephemeron_remembered_set_.reset();
+  discovered_shared_ephemerons_.reset();
 
   if (memory_reducer_ != nullptr) {
     memory_reducer_->TearDown();
@@ -6919,15 +6922,25 @@ void Heap::CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
 void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
     Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value) {
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
+  MemoryChunk* table_chunk = MemoryChunk::FromHeapObject(table);
 
   if (value_chunk->InYoungGeneration()) {
-    MemoryChunk* table_chunk = MemoryChunk::FromHeapObject(table);
     table_chunk->heap()->RecordEphemeronKeyWrite(table, slot);
 
   } else {
     DCHECK(value_chunk->InWritableSharedSpace());
     DCHECK(!table->InWritableSharedSpace());
-    Heap::SharedHeapBarrierSlow(table, slot);
+    // TODO(syg): Does this barrier need to be simplified? What is
+    // ephemeron_remembered_set_ used for? <- No need to do anything for the
+    // shared space. The ephemeron remembered set is used to clear dead
+    // ephemeron entries for unscavenged objects. For discovering shared
+    // ephemerons we mark the closure anyway, so no need for a remembered set.
+    // Heap::SharedHeapBarrierSlow(table, slot);
+
+    // How does ephemeron marking in scavenger work? Answer: values are
+    // unconditionally strong.
+    RememberedSet<OLD_TO_SHARED_EPHEMERON>::Insert<AccessMode::ATOMIC>(
+        table_chunk, slot);
   }
 }
 

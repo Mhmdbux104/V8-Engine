@@ -31,7 +31,8 @@ class RecordMigratedSlotVisitor;
 class MarkCompactCollector final {
  public:
   class CustomRootBodyMarkingVisitor;
-  class SharedHeapObjectVisitor;
+  class YoungToSharedHeapObjectVisitorDelegate;
+  class OldToSharedEphemeronVisitorDelegate;
   class RootMarkingVisitor;
 
   enum class StartCompactionMode {
@@ -41,7 +42,8 @@ class MarkCompactCollector final {
 
   enum class MarkingWorklistProcessingMode {
     kDefault,
-    kTrackNewlyDiscoveredObjects
+    kTrackNewlyDiscoveredObjects,
+    kDiscoverSharedEphemerons,
   };
 
   // Callback function for telling whether the object *p is an unmarked
@@ -154,6 +156,8 @@ class MarkCompactCollector final {
     ephemeron_marking_.newly_discovered.clear();
   }
 
+  void DiscoverSharedEphemerons(Map map, HeapObject object);
+
   bool UseBackgroundThreadsInCycle() {
     return use_background_threads_in_cycle_;
   }
@@ -194,8 +198,8 @@ class MarkCompactCollector final {
 
   // Mark all objects that are directly referenced from one of the clients
   // heaps.
-  void MarkObjectsFromClientHeaps();
-  void MarkObjectsFromClientHeap(Isolate* client);
+  void MarkObjectsAndPushEphemeronsFromClientHeaps();
+  void MarkObjectsAndPushEphemeronsFromClientHeap(Isolate* client);
 
   // Mark the entry in the external pointer table for the given isolates
   // WaiterQueueNode.
@@ -228,6 +232,8 @@ class MarkCompactCollector final {
   // embedder tracing with a linear algorithm for ephemerons. Only used if
   // fixpoint iteration doesn't finish within a few iterations.
   void MarkTransitiveClosureLinear();
+
+  void MarkTransitiveClosureAndDiscoverSharedEphemeronsLinear();
 
   // Drains ephemeron and marking worklists. Single iteration of the
   // fixpoint iteration.
@@ -281,6 +287,8 @@ class MarkCompactCollector final {
   // with an unreachable key are removed from all encountered weak maps.
   // The linked list of all encountered weak maps is destroyed.
   void ClearWeakCollections();
+  void ClearWeakCollectionsInClientHeaps();
+  void ClearWeakCollectionsInClientHeap(Isolate* client);
 
   // Goes through the list of encountered weak references and clears those with
   // dead values. If the value is a dead map and the parent map transitions to

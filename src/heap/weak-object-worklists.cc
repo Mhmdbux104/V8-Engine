@@ -101,6 +101,14 @@ void WeakObjects::UpdateDiscoveredEphemerons(
 }
 
 // static
+void WeakObjects::UpdateDiscoveredEphemeronsWithSharedSpaceKeys(
+    WeakObjectWorklist<Ephemeron>&
+        discovered_ephemerons_with_shared_space_keys) {
+  // TODO(syg): Does this even make sense?
+  discovered_ephemerons_with_shared_space_keys.Update(EphemeronUpdater);
+}
+
+// static
 void WeakObjects::UpdateWeakReferences(
     WeakObjectWorklist<HeapObjectAndSlot>& weak_references) {
   weak_references.Update(

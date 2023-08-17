@@ -14,6 +14,7 @@
 #include "src/heap/objects-visiting.h"
 #include "src/heap/pretenuring-handler-inl.h"
 #include "src/heap/progress-bar.h"
+#include "src/heap/shared-ephemerons.h"
 #include "src/heap/spaces.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/object-macros.h"
@@ -516,6 +517,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     Map map, EphemeronHashTable table) {
   local_weak_objects_->ephemeron_hash_tables_local.Push(table);
 
+  bool has_shared_space_key = false;
   for (InternalIndex i : table->IterateEntries()) {
     ObjectSlot key_slot =
         table->RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i));
@@ -528,13 +530,12 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     ObjectSlot value_slot =
         table->RawFieldOfElementAt(EphemeronHashTable::EntryToValueIndex(i));
 
-    // Objects in the shared heap are prohibited from being used as keys in
-    // WeakMaps and WeakSets and therefore cannot be ephemeron keys. See also
-    // MarkCompactCollector::ProcessEphemeron.
-    //
-    // TODO(syg): HERE need to implement ephemeron marking for shared things.
-    DCHECK(!key.InWritableSharedSpace());
-    if (key.InReadOnlySpace() || concrete_visitor()->IsMarked(key)) {
+    // When marking a client isolate, ephemerons with shared-space keys are
+    // processed specially during fixpoint iteration to discover shared->shared
+    // ephemerons.
+    if (key.InReadOnlySpace() ||
+        (concrete_visitor()->IsMarked(key) &&
+         (should_mark_shared_heap_ || !key.InWritableSharedSpace()))) {
       VisitPointer(table, value_slot);
     } else {
       Object value_obj = table->ValueAt(i);
@@ -551,12 +552,24 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
         // Revisit ephemerons with both key and value unreachable at end
         // of concurrent marking cycle.
         if (concrete_visitor()->IsUnmarked(value)) {
-          local_weak_objects_->discovered_ephemerons_local.Push(
-              Ephemeron{key, value});
+          Ephemeron ephemeron{key, value};
+          if (!key.InWritableSharedSpace()) {
+            local_weak_objects_->discovered_ephemerons_local.Push(ephemeron);
+          } else {
+            has_shared_space_key = true;
+            local_weak_objects_
+                ->discovered_ephemerons_with_shared_space_keys_local.Push(
+                    ephemeron);
+          }
         }
       }
     }
   }
+
+  if (has_shared_space_key) {
+    heap_->discovered_shared_ephemerons()->tables.push_back(table);
+  }
+
   return table->SizeFromMap(map);
 }
 

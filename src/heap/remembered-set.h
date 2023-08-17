@@ -93,6 +93,9 @@ class RememberedSet : public AllStatic {
   // remembered set.
   template <AccessMode access_mode>
   static void Insert(MemoryChunk* chunk, Address slot_addr) {
+    if (type == OLD_TO_SHARED_EPHEMERON) {
+      printf(">>SHU OLD_TO_SHARED_EPHEMERON barrier\n");
+    }
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type, access_mode>();
     if (slot_set == nullptr) {
