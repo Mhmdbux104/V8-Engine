@@ -121,10 +121,6 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
   Handle<ByteArray> reloc_info =
       NewByteArray(code_desc_.reloc_size, AllocationType::kOld);
 
-  CodePageMemoryModificationScopeForPerf memory_write_scope(
-      "Temporary performance optimization to prevent frequent permission "
-      "switching.");
-
   // Basic block profiling data for builtins is stored in the JS heap rather
   // than in separately-allocated C++ objects. Allocate that data now if
   // appropriate.
@@ -141,63 +137,47 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     isolate_->heap()->SetBasicBlockProfilingData(new_list);
   }
 
-  Tagged<HeapObject> istream_allocation =
-      AllocateUninitializedInstructionStream(retry_allocation_or_fail);
-  if (istream_allocation->is_null()) {
-    return {};
-  }
+  NewCodeOptions new_code_options = {
+      kind_,
+      builtin_,
+      is_turbofanned_,
+      stack_slots_,
+      code_desc_.instruction_size(),
+      code_desc_.metadata_size(),
+      inlined_bytecode_size_,
+      osr_offset_,
+      code_desc_.handler_table_offset_relative(),
+      code_desc_.constant_pool_offset_relative(),
+      code_desc_.code_comments_offset_relative(),
+      code_desc_.unwinding_info_offset_relative(),
+      /*bytecode_or_deoptimization_data=*/kind_ == CodeKind::BASELINE
+          ? interpreter_data_
+          : deoptimization_data_,
+      /*bytecode_offsets_or_source_position_table=*/position_table_,
+      /*instruction_start=*/kNullAddress,
+  };
 
-  Handle<InstructionStream> istream;
-  {
-    // The InstructionStream object has not been fully initialized yet. We
-    // rely on the fact that no allocation will happen from this point on.
-    DisallowGarbageCollection no_gc;
-    InstructionStream raw_istream = InstructionStream::Initialize(
-        istream_allocation,
-        ReadOnlyRoots(local_isolate_).instruction_stream_map(),
-        code_desc_.body_size(), *reloc_info);
-    istream = handle(raw_istream, local_isolate_);
-    DCHECK(IsAligned(istream->instruction_start(), kCodeAlignment));
-    DCHECK_IMPLIES(
-        !V8_ENABLE_THIRD_PARTY_HEAP_BOOL &&
-            !local_isolate_->heap()->heap()->code_region().is_empty(),
-        local_isolate_->heap()->heap()->code_region().contains(
-            istream->address()));
-  }
+  Handle<Code> code = NewCode(new_code_options);
 
-  Handle<Code> code;
   {
     static_assert(InstructionStream::kOnHeapBodyIsContiguous);
 
-    NewCodeOptions new_code_options = {
-        kind_,
-        builtin_,
-        is_turbofanned_,
-        stack_slots_,
-        code_desc_.instruction_size(),
-        code_desc_.metadata_size(),
-        inlined_bytecode_size_,
-        osr_offset_,
-        code_desc_.handler_table_offset_relative(),
-        code_desc_.constant_pool_offset_relative(),
-        code_desc_.code_comments_offset_relative(),
-        code_desc_.unwinding_info_offset_relative(),
-        /*bytecode_or_deoptimization_data=*/kind_ == CodeKind::BASELINE
-            ? interpreter_data_
-            : deoptimization_data_,
-        /*bytecode_offsets_or_source_position_table=*/position_table_,
-        istream,
-        /*instruction_start=*/kNullAddress,
-    };
-    code = NewCode(new_code_options);
-    DCHECK_EQ(istream->body_size(), code->body_size());
+    Tagged<HeapObject> istream_allocation =
+        AllocateUninitializedInstructionStream(retry_allocation_or_fail);
+    if (istream_allocation->is_null()) {
+      return {};
+    }
 
+    Handle<InstructionStream> istream;
     {
+      // The InstructionStream object has not been fully initialized yet.  We
+      // rely on the fact that no allocation will happen from this point on.
       DisallowGarbageCollection no_gc;
-      Tagged<InstructionStream> raw_istream = *istream;
 
       // Allow self references to created code object by patching the handle to
       // point to the newly allocated InstructionStream object.
+      // We do this before initializing the InstructionStream since the self
+      // references should be resolved before we trigger relocation.
       Handle<Object> self_reference;
       if (self_reference_.ToHandle(&self_reference)) {
         DCHECK(IsOddball(*self_reference));
@@ -208,7 +188,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
           isolate_->builtins_constants_table_builder()->PatchSelfReference(
               self_reference, istream);
         }
-        self_reference.PatchValue(raw_istream);
+        self_reference.PatchValue(istream_allocation);
       }
 
       // Likewise, any references to the basic block counters marker need to be
@@ -219,35 +199,25 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
                 handle(on_heap_profiler_data->counts(), isolate_));
       }
 
-      {
-        CodePageMemoryModificationScope memory_modification_scope(raw_istream);
-        // Migrate generated code.
-        // The generated code can contain embedded objects (typically from
-        // handles) in a pointer-to-tagged-value format (i.e. with indirection
-        // like a handle) that are dereferenced during the copy to point
-        // directly to the actual heap objects. These pointers can include
-        // references to the code object itself, through the self_reference
-        // parameter.
-        code->CopyFromNoFlush(*reloc_info, isolate_->heap(), code_desc_);
+      InstructionStream raw_istream = InstructionStream::Initialize(
+          istream_allocation,
+          ReadOnlyRoots(local_isolate_).instruction_stream_map(),
+          code_desc_.body_size(), *code, *reloc_info, code_desc_,
+          isolate_->heap());
+      istream = handle(raw_istream, local_isolate_);
 
-        // Now that the InstructionStream's body is fully initialized and
-        // relocated, publish its code pointer, effectively enabling RelocInfo
-        // iteration. See InstructionStream::BodyDescriptor::IterateBody.
-        raw_istream->set_code(*code, kReleaseStore);
-      }
+      DCHECK(IsAligned(istream->instruction_start(), kCodeAlignment));
+      DCHECK_IMPLIES(
+          !V8_ENABLE_THIRD_PARTY_HEAP_BOOL &&
+              !local_isolate_->heap()->heap()->code_region().is_empty(),
+          local_isolate_->heap()->heap()->code_region().contains(
+              istream->address()));
 
 #ifdef VERIFY_HEAP
       if (v8_flags.verify_heap) {
         HeapObject::VerifyCodePointer(isolate_, raw_istream);
       }
 #endif
-
-      // Flush the instruction cache before changing the permissions.
-      // Note: we do this before setting permissions to ReadExecute because on
-      // some older ARM kernels there is a bug which causes an access error on
-      // cache flush instructions to trigger access error on non-writable
-      // memory. See https://bugs.chromium.org/p/v8/issues/detail?id=8157
-      code->FlushICache();
     }
   }
 
@@ -2568,7 +2538,6 @@ Handle<Code> Factory::NewCodeObjectForEmbeddedBuiltin(Handle<Code> code,
       code->unwinding_info_offset(),
       handle(code->raw_deoptimization_data_or_interpreter_data(), isolate()),
       /*bytecode_offsets_or_source_position_table=*/empty_byte_array(),
-      /*instruction_stream=*/MaybeHandle<InstructionStream>{},
       off_heap_entry,
   };
 

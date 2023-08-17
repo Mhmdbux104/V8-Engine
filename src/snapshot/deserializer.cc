@@ -530,8 +530,8 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     code.init_instruction_start(main_thread_isolate(), kNullAddress);
     if (!code->has_instruction_stream()) {
       code.SetInstructionStartForOffHeapBuiltin(
-          main_thread_isolate(), EmbeddedData::FromBlob(main_thread_isolate())
-                                     .InstructionStartOf(code->builtin_id()));
+          EmbeddedData::FromBlob(main_thread_isolate())
+              .InstructionStartOf(code->builtin_id()));
     } else {
       code.UpdateInstructionStart(main_thread_isolate(),
                                   code->instruction_stream());

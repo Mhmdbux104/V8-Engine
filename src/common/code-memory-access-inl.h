@@ -61,6 +61,18 @@ void ThreadIsolation::WritableJitAllocation::ClearBytes(size_t offset,
   memset(reinterpret_cast<void*>(address_ + offset), 0, len);
 }
 
+void ThreadIsolation::WritableJitAllocation::CopyCode(size_t dst_offset,
+                                                      const uint8_t* src,
+                                                      size_t num_bytes) {
+  CopyBytes(reinterpret_cast<uint8_t*>(address_ + dst_offset), src, num_bytes);
+}
+
+void ThreadIsolation::WritableJitAllocation::CopyData(size_t dst_offset,
+                                                      const uint8_t* src,
+                                                      size_t num_bytes) {
+  CopyBytes(reinterpret_cast<uint8_t*>(address_ + dst_offset), src, num_bytes);
+}
+
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
 
 // static

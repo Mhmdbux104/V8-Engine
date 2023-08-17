@@ -85,10 +85,8 @@ class Code : public HeapObject {
 
   inline void init_instruction_start(Isolate* isolate, Address initial_value);
   inline void SetInstructionStreamAndInstructionStart(
-      Isolate* isolate_for_sandbox, InstructionStream code,
-      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void SetInstructionStartForOffHeapBuiltin(Isolate* isolate_for_sandbox,
-                                                   Address entry);
+      InstructionStream code, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  inline void SetInstructionStartForOffHeapBuiltin(Address entry);
   inline void ClearInstructionStartForSerialization(Isolate* isolate);
   inline void UpdateInstructionStart(Isolate* isolate_for_sandbox,
                                      InstructionStream istream);
@@ -261,10 +259,6 @@ class Code : public HeapObject {
   inline bool embedded_objects_cleared() const;
   inline void set_embedded_objects_cleared(bool flag);
 
-  // Migrate code from desc without flushing the instruction cache.
-  void CopyFromNoFlush(ByteArray reloc_info, Heap* heap, const CodeDesc& desc);
-  void RelocateFromDesc(Heap* heap, const CodeDesc& desc);
-
   bool IsIsolateIndependent(Isolate* isolate);
 
   inline uintptr_t GetBaselineStartPCForBytecodeOffset(int bytecode_offset,
@@ -386,7 +380,7 @@ class Code : public HeapObject {
   static const int kMaxArguments = (1 << kArgumentsBits) - 2;
 
  private:
-  inline void set_instruction_start(Isolate* isolate, Address value);
+  inline void set_instruction_start(Address value);
 
   // TODO(jgruber): These field names are incomplete, we've squashed in more
   // overloaded contents in the meantime. Update the field names.

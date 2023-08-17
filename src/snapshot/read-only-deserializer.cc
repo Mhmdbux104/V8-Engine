@@ -239,7 +239,6 @@ class ObjectPostProcessor final {
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
     o->SetInstructionStartForOffHeapBuiltin(
-        isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
   }
   void PostProcessSharedFunctionInfo(SharedFunctionInfo o) {
