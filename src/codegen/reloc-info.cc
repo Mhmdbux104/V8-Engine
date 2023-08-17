@@ -185,6 +185,13 @@ RelocIterator::RelocIterator(Code code, int mode_mask)
           code->instruction_stream()->relocation_info()->GetDataStartAddress(),
           mode_mask) {}
 
+RelocIterator::RelocIterator(InstructionStream istream, Address constant_pool,
+                             int mode_mask)
+    : RelocIterator(istream->instruction_start(), constant_pool,
+                    istream->relocation_info()->GetDataEndAddress(),
+                    istream->relocation_info()->GetDataStartAddress(),
+                    mode_mask) {}
+
 RelocIterator::RelocIterator(Code code, InstructionStream instruction_stream,
                              ByteArray relocation_info, int mode_mask)
     : RelocIterator(instruction_stream->instruction_start(),
@@ -276,7 +283,8 @@ void RelocInfo::set_target_address(InstructionStream host, Address target,
                                    WriteBarrierMode write_barrier_mode,
                                    ICacheFlushMode icache_flush_mode) {
   set_target_address(target, icache_flush_mode);
-  if (IsCodeTargetMode(rmode_) && !v8_flags.disable_write_barriers) {
+  if (IsCodeTargetMode(rmode_) && !v8_flags.disable_write_barriers &&
+      write_barrier_mode != UNSAFE_SKIP_WRITE_BARRIER) {
     InstructionStream target_code =
         InstructionStream::FromTargetAddress(target);
     WriteBarrierForCode(host, this, target_code, write_barrier_mode);
