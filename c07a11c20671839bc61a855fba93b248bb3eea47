@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84582125_f7853708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-18T20:16:10Z",
+      "side": 1,
+      "message": "PTAL (again, not urgent, I\u0027m on vacation until September)",
+      "revId": "c07a11c20671839bc61a855fba93b248bb3eea47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc77d969_203f3d0d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-08-18T20:16:10Z",
+      "side": 1,
+      "message": "note: This is the main change. Instead of logging only in the one `isolate`, we log via the `WasmEngine` which knows all other isolates that use the same `NativeModule`.",
+      "revId": "c07a11c20671839bc61a855fba93b248bb3eea47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
