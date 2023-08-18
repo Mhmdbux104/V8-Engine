@@ -156,19 +156,16 @@ class V8_EXPORT ThreadIsolation {
   static bool Enabled();
   static void Initialize(ThreadIsolatedAllocator* allocator);
 
-  enum class AllocationSource {
-    kJavaScript,
-    kWasm,
+  enum class JitAllocationType {
+    kInstructionStream,
+    kWasmCode,
+    kWasmJumpTable,
   };
 
   // Register a new JIT region.
-  static void RegisterJitPage(
-      Address address, size_t size,
-      AllocationSource source = AllocationSource::kJavaScript);
+  static void RegisterJitPage(Address address, size_t size);
   // Unregister a JIT region that is about to be unmpapped.
-  static void UnregisterJitPage(
-      Address address, size_t size,
-      AllocationSource source = AllocationSource::kJavaScript);
+  static void UnregisterJitPage(Address address, size_t size);
   // Make a page executable. Needs to be registered first. Should only be called
   // if Enabled() is true.
   V8_NODISCARD static bool MakeExecutable(Address address, size_t size);
@@ -177,12 +174,12 @@ class V8_EXPORT ThreadIsolation {
   // Register a new InstructionStream allocation for tracking and return a
   // writable reference to it. All writes should go through the returned
   // WritableJitAllocation object.
-  static WritableJitAllocation RegisterInstructionStreamAllocation(Address addr,
-                                                                   size_t size);
-  static WritableJitAllocation LookupJitAllocation(Address addr, size_t size);
+  static WritableJitAllocation RegisterJitAllocation(Address obj, size_t size,
+                                                     JitAllocationType type);
+  static WritableJitAllocation LookupJitAllocation(Address addr, size_t size,
+                                                   JitAllocationType type);
   static void UnregisterInstructionStreamsInPageExcept(
       MemoryChunk* chunk, const std::vector<Address>& keep);
-  static void RegisterWasmAllocation(Address addr, size_t size);
   static void UnregisterWasmAllocation(Address addr, size_t size);
 
   // Check for a potential dead lock in case we want to lookup the jit
@@ -238,11 +235,14 @@ class V8_EXPORT ThreadIsolation {
 
   class JitAllocation {
    public:
-    explicit JitAllocation(size_t size) : size_(size) {}
+    explicit JitAllocation(size_t size, JitAllocationType type)
+        : size_(size), type_(type) {}
     size_t Size() const { return size_; }
+    JitAllocationType Type() const { return type_; }
 
    private:
     size_t size_;
+    JitAllocationType type_;
   };
 
   class JitPage;
@@ -259,13 +259,15 @@ class V8_EXPORT ThreadIsolation {
     base::Address Address() const { return address_; }
     size_t Size() const;
     base::Address End() const { return Address() + Size(); }
-    void RegisterAllocation(base::Address addr, size_t size);
+    JitAllocation& RegisterAllocation(base::Address addr, size_t size,
+                                      JitAllocationType type);
     void UnregisterAllocation(base::Address addr);
     void UnregisterAllocationsExcept(base::Address start, size_t size,
                                      const std::vector<base::Address>& addr);
 
     base::Address StartOfAllocationAt(base::Address inner_pointer);
-    bool HasAllocation(base::Address address, size_t size);
+    JitAllocation& LookupAllocation(base::Address address, size_t size,
+                                    JitAllocationType type);
 
     bool Empty() const;
     void Shrink(class JitPage* tail);
@@ -306,20 +308,21 @@ class V8_EXPORT ThreadIsolation {
     V8_INLINE void ClearBytes(size_t offset, size_t len);
 
     Address address() const { return address_; }
-    size_t size() const { return size_; }
+    size_t size() const { return allocation_.Size(); }
 
    private:
-    V8_INLINE WritableJitAllocation(Address addr, size_t size, bool existing);
+    V8_INLINE WritableJitAllocation(Address addr, size_t size,
+                                    JitAllocationType type, bool existing);
 
     JitPageReference& page_ref() { return page_ref_; }
 
     const Address address_;
-    const size_t size_;
     // TODO(sroettger): we can move the memory write scopes into the Write*
     // functions in debug builds. This would allow us to ensure that all writes
     // go through this object.
     RwxMemoryWriteScope write_scope_;
     JitPageReference page_ref_;
+    const JitAllocation& allocation_;
 
     friend class ThreadIsolation;
   };
@@ -387,8 +390,6 @@ class V8_EXPORT ThreadIsolation {
   static void ConstructNew(T** ptr, Args&&... args);
   template <typename T>
   static void Delete(T* ptr);
-
-  static void RegisterJitAllocation(Address obj, size_t size);
 
   static JitPageReference LookupJitPage(Address addr, size_t size);
   static base::Optional<JitPageReference> TryLookupJitPage(Address addr,

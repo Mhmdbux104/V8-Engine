@@ -943,8 +943,9 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
       code_allocator_.AllocateForCode(this, instructions.size());
   {
     CodeSpaceWriteScope write_scope;
-    ThreadIsolation::RegisterWasmAllocation(
-        reinterpret_cast<Address>(dst_code_bytes.begin()), instructions.size());
+    ThreadIsolation::RegisterJitAllocation(
+        reinterpret_cast<Address>(dst_code_bytes.begin()), instructions.size(),
+        ThreadIsolation::JitAllocationType::kWasmCode);
     memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
 
     // Apply the relocation delta by iterating over the RelocInfo.
@@ -1099,8 +1100,9 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
 
   {
     CodeSpaceWriteScope write_scope;
-    ThreadIsolation::RegisterWasmAllocation(
-        reinterpret_cast<Address>(dst_code_bytes.begin()), desc.instr_size);
+    ThreadIsolation::RegisterJitAllocation(
+        reinterpret_cast<Address>(dst_code_bytes.begin()), desc.instr_size,
+        ThreadIsolation::JitAllocationType::kWasmCode);
     memcpy(dst_code_bytes.begin(), desc.buffer,
            static_cast<size_t>(desc.instr_size));
 
@@ -1430,8 +1432,9 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegionLocked(
                    WasmCode::kJumpTable,  // kind
                    ExecutionTier::kNone,  // tier
                    kNotForDebugging}};    // for_debugging
-  ThreadIsolation::RegisterWasmAllocation(
-      reinterpret_cast<Address>(code_space.begin()), code_space.size());
+  ThreadIsolation::RegisterJitAllocation(
+      reinterpret_cast<Address>(code_space.begin()), code_space.size(),
+      ThreadIsolation::JitAllocationType::kWasmJumpTable);
   return PublishCodeLocked(std::move(code));
 }
 
@@ -1934,8 +1937,7 @@ VirtualMemory WasmCodeManager::TryAllocate(size_t size, void* hint) {
   TRACE_HEAP("VMem alloc: 0x%" PRIxPTR ":0x%" PRIxPTR " (%zu)\n", mem.address(),
              mem.end(), mem.size());
 
-  ThreadIsolation::RegisterJitPage(mem.address(), mem.size(),
-                                   ThreadIsolation::AllocationSource::kWasm);
+  ThreadIsolation::RegisterJitPage(mem.address(), mem.size());
 
   // TODO(v8:8462): Remove eager commit once perf supports remapping.
   if (v8_flags.perf_prof) {
@@ -2424,9 +2426,7 @@ void WasmCodeManager::FreeNativeModule(
 #endif  // V8_OS_WIN64
 
     lookup_map_.erase(code_space.address());
-    ThreadIsolation::UnregisterJitPage(
-        code_space.address(), code_space.size(),
-        ThreadIsolation::AllocationSource::kWasm);
+    ThreadIsolation::UnregisterJitPage(code_space.address(), code_space.size());
     code_space.Free();
     DCHECK(!code_space.IsReserved());
   }
