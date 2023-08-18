@@ -135,6 +135,11 @@ void LocalHeap::SetUp() {
         ConcurrentAllocator::Context::kNotGC);
   }
 
+#ifdef V8_ENABLE_SANDBOX
+  trusted_space_allocator_ = std::make_unique<ConcurrentAllocator>(
+      this, heap_->trusted_space(), ConcurrentAllocator::Context::kNotGC);
+#endif
+
   DCHECK_NULL(marking_barrier_);
   marking_barrier_ = std::make_unique<MarkingBarrier>(this);
 }
@@ -384,6 +389,9 @@ bool LocalHeap::IsMainThreadOfClientIsolate() const {
 void LocalHeap::FreeLinearAllocationArea() {
   old_space_allocator_->FreeLinearAllocationArea();
   code_space_allocator_->FreeLinearAllocationArea();
+#ifdef V8_ENABLE_SANDBOX
+  trusted_space_allocator_->FreeLinearAllocationArea();
+#endif
 }
 
 void LocalHeap::FreeSharedLinearAllocationArea() {
@@ -395,6 +403,9 @@ void LocalHeap::FreeSharedLinearAllocationArea() {
 void LocalHeap::MakeLinearAllocationAreaIterable() {
   old_space_allocator_->MakeLinearAllocationAreaIterable();
   code_space_allocator_->MakeLinearAllocationAreaIterable();
+#ifdef V8_ENABLE_SANDBOX
+  trusted_space_allocator_->MakeLinearAllocationAreaIterable();
+#endif
 }
 
 void LocalHeap::MakeSharedLinearAllocationAreaIterable() {
@@ -406,11 +417,17 @@ void LocalHeap::MakeSharedLinearAllocationAreaIterable() {
 void LocalHeap::MarkLinearAllocationAreaBlack() {
   old_space_allocator_->MarkLinearAllocationAreaBlack();
   code_space_allocator_->MarkLinearAllocationAreaBlack();
+#ifdef V8_ENABLE_SANDBOX
+  trusted_space_allocator_->MarkLinearAllocationAreaBlack();
+#endif
 }
 
 void LocalHeap::UnmarkLinearAllocationArea() {
   old_space_allocator_->UnmarkLinearAllocationArea();
   code_space_allocator_->UnmarkLinearAllocationArea();
+#ifdef V8_ENABLE_SANDBOX
+  trusted_space_allocator_->UnmarkLinearAllocationArea();
+#endif
 }
 
 void LocalHeap::MarkSharedLinearAllocationAreaBlack() {

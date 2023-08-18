@@ -66,6 +66,24 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
                                                 origin);
   }
 
+  if (type == AllocationType::kTrusted) {
+    if (large_object)
+#ifdef V8_ENABLE_SANDBOX
+      return heap()->trusted_lo_space()->AllocateRawBackground(this,
+                                                               size_in_bytes);
+#else
+      return heap()->lo_space()->AllocateRawBackground(this, size_in_bytes);
+#endif
+    else
+#ifdef V8_ENABLE_SANDBOX
+      return trusted_space_allocator()->AllocateRaw(size_in_bytes, alignment,
+                                                    origin);
+#else
+      return old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
+                                                origin);
+#endif
+  }
+
   DCHECK_EQ(type, AllocationType::kSharedOld);
   if (large_object) {
     return heap()->shared_lo_allocation_space()->AllocateRawBackground(
