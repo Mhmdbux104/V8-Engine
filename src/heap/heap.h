@@ -124,6 +124,8 @@ class ScavengerCollector;
 class SharedLargeObjectSpace;
 class SharedReadOnlySpace;
 class SharedSpace;
+class TrustedSpace;
+class TrustedLargeObjectSpace;
 class Space;
 class StressScavengeObserver;
 class TimedHistogram;
@@ -767,6 +769,13 @@ class Heap final {
   OldLargeObjectSpace* shared_lo_allocation_space() const {
     return shared_lo_allocation_space_;
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  TrustedSpace* trusted_space() const { return trusted_space_; }
+  TrustedLargeObjectSpace* trusted_lo_space() const {
+    return trusted_lo_space_;
+  }
+#endif
 
   inline PagedSpace* paged_space(int idx) const;
   inline Space* space(int idx) const;
@@ -2104,6 +2113,11 @@ class Heap final {
   // in another isolate.
   PagedSpace* shared_allocation_space_ = nullptr;
   OldLargeObjectSpace* shared_lo_allocation_space_ = nullptr;
+
+#ifdef V8_ENABLE_SANDBOX
+  TrustedSpace* trusted_space_ = nullptr;
+  TrustedLargeObjectSpace* trusted_lo_space_ = nullptr;
+#endif
 
   // Allocators for the shared spaces.
   std::unique_ptr<ConcurrentAllocator> shared_space_allocator_;

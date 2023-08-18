@@ -246,6 +246,13 @@ void ActivateSpaces(Heap* heap, MarkingMode marking_mode) {
       }
     }
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  ActivateSpace(heap->trusted_space(), marking_mode);
+  for (LargePage* p : *heap->trusted_lo_space()) {
+    p->SetOldGenerationPageFlags(marking_mode);
+  }
+#endif
 }
 
 void DeactivateSpace(PagedSpace* space) {
@@ -292,6 +299,13 @@ void DeactivateSpaces(Heap* heap, MarkingMode marking_mode) {
       }
     }
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  DeactivateSpace(heap->trusted_space());
+  for (LargePage* p : *heap->trusted_lo_space()) {
+    p->SetOldGenerationPageFlags(MarkingMode::kNoMarking);
+  }
+#endif
 }
 }  // namespace
 
