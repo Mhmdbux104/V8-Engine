@@ -246,6 +246,9 @@ void ActivateSpaces(Heap* heap, MarkingMode marking_mode) {
       }
     }
   }
+
+  ActivateSpace(heap->trusted_space(), marking_mode);
+  // TODO(chromium:1473677) Also add trusted_lo_space()
 }
 
 void DeactivateSpace(PagedSpace* space) {
@@ -292,6 +295,9 @@ void DeactivateSpaces(Heap* heap, MarkingMode marking_mode) {
       }
     }
   }
+
+  DeactivateSpace(heap->trusted_space());
+  // TODO(chromium:1473677) Also add trusted_lo_space()
 }
 }  // namespace
 

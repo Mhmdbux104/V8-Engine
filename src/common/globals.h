@@ -1064,15 +1064,17 @@ using WeakSlotCallbackWithHeap = bool (*)(Heap* heap, FullObjectSlot pointer);
 // NOTE: SpaceIterator depends on AllocationSpace enumeration values being
 // consecutive.
 enum AllocationSpace {
-  RO_SPACE,         // Immortal, immovable and immutable objects,
-  NEW_SPACE,        // Young generation space for regular objects collected
-                    // with Scavenger/MinorMS.
-  OLD_SPACE,        // Old generation regular object space.
-  CODE_SPACE,       // Old generation code object space, marked executable.
-  SHARED_SPACE,     // Space shared between multiple isolates. Optional.
-  NEW_LO_SPACE,     // Young generation large object space.
-  LO_SPACE,         // Old generation large object space.
-  CODE_LO_SPACE,    // Old generation large code object space.
+  RO_SPACE,       // Immortal, immovable and immutable objects,
+  NEW_SPACE,      // Young generation space for regular objects collected
+                  // with Scavenger/MinorMS.
+  OLD_SPACE,      // Old generation regular object space.
+  CODE_SPACE,     // Old generation code object space, marked executable.
+  SHARED_SPACE,   // Space shared between multiple isolates. Optional.
+  TRUSTED_SPACE,  // Space for trusted objects. Only exists when the sandbox is
+                  // enabled and will then be located outside of the sandbox.
+  NEW_LO_SPACE,   // Young generation large object space.
+  LO_SPACE,       // Old generation large object space.
+  CODE_LO_SPACE,  // Old generation large code object space.
   SHARED_LO_SPACE,  // Space shared between multiple isolates. Optional.
 
   FIRST_SPACE = RO_SPACE,
@@ -1080,9 +1082,9 @@ enum AllocationSpace {
   FIRST_MUTABLE_SPACE = NEW_SPACE,
   LAST_MUTABLE_SPACE = SHARED_LO_SPACE,
   FIRST_GROWABLE_PAGED_SPACE = OLD_SPACE,
-  LAST_GROWABLE_PAGED_SPACE = SHARED_SPACE,
+  LAST_GROWABLE_PAGED_SPACE = TRUSTED_SPACE,
   FIRST_SWEEPABLE_SPACE = NEW_SPACE,
-  LAST_SWEEPABLE_SPACE = SHARED_SPACE
+  LAST_SWEEPABLE_SPACE = TRUSTED_SPACE
 };
 constexpr int kSpaceTagSize = 4;
 static_assert(FIRST_SPACE == 0);
@@ -1103,6 +1105,8 @@ constexpr const char* ToString(AllocationSpace space) {
       return "code_space";
     case AllocationSpace::SHARED_SPACE:
       return "shared_space";
+    case AllocationSpace::TRUSTED_SPACE:
+      return "trusted_space";
     case AllocationSpace::NEW_LO_SPACE:
       return "new_large_object_space";
     case AllocationSpace::LO_SPACE:
@@ -1126,6 +1130,9 @@ enum class AllocationType : uint8_t {
   kReadOnly,   // Object allocated in RO_SPACE.
   kSharedOld,  // Regular object allocated in OLD_SPACE in the shared heap.
   kSharedMap,  // Map object in OLD_SPACE in the shared heap.
+  kTrusted,    // Like kOld, but when the sandbox is enabled, use a separate
+               // heap outside of the sandbox, where objects cannot directly
+               // be corrupted by an attacker.
 };
 
 constexpr const char* ToString(AllocationType kind) {
@@ -1144,6 +1151,8 @@ constexpr const char* ToString(AllocationType kind) {
       return "SharedOld";
     case AllocationType::kSharedMap:
       return "SharedMap";
+    case AllocationType::kTrusted:
+      return "Trusted";
   }
 }
 

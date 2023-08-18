@@ -261,6 +261,7 @@ class HeapVerification final : public SpaceVerificationVisitor {
   NewSpace* new_space() const { return heap_->new_space(); }
   OldSpace* old_space() const { return heap_->old_space(); }
   SharedSpace* shared_space() const { return heap_->shared_space(); }
+  TrustedSpace* trusted_space() const { return heap_->trusted_space(); }
 
   CodeSpace* code_space() const { return heap_->code_space(); }
   LargeObjectSpace* lo_space() const { return heap_->lo_space(); }
@@ -326,6 +327,7 @@ void HeapVerification::Verify() {
   VerifySpace(old_space());
   VerifySpace(shared_space());
   VerifySpace(code_space());
+  VerifySpace(trusted_space());
 
   VerifySpace(lo_space());
   VerifySpace(new_lo_space());

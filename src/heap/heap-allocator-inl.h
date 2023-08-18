@@ -47,6 +47,10 @@ PagedSpace* HeapAllocator::old_space() const {
   return static_cast<PagedSpace*>(spaces_[OLD_SPACE]);
 }
 
+PagedSpace* HeapAllocator::trusted_space() const {
+  return static_cast<PagedSpace*>(spaces_[TRUSTED_SPACE]);
+}
+
 ReadOnlySpace* HeapAllocator::read_only_space() const {
   return read_only_space_;
 }
@@ -125,6 +129,15 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
           allocation = shared_old_allocator_->AllocateRaw(size_in_bytes,
                                                           alignment, origin);
           break;
+        case AllocationType::kTrusted:
+#ifdef V8_ENABLE_SANDBOX
+          allocation =
+              trusted_space()->AllocateRaw(size_in_bytes, alignment, origin);
+#else
+          // The trusted space only exists when the sandbox is enabled.
+          allocation =
+              old_space()->AllocateRaw(size_in_bytes, alignment, origin);
+#endif
       }
     }
   }
@@ -169,6 +182,9 @@ AllocationResult HeapAllocator::AllocateRaw(int size_in_bytes,
     case AllocationType::kSharedOld:
       return AllocateRaw<AllocationType::kSharedOld>(size_in_bytes, origin,
                                                      alignment);
+    case AllocationType::kTrusted:
+      return AllocateRaw<AllocationType::kTrusted>(size_in_bytes, origin,
+                                                   alignment);
   }
   UNREACHABLE();
 }
@@ -189,6 +205,7 @@ AllocationResult HeapAllocator::AllocateRawData(int size_in_bytes,
     case AllocationType::kReadOnly:
     case AllocationType::kSharedMap:
     case AllocationType::kSharedOld:
+    case AllocationType::kTrusted:
       UNREACHABLE();
   }
   UNREACHABLE();

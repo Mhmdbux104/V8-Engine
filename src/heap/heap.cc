@@ -4345,7 +4345,8 @@ bool Heap::Contains(Tagged<HeapObject> value) const {
   return (new_space_ && new_space_->Contains(value)) ||
          old_space_->Contains(value) || code_space_->Contains(value) ||
          (shared_space_ && shared_space_->Contains(value)) ||
-         lo_space_->Contains(value) || code_lo_space_->Contains(value) ||
+         trusted_space_->Contains(value) || lo_space_->Contains(value) ||
+         code_lo_space_->Contains(value) ||
          (new_lo_space_ && new_lo_space_->Contains(value)) ||
          (shared_lo_space_ && shared_lo_space_->Contains(value));
 }
@@ -4400,6 +4401,8 @@ bool Heap::InSpace(Tagged<HeapObject> value, AllocationSpace space) const {
       return code_space_->Contains(value);
     case SHARED_SPACE:
       return shared_space_->Contains(value);
+    case TRUSTED_SPACE:
+      return trusted_space_->Contains(value);
     case LO_SPACE:
       return lo_space_->Contains(value);
     case CODE_LO_SPACE:
@@ -4430,6 +4433,8 @@ bool Heap::InSpaceSlow(Address addr, AllocationSpace space) const {
       return code_space_->ContainsSlow(addr);
     case SHARED_SPACE:
       return shared_space_->ContainsSlow(addr);
+    case TRUSTED_SPACE:
+      return trusted_space_->ContainsSlow(addr);
     case LO_SPACE:
       return lo_space_->ContainsSlow(addr);
     case CODE_LO_SPACE:
@@ -4450,6 +4455,7 @@ bool Heap::IsValidAllocationSpace(AllocationSpace space) {
     case OLD_SPACE:
     case CODE_SPACE:
     case SHARED_SPACE:
+    case TRUSTED_SPACE:
     case LO_SPACE:
     case NEW_LO_SPACE:
     case CODE_LO_SPACE:
@@ -5570,6 +5576,11 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
     space_[SHARED_SPACE] = std::make_unique<SharedSpace>(this);
     shared_space_ = static_cast<SharedSpace*>(space_[SHARED_SPACE].get());
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  space_[TRUSTED_SPACE] = std::make_unique<TrustedSpace>(this);
+  trusted_space_ = static_cast<TrustedSpace*>(space_[TRUSTED_SPACE].get());
+#endif
 
   space_[LO_SPACE] = std::make_unique<OldLargeObjectSpace>(this);
   lo_space_ = static_cast<OldLargeObjectSpace*>(space_[LO_SPACE].get());
@@ -6784,6 +6795,8 @@ bool Heap::AllowedToBeMigrated(Tagged<Map> map, Tagged<HeapObject> obj,
       return dst == CODE_SPACE && type == INSTRUCTION_STREAM_TYPE;
     case SHARED_SPACE:
       return dst == SHARED_SPACE;
+    case TRUSTED_SPACE:
+      return dst == TRUSTED_SPACE;
     case LO_SPACE:
     case CODE_LO_SPACE:
     case NEW_LO_SPACE:
@@ -7234,6 +7247,8 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
     if (shared_space()) {
       shared_space()->RefillFreeList();
     }
+
+    trusted_space()->RefillFreeList();
 
     tracer()->NotifyFullSweepingCompleted();
 

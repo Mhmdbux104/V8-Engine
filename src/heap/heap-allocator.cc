@@ -45,6 +45,9 @@ AllocationResult HeapAllocator::AllocateRawLargeInternal(
     case AllocationType::kSharedOld:
       return shared_lo_space()->AllocateRawBackground(
           heap_->main_thread_local_heap(), size_in_bytes);
+    case AllocationType::kTrusted:
+      // TODO(chromium:1473677) add a large trusted space.
+      return lo_space()->AllocateRaw(size_in_bytes);
     case AllocationType::kMap:
     case AllocationType::kReadOnly:
     case AllocationType::kSharedMap:
@@ -63,6 +66,8 @@ constexpr AllocationSpace AllocationTypeToGCSpace(AllocationType type) {
     case AllocationType::kMap:
       // OLD_SPACE indicates full GC.
       return OLD_SPACE;
+    case AllocationType::kTrusted:
+      return TRUSTED_SPACE;
     case AllocationType::kReadOnly:
     case AllocationType::kSharedMap:
     case AllocationType::kSharedOld:

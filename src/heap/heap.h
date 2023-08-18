@@ -124,6 +124,7 @@ class ScavengerCollector;
 class SharedLargeObjectSpace;
 class SharedReadOnlySpace;
 class SharedSpace;
+class TrustedSpace;
 class Space;
 class StressScavengeObserver;
 class TimedHistogram;
@@ -755,6 +756,7 @@ class Heap final {
   OldSpace* old_space() const { return old_space_; }
   CodeSpace* code_space() const { return code_space_; }
   SharedSpace* shared_space() const { return shared_space_; }
+  TrustedSpace* trusted_space() const { return trusted_space_; }
   OldLargeObjectSpace* lo_space() const { return lo_space_; }
   CodeLargeObjectSpace* code_lo_space() const { return code_lo_space_; }
   SharedLargeObjectSpace* shared_lo_space() const { return shared_lo_space_; }
@@ -2094,6 +2096,7 @@ class Heap final {
   OldSpace* old_space_ = nullptr;
   CodeSpace* code_space_ = nullptr;
   SharedSpace* shared_space_ = nullptr;
+  TrustedSpace* trusted_space_ = nullptr;
   OldLargeObjectSpace* lo_space_ = nullptr;
   CodeLargeObjectSpace* code_lo_space_ = nullptr;
   NewLargeObjectSpace* new_lo_space_ = nullptr;
