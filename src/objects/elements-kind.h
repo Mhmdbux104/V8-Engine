@@ -373,6 +373,12 @@ inline bool IsFrozenElementsKind(ElementsKind kind) {
   return base::IsInRange(kind, PACKED_FROZEN_ELEMENTS, HOLEY_FROZEN_ELEMENTS);
 }
 
+inline bool IsFastOrNonextensibleOrSealedElementsKind(ElementsKind kind) {
+  DCHECK_IMPLIES(kind <= HOLEY_SEALED_ELEMENTS,
+                 IsFastElementsKind(kind) && !IsFrozenElementsKind(kind));
+  return kind <= HOLEY_SEALED_ELEMENTS;
+}
+
 inline bool IsSmiOrObjectElementsKind(ElementsKind kind) {
   return base::IsInRange(kind, PACKED_SMI_ELEMENTS, HOLEY_ELEMENTS);
 }
