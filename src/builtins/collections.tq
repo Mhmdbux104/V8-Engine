@@ -55,6 +55,12 @@ struct KeyIndexPair {
   index: intptr;
 }
 
+@export
+struct OrderedHashSetIndexPair {
+  table: OrderedHashSet;
+  index: intptr;
+}
+
 extern macro CollectionsBuiltinsAssembler::NextKeyIndexPairUnmodifiedTable(
     OrderedHashSet, int32, int32, intptr): KeyIndexPair labels Done;
 
@@ -78,11 +84,16 @@ extern macro CollectionsBuiltinsAssembler::NextKeyIndexPair(
 // The underlying table can be resized during iteration.
 struct OrderedHashSetIterator {
   macro Next(): JSAny labels Done {
+    // Transition the table and index in case it was modified during iteration.
+    const tableAndIndex =
+        TransitionOrderedHashSetNoUpdate(this.table, this.current.index);
+    this.table = tableAndIndex.table;
+    this.current.index = tableAndIndex.index;
     this.current = NextKeyIndexPair(this.table, this.current.index)
         otherwise Done;
     return this.current.key;
   }
-  const table: OrderedHashSet;
+  table: OrderedHashSet;
   current: KeyIndexPair;
 }
 
@@ -138,6 +149,9 @@ CollectionsBuiltinsAssembler::NextKeyValueIndexTupleUnmodifiedTable(
 
 extern macro CollectionsBuiltinsAssembler::NextKeyValueIndexTuple(
     OrderedHashMap, intptr): KeyValueIndexTuple labels Done;
+
+extern macro CollectionsBuiltinsAssembler::TransitionOrderedHashSetNoUpdate(
+    OrderedHashSet, intptr): OrderedHashSetIndexPair;
 
 extern macro
 CollectionsBuiltinsAssembler::UnsafeStoreValueInOrderedHashMapEntry(
