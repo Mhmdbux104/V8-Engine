@@ -519,6 +519,9 @@ void GCTracer::NotifyFullSweepingCompleted() {
     heap_->new_space()->PrintAllocationsOrigins();
     heap_->old_space()->PrintAllocationsOrigins();
     heap_->code_space()->PrintAllocationsOrigins();
+#ifdef V8_ENABLE_SANDBOX
+    heap_->trusted_space()->PrintAllocationsOrigins();
+#endif
   }
   notified_full_sweeping_completed_ = true;
   StopFullCycleIfNeeded();
