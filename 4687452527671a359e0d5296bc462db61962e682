@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0537217a_ac79e170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T22:20:39Z",
+      "side": 1,
+      "message": "Rezvan, PTAL. Reviewing the other fuzz bug about clear() made me realize we have a similar bug in iteration where the underlying table is modified.",
+      "revId": "4687452527671a359e0d5296bc462db61962e682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
