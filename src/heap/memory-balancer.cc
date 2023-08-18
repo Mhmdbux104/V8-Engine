@@ -31,7 +31,7 @@ constexpr size_t kMinHeapExtraSpace = 2 * MB;
 void MemoryBalancer::UpdateHeapLimit(size_t new_limit) {
   new_limit =
       std::max<size_t>(live_memory_after_gc_ + kMinHeapExtraSpace, new_limit) +
-      heap_->new_space_->Capacity();
+      heap_->NewSpaceCapacity();
   heap_->SetOldGenerationAndGlobalAllocationLimit(
       new_limit, new_limit + external_allocation_limit_);
 }
