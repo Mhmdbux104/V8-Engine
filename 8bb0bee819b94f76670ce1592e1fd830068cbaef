@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5f468c_9b067287",
+        "filename": "src/builtins/set-is-disjoint-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-18T00:10:20Z",
+      "side": 1,
+      "message": "oops. I was sure I deleted them before uploading the first patchset. Done.",
+      "parentUuid": "b53920bb_825bd3ae",
+      "revId": "8bb0bee819b94f76670ce1592e1fd830068cbaef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d183e50_3db6804e",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-08-17T23:55:00Z",
       "side": 1,
       "message": "Accidentally left debug prints in.",
+      "revId": "8bb0bee819b94f76670ce1592e1fd830068cbaef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4096b41_f8816998",
+        "filename": "src/builtins/set-is-disjoint-from.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-18T00:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d183e50_3db6804e",
       "revId": "8bb0bee819b94f76670ce1592e1fd830068cbaef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
