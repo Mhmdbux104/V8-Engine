@@ -113,6 +113,11 @@ class V8_EXPORT_PRIVATE LocalHeap {
   ConcurrentAllocator* shared_old_space_allocator() {
     return shared_old_space_allocator_.get();
   }
+#ifdef V8_ENABLE_SANDBOX
+  ConcurrentAllocator* trusted_space_allocator() {
+    return trusted_space_allocator_.get();
+  }
+#endif
 
   // Mark/Unmark linear allocation areas black. Used for black allocation.
   void MarkLinearAllocationAreaBlack();
@@ -369,6 +374,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
   std::unique_ptr<ConcurrentAllocator> old_space_allocator_;
   std::unique_ptr<ConcurrentAllocator> code_space_allocator_;
   std::unique_ptr<ConcurrentAllocator> shared_old_space_allocator_;
+#ifdef V8_ENABLE_SANDBOX
+  std::unique_ptr<ConcurrentAllocator> trusted_space_allocator_;
+#endif
 
   MarkingBarrier* saved_marking_barrier_ = nullptr;
 
