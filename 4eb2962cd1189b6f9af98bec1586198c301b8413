@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d2296f_7cd4326f",
+        "filename": "src/diagnostics/etw-jit-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2023-08-18T16:34:18Z",
+      "side": 1,
+      "message": "We should store the filter data (the payload) so, when new isolates are created, we can check if they match the filter.\n\nIn general, in this patch I don\u0027t think we are checking the case of creating the isolates after tracing session starts.\n\nAlso, as we are not setting is_etw_enabled, then the JIT events are never processed, so I am not sure how this patch is actually working.\n\nIMHO we should still set always is_etw_enabled to true even if the event comes with a filter. But we should only set the JIT handler for isolates that filter callback accepts. If we combine that with checking the filter data when new isolates are created, then we should cover the corner cases.",
+      "revId": "4eb2962cd1189b6f9af98bec1586198c301b8413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
