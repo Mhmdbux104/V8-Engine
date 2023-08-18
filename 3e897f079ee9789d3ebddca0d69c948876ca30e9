@@ -16,6 +16,131 @@
       "message": "Hello hope you are doing well!\n\nPinging again 😅! I made sure to run `tools/dev/gm.py arm64.optdebug.check` and `tools/dev/gm.py arm64.optdebug test262` to check for any failures and do not see any! Incase somebody else is to be tagged for review please do redirect 😃\n\nThank you!",
       "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a0d0c5_f3299398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T18:34:43Z",
+      "side": 1,
+      "message": "Thanks for the ping. Did a first pass, have some questions.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8627e2f0_47de70ab",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T18:34:43Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand why `is_fast_jsset` needs to be a `TVARIABLE`. Can the set fast path be done with just labels and branches?",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f78ce9_fc9e9e78",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T18:34:43Z",
+      "side": 1,
+      "message": "Since `variant` is known at codegen time, could you rework this to only generate the GotoIf if `variant \u003d\u003d Variant::kSet`? It reads kind of odd right now with its mixing of runtime and codegen-time values.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f730c8c2_240f5860",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T18:34:43Z",
+      "side": 1,
+      "message": "What values can `variant` be here other than `kSet`?",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467245db_27c3018f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T18:34:43Z",
+      "side": 1,
+      "message": "I wonder if you could use `UnsafeLoadKeyFromOrderedHashTableEntry` here instead of `UnsafeLoadFixedArrayElement` directly.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3061bc_d4ef1907",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T18:34:43Z",
+      "side": 1,
+      "message": "I feel like this function shouldn\u0027t be necessary since it\u0027s only used within this file. Usually you\u0027d have a `CodeAssemblerState*`-taking function if you need to use it from a different CSA subclass.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c1acfd_88844bc1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-18T18:34:43Z",
+      "side": 1,
+      "message": "Is this extra hash-handling code significantly faster than `CallGetOrCreateHashRaw`? I\u0027d prefer to just keep using that for simplicity than fast path hashes just for the Set constructor.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
