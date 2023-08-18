@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be095835_6abd34b9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-18T20:17:11Z",
+      "side": 1,
+      "message": "i tried to rewrite but seems messy since i need to pass this value to `EstimatedInitialSize` in case of only labels and branches we would have to make this space_for variable another variable and jump from there\n\ntrying to think of any better way",
+      "parentUuid": "8627e2f0_47de70ab",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99f78ce9_fc9e9e78",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 23
@@ -65,6 +83,24 @@
       "writtenOn": "2023-08-18T18:34:43Z",
       "side": 1,
       "message": "Since `variant` is known at codegen time, could you rework this to only generate the GotoIf if `variant \u003d\u003d Variant::kSet`? It reads kind of odd right now with its mixing of runtime and codegen-time values.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6e8dd8_094a01e5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-18T20:17:11Z",
+      "side": 1,
+      "message": "Done! Does it look ok?",
+      "parentUuid": "99f78ce9_fc9e9e78",
       "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,30 @@
       "writtenOn": "2023-08-18T18:34:43Z",
       "side": 1,
       "message": "What values can `variant` be here other than `kSet`?",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a42dd1c_29a2bc3c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-18T20:17:11Z",
+      "side": 1,
+      "message": "Indeed no other value! removed from param",
+      "parentUuid": "f730c8c2_240f5860",
       "range": {
         "startLine": 138,
         "startChar": 33,
@@ -111,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e746a7d3_24cbaa26",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-18T20:17:11Z",
+      "side": 1,
+      "message": "I guess so it is possible, but `UnsafeLoadKeyFromOrderedHashTableEntry` is defined inside `CollectionsBuiltinsAssembler` so we would have to define a fn that takes in `CodeAssemblerState*` fn so using `UnsafeLoadFixedArrayElement` seems shorter? 😅",
+      "parentUuid": "467245db_27c3018f",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b3061bc_d4ef1907",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 23
@@ -122,6 +200,24 @@
       "writtenOn": "2023-08-18T18:34:43Z",
       "side": 1,
       "message": "I feel like this function shouldn\u0027t be necessary since it\u0027s only used within this file. Usually you\u0027d have a `CodeAssemblerState*`-taking function if you need to use it from a different CSA subclass.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82073085_c52eb177",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-18T20:17:11Z",
+      "side": 1,
+      "message": "Indeed removed it and moved this fn to `BaseCollectionsAssembler`",
+      "parentUuid": "9b3061bc_d4ef1907",
       "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +235,24 @@
       "writtenOn": "2023-08-18T18:34:43Z",
       "side": 1,
       "message": "Is this extra hash-handling code significantly faster than `CallGetOrCreateHashRaw`? I\u0027d prefer to just keep using that for simplicity than fast path hashes just for the Set constructor.",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c818ecc4_e5494a4a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-18T20:17:11Z",
+      "side": 1,
+      "message": "The extra code its ~30% faster it seems benchmarked with this basic script\n\n```js\nconst arr \u003d new Array(100).fill(0).map((_, i) \u003d\u003e i)\nconst s1 \u003d new Set(arr)\n\nconst start1 \u003d performance.now()\nlet s2;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s2 \u003d new Set(s1)\n}\nconsole.log(performance.now() - start1)\n\nconst start2 \u003d performance.now()\nlet s3;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s3 \u003d new Set(arr)\n}\nconsole.log(performance.now() - start2)\n```\nI got results like this without the extra code:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js \n663.583\n1581.875\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n717.3330000000001\n1651.583\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n719.25\n1655.958\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n721.583\n1657.625\n```\n\nand with the extra:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js \n567.125\n1690.333\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n554.916\n1720.0839999999998\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n571.25\n1714.208\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n571.292\n1710.2910000000002\n```\n\nso not so sure maybe a little beneficial? what do you think? 😅",
+      "parentUuid": "25c1acfd_88844bc1",
       "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

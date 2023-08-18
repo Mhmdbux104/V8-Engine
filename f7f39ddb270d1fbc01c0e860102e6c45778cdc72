@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb29bad_dfb248ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-18T20:17:11Z",
+      "side": 1,
+      "message": "Hello!\n\nThank you so much for your time! I addressed some of the comments there are 3 questions i have!\n\nThank you!",
+      "revId": "f7f39ddb270d1fbc01c0e860102e6c45778cdc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
