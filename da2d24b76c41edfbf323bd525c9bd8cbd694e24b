@@ -52,6 +52,24 @@
       "parentUuid": "dc10cc80_24c70e73",
       "revId": "da2d24b76c41edfbf323bd525c9bd8cbd694e24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "234f2806_d39c8b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-08-19T03:01:52Z",
+      "side": 1,
+      "message": "Hi Clenmens,\nAs discussed here and at https://groups.google.com/g/v8-dev/c/p9LpjzkSyLM, I think we can just skip the case for RISC-V. Would you pls CR+1 this CL?",
+      "parentUuid": "3e92bf6e_4383c63b",
+      "revId": "da2d24b76c41edfbf323bd525c9bd8cbd694e24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
