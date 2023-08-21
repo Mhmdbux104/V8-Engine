@@ -28,6 +28,7 @@ enum RememberedSetType {
   OLD_TO_OLD,
   OLD_TO_SHARED,
   OLD_TO_CODE,
+  // XXX Do we also need a TRUSTED_TO_TRUSTED or are we covered by OLD_TO_OLD?
   NUMBER_OF_REMEMBERED_SET_TYPES
 };
 
