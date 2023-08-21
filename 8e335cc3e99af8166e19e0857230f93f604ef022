@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508bbb67_f6c2e0fb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-21T08:47:50Z",
+      "side": 1,
+      "message": "Should this be behind `#ifdef V8_ENABLE_SANDBOX`?",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a904d27_dfb51cc5",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-21T08:47:50Z",
+      "side": 1,
+      "message": "I guess we have a choice between guarding these behind a compile-time flag as it is now, or making them nullptr when the sandbox is disabled.\n\nI don\u0027t have a strong preference. I went with the first option now because we must have this space when the sandbox is on, and will never have this space when the sandbox is off, so the compile-time flag feels more appropriate than a runtime `if (trusted_space())`, but definitely happy to change things around to get rid of some `#ifdefs`.",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d51b19_7ee4a9aa",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3846,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-21T08:47:50Z",
+      "side": 1,
+      "message": "Do we?",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db422aca_01e539b9",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-21T08:47:50Z",
+      "side": 1,
+      "message": "Do we?\nI assume that right now we use OLD_TO_OLD for the trusted space since it seems to work, but do we want that, or do we want a dedicated remembered set type for this space?\n(Note we cannot have X_TO_TRUSTED or TRUSTED_TO_X for X !\u003d TRUSTED since these references will go through a pointer table indirection, see the design document linked at bug chromium:1473677)",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
