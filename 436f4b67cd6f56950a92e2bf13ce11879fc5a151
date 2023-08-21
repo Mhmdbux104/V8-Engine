@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1cfd718_95a92d19",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-21T10:23:06Z",
+      "side": 1,
+      "message": "In https://chromium-review.googlesource.com/c/v8/v8/+/4738860/comment/07839b5c_c784385d/ Jakob suggests that you could have a specific object to pass the wrapper buffer information to asm and then to the Torque return builtin.\n\nI think at least here in Torque it would not be a big deal: in the current `if (switchStack)` you could do the allocation of the new object, filling it, and calling to asm, instead of sharing the code of filling the wrapper buffer. There would be the risk that someone adds a new field to the wrapper buffer but not to the specific object, though. Another downside would be that you have to load all values differently in assembly code, but that may not be a big deal.\n\nI allocated the wrapper buffer on the stack without any performance measurements, I just wanted to avoid the performance overhead of allocating on the heap + potential GCs triggered by the allocation. Maybe the performance overhead would be small enough so that also in the non-switching case a specific object could be used?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "804dab96_e1f05d9d",
         "filename": "src/builtins/js-to-wasm.tq",
         "patchSetId": 17
@@ -82,6 +99,92 @@
       "writtenOn": "2023-08-17T12:00:55Z",
       "side": 1,
       "message": "I don\u0027t understand why you do `* kIntPtrSize` here, since `kWrapperBufferSize` is already the size in bytes.",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51df09c5_1e63c1f4",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-21T10:23:06Z",
+      "side": 1,
+      "message": "This allocation here may trigger a GC, and thereby invalidate converted ref-typed parameters.If you allocate the ByteArray, then you have to allocate it before you start with parameter conversion above.",
+      "range": {
+        "startLine": 647,
+        "startChar": 18,
+        "endLine": 647,
+        "endChar": 35
+      },
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e63899_1edcbc56",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-21T10:23:06Z",
+      "side": 1,
+      "message": "I think all the big blocks of `if (stack_switch)` should be put into separate functions, to increase readability of the remaining code.",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a582a8b2_9465106f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-21T10:23:06Z",
+      "side": 1,
+      "message": "Either this should be `GC`, or I don\u0027t understand what `GS` means, and I would appreciate if it was spelled out. (or I\u0027m just stupid right now...)",
+      "range": {
+        "startLine": 3300,
+        "startChar": 15,
+        "endLine": 3300,
+        "endChar": 17
+      },
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714b7bae_8531fcd8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-21T10:23:06Z",
+      "side": 1,
+      "message": "As far as I understand this allocation can trigger a GC, which could invalidate converted ref-type parameters. I think you have to do this allocation before parameters get converted in Torque.",
+      "range": {
+        "startLine": 3311,
+        "startChar": 4,
+        "endLine": 3311,
+        "endChar": 21
+      },
       "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +253,23 @@
       "writtenOn": "2023-08-17T12:00:55Z",
       "side": 1,
       "message": "What about kWrapperBufferOffset?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0679ef4_8e7128eb",
+        "filename": "test/mjsunit/wasm/stack-switching-export.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-21T10:23:06Z",
+      "side": 1,
+      "message": "Why is this change necessary? Was the test incorrect before?",
       "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
