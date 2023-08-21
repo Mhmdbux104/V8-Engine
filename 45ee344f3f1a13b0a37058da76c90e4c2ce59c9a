@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "466b820d_66ce2ccf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-21T07:51:56Z",
+      "side": 1,
+      "message": "It helps partially. On Apple silicon there\u0027s also no write access to the code space by default and we need to lock/unlock it which uses similar code paths.\nIt only partially overlaps though since on Apple silicon we still unlock write access for header writes which implicitly unlocks non-header writes and that\u0027s a no-op with pkeys.",
+      "parentUuid": "e128a4e2_ec6e0b27",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "45ee344f3f1a13b0a37058da76c90e4c2ce59c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f851b38_df8f9707",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-21T07:16:57Z",
       "side": 1,
       "message": "Can you provide links?",
+      "range": {
+        "startLine": 12,
+        "startChar": 62,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "45ee344f3f1a13b0a37058da76c90e4c2ce59c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65d800a_db2a9931",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-21T07:51:56Z",
+      "side": 1,
+      "message": "I don\u0027t know where I can find the bots\u0027 CPU information, but for example I know that this one has caught pkey related issues in the past (crbug.com/1446480):\nhttps://chrome-swarming.appspot.com/bot?id\u003dvm158-m0",
+      "parentUuid": "9f851b38_df8f9707",
       "range": {
         "startLine": 12,
         "startChar": 62,
