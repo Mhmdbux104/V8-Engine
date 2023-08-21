@@ -70,6 +70,24 @@
       "parentUuid": "4aafdd38_5c711900",
       "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6d1966_f5c7f5b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-21T09:31:53Z",
+      "side": 1,
+      "message": "It is not possible to make `Generate_WasmToJsWrapperAsm` know the data types of the values it has to push. I think what we would have to do would be to tell the Torque part to do something different on these platforms, e.g. switch the high word and the low word for I64 conversions.\n\nNote that we already pass platform-specific information to Torque, see e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/js-to-wasm.tq;l\u003d35",
+      "parentUuid": "22062516_de9d81c8",
+      "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
