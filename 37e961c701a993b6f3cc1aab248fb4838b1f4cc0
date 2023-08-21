@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc9dba7_e1ed7b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-21T09:21:04Z",
+      "side": 1,
+      "message": "I haven\u0027t been able to convince myself this is wrong, so I\u0027ve therefore implicitly convinced myself that it\u0027s right.",
+      "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a10b9c1_bd8274b0",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-21T09:21:04Z",
+      "side": 1,
+      "message": "followup: I wonder if we should move this up to below `HOLEY_SEALED_ELEMENTS` and include it in the predicate introduced here",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 23
+      },
+      "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
