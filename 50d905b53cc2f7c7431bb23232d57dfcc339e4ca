@@ -16,6 +16,46 @@
       "message": "Michael@\n\nPTAL thank you",
       "revId": "50d905b53cc2f7c7431bb23232d57dfcc339e4ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5519e0ce_c8f36a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-21T20:18:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "50d905b53cc2f7c7431bb23232d57dfcc339e4ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ac7395_80e3c499",
+        "filename": "src/d8/cov.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-21T20:18:02Z",
+      "side": 1,
+      "message": "here and below: `const uint32_t`",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "50d905b53cc2f7c7431bb23232d57dfcc339e4ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
