@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "8ee70f19bf2630e4c8c6ced80bd100911c17e71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4209db4c_cbad8361",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-21T10:11:31Z",
+      "side": 1,
+      "message": "I\u0027d personally move the `previous_mark_compact_end_time_` to the initializer list.",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 33
+      },
+      "revId": "8ee70f19bf2630e4c8c6ced80bd100911c17e71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b964d6_c2e1354c",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-21T10:11:31Z",
+      "side": 1,
+      "message": "This is non-uniform. Shouldn\u0027t we just leave this out now?",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 33
+      },
+      "revId": "8ee70f19bf2630e4c8c6ced80bd100911c17e71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ced3ad_b1433cd9",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-21T10:11:31Z",
+      "side": 1,
+      "message": "If you move down the `RecordMutatorUtilization()` then we don\u0027t need to create a local.",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 28
+      },
+      "revId": "8ee70f19bf2630e4c8c6ced80bd100911c17e71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
