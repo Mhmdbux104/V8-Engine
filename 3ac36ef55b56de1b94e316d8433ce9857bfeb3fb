@@ -16,6 +16,115 @@
       "message": "Hi Jakob, would you please take a look at this change? I\u0027m not entirely sure the speedup is worth the complexity, but I thought I might as well share it and see what others think 😊.",
       "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36610321_780eee41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-21T13:45:45Z",
+      "side": 1,
+      "message": "I\u0027m not generally opposed to this. Improving performance is always nice, and having to pay a complexity price for that isn\u0027t unusual. I do have some comments on the specific approach though, see below.\n\nAlso, please note that this has (easily resolvable) merge conflicts with https://chromium-review.googlesource.com/c/v8/v8/+/4778379. Assuming that that CL will land first, you\u0027ll need to rebase this.\n\n(Sorry for the latency; I was on vacation last week.)",
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67ed218_1af93e74",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-21T13:45:45Z",
+      "side": 1,
+      "message": "nit: `Internalized`",
+      "range": {
+        "startLine": 246,
+        "startChar": 7,
+        "endLine": 246,
+        "endChar": 18
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f77bb05_42453450",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-21T13:45:45Z",
+      "side": 1,
+      "message": "I don\u0027t think that assumption is safe: the embedder can externalize strings at any time using `v8::String::MakeExternal`. JSON serialization can involve arbitrary JS execution via replacer functions, so we can\u0027t rule out that the embedder gets an opportunity to externalize some strings.\nThat said, externalization doesn\u0027t change a string\u0027s character payload nor its location in memory, so that can probably be supported with minor changes to the code below. And this comment needs to be updated to reflect that. Bonus points if you manage to create that situation in a unit test, to demonstrate that it (a) can happen and (b) works correctly 😊",
+      "range": {
+        "startLine": 253,
+        "startChar": 32,
+        "endLine": 254,
+        "endChar": 46
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c170fb_19a103ec",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-21T13:45:45Z",
+      "side": 1,
+      "message": "As an alternative to an array of `Tagged_t` and custom GC handling, have you considered using an array of `Handle\u003cString\u003e`, and `Handle::PatchValue` for updating them in `TryInsert`? If that has measurable performance overhead then never mind; otherwise I\u0027d be more comfortable with that approach because it\u0027s closer to the standard way of doing things.",
+      "range": {
+        "startLine": 259,
+        "startChar": 41,
+        "endLine": 259,
+        "endChar": 62
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed89408_fe1b4281",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-21T13:45:45Z",
+      "side": 1,
+      "message": "This is unsafe if the embedder externalized the string while JSON serialization was in progress. The simplest fix would be to repeat the map check here, i.e. add `if (string.map() \u003d\u003d roots.internalized_one_byte_string_map()) return false;` somewhere in this function before reaching this point. Or you could add a code path for handling external internalized one-byte strings here, if you think that\u0027s worth it.",
+      "range": {
+        "startLine": 1404,
+        "startChar": 36,
+        "endLine": 1404,
+        "endChar": 63
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
