@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "402d1be1_566727cc",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-21T14:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b4e630_583e9a0e",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 33
+      },
+      "revId": "8ee70f19bf2630e4c8c6ced80bd100911c17e71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0b964d6_c2e1354c",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "Can we adjust the tests? I think reset for testing should really just establish initial state. Also, mutator utilization suddenly doesn\u0027t work after this call anymore.",
       "parentUuid": "0e1a976b_9af73c69",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 33
+      },
+      "revId": "8ee70f19bf2630e4c8c6ced80bd100911c17e71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238d5ae4_df778d7e",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-21T14:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54576a99_1c918c6f",
       "range": {
         "startLine": 192,
         "startChar": 2,
