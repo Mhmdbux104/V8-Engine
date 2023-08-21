@@ -924,10 +924,6 @@ class InstructionStream;
 class Code;
 class CodeSpace;
 class Context;
-#ifdef V8_ENABLE_DIRECT_HANDLE
-template <typename T>
-class DirectHandle;
-#endif
 class DeclarationScope;
 class Debug;
 class DebugInfo;
@@ -941,8 +937,6 @@ class Foreign;
 class FreeStoreAllocationPolicy;
 class FunctionTemplateInfo;
 class GlobalDictionary;
-template <typename T>
-class Handle;
 class Heap;
 class HeapObject;
 class HeapObjectReference;
@@ -957,8 +951,6 @@ class LocalIsolate;
 class MacroAssembler;
 class Map;
 class MarkCompactCollector;
-template <typename T>
-class MaybeHandle;
 class MaybeObject;
 class MemoryChunk;
 class MessageLocation;
@@ -1004,6 +996,35 @@ class Symbol;
 template <typename T>
 class Tagged;
 class Variable;
+
+// Indirect handle classes.
+template <typename T>
+class Handle;
+template <typename T>
+class MaybeHandle;
+class MaybeObjectHandle;
+
+// Direct handle classes, if supported, otherwise aliases to indirect ones.
+#if V8_ENABLE_DIRECT_HANDLE
+template <typename T>
+class DirectHandle;
+template <typename T>
+class MaybeDirectHandle;
+class MaybeObjectDirectHandle;
+#else
+template <typename T>
+using DirectHandle = Handle<T>;
+template <typename T>
+using MaybeDirectHandle = MaybeHandle<T>;
+using MaybeObjectDirectHandle = MaybeObjectHandle;
+#endif
+
+// Aliases to indirect handles, to make indirection explicit.
+template <typename T>
+using IndirectHandle = Handle<T>;
+template <typename T>
+using MaybeIndirectHandle = MaybeHandle<T>;
+using MaybeObjectIndirectHandle = MaybeObjectHandle;
 
 // Slots are either full-pointer slots or compressed slots depending on whether
 // pointer compression is enabled or not.
