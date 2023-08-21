@@ -196,9 +196,6 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
     StartMarkingMajor();
     heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
                                              &new_generation_observer_);
-    if (incremental_marking_job()) {
-      incremental_marking_job()->ScheduleTask();
-    }
     DCHECK_NULL(schedule_);
     schedule_ =
         v8_flags.incremental_marking_bailout_when_ahead_of_schedule
@@ -666,29 +663,7 @@ size_t IncrementalMarking::OldGenerationSizeOfObjects() const {
   return total;
 }
 
-bool IncrementalMarking::ShouldWaitForTask() {
-  if (!completion_task_scheduled_) {
-    if (!incremental_marking_job()) {
-      return false;
-    }
-    incremental_marking_job()->ScheduleTask();
-    completion_task_scheduled_ = true;
-    if (!TryInitializeTaskTimeout()) {
-      return false;
-    }
-  }
-
-  const auto now = v8::base::TimeTicks::Now();
-  const bool wait_for_task = now < completion_task_timeout_;
-  if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
-    isolate()->PrintWithTimestamp(
-        "[IncrementalMarking] Completion: %s GC via stack guard, time left: "
-        "%.1fms\n",
-        wait_for_task ? "Delaying" : "Not delaying",
-        (completion_task_timeout_ - now).InMillisecondsF());
-  }
-  return wait_for_task;
-}
+bool IncrementalMarking::ShouldWaitForTask() { return false; }
 
 bool IncrementalMarking::TryInitializeTaskTimeout() {
   DCHECK_NOT_NULL(incremental_marking_job());
