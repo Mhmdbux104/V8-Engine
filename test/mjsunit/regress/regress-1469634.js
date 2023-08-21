@@ -18,13 +18,15 @@ function Module(stdlib) {
   return { f: f };
 }
 
-var f = Module({ Math }).f;
-let count = 0;
+(function () {
+  var f = Module({ Math }).f;
+  let count = 0;
 
-let tester = () => {
-    return f(140737463189505, 8388607);
-}
-%PrepareFunctionForOptimization(tester);
-tester();
-%OptimizeFunctionOnNextCall(tester);
-tester();
+  let tester = () => {
+      return f(140737463189505, 8388607);
+  }
+  %PrepareFunctionForOptimization(tester);
+  tester();
+  %OptimizeFunctionOnNextCall(tester);
+  tester();
+})();
