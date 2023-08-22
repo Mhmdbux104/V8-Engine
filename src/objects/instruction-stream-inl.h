@@ -32,8 +32,9 @@ InstructionStream InstructionStream::Initialize(Tagged<HeapObject> self,
                                                 ByteArray reloc_info) {
   {
     ThreadIsolation::WritableJitAllocation writable_allocation =
-        ThreadIsolation::RegisterInstructionStreamAllocation(
-            self.address(), InstructionStream::SizeFor(body_size));
+        ThreadIsolation::RegisterJitAllocation(
+            self.address(), InstructionStream::SizeFor(body_size),
+            ThreadIsolation::JitAllocationType::kInstructionStream);
     CHECK_EQ(InstructionStream::SizeFor(body_size), writable_allocation.size());
 
     writable_allocation.WriteHeaderSlot<Map, kMapOffset>(map);
@@ -108,7 +109,8 @@ void InstructionStream::Finalize(Code code, ByteArray reloc_info, CodeDesc desc,
   {
     ThreadIsolation::WritableJitAllocation writable_allocation =
         ThreadIsolation::LookupJitAllocation(
-            this->address(), InstructionStream::SizeFor(body_size()));
+            this->address(), InstructionStream::SizeFor(body_size()),
+            ThreadIsolation::JitAllocationType::kInstructionStream);
     writable_allocation.WriteHeaderSlot<Code, kCodeOffset>(code);
 
     // Copy code and inline metadata.
