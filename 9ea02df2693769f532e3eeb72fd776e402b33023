@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b969b8_66940854",
+        "filename": "include/v8-object.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T15:26:43Z",
+      "side": 1,
+      "message": "No need to add a comment here.",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 9
+      },
+      "revId": "9ea02df2693769f532e3eeb72fd776e402b33023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cfd232_bee53e41",
+        "filename": "include/v8-object.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T15:26:43Z",
+      "side": 1,
+      "message": "V8_ENUM_DEPRECATE_SOON",
+      "range": {
+        "startLine": 179,
+        "startChar": 24,
+        "endLine": 179,
+        "endChar": 41
+      },
+      "revId": "9ea02df2693769f532e3eeb72fd776e402b33023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
