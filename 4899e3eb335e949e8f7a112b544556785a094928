@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5001d12_3f0eee9a",
+        "filename": "include/v8-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T11:05:32Z",
+      "side": 0,
+      "message": "This is an official API. I needs to go through V8\u0027s deprecation cycle. \n\nhttps://v8.dev/docs/api#how-to-change-v8%E2%80%99s-public-api",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "4899e3eb335e949e8f7a112b544556785a094928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
