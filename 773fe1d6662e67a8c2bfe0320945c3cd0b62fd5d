@@ -16,6 +16,23 @@
       "message": "Hi Michael, could you give OWNERS approval again? (Sorry for the hassle: Clemens, Toon, and Igor are out.)",
       "revId": "773fe1d6662e67a8c2bfe0320945c3cd0b62fd5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9643dab2_8e07b08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T11:04:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "773fe1d6662e67a8c2bfe0320945c3cd0b62fd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
