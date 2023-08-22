@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73805e2_893d7608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-22T14:18:03Z",
+      "side": 1,
+      "message": "Hi Tobias, do you mean taking a look while other folks are on vacation?",
+      "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a10b9c1_bd8274b0",
