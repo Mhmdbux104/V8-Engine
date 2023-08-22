@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4607d79a_52c336e2",
+        "filename": "src/base/small-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-22T10:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c218ec48_6d309d5a",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "31bc0433d5510975ee42a6fecfb661b7067e6c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a97a8c99_d1f8f96e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-22T10:13:14Z",
       "side": 1,
       "message": "nit: `MyKey`",
+      "range": {
+        "startLine": 46,
+        "startChar": 57,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "31bc0433d5510975ee42a6fecfb661b7067e6c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6b6c66_48932b8e",
+        "filename": "src/base/small-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-22T10:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97a8c99_d1f8f96e",
       "range": {
         "startLine": 46,
         "startChar": 57,

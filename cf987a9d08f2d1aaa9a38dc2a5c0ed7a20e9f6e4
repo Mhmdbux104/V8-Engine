@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b64971c_3cd6fc74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-22T10:37:26Z",
+      "side": 1,
+      "message": "Thanks for the review Jakob!\n@Michael Lippautz: Could you give OWNERS approval for the newly added small-map.h. (It is copied from Chromium, see message).",
+      "revId": "cf987a9d08f2d1aaa9a38dc2a5c0ed7a20e9f6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
