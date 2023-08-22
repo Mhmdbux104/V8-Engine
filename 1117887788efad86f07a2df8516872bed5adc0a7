@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef97245_d3cd155c",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-22T14:19:21Z",
+      "side": 1,
+      "message": "This could potentially change the register allocation result: Before, we only compared the number of all uses if *both* left and right predecessor had *zero* register-beneficial uses. Now, we go into this branch also when the number of register-beneficial uses is *equal* between left and right predecessor. I guess this could only improve the generated code, but I didn\u0027t measure.",
+      "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

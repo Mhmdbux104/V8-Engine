@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c13de3_d024124c",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-22T14:19:21Z",
+      "side": 0,
+      "message": "Exactly this assumption (`GetChildCovers` is cheap to call repeatedly) is not quite true, since it does a binary search each time. Hence the change.",
+      "revId": "ba3df1337d73bd468a12dfe37c20ce21e41646d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
