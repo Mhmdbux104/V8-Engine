@@ -106,6 +106,24 @@
       "parentUuid": "5f6d1966_f5c7f5b0",
       "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2d0430_c3b94cee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-22T06:48:16Z",
+      "side": 1,
+      "message": "The wrapper works as follows:\nThe wrapper consists of 2 parts: the assembly part defined in Generate_WasmToJsWrapperAsm, and the Torque part defined in wasm-to-js.tq. The goal of the assembly part is to provide all parameters that come from the WebAssembly caller to the Torque builtin in a byte array on the stack. The assembly part does this without knowledge of the actual signature. The Torque builtin then loads the values from this byte array according to the signature, transforms them into JS values, and stores them in a FixedArray.\nSo, all data loaded by torque is pushed in Generate_WasmToJSWrapperAsm. Torque can tell the original data size because there is an additional incoming parameter that indirectly contains the signature of the call.\nThat being said, in principle also Generate_WasmToJSWrapperAsm has access to the signature, and could push the values on the stack according to the signature. On PPC it would be in R10. This register contains an object of type `WasmApiFunctionRef` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-objects.tq;l\u003d20;drc\u003d153e5773a8e655d664a73488f67fa77dc5bf0f8c), which contains the signature as a `PodArray`. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/serialized-signature-inl.h about the format of the signature.\nI have to say though, interpreting the signature in assembly is slightly annoying, so if it is possible to push registers unconditionally and then have the logic in Torque is much nicer.",
+      "parentUuid": "583d1f34_4d162f69",
+      "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
