@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9c5a6d_9a7c54e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-08-22T17:33:03Z",
+      "side": 1,
+      "message": "Thanks for the review! After applying the fixes and rebasing, I\u0027m now only measuring 6% speedup on this microbenchmark, so I\u0027ve adjusted the CL description.",
+      "revId": "3f72e0215b12413e2f2a0a8f70738e5dd964eb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

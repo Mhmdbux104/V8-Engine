@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d586b8f_5a380ccb",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-08-22T17:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67ed218_1af93e74",
+      "range": {
+        "startLine": 246,
+        "startChar": 7,
+        "endLine": 246,
+        "endChar": 18
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f77bb05_42453450",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-08-21T13:45:45Z",
       "side": 1,
       "message": "I don\u0027t think that assumption is safe: the embedder can externalize strings at any time using `v8::String::MakeExternal`. JSON serialization can involve arbitrary JS execution via replacer functions, so we can\u0027t rule out that the embedder gets an opportunity to externalize some strings.\nThat said, externalization doesn\u0027t change a string\u0027s character payload nor its location in memory, so that can probably be supported with minor changes to the code below. And this comment needs to be updated to reflect that. Bonus points if you manage to create that situation in a unit test, to demonstrate that it (a) can happen and (b) works correctly 😊",
+      "range": {
+        "startLine": 253,
+        "startChar": 32,
+        "endLine": 254,
+        "endChar": 46
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6403342_fcc964fd",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-08-22T17:33:03Z",
+      "side": 1,
+      "message": "Great catch, thank you! I had seen MarkForExternalizationDuringGC and somehow thought it was the only way to externalize, but I see now that it\u0027s used only for shared strings.",
+      "parentUuid": "4f77bb05_42453450",
       "range": {
         "startLine": 253,
         "startChar": 32,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5357a194_0816f17d",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-08-22T17:33:03Z",
+      "side": 1,
+      "message": "Good point, thanks! I tried that and didn\u0027t see any slowdown, so I\u0027ve updated this CL accordingly.",
+      "parentUuid": "a2c170fb_19a103ec",
+      "range": {
+        "startLine": 259,
+        "startChar": 41,
+        "endLine": 259,
+        "endChar": 62
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed89408_fe1b4281",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-08-21T13:45:45Z",
       "side": 1,
       "message": "This is unsafe if the embedder externalized the string while JSON serialization was in progress. The simplest fix would be to repeat the map check here, i.e. add `if (string.map() \u003d\u003d roots.internalized_one_byte_string_map()) return false;` somewhere in this function before reaching this point. Or you could add a code path for handling external internalized one-byte strings here, if you think that\u0027s worth it.",
+      "range": {
+        "startLine": 1404,
+        "startChar": 36,
+        "endLine": 1404,
+        "endChar": 63
+      },
+      "revId": "3ac36ef55b56de1b94e316d8433ce9857bfeb3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb0e950_0a3157f9",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-08-22T17:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed89408_fe1b4281",
       "range": {
         "startLine": 1404,
         "startChar": 36,
