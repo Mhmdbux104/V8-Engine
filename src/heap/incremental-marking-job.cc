@@ -4,6 +4,7 @@
 
 #include "src/heap/incremental-marking-job.h"
 
+#include "include/v8-platform.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
 #include "src/execution/isolate.h"
@@ -24,26 +25,62 @@ namespace v8::internal {
 
 class IncrementalMarkingJob::Task final : public CancelableTask {
  public:
-  Task(Isolate* isolate, IncrementalMarkingJob* job, StackState stack_state)
+  Task(Isolate* isolate, IncrementalMarkingJob* job, StackState stack_state,
+       bool low_priority)
       : CancelableTask(isolate),
         isolate_(isolate),
         job_(job),
-        stack_state_(stack_state) {}
+        stack_state_(stack_state),
+        low_priority_(low_priority) {}
 
   // CancelableTask overrides.
   void RunInternal() override;
 
   Isolate* isolate() const { return isolate_; }
+  bool low_priority() const { return low_priority_; }
 
  private:
   Isolate* const isolate_;
   IncrementalMarkingJob* const job_;
   const StackState stack_state_;
+  const bool low_priority_;
 };
 
 IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
-    : heap_(heap), foreground_task_runner_(heap->GetForegroundTaskRunner()) {
+    : heap_(heap),
+      foreground_task_runner_(heap->GetForegroundTaskRunner()),
+      low_priority_foreground_task_runner_(
+          V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+              reinterpret_cast<v8::Isolate*>(heap->isolate()),
+              v8::TaskPriority::kBestEffort)) {
   CHECK(v8_flags.incremental_marking_task);
+}
+
+void IncrementalMarkingJob::ScheduleLowPriorityTask() {
+  base::MutexGuard guard(&mutex_);
+
+  if (pending_low_priority_task_ || heap_->IsTearingDown()) {
+    return;
+  }
+
+  const bool non_nestable_tasks_enabled =
+      low_priority_foreground_task_runner_->NonNestableTasksEnabled();
+  auto task = std::make_unique<Task>(heap_->isolate(), this,
+                                     non_nestable_tasks_enabled
+                                         ? StackState::kNoHeapPointers
+                                         : StackState::kMayContainHeapPointers,
+                                     true);
+  if (non_nestable_tasks_enabled) {
+    low_priority_foreground_task_runner_->PostNonNestableTask(std::move(task));
+  } else {
+    low_priority_foreground_task_runner_->PostTask(std::move(task));
+  }
+
+  pending_low_priority_task_ = true;
+  if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
+    heap_->isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] Job: Schedule low priority task\n");
+  }
 }
 
 void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
@@ -58,7 +95,8 @@ void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
   auto task = std::make_unique<Task>(heap_->isolate(), this,
                                      non_nestable_tasks_enabled
                                          ? StackState::kNoHeapPointers
-                                         : StackState::kMayContainHeapPointers);
+                                         : StackState::kMayContainHeapPointers,
+                                     false);
   if (non_nestable_tasks_enabled) {
     if (task_type == TaskType::kNormal) {
       foreground_task_runner_->PostNonNestableTask(std::move(task));
@@ -95,7 +133,7 @@ void IncrementalMarkingJob::Task::RunInternal() {
 
   Heap* heap = isolate()->heap();
 
-  {
+  if (!low_priority()) {
     base::MutexGuard guard(&job_->mutex_);
     heap->tracer()->RecordTimeToIncrementalMarkingTask(
         v8::base::TimeTicks::Now() - job_->scheduled_time_);
@@ -121,12 +159,20 @@ void IncrementalMarkingJob::Task::RunInternal() {
   // new task when starting incremental marking from a task.
   {
     base::MutexGuard guard(&job_->mutex_);
-    if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
-      job_->heap_->isolate()->PrintWithTimestamp(
-          "[IncrementalMarking] Job: Run (%s)\n",
-          ToString(job_->pending_task_.value()));
+    if (low_priority()) {
+      if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
+        job_->heap_->isolate()->PrintWithTimestamp(
+            "[IncrementalMarking] Job: Run low priority\n");
+      }
+      job_->pending_low_priority_task_ = false;
+    } else {
+      if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
+        job_->heap_->isolate()->PrintWithTimestamp(
+            "[IncrementalMarking] Job: Run (%s)\n",
+            ToString(job_->pending_task_.value()));
+      }
+      job_->pending_task_.reset();
     }
-    job_->pending_task_.reset();
   }
 
   if (incremental_marking->IsMajorMarking()) {
@@ -144,7 +190,11 @@ void IncrementalMarkingJob::Task::RunInternal() {
               "[IncrementalMarking] Using regular task based on flags\n");
         }
       }
-      job_->ScheduleTask(task_type);
+      if (task_type == TaskType::kNormal) {
+        job_->ScheduleLowPriorityTask();
+      } else {
+        job_->ScheduleTask(task_type);
+      }
     }
   }
 }
