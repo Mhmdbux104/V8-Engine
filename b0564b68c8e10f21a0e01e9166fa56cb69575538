@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b119c68c_269a7e66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-22T09:48:44Z",
+      "side": 1,
+      "message": "`number`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "b0564b68c8e10f21a0e01e9166fa56cb69575538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "18646776_71a060fa",
@@ -14,6 +37,46 @@
       "writtenOn": "2023-08-21T07:46:23Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "b0564b68c8e10f21a0e01e9166fa56cb69575538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a0ed6c_3b7f2fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-22T09:48:44Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "b0564b68c8e10f21a0e01e9166fa56cb69575538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e8f328_da51763f",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-22T09:48:44Z",
+      "side": 1,
+      "message": "`SmiConstant(1)`",
+      "range": {
+        "startLine": 148,
+        "startChar": 34,
+        "endLine": 148,
+        "endChar": 35
+      },
       "revId": "b0564b68c8e10f21a0e01e9166fa56cb69575538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
