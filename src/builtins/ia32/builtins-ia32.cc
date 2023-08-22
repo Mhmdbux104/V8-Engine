@@ -3181,17 +3181,35 @@ void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
   __ ret(0);
 }
 
-void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
-  // TODO(v8:10701): Implement for this platform.
-  __ Trap();
+void ResetStackSwitchFrameStackSlots(MacroAssembler* masm) {
+  constexpr int kLastSpillOffset =
+      BuiltinWasmWrapperConstants::kResultArrayOffset;
+  constexpr int kNumSpillSlots =
+      (-TypedFrameConstants::kFixedFrameSizeFromFp - kLastSpillOffset) >>
+      kSystemPointerSizeLog2;
+
+  __ sub(esp, Immediate(kNumSpillSlots * kSystemPointerSize));
+
+  Register undefined = eax;
+  __ LoadRoot(undefined, RootIndex::kUndefinedValue);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kInstanceOffset),
+         undefined);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kResultArrayOffset),
+         undefined);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kWrapperBufferOffset),
+         undefined);
 }
 
-void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
+void Builtins::Generate_JSToWasmWrapperAsm(MacroAssembler* masm) {
   __ EnterFrame(StackFrame::JS_TO_WASM);
+
+  ResetStackSwitchFrameStackSlots(masm);
+
   Register wrapper_buffer =
       WasmNewJSToWasmWrapperDescriptor::WrapperBufferRegister();
   // Push the wrapper_buffer stack, it's needed later for the results.
-  __ push(wrapper_buffer);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kWrapperBufferOffset),
+         wrapper_buffer);
   Register result_size = eax;
   __ mov(result_size,
          MemOperand(
@@ -3278,7 +3296,8 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   thread_in_wasm_flag_addr = no_reg;
 
   wrapper_buffer = esi;
-  __ mov(wrapper_buffer, MemOperand(ebp, -2 * kSystemPointerSize));
+  __ mov(wrapper_buffer,
+         MemOperand(ebp, BuiltinWasmWrapperConstants::kWrapperBufferOffset));
 
   __ Movsd(
       MemOperand(wrapper_buffer,
@@ -3309,7 +3328,7 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   __ ret(0);
 }
 
-void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
+void Builtins::Generate_WasmReturnPromiseOnSuspendAsm(MacroAssembler* masm) {
   // TODO(v8:12191): Implement for this platform.
   __ Trap();
 }
