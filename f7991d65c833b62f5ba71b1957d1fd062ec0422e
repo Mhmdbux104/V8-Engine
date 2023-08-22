@@ -33,6 +33,24 @@
       "message": "Essentially copied from `emplace` just above it, except it uses `try_emplace` for the underlying `NormalMap` and hence doesn\u0027t need to construct the `value_type`.",
       "revId": "f7991d65c833b62f5ba71b1957d1fd062ec0422e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2330612d_c09fc2cb",
+        "filename": "src/base/small-map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-22T10:46:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d826071c_1a99b0db",
+      "revId": "f7991d65c833b62f5ba71b1957d1fd062ec0422e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
