@@ -33,7 +33,8 @@ namespace internal {
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::MarkObject(HeapObject host,
                                                      HeapObject object) {
-  DCHECK(ReadOnlyHeap::Contains(object) || heap_->Contains(object));
+  DCHECK(ReadOnlyHeap::Contains(object) || heap_->Contains(object) ||
+         should_mark_shared_heap_);
   SynchronizePageAccess(object);
   concrete_visitor()->AddStrongReferenceForReferenceSummarizer(host, object);
   if (concrete_visitor()->TryMark(object)) {
@@ -435,9 +436,10 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayRegularly(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArray(Map map,
                                                          FixedArray object) {
-  ProgressBar& progress_bar =
-      MemoryChunk::FromHeapObject(object)->ProgressBar();
-  return concrete_visitor()->CanUpdateValuesInHeap() && progress_bar.IsEnabled()
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  ProgressBar& progress_bar = chunk->ProgressBar();
+  return concrete_visitor()->CanUpdateValuesInHeap(chunk->heap()) &&
+                 progress_bar.IsEnabled()
              ? VisitFixedArrayWithProgressBar(map, object, progress_bar)
              : VisitFixedArrayRegularly(map, object);
 }
@@ -533,8 +535,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     // MarkCompactCollector::ProcessEphemeron.
     //
     // TODO(syg): HERE need to implement ephemeron marking for shared things.
-    DCHECK(!key.InWritableSharedSpace());
-    if (key.InReadOnlySpace() || concrete_visitor()->IsMarked(key)) {
+    if (!ShouldMarkObject(key) || concrete_visitor()->IsMarked(key)) {
       VisitPointer(table, value_slot);
     } else {
       Object value_obj = table->ValueAt(i);
@@ -636,7 +637,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArrayStrongly(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArray(
     Map map, DescriptorArray array) {
-  if (!concrete_visitor()->CanUpdateValuesInHeap()) {
+  if (!concrete_visitor()->CanUpdateValuesInHeap(
+          MemoryChunk::FromHeapObject(array)->heap())) {
     // If we cannot update the values in the heap, we just treat the array
     // strongly.
     return VisitDescriptorArrayStrongly(map, array);
@@ -670,7 +672,9 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArray(
 
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(Map map) {
-  if (!concrete_visitor()->CanUpdateValuesInHeap() || !map->CanTransition())
+  if (!concrete_visitor()->CanUpdateValuesInHeap(
+          BasicMemoryChunk::FromHeapObject(map)->heap()) ||
+      !map->CanTransition())
     return;
 
   // Maps that can transition share their descriptor arrays and require

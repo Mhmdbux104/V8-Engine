@@ -243,7 +243,9 @@ class FullMarkingVisitorBase : public MarkingVisitorBase<ConcreteVisitor> {
   V8_INLINE void AddWeakReferenceForReferenceSummarizer(HeapObject host,
                                                         HeapObject obj) {}
 
-  constexpr bool CanUpdateValuesInHeap() { return true; }
+  constexpr bool CanUpdateValuesInHeap(Heap* heap) {
+    return heap == MarkingVisitorBase<ConcreteVisitor>::heap_;
+  }
 
   bool TryMark(HeapObject obj) {
     return MarkBit::From(obj).Set<AccessMode::ATOMIC>();

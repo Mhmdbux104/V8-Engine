@@ -788,7 +788,7 @@ void Heap::DumpJSONHeapStatistics(std::stringstream& stream) {
   HeapStatistics stats;
   reinterpret_cast<v8::Isolate*>(isolate())->GetHeapStatistics(&stats);
 
-// clang-format off
+  // clang-format off
 #define DICT(s) "{" << s << "}"
 #define LIST(s) "[" << s << "]"
 #define QUOTE(s) "\"" << s << "\""
@@ -4314,7 +4314,7 @@ void Heap::CollectCodeStatistics() {
 
 void Heap::Print() {
   if (!HasBeenSetUp()) return;
-  isolate()->PrintStack(stdout);
+  // isolate()->PrintStack(stdout);
 
   for (SpaceIterator it(this); it.HasNext();) {
     it.Next()->Print();
@@ -6943,9 +6943,11 @@ void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
 }
 
 void Heap::SharedHeapBarrierSlow(Tagged<HeapObject> object, Address slot) {
+#if 0
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   DCHECK(!chunk->InWritableSharedSpace());
   RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
+#endif
 }
 
 void Heap::RecordEphemeronKeyWrite(Tagged<EphemeronHashTable> table,
@@ -6997,8 +6999,10 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
             source_page, slot.address());
       } else if (value_heap_object.InWritableSharedSpace()) {
+#if 0
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
             source_page, slot.address());
+#endif
       }
     }
 

@@ -197,6 +197,11 @@ class MarkCompactCollector final {
   void MarkObjectsFromClientHeaps();
   void MarkObjectsFromClientHeap(Isolate* client);
 
+  void MarkObjectsFromClientHeap2(Isolate* client);
+
+  void StopIncrementalMarkingInClientHeaps();
+  void StopIncrementalMarkingInClientHeap(Isolate* client);
+
   // Mark the entry in the external pointer table for the given isolates
   // WaiterQueueNode.
   void MarkWaiterQueueNode(Isolate* isolate);
@@ -204,6 +209,9 @@ class MarkCompactCollector final {
   // Updates pointers to shared objects from client heaps.
   void UpdatePointersInClientHeaps();
   void UpdatePointersInClientHeap(Isolate* client);
+
+  void ClearMarkbitsInClientHeaps();
+  void ClearMarkbitsInClientHeap(Isolate* client);
 
   // Marks object reachable from harmony weak maps and wrapper tracing.
   void MarkTransitiveClosure();

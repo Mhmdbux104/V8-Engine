@@ -395,6 +395,7 @@ void MarkCompactCollector::CollectGarbage() {
 
   Sweep();
   Evacuate();
+  ClearMarkbitsInClientHeaps();
   Finish();
 }
 
@@ -841,7 +842,8 @@ void MarkCompactCollector::SweepArrayBufferExtensions() {
 }
 
 void MarkCompactCollector::MarkRootObject(Root root, HeapObject obj) {
-  DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj));
+  DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj) ||
+         is_shared_space_isolate_);
   if (marking_state_->TryMark(obj)) {
     local_marking_worklists_->Push(obj);
     if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
@@ -1322,8 +1324,10 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
               MemoryChunk::FromHeapObject(host), slot);
         }
       } else if (p->InWritableSharedSpace() && !host.InWritableSharedSpace()) {
+        /*
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::NON_ATOMIC>(
             MemoryChunk::FromHeapObject(host), slot);
+        */
       }
     }
   }
@@ -1782,19 +1786,19 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor) {
   ProcessTopOptimizedFrame(&custom_root_body_visitor, isolate);
 
   if (isolate->is_shared_space_isolate()) {
+    /*
     ClientRootVisitor<> client_root_visitor(root_visitor);
     ClientObjectVisitor<> client_custom_root_body_visitor(
         &custom_root_body_visitor);
+    */
 
     isolate->global_safepoint()->IterateClientIsolates(
-        [this, &client_root_visitor,
-         &client_custom_root_body_visitor](Isolate* client) {
+        [this, root_visitor, &custom_root_body_visitor](Isolate* client) {
           client->heap()->IterateRoots(
-              &client_root_visitor,
-              base::EnumSet<SkipRoot>{SkipRoot::kWeak,
-                                      SkipRoot::kConservativeStack,
-                                      SkipRoot::kReadOnlyBuiltins});
-          ProcessTopOptimizedFrame(&client_custom_root_body_visitor, client);
+              root_visitor, base::EnumSet<SkipRoot>{
+                                SkipRoot::kWeak, SkipRoot::kConservativeStack,
+                                SkipRoot::kReadOnlyBuiltins});
+          ProcessTopOptimizedFrame(&custom_root_body_visitor, client);
         });
   }
 }
@@ -1819,6 +1823,27 @@ void MarkCompactCollector::MarkRootsFromConservativeStack(
   }
 }
 
+void MarkCompactCollector::StopIncrementalMarkingInClientHeaps() {
+  Isolate* const isolate = heap_->isolate();
+  if (!isolate->is_shared_space_isolate()) return;
+
+  isolate->global_safepoint()->IterateClientIsolates(
+      [collector = this](Isolate* client) {
+        collector->StopIncrementalMarkingInClientHeap(client);
+      });
+}
+
+void MarkCompactCollector::StopIncrementalMarkingInClientHeap(Isolate* client) {
+  Heap* client_heap = client->heap();
+  if (!client_heap->incremental_marking()->IsStopped()) {
+    auto* incremental_marking = client_heap->incremental_marking();
+    incremental_marking->Stop();
+    MarkingBarrier::PublishAll(client_heap);
+  }
+  client_heap->CompleteSweepingFull();
+  client_heap->memory_allocator()->unmapper()->EnsureUnmappingCompleted();
+}
+
 void MarkCompactCollector::MarkObjectsFromClientHeaps() {
   Isolate* const isolate = heap_->isolate();
   if (!isolate->is_shared_space_isolate()) return;
@@ -1835,26 +1860,29 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
   // shared heap. As an optimization and to avoid a second heap iteration in the
   // "update pointers" phase, all pointers into the shared heap are recorded in
   // the OLD_TO_SHARED remembered set as well.
+
+  Heap* client_heap = client->heap();
+
+#if 0
   SharedHeapObjectVisitor visitor(this);
 
   PtrComprCageBase cage_base(client);
-  Heap* heap = client->heap();
 
   // Ensure new space is iterable.
-  heap->MakeHeapIterable();
+  client_heap->MakeHeapIterable();
 
-  if (heap->new_space()) {
+  if (client_heap->new_space()) {
     std::unique_ptr<ObjectIterator> iterator =
-        heap->new_space()->GetObjectIterator(heap);
+        client_heap->new_space()->GetObjectIterator(client_heap);
     for (HeapObject obj = iterator->Next(); !obj.is_null();
          obj = iterator->Next()) {
       obj->IterateFast(cage_base, &visitor);
     }
   }
 
-  if (heap->new_lo_space()) {
+  if (client_heap->new_lo_space()) {
     std::unique_ptr<ObjectIterator> iterator =
-        heap->new_lo_space()->GetObjectIterator(heap);
+        client_heap->new_lo_space()->GetObjectIterator(client_heap);
     for (HeapObject obj = iterator->Next(); !obj.is_null();
          obj = iterator->Next()) {
       obj->IterateFast(cage_base, &visitor);
@@ -1863,7 +1891,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
 
   // In the old generation we can simply use the OLD_TO_SHARED remembered set to
   // find all incoming pointers into the shared heap.
-  OldGenerationMemoryChunkIterator chunk_iterator(heap);
+  OldGenerationMemoryChunkIterator chunk_iterator(client_heap);
 
   // Tracking OLD_TO_SHARED requires the write barrier.
   DCHECK(!v8_flags.disable_write_barriers);
@@ -1890,9 +1918,10 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
     }
 
     const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
-        chunk, [collector = this, heap](SlotType slot_type, Address slot) {
-          HeapObject heap_object =
-              UpdateTypedSlotHelper::GetTargetObject(heap, slot_type, slot);
+        chunk,
+        [collector = this, client_heap](SlotType slot_type, Address slot) {
+          HeapObject heap_object = UpdateTypedSlotHelper::GetTargetObject(
+              client_heap, slot_type, slot);
           if (heap_object.InWritableSharedSpace()) {
             collector->MarkRootObject(Root::kClientHeap, heap_object);
             return KEEP_SLOT;
@@ -1904,6 +1933,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
       chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
     }
   }
+#endif
 
   MarkWaiterQueueNode(client);
 
@@ -1917,7 +1947,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
       client->shared_external_pointer_space();
   MarkExternalPointerFromExternalStringTable external_string_visitor(
       &shared_table, shared_space);
-  heap->external_string_table_.IterateAll(&external_string_visitor);
+  client_heap->external_string_table_.IterateAll(&external_string_visitor);
 #endif  // V8_ENABLE_SANDBOX
 }
 
@@ -2165,8 +2195,16 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     }
     DCHECK(IsHeapObject(object));
     DCHECK(!object.InReadOnlySpace());
-    DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
-    DCHECK(heap_->Contains(object));
+#ifdef DEBUG
+    if (isolate->is_shared_space_isolate()) {
+      PtrComprCageBase isolate_cage_base(isolate);
+      PtrComprCageBase object_cage_base(GetIsolateFromWritableObject(object));
+      DCHECK_EQ(isolate_cage_base.address(), object_cage_base.address());
+    } else {
+      DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
+    }
+#endif
+    DCHECK(heap_->Contains(object) || is_shared_space_isolate_);
     DCHECK(!(marking_state_->IsUnmarked(object)));
     if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
                     kTrackNewlyDiscoveredObjects) {
@@ -2204,10 +2242,6 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
 }
 
 bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
-  // Objects in the shared heap are prohibited from being used as keys in
-  // WeakMaps and WeakSets and therefore cannot be ephemeron keys, because that
-  // would enable thread local -> shared heap edges.
-  DCHECK(!key.InWritableSharedSpace());
   // Usually values that should not be marked are not added to the ephemeron
   // worklist. However, minor collection during incremental marking may promote
   // strings from the younger generation into the shared heap. This
@@ -2384,6 +2418,8 @@ void MarkCompactCollector::MarkLiveObjects() {
     MarkingBarrier::PublishAll(heap_);
   }
 
+  { StopIncrementalMarkingInClientHeaps(); }
+
 #ifdef DEBUG
   DCHECK(state_ == PREPARE_GC);
   state_ = MARK_LIVE_OBJECTS;
@@ -2402,7 +2438,7 @@ void MarkCompactCollector::MarkLiveObjects() {
   }
 
   {
-    TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_CLIENT_HEAPS);
+    // TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_CLIENT_HEAPS);
     MarkObjectsFromClientHeaps();
   }
 
@@ -4512,8 +4548,11 @@ class RememberedSetUpdatingItem : public UpdatingItem {
       : heap_(heap),
         marking_state_(heap_->non_atomic_marking_state()),
         chunk_(chunk),
+        /*
         record_old_to_shared_slots_(heap->isolate()->has_shared_space() &&
-                                    !chunk->InWritableSharedSpace()) {}
+                                    !chunk->InWritableSharedSpace())
+                                    */
+        record_old_to_shared_slots_(false) {}
   ~RememberedSetUpdatingItem() override = default;
 
   void Process() override {
@@ -4883,6 +4922,45 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
   heap_->isolate()->inner_pointer_to_code_cache()->Flush();
 }
 
+void MarkCompactCollector::ClearMarkbitsInClientHeaps() {
+  Isolate* const isolate = heap_->isolate();
+  if (!isolate->is_shared_space_isolate()) return;
+
+  isolate->global_safepoint()->IterateClientIsolates(
+      [this](Isolate* client) { ClearMarkbitsInClientHeap(client); });
+}
+
+namespace {
+void ClearMarkbitsInSpace(PagedSpaceBase* space) {
+  for (Page* p : *space) {
+    printf(">>DEBUG clear markbits page %p\n", p);
+    p->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    p->SetLiveBytes(0);
+  }
+}
+
+void ClearMarkbitsInSpace(NewSpace* space) {
+  if (!space) return;
+  if (v8_flags.minor_ms) {
+    ClearMarkbitsInSpace(PagedNewSpace::From(space)->paged_space());
+    return;
+  }
+  for (Page* p : PageRange(space->first_allocatable_address(), space->top())) {
+    printf(">>DEBUG clear markbits page %p\n", p);
+    p->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+    p->SetLiveBytes(0);
+  }
+}
+}  // namespace
+
+void MarkCompactCollector::ClearMarkbitsInClientHeap(Isolate* client) {
+  Heap* client_heap = client->heap();
+  ClearMarkbitsInSpace(client_heap->old_space());
+  ClearMarkbitsInSpace(client_heap->code_space());
+  ClearMarkbitsInSpace(client_heap->new_space());
+  // TODO(syg): LO?
+}
+
 void MarkCompactCollector::UpdatePointersInClientHeaps() {
   Isolate* const isolate = heap_->isolate();
   if (!isolate->is_shared_space_isolate()) return;
@@ -4905,7 +4983,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
           return UpdateOldToSharedSlot(cage_base, slot);
         },
         SlotSet::FREE_EMPTY_BUCKETS);
-
+    // TODO(syg): Unconditionally release.
     if (slot_count == 0 || chunk->InYoungGeneration())
       chunk->ReleaseSlotSet(OLD_TO_SHARED);
 
@@ -4919,6 +4997,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
                 return UpdateStrongOldToSharedSlot(cage_base, slot);
               });
         });
+    // TODO(syg): Unconditionally release.
     if (typed_slot_count == 0 || chunk->InYoungGeneration())
       chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }

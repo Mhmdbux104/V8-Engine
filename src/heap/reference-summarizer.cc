@@ -118,7 +118,7 @@ class ReferenceSummarizerMarkingVisitor
     return TraceRetainingPathMode::kDisabled;
   }
 
-  constexpr bool CanUpdateValuesInHeap() { return false; }
+  constexpr bool CanUpdateValuesInHeap(Heap*) { return false; }
 
   // Standard marking visitor functions:
   bool TryMark(HeapObject obj) { return true; }
