@@ -165,17 +165,18 @@ using AccessorNameSetterCallback =
 /**
  * Access control specifications.
  *
- * Some accessors should be accessible across contexts.  These
+ * Some accessors should be accessible across contexts. These
  * accessors have an explicit access control parameter which specifies
  * the kind of cross-context access that should be allowed.
  *
- * TODO(dcarney): Remove PROHIBITS_OVERWRITING as it is now unused.
  */
 enum AccessControl {
   DEFAULT = 0,
   ALL_CAN_READ = 1,
   ALL_CAN_WRITE = 1 << 1,
-  PROHIBITS_OVERWRITING = 1 << 2
+  // TODO(Ho): Deprecated `PROHIBITS_OVERWRITING` official API
+  // and removed it in the next branch.
+  PROHIBITS_OVERWRITING V8_DEPRECATED("unused") = 1 << 2
 };
 
 /**
