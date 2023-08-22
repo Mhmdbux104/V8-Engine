@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db9c4075_a94031a4",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T05:24:11Z",
+      "side": 1,
+      "message": "Is there harm in always using it but merely placing it appropriately when the sandbox is enabled? There would be no `#ifdefs` and no runtime branches. Compaction will limit fragmentation.",
+      "parentUuid": "4a904d27_dfb51cc5",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d51b19_7ee4a9aa",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
