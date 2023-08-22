@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bb8d40_a4d03f40",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T07:32:04Z",
+      "side": 1,
+      "message": "Can those be folded into the list above with lexical sorting? It\u0027s really hard to keep track of these separate blocks in a way that preserves semantics.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 3,
+        "endLine": 1000,
+        "endChar": 11
+      },
+      "revId": "f4ebe93e8ed3f54226498c88c4cb96900fd9d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed24dd6_3391d2bf",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T07:32:04Z",
+      "side": 1,
+      "message": "Can we make the ctors protected? Then it\u0027s not possible to use them directly.",
+      "range": {
+        "startLine": 45,
+        "startChar": 41,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "f4ebe93e8ed3f54226498c88c4cb96900fd9d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
