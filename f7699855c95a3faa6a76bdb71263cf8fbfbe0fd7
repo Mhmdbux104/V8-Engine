@@ -16,6 +16,24 @@
       "message": "I\u0027m building V8 in PDFium in C++17 mode, and the compiler complains:\n\n```\n../../v8/src/maglev/maglev-ir.cc:2030:43: error: shifting a negative signed value is undefined [-Werror,-Wshift-negative-value]\n 2030 |                       ((kIsDoubleBit - 2) \u003c\u003c (kTaggedSizeLog2 - 1)));\n```\n\nBut Clang doesn\u0027t complain in C++20 mode. I\u0027m not sure why. Did C++20 standarize what used to be undefined behavior?",
       "revId": "f7699855c95a3faa6a76bdb71263cf8fbfbe0fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2afdc6_5f6ea63e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-22T09:25:57Z",
+      "side": 1,
+      "message": "I believe so: https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2018/p0907r1.html\n\nThis is probably fixable as `-((2 - kIsDoubleBit) \u003c\u003c (kTaggedSizeLog2 - 1))`",
+      "parentUuid": "4fcd2096_c1e61517",
+      "revId": "f7699855c95a3faa6a76bdb71263cf8fbfbe0fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
