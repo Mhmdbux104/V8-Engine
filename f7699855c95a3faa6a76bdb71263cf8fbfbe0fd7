@@ -34,6 +34,24 @@
       "parentUuid": "4fcd2096_c1e61517",
       "revId": "f7699855c95a3faa6a76bdb71263cf8fbfbe0fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfca6c0_f62d5a10",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2023-08-22T20:47:47Z",
+      "side": 1,
+      "message": "That works for me locally. `FixedArray::kHeaderSize - ((2 - kIsDoubleBit) \u003c\u003c (kTaggedSizeLog2 - 1))`\n\nWould you mind applying that fix in a new CL?",
+      "parentUuid": "2e2afdc6_5f6ea63e",
+      "revId": "f7699855c95a3faa6a76bdb71263cf8fbfbe0fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
