@@ -51,6 +51,75 @@
       "parentUuid": "d0ee5301_dd4e5465",
       "revId": "8fcbc5146aa4209369ff71b49861751d7d335284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f683c6eb_fd2544c0",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3062,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-22T12:58:20Z",
+      "side": 1,
+      "message": "nit: Map",
+      "range": {
+        "startLine": 3062,
+        "startChar": 4,
+        "endLine": 3062,
+        "endChar": 10
+      },
+      "revId": "8fcbc5146aa4209369ff71b49861751d7d335284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9a3e56_d5e7e56f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-22T12:58:20Z",
+      "side": 1,
+      "message": "Why do we need a different list for these? AFAICT these are not used differently than the existing wasm list. Also the existing list already contains e.g. AssertNotNull which is gc-related.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "8fcbc5146aa4209369ff71b49861751d7d335284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55013f6c_7acb1a07",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-22T12:58:20Z",
+      "side": 1,
+      "message": "nit: Map",
+      "range": {
+        "startLine": 1293,
+        "startChar": 6,
+        "endLine": 1293,
+        "endChar": 12
+      },
+      "revId": "8fcbc5146aa4209369ff71b49861751d7d335284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
