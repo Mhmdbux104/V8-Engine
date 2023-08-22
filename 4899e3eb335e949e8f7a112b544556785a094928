@@ -46,6 +46,30 @@
       },
       "revId": "4899e3eb335e949e8f7a112b544556785a094928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e918c9_c5776089",
+        "filename": "include/v8-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-22T13:48:31Z",
+      "side": 0,
+      "message": "We need to annotate wiht `V8_DEPRECATE_SOON` (for enums), yes. There should be nothing to be done on the embedder sides.",
+      "parentUuid": "10bc83be_b6463a71",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "4899e3eb335e949e8f7a112b544556785a094928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
