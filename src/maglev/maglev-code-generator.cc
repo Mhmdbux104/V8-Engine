@@ -1637,8 +1637,8 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
   if (deopt_count == 0 && !graph_->is_osr()) {
     return DeoptimizationData::Empty(local_isolate);
   }
-  Handle<DeoptimizationData> data =
-      DeoptimizationData::New(local_isolate, deopt_count, AllocationType::kOld);
+  Handle<DeoptimizationData> data = DeoptimizationData::New(
+      local_isolate, deopt_count, AllocationType::kTrusted);
 
   Handle<TranslationArray> translation_array =
       translation_array_builder_.ToTranslationArray(local_isolate->factory());
@@ -1668,7 +1668,8 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
       local_isolate->factory()->NewDeoptimizationLiteralArray(
           deopt_literals_.size() + inlined_functions_size + 1);
   Handle<PodArray<InliningPosition>> inlining_positions =
-      PodArray<InliningPosition>::New(local_isolate, inlined_functions_size);
+      PodArray<InliningPosition>::New(local_isolate, inlined_functions_size,
+                                      AllocationType::kTrusted);
 
   DisallowGarbageCollection no_gc;
 
