@@ -212,12 +212,15 @@ class BuiltinWasmWrapperConstants : public TypedFrameConstants {
   // be scanned by the GC.
   static constexpr int kGCScanSlotCountOffset =
       TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
-  // The number of parameters passed to this function.
-  static constexpr int kInParamCountOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
-  // The number of parameters according to the signature.
-  static constexpr int kParamCountOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
-  static constexpr int kSuspenderOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(3);
-  static constexpr int kFunctionDataOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(4);
+
+  static constexpr int kWrapperBufferOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+  static constexpr int kInstanceOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
+  static constexpr int kResultArrayOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(3);
+
+  static constexpr int kNumSpillSlots =
+      ((-TypedFrameConstants::kFixedFrameSizeFromFp - kResultArrayOffset) >>
+       kSystemPointerSizeLog2);
 };
 
 class ConstructFrameConstants : public TypedFrameConstants {
@@ -291,6 +294,8 @@ class JSToWasmWrapperConstants {
   // Size of the wrapper buffer
   static constexpr int kWrapperBufferSize =
       kWrapperBufferGPReturnRegister2 + kSystemPointerSize;
+  static_assert(kWrapperBufferParamEnd + kSystemPointerSize <=
+                kWrapperBufferSize);
 };
 
 #endif  // V8_ENABLE_WEBASSEMBLY

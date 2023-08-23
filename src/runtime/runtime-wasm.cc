@@ -158,6 +158,10 @@ RUNTIME_FUNCTION(Runtime_WasmGenericJSToWasmObject) {
   }
   const char* error_message;
   {
+    // TODO(ahaas): Make the wrapper GC-safe, and enable it for 32-bit Smis. For
+    // 32-bit Smis, allocations happen at the moment due to smi
+    // canonicalization.
+    DisallowHeapAllocation no_gc;
     Handle<Object> result;
     if (JSToWasmObject(isolate, value, type, &error_message)
             .ToHandle(&result)) {
@@ -1141,7 +1145,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
   suspender->set_continuation(*target);
   active_suspender_slot.store(*suspender);
 
-  isolate->SyncStackLimit();
+  // Stack limit will be updated in WasmReturnPromiseOnSuspendAsm builtin.
   wasm::JumpBuffer* jmpbuf = reinterpret_cast<wasm::JumpBuffer*>(
       parent->ReadExternalPointerField<kWasmContinuationJmpbufTag>(
           WasmContinuationObject::kJmpbufOffset, isolate));
