@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a6faf3_a116ae5e",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "Let\u0027s move this to WriteBarrierForCode instead? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap-write-barrier-inl.h;l\u003d140;drc\u003dfbb9df7218ae348b56104ff8fdd82b578e42d189 seems to have forgotten to pass on `mode`, and https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap-write-barrier-inl.h;l\u003d145;drc\u003dfbb9df7218ae348b56104ff8fdd82b578e42d189 doesn\u0027t handle UNSAFE_SKIP yet.\n\nRe the latter: AFAICT, UNSAFE_SKIP_WRITE_BARRIER is only used in CSA code so far. There, we explicitly check for it and avoid calling write barrier funcs. IMO it makes sense to move that logic into heap-write-barrier-inl.h but let\u0027s check that with GC folks.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1634f2_df7a1653",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "What\u0027s special about this case? Please mention with 1 sentence.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc6ec75_fae81ae4",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "nit: let\u0027s remove the default value since there\u0027s only one use site.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9460ca22_7618a51b",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "What\u0027s the point of having these 2 impls separate? Will they diverge in the future? If we keep them, please add comments in the header.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf57000_72078f71",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "nit: consider defining an enum instead of the bool?",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2360c1_a17967ea",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "nit: no `this-\u003e`?",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1335ceb_114f422f",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "Two comments:\n\n1) Please clarify memory model semantics of WriteHeaderSlot. E.g. here it\u0027s important that we use a Release write, and IMO we should pass the kReleaseStore tag in this case. Wdyt about splitting WriteHeaderSlot into two versions, one with kReleaseStore and one with non-atomic semantics?\n\n2) The `code` ptr should only be published after the istream has been fully initialized. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/instruction-stream.h;l\u003d71;drc\u003def54bf45d50e6f9990713781e788c48102639d5e. Can we move this slot write to the end of the init sequence?",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42a3c65_2c13c7ad",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "You could keep `DCHECK_EQ(body_size(), instruction_size() + metadata_size());`, just use the accessors on `code`",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c90038_b248f4c3",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "Isn\u0027t this exactly the case described by the bug (flushing the icache without write perms)?",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4fa94b_788548b5",
+        "filename": "src/objects/instruction-stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "This split is a bit brittle.. Why are you delaying the write barriers? \n\nAssuming it\u0027s needed, please add some verification that we don\u0027t lose synchronicity of these two methods. You could (if DEBUG) register all barrier locations in a map above, and verify based on map contents in this method.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1c7974_d5cf2916",
+        "filename": "src/objects/instruction-stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "What about NearBuiltinEntry?",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88722b8_6dce509c",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 1,
+      "message": "Please describe the split re write barriers.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "09587a472311c0358c3ba1c3666a118d3e704d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998272f5_aff7a5fd",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-23T08:37:35Z",
+      "side": 0,
+      "message": "Is it? I missed your point, the CodePageMemoryModificationScopeForPerf above switches W permissions on/off.\n\nThere\u0027s also https://source.chromium.org/chromium/chromium/src/+/main:v8/test/common/assembler-tester.h;l\u003d47;drc\u003daa228d8bfe21af169e969fa33e71058b888338d2 (linked from the bug).",
+      "parentUuid": "61c2b95e_dcc45c57",
+      "range": {
+        "startLine": 248,
+        "startChar": 61,
+        "endLine": 248,
+        "endChar": 73
+      },
+      "revId": "09587a472311c0358c3ba1c3666a118d3e704d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
