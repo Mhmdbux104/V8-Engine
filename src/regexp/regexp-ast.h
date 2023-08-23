@@ -309,9 +309,13 @@ class RegExpClassRanges final : public RegExpTree {
   //     the specified ranges.
   // CONTAINS_SPLIT_SURROGATE: The character class contains part of a split
   //     surrogate and should not be unicode-desugared (crbug.com/641091).
+  // STRING_PART: The character class is part of a string. If the RegExp is
+  //     case-insensitive the character class will always be case-folded, even
+  //     in unicode sets mode (/v).
   enum Flag {
     NEGATED = 1 << 0,
     CONTAINS_SPLIT_SURROGATE = 1 << 1,
+    STRING_PART = 1 << 2,
   };
   using ClassRangesFlags = base::Flags<Flag>;
 
@@ -353,6 +357,9 @@ class RegExpClassRanges final : public RegExpTree {
   bool is_negated() const { return (class_ranges_flags_ & NEGATED) != 0; }
   bool contains_split_surrogate() const {
     return (class_ranges_flags_ & CONTAINS_SPLIT_SURROGATE) != 0;
+  }
+  bool is_string_part() const {
+    return (class_ranges_flags_ & STRING_PART) != 0;
   }
 
  private:
