@@ -22,6 +22,30 @@
       },
       "revId": "c3a97dc061b883d328239c6e7739194dd5336f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db91c64_466ab82c",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-08-23T12:30:27Z",
+      "side": 1,
+      "message": "No, it means the `allocator_` field of the `ConservativeStackVisitor` object that runs this method. I\u0027ll change \"field\" to \"field of the current object\", if you think it\u0027s clearer. Or we could move the comment explaining why we need these two fields to the point were the fields are defined.",
+      "parentUuid": "48cf4053_b3aaceca",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "c3a97dc061b883d328239c6e7739194dd5336f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
