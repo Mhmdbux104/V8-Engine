@@ -1012,6 +1012,12 @@ StartupData SnapshotCreatorImpl::CreateBlob(
 
   // If we don't do this then we end up with a stray root pointing at the
   // context even after we have disposed of the context.
+  // Note that we need to run a garbage collection without stack at this point,
+  // so that all dead objects (especially builtin code object zombies) are
+  // reclaimed.
+  EmbedderStackStateScope stack_scope(
+      isolate_->heap(), EmbedderStackStateScope::kImplicitThroughTask,
+      StackState::kNoHeapPointers);
   isolate_->heap()->CollectAllAvailableGarbage(
       GarbageCollectionReason::kSnapshotCreator);
   {
