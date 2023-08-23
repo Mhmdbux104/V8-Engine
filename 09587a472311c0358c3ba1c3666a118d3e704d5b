@@ -46,6 +46,30 @@
       },
       "revId": "09587a472311c0358c3ba1c3666a118d3e704d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421bb97d_f3c469e7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 0,
+      "message": "In release builds, we only switch write permissions on/off if we have pku support or an apple silicon, so these are not affected by the bug.\n\nWe stopped mprotect switching too, but it\u0027s still available as a debugging feature. I think for that use case, we don\u0027t have to keep this workaround for a kernel bug fixed in 2013.",
+      "parentUuid": "998272f5_aff7a5fd",
+      "range": {
+        "startLine": 248,
+        "startChar": 61,
+        "endLine": 248,
+        "endChar": 73
+      },
+      "revId": "09587a472311c0358c3ba1c3666a118d3e704d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf59b43_d28b1d9e",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea1634f2_df7a1653",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfc6ec75_fae81ae4",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-23T08:37:35Z",
       "side": 1,
       "message": "nit: let\u0027s remove the default value since there\u0027s only one use site.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae70e5cb_92722c4a",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc6ec75_fae81ae4",
       "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fe01d4_d0e48f15",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "added a comment. And also noticed that I forgot to use the CopyData. They will differ once we implement validation.",
+      "parentUuid": "9460ca22_7618a51b",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cf57000_72078f71",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-08-23T08:37:35Z",
       "side": 1,
       "message": "nit: consider defining an enum instead of the bool?",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1219bd8_1661fe97",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf57000_72078f71",
       "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9218018e_12bd7918",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b2360c1_a17967ea",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1335ceb_114f422f",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bccc8718_238aefa9",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1335ceb_114f422f",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42a3c65_2c13c7ad",
@@ -133,6 +241,24 @@
       "writtenOn": "2023-08-23T08:37:35Z",
       "side": 1,
       "message": "You could keep `DCHECK_EQ(body_size(), instruction_size() + metadata_size());`, just use the accessors on `code`",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f607a2c_0cccde7f",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a42a3c65_2c13c7ad",
       "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +299,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7429488c_2a10ac23",
+        "filename": "src/objects/instruction-stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Any code running with write access to the executable memory is attack surface to CFI and we\u0027d have to add additional validation to all the writes from the writebarriers, hence it\u0027s easier and safer to move the barriers out of the critical section.\nI\u0027m not sure the dchecks would help too much since we also need to add logic manually which calls trigger write barriers (like how set_target_address only triggers write barriers for code target mods).\nI think the MarkingVerifier should already catch the cases if we forget to trigger a write barrier here.",
+      "parentUuid": "9e4fa94b_788548b5",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab1c7974_d5cf2916",
         "filename": "src/objects/instruction-stream.cc",
         "patchSetId": 5
@@ -184,6 +328,24 @@
       "writtenOn": "2023-08-23T08:37:35Z",
       "side": 1,
       "message": "What about NearBuiltinEntry?",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b14ed7e2_ff77329c",
+        "filename": "src/objects/instruction-stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "set_target_address only triggers the write barrier if IsCodeTargetMode(rmode_)",
+      "parentUuid": "ab1c7974_d5cf2916",
       "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +363,24 @@
       "writtenOn": "2023-08-23T08:37:35Z",
       "side": 1,
       "message": "Please describe the split re write barriers.",
+      "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3628334c_5f21365b",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-23T13:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a88722b8_6dce509c",
       "revId": "f417b17fed685dfa9f06240284b6c09008fb1a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
