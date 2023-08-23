@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8344731_b874fae5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3341,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0469f94_a8de90bc",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc90518_dfb060b9",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "you could define a constant called `BuiltinWasmWrapperConstants::kLastSpillOffset` which has the same value as `kResultArrayOffset`.\n\nIf someone ever adds a frame constant, they will hopefully update the constant `kLastSpillOffset`, but they will most likely miss to update the code here.",
+      "range": {
+        "startLine": 3523,
+        "startChar": 35,
+        "endLine": 3523,
+        "endChar": 53
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a15ab8_5cf8c37a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Actually `kLastSpillOffset` is used only to calculate `kNumSpillSlots`. So I\u0027ve moved it to `BuiltinWasmWrapperConstants` and it made code cleaner. Thanks.",
+      "parentUuid": "8cc90518_dfb060b9",
       "range": {
         "startLine": 3523,
         "startChar": 35,
@@ -94,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68559d3d_3d42c4ed",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "I think it is better semantically.",
+      "parentUuid": "56cfbd79_c24ac91b",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d3f130d_6f50f6a7",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 25
@@ -105,6 +165,30 @@
       "writtenOn": "2023-08-23T12:45:59Z",
       "side": 1,
       "message": "Drive-by comment: this TODO has been addressed already, feel free to remove it while you are there (or I will do it in a separate CL).",
+      "range": {
+        "startLine": 3699,
+        "startChar": 0,
+        "endLine": 3703,
+        "endChar": 0
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecd8fa2_ceecabf4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3703,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3f130d_6f50f6a7",
       "range": {
         "startLine": 3699,
         "startChar": 0,
@@ -132,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2d2e53_4c94b997",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b969c73_9012b39a",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "312e2a75_5e724c14",
@@ -145,6 +247,30 @@
       "writtenOn": "2023-08-23T12:45:59Z",
       "side": 1,
       "message": "Stale comment.",
+      "range": {
+        "startLine": 3963,
+        "startChar": 0,
+        "endLine": 3964,
+        "endChar": 36
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63164136_620887c9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3964,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312e2a75_5e724c14",
       "range": {
         "startLine": 3963,
         "startChar": 0,
@@ -189,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4894b0d8_09a5743a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3994,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01210d7_4c0d914b",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6daf77c_c02fc6a3",
@@ -202,6 +346,24 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "same here.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd76571_bd04d852",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6daf77c_c02fc6a3",
       "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -229,6 +391,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "132d9458_79ca7364",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Now I copy them only for StackSwitching variant.",
+      "parentUuid": "473e71b3_416bcf39",
+      "range": {
+        "startLine": 4127,
+        "startChar": 0,
+        "endLine": 4131,
+        "endChar": 0
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbbd31b7_3d81c4b8",
@@ -242,6 +428,24 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "It looks weird that there is the condition which results in the same value on both sides. Maybe remove the condition and just keep the comment?",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64520f71_ad6de5dd",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4292,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbbd31b7_3d81c4b8",
       "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -269,6 +473,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5473a4_bc73b38a",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a63b19b_d44f493b",
+      "range": {
+        "startLine": 1009,
+        "startChar": 39,
+        "endLine": 1009,
+        "endChar": 42
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24e5e3c5_da8adf8b",
@@ -286,6 +514,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "247c0aa9_808f627c",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e5e3c5_da8adf8b",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38cf99c_258ffa83",
@@ -299,6 +545,30 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "constexpr bool",
+      "range": {
+        "startLine": 430,
+        "startChar": 39,
+        "endLine": 430,
+        "endChar": 43
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbdaa4e_25e14756",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38cf99c_258ffa83",
       "range": {
         "startLine": 430,
         "startChar": 39,
@@ -332,6 +602,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fceb06_b6d51962",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef962ab_0c4b7829",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 3
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50907a84_5ffd5fc8",
@@ -345,6 +639,30 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "`if constexpr (switchStack)`",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 18
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25e9e0f_23df3016",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50907a84_5ffd5fc8",
       "range": {
         "startLine": 543,
         "startChar": 2,
@@ -372,6 +690,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60957664_76b2d3d8",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6406f723_e63dfad3",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0cccb7_5de8a81f",
@@ -385,6 +721,24 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "`if constexpr (switchStack)`",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5a3e3a_112697cd",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T16:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0cccb7_5de8a81f",
       "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
