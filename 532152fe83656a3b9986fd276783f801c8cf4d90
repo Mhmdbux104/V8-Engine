@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82a0ade_382823bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-23T14:08:15Z",
+      "side": 1,
+      "message": "@hpayer@chromium.org: PTAL. Somehow this wasn\u0027t done when Daniel got the v8 committer status.",
+      "revId": "532152fe83656a3b9986fd276783f801c8cf4d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
