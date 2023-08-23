@@ -16,6 +16,308 @@
       "message": "Thank you for feedback! I believe the code is cleaner and more robust now.",
       "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a79400a_7797e513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "I only looked at the arm64 builtin, the x64 builtin does not compile at the moment.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0469f94_a8de90bc",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3341,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "Stale comment",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc90518_dfb060b9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "you could define a constant called `BuiltinWasmWrapperConstants::kLastSpillOffset` which has the same value as `kResultArrayOffset`.\n\nIf someone ever adds a frame constant, they will hopefully update the constant `kLastSpillOffset`, but they will most likely miss to update the code here.",
+      "range": {
+        "startLine": 3523,
+        "startChar": 35,
+        "endLine": 3523,
+        "endChar": 53
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cfbd79_c24ac91b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "I wonder if storing `Smi(0)` would be faster...",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b969c73_9012b39a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1d9578_345de31d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3987,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "I like the idea of copying the wrapper buffer to the new stack.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01210d7_4c0d914b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3994,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "I think it would be better to use `MemOperand(wrapper_buffer, JSToWasmWrapperConstants::kWrapperBufferReturnCount)` here, and comment that by copying 8 bytes in one go you also copy `kWrapperBufferRefReturnCount` at the same time.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6daf77c_c02fc6a3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473e71b3_416bcf39",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that you have to copy the stack value here also for the non-stack switching code ...",
+      "range": {
+        "startLine": 4127,
+        "startChar": 0,
+        "endLine": 4131,
+        "endChar": 0
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbd31b7_3d81c4b8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4292,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "It looks weird that there is the condition which results in the same value on both sides. Maybe remove the condition and just keep the comment?",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e5e3c5_da8adf8b",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "This is dead code now, afaIct.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38cf99c_258ffa83",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "constexpr bool",
+      "range": {
+        "startLine": 430,
+        "startChar": 39,
+        "endLine": 430,
+        "endChar": 43
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef962ab_0c4b7829",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "```\n  if constexpr (!switchStack) {\n    functionData.wrapper_budget \u003d functionData.wrapper_budget - 1;\n    if (functionData.wrapper_budget \u003d\u003d 0) {\n      runtime::WasmCompileWrapper(kNoContext, functionData);\n    }\n  }\n  ```",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 3
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50907a84_5ffd5fc8",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "`if constexpr (switchStack)`",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 18
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6406f723_e63dfad3",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "`if constexpr (switchStack)`",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0cccb7_5de8a81f",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-23T05:34:50Z",
+      "side": 1,
+      "message": "`if constexpr (switchStack)`",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
