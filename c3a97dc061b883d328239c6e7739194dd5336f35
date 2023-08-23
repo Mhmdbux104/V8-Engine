@@ -46,6 +46,30 @@
       },
       "revId": "c3a97dc061b883d328239c6e7739194dd5336f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2b8ce1_2aeac23a",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-23T14:01:48Z",
+      "side": 1,
+      "message": "Ah, I only see the field below now. Missed that.",
+      "parentUuid": "5db91c64_466ab82c",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "c3a97dc061b883d328239c6e7739194dd5336f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
