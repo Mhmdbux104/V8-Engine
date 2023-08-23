@@ -32,8 +32,9 @@ InstructionStream InstructionStream::Initialize(Tagged<HeapObject> self,
                                                 ByteArray reloc_info) {
   {
     ThreadIsolation::WritableJitAllocation writable_allocation =
-        ThreadIsolation::RegisterInstructionStreamAllocation(
-            self.address(), InstructionStream::SizeFor(body_size));
+        ThreadIsolation::RegisterJitAllocation(
+            self.address(), InstructionStream::SizeFor(body_size),
+            ThreadIsolation::JitAllocationType::kInstructionStream);
     CHECK_EQ(InstructionStream::SizeFor(body_size), writable_allocation.size());
 
     writable_allocation.WriteHeaderSlot<Map, kMapOffset>(map);

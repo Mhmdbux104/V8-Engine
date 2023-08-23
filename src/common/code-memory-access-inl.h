@@ -29,17 +29,15 @@ RwxMemoryWriteScope::~RwxMemoryWriteScope() {
   }
 }
 
-ThreadIsolation::WritableJitAllocation::WritableJitAllocation(Address addr,
-                                                              size_t size)
+ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
+    Address addr, size_t size, JitAllocationType type)
     : address_(addr),
-      size_(size),
       // The order of these is important. We need to create the write scope
       // before we lookup the Jit page, since the latter will take a mutex in
       // protected memory.
       write_scope_("WritableJitAllocation"),
-      page_ref_(ThreadIsolation::LookupJitPage(addr, size)) {
-  page_ref_.RegisterAllocation(addr, size);
-}
+      page_ref_(ThreadIsolation::LookupJitPage(addr, size)),
+      allocation_(page_ref_.RegisterAllocation(addr, size, type)) {}
 
 template <typename T, size_t offset>
 void ThreadIsolation::WritableJitAllocation::WriteHeaderSlot(T value) {

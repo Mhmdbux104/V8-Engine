@@ -1447,8 +1447,9 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
       {
         ThreadIsolation::WritableJitAllocation writable_allocation =
-            ThreadIsolation::RegisterInstructionStreamAllocation(dst_addr,
-                                                                 size);
+            ThreadIsolation::RegisterJitAllocation(
+                dst_addr, size,
+                ThreadIsolation::JitAllocationType::kInstructionStream);
         base->heap_->CopyBlock(dst_addr, src_addr, size);
         InstructionStream istream = InstructionStream::cast(dst);
         istream->Relocate(dst_addr - src_addr);

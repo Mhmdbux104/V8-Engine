@@ -7042,8 +7042,9 @@ HEAP_TEST(CodeLargeObjectSpace) {
         size_in_bytes, AllocationType::kCode, AllocationOrigin::kRuntime);
     CHECK(allocation.To(&obj));
     CHECK_EQ(allocation.ToAddress(), allocation_tracker.address());
-    ThreadIsolation::RegisterInstructionStreamAllocation(obj.address(),
-                                                         size_in_bytes);
+    ThreadIsolation::RegisterJitAllocation(
+        obj.address(), size_in_bytes,
+        ThreadIsolation::JitAllocationType::kInstructionStream);
 
     heap->CreateFillerObjectAt(obj.address(), size_in_bytes);
   }
@@ -7077,8 +7078,9 @@ UNINITIALIZED_HEAP_TEST(CodeLargeObjectSpace64k) {
           size_in_bytes, AllocationType::kCode, AllocationOrigin::kRuntime);
       CHECK(allocation.To(&obj));
       CHECK_EQ(allocation.ToAddress(), allocation_tracker.address());
-      ThreadIsolation::RegisterInstructionStreamAllocation(obj.address(),
-                                                           size_in_bytes);
+      ThreadIsolation::RegisterJitAllocation(
+          obj.address(), size_in_bytes,
+          ThreadIsolation::JitAllocationType::kInstructionStream);
 
       heap->CreateFillerObjectAt(obj.address(), size_in_bytes);
     }
@@ -7100,8 +7102,9 @@ UNINITIALIZED_HEAP_TEST(CodeLargeObjectSpace64k) {
           size_in_bytes, AllocationType::kCode, AllocationOrigin::kRuntime);
       CHECK(allocation.To(&obj));
       CHECK_EQ(allocation.ToAddress(), allocation_tracker.address());
-      ThreadIsolation::RegisterInstructionStreamAllocation(obj.address(),
-                                                           size_in_bytes);
+      ThreadIsolation::RegisterJitAllocation(
+          obj.address(), size_in_bytes,
+          ThreadIsolation::JitAllocationType::kInstructionStream);
 
       heap->CreateFillerObjectAt(obj.address(), size_in_bytes);
     }
