@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1742330c_242c5f16",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-23T07:18:27Z",
+      "side": 1,
+      "message": "As someone who is really not familiar with WASM, I like have a separate WASM_GC operation list. But I\u0027m happy to let WASM folks decide what makes more sense based on overlap between WASM and WASM-GC etc.",
+      "parentUuid": "3b9a3e56_d5e7e56f",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "8fcbc5146aa4209369ff71b49861751d7d335284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55013f6c_7acb1a07",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 6
