@@ -16,6 +16,24 @@
       "message": "I wonder if it is okay to remove the code here, of if we should adjust it to work with the new builtins.",
       "revId": "13867741f9dc808f3b1faa25fed0af8b64068cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2dee9e1_12109b7f",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 0,
+      "message": "We didn\u0027t use it anymore. Since you implemented Torque wrapper anyway. But I\u0027m curious if it is needed as well.",
+      "parentUuid": "7532adf6_dbc071ce",
+      "revId": "13867741f9dc808f3b1faa25fed0af8b64068cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

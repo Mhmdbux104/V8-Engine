@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "950aac9d_c1beb4b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72706c25_6e573bd9",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17ae72b5_fc1f1282",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-17T12:00:55Z",
       "side": 1,
       "message": "What\u0027s the tracking bug?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc21387d_2a4f5131",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ae72b5_fc1f1282",
       "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "707099ba_c3bd476d",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "I rewrote it to use 2 separate stack allocated buffer(in case of stack switching). So it should be more efficient and less hustle with GC now. Thanks for catching the issue.",
+      "parentUuid": "c1cfd718_95a92d19",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "804dab96_e1f05d9d",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d302b011_7036eaaf",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "It is not relevant anymore, because I reimplemented it as stack buffers for both scenarios now.\nIn general, it is possible to have stack switching without suspension. In this case WasmReturnPromiseOnSuspend works as regular JSToWasmWrapper but on a separate stack.\nWhen a wrapped import inside Wasm code returns a promise, we suspend a stack and the frame on the parent stack is destroyed on return(we return promise from there).",
+      "parentUuid": "804dab96_e1f05d9d",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1edd20a_20b6fd96",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-08-17T12:00:55Z",
       "side": 1,
       "message": "I don\u0027t understand why you do `* kIntPtrSize` here, since `kWrapperBufferSize` is already the size in bytes.",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fa09c8_74fb1cf9",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Good catch. But it is not relevant anymore.",
+      "parentUuid": "f1edd20a_20b6fd96",
       "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb773976_2544f4d9",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Good point. No allocation anymore.",
+      "parentUuid": "51df09c5_1e63c1f4",
+      "range": {
+        "startLine": 647,
+        "startChar": 18,
+        "endLine": 647,
+        "endChar": 35
+      },
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e63899_1edcbc56",
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "854e6882_fc412f14",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e63899_1edcbc56",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a582a8b2_9465106f",
@@ -156,6 +288,30 @@
       "writtenOn": "2023-08-21T10:23:06Z",
       "side": 1,
       "message": "Either this should be `GC`, or I don\u0027t understand what `GS` means, and I would appreciate if it was spelled out. (or I\u0027m just stupid right now...)",
+      "range": {
+        "startLine": 3300,
+        "startChar": 15,
+        "endLine": 3300,
+        "endChar": 17
+      },
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bcaab3_1e49328a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "You are right. Typo. But the comment is not relevant anymore.",
+      "parentUuid": "a582a8b2_9465106f",
       "range": {
         "startLine": 3300,
         "startChar": 15,
@@ -189,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7b785d_1a8aa467",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Good point. Moved allocation to the Torque wrapper.",
+      "parentUuid": "714b7bae_8531fcd8",
+      "range": {
+        "startLine": 3311,
+        "startChar": 4,
+        "endLine": 3311,
+        "endChar": 21
+      },
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72769cff_b7f3a9db",
@@ -202,6 +382,24 @@
       "writtenOn": "2023-08-17T12:00:55Z",
       "side": 1,
       "message": "I\u0027m not convinced of the heap-object-masquerading-as-RawPtr design. The knowledge that the object may move becomes invisible at use sites (like in JSToWasmHandleReturns), and it\u0027s super easy to accidentally add code that could move the underlying object, invalidating the pointer.\n\nAlso you need all these awkward offset-translations everywhere, gc-visited stack slots, etc.\n\nWere there any alternative approaches? E.g. C++ heap allocation, or changing the non-stack-switching path to also use ByteArray?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f364cce_c9e9465c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Reimplemented as 2 stack buffers. It should be more efficient and more robust approach.",
+      "parentUuid": "72769cff_b7f3a9db",
       "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65da573_7ff697ea",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "I would like to leave constant refactoring to a separate CL, because I don\u0027t touch that area in this CL anymore.\n\nThe rest is not relevant anymore.",
+      "parentUuid": "07839b5c_c784385d",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "702e2116_b06e6be6",
@@ -236,6 +452,24 @@
       "writtenOn": "2023-08-17T12:00:55Z",
       "side": 1,
       "message": "`static_assert(kWrapperBufferSuspenderOffset + kSystemPointerSize \u003c kWrapperBufferSize)`",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e053c75_dab6b12c",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702e2116_b06e6be6",
       "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +491,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688c989e_8448c84e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "It didn\u0027t contain a GC object in case of JsToWasmFrame(regular wrapper, without stack switching), so there is no point in visiting it.\nNow there is no GC object for StackSwitching frame neither.",
+      "parentUuid": "2c0fbadb_70532dd5",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0679ef4_8e7128eb",
@@ -270,6 +522,24 @@
       "writtenOn": "2023-08-21T10:23:06Z",
       "side": 1,
       "message": "Why is this change necessary? Was the test incorrect before?",
+      "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d176f0b4_b8dcb606",
+        "filename": "test/mjsunit/wasm/stack-switching-export.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-23T02:55:54Z",
+      "side": 1,
+      "message": "Now param conversion happens before allocation of a stack and promise. So any exception during param conversion is synchronous now.\nThe specification doesn\u0027t say explicitly how it has to work. I discussed it with @fgm(the spec author) and we decided we will specify synchronous semantic explicitly.",
+      "parentUuid": "d0679ef4_8e7128eb",
       "revId": "436f4b67cd6f56950a92e2bf13ce11879fc5a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
