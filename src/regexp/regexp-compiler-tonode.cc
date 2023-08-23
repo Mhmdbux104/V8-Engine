@@ -459,7 +459,15 @@ RegExpNode* RegExpClassRanges::ToNode(RegExpCompiler* compiler,
   Zone* const zone = compiler->zone();
   ZoneList<CharacterRange>* ranges = this->ranges(zone);
 
-  if (NeedsUnicodeCaseEquivalents(compiler->flags())) {
+  // UnicodeSet semantics (/v) specify when exactly case folding has to be
+  // performed. We do it while parsing before everything is lowered to
+  // ClassRange nodes.
+  // Character classes created for desugaring a string are an exception,
+  // as text is treated the same regardless of flags.
+  const bool needs_case_folding =
+      NeedsUnicodeCaseEquivalents(compiler->flags()) &&
+      (!IsUnicodeSets(compiler->flags()) || is_string_part());
+  if (needs_case_folding) {
     CharacterRange::AddUnicodeCaseEquivalents(ranges, zone);
   }
 
@@ -470,8 +478,7 @@ RegExpNode* RegExpClassRanges::ToNode(RegExpCompiler* compiler,
 
   if (is_negated()) {
     // With /v, character classes are never negated.
-    // TODO(v8:11935): Change permalink once proposal is in stage 4.
-    // https://arai-a.github.io/ecma262-compare/snapshot.html?pr=2418#sec-compileatom
+    // https://tc39.es/ecma262/#sec-compileatom
     // Atom :: CharacterClass
     //   4. Assert: cc.[[Invert]] is false.
     // Instead the complement is created when evaluating the class set.
