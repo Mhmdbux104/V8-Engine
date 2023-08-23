@@ -775,6 +775,13 @@ void IncrementalMarking::AdvanceAndFinalizeIfComplete() {
   }
 }
 
+bool IncrementalMarking::AdvanceAndReturnShouldFinalize() {
+  const size_t max_bytes_to_process = GetScheduledBytes(StepOrigin::kTask);
+  Step(GetMaxDuration(StepOrigin::kTask), max_bytes_to_process,
+       StepOrigin::kTask);
+  return IsMajorMarkingComplete();
+}
+
 void IncrementalMarking::AdvanceAndFinalizeIfNecessary() {
   if (!IsMajorMarking()) return;
   DCHECK(!heap_->always_allocate());

@@ -41,45 +41,64 @@ class IncrementalMarkingJob::Task final : public CancelableTask {
   const StackState stack_state_;
 };
 
+class IncrementalMarkingJob::FinalizeTask : public CancelableTask {
+ public:
+  FinalizeTask(Isolate* isolate, StackState stack_state)
+      : CancelableTask(isolate), isolate_(isolate), stack_state_(stack_state) {}
+
+  // CancelableTask overrides.
+  void RunInternal() override;
+
+  Isolate* isolate() const { return isolate_; }
+
+ private:
+  Isolate* const isolate_;
+  const StackState stack_state_;
+};
+
+void IncrementalMarkingJob::FinalizeTask::RunInternal() {
+  VMState<GC> state(isolate());
+  TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.Task");
+
+  Heap* heap = isolate()->heap();
+  EmbedderStackStateScope scope(
+      heap, EmbedderStackStateScope::kImplicitThroughTask, stack_state_);
+
+  heap->FinalizeIncrementalMarkingAtomically(
+      GarbageCollectionReason::kFinalizeMarkingViaTask);
+}
+
 IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
-    : heap_(heap), foreground_task_runner_(heap->GetForegroundTaskRunner()) {
+    : heap_(heap),
+      foreground_task_runner_(heap->GetForegroundTaskRunner()),
+      low_priority_foreground_task_runner_(
+          V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+              reinterpret_cast<v8::Isolate*>(heap->isolate()),
+              v8::TaskPriority::kBestEffort)) {
   CHECK(v8_flags.incremental_marking_task);
 }
 
-void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
+void IncrementalMarkingJob::ScheduleTask(TaskType task_type,
+                                         bool about_to_finalize) {
   base::MutexGuard guard(&mutex_);
 
   if (pending_task_.has_value() || heap_->IsTearingDown()) {
     return;
   }
 
-  const bool non_nestable_tasks_enabled =
-      foreground_task_runner_->NonNestableTasksEnabled();
-  auto task = std::make_unique<Task>(heap_->isolate(), this,
-                                     non_nestable_tasks_enabled
-                                         ? StackState::kNoHeapPointers
-                                         : StackState::kMayContainHeapPointers);
-  if (non_nestable_tasks_enabled) {
-    if (task_type == TaskType::kNormal) {
-      foreground_task_runner_->PostNonNestableTask(std::move(task));
-    } else {
-      foreground_task_runner_->PostNonNestableDelayedTask(
-          std::move(task), v8::base::TimeDelta::FromMilliseconds(
-                               v8_flags.incremental_marking_task_delay_ms)
-                               .InSecondsF());
-    }
+  CHECK(foreground_task_runner_->NonNestableTasksEnabled());
+
+  if (about_to_finalize) {
+    auto task = std::make_unique<FinalizeTask>(heap_->isolate(),
+                                               StackState::kNoHeapPointers);
+    foreground_task_runner_->PostNonNestableTask(std::move(task));
   } else {
-    if (task_type == TaskType::kNormal) {
-      foreground_task_runner_->PostTask(std::move(task));
-    } else {
-      foreground_task_runner_->PostDelayedTask(
-          std::move(task), v8::base::TimeDelta::FromMilliseconds(
-                               v8_flags.incremental_marking_task_delay_ms)
-                               .InSecondsF());
-    }
+    auto task = std::make_unique<Task>(heap_->isolate(), this,
+                                       StackState::kNoHeapPointers);
+    low_priority_foreground_task_runner_->PostNonNestableTask(std::move(task));
   }
 
-  pending_task_.emplace(task_type);
+  if (!about_to_finalize) pending_task_.emplace(task_type);
   scheduled_time_ = v8::base::TimeTicks::Now();
   if (V8_UNLIKELY(v8_flags.trace_incremental_marking)) {
     heap_->isolate()->PrintWithTimestamp(
@@ -130,7 +149,8 @@ void IncrementalMarkingJob::Task::RunInternal() {
   }
 
   if (incremental_marking->IsMajorMarking()) {
-    heap->incremental_marking()->AdvanceAndFinalizeIfComplete();
+    bool about_to_finalize =
+        heap->incremental_marking()->AdvanceAndReturnShouldFinalize();
     if (incremental_marking->IsMajorMarking()) {
       TaskType task_type;
       if (v8_flags.incremental_marking_task_delay_ms > 0) {
@@ -144,7 +164,7 @@ void IncrementalMarkingJob::Task::RunInternal() {
               "[IncrementalMarking] Using regular task based on flags\n");
         }
       }
-      job_->ScheduleTask(task_type);
+      job_->ScheduleTask(task_type, about_to_finalize);
     }
   }
 }

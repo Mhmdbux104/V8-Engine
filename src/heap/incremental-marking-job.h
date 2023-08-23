@@ -32,7 +32,8 @@ class IncrementalMarkingJob final {
 
   // Schedules a task with a given `task_type`. Safe to be called from any
   // thread.
-  void ScheduleTask(TaskType task_type = TaskType::kNormal);
+  void ScheduleTask(TaskType task_type = TaskType::kNormal,
+                    bool about_to_finalize = false);
 
   // Returns a weighted average of time to task. For delayed tasks the time to
   // task is only recorded after the initial delay. In case a task is currently
@@ -43,9 +44,11 @@ class IncrementalMarkingJob final {
 
  private:
   class Task;
+  class FinalizeTask;
 
   Heap* const heap_;
   const std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
+  const std::shared_ptr<v8::TaskRunner> low_priority_foreground_task_runner_;
   mutable base::Mutex mutex_;
   v8::base::TimeTicks scheduled_time_;
   base::Optional<TaskType> pending_task_;
