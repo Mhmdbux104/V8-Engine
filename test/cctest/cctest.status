@@ -1168,7 +1168,10 @@
 }],  # variant in (stress_maglev, stress_maglev_future, stress_maglev_no_turbofan, maglev_no_turbofan)
 
 ['conservative_stack_scanning', {
-  # Needs --predictable.
-  'test-serialize/StaticRootsPredictableSnapshot': [SKIP],
+  # See crbug.com/v8/14275. Serialization requires predictable GC (and heap
+  # iteration) behavior. With CSS, this is only the case when iterating without
+  # the stack. Skip these tests temporarily until the underlying issue is
+  # fixed.
+  'test-serialize/*': [SKIP],
 }],  # conservative_stack_scanning
 ]
