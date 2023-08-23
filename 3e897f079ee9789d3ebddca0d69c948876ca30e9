@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98cff2b9_a2fddd83",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T21:17:59Z",
+      "side": 1,
+      "message": "Ah okay. I think it still can be a plain `TNode`. `is_fast_jsarray` is a variable because it may get assigned to inside the loop. `is_fast_jsset` stays the same throughout.",
+      "parentUuid": "be095835_6abd34b9",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99f78ce9_fc9e9e78",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 23
@@ -189,6 +207,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcb1bd21_c0cadf5a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T21:17:59Z",
+      "side": 1,
+      "message": "You can move the methods and the helpers that it needs from `CollectionsBuiltinsAssembler` to `BaseCollectionsAssembler`.",
+      "parentUuid": "e746a7d3_24cbaa26",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b3061bc_d4ef1907",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 23
@@ -253,6 +289,24 @@
       "side": 1,
       "message": "The extra code its ~30% faster it seems benchmarked with this basic script\n\n```js\nconst arr \u003d new Array(100).fill(0).map((_, i) \u003d\u003e i)\nconst s1 \u003d new Set(arr)\n\nconst start1 \u003d performance.now()\nlet s2;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s2 \u003d new Set(s1)\n}\nconsole.log(performance.now() - start1)\n\nconst start2 \u003d performance.now()\nlet s3;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s3 \u003d new Set(arr)\n}\nconsole.log(performance.now() - start2)\n```\nI got results like this without the extra code:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js \n663.583\n1581.875\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n717.3330000000001\n1651.583\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n719.25\n1655.958\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n721.583\n1657.625\n```\n\nand with the extra:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js \n567.125\n1690.333\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n554.916\n1720.0839999999998\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n571.25\n1714.208\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js\n571.292\n1710.2910000000002\n```\n\nso not so sure maybe a little beneficial? what do you think? 😅",
       "parentUuid": "25c1acfd_88844bc1",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692d4994_ee35d94f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T21:17:59Z",
+      "side": 1,
+      "message": "What I would prefer is to not introduce multiple optimizations in the same CL. I\u0027d like this CL to be focused on having a fast path for taking Set arguments in the Set constructor. A faster hashing path can be done as a follow-up CL and can be applied more uniformly to all collections builtin, not just the Set constructor. WDYT?",
+      "parentUuid": "c818ecc4_e5494a4a",
       "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
