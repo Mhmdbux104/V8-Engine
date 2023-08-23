@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79aaba74_0454c79d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T00:01:04Z",
+      "side": 1,
+      "message": "Got tired of seeing !!! INVALID SHARED !!!",
+      "revId": "7d64cb7ca1d0f4878c339ba31f2251443546341f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
