@@ -29,8 +29,8 @@ RwxMemoryWriteScope::~RwxMemoryWriteScope() {
   }
 }
 
-ThreadIsolation::WritableJitAllocation::WritableJitAllocation(Address addr,
-                                                              size_t size)
+ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
+    Address addr, size_t size, JitAllocationSource source)
     : address_(addr),
       size_(size),
       // The order of these is important. We need to create the write scope
@@ -38,7 +38,12 @@ ThreadIsolation::WritableJitAllocation::WritableJitAllocation(Address addr,
       // protected memory.
       write_scope_("WritableJitAllocation"),
       page_ref_(ThreadIsolation::LookupJitPage(addr, size)) {
-  page_ref_.RegisterAllocation(addr, size);
+  if (source == JitAllocationSource::kLookup) {
+    CHECK(page_ref_.HasAllocation(addr, size));
+  } else {
+    DCHECK_EQ(source, JitAllocationSource::kRegister);
+    page_ref_.RegisterAllocation(addr, size);
+  }
 }
 
 template <typename T, size_t offset>
@@ -54,6 +59,18 @@ void ThreadIsolation::WritableJitAllocation::WriteHeaderSlot(T value) {
   } else {
     WriteMaybeUnalignedValue<T>(address_ + offset, value);
   }
+}
+
+void ThreadIsolation::WritableJitAllocation::CopyCode(size_t dst_offset,
+                                                      const uint8_t* src,
+                                                      size_t num_bytes) {
+  CopyBytes(reinterpret_cast<uint8_t*>(address_ + dst_offset), src, num_bytes);
+}
+
+void ThreadIsolation::WritableJitAllocation::CopyData(size_t dst_offset,
+                                                      const uint8_t* src,
+                                                      size_t num_bytes) {
+  CopyBytes(reinterpret_cast<uint8_t*>(address_ + dst_offset), src, num_bytes);
 }
 
 void ThreadIsolation::WritableJitAllocation::ClearBytes(size_t offset,
