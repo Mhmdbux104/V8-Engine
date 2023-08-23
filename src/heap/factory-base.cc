@@ -78,8 +78,9 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
   Isolate* isolate_for_sandbox = impl()->isolate_for_sandbox();
   Tagged<Map> map = read_only_roots().code_map();
   int size = map->instance_size();
+  // XXX revert to kOld before submit
   Tagged<Code> code = Tagged<Code>::cast(
-      AllocateRawWithImmortalMap(size, AllocationType::kOld, map));
+      AllocateRawWithImmortalMap(size, AllocationType::kTrusted, map));
   DisallowGarbageCollection no_gc;
   code->init_instruction_start(isolate_for_sandbox, kNullAddress);
   code->initialize_flags(options.kind, options.is_turbofanned,
@@ -308,8 +309,9 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
   DCHECK(!Heap::InYoungGeneration(*constant_pool));
 
   int size = BytecodeArray::SizeFor(length);
+  // XXX revert to kOld before submit.
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(
-      size, AllocationType::kOld, read_only_roots().bytecode_array_map());
+      size, AllocationType::kTrusted, read_only_roots().bytecode_array_map());
   DisallowGarbageCollection no_gc;
   BytecodeArray instance = Tagged<BytecodeArray>::cast(result);
   instance->set_length(length);

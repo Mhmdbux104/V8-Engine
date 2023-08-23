@@ -899,7 +899,7 @@ Handle<PodArray<InliningPosition>> CreateInliningPositions(
   Handle<PodArray<InliningPosition>> inl_positions =
       PodArray<InliningPosition>::New(
           isolate, static_cast<int>(inlined_functions.size()),
-          AllocationType::kOld);
+          AllocationType::kTrusted);
   for (size_t i = 0; i < inlined_functions.size(); ++i) {
     inl_positions->set(static_cast<int>(i), inlined_functions[i].position);
   }
@@ -915,7 +915,7 @@ Handle<DeoptimizationData> CodeGenerator::GenerateDeoptimizationData() {
     return DeoptimizationData::Empty(isolate());
   }
   Handle<DeoptimizationData> data =
-      DeoptimizationData::New(isolate(), deopt_count, AllocationType::kOld);
+      DeoptimizationData::New(isolate(), deopt_count, AllocationType::kTrusted);
 
   Handle<DeoptimizationFrameTranslation> translation_array =
       translations_.ToFrameTranslation(
