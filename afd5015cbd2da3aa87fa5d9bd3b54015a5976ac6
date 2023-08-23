@@ -39,6 +39,30 @@
       },
       "revId": "afd5015cbd2da3aa87fa5d9bd3b54015a5976ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084bca76_8f96da4e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-08-23T16:25:57Z",
+      "side": 1,
+      "message": "At the time I wanted to keep the existing behaviour of the code wrt returns. But recently I\u0027ve been prototyping support for the Guarded Control Stack (GCS), and this additional RET is problematic, because the value on the GCS doesn\u0027t match the LR. I didn\u0027t actually need to drop a return address from the GCS here after this change, so it looks like the existing behaviour isn\u0027t the best wrt to the return stack, actually (we seem to be dropping an entry that we do later use).",
+      "parentUuid": "aaa9b7cc_87eee765",
+      "range": {
+        "startLine": 1902,
+        "startChar": 7,
+        "endLine": 1902,
+        "endChar": 11
+      },
+      "revId": "afd5015cbd2da3aa87fa5d9bd3b54015a5976ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
