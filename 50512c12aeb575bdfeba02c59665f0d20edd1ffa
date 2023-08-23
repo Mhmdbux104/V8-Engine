@@ -33,6 +33,24 @@
       "message": "nit: format",
       "revId": "50512c12aeb575bdfeba02c59665f0d20edd1ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd276b7_283df967",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-23T14:34:14Z",
+      "side": 1,
+      "message": "Ah thanks, good catch! I missed the `clang-format off` and trusted cl format...",
+      "parentUuid": "23d2d658_fa223471",
+      "revId": "50512c12aeb575bdfeba02c59665f0d20edd1ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
