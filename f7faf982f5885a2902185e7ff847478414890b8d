@@ -94,6 +94,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d3f130d_6f50f6a7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3703,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-23T12:45:59Z",
+      "side": 1,
+      "message": "Drive-by comment: this TODO has been addressed already, feel free to remove it while you are there (or I will do it in a separate CL).",
+      "range": {
+        "startLine": 3699,
+        "startChar": 0,
+        "endLine": 3703,
+        "endChar": 0
+      },
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b969c73_9012b39a",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 25
@@ -105,6 +128,29 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "same here.",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312e2a75_5e724c14",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3964,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-23T12:45:59Z",
+      "side": 1,
+      "message": "Stale comment.",
+      "range": {
+        "startLine": 3963,
+        "startChar": 0,
+        "endLine": 3964,
+        "endChar": 36
+      },
       "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -196,6 +242,29 @@
       "writtenOn": "2023-08-23T05:34:50Z",
       "side": 1,
       "message": "It looks weird that there is the condition which results in the same value on both sides. Maybe remove the condition and just keep the comment?",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a63b19b_d44f493b",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-23T12:45:59Z",
+      "side": 1,
+      "message": "Let\u0027s also drop \"New\" from the descriptor\u0027s name.",
+      "range": {
+        "startLine": 1009,
+        "startChar": 39,
+        "endLine": 1009,
+        "endChar": 42
+      },
       "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

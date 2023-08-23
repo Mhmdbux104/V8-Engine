@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a242cd00_551c6dfb",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-23T12:45:59Z",
+      "side": 0,
+      "message": "Why is it ok to remove this? Isn\u0027t this needed to correctly assign the JsToWasmFrame class to the JsToWasmWrapperAsm builtin? In particular when iterating stack pointers.",
+      "range": {
+        "startLine": 793,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 7
+      },
+      "revId": "dd49c8aba904e247fe43153faf1720e2a8c91d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16412acf_1b00cece",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-23T12:45:59Z",
+      "side": 0,
+      "message": "Maybe leave a comment to say that the stack limit will be updated by the assembly js-to-wasm wrapper.",
+      "revId": "dd49c8aba904e247fe43153faf1720e2a8c91d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
