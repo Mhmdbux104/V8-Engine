@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86c9941_32a1d4b0",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T17:47:39Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it to `PrototypesElementsDoNotHaveAccessorsOrThrow`.",
+      "parentUuid": "05381a10_bf60324c",
+      "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42aec302_bb10566f",
@@ -121,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d006dcc_545c756a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T17:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42aec302_bb10566f",
+      "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea65cf0_7f44fdd9",
@@ -134,6 +170,24 @@
       "writtenOn": "2023-08-23T05:40:53Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4def9b36_5eaf8aec",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4316,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T17:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea65cf0_7f44fdd9",
       "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +252,24 @@
       "writtenOn": "2023-08-23T05:40:53Z",
       "side": 1,
       "message": "nit: why not repeat the expectation verbatim, i.e. `DCHECK_IMPLIES(kind \u003c\u003d HOLEY_SEALED_ELEMENTS, IsFastElementsKind(kind) || IsNonExtensible..() || IsSealed..())`? Perhaps in a second DCHECK.",
+      "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce953e9_16f8d5c6",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-08-23T17:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc7a15c_178debba",
       "revId": "37e961c701a993b6f3cc1aab248fb4838b1f4cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
