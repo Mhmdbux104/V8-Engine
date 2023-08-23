@@ -953,8 +953,9 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
       code_allocator_.AllocateForCode(this, instructions.size());
   {
     CodeSpaceWriteScope write_scope;
-    ThreadIsolation::RegisterWasmAllocation(
-        reinterpret_cast<Address>(dst_code_bytes.begin()), instructions.size());
+    ThreadIsolation::RegisterJitAllocation(
+        reinterpret_cast<Address>(dst_code_bytes.begin()), instructions.size(),
+        ThreadIsolation::JitAllocationType::kWasmCode);
     memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
 
     // Apply the relocation delta by iterating over the RelocInfo.
@@ -1078,8 +1079,9 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
   bool frame_has_feedback_slot = false;
   {
     CodeSpaceWriteScope write_scope;
-    ThreadIsolation::RegisterWasmAllocation(
-        reinterpret_cast<Address>(code_space.begin()), desc.instr_size);
+    ThreadIsolation::RegisterJitAllocation(
+        reinterpret_cast<Address>(code_space.begin()), desc.instr_size,
+        ThreadIsolation::JitAllocationType::kWasmCode);
   }
   return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
                               protected_instructions_data,
@@ -1443,8 +1445,9 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegionLocked(
                    WasmCode::kJumpTable,  // kind
                    ExecutionTier::kNone,  // tier
                    kNotForDebugging}};    // for_debugging
-  ThreadIsolation::RegisterWasmAllocation(
-      reinterpret_cast<Address>(code_space.begin()), code_space.size());
+  ThreadIsolation::RegisterJitAllocation(
+      reinterpret_cast<Address>(code_space.begin()), code_space.size(),
+      ThreadIsolation::JitAllocationType::kWasmJumpTable);
   return PublishCodeLocked(std::move(code));
 }
 
@@ -2263,7 +2266,8 @@ std::vector<std::unique_ptr<WasmCode>> NativeModule::AddCompiledCode(
     }
     CodeSpaceWriteScope write_scope;
     ThreadIsolation::RegisterJitAllocations(
-        reinterpret_cast<Address>(code_space.begin()), sizes);
+        reinterpret_cast<Address>(code_space.begin()), sizes,
+        ThreadIsolation::JitAllocationType::kWasmCode);
   }
 
   // Now copy the generated code into the code space and relocate it.

@@ -829,9 +829,10 @@ DeserializationUnit NativeModuleDeserializer::ReadCode(int fn_index,
 void NativeModuleDeserializer::CopyAndRelocate(
     const DeserializationUnit& unit) {
   CodeSpaceWriteScope write_scope;
-  ThreadIsolation::RegisterWasmAllocation(
+  ThreadIsolation::RegisterJitAllocation(
       reinterpret_cast<Address>(unit.code->instructions().begin()),
-      unit.src_code_buffer.size());
+      unit.src_code_buffer.size(),
+      ThreadIsolation::JitAllocationType::kWasmCode);
   memcpy(unit.code->instructions().begin(), unit.src_code_buffer.begin(),
          unit.src_code_buffer.size());
 
