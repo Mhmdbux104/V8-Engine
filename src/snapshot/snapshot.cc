@@ -276,6 +276,26 @@ void Snapshot::ClearReconstructableDataForSerialization(
     for (int i = 0; i < wrappers->length(); ++i) {
       wrappers->Set(i, MaybeObject{});
     }
+
+    {
+      // Check if there are any asm.js / wasm functions on the heap.
+      // These cannot be serialized due to restrictions with the js-to-wasm
+      // wrapper. A tiered-up wrapper would have to be replaced with a generic
+      // wrapper which isn't supported. For asm.js there also isn't any support
+      // for the generic wrapper at all.
+      i::HeapObjectIterator it(isolate->heap());
+      for (i::HeapObject o = it.Next(); !o.is_null(); o = it.Next()) {
+        if (IsJSFunction(o)) {
+          i::JSFunction fun = i::JSFunction::cast(o);
+          if (fun->shared()->HasAsmWasmData()) {
+            FATAL("asm.js functions are not supported in snapshots");
+          }
+          if (fun->shared()->HasWasmFunctionData()) {
+            FATAL("WebAssembly functions are not supported in snapshots");
+          }
+        }
+      }
+    }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
     // Must happen after heap iteration since SFI::DiscardCompiled may allocate.
