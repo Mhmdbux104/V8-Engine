@@ -4154,8 +4154,7 @@ ReduceResult MaglevGraphBuilder::TryBuildElementStoreOnJSArrayOrJSObject(
   // have preallocated the space if we see known indices. Turn off this
   // optimization if loop peeling is on.
   if (keyed_mode.access_mode() == compiler::AccessMode::kStoreInLiteral &&
-      index_object->Is<SmiConstant>() && is_jsarray &&
-      !v8_flags.maglev_loop_peeling) {
+      index_object->Is<SmiConstant>() && is_jsarray && !in_peeled_loop_) {
     index = GetInt32ElementIndex(index_object);
   } else {
     // Check boundaries.
@@ -8370,6 +8369,7 @@ void MaglevGraphBuilder::PeelLoop() {
   int loop_header = iterator_.current_offset();
   DCHECK(loop_headers_to_peel_.Contains(loop_header));
   in_peeled_iteration_ = true;
+  in_peeled_loop_ = true;
   allow_loop_peeling_ = false;
   while (iterator_.current_bytecode() != interpreter::Bytecode::kJumpLoop) {
     local_isolate_->heap()->Safepoint();
@@ -8442,6 +8442,11 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   const FeedbackSlot feedback_slot = iterator_.GetSlotOperand(2);
   int target = iterator_.GetJumpTargetOffset();
 
+  if (in_peeled_iteration_) {
+    // We have reached the end of the peeled iteration.
+    return;
+  }
+
   if (ShouldEmitInterruptBudgetChecks()) {
     AddNewNode<ReduceInterruptBudgetForLoop>(
         {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
@@ -8449,9 +8454,8 @@ void MaglevGraphBuilder::VisitJumpLoop() {
     AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
 
-  if (in_peeled_iteration_) {
-    // We have reached the end of the peeled iteration.
-    return;
+  if (in_peeled_loop_) {
+    in_peeled_loop_ = false;
   }
 
   if (ShouldEmitOsrInterruptBudgetChecks()) {
