@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7e2319_8a332c40",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6291,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-24T11:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2662585_a7589e70",
+      "range": {
+        "startLine": 6291,
+        "startChar": 4,
+        "endLine": 6291,
+        "endChar": 79
+      },
+      "revId": "b6363e408e42518b0813d00605ab33fd35c2e446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674559a2_3643701b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de037f9b_a81dfb46",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6321,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-24T11:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674559a2_3643701b",
+      "range": {
+        "startLine": 6318,
+        "startChar": 4,
+        "endLine": 6321,
+        "endChar": 35
+      },
+      "revId": "b6363e408e42518b0813d00605ab33fd35c2e446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bb1eac_fb00fa39",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-07T14:35:11Z",
       "side": 1,
       "message": "not needed anymore",
+      "range": {
+        "startLine": 6331,
+        "startChar": 4,
+        "endLine": 6332,
+        "endChar": 63
+      },
+      "revId": "b6363e408e42518b0813d00605ab33fd35c2e446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64453bb_2c721554",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-24T11:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bb1eac_fb00fa39",
       "range": {
         "startLine": 6331,
         "startChar": 4,
