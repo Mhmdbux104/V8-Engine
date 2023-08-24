@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32aeaa3_7858f030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T13:11:05Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b924ac0a_0b4a62b9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3978,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T13:11:05Z",
+      "side": 1,
+      "message": "Do you think we should have a static_assert here that kWrapperBufferRefReturnCount \u003d kWrapperBufferReturnCount + 4, to make sure that this comment remains correct?",
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c4d15c2_c0c90752",
@@ -43,6 +77,46 @@
         "endLine": 3333,
         "endChar": 73
       },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff47b0b_3083670a",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T13:11:05Z",
+      "side": 1,
+      "message": "I wonder if we should merge BuiltinWasmWrapperConstants and JSToWasmWrapperConstants. I don\u0027t see a reason why the constants for one wrapper function should be split over two classes.",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 33
+      },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ac354f_fded1837",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T13:11:05Z",
+      "side": 1,
+      "message": "Is this a rebase error?",
       "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75898c73_231dc350",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T13:11:05Z",
+      "side": 1,
+      "message": "This is kind of a bikeshedding discussion, because in the end there is probably very little difference between loading storing undefined or Smi(0) in the slots.\nSemantically I don\u0027t see a difference, the GC can handle both values, and nothing else sees this value.\nThe code for Smi(0) would be slightly smaller, because you could skip the load and just do `__ Str(xzr, ...` I think.\nThe performance cost of loading undefined once in the whole wrapper is negligible.\n\nThat being said, do whatever you think is best.",
+      "parentUuid": "68559d3d_3d42c4ed",
+      "revId": "f7faf982f5885a2902185e7ff847478414890b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3f130d_6f50f6a7",
