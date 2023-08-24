@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c37cab_3dad416f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T07:45:01Z",
+      "side": 1,
+      "message": "Missed your reply, sg. Please leave a short comment in crbug.com/v8/8157 about the removal.",
+      "parentUuid": "24cef0f8_4e9505ba",
+      "revId": "d9c930056f44983c735cb58798bfd98cbac1da6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7d2847d_390b80a0",
