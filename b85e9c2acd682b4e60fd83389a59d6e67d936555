@@ -87,6 +87,30 @@
       },
       "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668239be_6762986a",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T12:43:15Z",
+      "side": 1,
+      "message": "Personally I prefer the explicit-isolate style as well, but given our current implicit-isolate API, patching in RO-compatibility is super messy.\n\nI can go the explicit-isolate way if we prefer but I\u0027m not sure that\u0027s a sustainable path. I don\u0027t think we want to rewrite whole API batches every time we make an object type RO-compatible.\n\nGiven the godbolt output, I\u0027m not really concerned about perf. But landing this CL would give us more info about that as well.",
+      "parentUuid": "0d5a8708_e79f8ab4",
+      "range": {
+        "startLine": 189,
+        "startChar": 36,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
