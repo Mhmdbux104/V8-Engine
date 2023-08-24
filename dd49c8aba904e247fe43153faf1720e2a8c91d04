@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4018ad74_3d04b6da",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-24T18:29:01Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f16a3d56_bb6a7eaf",
+      "range": {
+        "startLine": 793,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 7
+      },
+      "revId": "dd49c8aba904e247fe43153faf1720e2a8c91d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16412acf_1b00cece",

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1678f71e_9667568b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3978,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-24T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b924ac0a_0b4a62b9",
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c4d15c2_c0c90752",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01afeee4_94e70f5d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4273,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-24T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4d15c2_c0c90752",
+      "range": {
+        "startLine": 4267,
+        "startChar": 0,
+        "endLine": 4273,
+        "endChar": 3
+      },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e5a42b_498c0f29",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-08-24T13:09:53Z",
       "side": 1,
       "message": "Andreas\u0027s comment still applies here, a `BuiltinWasmWrapperConstants::kLastSpillOffset` constant would be more future-proof.",
+      "range": {
+        "startLine": 3333,
+        "startChar": 55,
+        "endLine": 3333,
+        "endChar": 73
+      },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edd1136_90aa83d2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3333,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-24T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e5a42b_498c0f29",
       "range": {
         "startLine": 3333,
         "startChar": 55,
@@ -128,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55df101b_933cb02f",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-24T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb6e148_7b2f2195",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 33
+      },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ac354f_fded1837",
@@ -141,6 +231,24 @@
       "writtenOn": "2023-08-24T13:11:05Z",
       "side": 1,
       "message": "Is this a rebase error?",
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2379bf01_ec112a6b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-24T18:29:01Z",
+      "side": 1,
+      "message": "Yes. I definitely haven\u0027t add it on my own. Removed. Thanks.",
+      "parentUuid": "84ac354f_fded1837",
       "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

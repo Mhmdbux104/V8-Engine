@@ -52,6 +52,24 @@
       "parentUuid": "a2dee9e1_12109b7f",
       "revId": "13867741f9dc808f3b1faa25fed0af8b64068cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c7b363_8b5c7615",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-24T18:29:01Z",
+      "side": 0,
+      "message": "Reverted. Thanks.",
+      "parentUuid": "d09ac4eb_1c5c8074",
+      "revId": "13867741f9dc808f3b1faa25fed0af8b64068cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
