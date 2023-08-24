@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1977049_aa9a2ab0",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3163,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-24T10:24:47Z",
+      "side": 1,
+      "message": "Good point about `TopLevelLiveRange`s being unique in `left` to begin with. I thus removed the count and added a `DCHECK` + comment to make clear why that is. I however kept the small map to avoid quadratic behavior for pathological cases where a block has many active live ranges in the predecessors.",
+      "parentUuid": "1bc0dffd_437f4327",
+      "range": {
+        "startLine": 3163,
+        "startChar": 14,
+        "endLine": 3163,
+        "endChar": 19
+      },
+      "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eef97245_d3cd155c",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 5
