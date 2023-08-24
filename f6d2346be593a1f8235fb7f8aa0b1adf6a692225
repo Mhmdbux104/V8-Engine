@@ -68,6 +68,24 @@
       "parentUuid": "361446fc_c417de06",
       "revId": "f6d2346be593a1f8235fb7f8aa0b1adf6a692225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbf9448_5bb29230",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T10:34:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d19850e6_9c8e65a5",
+      "revId": "f6d2346be593a1f8235fb7f8aa0b1adf6a692225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
