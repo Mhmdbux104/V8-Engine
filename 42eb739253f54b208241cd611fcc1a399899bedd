@@ -16,6 +16,69 @@
       "message": "Thanks!",
       "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54afb3a8_34938285",
+        "filename": "src/objects/instruction-stream.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-24T11:45:48Z",
+      "side": 1,
+      "message": "IIUC, then you use `UNSAFE_SKIP_WRITE_BARRIER` not because you don\u0027t need a barrier but because you emit it a bit later (and prohibit allocation until we do so). Can you put this in a comment somewhere?",
+      "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1628296_6df99073",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-24T11:45:48Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 148,
+        "startChar": 66,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e3529b_96eb85d6",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-24T11:45:48Z",
+      "side": 1,
+      "message": "I think we _must_ not have a GC between calling those. They both separately open a no-gc-scope. Can we make this a `const\u0026` parameter for both methods so that we make sure that the caller opens up an enclosing scope?",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
