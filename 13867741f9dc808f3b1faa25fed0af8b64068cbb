@@ -34,6 +34,24 @@
       "parentUuid": "7532adf6_dbc071ce",
       "revId": "13867741f9dc808f3b1faa25fed0af8b64068cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09ac4eb_1c5c8074",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T14:11:17Z",
+      "side": 0,
+      "message": "Don\u0027t delete this code, it\u0027s actually needed for a test, inspector/cpu-profiler/console-profile-wasm",
+      "parentUuid": "a2dee9e1_12109b7f",
+      "revId": "13867741f9dc808f3b1faa25fed0af8b64068cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
