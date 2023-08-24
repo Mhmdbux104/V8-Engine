@@ -60,11 +60,13 @@ Handle<SharedFunctionInfo> FunctionTemplateInfo::GetOrCreateSharedFunctionInfo(
 }
 
 bool FunctionTemplateInfo::IsTemplateFor(Map map) const {
-  RCS_SCOPE(
-      LocalHeap::Current() == nullptr
-          ? GetIsolate()->counters()->runtime_call_stats()
-          : LocalIsolate::FromHeap(LocalHeap::Current())->runtime_call_stats(),
-      RuntimeCallCounterId::kIsTemplateFor);
+#ifdef V8_RUNTIME_CALL_STATS
+  Isolate* isolate = nullptr;
+  if (TryGetIsolate(&isolate)) {
+    RCS_SCOPE(isolate->counters()->runtime_call_stats(),
+              RuntimeCallCounterId::kIsTemplateFor);
+  }
+#endif  // V8_RUNTIME_CALL_STATS
 
   // There is a constraint on the object; check.
   if (!IsJSObjectMap(map)) return false;
