@@ -211,6 +211,24 @@
       "parentUuid": "94d1a36d_6d4a2f67",
       "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34aa79f_18614f6e",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T09:15:52Z",
+      "side": 1,
+      "message": "\u003e * Untrusted (in-sandbox) spaces -\u003e Trusted space: these must use a pointer table indirection to be secure. I think it\u0027s also a feature that these are slower to access [...]\n\nI don\u0027t fully subscribe to this argument. Some object types must be in trusted spaces, and some of these may be performance-critical. I\u0027m not against the chosen implementation, but personally wouldn\u0027t see the (hypothetical) perf penalty as a \u0027feature\u0027 :)",
+      "parentUuid": "1326457b_f8132908",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
