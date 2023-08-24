@@ -16,6 +16,23 @@
       "message": "Tobias and Thibaud, please approve again.",
       "revId": "92d4f81f5a66e04a819ee73651ef21e986e95dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8183f8_d7ce814c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T12:01:34Z",
+      "side": 1,
+      "message": "No changes to src/wasm, leaving the auto-submit to Tobias",
+      "revId": "92d4f81f5a66e04a819ee73651ef21e986e95dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
