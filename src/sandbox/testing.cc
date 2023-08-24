@@ -495,11 +495,13 @@ void SandboxTesting::InstallSandboxCrashFilter() {
 #ifdef V8_OS_LINUX
   // Register an alternate stack for signal delivery so that signal handlers
   // can run properly even if for example the stack pointer has been corrupted.
-  // Note that the alternate stack is currently only registered for the main
-  // thread. Stack pointer corruption on background threads may therefore still
-  // cause the signal handler to crash.
-  void* alternate_stack = malloc(SIGSTKSZ);
-  CHECK_NE(alternate_stack, nullptr);
+  // This is necessary if we want to filter out harmless stack-overflows for
+  // example. Note that the alternate stack is currently only registered for
+  // the main thread. Stack pointer corruption on background threads may
+  // therefore still cause the signal handler to crash.
+  void* alternate_stack = mmap(nullptr, SIGSTKSZ, PROT_READ | PROT_WRITE,
+                               MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+  CHECK_NE(alternate_stack, MAP_FAILED);
   stack_t signalstack = {
       .ss_sp = alternate_stack,
       .ss_flags = 0,
