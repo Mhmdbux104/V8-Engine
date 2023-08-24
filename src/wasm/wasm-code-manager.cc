@@ -2263,7 +2263,8 @@ std::vector<std::unique_ptr<WasmCode>> NativeModule::AddCompiledCode(
     }
     CodeSpaceWriteScope write_scope;
     ThreadIsolation::RegisterJitAllocations(
-        reinterpret_cast<Address>(code_space.begin()), sizes);
+        reinterpret_cast<Address>(code_space.begin()), sizes,
+        ThreadIsolation::JitAllocationType::kWasmCode);
   }
 
   // Now copy the generated code into the code space and relocate it.
