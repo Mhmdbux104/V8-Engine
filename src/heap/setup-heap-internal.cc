@@ -1463,7 +1463,19 @@ void Heap::CreateInitialMutableObjects() {
     info = CreateSharedFunctionInfo(isolate_, Builtin::kCallAsyncModuleRejected,
                                     0);
     set_source_text_module_execute_async_module_rejected_sfi(*info);
-  }
+    // Array.fromAsync:
+    {
+      Handle<SharedFunctionInfo> info = CreateSharedFunctionInfo(
+          isolate_, Builtin::kArrayFromAsyncFulfilled, 0);
+      set_array_from_async_resolve_shared_fun(*info);
+
+      info = CreateSharedFunctionInfo(isolate_,
+                                      Builtin::kArrayFromAsyncRejected, 0);
+      set_array_from_async_reject_shared_fun(*info);
+
+      info = CreateSharedFunctionInfo(isolate_, Builtin::kCreateArray, 0);
+      set_create_array_shared_fun(*info);
+    }
 }
 
 void Heap::CreateInternalAccessorInfoObjects() {
@@ -1488,6 +1500,6 @@ void Heap::CreateInternalAccessorInfoObjects() {
   ACCESSOR_INFO_LIST_GENERATOR(INIT_SIDE_EFFECT_FLAG, /* not used */)
 #undef INIT_SIDE_EFFECT_FLAG
 }
-
+}
 }  // namespace internal
 }  // namespace v8
