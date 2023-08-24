@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8515fe75_85c56f32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "typo: built\n\nPlease extend the msg a bit to clearly mention the distinction of case-folding time between v/non-v, and to also call out the second bug wrt binary properties.",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b65cd180_ff10a147",
@@ -14,6 +31,142 @@
       "writtenOn": "2023-08-23T16:24:53Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7147dcd2_5e676690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "Thanks! lg with comments",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e3a5ae_7e0d372e",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "Got a short pattern example? Let\u0027s show at least the 2 common cases of \u0027strings\u0027 (new) and non-character-class pattern parts.\n\nIf you can think of a better name, 👍👍",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d06ace9_3bfc1ee2",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "Does it make sense to fold these new conditions into the old predicate? Now there is no longer a symmetry between NeedsUnicodeCaseEquivalents/AddUnicodeCaseEquivalents.\n\nAnd from offline discussion: it\u0027d be great to tie this late case-folding-point to the early points, either through code or comments.",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172f0b88_2f36751e",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "Please add a regression test.",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1d0dcb_97bec3c4",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": ".. and I suppose in the non-v mode, the old lookup way remains correct? Let\u0027s move the comment inside the branch since it all relates to v mode.",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7817c9_12062c0e",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "/character",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4361cf_e1bf69fe",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "/character",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72edc17_710190bc",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2700,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:54:43Z",
+      "side": 1,
+      "message": "Discussed offline: let\u0027s just zone-alloc a new list each time.",
       "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
