@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4d15c2_c0c90752",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4273,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T13:09:53Z",
+      "side": 1,
+      "message": "`BuiltinWasmWrapperConstants` sounds very generic but IIUC it is only used for the JSPI variant of the wrapper now, right?\nIf so let\u0027s rename it to something more specific. Some suggestions: `JSToWasm{JSPI,StackSwitching,Promising}WrapperConstants`.",
+      "range": {
+        "startLine": 4267,
+        "startChar": 0,
+        "endLine": 4273,
+        "endChar": 3
+      },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e5a42b_498c0f29",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3333,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T13:09:53Z",
+      "side": 1,
+      "message": "Andreas\u0027s comment still applies here, a `BuiltinWasmWrapperConstants::kLastSpillOffset` constant would be more future-proof.",
+      "range": {
+        "startLine": 3333,
+        "startChar": 55,
+        "endLine": 3333,
+        "endChar": 73
+      },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
