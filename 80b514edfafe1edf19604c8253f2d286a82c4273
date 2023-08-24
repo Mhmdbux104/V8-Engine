@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d5d726_5f7da649",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T12:03:15Z",
+      "side": 1,
+      "message": "Nit: maybe add line breaks?",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833edec6_b7549779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T12:03:15Z",
+      "side": 1,
+      "message": "Overall looks good with a few questions.",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb5758b_aa56ec9e",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T12:03:15Z",
+      "side": 1,
+      "message": "I\u0027m maybe a bit confused why this registers the allocation. Intuitively, I\u0027d think that this would get a reference to an already-registered jit allocation and then just make that writable. And then it\u0027s a bit confusing that `ThreadIsolation::RegisterJitAllocation` just calls this constructor, basically.\n\nI guess this is partially related to the fact that we need the write scope to even do the page lookup, so maybe it doesn\u0027t make much sense to do it differently? In any case, feel free to ignore.",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7593959_73cab81a",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T12:03:15Z",
+      "side": 1,
+      "message": "There is no `RegisterWasmCode` because that uses the `RegisterJitAllocations` instead? But otherwise, we\u0027d have one \"entrypoint\" function per allocation type?",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1e6a7e_4e57f58e",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T12:03:15Z",
+      "side": 1,
+      "message": "If you want to, maybe you could pass a const ref to the WriteScope object into this function so callers cannot miss that?",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
