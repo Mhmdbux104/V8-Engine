@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ee0d4e7_a722273e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-24T20:01:02Z",
+      "side": 1,
+      "message": "I tried this, very weirdly changing this to a TNode results in some weird behaviour wherein nothing gets stored in the set at all! I havent yet investigated the behaviour will get back to it with some CSA::Prints any idea you might have?",
+      "parentUuid": "98cff2b9_a2fddd83",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99f78ce9_fc9e9e78",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 23
@@ -223,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e107edb5_3d8288e5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-24T20:01:02Z",
+      "side": 1,
+      "message": "Done! moved `UnsafeLoadKeyFromOrderedHashTableEntry` and `LoadKeyFromOrderedHashTableEntry` to the base",
+      "parentUuid": "dcb1bd21_c0cadf5a",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b3061bc_d4ef1907",
@@ -307,6 +343,24 @@
       "side": 1,
       "message": "What I would prefer is to not introduce multiple optimizations in the same CL. I\u0027d like this CL to be focused on having a fast path for taking Set arguments in the Set constructor. A faster hashing path can be done as a follow-up CL and can be applied more uniformly to all collections builtin, not just the Set constructor. WDYT?",
       "parentUuid": "c818ecc4_e5494a4a",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d5b659_e87e26f8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-08-24T20:01:02Z",
+      "side": 1,
+      "message": "Ah indeed makes sense, I did plan a follow up for Maps too! we can include it then! I have meanwhile replaced this with a TODO comment!",
+      "parentUuid": "692d4994_ee35d94f",
       "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
