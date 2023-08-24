@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a31c5a_fc242151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T08:59:05Z",
+      "side": 1,
+      "message": "Instead of changing the API, this CL leans more into Isolate::Current. PTAL\n\n+ahaas for wasm",
+      "revId": "647504fb09398448f8c41dc1ed21d9db9ee18543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
