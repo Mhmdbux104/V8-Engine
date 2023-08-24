@@ -3757,7 +3757,7 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
   Linkage linkage(call_descriptor);
 
   {
-    turboshaft::PipelineData::Scope turboshaft_pipeline(
+    base::Optional<turboshaft::PipelineData::Scope> turboshaft_pipeline(
         pipeline.CreateTurboshaftPipeline());
     turboshaft::PipelineData::Get().set_wasm_sig(
         compilation_data.func_body.sig);
@@ -3766,9 +3766,9 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
     DCHECK_NOT_NULL(turboshaft::PipelineData::Get().wasm_module());
 
     AccountingAllocator allocator;
-    if (!wasm::BuildTSGraph(&allocator, env->enabled_features, env->module,
-                            detected, body, turboshaft_pipeline.Value().graph(),
-                            data.node_origins())) {
+    if (!wasm::BuildTSGraph(
+            &allocator, env->enabled_features, env->module, detected, body,
+            turboshaft_pipeline->Value().graph(), data.node_origins())) {
       return false;
     }
     CodeTracer* code_tracer = nullptr;
@@ -3790,15 +3790,24 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
       pipeline.Run<turboshaft::Int64LoweringPhase>();
     }
 
-    auto [new_graph, new_schedule] =
-        pipeline.Run<turboshaft::RecreateSchedulePhase>(&linkage);
-    data.set_graph(new_graph);
-    data.set_schedule(new_schedule);
-    TraceSchedule(data.info(), &data, data.schedule(),
-                  turboshaft::RecreateSchedulePhase::phase_name());
+    if (v8_flags.turboshaft_instruction_selection) {
+      // Run Turboshaft instruction selection.
+      CHECK(
+          pipeline.SelectInstructionsTurboshaft(&linkage, turboshaft_pipeline));
+    } else {
+      auto [new_graph, new_schedule] =
+          pipeline.Run<turboshaft::RecreateSchedulePhase>(&linkage);
+      data.set_graph(new_graph);
+      data.set_schedule(new_schedule);
+      TraceSchedule(data.info(), &data, data.schedule(),
+                    turboshaft::RecreateSchedulePhase::phase_name());
+
+      turboshaft_pipeline.reset();
+
+      CHECK(pipeline.SelectInstructions(&linkage));
+    }
   }
 
-  CHECK(pipeline.SelectInstructions(&linkage));
   pipeline.AssembleCode(&linkage);
 
   auto result = std::make_unique<wasm::WasmCompilationResult>();
