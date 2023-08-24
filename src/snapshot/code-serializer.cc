@@ -378,6 +378,7 @@ void FinalizeDeserialization(Isolate* isolate,
 }
 
 void BaselineBatchCompileIfSparkplugCompiled(Isolate* isolate, Script script) {
+  script->set_deserialized(true);
   // Here is main thread, we trigger early baseline compilation only in
   // concurrent sparkplug and baseline batch compilation mode which consumes
   // little main thread execution time.
@@ -385,7 +386,9 @@ void BaselineBatchCompileIfSparkplugCompiled(Isolate* isolate, Script script) {
     SharedFunctionInfo::ScriptIterator iter(isolate, script);
     for (SharedFunctionInfo info = iter.Next(); !info.is_null();
          info = iter.Next()) {
-      if (info->sparkplug_compiled() && CanCompileWithBaseline(isolate, info)) {
+      if (info->profile_tiering_result() >=
+              ProfileTieringResult::kEarlySparkplug &&
+          CanCompileWithBaseline(isolate, info)) {
         isolate->baseline_batch_compiler()->EnqueueSFI(info);
       }
     }
