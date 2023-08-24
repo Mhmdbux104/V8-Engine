@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa62a3b8_38d29d8d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-24T09:43:24Z",
+      "side": 1,
+      "message": "Function refs is not merged yet, it will be along gc. I would prefer one list here because the assignment to lists is not clear, but I leave it up to you.",
+      "parentUuid": "2a021dd6_8897d495",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "8fcbc5146aa4209369ff71b49861751d7d335284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55013f6c_7acb1a07",
