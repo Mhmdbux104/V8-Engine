@@ -3181,17 +3181,28 @@ void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
   __ ret(0);
 }
 
-void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
-  // TODO(v8:10701): Implement for this platform.
-  __ Trap();
+void ResetStackSwitchFrameStackSlots(MacroAssembler* masm) {
+  constexpr int kNumSpillSlots = JSToWasmWrapperConstants::kNumSpillSlots;
+
+  __ sub(esp, Immediate(kNumSpillSlots * kSystemPointerSize));
+
+  Register undefined = eax;
+  __ Move(undefined, Smi::zero());
+  __ mov(MemOperand(ebp, JSToWasmWrapperConstants::kInstanceOffset), undefined);
+  __ mov(MemOperand(ebp, JSToWasmWrapperConstants::kResultArrayOffset),
+         undefined);
 }
 
-void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
+void Builtins::Generate_JSToWasmWrapperAsm(MacroAssembler* masm) {
   __ EnterFrame(StackFrame::JS_TO_WASM);
+
+  ResetStackSwitchFrameStackSlots(masm);
+
   Register wrapper_buffer =
-      WasmNewJSToWasmWrapperDescriptor::WrapperBufferRegister();
+      WasmJSToWasmWrapperDescriptor::WrapperBufferRegister();
   // Push the wrapper_buffer stack, it's needed later for the results.
-  __ push(wrapper_buffer);
+  __ mov(MemOperand(ebp, JSToWasmWrapperConstants::kWrapperBufferOffset),
+         wrapper_buffer);
   Register result_size = eax;
   __ mov(result_size,
          MemOperand(
@@ -3267,7 +3278,7 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   DCHECK_EQ(params_start, wasm::kGpParamRegisters[1]);
 
   __ mov(kWasmInstanceRegister,
-         MemOperand(ebp, JSToWasmWrapperConstants::kInstanceOffset));
+         MemOperand(ebp, JSToWasmWrapperConstants::kInstanceParamOffset));
 
   __ call(call_target);
 
@@ -3278,7 +3289,8 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   thread_in_wasm_flag_addr = no_reg;
 
   wrapper_buffer = esi;
-  __ mov(wrapper_buffer, MemOperand(ebp, -2 * kSystemPointerSize));
+  __ mov(wrapper_buffer,
+         MemOperand(ebp, JSToWasmWrapperConstants::kWrapperBufferOffset));
 
   __ Movsd(
       MemOperand(wrapper_buffer,
@@ -3299,8 +3311,9 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   // eax: wasm instance.
   // ecx: the result JSArray for multi-return.
   // edx: pointer to the wrapper buffer which contains all parameters.
-  __ mov(eax, MemOperand(ebp, JSToWasmWrapperConstants::kInstanceOffset));
-  __ mov(ecx, MemOperand(ebp, JSToWasmWrapperConstants::kResultArrayOffset));
+  __ mov(eax, MemOperand(ebp, JSToWasmWrapperConstants::kInstanceParamOffset));
+  __ mov(ecx,
+         MemOperand(ebp, JSToWasmWrapperConstants::kResultArrayParamOffset));
   __ mov(edx, wrapper_buffer);
   __ Call(BUILTIN_CODE(masm->isolate(), JSToWasmHandleReturns),
           RelocInfo::CODE_TARGET);
@@ -3309,7 +3322,7 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
   __ ret(0);
 }
 
-void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
+void Builtins::Generate_WasmReturnPromiseOnSuspendAsm(MacroAssembler* masm) {
   // TODO(v8:12191): Implement for this platform.
   __ Trap();
 }
