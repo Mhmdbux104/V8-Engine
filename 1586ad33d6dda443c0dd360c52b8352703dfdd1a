@@ -158,6 +158,30 @@
       },
       "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b2b1f9_539f8ff8",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-08-24T15:51:13Z",
+      "side": 1,
+      "message": "Yeah, so from what I can tell is that the extras binding object links that context parameter to the context the extras are being exposed through. I acquire the functions and expose them to the JS code implementing AsyncContextFrame, the underlying storage object behind AsyncLocalStorage, and when I transfer those JS interfaces to another context the functions don\u0027t transfer with them. Not sure if this would actually be considered a bug or just the expected behaviour of builtins?",
+      "parentUuid": "ebf56e95_c3e9c68a",
+      "range": {
+        "startLine": 1675,
+        "startChar": 0,
+        "endLine": 1694,
+        "endChar": 1
+      },
+      "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
