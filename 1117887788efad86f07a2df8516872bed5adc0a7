@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t this comment still apply to the `SmallZoneMap`? Why not allocate it once and clear it inside the loop?",
       "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ae72db_5c1053f1",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3591,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-08-24T08:59:00Z",
+      "side": 0,
+      "message": "In theory yes, in practice clear+reuse is actually worse than allocating a new `SmallZoneMap` because of (i) the underlying `std::map` (same for `std::unordered_map`) and because of (ii) zone allocation. Let us analyze two cases:\nA) If the map was \"small\" its elements were stored on the stack anyway. So allocating a new `SmallMap` uses the same amount of memory as clear+reuse.\nB) If the map was \"large\" it uses a `std::map` underneath. Unfortunately clearing that (i) is linear in the size (it basically needs to walk the red-black tree and destroy each node), which would actually be a regression, and (ii) because of zone allocation we cannot reuse the memory allocated for the individual tree nodes afterwards anyway.\nSince there is no performance benefit (in fact a downside), and since allocating a new one keeps the data closer to the use in the code, I would prefer to keep it as-is.",
+      "parentUuid": "981da33a_9aba0008",
+      "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
