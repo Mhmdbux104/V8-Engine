@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e7e398c7_00b322d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T10:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b119c68c_269a7e66",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "b0564b68c8e10f21a0e01e9166fa56cb69575538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "18646776_71a060fa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2023-08-22T09:48:44Z",
       "side": 1,
       "message": "`SmiConstant(1)`",
+      "range": {
+        "startLine": 148,
+        "startChar": 34,
+        "endLine": 148,
+        "endChar": 35
+      },
+      "revId": "b0564b68c8e10f21a0e01e9166fa56cb69575538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76458b7_238a6a00",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-24T10:04:54Z",
+      "side": 1,
+      "message": "This comment is not totally trivial to address. `GetRefAt` returns an intptr reference and therefore can only be written with an intptr, not with a Smi .",
+      "parentUuid": "65e8f328_da51763f",
       "range": {
         "startLine": 148,
         "startChar": 34,
