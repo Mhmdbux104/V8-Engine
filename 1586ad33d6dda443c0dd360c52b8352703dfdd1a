@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3354988_86a82ef5",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-24T15:34:08Z",
+      "side": 1,
+      "message": "please DCheck that this vector is non-empty",
+      "range": {
+        "startLine": 1687,
+        "startChar": 17,
+        "endLine": 1687,
+        "endChar": 21
+      },
+      "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d12c825e_98edfe9c",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 1
@@ -55,6 +78,30 @@
       "side": 1,
       "message": "That seems to provide the creation context, but we need calling context otherwise transferring the AsyncLocalStorage class between contexts will break as it will be interacting with the wrong context.",
       "parentUuid": "d12c825e_98edfe9c",
+      "range": {
+        "startLine": 1675,
+        "startChar": 0,
+        "endLine": 1694,
+        "endChar": 1
+      },
+      "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf56e95_c3e9c68a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-24T15:34:08Z",
+      "side": 1,
+      "message": "Ah, I see your problem -- it\u0027s the calling context of the caller of this builtin, but the calling context in your case is the creation context of your wrapper. My mistake.",
+      "parentUuid": "a82dd168_36eb21d7",
       "range": {
         "startLine": 1675,
         "startChar": 0,
