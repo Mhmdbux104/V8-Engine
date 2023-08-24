@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1a7c47_41c1e7f4",
+        "filename": "src/objects/instruction-stream.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T12:06:35Z",
+      "side": 1,
+      "message": "added a comment at the top of the function",
+      "parentUuid": "54afb3a8_34938285",
+      "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1628296_6df99073",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6288560e_70910693",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T12:06:35Z",
+      "side": 1,
+      "message": "Any memory write while we have write permissions to executable memory is attack surface for CFI and requires special validation. Updated the comment.",
+      "parentUuid": "e1628296_6df99073",
+      "range": {
+        "startLine": 148,
+        "startChar": 66,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e3529b_96eb85d6",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-08-24T11:45:48Z",
       "side": 1,
       "message": "I think we _must_ not have a GC between calling those. They both separately open a no-gc-scope. Can we make this a `const\u0026` parameter for both methods so that we make sure that the caller opens up an enclosing scope?",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f24b09_f09a16c1",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e3529b_96eb85d6",
       "range": {
         "startLine": 150,
         "startChar": 7,
