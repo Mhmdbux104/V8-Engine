@@ -19,7 +19,8 @@ template <typename IsolateT>
 Handle<ByteArray> HandlerTableBuilder::ToHandlerTable(IsolateT* isolate) {
   int handler_table_size = static_cast<int>(entries_.size());
   Handle<ByteArray> table_byte_array = isolate->factory()->NewByteArray(
-      HandlerTable::LengthForRange(handler_table_size), AllocationType::kOld);
+      HandlerTable::LengthForRange(handler_table_size),
+      AllocationType::kTrusted);
   HandlerTable table(*table_byte_array);
   for (int i = 0; i < handler_table_size; ++i) {
     Entry& entry = entries_[i];
