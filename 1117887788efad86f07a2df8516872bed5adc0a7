@@ -34,6 +34,24 @@
       "parentUuid": "981da33a_9aba0008",
       "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84035d01_fc76374d",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3591,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T09:41:26Z",
+      "side": 0,
+      "message": "Ah, I had the wrong model of how the small map works. I thought it used a regular vector. If it\u0027s either a stack-allocated array or a full map then that makes sense, thanks for clarifying.",
+      "parentUuid": "a7ae72db_5c1053f1",
+      "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
