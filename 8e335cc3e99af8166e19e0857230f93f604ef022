@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da97e19a_05858a92",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3846,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-24T08:14:16Z",
+      "side": 1,
+      "message": "No, but you do need to add a call to `CollectEvacuationCandidates()` for the trusted space.",
+      "parentUuid": "f4d51b19_7ee4a9aa",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db422aca_01e539b9",
         "filename": "src/heap/memory-chunk-layout.h",
         "patchSetId": 5
@@ -101,6 +119,24 @@
       "writtenOn": "2023-08-21T08:47:50Z",
       "side": 1,
       "message": "Do we?\nI assume that right now we use OLD_TO_OLD for the trusted space since it seems to work, but do we want that, or do we want a dedicated remembered set type for this space?\n(Note we cannot have X_TO_TRUSTED or TRUSTED_TO_X for X !\u003d TRUSTED since these references will go through a pointer table indirection, see the design document linked at bug chromium:1473677)",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d1a36d_6d4a2f67",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-24T08:14:16Z",
+      "side": 1,
+      "message": "If the refs always go through pointer table, we don\u0027t need X_TO_TRUSTED, indeed. However, that will actually impact performance I assume as the remembered set should be faster than the pointer table.",
+      "parentUuid": "db422aca_01e539b9",
       "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
