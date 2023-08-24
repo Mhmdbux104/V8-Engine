@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "da3b15cb53adf379abcd0cf66d6079b99e2d9655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7653f0_ea2fe748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T08:23:28Z",
+      "side": 1,
+      "message": "LGTM,",
+      "revId": "da3b15cb53adf379abcd0cf66d6079b99e2d9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c16a025_87e917e9",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T08:23:28Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: Please note the new failing test cases in case you want to validate that they pass with the encoding switch.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "da3b15cb53adf379abcd0cf66d6079b99e2d9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
