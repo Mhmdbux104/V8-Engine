@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a4b6f76_a3e10945",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T13:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d5d726_5f7da649",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "833edec6_b7549779",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1d45fb2_d4dda050",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T13:12:25Z",
+      "side": 1,
+      "message": "yeah exactly, it\u0027s because the order of write_scope \u003d\u003e lookup page_ref \u003d\u003e register allocation is important.",
+      "parentUuid": "7eb5758b_aa56ec9e",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7593959_73cab81a",
         "filename": "src/common/code-memory-access.h",
         "patchSetId": 6
@@ -65,6 +101,24 @@
       "writtenOn": "2023-08-24T12:03:15Z",
       "side": 1,
       "message": "There is no `RegisterWasmCode` because that uses the `RegisterJitAllocations` instead? But otherwise, we\u0027d have one \"entrypoint\" function per allocation type?",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9bf7941_21c299f0",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T13:12:25Z",
+      "side": 1,
+      "message": "There\u0027s a `RegisterWasmAllocation` below. In the future I\u0027m moving these all to `RegisterJitAllocation` but I\u0027ll do that after RegisterWasmCode also returns the WritableJitAllocation",
+      "parentUuid": "f7593959_73cab81a",
       "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2023-08-24T12:03:15Z",
       "side": 1,
       "message": "If you want to, maybe you could pass a const ref to the WriteScope object into this function so callers cannot miss that?",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a12261_6032668e",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T13:12:25Z",
+      "side": 1,
+      "message": "This is just temporary anyway since it should probably return a WritableJitAllocation soon.",
+      "parentUuid": "6f1e6a7e_4e57f58e",
       "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
