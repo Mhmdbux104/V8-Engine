@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155c4ded_34f18b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T10:08:23Z",
+      "side": 1,
+      "message": "I benchmarked this with/without the code before istream allocation and the two vs one permission switches don\u0027t change the results. So let\u0027s just remove this ForPerf scope.",
+      "revId": "210459b2e1c43bfb526d9605a98720fb50c68b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
