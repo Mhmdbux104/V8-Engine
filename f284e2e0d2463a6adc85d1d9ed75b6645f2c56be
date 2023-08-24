@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453af051_f3b50c90",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5218,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T13:13:34Z",
+      "side": 1,
+      "message": "This is done by `SnapshotCreatorImpl::CreateBlob` prior to calling `Snapshot::ClearReconstructableDataForSerialization`.",
+      "range": {
+        "startLine": 5217,
+        "startChar": 4,
+        "endLine": 5218,
+        "endChar": 54
+      },
+      "revId": "f284e2e0d2463a6adc85d1d9ed75b6645f2c56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d274ad39_1fc5c6eb",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T13:13:34Z",
+      "side": 1,
+      "message": "Also relaxing it slightly more to only fail on exported functions. Non-exported functions shouldn\u0027t be an issue as they don\u0027t have a `JS_TO_WASM_WRAPPER`.",
+      "range": {
+        "startLine": 350,
+        "startChar": 27,
+        "endLine": 350,
+        "endChar": 54
+      },
+      "revId": "f284e2e0d2463a6adc85d1d9ed75b6645f2c56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
