@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a10bbc8a_396fdb23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8515fe75_85c56f32",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b65cd180_ff10a147",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0d90569_ee662feb",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "I changed this part now and replaced `STRIN_PART` with `IS_CASE_FOLDED`, which is set when creating a class range from a set operand to indicate that we don\u0027t have to apply case folding.",
+      "parentUuid": "c7e3a5ae_7e0d372e",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d06ace9_3bfc1ee2",
         "filename": "src/regexp/regexp-compiler-tonode.cc",
         "patchSetId": 2
@@ -82,6 +118,24 @@
       "writtenOn": "2023-08-24T08:54:43Z",
       "side": 1,
       "message": "Does it make sense to fold these new conditions into the old predicate? Now there is no longer a symmetry between NeedsUnicodeCaseEquivalents/AddUnicodeCaseEquivalents.\n\nAnd from offline discussion: it\u0027d be great to tie this late case-folding-point to the early points, either through code or comments.",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60de285_ee0c4404",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "Comment is slightly obsolete now with the change to `IS_CASE_FOLDED`.\nIf you think parts still apply to the new version please let me know.",
+      "parentUuid": "7d06ace9_3bfc1ee2",
       "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3604146a_3b8507a0",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "172f0b88_2f36751e",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d1d0dcb_97bec3c4",
@@ -116,6 +188,24 @@
       "writtenOn": "2023-08-24T08:54:43Z",
       "side": 1,
       "message": ".. and I suppose in the non-v mode, the old lookup way remains correct? Let\u0027s move the comment inside the branch since it all relates to v mode.",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86969eb_79fcb876",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1d0dcb_97bec3c4",
       "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caab998_76b3151f",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7817c9_12062c0e",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f4361cf_e1bf69fe",
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6731f72d_d8be6069",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4361cf_e1bf69fe",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72edc17_710190bc",
@@ -167,6 +293,24 @@
       "writtenOn": "2023-08-24T08:54:43Z",
       "side": 1,
       "message": "Discussed offline: let\u0027s just zone-alloc a new list each time.",
+      "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7135dee7_b5f0e901",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2700,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-08-24T12:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b72edc17_710190bc",
       "revId": "8a4b356a11e0b05bc560f0c2aded5458fe99f6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
