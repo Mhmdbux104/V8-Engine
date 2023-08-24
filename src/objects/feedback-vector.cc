@@ -588,7 +588,6 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
 
   switch (kind()) {
     case FeedbackSlotKind::kCompareOp:
-    case FeedbackSlotKind::kForIn:
     case FeedbackSlotKind::kBinaryOp:
       if (V8_LIKELY(behavior == ClearBehavior::kDefault)) {
         // We don't clear these, either.
@@ -602,6 +601,14 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
     case FeedbackSlotKind::kLiteral:
       if (!IsCleared()) {
         SetFeedback(Smi::zero(), SKIP_WRITE_BARRIER);
+        feedback_updated = true;
+      }
+      break;
+
+    case FeedbackSlotKind::kForIn:
+      if (!IsCleared()) {
+        SetFeedback(Smi::zero(), SKIP_WRITE_BARRIER, UninitializedSentinel(),
+                    SKIP_WRITE_BARRIER);
         feedback_updated = true;
       }
       break;

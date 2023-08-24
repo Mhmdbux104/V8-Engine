@@ -81,6 +81,16 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   Register Parameter(int parameter_index) const;
   Register Receiver() const;
 
+  void RecordCurrentForInInfo(int each_variable_index, Register cache_index,
+                              int feedback_slot);
+  void RemoveCurrentForInInfo(int each_variable_index);
+
+  const int kInvalidFeedbackSlot = -1;
+  // If key is from each target of for-in loop, returns for-in feedback slot.
+  // Otherwise returns kInvalidFeedbackSlot.
+  int GetForInFeedbackSlot(Register key);
+  Register GetForInEnumIndex(Register key);
+
   // Constant loads to accumulator.
   BytecodeArrayBuilder& LoadConstantPoolEntry(size_t entry);
   BytecodeArrayBuilder& LoadLiteral(Smi value);
@@ -138,7 +148,16 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
                                                    int feedback_slot);
 
   // Keyed load property. The key should be in the accumulator.
+  BytecodeArrayBuilder& LoadKeyedProperty(Register object, int feedback_slot,
+                                          Register key);
   BytecodeArrayBuilder& LoadKeyedProperty(Register object, int feedback_slot);
+  BytecodeArrayBuilder& MaybeLoadEnumeratedKeyedProperty(Register object,
+                                                         int feedback_slot);
+
+  BytecodeArrayBuilder& LoadEnumeratedKeyedProperty(Register object,
+                                                    Register enum_index,
+                                                    int feedback_slot,
+                                                    int for_in_feedback_slot);
 
   // Named load property of the @@iterator symbol.
   BytecodeArrayBuilder& LoadIteratorProperty(Register object,
@@ -187,6 +206,13 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& SetKeyedProperty(Register object, Register key,
                                          int feedback_slot,
                                          LanguageMode language_mode);
+
+  // Set a property keyed by a value in a register, trigger the setters and
+  // set traps if necessary. The value to be set should be in the
+  // accumulator. The key to be set should be the each target of for-in loop.
+  BytecodeArrayBuilder& SetEnumeratedKeyedProperty(
+      Register object, Register key, Register enum_index, int feedback_slot,
+      int for_in_feedback_slot, LanguageMode language_mode);
 
   // Define an own property keyed by a value in a register, trigger the
   // defineProperty traps if necessary. The value to be defined should be
@@ -557,6 +583,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   }
 
   // Returns the raw operand value for the given register or register list.
+  Register GetInputRegister(Register reg);
+  Register GetAccumulatorEquivalentRegister();
   uint32_t GetInputRegisterOperand(Register reg);
   uint32_t GetOutputRegisterOperand(Register reg);
   uint32_t GetInputRegisterListOperand(RegisterList reg_list);
@@ -655,6 +683,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeRegisterOptimizer* register_optimizer_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
+  // We record (each_variable_index, <cache_index, feedback_slot>) pair of a
+  // for-in statement.
+  ZoneMap<int, std::pair<Register, int>> for_in_info_;
 };
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(
