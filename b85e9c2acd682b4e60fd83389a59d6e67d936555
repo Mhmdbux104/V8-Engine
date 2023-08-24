@@ -39,6 +39,30 @@
       },
       "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e76ddd_3e6cf866",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T12:32:32Z",
+      "side": 1,
+      "message": "Why a \u0027hidden penalty\u0027? I\u0027d expect the thread_local access at https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;l\u003d496;drc\u003dd76bbe1456ab0713d884cc51742ba565fb808cf8 to be fairly cheap, no? See https://godbolt.org/z/evxW3nz11.",
+      "parentUuid": "9c7eb4bf_2412a775",
+      "range": {
+        "startLine": 189,
+        "startChar": 36,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
