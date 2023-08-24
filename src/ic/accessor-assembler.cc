@@ -1697,6 +1697,167 @@ void AccessorAssembler::OverwriteExistingFastDataProperty(
   BIND(&done);
 }
 
+// void AccessorAssembler::OverwriteEnumeratedProperty(
+//     TNode<HeapObject> object, TNode<Int32T> field_index, TNode<Map>
+//     object_map, TNode<DescriptorArray> descriptors, TNode<IntPtrT>
+//     descriptor_name_index, TNode<Uint32T> details, TNode<Object> value,
+//     Label* slow, bool do_transitioning_store) {
+//   Label if_double(this), done(this);
+//   GotoIf(Word32NotEqual(Word32And(field_index, Int32Constant(1)),
+//                         Int32Constant(0)),
+//          &if_double);
+
+//   // The field is a proper Tagged field on {object}. The {index} is shifted
+//   // to the left by one in the code below.
+//   {
+//     Label if_outofobject(this);
+//     // Check if field is in-object or out-of-object.
+//     GotoIf(Int32LessThan(field_index, Int32Constant(0)), &if_outofobject);
+
+//     // The field is located in the {object} itself.
+//     {
+//       TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+//           Int32Add(Word32Shl(field_index, Int32Constant(kTaggedSizeLog2 -
+//           1)),
+//                    Int32Constant(JSObject::kHeaderSize - kHeapObjectTag))));
+//       StoreObjectField(object, offset, value);
+//       Goto(&done);
+//     }
+
+//     // The field is located in the properties backing store of {object}.
+//     // The {index} is equal to the negated out of property index plus 1.
+//     BIND(&if_outofobject);
+//     {
+//       TNode<PropertyArray> properties =
+//           CAST(LoadFastProperties(CAST(object), true));
+//       TNode<IntPtrT> offset =
+//           ChangeUint32ToWord(Int32Add(Word32Shl(Int32Sub(Int32Constant(0),
+//           field_index),
+//                              Int32Constant(kTaggedSizeLog2 - 1)),
+//                    Int32Constant((FixedArray::kHeaderSize - kTaggedSize) -
+//                                  kHeapObjectTag)));
+//       StoreObjectField(properties, offset, value);
+//       Goto(&done)
+//     }
+//   }
+
+//   // The field is a Double field, either unboxed in the object on 64-bit
+//   // architectures, or a mutable HeapNumber.
+//   BIND(&if_double);
+//   {
+//     Label if_outofobject(this);
+//     field_index = Word32Sar(field_index, Int32Constant(1));
+//     // Check if field is in-object or out-of-object.
+//     GotoIf(Int32LessThan(field_index, Int32Constant(0)), &if_outofobject);
+
+//     // The field is located in the {object} itself.
+//     {
+//       TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+//           Int32Add(Word32Shl(field_index, Int32Constant(kTaggedSizeLog2)),
+//                    Int32Constant(JSObject::kHeaderSize - kHeapObjectTag))));
+//     }
+//   }
+
+//   Label inobject(this), backing_store(this);
+//   Branch(UintPtrLessThan(field_index, instance_size_in_words), &inobject,
+//          &backing_store);
+
+//   BIND(&inobject);
+//   {
+//     TNode<IntPtrT> field_offset = Signed(TimesTaggedSize(field_index));
+//     Label tagged_rep(this), double_rep(this);
+//     Branch(Word32Equal(representation,
+//     Int32Constant(Representation::kDouble)),
+//            &double_rep, &tagged_rep);
+//     BIND(&double_rep);
+//     {
+//       TNode<Float64T> double_value = ChangeNumberToFloat64(CAST(value));
+//       if (do_transitioning_store) {
+//         TNode<HeapNumber> heap_number =
+//             AllocateHeapNumberWithValue(double_value);
+//         StoreMap(object, object_map);
+//         StoreObjectField(object, field_offset, heap_number);
+//       } else {
+//         GotoIf(IsPropertyDetailsConst(details), slow);
+//         TNode<HeapNumber> heap_number =
+//             CAST(LoadObjectField(object, field_offset));
+//         StoreHeapNumberValue(heap_number, double_value);
+//       }
+//       Goto(&done);
+//     }
+
+//     BIND(&tagged_rep);
+//     {
+//       if (do_transitioning_store) {
+//         StoreMap(object, object_map);
+//       } else {
+//         GotoIf(IsPropertyDetailsConst(details), slow);
+//       }
+//       StoreObjectField(object, field_offset, value);
+//       Goto(&done);
+//     }
+//   }
+
+//   BIND(&backing_store);
+//   {
+//     TNode<IntPtrT> backing_store_index =
+//         Signed(IntPtrSub(field_index, instance_size_in_words));
+
+//     if (do_transitioning_store) {
+//       // Allocate mutable heap number before extending properties backing
+//       // store to ensure that heap verifier will not see the heap in
+//       // inconsistent state.
+//       TVARIABLE(Object, var_value, value);
+//       {
+//         Label cont(this);
+//         GotoIf(Word32NotEqual(representation,
+//                               Int32Constant(Representation::kDouble)),
+//                &cont);
+//         {
+//           TNode<Float64T> double_value = ChangeNumberToFloat64(CAST(value));
+//           TNode<HeapNumber> heap_number =
+//               AllocateHeapNumberWithValue(double_value);
+//           var_value = heap_number;
+//           Goto(&cont);
+//         }
+//         BIND(&cont);
+//       }
+
+//       TNode<PropertyArray> properties =
+//           ExtendPropertiesBackingStore(object, backing_store_index);
+//       StorePropertyArrayElement(properties, backing_store_index,
+//                                 var_value.value());
+//       StoreMap(object, object_map);
+//       Goto(&done);
+
+//     } else {
+//       Label tagged_rep(this), double_rep(this);
+//       TNode<PropertyArray> properties =
+//           CAST(LoadFastProperties(CAST(object), true));
+//       Branch(
+//           Word32Equal(representation,
+//           Int32Constant(Representation::kDouble)), &double_rep, &tagged_rep);
+//       BIND(&double_rep);
+//       {
+//         GotoIf(IsPropertyDetailsConst(details), slow);
+//         TNode<HeapNumber> heap_number =
+//             CAST(LoadPropertyArrayElement(properties, backing_store_index));
+//         TNode<Float64T> double_value = ChangeNumberToFloat64(CAST(value));
+//         StoreHeapNumberValue(heap_number, double_value);
+//         Goto(&done);
+//       }
+//       BIND(&tagged_rep);
+//       {
+//         GotoIf(IsPropertyDetailsConst(details), slow);
+//         StorePropertyArrayElement(properties, backing_store_index, value);
+//         Goto(&done);
+//       }
+//     }
+//   }
+
+//   BIND(&done);
+// }
+
 void AccessorAssembler::StoreJSSharedStructField(
     TNode<Context> context, TNode<HeapObject> shared_struct,
     TNode<Map> shared_struct_map, TNode<DescriptorArray> descriptors,
@@ -3453,9 +3614,123 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
 
   GotoIf(IsUndefined(p->vector()), &generic);
 
-  // Check monomorphic case.
   TNode<HeapObjectReference> weak_lookup_start_object_map =
       MakeWeak(lookup_start_object_map);
+  if (p->IsEnumeratedKeyedLoad()) {
+    Label no_enum_cache(this);
+    TNode<MaybeObject> for_in_feedback =
+        LoadFeedbackVectorSlot(CAST(p->vector()), p->for_in_slot());
+    GotoIf(TaggedNotEqual(for_in_feedback,
+                          SmiConstant(static_cast<int>(
+                              ForInFeedback::kEnumCacheKeysAndIndices))),
+           &no_enum_cache);
+    TNode<MaybeObject> for_in_feedback_extra = LoadFeedbackVectorSlot(
+        CAST(p->vector()), p->for_in_slot(), kTaggedSize);
+    GotoIf(TaggedNotEqual(for_in_feedback_extra, weak_lookup_start_object_map),
+           &no_enum_cache);
+
+    // Use field index in EnumCache.
+    TNode<DescriptorArray> descriptors =
+        LoadMapDescriptors(lookup_start_object_map);
+    TNode<EnumCache> enum_cache = LoadObjectField<EnumCache>(
+        descriptors, DescriptorArray::kEnumCacheOffset);
+    TNode<FixedArray> enum_indices =
+        LoadObjectField<FixedArray>(enum_cache, EnumCache::kIndicesOffset);
+    // Maybe use raw bits to avoid shift
+    TNode<Int32T> field_index = SmiToInt32(CAST(LoadFixedArrayElement(
+        enum_indices, TaggedIndexToSmi(p->enum_index()))));
+
+    TVARIABLE(Object, result);
+    Label if_double(this), done(this);
+    // Check if field is a mutable double field.
+    GotoIf(
+        Word32Equal(Word32And(field_index, Int32Constant(1)), Int32Constant(1)),
+        &if_double);
+
+    {
+      Label if_outofobject(this);
+      // Check if field is in-object or out-of-object.
+      GotoIf(Int32LessThan(field_index, Int32Constant(0)), &if_outofobject);
+
+      // The field is located in the {object} itself.
+      {
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(field_index, Int32Constant(kTaggedSizeLog2 - 1)),
+                     Int32Constant(JSObject::kHeaderSize))));
+        result = LoadObjectField(CAST(p->receiver_and_lookup_start_object()),
+                                 offset);
+        Goto(&done);
+      }
+
+      // The field is located in the properties backing store of {object}.
+      // The {index} is equal to the negated out of property index plus 1.
+      BIND(&if_outofobject);
+      {
+        TNode<PropertyArray> properties = CAST(LoadFastProperties(
+            CAST(p->receiver_and_lookup_start_object()), true));
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(Int32Sub(Int32Constant(0), field_index),
+                               Int32Constant(kTaggedSizeLog2 - 1)),
+                     Int32Constant((FixedArray::kHeaderSize - kTaggedSize)))));
+        result = LoadObjectField(properties, offset);
+        Goto(&done);
+      }
+    }
+
+    // The field is a Double field, either unboxed in the object on 64-bit
+    // architectures, or a mutable HeapNumber.
+    BIND(&if_double);
+    {
+      Label loaded_field(this), done_double(this), if_outofobject(this);
+      field_index = Word32Sar(field_index, Int32Constant(1));
+      // Check if field is in-object or out-of-object.
+      GotoIf(Int32LessThan(field_index, Int32Constant(0)), &if_outofobject);
+
+      // The field is located in the {object} itself.
+      {
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(field_index, Int32Constant(kTaggedSizeLog2)),
+                     Int32Constant(JSObject::kHeaderSize))));
+        result = LoadObjectField(CAST(p->receiver_and_lookup_start_object()),
+                                 offset);
+        Goto(&loaded_field);
+      }
+
+      BIND(&if_outofobject);
+      {
+        TNode<PropertyArray> properties = CAST(LoadFastProperties(
+            CAST(p->receiver_and_lookup_start_object()), true));
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(Int32Sub(Int32Constant(0), field_index),
+                               Int32Constant(kTaggedSizeLog2)),
+                     Int32Constant((FixedArray::kHeaderSize - kTaggedSize)))));
+        result = LoadObjectField(properties, offset);
+        Goto(&loaded_field);
+      }
+
+      BIND(&loaded_field);
+      {
+        // We may have transitioned in-place away from double, so check that
+        // this is a HeapNumber -- otherwise the load is fine and we don't need
+        // to copy anything anyway.
+        GotoIf(TaggedIsSmi(result.value()), &done);
+        TNode<HeapObject> field = CAST(result.value());
+        TNode<Map> field_map = LoadMap(field);
+        GotoIfNot(TaggedEqual(field_map, HeapNumberMapConstant()), &done);
+
+        TNode<Float64T> value = LoadHeapNumberValue(field);
+        result = AllocateHeapNumberWithValue(value);
+        Goto(&done);
+      }
+    }
+
+    BIND(&done);
+    direct_exit.Return(result.value());
+
+    BIND(&no_enum_cache);
+  }
+
+  // Check monomorphic case.
   TNode<HeapObjectReference> feedback = TryMonomorphicCase(
       p->slot(), CAST(p->vector()), weak_lookup_start_object_map, &if_handler,
       &var_handler, &try_polymorphic);
@@ -4008,6 +4283,32 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     GotoIf(IsUndefined(p->vector()), &no_feedback);
 
+    // if (p->IsEnumeratedKeyedStore()) {
+    //   Label no_enum_cache(this);
+    //   TNode<MaybeObject> for_in_feedback =
+    //       LoadFeedbackVectorSlot(p->vector(), p->for_in_slot());
+    //   GotoIf(TaggedNotEqual(for_in_feedback,
+    //                         SmiConstant(static_cast<int>(
+    //                             ForInFeedback::kEnumCacheKeysAndIndices))),
+    //          &no_enume_cache);
+    //   TNode<MaybeObject> for_in_feedback_extra =
+    //       LoadFeedbackVectorSlot(p->vector(), p->for_in_slot(), kTaggedSize);
+    //   GotoIf(TaggedNotEqual(for_in_feedback_extra, weak_receiver_map),
+    //          &no_enum_cache);
+    //   // Use field index in EnumCache.
+    //   TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
+    //   TNode<EnumCache> enum_cache = LoadObjectField<EnumCache>(
+    //       descriptors, DescriptorArray::kEnumCacheOffset);
+    //   TNode<FixedArray> enum_indices =
+    //       LoadObjectField<FixedArray>(enum_cache, EnumCache::kIndicesOffset);
+    //   TNode<Smi> field_index =
+    //       CAST(LoadFixedArrayElement(enum_indices, p->enum_index()))
+
+    //           Return(p->value());
+
+    //   BIND(&no_enume_cache);
+    // }
+
     // Check monomorphic case.
     TNode<HeapObjectReference> weak_receiver_map = MakeWeak(receiver_map);
     TNode<HeapObjectReference> feedback =
@@ -4041,8 +4342,15 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     BIND(&no_feedback);
     {
-      TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
-                      p->receiver(), p->name(), p->value(), p->slot());
+      if (p->IsEnumeratedKeyedStore()) {
+        TailCallBuiltin(Builtin::kEnumeratedKeyedStoreIC_Megamorphic,
+                        p->context(), p->receiver(), p->name(), p->value(),
+                        p->enum_index(), p->slot(), p->for_in_slot(),
+                        p->vector());
+      } else {
+        TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
+                        p->receiver(), p->name(), p->value(), p->slot());
+      }
     }
 
     BIND(&try_polymorphic_name);
@@ -4062,8 +4370,14 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   BIND(&miss);
   {
     Comment("KeyedStoreIC_miss");
-    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
-                    p->slot(), p->vector(), p->receiver(), p->name());
+    if (p->IsEnumeratedKeyedStore()) {
+      TailCallRuntime(Runtime::kEnumeratedKeyedStoreIC_Miss, p->context(),
+                      p->value(), p->slot(), p->for_in_slot(), p->vector(),
+                      p->receiver(), p->name());
+    } else {
+      TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
+                      p->slot(), p->vector(), p->receiver(), p->name());
+    }
   }
 }
 
@@ -4602,6 +4916,23 @@ void AccessorAssembler::GenerateKeyedLoadIC() {
   KeyedLoadIC(&p, LoadAccessMode::kLoad);
 }
 
+void AccessorAssembler::GenerateEnumeratedKeyedLoadIC() {
+  using Descriptor = EnumeratedKeyedLoadDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto lookup_start_object = base::nullopt;
+
+  LoadICParameters p(context, receiver, name, slot, vector, lookup_start_object,
+                     enum_index, for_in_slot);
+  KeyedLoadIC(&p, LoadAccessMode::kLoad);
+}
+
 void AccessorAssembler::GenerateKeyedLoadIC_Megamorphic() {
   using Descriptor = LoadWithVectorDescriptor;
 
@@ -4650,6 +4981,21 @@ void AccessorAssembler::GenerateKeyedLoadICBaseline() {
   TNode<Context> context = LoadContextFromBaseline();
 
   TailCallBuiltin(Builtin::kKeyedLoadIC, context, receiver, name, slot, vector);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedLoadICBaseline() {
+  using Descriptor = EnumeratedKeyedLoadBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  TailCallBuiltin(Builtin::kEnumeratedKeyedLoadIC, context, receiver, name,
+                  enum_index, slot, for_in_slot, vector);
 }
 
 void AccessorAssembler::GenerateKeyedLoadICTrampoline_Megamorphic() {
@@ -4862,6 +5208,40 @@ void AccessorAssembler::GenerateKeyedStoreICBaseline() {
 
   TailCallBuiltin(Builtin::kKeyedStoreIC, context, receiver, name, value, slot,
                   vector);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedStoreIC() {
+  using Descriptor = EnumeratedKeyedStoreDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto flags = base::nullopt;
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  StoreICParameters p(context, receiver, name, value, flags, slot, vector,
+                      StoreICMode::kDefault, enum_index, for_in_slot);
+  KeyedStoreIC(&p);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedStoreICBaseline() {
+  using Descriptor = EnumeratedKeyedStoreBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto enum_index = Parameter<Object>(Descriptor::kEnumIndex);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  TailCallBuiltin(Builtin::kEnumeratedKeyedStoreIC, context, receiver, name,
+                  value, enum_index, slot, for_in_slot, vector);
 }
 
 void AccessorAssembler::GenerateDefineKeyedOwnIC() {

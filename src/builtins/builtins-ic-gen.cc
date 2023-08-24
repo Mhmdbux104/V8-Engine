@@ -53,6 +53,11 @@ void Builtins::Generate_KeyedLoadIC(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateKeyedLoadIC();
 }
+void Builtins::Generate_EnumeratedKeyedLoadIC(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateEnumeratedKeyedLoadIC();
+}
 void Builtins::Generate_KeyedLoadIC_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
@@ -77,6 +82,11 @@ void Builtins::Generate_KeyedLoadICBaseline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateKeyedLoadICBaseline();
+}
+void Builtins::Generate_EnumeratedKeyedLoadICBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateEnumeratedKeyedLoadICBaseline();
 }
 void Builtins::Generate_KeyedLoadICTrampoline_Megamorphic(
     compiler::CodeAssemblerState* state) {
@@ -146,6 +156,16 @@ void Builtins::Generate_KeyedStoreICBaseline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateKeyedStoreICBaseline();
+}
+void Builtins::Generate_EnumeratedKeyedStoreIC(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateEnumeratedKeyedStoreIC();
+}
+void Builtins::Generate_EnumeratedKeyedStoreICBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateEnumeratedKeyedStoreICBaseline();
 }
 void Builtins::Generate_DefineKeyedOwnIC(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);

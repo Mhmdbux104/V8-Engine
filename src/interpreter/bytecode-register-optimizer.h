@@ -112,6 +112,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   // Returns an equivalent register to |reg| to be used as an input operand.
   Register GetInputRegister(Register reg);
 
+  // Register GetEquivalentInputRegister(Register reg);
+
   // Returns an equivalent register list to |reg_list| to be used as an input
   // operand.
   RegisterList GetInputRegisterList(RegisterList reg_list);
@@ -129,6 +131,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void SetTypeHintForAccumulator(TypeHint hint);
   void ResetTypeHintForAccumulator();
   bool IsAccumulatorReset();
+
+  Register GetAccumulatorEquivalentRegister();
 
   int maxiumum_register_index() const { return max_register_index_; }
 

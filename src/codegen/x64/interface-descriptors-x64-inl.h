@@ -98,6 +98,16 @@ constexpr Register KeyedLoadWithVectorDescriptor::VectorRegister() {
 }
 
 // static
+constexpr Register EnumeratedKeyedLoadDescriptor::EnumIndexRegister() {
+  return rdi;
+}
+
+// static
+constexpr Register EnumeratedKeyedLoadDescriptor::ForInSlotRegister() {
+  return r8;
+}
+
+// static
 constexpr Register KeyedHasICBaselineDescriptor::ReceiverRegister() {
   return kInterpreterAccumulatorRegister;
 }
@@ -128,6 +138,16 @@ constexpr Register StoreDescriptor::SlotRegister() { return rdi; }
 
 // static
 constexpr Register StoreWithVectorDescriptor::VectorRegister() { return rbx; }
+
+// static
+constexpr Register EnumeratedKeyedStoreDescriptor::EnumIndexRegister() {
+  return r8;
+}
+
+// static
+constexpr Register EnumeratedKeyedStoreDescriptor::ForInSlotRegister() {
+  return r9;
+}
 
 // static
 constexpr Register DefineKeyedOwnDescriptor::FlagsRegister() { return r11; }

@@ -910,6 +910,15 @@ void BaselineCompiler::VisitGetKeyedProperty() {
       IndexAsTagged(1));                // slot
 }
 
+void BaselineCompiler::VisitGetEnumeratedKeyedProperty() {
+  CallBuiltin<Builtin::kEnumeratedKeyedLoadICBaseline>(
+      RegisterOperand(0),               // object
+      kInterpreterAccumulatorRegister,  // key
+      RegisterOperand(1),               // enum index
+      IndexAsTagged(2),                 // for-in slot
+      IndexAsTagged(3));                // slot
+}
+
 void BaselineCompiler::VisitLdaModuleVariable() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   Register scratch = scratch_scope.AcquireScratch();
@@ -969,6 +978,16 @@ void BaselineCompiler::VisitSetKeyedProperty() {
       RegisterOperand(1),               // key
       kInterpreterAccumulatorRegister,  // value
       IndexAsTagged(2));                // slot
+}
+
+void BaselineCompiler::VisitSetEnumeratedKeyedProperty() {
+  CallBuiltin<Builtin::kEnumeratedKeyedStoreICBaseline>(
+      RegisterOperand(0),               // object
+      RegisterOperand(1),               // key
+      kInterpreterAccumulatorRegister,  // value
+      RegisterOperand(2),               // enum index
+      IndexAsTagged(3),                 // slot
+      IndexAsTagged(4));                // for-in slot
 }
 
 void BaselineCompiler::VisitDefineKeyedOwnProperty() {

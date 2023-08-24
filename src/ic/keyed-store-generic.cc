@@ -54,6 +54,8 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
 
   void KeyedStoreGeneric();
 
+  void EnumeratedKeyedStoreGeneric();
+
   void StoreIC_NoFeedback();
 
   // Generates code for [[Set]] or [[CreateDataProperty]] operation,
@@ -83,9 +85,12 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
   enum UseStubCache { kUseStubCache, kDontUseStubCache };
 
   // Helper that is used by the public KeyedStoreGeneric and by StoreProperty.
-  void KeyedStoreGeneric(TNode<Context> context, TNode<Object> receiver,
-                         TNode<Object> key, TNode<Object> value,
-                         Maybe<LanguageMode> language_mode);
+  void KeyedStoreGeneric(
+      TNode<Context> context, TNode<Object> receiver, TNode<Object> key,
+      TNode<Object> value, Maybe<LanguageMode> language_mode,
+      base::Optional<TNode<TaggedIndex>> enum_index = base::nullopt,
+      base::Optional<TNode<TaggedIndex>> for_in_slot = base::nullopt,
+      base::Optional<TNode<Object>> vector = base::nullopt);
 
   void EmitGenericElementStore(TNode<JSObject> receiver,
                                TNode<Map> receiver_map,
@@ -192,6 +197,12 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
 void KeyedStoreGenericGenerator::Generate(compiler::CodeAssemblerState* state) {
   KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
   assembler.KeyedStoreGeneric();
+}
+
+void KeyedStoreGenericGenerator::GenerateEnumeratedKey(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
+  assembler.EnumeratedKeyedStoreGeneric();
 }
 
 void DefineKeyedOwnGenericGenerator::Generate(
@@ -859,9 +870,15 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
     Label descriptor_found(this), lookup_transition(this);
     TVARIABLE(IntPtrT, var_name_index);
-    DescriptorLookup(name, descriptors, bitfield3,
-                     IsAnyDefineOwn() ? slow : &descriptor_found,
-                     &var_name_index, &lookup_transition);
+    if (p->IsEnumeratedKeyedStore()) {
+      DescriptorLookup(name, descriptors, bitfield3,
+                       IsAnyDefineOwn() ? slow : &descriptor_found,
+                       &var_name_index, &lookup_transition, p->enum_index());
+    } else {
+      DescriptorLookup(name, descriptors, bitfield3,
+                       IsAnyDefineOwn() ? slow : &descriptor_found,
+                       &var_name_index, &lookup_transition);
+    }
 
     // When dealing with class fields defined with DefineKeyedOwnIC or
     // DefineNamedOwnIC, use the slow path to check the existing property.
@@ -1094,7 +1111,10 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 // Helper that is used by the public KeyedStoreGeneric and by StoreProperty.
 void KeyedStoreGenericAssembler::KeyedStoreGeneric(
     TNode<Context> context, TNode<Object> receiver_maybe_smi, TNode<Object> key,
-    TNode<Object> value, Maybe<LanguageMode> language_mode) {
+    TNode<Object> value, Maybe<LanguageMode> language_mode,
+    base::Optional<TNode<TaggedIndex>> enum_index,
+    base::Optional<TNode<TaggedIndex>> for_in_slot,
+    base::Optional<TNode<Object>> vector) {
   TVARIABLE(IntPtrT, var_index);
   TVARIABLE(Name, var_unique);
   Label if_index(this, &var_index), if_unique_name(this),
@@ -1123,7 +1143,7 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
     Comment("key is unique name");
     StoreICParameters p(context, receiver, var_unique.value(), value,
                         base::nullopt, {}, UndefinedConstant(),
-                        StoreICMode::kDefault);
+                        StoreICMode::kDefault, enum_index, base::nullopt);
     ExitPoint direct_exit(this);
     EmitGenericPropertyStore(CAST(receiver), receiver_map, instance_type, &p,
                              &direct_exit, &slow, language_mode);
@@ -1145,8 +1165,13 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
       // The DefineNamedOwnIC hacky reuse should never reach here.
       CSA_DCHECK(this, BoolConstant(!IsDefineNamedOwn()));
       Comment("KeyedStoreGeneric_slow");
-      TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
-                      value);
+      if (!vector) {
+        TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
+                        value);
+      } else {
+        TailCallRuntime(Runtime::kSetEnumeratedKeyedProperty, context, receiver,
+                        key, value, *vector, *for_in_slot);
+      }
     } else if (IsDefineKeyedOwn()) {
       TailCallRuntime(Runtime::kDefineObjectOwnProperty, context, receiver, key,
                       value);
@@ -1171,6 +1196,21 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric() {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   KeyedStoreGeneric(context, receiver, name, value, Nothing<LanguageMode>());
+}
+
+void KeyedStoreGenericAssembler::EnumeratedKeyedStoreGeneric() {
+  using Descriptor = EnumeratedKeyedStoreDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  auto vector = Parameter<Object>(Descriptor::kVector);
+
+  KeyedStoreGeneric(context, receiver, name, value, Nothing<LanguageMode>(),
+                    enum_index, for_in_slot, vector);
 }
 
 void KeyedStoreGenericAssembler::StoreProperty(TNode<Context> context,
