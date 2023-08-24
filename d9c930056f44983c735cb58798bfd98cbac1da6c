@@ -16,6 +16,74 @@
       "message": "+mlippautz for heap-write-barrier-inl.h\n\nDuring InstructionStream initialization, I want to separate field writes from write barriers so that the write barriers don\u0027t have JIT write access.\nSo I added UNSAFE_SKIP_WRITE_BARRIER support in WriteBarrierForCode",
       "revId": "d9c930056f44983c735cb58798bfd98cbac1da6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cef0f8_4e9505ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T06:31:04Z",
+      "side": 1,
+      "message": "Thanks! Looks good, I still wonder about the FlushICache topic though. Did you have a chance to look?",
+      "revId": "d9c930056f44983c735cb58798bfd98cbac1da6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d2847d_390b80a0",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T06:31:04Z",
+      "side": 1,
+      "message": "It might be worth a comment that this isn\u0027t a requirement. Nonatomic writes could be implemented for tagged values as well. It\u0027s incidental that we don\u0027t use it that way yet.",
+      "revId": "d9c930056f44983c735cb58798bfd98cbac1da6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbdec2c_9aa8c872",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T06:31:04Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d9c930056f44983c735cb58798bfd98cbac1da6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9eccb7_9c24fdad",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-24T06:31:04Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d9c930056f44983c735cb58798bfd98cbac1da6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
