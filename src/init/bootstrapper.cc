@@ -6278,6 +6278,16 @@ bool Genesis::InstallExtrasBindings() {
   SimpleInstallFunction(isolate(), extras_binding, "trace", Builtin::kTrace, 5,
                         true);
 
+  // binding.GetContinuationPreservedEmbedderData()
+  SimpleInstallFunction(
+      isolate(), extras_binding, "GetContinuationPreservedEmbedderData",
+      Builtin::kGetContinuationPreservedEmbedderData, 0, true);
+
+  // binding.SetContinuationPreservedEmbedderData(value)
+  SimpleInstallFunction(
+      isolate(), extras_binding, "SetContinuationPreservedEmbedderData",
+      Builtin::kSetContinuationPreservedEmbedderData, 1, true);
+
   InitializeConsole(extras_binding);
 
   native_context()->set_extras_binding_object(*extras_binding);
