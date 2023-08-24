@@ -63,6 +63,30 @@
       },
       "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5a8708_e79f8ab4",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-24T12:36:36Z",
+      "side": 1,
+      "message": "we\u0027ve nominally avoided `Isolate::GetCurrent` in favour of passing in `Isolate*` because of some performance concerns, but I actually wouldn\u0027t be able to tell you how reasonable those concerns are.",
+      "parentUuid": "a0e76ddd_3e6cf866",
+      "range": {
+        "startLine": 189,
+        "startChar": 36,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
