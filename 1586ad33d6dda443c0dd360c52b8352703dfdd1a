@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb28e93_6b5da807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-08-24T14:07:38Z",
+      "side": 1,
+      "message": "Hi there, I\u0027ve got some more improvements to ContinuationPreservedEmbedderData that will be a big help to Node.js! (And also Cloudflare as they\u0027re using it for the same purpose.)\n\nI\u0027d appreciate reviews on this and on https://chromium-review.googlesource.com/c/v8/v8/+/4674242. With the two changes we should be able to make AsyncLocalStorage _dramatically_ faster for Node.js! 🎉",
+      "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
