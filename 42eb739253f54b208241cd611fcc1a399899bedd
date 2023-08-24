@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "728963ce_2bbb7e37",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-24T14:12:07Z",
+      "side": 1,
+      "message": "To give an example why this is an issue, the first thing the code write barrier will do is to insert the offset into the OLD_TO_NEW typed remembered set. The TypedSlotSet pointers live in untrusted memory (from the point of view of CFI). An attacker could point the slot set pointer into the middle of an InstructionStream which then gets corrupted. You could then for example overwrite a byte of a relative jump to make the code jump into a constant.",
+      "parentUuid": "c6cc22c2_05856c94",
+      "range": {
+        "startLine": 148,
+        "startChar": 66,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "42eb739253f54b208241cd611fcc1a399899bedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4e3529b_96eb85d6",
         "filename": "src/objects/instruction-stream.h",
         "patchSetId": 10
