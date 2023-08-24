@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c4fde3_1ede8551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-24T13:17:24Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one comment.",
+      "revId": "dbcb5bc9c50f8cc7738ba40de7fdfb441e6584fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14718e2_1d77a221",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-24T13:17:24Z",
+      "side": 1,
+      "message": "We do not need to bailout in this case, we can just return the object unchanged for now.",
+      "range": {
+        "startLine": 1366,
+        "startChar": 6,
+        "endLine": 1366,
+        "endChar": 63
+      },
+      "revId": "dbcb5bc9c50f8cc7738ba40de7fdfb441e6584fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
