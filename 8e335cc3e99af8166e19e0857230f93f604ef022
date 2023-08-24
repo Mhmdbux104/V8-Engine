@@ -71,6 +71,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d090d544_3f8bb732",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9c4075_a94031a4",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bf493b_de497823",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9c4075_a94031a4",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4d51b19_7ee4a9aa",
@@ -108,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26ffa30a_a637a1a5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3846,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "Cool, yes I think that\u0027s already there (in `MarkCompactCollector::StartCompaction`, right?).",
+      "parentUuid": "da97e19a_05858a92",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db422aca_01e539b9",
         "filename": "src/heap/memory-chunk-layout.h",
         "patchSetId": 5
@@ -137,6 +191,24 @@
       "side": 1,
       "message": "If the refs always go through pointer table, we don\u0027t need X_TO_TRUSTED, indeed. However, that will actually impact performance I assume as the remembered set should be faster than the pointer table.",
       "parentUuid": "db422aca_01e539b9",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1326457b_f8132908",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "So the way I imagine it to work is that we\u0027ll have\n* Trusted space -\u003e Trusted space: use regular (fast) tagged/compressed pointers. We\u0027ll need some remembered set for them, but maybe right now they just use the OLD_TO_OLD set, which is probably fine?\n* Untrusted (in-sandbox) spaces -\u003e Trusted space: these must use a pointer table indirection to be secure. I think it\u0027s also a feature that these are slower to access, to incentivise folks not to put too many objects into trusted space. We don\u0027t need remembered sets for these\n* Trusted space -\u003e Untrusted spaces: this is still TBD. Ideally we would not have these at all since they\u0027ll be tricky to get right (you are operating on a trusted object, but then suddenly will access something that is attacker-controlled). If we need them, I\u0027d also slightly prefer going through a table indirection (e.g. to again disincentivise using them), but regular compressed pointers with a different cage base would also work (and then we\u0027d need a new remembered set). I guess we should discuss this again when we get to the point where we\u0027re sure that we\u0027ll need them at all.",
+      "parentUuid": "94d1a36d_6d4a2f67",
       "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

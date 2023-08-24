@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b6c55d_6ea27096",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "Yes definitely. I plan on only moving objects into this space once it\u0027s outside the sandbox (and then moving them one by one). This is just for testing to make sure it works as it is now. I\u0027ve reverted all of these now and moved them to a separate CL (that I\u0027ll probably only use for testing).",
+      "parentUuid": "1cf88ca8_308ef998",
+      "range": {
+        "startLine": 902,
+        "startChar": 26,
+        "endLine": 902,
+        "endChar": 34
+      },
+      "revId": "f1ad10a75a8d53fa78ad890106f09f00dca31e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6127edb5_712a4215",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-24T08:14:16Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 8
+      },
+      "revId": "f1ad10a75a8d53fa78ad890106f09f00dca31e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aafa39e_9f0feb50",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6127edb5_712a4215",
       "range": {
         "startLine": 81,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce32ca6_bb4976b4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12949539_d8b0c252",
+      "range": {
+        "startLine": 2580,
+        "startChar": 5,
+        "endLine": 2580,
+        "endChar": 8
+      },
+      "revId": "f1ad10a75a8d53fa78ad890106f09f00dca31e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f28dda87_ddbc8f69",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-24T08:14:16Z",
       "side": 1,
       "message": "Let\u0027s try to keep it lexical",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "f1ad10a75a8d53fa78ad890106f09f00dca31e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2635148_fea184ba",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f28dda87_ddbc8f69",
       "range": {
         "startLine": 126,
         "startChar": 6,
