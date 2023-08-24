@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc79aea_beab239c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T14:00:51Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org: PTAL.\n@cbruni@chromium.org: Please component-review `d8.cc`.",
+      "revId": "f284e2e0d2463a6adc85d1d9ed75b6645f2c56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "453af051_f3b50c90",
