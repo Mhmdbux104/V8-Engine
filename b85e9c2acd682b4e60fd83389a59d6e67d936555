@@ -16,6 +16,29 @@
       "message": "LGTM wasm/*, I didn\u0027t look at the rest",
       "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7eb4bf_2412a775",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-24T12:20:19Z",
+      "side": 1,
+      "message": "this is kind of a secret hidden penalty for RO objects, which you would normally expect to be faster. Could we in parallel add Isolate-taking APIs that avoid this, and use TryGetIsolate only if no isolate was passed in?\n\nAlternatively, since in practice this is only called when building the template info, i.e. when it\u0027s not read-only, could we assume that we can always `GetIsolateFromHeapObject` and it\u0027s invalid to call TryGetIsolate otherwise? i.e. `GetIsolateAssumeNotReadOnly` or similar.",
+      "range": {
+        "startLine": 189,
+        "startChar": 36,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
