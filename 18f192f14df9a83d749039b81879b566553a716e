@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea07e9d4_00f5e2a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-08-24T18:04:36Z",
+      "side": 1,
+      "message": "The CI is green now that the downstream projects have been updated. Can you take a look again? Thanks.",
+      "revId": "18f192f14df9a83d749039b81879b566553a716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be9285cc_a49aad88",
