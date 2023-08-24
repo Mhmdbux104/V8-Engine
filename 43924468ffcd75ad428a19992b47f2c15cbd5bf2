@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759df082_b79b0c48",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T10:13:57Z",
+      "side": 1,
+      "message": "Nothing changed on this logic (until line 327) except that I added this additional scope.\nIt is needed as creating a `HeapObjectIterator` is not possible when there is still one on the stack as it expects that GC is allowed and sets GC to not be allowed.",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 3
+      },
+      "revId": "43924468ffcd75ad428a19992b47f2c15cbd5bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

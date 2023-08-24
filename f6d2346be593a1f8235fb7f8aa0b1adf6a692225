@@ -50,6 +50,24 @@
       "message": "Please move this entire new block until after SetFunctionsMarkedForManualOptimization below, because:\n\n```\nbool SharedFunctionInfo::CanDiscardCompiled() const {\n#if V8_ENABLE_WEBASSEMBLY\n  if (HasAsmWasmData()) return true;\n#endif  // V8_ENABLE_WEBASSEMBLY\n```\n\n.. now I wonder if that predicate is correct. Wasn\u0027t this exactly the failing case we ran into? Anyways, for future-safety IMO below SetFunctionsMarkedForManualOptimization is still the better location.",
       "revId": "f6d2346be593a1f8235fb7f8aa0b1adf6a692225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19850e6_9c8e65a5",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T10:13:57Z",
+      "side": 1,
+      "message": "Yes, the regression test is the `HasAsmWasmData`. I am not sure about the code in `CanDiscardCompiled` nor about the `clear_recompilable_data` where we seem to accept `HasWasmExportedFunctionData`. From my testing it seems that it is not possible to create a snapshot with either of these. I\u0027d assume that the given code was potentially written based on assumptions, not because it was explicitly tested.\n\nI moved the code below now.",
+      "parentUuid": "361446fc_c417de06",
+      "revId": "f6d2346be593a1f8235fb7f8aa0b1adf6a692225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
