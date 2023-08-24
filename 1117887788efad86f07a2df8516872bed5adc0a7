@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacb12e5_bff8cca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T08:20:50Z",
+      "side": 1,
+      "message": "The general idea of ignoring live ranges used on both predecessors SGTM, but we don\u0027t need a multiset here AFAICT, see comment below.",
+      "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc0dffd_437f4327",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3163,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T08:20:50Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense to me, a TopLevelLiveRange either covers or doesn\u0027t cover a given position (the end of the predecessor block in this case). It can\u0027t cover it multiple times, i.e. its LiveRanges do not overlap.\nI think this should be a regular set backed by a `SmallZoneVector`.",
+      "range": {
+        "startLine": 3163,
+        "startChar": 14,
+        "endLine": 3163,
+        "endChar": 19
+      },
+      "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eef97245_d3cd155c",
@@ -14,6 +54,24 @@
       "writtenOn": "2023-08-22T14:19:21Z",
       "side": 1,
       "message": "This could potentially change the register allocation result: Before, we only compared the number of all uses if *both* left and right predecessor had *zero* register-beneficial uses. Now, we go into this branch also when the number of register-beneficial uses is *equal* between left and right predecessor. I guess this could only improve the generated code, but I didn\u0027t measure.",
+      "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9cb35e_ea8faad2",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T08:20:50Z",
+      "side": 1,
+      "message": "Good point, I agree that this should be at least as good as the previous heuristic in principle.",
+      "parentUuid": "eef97245_d3cd155c",
       "revId": "1117887788efad86f07a2df8516872bed5adc0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
