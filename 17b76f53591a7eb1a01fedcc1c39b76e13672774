@@ -106,6 +106,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cb6e148_7b2f2195",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-24T13:20:51Z",
+      "side": 1,
+      "message": "Some constants are not at the same offset depending on the variant, in particular the result array and the instance.\nMerging them sgtm but in this case we would have to duplicate the diverging constants inside the new class and use the appropriate one depending on the wrapper variant. Something like `BuiltinWasmWrapperConstants::kInstanceParameterOffset` and `BuiltinWasmWrapperConstants::kInstanceSpillOffset`, where we use the former for the regular wrapper and the latter for the stack-switching wrapper.",
+      "parentUuid": "dff47b0b_3083670a",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 33
+      },
+      "revId": "17b76f53591a7eb1a01fedcc1c39b76e13672774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84ac354f_fded1837",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 26
