@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c73b86_325eb6fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-08-24T10:00:28Z",
+      "side": 1,
+      "message": "PTAL. The predictable bot should be green when skipping this. Will add a flake-verifier entry to not loose this from the radar completely.",
+      "revId": "b86ba1277ceec2f1789647051857b729a7b574fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
