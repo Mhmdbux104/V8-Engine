@@ -229,6 +229,24 @@
       "parentUuid": "1326457b_f8132908",
       "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afad3b63_047f9d44",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-24T09:31:45Z",
+      "side": 1,
+      "message": "Thanks! :) Yeah it\u0027s a tricky subject. I think there are some cases where it\u0027ll be possible to move an object into trusted space, or design it in a way that it\u0027s sandbox-compatible. For example, say you needed a specific data structure, and the C++ stdlib has something like that. You could allocate that C++ object in the regular heap and then reference it through a raw pointer from a V8 HeapObject. But this isn\u0027t sandbox-compatible, so you might be tempted to just move the HeapObject into trusted space. But each object in trusted space increases the sandbox attack surface. So I think in this case, it might be better to design the thing so that it uses an equivalent V8 data structure (something that extends HeapObject) instead, and then use regular compressed pointers. This will be both more performant and probably more secure.\nBut you\u0027re right, there are other cases (probably mostly bytecode-like things), where it may not be practical to design them sandbox-compatible. And so they need to live in trusted space, and the (hypothetical) perf penalty is unfortunate.",
+      "parentUuid": "e34aa79f_18614f6e",
+      "revId": "8e335cc3e99af8166e19e0857230f93f604ef022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
