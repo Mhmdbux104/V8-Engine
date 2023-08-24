@@ -29,7 +29,15 @@ class ExplicitTruncationReducer
     // Construct a temporary operation. The operation is needed for generic
     // access to the inputs and the inputs representation.
     using Op = typename opcode_to_operation_map<opcode>::Op;
-    Op* operation = new (temp_operation_storage_.data()) Op(args...);
+    base::SmallVector<std::byte, 256> storage;
+    // Getting the size of the operation to build from {args} is a bit hard
+    // (since OpIndex inputs and member inputs don't count the same: the latter
+    // are inlined in the operation, and the former are stored after it in
+    // memory), so we overallocate by pretenting that the operation has
+    // `sizeof(args)` inputs.
+    storage.resize_no_init(
+        Operation::StorageSlotCount(opcode, sizeof...(args)));
+    Op* operation = new (storage.data()) Op(args...);
 
     base::Vector<const MaybeRegisterRepresentation> reps =
         operation->inputs_rep(inputs_rep_storage_);
@@ -67,11 +75,6 @@ class ExplicitTruncationReducer
  private:
   ZoneVector<MaybeRegisterRepresentation> inputs_rep_storage_{
       Asm().phase_zone()};
-  // TODO: provide some proper max_operation_size.
-  static constexpr size_t max_operation_size =
-      std::numeric_limits<uint16_t>::max() * 4 + 512;
-  ZoneVector<std::byte> temp_operation_storage_{max_operation_size,
-                                                Asm().phase_zone()};
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
