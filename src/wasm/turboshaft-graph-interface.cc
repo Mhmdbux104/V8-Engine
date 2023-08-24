@@ -1362,7 +1362,15 @@ class TurboshaftGraphBuildingInterface {
 
   void RefCast(FullDecoder* decoder, uint32_t ref_index, const Value& object,
                Value* result, bool null_succeeds) {
-    Bailout(decoder);
+    if (v8_flags.experimental_wasm_assume_ref_cast_succeeds) {
+      // TODO(14108): Implement type guards.
+      Forward(decoder, object, result);
+      return;
+    }
+    V<Map> rtt = asm_.RttCanon(instance_node_, ref_index);
+    DCHECK_EQ(result->type.is_nullable(), null_succeeds);
+    compiler::WasmTypeCheckConfig config{object.type, result->type};
+    result->op = asm_.WasmTypeCast(object.op, rtt, config);
   }
 
   // TODO(jkummerow): {type} is redundant.
@@ -1395,74 +1403,74 @@ class TurboshaftGraphBuildingInterface {
   }
 
   void RefIsStruct(FullDecoder* decoder, const Value& object, Value* result) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void RefAsStruct(FullDecoder* decoder, const Value& object, Value* result) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnStruct(FullDecoder* decoder, const Value& object,
                   Value* value_on_branch, uint32_t br_depth,
                   bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnNonStruct(FullDecoder* decoder, const Value& object,
                      Value* value_on_fallthrough, uint32_t br_depth,
                      bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void RefIsArray(FullDecoder* decoder, const Value& object, Value* result) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void RefAsArray(FullDecoder* decoder, const Value& object, Value* result) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnArray(FullDecoder* decoder, const Value& object,
                  Value* value_on_branch, uint32_t br_depth,
                  bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnNonArray(FullDecoder* decoder, const Value& object,
                     Value* value_on_fallthrough, uint32_t br_depth,
                     bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void RefIsI31(FullDecoder* decoder, const Value& object, Value* result) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void RefAsI31(FullDecoder* decoder, const Value& object, Value* result) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnI31(FullDecoder* decoder, const Value& object,
                Value* value_on_branch, uint32_t br_depth, bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnNonI31(FullDecoder* decoder, const Value& object,
                   Value* value_on_fallthrough, uint32_t br_depth,
                   bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnString(FullDecoder* decoder, const Value& object,
                   Value* value_on_branch, uint32_t br_depth,
                   bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void BrOnNonString(FullDecoder* decoder, const Value& object,
                      Value* value_on_fallthrough, uint32_t br_depth,
                      bool null_succeeds) {
-    Bailout(decoder);
+    Bailout(decoder);  // Deprecated: Do not implement!
   }
 
   void StringNewWtf8(FullDecoder* decoder, const MemoryIndexImmediate& memory,
