@@ -130,6 +130,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32219713_916ef6f5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-24T10:18:53Z",
+      "side": 1,
+      "message": "Sure, I added that as a clarification to the todo list. I\u0027d still propose to use these loads already when possible or add a `TODO`, so we decrease chances of missing one of them.",
+      "parentUuid": "9dfa0da2_003da557",
+      "range": {
+        "startLine": 2455,
+        "startChar": 9,
+        "endLine": 2455,
+        "endChar": 21
+      },
+      "revId": "c49ce78123c03bd12f72ed5ebc4cb55356800433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "29190896_2363b72d",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 5
