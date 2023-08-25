@@ -34,6 +34,24 @@
       "parentUuid": "6b9d2fbf_64ffe030",
       "revId": "a0fef38e04581ba5fd98f0d0cd108e32a3ef34b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607e9368_9f25f4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-08-25T09:59:25Z",
+      "side": 1,
+      "message": "Along with exposing CSA builtins, I\u0027ve also added tests for this behaviour in https://chromium-review.googlesource.com/c/v8/v8/+/4809882. They are currently commented out but included with those changes to demonstrate the issue. When that lands I will rebase this and uncomment the tests to show that this fixes the issue.",
+      "parentUuid": "0d03d279_467d88cd",
+      "revId": "a0fef38e04581ba5fd98f0d0cd108e32a3ef34b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
