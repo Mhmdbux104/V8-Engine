@@ -16,6 +16,69 @@
       "message": "Deepti, PTAL.\nDarius, please approve src/compiler.",
       "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5678200d_9f8bcc71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-25T12:07:53Z",
+      "side": 1,
+      "message": "src/compiler LGTM :)",
+      "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45525e62_15366451",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6711,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-25T12:07:53Z",
+      "side": 1,
+      "message": "nit: `all` is repeated twice.",
+      "range": {
+        "startLine": 6711,
+        "startChar": 5,
+        "endLine": 6711,
+        "endChar": 8
+      },
+      "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba669bc_d35afe70",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6713,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-25T12:07:53Z",
+      "side": 1,
+      "message": "nit: typo.",
+      "range": {
+        "startLine": 6713,
+        "startChar": 30,
+        "endLine": 6713,
+        "endChar": 37
+      },
+      "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
