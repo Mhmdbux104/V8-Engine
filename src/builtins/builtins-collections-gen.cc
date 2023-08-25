@@ -657,8 +657,9 @@ TNode<IntPtrT> CollectionsBuiltinsAssembler::CallGetHashRaw(
   TNode<Smi> result = CAST(CallCFunction(function_addr, type_tagged,
                                          std::make_pair(type_ptr, isolate_ptr),
                                          std::make_pair(type_tagged, key)));
+  CSA_DCHECK(this, SmiGreaterThanOrEqual(result, SmiConstant(0)));
 
-  return SmiUntag(result);
+  return PositiveSmiUntag(result);
 }
 
 TNode<IntPtrT> CollectionsBuiltinsAssembler::GetHash(
@@ -1031,7 +1032,7 @@ void CollectionsBuiltinsAssembler::FindOrderedHashTableEntryForSmiKey(
     Label* entry_found, Label* not_found) {
   const TNode<IntPtrT> key_untagged = SmiUntag(smi_key);
   const TNode<IntPtrT> hash =
-      ChangeInt32ToIntPtr(ComputeUnseededHash(key_untagged));
+      Signed(ChangeUint32ToWord(ComputeUnseededHash(key_untagged)));
   CSA_DCHECK(this, IntPtrGreaterThanOrEqual(hash, IntPtrConstant(0)));
   *result = hash;
   FindOrderedHashTableEntry<CollectionType>(
@@ -1109,7 +1110,7 @@ TNode<IntPtrT> CollectionsBuiltinsAssembler::ComputeStringHash(
 
   Label hash_not_computed(this), done(this, &var_result);
   const TNode<IntPtrT> hash =
-      ChangeInt32ToIntPtr(LoadNameHash(string_key, &hash_not_computed));
+      Signed(ChangeUint32ToWord(LoadNameHash(string_key, &hash_not_computed)));
   var_result = hash;
   Goto(&done);
 
@@ -2394,7 +2395,7 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::GetHash(
   CSA_DCHECK(this, Word32BinaryNot(
                        Word32And(LoadSymbolFlags(CAST(key)),
                                  Symbol::IsInPublicSymbolTableBit::kMask)));
-  var_hash = ChangeInt32ToIntPtr(LoadNameHash(CAST(key), nullptr));
+  var_hash = Signed(ChangeUint32ToWord(LoadNameHash(CAST(key), nullptr)));
   Goto(&return_result);
   Bind(&return_result);
   return var_hash.value();
