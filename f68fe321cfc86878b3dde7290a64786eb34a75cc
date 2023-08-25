@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53c5be81_e50c3db0",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-08-25T16:26:39Z",
+      "side": 1,
+      "message": "No, that would be equivalent to:\n```\ndelete result;\nresult \u003d nullptr;\n```\nWe don\u0027t want to reset the unique pointer, we want to reset the snapshot pointer that it contains.",
+      "parentUuid": "d852b38c_40740bc3",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "f68fe321cfc86878b3dde7290a64786eb34a75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85cb33ad_49b9a9f8",
         "filename": "src/profiler/heap-profiler.cc",
         "patchSetId": 1
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7ff81ca_d7238955",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-08-25T16:26:39Z",
+      "side": 1,
+      "message": "This is a unique pointer to a snapshot pointer. This method is indeed the unique owner of the heap-allocated snapshot pointer. It will be freed when the method returns.\n\nWe don\u0027t pass the unique pointer, we create a const reference to it for the lambda, so that it can access the snapshot pointer through it. Also, we don\u0027t return the unique pointer, we return the snapshot pointer contained therein.\n\nI understand that all this may be confusing and I don\u0027t mind changing it. What would you prefer? There used to be a stack-allocated `HeapSnapshot* result` here and we want to move it out of the stack.",
+      "parentUuid": "85cb33ad_49b9a9f8",
+      "revId": "f68fe321cfc86878b3dde7290a64786eb34a75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b26e6393_bff8dfbc",
         "filename": "src/profiler/heap-profiler.cc",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-25T16:09:55Z",
       "side": 1,
       "message": "`result.release()`? This looks like a uaf right now.",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "f68fe321cfc86878b3dde7290a64786eb34a75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172b9f38_1513d8e0",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-08-25T16:26:39Z",
+      "side": 1,
+      "message": "Why UAF? It reads the snapshot pointer (the unique pointer\u0027s contents) one last time, to compute the value to be returned. Then the unique pointer\u0027s destructor will free it.",
+      "parentUuid": "b26e6393_bff8dfbc",
       "range": {
         "startLine": 116,
         "startChar": 10,
