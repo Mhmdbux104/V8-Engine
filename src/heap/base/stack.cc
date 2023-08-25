@@ -162,6 +162,10 @@ void Stack::IteratePointersImpl(const Stack* stack, void* argument,
                          reinterpret_cast<const void* const*>(stack_end),
                          stack->stack_start_, asan_fake_stack);
 
+#ifdef DEBUG
+  ++stack->number_of_iterations_;
+#endif
+
   for (const auto& segment : stack->inactive_stacks_) {
     IteratePointersInStack(visitor, segment.top, segment.start,
                            asan_fake_stack);

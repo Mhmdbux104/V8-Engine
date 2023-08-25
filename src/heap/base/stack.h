@@ -10,6 +10,11 @@
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 
+#ifdef DEBUG
+// For base::hash_range.
+#include "src/base/functional.h"
+#endif
+
 namespace heap::base {
 
 class StackVisitor {
@@ -91,8 +96,32 @@ class V8_EXPORT_PRIVATE Stack final {
                                        const void* stack_end) {
     DCHECK_NULL(stack->stack_marker_);
     stack->stack_marker_ = stack_end;
+    DCHECK_LE(stack->stack_marker_, stack->stack_start_);
+#ifdef DEBUG
+    const std::vector<uintptr_t> stack_contents_before(
+        static_cast<const uintptr_t*>(stack->stack_marker_),
+        static_cast<const uintptr_t*>(stack->stack_start_));
+    size_t hash_before = v8::base::hash_range(
+        static_cast<const uintptr_t*>(stack->stack_marker_),
+        static_cast<const uintptr_t*>(stack->stack_start_));
+    DCHECK_EQ(0, stack->number_of_iterations_);
+#endif
     Callback* callback = static_cast<Callback*>(argument);
     (*callback)();
+#ifdef DEBUG
+    if (stack->number_of_iterations_ > 0) {
+      for (const uintptr_t *
+               p = static_cast<const uintptr_t*>(stack->stack_marker_),
+              *q = &stack_contents_before[0];
+           p < static_cast<const uintptr_t*>(stack->stack_start_); ++p, ++q)
+        DCHECK_EQ(*p, *q);
+      size_t hash_after = v8::base::hash_range(
+          static_cast<const uintptr_t*>(stack->stack_marker_),
+          static_cast<const uintptr_t*>(stack->stack_start_));
+      DCHECK_EQ(hash_after, hash_before);
+    }
+    stack->number_of_iterations_ = 0;
+#endif
     stack->stack_marker_ = nullptr;
   }
 
@@ -101,6 +130,10 @@ class V8_EXPORT_PRIVATE Stack final {
   // Marker that signals end of the interesting stack region in which on-heap
   // pointers can be found.
   const void* stack_marker_ = nullptr;
+
+#ifdef DEBUG
+  mutable int number_of_iterations_ = 0;
+#endif
 
   // Stack segments that may also contain pointers and should be scanned.
   struct StackSegments {
