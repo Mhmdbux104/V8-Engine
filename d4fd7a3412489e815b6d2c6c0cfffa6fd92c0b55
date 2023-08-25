@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653e38c0_aa74fd6d",
+        "filename": "src/codegen/s390/interface-descriptors-s390-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-25T06:35:19Z",
+      "side": 1,
+      "message": "We need one more register for EnumIndex, but it seems that the register count is not enough. How do we make it?",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb14a15_88718cf6",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-25T06:35:19Z",
+      "side": 1,
+      "message": "For GetEnumeratedKeyedProperty, we rely on BytecodeRegisterOptimizer to determine whether the key is coming from enum cache, that is, we check if `each` target\u0027s register and `accumulator register` are in the same equivalent set.\n\nHowever, the equivalent set can be flushed by some bytecode (like a jump). For example if there is a irrelevant branch before the keyed access, then we won\u0027t be able to do this optimization:\n\n```\nfor (var key in obj) {\n  if (...) {}\n  var value \u003d obj[key]; // Can\u0027t be optimized to GetEnumeratedKeyedProperty\n}\n```\n\nIs it safe to keep this information in a broader range or do we have better solutions?",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
