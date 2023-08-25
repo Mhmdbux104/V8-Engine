@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adc52ce_9b96a2e4",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-25T10:29:08Z",
+      "side": 1,
+      "message": "check?",
+      "range": {
+        "startLine": 824,
+        "startChar": 6,
+        "endLine": 824,
+        "endChar": 11
+      },
+      "revId": "9cde6a733fddfd035dd5461e73bc6f19be52435c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
