@@ -27,6 +27,7 @@
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/baseline/liftoff-assembler-defs.h"
+#include "src/wasm/object-access.h"
 #include "src/wasm/wasm-linkage.h"
 #include "src/wasm/wasm-objects.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -3136,6 +3137,154 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
   __ jmp(edi);
 }
 
+// Check that the stack was in the old state (if generated code assertions are
+// enabled), and switch to the new state.
+void SwitchStackState(MacroAssembler* masm, Register jmpbuf,
+                      wasm::JumpBuffer::StackState old_state,
+                      wasm::JumpBuffer::StackState new_state) {
+  if (v8_flags.debug_code) {
+    __ cmp(MemOperand(jmpbuf, wasm::kJmpBufStateOffset), Immediate(old_state));
+    Label ok;
+    __ j(equal, &ok, Label::kNear);
+    __ Trap();
+    __ bind(&ok);
+  }
+  __ mov(MemOperand(jmpbuf, wasm::kJmpBufStateOffset), Immediate(new_state));
+}
+
+void FillJumpBuffer(MacroAssembler* masm, Register jmpbuf, Label* pc) {
+  Register scratch = edx;
+  __ mov(MemOperand(jmpbuf, wasm::kJmpBufSpOffset), esp);
+  __ mov(MemOperand(jmpbuf, wasm::kJmpBufFpOffset), ebp);
+  __ mov(scratch, __ StackLimitAsOperand(StackLimitKind::kRealStackLimit));
+  __ mov(MemOperand(jmpbuf, wasm::kJmpBufStackLimitOffset), scratch);
+  __ Lea(scratch, pc);
+  __ mov(MemOperand(jmpbuf, wasm::kJmpBufPcOffset), scratch);
+}
+
+void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf, bool load_pc) {
+  __ mov(esp, MemOperand(jmpbuf, wasm::kJmpBufSpOffset));
+  __ mov(ebp, MemOperand(jmpbuf, wasm::kJmpBufFpOffset));
+  SwitchStackState(masm, jmpbuf, wasm::JumpBuffer::Inactive,
+                   wasm::JumpBuffer::Active);
+  if (load_pc) {
+    __ jmp(MemOperand(jmpbuf, wasm::kJmpBufPcOffset));
+  }
+  // The stack limit is set separately under the ExecutionAccess lock.
+}
+
+void SaveState(MacroAssembler* masm, Register active_continuation, Register tmp,
+               Label* suspend) {
+  Register jmpbuf = tmp;
+  __ mov(jmpbuf, FieldOperand(active_continuation,
+                              WasmContinuationObject::kJmpbufOffset));
+  FillJumpBuffer(masm, jmpbuf, suspend);
+}
+
+// Returns the new suspender in eax.
+void AllocateSuspender(MacroAssembler* masm, Register function_data,
+                       Register wasm_instance) {
+  MemOperand GCScanSlotPlace =
+      MemOperand(ebp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
+  __ Move(GCScanSlotPlace, Immediate(2));
+  __ Push(wasm_instance);
+  __ Push(function_data);
+  __ mov(
+      kContextRegister,
+      MemOperand(wasm_instance, wasm::ObjectAccess::ToTagged(
+                                    WasmInstanceObject::kNativeContextOffset)));
+  __ CallRuntime(Runtime::kWasmAllocateSuspender);
+  __ Pop(function_data);
+  __ Pop(wasm_instance);
+  static_assert(kReturnRegister0 == eax);
+}
+
+void LoadTargetJumpBuffer(MacroAssembler* masm, Register target_continuation) {
+  Register target_jmpbuf = target_continuation;
+  __ mov(target_jmpbuf, FieldOperand(target_continuation,
+                                     WasmContinuationObject::kJmpbufOffset));
+  MemOperand GCScanSlotPlace =
+      MemOperand(ebp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
+  __ Move(GCScanSlotPlace, Immediate(0));
+  // Switch stack!
+  LoadJumpBuffer(masm, target_jmpbuf, false);
+}
+
+void SyncStackLimit(MacroAssembler* masm, const Register& keep1,
+                    const Register& keep2 = no_reg) {
+  using ER = ExternalReference;
+  __ Push(keep1);
+  if (keep2 != no_reg) {
+    __ Push(keep2);
+  }
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ PrepareCallCFunction(1, eax);
+    __ Move(esi, masm->ExternalReferenceAddressAsOperand(
+                     ER::isolate_address(masm->isolate())));
+    __ mov(Operand(esp, 0 * kSystemPointerSize), esi);
+    __ CallCFunction(ER::wasm_sync_stack_limit(), 1);
+  }
+  if (keep2 != no_reg) {
+    __ Pop(keep2);
+  }
+  __ Pop(keep1);
+}
+
+void ReloadParentContinuation(MacroAssembler* masm, Register promise,
+                              Register tmp) {
+  Register active_continuation = tmp;
+  __ LoadRoot(active_continuation, RootIndex::kActiveContinuation);
+
+  // We don't need to save the full register state since we are switching out of
+  // this stack for the last time. Mark the stack as retired.
+  Register jmpbuf = eax;
+  __ mov(jmpbuf, FieldOperand(active_continuation,
+                              WasmContinuationObject::kJmpbufOffset));
+  SwitchStackState(masm, jmpbuf, wasm::JumpBuffer::Active,
+                   wasm::JumpBuffer::Retired);
+
+  Register parent = active_continuation;
+  __ mov(parent, FieldOperand(active_continuation,
+                              WasmContinuationObject::kParentOffset));
+
+  // Update active continuation root.
+  __ mov(masm->RootAsOperand(RootIndex::kActiveContinuation), parent);
+  jmpbuf = parent;
+  __ mov(jmpbuf, FieldOperand(parent, WasmContinuationObject::kJmpbufOffset));
+
+  // Switch stack!
+  LoadJumpBuffer(masm, jmpbuf, false);
+  SyncStackLimit(masm, promise);
+}
+
+void RestoreParentSuspender(MacroAssembler* masm, Register tmp1,
+                            Register tmp2) {
+  Register suspender = tmp1;
+  __ LoadRoot(suspender, RootIndex::kActiveSuspender);
+  __ mov(FieldOperand(suspender, WasmSuspenderObject::kStateOffset),
+         Immediate(Smi::FromInt(WasmSuspenderObject::kInactive)));
+  __ Move(suspender,
+          FieldOperand(suspender, WasmSuspenderObject::kParentOffset));
+  __ CompareRoot(suspender, RootIndex::kUndefinedValue);
+  Label undefined;
+  __ j(equal, &undefined, Label::kNear);
+#ifdef DEBUG
+  // Check that the parent suspender is active.
+  Label parent_inactive;
+  Register state = tmp2;
+  __ Move(state, FieldOperand(suspender, WasmSuspenderObject::kStateOffset));
+  __ SmiCompare(state, Smi::FromInt(WasmSuspenderObject::kActive));
+  __ j(equal, &parent_inactive, Label::kNear);
+  __ Trap();
+  __ bind(&parent_inactive);
+#endif
+  __ Move(FieldOperand(suspender, WasmSuspenderObject::kStateOffset),
+          Immediate(Smi::FromInt(WasmSuspenderObject::kActive)));
+  __ bind(&undefined);
+  __ mov(masm->RootAsOperand(RootIndex::kActiveSuspender), suspender);
+}
+
 void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
   HardAbortScope hard_abort(masm);  // Avoid calls to Abort.
   {
@@ -3343,18 +3492,245 @@ void Builtins::Generate_WasmToJsWrapperAsm(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
-  // TODO(v8:12191): Implement for this platform.
+  // Set up the stackframe.
+  __ EnterFrame(StackFrame::STACK_SWITCH);
+
+  Register suspender = eax;
+  Register scratch = ebx;
+
+  __ sub(esp, Immediate(-(BuiltinWasmWrapperConstants::kGCScanSlotCountOffset -
+                          TypedFrameConstants::kFixedFrameSizeFromFp)));
+
+  // Set a sentinel value for the spill slots visited by the GC.
+  __ LoadRoot(scratch, RootIndex::kUndefinedValue);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kSuspenderOffset),
+         scratch);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kFunctionDataOffset),
+         scratch);
+
+  // -------------------------------------------
+  // Save current state in active jump buffer.
+  // -------------------------------------------
+  Label resume;
+  Register continuation = ecx;
+  __ LoadRoot(continuation, RootIndex::kActiveContinuation);
+  Register jmpbuf = edx;
+  __ mov(jmpbuf,
+         FieldOperand(continuation, WasmContinuationObject::kJmpbufOffset));
+  FillJumpBuffer(masm, jmpbuf, &resume);
+  SwitchStackState(masm, jmpbuf, wasm::JumpBuffer::Active,
+                   wasm::JumpBuffer::Inactive);
+  __ Move(FieldOperand(suspender, WasmSuspenderObject::kStateOffset),
+          Immediate(Smi::FromInt(WasmSuspenderObject::kSuspended)));
+  jmpbuf = no_reg;
+  // live: [eax, ebx, ecx]
+
+  Register suspender_continuation = edx;
+  __ mov(suspender_continuation,
+         FieldOperand(suspender, WasmSuspenderObject::kContinuationOffset));
+#ifdef DEBUG
+  // -------------------------------------------
+  // Check that the suspender's continuation is the active continuation.
+  // -------------------------------------------
+  // TODO(thibaudm): Once we add core stack-switching instructions, this check
+  // will not hold anymore: it's possible that the active continuation changed
+  // (due to an internal switch), so we have to update the suspender.
+  __ cmp(suspender_continuation, continuation);
+  Label ok;
+  __ j(equal, &ok);
   __ Trap();
+  __ bind(&ok);
+#endif
+
+  // -------------------------------------------
+  // Update roots.
+  // -------------------------------------------
+  Register caller = ecx;
+  __ Move(caller, FieldOperand(suspender_continuation,
+                               WasmContinuationObject::kParentOffset));
+  __ mov(masm->RootAsOperand(RootIndex::kActiveContinuation), caller);
+  Register parent = edx;
+  __ Move(parent, FieldOperand(suspender, WasmSuspenderObject::kParentOffset));
+  __ mov(masm->RootAsOperand(RootIndex::kActiveSuspender), parent);
+  parent = no_reg;
+  // live: [eax, ecx]
+
+  // -------------------------------------------
+  // Load jump buffer.
+  // -------------------------------------------
+  MemOperand GCScanSlotPlace =
+      MemOperand(ebp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
+  __ Move(GCScanSlotPlace, Immediate(2));
+  SyncStackLimit(masm, caller, suspender);
+  jmpbuf = caller;
+  __ mov(jmpbuf, FieldOperand(caller, WasmContinuationObject::kJmpbufOffset));
+
+  caller = no_reg;
+  __ Move(kReturnRegister0,
+          FieldOperand(suspender, WasmSuspenderObject::kPromiseOffset));
+  __ Move(GCScanSlotPlace, Immediate(0));
+  LoadJumpBuffer(masm, jmpbuf, true);
+  __ Trap();
+  __ bind(&resume);
+  __ LeaveFrame(StackFrame::STACK_SWITCH);
+  __ ret(0);
 }
 
-void Builtins::Generate_WasmResume(MacroAssembler* masm) {
-  // TODO(v8:12191): Implement for this platform.
+namespace {
+// Resume the suspender stored in the closure. We generate two variants of this
+// builtin: the onFulfilled variant resumes execution at the saved PC and
+// forwards the value, the onRejected variant throws the value.
+
+void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
+  __ EnterFrame(StackFrame::STACK_SWITCH);
+
+  Register param_count = eax;
+  __ dec(param_count);                     // Exclude receiver.
+  Register closure = kJSFunctionRegister;  // rdi
+
+  // These slots are not used in this builtin. But when we return from the
+  // resumed continuation, we return to the GenericJSToWasmWrapper code, which
+  // expects these slots to be set.
+  constexpr int kInParamCountOffset =
+      BuiltinWasmWrapperConstants::kInParamCountOffset;
+  constexpr int kParamCountOffset =
+      BuiltinWasmWrapperConstants::kParamCountOffset;
+  __ sub(esp, Immediate(5 * kSystemPointerSize));
+  __ mov(MemOperand(ebp, kParamCountOffset), param_count);
+  __ mov(MemOperand(ebp, kInParamCountOffset), param_count);
+  // Set a sentinel value for the spill slots visited by the GC.
+  Register scratch = eax;
+  __ LoadRoot(scratch, RootIndex::kUndefinedValue);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kSuspenderOffset),
+         scratch);
+  __ mov(MemOperand(ebp, BuiltinWasmWrapperConstants::kFunctionDataOffset),
+         scratch);
+  scratch = no_reg;
+
+  param_count = no_reg;
+
+  // -------------------------------------------
+  // Load suspender from closure.
+  // -------------------------------------------
+  Register sfi = closure;
+  __ Move(
+      sfi,
+      MemOperand(
+          closure,
+          wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction()));
+  Register function_data = sfi;
+  __ Move(function_data,
+          FieldOperand(sfi, SharedFunctionInfo::kFunctionDataOffset));
+  // The write barrier uses a fixed register for the host object (edi). The next
+  // barrier is on the suspender, so load it in edi directly.
+  Register suspender = edi;
+  __ Move(suspender,
+          FieldOperand(function_data, WasmResumeData::kSuspenderOffset));
+  // Check the suspender state.
+  Label suspender_is_suspended;
+  Register state = edx;
+  __ Move(state, FieldOperand(suspender, WasmSuspenderObject::kStateOffset));
+  __ SmiCompare(state, Smi::FromInt(WasmSuspenderObject::kSuspended));
+  __ j(equal, &suspender_is_suspended);
+  __ Trap();  // TODO(thibaudm): Throw a wasm trap.
+  closure = no_reg;
+  sfi = no_reg;
+  state = no_reg;
+
+  __ bind(&suspender_is_suspended);
+  // -------------------------------------------
+  // Save current state.
+  // -------------------------------------------
+  Label suspend;
+  Register active_continuation = edx;
+  __ LoadRoot(active_continuation, RootIndex::kActiveContinuation);
+  Register current_jmpbuf = eax;
+  __ mov(current_jmpbuf, FieldOperand(active_continuation,
+                                      WasmContinuationObject::kJmpbufOffset));
+  FillJumpBuffer(masm, current_jmpbuf, &suspend);
+  SwitchStackState(masm, current_jmpbuf, wasm::JumpBuffer::Active,
+                   wasm::JumpBuffer::Inactive);
+  current_jmpbuf = no_reg;
+
+  // -------------------------------------------
+  // Set the suspender and continuation parents and update the roots
+  // -------------------------------------------
+  Register active_suspender = ebx;
+  Register slot_address = WriteBarrierDescriptor::SlotAddressRegister();
+  // Check that the fixed register isn't one that is already in use.
+  DCHECK(slot_address != active_suspender && slot_address != suspender &&
+         active_suspender != suspender);
+  __ LoadRoot(active_suspender, RootIndex::kActiveSuspender);
+  __ mov(FieldOperand(suspender, WasmSuspenderObject::kParentOffset),
+         active_suspender);
+  __ RecordWriteField(suspender, WasmSuspenderObject::kParentOffset,
+                      active_suspender, slot_address, SaveFPRegsMode::kIgnore);
+
+  __ mov(FieldOperand(suspender, WasmSuspenderObject::kStateOffset),
+         Immediate(Smi::FromInt(WasmSuspenderObject::kActive)));
+  active_suspender = no_reg;
+
+  Register target_continuation = edi;
+
+  __ Move(target_continuation,
+          FieldOperand(suspender, WasmSuspenderObject::kContinuationOffset));
+
+  __ mov(suspender, target_continuation);
+  target_continuation = suspender;
+  suspender = no_reg;
+
+  __ mov(
+      FieldOperand(target_continuation, WasmContinuationObject::kParentOffset),
+      active_continuation);
+  __ RecordWriteField(
+      target_continuation, WasmContinuationObject::kParentOffset,
+      active_continuation, slot_address, SaveFPRegsMode::kIgnore);
+  active_continuation = no_reg;
+  __ mov(masm->RootAsOperand(RootIndex::kActiveContinuation),
+         target_continuation);
+
+  SyncStackLimit(masm, target_continuation);
+
+  // -------------------------------------------
+  // Load state from target jmpbuf (longjmp).
+  // -------------------------------------------
+  Register target_jmpbuf = ebx;
+  __ mov(target_jmpbuf, FieldOperand(target_continuation,
+                                     WasmContinuationObject::kJmpbufOffset));
+  // Move resolved value to return register.
+  __ Move(kReturnRegister0, Operand(ebp, 3 * kSystemPointerSize));
+
+  MemOperand GCScanSlotPlace =
+      MemOperand(ebp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
+
+  __ Move(GCScanSlotPlace, Immediate(0));
+  if (on_resume == wasm::OnResume::kThrow) {
+    // Switch to the continuation's stack without restoring the PC.
+    LoadJumpBuffer(masm, target_jmpbuf, false);
+    // Pop this frame now. The unwinder expects that the first STACK_SWITCH
+    // frame is the outermost one.
+    __ LeaveFrame(StackFrame::STACK_SWITCH);
+    // Forward the onRejected value to kThrow.
+    __ Push(kReturnRegister0);
+    __ CallRuntime(Runtime::kThrow);
+  } else {
+    // Resume the continuation normally.
+    LoadJumpBuffer(masm, target_jmpbuf, true);
+  }
   __ Trap();
+  __ bind(&suspend);
+  __ LeaveFrame(StackFrame::STACK_SWITCH);
+  // Pop receiver + parameter.
+  __ ret(2 * kSystemPointerSize);
+}
+}  // namespace
+
+void Builtins::Generate_WasmResume(MacroAssembler* masm) {
+  Generate_WasmResumeHelper(masm, wasm::OnResume::kContinue);
 }
 
 void Builtins::Generate_WasmReject(MacroAssembler* masm) {
-  // TODO(v8:12191): Implement for this platform.
-  __ Trap();
+  Generate_WasmResumeHelper(masm, wasm::OnResume::kThrow);
 }
 
 void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {

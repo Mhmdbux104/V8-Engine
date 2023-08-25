@@ -879,6 +879,13 @@ void MacroAssembler::AssertSmi(Register object) {
   }
 }
 
+void MacroAssembler::AssertSmi(Operand object) {
+  if (!v8_flags.debug_code) return;
+  ASM_CODE_COMMENT(this);
+  test(object, Immediate(kSmiTagMask));
+  Check(equal, AbortReason::kOperandIsNotASmi);
+}
+
 void MacroAssembler::AssertConstructor(Register object) {
   if (v8_flags.debug_code) {
     ASM_CODE_COMMENT(this);
@@ -1308,6 +1315,21 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& ext,
   Handle<Code> code =
       CodeFactory::CEntry(isolate(), 1, ArgvMode::kStack, builtin_exit_frame);
   Jump(code, RelocInfo::CODE_TARGET);
+}
+
+Operand MacroAssembler::StackLimitAsOperand(StackLimitKind kind) {
+  DCHECK(root_array_available());
+  Isolate* isolate = this->isolate();
+  ExternalReference limit =
+      kind == StackLimitKind::kRealStackLimit
+          ? ExternalReference::address_of_real_jslimit(isolate)
+          : ExternalReference::address_of_jslimit(isolate);
+  DCHECK(MacroAssembler::IsAddressableThroughRootRegister(isolate, limit));
+
+  intptr_t offset =
+      MacroAssembler::RootRegisterOffsetForExternalReference(isolate, limit);
+  CHECK(is_int32(offset));
+  return Operand(kRootRegister, static_cast<int32_t>(offset));
 }
 
 void MacroAssembler::CompareStackLimit(Register with, StackLimitKind kind) {
@@ -2112,6 +2134,26 @@ void MacroAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
   jmp(code_object, rmode);
 }
 
+void MacroAssembler::Lea(Register dst, Label* lbl) {
+  // An lea of a label becomes the following:
+  //     call $0
+  //     pop dst
+  // $1: add dst,#10
+  //     lea dst, dst[Label]
+  // The use of the special call allows us to read
+  // the ip from the stack. We have a call/ret to avoid
+  // polluting the RAS.
+  // The magic number 10 is the difference between the
+  // value of PC we obtain, from that what we need
+  // which is actually inside the the lea instruction itself
+  Label zero;
+  call(&zero);  // should be 0xe8, 0, 0, 0, 0
+  bind(&zero);
+  pop(dst);                 // should be 58 (depending on the dst reg)
+  add(dst, Immediate(10));  // distance to displacement in next instruction
+  lea(dst, dst, lbl);       // should be 8d, 80, uu zz yy xx (if dst=eax)
+}
+
 void MacroAssembler::CheckPageFlag(Register object, Register scratch, int mask,
                                    Condition cc, Label* condition_met,
                                    Label::Distance condition_met_distance) {
@@ -2319,6 +2361,43 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
     __ mov(return_value, saved_result);
     __ jmp(&leave_exit_frame);
   }
+}
+
+// SMI related operations
+
+void MacroAssembler::Cmp(Register dst, Smi src) {
+  if (src.value() == 0) {
+    test(dst, dst);
+  } else if (COMPRESS_POINTERS_BOOL) {
+    cmp(dst, Immediate(src));
+  } else {
+    DCHECK_NE(dst, eax);
+    Move(eax, Immediate(src));
+    cmp(dst, eax);
+  }
+}
+
+void MacroAssembler::SmiCompare(Register smi1, Register smi2) {
+  AssertSmi(smi1);
+  AssertSmi(smi2);
+  cmp(smi1, smi2);
+}
+
+void MacroAssembler::SmiCompare(Register dst, Smi src) {
+  AssertSmi(dst);
+  Cmp(dst, src);
+}
+
+void MacroAssembler::SmiCompare(Register dst, Operand src) {
+  AssertSmi(dst);
+  AssertSmi(src);
+  cmp(dst, src);
+}
+
+void MacroAssembler::SmiCompare(Operand dst, Register src) {
+  AssertSmi(dst);
+  AssertSmi(src);
+  cmp(dst, src);
 }
 
 }  // namespace internal

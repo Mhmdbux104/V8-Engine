@@ -314,6 +314,7 @@ class RelocInfo {
   // this relocation applies to;
   // can only be called if IsCodeTarget(rmode_)
   V8_INLINE Address target_address();
+
   // Cage base value is used for decompressing compressed embedded references.
   V8_INLINE HeapObject target_object(PtrComprCageBase cage_base);
 
