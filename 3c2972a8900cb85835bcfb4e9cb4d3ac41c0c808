@@ -34,6 +34,24 @@
       "parentUuid": "e0f9e1f2_1f6ab5e2",
       "revId": "3c2972a8900cb85835bcfb4e9cb4d3ac41c0c808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8077fc3_82044924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-25T14:02:13Z",
+      "side": 1,
+      "message": "Yes, the js repro sounds good (an example of a previous typer bug, although you probably don\u0027t need it: https://crrev.com/c/4645089) :)",
+      "parentUuid": "d5ad6596_444e444d",
+      "revId": "3c2972a8900cb85835bcfb4e9cb4d3ac41c0c808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
