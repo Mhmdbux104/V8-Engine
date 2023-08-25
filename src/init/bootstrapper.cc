@@ -5012,6 +5012,24 @@ void Genesis::InitializeGlobal_harmony_weak_refs_with_cleanup_some() {
 
 void Genesis::InitializeGlobal_harmony_array_from_async() {
   if (!v8_flags.harmony_array_from_async) return;
+
+  Handle<JSObject> array_function(native_context()->array_function(),
+                                  isolate());
+
+  Handle<JSObject> global(native_context()->global_object(), isolate());
+
+  // Handle<JSFunction> array_function = InstallFunction(
+  //       isolate(), global, "Array", JS_ARRAY_TYPE, JSArray::kHeaderSize, 0,
+  //       isolate()->initial_object_prototype(), Builtin::kArrayConstructor);
+  //   array_function->shared().DontAdaptArguments();
+
+  SimpleInstallFunction(isolate(), array_function, "fromAsync",
+                        Builtin::kArrayFromAsync, 1, false);
+
+  // Handle<JSFunction> from_async = InstallFunctionWithBuiltinId(
+  //       isolate(), array_function, "fromAsync", Builtin::kArrayFromAsync, 1,
+  //       false);
+  //   native_context()->set_from_async(*from_async);
 }
 
 void Genesis::InitializeGlobal_regexp_linear_flag() {
