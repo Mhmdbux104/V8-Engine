@@ -219,7 +219,7 @@ void HeapBase::ResetRememberedSet() {
 
 void HeapBase::Terminate() {
   DCHECK(!IsMarking());
-  CHECK(!in_disallow_gc_scope());
+  CHECK(IsGCAllowed());
 
   sweeper().FinishIfRunning();
 
@@ -325,6 +325,12 @@ void HeapBase::UnregisterMoveListener(MoveListener* listener) {
   auto it =
       std::remove(move_listeners_.begin(), move_listeners_.end(), listener);
   move_listeners_.erase(it, move_listeners_.end());
+}
+
+bool HeapBase::IsGCAllowed() const {
+  // GC is prohibited in a GC forbidden scope, or when currently sweeping an
+  // object.
+  return !sweeper().IsSweepingOnMutatorThread() && !in_no_gc_scope();
 }
 
 ClassNameAsHeapObjectNameScope::ClassNameAsHeapObjectNameScope(HeapBase& heap)
