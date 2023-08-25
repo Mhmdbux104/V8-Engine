@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52a572d_3803d4ae",
+        "filename": "src/objects/indirectly-referenceable-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-25T13:31:17Z",
+      "side": 1,
+      "message": "I couldn\u0027t really come up with a better name here...\nI initially wanted to use `TrustedObject`, but that\u0027s not accurate because trusted objects are simply those allocated in a trusted space. We can (and most likely will) have other objects located there, not just those that have an indirect pointer table entry.\nIt could also be `IndirectlyReferencedObject` (instead of \"...Referenceable...\"), but that\u0027s strictly speaking also not always true (although it probably will be true in our use cases), since another trusted object could refer to this object through a direct pointer.",
+      "revId": "90ea6c0b1992579edf2910906d174169bb0c13f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732d0535_e35ce205",
+        "filename": "src/objects/indirectly-referenceable-object.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-25T13:31:17Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about the name of this field, so happy to give it a different name. This is simply the one from the design doc: https://docs.google.com/document/d/1IrvzL4uX_Zv0k2Iakdp_q_z33bj-qlYF5IesGpXW0fM/edit?usp\u003dsharing\nIt\u0027s essentially a pointer that points back at the object, so \"self\" felt appropriate, but we could also call it something like `indirect_pointer_table_entry`.",
+      "revId": "90ea6c0b1992579edf2910906d174169bb0c13f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
