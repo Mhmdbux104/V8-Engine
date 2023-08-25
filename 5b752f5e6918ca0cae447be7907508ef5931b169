@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f8c335_3d50a9ad",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6370,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-25T11:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb57ebf5_d7cab30b",
+      "range": {
+        "startLine": 6370,
+        "startChar": 6,
+        "endLine": 6370,
+        "endChar": 7
+      },
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e83b048_a264db43",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bd551c_c0af4d2e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6387,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-25T11:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e83b048_a264db43",
+      "range": {
+        "startLine": 6386,
+        "startChar": 22,
+        "endLine": 6387,
+        "endChar": 77
+      },
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cced0ec1_7f970728",
@@ -84,6 +132,24 @@
       "writtenOn": "2023-08-07T14:25:05Z",
       "side": 1,
       "message": "Checking the input reps is done automatically using `inputs_rep`, so we can drop it here.",
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa5851a_41cbcbdf",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6400,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-25T11:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cced0ec1_7f970728",
       "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +189,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c35ca2e_7b715957",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6403,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-25T11:18:03Z",
+      "side": 1,
+      "message": "Given the presence of memory64 these operations have to use `PointerSized` operands. During graph generation we make sure to transform either i32 or i64 operands to `PointerSized`.",
+      "parentUuid": "7b71694e_07234a62",
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e1ed8de_eb5265b5",
@@ -136,6 +220,30 @@
       "writtenOn": "2023-08-07T14:25:05Z",
       "side": 1,
       "message": "Why not place the offset in the offset parameter? We might need to use a bigger type for `Simd128LaneMemory::offset` then, but I guess that\u0027s worth it?",
+      "range": {
+        "startLine": 644,
+        "startChar": 49,
+        "endLine": 644,
+        "endChar": 59
+      },
+      "revId": "5b752f5e6918ca0cae447be7907508ef5931b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "304b9c33_1ff56e0b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-25T11:18:03Z",
+      "side": 1,
+      "message": "Let\u0027s leave this for future work along with linear memory operations.",
+      "parentUuid": "4e1ed8de_eb5265b5",
       "range": {
         "startLine": 644,
         "startChar": 49,
