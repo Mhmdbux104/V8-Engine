@@ -84,23 +84,27 @@ v8::EmbedderGraph::Node::Detachedness HeapProfiler::GetDetachedness(
 HeapSnapshot* HeapProfiler::TakeSnapshot(
     const v8::HeapProfiler::HeapSnapshotOptions options) {
   is_taking_snapshot_ = true;
-  HeapSnapshot* result =
-      new HeapSnapshot(this, options.snapshot_mode, options.numerics_mode);
-  {
+  const auto result = std::make_unique<HeapSnapshot*>(
+      new HeapSnapshot(this, options.snapshot_mode, options.numerics_mode));
+
+  // We need a stack marker here to allow deterministic passes over the stack.
+  // The garbage collection and the filling of references in GenerateSnapshot
+  // should scan the same part of the stack.
+  heap()->stack().SetMarkerIfNeededAndCallback([this, &options, &result]() {
     base::Optional<CppClassNamesAsHeapObjectNameScope> use_cpp_class_name;
-    if (result->expose_internals() && heap()->cpp_heap())
+    if ((*result)->expose_internals() && heap()->cpp_heap())
       use_cpp_class_name.emplace(heap()->cpp_heap());
 
-    HeapSnapshotGenerator generator(result, options.control,
+    HeapSnapshotGenerator generator(*result, options.control,
                                     options.global_object_name_resolver, heap(),
                                     options.stack_state);
     if (!generator.GenerateSnapshot()) {
-      delete result;
-      result = nullptr;
+      delete *result;
+      *result = nullptr;
     } else {
-      snapshots_.emplace_back(result);
+      snapshots_.emplace_back(*result);
     }
-  }
+  });
   ids_->RemoveDeadEntries();
   if (native_move_listener_) {
     native_move_listener_->StartListening();
@@ -109,7 +113,7 @@ HeapSnapshot* HeapProfiler::TakeSnapshot(
   heap()->isolate()->UpdateLogObjectRelocation();
   is_taking_snapshot_ = false;
 
-  return result;
+  return *result;
 }
 
 bool HeapProfiler::StartSamplingHeapProfiler(
