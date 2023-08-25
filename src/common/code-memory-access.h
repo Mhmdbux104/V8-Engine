@@ -164,15 +164,21 @@ class V8_EXPORT ThreadIsolation {
   // if Enabled() is true.
   V8_NODISCARD static bool MakeExecutable(Address address, size_t size);
 
+  // We can run into lock contention issues if we register lots of small
+  // functions in parallel on the same JitPage.
+  // Giving this hint allows us to split up out this section into a separately
+  // tracked JitPage to avoid the contention.
+  static void BulkRegistrationHint(size_t count, Address start,
+                                   size_t total_size);
+  // TODO(sroettger): another hint to merge them together again?
+
   class WritableJitAllocation;
+  static WritableJitAllocation RegisterJitAllocation(Address obj, size_t size);
   // Register a new InstructionStream allocation for tracking and return a
   // writable reference to it. All writes should go through the returned
   // WritableJitAllocation object.
   static WritableJitAllocation RegisterInstructionStreamAllocation(Address addr,
                                                                    size_t size);
-  // Register multiple consecutive allocations together.
-  static void RegisterJitAllocations(Address start,
-                                     const std::vector<size_t>& sizes);
   static void UnregisterInstructionStreamsInPageExcept(
       MemoryChunk* chunk, const std::vector<Address>& keep);
   static void RegisterWasmAllocation(Address addr, size_t size);
@@ -374,9 +380,8 @@ class V8_EXPORT ThreadIsolation {
   template <typename T>
   static void Delete(T* ptr);
 
-  static void RegisterJitAllocation(Address obj, size_t size);
-
   static JitPageReference LookupJitPage(Address addr, size_t size);
+  static JitPageReference LookupJitPageLocked(Address addr, size_t size);
   static base::Optional<JitPageReference> TryLookupJitPage(Address addr,
                                                            size_t size);
   // The caller needs to hold a lock of the jit_pages_mutex_
