@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e740142_d357f069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-25T07:44:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6f525a_a681b5a8",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2951,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-25T07:44:09Z",
+      "side": 1,
+      "message": "nit: Rename to e.g. `zero` (same on other archs).",
+      "range": {
+        "startLine": 2951,
+        "startChar": 10,
+        "endLine": 2951,
+        "endChar": 19
+      },
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e593475_e53f8b7b",
