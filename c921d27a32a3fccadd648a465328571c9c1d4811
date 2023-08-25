@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "656f04d3_508da209",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-08-25T10:03:36Z",
+      "side": 1,
+      "message": "Fixed in a more general way. The repetition was feeling stupid.",
+      "parentUuid": "e61ff956_590d342a",
+      "range": {
+        "startLine": 818,
+        "startChar": 18,
+        "endLine": 818,
+        "endChar": 22
+      },
+      "revId": "c921d27a32a3fccadd648a465328571c9c1d4811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3376852_140c54ff",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-25T08:03:26Z",
       "side": 1,
       "message": "... then you don\u0027t have to filter here.",
+      "range": {
+        "startLine": 843,
+        "startChar": 3,
+        "endLine": 843,
+        "endChar": 39
+      },
+      "revId": "c921d27a32a3fccadd648a465328571c9c1d4811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3408c3_824b550f",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-08-25T10:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3376852_140c54ff",
       "range": {
         "startLine": 843,
         "startChar": 3,
