@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e45791e_0750e7b3",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-08-25T16:01:05Z",
+      "side": 1,
+      "message": "This reverts `HeapSnapshotGenerator::GenerateSnapshot` to how it was before https://crrev.com/c/4804204.",
+      "range": {
+        "startLine": 2884,
+        "startChar": 2,
+        "endLine": 2914,
+        "endChar": 38
+      },
+      "revId": "f68fe321cfc86878b3dde7290a64786eb34a75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
