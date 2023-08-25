@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f609850f_544b11be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-25T15:57:10Z",
+      "side": 1,
+      "message": "nit: `after`",
+      "range": {
+        "startLine": 22,
+        "startChar": 42,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "c4ecea8cf2d169c8697c329d2bb93822ee563658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "18e6a630_010d9907",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-08-25T12:24:17Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "c4ecea8cf2d169c8697c329d2bb93822ee563658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb430d3_78aa308e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-25T15:57:10Z",
+      "side": 1,
+      "message": "Beautiful! LGTM with a nit.",
       "revId": "c4ecea8cf2d169c8697c329d2bb93822ee563658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
