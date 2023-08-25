@@ -673,6 +673,14 @@ assert(!v8_enable_sandbox || v8_enable_pointer_compression_shared_cage,
 assert(!v8_enable_sandbox || v8_enable_external_code_space,
        "The sandbox requires the external code space")
 
+# With hardened/safe libc++, it is safe to store for example indices into
+# common libc++ objects (e.g. vectors) inside the V8 sandbox since any
+# out-of-bounds access (due to a corrupted index, for example) will be detected
+# and lead to a safe crash. Therefore, as long as we have such indices, we
+# should always enable the "safe" libc++ mode as well.
+assert(!v8_enable_sandbox || use_safe_libcxx,
+       "The sandbox requires a hardened libc++ build")
+
 assert(!v8_code_pointer_sandboxing || v8_enable_sandbox,
        "Code pointer sandboxing requires the sandbox")
 
