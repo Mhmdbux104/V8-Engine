@@ -16,6 +16,46 @@
       "message": "Hi Thibaud, PTAL, Thanks!",
       "revId": "eede7402b0a670a332bc818dbf640f75bbb7a209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7aba6d5_d4cd90c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-25T09:31:37Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "eede7402b0a670a332bc818dbf640f75bbb7a209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ede6333_95549a41",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-08-25T09:31:37Z",
+      "side": 1,
+      "message": "Just a small simplification idea: could we assume that param 0 is the base addresss already, and skip this load?",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 56
+      },
+      "revId": "eede7402b0a670a332bc818dbf640f75bbb7a209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
