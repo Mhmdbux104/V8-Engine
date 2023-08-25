@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba003a51_a4ab3805",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-25T06:46:23Z",
+      "side": 1,
+      "message": "Unlike `GetProperty`, `SetProperty` can change property details in descriptor array. (like whether it is a const). So we still need to lookup the key in descriptor array.\n\nI add a fast path in `EnumeratedKeyedStoreIC_Megamorphic` to check the element located at `enum_index` in the descriptor array first, so it can save the time of linear search.\n\nCan we advance the fast path here?",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abb14a15_88718cf6",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 8
