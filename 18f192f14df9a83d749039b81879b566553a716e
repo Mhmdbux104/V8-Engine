@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26cea3c_5eaf3762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-25T11:25:53Z",
+      "side": 1,
+      "message": "Looks good, thank you. One comment below before we can proceed.",
+      "revId": "18f192f14df9a83d749039b81879b566553a716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be9285cc_a49aad88",
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "^ ping mlippautz in case you missed the questions :)\n\nAlso FYI opened https://chromium-review.googlesource.com/c/chromium/src/+/4720531 and https://github.com/nodejs/node/pull/48943 to accommodate the change (will send another one to pdfium when figure out the authorship issue)",
       "parentUuid": "be9285cc_a49aad88",
+      "revId": "18f192f14df9a83d749039b81879b566553a716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413b15c9_65697b49",
+        "filename": "include/v8-object.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-25T11:25:53Z",
+      "side": 1,
+      "message": "It\u0027s probably different for historic reasons. \n\nI\u0027d be wary of documenting this as the embedder should never rely on the default value (undefined, smi zero) here but only on the values they set themselves. V8 should be able to change the default value without breaking embedders. Please remove the sentence around default value.",
+      "parentUuid": "1964acfb_3b31e9e0",
       "revId": "18f192f14df9a83d749039b81879b566553a716e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
