@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a23fb80_8c1b6fbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-25T18:44:35Z",
+      "side": 1,
+      "message": "nit: What about adding 13558 for future reference?",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "a4dfee65b3b6600c0b9d695b0bf3ca655dcc28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1fea1085_fc311b7f",
@@ -31,6 +54,46 @@
       "writtenOn": "2023-08-25T17:54:13Z",
       "side": 1,
       "message": "PTAL. Since iterator helpers are specced as Generators, they should throw on reentrancy into the next/return methods because Generators do that. See step 6 of https://tc39.es/ecma262/#sec-generatorvalidate",
+      "revId": "a4dfee65b3b6600c0b9d695b0bf3ca655dcc28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf00195_c0148feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-25T18:44:35Z",
+      "side": 1,
+      "message": "LGTM with two nits. Thanks for taking care of the bug!",
+      "revId": "a4dfee65b3b6600c0b9d695b0bf3ca655dcc28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7ba731_2bfef361",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-25T18:44:35Z",
+      "side": 1,
+      "message": "nit: Maybe add the bug number (14287) here or when define the macro for future reference.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 32
+      },
       "revId": "a4dfee65b3b6600c0b9d695b0bf3ca655dcc28e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
