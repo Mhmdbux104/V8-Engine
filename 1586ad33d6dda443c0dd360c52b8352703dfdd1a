@@ -182,6 +182,30 @@
       },
       "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aedf7962_a86bae14",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-25T08:40:57Z",
+      "side": 1,
+      "message": "You know, I was confusing myself when reviewing this; the context is of course the creation context of the (builtin) function, same as any other closure capturing its context, and this is intended behaviour.",
+      "parentUuid": "62b2b1f9_539f8ff8",
+      "range": {
+        "startLine": 1675,
+        "startChar": 0,
+        "endLine": 1694,
+        "endChar": 1
+      },
+      "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
