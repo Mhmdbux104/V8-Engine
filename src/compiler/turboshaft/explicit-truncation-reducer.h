@@ -29,7 +29,9 @@ class ExplicitTruncationReducer
     // Construct a temporary operation. The operation is needed for generic
     // access to the inputs and the inputs representation.
     using Op = typename opcode_to_operation_map<opcode>::Op;
-    Op* operation = new (temp_operation_storage_.data()) Op(args...);
+    size_t size = Operation::StorageSlotCount(opcode, inputs_count(args...));
+    storage_.resize_no_init(size);
+    Op* operation = new (storage_.data()) Op(args...);
 
     base::Vector<const MaybeRegisterRepresentation> reps =
         operation->inputs_rep(inputs_rep_storage_);
@@ -65,13 +67,26 @@ class ExplicitTruncationReducer
   }
 
  private:
+  // Computes the number of inputs of an operation, ignoring non-OpIndex inputs
+  // (which are always inlined in the operation) and `base::Vector<OpIndex>`
+  // inputs.
+  template <typename T>
+  constexpr size_t inputs_count(T) {
+    return 0;
+  }
+  constexpr size_t inputs_count() { return 0; }
+  constexpr size_t inputs_count(OpIndex) { return 1; }
+  constexpr size_t inputs_count(base::Vector<const OpIndex> inputs) {
+    return inputs.size();
+  }
+  template <typename T, typename... Ts>
+  constexpr size_t inputs_count(T first, Ts... rest) {
+    return inputs_count(first) + inputs_count(rest...);
+  }
+
   ZoneVector<MaybeRegisterRepresentation> inputs_rep_storage_{
       Asm().phase_zone()};
-  // TODO: provide some proper max_operation_size.
-  static constexpr size_t max_operation_size =
-      std::numeric_limits<uint16_t>::max() * 4 + 512;
-  ZoneVector<std::byte> temp_operation_storage_{max_operation_size,
-                                                Asm().phase_zone()};
+  base::SmallVector<OperationStorageSlot, 32> storage_;
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
