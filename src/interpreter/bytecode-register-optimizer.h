@@ -130,6 +130,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void ResetTypeHintForAccumulator();
   bool IsAccumulatorReset();
 
+  Register GetAccumulatorEquivalentRegister();
+
   int maxiumum_register_index() const { return max_register_index_; }
 
  private:

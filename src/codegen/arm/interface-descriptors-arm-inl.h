@@ -125,6 +125,11 @@ constexpr Register StoreDescriptor::SlotRegister() { return r4; }
 constexpr Register StoreWithVectorDescriptor::VectorRegister() { return r3; }
 
 // static
+constexpr Register EnumeratedKeyedStoreDescriptor::ForInSlotRegister() {
+  return r5;
+}
+
+// static
 constexpr Register DefineKeyedOwnDescriptor::FlagsRegister() { return r5; }
 
 // static

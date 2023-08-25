@@ -673,7 +673,7 @@ inline LanguageMode stricter_language_mode(LanguageMode mode1,
 
 // A non-keyed store is of the form a.x = foo or a["x"] = foo whereas
 // a keyed store is of the form a[expression] = foo.
-enum class StoreOrigin { kMaybeKeyed, kNamed };
+enum class StoreOrigin { kMaybeKeyed, kMaybeEnumeratedKeyed, kNamed };
 
 enum class TypeofMode { kInside, kNotInside };
 
