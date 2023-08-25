@@ -1,0 +1,598 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace array {
+
+extern enum ArrayFromAsyncLabels extends uint31
+constexpr 'ArrayBuiltins::ArrayFromAsyncLabels' {
+  kStart,
+  kGetIteratorStep,
+  kCheckIteratorValueAndMapping,
+  kIteratorMapping,
+  kGetIteratorValueWithMapping,
+  KGetIteratorValueWithoutMapping,
+  kAddIteratorValueToTheArray,
+  kGetArrayLikeValue,
+  kCheckArrayLikeValueAndMapping,
+  kGetArrayLikeValueWithMapping,
+  kAddArrayLikeValueToTheArray,
+  kDoneAndResolvePromise
+}
+
+struct ResumeState {
+  step: ArrayFromAsyncLabels;
+  awaitedValue: JSAny;
+  len: Smi;
+  index: Smi;
+}
+
+macro CreateResumeState(
+    step: ArrayFromAsyncLabels, awaitedValue: JSAny|Undefined, len: Smi,
+    index: Smi): ResumeState {
+  return ResumeState{
+    step: step,
+    awaitedValue: awaitedValue,
+    len: len,
+    index: index
+  };
+}
+
+type ArrayFromAsyncResolveContext extends FunctionContext;
+extern enum ArrayFromAsyncResolveContextSlots extends intptr
+constexpr 'ArrayBuiltins::ArrayFromAsyncResolveContextSlots' {
+  kArrayFromAsyncResolveResumeStateStepSlot:
+      Slot<ArrayFromAsyncResolveContext, Smi>,
+  kArrayFromAsyncResolveResumeStateAwaitedValueSlot:
+      Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveResumeStateLenSlot:
+      Slot<ArrayFromAsyncResolveContext, Smi>,
+  kArrayFromAsyncResolveResumeStateIndexSlot:
+      Slot<ArrayFromAsyncResolveContext, Smi>,
+  kArrayFromAsyncResolvePromiseSlot:
+      Slot<ArrayFromAsyncResolveContext, JSPromise>,
+  kArrayFromAsyncResolveArraySlot:
+      Slot<ArrayFromAsyncResolveContext, JSReceiver>,
+  kArrayFromAsyncResolveIteratorSlot:
+      Slot<ArrayFromAsyncResolveContext, JSReceiver>,
+  kArrayFromAsyncResolveNextMethodSlot:
+      Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveThisSlot: Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveItemsSlot: Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveMapfnSlot: Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveThisArgSlot: Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveLength
+}
+
+macro CreateArrayFromAsyncResolveContext(implicit context: Context)(
+    step: ArrayFromAsyncLabels, awaitedValue: JSAny|Undefined, len: Smi,
+    index: Smi, promise: JSPromise, iterator: JSReceiver, next: JSAny|Undefined,
+    arr: JSReceiver, c: JSAny, items: JSAny, mapfn: JSAny, thisArg: JSAny,
+    nativeContext: NativeContext): ArrayFromAsyncResolveContext {
+  const resolveContext = %RawDownCast<ArrayFromAsyncResolveContext>(
+      AllocateSyntheticFunctionContext(
+          nativeContext,
+          ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveLength));
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::
+          kArrayFromAsyncResolveResumeStateStepSlot,
+      SmiTag<ArrayFromAsyncLabels>(step));
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::
+          kArrayFromAsyncResolveResumeStateAwaitedValueSlot,
+      awaitedValue);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::
+          kArrayFromAsyncResolveResumeStateLenSlot,
+      len);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::
+          kArrayFromAsyncResolveResumeStateIndexSlot,
+      index);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolvePromiseSlot,
+      promise);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveArraySlot, arr);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveIteratorSlot,
+      iterator);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveNextMethodSlot,
+      next);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveThisSlot, c);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveItemsSlot,
+      items);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveMapfnSlot,
+      mapfn);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveThisArgSlot,
+      thisArg);
+  return resolveContext;
+}
+
+transitioning macro CreateArray(context: ArrayFromAsyncResolveContext): JSAny {
+  try {
+    const mapfn = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveMapfnSlot);
+
+    const thisArg = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveThisArgSlot);
+
+    const arr = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveArraySlot);
+
+    let resumeState = ResumeState{
+      step: SmiUntag<ArrayFromAsyncLabels>(
+          %RawDownCast<SmiTagged<ArrayFromAsyncLabels>>(*ContextSlot(
+              context,
+              ArrayFromAsyncResolveContextSlots::
+                  kArrayFromAsyncResolveResumeStateStepSlot))),
+      awaitedValue: *ContextSlot(
+          context,
+          ArrayFromAsyncResolveContextSlots::
+              kArrayFromAsyncResolveResumeStateAwaitedValueSlot),
+      len: *ContextSlot(
+          context,
+          ArrayFromAsyncResolveContextSlots::
+              kArrayFromAsyncResolveResumeStateLenSlot),
+      index: *ContextSlot(
+          context,
+          ArrayFromAsyncResolveContextSlots::
+              kArrayFromAsyncResolveResumeStateIndexSlot)
+    };
+
+    let mappedValue: JSAny = Undefined;
+    let nextValue: JSAny = Undefined;
+
+    // TODO(v8:14290): Replace `if/else` with `switch/case` when the support
+    // for `switch` is added.
+
+    while (true) {
+      if (resumeState.step == ArrayFromAsyncLabels::kStart) {
+        const items = *ContextSlot(
+            context,
+            ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveItemsSlot);
+
+        let usingAsyncIterator: JSAny = Undefined;
+        let usingSyncIterator: JSAny = Undefined;
+        try {
+          //  c. Let usingAsyncIterator be ?
+          //  GetMethod(asyncItems, @@asyncIterator).
+          usingAsyncIterator = GetMethod(items, AsyncIteratorSymbolConstant())
+              otherwise IteratorIsUndefined, IteratorNotCallable;
+        } label IteratorIsUndefined {
+          //  d. If usingAsyncIterator is undefined, then
+          //    i. Let usingSyncIterator be ?
+          //    GetMethod(asyncItems, @@iterator).
+          try {
+            usingSyncIterator = GetMethod(items, IteratorSymbolConstant())
+                otherwise SynIteratorIsUndefined, SynIteratorNotCallable;
+          } label SynIteratorIsUndefined deferred {  /// Handeled okay?
+            ThrowTypeError(MessageTemplate::kSymbolIteratorInvalid);
+          } label SynIteratorNotCallable(_value: JSAny)
+          deferred {  /// Handeled okay? if yes, define a method name and use
+                      /// in both.
+            ThrowTypeError(
+                MessageTemplate::kFirstArgumentIteratorSymbolNonCallable,
+                '%Array%.fromAsync');
+          }
+        } label IteratorNotCallable(_value: JSAny)
+        deferred {  /// Handeled okay?
+          ThrowTypeError(
+              MessageTemplate::kFirstArgumentIteratorSymbolNonCallable,
+              '%Array%.fromAsync');
+        }
+
+        //  g. Let iteratorRecord be undefined.
+        //  h. If usingAsyncIterator is not undefined, then
+        //     i. Set iteratorRecord to ? GetIterator(asyncItems, async,
+        // usingAsyncIterator).
+        //  i. Else if usingSyncIterator is not undefined, then
+        //     i. Set iteratorRecord to ?
+        // CreateAsyncFromSyncIterator(GetIterator(asyncItems, sync,
+        // usingSyncIterator)).
+
+        try {
+          const iteratorRecord = (usingAsyncIterator != Undefined) ?
+              iterator::GetIterator(items, usingAsyncIterator) :
+              iterator::GetIterator(items, usingSyncIterator);
+
+          //  j. If iteratorRecord is not undefined, then
+
+          *ContextSlot(
+              context,
+              ArrayFromAsyncResolveContextSlots::
+                  kArrayFromAsyncResolveIteratorSlot) = iteratorRecord.object;
+
+          *ContextSlot(
+              context,
+              ArrayFromAsyncResolveContextSlots::
+                  kArrayFromAsyncResolveNextMethodSlot) = iteratorRecord.next;
+
+          resumeState.index = 0;
+
+          resumeState.step = ArrayFromAsyncLabels::kGetArrayLikeValue;
+        } catch (_e, _message) {
+          //  k. Else, (iteratorRecord is undefined)
+          //   i. NOTE: asyncItems is neither an AsyncIterable nor an Iterable
+          //   so assume it is an array-like object. ii. Let arrayLike be !
+          //   ToObject(asyncItems). iii. Let len be ?
+          //   LengthOfArrayLike(arrayLike). iv. If IsConstructor(C) is true,
+          //   then
+          //     1. Let A be ? Construct(C, « 𝔽(len) »).
+          //   v. Else,
+          //     1. Let A be ? ArrayCreate(len).
+          //   vi. Let k be 0.
+
+          // These steps should be added here.
+          resumeState.step = ArrayFromAsyncLabels::kGetIteratorStep;
+        }
+        break;
+      } else if (resumeState.step == ArrayFromAsyncLabels::kGetIteratorStep) {
+        const iterator = *ContextSlot(
+            context,
+            ArrayFromAsyncResolveContextSlots::
+                kArrayFromAsyncResolveIteratorSlot);
+
+        const nextMethod = *ContextSlot(
+            context,
+            ArrayFromAsyncResolveContextSlots::
+                kArrayFromAsyncResolveNextMethodSlot);
+
+        const iteratorRecord = iterator::
+        IteratorRecord{object: iterator, next: nextMethod};
+
+        //    3. Let next be ? Await(IteratorStep(iteratorRecord)).
+        const next = iterator::IteratorStep(iteratorRecord)
+            otherwise Done;
+
+        resumeState.step = ArrayFromAsyncLabels::kCheckIteratorValueAndMapping;
+
+        // next.then((result) => asyncFunction(result));
+
+        const nativeContext = LoadNativeContext(context);
+        const promiseFun = *NativeContextSlot(
+            nativeContext, ContextSlot::PROMISE_FUNCTION_INDEX);
+
+        const resultPromise = promise::PromiseResolve(promiseFun, next);
+
+        const map = *NativeContextSlot(
+            nativeContext,
+            ContextSlot::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+        const resolve = promise::AllocateFunctionWithMapAndContext(
+            map, ArrayFromAsyncResolveSharedFunConstant(), context);
+        const reject = promise::AllocateFunctionWithMapAndContext(
+            map, ArrayFromAsyncRejectSharedFunConstant(), context);
+
+        promise::PerformPromiseThenImpl(
+            UnsafeCast<JSPromise>(resultPromise), resolve, reject, Undefined);
+
+        return Undefined;
+      } else if (
+          resumeState.step ==
+          ArrayFromAsyncLabels::kCheckIteratorValueAndMapping) {
+        //    5. Let nextValue be ? IteratorValue(next).
+        nextValue = iterator::IteratorValue(
+            UnsafeCast<JSReceiver>(resumeState.awaitedValue));
+
+        let mapping: bool;
+        //  a. If mapfn is undefined, let mapping be false.
+        if (mapfn == Undefined) {
+          mapping = false;
+        } else {
+          //  b. Else,
+          //    i. If IsCallable(mapfn) is false, throw a TypeError exception.
+          if (!Is<Callable>(mapfn)) deferred {
+              ThrowTypeError(MessageTemplate::kCalledNonCallable, mapfn);
+            }
+          //    ii. Let mapping be true.
+          mapping = true;
+        }
+
+        //    6. If mapping is true, then
+        if (mapping) {
+          resumeState.step = ArrayFromAsyncLabels::kIteratorMapping;
+        } else {
+          resumeState.step =
+              ArrayFromAsyncLabels::KGetIteratorValueWithoutMapping;
+        }
+        break;
+      } else if (resumeState.step == ArrayFromAsyncLabels::kIteratorMapping) {
+        //      a. Let mappedValue be Call(mapfn, thisArg, « nextValue, 𝔽(k)
+        //      »). b. IfAbruptCloseAsyncIterator(mappedValue,
+        //      iteratorRecord).
+        const mapResult = Call(
+            context, UnsafeCast<Callable>(mapfn), thisArg, nextValue,
+            resumeState.index);
+
+        resumeState.step = ArrayFromAsyncLabels::kGetIteratorValueWithMapping;
+
+        //      c. Set mappedValue to Await(mappedValue).
+        //      d. IfAbruptCloseAsyncIterator(mappedValue, iteratorRecord).
+
+        // mapResult.then((result) => asyncFunction(result));
+
+        const nativeContext = LoadNativeContext(context);
+        const promiseFun = *NativeContextSlot(
+            nativeContext, ContextSlot::PROMISE_FUNCTION_INDEX);
+
+        const resultPromise = promise::PromiseResolve(promiseFun, mapResult);
+
+        const map = *NativeContextSlot(
+            nativeContext,
+            ContextSlot::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+        const resolve = promise::AllocateFunctionWithMapAndContext(
+            map, ArrayFromAsyncResolveSharedFunConstant(), context);
+        const reject = promise::AllocateFunctionWithMapAndContext(
+            map, ArrayFromAsyncRejectSharedFunConstant(), context);
+
+        promise::PerformPromiseThenImpl(
+            UnsafeCast<JSPromise>(resultPromise), resolve, reject, Undefined);
+
+        return Undefined;
+      } else if (
+          resumeState.step ==
+          ArrayFromAsyncLabels::kGetIteratorValueWithMapping) {
+        mappedValue = resumeState.awaitedValue;
+        resumeState.step = ArrayFromAsyncLabels::kAddIteratorValueToTheArray;
+        break;
+      } else if (
+          resumeState.step ==
+          ArrayFromAsyncLabels::KGetIteratorValueWithoutMapping) {
+        //    7. Else, let mappedValue be nextValue.
+        mappedValue = nextValue;  // or maybe resumeState.awaitedValue.value;
+        resumeState.step = ArrayFromAsyncLabels::kAddIteratorValueToTheArray;
+        break;
+      } else if (
+          resumeState.step ==
+          ArrayFromAsyncLabels::kAddIteratorValueToTheArray) {
+        //    8. Let defineStatus be CreateDataPropertyOrThrow(A, Pk,
+        //    mappedValue).
+        //    9. If defineStatus is an abrupt completion, return ?
+        //    AsyncIteratorClose(iteratorRecord, defineStatus).
+        FastCreateDataProperty(arr, resumeState.index, mappedValue);
+
+        // 10. Set k to k + 1.
+        resumeState.index++;
+
+        resumeState.step = ArrayFromAsyncLabels::kGetIteratorStep;
+        break;
+      } else if (resumeState.step == ArrayFromAsyncLabels::kGetArrayLikeValue) {
+        //   vii. Repeat, while k < len,
+        //     1. Let Pk be ! ToString(𝔽(k)).
+        //     2. Let kValue be ? Get(arrayLike, Pk).
+
+        // const item = Get(arrayLike, resumeState.index);
+        resumeState.step = ArrayFromAsyncLabels::kCheckArrayLikeValueAndMapping;
+        resumeState.index++;
+
+        // item.then((result) => asyncFunction(result));
+        return Undefined;
+      } else if (
+          resumeState.step ==
+          ArrayFromAsyncLabels::kCheckArrayLikeValueAndMapping) {
+        if (resumeState.index == resumeState.len) {
+          resumeState.step = ArrayFromAsyncLabels::kDoneAndResolvePromise;
+          break;
+        }
+
+        let mapping: bool;
+        //  a. If mapfn is undefined, let mapping be false.
+        if (mapfn == Undefined) {
+          mapping = false;
+        } else {
+          //  b. Else,
+          //    i. If IsCallable(mapfn) is false, throw a TypeError exception.
+          if (!Is<Callable>(mapfn)) deferred {
+              ThrowTypeError(
+                  MessageTemplate::kCalledNonCallable,
+                  mapfn);  // what to do here?
+            }
+          //    ii. Let mapping be true.
+          mapping = true;
+        }
+
+        //    4. If mapping is true, then
+        if (mapping) {
+          resumeState.step =
+              ArrayFromAsyncLabels::kGetArrayLikeValueWithMapping;
+        } else {
+          resumeState.step = ArrayFromAsyncLabels::kAddArrayLikeValueToTheArray;
+        }
+        break;
+      } else if (
+          resumeState.step ==
+          ArrayFromAsyncLabels::kGetArrayLikeValueWithMapping) {
+        //      a. Let mappedValue be ? Call(mapfn, thisArg, « kValue, 𝔽(k)
+        //      »). b. Set mappedValue to ? Await(mappedValue).
+        const mapResult = Call(
+            context, UnsafeCast<Callable>(mapfn), thisArg,
+            resumeState.awaitedValue, resumeState.index);
+        resumeState.step = ArrayFromAsyncLabels::kAddArrayLikeValueToTheArray;
+        // mapResult.then((result) => asyncFunction(result));
+
+        const nativeContext = LoadNativeContext(context);
+        const promiseFun = *NativeContextSlot(
+            nativeContext, ContextSlot::PROMISE_FUNCTION_INDEX);
+
+        const resultPromise = promise::PromiseResolve(promiseFun, mapResult);
+
+        const map = *NativeContextSlot(
+            nativeContext,
+            ContextSlot::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+        const resolve = promise::AllocateFunctionWithMapAndContext(
+            map, ArrayFromAsyncResolveSharedFunConstant(), context);
+        const reject = promise::AllocateFunctionWithMapAndContext(
+            map, ArrayFromAsyncRejectSharedFunConstant(), context);
+
+        promise::PerformPromiseThenImpl(
+            UnsafeCast<JSPromise>(resultPromise), resolve, reject, Undefined);
+
+        return Undefined;
+      } else if (
+          resumeState.step ==
+          ArrayFromAsyncLabels::kAddArrayLikeValueToTheArray) {
+        //    5. Else, let mappedValue be kValue.
+        //    6. Perform ? CreateDataPropertyOrThrow(A, Pk, mappedValue).
+        mappedValue = resumeState.awaitedValue;
+        FastCreateDataProperty(arr, resumeState.index, mappedValue);
+        resumeState.step = ArrayFromAsyncLabels::kGetArrayLikeValue;
+        break;
+      } else if (
+          resumeState.step == ArrayFromAsyncLabels::kDoneAndResolvePromise) {
+        // goto Done;
+        const promise = *ContextSlot(
+            context,
+            ArrayFromAsyncResolveContextSlots::
+                kArrayFromAsyncResolvePromiseSlot);
+
+        promise::ResolvePromise(promise, arr);
+        return Undefined;
+      }
+    }
+  } catch (e, _message) {
+    const iterator = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveIteratorSlot);
+
+    const nextMethod = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::
+            kArrayFromAsyncResolveNextMethodSlot);
+
+    const iteratorRecord = iterator::
+    IteratorRecord{object: iterator, next: nextMethod};
+
+    iterator::AsyncIteratorCloseOnException(
+        iteratorRecord);  // how to distinguish with
+                          // SyncIteratorCloseOnException?
+
+    const promise = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolvePromiseSlot);
+
+    // ReThrowWithMessage(context, e, e);
+    promise::RejectPromise(
+        promise, e, False);  // Don't know what is the last variable (Boolean)
+  } label Done {
+    // This is same as step 11 in the switch case.
+
+    const promise = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolvePromiseSlot);
+    const arr = *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveArraySlot);
+    promise::ResolvePromise(promise, arr);
+  }
+  return Undefined;
+}
+
+transitioning javascript builtin
+ArrayFromAsyncFulfilled(
+    js-implicit context: Context, receiver: JSAny,
+    target: JSFunction)(result: JSAny):
+    JSAny {  // line 1466 in src/heap/setup-heap-internal.cc
+  const context = %RawDownCast<ArrayFromAsyncResolveContext>(context);
+
+  let resumeState = ResumeState{
+    step: SmiUntag<ArrayFromAsyncLabels>(
+        %RawDownCast<SmiTagged<ArrayFromAsyncLabels>>(*ContextSlot(
+            context,
+            ArrayFromAsyncResolveContextSlots::
+                kArrayFromAsyncResolveResumeStateStepSlot))),
+    awaitedValue: *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::
+            kArrayFromAsyncResolveResumeStateAwaitedValueSlot),
+    len: *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::
+            kArrayFromAsyncResolveResumeStateLenSlot),
+    index: *ContextSlot(
+        context,
+        ArrayFromAsyncResolveContextSlots::
+            kArrayFromAsyncResolveResumeStateIndexSlot)
+  };
+
+  resumeState.awaitedValue = result;
+  return CreateArray(context);
+}
+
+transitioning javascript builtin
+ArrayFromAsyncRejected(
+    js-implicit context: Context, receiver: JSAny,
+    target: JSFunction)(_value: JSAny): JSAny {
+  ///// This should be reject function.
+  return Undefined;
+}
+
+// https://tc39.es/proposal-array-from-async/#sec-array.fromAsync
+// Array.fromAsync ( asyncItems [ , mapfn [ , thisArg ] ] )
+transitioning javascript builtin
+ArrayFromAsync(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  // 1. Let C be the this value.
+  const c = HasBuiltinSubclassingFlag() ? receiver : GetArrayFunction();
+
+  const items = arguments[0];
+  const mapfn = arguments[1];
+  const thisArg = arguments[2];
+
+  // 2. Let promiseCapability be ? NewPromiseCapability(C).
+  const promise = promise::NewJSPromise();
+
+  // 3. Let fromAsyncClosure be a new Abstract Closure with no parameters that
+  // captures C, mapfn, and thisArg and performs the following steps when
+  // called:
+
+  let resumeState =
+      CreateResumeState(ArrayFromAsyncLabels::kStart, Undefined, 0, 0);
+
+  let arr: JSReceiver;
+  typeswitch (c) {
+    case (c: Constructor): {
+      //  e. If IsConstructor(C) is true, then
+      //    i. Let A be ? Construct(C).
+      arr = Construct(c);
+    }
+    case (JSAny): {
+      //  f. Else,
+      //    i. Let A be ! ArrayCreate(0).
+      arr = ArrayCreate(0);
+    }
+  }
+
+  const resolveContext = CreateArrayFromAsyncResolveContext(
+      resumeState.step, resumeState.awaitedValue, resumeState.len,
+      resumeState.index, promise,
+      arr,  // JSReceiver does not accept Undefined. How to solve this problem?
+      Undefined, arr, c, items, mapfn, thisArg, context);
+
+  CreateArray(resolveContext);
+
+  return promise;
+}
+
+extern macro ArrayFromAsyncResolveSharedFunConstant(): SharedFunctionInfo;
+extern macro ArrayFromAsyncRejectSharedFunConstant(): SharedFunctionInfo;
+}
