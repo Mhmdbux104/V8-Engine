@@ -3134,6 +3134,7 @@ class TurboshaftGraphBuildingInterface {
                                        MemoryRepresentation::TaggedPointer(),
                                        WasmInternalFunction::kCodeOffset);
 #ifdef V8_CODE_POINTER_SANDBOXING
+      // TODO(saelo) can this #ifdef be moved into a helper function?
       V<Word32> call_target_handle = asm_.Load(
           wrapper_code, LoadOp::Kind::TaggedBase(),
           MemoryRepresentation::Uint32(), Code::kInstructionStartOffset);

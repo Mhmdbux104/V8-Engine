@@ -23,7 +23,10 @@ V8_INLINE Object ReadIndirectPointerField(Address field_address) {
   auto location = reinterpret_cast<IndirectPointerHandle*>(field_address);
   IndirectPointerHandle handle = base::AsAtomic32::Relaxed_Load(location);
   static_assert(kAllIndirectPointerObjectsAreCode);
-  return Object(GetProcessWideCodePointerTable()->GetCodeObject(handle));
+  Object value(GetProcessWideCodePointerTable()->GetCodeObject(handle));
+  // TODO(saelo) make this work?
+  // DCHECK(IsIndirectlyReferenceableObject(value));
+  return value;
 #else
   UNREACHABLE();
 #endif  // V8_CODE_POINTER_SANDBOXING
