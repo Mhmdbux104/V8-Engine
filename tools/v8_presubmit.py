@@ -812,33 +812,46 @@ def Main():
   workspace = abspath(join(dirname(sys.argv[0]), '..'))
   parser = GetOptions()
   (options, args) = parser.parse_args()
-  success = True
-  print("Running checkdeps...")
-  success &= CheckDeps(workspace)
+  checks = []
+
+  checks.append(CheckDeps)
   use_linter_cache = not options.no_linter_cache
   if not options.no_lint:
-    print("Running C++ lint check...")
-    success &= CppLintProcessor(use_cache=use_linter_cache).RunOnPath(workspace)
+    checks.append(CppLintProcessor(use_cache=use_linter_cache))
 
-  print("Running Torque formatting check...")
-  success &= TorqueLintProcessor(use_cache=use_linter_cache).RunOnPath(
-    workspace)
-  print("Running JavaScript formatting check...")
-  success &= JSLintProcessor(use_cache=use_linter_cache).RunOnPath(
-    workspace)
-  print("Running copyright header, trailing whitespaces and " \
-        "two empty lines between declarations check...")
-  success &= SourceProcessor().RunOnPath(workspace)
-  print("Running status-files check...")
-  success &= StatusFilesProcessor().RunOnPath(workspace)
-  print("Running python tests...")
-  success &= PyTests(workspace)
-  print("Running gcmole pattern check...")
-  success &= GCMoleProcessor().RunOnPath(workspace)
-  if success:
-    return 0
-  else:
+  checks.append(TorqueLintProcessor(use_cache=use_linter_cache))
+  checks.append(JSLintProcessor(use_cache=use_linter_cache))
+  checks.append(SourceProcessor())
+  checks.append(StatusFilesProcessor())
+  checks.append(PyTests)
+  checks.append(GCMoleProcessor())
+  failure_lines = run_checks(checks, workspace)
+  if failure_lines:
+    print('__________________')
+    print('==================')
+    print(f'Checks failed:\n{failure_lines}')
     return 1
+  return 0
+
+def run_checks(checks, workspace):
+  failures = []
+  for ckeck in checks:
+    if callable(ckeck):
+      run(ckeck, ckeck, workspace, failures)
+    else:
+      run(ckeck.RunOnPath, ckeck.__class__, workspace, failures)
+  return '\n'.join(failures)
+
+def run(runner_function, named_object, workspace, failure_collector):
+  name = named_object.__name__
+  print('__________________')
+  print(f'Running {name}...')
+  if runner_function(workspace):
+    print(f'{name} SUCCEDED')
+    return
+  failure_collector.append(name)
+  print(f'!!! {name} FAILED')
+
 
 
 if __name__ == '__main__':
