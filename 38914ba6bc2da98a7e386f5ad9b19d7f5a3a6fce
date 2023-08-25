@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7da2ef_5777565e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-25T10:30:55Z",
+      "side": 1,
+      "message": "LGTM, great!",
+      "revId": "38914ba6bc2da98a7e386f5ad9b19d7f5a3a6fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "884c6ae4_2b0bfe8b",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-08-25T09:04:15Z",
       "side": 1,
       "message": "Gerrit doesn\u0027t render it well: this was extracted from below (lines 875 - 934 in the old code); the only changes are:\n- renamed \"substring\" to \"slice\"\n- inserted line 882 (to avoid having to pass in `intptrLength` as another parameter)",
+      "range": {
+        "startLine": 850,
+        "startChar": 6,
+        "endLine": 850,
+        "endChar": 28
+      },
+      "revId": "38914ba6bc2da98a7e386f5ad9b19d7f5a3a6fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d4cfa4_2c662f26",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-25T10:30:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "884c6ae4_2b0bfe8b",
       "range": {
         "startLine": 850,
         "startChar": 6,
