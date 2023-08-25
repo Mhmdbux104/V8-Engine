@@ -206,6 +206,30 @@
       },
       "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99c21d4_304ccc74",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-08-25T09:57:54Z",
+      "side": 1,
+      "message": "Ah, cool. I figured something like that was the case. It makes sense in _normal_ circumstances, but due to the conceptual tie between execution and data flow here what we _actually_ want is context at the point where it\u0027s called, so a call to set will flow the data through the appropriate promise jobs to their corresponding continuation. If something executable gets transferred to another context the storage flow should follow that transfer or it will produce unexpected context deadzones.",
+      "parentUuid": "aedf7962_a86bae14",
+      "range": {
+        "startLine": 1675,
+        "startChar": 0,
+        "endLine": 1694,
+        "endChar": 1
+      },
+      "revId": "1586ad33d6dda443c0dd360c52b8352703dfdd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
