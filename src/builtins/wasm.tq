@@ -502,9 +502,6 @@ builtin UintPtr53ToNumber(value: uintptr): Number {
   return AllocateHeapNumberWithValue(valueFloat);
 }
 
-extern builtin I64ToBigInt(intptr): BigInt;
-extern builtin I32PairToBigInt(/*low*/ intptr, /*high*/ intptr): BigInt;
-
 builtin WasmAtomicNotify(
     memoryIndex: int32, offset: uintptr, count: uint32): uint32 {
   const instance: WasmInstanceObject = LoadInstanceFromFrame();

@@ -93,7 +93,6 @@ enum class WellKnownImport : uint8_t;
   V(BigIntToI64)                         \
   V(CallRefIC)                           \
   V(DoubleToI)                           \
-  V(I32PairToBigInt)                     \
   V(I64ToBigInt)                         \
   V(RecordWriteSaveFP)                   \
   V(RecordWriteIgnoreFP)                 \

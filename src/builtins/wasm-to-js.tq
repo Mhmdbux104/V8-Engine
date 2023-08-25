@@ -94,13 +94,13 @@ transitioning macro WasmToJSWrapper(ref: WasmApiFunctionRef): WasmToJSResult {
       if constexpr (Is64()) {
         const slot = locationAllocator.GetGPSlot();
         const val = *slot;
-        outParams.objects[nextIndex++] = I64ToBigInt(val);
+        outParams.objects[nextIndex++] = I64ToBigInt(val, /*unused*/ val);
       } else {
         const lowWordSlot = locationAllocator.GetGPSlot();
         const highWordSlot = locationAllocator.GetGPSlot();
         const lowWord = *lowWordSlot;
         const highWord = *highWordSlot;
-        outParams.objects[nextIndex++] = I32PairToBigInt(lowWord, highWord);
+        outParams.objects[nextIndex++] = I64ToBigInt(lowWord, highWord);
       }
     } else if (paramType == kWasmF64Type) {
       const slot = locationAllocator.GetFP64Slot();

@@ -50,28 +50,16 @@ TF_BUILTIN(BigIntToI32Pair, CodeStubAssembler) {
 
 // https://tc39.github.io/proposal-bigint/#sec-bigint-constructor-number-value
 TF_BUILTIN(I64ToBigInt, CodeStubAssembler) {
-  if (!Is64()) {
-    Unreachable();
+  if (Is64()) {
+    auto argument = UncheckedParameter<IntPtrT>(Descriptor::kArgument1);
+    Return(BigIntFromInt64(argument));
     return;
+  } else {
+    auto low = UncheckedParameter<IntPtrT>(Descriptor::kArgument1);
+    auto high = UncheckedParameter<IntPtrT>(Descriptor::kArgument2);
+
+    Return(BigIntFromInt32Pair(low, high));
   }
-
-  auto argument = UncheckedParameter<IntPtrT>(Descriptor::kArgument);
-
-  Return(BigIntFromInt64(argument));
 }
-
-// https://tc39.github.io/proposal-bigint/#sec-bigint-constructor-number-value
-TF_BUILTIN(I32PairToBigInt, CodeStubAssembler) {
-  if (!Is32()) {
-    Unreachable();
-    return;
-  }
-
-  auto low = UncheckedParameter<IntPtrT>(Descriptor::kLow);
-  auto high = UncheckedParameter<IntPtrT>(Descriptor::kHigh);
-
-  Return(BigIntFromInt32Pair(low, high));
-}
-
 }  // namespace internal
 }  // namespace v8

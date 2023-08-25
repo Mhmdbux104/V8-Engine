@@ -5125,10 +5125,16 @@ class LiftoffCompiler {
       // Convert the top value of the stack (the timeout) from I64 to a BigInt,
       // which we can then pass to the atomic.wait builtin.
       VarState i64_timeout = __ cache_state()->stack_state.back();
-      CallRuntimeStub(
-          kNeedI64RegPair ? WasmCode::kI32PairToBigInt : WasmCode::kI64ToBigInt,
-          MakeSig::Returns(kRef).Params(kI64), {i64_timeout},
-          decoder->position());
+      if (kNeedI64RegPair) {
+        CallRuntimeStub(WasmCode::kI64ToBigInt,
+                        MakeSig::Returns(kRef).Params(kI64), {i64_timeout},
+                        decoder->position());
+      } else {
+        CallRuntimeStub(WasmCode::kI64ToBigInt,
+                        MakeSig::Returns(kRef).Params(kIntPtrKind, kIntPtrKind),
+                        {i64_timeout, /*unused*/ i64_timeout},
+                        decoder->position());
+      }
       __ DropValues(1);
       // We put the result on the value stack so that it gets preserved across
       // a potential GC that may get triggered by the BigInt allocation below.
@@ -5140,10 +5146,16 @@ class LiftoffCompiler {
       expected = __ PeekToRegister(1, {}).gp();
     } else {
       VarState i64_expected = __ cache_state()->stack_state.end()[-2];
-      CallRuntimeStub(
-          kNeedI64RegPair ? WasmCode::kI32PairToBigInt : WasmCode::kI64ToBigInt,
-          MakeSig::Returns(kRef).Params(kI64), {i64_expected},
-          decoder->position());
+      if (kNeedI64RegPair) {
+        CallRuntimeStub(WasmCode::kI64ToBigInt,
+                        MakeSig::Returns(kRef).Params(kI64), {i64_expected},
+                        decoder->position());
+      } else {
+        CallRuntimeStub(WasmCode::kI64ToBigInt,
+                        MakeSig::Returns(kRef).Params(kIntPtrKind, kIntPtrKind),
+                        {i64_expected, /*unused*/ i64_expected},
+                        decoder->position());
+      }
       expected = kReturnRegister0;
     }
     ValueKind expected_kind = kind == kI32 ? kI32 : kRef;

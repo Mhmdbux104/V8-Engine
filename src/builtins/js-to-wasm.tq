@@ -15,6 +15,8 @@ namespace wasm {
 extern builtin NewGenericJSToWasmWrapper(
     RawPtr<intptr>, WasmInstanceObject, JSAny): JSAny;
 
+extern builtin I64ToBigInt(intptr, intptr): BigInt;
+
 extern macro UniqueIntPtrConstant(constexpr intptr): intptr;
 
 const kWasmExportedFunctionDataSignatureOffset:
@@ -713,13 +715,13 @@ builtin JSToWasmHandleReturns(
       if constexpr (Is64()) {
         const ret = *GetRefAt<intptr>(
             wrapperBuffer, kWrapperBufferGPReturnRegister1);
-        return I64ToBigInt(ret);
+        return I64ToBigInt(ret, /*unused*/ ret);
       } else {
         const lowWord = *GetRefAt<intptr>(
             wrapperBuffer, kWrapperBufferGPReturnRegister1);
         const highWord = *GetRefAt<intptr>(
             wrapperBuffer, kWrapperBufferGPReturnRegister2);
-        return I32PairToBigInt(lowWord, highWord);
+        return I64ToBigInt(lowWord, highWord);
       }
     } else {
       const ptr = %RawDownCast<RawPtr<uintptr>>(
@@ -796,13 +798,13 @@ builtin JSToWasmHandleReturns(
       if constexpr (Is64()) {
         const slot = locationAllocator.GetGPSlot();
         const val = *slot;
-        fixedArray.objects[k] = I64ToBigInt(val);
+        fixedArray.objects[k] = I64ToBigInt(val, /*unused*/ val);
       } else {
         const lowWordSlot = locationAllocator.GetGPSlot();
         const highWordSlot = locationAllocator.GetGPSlot();
         const lowWord = *lowWordSlot;
         const highWord = *highWordSlot;
-        fixedArray.objects[k] = I32PairToBigInt(lowWord, highWord);
+        fixedArray.objects[k] = I64ToBigInt(lowWord, highWord);
       }
     } else if (retType == kWasmF64Type) {
       const slot = locationAllocator.GetFP64Slot();

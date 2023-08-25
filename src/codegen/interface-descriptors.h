@@ -83,7 +83,6 @@ namespace internal {
   V(GetIteratorStackParameter)                       \
   V(GetProperty)                                     \
   V(GrowArrayElements)                               \
-  V(I32PairToBigInt)                                 \
   V(I64ToBigInt)                                     \
   V(InterpreterCEntry1)                              \
   V(InterpreterCEntry2)                              \
@@ -2158,19 +2157,11 @@ class WasmSuspendDescriptor final
 class V8_EXPORT_PRIVATE I64ToBigIntDescriptor final
     : public StaticCallInterfaceDescriptor<I64ToBigIntDescriptor> {
  public:
-  DEFINE_PARAMETERS_NO_CONTEXT(kArgument)
-  DEFINE_PARAMETER_TYPES(MachineType::Int64())  // kArgument
+  DEFINE_PARAMETERS_NO_CONTEXT(kArgument1, kArgument2)
+  DEFINE_PARAMETER_TYPES(
+      MachineType::IntPtr(),  // kArgument1
+      MachineType::IntPtr())  // kArgument2, only used on 32-bit.
   DECLARE_DESCRIPTOR(I64ToBigIntDescriptor)
-};
-
-// 32 bits version of the I64ToBigIntDescriptor call interface descriptor
-class V8_EXPORT_PRIVATE I32PairToBigIntDescriptor final
-    : public StaticCallInterfaceDescriptor<I32PairToBigIntDescriptor> {
- public:
-  DEFINE_PARAMETERS_NO_CONTEXT(kLow, kHigh)
-  DEFINE_PARAMETER_TYPES(MachineType::Uint32(),  // kLow
-                         MachineType::Uint32())  // kHigh
-  DECLARE_DESCRIPTOR(I32PairToBigIntDescriptor)
 };
 
 class V8_EXPORT_PRIVATE BigIntToI64Descriptor final
