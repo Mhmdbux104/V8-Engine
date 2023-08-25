@@ -33,6 +33,29 @@
       "message": "@cbruni@chromium.org, could you take a look at cpu-profiler-inl.h",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e593475_e53f8b7b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-25T06:02:49Z",
+      "side": 1,
+      "message": "I think you could just store `xzr` here. I guess you could add debug code to check that `Smi::zero()` is indeed the same as `0`.",
+      "range": {
+        "startLine": 3528,
+        "startChar": 9,
+        "endLine": 3528,
+        "endChar": 18
+      },
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
