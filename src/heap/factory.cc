@@ -1934,7 +1934,7 @@ Handle<WasmContinuationObject> Factory::NewWasmContinuationObject(
   Tagged<Map> map = *wasm_continuation_object_map();
   auto result = Tagged<WasmContinuationObject>::cast(
       AllocateRawWithImmortalMap(map->instance_size(), allocation, map));
-  result->init_jmpbuf(isolate(), jmpbuf);
+  result->init___jmpbuf(isolate(), jmpbuf);
   result->set_stack(*managed_stack);
   result->set_parent(*parent);
   return handle(result, isolate());
