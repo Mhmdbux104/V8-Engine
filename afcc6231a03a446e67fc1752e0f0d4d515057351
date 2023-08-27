@@ -124,6 +124,24 @@
       "parentUuid": "583d1f34_4d162f69",
       "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e351ea_3a5382a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-08-27T21:47:41Z",
+      "side": 1,
+      "message": "Thanks Andreas,\n\nIt seems like when there are more parameters than registers something is pushing the extra values to the stack right before we hit `Builtins_WasmToJsWrapperAsm`. It also seems like its pushing the correct size, i.e for F32 params it pushes 32 bits to the stack and not 64 bits like we could under WasmToJsWrapperAsm.\n\nMay I ask where this is happening? Is it also Tq generated? \nIf this is actually true then how can Tq (i.e https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/wasm-to-js.tq;l\u003d91) know if the original pushed value was 32 bits or 64 bits?",
+      "parentUuid": "bf2d0430_c3b94cee",
+      "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
