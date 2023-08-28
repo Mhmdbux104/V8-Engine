@@ -184,4 +184,30 @@ transitioning javascript builtin IteratorConstructor(
   const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
   return AllocateFastOrSlowJSObjectFromMap(map);
 }
+
+// https://tc39.es/proposal-array-from-async/#sec-ifabruptcloseasynciterator
+@export
+transitioning macro AsyncIteratorCloseOnException(implicit context: Context)(
+    iterator: IteratorRecord): void {
+  try {
+    // 3. Let innerResult be GetMethod(iterator, "return").
+    let method = GetProperty(iterator.object, kReturnString);
+
+    // 4. If innerResult.[[Type]] is normal, then
+    //   a. Let return be innerResult.[[Value]].
+    //   b. If return is undefined, return Completion(completion).
+    if (method == Undefined || method == Null) return;
+
+    //   c. Set innerResult to Call(return, iterator).
+    // If an exception occurs, the original exception remains bound
+    method = Call(context, method, iterator.object);
+
+    //   d. If innerResult.[[Type]] is normal, set innerResult to
+    //   Completion(Await(innerResult.[[Value]])).
+  } catch (_e, _message) {
+    // Swallow the exception.
+  }
+
+  // (5. If completion.[[Type]] is throw) return Completion(completion).
+}
 }  // namespace iterator
