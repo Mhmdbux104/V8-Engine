@@ -16,6 +16,23 @@
       "message": "Hi Nico, would you please help take a look at this change? Thanks!",
       "revId": "727811294deae58b13e1408f0a677b9b009bf5cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef36d404_65c6a3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-28T09:33:06Z",
+      "side": 1,
+      "message": "LGTM\n\nI am curious, where/when do we actually generate such code that triggers this? I would think that 8/16 byte loads are kind of rare already. Do you have an example? Might be worth to already fix in an earlier phase.",
+      "revId": "727811294deae58b13e1408f0a677b9b009bf5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
