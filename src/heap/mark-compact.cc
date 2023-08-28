@@ -1842,11 +1842,10 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
   heap->MakeNewSpaceIterable();
 
   if (heap->new_space()) {
-    std::unique_ptr<ObjectIterator> iterator =
-        heap->new_space()->GetObjectIterator(heap);
-    for (HeapObject obj = iterator->Next(); !obj.is_null();
-         obj = iterator->Next()) {
-      obj->IterateFast(cage_base, &visitor);
+    for (Page* page : *heap->new_space()) {
+      for (HeapObject obj : HeapObjectsOnPage(page)) {
+        obj->IterateFast(cage_base, &visitor);
+      }
     }
   }
 
