@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae50db57_f67931da",
+        "filename": "src/compiler/wasm-inlining.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-28T18:57:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cca0e650_ebbc4f5e",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "8650205c57d85e62f8af77fabe43153d04cb6edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d856a93d_41ad1ce0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-28T14:33:17Z",
       "side": 1,
       "message": "Note that the score can become negative and more often than not that also happens and a negative score is not necessarily a reason not to inline (e.g. for very small functions that have no call counts we still inline them).\nSo the 0-point is an arbitrary thing and doesn\u0027t imply any semantics.\nOne could try to change this to make the score a non-negative value if that is highly desired.",
+      "range": {
+        "startLine": 86,
+        "startChar": 39,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "8650205c57d85e62f8af77fabe43153d04cb6edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4996cd_e806b7eb",
+        "filename": "src/compiler/wasm-inlining.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-28T18:57:06Z",
+      "side": 1,
+      "message": "Maybe put this into a comment? Roughly:\n```\n// Note that the zero-point is arbitrary. Functions with negative score\n// can still get inlined.\n```\n\nIt would also be good to rule out overflows. Not super urgent, because `kV8MaxWasmFunctionSize` guarantees that the multiplication with `size_factor` won\u0027t overflow, and `call_count * count_factor` needs *a lot* of calls before it overflows. But if someone tunes the factors in the future, that situation might change. Maybe at least add a warning as a comment?",
+      "parentUuid": "d856a93d_41ad1ce0",
       "range": {
         "startLine": 86,
         "startChar": 39,
