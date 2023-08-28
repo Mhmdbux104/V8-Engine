@@ -56,6 +56,30 @@
       },
       "revId": "eede7402b0a670a332bc818dbf640f75bbb7a209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ec55cb_6cd2774e",
+        "filename": "test/unittests/compiler/revec-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-08-28T02:41:39Z",
+      "side": 1,
+      "message": "Yes, this load can be skipped to simplify the testcase, but in the current implementation, Revec can only cover continuous store pairs with limited pattern, the following patch will cover more pattern, it\u0027s not merged yet. https://chromium-review.googlesource.com/c/v8/v8/+/4290927",
+      "parentUuid": "8ede6333_95549a41",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 56
+      },
+      "revId": "eede7402b0a670a332bc818dbf640f75bbb7a209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
