@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09802014_3e008893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-28T13:02:04Z",
+      "side": 1,
+      "message": "Funnily enough, because exceptions are wired up differently in Maglev (via lazy deopts), this does work -- in TF it\u0027d also be possible but the graph rewiring was just too awkward to be worthwhile. The CL that added this condition also added a test, which passes under `--optimize-on-next-call-optimizes-to-maglev` (https://chromium-review.googlesource.com/c/v8/v8/+/3933555), so it is tested.",
+      "parentUuid": "a2705025_d6d355e1",
+      "revId": "86887a36c3ef48b7572e3c3996cfe4f3a618960a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64dde8d9_fdaa01a9",
@@ -66,6 +84,30 @@
       "writtenOn": "2023-08-28T12:49:15Z",
       "side": 1,
       "message": "Should we also add the TODO(v8:13091) ?",
+      "range": {
+        "startLine": 5096,
+        "startChar": 0,
+        "endLine": 5105,
+        "endChar": 0
+      },
+      "revId": "86887a36c3ef48b7572e3c3996cfe4f3a618960a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1076e3b_55ad9cc6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5105,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-28T13:02:04Z",
+      "side": 1,
+      "message": "Good call, I ported the comments across from TF.",
+      "parentUuid": "64dde8d9_fdaa01a9",
       "range": {
         "startLine": 5096,
         "startChar": 0,
