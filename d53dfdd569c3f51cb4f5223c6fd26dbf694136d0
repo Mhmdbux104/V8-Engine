@@ -34,6 +34,24 @@
       "parentUuid": "49050e28_4ca17e71",
       "revId": "d53dfdd569c3f51cb4f5223c6fd26dbf694136d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1fc768_513ca1a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-08-28T13:54:41Z",
+      "side": 1,
+      "message": "Not *fully* equivalent, exceptions with the possibility of \"return to the throw\" would (like algebraic effects).",
+      "parentUuid": "2985e926_cd7498b4",
+      "revId": "d53dfdd569c3f51cb4f5223c6fd26dbf694136d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
