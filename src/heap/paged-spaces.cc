@@ -54,7 +54,7 @@ PagedSpaceObjectIterator::PagedSpaceObjectIterator(Heap* heap,
 bool PagedSpaceObjectIterator::AdvanceToNextPage() {
   if (current_page_ == page_range_.end()) return false;
   const Page* cur_page = *(current_page_++);
-  HeapObjectsOnPage heap_objects(cur_page);
+  HeapObjectRange heap_objects(cur_page);
   cur_ = heap_objects.begin();
   end_ = heap_objects.end();
   return true;
@@ -653,7 +653,7 @@ void PagedSpaceBase::Verify(Isolate* isolate,
     Address end_of_previous_object = page->area_start();
     Address top = page->area_end();
 
-    for (HeapObject object : HeapObjectsOnPage(page)) {
+    for (HeapObject object : HeapObjectRange(page)) {
       CHECK(end_of_previous_object <= object.address());
 
       // Invoke verification method for each object.
@@ -710,7 +710,7 @@ void PagedSpaceBase::VerifyLiveBytes() const {
   for (const Page* page : *this) {
     CHECK(page->SweepingDone());
     int black_size = 0;
-    for (HeapObject object : HeapObjectsOnPage(page)) {
+    for (HeapObject object : HeapObjectRange(page)) {
       // All the interior pointers should be contained in the heap.
       if (marking_state->IsMarked(object)) {
         black_size += object->Size(cage_base);
@@ -730,7 +730,7 @@ void PagedSpaceBase::VerifyCountersAfterSweeping(Heap* heap) const {
     DCHECK(page->SweepingDone());
     total_capacity += page->area_size();
     size_t real_allocated = 0;
-    for (HeapObject object : HeapObjectsOnPage(page)) {
+    for (HeapObject object : HeapObjectRange(page)) {
       if (!IsFreeSpaceOrFiller(object)) {
         real_allocated +=
             ALIGN_TO_ALLOCATION_ALIGNMENT(object->Size(cage_base));

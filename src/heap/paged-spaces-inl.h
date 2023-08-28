@@ -15,29 +15,29 @@
 namespace v8 {
 namespace internal {
 
-HeapObjectsOnPage::iterator::iterator() : cage_base_(kNullAddress) {}
+HeapObjectRange::iterator::iterator() : cage_base_(kNullAddress) {}
 
-HeapObjectsOnPage::iterator::iterator(const Page* page)
+HeapObjectRange::iterator::iterator(const Page* page)
     : cage_base_(page->heap()->isolate()),
       cur_addr_(page->area_start()),
       cur_end_(page->area_end()) {
   AdvanceToNextObject();
 }
 
-HeapObjectsOnPage::iterator& HeapObjectsOnPage::iterator::operator++() {
+HeapObjectRange::iterator& HeapObjectRange::iterator::operator++() {
   DCHECK_GT(cur_size_, 0);
   cur_addr_ += cur_size_;
   AdvanceToNextObject();
   return *this;
 }
 
-HeapObjectsOnPage::iterator HeapObjectsOnPage::iterator::operator++(int) {
+HeapObjectRange::iterator HeapObjectRange::iterator::operator++(int) {
   iterator retval = *this;
   ++(*this);
   return retval;
 }
 
-void HeapObjectsOnPage::iterator::AdvanceToNextObject() {
+void HeapObjectRange::iterator::AdvanceToNextObject() {
   DCHECK_NE(cur_addr_, kNullAddress);
   while (cur_addr_ != cur_end_) {
     DCHECK_LT(cur_addr_, cur_end_);
@@ -59,9 +59,9 @@ void HeapObjectsOnPage::iterator::AdvanceToNextObject() {
   cur_addr_ = kNullAddress;
 }
 
-HeapObjectsOnPage::iterator HeapObjectsOnPage::begin() { return iterator(page_); }
+HeapObjectRange::iterator HeapObjectRange::begin() { return iterator(page_); }
 
-HeapObjectsOnPage::iterator HeapObjectsOnPage::end() { return iterator(); }
+HeapObjectRange::iterator HeapObjectRange::end() { return iterator(); }
 
 Tagged<HeapObject> PagedSpaceObjectIterator::Next() {
   do {

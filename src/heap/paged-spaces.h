@@ -35,7 +35,7 @@ class ObjectVisitor;
 class PagedSpaceBase;
 class Sweeper;
 
-class HeapObjectsOnPage final {
+class HeapObjectRange final {
  public:
   class iterator final {
    public:
@@ -68,7 +68,7 @@ class HeapObjectsOnPage final {
     Address cur_end_ = kNullAddress;  // End iteration point.
   };
 
-  explicit HeapObjectsOnPage(const Page* page) : page_(page) {}
+  explicit HeapObjectRange(const Page* page) : page_(page) {}
 
   inline iterator begin();
   inline iterator end();
@@ -77,7 +77,6 @@ class HeapObjectsOnPage final {
   const Page* const page_;
 };
 
-// -----------------------------------------------------------------------------
 // Heap object iterator in paged spaces.
 //
 // A PagedSpaceObjectIterator iterates objects from the bottom of the given
@@ -101,8 +100,8 @@ class V8_EXPORT_PRIVATE PagedSpaceObjectIterator : public ObjectIterator {
   // iteration has ended.
   bool AdvanceToNextPage();
 
-  HeapObjectsOnPage::iterator cur_;
-  HeapObjectsOnPage::iterator end_;
+  HeapObjectRange::iterator cur_;
+  HeapObjectRange::iterator end_;
   const PagedSpaceBase* const space_;
   ConstPageRange page_range_;
   ConstPageRange::iterator current_page_;
