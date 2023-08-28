@@ -1088,6 +1088,7 @@ bool GetOptionalIntegerProperty(v8::Isolate* isolate, ErrorThrower* thrower,
                                 uint64_t upper_bound) {
   v8::Local<v8::Value> value;
   if (!object->Get(context, property).ToLocal(&value)) {
+    if (has_property != nullptr) *has_property = false;
     return false;
   }
 
@@ -1114,9 +1115,12 @@ bool GetInitialOrMinimumProperty(v8::Isolate* isolate, ErrorThrower* thrower,
                                  Local<v8::Object> object, int64_t* result,
                                  int64_t lower_bound, uint64_t upper_bound) {
   bool has_initial = false;
-  if (!GetOptionalIntegerProperty(isolate, thrower, context, object,
-                                  v8_str(isolate, "initial"), &has_initial,
-                                  result, lower_bound, upper_bound)) {
+  GetOptionalIntegerProperty(isolate, thrower, context, object,
+                             v8_str(isolate, "initial"), &has_initial, result,
+                             lower_bound, upper_bound);
+
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  if (i_isolate->has_pending_exception() || thrower->error()) {
     return false;
   }
   auto enabled_features = i::wasm::WasmFeatures::FromIsolate(
@@ -1124,9 +1128,10 @@ bool GetInitialOrMinimumProperty(v8::Isolate* isolate, ErrorThrower* thrower,
   if (enabled_features.has_type_reflection()) {
     bool has_minimum = false;
     int64_t minimum = 0;
-    if (!GetOptionalIntegerProperty(isolate, thrower, context, object,
-                                    v8_str(isolate, "minimum"), &has_minimum,
-                                    &minimum, lower_bound, upper_bound)) {
+    GetOptionalIntegerProperty(isolate, thrower, context, object,
+                               v8_str(isolate, "minimum"), &has_minimum,
+                               &minimum, lower_bound, upper_bound);
+    if (i_isolate->has_pending_exception() || thrower->error()) {
       return false;
     }
     if (has_initial && has_minimum) {
