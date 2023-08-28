@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605175e3_91d9d513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-28T13:06:28Z",
+      "side": 1,
+      "message": "Tobias, please take a look as an owner.",
+      "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
