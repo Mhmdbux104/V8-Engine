@@ -142,6 +142,24 @@
       "parentUuid": "bf2d0430_c3b94cee",
       "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8193cef3_593938cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-28T05:12:26Z",
+      "side": 1,
+      "message": "Hi Milad,\nHere is a design doc, maybe this answers some of your questions: https://docs.google.com/document/d/116DA2Ly_w9aZpBxDe_KYNJSt-AMkykhFIH2pBTSP0vc/edit?usp\u003dsharing\n\nWasmToJsWrapperAsm is called from a wasm function with wasm linkage. The location of parameters gets defined in the CallDescriptor, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler-definitions.cc;l\u003d65;drc\u003d1ddd6a6196908eb089561e54ccf4f253deed85cb. The wasm function knows the type of all out-going parameters and pushes them accordingly, or writes them into registers. The stack parameters can be handled by torque directly by accessing them through the frame pointer. However, Torque cannot access the registers dynamically, so the registers are pushed on the stack. The registers get pushed in WasmToJsWrapperAsm, on top of the parameters that already got pushed on the stack in wasm function.\nTorque access the stack parameter area and the register spill area different. This gets controlled by the LocationAllocator, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/js-to-wasm.tq;l\u003d355;drc\u003ddd49c8aba904e247fe43153faf1720e2a8c91d04",
+      "parentUuid": "a6e351ea_3a5382a7",
+      "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
