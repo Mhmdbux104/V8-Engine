@@ -322,7 +322,7 @@ class V8_EXPORT ThreadIsolation {
     // TODO(sroettger): we can move the memory write scopes into the Write*
     // functions in debug builds. This would allow us to ensure that all writes
     // go through this object.
-    RwxMemoryWriteScope write_scope_;
+    // RwxMemoryWriteScope write_scope_;
     JitPageReference page_ref_;
 
     friend class ThreadIsolation;
