@@ -313,7 +313,7 @@ bool ThreadIsolation::JitPageReference::HasAllocation(base::Address address,
 
 // static
 void ThreadIsolation::RegisterJitPage(Address address, size_t size) {
-  RwxMemoryWriteScope write_scope("Adding new executable memory.");
+  // RwxMemoryWriteScope write_scope("Adding new executable memory.");
 
   {
     // Wasm code can allocate memory that spans jit page registrations, so we
