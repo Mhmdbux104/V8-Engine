@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3532f1e8_a4adc93d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T14:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b89890e4_50458297",
+      "range": {
+        "startLine": 1397,
+        "startChar": 7,
+        "endLine": 1397,
+        "endChar": 19
+      },
+      "revId": "22e3488730fa0ebd2ce2d9fe8b0c29b727385cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95128c4_1e8b20f6",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-28T13:30:38Z",
       "side": 1,
       "message": "Also here.",
+      "range": {
+        "startLine": 1436,
+        "startChar": 7,
+        "endLine": 1436,
+        "endChar": 23
+      },
+      "revId": "22e3488730fa0ebd2ce2d9fe8b0c29b727385cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e13ffab_702dad44",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T14:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f95128c4_1e8b20f6",
       "range": {
         "startLine": 1436,
         "startChar": 7,
