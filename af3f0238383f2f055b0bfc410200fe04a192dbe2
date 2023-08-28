@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176b3dd6_2893a363",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T14:33:17Z",
+      "side": 1,
+      "message": "Note that I mentioned an improvement before which I achieved by reducing the budget from 5000 to 4000. This was intended to help to inline \"only the relevant calls\" and to offset the \"we now allow to inline 10% of the initial graph size even for very large functions\".\n\nUnfortunately 5000 has still better peek performance on our wasm-gc benchmarks and for pspdfkit it didn\u0027t have any measurable effect, so I switched back to 5000 as the compile time gain for wasm-gc probably is less desirable than the slightly better peek performance of the 5000 nodes budget.",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "af3f0238383f2f055b0bfc410200fe04a192dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
