@@ -165,14 +165,15 @@ class V8_EXPORT ThreadIsolation {
   V8_NODISCARD static bool MakeExecutable(Address address, size_t size);
 
   class WritableJitAllocation;
+  static WritableJitAllocation RegisterJitAllocation(Address obj, size_t size);
+  // Register multiple consecutive allocations together.
+  static void RegisterJitAllocations(Address start,
+                                     const std::vector<size_t>& sizes);
   // Register a new InstructionStream allocation for tracking and return a
   // writable reference to it. All writes should go through the returned
   // WritableJitAllocation object.
   static WritableJitAllocation RegisterInstructionStreamAllocation(Address addr,
                                                                    size_t size);
-  // Register multiple consecutive allocations together.
-  static void RegisterJitAllocations(Address start,
-                                     const std::vector<size_t>& sizes);
   static WritableJitAllocation LookupJitAllocation(Address addr, size_t size);
   static void UnregisterInstructionStreamsInPageExcept(
       MemoryChunk* chunk, const std::vector<Address>& keep);
@@ -253,6 +254,9 @@ class V8_EXPORT ThreadIsolation {
     base::Address Address() const { return address_; }
     size_t Size() const;
     base::Address End() const { return Address() + Size(); }
+    bool Contains(base::Address addr) const {
+      return addr >= Address() && addr < End();
+    }
     void RegisterAllocation(base::Address addr, size_t size);
     void UnregisterAllocation(base::Address addr);
     void UnregisterAllocationsExcept(base::Address start, size_t size,
@@ -333,6 +337,8 @@ class V8_EXPORT ThreadIsolation {
     explicit JitPage(size_t size) : size_(size) {}
     ~JitPage();
 
+    bool Locked();
+
    private:
     base::Mutex mutex_;
     typedef std::map<Address, JitAllocation, std::less<Address>,
@@ -392,14 +398,14 @@ class V8_EXPORT ThreadIsolation {
   template <typename T>
   static void Delete(T* ptr);
 
-  static void RegisterJitAllocation(Address obj, size_t size);
-
   static JitPageReference LookupJitPage(Address addr, size_t size);
+  static JitPageReference LookupJitPageLocked(Address addr, size_t size);
   static base::Optional<JitPageReference> TryLookupJitPage(Address addr,
                                                            size_t size);
   // The caller needs to hold a lock of the jit_pages_mutex_
   static base::Optional<JitPageReference> TryLookupJitPageLocked(Address addr,
                                                                  size_t size);
+  static JitPageReference SplitJitPage(Address addr, size_t size);
 
   template <class T>
   friend struct StlAllocator;

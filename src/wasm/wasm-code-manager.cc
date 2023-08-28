@@ -1076,11 +1076,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
   // Only Liftoff code can have the {frame_has_feedback_slot} bit set.
   DCHECK_NE(tier, ExecutionTier::kLiftoff);
   bool frame_has_feedback_slot = false;
-  {
-    CodeSpaceWriteScope write_scope;
-    ThreadIsolation::RegisterWasmAllocation(
-        reinterpret_cast<Address>(code_space.begin()), desc.instr_size);
-  }
+  ThreadIsolation::RegisterJitAllocation(
+      reinterpret_cast<Address>(code_space.begin()), code_space.size());
   return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
                               protected_instructions_data,
                               source_position_table, inlining_positions, kind,
@@ -1113,7 +1110,10 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   const int instr_size = desc.instr_size;
 
   {
-    CodeSpaceWriteScope write_scope;
+    ThreadIsolation::WritableJitAllocation jit_allocation =
+        ThreadIsolation::LookupJitAllocation(
+            reinterpret_cast<Address>(dst_code_bytes.begin()),
+            dst_code_bytes.size());
     memcpy(dst_code_bytes.begin(), desc.buffer,
            static_cast<size_t>(desc.instr_size));
 
@@ -2256,15 +2256,13 @@ std::vector<std::unique_ptr<WasmCode>> NativeModule::AddCompiledCode(
   // {results} vector in smaller chunks).
   CHECK(jump_tables.is_valid());
 
-  {
-    std::vector<size_t> sizes;
-    for (const auto& result : results) {
-      sizes.emplace_back(RoundUp<kCodeAlignment>(result.code_desc.instr_size));
-    }
-    CodeSpaceWriteScope write_scope;
-    ThreadIsolation::RegisterJitAllocations(
-        reinterpret_cast<Address>(code_space.begin()), sizes);
+  // TODO(sroettger): write this comment
+  std::vector<size_t> sizes;
+  for (const auto& result : results) {
+    sizes.emplace_back(RoundUp<kCodeAlignment>(result.code_desc.instr_size));
   }
+  ThreadIsolation::RegisterJitAllocations(
+      reinterpret_cast<Address>(code_space.begin()), sizes);
 
   // Now copy the generated code into the code space and relocate it.
   for (auto& result : results) {
