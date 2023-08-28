@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10534a5_4302e792",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-28T06:45:27Z",
+      "side": 1,
+      "message": "I meant \n\n3. Hide the heap allocation for a return result in the method that dispatched to the trampoline. It\u0027s essentially a generic version of what you had with `unique_ptr` in here. I don\u0027t think it requires touching any assembly code unless I miss something.",
+      "parentUuid": "42f2d57b_4031e496",
+      "revId": "f68fe321cfc86878b3dde7290a64786eb34a75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b26e6393_bff8dfbc",
