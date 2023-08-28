@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "638c2624245d47869031f7a04b1188eb211c36a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079500de_85140677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-08-28T11:55:44Z",
+      "side": 1,
+      "message": "I like that, but we need to guarantee that there is no `j(cc, deopt_label)` and no `Jump(deopt_label)`.\nThe first is easy, we can just change all `j` to `JumpIf` in maglev-assembler-x64 and maglev-ir-x64.\nI think there is a case of the second one, but I don\u0027t know where... maybe we should add the IsDeoptLabel guard in `Jump` as well?",
+      "revId": "638c2624245d47869031f7a04b1188eb211c36a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
