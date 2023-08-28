@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4385303_0eb57c50",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-28T17:31:05Z",
+      "side": 1,
+      "message": "removed this code",
+      "parentUuid": "fa281cf6_c757d843",
+      "revId": "fe872c078c44a5ffcb3ec3b3d92d3ef81d9070ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93036459_39b484a3",
@@ -52,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e840d765_fcd71c6c",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-28T17:31:05Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "93036459_39b484a3",
+      "revId": "fe872c078c44a5ffcb3ec3b3d92d3ef81d9070ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54b4519_a96a7038",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-28T17:31:05Z",
+      "side": 1,
+      "message": "yeah, that shouldn\u0027t matter",
+      "parentUuid": "f1efeede_de791930",
+      "revId": "fe872c078c44a5ffcb3ec3b3d92d3ef81d9070ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cf86e5a_2a513f88",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-08-28T07:39:34Z",
       "side": 1,
       "message": "So here you have `results.size()` different functions and you want to split up the containing JIT page so that (I assume) further below you don\u0027t get too much lock contention when looking up the JitPage again to unlock it?\nIIUC, right now you only ever split one page into 2-3 pages. Is that enough here? Or is the problem that unrelated jobs hold the lock because they write into the other parts of that JIT page?",
+      "revId": "fe872c078c44a5ffcb3ec3b3d92d3ef81d9070ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7569f0f_688d054c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-28T17:31:05Z",
+      "side": 1,
+      "message": "We split out exactly the region that we do the registrations in. So there will be no lock contention anymore since the other threads won\u0027t use this region anymore",
+      "parentUuid": "5cf86e5a_2a513f88",
       "revId": "fe872c078c44a5ffcb3ec3b3d92d3ef81d9070ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

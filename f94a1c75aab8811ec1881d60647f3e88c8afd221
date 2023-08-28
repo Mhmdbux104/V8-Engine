@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6976bc_35d74bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-28T17:31:05Z",
+      "side": 1,
+      "message": "I simplified this CL. It now does the split automatically inside the bulk registration function (RegisterJitAllocations).\nI experimented with merging of the JitPages again to save on memory overhead, but couldn\u0027t do it without perf regressions. Instead, I added a threshold of 0x40000 (~ the size of code space pages) which should result in a reasonably low overhead.",
+      "revId": "f94a1c75aab8811ec1881d60647f3e88c8afd221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
