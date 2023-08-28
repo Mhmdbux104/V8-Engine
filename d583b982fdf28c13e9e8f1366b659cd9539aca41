@@ -34,6 +34,24 @@
       "parentUuid": "3769f5ff_d724a9ab",
       "revId": "d583b982fdf28c13e9e8f1366b659cd9539aca41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4126dd28_57d9fb73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2023-08-28T14:04:17Z",
+      "side": 1,
+      "message": "Thanks, I will abandon my cherry-picks and make a merge request using the WIP merge",
+      "parentUuid": "92a7e284_ac6a28ef",
+      "revId": "d583b982fdf28c13e9e8f1366b659cd9539aca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
