@@ -16,6 +16,46 @@
       "message": "Hi Jakob, would you please take a look at this change? Thanks!",
       "revId": "e210376c945e580434273a491db15e50b353cf39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03b1146_27066083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-28T08:31:36Z",
+      "side": 1,
+      "message": "LGTM, thanks.\n\n+CC Michael: FYI, and in case you have strong feelings about this. I think the Handle solution was prettier, but since performance forces our hand, the Tagged_t+Clear() approach seems acceptable. And once we have CSS, we won\u0027t need the GCEpilogueCallback here any more.",
+      "revId": "e210376c945e580434273a491db15e50b353cf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6e4ed8_539779b8",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-28T08:31:36Z",
+      "side": 1,
+      "message": "Maybe add:\n```\n// Using Handles for the cache has been tried, but is too expensive to\n// set up when JSON.stringify is called for tiny inputs.\n```",
+      "range": {
+        "startLine": 257,
+        "startChar": 77,
+        "endLine": 257,
+        "endChar": 78
+      },
+      "revId": "e210376c945e580434273a491db15e50b353cf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
