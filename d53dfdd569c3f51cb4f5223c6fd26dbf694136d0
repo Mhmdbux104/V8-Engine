@@ -16,6 +16,24 @@
       "message": "LGTM! This just shows that it would be nice to have a monadic bind syntax in C++!",
       "revId": "d53dfdd569c3f51cb4f5223c6fd26dbf694136d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2985e926_cd7498b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-28T13:41:43Z",
+      "side": 1,
+      "message": "or the semantically equivalent concept of exceptions 😎",
+      "parentUuid": "49050e28_4ca17e71",
+      "revId": "d53dfdd569c3f51cb4f5223c6fd26dbf694136d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
