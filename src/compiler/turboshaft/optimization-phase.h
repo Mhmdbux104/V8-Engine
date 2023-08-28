@@ -680,6 +680,12 @@ class GraphVisitor {
     return assembler().ReduceConstant(op.kind, op.storage);
   }
   OpIndex AssembleOutputGraphAtomicRMW(const AtomicRMWOp& op) {
+    if (op.bin_op == AtomicRMWOp::BinOp::kCompareExchange) {
+      return assembler().ReduceAtomicRMW(
+          MapToNewGraph(op.base()), MapToNewGraph(op.index()),
+          MapToNewGraph(op.value()), MapToNewGraph(op.expected()),
+          op.result_rep, op.input_rep, op.memory_access_kind);
+    }
     return assembler().ReduceAtomicRMW(
         MapToNewGraph(op.base()), MapToNewGraph(op.index()),
         MapToNewGraph(op.value()), op.bin_op, op.result_rep, op.input_rep,
