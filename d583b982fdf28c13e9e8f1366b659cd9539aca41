@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3769f5ff_d724a9ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-28T13:57:37Z",
+      "side": 1,
+      "message": "AFAIU this also requires https://chromium-review.googlesource.com/c/v8/v8/+/4775581",
+      "revId": "d583b982fdf28c13e9e8f1366b659cd9539aca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
