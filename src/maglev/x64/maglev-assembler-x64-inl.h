@@ -752,6 +752,31 @@ inline void MaglevAssembler::Jump(Label* target, Label::Distance distance) {
 
 inline void MaglevAssembler::JumpIf(Condition cond, Label* target,
                                     Label::Distance distance) {
+  if (V8_UNLIKELY(v8_flags.deopt_every_n_times > 0)) {
+    if (IsDeoptLabel(target)) {
+      ExternalReference counter =
+          ExternalReference::stress_deopt_count(isolate());
+
+      Label fallthrough;
+      pushfq();
+      pushq(rax);
+      load_rax(counter);
+      decl(rax);
+      JumpIf(not_zero, &fallthrough, Label::kNear);
+
+      RecordComment("-- deopt_every_n_times hit, jump to eager deopt");
+      Move(rax, v8_flags.deopt_every_n_times);
+      store_rax(counter);
+      popq(rax);
+      popfq();
+      Jump(target);
+
+      bind(&fallthrough);
+      store_rax(counter);
+      popq(rax);
+      popfq();
+    }
+  }
   j(cond, target, distance);
 }
 
