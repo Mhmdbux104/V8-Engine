@@ -33,6 +33,115 @@
       "message": "Tobias, please take a look as an owner.",
       "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5e2fca_1ff54fb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T13:27:40Z",
+      "side": 1,
+      "message": "LGTM modulo comments.\nGreat to see that many atomic instructions being supported in such little time! 😊",
+      "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0179d0a_bfdfa9fa",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T13:27:40Z",
+      "side": 1,
+      "message": "AFAIK for all other operations the pattern is to check if the optional value is valid, i.e. `expected.valid() ? 4 : 3` and then below in the body:\n```\n    input(0) \u003d base;\n    input(1) \u003d index;\n    input(2) \u003d value;\n    if (expected.valid()) {\n      input(3) \u003d expected;\n    }\n```\n\nThen you can delete the second constructor overload, remove the second new overload and simplify the code in `optimization-phase.h`.\n\nIt might make sense to add a `DCHECK_EQ(expected().valid(), bin_op \u003d\u003d BinOp::kCompareExchange)` to the `Validate()` function.",
+      "range": {
+        "startLine": 2692,
+        "startChar": 13,
+        "endLine": 2692,
+        "endChar": 14
+      },
+      "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cee546_7bcd98ca",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T13:27:40Z",
+      "side": 1,
+      "message": "If you follow my proposed change from `operations.h`, just add a `MapToNewGraphIfValid(op.expected())` here and remove the special case for `kCompareExchange` above.",
+      "range": {
+        "startLine": 691,
+        "startChar": 33,
+        "endLine": 691,
+        "endChar": 34
+      },
+      "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53345a8e_c004eee2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T13:27:40Z",
+      "side": 1,
+      "message": "It\u0027s hard to see that these lines are new. :/\nI think github handles these \"the amount of spaces until the \u0027\\\u0027 at the end of the line changed\" nicer than gerrit...",
+      "range": {
+        "startLine": 1246,
+        "startChar": 0,
+        "endLine": 1251,
+        "endChar": 67
+      },
+      "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c088331b_28e7d26e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-28T13:27:40Z",
+      "side": 1,
+      "message": "I guess, this inverted order means that in wasm the compare exchange order is `expected, value` while we use `value, expected` in our turboshaft operation?\n(The different order makes sense in turboshaft due to the optional input, just clarifying that this order swap is intended.)",
+      "range": {
+        "startLine": 1331,
+        "startChar": 61,
+        "endLine": 1332,
+        "endChar": 22
+      },
+      "revId": "eafe966b9ddea277a7eb1cc194669fd20f42ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
