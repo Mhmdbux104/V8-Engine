@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b8f99e_73d4b38e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-29T14:05:55Z",
+      "side": 1,
+      "message": "LoadNameHash returns a `uint32_t` -- could this return that too?",
+      "range": {
+        "startLine": 1107,
+        "startChar": 6,
+        "endLine": 1107,
+        "endChar": 13
+      },
+      "revId": "56f2001c79520f9090eb0f2659655131aa2b3d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
