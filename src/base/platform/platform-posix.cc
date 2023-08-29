@@ -565,7 +565,7 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
     // MADV_FREE_REUSABLE sometimes fails, so fall back to MADV_DONTNEED.
     ret = madvise(address, size, MADV_DONTNEED);
   }
-#elif defined(_AIX) || defined(V8_OS_SOLARIS)
+#else
   int ret = madvise(reinterpret_cast<caddr_t>(address), size, MADV_FREE);
   if (ret != 0 && errno == ENOSYS) {
     return true;  // madvise is not available on all systems.
@@ -573,8 +573,6 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
   if (ret != 0 && errno == EINVAL) {
     ret = madvise(reinterpret_cast<caddr_t>(address), size, MADV_DONTNEED);
   }
-#else
-  int ret = madvise(address, size, MADV_DONTNEED);
 #endif
   // madvise with MADV_DONTNEED only fails on illegal parameters. That's a bug
   // in the caller.
