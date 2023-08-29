@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2395aa_a4c9c782",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-29T10:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "308dc4bc_15e143da",
+      "range": {
+        "startLine": 563,
+        "startChar": 31,
+        "endLine": 563,
+        "endChar": 58
+      },
+      "revId": "c80f37190224542297727389c3dccdf4bf87e282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b73f88_94a75ab5",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-08-29T10:28:27Z",
       "side": 1,
       "message": "nit: wasm-to-js",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 46
+      },
+      "revId": "c80f37190224542297727389c3dccdf4bf87e282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec46946a_44a0c04f",
+        "filename": "src/profiler/cpu-profiler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-29T10:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b73f88_94a75ab5",
       "range": {
         "startLine": 63,
         "startChar": 36,
