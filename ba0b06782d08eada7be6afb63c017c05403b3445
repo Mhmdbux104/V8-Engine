@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84212a3a_55fb3990",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2951,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6f525a_a681b5a8",
+      "range": {
+        "startLine": 2951,
+        "startChar": 10,
+        "endLine": 2951,
+        "endChar": 19
+      },
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e593475_e53f8b7b",
@@ -105,6 +129,30 @@
       "writtenOn": "2023-08-25T06:02:49Z",
       "side": 1,
       "message": "I think you could just store `xzr` here. I guess you could add debug code to check that `Smi::zero()` is indeed the same as `0`.",
+      "range": {
+        "startLine": 3528,
+        "startChar": 9,
+        "endLine": 3528,
+        "endChar": 18
+      },
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12884967_550a2de3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e593475_e53f8b7b",
       "range": {
         "startLine": 3528,
         "startChar": 9,
@@ -132,6 +180,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9653e2c4_4c4188b2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f0a7e7_8f3679f4",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72fc1553_63046d90",
@@ -145,6 +211,24 @@
       "writtenOn": "2023-08-29T10:46:38Z",
       "side": 1,
       "message": "For all these rsp subtractions in this file, could you use AllocateStackSpace instead?",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a5d668_db4a2482",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3245,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72fc1553_63046d90",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +250,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3106fb_1b33ee47",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e37c01_d6305887",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ce970c_74d3ec5d",
@@ -179,6 +281,24 @@
       "writtenOn": "2023-08-29T10:46:38Z",
       "side": 1,
       "message": "AllocateStackSpace",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b52ee8_db6b7f2b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ce970c_74d3ec5d",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +320,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d545ec4_e79bdcd5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3282,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01797dc7_26b02426",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "278a6c10_e779c061",
@@ -213,6 +351,24 @@
       "writtenOn": "2023-08-29T10:46:38Z",
       "side": 1,
       "message": "Same here re: explicitly passing scratch regs.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013f50a9_d3c5a187",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "278a6c10_e779c061",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +390,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9f13e6_8f62747a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3378,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244e7df3_1ac44bec",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be83a7cb_3cd0765d",
@@ -247,6 +421,24 @@
       "writtenOn": "2023-08-29T10:46:38Z",
       "side": 1,
       "message": "E.g. here (see my other comment): it\u0027s completely unclear where r9 and rbx are set without passing them into SwitchToAllocatedStack.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0d2a7c_7555eb5f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3392,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be83a7cb_3cd0765d",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -268,6 +460,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c92aac_eb461c68",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f69c61_78c39225",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d268614f_a12dfb7c",
@@ -281,6 +491,24 @@
       "writtenOn": "2023-08-29T10:46:38Z",
       "side": 1,
       "message": "Since there are now fixed frame slots as well, please explain where the slots live that this count refers to. \"at the top\" is a bit unclear. I\u0027d suggest to move the ascii diagram from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d3077;drc\u003df2732aef3e95dca51f5d70c1242f0c7614a0b9aa to here, and update it.\n\nYou could also mention \u0027sp-relative\u0027 here.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a5b21e_d252a3af",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d268614f_a12dfb7c",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -302,6 +530,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf930fe6_79ca75fb",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7935a2c2_0d4e61e3",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84c1b448_10c28edb",
@@ -315,6 +561,24 @@
       "writtenOn": "2023-08-29T10:46:38Z",
       "side": 1,
       "message": "These two seem needlessly complex to me. The kNumSpillSlots calculation subtracts an offset from a negated size and treats the result as a size.. When really all you want to know is the # of own stack slots.\n\nMy suggestion would be to remove `kLastSpillOffset`, and just explicitly set `static constexpr int kNumberOfOwnStackSlots \u003d 4;`.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961aafd3_46c6cb48",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84c1b448_10c28edb",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -336,6 +600,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1809acc5_1f41766d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3068,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Where is no tagged slots in JSToWasmWrapperFrame: wasm instance and result array are passed as stack params, so GC will find them anyway.\nI copy them on stack only for StackSwitch frames now, so there is no need to scan anything.",
+      "parentUuid": "18b56490_57d33015",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daa5c4c0_370b994a",
@@ -349,6 +631,24 @@
       "writtenOn": "2023-08-29T10:46:38Z",
       "side": 1,
       "message": "IMO StackSwitchFrame should rely on a class called StackSwitchFrameConstants. If multiple frame types share the same layout, perhaps inheritance (in frame-constants.h) would work nicely.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2075b0e_797eab4b",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-08-29T20:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa5c4c0_370b994a",
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
