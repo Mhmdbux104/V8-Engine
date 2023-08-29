@@ -113,6 +113,244 @@
       },
       "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f0a7e7_8f3679f4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "The function refers to StackSwitchFrameStackSlots but actually resets JSToWasmWrapperConstants slots. Perhaps rename to ResetJSToWasmWrapperFrameSlots?\n\nAlso, I\u0027d suggest splitting out the frame allocation part and removing the `allocate_stack_slots` param. It\u0027s a bit surprising that `Reset` allocates.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fc1553_63046d90",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "For all these rsp subtractions in this file, could you use AllocateStackSpace instead?",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e37c01_d6305887",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "I\u0027d consider explicitly passing all these scratch registers as params too. Otherwise callers don\u0027t see which regs will be clobbered. rax, r9, ...",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ce970c_74d3ec5d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "AllocateStackSpace",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01797dc7_26b02426",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "The caller should pass `rbx` in, otherwise it\u0027s completely invisible (and currently undocumented) that `rbx` is set as part of this code.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278a6c10_e779c061",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "Same here re: explicitly passing scratch regs.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244e7df3_1ac44bec",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3378,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "AllocateStackSpace",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be83a7cb_3cd0765d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3392,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "E.g. here (see my other comment): it\u0027s completely unclear where r9 and rbx are set without passing them into SwitchToAllocatedStack.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f69c61_78c39225",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "` : public TypedFrameConstants ` since you use `TYPED_FRAME_..` macros below.\n\nAlso, is there a reason not to include \"Frame\" in the name, like for all other classes here? `JSToWasmWrapperFrameConstants`.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d268614f_a12dfb7c",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "Since there are now fixed frame slots as well, please explain where the slots live that this count refers to. \"at the top\" is a bit unclear. I\u0027d suggest to move the ascii diagram from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d3077;drc\u003df2732aef3e95dca51f5d70c1242f0c7614a0b9aa to here, and update it.\n\nYou could also mention \u0027sp-relative\u0027 here.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7935a2c2_0d4e61e3",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "Please document that wrapper buffer slot has untagged contents, and instance/result array have tagged contents.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c1b448_10c28edb",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "These two seem needlessly complex to me. The kNumSpillSlots calculation subtracts an offset from a negated size and treats the result as a size.. When really all you want to know is the # of own stack slots.\n\nMy suggestion would be to remove `kLastSpillOffset`, and just explicitly set `static constexpr int kNumberOfOwnStackSlots \u003d 4;`.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b56490_57d33015",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3068,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "Why is this empty? What are the frame contents? The JSToWasmWrapperConstants suggests there are tagged slots here that must be visited, is that not the case? Seems worth a comment to me.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa5c4c0_370b994a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-29T10:46:38Z",
+      "side": 1,
+      "message": "IMO StackSwitchFrame should rely on a class called StackSwitchFrameConstants. If multiple frame types share the same layout, perhaps inheritance (in frame-constants.h) would work nicely.",
+      "revId": "ba0b06782d08eada7be6afb63c017c05403b3445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
