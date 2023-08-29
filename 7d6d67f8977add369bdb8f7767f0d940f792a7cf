@@ -16,6 +16,46 @@
       "message": "Jakob, I need an owner review on frames.cc. PTAL",
       "revId": "7d6d67f8977add369bdb8f7767f0d940f792a7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8682e4_89d9d466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-29T13:04:32Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "7d6d67f8977add369bdb8f7767f0d940f792a7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284dd225_e1d28e7a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-08-29T13:04:32Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried that this lookup might be overly expensive. Does it have measurable impact?\nSince we\u0027re only interested in detecting one particular builtin, would it make sense to do it the other way round: get that builtin\u0027s code, and check whether `pc` is in that range?",
+      "range": {
+        "startLine": 840,
+        "startChar": 46,
+        "endLine": 840,
+        "endChar": 59
+      },
+      "revId": "7d6d67f8977add369bdb8f7767f0d940f792a7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
