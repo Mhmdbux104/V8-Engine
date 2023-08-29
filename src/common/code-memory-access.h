@@ -411,11 +411,13 @@ class V8_EXPORT ThreadIsolation {
                                                      JitAllocationType type);
 
   static JitPageReference LookupJitPage(Address addr, size_t size);
+  static JitPageReference LookupJitPageLocked(Address addr, size_t size);
   static base::Optional<JitPageReference> TryLookupJitPage(Address addr,
                                                            size_t size);
   // The caller needs to hold a lock of the jit_pages_mutex_
   static base::Optional<JitPageReference> TryLookupJitPageLocked(Address addr,
                                                                  size_t size);
+  static JitPageReference SplitJitPage(Address addr, size_t size);
 
   template <class T>
   friend struct StlAllocator;
