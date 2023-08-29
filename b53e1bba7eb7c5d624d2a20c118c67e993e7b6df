@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d3c028_c5c362e8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6668,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-29T15:02:01Z",
+      "side": 1,
+      "message": "In this file we do not really use typed `V\u003c\u003e` operations. I am leaving it as-is now and we should make it consistent at some point.",
+      "parentUuid": "c0d8eff6_89faf0b5",
+      "range": {
+        "startLine": 6668,
+        "startChar": 22,
+        "endLine": 6668,
+        "endChar": 64
+      },
+      "revId": "b53e1bba7eb7c5d624d2a20c118c67e993e7b6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3353a82b_74669716",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b199c394_f2800db0",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-29T15:02:01Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "3353a82b_74669716",
+      "range": {
+        "startLine": 1630,
+        "startChar": 34,
+        "endLine": 1631,
+        "endChar": 62
+      },
+      "revId": "b53e1bba7eb7c5d624d2a20c118c67e993e7b6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00fe0d00_39ed81c8",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-08-29T12:18:27Z",
       "side": 1,
       "message": "Why does `LoadLane` use signed memory representations and `StoreLane` uses unsigned ones?",
+      "range": {
+        "startLine": 714,
+        "startChar": 33,
+        "endLine": 714,
+        "endChar": 38
+      },
+      "revId": "b53e1bba7eb7c5d624d2a20c118c67e993e7b6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2774f601_62006f3f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-29T15:02:01Z",
+      "side": 1,
+      "message": "Not sure why, but it is not in the scope of this CL to change this.",
+      "parentUuid": "00fe0d00_39ed81c8",
       "range": {
         "startLine": 714,
         "startChar": 33,
