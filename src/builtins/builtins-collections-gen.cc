@@ -485,8 +485,9 @@ TNode<BoolT> BaseCollectionsAssembler::HasInitialCollectionPrototype(
 TNode<Object> BaseCollectionsAssembler::LoadAndNormalizeFixedArrayElement(
     TNode<FixedArray> elements, TNode<IntPtrT> index) {
   TNode<Object> element = UnsafeLoadFixedArrayElement(elements, index);
-  return Select<Object>(IsTheHole(element), [=] { return UndefinedConstant(); },
-                        [=] { return element; });
+  return Select<Object>(
+      IsTheHole(element), [=] { return UndefinedConstant(); },
+      [=] { return element; });
 }
 
 TNode<Object> BaseCollectionsAssembler::LoadAndNormalizeFixedDoubleArrayElement(
@@ -2362,9 +2363,11 @@ const TNode<OrderedHashMap> CollectionsBuiltinsAssembler::AddValueToKeyedGroup(
                                store_at_existing_entry);
 }
 
-void WeakCollectionsBuiltinsAssembler::AddEntry(
-    TNode<EphemeronHashTable> table, TNode<IntPtrT> key_index,
-    TNode<Object> key, TNode<Object> value, TNode<Int32T> number_of_elements) {
+void WeakCollectionsBuiltinsAssembler::AddEntry(TNode<EphemeronHashTable> table,
+                                                TNode<IntPtrT> key_index,
+                                                TNode<Object> key,
+                                                TNode<Object> value,
+                                                TNode<Smi> number_of_elements) {
   // See EphemeronHashTable::AddEntry().
   TNode<IntPtrT> value_index = ValueIndexFromKeyIndex(key_index);
   UnsafeStoreFixedArrayElement(table, key_index, key,
@@ -2372,9 +2375,8 @@ void WeakCollectionsBuiltinsAssembler::AddEntry(
   UnsafeStoreFixedArrayElement(table, value_index, value);
 
   // See HashTableBase::ElementAdded().
-  UnsafeStoreFixedArrayElement(table,
-                               EphemeronHashTable::kNumberOfElementsIndex,
-                               SmiFromInt32(number_of_elements));
+  UnsafeStoreFixedArrayElement(
+      table, EphemeronHashTable::kNumberOfElementsIndex, number_of_elements);
 }
 
 TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::GetHash(
@@ -2439,9 +2441,8 @@ TNode<Smi> WeakCollectionsBuiltinsAssembler::CreateIdentityHash(
                             std::make_pair(type_tagged, key)));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::EntryMask(
-    TNode<IntPtrT> capacity) {
-  return IntPtrSub(capacity, IntPtrConstant(1));
+TNode<Smi> WeakCollectionsBuiltinsAssembler::EntryMask(TNode<Smi> capacity) {
+  return SmiSub(capacity, SmiConstant(1));
 }
 
 TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndex(
@@ -2506,19 +2507,18 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::KeyIndexFromEntry(
                      EphemeronHashTable::kEntryKeyIndex));
 }
 
-TNode<Int32T> WeakCollectionsBuiltinsAssembler::LoadNumberOfElements(
+TNode<Smi> WeakCollectionsBuiltinsAssembler::LoadNumberOfElements(
     TNode<EphemeronHashTable> table, int offset) {
-  TNode<Int32T> number_of_elements =
-      SmiToInt32(CAST(UnsafeLoadFixedArrayElement(
-          table, EphemeronHashTable::kNumberOfElementsIndex)));
-  return Int32Add(number_of_elements, Int32Constant(offset));
+  TNode<Smi> number_of_elements = CAST(UnsafeLoadFixedArrayElement(
+      table, EphemeronHashTable::kNumberOfElementsIndex));
+  return SmiAdd(number_of_elements, SmiConstant(offset));
 }
 
-TNode<Int32T> WeakCollectionsBuiltinsAssembler::LoadNumberOfDeleted(
+TNode<Smi> WeakCollectionsBuiltinsAssembler::LoadNumberOfDeleted(
     TNode<EphemeronHashTable> table, int offset) {
-  TNode<Int32T> number_of_deleted = SmiToInt32(CAST(UnsafeLoadFixedArrayElement(
-      table, EphemeronHashTable::kNumberOfDeletedElementsIndex)));
-  return Int32Add(number_of_deleted, Int32Constant(offset));
+  TNode<Smi> number_of_deleted = CAST(UnsafeLoadFixedArrayElement(
+      table, EphemeronHashTable::kNumberOfDeletedElementsIndex));
+  return SmiAdd(number_of_deleted, SmiConstant(offset));
 }
 
 TNode<EphemeronHashTable> WeakCollectionsBuiltinsAssembler::LoadTable(
@@ -2526,28 +2526,27 @@ TNode<EphemeronHashTable> WeakCollectionsBuiltinsAssembler::LoadTable(
   return CAST(LoadObjectField(collection, JSWeakCollection::kTableOffset));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadTableCapacity(
+TNode<Smi> WeakCollectionsBuiltinsAssembler::LoadTableCapacity(
     TNode<EphemeronHashTable> table) {
-  return PositiveSmiUntag(CAST(
-      UnsafeLoadFixedArrayElement(table, EphemeronHashTable::kCapacityIndex)));
+  return CAST(
+      UnsafeLoadFixedArrayElement(table, EphemeronHashTable::kCapacityIndex));
 }
 
 TNode<Word32T> WeakCollectionsBuiltinsAssembler::InsufficientCapacityToAdd(
-    TNode<Int32T> capacity, TNode<Int32T> number_of_elements,
-    TNode<Int32T> number_of_deleted) {
+    TNode<Smi> capacity, TNode<Smi> number_of_elements,
+    TNode<Smi> number_of_deleted) {
   // This is the negative form of HashTable::HasSufficientCapacityToAdd().
   // Return true if:
   //   - more than 50% of the available space are deleted elements
   //   - less than 50% will be available
-  TNode<Int32T> available = Int32Sub(capacity, number_of_elements);
-  TNode<Int32T> half_available = Signed(Word32Shr(available, 1));
-  TNode<Int32T> needed_available = Signed(Word32Shr(number_of_elements, 1));
+  TNode<Smi> available = SmiSub(capacity, number_of_elements);
+  TNode<Smi> half_available = SmiShr(available, 1);
+  TNode<Smi> needed_available = SmiShr(number_of_elements, 1);
   return Word32Or(
       // deleted > half
-      Int32GreaterThan(number_of_deleted, half_available),
+      SmiGreaterThan(number_of_deleted, half_available),
       // elements + needed available > capacity
-      Int32GreaterThan(Int32Add(number_of_elements, needed_available),
-                       capacity));
+      SmiGreaterThan(SmiAdd(number_of_elements, needed_available), capacity));
 }
 
 void WeakCollectionsBuiltinsAssembler::RemoveEntry(
@@ -2559,35 +2558,35 @@ void WeakCollectionsBuiltinsAssembler::RemoveEntry(
   StoreFixedArrayElement(table, value_index, TheHoleConstant());
 
   // See HashTableBase::ElementRemoved().
-  TNode<Int32T> number_of_deleted = LoadNumberOfDeleted(table, 1);
+  TNode<Smi> number_of_deleted = LoadNumberOfDeleted(table, 1);
   StoreFixedArrayElement(table, EphemeronHashTable::kNumberOfElementsIndex,
                          SmiFromIntPtr(number_of_elements), SKIP_WRITE_BARRIER);
   StoreFixedArrayElement(table,
                          EphemeronHashTable::kNumberOfDeletedElementsIndex,
-                         SmiFromInt32(number_of_deleted), SKIP_WRITE_BARRIER);
+                         number_of_deleted, SKIP_WRITE_BARRIER);
 }
 
 TNode<BoolT> WeakCollectionsBuiltinsAssembler::ShouldRehash(
-    TNode<Int32T> number_of_elements, TNode<Int32T> number_of_deleted) {
+    TNode<Smi> number_of_elements, TNode<Smi> number_of_deleted) {
   // Rehash if more than 33% of the entries are deleted.
-  return Int32GreaterThanOrEqual(Word32Shl(number_of_deleted, 1),
-                                 number_of_elements);
+  return SmiGreaterThanOrEqual(SmiShl(number_of_deleted, 1),
+                               number_of_elements);
 }
 
 TNode<Word32T> WeakCollectionsBuiltinsAssembler::ShouldShrink(
-    TNode<IntPtrT> capacity, TNode<IntPtrT> number_of_elements) {
+    TNode<Smi> capacity, TNode<Smi> number_of_elements) {
   // See HashTable::Shrink().
-  TNode<IntPtrT> quarter_capacity = WordShr(capacity, 2);
+  TNode<Smi> quarter_capacity = SmiShr(capacity, 2);
   return Word32And(
       // Shrink to fit the number of elements if only a quarter of the
       // capacity is filled with elements.
-      IntPtrLessThanOrEqual(number_of_elements, quarter_capacity),
+      SmiLessThanOrEqual(number_of_elements, quarter_capacity),
 
       // Allocate a new dictionary with room for at least the current
       // number of elements. The allocation method will make sure that
       // there is extra room in the dictionary for additions. Don't go
       // lower than room for 16 elements.
-      IntPtrGreaterThanOrEqual(number_of_elements, IntPtrConstant(16)));
+      SmiGreaterThanOrEqual(number_of_elements, SmiConstant(16)));
 }
 
 TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::ValueIndexFromKeyIndex(
@@ -2626,9 +2625,10 @@ TF_BUILTIN(WeakMapLookupHashIndex, WeakCollectionsBuiltinsAssembler) {
   GotoIfCannotBeHeldWeakly(key, &if_cannot_be_held_weakly);
 
   TNode<IntPtrT> hash = GetHash(CAST(key), &if_cannot_be_held_weakly);
-  TNode<IntPtrT> capacity = LoadTableCapacity(table);
-  TNode<IntPtrT> key_index = FindKeyIndexForKey(
-      table, key, hash, EntryMask(capacity), &if_cannot_be_held_weakly);
+  TNode<Smi> capacity = LoadTableCapacity(table);
+  TNode<IntPtrT> key_index =
+      FindKeyIndexForKey(table, key, hash, SmiToIntPtr(EntryMask(capacity)),
+                         &if_cannot_be_held_weakly);
   Return(SmiTag(ValueIndexFromKeyIndex(key_index)));
 
   BIND(&if_cannot_be_held_weakly);
@@ -2692,14 +2692,14 @@ TF_BUILTIN(WeakCollectionDelete, WeakCollectionsBuiltinsAssembler) {
 
   TNode<IntPtrT> hash = GetHash(CAST(key), &if_cannot_be_held_weakly);
   TNode<EphemeronHashTable> table = LoadTable(collection);
-  TNode<IntPtrT> capacity = LoadTableCapacity(table);
-  TNode<IntPtrT> key_index = FindKeyIndexForKey(
-      table, key, hash, EntryMask(capacity), &if_cannot_be_held_weakly);
-  TNode<Int32T> number_of_elements = LoadNumberOfElements(table, -1);
-  GotoIf(ShouldShrink(capacity, ChangeInt32ToIntPtr(number_of_elements)),
-         &call_runtime);
+  TNode<Smi> capacity = LoadTableCapacity(table);
+  TNode<IntPtrT> key_index =
+      FindKeyIndexForKey(table, key, hash, SmiToIntPtr(EntryMask(capacity)),
+                         &if_cannot_be_held_weakly);
+  TNode<Smi> number_of_elements = LoadNumberOfElements(table, -1);
+  GotoIf(ShouldShrink(capacity, number_of_elements), &call_runtime);
 
-  RemoveEntry(table, key_index, ChangeInt32ToIntPtr(number_of_elements));
+  RemoveEntry(table, key_index, SmiToIntPtr(number_of_elements));
   Return(TrueConstant());
 
   BIND(&if_cannot_be_held_weakly);
@@ -2723,12 +2723,12 @@ TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
   Label call_runtime(this), if_no_hash(this), if_not_found(this);
 
   TNode<EphemeronHashTable> table = LoadTable(collection);
-  TNode<IntPtrT> capacity = LoadTableCapacity(table);
-  TNode<IntPtrT> entry_mask = EntryMask(capacity);
+  TNode<Smi> capacity = LoadTableCapacity(table);
+  TNode<Smi> entry_mask = EntryMask(capacity);
 
   TVARIABLE(IntPtrT, var_hash, GetHash(key, &if_no_hash));
-  TNode<IntPtrT> key_index = FindKeyIndexForKey(table, key, var_hash.value(),
-                                                entry_mask, &if_not_found);
+  TNode<IntPtrT> key_index = FindKeyIndexForKey(
+      table, key, var_hash.value(), SmiToIntPtr(entry_mask), &if_not_found);
 
   StoreFixedArrayElement(table, ValueIndexFromKeyIndex(key_index), value);
   Return(collection);
@@ -2741,22 +2741,20 @@ TF_BUILTIN(WeakCollectionSet, WeakCollectionsBuiltinsAssembler) {
   }
   BIND(&if_not_found);
   {
-    TNode<Int32T> number_of_deleted = LoadNumberOfDeleted(table);
-    TNode<Int32T> number_of_elements = LoadNumberOfElements(table, 1);
+    TNode<Smi> number_of_deleted = LoadNumberOfDeleted(table);
+    TNode<Smi> number_of_elements = LoadNumberOfElements(table, 1);
 
+    CSA_DCHECK(this, SmiLessThanOrEqual(capacity, SmiConstant(Smi::kMaxValue)));
     CSA_DCHECK(this,
-               IntPtrLessThanOrEqual(capacity, IntPtrConstant(INT32_MAX)));
-    CSA_DCHECK(this,
-               IntPtrGreaterThanOrEqual(capacity, IntPtrConstant(INT32_MIN)));
+               SmiGreaterThanOrEqual(capacity, SmiConstant(Smi::kMinValue)));
     // TODO(pwong): Port HashTable's Rehash() and EnsureCapacity() to CSA.
     GotoIf(Word32Or(ShouldRehash(number_of_elements, number_of_deleted),
-                    InsufficientCapacityToAdd(TruncateIntPtrToInt32(capacity),
-                                              number_of_elements,
+                    InsufficientCapacityToAdd(capacity, number_of_elements,
                                               number_of_deleted)),
            &call_runtime);
 
-    TNode<IntPtrT> insertion_key_index =
-        FindKeyIndexForInsertion(table, var_hash.value(), entry_mask);
+    TNode<IntPtrT> insertion_key_index = FindKeyIndexForInsertion(
+        table, var_hash.value(), SmiToIntPtr(entry_mask));
     AddEntry(table, insertion_key_index, key, value, number_of_elements);
     Return(collection);
   }
