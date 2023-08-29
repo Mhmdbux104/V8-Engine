@@ -906,7 +906,24 @@ inline void MaglevAssembler::CallSelf() {
   Bl(code_gen_state()->entry_label());
 }
 
-inline void MaglevAssembler::Jump(Label* target, Label::Distance) { B(target); }
+inline void MaglevAssembler::Jump(Label* target, Label::Distance) {
+  // See EmitEagerDeoptStress for why we have this check.
+  DCHECK(!IsDeoptLabel(target));
+  B(target);
+}
+
+inline void MaglevAssembler::JumpToDeopt(Label* target,
+                                         Label::Distance distance) {
+  DCHECK(IsDeoptLabel(target));
+  B(target);
+}
+
+inline void MaglevAssembler::EmitEagerDeoptStress(Label* target) {
+  // TODO(olivf): On arm `--deopt-every-n-times` is currently not supported.
+  // Supporting it would require to implement this method, additionally handle
+  // deopt branches in Cbz, and handle all cases where we fall through to the
+  // deopt branch (like Int32Divide).
+}
 
 inline void MaglevAssembler::JumpIf(Condition cond, Label* target,
                                     Label::Distance) {
