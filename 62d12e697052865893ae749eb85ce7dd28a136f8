@@ -52,6 +52,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8dcac91_4e4149db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-29T12:32:48Z",
+      "side": 1,
+      "message": "LGTM with two nits",
+      "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a8fa3b_83054bb6",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-29T12:32:48Z",
+      "side": 1,
+      "message": "in case we want more consistency, the `Simd128LaneMemoryOp` prints `offset: x`.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 16,
+        "endLine": 1386,
+        "endChar": 22
+      },
+      "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45525e62_15366451",
@@ -93,6 +133,29 @@
         "startChar": 30,
         "endLine": 6713,
         "endChar": 37
+      },
+      "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ad78d2_0b347ae8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6759,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-29T12:32:48Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary anymore as it\u0027s covered by the `inputs_rep`.\n(Which reminds me that I wanted to clean this up for existing operations).",
+      "range": {
+        "startLine": 6756,
+        "startChar": 4,
+        "endLine": 6759,
+        "endChar": 68
       },
       "revId": "62d12e697052865893ae749eb85ce7dd28a136f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
