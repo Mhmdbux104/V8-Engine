@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f76d2b2_5e316127",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-29T08:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ec08ba9_be3f5aff",
+      "range": {
+        "startLine": 424,
+        "startChar": 25,
+        "endLine": 424,
+        "endChar": 64
+      },
+      "revId": "afcf009d75bcabe081bb64ecea65182220949774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "66cc772d_891e7709",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 3
@@ -94,6 +118,30 @@
       "writtenOn": "2023-08-29T07:18:38Z",
       "side": 1,
       "message": "Shouldn\u0027t this be after the lambda `f`?\nWe want to randomly deopt after the node is executed, no?",
+      "range": {
+        "startLine": 2523,
+        "startChar": 0,
+        "endLine": 2523,
+        "endChar": 35
+      },
+      "revId": "afcf009d75bcabe081bb64ecea65182220949774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad6ebf7_cb5186ab",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-08-29T08:03:49Z",
+      "side": 1,
+      "message": "deopt has to happen at the point where the map check succeeds, before we do anything with it.",
+      "parentUuid": "4ab3dbb1_56b61fb3",
       "range": {
         "startLine": 2523,
         "startChar": 0,
