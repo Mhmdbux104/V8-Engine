@@ -296,6 +296,8 @@ ThreadIsolation::JitPageReference::LookupAllocation(base::Address addr,
                                                     JitAllocationType type) {
   auto it = jit_page_->allocations_.find(addr);
   CHECK_NE(it, jit_page_->allocations_.end());
+  CHECK_EQ(it->second.Size(), size);
+  CHECK_EQ(it->second.Type(), type);
   return it->second;
 }
 
@@ -449,6 +451,16 @@ ThreadIsolation::WritableJitAllocation ThreadIsolation::LookupJitAllocation(
     Address addr, size_t size, JitAllocationType type) {
   return WritableJitAllocation(
       addr, size, type, WritableJitAllocation::JitAllocationSource::kLookup);
+}
+
+// static
+ThreadIsolation::WritableJumpTablePair
+ThreadIsolation::LookupJumpTableAllocations(Address jump_table_address,
+                                            size_t jump_table_size,
+                                            Address far_jump_table_address,
+                                            size_t far_jump_table_size) {
+  return WritableJumpTablePair(jump_table_address, jump_table_size,
+                               far_jump_table_address, far_jump_table_size);
 }
 
 // static

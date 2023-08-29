@@ -159,6 +159,9 @@ class V8_EXPORT ThreadIsolation {
   enum class JitAllocationType {
     kInstructionStream,
     kWasmCode,
+    kWasmJumpTable,
+    kWasmFarJumpTable,
+    kWasmLazyCompileTable,
   };
 
   // Register a new JIT region.
@@ -171,9 +174,13 @@ class V8_EXPORT ThreadIsolation {
 
   class WritableJitAllocation;
 
-  // Register a new InstructionStream allocation for tracking and return a
-  // writable reference to it. All writes should go through the returned
-  // WritableJitAllocation object.
+  // Register a new JIT allocation for tracking and return a writable reference
+  // to it. All writes should go through the returned WritableJitAllocation
+  // object.
+  static WritableJitAllocation RegisterJitAllocation(Address addr, size_t size,
+                                                     JitAllocationType type);
+  // TODO(sroettger): remove this overwrite and use generic method above
+  // instead.
   static WritableJitAllocation RegisterInstructionStreamAllocation(Address addr,
                                                                    size_t size);
   // Register multiple consecutive allocations together.
@@ -182,6 +189,10 @@ class V8_EXPORT ThreadIsolation {
                                      JitAllocationType type);
   static WritableJitAllocation LookupJitAllocation(Address addr, size_t size,
                                                    JitAllocationType type);
+  class WritableJumpTablePair;
+  static WritableJumpTablePair LookupJumpTableAllocations(
+      Address jump_table_address, size_t jump_table_size,
+      Address far_jump_table_address, size_t far_jump_table_size);
   static void UnregisterInstructionStreamsInPageExcept(
       MemoryChunk* chunk, const std::vector<Address>& keep);
   static void RegisterWasmAllocation(Address addr, size_t size);
@@ -321,7 +332,7 @@ class V8_EXPORT ThreadIsolation {
     Address address() const { return address_; }
     size_t size() const { return allocation_.Size(); }
 
-   private:
+   protected:
     enum class JitAllocationSource {
       kRegister,
       kLookup,
@@ -339,6 +350,18 @@ class V8_EXPORT ThreadIsolation {
     RwxMemoryWriteScope write_scope_;
     JitPageReference page_ref_;
     const JitAllocation& allocation_;
+
+    friend class ThreadIsolation;
+  };
+
+  class WritableJumpTablePair : public WritableJitAllocation {
+   public:
+   private:
+    V8_INLINE WritableJumpTablePair(Address jump_table_address,
+                                    size_t jump_table_size,
+                                    Address far_jump_table_address,
+                                    size_t far_jump_table_size);
+    const JitAllocation& far_jump_table_;
 
     friend class ThreadIsolation;
   };
@@ -406,9 +429,6 @@ class V8_EXPORT ThreadIsolation {
   static void ConstructNew(T** ptr, Args&&... args);
   template <typename T>
   static void Delete(T* ptr);
-
-  static WritableJitAllocation RegisterJitAllocation(Address addr, size_t size,
-                                                     JitAllocationType type);
 
   static JitPageReference LookupJitPage(Address addr, size_t size);
   static JitPageReference LookupJitPageLocked(Address addr, size_t size);

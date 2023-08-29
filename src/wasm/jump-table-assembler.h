@@ -116,6 +116,10 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
                                        uint32_t num_imported_functions,
                                        Address wasm_compile_lazy_target) {
     uint32_t lazy_compile_table_size = num_slots * kLazyCompileTableSlotSize;
+    ThreadIsolation::WritableJitAllocation jit_allocation =
+        ThreadIsolation::LookupJitAllocation(
+            base, RoundUp<kCodeAlignment>(lazy_compile_table_size),
+            ThreadIsolation::JitAllocationType::kWasmLazyCompileTable);
     // Assume enough space, so the Assembler does not try to grow the buffer.
     JumpTableAssembler jtasm(base, lazy_compile_table_size + 256);
     for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
