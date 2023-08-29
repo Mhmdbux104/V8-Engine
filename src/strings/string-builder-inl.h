@@ -241,6 +241,16 @@ class IncrementalStringBuilder {
       while (*u != '\0') Append(*(u++));
     }
 
+    // Appends all of the chars from the provided span, but only increases the
+    // cursor by `length`. This allows oversizing the span to the nearest
+    // convenient multiple, allowing CopyChars to run slightly faster.
+    V8_INLINE void AppendChars(base::Vector<const uint8_t> chars,
+                               size_t length) {
+      DCHECK_GE(chars.size(), length);
+      CopyChars(cursor_, chars.begin(), chars.size());
+      cursor_ += length;
+    }
+
     int written() { return static_cast<int>(cursor_ - start_); }
 
    private:
