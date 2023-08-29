@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18103dc5_39c24846",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-29T18:28:53Z",
+      "side": 1,
+      "message": "let\u0027s put these builtins behind a (d8-enabled) compile-time flag, they\u0027re not required by chrome and just add a bit to our binary budget.",
+      "range": {
+        "startLine": 1698,
+        "startChar": 0,
+        "endLine": 1698,
+        "endChar": 69
+      },
+      "revId": "8761dfa388430aaedb4743a64f03ad798b5fef2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0211db64_83234806",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6290,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-08-29T18:28:53Z",
+      "side": 1,
+      "message": "Let\u0027s not indirectly expose these builtins via the API.\nThey are not accessed by chrome and thus should only be added in d8-test.cc (it\u0027s fine to access the internal namespace there as an exception)\n\nBoth added builtins are not going to be accessed by chrome.",
+      "range": {
+        "startLine": 6280,
+        "startChar": 0,
+        "endLine": 6290,
+        "endChar": 0
+      },
+      "revId": "8761dfa388430aaedb4743a64f03ad798b5fef2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
