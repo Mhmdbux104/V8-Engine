@@ -156,6 +156,24 @@
       "parentUuid": "6f1e6a7e_4e57f58e",
       "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7369f9cf_ea341ed5",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-29T08:45:52Z",
+      "side": 1,
+      "message": "I just moved the write scope into the function. No need for the caller to have it.",
+      "parentUuid": "42a12261_6032668e",
+      "revId": "80b514edfafe1edf19604c8253f2d286a82c4273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
