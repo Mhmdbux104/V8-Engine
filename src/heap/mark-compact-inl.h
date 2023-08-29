@@ -50,6 +50,7 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
                                       HeapObjectSlot slot, HeapObject target) {
   BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(target);
   if (target_page->IsEvacuationCandidate()) {
+    DCHECK(!IsInterHeapSlot(source_page, target_page));
     if (target_page->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
       RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(source_page,
                                                              slot.address());
@@ -57,6 +58,51 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(source_page,
                                                             slot.address());
     }
+  }
+}
+
+// static
+bool MarkCompactCollector::IsInterHeapSlot(BasicMemoryChunk* source,
+                                           BasicMemoryChunk* target) {
+  if (target->InWritableSharedSpace()) {
+    return source->heap() != target->heap();
+  }
+  DCHECK_IMPLIES(target->IsWritable(), source->heap() == target->heap());
+  return false;
+}
+
+// static
+void MarkCompactCollector::RecordInterHeapSlot(HeapObject object,
+                                               ObjectSlot slot,
+                                               HeapObject target) {
+  RecordInterHeapSlot(object, HeapObjectSlot(slot), target);
+}
+
+// static
+void MarkCompactCollector::RecordInterHeapSlot(HeapObject object,
+                                               HeapObjectSlot slot,
+                                               HeapObject target) {
+  MemoryChunk* source_page = MemoryChunk::FromHeapObject(object);
+  // For the young generation there are two cases.
+  //
+  // In the case of a client GC, all inter-heap slots are released and no
+  // pointers need to be updated anyway.
+  //
+  // In the case of a shared GC, we need to record OLD_TO_SHARED from client
+  // heaps' young generation pages.
+  RecordInterHeapSlot(source_page, slot, target);
+}
+
+// static
+void MarkCompactCollector::RecordInterHeapSlot(MemoryChunk* source_page,
+                                               HeapObjectSlot slot,
+                                               HeapObject target) {
+  BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(target);
+  if (IsInterHeapSlot(source_page, target_page)) {
+    // Should remember OLD_TO_SHARED as strong if incremental, in case shared GC
+    // happens. Local major GC should drop all OLD_TO_SHARED.
+    RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(source_page,
+                                                             slot.address());
   }
 }
 

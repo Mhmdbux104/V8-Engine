@@ -49,10 +49,14 @@ void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
       !marking_state_.IsMarked(host))
     return;
 
-  MarkValue(host, value);
+  bool record_inter_heap_slot = MarkValue(host, value);
 
-  if (slot.address() && IsCompacting(host)) {
-    MarkCompactCollector::RecordSlot(host, slot, value);
+  if (slot.address()) {
+    if (V8_UNLIKELY(record_inter_heap_slot)) {
+      MarkCompactCollector::RecordInterHeapSlot(host, slot, value);
+    } else if (IsCompacting(host)) {
+      MarkCompactCollector::RecordSlot(host, slot, value);
+    }
   }
 }
 

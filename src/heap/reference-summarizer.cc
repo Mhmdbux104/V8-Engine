@@ -101,6 +101,9 @@ class ReferenceSummarizerMarkingVisitor
   template <typename TSlot>
   void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {}
 
+  template <typename TSlot>
+  void RecordInterHeapSlot(HeapObject object, TSlot slot, HeapObject target) {}
+
   void RecordRelocSlot(InstructionStream host, RelocInfo* rinfo,
                        HeapObject target) {}
 
@@ -118,7 +121,7 @@ class ReferenceSummarizerMarkingVisitor
     return TraceRetainingPathMode::kDisabled;
   }
 
-  constexpr bool CanUpdateValuesInHeap() { return false; }
+  constexpr bool CanUpdateValuesInHeap(Heap*) { return false; }
 
   // Standard marking visitor functions:
   bool TryMark(HeapObject obj) { return true; }

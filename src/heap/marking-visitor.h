@@ -145,7 +145,7 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
   bool ShouldMarkObject(HeapObject object) const {
     if (object.InReadOnlySpace()) return false;
     if (should_mark_shared_heap_) return true;
-    return !object.InAnySharedSpace();
+    return !object.InWritableSharedSpace();
   }
 
   // Marks the object grey and pushes it on the marking work list.
@@ -243,7 +243,9 @@ class FullMarkingVisitorBase : public MarkingVisitorBase<ConcreteVisitor> {
   V8_INLINE void AddWeakReferenceForReferenceSummarizer(HeapObject host,
                                                         HeapObject obj) {}
 
-  constexpr bool CanUpdateValuesInHeap() { return true; }
+  constexpr bool CanUpdateValuesInHeap(Heap* heap) {
+    return heap == MarkingVisitorBase<ConcreteVisitor>::heap_;
+  }
 
   bool TryMark(HeapObject obj) {
     return MarkBit::From(obj).Set<AccessMode::ATOMIC>();

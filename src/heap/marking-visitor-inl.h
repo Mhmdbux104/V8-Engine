@@ -33,7 +33,8 @@ namespace internal {
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::MarkObject(HeapObject host,
                                                      HeapObject object) {
-  DCHECK(ReadOnlyHeap::Contains(object) || heap_->Contains(object));
+  DCHECK(MarkCompactCollector::IsObjectContainedInClosure(
+      object, heap_, should_mark_shared_heap_));
   SynchronizePageAccess(object);
   concrete_visitor()->AddStrongReferenceForReferenceSummarizer(host, object);
   if (concrete_visitor()->TryMark(object)) {
@@ -52,9 +53,11 @@ template <typename THeapObjectSlot>
 void MarkingVisitorBase<ConcreteVisitor>::ProcessStrongHeapObject(
     HeapObject host, THeapObjectSlot slot, HeapObject heap_object) {
   SynchronizePageAccess(heap_object);
-  if (!ShouldMarkObject(heap_object)) return;
-  MarkObject(host, heap_object);
-  concrete_visitor()->RecordSlot(host, slot, heap_object);
+  if (ShouldMarkObject(heap_object)) {
+    MarkObject(host, heap_object);
+    concrete_visitor()->RecordSlot(host, slot, heap_object);
+  }
+  concrete_visitor()->RecordInterHeapSlot(host, slot, heap_object);
 }
 
 // class template arguments
@@ -435,9 +438,10 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayRegularly(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArray(Map map,
                                                          FixedArray object) {
-  ProgressBar& progress_bar =
-      MemoryChunk::FromHeapObject(object)->ProgressBar();
-  return concrete_visitor()->CanUpdateValuesInHeap() && progress_bar.IsEnabled()
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  ProgressBar& progress_bar = chunk->ProgressBar();
+  return concrete_visitor()->CanUpdateValuesInHeap(chunk->heap()) &&
+                 progress_bar.IsEnabled()
              ? VisitFixedArrayWithProgressBar(map, object, progress_bar)
              : VisitFixedArrayRegularly(map, object);
 }
@@ -522,19 +526,17 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     HeapObject key = HeapObject::cast(table->KeyAt(i));
 
     SynchronizePageAccess(key);
-    concrete_visitor()->RecordSlot(table, key_slot, key);
-    concrete_visitor()->AddWeakReferenceForReferenceSummarizer(table, key);
+    const bool should_mark_key = ShouldMarkObject(key);
+    if (should_mark_key) {
+      concrete_visitor()->RecordSlot(table, key_slot, key);
+      concrete_visitor()->AddWeakReferenceForReferenceSummarizer(table, key);
+    }
+    concrete_visitor()->RecordInterHeapSlot(table, key_slot, key);
 
     ObjectSlot value_slot =
         table->RawFieldOfElementAt(EphemeronHashTable::EntryToValueIndex(i));
 
-    // Objects in the shared heap are prohibited from being used as keys in
-    // WeakMaps and WeakSets and therefore cannot be ephemeron keys. See also
-    // MarkCompactCollector::ProcessEphemeron.
-    //
-    // TODO(syg): HERE need to implement ephemeron marking for shared things.
-    DCHECK(!key.InWritableSharedSpace());
-    if (key.InReadOnlySpace() || concrete_visitor()->IsMarked(key)) {
+    if (should_mark_key && concrete_visitor()->IsMarked(key)) {
       VisitPointer(table, value_slot);
     } else {
       Object value_obj = table->ValueAt(i);
@@ -542,15 +544,27 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
       if (IsHeapObject(value_obj)) {
         HeapObject value = HeapObject::cast(value_obj);
         SynchronizePageAccess(value);
-        concrete_visitor()->RecordSlot(table, value_slot, value);
-        concrete_visitor()->AddWeakReferenceForReferenceSummarizer(table,
-                                                                   value);
 
-        if (!ShouldMarkObject(value)) continue;
+        const bool should_mark_value = ShouldMarkObject(value);
+        if (should_mark_value) {
+          concrete_visitor()->RecordSlot(table, value_slot, value);
+          concrete_visitor()->AddWeakReferenceForReferenceSummarizer(table,
+                                                                     value);
+        }
+        concrete_visitor()->RecordInterHeapSlot(table, value_slot, value);
 
         // Revisit ephemerons with both key and value unreachable at end
         // of concurrent marking cycle.
-        if (concrete_visitor()->IsUnmarked(value)) {
+        //
+        // Ephemerons are added to discovered_ephemerons even when the key and
+        // value shouldn't be marked. In case we're incrementally marking and a
+        // shared GC is performed, these worklists will be merged into the ones
+        // used by the shared GC. Otherwise they are filtered out in
+        // MarkCompactCollector::ProcessEphemeron.
+        //
+        // TODO(syg): These could be separated out into a separate worklist that
+        // non-shared GCs ignore.
+        if (!should_mark_value || concrete_visitor()->IsUnmarked(value)) {
           local_weak_objects_->discovered_ephemerons_local.Push(
               Ephemeron{key, value});
         }
@@ -636,7 +650,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArrayStrongly(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArray(
     Map map, DescriptorArray array) {
-  if (!concrete_visitor()->CanUpdateValuesInHeap()) {
+  if (!concrete_visitor()->CanUpdateValuesInHeap(
+          MemoryChunk::FromHeapObject(array)->heap())) {
     // If we cannot update the values in the heap, we just treat the array
     // strongly.
     return VisitDescriptorArrayStrongly(map, array);
@@ -670,7 +685,9 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArray(
 
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(Map map) {
-  if (!concrete_visitor()->CanUpdateValuesInHeap() || !map->CanTransition())
+  if (!concrete_visitor()->CanUpdateValuesInHeap(
+          BasicMemoryChunk::FromHeapObject(map)->heap()) ||
+      !map->CanTransition())
     return;
 
   // Maps that can transition share their descriptor arrays and require

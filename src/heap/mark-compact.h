@@ -102,6 +102,18 @@ class MarkCompactCollector final {
   V8_INLINE static void RecordSlot(MemoryChunk* source_page,
                                    HeapObjectSlot slot, HeapObject target);
 
+  V8_INLINE static bool IsInterHeapSlot(BasicMemoryChunk* source,
+                                        BasicMemoryChunk* target);
+
+  V8_INLINE static void RecordInterHeapSlot(HeapObject object, ObjectSlot slot,
+                                            HeapObject target);
+  V8_INLINE static void RecordInterHeapSlot(HeapObject object,
+                                            HeapObjectSlot slot,
+                                            HeapObject target);
+  V8_INLINE static void RecordInterHeapSlot(MemoryChunk* source_page,
+                                            HeapObjectSlot slot,
+                                            HeapObject target);
+
   bool is_compacting() const { return compacting_; }
 
   V8_INLINE void AddTransitionArray(TransitionArray array);
@@ -158,6 +170,9 @@ class MarkCompactCollector final {
     return use_background_threads_in_cycle_;
   }
 
+  static bool IsObjectContainedInClosure(HeapObject obj, Heap* heap,
+                                         bool should_mark_shared_heap);
+
   explicit MarkCompactCollector(Heap* heap);
   ~MarkCompactCollector();
 
@@ -175,6 +190,14 @@ class MarkCompactCollector final {
 
   // Free unmarked ArrayBufferExtensions.
   void SweepArrayBufferExtensions();
+
+  // During shared GC, stop incremental marking in client heaps and merge their
+  // worklists into this collector's worklists. Also stops sweeping in client
+  // heaps.
+  void FinishIncrementalMarkingAndSweepingInClientHeaps();
+
+  // Returns true if was incrementally marked.
+  bool FinishIncrementalMarkingAndSweepingInClientHeap(Isolate* client);
 
   void MarkLiveObjects();
 
@@ -282,6 +305,8 @@ class MarkCompactCollector final {
   // The linked list of all encountered weak maps is destroyed.
   void ClearWeakCollections();
 
+  void ClearEphemeronRememberedSetInHeap(Heap* heap);
+
   // Goes through the list of encountered weak references and clears those with
   // dead values. If the value is a dead map and the parent map transitions to
   // the dead map via weak cell, then this function also clears the map
@@ -319,6 +344,8 @@ class MarkCompactCollector final {
 
   V8_INLINE bool ShouldMarkObject(HeapObject) const;
 
+  bool IsObjectContainedInClosure(HeapObject obj) const;
+
   void StartSweepNewSpace();
   void SweepLargeSpace(LargeObjectSpace* space);
 
@@ -328,13 +355,15 @@ class MarkCompactCollector final {
   base::Semaphore page_parallel_job_semaphore_{0};
 
 #ifdef DEBUG
-  enum CollectorState{IDLE,
-                      PREPARE_GC,
-                      MARK_LIVE_OBJECTS,
-                      SWEEP_SPACES,
-                      ENCODE_FORWARDING_ADDRESSES,
-                      UPDATE_POINTERS,
-                      RELOCATE_OBJECTS};
+  enum CollectorState {
+    IDLE,
+    PREPARE_GC,
+    MARK_LIVE_OBJECTS,
+    SWEEP_SPACES,
+    ENCODE_FORWARDING_ADDRESSES,
+    UPDATE_POINTERS,
+    RELOCATE_OBJECTS
+  };
 
   // The current stage of the collector.
   CollectorState state_;

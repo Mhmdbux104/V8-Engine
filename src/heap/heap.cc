@@ -788,7 +788,7 @@ void Heap::DumpJSONHeapStatistics(std::stringstream& stream) {
   HeapStatistics stats;
   reinterpret_cast<v8::Isolate*>(isolate())->GetHeapStatistics(&stats);
 
-// clang-format off
+  // clang-format off
 #define DICT(s) "{" << s << "}"
 #define LIST(s) "[" << s << "]"
 #define QUOTE(s) "\"" << s << "\""
@@ -2299,6 +2299,48 @@ void ClearStubCaches(Isolate* isolate) {
   }
 }
 
+void ClearMarkbitsInChunk(MemoryChunk* chunk) {
+  printf(">>DEBUG clear markbits page %p\n", chunk);
+  chunk->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+  chunk->SetLiveBytes(0);
+}
+
+void ClearMarkbitsInSpace(PagedSpaceBase* space) {
+  for (Page* p : *space) ClearMarkbitsInChunk(p);
+}
+
+void ClearMarkbitsInSpace(NewSpace* space) {
+  if (!space) return;
+  if (v8_flags.minor_ms) {
+    ClearMarkbitsInSpace(PagedNewSpace::From(space)->paged_space());
+    return;
+  }
+  for (Page* p : PageRange(space->first_allocatable_address(), space->top())) {
+    ClearMarkbitsInChunk(p);
+  }
+}
+
+void ClearMarkbitsInSpace(LargeObjectSpace* space) {
+  if (!space) return;
+  for (auto it = space->begin(); it != space->end(); ++it) {
+    ClearMarkbitsInChunk(*it);
+  }
+}
+
+void ClearMarkbitsInClientHeap(Heap* client_heap) {
+  // During a shared GC, all heaps are marked but only the main isolate's heap
+  // is swept. Therefore all client heaps need to have their markbits cleared
+  // manually.
+  ClearMarkbitsInSpace(client_heap->old_space());
+  ClearMarkbitsInSpace(client_heap->code_space());
+  ClearMarkbitsInSpace(client_heap->new_space());
+  ClearMarkbitsInSpace(client_heap->lo_space());
+  ClearMarkbitsInSpace(client_heap->code_lo_space());
+  ClearMarkbitsInSpace(client_heap->new_lo_space());
+  DCHECK_NULL(client_heap->shared_space());
+  DCHECK_NULL(client_heap->shared_lo_space());
+}
+
 }  // namespace
 
 void Heap::PerformGarbageCollection(GarbageCollector collector,
@@ -2351,17 +2393,25 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
 
   HeapVerifier::VerifyHeapIfEnabled(this);
 
-  std::vector<Isolate*> paused_clients;
+  struct ClientIsolateResumeInfo {
+    Isolate* client;
+    bool was_paused = false;
+    bool was_incrementally_marked = false;
+  };
+  std::vector<ClientIsolateResumeInfo> paused_clients;
 
   if (isolate()->is_shared_space_isolate()) {
     isolate()->global_safepoint()->IterateClientIsolates(
         [collector, &paused_clients](Isolate* client) {
           CHECK(client->heap()->deserialization_complete());
 
-          if (v8_flags.concurrent_marking &&
-              client->heap()->concurrent_marking()->Pause()) {
-            paused_clients.push_back(client);
-          }
+          ClientIsolateResumeInfo info;
+          info.client = client;
+          info.was_paused = v8_flags.concurrent_marking &&
+                            client->heap()->concurrent_marking()->Pause();
+          info.was_incrementally_marked =
+              !client->heap()->incremental_marking()->IsStopped();
+          paused_clients.push_back(info);
 
           if (collector == GarbageCollector::MARK_COMPACTOR) {
             Sweeper* const client_sweeper = client->heap()->sweeper();
@@ -2458,8 +2508,18 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
       HeapVerifier::VerifyHeapIfEnabled(client->heap());
     });
 
-    for (Isolate* client : paused_clients) {
-      client->heap()->concurrent_marking()->Resume();
+    for (auto& resume_info : paused_clients) {
+      Heap* client_heap = resume_info.client->heap();
+      if (resume_info.was_paused) client_heap->concurrent_marking()->Resume();
+      if (resume_info.was_incrementally_marked) {
+        // If the client was being incrementally marked, the shared GC finished
+        // marking for it. Instead of clearing the mark bits, incremental
+        // marking can be restarted.
+        client_heap->incremental_marking()->Start(
+            GarbageCollector::MARK_COMPACTOR, gc_reason);
+      } else {
+        ClearMarkbitsInClientHeap(client_heap);
+      }
     }
   } else {
     DCHECK(paused_clients.empty());
@@ -4314,7 +4374,7 @@ void Heap::CollectCodeStatistics() {
 
 void Heap::Print() {
   if (!HasBeenSetUp()) return;
-  isolate()->PrintStack(stdout);
+  // isolate()->PrintStack(stdout);
 
   for (SpaceIterator it(this); it.HasNext();) {
     it.Next()->Print();
@@ -6943,9 +7003,11 @@ void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
 }
 
 void Heap::SharedHeapBarrierSlow(Tagged<HeapObject> object, Address slot) {
+#if 0
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   DCHECK(!chunk->InWritableSharedSpace());
   RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
+#endif
 }
 
 void Heap::RecordEphemeronKeyWrite(Tagged<EphemeronHashTable> table,
@@ -6997,8 +7059,10 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
             source_page, slot.address());
       } else if (value_heap_object.InWritableSharedSpace()) {
+#if 0
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
             source_page, slot.address());
+#endif
       }
     }
 

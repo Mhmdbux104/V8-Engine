@@ -51,7 +51,8 @@ class MarkingBarrier {
   // value is held alive from a global handle.
   void WriteWithoutHost(HeapObject value);
 
-  inline void MarkValue(HeapObject host, HeapObject value);
+  // Returns true if an inter-heap slot should be recorded.
+  inline bool MarkValue(HeapObject host, HeapObject value);
 
   bool is_minor() const { return marking_mode_ == MarkingMode::kMinorMarking; }
 

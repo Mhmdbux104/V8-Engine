@@ -13,8 +13,8 @@
 namespace v8 {
 namespace internal {
 
-void MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
-  if (value.InReadOnlySpace()) return;
+bool MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
+  if (value.InReadOnlySpace()) return false;
 
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
@@ -25,16 +25,15 @@ void MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
   if (V8_UNLIKELY(uses_shared_heap_) && !is_shared_space_isolate_) {
     // Check whether incremental marking is enabled for that object's space.
     if (!MemoryChunk::FromHeapObject(host)->IsMarking()) {
-      return;
+      return false;
     }
 
     if (host.InWritableSharedSpace()) {
       // Invoking shared marking barrier when storing into shared objects.
       MarkValueShared(value);
-      return;
+      return false;
     } else if (value.InWritableSharedSpace()) {
-      // No marking needed when storing shared objects in local objects.
-      return;
+      return true;
     }
   }
 
@@ -43,6 +42,7 @@ void MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
 
   DCHECK(is_activated_);
   MarkValueLocal(value);
+  return false;
 }
 
 void MarkingBarrier::MarkValueShared(HeapObject value) {
@@ -82,7 +82,7 @@ void MarkingBarrier::MarkValueLocal(HeapObject value) {
 template <typename TSlot>
 inline void MarkingBarrier::MarkRange(HeapObject host, TSlot start, TSlot end) {
   auto* isolate = heap_->isolate();
-  const bool record_slots =
+  const bool record_intra_heap_slots =
       IsCompacting(host) &&
       !MemoryChunk::FromHeapObject(host)->ShouldSkipEvacuationSlotRecording();
   for (TSlot slot = start; slot < end; ++slot) {
@@ -90,8 +90,11 @@ inline void MarkingBarrier::MarkRange(HeapObject host, TSlot start, TSlot end) {
     HeapObject heap_object;
     // Mark both, weak and strong edges.
     if (object.GetHeapObject(isolate, &heap_object)) {
-      MarkValue(host, heap_object);
-      if (record_slots) {
+      bool record_inter_heap_slot = MarkValue(host, heap_object);
+      if (V8_UNLIKELY(record_inter_heap_slot)) {
+        major_collector_->RecordInterHeapSlot(host, HeapObjectSlot(slot),
+                                              heap_object);
+      } else if (record_intra_heap_slots) {
         major_collector_->RecordSlot(host, HeapObjectSlot(slot), heap_object);
       }
     }
