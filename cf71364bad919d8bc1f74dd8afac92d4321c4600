@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c18b6c_90964f8a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6698,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-29T11:37:44Z",
+      "side": 1,
+      "message": "I think we should add `Simd128LaneMemoryOp` to `Operation::Effects()` so that this method is actually called.",
+      "range": {
+        "startLine": 6698,
+        "startChar": 2,
+        "endLine": 6698,
+        "endChar": 29
+      },
+      "revId": "cf71364bad919d8bc1f74dd8afac92d4321c4600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cee8acf_e7e74a00",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6731,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-29T11:37:44Z",
+      "side": 1,
+      "message": "Can we enumerate exactly the supported `Kind` values here? Also, could we validate that `lane` is within its valid range?",
+      "range": {
+        "startLine": 6731,
+        "startChar": 38,
+        "endLine": 6731,
+        "endChar": 64
+      },
+      "revId": "cf71364bad919d8bc1f74dd8afac92d4321c4600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb192357_7a5f81a1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-08-29T11:37:44Z",
+      "side": 1,
+      "message": "I think the definition of `GetMemoryAccessKind` should add `NotAlwaysCanonicallyAccessed()` to pretty much all Wasm memory operations?",
+      "range": {
+        "startLine": 621,
+        "startChar": 37,
+        "endLine": 621,
+        "endChar": 56
+      },
+      "revId": "cf71364bad919d8bc1f74dd8afac92d4321c4600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
