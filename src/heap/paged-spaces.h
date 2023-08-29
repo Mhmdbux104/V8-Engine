@@ -352,7 +352,8 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   base::Optional<std::pair<Address, size_t>> TryExpandBackground(
       size_t size_in_bytes);
 
-  void RefineAllocatedBytesAfterSweeping(Page* page);
+  // Returns true if refinement was needed.
+  bool RefineAllocatedBytesAfterSweeping(Page* page);
 
  protected:
   // Updates the current lab limit without updating top, original_top or

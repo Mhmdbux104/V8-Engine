@@ -225,6 +225,12 @@ class ScheduleMinorGCTaskObserver final : public AllocationObserver {
     was_added_to_space_ = false;
   }
 
+  void RefreshStepSize() {
+    if (!was_added_to_space_) return;
+    RemoveFromNewSpace();
+    AddToNewSpace();
+  }
+
  protected:
   static void GCEpilogueCallback(void* observer) {
     reinterpret_cast<ScheduleMinorGCTaskObserver*>(observer)
@@ -234,8 +240,6 @@ class ScheduleMinorGCTaskObserver final : public AllocationObserver {
 
   void AddToNewSpace() {
     DCHECK(!was_added_to_space_);
-    DCHECK_IMPLIES(v8_flags.minor_ms,
-                   heap_->new_space()->top() == kNullAddress);
     heap_->new_space()->AddAllocationObserver(this);
     was_added_to_space_ = true;
   }
@@ -7273,6 +7277,12 @@ void Heap::EnsureYoungSweepingCompleted() {
 void Heap::DrainSweepingWorklistForSpace(AllocationSpace space) {
   if (!sweeper()->sweeping_in_progress_for_space(space)) return;
   sweeper()->DrainSweepingWorklistForSpace(space);
+}
+
+void Heap::RefreshMinorGCTaskObserverStepSize() {
+  DCHECK_NOT_NULL(minor_gc_task_observer_);
+  static_cast<ScheduleMinorGCTaskObserver*>(minor_gc_task_observer_.get())
+      ->RefreshStepSize();
 }
 
 EmbedderStackStateScope::EmbedderStackStateScope(Heap* heap, Origin origin,

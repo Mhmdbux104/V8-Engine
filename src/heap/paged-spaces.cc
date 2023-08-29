@@ -202,7 +202,7 @@ bool PagedSpaceBase::ContainsSlow(Address addr) const {
   return false;
 }
 
-void PagedSpaceBase::RefineAllocatedBytesAfterSweeping(Page* page) {
+bool PagedSpaceBase::RefineAllocatedBytesAfterSweeping(Page* page) {
   CHECK(page->SweepingDone());
   // The live_byte on the page was accounted in the space allocated
   // bytes counter. After sweeping allocated_bytes() contains the
@@ -210,12 +210,14 @@ void PagedSpaceBase::RefineAllocatedBytesAfterSweeping(Page* page) {
   size_t old_counter = page->live_bytes();
   size_t new_counter = page->allocated_bytes();
   DCHECK_GE(old_counter, new_counter);
-  if (old_counter > new_counter) {
+  bool needs_refining = old_counter > new_counter;
+  if (needs_refining) {
     size_t counter_diff = old_counter - new_counter;
     if (identity() == NEW_SPACE) size_at_last_gc_ -= counter_diff;
     DecreaseAllocatedBytes(counter_diff, page);
   }
   page->SetLiveBytes(0);
+  return needs_refining;
 }
 
 Page* PagedSpaceBase::RemovePageSafe(int size_in_bytes) {
@@ -990,6 +992,7 @@ void PagedSpaceBase::RefillFreeList() {
                                 !heap_->isolate()->is_shared_space_isolate()));
   DCHECK(!is_compaction_space());
 
+  bool refined_allocated_bytes = false;
   for (Page* p : heap()->sweeper()->GetAllSweptPagesSafe(this)) {
     // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
     // entries here to make them unavailable for allocations.
@@ -999,8 +1002,12 @@ void PagedSpaceBase::RefillFreeList() {
 
     ConcurrentAllocationMutex guard(this);
     DCHECK_EQ(this, p->owner());
-    RefineAllocatedBytesAfterSweeping(p);
+    refined_allocated_bytes =
+        RefineAllocatedBytesAfterSweeping(p) || refined_allocated_bytes;
     RelinkFreeListCategories(p);
+  }
+  if ((identity() == NEW_SPACE) && refined_allocated_bytes) {
+    heap_->RefreshMinorGCTaskObserverStepSize();
   }
 }
 

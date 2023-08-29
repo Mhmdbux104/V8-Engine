@@ -2030,6 +2030,8 @@ class Heap final {
   void SetIsMarkingFlag(bool value);
   void SetIsMinorMarkingFlag(bool value);
 
+  void RefreshMinorGCTaskObserverStepSize();
+
   ExternalMemoryAccounting external_memory_;
 
   // This can be calculated directly from a pointer to the heap; however, it is
