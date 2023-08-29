@@ -33,6 +33,69 @@
       "message": "PTAL. Thanks!",
       "revId": "abafc5668d047cfdf2398bb649956214af48cb5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ac0479_520f9ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-29T13:47:07Z",
+      "side": 1,
+      "message": "Do you have a before and after assembly comparison?",
+      "revId": "abafc5668d047cfdf2398bb649956214af48cb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f37505_d9cbd575",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2543,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-29T13:47:07Z",
+      "side": 1,
+      "message": "are you sure this is preferable to int32 operations? `SmiShr` has to do extra work to mask out the bottom bit.",
+      "range": {
+        "startLine": 2543,
+        "startChar": 30,
+        "endLine": 2543,
+        "endChar": 36
+      },
+      "revId": "abafc5668d047cfdf2398bb649956214af48cb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bb7dc0_a44f941a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2630,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-29T13:47:07Z",
+      "side": 1,
+      "message": "`PositiveSmiUntag` might be more efficient here (throughout) since it doesn\u0027t have to sign extend.",
+      "range": {
+        "startLine": 2630,
+        "startChar": 43,
+        "endLine": 2630,
+        "endChar": 54
+      },
+      "revId": "abafc5668d047cfdf2398bb649956214af48cb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
