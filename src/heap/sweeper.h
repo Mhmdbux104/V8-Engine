@@ -126,8 +126,13 @@ class Sweeper {
   void InitializeMinorSweeping();
   V8_EXPORT_PRIVATE void StartMajorSweeperTasks();
   V8_EXPORT_PRIVATE void StartMinorSweeperTasks();
+
+  void FinishMajorJobs();
   void EnsureMajorCompleted();
+
+  void FinishMinorJobs();
   void EnsureMinorCompleted();
+
   void DrainSweepingWorklistForSpace(AllocationSpace space);
 
   bool AreMinorSweeperTasksRunning();
@@ -259,6 +264,7 @@ class Sweeper {
     void StartConcurrentSweeping();
     void StopConcurrentSweeping();
     void FinishSweeping();
+    void JoinSweeping();
 
     bool HasValidJob() const;
     bool HasActiveJob() const;

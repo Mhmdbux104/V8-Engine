@@ -308,6 +308,12 @@ void Sweeper::SweepingState<scope>::StartConcurrentSweeping() {
 }
 
 template <Sweeper::SweepingScope scope>
+void Sweeper::SweepingState<scope>::JoinSweeping() {
+  DCHECK(in_progress_);
+  if (HasValidJob()) job_handle_->Join();
+}
+
+template <Sweeper::SweepingScope scope>
 void Sweeper::SweepingState<scope>::FinishSweeping() {
   DCHECK(in_progress_);
 
@@ -696,6 +702,18 @@ Sweeper::SweptList Sweeper::GetAllSweptPagesSafe(PagedSpaceBase* space) {
   return list;
 }
 
+void Sweeper::FinishMajorJobs() {
+  if (!major_sweeping_in_progress()) return;
+
+  ForAllSweepingSpaces([this](AllocationSpace space) {
+    if (space == NEW_SPACE) return;
+    main_thread_local_sweeper_.ParallelSweepSpace(
+        space, SweepingMode::kLazyOrConcurrent, 0);
+  });
+
+  major_sweeping_state_.JoinSweeping();
+}
+
 void Sweeper::EnsureMajorCompleted() {
   AssertMainThreadOrSharedMainThread(heap_);
 
@@ -717,12 +735,7 @@ void Sweeper::EnsureMajorCompleted() {
         ThreadKind::kMain,
         GetTraceIdForFlowEvent(GCTracer::Scope::MC_COMPLETE_SWEEPING),
         TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-    ForAllSweepingSpaces([this](AllocationSpace space) {
-      if (space == NEW_SPACE) return;
-      main_thread_local_sweeper_.ParallelSweepSpace(
-          space, SweepingMode::kLazyOrConcurrent, 0);
-    });
-
+    FinishMajorJobs();
     major_sweeping_state_.FinishSweeping();
 
     ForAllSweepingSpaces([this](AllocationSpace space) {
@@ -733,7 +746,7 @@ void Sweeper::EnsureMajorCompleted() {
   }
 }
 
-void Sweeper::EnsureMinorCompleted() {
+void Sweeper::FinishMinorJobs() {
   if (!minor_sweeping_in_progress()) return;
 
   main_thread_local_sweeper_.ParallelSweepSpace(
@@ -742,6 +755,13 @@ void Sweeper::EnsureMinorCompleted() {
   // Wait until it has finished iterating.
   main_thread_local_sweeper_.ContributeAndWaitForPromotedPagesIteration();
 
+  minor_sweeping_state_.JoinSweeping();
+}
+
+void Sweeper::EnsureMinorCompleted() {
+  if (!minor_sweeping_in_progress()) return;
+
+  FinishMinorJobs();
   minor_sweeping_state_.FinishSweeping();
 
   CHECK(sweeping_list_[GetSweepSpaceIndex(NEW_SPACE)].empty());
