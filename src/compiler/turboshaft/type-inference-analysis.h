@@ -307,6 +307,8 @@ class TypeInferenceAnalysis {
         case Opcode::kRttCanon:
         case Opcode::kWasmTypeCheck:
         case Opcode::kWasmTypeCast:
+        case Opcode::kStructGet:
+        case Opcode::kStructSet:
         case Opcode::kSimd128Constant:
         case Opcode::kSimd128Binop:
         case Opcode::kSimd128Unary:
