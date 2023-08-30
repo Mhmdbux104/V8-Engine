@@ -135,6 +135,30 @@
       },
       "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7552bb_8e98c525",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-30T10:24:53Z",
+      "side": 1,
+      "message": "Thanks! We discussed this offline - `AssumeNotReadOnly` would be possible in setters on object types that should be immutable-after-initialization. But there are also getters, which can legally be called on RO objects. For the getters that involve caching, the plan is to eager-cache them before RO promotion.",
+      "parentUuid": "407f2bdf_7a8cfc44",
+      "range": {
+        "startLine": 189,
+        "startChar": 36,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "b85e9c2acd682b4e60fd83389a59d6e67d936555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
