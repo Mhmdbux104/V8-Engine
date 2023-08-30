@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a38562_8ec8e671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T00:01:13Z",
+      "side": 1,
+      "message": "Shu, I have also added some questions. Thanks!",
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69885bd6_8107b688",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T00:01:13Z",
+      "side": 1,
+      "message": "nit comment to myself: Should be deleted.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7e0252_06b83835",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T00:01:13Z",
+      "side": 1,
+      "message": "The code related to this part is in lines 223-225. This sentence in the spec seems to be logically incorrect. `CreateAsyncFromSyncIterator` returns an iterator with the type of `JSAny` and `GetIterator` on that iterator returns an `IteratorRecord`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 18,
+        "endLine": 218,
+        "endChar": 31
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b28cbc8_c5d6ba79",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T00:01:13Z",
+      "side": 1,
+      "message": "This function returns `JSAny`. Logically it should be `void` but in that case the resolve function (`ArrayFromAsyncFulfilled`) should also be `void`. But in that case, the compiler complains that js-linkage function should return a JSAny. When I define `ArrayFromAsyncFulfilled` as a non-js builtin I faced other errors related to its context. What am I missing here?",
+      "range": {
+        "startLine": 375,
+        "startChar": 15,
+        "endLine": 375,
+        "endChar": 24
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca9cac2_e52580c3",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T00:01:13Z",
+      "side": 1,
+      "message": "ArrayLike parts are incomplete.",
+      "range": {
+        "startLine": 405,
+        "startChar": 59,
+        "endLine": 405,
+        "endChar": 77
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923bd657_9b048532",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T00:01:13Z",
+      "side": 1,
+      "message": "I didn\u0027t understand what the last parameter was.",
+      "range": {
+        "startLine": 530,
+        "startChar": 39,
+        "endLine": 530,
+        "endChar": 44
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdc4273_5496c0a4",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T00:01:13Z",
+      "side": 1,
+      "message": "The second `arr` here is to initialize the iterator slot in the context. The type of the slot is Receiver and it does not accept Undefined for it. I know passing arr is not the best idea, but the iterator slot will be overwritten in the first step where ArrayFromAsyncLabels is kStart. What would be the alternative here?",
+      "range": {
+        "startLine": 598,
+        "startChar": 50,
+        "endLine": 598,
+        "endChar": 53
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
