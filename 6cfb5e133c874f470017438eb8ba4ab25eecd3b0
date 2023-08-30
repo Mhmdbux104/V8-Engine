@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b86f71b_42c93058",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-08-30T01:52:49Z",
+      "side": 1,
+      "message": "Thanks for your quick review!",
+      "revId": "6cfb5e133c874f470017438eb8ba4ab25eecd3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75c3097e_3765f273",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-08-29T15:11:38Z",
       "side": 1,
       "message": "As a followup, you could save some binary size by dropping this part of the table (and optionally adding a `DCHECK_LT(c, 0x60)` in the two places where the table is accessed, lines 1219 and 1286).",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 54
+      },
+      "revId": "6cfb5e133c874f470017438eb8ba4ab25eecd3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a26fa74_e15d9203",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-08-30T01:52:49Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll follow up.",
+      "parentUuid": "75c3097e_3765f273",
       "range": {
         "startLine": 330,
         "startChar": 4,
