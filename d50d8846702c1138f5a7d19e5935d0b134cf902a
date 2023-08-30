@@ -56,6 +56,30 @@
       },
       "revId": "d50d8846702c1138f5a7d19e5935d0b134cf902a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec3f6c2_fe0ab1e6",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-30T05:38:18Z",
+      "side": 1,
+      "message": "I was wondering about this too. First I thought I would have to add a field, but it is unclear how to add it. Adding an additional RegisterRepresentation would increase the size of all stores. IIrc, being compact is one of the reasons why Turboshaft is faster, so I feared that I would introduce regressions with that. There are just so many stores.\nI thought of adding another Kind field, but if I understand correctly each Kind field needs one bit, and there are already 7 bits taken. So using one more bit would be possible, but that may restrict us in the future.\nSo overall I think the current pattern may be okay, or is the graph lookup expensive?",
+      "parentUuid": "5d564b1a_2ced52f9",
+      "range": {
+        "startLine": 1088,
+        "startChar": 16,
+        "endLine": 1088,
+        "endChar": 61
+      },
+      "revId": "d50d8846702c1138f5a7d19e5935d0b134cf902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
