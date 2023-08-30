@@ -36,7 +36,7 @@ ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
       // The order of these is important. We need to create the write scope
       // before we lookup the Jit page, since the latter will take a mutex in
       // protected memory.
-      write_scope_("WritableJitAllocation"),
+      // write_scope_("WritableJitAllocation"),
       page_ref_(ThreadIsolation::LookupJitPage(addr, size)),
       allocation_(source == JitAllocationSource::kRegister
                       ? page_ref_.RegisterAllocation(addr, size, type)
