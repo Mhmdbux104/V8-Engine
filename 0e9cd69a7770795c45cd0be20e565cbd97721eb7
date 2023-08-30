@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9548b595_4e034ab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-30T08:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e776ae3_6af944ba",
+      "revId": "0e9cd69a7770795c45cd0be20e565cbd97721eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a90167d_d9aef450",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "935846c9_efee9cce",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-30T08:11:28Z",
+      "side": 1,
+      "message": "\u003e because we want to create a JitAllocation from that range\nor lookup an existing allocation\n\n\u003e So IIUC this now adds some logic that mutates this object. Maybe that should happen as part of another function to make it more explicit?\nIMO I prefer to have it implicit in here since the semantics of \"give me a JitPage for this range\" seem ok. And if we move it to a second function, it adds a potential bug that we forget to call the function, while in this case it\u0027s fine to try to merge if it\u0027s not needed.",
+      "parentUuid": "3a90167d_d9aef450",
+      "revId": "0e9cd69a7770795c45cd0be20e565cbd97721eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b727b9b4_29d3fa81",
         "filename": "src/common/code-memory-access.cc",
         "patchSetId": 8
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-30T07:54:24Z",
       "side": 1,
       "message": "Is there any kind of guarantee about the size of JitPages after this change? I.e. will they always be multiples of the OS page size, or could they in theory be arbitrarily small (e.g. if we split out a N - 1 sized region from a page of size N, or something like that)?\nMaybe it\u0027d be good to document the invariants around JitPages and what they represent.",
+      "revId": "0e9cd69a7770795c45cd0be20e565cbd97721eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9270fd45_c5a819e2",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-30T08:11:28Z",
+      "side": 1,
+      "message": "No guarantees. Added a comment describing it in the header.",
+      "parentUuid": "b727b9b4_29d3fa81",
       "revId": "0e9cd69a7770795c45cd0be20e565cbd97721eb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
