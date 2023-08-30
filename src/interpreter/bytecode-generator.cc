@@ -1169,6 +1169,31 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
+class V8_NODISCARD BytecodeGenerator::ForInScope final {
+ public:
+  explicit ForInScope(BytecodeArrayBuilder* builder, Expression* each,
+                      Register cache_index, int feedback_slot)
+      : builder_(builder) {
+    if (each->IsVariableProxy()) {
+      each_variable_index_ = each->AsVariableProxy()->var()->index();
+      builder_->RecordCurrentForInInfo(each_variable_index_, cache_index,
+                                       feedback_slot);
+    } else {
+      each_variable_index_ = InvalidIndex;
+    }
+  }
+
+  ~ForInScope() {
+    if (each_variable_index_ != InvalidIndex)
+      builder_->RemoveCurrentForInInfo(each_variable_index_);
+  }
+
+ private:
+  BytecodeArrayBuilder* const builder_;
+  const int InvalidIndex = -1;
+  int each_variable_index_;
+};
+
 namespace {
 
 template <typename PropertyT>
@@ -2564,9 +2589,12 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
       BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
     }
 
-    VisitIterationBody(stmt, &loop_builder);
-    builder()->ForInStep(index);
-    builder()->StoreAccumulatorInRegister(index);
+    {
+      ForInScope scope(builder(), stmt->each(), index, feedback_index(slot));
+      VisitIterationBody(stmt, &loop_builder);
+      builder()->ForInStep(index);
+      builder()->StoreAccumulatorInRegister(index);
+    }
   }
   builder()->Bind(&subject_undefined_label);
 }
@@ -4914,7 +4942,8 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
       FeedbackSlot slot = feedback_spec()->AddKeyedLoadICSlot();
       builder()
           ->LoadAccumulatorWithRegister(lhs_data.key())
-          .LoadKeyedProperty(lhs_data.object(), feedback_index(slot));
+          .LoadKeyedProperty(lhs_data.object(), feedback_index(slot),
+                             lhs_data.key());
       break;
     }
     case NAMED_SUPER_PROPERTY: {
@@ -5440,7 +5469,7 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
     case KEYED_PROPERTY: {
       VisitForAccumulatorValue(property->key());
       builder()->SetExpressionPosition(property);
-      builder()->LoadKeyedProperty(
+      builder()->MaybeLoadEnumeratedKeyedProperty(
           obj, feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
       break;
     }

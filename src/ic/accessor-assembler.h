@@ -35,11 +35,13 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadSuperIC();
   void GenerateLoadSuperICBaseline();
   void GenerateKeyedLoadIC();
+  void GenerateEnumeratedKeyedLoadIC();
   void GenerateKeyedLoadIC_Megamorphic();
   void GenerateKeyedLoadIC_MegamorphicStringKey();
   void GenerateKeyedLoadIC_PolymorphicName();
   void GenerateKeyedLoadICTrampoline();
   void GenerateKeyedLoadICBaseline();
+  void GenerateEnumeratedKeyedLoadICBaseline();
   void GenerateKeyedLoadICTrampoline_Megamorphic();
   void GenerateKeyedLoadICTrampoline_MegamorphicStringKey();
   void GenerateStoreIC();
@@ -71,6 +73,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateKeyedStoreIC();
   void GenerateKeyedStoreICTrampoline();
   void GenerateKeyedStoreICBaseline();
+  void GenerateEnumeratedKeyedStoreIC();
+  void GenerateEnumeratedKeyedStoreICBaseline();
 
   void GenerateDefineKeyedOwnIC();
   void GenerateDefineKeyedOwnICTrampoline();
@@ -106,14 +110,18 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     LoadICParameters(
         TNode<Context> context, TNode<Object> receiver, TNode<Object> name,
         TNode<TaggedIndex> slot, TNode<HeapObject> vector,
-        base::Optional<TNode<Object>> lookup_start_object = base::nullopt)
+        base::Optional<TNode<Object>> lookup_start_object = base::nullopt,
+        base::Optional<TNode<TaggedIndex>> enum_index = base::nullopt,
+        base::Optional<TNode<TaggedIndex>> for_in_slot = base::nullopt)
         : context_(context),
           receiver_(receiver),
           name_(name),
           slot_(slot),
           vector_(vector),
           lookup_start_object_(lookup_start_object ? lookup_start_object.value()
-                                                   : receiver) {}
+                                                   : receiver),
+          enum_index_(enum_index),
+          for_in_slot_(for_in_slot) {}
 
     LoadICParameters(const LoadICParameters* p, TNode<Object> unique_name)
         : context_(p->context_),
@@ -131,6 +139,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<Object> lookup_start_object() const {
       return lookup_start_object_.value();
     }
+    TNode<TaggedIndex> enum_index() const { return *enum_index_; }
+    TNode<TaggedIndex> for_in_slot() const { return *for_in_slot_; }
 
     // Usable in cases where the receiver and the lookup start object are
     // expected to be the same, i.e., when "receiver != lookup_start_object"
@@ -140,6 +150,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
       return receiver_;
     }
 
+    bool IsEnumeratedKeyedLoad() const { return enum_index_ != base::nullopt; }
+
    private:
     TNode<Context> context_;
     TNode<Object> receiver_;
@@ -147,6 +159,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<TaggedIndex> slot_;
     TNode<HeapObject> vector_;
     base::Optional<TNode<Object>> lookup_start_object_;
+    base::Optional<TNode<TaggedIndex>> enum_index_;
+    base::Optional<TNode<TaggedIndex>> for_in_slot_;
   };
 
   struct LazyLoadICParameters {
@@ -219,11 +233,13 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     kDefineKeyedOwn,
   };
   struct StoreICParameters {
-    StoreICParameters(TNode<Context> context,
-                      base::Optional<TNode<Object>> receiver,
-                      TNode<Object> name, TNode<Object> value,
-                      base::Optional<TNode<Smi>> flags, TNode<TaggedIndex> slot,
-                      TNode<HeapObject> vector, StoreICMode mode)
+    StoreICParameters(
+        TNode<Context> context, base::Optional<TNode<Object>> receiver,
+        TNode<Object> name, TNode<Object> value,
+        base::Optional<TNode<Smi>> flags, TNode<TaggedIndex> slot,
+        TNode<HeapObject> vector, StoreICMode mode,
+        base::Optional<TNode<TaggedIndex>> enum_index = base::nullopt,
+        base::Optional<TNode<TaggedIndex>> for_in_slot = base::nullopt)
         : context_(context),
           receiver_(receiver),
           name_(name),
@@ -231,7 +247,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
           flags_(flags),
           slot_(slot),
           vector_(vector),
-          mode_(mode) {}
+          mode_(mode),
+          enum_index_(enum_index),
+          for_in_slot_(for_in_slot) {}
 
     TNode<Context> context() const { return context_; }
     TNode<Object> receiver() const { return receiver_.value(); }
@@ -240,6 +258,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<Smi> flags() const { return flags_.value(); }
     TNode<TaggedIndex> slot() const { return slot_; }
     TNode<HeapObject> vector() const { return vector_; }
+    TNode<TaggedIndex> enum_index() const { return *enum_index_; }
+    TNode<TaggedIndex> for_in_slot() const { return *for_in_slot_; }
 
     TNode<Object> lookup_start_object() const { return receiver(); }
 
@@ -255,6 +275,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     bool IsAnyDefineOwn() const {
       return IsDefineNamedOwn() || IsDefineKeyedOwn();
     }
+    bool IsEnumeratedKeyedStore() const { return enum_index_ != base::nullopt; }
 
    private:
     TNode<Context> context_;
@@ -265,6 +286,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<TaggedIndex> slot_;
     TNode<HeapObject> vector_;
     StoreICMode mode_;
+    base::Optional<TNode<TaggedIndex>> enum_index_;
+    base::Optional<TNode<TaggedIndex>> for_in_slot_;
   };
 
   enum class LoadAccessMode { kLoad, kHas };

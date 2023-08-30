@@ -54,7 +54,8 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
       register_allocator_(fixed_register_count()),
       bytecode_array_writer_(zone, &constant_array_builder_,
                              source_position_mode),
-      register_optimizer_(nullptr) {
+      register_optimizer_(nullptr),
+      for_in_info_(zone) {
   DCHECK_GE(parameter_count_, 0);
   DCHECK_GE(local_register_count_, 0);
 
@@ -389,6 +390,33 @@ void BytecodeArrayBuilder::OutputSwitchOnSmiNoFeedback(
       jump_table->constant_pool_index(), jump_table->size(),
       jump_table->case_value_base()));
   WriteSwitch(&node, jump_table);
+}
+
+void BytecodeArrayBuilder::RecordCurrentForInInfo(int each_variable_index,
+                                                  Register cache_index,
+                                                  int feedback_slot) {
+  for_in_info_[each_variable_index] =
+      std::make_pair(cache_index, feedback_slot);
+}
+
+void BytecodeArrayBuilder::RemoveCurrentForInInfo(int each_variable_index) {
+  for_in_info_.erase(each_variable_index);
+}
+
+int BytecodeArrayBuilder::GetForInFeedbackSlot(Register key) {
+  // The actual register might be changed by BytecodeRegisterOptimizer.
+  Register reg = GetInputRegister(key);
+  if (for_in_info_.find(reg.index()) != for_in_info_.end())
+    return for_in_info_[reg.index()].second;
+  else
+    return kInvalidFeedbackSlot;
+}
+
+Register BytecodeArrayBuilder::GetForInEnumIndex(Register key) {
+  // The actual register might be changed by BytecodeRegisterOptimizer.
+  Register reg = GetInputRegister(key);
+  DCHECK(for_in_info_.find(reg.index()) != for_in_info_.end());
+  return for_in_info_[reg.index()].first;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperation(Token::Value op,
@@ -848,9 +876,39 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedPropertyFromSuper(
   return *this;
 }
 
+BytecodeArrayBuilder& BytecodeArrayBuilder::LoadKeyedProperty(Register object,
+                                                              int feedback_slot,
+                                                              Register key) {
+  int for_in_feedback_slot = GetForInFeedbackSlot(key);
+  if (for_in_feedback_slot != kInvalidFeedbackSlot) {
+    Register enum_index = GetForInEnumIndex(key);
+    return LoadEnumeratedKeyedProperty(object, enum_index, feedback_slot,
+                                       for_in_feedback_slot);
+  }
+  OutputGetKeyedProperty(object, feedback_slot);
+  return *this;
+}
+
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadKeyedProperty(
     Register object, int feedback_slot) {
   OutputGetKeyedProperty(object, feedback_slot);
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::MaybeLoadEnumeratedKeyedProperty(
+    Register object, int feedback_slot) {
+  Register key = GetAccumulatorEquivalentRegister();
+  if (RegisterIsValid(key)) {
+    return LoadKeyedProperty(object, feedback_slot, key);
+  }
+  return LoadKeyedProperty(object, feedback_slot);
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::LoadEnumeratedKeyedProperty(
+    Register object, Register enum_index, int feedback_slot,
+    int for_in_feedback_slot) {
+  OutputGetEnumeratedKeyedProperty(object, enum_index, feedback_slot,
+                                   for_in_feedback_slot);
   return *this;
 }
 
@@ -917,7 +975,26 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::SetKeyedProperty(
   DCHECK_EQ(GetLanguageModeFromSlotKind(feedback_vector_spec()->GetKind(
                 FeedbackVector::ToSlot(feedback_slot))),
             language_mode);
+  // int for_in_feedback_slot = GetForInFeedbackSlot(key);
+  // if (for_in_feedback_slot != kInvalidFeedbackSlot) {
+  //   Register enum_index = GetForInEnumIndex(key);
+  //   return SetEnumeratedKeyedProperty(object, key, enum_index, feedback_slot,
+  //                                     for_in_feedback_slot, language_mode);
+  // } else {
   OutputSetKeyedProperty(object, key, feedback_slot);
+  return *this;
+  // }
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::SetEnumeratedKeyedProperty(
+    Register object, Register key, Register enum_index, int feedback_slot,
+    int for_in_feedback_slot, LanguageMode language_mode) {
+  // Ensure that language mode is in sync with the IC slot kind.
+  DCHECK_EQ(GetLanguageModeFromSlotKind(feedback_vector_spec()->GetKind(
+                FeedbackVector::ToSlot(feedback_slot))),
+            language_mode);
+  OutputSetEnumeratedKeyedProperty(object, key, enum_index, feedback_slot,
+                                   for_in_feedback_slot);
   return *this;
 }
 
@@ -1635,10 +1712,21 @@ void BytecodeArrayBuilder::PrepareToOutputBytecode() {
   }
 }
 
-uint32_t BytecodeArrayBuilder::GetInputRegisterOperand(Register reg) {
+Register BytecodeArrayBuilder::GetInputRegister(Register reg) {
   DCHECK(RegisterIsValid(reg));
   if (register_optimizer_) reg = register_optimizer_->GetInputRegister(reg);
-  return static_cast<uint32_t>(reg.ToOperand());
+  return reg;
+}
+
+Register BytecodeArrayBuilder::GetAccumulatorEquivalentRegister() {
+  if (register_optimizer_) {
+    return register_optimizer_->GetAccumulatorEquivalentRegister();
+  }
+  return Register::invalid_value();
+}
+
+uint32_t BytecodeArrayBuilder::GetInputRegisterOperand(Register reg) {
+  return static_cast<uint32_t>(GetInputRegister(reg).ToOperand());
 }
 
 uint32_t BytecodeArrayBuilder::GetOutputRegisterOperand(Register reg) {

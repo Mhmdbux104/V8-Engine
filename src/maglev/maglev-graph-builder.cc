@@ -4940,6 +4940,82 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
       AddNewNode<GetKeyedGeneric>({context, object, key}, feedback_source));
 }
 
+void MaglevGraphBuilder::VisitGetEnumeratedKeyedProperty() {
+  // GetKeyedProperty <object> <enum_index> <slot> <for-in slot>
+  // TODO(v8:14245): Use Enum Cache.
+  ValueNode* object = LoadRegisterTagged(0);
+  // TODO(leszeks): We don't need to tag the key if it's an Int32 and a simple
+  // monomorphic element load.
+  FeedbackSlot slot = GetSlotOperand(2);
+  compiler::FeedbackSource feedback_source{feedback(), slot};
+
+  const compiler::ProcessedFeedback& processed_feedback =
+      broker()->GetFeedbackForPropertyAccess(
+          feedback_source, compiler::AccessMode::kLoad, base::nullopt);
+
+  if (current_for_in_state.index != nullptr &&
+      current_for_in_state.receiver == object &&
+      current_for_in_state.key == current_interpreter_frame_.accumulator()) {
+    if (current_for_in_state.receiver_needs_map_check) {
+      auto* receiver_map =
+          AddNewNode<LoadTaggedField>({object}, HeapObject::kMapOffset);
+      AddNewNode<CheckDynamicValue>(
+          {receiver_map, current_for_in_state.cache_type});
+      current_for_in_state.receiver_needs_map_check = false;
+    }
+    // TODO(leszeks): Cache the indices across the loop.
+    auto* cache_array = AddNewNode<LoadTaggedField>(
+        {current_for_in_state.enum_cache}, EnumCache::kIndicesOffset);
+    AddNewNode<CheckFixedArrayNonEmpty>({cache_array});
+    // TODO(leszeks): Cache the field index per iteration.
+    auto* field_index = AddNewNode<LoadFixedArrayElement>(
+        {cache_array, current_for_in_state.index});
+    SetAccumulator(
+        AddNewNode<LoadTaggedFieldByFieldIndex>({object, field_index}));
+    return;
+  }
+
+  switch (processed_feedback.kind()) {
+    case compiler::ProcessedFeedback::kInsufficient:
+      RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+          DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess));
+
+    case compiler::ProcessedFeedback::kElementAccess: {
+      // Get the accumulator without conversion. TryBuildElementAccess
+      // will try to pick the best representation.
+      ValueNode* index = current_interpreter_frame_.accumulator();
+      ReduceResult result = TryBuildElementAccess(
+          object, index, processed_feedback.AsElementAccess(), feedback_source);
+      PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+      break;
+    }
+
+    case compiler::ProcessedFeedback::kNamedAccess: {
+      ValueNode* key = GetAccumulatorTagged();
+      compiler::NameRef name = processed_feedback.AsNamedAccess().name();
+      RETURN_VOID_IF_ABORT(BuildCheckValue(key, name));
+
+      ReduceResult result = TryReuseKnownPropertyLoad(object, name);
+      PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+
+      result = TryBuildNamedAccess(
+          object, object, processed_feedback.AsNamedAccess(), feedback_source,
+          compiler::AccessMode::kLoad);
+      PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+      break;
+    }
+
+    default:
+      break;
+  }
+
+  // Create a generic store in the fallthrough.
+  ValueNode* context = GetContext();
+  ValueNode* key = GetAccumulatorTagged();
+  SetAccumulator(
+      AddNewNode<GetKeyedGeneric>({context, object, key}, feedback_source));
+}
+
 void MaglevGraphBuilder::VisitLdaModuleVariable() {
   // LdaModuleVariable <cell_index> <depth>
   int cell_index = iterator_.GetImmediateOperand(0);
@@ -5109,6 +5185,43 @@ void MaglevGraphBuilder::VisitSetKeyedProperty() {
   // SetKeyedProperty <object> <key> <slot>
   ValueNode* object = LoadRegisterTagged(0);
   FeedbackSlot slot = GetSlotOperand(2);
+  compiler::FeedbackSource feedback_source{feedback(), slot};
+
+  const compiler::ProcessedFeedback& processed_feedback =
+      broker()->GetFeedbackForPropertyAccess(
+          feedback_source, compiler::AccessMode::kLoad, base::nullopt);
+
+  switch (processed_feedback.kind()) {
+    case compiler::ProcessedFeedback::kInsufficient:
+      RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+          DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess));
+
+    case compiler::ProcessedFeedback::kElementAccess: {
+      // Get the key without conversion. TryBuildElementAccess will try to pick
+      // the best representation.
+      ValueNode* index =
+          current_interpreter_frame_.get(iterator_.GetRegisterOperand(1));
+      RETURN_VOID_IF_DONE(TryBuildElementAccess(
+          object, index, processed_feedback.AsElementAccess(),
+          feedback_source));
+    } break;
+
+    default:
+      break;
+  }
+
+  // Create a generic store in the fallthrough.
+  ValueNode* key = LoadRegisterTagged(1);
+  ValueNode* context = GetContext();
+  ValueNode* value = GetAccumulatorTagged();
+  AddNewNode<SetKeyedGeneric>({context, object, key, value}, feedback_source);
+}
+
+void MaglevGraphBuilder::VisitSetEnumeratedKeyedProperty() {
+  // SetEnumeratedKeyedProperty <object> <key> <cache_index> <slot> <slot>
+  // TODO(v8:14245): Use Enum Cache.
+  ValueNode* object = LoadRegisterTagged(0);
+  FeedbackSlot slot = GetSlotOperand(3);
   compiler::FeedbackSource feedback_source{feedback(), slot};
 
   const compiler::ProcessedFeedback& processed_feedback =
