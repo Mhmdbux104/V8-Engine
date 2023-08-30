@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71681b12_885a9c06",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-30T11:55:49Z",
+      "side": 1,
+      "message": "this formatting is unfortunate and I suspect it\u0027s a clang-format bug.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "bb3ab076566d93a2bae0c2fe999ae60cb4d90fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
