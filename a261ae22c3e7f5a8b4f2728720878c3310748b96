@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95acf5aa_2644b83b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T15:34:24Z",
+      "side": 1,
+      "message": "LGTM with small nits.",
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5211d5_a2f9f24d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3161,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T15:34:24Z",
+      "side": 1,
+      "message": "You could use `HeapObject` here (and for struct). Not sure if we gain anything from it but it\u0027s slightly more precise. (That\u0027s the return type I\u0027m using for `array.new`.)",
+      "range": {
+        "startLine": 3161,
+        "startChar": 18,
+        "endLine": 3161,
+        "endChar": 24
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1716d5b2_460bb46e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6233,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T15:34:24Z",
+      "side": 1,
+      "message": "`ArrayGetOp` may never trap because we add explicit checks in graph creation, right?\nSo let\u0027s rename it in the comment as `array.get` may trap.\nThanks for adding the comment though, I was about to ask why this doesn\u0027t have `CanLeaveCurrentFunction`. 😊",
+      "range": {
+        "startLine": 6233,
+        "startChar": 11,
+        "endLine": 6233,
+        "endChar": 20
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03d1140_fa321930",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6268,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T15:34:24Z",
+      "side": 1,
+      "message": "`ArraySetOp`",
+      "range": {
+        "startLine": 6268,
+        "startChar": 11,
+        "endLine": 6268,
+        "endChar": 20
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6215ff2d_7abc4f78",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6306,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T15:34:24Z",
+      "side": 1,
+      "message": "Let\u0027s consider adding an `Effects()` function here as well, similar to the struct operations to set this only if the operation performs a null check.",
+      "range": {
+        "startLine": 6306,
+        "startChar": 11,
+        "endLine": 6306,
+        "endChar": 34
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be4039c_ef35db3a",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T15:34:24Z",
+      "side": 1,
+      "message": "I have seen this in turbofan as well, but any idea why this is a signed extension and not `ChangeUint32ToUintPtr()`? Is the max index guaranteed to be smaller than `std::numeric_limits\u003cint32_t\u003e::max()`?\nIf so, I\u0027d still be in favor of changing this (and for `ArraySet`) to perform a zero-extension.",
+      "range": {
+        "startLine": 303,
+        "startChar": 29,
+        "endLine": 303,
+        "endChar": 48
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
