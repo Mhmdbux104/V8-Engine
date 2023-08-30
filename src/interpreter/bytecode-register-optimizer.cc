@@ -438,6 +438,14 @@ void BytecodeRegisterOptimizer::AddToEquivalenceSet(
   non_set_member->AddToEquivalenceSetOf(set_member);
 }
 
+Register BytecodeRegisterOptimizer::GetAccumulatorEquivalentRegister() {
+  if (!accumulator_info_->materialized()) {  // Is the "if" required?
+    RegisterInfo* materialized = accumulator_info_->GetMaterializedEquivalent();
+    return materialized->register_value();
+  }
+  return Register::invalid_value();
+}
+
 void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
                                                  RegisterInfo* output_info) {
   bool output_is_observable =
