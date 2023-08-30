@@ -16,6 +16,46 @@
       "message": "Matthias, PTAL.",
       "revId": "973ae143c324a9015d9635e356154b428821f667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c77c84_71955748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T09:30:00Z",
+      "side": 1,
+      "message": "LGTM with one nit",
+      "revId": "973ae143c324a9015d9635e356154b428821f667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c42f388e_070b8a2f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6838,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-08-30T09:30:00Z",
+      "side": 1,
+      "message": "`kSimd128Size`",
+      "range": {
+        "startLine": 6838,
+        "startChar": 50,
+        "endLine": 6838,
+        "endChar": 52
+      },
+      "revId": "973ae143c324a9015d9635e356154b428821f667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
