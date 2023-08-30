@@ -16,6 +16,115 @@
       "message": "PTAL, thanks",
       "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9297d32c_f1bc3060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-30T08:27:22Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2491ed02_aa5f422b",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-30T08:27:22Z",
+      "side": 1,
+      "message": "You wrote \"produce\" in the comment above, but here you\u0027re checking \"consumes\". (same thing a few lines below)",
+      "range": {
+        "startLine": 341,
+        "startChar": 21,
+        "endLine": 341,
+        "endChar": 29
+      },
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1afec5ae_d8001ba9",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-30T08:27:22Z",
+      "side": 1,
+      "message": "You could push this out of this \"if (turboshaft)\" since it\u0027s shared with Turbofan.",
+      "range": {
+        "startLine": 349,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 5
+      },
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf15aaaf_87b32367",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-30T08:27:22Z",
+      "side": 1,
+      "message": "IMO this is just a complex way of writing `op.Effects().can_write()`. It took me a few minutes to check if this was actually correct, and I think that the next time I come back to it, it will also take me as long to re-check it.\nThat being said, I\u0027m pretty sure that Tobias prefers this, so if you do as well, we can keep it.",
+      "range": {
+        "startLine": 1594,
+        "startChar": 9,
+        "endLine": 1594,
+        "endChar": 74
+      },
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7184b5_b84f3249",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4086,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-08-30T08:27:22Z",
+      "side": 1,
+      "message": "I think that this could lead to incorrect results if the 0th projection is present multiple times in the graph, with one of them being not defined but the other one being defined. For instance,\n```\nx \u003d BinopWithOverflow\np0 \u003d Projection(x, 0)\nf(p0)\np1 \u003d Projection(x, 1)\nBranch(p1, ...)\n...\np0\u0027 \u003d Projection(x, 0)\n```\nHere, if `FindProjection` returns `p0\u0027` (and `IsDefined(p0\u0027)` is true), then we\u0027ll now cover `x`, which means that `p0` won\u0027t be defined for `f(p0)`.\n\n\nThinking a bit more about it though, I think that because of how the Turboshaft use table is built, it will first contain the 1st use in the same block (which would be `p0` in this case), and I think that this means that what you wrote is actually safe.\nIt\u0027s a bit brittle, but given that the long-term fix is to always emit projections right after the operations, I think that it\u0027s fine to leave it like that for now.",
+      "range": {
+        "startLine": 4085,
+        "startChar": 8,
+        "endLine": 4086,
+        "endChar": 49
+      },
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
