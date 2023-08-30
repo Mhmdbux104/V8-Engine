@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "178ad7e8c2127c3adca188f40a8f7bb75769e8e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea5bbfc_0577d3ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-30T12:55:32Z",
+      "side": 1,
+      "message": "Got a regression test? LGTM with that :)",
+      "revId": "178ad7e8c2127c3adca188f40a8f7bb75769e8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
