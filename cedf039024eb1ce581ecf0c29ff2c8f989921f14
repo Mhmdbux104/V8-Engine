@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "024dcdc1_1157e5e5",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-30T09:02:48Z",
+      "side": 1,
+      "message": "Yes right, I think the comment is correct. We need to check for `produces.bits` here.",
+      "parentUuid": "2491ed02_aa5f422b",
+      "range": {
+        "startLine": 341,
+        "startChar": 21,
+        "endLine": 341,
+        "endChar": 29
+      },
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1afec5ae_d8001ba9",
         "filename": "src/compiler/backend/instruction-selector.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2023-08-30T08:27:22Z",
       "side": 1,
       "message": "You could push this out of this \"if (turboshaft)\" since it\u0027s shared with Turbofan.",
+      "range": {
+        "startLine": 349,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 5
+      },
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188488c5_cc76ca32",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-30T09:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1afec5ae_d8001ba9",
       "range": {
         "startLine": 349,
         "startChar": 4,
@@ -94,6 +142,30 @@
       "writtenOn": "2023-08-30T08:27:22Z",
       "side": 1,
       "message": "IMO this is just a complex way of writing `op.Effects().can_write()`. It took me a few minutes to check if this was actually correct, and I think that the next time I come back to it, it will also take me as long to re-check it.\nThat being said, I\u0027m pretty sure that Tobias prefers this, so if you do as well, we can keep it.",
+      "range": {
+        "startLine": 1594,
+        "startChar": 9,
+        "endLine": 1594,
+        "endChar": 74
+      },
+      "revId": "cedf039024eb1ce581ecf0c29ff2c8f989921f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e1eeb6_0052b877",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-08-30T09:02:48Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion, tbh. I do see the point though that having this somewhat disconnected from just the `can_write` attribute might allow us to have more specific/generic masks here in the future.",
+      "parentUuid": "cf15aaaf_87b32367",
       "range": {
         "startLine": 1594,
         "startChar": 9,
