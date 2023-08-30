@@ -600,13 +600,124 @@ class TurboshaftGraphBuildingInterface {
                      LoadTransformationKind transform,
                      const MemoryAccessImmediate& imm, const Value& index,
                      Value* result) {
+#if defined(V8_TARGET_BIG_ENDIAN)
+    // TODO(14108): Implement for big endian.
     Bailout(decoder);
+#endif
+    MemoryRepresentation repr =
+        transform == LoadTransformationKind::kExtend
+            ? MemoryRepresentation::Int64()
+            : MemoryRepresentation::FromMachineType(type.mem_type());
+
+    auto [final_index, strategy] =
+        BoundsCheckMem(imm.memory, repr, index.op, imm.offset,
+                       compiler::EnforceBoundsCheck::kCanOmitBoundsCheck);
+
+    compiler::turboshaft::Simd128LoadTransformOp::LoadKind load_kind =
+        GetMemoryAccessKind(repr, strategy);
+
+    using TransformKind =
+        compiler::turboshaft::Simd128LoadTransformOp::TransformKind;
+
+    TransformKind transform_kind;
+
+    if (transform == LoadTransformationKind::kExtend) {
+      if (type.mem_type() == MachineType::Int8()) {
+        transform_kind = TransformKind::k8x8S;
+      } else if (type.mem_type() == MachineType::Uint8()) {
+        transform_kind = TransformKind::k8x8U;
+      } else if (type.mem_type() == MachineType::Int16()) {
+        transform_kind = TransformKind::k16x4S;
+      } else if (type.mem_type() == MachineType::Uint16()) {
+        transform_kind = TransformKind::k16x4U;
+      } else if (type.mem_type() == MachineType::Int32()) {
+        transform_kind = TransformKind::k32x2S;
+      } else if (type.mem_type() == MachineType::Uint32()) {
+        transform_kind = TransformKind::k32x2U;
+      } else {
+        UNREACHABLE();
+      }
+    } else if (transform == LoadTransformationKind::kSplat) {
+      if (type.mem_type() == MachineType::Int8()) {
+        transform_kind = TransformKind::k8Splat;
+      } else if (type.mem_type() == MachineType::Int16()) {
+        transform_kind = TransformKind::k16Splat;
+      } else if (type.mem_type() == MachineType::Int32()) {
+        transform_kind = TransformKind::k32Splat;
+      } else if (type.mem_type() == MachineType::Int64()) {
+        transform_kind = TransformKind::k64Splat;
+      } else {
+        UNREACHABLE();
+      }
+    } else {
+      if (type.mem_type() == MachineType::Int32()) {
+        transform_kind = TransformKind::k32Zero;
+      } else if (type.mem_type() == MachineType::Int64()) {
+        transform_kind = TransformKind::k64Zero;
+      } else {
+        UNREACHABLE();
+      }
+    }
+
+    OpIndex load = asm_.Simd128LoadTransform(
+        asm_.WordPtrAdd(MemStart(imm.mem_index), imm.offset), final_index,
+        load_kind, transform_kind, 0);
+
+    if (v8_flags.trace_wasm_memory) {
+      TraceMemoryOperation(false, repr, final_index, imm.offset);
+    }
+
+    result->op = load;
   }
 
   void LoadLane(FullDecoder* decoder, LoadType type, const Value& value,
                 const Value& index, const MemoryAccessImmediate& imm,
                 const uint8_t laneidx, Value* result) {
+    using compiler::turboshaft::Simd128LaneMemoryOp;
+#if defined(V8_TARGET_BIG_ENDIAN)
+    // TODO(14108): Implement for big endian.
     Bailout(decoder);
+#endif
+
+    MemoryRepresentation repr =
+        MemoryRepresentation::FromMachineType(type.mem_type());
+
+    auto [final_index, strategy] =
+        BoundsCheckMem(imm.memory, repr, index.op, imm.offset,
+                       compiler::EnforceBoundsCheck::kCanOmitBoundsCheck);
+    Simd128LaneMemoryOp::Kind kind = GetMemoryAccessKind(repr, strategy);
+
+    Simd128LaneMemoryOp::LaneKind lane_kind;
+
+    switch (repr) {
+      case MemoryRepresentation::Int8():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k8;
+        break;
+      case MemoryRepresentation::Int16():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k16;
+        break;
+      case MemoryRepresentation::Int32():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k32;
+        break;
+      case MemoryRepresentation::Int64():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k64;
+        break;
+      default:
+        UNREACHABLE();
+    }
+
+    // TODO(14108): If `offset` is in int range, use it as static offset, or
+    // consider using a larger type as offset.
+    OpIndex load = asm_.Simd128LaneMemory(
+        asm_.WordPtrAdd(MemStart(imm.mem_index), imm.offset), final_index,
+        value.op, Simd128LaneMemoryOp::Mode::kLoad, kind, lane_kind, laneidx,
+        0);
+
+    if (v8_flags.trace_wasm_memory) {
+      TraceMemoryOperation(false, repr, final_index, imm.offset);
+    }
+
+    result->op = load;
   }
 
   void StoreMem(FullDecoder* decoder, StoreType type,
@@ -648,7 +759,53 @@ class TurboshaftGraphBuildingInterface {
   void StoreLane(FullDecoder* decoder, StoreType type,
                  const MemoryAccessImmediate& imm, const Value& index,
                  const Value& value, const uint8_t laneidx) {
+    using compiler::turboshaft::Simd128LaneMemoryOp;
+#if defined(V8_TARGET_BIG_ENDIAN)
+    // TODO(14108): Implement for big endian.
     Bailout(decoder);
+#endif
+
+    MemoryRepresentation repr =
+        MemoryRepresentation::FromMachineRepresentation(type.mem_rep());
+
+    auto [final_index, strategy] =
+        BoundsCheckMem(imm.memory, repr, index.op, imm.offset,
+                       kPartialOOBWritesAreNoops
+                           ? compiler::EnforceBoundsCheck::kCanOmitBoundsCheck
+                           : compiler::EnforceBoundsCheck::kNeedsBoundsCheck);
+    Simd128LaneMemoryOp::Kind kind = GetMemoryAccessKind(repr, strategy);
+
+    Simd128LaneMemoryOp::LaneKind lane_kind;
+
+    switch (repr) {
+      // TODO(manoskouk): Why use unsigned representations here as opposed to
+      // LoadLane?
+      case MemoryRepresentation::Uint8():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k8;
+        break;
+      case MemoryRepresentation::Uint16():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k16;
+        break;
+      case MemoryRepresentation::Uint32():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k32;
+        break;
+      case MemoryRepresentation::Uint64():
+        lane_kind = Simd128LaneMemoryOp::LaneKind::k64;
+        break;
+      default:
+        UNREACHABLE();
+    }
+
+    // TODO(14108): If `offset` is in int range, use it as static offset, or
+    // consider using a larger type as offset.
+    asm_.Simd128LaneMemory(asm_.WordPtrAdd(MemStart(imm.mem_index), imm.offset),
+                           final_index, value.op,
+                           Simd128LaneMemoryOp::Mode::kStore, kind, lane_kind,
+                           laneidx, 0);
+
+    if (v8_flags.trace_wasm_memory) {
+      TraceMemoryOperation(true, repr, final_index, imm.offset);
+    }
   }
 
   void CurrentMemoryPages(FullDecoder* decoder, const MemoryIndexImmediate& imm,
@@ -1178,6 +1335,35 @@ class TurboshaftGraphBuildingInterface {
                &block->exception);
   }
 
+  V<BigInt> BuildChangeInt64ToBigInt(V<Word64> input) {
+    V<WordPtr> builtin =
+        Is64() ? asm_.RelocatableConstant(WasmCode::kI64ToBigInt,
+                                          RelocInfo::WASM_STUB_CALL)
+               : asm_.RelocatableConstant(WasmCode::kI32PairToBigInt,
+                                          RelocInfo::WASM_STUB_CALL);
+    CallInterfaceDescriptor interface_descriptor =
+        Is64()
+            ? Builtins::CallInterfaceDescriptorFor(Builtin::kI64ToBigInt)
+            : Builtins::CallInterfaceDescriptorFor(Builtin::kI32PairToBigInt);
+    const CallDescriptor* call_descriptor =
+        compiler::Linkage::GetStubCallDescriptor(
+            asm_.graph_zone(),  // zone
+            interface_descriptor,
+            0,                                  // stack parameter count
+            CallDescriptor::kNoFlags,           // flags
+            compiler::Operator::kNoProperties,  // properties
+            StubCallMode::kCallWasmRuntimeStub);
+    const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
+        call_descriptor, compiler::CanThrow::kNo, asm_.graph_zone());
+    if (Is64()) {
+      return asm_.Call(builtin, {input}, ts_call_descriptor);
+    }
+    V<Word32> low_word = asm_.TruncateWord64ToWord32(input);
+    V<Word32> high_word = asm_.TruncateWord64ToWord32(asm_.ShiftRightLogical(
+        input, asm_.Word32Constant(32), WordRepresentation::Word64()));
+    return asm_.Call(builtin, {low_word, high_word}, ts_call_descriptor);
+  }
+
   void AtomicNotify(FullDecoder* decoder, const MemoryAccessImmediate& imm,
                     OpIndex index, OpIndex value, Value* result) {
     V<WordPtr> converted_index;
@@ -1193,11 +1379,46 @@ class TurboshaftGraphBuildingInterface {
         {asm_.Word32Constant(imm.memory->index), effective_offset, value});
   }
 
+  void AtomicWait(FullDecoder* decoder, WasmOpcode opcode,
+                  const MemoryAccessImmediate& imm, OpIndex index,
+                  OpIndex expected, V<Word64> timeout, Value* result) {
+    V<WordPtr> converted_index;
+    compiler::BoundsCheckResult bounds_check_result;
+    std::tie(converted_index, bounds_check_result) = CheckBoundsAndAlignment(
+        imm.memory,
+        opcode == kExprI32AtomicWait ? MemoryRepresentation::Int32()
+                                     : MemoryRepresentation::Int64(),
+        index, imm.offset, decoder->position(),
+        compiler::EnforceBoundsCheck::kNeedsBoundsCheck);
+
+    OpIndex effective_offset = asm_.WordPtrAdd(converted_index, imm.offset);
+    V<BigInt> bigint_timeout = BuildChangeInt64ToBigInt(timeout);
+
+    if (opcode == kExprI32AtomicWait) {
+      result->op = CallBuiltinFromRuntimeStub(
+          decoder, WasmCode::kWasmI32AtomicWait,
+          {asm_.Word32Constant(imm.memory->index), effective_offset, expected,
+           bigint_timeout});
+      return;
+    }
+    DCHECK_EQ(opcode, kExprI64AtomicWait);
+    V<BigInt> bigint_expected = BuildChangeInt64ToBigInt(expected);
+    result->op = CallBuiltinFromRuntimeStub(
+        decoder, WasmCode::kWasmI64AtomicWait,
+        {asm_.Word32Constant(imm.memory->index), effective_offset,
+         bigint_expected, bigint_timeout});
+  }
+
   void AtomicOp(FullDecoder* decoder, WasmOpcode opcode, const Value args[],
                 const size_t argc, const MemoryAccessImmediate& imm,
                 Value* result) {
     if (opcode == WasmOpcode::kExprAtomicNotify) {
       return AtomicNotify(decoder, imm, args[0].op, args[1].op, result);
+    }
+    if (opcode == WasmOpcode::kExprI32AtomicWait ||
+        opcode == WasmOpcode::kExprI64AtomicWait) {
+      return AtomicWait(decoder, opcode, imm, args[0].op, args[1].op,
+                        args[2].op, result);
     }
     using Binop = compiler::turboshaft::AtomicRMWOp::BinOp;
     enum OpType { kNotImplemented, kBinop, kLoad };
