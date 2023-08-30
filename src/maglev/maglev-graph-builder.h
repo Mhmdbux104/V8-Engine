@@ -1934,10 +1934,14 @@ class MaglevGraphBuilder {
         // complicated.
         if (loop_info.innermost() && !loop_info.resumable()) {
           DCHECK(!is_loop_peeling_iteration);
-          is_loop_peeling_iteration = true;
-          loop_headers_to_peel_.Add(iterator.current_offset());
-          peeled_loop_end = bytecode_analysis().GetLoopEndOffsetForInnermost(
-              iterator.current_offset());
+          int loop_size = loop_info.loop_end() - loop_info.loop_start();
+          if (loop_size <= v8_flags.maglev_loop_peeling_max_size &&
+              loop_size >= v8_flags.maglev_loop_peeling_min_size) {
+            is_loop_peeling_iteration = true;
+            loop_headers_to_peel_.Add(iterator.current_offset());
+            peeled_loop_end = bytecode_analysis().GetLoopEndOffsetForInnermost(
+                iterator.current_offset());
+          }
         }
       }
       if (interpreter::Bytecodes::IsJump(bytecode)) {
@@ -2043,6 +2047,7 @@ class MaglevGraphBuilder {
   uint32_t* predecessors_;
 
   bool in_peeled_iteration_ = false;
+  bool in_peeled_loop_ = false;
   bool allow_loop_peeling_;
 
   // When processing the peeled iteration of a loop, we need to reset the

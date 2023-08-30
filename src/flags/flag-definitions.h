@@ -525,8 +525,12 @@ DEFINE_EXPERIMENTAL_FEATURE(
 DEFINE_IMPLICATION(maglev_future, maglev)
 DEFINE_BOOL(maglev_inlining, true,
             "enable inlining in the maglev optimizing compiler")
-DEFINE_BOOL(maglev_loop_peeling, false,
+DEFINE_BOOL(maglev_loop_peeling, true,
             "enable loop peeling in the maglev optimizing compiler")
+DEFINE_INT(maglev_loop_peeling_min_size, 50,
+           "minimal size for maglev to peel loops")
+DEFINE_INT(maglev_loop_peeling_max_size, 150,
+           "max size for maglev to peel loops")
 DEFINE_BOOL(maglev_deopt_data_on_background, true,
             "Generate deopt data on background thread")
 DEFINE_BOOL(maglev_build_code_on_background, true,
