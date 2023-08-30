@@ -16,6 +16,24 @@
       "message": "Sorry for the late reply. \n\nWe\u0027ve discussed this internally a bit, given that this is likely not need for chrome in general I\u0027d like to put the new PromiseResolveThenableJobTask field behind a compile-time flag so we limit the impact on (future) chrome.\n\nWe forgot to do this for the other preserved data field for chrome, which caused some indirect regressions.",
       "revId": "16b188cc8da3e957fabcdba693efe230c250b501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b6a3df_669cb993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-08-30T04:37:55Z",
+      "side": 1,
+      "message": "I was under the impression this API was used by Blink, so not sure what you mean by the \"other\" preserved data field not being behind a compile flag. The original change adding the API seemed to imply Chrome would _always_ be using this API and thus no flagging. 🤔\n\nAs for the PromiseResolveThenableJobTask behaviour specifically, I\u0027m not sure why you _wouldn\u0027t_ want that for Chrome. It seems to me like a bug to _not_ propagate the continuation when awaiting a thenable wrapped in a `Promise.resolve(...)` or returning a thenable from an async function without awaiting it. I would expect any users of that continuation data would be confused by this edge case where data doesn\u0027t flow through as expected.\n\nIf you really _want_ it flagged anyway though, I can do that if you can point me at how to do flagging from CSA.",
+      "parentUuid": "8fa12f12_eef7ac70",
+      "revId": "16b188cc8da3e957fabcdba693efe230c250b501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
