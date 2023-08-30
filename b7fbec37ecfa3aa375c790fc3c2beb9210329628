@@ -22,6 +22,30 @@
       },
       "revId": "b7fbec37ecfa3aa375c790fc3c2beb9210329628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e0b36f_d7cc7279",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-30T13:46:26Z",
+      "side": 1,
+      "message": "We could definitely remove a lot of code. But don\u0027t we still use them again for e.g. new_space to schedule a GC?",
+      "parentUuid": "de4faad3_c3de46df",
+      "range": {
+        "startLine": 562,
+        "startChar": 9,
+        "endLine": 562,
+        "endChar": 34
+      },
+      "revId": "b7fbec37ecfa3aa375c790fc3c2beb9210329628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
