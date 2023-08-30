@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d0477d_57038ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-08-30T06:21:51Z",
+      "side": 1,
+      "message": "Thanks Leszek for reviewing this change!",
+      "revId": "56f2001c79520f9090eb0f2659655131aa2b3d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8b8f99e_73d4b38e",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-08-29T14:05:55Z",
       "side": 1,
       "message": "LoadNameHash returns a `uint32_t` -- could this return that too?",
+      "range": {
+        "startLine": 1107,
+        "startChar": 6,
+        "endLine": 1107,
+        "endChar": 13
+      },
+      "revId": "56f2001c79520f9090eb0f2659655131aa2b3d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0af0088_37549410",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-08-30T06:21:51Z",
+      "side": 1,
+      "message": "ComputeStringHash can return uint32_t since LoadNamedHash returns a uin32_t and CallGetHashRaw returns a positive value in Smi range. With uint32_t hash value, changes may be needed at following calculation (e.g. at FindOrderedHashTableEntry). This seems to help replace several qword operations with dword on 64-bit platforms. \n\nI can change it if it is what we need.",
+      "parentUuid": "d8b8f99e_73d4b38e",
       "range": {
         "startLine": 1107,
         "startChar": 6,
