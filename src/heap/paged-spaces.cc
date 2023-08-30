@@ -328,6 +328,15 @@ Page* PagedSpaceBase::TryExpandImpl(
   Page* page = heap()->memory_allocator()->AllocatePage(allocation_mode, this,
                                                         executable());
   if (page == nullptr) return nullptr;
+
+  base::MutexGuard expansion_guard(heap_->heap_expansion_mutex());
+  if (identity() != NEW_SPACE && !is_compaction_space() &&
+      heap()->OldGenerationCapacity() + page->area_size() >
+          heap()->max_old_generation_size()) {
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kConcurrently,
+                                     page);
+    return nullptr;
+  }
   ConcurrentAllocationMutex guard(this);
   AddPage(page);
   Free(page->area_start(), page->area_size(),
@@ -341,6 +350,14 @@ base::Optional<std::pair<Address, size_t>> PagedSpaceBase::TryExpandBackground(
   Page* page = heap()->memory_allocator()->AllocatePage(
       MemoryAllocator::AllocationMode::kRegular, this, executable());
   if (page == nullptr) return {};
+
+  base::MutexGuard expansion_guard(heap_->heap_expansion_mutex());
+  if (heap()->OldGenerationCapacity() + page->area_size() >
+      heap()->max_old_generation_size()) {
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kConcurrently,
+                                     page);
+    return {};
+  }
   base::MutexGuard lock(&space_mutex_);
   AddPage(page);
   heap()->NotifyOldGenerationExpansionBackground(identity(), page);

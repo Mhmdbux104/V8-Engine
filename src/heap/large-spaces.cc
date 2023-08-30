@@ -164,6 +164,15 @@ LargePage* LargeObjectSpace::AllocateLargePage(int object_size,
   if (page == nullptr) return nullptr;
   DCHECK_GE(page->area_size(), static_cast<size_t>(object_size));
 
+  base::MutexGuard expansion_guard(heap_->heap_expansion_mutex());
+  if (identity() != NEW_LO_SPACE &&
+      heap()->OldGenerationCapacity() + page->area_size() >
+          heap()->max_old_generation_size()) {
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kConcurrently,
+                                     page);
+    return nullptr;
+  }
+
   {
     base::RecursiveMutexGuard guard(&allocation_mutex_);
     AddPage(page, object_size);
