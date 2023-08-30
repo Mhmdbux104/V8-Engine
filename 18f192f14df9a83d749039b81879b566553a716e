@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2946867f_869bda71",
+        "filename": "include/v8-object.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-30T07:33:52Z",
+      "side": 1,
+      "message": "\u003e Thanks for the clarification, I\u0027ve replaced this sentence with \"The embedder should make sure that the internal field being retrieved using this method has already been set with SetInternalField() before\".\n\u003e \n\u003e By the way I think Blink is relying on the default value being Undefined here, judging from the comment: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/inspector/thread_debugger_common_impl.cc;l\u003d660?q\u003disInspectableHeapObject\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\u003e \n\u003e Node.js also relies on the default value here https://github.com/nodejs/node/blob/fee0601674556ab240ba8b4383196b1fb1ac0169/src/node_file.cc#L460\n\u003e https://github.com/nodejs/node/blob/6700aac61568690ff3cc79cd6aa1d80e9ceb3c00/src/node_errors.cc#L585\n\u003e https://github.com/nodejs/node/blob/f426cc0c3ff1c0ba215c371e11d53f108b6a5037/src/api/environment.cc#L51\n\u003e \n\u003e I\u0027m fairly certain that the ones in Node.js could be updated to a stricter test against the actual expected value instead. Not sure about the one in Blink though.\n\nThanks for checking the default behavior and documenting things here. I guess it\u0027s okay -- we are just not in an ideal state here.",
+      "parentUuid": "382c1b27_7db46ad5",
+      "revId": "18f192f14df9a83d749039b81879b566553a716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bece29bc_4ee97650",
