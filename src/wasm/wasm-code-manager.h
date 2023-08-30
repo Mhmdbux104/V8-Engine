@@ -890,10 +890,12 @@ class V8_EXPORT_PRIVATE NativeModule final {
       bool frame_has_feedback_slot, base::Vector<uint8_t> code_space,
       const JumpTablesRef& jump_tables_ref);
 
-  WasmCode* CreateEmptyJumpTableLocked(int jump_table_size);
+  WasmCode* CreateEmptyJumpTableLocked(int jump_table_size,
+                                       ThreadIsolation::JitAllocationType type);
 
-  WasmCode* CreateEmptyJumpTableInRegionLocked(int jump_table_size,
-                                               base::AddressRegion);
+  WasmCode* CreateEmptyJumpTableInRegionLocked(
+      int jump_table_size, base::AddressRegion,
+      ThreadIsolation::JitAllocationType type);
 
   // Finds the jump tables that should be used for given code region. This
   // information is then passed to {GetNearCallTargetForFunction} and
