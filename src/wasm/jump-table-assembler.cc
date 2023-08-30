@@ -13,6 +13,10 @@ namespace wasm {
 void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
     Address base, uint32_t num_slots, Address lazy_compile_table_start) {
   uint32_t jump_table_size = SizeForNumberOfSlots(num_slots);
+  ThreadIsolation::WritableJitAllocation jit_allocation =
+      ThreadIsolation::LookupJitAllocation(
+          base, RoundUp<kCodeAlignment>(jump_table_size),
+          ThreadIsolation::JitAllocationType::kWasmJumpTable);
   JumpTableAssembler jtasm(base, jump_table_size + 256);
 
   for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {

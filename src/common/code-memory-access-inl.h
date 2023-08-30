@@ -42,6 +42,22 @@ ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
                       ? page_ref_.RegisterAllocation(addr, size, type)
                       : page_ref_.LookupAllocation(addr, size, type)) {}
 
+ThreadIsolation::WritableJumpTablePair::WritableJumpTablePair(
+    Address jump_table_address, size_t jump_table_size,
+    Address far_jump_table_address, size_t far_jump_table_size)
+    : write_scope_("WritableJumpTablePair"),
+      // Always split the pages since we are not guaranteed that the jump table
+      // and far jump table are on the same JitPage.
+      jump_table_pages_(ThreadIsolation::SplitJitPages(
+          jump_table_address, jump_table_size, far_jump_table_address,
+          far_jump_table_size)),
+      jump_table_(jump_table_pages_.first.LookupAllocation(
+          jump_table_address, jump_table_size,
+          JitAllocationType::kWasmJumpTable)),
+      far_jump_table_(jump_table_pages_.second.LookupAllocation(
+          far_jump_table_address, far_jump_table_size,
+          JitAllocationType::kWasmFarJumpTable)) {}
+
 template <typename T, size_t offset>
 void ThreadIsolation::WritableJitAllocation::WriteHeaderSlot(T value) {
   // These asserts are no strict requirements, they just guard against
@@ -94,7 +110,9 @@ void ThreadIsolation::WritableJitAllocation::CopyData(size_t dst_offset,
 
 void ThreadIsolation::WritableJitAllocation::ClearBytes(size_t offset,
                                                         size_t len) {
-  memset(reinterpret_cast<void*>(address_ + offset), 0, len);
+  memset(reinterpret_cast<void*>(address_ + offset),
+         allocation_.Type() == JitAllocationType::kInstructionStream ? 0 : 0xCC,
+         len);
 }
 
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
