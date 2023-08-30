@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4faad3_c3de46df",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-30T13:16:39Z",
+      "side": 1,
+      "message": "We technically only use the counter on Heap for statistics. Space/MemoryChunk counters are not used, other then for verification.\n\nThe fact that we also don\u0027t use `kArrayBuffer` but rather rely on the array buffer sweeper suggests that we should drop this alltogether for Space/MemoryChunk. Thoughts?",
+      "range": {
+        "startLine": 562,
+        "startChar": 9,
+        "endLine": 562,
+        "endChar": 34
+      },
+      "revId": "b7fbec37ecfa3aa375c790fc3c2beb9210329628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
