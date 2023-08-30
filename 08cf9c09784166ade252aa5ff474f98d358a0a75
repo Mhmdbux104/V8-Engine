@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db168f2b_2ee85fa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-08-30T23:22:01Z",
+      "side": 1,
+      "message": "New CL is uploaded. After fixing test262.status we had 62 failed tests. We have 52 failed tests.",
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
