@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e776ae3_6af944ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-30T07:54:24Z",
+      "side": 1,
+      "message": "Nit: maybe add a newline?",
+      "revId": "0e9cd69a7770795c45cd0be20e565cbd97721eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a90167d_d9aef450",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-30T07:54:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this. So in this function we want to lookup the JitPage that contains a given range, typically (always?) because we want to create a JitAllocation from that range. This sounds like a read-only operation (i.e. the method could be marked `const`)?\nSo IIUC this now adds some logic that mutates this object. Maybe that should happen as part of another function to make it more explicit?",
+      "revId": "0e9cd69a7770795c45cd0be20e565cbd97721eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b727b9b4_29d3fa81",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-30T07:54:24Z",
+      "side": 1,
+      "message": "Is there any kind of guarantee about the size of JitPages after this change? I.e. will they always be multiples of the OS page size, or could they in theory be arbitrarily small (e.g. if we split out a N - 1 sized region from a page of size N, or something like that)?\nMaybe it\u0027d be good to document the invariants around JitPages and what they represent.",
+      "revId": "0e9cd69a7770795c45cd0be20e565cbd97721eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
