@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed69d252_e020ad70",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-30T10:24:30Z",
+      "side": 1,
+      "message": "I changed the CL significantly now and only adjust the DCHECKs, not any other code.",
+      "parentUuid": "3eaab334_bc24f0be",
+      "revId": "46996408013df42092c83e57129808f08828691c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a82c51a_da8dde64",
@@ -99,6 +117,24 @@
       "writtenOn": "2023-08-29T08:59:03Z",
       "side": 1,
       "message": "I find it a bit confusing that there seem to be three ways of \"indicating success\" from `GetOptionalIntegerProperty` (return value, out parameter, exceptions). Could we consistently get rid of at least one of them?\n\nE.g. in line 1359 we check the return value of `GetOptionalIntegerProperty` and then `DCHECK(i_isolate-\u003ehas_scheduled_exception() || thrower.error());` in the `false` case, would that work here as well? (Both for consistency and because it seems a bit worrying that we never check the return value here).",
+      "revId": "46996408013df42092c83e57129808f08828691c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e292a1b8_6316df15",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-08-30T10:24:30Z",
+      "side": 1,
+      "message": "I changed the CL significantly now and only adjust the DCHECKs, not any other code.",
+      "parentUuid": "4a82c51a_da8dde64",
       "revId": "46996408013df42092c83e57129808f08828691c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
