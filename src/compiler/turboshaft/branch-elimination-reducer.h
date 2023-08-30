@@ -332,8 +332,7 @@ class BranchEliminationReducer : public Next {
           return OpIndex::Invalid();
         }
       }
-    } else if (const ReturnOp* return_op =
-                   last_op.template TryCast<ReturnOp>()) {
+    } else if (last_op.template TryCast<ReturnOp>()) {
       // The destination block in the old graph ends with a Return
       // and the old destination is a merge block, so we can directly
       // inline the destination block in place of the Goto.
