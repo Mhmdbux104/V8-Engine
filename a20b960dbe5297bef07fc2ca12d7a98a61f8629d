@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "a20b960dbe5297bef07fc2ca12d7a98a61f8629d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0004dea9_3bfe9c1a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-30T06:14:46Z",
+      "side": 1,
+      "message": "optional: it\u0027d be clearer if you always refer to `StackSwitchFrameConstants` here instead of mixing with `JSToWasmWrapperFrameConstants`. Same elsewhere.",
+      "revId": "a20b960dbe5297bef07fc2ca12d7a98a61f8629d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69646cf3_64101506",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-30T06:14:46Z",
+      "side": 1,
+      "message": "Thanks.. this split makes it much clearer how the frame is used.",
+      "revId": "a20b960dbe5297bef07fc2ca12d7a98a61f8629d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2904cd14_df6af505",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-30T06:14:46Z",
+      "side": 1,
+      "message": "optional: Just noticed now: for some extra nice consistency, you could use `DEFINE_TYPED_FRAME_SIZES(4)` which will create the `kExtraSlotCount \u003d\u003d 4` constant (to replace kNumSpillSlots).",
+      "revId": "a20b960dbe5297bef07fc2ca12d7a98a61f8629d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
