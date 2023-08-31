@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9407cb3_21f47236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587762
+      },
+      "writtenOn": "2023-08-31T15:21:41Z",
+      "side": 1,
+      "message": "I think it will be pretty hard to make this work in generic code. In TF rewriter can apply these optimizations on generic graph. In Maglev we can only use `MaglevAssembler` to `GenerateCode` and there are no methods for doing arithmetic in shared code (I think?). Besides, lowering here is quite specific to arm64 and would probably look quite different on other architectures.",
+      "parentUuid": "880c77b7_40ff5425",
+      "revId": "f1bf12ea356c7e0feb77cfcb4b71ff6012ddb307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dd55b8e_82562874",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "Should we port the same optimisation to TF then? It appears to use `MagicNumbersForDivision`",
       "parentUuid": "b6971dcf_4fe4524c",
+      "range": {
+        "startLine": 304,
+        "startChar": 12,
+        "endLine": 304,
+        "endChar": 33
+      },
+      "revId": "f1bf12ea356c7e0feb77cfcb4b71ff6012ddb307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b7dbf0_e08369d9",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1587762
+      },
+      "writtenOn": "2023-08-31T15:21:41Z",
+      "side": 1,
+      "message": "That\u0027s probably a good idea. TF has no exact division opcodes to my knowledge, but it shouldn\u0027t be too hard to add those.",
+      "parentUuid": "702ce5ba_200c4c58",
       "range": {
         "startLine": 304,
         "startChar": 12,
