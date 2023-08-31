@@ -16,6 +16,29 @@
       "message": "Please don\u0027t make this an arm64-only optimisation. If you want to land this, please port to other architectures, or better yet, make `Int32Divide/Modulus` be arch-independent implementations in `maglev-ir.cc`.",
       "revId": "f1bf12ea356c7e0feb77cfcb4b71ff6012ddb307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd55b8e_82562874",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-31T14:42:31Z",
+      "side": 1,
+      "message": "why a new function and not reuse `MagicNumbersForDivision`?",
+      "range": {
+        "startLine": 304,
+        "startChar": 12,
+        "endLine": 304,
+        "endChar": 33
+      },
+      "revId": "f1bf12ea356c7e0feb77cfcb4b71ff6012ddb307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
