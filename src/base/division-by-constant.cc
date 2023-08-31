@@ -89,6 +89,30 @@ MagicNumbersForDivision<T> UnsignedDivisionByConstant(T d,
   return MagicNumbersForDivision<T>(q2 + 1, p - bits, a);
 }
 
+// See Warren's "Hacker's Delight", chapter 10-16.
+template <class T>
+T MultiplicativeInverse(T d) {
+  static_assert(std::is_unsigned_v<T>);
+  DCHECK_NE(d % 2, 0);
+  T x1, v1, x2, v2, x3, v3, q;
+
+  x1 = 0xFFFFFFFFu;
+  v1 = -d;
+  x2 = 1;
+  v2 = d;
+
+  while (v2 != 1) {
+    q = v1 / v2;
+    x3 = x1 - q * x2;
+    v3 = v1 - q * v2;
+    x1 = x2;
+    v1 = v2;
+    x2 = x3;
+    v2 = v3;
+  }
+
+  return x2;
+}
 
 // -----------------------------------------------------------------------------
 // Instantiations.
@@ -109,6 +133,12 @@ template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
 template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
     MagicNumbersForDivision<uint64_t> UnsignedDivisionByConstant(
         uint64_t d, unsigned leading_zeros);
+
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT) uint64_t
+    MultiplicativeInverse(uint64_t);
+
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT) uint32_t
+    MultiplicativeInverse(uint32_t);
 
 }  // namespace base
 }  // namespace v8

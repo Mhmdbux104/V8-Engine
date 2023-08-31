@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/base/division-by-constant.h"
 #include "src/base/logging.h"
 #include "src/codegen/arm64/assembler-arm64-inl.h"
 #include "src/codegen/arm64/register-arm64.h"
@@ -26,22 +27,31 @@ void Int32NegateWithOverflow::SetValueLocationConstraints() {
   DefineAsRegister(this);
 }
 
+namespace {
+
+template <typename NodeT>
+void EmitNegateWithOverflow(NodeT* node, MaglevAssembler* masm, Register out,
+                            Register value) {
+  // Bitwise and with 0x7fffffff mask tests for both the INT_MIN case and the
+  // negative 0 case.
+  __ Tst(value, 0x7fffffff);
+  // Deopt when result would be -0 or negation would overflow.
+  __ EmitEagerDeoptIf(eq, DeoptimizeReason::kOverflow, node);
+  __ Neg(out, value);
+}
+
+}  // namespace
+
 void Int32NegateWithOverflow::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
   Register value = ToRegister(value_input()).W();
   Register out = ToRegister(result()).W();
 
-  // Deopt when result would be -0.
-  static_assert(Int32NegateWithOverflow::kProperties.can_eager_deopt());
-  Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kOverflow);
-  __ RecordComment("-- Jump to eager deopt");
-  __ Cbz(value, fail);
-
-  __ Negs(out, value);
   // Output register must not be a register input into the eager deopt info.
   DCHECK_REGLIST_EMPTY(RegList{out} &
                        GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
-  __ EmitEagerDeoptIf(vs, DeoptimizeReason::kOverflow, this);
+
+  EmitNegateWithOverflow(this, masm, out, value);
 }
 
 void Int32IncrementWithOverflow::SetValueLocationConstraints() {
@@ -240,14 +250,111 @@ void Int32MultiplyWithOverflow::GenerateCode(MaglevAssembler* masm,
 
 void Int32DivideWithOverflow::SetValueLocationConstraints() {
   UseRegister(left_input());
-  UseRegister(right_input());
+  if (right_input().node()->Is<Int32Constant>()) {
+    // NOTE: Two temporaries are always available.
+    UseAny(right_input());
+  } else {
+    UseRegister(right_input());
+  }
   DefineAsRegister(this);
 }
+
+namespace {
+
+void EmitDivisionByConstant(Int32DivideWithOverflow* node,
+                            MaglevAssembler* masm, Register out, Register left,
+                            int32_t right) {
+  if (V8_UNLIKELY(right == 0)) {
+    __ EmitEagerDeopt(node, DeoptimizeReason::kDivisionByZero);
+    return;
+  } else if (V8_UNLIKELY(right == 1)) {
+    __ Mov(left, right);
+    return;
+  } else if (right == -1) {
+    EmitNegateWithOverflow(node, masm, out, left);
+    return;
+  } else if (base::bits::IsPowerOfTwo(right)) {
+    unsigned power = base::bits::WhichPowerOfTwo(right);
+    __ TestAndBranchIfAnySet(
+        left, (1 << power) - 1,
+        __ GetDeoptLabel(node, DeoptimizeReason::kNotInt32));
+    __ Asr(out, left, power);
+    return;
+  } else if ((right != INT32_MIN) && base::bits::IsPowerOfTwo(-right)) {
+    unsigned power = base::bits::WhichPowerOfTwo(-right);
+    __ TestAndBranchIfAnySet(
+        left, (1 << power) - 1,
+        __ GetDeoptLabel(node, DeoptimizeReason::kNotInt32));
+    __ Neg(out, Operand(left, ASR, power));
+    return;
+  }
+
+  Label* deopt_label = __ GetDeoptLabel(node, DeoptimizeReason::kNotInt32);
+  // Avoid doing negative zero check if RHS > 0.
+  if (right < 0) {
+    __ Cbz(left, deopt_label);
+  }
+
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register temp = temps.Acquire().W();
+
+  uint32_t right_unsigned = base::bit_cast<uint32_t>(right);
+  unsigned shift = base::bits::CountTrailingZerosNonZero(right_unsigned);
+  uint32_t multiplier =
+      base::MultiplicativeInverse<uint32_t>(right_unsigned >> shift);
+  uint32_t dual_multiplier = -multiplier;
+
+  // Multiply by dual (-mul) with MNEG if that would require one less move.
+  bool use_mneg = false;
+  if (__ TryOneInstrMoveImmediate(temp, dual_multiplier)) {
+    use_mneg = true;
+  } else if (!__ TryOneInstrMoveImmediate(temp, multiplier)) {
+    __ Mov(temp, multiplier);
+  }
+
+  Register result_loc = out.Aliases(left) ? temp : out;
+  if (use_mneg) {
+    __ Mneg(result_loc, temp, left);
+  } else {
+    __ Mul(result_loc, temp, left);
+  }
+  if (shift != 0) {
+    __ Asr(result_loc, result_loc, shift);
+  }
+
+  // Division result is now in result_loc.
+  // Verify that reminder is 0.
+
+  if (out.Aliases(left)) {
+    // Result is in temp, left and out alias.
+    // Another temporary is needed.
+    Register temp2 = temps.Acquire().W();
+    __ Mov(temp2, right);
+    __ Msub(temp2, temp, temp2, left);
+    __ Cbnz(temp2, deopt_label);
+    __ Mov(out, temp);
+  } else {
+    // Result is in out, left is a different register.
+    // Use temp to check that reminder is 0.
+    __ Mov(temp, right);
+    __ Msub(temp, temp, out, left);
+    __ Cbnz(temp, deopt_label);
+  }
+}
+
+}  // namespace
+
 void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
   Register left = ToRegister(left_input()).W();
-  Register right = ToRegister(right_input()).W();
   Register out = ToRegister(result()).W();
+
+  if (auto constant = right_input().node()->TryCast<Int32Constant>()) {
+    EmitDivisionByConstant(this, masm, out, left, constant->value());
+    return;
+  }
+
+  Register right = ToRegister(right_input()).W();
 
   // TODO(leszeks): peephole optimise division by a constant.
 
@@ -308,9 +415,94 @@ void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
 
 void Int32ModulusWithOverflow::SetValueLocationConstraints() {
   UseAndClobberRegister(left_input());
-  UseAndClobberRegister(right_input());
+  if (right_input().node()->Is<Int32Constant>()) {
+    UseAny(right_input());
+  } else {
+    UseAndClobberRegister(right_input());
+  }
   DefineAsRegister(this);
 }
+
+namespace {
+
+void EmitModulusByConstant(Int32ModulusWithOverflow* node,
+                           MaglevAssembler* masm, Register out, Register left,
+                           int32_t right) {
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  if (V8_UNLIKELY(right == INT32_MIN)) {
+    // left % INT32_MIN == (left == INT_MIN) ? 0 : left
+    __ Cmp(left, 1);
+    // If vs flag is set, left - 1 overflows, so left must be INT32_MIN.
+    __ Csel(out, xzr, left, vs);
+    return;
+  } else if (V8_UNLIKELY(right == 0)) {
+    __ EmitEagerDeopt(node, DeoptimizeReason::kDivisionByZero);
+    return;
+  }
+  // a % (-b) == a % b
+  if (right < 0) {
+    right = -right;
+  }
+
+  uint32_t right_unsigned = (uint32_t)right;
+  if (right_unsigned == 1) {
+    __ Cmp(left, 0);
+    __ Mov(out, 0);
+    __ EmitEagerDeoptIf(lt, DeoptimizeReason::kMinusZero, node);
+    return;
+  } else if (right_unsigned == 2) {
+    Register lsb = temps.Acquire().W();
+
+    __ And(lsb, left, 1);
+    __ Cmp(left, 0);
+    __ Cneg(out, lsb, lt);
+    __ Ccmp(out, 0, NoFlag, lt);
+    __ EmitEagerDeoptIf(eq, DeoptimizeReason::kMinusZero, node);
+    return;
+  } else if (base::bits::IsPowerOfTwo(right_unsigned)) {
+    Register masked = temps.Acquire().W();
+    Register negated_masked = temps.Acquire().W();
+
+    __ Negs(negated_masked, left);
+    __ And(masked, left, right_unsigned - 1);
+    __ And(negated_masked, negated_masked, right_unsigned - 1);
+    __ Csneg(out, masked, negated_masked, mi);
+    __ Ccmp(out, 0, NoFlag, gt);
+    __ EmitEagerDeoptIf(eq, DeoptimizeReason::kMinusZero, node);
+    return;
+  }
+
+  // Prepare for negative zero test.
+  __ Cmp(left, 0);
+
+  // See compiler/machine-operator-reducer.cc.
+  base::MagicNumbersForDivision<uint32_t> mag =
+      base::SignedDivisionByConstant(right_unsigned);
+  Register quotient = temps.Acquire();
+  Register msb = temps.Acquire();
+  __ Mov(quotient.W(), mag.multiplier);
+  __ Ubfx(msb, left.X(), 31, 1);
+  __ Smull(quotient, quotient.W(), left);
+  // Divisior is always greater than 0, so there is no need to check for
+  // negative divisor/positive multiplier case.
+  if (base::bit_cast<int32_t>(mag.multiplier) < 0) {
+    __ Add(quotient, left.X(), Operand(quotient, ASR, 32));
+    __ Add(quotient.W(), msb.W(), Operand(quotient.W(), ASR, mag.shift));
+  } else {
+    __ Add(quotient, msb, Operand(quotient, ASR, 32 + mag.shift));
+  }
+
+  // Compute reminder from the quotient.
+  Register rhs = msb;
+  __ Mov(rhs.W(), right);
+  __ Msub(out, quotient.W(), rhs.W(), left);
+
+  __ Ccmp(out, 0, NoFlag, lt);
+  __ EmitEagerDeoptIf(eq, DeoptimizeReason::kMinusZero, node);
+}
+
+}  // namespace
+
 void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
                                             const ProcessingState& state) {
   // If AreAliased(lhs, rhs):
@@ -334,8 +526,13 @@ void Int32ModulusWithOverflow::GenerateCode(MaglevAssembler* masm,
   //       lhs % rhs
 
   Register lhs = ToRegister(left_input()).W();
-  Register rhs = ToRegister(right_input()).W();
   Register out = ToRegister(result()).W();
+  if (auto constant = right_input().node()->TryCast<Int32Constant>()) {
+    EmitModulusByConstant(this, masm, out, lhs, constant->value());
+    return;
+  }
+
+  Register rhs = ToRegister(right_input()).W();
 
   static constexpr DeoptimizeReason deopt_reason =
       DeoptimizeReason::kDivisionByZero;

@@ -75,6 +75,19 @@ extern template EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
     MagicNumbersForDivision<uint64_t> UnsignedDivisionByConstant(
         uint64_t d, unsigned leading_zeros);
 
+// Multiplicative inverse for exact division by constant via multiplication,
+// see Warren's "Hacker's Delight", chapter 16.
+template <class T>
+EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
+T MultiplicativeInverse(T d);
+
+// Explicit instantiation declarations.
+extern template EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT) uint32_t
+    MultiplicativeInverse(uint32_t);
+
+extern template EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT) uint64_t
+    MultiplicativeInverse(uint64_t);
+
 }  // namespace base
 }  // namespace v8
 
