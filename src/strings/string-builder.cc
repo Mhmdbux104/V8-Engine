@@ -241,14 +241,18 @@ void ReplacementStringBuilder::AddElement(Handle<Object> element) {
 }
 
 IncrementalStringBuilder::IncrementalStringBuilder(Isolate* isolate)
-    : isolate_(isolate),
-      encoding_(String::ONE_BYTE_ENCODING),
-      overflowed_(false),
-      part_length_(kInitialPartLength),
-      current_index_(0) {
+    : isolate_(isolate) {
+  Init();
+}
+
+void IncrementalStringBuilder::Init() {
+  encoding_ = String::ONE_BYTE_ENCODING;
+  overflowed_ = false;
+  part_length_ = kInitialPartLength;
+  current_index_ = 0;
   // Create an accumulator handle starting with the empty string.
   accumulator_ =
-      Handle<String>::New(ReadOnlyRoots(isolate).empty_string(), isolate);
+      Handle<String>::New(ReadOnlyRoots(isolate_).empty_string(), isolate_);
   current_part_ =
       factory()->NewRawOneByteString(part_length_).ToHandleChecked();
 }
