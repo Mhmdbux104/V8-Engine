@@ -16,6 +16,23 @@
       "message": "Jakob, could you take a look at src/snapshot? Thanks!",
       "revId": "189c9fc1e8a027d2384c0f76489ac0de8b96d39b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c2eadf_30082af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-08-31T11:23:37Z",
+      "side": 1,
+      "message": "snapshot lgtm",
+      "revId": "189c9fc1e8a027d2384c0f76489ac0de8b96d39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
