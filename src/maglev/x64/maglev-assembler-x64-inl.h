@@ -759,6 +759,10 @@ inline void MaglevAssembler::JumpToDeopt(Label* target) {
 }
 
 inline void MaglevAssembler::EmitEagerDeoptStress(Label* target) {
+  if (V8_LIKELY(v8_flags.deopt_every_n_times <= 0)) {
+    return;
+  }
+
   ExternalReference counter = ExternalReference::stress_deopt_count(isolate());
 
   Label fallthrough;
@@ -786,6 +790,7 @@ inline void MaglevAssembler::JumpIf(Condition cond, Label* target,
   // The least common denominator of all eager deopts is that they eventually
   // (should) bottom out in `JumpIf`. We use the opportunity here to trigger
   // extra eager deoptimizations with the `--deopt-every-n-times` stress mode.
+  // Since `IsDeoptLabel` is slow we duplicate the test for the flag here.
   if (V8_UNLIKELY(v8_flags.deopt_every_n_times > 0)) {
     if (IsDeoptLabel(target)) {
       EmitEagerDeoptStress(target);
