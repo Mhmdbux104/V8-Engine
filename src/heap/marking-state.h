@@ -39,6 +39,8 @@ class MarkingStateBase {
   // Helper method for fully marking an object and accounting its live bytes.
   // Should be used to mark individual objects in one-off cases.
   V8_INLINE bool TryMarkAndAccountLiveBytes(HeapObject obj);
+  // Same, but does not require the object to be initialized.
+  V8_INLINE bool TryMarkAndAccountLiveBytes(HeapObject obj, int object_size);
   V8_INLINE bool IsMarked(const HeapObject obj) const;
   V8_INLINE bool IsUnmarked(const HeapObject obj) const;
 
