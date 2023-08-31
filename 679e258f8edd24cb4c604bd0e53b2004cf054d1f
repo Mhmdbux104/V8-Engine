@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1229f6be_ec936930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-31T14:01:15Z",
+      "side": 1,
+      "message": "PTALA",
+      "revId": "679e258f8edd24cb4c604bd0e53b2004cf054d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6aefbe4_12471b7e",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-31T14:01:15Z",
+      "side": 1,
+      "message": "In a follow-up CL I will try to replace this with CanExpandOldGeneration().",
+      "revId": "679e258f8edd24cb4c604bd0e53b2004cf054d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
