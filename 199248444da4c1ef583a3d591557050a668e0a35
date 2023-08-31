@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbe94ab_44147c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-31T12:07:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "199248444da4c1ef583a3d591557050a668e0a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6167a070_0f7af856",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-08-31T12:07:49Z",
+      "side": 1,
+      "message": "Not sure a helper here would help: \n\n`OldGenerationCapacity() + size \u003e max_old_generation_size()` is a common expression in all conditions.",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 43
+      },
+      "revId": "199248444da4c1ef583a3d591557050a668e0a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
