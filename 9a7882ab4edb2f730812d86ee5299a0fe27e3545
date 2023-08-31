@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0828ed86_63039bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-08-31T20:36:11Z",
+      "side": 1,
+      "message": "Hi, I found out why the original patch was crashing - the test checking the API failure should\u0027ve been marked with TEST() instead of THREADED_TEST() since it calls exit(). PTAL, thanks!",
+      "revId": "9a7882ab4edb2f730812d86ee5299a0fe27e3545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
