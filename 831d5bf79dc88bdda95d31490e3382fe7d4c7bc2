@@ -68,6 +68,24 @@
       "parentUuid": "5cb39925_7c8850b6",
       "revId": "831d5bf79dc88bdda95d31490e3382fe7d4c7bc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17eff2d_376d1c74",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-31T08:19:52Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "4b60f51d_c08daac0",
+      "revId": "831d5bf79dc88bdda95d31490e3382fe7d4c7bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
