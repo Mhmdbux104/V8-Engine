@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071b62e4_3774436d",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-31T07:49:06Z",
+      "side": 1,
+      "message": "Why is the filler byte 0xcc here if it\u0027s not an instruction stream? If it\u0027s relevant, maybe create a local variable and add a comment about it.",
+      "revId": "831d5bf79dc88bdda95d31490e3382fe7d4c7bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a04524_0feab2d7",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-31T07:49:06Z",
+      "side": 1,
+      "message": "Nit: two?",
+      "revId": "831d5bf79dc88bdda95d31490e3382fe7d4c7bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb39925_7c8850b6",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-08-31T07:49:06Z",
+      "side": 1,
+      "message": "So is this necessary because the validation will later need to know about both jump tables when performing writes to validate that they are consistent or something like that? Or why can\u0027t the caller just create two `WritableJitAllocations`?",
+      "revId": "831d5bf79dc88bdda95d31490e3382fe7d4c7bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
