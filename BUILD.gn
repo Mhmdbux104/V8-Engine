@@ -6059,6 +6059,8 @@ v8_component("v8_libbase") {
     "src/base/sanitizer/lsan-virtual-address-space.h",
     "src/base/sanitizer/lsan.h",
     "src/base/sanitizer/msan.h",
+    "src/base/sanitizer/mte.cc",
+    "src/base/sanitizer/mte.h",
     "src/base/sanitizer/tsan.h",
     "src/base/small-map.h",
     "src/base/small-vector.h",
