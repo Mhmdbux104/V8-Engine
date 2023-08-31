@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810ba580_b0cdf4e0",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-31T08:06:54Z",
+      "side": 1,
+      "message": "Same as below.",
+      "revId": "4df37c0c76eadf853c1b9868dedaffb3cd7f702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3888f0_20369885",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-08-31T08:06:54Z",
+      "side": 1,
+      "message": "Alternatively we could lock the mutex here conditionally (no lock required for compaction space/new space). But since we are asking the OS here for a new page it might not matter.",
+      "revId": "4df37c0c76eadf853c1b9868dedaffb3cd7f702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
