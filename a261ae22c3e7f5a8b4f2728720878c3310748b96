@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "111304d4_ef319b58",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3161,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-31T13:26:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f5211d5_a2f9f24d",
+      "range": {
+        "startLine": 3161,
+        "startChar": 18,
+        "endLine": 3161,
+        "endChar": 24
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1716d5b2_460bb46e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-30T15:34:24Z",
       "side": 1,
       "message": "`ArrayGetOp` may never trap because we add explicit checks in graph creation, right?\nSo let\u0027s rename it in the comment as `array.get` may trap.\nThanks for adding the comment though, I was about to ask why this doesn\u0027t have `CanLeaveCurrentFunction`. 😊",
+      "range": {
+        "startLine": 6233,
+        "startChar": 11,
+        "endLine": 6233,
+        "endChar": 20
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0cd534_575f03ff",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6233,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-31T13:26:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716d5b2_460bb46e",
       "range": {
         "startLine": 6233,
         "startChar": 11,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce54fe18_c1f58f41",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6268,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-31T13:26:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b03d1140_fa321930",
+      "range": {
+        "startLine": 6268,
+        "startChar": 11,
+        "endLine": 6268,
+        "endChar": 20
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6215ff2d_7abc4f78",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad1aace_3125caa4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6306,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-31T13:26:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6215ff2d_7abc4f78",
+      "range": {
+        "startLine": 6306,
+        "startChar": 11,
+        "endLine": 6306,
+        "endChar": 34
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2be4039c_ef35db3a",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-08-30T15:34:24Z",
       "side": 1,
       "message": "I have seen this in turbofan as well, but any idea why this is a signed extension and not `ChangeUint32ToUintPtr()`? Is the max index guaranteed to be smaller than `std::numeric_limits\u003cint32_t\u003e::max()`?\nIf so, I\u0027d still be in favor of changing this (and for `ArraySet`) to perform a zero-extension.",
+      "range": {
+        "startLine": 303,
+        "startChar": 29,
+        "endLine": 303,
+        "endChar": 48
+      },
+      "revId": "a261ae22c3e7f5a8b4f2728720878c3310748b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34985836_e01b0c90",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-08-31T13:26:03Z",
+      "side": 1,
+      "message": "The max index is indeed guaranteed to be within `int32_t` limits, because an array in V8 cannot be larger (see `WasmArray::MaxLength` in wasm-objects.h). I think that typically, we should treat array indices and lengths as signed, but we treat them as unsigned in some places to save one `\u003e\u003d 0` check. This is correct given the above size restriction.",
+      "parentUuid": "2be4039c_ef35db3a",
       "range": {
         "startLine": 303,
         "startChar": 29,
