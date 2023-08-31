@@ -39,6 +39,30 @@
       },
       "revId": "f1bf12ea356c7e0feb77cfcb4b71ff6012ddb307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6971dcf_4fe4524c",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1587762
+      },
+      "writtenOn": "2023-08-31T14:46:55Z",
+      "side": 1,
+      "message": "Exact division could be done more efficiently with multiplicative inverse. It will return incorrect result if reminder is not 0, but we don\u0027t care about that here",
+      "parentUuid": "2dd55b8e_82562874",
+      "range": {
+        "startLine": 304,
+        "startChar": 12,
+        "endLine": 304,
+        "endChar": 33
+      },
+      "revId": "f1bf12ea356c7e0feb77cfcb4b71ff6012ddb307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
