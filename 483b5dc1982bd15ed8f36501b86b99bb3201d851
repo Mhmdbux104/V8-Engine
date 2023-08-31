@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "acfdff9d_9537f19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-08-31T23:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8d3f1b_c32cdf86",
+      "revId": "483b5dc1982bd15ed8f36501b86b99bb3201d851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "82e79d9a_297d5968",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-31T22:45:45Z",
       "side": 1,
       "message": "This comment is different from the one in the previously landed CL. Is that intentional? Previous comment for reference:\n`// distance to displacement in next instruction`",
+      "revId": "483b5dc1982bd15ed8f36501b86b99bb3201d851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12b8917_8bcd67df",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-08-31T23:37:42Z",
+      "side": 1,
+      "message": "The previous comment was \u0027wrong\u0027. Originally, I believed the displacement value referred to the actual location of the literal offset value within the lea instruction; but some additional arithmetic is used when a label is emitted; that makes this version of the comment correct.\n\nAnother note, the add instruction itself is only necessary because of a limitation of how we handle labels. In a source assembler, one could write more directly:\n\n    call $0\n$0: pop dst\n    lea dst,(tgt-$0)[dst]",
+      "parentUuid": "98829c2d_d8afdcf5",
       "revId": "483b5dc1982bd15ed8f36501b86b99bb3201d851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
