@@ -111,6 +111,30 @@
       },
       "revId": "56f2001c79520f9090eb0f2659655131aa2b3d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "976132c7_01ecefd1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-08-31T09:48:34Z",
+      "side": 1,
+      "message": "Seems reasonable to me, if we make it Uint32T in that patch (rather than Int32T) we can still avoid sign extending when promoting to IntPtrT. Does that sound reasonable? I assume you\u0027re trying to make as many operations be 32-bit as possible.",
+      "parentUuid": "22e1772d_e8417325",
+      "range": {
+        "startLine": 1107,
+        "startChar": 6,
+        "endLine": 1107,
+        "endChar": 13
+      },
+      "revId": "56f2001c79520f9090eb0f2659655131aa2b3d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
