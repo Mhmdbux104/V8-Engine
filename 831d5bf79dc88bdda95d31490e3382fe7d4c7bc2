@@ -50,6 +50,24 @@
       "message": "So is this necessary because the validation will later need to know about both jump tables when performing writes to validate that they are consistent or something like that? Or why can\u0027t the caller just create two `WritableJitAllocations`?",
       "revId": "831d5bf79dc88bdda95d31490e3382fe7d4c7bc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b60f51d_c08daac0",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-08-31T08:01:51Z",
+      "side": 1,
+      "message": "Two things:\n1) we only want to have one rwx write scope and currently two `WritableJitAllocation`s would create two scopes.\n2) We will write jumps from one table to the other. Having access to both allocations makes validation much easier.",
+      "parentUuid": "5cb39925_7c8850b6",
+      "revId": "831d5bf79dc88bdda95d31490e3382fe7d4c7bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
