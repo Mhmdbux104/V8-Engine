@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8d3f1b_c32cdf86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-08-31T22:45:45Z",
+      "side": 1,
+      "message": "Nit: this commit message renders oddly on Gerrit, I think because these lines are a bit too long. Per the Chromium guidelines this would look nicer wrapped at 72 chars (see https://chromium.googlesource.com/chromium/src/+/HEAD/docs/contributing.md#uploading-a-change-for-review).",
+      "revId": "483b5dc1982bd15ed8f36501b86b99bb3201d851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98829c2d_d8afdcf5",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-08-31T22:45:45Z",
+      "side": 1,
+      "message": "This comment is different from the one in the previously landed CL. Is that intentional? Previous comment for reference:\n`// distance to displacement in next instruction`",
+      "revId": "483b5dc1982bd15ed8f36501b86b99bb3201d851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
