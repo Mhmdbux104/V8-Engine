@@ -87,6 +87,30 @@
       },
       "revId": "56f2001c79520f9090eb0f2659655131aa2b3d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e1772d_e8417325",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-08-31T09:39:12Z",
+      "side": 1,
+      "message": "The difference may mainly come from a line at, https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-collections-gen.cc;l\u003d521;drc\u003dd83e99de89c0ccc6fee4ced1e450739b142d4b2c?q\u003dbuiltins-collection\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nbefore:\n 1d2c3c2:\t4d 8d 59 ff          \tlea    -0x1(%r9),%r11\n 1d2c3c6:\t4c 23 da             \tand    %rdx,%r11\n\nafter:\n 1d2c3bb:\t45 8d 59 ff          \tlea    -0x1(%r9),%r11d\n 1d2c3bf:\t44 23 da             \tand    %edx,%r11d\n \nBut the code size is not changed as r11 is used. (Here is a draft patchset for reference: https://chromium-review.googlesource.com/c/v8/v8/+/4830142 )",
+      "parentUuid": "04342f29_b45979fb",
+      "range": {
+        "startLine": 1107,
+        "startChar": 6,
+        "endLine": 1107,
+        "endChar": 13
+      },
+      "revId": "56f2001c79520f9090eb0f2659655131aa2b3d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
