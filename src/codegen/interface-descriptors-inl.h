@@ -589,6 +589,15 @@ constexpr auto KeyedLoadBaselineDescriptor::registers() {
 }
 
 // static
+constexpr auto EnumeratedKeyedLoadBaselineDescriptor::registers() {
+  return RegisterArray(KeyedLoadBaselineDescriptor::ReceiverRegister(),
+                       KeyedLoadBaselineDescriptor::NameRegister(),
+                       EnumeratedKeyedLoadDescriptor::EnumIndexRegister(),
+                       KeyedLoadBaselineDescriptor::SlotRegister(),
+                       EnumeratedKeyedLoadDescriptor::ForInSlotRegister());
+}
+
+// static
 constexpr auto KeyedLoadDescriptor::registers() {
   return KeyedLoadBaselineDescriptor::registers();
 }
@@ -599,6 +608,15 @@ constexpr auto KeyedLoadWithVectorDescriptor::registers() {
                        KeyedLoadBaselineDescriptor::NameRegister(),
                        KeyedLoadBaselineDescriptor::SlotRegister(),
                        VectorRegister());
+}
+
+// static
+constexpr auto EnumeratedKeyedLoadDescriptor::registers() {
+  return RegisterArray(
+      KeyedLoadBaselineDescriptor::ReceiverRegister(),
+      KeyedLoadBaselineDescriptor::NameRegister(), EnumIndexRegister(),
+      KeyedLoadBaselineDescriptor::SlotRegister(), ForInSlotRegister(),
+      KeyedLoadWithVectorDescriptor::VectorRegister());
 }
 
 // static
@@ -620,6 +638,24 @@ constexpr auto StoreWithVectorDescriptor::registers() {
                        StoreDescriptor::NameRegister(),
                        StoreDescriptor::ValueRegister(),
                        StoreDescriptor::SlotRegister(), VectorRegister());
+}
+
+// static
+constexpr auto EnumeratedKeyedStoreDescriptor::registers() {
+  return RegisterArray(StoreDescriptor::ReceiverRegister(),
+                       StoreDescriptor::NameRegister(),
+                       StoreDescriptor::ValueRegister(), EnumIndexRegister(),
+                       StoreDescriptor::SlotRegister(), ForInSlotRegister(),
+                       StoreWithVectorDescriptor::VectorRegister());
+}
+
+constexpr auto EnumeratedKeyedStoreBaselineDescriptor::registers() {
+  return RegisterArray(StoreDescriptor::ReceiverRegister(),
+                       StoreDescriptor::NameRegister(),
+                       StoreDescriptor::ValueRegister(),
+                       EnumeratedKeyedStoreDescriptor::EnumIndexRegister(),
+                       StoreDescriptor::SlotRegister(),
+                       EnumeratedKeyedStoreDescriptor::ForInSlotRegister());
 }
 
 // static

@@ -3602,6 +3602,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                            TNode<HeapObject> maybe_feedback_vector,
                            TNode<UintPtrT> slot_id);
 
+  void UpdateForInFeedback(TNode<Smi> feedback, TNode<Map> map,
+                           TNode<HeapObject> maybe_feedback_vector,
+                           TNode<UintPtrT> slot_id, UpdateFeedbackMode mode);
+  void UpdateForInFeedback(TNode<Smi> feedback, TNode<Map> map,
+                           TNode<FeedbackVector> feedback_vector,
+                           TNode<UintPtrT> slot_id);
+  void MaybeUpdateForInFeedback(TNode<Smi> feedback, TNode<Map> map,
+                                TNode<HeapObject> maybe_feedback_vector,
+                                TNode<UintPtrT> slot_id);
+
   // Report that there was a feedback update, performing any tasks that should
   // be done after a feedback update.
   void ReportFeedbackUpdate(TNode<FeedbackVector> feedback_vector,
@@ -4201,11 +4211,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                          TNode<Number> length);
 
   // Implements DescriptorArray::Search().
-  void DescriptorLookup(TNode<Name> unique_name,
-                        TNode<DescriptorArray> descriptors,
-                        TNode<Uint32T> bitfield3, Label* if_found,
-                        TVariable<IntPtrT>* var_name_index,
-                        Label* if_not_found);
+  void DescriptorLookup(
+      TNode<Name> unique_name, TNode<DescriptorArray> descriptors,
+      TNode<Uint32T> bitfield3, Label* if_found,
+      TVariable<IntPtrT>* var_name_index, Label* if_not_found,
+      base::Optional<TNode<TaggedIndex>> enum_index = base::nullopt);
 
   // Implements TransitionArray::SearchName() - searches for first transition
   // entry with given name (note that there could be multiple entries with
@@ -4219,7 +4229,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   template <typename Array>
   void Lookup(TNode<Name> unique_name, TNode<Array> array,
               TNode<Uint32T> number_of_valid_entries, Label* if_found,
-              TVariable<IntPtrT>* var_name_index, Label* if_not_found);
+              TVariable<IntPtrT>* var_name_index, Label* if_not_found,
+              base::Optional<TNode<TaggedIndex>> enum_index = base::nullopt);
 
   // Implements generic linear search procedure like i::LinearSearch<Array>().
   template <typename Array>

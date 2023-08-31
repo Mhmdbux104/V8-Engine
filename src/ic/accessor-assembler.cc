@@ -3453,9 +3453,150 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
 
   GotoIf(IsUndefined(p->vector()), &generic);
 
-  // Check monomorphic case.
   TNode<HeapObjectReference> weak_lookup_start_object_map =
       MakeWeak(lookup_start_object_map);
+  if (p->IsEnumeratedKeyedLoad()) {
+    // TODO: try to delay no_enum_cache.
+    Label no_enum_cache(this);
+    TNode<MaybeObject> for_in_feedback =
+        LoadFeedbackVectorSlot(CAST(p->vector()), p->for_in_slot());
+    GotoIf(TaggedNotEqual(for_in_feedback,
+                          SmiConstant(static_cast<int>(
+                              ForInFeedback::kEnumCacheKeysAndIndices))),
+           &no_enum_cache);
+    TNode<MaybeObject> for_in_feedback_extra = LoadFeedbackVectorSlot(
+        CAST(p->vector()), p->for_in_slot(), kTaggedSize);
+    GotoIf(TaggedNotEqual(for_in_feedback_extra, weak_lookup_start_object_map),
+           &no_enum_cache);
+
+    // Use field index in EnumCache.
+    TNode<DescriptorArray> descriptors =
+        LoadMapDescriptors(lookup_start_object_map);
+    TNode<EnumCache> enum_cache = LoadObjectField<EnumCache>(
+        descriptors, DescriptorArray::kEnumCacheOffset);
+    TNode<FixedArray> enum_indices =
+        LoadObjectField<FixedArray>(enum_cache, EnumCache::kIndicesOffset);
+    // Maybe use raw bits to avoid shift
+    TNode<Int32T> field_index = SmiToInt32(CAST(LoadFixedArrayElement(
+        enum_indices, TaggedIndexToSmi(p->enum_index()))));
+
+    TVARIABLE(Object, result);
+    Label if_double(this), update_feedback(this);
+    // Check if field is a mutable double field.
+    GotoIf(
+        Word32Equal(Word32And(field_index, Int32Constant(1)), Int32Constant(1)),
+        &if_double);
+
+    {
+      Label if_outofobject(this);
+      // Check if field is in-object or out-of-object.
+      GotoIf(Int32LessThan(field_index, Int32Constant(0)), &if_outofobject);
+
+      // The field is located in the {object} itself.
+      {
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(field_index, Int32Constant(kTaggedSizeLog2 - 1)),
+                     Int32Constant(JSObject::kHeaderSize))));
+        result = LoadObjectField(CAST(p->receiver_and_lookup_start_object()),
+                                 offset);
+        Goto(&update_feedback);
+      }
+
+      // The field is located in the properties backing store of {object}.
+      // The {index} is equal to the negated out of property index plus 1.
+      BIND(&if_outofobject);
+      {
+        TNode<PropertyArray> properties = CAST(LoadFastProperties(
+            CAST(p->receiver_and_lookup_start_object()), true));
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(Int32Sub(Int32Constant(0), field_index),
+                               Int32Constant(kTaggedSizeLog2 - 1)),
+                     Int32Constant((FixedArray::kHeaderSize - kTaggedSize)))));
+        result = LoadObjectField(properties, offset);
+        Goto(&update_feedback);
+      }
+    }
+
+    // The field is a Double field, either unboxed in the object on 64-bit
+    // architectures, or a mutable HeapNumber.
+    BIND(&if_double);
+    {
+      Label loaded_field(this), if_outofobject(this);
+      field_index = Word32Sar(field_index, Int32Constant(1));
+      // Check if field is in-object or out-of-object.
+      GotoIf(Int32LessThan(field_index, Int32Constant(0)), &if_outofobject);
+
+      // The field is located in the {object} itself.
+      {
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(field_index, Int32Constant(kTaggedSizeLog2)),
+                     Int32Constant(JSObject::kHeaderSize))));
+        result = LoadObjectField(CAST(p->receiver_and_lookup_start_object()),
+                                 offset);
+        Goto(&loaded_field);
+      }
+
+      BIND(&if_outofobject);
+      {
+        TNode<PropertyArray> properties = CAST(LoadFastProperties(
+            CAST(p->receiver_and_lookup_start_object()), true));
+        TNode<IntPtrT> offset = Signed(ChangeUint32ToWord(
+            Int32Add(Word32Shl(Int32Sub(Int32Constant(0), field_index),
+                               Int32Constant(kTaggedSizeLog2)),
+                     Int32Constant((FixedArray::kHeaderSize - kTaggedSize)))));
+        result = LoadObjectField(properties, offset);
+        Goto(&loaded_field);
+      }
+
+      BIND(&loaded_field);
+      {
+        // We may have transitioned in-place away from double, so check that
+        // this is a HeapNumber -- otherwise the load is fine and we don't need
+        // to copy anything anyway.
+        GotoIf(TaggedIsSmi(result.value()), &update_feedback);
+        TNode<HeapObject> field = CAST(result.value());
+        TNode<Map> field_map = LoadMap(field);
+        GotoIfNot(TaggedEqual(field_map, HeapNumberMapConstant()),
+                  &update_feedback);
+
+        TNode<Float64T> value = LoadHeapNumberValue(field);
+        result = AllocateHeapNumberWithValue(value);
+        Goto(&update_feedback);
+      }
+    }
+
+    // Update KeyedLoad inline cache.
+    // TODO(v8:14245): we can consider recording whether the recievers from
+    // keyed load and for-in loop are identical.
+    BIND(&update_feedback);
+    {
+      // Label done(this);
+      // TNode<MaybeObject> previous_feedback =
+      //     LoadFeedbackVectorSlot(CAST(p->vector()), p->slot());
+      // GotoIfNot(TaggedEqual(previous_feedback,
+      // UninitializedSymbolConstant()),
+      //           &done);
+      // // TODO(v8:14245): combine two constant and store once.
+      // StoreFeedbackVectorSlot(CAST(p->vector()),
+      //                         Unsigned(TaggedIndexToIntPtr(p->slot())),
+      //                         MegamorphicSymbolConstant(),
+      //                         SKIP_WRITE_BARRIER);
+      // StoreFeedbackVectorSlot(
+      //     CAST(p->vector()),
+      //     UintPtrAdd(Unsigned(TaggedIndexToIntPtr(p->slot())),
+      //                UintPtrConstant(1)),
+      //     SmiConstant(static_cast<int>(IcCheckType::kProperty)),
+      //     SKIP_WRITE_BARRIER);
+      // Goto(&done);
+
+      // BIND(&done);
+      direct_exit.Return(result.value());
+    }
+
+    BIND(&no_enum_cache);
+  }
+
+  // Check monomorphic case.
   TNode<HeapObjectReference> feedback = TryMonomorphicCase(
       p->slot(), CAST(p->vector()), weak_lookup_start_object_map, &if_handler,
       &var_handler, &try_polymorphic);
@@ -4008,6 +4149,8 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     GotoIf(IsUndefined(p->vector()), &no_feedback);
 
+    // TODO(v8:14245): Evaluate whether we can check enum cache state at front.
+
     // Check monomorphic case.
     TNode<HeapObjectReference> weak_receiver_map = MakeWeak(receiver_map);
     TNode<HeapObjectReference> feedback =
@@ -4041,8 +4184,15 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     BIND(&no_feedback);
     {
-      TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
-                      p->receiver(), p->name(), p->value(), p->slot());
+      if (p->IsEnumeratedKeyedStore()) {
+        TailCallBuiltin(Builtin::kEnumeratedKeyedStoreIC_Megamorphic,
+                        p->context(), p->receiver(), p->name(), p->value(),
+                        p->enum_index(), p->slot(), p->for_in_slot(),
+                        p->vector());
+      } else {
+        TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
+                        p->receiver(), p->name(), p->value(), p->slot());
+      }
     }
 
     BIND(&try_polymorphic_name);
@@ -4062,8 +4212,14 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   BIND(&miss);
   {
     Comment("KeyedStoreIC_miss");
-    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
-                    p->slot(), p->vector(), p->receiver(), p->name());
+    if (p->IsEnumeratedKeyedStore()) {
+      TailCallRuntime(Runtime::kEnumeratedKeyedStoreIC_Miss, p->context(),
+                      p->value(), p->slot(), p->for_in_slot(), p->vector(),
+                      p->receiver(), p->name());
+    } else {
+      TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
+                      p->slot(), p->vector(), p->receiver(), p->name());
+    }
   }
 }
 
@@ -4602,6 +4758,23 @@ void AccessorAssembler::GenerateKeyedLoadIC() {
   KeyedLoadIC(&p, LoadAccessMode::kLoad);
 }
 
+void AccessorAssembler::GenerateEnumeratedKeyedLoadIC() {
+  using Descriptor = EnumeratedKeyedLoadDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto lookup_start_object = base::nullopt;
+
+  LoadICParameters p(context, receiver, name, slot, vector, lookup_start_object,
+                     enum_index, for_in_slot);
+  KeyedLoadIC(&p, LoadAccessMode::kLoad);
+}
+
 void AccessorAssembler::GenerateKeyedLoadIC_Megamorphic() {
   using Descriptor = LoadWithVectorDescriptor;
 
@@ -4650,6 +4823,21 @@ void AccessorAssembler::GenerateKeyedLoadICBaseline() {
   TNode<Context> context = LoadContextFromBaseline();
 
   TailCallBuiltin(Builtin::kKeyedLoadIC, context, receiver, name, slot, vector);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedLoadICBaseline() {
+  using Descriptor = EnumeratedKeyedLoadBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  TailCallBuiltin(Builtin::kEnumeratedKeyedLoadIC, context, receiver, name,
+                  enum_index, slot, for_in_slot, vector);
 }
 
 void AccessorAssembler::GenerateKeyedLoadICTrampoline_Megamorphic() {
@@ -4862,6 +5050,40 @@ void AccessorAssembler::GenerateKeyedStoreICBaseline() {
 
   TailCallBuiltin(Builtin::kKeyedStoreIC, context, receiver, name, value, slot,
                   vector);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedStoreIC() {
+  using Descriptor = EnumeratedKeyedStoreDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto flags = base::nullopt;
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  StoreICParameters p(context, receiver, name, value, flags, slot, vector,
+                      StoreICMode::kDefault, enum_index, for_in_slot);
+  KeyedStoreIC(&p);
+}
+
+void AccessorAssembler::GenerateEnumeratedKeyedStoreICBaseline() {
+  using Descriptor = EnumeratedKeyedStoreBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto enum_index = Parameter<TaggedIndex>(Descriptor::kEnumIndex);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto for_in_slot = Parameter<TaggedIndex>(Descriptor::kForInSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  TailCallBuiltin(Builtin::kEnumeratedKeyedStoreIC, context, receiver, name,
+                  value, enum_index, slot, for_in_slot, vector);
 }
 
 void AccessorAssembler::GenerateDefineKeyedOwnIC() {

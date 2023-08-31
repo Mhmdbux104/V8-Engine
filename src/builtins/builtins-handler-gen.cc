@@ -58,6 +58,11 @@ void Builtins::Generate_KeyedStoreIC_Megamorphic(
   KeyedStoreGenericGenerator::Generate(state);
 }
 
+void Builtins::Generate_EnumeratedKeyedStoreIC_Megamorphic(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericGenerator::GenerateEnumeratedKey(state);
+}
+
 void Builtins::Generate_DefineKeyedOwnIC_Megamorphic(
     compiler::CodeAssemblerState* state) {
   DefineKeyedOwnGenericGenerator::Generate(state);
