@@ -1594,6 +1594,14 @@ class AssemblerOpInterface {
     }
   }
 
+  V<Word32> TruncateWordPtrToWord32(V<WordPtr> input) {
+    if constexpr (Is64()) {
+      return TruncateWord64ToWord32(input);
+    } else {
+      return V<Word32>::Cast(input);
+    }
+  }
+
 #define DECL_SIGNED_FLOAT_TRUNCATE(FloatBits, ResultBits)                    \
   DECL_CHANGE_V(                                                             \
       TruncateFloat##FloatBits##ToInt##ResultBits##OverflowUndefined,        \
