@@ -16,6 +16,24 @@
       "message": "Is this ready for review yet? The pinpoint jobs are failing",
       "revId": "a7de8ca9d32b5f361ae38127534e0ad4de4ba7b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08397271_c774b8bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-31T09:07:08Z",
+      "side": 1,
+      "message": "The failure is caused by rebase, it is fixed now.\n\nBefore reviewing this CL, I might need your advice to these issues:\n1. Currently this CL introduce two new bytecodes: Get/SetEnumeratedKeyedProperty. Considering the complexity and performance impact, maybe we can start by reviewing GetEnumeratedKeyedProperty first?\n2. pinpoint shows that introducing GetEnumeratedKeyedProperty can improve the Speedometer2 score by 0.6% when run by `--no-maglev --no-sparkplug`. I just realized that Maglev already did this optimization, maybe what we need to do is to advance this to bytecode generator?\nhttps://pinpoint-dot-chromeperf.appspot.com/job/12d64f22560000\n3. Could you please take a look at other unresolved comments in this CL?\n\nThank you!",
+      "parentUuid": "6ec81eac_51e97e65",
+      "revId": "a7de8ca9d32b5f361ae38127534e0ad4de4ba7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

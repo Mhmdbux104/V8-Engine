@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee19ba1_05cb5faa",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-31T09:07:08Z",
+      "side": 1,
+      "message": "This is related to SetEnumeratedKeyedProperty, we can look back to issue in the next step.",
+      "parentUuid": "ba003a51_a4ab3805",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb14a15_88718cf6",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-25T06:35:19Z",
       "side": 1,
       "message": "For GetEnumeratedKeyedProperty, we rely on BytecodeRegisterOptimizer to determine whether the key is coming from enum cache, that is, we check if `each` target\u0027s register and `accumulator register` are in the same equivalent set.\n\nHowever, the equivalent set can be flushed by some bytecode (like a jump). For example if there is a irrelevant branch before the keyed access, then we won\u0027t be able to do this optimization:\n\n```\nfor (var key in obj) {\n  if (...) {}\n  var value \u003d obj[key]; // Can\u0027t be optimized to GetEnumeratedKeyedProperty\n}\n```\n\nIs it safe to keep this information in a broader range or do we have better solutions?",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6b8047_63320c69",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-31T09:07:08Z",
+      "side": 1,
+      "message": "IIUC, the optimization in Maglev also rely on the checking whether interpreter registers are the same. If we manage to solve this issue, we might also be able to see the benefit in Maglev too?",
+      "parentUuid": "abb14a15_88718cf6",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

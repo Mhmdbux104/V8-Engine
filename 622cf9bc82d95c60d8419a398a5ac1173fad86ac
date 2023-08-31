@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27de31f7_44285610",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4957,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-31T09:07:08Z",
+      "side": 1,
+      "message": "The optimization in Maglev require `current_for_in_state.receiver \u003d\u003d object`. But actually to use the enum cache, we only need `current_for_in_state.receiver.map \u003d\u003d object.map`. This can benefit the example below:\n\n```\n  var obj1 \u003d {a: 1, b: 2};\n  var obj2 \u003d {a: 3, b: 4};\n  for (var key in obj1) {\n    var a \u003d obj1[key]; // use enum cache\n    var b \u003d obj2[key]; // currently can not use enum cache\n  }\n```\n\nMaybe we can collecting feedback in Ignition/Sparkplug to determine whether to emit the map check?",
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01c8efd_98ced945",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9387,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-08-31T09:07:08Z",
+      "side": 1,
+      "message": "If we move the code to bytecode generator, we don\u0027t need to do same check here. Is this correct?",
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
