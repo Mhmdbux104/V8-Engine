@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28550ba5_d361c6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-01T08:48:42Z",
+      "side": 1,
+      "message": "PTAL. Based on the hanging tests in: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20full%20debug/28095/overview\n\nSome heavy tests are run sequentially. But for this very slow config there are too many. Skipping the slowest tests that are marked HEAVY in status file.\n\nGuess it\u0027s unlikely anyways that someone wants to debug anything with these 10 minute test cases.",
+      "revId": "324a2e1eb717a400e26034446fd9aec35038de04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
