@@ -432,17 +432,18 @@ TNode<IntPtrT> BaseCollectionsAssembler::EstimatedInitialSize(
 
 // https://tc39.es/ecma262/#sec-canbeheldweakly
 void BaseCollectionsAssembler::GotoIfCannotBeHeldWeakly(
-    const TNode<Object> obj, Label* if_cannot_be_held_weakly) {
+    const TNode<Object> obj, bool allow_shared_space_js_objects,
+    Label* if_cannot_be_held_weakly) {
   Label check_symbol_key(this);
   Label end(this);
   GotoIf(TaggedIsSmi(obj), if_cannot_be_held_weakly);
   TNode<Uint16T> instance_type = LoadMapInstanceType(LoadMap(CAST(obj)));
   GotoIfNot(IsJSReceiverInstanceType(instance_type), &check_symbol_key);
-  // TODO(v8:12547) Shared structs and arrays should only be able to point
-  // to shared values in weak collections. For now, disallow them as weak
-  // collection keys.
-  GotoIf(IsAlwaysSharedSpaceJSObjectInstanceType(instance_type),
-         if_cannot_be_held_weakly);
+  // TODO(v8:12547): Allow shared-space JS objects for all weak containers.
+  if (!allow_shared_space_js_objects) {
+    GotoIf(IsAlwaysSharedSpaceJSObjectInstanceType(instance_type),
+           if_cannot_be_held_weakly);
+  }
   Goto(&end);
   Bind(&check_symbol_key);
   GotoIfNot(IsSymbolInstanceType(instance_type), if_cannot_be_held_weakly);
@@ -2623,7 +2624,8 @@ TF_BUILTIN(WeakMapLookupHashIndex, WeakCollectionsBuiltinsAssembler) {
 
   Label if_cannot_be_held_weakly(this);
 
-  GotoIfCannotBeHeldWeakly(key, &if_cannot_be_held_weakly);
+  GotoIfCannotBeHeldWeakly(key, /* allow_shared_space_js_objects */ true,
+                           &if_cannot_be_held_weakly);
 
   TNode<IntPtrT> hash = GetHash(CAST(key), &if_cannot_be_held_weakly);
   TNode<IntPtrT> capacity = LoadTableCapacity(table);
@@ -2688,7 +2690,8 @@ TF_BUILTIN(WeakCollectionDelete, WeakCollectionsBuiltinsAssembler) {
 
   Label call_runtime(this), if_cannot_be_held_weakly(this);
 
-  GotoIfCannotBeHeldWeakly(key, &if_cannot_be_held_weakly);
+  GotoIfCannotBeHeldWeakly(key, /* allow_shared_space_js_objects */ true,
+                           &if_cannot_be_held_weakly);
 
   TNode<IntPtrT> hash = GetHash(CAST(key), &if_cannot_be_held_weakly);
   TNode<EphemeronHashTable> table = LoadTable(collection);
@@ -2792,7 +2795,8 @@ TF_BUILTIN(WeakMapPrototypeSet, WeakCollectionsBuiltinsAssembler) {
                          "WeakMap.prototype.set");
 
   Label throw_invalid_key(this);
-  GotoIfCannotBeHeldWeakly(key, &throw_invalid_key);
+  GotoIfCannotBeHeldWeakly(key, /* allow_shared_space_js_objects */ true,
+                           &throw_invalid_key);
 
   Return(
       CallBuiltin(Builtin::kWeakCollectionSet, context, receiver, key, value));
@@ -2810,7 +2814,8 @@ TF_BUILTIN(WeakSetPrototypeAdd, WeakCollectionsBuiltinsAssembler) {
                          "WeakSet.prototype.add");
 
   Label throw_invalid_value(this);
-  GotoIfCannotBeHeldWeakly(value, &throw_invalid_value);
+  GotoIfCannotBeHeldWeakly(value, /* allow_shared_space_js_objects */ true,
+                           &throw_invalid_value);
 
   Return(CallBuiltin(Builtin::kWeakCollectionSet, context, receiver, value,
                      TrueConstant()));

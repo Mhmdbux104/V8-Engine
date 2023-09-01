@@ -33,9 +33,6 @@ void MarkingBarrier::MarkValue(Tagged<HeapObject> host,
       // Invoking shared marking barrier when storing into shared objects.
       MarkValueShared(value);
       return;
-    } else if (value.InWritableSharedSpace()) {
-      // No marking needed when storing shared objects in local objects.
-      return;
     }
   }
 

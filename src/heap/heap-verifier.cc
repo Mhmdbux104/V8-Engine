@@ -258,7 +258,7 @@ class HeapVerification final : public SpaceVerificationVisitor {
   void VerifyObject(Tagged<HeapObject> object) final;
   void VerifyObjectMap(Tagged<HeapObject> object);
   void VerifyOutgoingPointers(Tagged<HeapObject> object);
-  // Verifies OLD_TO_NEW, OLD_TO_NEW_BACKGROUND and OLD_TO_SHARED remembered
+  // Verifies OLD_TO_NEW and OLD_TO_NEW_BACKGROUND remembered
   // sets for this object.
   void VerifyRememberedSetFor(Tagged<HeapObject> object);
 
@@ -549,19 +549,6 @@ class OldToNewSlotVerifyingVisitor : public SlotVerifyingVisitor {
   EphemeronRememberedSet::TableMap* ephemeron_remembered_set_;
 };
 
-class OldToSharedSlotVerifyingVisitor : public SlotVerifyingVisitor {
- public:
-  OldToSharedSlotVerifyingVisitor(Isolate* isolate, std::set<Address>* untyped,
-                                  std::set<std::pair<SlotType, Address>>* typed)
-      : SlotVerifyingVisitor(isolate, untyped, typed) {}
-
-  bool ShouldHaveBeenRecorded(Tagged<HeapObject> host,
-                              MaybeObject target) override {
-    return target->IsStrongOrWeak() && Heap::InWritableSharedSpace(target) &&
-           !Heap::InYoungGeneration(host) && !host.InWritableSharedSpace();
-  }
-};
-
 template <RememberedSetType direction>
 void CollectSlots(MemoryChunk* chunk, Address start, Address end,
                   std::set<Address>* untyped,
@@ -654,14 +641,6 @@ void HeapVerification::VerifyRememberedSetFor(Tagged<HeapObject> object) {
       isolate(), &old_to_new, &typed_old_to_new,
       heap()->ephemeron_remembered_set()->tables());
   object->IterateBody(cage_base_, &old_to_new_visitor);
-
-  std::set<Address> old_to_shared;
-  std::set<std::pair<SlotType, Address>> typed_old_to_shared;
-  CollectSlots<OLD_TO_SHARED>(chunk, start, end, &old_to_shared,
-                              &typed_old_to_shared);
-  OldToSharedSlotVerifyingVisitor old_to_shared_visitor(
-      isolate(), &old_to_shared, &typed_old_to_shared);
-  object->IterateBody(cage_base_, &old_to_shared_visitor);
 
   if (object.InWritableSharedSpace()) {
     CHECK_NULL(chunk->slot_set<OLD_TO_SHARED>());

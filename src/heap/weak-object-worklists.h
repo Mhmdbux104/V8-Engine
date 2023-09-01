@@ -87,6 +87,8 @@ class WeakObjects final {
   WEAK_OBJECT_WORKLISTS(DECLARE_WORKLIST)
 #undef DECLARE_WORKLIST
 
+  void Merge(WeakObjects& other);
+
   void UpdateAfterScavenge();
   void Clear();
 

@@ -44,6 +44,12 @@ void WeakObjects::Clear() {
 #undef INVOKE_CLEAR
 }
 
+void WeakObjects::Merge(WeakObjects& other) {
+#define INVOKE_MERGE(_, name, __) name.Merge(other.name);
+  WEAK_OBJECT_WORKLISTS(INVOKE_MERGE)
+#undef INVOKE_MERGE
+}
+
 // static
 void WeakObjects::UpdateTransitionArrays(
     WeakObjectWorklist<Tagged<TransitionArray>>& transition_arrays) {

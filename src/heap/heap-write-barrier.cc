@@ -70,16 +70,6 @@ void WriteBarrier::MarkingSlow(Tagged<InstructionStream> host,
   marking_barrier->Write(host, reloc_info, value);
 }
 
-void WriteBarrier::SharedSlow(Tagged<InstructionStream> host,
-                              RelocInfo* reloc_info, Tagged<HeapObject> value) {
-  MarkCompactCollector::RecordRelocSlotInfo info =
-      MarkCompactCollector::ProcessRelocInfo(host, reloc_info, value);
-
-  base::MutexGuard write_scope(info.memory_chunk->mutex());
-  RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk, info.slot_type,
-                                            info.offset);
-}
-
 void WriteBarrier::MarkingSlow(Tagged<JSArrayBuffer> host,
                                ArrayBufferExtension* extension) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
@@ -175,17 +165,6 @@ int WriteBarrier::SharedMarkingFromCode(Address raw_host, Address raw_slot) {
 #endif  // DEBUG
 
   WriteBarrier::Marking(host, slot, MaybeObject(value));
-
-  // Called by WriteBarrierCodeStubAssembler, which doesn't accept void type
-  return 0;
-}
-
-int WriteBarrier::SharedFromCode(Address raw_host, Address raw_slot) {
-  Tagged<HeapObject> host = HeapObject::cast(Object(raw_host));
-
-  if (!host.InWritableSharedSpace()) {
-    Heap::SharedHeapBarrierSlow(host, raw_slot);
-  }
 
   // Called by WriteBarrierCodeStubAssembler, which doesn't accept void type
   return 0;
