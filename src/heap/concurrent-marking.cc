@@ -388,8 +388,10 @@ class ConcurrentMarking::MinorMarkingState {
     markers_did_run_.store(true, std::memory_order_relaxed);
     markers_with_work_.fetch_add(1, std::memory_order_release);
   }
-  void MarkerOutOfWork() {
-    markers_with_work_.fetch_sub(1, std::memory_order_release);
+
+  // Returns true if all markers are out of work.
+  bool MarkerOutOfWork() {
+    return markers_with_work_.fetch_sub(1, std::memory_order_release) == 1;
   }
 
   bool IsOutOfWork() const {
@@ -473,7 +475,9 @@ V8_INLINE size_t ConcurrentMarking::RunMinorImpl(JobDelegate* delegate,
       }
     }
   } while (remembered_sets.ProcessNextItem(&visitor));
-  minor_marking_state_->MarkerOutOfWork();
+  if (minor_marking_state_->MarkerOutOfWork()) {
+    heap_->minor_mark_sweep_collector()->RequestGC();
+  }
   return marked_bytes + current_marked_bytes;
 }
 
