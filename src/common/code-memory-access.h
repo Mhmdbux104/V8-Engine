@@ -307,6 +307,9 @@ class V8_EXPORT ThreadIsolation {
     WritableJitAllocation& operator=(const WritableJitAllocation&) = delete;
     V8_INLINE ~WritableJitAllocation();
 
+    static V8_INLINE WritableJitAllocation
+    ForNonExecutableMemory(Address addr, size_t size, JitAllocationType type);
+
     // Writes a header slot either as a primitive or as a Tagged value.
     // Important: this function will not trigger a write barrier by itself,
     // since we want to keep the code running with write access to executable
@@ -339,16 +342,19 @@ class V8_EXPORT ThreadIsolation {
     V8_INLINE WritableJitAllocation(Address addr, size_t size,
                                     JitAllocationType type,
                                     JitAllocationSource source);
+    // Used for non-executable memory.
+    V8_INLINE WritableJitAllocation(Address addr, size_t size,
+                                    JitAllocationType type);
 
-    JitPageReference& page_ref() { return page_ref_; }
+    JitPageReference& page_ref() { return page_ref_.value(); }
 
     const Address address_;
     // TODO(sroettger): we can move the memory write scopes into the Write*
     // functions in debug builds. This would allow us to ensure that all writes
     // go through this object.
-    RwxMemoryWriteScope write_scope_;
-    JitPageReference page_ref_;
-    const JitAllocation& allocation_;
+    base::Optional<RwxMemoryWriteScope> write_scope_;
+    base::Optional<JitPageReference> page_ref_;
+    const JitAllocation allocation_;
 
     friend class ThreadIsolation;
   };
