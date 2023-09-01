@@ -357,9 +357,6 @@ FUNCTION_REFERENCE(write_barrier_indirect_pointer_marking_from_code_function,
 FUNCTION_REFERENCE(write_barrier_shared_marking_from_code_function,
                    WriteBarrier::SharedMarkingFromCode)
 
-FUNCTION_REFERENCE(shared_barrier_from_code_function,
-                   WriteBarrier::SharedFromCode)
-
 FUNCTION_REFERENCE(insert_remembered_set_function,
                    Heap::InsertIntoRememberedSetFromCode)
 

@@ -36,6 +36,18 @@ void MarkingWorklists::Print() {
   PrintWorklist("on_hold", &on_hold_);
 }
 
+void MarkingWorklists::Merge(MarkingWorklists& other_lists) {
+  shared_.Merge(other_lists.shared_);
+  on_hold_.Merge(other_lists.on_hold_);
+  other_.Merge(other_lists.other_);
+  context_worklists_.reserve(context_worklists_.size() +
+                             other_lists.context_worklists_.size());
+  std::move(std::begin(other_lists.context_worklists_),
+            std::end(other_lists.context_worklists_),
+            std::back_inserter(context_worklists_));
+  other_lists.ReleaseContextWorklists();
+}
+
 void MarkingWorklists::CreateContextWorklists(
     const std::vector<Address>& contexts) {
   DCHECK(context_worklists_.empty());

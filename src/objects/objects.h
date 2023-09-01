@@ -686,7 +686,14 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   // Whether this Object can be held weakly, i.e. whether it can be used as a
   // key in WeakMap, as a key in WeakSet, as the target of a WeakRef, or as a
   // target or unregister token of a FinalizationRegistry.
-  static inline bool CanBeHeldWeakly(Tagged<Object> obj);
+  //
+  // TODO(v8:12547): Allow shared-space JS objects in all weak containers.
+  enum SharedSpaceJSObjectsAllowance {
+    kDisallowSharedSpaceJSObjects,
+    kAllowSharedSpaceJSObjects
+  };
+  static inline bool CanBeHeldWeakly(Tagged<Object> obj,
+                                     SharedSpaceJSObjectsAllowance);
 
  protected:
   struct SkipTypeCheckTag {};

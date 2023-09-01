@@ -136,6 +136,25 @@ bool MarkingBitmap::IsClean() const {
   return true;
 }
 
+MarkingBitmap::Snapshot::Snapshot(MarkingBitmap* bitmap) {
+  // TODO(syg): memcpy/memset?
+  for (uint32_t i = 0; i < kCellsCount; ++i) {
+    cells[i] = bitmap->cells()[i];
+    bitmap->cells()[i] = 0;
+  }
+}
+
+MarkingBitmap::Snapshot MarkingBitmap::SnapshotAndClear() {
+  return Snapshot(this);
+}
+
+void MarkingBitmap::RestoreSnapshot(const Snapshot& snapshot) {
+  // TODO(syg): memcpy?
+  for (uint32_t i = 0; i < kCellsCount; ++i) {
+    cells()[i] = snapshot.cells[i];
+  }
+}
+
 // static
 MarkBit MarkBit::FromForTesting(Address address) {
   return MarkingBitmap::MarkBitFromAddress(address);

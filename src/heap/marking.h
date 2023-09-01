@@ -185,6 +185,14 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
   // Not safe in a concurrent context.
   void Print() const;
 
+  // Totally not atomic.
+  struct Snapshot {
+    explicit Snapshot(MarkingBitmap* bitmap);
+    CellType cells[kCellsCount] = {0};
+  };
+  Snapshot SnapshotAndClear();
+  void RestoreSnapshot(const Snapshot& snapshot);
+
   V8_INLINE MarkBit MarkBitFromIndexForTesting(uint32_t index) {
     const auto mask = IndexInCellMask(index);
     MarkBit::CellType* cell = cells() + IndexToCell(index);

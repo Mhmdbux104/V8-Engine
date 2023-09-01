@@ -104,6 +104,8 @@ class V8_EXPORT_PRIVATE MarkingWorklists final {
   void ReleaseContextWorklists();
   bool IsUsingContextWorklists() const { return !context_worklists_.empty(); }
 
+  void Merge(MarkingWorklists& other);
+
   void Clear();
   void Print();
 

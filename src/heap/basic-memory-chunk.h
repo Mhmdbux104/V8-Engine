@@ -100,6 +100,11 @@ class BasicMemoryChunk {
 
     // A Page with code objects.
     IS_EXECUTABLE = 1u << 19,
+
+    // The chunk is in a client heap during a shared GC, where all heaps are
+    // marked. Indicates that inter-heap slots need to be recorded for updating
+    // pointers after the shared space is evacuated.
+    IN_CLIENT_HEAP_DURING_SHARED_MARKING = 1u << 20,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -119,6 +124,9 @@ class BasicMemoryChunk {
   static constexpr MainThreadFlags kSkipEvacuationSlotsRecordingMask =
       MainThreadFlags(kEvacuationCandidateMask) |
       MainThreadFlags(kIsInYoungGenerationMask);
+  static constexpr MainThreadFlags kCannotSkipEvacuationSlotsRecordingMask =
+      MainThreadFlags(COMPACTION_WAS_ABORTED) |
+      MainThreadFlags(IN_CLIENT_HEAP_DURING_SHARED_MARKING);
 
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
@@ -235,7 +243,7 @@ class BasicMemoryChunk {
   bool ShouldSkipEvacuationSlotRecording() const {
     MainThreadFlags flags = GetFlags();
     return ((flags & kSkipEvacuationSlotsRecordingMask) != 0) &&
-           ((flags & COMPACTION_WAS_ABORTED) == 0);
+           ((flags & kCannotSkipEvacuationSlotsRecordingMask) == 0);
   }
 
   Executability executable() const {
