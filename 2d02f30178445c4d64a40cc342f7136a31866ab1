@@ -16,6 +16,46 @@
       "message": "Hi Leszek, this change is updated based on the comments. PTAL, thanks!",
       "revId": "2d02f30178445c4d64a40cc342f7136a31866ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1073b7e_453b0ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-01T07:48:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2d02f30178445c4d64a40cc342f7136a31866ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf439edb_c84d2438",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-01T07:48:16Z",
+      "side": 1,
+      "message": "Would it make a difference here to do a Shr instead of a Sar?",
+      "range": {
+        "startLine": 934,
+        "startChar": 18,
+        "endLine": 934,
+        "endChar": 28
+      },
+      "revId": "2d02f30178445c4d64a40cc342f7136a31866ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
