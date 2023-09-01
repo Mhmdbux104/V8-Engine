@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50370aac_84c3738e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-09-01T07:42:01Z",
+      "side": 1,
+      "message": "PTAL (I want to check if the banned word thing blocks this CL or the following revert)",
+      "revId": "a6012de4247c3550a45d6f811be7722e751f0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
