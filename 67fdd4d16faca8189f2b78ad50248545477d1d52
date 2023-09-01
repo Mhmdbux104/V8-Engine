@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3ae1b1_bcdf1696",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-01T11:52:57Z",
+      "side": 1,
+      "message": "@tebbi@chromium.org: If you have any idea why we have this distinction and why we write back a new top value after calling the runtime in case of static size allocations which are smaller than kMaxRegularHeapObjectSize, that would help a lot.\nI really don\u0027t know which comment to put on this if that explains why this is a different implementation than the one below...",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "revId": "67fdd4d16faca8189f2b78ad50248545477d1d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb46b63_bfafd635",
+        "filename": "src/compiler/turboshaft/wasm-optimize-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-01T11:52:57Z",
+      "side": 1,
+      "message": "@tebbi@chromium.org: Anything to consider in respect to ordering?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "67fdd4d16faca8189f2b78ad50248545477d1d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d419646d_8bc56f0a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4336,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-01T11:52:57Z",
+      "side": 1,
+      "message": "During the Turboshaft design meeting the mindset was \"we shouldn\u0027t need specific instructions for loading and storing array lengths and instead depend on smart load elimination with load/store immutable\".\nNow for getting the length we added an `ArrayLengthOp`.\nShould I add an `ArrayInitializeLengthOp` here similar to Turbofan or should we depend on some generic load elimination?",
+      "range": {
+        "startLine": 4336,
+        "startChar": 4,
+        "endLine": 4336,
+        "endChar": 73
+      },
+      "revId": "67fdd4d16faca8189f2b78ad50248545477d1d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
