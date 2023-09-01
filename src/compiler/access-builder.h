@@ -81,6 +81,8 @@ class V8_EXPORT_PRIVATE AccessBuilder final
 #ifdef V8_ENABLE_SANDBOX
   // Provides access to JSExternalObject::value() field.
   static FieldAccess ForJSExternalObjectPointerHandle();
+
+  static FieldAccess ForWasmArrayLength();
 #endif
 
   // Provides access to JSFunction::prototype_or_initial_map() field.
