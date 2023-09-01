@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93c6d4ad_20a31871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-01T08:00:14Z",
+      "side": 1,
+      "message": "Indeed, to share the code we\u0027d probably want to add the necessary int32 arithmetic operations to the maglev assembler. I can see the difficulty in doing this with this sort of 3 address code though, given intel\u0027s ISA.\n\nIt would be nice to have this ported to x64, but I don\u0027t want to block this improvement on asking an arm person to implement optimisations for intel. Can you at least port to 32-bit arm, and add a TODO in the x64 version?",
+      "parentUuid": "b9407cb3_21f47236",
+      "revId": "f1bf12ea356c7e0feb77cfcb4b71ff6012ddb307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dd55b8e_82562874",
         "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
         "patchSetId": 2
