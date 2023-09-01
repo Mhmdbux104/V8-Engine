@@ -152,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792b9461_1ced9be3",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b28cbc8_c5d6ba79",
+      "range": {
+        "startLine": 375,
+        "startChar": 15,
+        "endLine": 375,
+        "endChar": 24
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca9cac2_e52580c3",
@@ -198,6 +222,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6fc0d6_b3bf84ff",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "923bd657_9b048532",
+      "range": {
+        "startLine": 530,
+        "startChar": 39,
+        "endLine": 530,
+        "endChar": 44
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2be6fb4_d50f0e62",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T20:51:18Z",
+      "side": 1,
+      "message": "It should be similar to resolve, awaitedvalue should be the rejection value.",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 11
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fdc4273_5496c0a4",
@@ -211,6 +282,30 @@
       "writtenOn": "2023-08-30T00:01:13Z",
       "side": 1,
       "message": "The second `arr` here is to initialize the iterator slot in the context. The type of the slot is Receiver and it does not accept Undefined for it. I know passing arr is not the best idea, but the iterator slot will be overwritten in the first step where ArrayFromAsyncLabels is kStart. What would be the alternative here?",
+      "range": {
+        "startLine": 598,
+        "startChar": 50,
+        "endLine": 598,
+        "endChar": 53
+      },
+      "revId": "9181371b447d2e9a9d311a6683b05f018e626c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56adbbe3_4e49ba1f",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T20:51:18Z",
+      "side": 1,
+      "message": "Factor out getting the iterator record from body function to here. Try/Catch for rejecting the promise if needed.",
+      "parentUuid": "8fdc4273_5496c0a4",
       "range": {
         "startLine": 598,
         "startChar": 50,
