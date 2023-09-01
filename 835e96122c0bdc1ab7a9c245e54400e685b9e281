@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eadb51a_8d3f0433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-01T12:47:54Z",
+      "side": 1,
+      "message": "Maybe add and explicit OWNERS file as well with your name in it to make sure who\u0027s the main owner.",
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f552abf5_f3dede5e",
+        "filename": "test/test262/tools/export.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-01T12:47:54Z",
+      "side": 1,
+      "message": "nit: Please use the short copyright notice from a newer file.\n\nAlso in the other file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40185523_6444bfa5",
+        "filename": "test/test262/tools/export.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-01T12:47:54Z",
+      "side": 1,
+      "message": "nit: linebreak (only for formatting... not in the resulting string)",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 103
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3b467c_fbf9a67d",
+        "filename": "test/test262/tools/export.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-01T12:47:54Z",
+      "side": 1,
+      "message": "So the exporter\u0027s main function does not implement keyboard interrupt?",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf49541_12768101",
+        "filename": "test/test262/tools/v8configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-01T12:47:54Z",
+      "side": 1,
+      "message": "nit: These are constant.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
