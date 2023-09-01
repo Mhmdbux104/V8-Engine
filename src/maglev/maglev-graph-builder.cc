@@ -6065,6 +6065,164 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
   return new_array_length;
 }
 
+ReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  // We can't reduce Function#call when there is no receiver function.
+  if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce Array.prototype.pop - no receiver"
+                << std::endl;
+    }
+    return ReduceResult::Fail();
+  }
+
+  ValueNode* receiver = GetTaggedOrUndefined(args.receiver());
+
+  auto node_info = known_node_aspects().TryGetInfoFor(receiver);
+  // If the map set is not found, then we don't know anything about the map of
+  // the receiver, so bail.
+  if (!node_info || !node_info->possible_maps_are_known()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout
+          << "  ! Failed to reduce Array.prototype.pop - unknown receiver map"
+          << std::endl;
+    }
+    return ReduceResult::Fail();
+  }
+
+  // const PossibleMaps& possible_maps = node_info->possible_maps();
+  PossibleMaps possible_maps = node_info->possible_maps();
+  // If the set of possible maps is empty, then there's no possible map for this
+  // receiver, therefore this path is unreachable at runtime. We're unlikely to
+  // ever hit this case, BuildCheckMaps should already unconditionally deopt,
+  // but check it in case another checking operation fails to statically
+  // unconditionally deopt.
+  if (possible_maps.is_empty()) {
+    // TODO(leszeks): Add an unreachable assert here.
+    return ReduceResult::DoneWithAbort();
+  }
+
+  if (!broker()->dependencies()->DependOnNoElementsProtector()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Failed to reduce Array.prototype.pop - "
+                   "NoElementsProtector invalidated"
+                << std::endl;
+    }
+    return ReduceResult::Fail();
+  }
+
+  // Check that inlining resizing array builtins is supported.
+  for (compiler::MapRef map : possible_maps) {
+    if (!map.supports_fast_array_resize(broker())) {
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  ! Failed to reduce Array.prototype.pop - Map doesn't "
+                     "support fast resizing"
+                  << std::endl;
+      }
+      return ReduceResult::Fail();
+    }
+    ElementsKind kind = map.elements_kind();
+    if (kind == HOLEY_DOUBLE_ELEMENTS) {
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  ! Failed to reduce Array.prototype.pop - Holey double "
+                     "elements are not supported"
+                  << std::endl;
+      }
+      return ReduceResult::Fail();
+    }
+  }
+
+  MaglevSubGraphBuilder sub_graph(this, 2);
+  MaglevSubGraphBuilder::Variable var_value(0);
+  MaglevSubGraphBuilder::Variable var_new_array_length(1);
+
+  MaglevSubGraphBuilder::Label return_value(
+      &sub_graph, static_cast<int>(possible_maps.size() + 1),
+      {&var_value, &var_new_array_length});
+  MaglevSubGraphBuilder::Label empty_array(
+      &sub_graph, static_cast<int>(possible_maps.size()));
+
+  auto build_array_pop = [&](ElementsKind kind) {
+    ValueNode* old_array_length_smi = BuildLoadJSArrayLength(receiver).value();
+    ValueNode* old_array_length =
+        AddNewNode<UnsafeSmiUntag>({old_array_length_smi});
+
+    // If the array is empty, skip the pop and return undefined.
+    sub_graph.GotoIfTrue<BranchIfInt32Compare>(
+        &empty_array, {old_array_length, GetInt32Constant(0)},
+        Operation::kEqual);
+
+    ValueNode* elements_array =
+        AddNewNode<LoadTaggedField>({receiver}, JSObject::kElementsOffset);
+
+    // Handle COW if needed.
+    if (IsSmiOrObjectElementsKind(kind)) {
+      elements_array =
+          AddNewNode<EnsureWritableFastElements>({elements_array, receiver});
+    }
+
+    ValueNode* new_array_length_smi =
+        AddNewNode<CheckedSmiDecrement>({old_array_length_smi});
+    ValueNode* new_array_length =
+        AddNewNode<UnsafeSmiUntag>({new_array_length_smi});
+
+    // Store new length.
+    AddNewNode<StoreTaggedFieldNoWriteBarrier>({receiver, new_array_length_smi},
+                                               JSArray::kLengthOffset);
+    sub_graph.set(var_new_array_length, new_array_length_smi);
+
+    // Load the value and store the hole in it's place.
+    ValueNode* value;
+    if (IsDoubleElementsKind(kind)) {
+      value = AddNewNode<LoadFixedDoubleArrayElement>(
+          {elements_array, new_array_length});
+      AddNewNode<StoreFixedDoubleArrayElement>(
+          {elements_array, new_array_length,
+           GetFloat64Constant(std::numeric_limits<double>::quiet_NaN())});
+    } else {
+      DCHECK(IsSmiElementsKind(kind) || IsObjectElementsKind(kind));
+      value =
+          AddNewNode<LoadFixedArrayElement>({elements_array, new_array_length});
+      BuildStoreFixedArrayElement(elements_array, new_array_length,
+                                  GetRootConstant(RootIndex::kTheHoleValue));
+    }
+
+    if (IsHoleyElementsKind(kind)) {
+      value = AddNewNode<ConvertHoleToUndefined>({value});
+    }
+    sub_graph.set(var_value, value);
+    sub_graph.Goto(&return_value);
+  };
+
+  ValueNode* receiver_map =
+      AddNewNode<LoadTaggedField>({receiver}, HeapObject::kMapOffset);
+
+  for (size_t i = 0; i < possible_maps.size(); i++) {
+    compiler::MapRef map = possible_maps[i];
+    ElementsKind kind = map.elements_kind();
+    if (i < possible_maps.size() - 1) {
+      MaglevSubGraphBuilder::Label check_next_map(&sub_graph, 1);
+      sub_graph.GotoIfFalse<BranchIfReferenceEqual>(
+          &check_next_map, {receiver_map, GetConstant(map)});
+      build_array_pop(kind);
+      sub_graph.Bind(&check_next_map);
+    } else {
+      build_array_pop(kind);
+    }
+  }
+
+  sub_graph.Bind(&empty_array);
+  sub_graph.set(var_new_array_length, GetSmiConstant(0));
+  sub_graph.set(var_value, GetRootConstant(RootIndex::kUndefinedValue));
+  sub_graph.Goto(&return_value);
+
+  sub_graph.Bind(&return_value);
+  RecordKnownProperty(receiver, broker()->length_string(),
+                      sub_graph.get(var_new_array_length), false,
+                      compiler::AccessMode::kStore);
+  return sub_graph.get(var_value);
+}
+
 ReduceResult MaglevGraphBuilder::TryReduceFunctionPrototypeHasInstance(
     compiler::JSFunctionRef target, CallArguments& args) {
   // We can't reduce Function#hasInstance when there is no receiver function.
