@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5f04b4_f0c6a25b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-01T19:01:15Z",
+      "side": 1,
+      "message": "Camillo: PTAL (you\u0027re an OWNER).\n\nMichael: FYI.",
+      "revId": "73f8227c8daa79c4269cf067899ee09650130a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
