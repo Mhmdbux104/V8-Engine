@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad37eb5_8bb449a2",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Considering this comment and the comment on `CreateArrayFromAsyncResolveContext`,I removed this macro and changed the input variables in `CreateArrayFromAsyncResolveContext`.",
+      "parentUuid": "2002d0c1_c1cd64d8",
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30856c93_70b5128d",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-08-31T00:49:51Z",
       "side": 1,
       "message": "Maybe `kArrayFromAsyncResolveResultArraySlot` to be clear about which array?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd269e69_1d126b27",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30856c93_70b5128d",
       "range": {
         "startLine": 59,
         "startChar": 2,
@@ -121,6 +163,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a784466_8bff5bad",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6bab91e_2f2f1919",
+      "range": {
+        "startLine": 73,
+        "startChar": 46,
+        "endLine": 73,
+        "endChar": 61
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ea622c_1436d4f4",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79e06914_2533f392",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 71
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e5dbcc_8cdb2f20",
@@ -134,6 +224,30 @@
       "writtenOn": "2023-08-31T00:49:51Z",
       "side": 1,
       "message": "Naming nit: `CreateArray` is too generic a name, please rename it to be more specific to what it does.",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 31
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12364235_83e2960a",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e5dbcc_8cdb2f20",
       "range": {
         "startLine": 134,
         "startChar": 20,
@@ -167,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc9c40e_4c9c673e",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Makes sense. Done",
+      "parentUuid": "9601b5a7_1f51be51",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 43
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2556c813_9ecb1330",
@@ -180,6 +318,30 @@
       "writtenOn": "2023-08-31T00:49:51Z",
       "side": 1,
       "message": "Typo: `Syn` -\u003e `Sync`",
+      "range": {
+        "startLine": 195,
+        "startChar": 26,
+        "endLine": 195,
+        "endChar": 48
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdc7c60_e3cff824",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2556c813_9ecb1330",
       "range": {
         "startLine": 195,
         "startChar": 26,
@@ -213,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67de2188_bd41d5ff",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8f2fa5_52f84b61",
+      "range": {
+        "startLine": 202,
+        "startChar": 17,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16fb4652_e0cc2735",
@@ -226,6 +412,30 @@
       "writtenOn": "2023-08-31T00:49:51Z",
       "side": 1,
       "message": "This message hard codes mention of `items[Symbol.iterator]`. Should make it more generic to also include `Symbol.asyncIterator`, or make a new message template.",
+      "range": {
+        "startLine": 207,
+        "startChar": 31,
+        "endLine": 207,
+        "endChar": 70
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccf2c67_a5f6fda8",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "I added a new message template.",
+      "parentUuid": "16fb4652_e0cc2735",
       "range": {
         "startLine": 207,
         "startChar": 31,
@@ -282,6 +492,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11eb9b7d_284e2b5f",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762138f8_2acdb868",
+      "range": {
+        "startLine": 240,
+        "startChar": 14,
+        "endLine": 243,
+        "endChar": 77
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f21f450_50afb2e5",
@@ -295,6 +529,24 @@
       "writtenOn": "2023-08-31T00:49:51Z",
       "side": 1,
       "message": "The spec is actually wrong here... What this spec step should be is Await(IteratorNext(iteratorRecord)).\n\nThis call to `iterator::IteratorStep` isn\u0027t quite right because the current version only knows how to handle sync iterators. `IteratorStep` can tell if the iterator is done for sync iterators because the result object is immediately available. For async iterators, `next()` returns a Promise that we have to wait to be resolved with an iterator result. Only after that promise is resolved can we know if the iterator is done or not.\n\nI\u0027d refactor `IteratorStep` to separate macros under the hood to be `IteratorNext` that calls the `next()` method, and `IteratorComplete`, that checks for done-ness, like in the spec. Then you can call `IteratorNext` here, and you\u0027d call `IteratorComplete` in the next step.",
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19a834a_c65940b0",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "As we discussed, I resolved this problem following the suggestions here: https://github.com/tc39/proposal-array-from-async/issues/33",
+      "parentUuid": "5f21f450_50afb2e5",
       "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -322,6 +574,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e9f3ee_b1ffdc46",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287246bd_afccbf74",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 74
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9842ca7a_7c8e796f",
@@ -335,6 +611,30 @@
       "writtenOn": "2023-08-31T00:49:51Z",
       "side": 1,
       "message": "This isn\u0027t safe AFAIK and is part of the same bug as the `IteratorStep` bug above. Should use a separate macro here that only checks for done-ness.",
+      "range": {
+        "startLine": 307,
+        "startChar": 40,
+        "endLine": 308,
+        "endChar": 61
+      },
+      "revId": "08cf9c09784166ade252aa5ff474f98d358a0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954e08be_7df0060a",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-01T17:31:00Z",
+      "side": 1,
+      "message": "`IteratorComplete` is being used now.",
+      "parentUuid": "9842ca7a_7c8e796f",
       "range": {
         "startLine": 307,
         "startChar": 40,
