@@ -56,6 +56,30 @@
       },
       "revId": "b6ff7d5ca6fe3aaae54adce8ebf0987df90200e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "651ad470_c4252541",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-01T08:53:17Z",
+      "side": 1,
+      "message": "This one isn\u0027t, it\u0027s not visible outside this class. There\u0027s separate timer scopes for the UMA histograms.",
+      "parentUuid": "5e6dac15_aba3fa70",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "b6ff7d5ca6fe3aaae54adce8ebf0987df90200e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
