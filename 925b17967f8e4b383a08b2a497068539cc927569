@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd155d2_f432a994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-01T13:32:14Z",
+      "side": 1,
+      "message": "LGTM with one nit",
+      "revId": "925b17967f8e4b383a08b2a497068539cc927569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8267fd6_d49bcef1",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-01T13:32:14Z",
+      "side": 1,
+      "message": "This already exists in line 1544.",
+      "range": {
+        "startLine": 1597,
+        "startChar": 12,
+        "endLine": 1597,
+        "endChar": 35
+      },
+      "revId": "925b17967f8e4b383a08b2a497068539cc927569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
