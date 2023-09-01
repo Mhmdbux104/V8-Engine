@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a363e8_a086ee37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-01T12:16:38Z",
+      "side": 1,
+      "message": "ptal.\nA few minor changes that I found useful for investigations this week.",
+      "revId": "1899257bf390369d372684f967f4593ce54448e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
