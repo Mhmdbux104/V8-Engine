@@ -183,6 +183,18 @@ FieldAccess AccessBuilder::ForJSExternalObjectPointerHandle() {
       kNoWriteBarrier,  "JSExternalObjectPointerHandle"};
   return access;
 }
+
+// static
+FieldAccess AccessBuilder::ForWasmArrayLength() {
+  return {compiler::kTaggedBase,
+          WasmArray::kLengthOffset,
+          MaybeHandle<Name>(),
+          compiler::OptionalMapRef(),
+          compiler::Type::OtherInternal(),
+          MachineType::Uint32(),
+          compiler::kNoWriteBarrier,
+          "WasmArrayLength"};
+}
 #endif
 
 // static
