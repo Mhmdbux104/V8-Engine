@@ -756,6 +756,7 @@ void MarkCompactCollector::Finish() {
         sweeper_->SweepEmptyNewSpacePage(p);
       }
       empty_new_space_pages_to_be_swept_.clear();
+      heap_->paged_new_space()->paged_space()->RefillFreeList();
     }
 
     if (heap_->new_lo_space()) {
