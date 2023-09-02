@@ -268,24 +268,29 @@ bool ScriptCacheKey::MatchesOrigin(Script script) {
     return false;
   }
 
-  // TODO(cbruni, chromium:1244145): Remove once migrated to the context
-  Handle<Object> maybe_host_defined_options;
-  if (!host_defined_options_.ToHandle(&maybe_host_defined_options)) {
-    maybe_host_defined_options = isolate_->factory()->empty_fixed_array();
-  }
-  FixedArray host_defined_options =
-      FixedArray::cast(*maybe_host_defined_options);
-  FixedArray script_options = FixedArray::cast(script->host_defined_options());
-  int length = host_defined_options->length();
-  if (length != script_options->length()) return false;
+  // Don't compare host options if the script was deserialized because we didn't
+  // serialize host options (see CodeSerializer::SerializeObjectImp())
+  if (!script.deserialized()) {
+    // TODO(cbruni, chromium:1244145): Remove once migrated to the context
+    Handle<Object> maybe_host_defined_options;
+    if (!host_defined_options_.ToHandle(&maybe_host_defined_options)) {
+      maybe_host_defined_options = isolate_->factory()->empty_fixed_array();
+    }
+    FixedArray host_defined_options =
+        FixedArray::cast(*maybe_host_defined_options);
+    FixedArray script_options =
+        FixedArray::cast(script->host_defined_options());
+    int length = host_defined_options->length();
+    if (length != script_options->length()) return false;
 
-  for (int i = 0; i < length; i++) {
-    // host-defined options is a v8::PrimitiveArray.
-    DCHECK(IsPrimitive(host_defined_options->get(i)));
-    DCHECK(IsPrimitive(script_options->get(i)));
-    if (!Object::StrictEquals(host_defined_options->get(i),
-                              script_options->get(i))) {
-      return false;
+    for (int i = 0; i < length; i++) {
+      // host-defined options is a v8::PrimitiveArray.
+      DCHECK(IsPrimitive(host_defined_options->get(i)));
+      DCHECK(IsPrimitive(script_options->get(i)));
+      if (!Object::StrictEquals(host_defined_options->get(i),
+                                script_options->get(i))) {
+        return false;
+      }
     }
   }
   return true;
