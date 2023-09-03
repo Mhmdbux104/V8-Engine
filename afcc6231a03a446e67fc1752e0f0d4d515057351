@@ -160,6 +160,24 @@
       "parentUuid": "a6e351ea_3a5382a7",
       "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf02a35b_27e1b648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-09-03T14:47:13Z",
+      "side": 1,
+      "message": "Thanks again for the details, I will need to make changes to torque to account for this, essentially we need to read/write the same data sizes and can\u0027t mix them.\n\nWhile doing so I found another problem which is also reproducible on x64.\nIncreasing `kFpReturnRegisters` to more than 2 registers causes test failure during return value checks. I tested it by adding `xmm3` on x64 and running `test/mjsunit/wasm/wasm-to-js.js --random-seed\u003d-664892594`.\n\nThe added register causes the return value to be placed in a FPReg but the memory location containing the value gets overwritten before it\u0027s loaded. I originally saw this happen on s390 as we have 4 fp return registers, cutting them down to two works.\n\nIs there a limitation on the number of fp return registers?",
+      "parentUuid": "8193cef3_593938cb",
+      "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
