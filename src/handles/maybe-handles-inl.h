@@ -14,11 +14,11 @@ namespace v8 {
 namespace internal {
 
 template <typename T>
-MaybeHandle<T>::MaybeHandle(T object, Isolate* isolate)
+MaybeHandle<T>::MaybeHandle(Tagged<T> object, Isolate* isolate)
     : MaybeHandle(handle(object, isolate)) {}
 
 template <typename T>
-MaybeHandle<T>::MaybeHandle(T object, LocalHeap* local_heap)
+MaybeHandle<T>::MaybeHandle(Tagged<T> object, LocalHeap* local_heap)
     : MaybeHandle(handle(object, local_heap)) {}
 
 MaybeObjectHandle::MaybeObjectHandle(MaybeObject object, Isolate* isolate) {
@@ -175,7 +175,8 @@ MaybeObjectDirectHandle::MaybeObjectDirectHandle(Object object,
       handle_(object, local_heap) {}
 
 MaybeObjectDirectHandle::MaybeObjectDirectHandle(
-    Object object, HeapObjectReferenceType reference_type, Isolate* isolate)
+    Tagged<Object> object, HeapObjectReferenceType reference_type,
+    Isolate* isolate)
     : reference_type_(reference_type), handle_(object, isolate) {}
 
 MaybeObjectDirectHandle::MaybeObjectDirectHandle(
