@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30f2047_bf3c5234",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-04T06:12:09Z",
+      "side": 1,
+      "message": "Was this removed by accident? I guess this is the reason for the bot failures.",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 0
+      },
+      "revId": "7bc595edcbb913b64b40b31656f53ba2897887cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
