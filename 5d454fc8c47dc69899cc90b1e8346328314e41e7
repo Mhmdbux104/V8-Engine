@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24522a0_15cda1c3",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-04T09:58:20Z",
+      "side": 1,
+      "message": "This function seems to be mostly a convenience function, as it just combines two calls to `SplitJitPageLocked`, so I\u0027m not sure why you add checks here that will get checked anyways again in `SplitJitPageLocked` (actually in `LookupJitPageLocked`). I think the only CHECK that is needed here is\n`CHECK_LT(addr1 + size1, addr2);`.",
+      "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbebb8d_6af6c7b3",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-04T09:58:20Z",
+      "side": 1,
+      "message": "Tiny nit: better to use the function name, in case Code gets moved around.",
+      "range": {
+        "startLine": 179,
+        "startChar": 52,
+        "endLine": 179,
+        "endChar": 72
+      },
+      "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aafff1f_f2291c4a",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-04T09:58:20Z",
+      "side": 1,
+      "message": "Maybe put the forward declaration to the other forward declarations at the top.",
+      "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c675902b_73b48646",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-04T09:58:20Z",
+      "side": 1,
+      "message": "I know that nobody ever does this, but it would be nice to split this change into two changes: first one that moves the implementation of `GenerateLazyCompileTable` to the new file, and then a second CL that changes the function.",
+      "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
