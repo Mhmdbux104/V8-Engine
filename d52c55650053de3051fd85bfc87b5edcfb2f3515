@@ -16,6 +16,91 @@
       "message": "ptal",
       "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f41bba7_f33cad44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-04T08:09:07Z",
+      "side": 1,
+      "message": "Great catch! LGTM with comments",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d54871_34b5ff46",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-04T08:09:07Z",
+      "side": 1,
+      "message": "AFAIU we don\u0027t publish data here, right? Could we make this relaxed instead?",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4a27da_9a021666",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-04T08:09:07Z",
+      "side": 1,
+      "message": "I am wondering whether this would be slightly simpler to follow if we switch around the state of the field `markers_with_work` to e.g. `markers_without_work/markers_done`. Should we really want to enforce that all started markers are done, we could then use `std::atomic\u003cint\u003e markers_started, markers_done` and we are out of work if `markers_started \u003d\u003d markers_done (\u0026\u0026 markers_started \u003e 0)`.\n\nMaybe even a single field `is_done_` is enough. That field would initially be `false` but then set to `true` as soon as the first marker runs out of work. That way we wouldn\u0027t need to track `was_preempted` at all.",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b51032_d48c5ef4",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-04T08:09:07Z",
+      "side": 1,
+      "message": "If we replace `was_preempted` with e.g. `was_started` here we could set this flag to true right away. With `was_preempted` this is further away and we need to set the flag at every early return of this method (also at those that we may add in the future).\n\n```\nif (!task_state.was_started) {\n  task_state.was_started \u003d true;\n  minor_marking_state_-\u003eMarkerStarted();\n}\n```",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3e8f92_1f5419fe",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-04T08:09:07Z",
+      "side": 1,
+      "message": "Typo: has -\u003e as?",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
