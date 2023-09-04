@@ -185,7 +185,7 @@ BIN_OP_LIST(TEST_BIN_OP)
 
 // Create a graph with load chain that can not be packed due to effect
 // dependency:
-//   [Load4] -> [Load3] -> [Load2] -> [Irrelevant Load] -> [Load1]
+//   [Load4] -> [Load2] -> [Load1] -> [Irrelevant Load] -> [Load3]
 //
 // After reordering, no effect dependency will be broken so the graph can be
 // revectorized:
@@ -214,16 +214,16 @@ TEST_F(RevecTest, ReorderLoadChain) {
   Node* mem_buffer1 = graph()->NewNode(machine()->Int64Add(), load0, sixteen);
   Node* mem_buffer2 = graph()->NewNode(machine()->Int64Add(), load0, sixteen);
   Node* mem_store = graph()->NewNode(machine()->Int64Add(), load0, sixteen);
-  Node* load1 = graph()->NewNode(machine()->ProtectedLoad(load_rep), load0, p1,
+  Node* load3 = graph()->NewNode(machine()->ProtectedLoad(load_rep), load0, p2,
                                  load0, start);
   Node* irrelevant_load = graph()->NewNode(machine()->ProtectedLoad(load_rep),
-                                           mem_buffer1, p1, load1, start);
+                                           mem_buffer1, p1, load3, start);
+  Node* load1 = graph()->NewNode(machine()->ProtectedLoad(load_rep), load0, p1,
+                                 irrelevant_load, start);
   Node* load2 = graph()->NewNode(machine()->ProtectedLoad(load_rep),
-                                 mem_buffer1, p1, irrelevant_load, start);
-  Node* load3 = graph()->NewNode(machine()->ProtectedLoad(load_rep), load0, p2,
-                                 load2, start);
+                                 mem_buffer1, p1, load1, start);
   Node* load4 = graph()->NewNode(machine()->ProtectedLoad(load_rep),
-                                 mem_buffer2, p2, load3, start);
+                                 mem_buffer2, p2, load2, start);
   Node* add1 = graph()->NewNode(machine()->F32x4Add(), load1, load3);
   Node* add2 = graph()->NewNode(machine()->F32x4Add(), load2, load4);
   Node* store1 = graph()->NewNode(machine()->Store(store_rep), load0, p3, add1,
