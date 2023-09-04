@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b0ffe5_a3f3fd1d",
+        "filename": "src/inspector/string-16.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2023-09-04T11:28:10Z",
+      "side": 1,
+      "message": "This include seems to make V8 no longer compilable with macOS \u003c13.3. Is that correct?\nRefs:\n- https://stackoverflow.com/a/60671901\n- https://github.com/nodejs/node-v8/actions/runs/6046919960/job/16409383044\n\nIn file included from ../deps/v8/src/inspector/string-util.h:16:\n../deps/v8/src/inspector/string-16.h:9:10: fatal error: \u0027uchar.h\u0027 file not found\n#include \u003cuchar.h\u003e\n         ^~~~~~~~~\n1 error generated.",
+      "revId": "182d9c05e78b1ddb1cb8242cd3628a7855a0336f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
