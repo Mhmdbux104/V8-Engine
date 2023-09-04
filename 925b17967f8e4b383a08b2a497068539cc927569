@@ -39,6 +39,30 @@
       },
       "revId": "925b17967f8e4b383a08b2a497068539cc927569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd33837_743be494",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-04T01:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8267fd6_d49bcef1",
+      "range": {
+        "startLine": 1597,
+        "startChar": 12,
+        "endLine": 1597,
+        "endChar": 35
+      },
+      "revId": "925b17967f8e4b383a08b2a497068539cc927569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
