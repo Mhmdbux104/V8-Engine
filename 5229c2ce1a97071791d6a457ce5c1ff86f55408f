@@ -56,6 +56,30 @@
       },
       "revId": "5229c2ce1a97071791d6a457ce5c1ff86f55408f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4328342_705d6aa4",
+        "filename": "src/heap/minor-gc-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-04T08:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f109e6_36becd18",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 7
+      },
+      "revId": "5229c2ce1a97071791d6a457ce5c1ff86f55408f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
