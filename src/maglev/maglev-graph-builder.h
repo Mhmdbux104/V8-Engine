@@ -1558,6 +1558,7 @@ class MaglevGraphBuilder {
   V(MathFloor)                     \
   V(MathPow)                       \
   V(ArrayPrototypePush)            \
+  V(ArrayPrototypePop)             \
   V(MathRound)                     \
   V(StringConstructor)             \
   V(StringFromCharCode)            \
