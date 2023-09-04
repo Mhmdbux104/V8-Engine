@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f3e5f1_a8eb6435",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-09-04T10:08:37Z",
+      "side": 1,
+      "message": "(Sorry for the late reply.) No longer fuzzing the mid-tier regalloc sounds good to me, since the numbers on Beta are looking good and thus it will likely be removed in 1-3 months.\n\nJust so I understand this right: Previously one bit of the `configuration_byte` was used to enable the mid-tier allocator, now this is repurposed for Turboshaft?",
+      "parentUuid": "91cde9ff_b7a60f76",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 0
+      },
+      "revId": "051993896fed538e7465eee268d29a294431612e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc443cec_7b48386c",
