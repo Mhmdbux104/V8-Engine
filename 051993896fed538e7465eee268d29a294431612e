@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8198d4a1_3ff2384d",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-04T11:06:00Z",
+      "side": 1,
+      "message": "No, I added Turboshaft as a possible 4th compilation method for a function, and there are 4 functions. You can assign one of 3 compilation methods to 4 functions with 6 bits, but one of 4 compilation methods for 4 functions takes 8 bits. So with Turboshaft, there are no bits left to decide on the mid-tier allocator.",
+      "parentUuid": "79f3e5f1_a8eb6435",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 0
+      },
+      "revId": "051993896fed538e7465eee268d29a294431612e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc443cec_7b48386c",
