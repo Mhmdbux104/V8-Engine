@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6609c54_1b88ce64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-09-04T02:20:47Z",
+      "side": 1,
+      "message": "Thanks Leszek for reviewing this change!",
+      "revId": "2d02f30178445c4d64a40cc342f7136a31866ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf439edb_c84d2438",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-09-01T07:48:16Z",
       "side": 1,
       "message": "Would it make a difference here to do a Shr instead of a Sar?",
+      "range": {
+        "startLine": 934,
+        "startChar": 18,
+        "endLine": 934,
+        "endChar": 28
+      },
+      "revId": "2d02f30178445c4d64a40cc342f7136a31866ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a186239b_fee3c00b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-09-04T02:20:47Z",
+      "side": 1,
+      "message": "There is probably no difference on x64. They are the same in code size and latency/throughput according to the manual (https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html). But the latter may need to be confirmed by experiment. I will let you know if a Sar -\u003e Shr change is beneficial.",
+      "parentUuid": "cf439edb_c84d2438",
       "range": {
         "startLine": 934,
         "startChar": 18,
