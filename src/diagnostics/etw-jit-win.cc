@@ -247,7 +247,7 @@ void MaybeSetHandlerNow(Isolate* isolate) {
 }
 
 // TODO(v8/11911): UnboundScript::GetLineNumber should be replaced
-SharedFunctionInfo GetSharedFunctionInfo(const JitCodeEvent* event) {
+Tagged<SharedFunctionInfo> GetSharedFunctionInfo(const JitCodeEvent* event) {
   return event->script.IsEmpty() ? Tagged<SharedFunctionInfo>()
                                  : *Utils::OpenHandle(*event->script);
 }
@@ -374,17 +374,17 @@ void EventHandler(const JitCodeEvent* event) {
   uint32_t script_line = -1;
   uint32_t script_column = -1;
 
-  SharedFunctionInfo sfi = GetSharedFunctionInfo(event);
+  Tagged<SharedFunctionInfo> sfi = GetSharedFunctionInfo(event);
   if (!sfi.is_null() && IsScript(sfi.script())) {
-    Script script = Script::cast(sfi.script());
+    Tagged<Script> script = Script::cast(sfi.script());
 
     // if the first time seeing this source file, log the SourceLoad event
     script_id = script.id();
     if (IsolateLoadScriptData::MaybeAddLoadedScript(isolate, script_id)) {
       std::wstring wstr_name(0, L'\0');
-      Object script_name = script.GetNameOrSourceURL();
+      Tagged<Object> script_name = script.GetNameOrSourceURL();
       if (IsString(script_name)) {
-        String v8str_name = String::cast(script_name);
+        Tagged<String> v8str_name = String::cast(script_name);
         wstr_name.resize(v8str_name.length());
         // On Windows wchar_t == uint16_t. const_Cast needed for C++14.
         uint16_t* wstr_data = const_cast<uint16_t*>(
