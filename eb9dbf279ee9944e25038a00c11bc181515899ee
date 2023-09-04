@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c27cfda_8bfdc806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-04T08:34:36Z",
+      "side": 1,
+      "message": "PTAL. I know that we might not need the scheduler here when we port the design to turboshaft. But we can land this first for testing purpose.",
+      "revId": "eb9dbf279ee9944e25038a00c11bc181515899ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
