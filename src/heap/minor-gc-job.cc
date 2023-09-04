@@ -73,9 +73,7 @@ void MinorGCJob::SchedulePreviouslyRequestedTask() {
 
 void MinorGCJob::CancelTaskIfScheduled() {
   if (current_task_id_ == CancelableTaskManager::kInvalidTaskId) return;
-  auto result =
-      heap_->isolate()->cancelable_task_manager()->TryAbort(current_task_id_);
-  CHECK_EQ(TryAbortResult::kTaskAborted, result);
+  heap_->isolate()->cancelable_task_manager()->TryAbort(current_task_id_);
   current_task_id_ = CancelableTaskManager::kInvalidTaskId;
 }
 
