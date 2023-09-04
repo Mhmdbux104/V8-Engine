@@ -379,7 +379,8 @@ V8_WARN_UNUSED_RESULT static Object ConvertCase(
     result = isolate->factory()->NewRawTwoByteString(length).ToHandleChecked();
   }
 
-  Object answer = ConvertCaseHelper(isolate, *s, *result, length, mapping);
+  Tagged<Object> answer =
+      ConvertCaseHelper(isolate, *s, *result, length, mapping);
   if (IsException(answer, isolate) || IsString(answer)) return answer;
 
   DCHECK(IsSmi(answer));
