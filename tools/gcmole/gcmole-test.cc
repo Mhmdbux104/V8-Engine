@@ -24,7 +24,7 @@ Handle<Object> CauseGC(Handle<Object> obj, Isolate* isolate) {
   return obj;
 }
 
-Object CauseGCRaw(Object obj, Isolate* isolate) {
+Tagged<Object> CauseGCRaw(Object obj, Isolate* isolate) {
   isolate->heap()->CollectGarbage(OLD_SPACE, GarbageCollectionReason::kTesting);
 
   return obj;
@@ -67,7 +67,7 @@ class SomeObject : public Object {
  public:
   void Method(Object a) { Print(a); }
 
-  SomeObject& operator=(const Object& b) {
+  SomeObject& operator=(Tagged<Object> b) {
     Print(*this);
     return *this;
   }
