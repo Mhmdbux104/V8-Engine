@@ -34,6 +34,24 @@
       "parentUuid": "8fa12f12_eef7ac70",
       "revId": "16b188cc8da3e957fabcdba693efe230c250b501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0b814b_9930ddf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-09-04T04:04:13Z",
+      "side": 1,
+      "message": "Oops. Didn\u0027t mean to resolve the thread.",
+      "parentUuid": "86b6a3df_669cb993",
+      "revId": "16b188cc8da3e957fabcdba693efe230c250b501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
