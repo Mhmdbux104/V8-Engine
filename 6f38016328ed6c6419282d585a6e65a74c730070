@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66739ab8_e35cbbb3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-04T16:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77de9670_5eb7af8d",
+      "range": {
+        "startLine": 1866,
+        "startChar": 8,
+        "endLine": 1869,
+        "endChar": 14
+      },
+      "revId": "6f38016328ed6c6419282d585a6e65a74c730070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7af5258_f0f5f008",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d3b924_b7be8714",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-04T16:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7af5258_f0f5f008",
+      "range": {
+        "startLine": 1889,
+        "startChar": 8,
+        "endLine": 1892,
+        "endChar": 14
+      },
+      "revId": "6f38016328ed6c6419282d585a6e65a74c730070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49dd7b75_affdb80d",
@@ -94,6 +142,24 @@
       "writtenOn": "2023-09-04T15:27:54Z",
       "side": 1,
       "message": "This is done on my array.new changes. :/\nI also did the `ArrayInitSegment` below which was my bad.\nI have it separate though https://chromium-review.googlesource.com/c/v8/v8/+/4836194/2, so I could drop that CL.",
+      "revId": "6f38016328ed6c6419282d585a6e65a74c730070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6d58db_1692040c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-04T16:01:45Z",
+      "side": 1,
+      "message": "Thanks for offering to drop that CL, please do so.",
+      "parentUuid": "49dd7b75_affdb80d",
       "revId": "6f38016328ed6c6419282d585a6e65a74c730070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
