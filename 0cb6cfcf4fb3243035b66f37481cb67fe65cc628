@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf31a1fe_730caa38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-04T08:25:02Z",
+      "side": 1,
+      "message": "Dear Sir/Madam, I humbly request another review of a mega-yet-mechanical CL.",
+      "revId": "0cb6cfcf4fb3243035b66f37481cb67fe65cc628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
