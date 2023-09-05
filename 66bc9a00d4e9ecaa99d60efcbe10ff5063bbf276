@@ -22,6 +22,30 @@
       },
       "revId": "66bc9a00d4e9ecaa99d60efcbe10ff5063bbf276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8c9dca_2d6c51d1",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-05T11:19:46Z",
+      "side": 1,
+      "message": "Good idea! Done!",
+      "parentUuid": "82c64441_6698ae3d",
+      "range": {
+        "startLine": 722,
+        "startChar": 2,
+        "endLine": 722,
+        "endChar": 23
+      },
+      "revId": "66bc9a00d4e9ecaa99d60efcbe10ff5063bbf276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
