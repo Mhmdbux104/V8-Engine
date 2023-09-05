@@ -172,27 +172,34 @@ void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
       chunk_->heap()->isolate()->has_shared_space();
   DCHECK_NULL(background_slot_set_);
   DCHECK_NOT_NULL(typed_slot_set_);
-  const auto slot_count = RememberedSet<OLD_TO_NEW>::IterateTyped(
-      typed_slot_set_, [this, visitor, record_old_to_shared_slots](
-                           SlotType slot_type, Address slot_address) {
-        return UpdateTypedSlotHelper::UpdateTypedSlot(
-            heap(), slot_type, slot_address,
-            [this, visitor, record_old_to_shared_slots, slot_address,
-             slot_type](FullMaybeObjectSlot slot) {
-              SlotCallbackResult result = CheckAndMarkObject(visitor, slot);
-              if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-                MaybeObject object;
-                if constexpr (Visitor::EnableConcurrentVisitation()) {
-                  object = slot.Relaxed_Load(visitor->cage_base());
-                } else {
-                  object = *slot;
+  int slot_count;
+  {
+    ThreadIsolation::WritableJitPage jit_page = ThreadIsolation::UnlockJitPage(
+        chunk_->area_start(), chunk_->area_size());
+    slot_count = RememberedSet<OLD_TO_NEW>::IterateTyped(
+        typed_slot_set_, [this, visitor, record_old_to_shared_slots, &jit_page](
+                             SlotType slot_type, Address slot_address) {
+          ThreadIsolation::WritableJitAllocation jit_allocation =
+              jit_page.LookupAllocationContaining(slot_address);
+          return UpdateTypedSlotHelper::UpdateTypedSlot(
+              jit_allocation, heap(), slot_type, slot_address,
+              [this, visitor, record_old_to_shared_slots, slot_address,
+               slot_type](FullMaybeObjectSlot slot) {
+                SlotCallbackResult result = CheckAndMarkObject(visitor, slot);
+                if (result == REMOVE_SLOT && record_old_to_shared_slots) {
+                  MaybeObject object;
+                  if constexpr (Visitor::EnableConcurrentVisitation()) {
+                    object = slot.Relaxed_Load(visitor->cage_base());
+                  } else {
+                    object = *slot;
+                  }
+                  CheckOldToNewSlotForSharedTyped(chunk_, slot_type,
+                                                  slot_address, object);
                 }
-                CheckOldToNewSlotForSharedTyped(chunk_, slot_type, slot_address,
-                                                object);
-              }
-              return result;
-            });
-      });
+                return result;
+              });
+        });
+  }
   if (slot_count == 0) {
     delete typed_slot_set_;
     typed_slot_set_ = nullptr;
