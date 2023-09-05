@@ -16,6 +16,23 @@
       "message": "Hello have added the bug reproduction here in ref to https://chromium-review.googlesource.com/c/v8/v8/+/4569970",
       "revId": "b9f28fd8aeb0a19f460a34c52bd4aad539b9d576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0474e38c_d7186e45",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-05T17:57:30Z",
+      "side": 1,
+      "message": "Converted the TVARIABLE usage here to a TNode which is reassigned below",
+      "revId": "b9f28fd8aeb0a19f460a34c52bd4aad539b9d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
