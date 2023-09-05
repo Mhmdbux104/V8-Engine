@@ -33,6 +33,24 @@
       "message": "Nit: We could do that in AllocationCounter::InvokeAllocationObservers I suppose? That would ensure the filler for all callers but this is fine for me as well. Up to you to decide.",
       "revId": "7e4fe880ab1577473d68762ee86a831bab950398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372f9129_bac5aaad",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-09-05T11:05:46Z",
+      "side": 1,
+      "message": "That is a good idea, unfortunately `AllocationCounter::InvokeAllocationObservers` currently doesn\u0027t care if the `soon_object` is valid or not, and the tests use bogus object addresses, IUIC [1]. So I think it\u0027s better to leave it as it is.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/heap/allocation-observer-unittest.cc;drc\u003df43f215636cf345e051c2ef30500ec1978ceac9a;l\u003d93",
+      "parentUuid": "6c8d4ea2_adc88547",
+      "revId": "7e4fe880ab1577473d68762ee86a831bab950398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
