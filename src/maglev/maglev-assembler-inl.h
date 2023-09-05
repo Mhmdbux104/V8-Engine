@@ -718,10 +718,13 @@ inline void MaglevAssembler::SmiTagUint32AndJumpIfFail(
 inline void MaglevAssembler::SmiTagUint32AndJumpIfSuccess(
     Register dst, Register src, Label* success, Label::Distance distance) {
   // Perform an unsigned comparison against Smi::kMaxValue.
-  CompareInt32AndJumpIf(src, Smi::kMaxValue, kUnsignedLessThanEqual, success,
+  Label fail;
+  CompareInt32AndJumpIf(src, Smi::kMaxValue, kUnsignedGreaterThan, &fail,
                         distance);
   SmiTagInt32AndSetFlags(dst, src);
   Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+  Jump(success, distance);
+  bind(&fail);
 }
 
 inline void MaglevAssembler::SmiTagUint32AndJumpIfSuccess(
