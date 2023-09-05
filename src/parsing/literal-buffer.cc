@@ -25,15 +25,23 @@ template Handle<String> LiteralBuffer::Internalize(Isolate* isolate) const;
 template Handle<String> LiteralBuffer::Internalize(LocalIsolate* isolate) const;
 
 int LiteralBuffer::NewCapacity(int min_capacity) {
+  printf(" LiteralBuffer::NewCapacity - using ");
+  if (min_capacity < (kMaxGrowth / (kGrowthFactor - 1))) {
+    printf("min_capacity * kGrowthFactor\n");
+  } else {
+    printf("min_capacity + kMaxGrowth\n");
+  }
   return min_capacity < (kMaxGrowth / (kGrowthFactor - 1))
              ? min_capacity * kGrowthFactor
              : min_capacity + kMaxGrowth;
 }
 
 void LiteralBuffer::ExpandBuffer() {
+  printf("LiteralBuffer::ExpandBuffer\n");
   int min_capacity = std::max({kInitialCapacity, backing_store_.length()});
-  base::Vector<uint8_t> new_store =
-      base::Vector<uint8_t>::New(NewCapacity(min_capacity));
+  auto n = NewCapacity(min_capacity);
+  printf("Min capacity %d, new capacity %d\n", min_capacity, n);
+  base::Vector<uint8_t> new_store = base::Vector<uint8_t>::New(n);
   if (position_ > 0) {
     MemCopy(new_store.begin(), backing_store_.begin(), position_);
   }
@@ -42,9 +50,11 @@ void LiteralBuffer::ExpandBuffer() {
 }
 
 void LiteralBuffer::ConvertToTwoByte() {
+  printf("LiteralBuffer::ConvertToTwoByte\n");
   DCHECK(is_one_byte());
   base::Vector<uint8_t> new_store;
   int new_content_size = position_ * base::kUC16Size;
+  printf("position_ %d, new_content_size %d\n", position_, new_content_size);
   if (new_content_size >= backing_store_.length()) {
     // Ensure room for all currently read code units as UC16 as well
     // as the code unit about to be stored.
