@@ -104,6 +104,30 @@
       },
       "revId": "b0c6bd37c73b48b901352ca65612e0da3c0ddeaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9a8b2a_c485afba",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-05T10:37:50Z",
+      "side": 1,
+      "message": "Ok thanks! So IIUC the DCHECK would work here because we\u0027ll never get here if the third party heap is enabled, and then the `assert` in BUILD.gn makes sure that the configuration is secure (because sandbox and third party heap are marked as incompatible)?",
+      "parentUuid": "c11cacb1_266d55e2",
+      "range": {
+        "startLine": 510,
+        "startChar": 2,
+        "endLine": 510,
+        "endChar": 8
+      },
+      "revId": "b0c6bd37c73b48b901352ca65612e0da3c0ddeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
