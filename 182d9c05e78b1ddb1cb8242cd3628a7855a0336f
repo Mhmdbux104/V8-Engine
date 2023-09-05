@@ -16,6 +16,24 @@
       "message": "This include seems to make V8 no longer compilable with macOS \u003c13.3. Is that correct?\nRefs:\n- https://stackoverflow.com/a/60671901\n- https://github.com/nodejs/node-v8/actions/runs/6046919960/job/16409383044\n\nIn file included from ../deps/v8/src/inspector/string-util.h:16:\n../deps/v8/src/inspector/string-16.h:9:10: fatal error: \u0027uchar.h\u0027 file not found\n#include \u003cuchar.h\u003e\n         ^~~~~~~~~\n1 error generated.",
       "revId": "182d9c05e78b1ddb1cb8242cd3628a7855a0336f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f353b70_73655027",
+        "filename": "src/inspector/string-16.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2023-09-05T19:53:25Z",
+      "side": 1,
+      "message": "Please note this has been fixed by this CL: https://chromium-review.googlesource.com/c/v8/v8/+/4823404",
+      "parentUuid": "13b0ffe5_a3f3fd1d",
+      "revId": "182d9c05e78b1ddb1cb8242cd3628a7855a0336f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
