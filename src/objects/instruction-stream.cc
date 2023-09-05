@@ -13,13 +13,15 @@
 namespace v8 {
 namespace internal {
 
-void InstructionStream::Relocate(intptr_t delta) {
+void InstructionStream::Relocate(
+    ThreadIsolation::WritableJitAllocation& jit_allocation, intptr_t delta) {
   Tagged<Code> code;
   if (!TryGetCodeUnchecked(&code, kAcquireLoad)) return;
   // This is called during evacuation and code.instruction_stream() will point
   // to the old object. So pass *this directly to the RelocIterator.
-  for (RelocIterator it(code, *this, unchecked_relocation_info(),
-                        RelocInfo::kApplyMask);
+  for (WritableRelocIterator it(jit_allocation, *this,
+                                code->constant_pool((*this)),
+                                RelocInfo::kApplyMask);
        !it.done(); it.next()) {
     it.rinfo()->apply(delta);
   }
@@ -30,13 +32,15 @@ void InstructionStream::Relocate(intptr_t delta) {
 // yet. We skip the write barriers here with UNSAFE_SKIP_WRITE_BARRIER but the
 // caller needs to call RelocateFromDescWriteBarriers afterwards.
 InstructionStream::WriteBarrierPromise InstructionStream::RelocateFromDesc(
-    Heap* heap, const CodeDesc& desc, Address constant_pool,
+    ThreadIsolation::WritableJitAllocation& jit_allocation, Heap* heap,
+    const CodeDesc& desc, Address constant_pool,
     const DisallowGarbageCollection& no_gc) {
   WriteBarrierPromise write_barrier_promise;
   Assembler* origin = desc.origin;
   const int mode_mask = RelocInfo::PostCodegenRelocationMask();
-  for (RelocIterator it(*this, constant_pool, mode_mask); !it.done();
-       it.next()) {
+  for (WritableRelocIterator it(jit_allocation, *this, constant_pool,
+                                mode_mask);
+       !it.done(); it.next()) {
     // IMPORTANT:
     // this code needs be stay in sync with RelocateFromDescWriteBarriers below.
 
@@ -96,8 +100,7 @@ void InstructionStream::RelocateFromDescWriteBarriers(
     WriteBarrierPromise& write_barrier_promise,
     const DisallowGarbageCollection& no_gc) {
   const int mode_mask = RelocInfo::PostCodegenRelocationMask();
-  for (RelocIterator it(*this, constant_pool, mode_mask); !it.done();
-       it.next()) {
+  for (RelocIterator it(code(kAcquireLoad), mode_mask); !it.done(); it.next()) {
     // IMPORTANT:
     // this code needs be stay in sync with RelocateFromDesc above.
 

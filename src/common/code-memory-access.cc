@@ -141,6 +141,12 @@ ThreadIsolation::JitPageReference ThreadIsolation::LookupJitPage(Address addr,
 }
 
 // static
+ThreadIsolation::WritableJitPage ThreadIsolation::UnlockJitPage(Address addr,
+                                                                size_t size) {
+  return WritableJitPage(addr, size);
+}
+
+// static
 base::Optional<ThreadIsolation::JitPageReference>
 ThreadIsolation::TryLookupJitPage(Address addr, size_t size) {
   base::MutexGuard guard(trusted_data_.jit_pages_mutex_);
@@ -341,21 +347,29 @@ void ThreadIsolation::JitPageReference::UnregisterAllocationsExcept(
 
 base::Address ThreadIsolation::JitPageReference::StartOfAllocationAt(
     base::Address inner_pointer) {
+  return AllocationContaining(inner_pointer).first;
+}
+
+std::pair<base::Address, ThreadIsolation::JitAllocation&>
+ThreadIsolation::JitPageReference::AllocationContaining(
+    base::Address inner_pointer) {
   auto it = jit_page_->allocations_.upper_bound(inner_pointer);
   CHECK_NE(it, jit_page_->allocations_.begin());
   it--;
   size_t offset = inner_pointer - it->first;
   CHECK_GT(it->second.Size(), offset);
-  return it->first;
+  return {it->first, it->second};
 }
 
 bool ThreadIsolation::JitPageReference::HasAllocation(base::Address address,
-                                                      size_t size) {
+                                                      size_t size,
+                                                      JitAllocationType type) {
   const auto it = jit_page_->allocations_.find(address);
   if (it == jit_page_->allocations_.end()) {
     return false;
   }
   CHECK_EQ(it->second.Size(), size);
+  CHECK_EQ(it->second.Type(), type);
   return true;
 }
 

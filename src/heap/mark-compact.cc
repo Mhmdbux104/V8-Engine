@@ -1466,7 +1466,7 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
                                                                  size);
         base->heap_->CopyBlock(dst_addr, src_addr, size);
         Tagged<InstructionStream> istream = InstructionStream::cast(dst);
-        istream->Relocate(dst_addr - src_addr);
+        istream->Relocate(writable_allocation, dst_addr - src_addr);
       }
       if (mode != MigrationMode::kFast) {
         base->ExecuteMigrationObservers(dest, src, dst, size);
@@ -4560,14 +4560,15 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     }
   }
 
-  inline void CheckSlotForOldToSharedTyped(MemoryChunk* chunk,
-                                           SlotType slot_type, Address addr) {
+  inline void CheckSlotForOldToSharedTyped(
+      MemoryChunk* chunk, SlotType slot_type, Address addr,
+      ThreadIsolation::WritableJitAllocation& jit_allocation) {
     Tagged<HeapObject> heap_object =
         UpdateTypedSlotHelper::GetTargetObject(chunk->heap(), slot_type, addr);
 
 #if DEBUG
     UpdateTypedSlotHelper::UpdateTypedSlot(
-        chunk->heap(), slot_type, addr,
+        jit_allocation, chunk->heap(), slot_type, addr,
         [heap_object](FullMaybeObjectSlot slot) {
           DCHECK_EQ((*slot).GetHeapObjectAssumeStrong(), heap_object);
           return KEEP_SLOT;
@@ -4704,15 +4705,21 @@ class RememberedSetUpdatingItem : public UpdatingItem {
           CheckAndUpdateOldToNewSlot(slot);
           return KEEP_SLOT;
         };
+    ThreadIsolation::WritableJitPage jit_page = ThreadIsolation::UnlockJitPage(
+        chunk_->area_start(), chunk_->area_size());
     RememberedSet<OLD_TO_NEW>::IterateTyped(
-        chunk_, [this, &check_and_update_old_to_new_slot_fn](SlotType slot_type,
-                                                             Address slot) {
+        chunk_, [this, &check_and_update_old_to_new_slot_fn, &jit_page](
+                    SlotType slot_type, Address slot) {
+          ThreadIsolation::WritableJitAllocation jit_allocation =
+              jit_page.LookupAllocationContaining(slot);
           UpdateTypedSlotHelper::UpdateTypedSlot(
-              heap_, slot_type, slot, check_and_update_old_to_new_slot_fn);
+              jit_allocation, heap_, slot_type, slot,
+              check_and_update_old_to_new_slot_fn);
           // A new space string might have been promoted into the shared heap
           // during GC.
           if (record_old_to_shared_slots_) {
-            CheckSlotForOldToSharedTyped(chunk_, slot_type, slot);
+            CheckSlotForOldToSharedTyped(chunk_, slot_type, slot,
+                                         jit_allocation);
           }
           // Always keep slot since all slots are dropped at once after
           // iteration.
@@ -4727,13 +4734,18 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   void UpdateTypedOldToOldPointers() {
     if (chunk_->typed_slot_set<OLD_TO_OLD, AccessMode::NON_ATOMIC>() == nullptr)
       return;
+    ThreadIsolation::WritableJitPage jit_page = ThreadIsolation::UnlockJitPage(
+        chunk_->area_start(), chunk_->area_size());
     RememberedSet<OLD_TO_OLD>::IterateTyped(
-        chunk_, [this](SlotType slot_type, Address slot) {
+        chunk_, [this, &jit_page](SlotType slot_type, Address slot) {
           // Using UpdateStrongSlot is OK here, because there are no weak
           // typed slots.
           PtrComprCageBase cage_base = heap_->isolate();
+          ThreadIsolation::WritableJitAllocation jit_allocation =
+              jit_page.LookupAllocationContaining(slot);
           SlotCallbackResult result = UpdateTypedSlotHelper::UpdateTypedSlot(
-              heap_, slot_type, slot, [cage_base](FullMaybeObjectSlot slot) {
+              jit_allocation, heap_, slot_type, slot,
+              [cage_base](FullMaybeObjectSlot slot) {
                 UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
                 // Always keep slot since all slots are dropped at once after
                 // iteration.
@@ -4741,7 +4753,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
               });
           // A string might have been promoted into the shared heap during GC.
           if (record_old_to_shared_slots_) {
-            CheckSlotForOldToSharedTyped(chunk_, slot_type, slot);
+            CheckSlotForOldToSharedTyped(chunk_, slot_type, slot,
+                                         jit_allocation);
           }
           return result;
         });
@@ -4923,7 +4936,6 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
 
   while (chunk_iterator.HasNext()) {
     MemoryChunk* chunk = chunk_iterator.Next();
-    CodePageMemoryModificationScope unprotect_code_page(chunk);
 
     const auto slot_count = RememberedSet<OLD_TO_SHARED>::Iterate(
         chunk,
@@ -4935,18 +4947,26 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     if (slot_count == 0 || chunk->InYoungGeneration())
       chunk->ReleaseSlotSet(OLD_TO_SHARED);
 
-    const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
-        chunk, [this](SlotType slot_type, Address slot) {
-          // Using UpdateStrongSlot is OK here, because there are no weak
-          // typed slots.
-          PtrComprCageBase cage_base = heap_->isolate();
-          return UpdateTypedSlotHelper::UpdateTypedSlot(
-              heap_, slot_type, slot, [cage_base](FullMaybeObjectSlot slot) {
-                return UpdateStrongOldToSharedSlot(cage_base, slot);
-              });
-        });
-    if (typed_slot_count == 0 || chunk->InYoungGeneration())
-      chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
+    if (chunk->executable()) {
+      ThreadIsolation::WritableJitPage jit_page =
+          ThreadIsolation::UnlockJitPage(chunk->area_start(),
+                                         chunk->area_size());
+      const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
+          chunk, [this, &jit_page](SlotType slot_type, Address slot) {
+            // Using UpdateStrongSlot is OK here, because there are no
+            // weak typed slots.
+            PtrComprCageBase cage_base = heap_->isolate();
+            ThreadIsolation::WritableJitAllocation jit_allocation =
+                jit_page.LookupAllocationContaining(slot);
+            return UpdateTypedSlotHelper::UpdateTypedSlot(
+                jit_allocation, heap_, slot_type, slot,
+                [cage_base](FullMaybeObjectSlot slot) {
+                  return UpdateStrongOldToSharedSlot(cage_base, slot);
+                });
+          });
+      if (typed_slot_count == 0 || chunk->InYoungGeneration())
+        chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
+    }
   }
 }
 

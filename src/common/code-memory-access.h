@@ -197,6 +197,10 @@ class V8_EXPORT ThreadIsolation {
       MemoryChunk* chunk, const std::vector<Address>& keep);
   static void UnregisterWasmAllocation(Address addr, size_t size);
 
+  class WritableJitPage;
+  // TODO(sroettger): what to name this? LookupJitPage is already taken
+  static WritableJitPage UnlockJitPage(Address addr, size_t size);
+
   // Check for a potential dead lock in case we want to lookup the jit
   // allocation from inside a signal handler.
   static bool CanLookupStartOfJitAllocationAt(Address inner_pointer);
@@ -283,7 +287,10 @@ class V8_EXPORT ThreadIsolation {
                                      const std::vector<base::Address>& addr);
 
     base::Address StartOfAllocationAt(base::Address inner_pointer);
-    bool HasAllocation(base::Address address, size_t size);
+    std::pair<base::Address, JitAllocation&> AllocationContaining(
+        base::Address addr);
+    bool HasAllocation(base::Address address, size_t size,
+                       JitAllocationType type);
 
     bool Empty() const;
     void Shrink(class JitPage* tail);
@@ -307,6 +314,9 @@ class V8_EXPORT ThreadIsolation {
     WritableJitAllocation(const WritableJitAllocation&) = delete;
     WritableJitAllocation& operator=(const WritableJitAllocation&) = delete;
     V8_INLINE ~WritableJitAllocation();
+
+    static V8_INLINE WritableJitAllocation
+    ForNonExecutableMemory(Address addr, size_t size, JitAllocationType type);
 
     // Writes a header slot either as a primitive or as a Tagged value.
     // Important: this function will not trigger a write barrier by itself,
@@ -340,18 +350,38 @@ class V8_EXPORT ThreadIsolation {
     V8_INLINE WritableJitAllocation(Address addr, size_t size,
                                     JitAllocationType type,
                                     JitAllocationSource source);
+    // Used for non-executable memory.
+    V8_INLINE WritableJitAllocation(Address addr, size_t size,
+                                    JitAllocationType type);
 
-    JitPageReference& page_ref() { return page_ref_; }
+    JitPageReference& page_ref() { return page_ref_.value(); }
 
     const Address address_;
     // TODO(sroettger): we can move the memory write scopes into the Write*
     // functions in debug builds. This would allow us to ensure that all writes
     // go through this object.
-    RwxMemoryWriteScope write_scope_;
-    JitPageReference page_ref_;
-    const JitAllocation& allocation_;
+    base::Optional<RwxMemoryWriteScope> write_scope_;
+    base::Optional<JitPageReference> page_ref_;
+    const JitAllocation allocation_;
 
     friend class ThreadIsolation;
+    friend class WritableJitPage;
+  };
+
+  class WritableJitPage {
+   public:
+    WritableJitPage(const WritableJitPage&) = delete;
+    WritableJitPage& operator=(const WritableJitPage&) = delete;
+    V8_INLINE ~WritableJitPage();
+    friend class ThreadIsolation;
+
+    V8_INLINE WritableJitAllocation LookupAllocationContaining(Address addr);
+
+   private:
+    V8_INLINE WritableJitPage(Address addr, size_t size);
+
+    RwxMemoryWriteScope write_scope_;
+    JitPageReference page_ref_;
   };
 
   class WritableJumpTablePair {
