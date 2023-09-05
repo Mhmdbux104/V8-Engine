@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fae735_8e8da276",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-05T17:55:35Z",
+      "side": 1,
+      "message": "Okay i have received a error message now when using the debug build (was using the release build before) \n\n```console\n Fatal error in ../../src/compiler/verifier.cc, line 2043\n# Node #1780:Branch in B244 is not dominated by input@0 #1779:Phi\n```\n\nI did the following:\n\n```c++\ndiff --git a/src/builtins/builtins-collections-gen.cc b/src/builtins/builtins-collections-gen.cc\nindex ec648ed9151..dfa136d0b48 100644\n--- a/src/builtins/builtins-collections-gen.cc\n+++ b/src/builtins/builtins-collections-gen.cc\n@@ -49,7 +49,7 @@ void BaseCollectionsAssembler::AddConstructorEntries(\n     TNode\u003cHeapObject\u003e collection, TNode\u003cObject\u003e initial_entries) {\n   TVARIABLE(BoolT, is_fast_jsarray,\n             IsFastJSArrayWithNoCustomIteration(context, initial_entries));\n-  TVARIABLE(BoolT, is_fast_jsset, Int32FalseConstant());\n+  TNode\u003cBoolT\u003e is_fast_jsset \u003d Int32FalseConstant();\n   Label check_for_fast_jsset(this), start(this);\n   Branch(is_fast_jsarray.value(), \u0026start, \u0026check_for_fast_jsset);\n   BIND(\u0026check_for_fast_jsset);\n@@ -58,7 +58,7 @@ void BaseCollectionsAssembler::AddConstructorEntries(\n   Goto(\u0026start);\n   BIND(\u0026start);\n   TNode\u003cIntPtrT\u003e at_least_space_for \u003d EstimatedInitialSize(\n-      initial_entries, is_fast_jsarray.value(), is_fast_jsset.value());\n+      initial_entries, is_fast_jsarray.value(), is_fast_jsset);\n   Label allocate_table(this, \u0026is_fast_jsarray), exit(this),\n       from_fast_jsarray(this), from_fast_jsset(this),\n       slow_loop(this, Label::kDeferred);\n@@ -74,7 +74,7 @@ void BaseCollectionsAssembler::AddConstructorEntries(\n     GotoIfInitialAddFunctionModified(variant, CAST(native_context), collection,\n                                      \u0026slow_loop);\n     if (variant \u003d\u003d Variant::kSet) {\n-      GotoIf(is_fast_jsset.value(), \u0026from_fast_jsset);\n+      GotoIf(is_fast_jsset, \u0026from_fast_jsset);\n     }\n     Branch(is_fast_jsarray.value(), \u0026from_fast_jsarray, \u0026slow_loop);\n   }\n@@ -512,6 +512,7 @@ TNode\u003cIntPtrT\u003e BaseCollectionsAssembler::EstimatedInitialSize(\n   Goto(\u0026out);\n   BIND(\u0026for_jsset);\n   {\n+    CodeStubAssembler::Print(\"For JSSET\\n\");\n     const TNode\u003cOrderedHashSet\u003e table \u003d\n         TransitionSetOrSetIteratorToOrderedHashSet(state(), initial_entries);\n     TNode\u003cSmi\u003e size_smi \u003d\n```\n\nhave made https://chromium-review.googlesource.com/c/v8/v8/+/4844248 to show this\n\nmaybe reassigning makes an issue?",
+      "parentUuid": "2cce9081_08980764",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99f78ce9_fc9e9e78",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 23
