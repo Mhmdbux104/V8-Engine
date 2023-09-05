@@ -86,6 +86,24 @@
       "parentUuid": "abb14a15_88718cf6",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15d6d9a_52419e64",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T13:44:30Z",
+      "side": 1,
+      "message": "Could you key this by the AST `Variable` rather than the `Register`? Also, what happens if `key` is mutated during the iteration?",
+      "parentUuid": "ab6b8047_63320c69",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f99c8b58_85fcf776",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T13:44:30Z",
+      "side": 1,
+      "message": "please add a bug id for TODOs",
+      "range": {
+        "startLine": 3459,
+        "startChar": 7,
+        "endLine": 3459,
+        "endChar": 11
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fae2e98_6e42699b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T13:44:30Z",
+      "side": 1,
+      "message": "please avoid commented out code in code reviews",
+      "range": {
+        "startLine": 3573,
+        "startChar": 6,
+        "endLine": 3573,
+        "endChar": 8
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb260cc_1ff128e8",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T13:44:30Z",
+      "side": 1,
+      "message": "what if there\u0027s more than one? e.g.\n\n```\nfor (var key in obj) {\n  var a \u003d key;\n  var value \u003d obj[key];\n}\n```",
+      "range": {
+        "startLine": 1723,
+        "startChar": 32,
+        "endLine": 1723,
+        "endChar": 64
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710109e5_96a619de",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T13:44:30Z",
+      "side": 1,
+      "message": "This can be a SmallZoneMap, since we\u0027re unlikely to have many nested for-in. Also, maybe make the key a `Register` to be explicit?",
+      "range": {
+        "startLine": 688,
+        "startChar": 41,
+        "endLine": 688,
+        "endChar": 53
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27de31f7_44285610",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 11
@@ -31,6 +123,24 @@
       "writtenOn": "2023-08-31T09:07:08Z",
       "side": 1,
       "message": "The optimization in Maglev require `current_for_in_state.receiver \u003d\u003d object`. But actually to use the enum cache, we only need `current_for_in_state.receiver.map \u003d\u003d object.map`. This can benefit the example below:\n\n```\n  var obj1 \u003d {a: 1, b: 2};\n  var obj2 \u003d {a: 3, b: 4};\n  for (var key in obj1) {\n    var a \u003d obj1[key]; // use enum cache\n    var b \u003d obj2[key]; // currently can not use enum cache\n  }\n```\n\nMaybe we can collecting feedback in Ignition/Sparkplug to determine whether to emit the map check?",
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f917ac_81894a00",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4957,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T13:44:30Z",
+      "side": 1,
+      "message": "That\u0027s an interesting idea, is this a known pattern?",
+      "parentUuid": "27de31f7_44285610",
       "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
