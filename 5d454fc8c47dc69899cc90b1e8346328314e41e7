@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4374956_98ccdc44",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-05T08:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24522a0_15cda1c3",
+      "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcbebb8d_6af6c7b3",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a04298_e19e694e",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-05T08:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbebb8d_6af6c7b3",
+      "range": {
+        "startLine": 179,
+        "startChar": 52,
+        "endLine": 179,
+        "endChar": 72
+      },
+      "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aafff1f_f2291c4a",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-09-04T09:58:20Z",
       "side": 1,
       "message": "Maybe put the forward declaration to the other forward declarations at the top.",
+      "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ba0d11_b511beb0",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-05T08:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aafff1f_f2291c4a",
       "revId": "5d454fc8c47dc69899cc90b1e8346328314e41e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
