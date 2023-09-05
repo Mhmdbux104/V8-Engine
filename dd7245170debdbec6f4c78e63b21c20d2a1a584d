@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574d5f93_d3a13686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-09-05T18:17:27Z",
+      "side": 1,
+      "message": "Clemens, this is the microbenchmark I showed you earlier. On my machine (x64 high core count workstation) this outputs:\n```\nworkers               8\niterations per worker 10000\ntotal locks/unlocks   80000\ncalls to wait         1800 (2.3% of locks/unlocks)\ncalls to notify       22950 (28.7% of locks/unlocks)\n```\nThat is, yes we do more notifys that waits, but also the wait and notify userspace fastpaths (i.e., waiting only after a short amount of spinning; notifying only if there is a non-zero number of waiters) are effective (otherwise we would get in the order of 100% wait/notifys).\n\nAndreas, FYI.",
+      "revId": "dd7245170debdbec6f4c78e63b21c20d2a1a584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
