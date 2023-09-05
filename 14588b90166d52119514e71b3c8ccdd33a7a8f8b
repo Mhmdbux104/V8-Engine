@@ -39,6 +39,30 @@
       },
       "revId": "14588b90166d52119514e71b3c8ccdd33a7a8f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3074114a_0aa32fa8",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T15:30:34Z",
+      "side": 1,
+      "message": "Done, looking forward to rerunning CQ after this 😭",
+      "parentUuid": "551d8662_127d748e",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "14588b90166d52119514e71b3c8ccdd33a7a8f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
