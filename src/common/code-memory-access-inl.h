@@ -41,8 +41,19 @@ ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
       write_scope_("WritableJitAllocation"),
       page_ref_(ThreadIsolation::LookupJitPage(addr, size)),
       allocation_(source == JitAllocationSource::kRegister
-                      ? page_ref_.RegisterAllocation(addr, size, type)
-                      : page_ref_.LookupAllocation(addr, size, type)) {}
+                      ? page_ref_->RegisterAllocation(addr, size, type)
+                      : page_ref_->LookupAllocation(addr, size, type)) {}
+
+ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
+    Address addr, size_t size, JitAllocationType type)
+    : address_(addr), allocation_(size, type) {}
+
+// static
+ThreadIsolation::WritableJitAllocation
+ThreadIsolation::WritableJitAllocation::ForNonExecutableMemory(
+    Address addr, size_t size, JitAllocationType type) {
+  return WritableJitAllocation(addr, size, type);
+}
 
 ThreadIsolation::WritableJumpTablePair::WritableJumpTablePair(
     Address jump_table_address, size_t jump_table_size,
@@ -113,6 +124,19 @@ void ThreadIsolation::WritableJitAllocation::CopyData(size_t dst_offset,
 void ThreadIsolation::WritableJitAllocation::ClearBytes(size_t offset,
                                                         size_t len) {
   memset(reinterpret_cast<void*>(address_ + offset), 0, len);
+}
+
+ThreadIsolation::WritableJitPage::~WritableJitPage() = default;
+
+ThreadIsolation::WritableJitPage::WritableJitPage(Address addr, size_t size)
+    : write_scope_("WritableJitPage"),
+      page_ref_(ThreadIsolation::LookupJitPage(addr, size)) {}
+
+ThreadIsolation::WritableJitAllocation
+ThreadIsolation::WritableJitPage::LookupAllocationContaining(Address addr) {
+  auto pair = page_ref_.AllocationContaining(addr);
+  return WritableJitAllocation(pair.first, pair.second.Size(),
+                               pair.second.Type());
 }
 
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
