@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc612af1_95371032",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-05T09:39:46Z",
+      "side": 1,
+      "message": "Done. I removed the check in Turbofan and it crashes and the test cases do cover it.\nIt probably still misses another instruction in the turboshaft part. But therefore it will be covered once Turboshaft supports all the instructions.",
+      "parentUuid": "8b6d6959_16563213",
+      "range": {
+        "startLine": 1811,
+        "startChar": 4,
+        "endLine": 1814,
+        "endChar": 38
+      },
+      "revId": "fa94c6e26b4bc68338f2eb9129790f894e9eb5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21dd4e6e_1d6bf1a5",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-04T16:15:48Z",
       "side": 1,
       "message": "nit: Obsolete comment.",
+      "range": {
+        "startLine": 4363,
+        "startChar": 4,
+        "endLine": 4365,
+        "endChar": 80
+      },
+      "revId": "fa94c6e26b4bc68338f2eb9129790f894e9eb5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11413ddb_aceff90a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4365,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-05T09:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21dd4e6e_1d6bf1a5",
       "range": {
         "startLine": 4363,
         "startChar": 4,
