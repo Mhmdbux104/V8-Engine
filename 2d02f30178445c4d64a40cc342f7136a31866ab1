@@ -97,6 +97,30 @@
       },
       "revId": "2d02f30178445c4d64a40cc342f7136a31866ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7016e3_dd9f311c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-09-05T07:09:22Z",
+      "side": 1,
+      "message": "Hi Leszek, It seems that replacing sar with shr may help expose potential opportunities on combining two shift operations in some cases. For example at,\n\ncsa: \n    TNode\u003cUint32T\u003e length_and_hash \u003d LoadAndUntagToWord32BitFieldObjectField(\n        properties, PropertyArray::kLengthAndHashOffset);\n    var_hash \u003d DecodeWord32\u003cPropertyArray::HashField\u003e(length_and_hash);\n    \noriginal:\n 1d473aa:\t8b 52 03             \tmov    0x3(%rdx),%edx\n 1d473ad:\td1 fa                \tsar    %edx\n 1d473af:\tc1 ea 0a             \tshr    $0xa,%edx\n 1d473b2:\t81 e2 ff ff 0f 00    \tand    $0xfffff,%edx\n \nexpected:\n 1d4d3a3:\t8b 52 03             \tmov    0x3(%rdx),%edx\n 1d4d3a6:\tc1 ea 0b             \tshr    $0xb,%edx\n 1d4d3a9:\t81 e2 ff ff 0f 00    \tand    $0xfffff,%edx\n \nModification on CSA and machine operator reducer seems to be needed to implement this optimization. I can draft a change if it is beneficial.",
+      "parentUuid": "a186239b_fee3c00b",
+      "range": {
+        "startLine": 934,
+        "startChar": 18,
+        "endLine": 934,
+        "endChar": 28
+      },
+      "revId": "2d02f30178445c4d64a40cc342f7136a31866ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
