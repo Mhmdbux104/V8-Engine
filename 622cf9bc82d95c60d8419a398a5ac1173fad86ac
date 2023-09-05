@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb451ea_dffa6911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-05T13:24:32Z",
+      "side": 1,
+      "message": "Thanks for the CL, this is really interesting work!\n\nIt would be easier to review if it were split into smaller, more incremental CLs. I would suggest splitting it into four chained CLs:\ni\n  1. Add GetEnumeratedKeyedProperty to interpreter+baseline (treat it as simple GetKeyedProperty in maglev+turbofan)\n  2. Add GetEnumeratedKeyedProperty to maglev+turbofan\n  3+4. Same story for SetEnumeratedKeyedProperty\n  \nAdditionally, it would be great to put these behind a flag, so that we can compare performance more easily -- in particular, two flags, one for emitting `Get/SetEnumeratedKeyedProperty`, and one for the optimisation around TooManyFastProperties, since it\u0027s somewhat independent of the optimisation of field load/store.",
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27de31f7_44285610",
