@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a287e2_ecab54d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-05T10:35:39Z",
+      "side": 1,
+      "message": "As discussed offline, I changed back to `src` now, which seems more consistent.",
+      "parentUuid": "0b5ab09e_6c321f68",
+      "revId": "9b5bf07e5a6e03b0ace39b42e399265d64ea7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "545d18fc_872d8885",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-08-21T15:19:15Z",
       "side": 1,
       "message": "nit: `byte_value`? Same in line 607.",
+      "range": {
+        "startLine": 600,
+        "startChar": 19,
+        "endLine": 600,
+        "endChar": 27
+      },
+      "revId": "9b5bf07e5a6e03b0ace39b42e399265d64ea7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f16e39_e177a61e",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-05T10:35:39Z",
+      "side": 1,
+      "message": "This is obsolete I guess when dropping the rename from `src` to `value`.",
+      "parentUuid": "545d18fc_872d8885",
       "range": {
         "startLine": 600,
         "startChar": 19,
