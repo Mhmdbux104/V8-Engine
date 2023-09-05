@@ -196,6 +196,24 @@
       "parentUuid": "cf02a35b_27e1b648",
       "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e569e14f_e3349f08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-09-05T08:12:08Z",
+      "side": 1,
+      "message": "No at all, just wanted to make sure limit is currently set to two registers, thanks for confirming, will change s390 to two as well.",
+      "parentUuid": "502f919f_8cfc6e54",
+      "revId": "afcc6231a03a446e67fc1752e0f0d4d515057351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
