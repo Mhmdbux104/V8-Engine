@@ -16,6 +16,24 @@
       "message": "Will writes to a \"non-executable JitAllocation\" still need validation? I assume not since that memory is anyway not write protected?\n\nI\u0027m wondering if it\u0027d be nicer to deal with this special case in the caller instead since it feels a little artificial here (we create a JitAllocation that doesn\u0027t actually exist). For example, if the reloc iterator only does one type of write, could it take a `base::Optional\u003cJitallocation\u003e` instead and perform all writes through a helper function that dispatches to the JitAllocation if it exists, and otherwise directly performs them or something like that?",
       "revId": "3235cbacf9079c923f3a9e4d2af2b19639df770c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb87ee52_345c5023",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-06T12:06:50Z",
+      "side": 1,
+      "message": "I was thinking about this, but it seems it would get quite messy on the caller side.\nI.e. all the RelocInfo::set_* functions and the assembler_ doing some of the writes would then need to have conditional branches if the WritableAllocation object is available.\nE.g:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/reloc-info.cc;l\u003d259;drc\u003d064b9a7903b793734b6c03a86ee53a2dc85f0f80\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/assembler-x64-inl.h;l\u003d344;drc\u003deef4762779d05708d5dfc7d5fe4ea16288069a35\n\nThe validation is not needed, but it doesn\u0027t look like a performance critical path and we can always turn it off easily with a separate allocation type.",
+      "parentUuid": "15f0ab88_763c6f57",
+      "revId": "3235cbacf9079c923f3a9e4d2af2b19639df770c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
