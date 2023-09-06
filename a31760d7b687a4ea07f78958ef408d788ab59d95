@@ -16,6 +16,24 @@
       "message": "Could you use this new macro inside `IteratorStep`?",
       "revId": "a31760d7b687a4ea07f78958ef408d788ab59d95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11394e7_bc8c37af",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-06T23:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a409eeec_d3531abe",
+      "revId": "a31760d7b687a4ea07f78958ef408d788ab59d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
