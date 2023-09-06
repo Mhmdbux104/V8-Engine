@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32266435_8e795228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-06T12:30:20Z",
+      "side": 1,
+      "message": "Adressed comments and continued the discussion on the non-resolved comments.\n@tebbi@chromium.org: Please help me resolve the remaining two issues. Thanks a lot for your thorough review!",
+      "revId": "8ac1d3800f57e2490614d98b76ff2a53e7546136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9bda7d_7c18c738",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-06T12:30:20Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "f04fd4ba_f57a25ed",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "revId": "67fdd4d16faca8189f2b78ad50248545477d1d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feb46b63_bfafd635",
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0f19224_d94f206b",
+        "filename": "src/compiler/turboshaft/wasm-optimize-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-06T12:30:20Z",
+      "side": 1,
+      "message": "As of now, this is not the case (also not in Turbofan).\nI\u0027m not so sure if that\u0027s a guarantee, like there isn\u0027t a good reason why we couldn\u0027t have a high-level `ArrayNew` instruction or something similar.\n\nWould there be a way to look-up the origin in `REDUCE(Allocate)` in the memory-optimization-reducer.h` and assert that the origin of the node is an `Allocate` in the input graph as well / that any allocation was visited in the analyze?",
+      "parentUuid": "f9e8d939_f9a4943c",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "67fdd4d16faca8189f2b78ad50248545477d1d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d419646d_8bc56f0a",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 2
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "I think we should use normal load/store ops with immutable annotations and better load elimination. Adding `ArrayLengthOp` was probably unnecessary.",
       "parentUuid": "d419646d_8bc56f0a",
+      "range": {
+        "startLine": 4336,
+        "startChar": 4,
+        "endLine": 4336,
+        "endChar": 73
+      },
+      "revId": "67fdd4d16faca8189f2b78ad50248545477d1d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ea422d_a96d8102",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4336,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-06T12:30:20Z",
+      "side": 1,
+      "message": "Resolved, thanks for clarifying. I guess, we\u0027ll revisit `ArrayLengthOp` and similar statements when trying to get the load elimination working with wasm.",
+      "parentUuid": "d58fd395_1d0606d4",
       "range": {
         "startLine": 4336,
         "startChar": 4,
