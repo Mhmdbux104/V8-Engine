@@ -51,6 +51,24 @@
       "parentUuid": "1cb5e8b4_0e60373e",
       "revId": "c96a007b6cc8a1847d8e0c4eec04fb584d712855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89f7331_1c1b89bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-06T08:14:28Z",
+      "side": 1,
+      "message": "Without committer permissions (https://v8.dev/docs/become-committer) you cannot submit the CL yourself, therefore please let us know when you want us to submit for you (here and in all other CLs too). I\u0027m submitting this one now.",
+      "parentUuid": "cce1881f_8d295eae",
+      "revId": "c96a007b6cc8a1847d8e0c4eec04fb584d712855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
