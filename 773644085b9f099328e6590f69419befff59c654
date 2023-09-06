@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89d2d32_cf301080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-06T13:02:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "773644085b9f099328e6590f69419befff59c654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d666be_b7f635e7",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-06T13:02:34Z",
+      "side": 1,
+      "message": "nit: RelocInfoT",
+      "revId": "773644085b9f099328e6590f69419befff59c654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5049ed25_d3cd5757",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-06T13:02:34Z",
+      "side": 1,
+      "message": "Please comment these ctors as well.",
+      "revId": "773644085b9f099328e6590f69419befff59c654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
