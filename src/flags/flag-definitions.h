@@ -2181,8 +2181,6 @@ DEFINE_BOOL(correctness_fuzzer_suppressions, false,
             "fuzzing: Abort program when the stack overflows or a string "
             "exceeds maximum length (as opposed to throwing RangeError). "
             "Use a fixed suppression string for error messages.")
-DEFINE_BOOL(rehash_snapshot, true,
-            "rehash strings from the snapshot to override the baked-in seed")
 DEFINE_UINT64(hash_seed, 0,
               "Fixed seed to use to hash property keys (0 means random)"
               "(with snapshots this option cannot override the baked-in seed)")
@@ -2202,6 +2200,15 @@ DEFINE_BOOL(adjust_os_scheduling_parameters, true,
             "adjust OS specific scheduling params for the isolate")
 DEFINE_BOOL(experimental_flush_embedded_blob_icache, true,
             "Used in an experiment to evaluate icache flushing on certain CPUs")
+
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
+DEFINE_BOOL(rehash_snapshot, true,
+            "rehash strings from the snapshot to override the baked-in seed")
+#else
+DEFINE_BOOL_READONLY(
+    rehash_snapshot, false,
+    "rehash strings from the snapshot to override the baked-in seed")
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
 // Flags for short builtin calls feature
 #if V8_SHORT_BUILTIN_CALLS

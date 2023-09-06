@@ -421,6 +421,11 @@ declare_args() {
   # Whether custom embedder snapshots may extend (= allocate new objects in)
   # ReadOnlySpace.
   v8_enable_extensible_ro_snapshot = true
+
+  # Whether snapshot rehashing functionality is exposed via the
+  # --rehash-snapshot flag. If true, the flag is writable and defaults to true.
+  # If false, the flag is read-only `false`.
+  v8_enable_snapshot_rehashing = false
 }
 
 # Derived defaults.
@@ -1220,6 +1225,9 @@ config("features") {
   }
   if (v8_enable_extensible_ro_snapshot) {
     defines += [ "V8_ENABLE_EXTENSIBLE_RO_SNAPSHOT" ]
+  }
+  if (v8_enable_snapshot_rehashing) {
+    defines += [ "V8_ENABLE_SNAPSHOT_REHASHING" ]
   }
 }
 
