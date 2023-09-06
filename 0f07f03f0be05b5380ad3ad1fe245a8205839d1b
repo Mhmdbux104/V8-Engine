@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f00884_8fd21b9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-06T10:20:38Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. Any concerns about adding the Operator properties?",
+      "revId": "0f07f03f0be05b5380ad3ad1fe245a8205839d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
