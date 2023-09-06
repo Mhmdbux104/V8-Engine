@@ -7092,10 +7092,7 @@ struct Simd128LaneMemoryOp : FixedArityOperationT<3, Simd128LaneMemoryOp> {
   OpIndex index() const { return input(1); }
   OpIndex value() const { return input(2); }
 
-  void Validate(const Graph& graph) {
-    DCHECK(kind ==
-           any_of(Kind::RawAligned(), Kind::RawUnaligned(), Kind::Protected()));
-  }
+  void Validate(const Graph& graph) { DCHECK(!kind.tagged_base); }
 
   auto options() const {
     return std::tuple{mode, kind, lane_kind, lane, offset};
@@ -7168,10 +7165,7 @@ struct Simd128LoadTransformOp
   OpIndex base() const { return input(0); }
   OpIndex index() const { return input(1); }
 
-  void Validate(const Graph& graph) {
-    DCHECK(load_kind == any_of(LoadKind::RawAligned(), LoadKind::RawUnaligned(),
-                               LoadKind::Protected()));
-  }
+  void Validate(const Graph& graph) { DCHECK(!load_kind.tagged_base); }
 
   auto options() const { return std::tuple{load_kind, transform_kind, offset}; }
   void PrintOptions(std::ostream& os) const;
