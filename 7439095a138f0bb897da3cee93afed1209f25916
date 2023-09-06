@@ -16,6 +16,23 @@
       "message": "A small quality-of-life improvement. PTAL.",
       "revId": "7439095a138f0bb897da3cee93afed1209f25916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e23180d_8259bf1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-06T17:34:52Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "7439095a138f0bb897da3cee93afed1209f25916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
