@@ -34,6 +34,24 @@
       "parentUuid": "ca152885_754dfd5f",
       "revId": "ac4523fea5472c86e6dfa55a8e1643f94a1f102c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731cfff1_a9bfcc6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-06T13:41:57Z",
+      "side": 1,
+      "message": "The CI builder builds v8_clusterfuzz - I think this one should do the same. It might otherwise fail on some other targets.",
+      "parentUuid": "dc71f632_58dac4d3",
+      "revId": "ac4523fea5472c86e6dfa55a8e1643f94a1f102c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
