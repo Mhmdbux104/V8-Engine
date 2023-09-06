@@ -2750,6 +2750,7 @@ DEFINE_NEG_IMPLICATION(single_threaded, parallel_compile_tasks_for_lazy)
 DEFINE_NEG_IMPLICATION(single_threaded, maglev_deopt_data_on_background)
 DEFINE_NEG_IMPLICATION(single_threaded, maglev_build_code_on_background)
 #endif  // V8_ENABLE_MAGLEV
+DEFINE_NEG_IMPLICATION(single_threaded, experimental_wasm_pgo_to_file)
 
 //
 // Parallel and concurrent GC (Orinoco) related flags.
