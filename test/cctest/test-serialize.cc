@@ -4220,6 +4220,7 @@ UNINITIALIZED_TEST(SnapshotCreatorIncludeGlobalProxy) {
   FreeCurrentEmbeddedBlob();
 }
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ReinitializeHashSeedJSCollectionRehashable) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4274,7 +4275,9 @@ UNINITIALIZED_TEST(ReinitializeHashSeedJSCollectionRehashable) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ReinitializeHashSeedRehashable) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4347,7 +4350,9 @@ UNINITIALIZED_TEST(ReinitializeHashSeedRehashable) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassFields) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4428,7 +4433,9 @@ UNINITIALIZED_TEST(ClassFields) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassFieldsReferencePrivateInInitializer) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4483,7 +4490,9 @@ UNINITIALIZED_TEST(ClassFieldsReferencePrivateInInitializer) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassFieldsReferenceClassVariable) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4534,7 +4543,9 @@ UNINITIALIZED_TEST(ClassFieldsReferenceClassVariable) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassFieldsNested) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4595,7 +4606,9 @@ UNINITIALIZED_TEST(ClassFieldsNested) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassPrivateMethods) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4669,7 +4682,9 @@ UNINITIALIZED_TEST(ClassPrivateMethods) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassFieldsWithInheritance) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4764,7 +4779,9 @@ UNINITIALIZED_TEST(ClassFieldsWithInheritance) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassFieldsRecalcPrivateNames) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4826,7 +4843,9 @@ UNINITIALIZED_TEST(ClassFieldsRecalcPrivateNames) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ClassFieldsWithBindings) {
   DisableAlwaysOpt();
   i::v8_flags.rehash_snapshot = true;
@@ -4931,6 +4950,7 @@ UNINITIALIZED_TEST(ClassFieldsWithBindings) {
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
 void CheckSFIsAreWeak(WeakFixedArray sfis, Isolate* isolate) {
   CHECK_GT(sfis->length(), 0);

@@ -6460,6 +6460,7 @@ HEAP_TEST(MarkCompactEpochCounter) {
   CHECK_EQ(epoch2, epoch3);
 }
 
+#ifdef V8_ENABLE_SNAPSHOT_REHASHING
 UNINITIALIZED_TEST(ReinitializeStringHashSeed) {
   // Enable rehashing and create an isolate and context.
   i::v8_flags.rehash_snapshot = true;
@@ -6480,6 +6481,7 @@ UNINITIALIZED_TEST(ReinitializeStringHashSeed) {
     isolate->Dispose();
   }
 }
+#endif  // V8_ENABLE_SNAPSHOT_REHASHING
 
 const int kHeapLimit = 100 * MB;
 Isolate* oom_isolate = nullptr;
