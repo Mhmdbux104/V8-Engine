@@ -58,8 +58,7 @@ class FutexWaitList {
     // For updating head & tail once we've iterated all nodes.
     FutexWaitListNode* new_head = nullptr;
     FutexWaitListNode* new_tail = nullptr;
-    auto node = *head;
-    while (node != nullptr) {
+    for (FutexWaitListNode* node = *head; node;) {
       if (node->isolate_for_async_waiters_ == isolate) {
         node->timeout_task_id_ = CancelableTaskManager::kInvalidTaskId;
         node = DeleteAsyncWaiterNode(node);
@@ -103,7 +102,7 @@ class FutexWaitList {
 
   // Location inside a shared buffer -> linked list of Nodes waiting on that
   // location.
-  std::map<int8_t*, HeadAndTail> location_lists_;
+  std::map<void*, HeadAndTail> location_lists_;
 
   // Isolate* -> linked list of Nodes which are waiting for their Promises to
   // be resolved.
@@ -112,8 +111,24 @@ class FutexWaitList {
 
 namespace {
 
-// {GetWaitList} returns the lazily initialized global wait list.
-DEFINE_LAZY_LEAKY_OBJECT_GETTER(FutexWaitList, GetWaitList)
+// We keep 31 wait lists, each protected by a separate mutex, to avoid
+// sequentializing all wait and notify operations across all threads.
+struct ShardedFutexWaitLists {
+  static constexpr size_t kNumWaitLists = 31;
+  FutexWaitList wait_lists[kNumWaitLists];
+
+  FutexWaitList* get_wait_list(void* wait_location) {
+    size_t wait_location_hash = std::hash<void*>{}(wait_location);
+    return &wait_lists[wait_location_hash % kNumWaitLists];
+  }
+};
+
+DEFINE_LAZY_LEAKY_OBJECT_GETTER(ShardedFutexWaitLists, GetSharededWaitLists)
+
+// Returns the global wait list for the given wait location.
+FutexWaitList* GetWaitList(void* wait_location) {
+  return GetSharededWaitLists()->get_wait_list(wait_location);
+}
 
 }  // namespace
 
@@ -138,7 +153,7 @@ void FutexWaitListNode::NotifyWake() {
   // variable. The mutex will not be locked if FutexEmulation::Wait hasn't
   // locked it yet. In that case, we set the interrupted_
   // flag to true, which will be tested after the mutex locked by a future wait.
-  FutexWaitList* wait_list = GetWaitList();
+  FutexWaitList* wait_list = GetWaitList(wait_location_);
   NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
 
   // if not waiting, this will not have any effect.
@@ -177,7 +192,7 @@ class AsyncWaiterTimeoutTask : public CancelableTask {
 void FutexEmulation::NotifyAsyncWaiter(FutexWaitListNode* node) {
   // This function can run in any thread.
 
-  FutexWaitList* wait_list = GetWaitList();
+  FutexWaitList* wait_list = GetWaitList(node->wait_location_);
   wait_list->mutex()->AssertHeld();
 
   // Nullify the timeout time; this distinguishes timed out waiters from
@@ -256,12 +271,13 @@ void AtomicsWaitWakeHandle::Wake() {
   // itself would likely just add unnecessary complexity..
   // The split lock by itself isn’t an issue, as long as the caller properly
   // synchronizes this with the closing `AtomicsWaitCallback`.
-  FutexWaitList* wait_list = GetWaitList();
+  FutexWaitListNode* node = isolate_->futex_wait_list_node();
+  FutexWaitList* wait_list = GetWaitList(node->wait_location());
   {
     NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
     stopped_ = true;
   }
-  isolate_->futex_wait_list_node()->NotifyWake();
+  node->NotifyWake();
 }
 
 enum WaitReturnValue : int { kOk = 0, kNotEqualValue = 1, kTimedOut = 2 };
@@ -396,19 +412,18 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
   Handle<Object> result;
   AtomicsWaitEvent callback_result = AtomicsWaitEvent::kWokenUp;
 
-  FutexWaitList* wait_list = GetWaitList();
+  std::shared_ptr<BackingStore> backing_store = array_buffer->GetBackingStore();
+  DCHECK_NOT_NULL(backing_store);
+  void* wait_location =
+      FutexWaitList::ToWaitLocation(backing_store.get(), addr);
+  FutexWaitList* wait_list = GetWaitList(wait_location);
 
   do {  // Not really a loop, just makes it easier to break out early.
     NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
 
-    std::shared_ptr<BackingStore> backing_store =
-        array_buffer->GetBackingStore();
-    DCHECK(backing_store);
     FutexWaitListNode* node = isolate->futex_wait_list_node();
     node->backing_store_ = backing_store;
     node->wait_addr_ = addr;
-    auto wait_location =
-        FutexWaitList::ToWaitLocation(backing_store.get(), addr);
     node->wait_location_ = wait_location;
     node->waiting_ = true;
 
@@ -561,17 +576,17 @@ Tagged<Object> FutexEmulation::WaitAsync(Isolate* isolate,
 
   enum class ResultKind { kNotEqual, kTimedOut, kAsync };
   ResultKind result_kind;
-  FutexWaitList* wait_list = GetWaitList();
+  std::shared_ptr<BackingStore> backing_store = array_buffer->GetBackingStore();
+
+  void* wait_location =
+      FutexWaitList::ToWaitLocation(backing_store.get(), addr);
+  FutexWaitList* wait_list = GetWaitList(wait_location);
   {
     // 16. Perform EnterCriticalSection(WL).
     NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
 
-    std::shared_ptr<BackingStore> backing_store =
-        array_buffer->GetBackingStore();
-
     // 17. Let w be ! AtomicLoad(typedArray, i).
-    std::atomic<T>* p = reinterpret_cast<std::atomic<T>*>(
-        static_cast<int8_t*>(backing_store->buffer_start()) + addr);
+    std::atomic<T>* p = reinterpret_cast<std::atomic<T>*>(wait_location);
     T loaded_value = p->load();
 #if defined(V8_TARGET_BIG_ENDIAN)
     // If loading a Wasm value, it needs to be reversed on Big Endian platforms.
@@ -677,9 +692,10 @@ Tagged<Object> FutexEmulation::Wake(Handle<JSArrayBuffer> array_buffer,
 
   int waiters_woken = 0;
   std::shared_ptr<BackingStore> backing_store = array_buffer->GetBackingStore();
-  auto wait_location = FutexWaitList::ToWaitLocation(backing_store.get(), addr);
+  void* wait_location =
+      FutexWaitList::ToWaitLocation(backing_store.get(), addr);
 
-  FutexWaitList* wait_list = GetWaitList();
+  FutexWaitList* wait_list = GetWaitList(wait_location);
   NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
 
   auto& location_lists = wait_list->location_lists_;
@@ -839,35 +855,37 @@ void FutexEmulation::ResolveAsyncWaiterPromise(FutexWaitListNode* node) {
 
 void FutexEmulation::ResolveAsyncWaiterPromises(Isolate* isolate) {
   // This function must run in the main thread of isolate.
-
-  FutexWaitList* wait_list = GetWaitList();
-  FutexWaitListNode* node;
-  {
-    NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
-
-    auto& isolate_map = wait_list->isolate_promises_to_resolve_;
-    auto it = isolate_map.find(isolate);
-    DCHECK_NE(isolate_map.end(), it);
-
-    node = it->second.head;
-    isolate_map.erase(it);
-  }
-
-  // The list of nodes starting from "node" are no longer on any list, so it's
-  // ok to iterate them without holding the mutex. We also need to not hold the
-  // mutex while calling CleanupAsyncWaiterPromise, since it may allocate
-  // memory.
   HandleScope handle_scope(isolate);
-  while (node) {
-    DCHECK_EQ(isolate, node->isolate_for_async_waiters_);
-    DCHECK(!node->waiting_);
-    ResolveAsyncWaiterPromise(node);
-    CleanupAsyncWaiterPromise(node);
-    // We've already tried to cancel the timeout task for the node; since we're
-    // now in the same thread the timeout task is supposed to run, we know the
-    // timeout task will never happen, and it's safe to delete the node here.
-    DCHECK_EQ(CancelableTaskManager::kInvalidTaskId, node->timeout_task_id_);
-    node = FutexWaitList::DeleteAsyncWaiterNode(node);
+
+  for (FutexWaitList& wait_list : GetSharededWaitLists()->wait_lists) {
+    FutexWaitListNode* node;
+    {
+      NoGarbageCollectionMutexGuard lock_guard(wait_list.mutex());
+
+      auto& isolate_map = wait_list.isolate_promises_to_resolve_;
+      auto it = isolate_map.find(isolate);
+      if (it == isolate_map.end()) continue;
+
+      node = it->second.head;
+      isolate_map.erase(it);
+    }
+
+    // The list of nodes starting from "node" are no longer on any list, so it's
+    // ok to iterate them without holding the mutex. We also need to not hold
+    // the mutex while calling CleanupAsyncWaiterPromise, since it may allocate
+    // memory.
+    while (node) {
+      DCHECK_EQ(isolate, node->isolate_for_async_waiters_);
+      DCHECK(!node->waiting_);
+      ResolveAsyncWaiterPromise(node);
+      CleanupAsyncWaiterPromise(node);
+      // We've already tried to cancel the timeout task for the node; since
+      // we're now in the same thread the timeout task is supposed to run, we
+      // know the timeout task will never happen, and it's safe to delete the
+      // node here.
+      DCHECK_EQ(CancelableTaskManager::kInvalidTaskId, node->timeout_task_id_);
+      node = FutexWaitList::DeleteAsyncWaiterNode(node);
+    }
   }
 }
 
@@ -875,7 +893,7 @@ void FutexEmulation::HandleAsyncWaiterTimeout(FutexWaitListNode* node) {
   // This function must run in the main thread of node's Isolate.
   DCHECK(node->IsAsync());
 
-  FutexWaitList* wait_list = GetWaitList();
+  FutexWaitList* wait_list = GetWaitList(node->wait_location());
 
   {
     NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
@@ -899,119 +917,119 @@ void FutexEmulation::HandleAsyncWaiterTimeout(FutexWaitListNode* node) {
 }
 
 void FutexEmulation::IsolateDeinit(Isolate* isolate) {
-  FutexWaitList* wait_list = GetWaitList();
-  NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
+  for (FutexWaitList& wait_list : GetSharededWaitLists()->wait_lists) {
+    NoGarbageCollectionMutexGuard lock_guard(wait_list.mutex());
 
-  // Iterate all locations to find nodes belonging to "isolate" and delete them.
-  // The Isolate is going away; don't bother cleaning up the Promises in the
-  // NativeContext. Also we don't need to cancel the timeout tasks, since they
-  // will be cancelled by Isolate::Deinit.
-  {
-    auto& location_lists = wait_list->location_lists_;
-    auto it = location_lists.begin();
-    while (it != location_lists.end()) {
-      FutexWaitListNode*& head = it->second.head;
-      FutexWaitListNode*& tail = it->second.tail;
-      FutexWaitList::DeleteNodesForIsolate(isolate, &head, &tail);
-      // head and tail are either both nullptr or both non-nullptr.
-      DCHECK_EQ(head == nullptr, tail == nullptr);
-      if (head == nullptr) {
-        location_lists.erase(it++);
-      } else {
-        ++it;
+    // Iterate all locations to find nodes belonging to "isolate" and delete
+    // them. The Isolate is going away; don't bother cleaning up the Promises in
+    // the NativeContext. Also we don't need to cancel the timeout tasks, since
+    // they will be cancelled by Isolate::Deinit.
+    {
+      auto& location_lists = wait_list.location_lists_;
+      auto it = location_lists.begin();
+      while (it != location_lists.end()) {
+        FutexWaitListNode*& head = it->second.head;
+        FutexWaitListNode*& tail = it->second.tail;
+        FutexWaitList::DeleteNodesForIsolate(isolate, &head, &tail);
+        // head and tail are either both nullptr or both non-nullptr.
+        DCHECK_EQ(head == nullptr, tail == nullptr);
+        if (head == nullptr) {
+          location_lists.erase(it++);
+        } else {
+          ++it;
+        }
       }
     }
-  }
 
-  {
-    auto& isolate_map = wait_list->isolate_promises_to_resolve_;
-    auto it = isolate_map.find(isolate);
-    if (it != isolate_map.end()) {
-      auto node = it->second.head;
-      while (node) {
-        DCHECK_EQ(isolate, node->isolate_for_async_waiters_);
-        node->timeout_task_id_ = CancelableTaskManager::kInvalidTaskId;
-        node = FutexWaitList::DeleteAsyncWaiterNode(node);
+    {
+      auto& isolate_map = wait_list.isolate_promises_to_resolve_;
+      auto it = isolate_map.find(isolate);
+      if (it != isolate_map.end()) {
+        auto node = it->second.head;
+        while (node) {
+          DCHECK_EQ(isolate, node->isolate_for_async_waiters_);
+          node->timeout_task_id_ = CancelableTaskManager::kInvalidTaskId;
+          node = FutexWaitList::DeleteAsyncWaiterNode(node);
+        }
+        isolate_map.erase(it);
       }
-      isolate_map.erase(it);
     }
-  }
 
-  wait_list->Verify();
+    wait_list.Verify();
+  }
 }
 
 Tagged<Object> FutexEmulation::NumWaitersForTesting(
     Handle<JSArrayBuffer> array_buffer, size_t addr) {
   DCHECK_LT(addr, array_buffer->GetByteLength());
   std::shared_ptr<BackingStore> backing_store = array_buffer->GetBackingStore();
+  void* wait_location =
+      FutexWaitList::ToWaitLocation(backing_store.get(), addr);
 
-  FutexWaitList* wait_list = GetWaitList();
+  FutexWaitList* wait_list = GetWaitList(wait_location);
   NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
 
-  auto wait_location = FutexWaitList::ToWaitLocation(backing_store.get(), addr);
   auto& location_lists = wait_list->location_lists_;
   auto it = location_lists.find(wait_location);
   if (it == location_lists.end()) {
     return Smi::zero();
   }
-  int waiters = 0;
-  FutexWaitListNode* node = it->second.head;
-  while (node != nullptr) {
+  int num_waiters = 0;
+  for (FutexWaitListNode* node = it->second.head; node; node = node->next_) {
     std::shared_ptr<BackingStore> node_backing_store =
         node->backing_store_.lock();
     if (backing_store.get() == node_backing_store.get() && node->waiting_) {
-      waiters++;
+      num_waiters++;
     }
-
-    node = node->next_;
   }
 
-  return Smi::FromInt(waiters);
+  return Smi::FromInt(num_waiters);
 }
 
 Tagged<Object> FutexEmulation::NumAsyncWaitersForTesting(Isolate* isolate) {
-  FutexWaitList* wait_list = GetWaitList();
-  NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
+  int num_waiters = 0;
+  for (FutexWaitList& wait_list : GetSharededWaitLists()->wait_lists) {
+    NoGarbageCollectionMutexGuard lock_guard(wait_list.mutex());
 
-  int waiters = 0;
-  for (const auto& it : wait_list->location_lists_) {
-    FutexWaitListNode* node = it.second.head;
-    while (node != nullptr) {
-      if (node->isolate_for_async_waiters_ == isolate && node->waiting_) {
-        waiters++;
+    for (const auto& [addr, head_and_tail] : wait_list.location_lists_) {
+      for (FutexWaitListNode* node = head_and_tail.head; node;
+           node = node->next_) {
+        if (node->isolate_for_async_waiters_ == isolate && node->waiting_) {
+          num_waiters++;
+        }
       }
-      node = node->next_;
     }
   }
 
-  return Smi::FromInt(waiters);
+  return Smi::FromInt(num_waiters);
 }
 
 Tagged<Object> FutexEmulation::NumUnresolvedAsyncPromisesForTesting(
     Handle<JSArrayBuffer> array_buffer, size_t addr) {
   DCHECK_LT(addr, array_buffer->GetByteLength());
   std::shared_ptr<BackingStore> backing_store = array_buffer->GetBackingStore();
+  void* wait_location =
+      FutexWaitList::ToWaitLocation(backing_store.get(), addr);
 
-  FutexWaitList* wait_list = GetWaitList();
+  FutexWaitList* wait_list = GetWaitList(wait_location);
   NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
 
-  int waiters = 0;
+  int num_waiters = 0;
   auto& isolate_map = wait_list->isolate_promises_to_resolve_;
-  for (const auto& it : isolate_map) {
-    FutexWaitListNode* node = it.second.head;
-    while (node != nullptr) {
+  for (const auto& [unused_isolate, head_and_tail] : isolate_map) {
+    for (FutexWaitListNode* node = head_and_tail.head; node;
+         node = node->next_) {
       std::shared_ptr<BackingStore> node_backing_store =
           node->backing_store_.lock();
       if (backing_store.get() == node_backing_store.get() &&
           addr == node->wait_addr_ && !node->waiting_) {
-        waiters++;
+        DCHECK_EQ(node->wait_location(), wait_location);
+        ++num_waiters;
       }
-
-      node = node->next_;
     }
   }
 
-  return Smi::FromInt(waiters);
+  return Smi::FromInt(num_waiters);
 }
 
 void FutexWaitList::VerifyNode(FutexWaitListNode* node, FutexWaitListNode* head,
@@ -1040,20 +1058,18 @@ void FutexWaitList::VerifyNode(FutexWaitListNode* node, FutexWaitListNode* head,
 
 void FutexWaitList::Verify() {
 #ifdef DEBUG
-  for (const auto& it : location_lists_) {
-    FutexWaitListNode* node = it.second.head;
-    while (node != nullptr) {
-      VerifyNode(node, it.second.head, it.second.tail);
-      node = node->next_;
+  for (const auto& [addr, head_and_tail] : location_lists_) {
+    for (FutexWaitListNode* node = head_and_tail.head; node;
+         node = node->next_) {
+      VerifyNode(node, head_and_tail.head, head_and_tail.tail);
     }
   }
 
-  for (const auto& it : isolate_promises_to_resolve_) {
-    auto node = it.second.head;
-    while (node != nullptr) {
-      VerifyNode(node, it.second.head, it.second.tail);
-      DCHECK_EQ(it.first, node->isolate_for_async_waiters_);
-      node = node->next_;
+  for (const auto& [isolate, head_and_tail] : isolate_promises_to_resolve_) {
+    for (FutexWaitListNode* node = head_and_tail.head; node;
+         node = node->next_) {
+      VerifyNode(node, head_and_tail.head, head_and_tail.tail);
+      DCHECK_EQ(isolate, node->isolate_for_async_waiters_);
     }
   }
 #endif  // DEBUG
@@ -1061,12 +1077,8 @@ void FutexWaitList::Verify() {
 
 bool FutexWaitList::NodeIsOnList(FutexWaitListNode* node,
                                  FutexWaitListNode* head) {
-  auto n = head;
-  while (n != nullptr) {
-    if (n == node) {
-      return true;
-    }
-    n = n->next_;
+  for (; head != nullptr; head = head->next_) {
+    if (head == node) return true;
   }
   return false;
 }

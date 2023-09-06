@@ -71,6 +71,8 @@ class FutexWaitListNode {
   // Returns false if the cancelling failed, true otherwise.
   bool CancelTimeoutTask();
 
+  void* wait_location() const { return wait_location_; }
+
   class V8_NODISCARD ResetWaitingOnScopeExit {
    public:
     explicit ResetWaitingOnScopeExit(FutexWaitListNode* node) : node_(node) {}
@@ -107,7 +109,7 @@ class FutexWaitListNode {
   // wait location, since they are stored in per-location lists, and to remove
   // the node, we need to be able to find the list it's on (to be able to
   // update the head and tail of the list).
-  int8_t* wait_location_ = nullptr;
+  void* wait_location_ = nullptr;
 
   // waiting_ and interrupted_ are protected by FutexEmulationGlobalState::mutex
   // if this node is currently contained in FutexEmulationGlobalState::wait_list
