@@ -16,6 +16,24 @@
       "message": "One thing I\u0027m not sure about is the compile target. Does the CI bot have a specific target that we should use in the default target list?",
       "revId": "ac4523fea5472c86e6dfa55a8e1643f94a1f102c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc71f632_58dac4d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-06T13:40:43Z",
+      "side": 1,
+      "message": "Did you see this comment? Shouldn\u0027t have resolved it...",
+      "parentUuid": "ca152885_754dfd5f",
+      "revId": "ac4523fea5472c86e6dfa55a8e1643f94a1f102c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
