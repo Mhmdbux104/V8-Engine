@@ -1737,6 +1737,10 @@ class AssemblerOpInterface {
                                           offset);
   }
 
+  OpIndex MemoryBarrier(AtomicMemoryOrder memory_order) {
+    return stack().ReduceMemoryBarrier(memory_order);
+  }
+
   OpIndex Load(OpIndex base, OpIndex index, LoadOp::Kind kind,
                MemoryRepresentation loaded_rep,
                RegisterRepresentation result_rep, int32_t offset = 0,
