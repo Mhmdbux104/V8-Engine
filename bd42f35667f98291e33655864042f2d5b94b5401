@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37333b5_f1c4d008",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-06T08:28:27Z",
+      "side": 1,
+      "message": "can you expand on why this is a build-time flag rather than a changed default value?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "bd42f35667f98291e33655864042f2d5b94b5401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "371dd65e_349b69e1",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-09-06T06:28:13Z",
       "side": 1,
       "message": "Hi Leszek, ptal. Joyee fyi - Node.js will have to set this new gn flag to keep rehashing. I\u0027ll open a bug on github once it looks good on our side.",
+      "revId": "bd42f35667f98291e33655864042f2d5b94b5401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7f6944_aaba793b",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-06T08:28:27Z",
+      "side": 1,
+      "message": "should we add a bot to our infra that sets this to true, to keep that path well tested?",
+      "range": {
+        "startLine": 428,
+        "startChar": 2,
+        "endLine": 428,
+        "endChar": 30
+      },
       "revId": "bd42f35667f98291e33655864042f2d5b94b5401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
