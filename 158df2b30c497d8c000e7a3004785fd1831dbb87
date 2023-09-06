@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d554254f_7a2175ac",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-09-06T12:03:06Z",
+      "side": 1,
+      "message": "I guess it would be good to always load-eliminate this address load?",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 156,
+        "endChar": 76
+      },
+      "revId": "158df2b30c497d8c000e7a3004785fd1831dbb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2047fcaa_1adf9918",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-09-06T12:03:06Z",
+      "side": 1,
+      "message": "How about putting this into a helper function?",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 5
+      },
+      "revId": "158df2b30c497d8c000e7a3004785fd1831dbb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f994f30d_c48f1d34",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-09-06T12:03:06Z",
+      "side": 1,
+      "message": "I guess we should mark them as unlikely?",
+      "range": {
+        "startLine": 253,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 38
+      },
+      "revId": "158df2b30c497d8c000e7a3004785fd1831dbb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
