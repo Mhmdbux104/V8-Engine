@@ -432,7 +432,8 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   V8_INLINE void AddScopeSample(Scope::ScopeId id, base::TimeDelta duration);
 
-  void RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode);
+  void RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode,
+                                base::TimeTicks time);
 
   void RecordEmbedderSpeed(size_t bytes, double duration);
 

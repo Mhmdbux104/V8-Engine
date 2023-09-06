@@ -372,6 +372,13 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
 
   heap_->UpdateTotalGCTime(duration);
 
+  if (current_.type == Event::Type::INCREMENTAL_MARK_COMPACTOR) {
+    incremental_walltime_duration =
+        current_.end_time - incremental_marking_start_time_;
+    heap_->isolate()->counters()->incremental_marking_time()->AddSample(
+        TruncateToMs(incremental_marking_time));
+  }
+
   if (v8_flags.trace_gc_ignore_scavenger && is_young) return;
 
   if (v8_flags.trace_gc_nvp) {
