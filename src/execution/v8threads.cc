@@ -124,6 +124,7 @@ bool ThreadManager::RestoreThread() {
     InitThread(access);
     return false;
   }
+  PtrComprCageAccessScope ptr_compr_cage_access_scope(isolate_);
   ThreadState* state = per_thread->thread_state();
   char* from = state->data();
   from = isolate_->handle_scope_implementer()->RestoreThread(from);
@@ -274,7 +275,12 @@ void ThreadManager::EagerlyArchiveThread() {
 }
 
 void ThreadManager::FreeThreadResources() {
-  DCHECK(!isolate_->has_pending_exception());
+#ifdef DEBUG
+  {
+    PtrComprCageAccessScope ptr_compr_cage_access_scope(isolate_);
+    CHECK(!isolate_->has_pending_exception());
+  }
+#endif  // DEBUG
   DCHECK(!isolate_->external_caught_exception());
   DCHECK_NULL(isolate_->try_catch_handler());
   isolate_->handle_scope_implementer()->FreeThreadResources();
