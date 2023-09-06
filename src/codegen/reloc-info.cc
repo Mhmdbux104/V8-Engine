@@ -223,7 +223,7 @@ WritableRelocIterator::WritableRelocIterator(
     ThreadIsolation::WritableJitAllocation& jit_allocation,
     Tagged<InstructionStream> istream, Address constant_pool, int mode_mask)
     : RelocIteratorBase<WritableRelocInfo>(
-          istream->instruction_start(), constant_pool,
+          jit_allocation, istream->instruction_start(), constant_pool,
           istream->unchecked_relocation_info()->GetDataEndAddress(),
           istream->unchecked_relocation_info()->GetDataStartAddress(),
           mode_mask) {}
@@ -233,19 +233,34 @@ WritableRelocIterator::WritableRelocIterator(
     base::Vector<uint8_t> instructions, base::Vector<const uint8_t> reloc_info,
     Address constant_pool, int mode_mask)
     : RelocIteratorBase<WritableRelocInfo>(
-          reinterpret_cast<Address>(instructions.begin()), constant_pool,
-          reloc_info.begin() + reloc_info.size(), reloc_info.begin(),
-          mode_mask) {}
+          jit_allocation, reinterpret_cast<Address>(instructions.begin()),
+          constant_pool, reloc_info.begin() + reloc_info.size(),
+          reloc_info.begin(), mode_mask) {}
 
-template <typename RelocInfoType>
-RelocIteratorBase<RelocInfoType>::RelocIteratorBase(Address pc,
-                                                    Address constant_pool,
-                                                    const uint8_t* pos,
-                                                    const uint8_t* end,
-                                                    int mode_mask)
+template <>
+RelocIteratorBase<RelocInfo>::RelocIteratorBase(Address pc,
+                                                Address constant_pool,
+                                                const uint8_t* pos,
+                                                const uint8_t* end,
+                                                int mode_mask)
     : pos_(pos),
       end_(end),
       rinfo_(pc, RelocInfo::NO_INFO, 0, constant_pool),
+      mode_mask_(mode_mask) {
+  // Relocation info is read backwards.
+  DCHECK_GE(pos_, end_);
+  if (mode_mask_ == 0) pos_ = end_;
+  next();
+}
+
+template <>
+RelocIteratorBase<WritableRelocInfo>::RelocIteratorBase(
+    ThreadIsolation::WritableJitAllocation& jit_allocation, Address pc,
+    Address constant_pool, const uint8_t* pos, const uint8_t* end,
+    int mode_mask)
+    : pos_(pos),
+      end_(end),
+      rinfo_(jit_allocation, pc, RelocInfo::NO_INFO, 0, constant_pool),
       mode_mask_(mode_mask) {
   // Relocation info is read backwards.
   DCHECK_GE(pos_, end_);
