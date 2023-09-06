@@ -16,6 +16,23 @@
       "message": "Ludovic: I see you uploaded a new patchset. If some action is necessary from our side, please let us know explicitly.",
       "revId": "c96a007b6cc8a1847d8e0c4eec04fb584d712855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb5e8b4_0e60373e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2023-09-06T08:05:59Z",
+      "side": 1,
+      "message": "I submitted patchset 9 to fix the failed CL. Everything is OK for us,",
+      "revId": "c96a007b6cc8a1847d8e0c4eec04fb584d712855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
