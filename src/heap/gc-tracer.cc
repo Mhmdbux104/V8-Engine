@@ -1373,7 +1373,8 @@ V8_INLINE int TruncateToMs(base::TimeDelta delta) {
 
 }  // namespace
 
-void GCTracer::RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode) {
+void GCTracer::RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode,
+                                        base::TimeTicks time) {
   Counters* counters = heap_->isolate()->counters();
   if (mode == RecordGCPhasesInfo::Mode::Finalize) {
     DCHECK_EQ(Scope::FIRST_TOP_MC_SCOPE, Scope::MC_CLEAR);
@@ -1399,6 +1400,11 @@ void GCTracer::RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode) {
         incremental_marking_duration_ + current_.scopes[Scope::MC_MARK];
     heap_->isolate()->counters()->gc_marking_sum()->AddSample(
         TruncateToMs(overall_marking_time));
+
+    const base::TimeDelta incremental_marking_time =
+        time - incremental_marking_start_time_;
+    counters->incremental_marking_time()->AddSample(
+        TruncateToMs(incremental_marking_time));
 
     DCHECK_EQ(Scope::LAST_TOP_MC_SCOPE, Scope::MC_SWEEP);
   } else if (mode == RecordGCPhasesInfo::Mode::Scavenger) {

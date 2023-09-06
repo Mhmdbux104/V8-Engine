@@ -1888,7 +1888,8 @@ void Heap::CollectGarbage(AllocationSpace space,
 
       if (collector == GarbageCollector::MARK_COMPACTOR ||
           collector == GarbageCollector::SCAVENGER) {
-        tracer()->RecordGCPhasesHistograms(record_gc_phases_info.mode());
+        tracer()->RecordGCPhasesHistograms(record_gc_phases_info.mode(),
+                                           base::TimeTicks::Now());
       }
     }
 

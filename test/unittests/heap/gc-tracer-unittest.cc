@@ -570,8 +570,8 @@ TEST_F(GCTracerTest, RecordMarkCompactHistograms) {
       base::TimeDelta::FromMilliseconds(6);
   tracer->current_.scopes[GCTracer::Scope::MC_SWEEP] =
       base::TimeDelta::FromMilliseconds(7);
-  tracer->RecordGCPhasesHistograms(
-      GCTracer::RecordGCPhasesInfo::Mode::Finalize);
+  tracer->RecordGCPhasesHistograms(GCTracer::RecordGCPhasesInfo::Mode::Finalize,
+                                   base::TimeTicks::Now());
   EXPECT_EQ(1, GcHistogram::Get("V8.GCFinalizeMC.Clear")->Total());
   EXPECT_EQ(2, GcHistogram::Get("V8.GCFinalizeMC.Epilogue")->Total());
   EXPECT_EQ(3, GcHistogram::Get("V8.GCFinalizeMC.Evacuate")->Total());
@@ -593,7 +593,7 @@ TEST_F(GCTracerTest, RecordScavengerHistograms) {
   tracer->current_.scopes[GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL] =
       base::TimeDelta::FromMilliseconds(2);
   tracer->RecordGCPhasesHistograms(
-      GCTracer::RecordGCPhasesInfo::Mode::Scavenger);
+      GCTracer::RecordGCPhasesInfo::Mode::Scavenger, base::TimeTicks::Now());
   EXPECT_EQ(1, GcHistogram::Get("V8.GCScavenger.ScavengeRoots")->Total());
   EXPECT_EQ(2, GcHistogram::Get("V8.GCScavenger.ScavengeMain")->Total());
   GcHistogram::CleanUp();
