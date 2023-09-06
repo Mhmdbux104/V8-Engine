@@ -457,6 +457,17 @@ class V8_EXPORT Value : public Data {
 
   Maybe<bool> InstanceOf(Local<Context> context, Local<Object> object);
 
+  /**
+   * Returns true if this value has the same internal "hidden class" as the
+   * given other value. Embedders can use this to avoid repeatedly performing
+   * certain expensive checks for groups of objects that are expected to be
+   * similar (e.g. when Blink converts a bunch of JS objects to
+   * "ScriptWrappable" after a "HasInstance" check): if the first object
+   * passes the full check, and the other objects have the same hidden class,
+   * then they can skip the full check.
+   */
+  V8_INLINE bool SameHiddenClass(Local<Value> other) const;
+
  private:
   V8_INLINE bool QuickIsUndefined() const;
   V8_INLINE bool QuickIsNull() const;
@@ -560,6 +571,14 @@ bool Value::QuickIsString() const {
 #else
   return (I::GetInstanceType(obj) < I::kFirstNonstringType);
 #endif  // V8_STATIC_ROOTS_BOOL
+}
+
+bool Value::SameHiddenClass(Local<Value> other) const {
+  using A = internal::Address;
+  using I = internal::Internals;
+  A obj1 = internal::ValueHelper::ValueAsAddress(this);
+  A obj2 = internal::ValueHelper::ValueAsAddress(*other);
+  return I::SameMap(obj1, obj2);
 }
 
 }  // namespace v8

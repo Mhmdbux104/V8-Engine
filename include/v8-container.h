@@ -43,6 +43,23 @@ class V8_EXPORT Array : public Object {
     return static_cast<Array*>(value);
   }
 
+  using IterationCallback = Maybe<bool> (*)(uint32_t index,
+                                            Local<Value> element, void* data);
+
+  /**
+   * Calls {callback} for every element of this array, passing {callback_data}
+   * as its {data} parameter.
+   * This function will often be faster than calling {Get()} repeatedly.
+   *
+   * Returns {Nothing} on exception; use a {TryCatch} to catch and handle this
+   * exception.
+   * When the {callback} returns {Nothing}, iteration is terminated
+   * immediately, also returning {Nothing}. Other return values of {callback}
+   * are ignored.
+   */
+  Maybe<bool> Iterate(Local<Context> context, IterationCallback callback,
+                      void* callback_data);
+
  private:
   Array();
   static void CheckCast(Value* obj);

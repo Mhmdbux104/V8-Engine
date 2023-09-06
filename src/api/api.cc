@@ -7996,14 +7996,156 @@ Local<v8::Array> v8::Array::New(Isolate* v8_isolate, Local<Value>* elements,
       factory->NewJSArrayWithElements(result, i::PACKED_ELEMENTS, len));
 }
 
+namespace internal {
+
+uint32_t GetLength(Tagged<JSArray> array) {
+  Tagged<Object> length = array->length();
+  if (IsSmi(length)) return Smi::ToInt(length);
+  return static_cast<uint32_t>(Object::Number(length));
+}
+
+}  // namespace internal
+
 uint32_t v8::Array::Length() const {
   i::Handle<i::JSArray> obj = Utils::OpenHandle(this);
-  i::Tagged<i::Object> length = obj->length();
-  if (i::IsSmi(length)) {
-    return i::Smi::ToInt(length);
-  } else {
-    return static_cast<uint32_t>(i::Object::Number(length));
+  return i::GetLength(*obj);
+}
+
+namespace internal {
+
+// Returns:
+// - Just(true) on completed iteration
+// - Just(false) when the slow path should be taken instead
+// - Nothing when the {callback} requested early termination.
+Maybe<bool> FastIterateArray(Handle<JSArray> array, Isolate* isolate,
+                             v8::Array::IterationCallback callback,
+                             void* callback_data) {
+  if (IsCustomElementsReceiverMap(array->map())) return Just(false);
+  if (array->GetElementsAccessor()->HasAccessors(*array)) return Just(false);
+  if (!JSObject::PrototypeHasNoElements(isolate, *array)) return Just(false);
+  DisallowJavascriptExecution no_js(isolate);
+  uint32_t length = GetLength(*array);
+  if (length == 0) return Just(true);
+  switch (array->GetElementsKind()) {
+    case PACKED_SMI_ELEMENTS:
+    case PACKED_ELEMENTS:
+    case PACKED_FROZEN_ELEMENTS:
+    case PACKED_SEALED_ELEMENTS:
+    case PACKED_NONEXTENSIBLE_ELEMENTS: {
+      DisallowGarbageCollection no_gc;
+      Tagged<FixedArray> elements = FixedArray::cast(array->elements());
+      for (uint32_t i = 0; i < length; i++) {
+        Tagged<Object> element = elements->get(static_cast<int>(i));
+        Handle<Object> value(element, isolate);
+        if (callback(i, Utils::ToLocal(value), callback_data).IsNothing()) {
+          return Nothing<bool>();
+        }
+      }
+      return Just(true);
+    }
+    case HOLEY_SMI_ELEMENTS:
+    case HOLEY_FROZEN_ELEMENTS:
+    case HOLEY_SEALED_ELEMENTS:
+    case HOLEY_NONEXTENSIBLE_ELEMENTS:
+    case HOLEY_ELEMENTS: {
+      DisallowGarbageCollection no_gc;
+      Tagged<FixedArray> elements = FixedArray::cast(array->elements());
+      for (uint32_t i = 0; i < length; i++) {
+        Tagged<Object> element = elements->get(static_cast<int>(i));
+        if (IsTheHole(element)) continue;
+        Handle<Object> value(element, isolate);
+        if (callback(i, Utils::ToLocal(value), callback_data).IsNothing()) {
+          return Nothing<bool>();
+        }
+      }
+      return Just(true);
+    }
+    case HOLEY_DOUBLE_ELEMENTS:
+    case PACKED_DOUBLE_ELEMENTS: {
+      DCHECK_NE(length, 0);  // Cast to FixedDoubleArray would be invalid.
+      Handle<FixedDoubleArray> elements(
+          FixedDoubleArray::cast(array->elements()), isolate);
+      for (uint32_t i = 0; i < length; i++) {
+        if (elements->is_the_hole(i)) continue;
+        double element = elements->get_scalar(i);
+        Handle<Object> value = isolate->factory()->NewNumber(element);
+        if (callback(i, Utils::ToLocal(value), callback_data).IsNothing()) {
+          return Nothing<bool>();
+        }
+      }
+      return Just(true);
+    }
+    case DICTIONARY_ELEMENTS: {
+      DisallowGarbageCollection no_gc;
+      Tagged<NumberDictionary> dict = array->element_dictionary();
+      struct Entry {
+        uint32_t index;
+        InternalIndex entry;
+      };
+      std::vector<Entry> sorted;
+      sorted.reserve(dict->NumberOfElements());
+      ReadOnlyRoots roots(isolate);
+      for (InternalIndex i : dict->IterateEntries()) {
+        Tagged<Object> key = dict->KeyAt(isolate, i);
+        if (!dict->IsKey(roots, key)) continue;
+        uint32_t index = static_cast<uint32_t>(Object::Number(key));
+        sorted.push_back({index, i});
+      }
+      std::sort(
+          sorted.begin(), sorted.end(),
+          [](const Entry& a, const Entry& b) { return a.index < b.index; });
+      for (const Entry& entry : sorted) {
+        Handle<Object> value(dict->ValueAt(entry.entry), isolate);
+        if (callback(entry.index, Utils::ToLocal(value), callback_data)
+                .IsNothing()) {
+          return Nothing<bool>();
+        }
+      }
+      return Just(true);
+    }
+    case NO_ELEMENTS:
+      return Just(true);
+    case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
+    case SLOW_SLOPPY_ARGUMENTS_ELEMENTS:
+      // Probably not worth implementing. Take the slow path.
+      return Just(false);
+    case WASM_ARRAY_ELEMENTS:
+    case FAST_STRING_WRAPPER_ELEMENTS:
+    case SLOW_STRING_WRAPPER_ELEMENTS:
+    case SHARED_ARRAY_ELEMENTS:
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
+      TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+#undef TYPED_ARRAY_CASE
+      // These are never used by v8::Array instances.
+      UNREACHABLE();
   }
+}
+
+}  // namespace internal
+
+Maybe<bool> v8::Array::Iterate(Local<Context> context,
+                               v8::Array::IterationCallback callback,
+                               void* callback_data) {
+  i::Handle<i::JSArray> array = Utils::OpenHandle(this);
+  i::Isolate* isolate = array->GetIsolate();
+  Maybe<bool> fast_result =
+      i::FastIterateArray(array, isolate, callback, callback_data);
+  if (fast_result.FromMaybe(true)) return fast_result;
+
+  // Slow path: retrieving elements could have side effects.
+  DCHECK(fast_result.IsJust() && fast_result.FromJust() == false);
+  ENTER_V8(isolate, context, Array, Iterate, Nothing<bool>(), i::HandleScope);
+  for (uint32_t i = 0; i < i::GetLength(*array); ++i) {
+    i::Handle<i::Object> element;
+    has_pending_exception =
+        i::JSReceiver::GetElement(isolate, array, i).ToHandle(&element);
+    RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
+    if (callback(i, Utils::ToLocal(element), callback_data).IsNothing()) {
+      return Nothing<bool>();
+    }
+  }
+  return Just(true);
 }
 
 Local<v8::Map> v8::Map::New(Isolate* v8_isolate) {

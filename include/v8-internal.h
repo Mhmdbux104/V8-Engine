@@ -763,6 +763,14 @@ class Internals {
     return ReadRawField<uint16_t>(map, kMapInstanceTypeOffset);
   }
 
+  V8_INLINE static bool SameMap(Address obj1, Address obj2) {
+    if (!HasHeapObjectTag(obj1)) return false;
+    if (!HasHeapObjectTag(obj2)) return false;
+    Address map1 = ReadTaggedPointerField(obj1, kHeapObjectMapOffset);
+    Address map2 = ReadTaggedPointerField(obj2, kHeapObjectMapOffset);
+    return map1 == map2;
+  }
+
   V8_INLINE static int GetOddballKind(Address obj) {
     return SmiValue(ReadTaggedSignedField(obj, kOddballKindOffset));
   }
