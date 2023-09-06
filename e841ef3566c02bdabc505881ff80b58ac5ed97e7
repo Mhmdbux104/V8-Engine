@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "e841ef3566c02bdabc505881ff80b58ac5ed97e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2fb02d_c1987d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-09-06T11:32:08Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "e841ef3566c02bdabc505881ff80b58ac5ed97e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c03a44_011df19a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4703,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-09-06T11:32:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d turn this into a CHECK",
+      "revId": "e841ef3566c02bdabc505881ff80b58ac5ed97e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
