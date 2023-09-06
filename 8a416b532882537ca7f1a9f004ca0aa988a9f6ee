@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff1e312_5d675bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-06T13:33:09Z",
+      "side": 1,
+      "message": "nikolaos@ for heap/remembered-set*\nthibaudm@ for wasm/*",
+      "revId": "8a416b532882537ca7f1a9f004ca0aa988a9f6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
