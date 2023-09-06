@@ -18,6 +18,7 @@ namespace internal {
   HR(incremental_marking_reason, V8.GCIncrementalMarkingReason, 0,             \
      kGarbageCollectionReasonMaxValue, kGarbageCollectionReasonMaxValue + 1)   \
   HR(incremental_marking_sum, V8.GCIncrementalMarkingSum, 0, 10000, 101)       \
+  HR(incremental_marking_time, V8.GCIncrementalMarkingTime, 0, 10000, 101)     \
   HR(mark_compact_reason, V8.GCMarkCompactReason, 0,                           \
      kGarbageCollectionReasonMaxValue, kGarbageCollectionReasonMaxValue + 1)   \
   HR(gc_finalize_clear, V8.GCFinalizeMC.Clear, 0, 10000, 101)                  \
