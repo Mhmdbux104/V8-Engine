@@ -14,8 +14,8 @@ namespace weakref {
 extern transitioning macro RemoveFinalizationRegistryCellFromUnregisterTokenMap(
     JSFinalizationRegistry, WeakCell): void;
 
-extern macro WeakCollectionsBuiltinsAssembler::GotoIfCannotBeHeldWeakly(JSAny):
-    void labels NotWeakKey;
+extern macro WeakCollectionsBuiltinsAssembler::GotoIfCannotBeHeldWeakly(
+    JSAny, constexpr bool): void labels NotWeakKey;
 
 macro SplitOffTail(weakCell: WeakCell): WeakCell|Undefined {
   const weakCellTail = weakCell.next;
@@ -136,7 +136,7 @@ transitioning javascript builtin FinalizationRegistryRegister(
       MessageTemplate::kIncompatibleMethodReceiver,
       'FinalizationRegistry.prototype.register', receiver);
   // 3. If CanBeHeldWeakly(target) is false, throw a TypeError exception.
-  GotoIfCannotBeHeldWeakly(arguments[0])
+  GotoIfCannotBeHeldWeakly(arguments[0], false)
       otherwise ThrowTypeError(MessageTemplate::kInvalidWeakRefsRegisterTarget);
 
   const target = UnsafeCast<(JSReceiver | Symbol)>(arguments[0]);
@@ -155,7 +155,7 @@ transitioning javascript builtin FinalizationRegistryRegister(
   if (IsUndefined(unregisterTokenRaw)) {
     unregisterToken = Undefined;
   } else {
-    GotoIfCannotBeHeldWeakly(unregisterTokenRaw)
+    GotoIfCannotBeHeldWeakly(unregisterTokenRaw, false)
         otherwise ThrowTypeError(
         MessageTemplate::kInvalidWeakRefsUnregisterToken, unregisterTokenRaw);
     unregisterToken = UnsafeCast<(JSReceiver | Symbol)>(unregisterTokenRaw);

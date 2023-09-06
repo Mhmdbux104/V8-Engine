@@ -266,6 +266,13 @@ class MemoryChunk : public BasicMemoryChunk {
 
   void ClearLiveness();
 
+  struct LivenessSnapshot {
+    MarkingBitmap::Snapshot marking_bitmap;
+    size_t live_bytes;
+  };
+  LivenessSnapshot SnapshotAndClearLiveness();
+  void RestoreLivenessSnapshot(const LivenessSnapshot& snapshot);
+
  protected:
   // Release all memory allocated by the chunk. Should be called when memory
   // chunk is about to be freed.

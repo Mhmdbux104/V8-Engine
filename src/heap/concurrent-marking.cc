@@ -300,7 +300,17 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           break;
         }
         DCHECK(!object.InReadOnlySpace());
-        DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
+#ifdef DEBUG
+        if (isolate->is_shared_space_isolate() &&
+            heap_->incremental_marking()->IsStopped()) {
+          PtrComprCageBase isolate_cage_base(isolate);
+          PtrComprCageBase object_cage_base(
+              GetIsolateFromWritableObject(object));
+          DCHECK_EQ(isolate_cage_base.address(), object_cage_base.address());
+        } else {
+          DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
+        }
+#endif
         objects_processed++;
 
         Address new_space_top = kNullAddress;
@@ -328,6 +338,7 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           CHECK(!IsFreeSpaceOrFillerMap(map));
           if (is_per_context_mode) {
             Address context;
+            // TODO(syg): is this just cage base?
             if (native_context_inferrer.Infer(isolate, map, object, &context)) {
               local_marking_worklists.SwitchToContext(context);
             }
