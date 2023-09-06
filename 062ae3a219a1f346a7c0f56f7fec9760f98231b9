@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3288d3b6_f1fab2bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-06T14:24:47Z",
+      "side": 1,
+      "message": "Leszek: please review. Happy to discuss alternatives (regarding details, or the overall approach) if you have ideas/opinions.\n\nMichael: FYI (though of course feel free to comment if you have opinions).\n\nFor reference, crrev.com/c/4847447 has the Blink-side changes to make use of this.",
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51720da_edd070d4",
+        "filename": "include/v8-container.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-06T14:24:47Z",
+      "side": 1,
+      "message": "We could alternatively return a plain `bool` here, where `true` means \"continue\" and `false` means \"stop iterating\".\nThe typical reason for stopping is an (embedder-created) exception, hence the use of `Maybe\u003cbool\u003e`, but that\u0027s not the only conceivable reason, so maybe that\u0027s overengineered?",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83d0a3a_d2f58e4a",
+        "filename": "include/v8-value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-06T14:24:47Z",
+      "side": 1,
+      "message": "I think this is sufficiently stable and safe to expose on the API, but I\u0027m open to discussing alternatives if you disagree.\nThe reasoning is that whatever properties embedders might want to check, e.g. `HasInstance()`, are probably less strict than a \"have same map\" check, so even if V8 changes its internal details of when exactly new maps are created vs existing maps are reused, this will most likely always err on the side of returning `false` a bit more often that what would be necessary for the use case, which is safe.",
+      "range": {
+        "startLine": 469,
+        "startChar": 17,
+        "endLine": 469,
+        "endChar": 32
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c953bd2_e4d8acd9",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-06T14:24:47Z",
+      "side": 1,
+      "message": "Drive-by cleanup.",
+      "range": {
+        "startLine": 315,
+        "startChar": 31,
+        "endLine": 315,
+        "endChar": 48
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0e6e87_93cd1f40",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8055,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-06T14:24:47Z",
+      "side": 1,
+      "message": "This line is the only difference to the `PACKED*` group of cases above.",
+      "range": {
+        "startLine": 8055,
+        "startChar": 8,
+        "endLine": 8055,
+        "endChar": 41
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887881bc_70e88b80",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8071,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-06T14:24:47Z",
+      "side": 1,
+      "message": "These allocations aren\u0027t super efficient (but still more efficient than the full slow case). If we discover an important use case for iterating over number arrays, we can introduce a variant of `v8::Array::Iterate` that performs implicit ToNumber conversions and returns each element as a `double` to its callback.",
+      "range": {
+        "startLine": 8071,
+        "startChar": 31,
+        "endLine": 8071,
+        "endChar": 70
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
