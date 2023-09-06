@@ -113,6 +113,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a396ebc5_7e98da5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-06T13:58:50Z",
+      "side": 1,
+      "message": "CC targos who handles the V8 build config udpates for Node.js",
+      "revId": "bd42f35667f98291e33655864042f2d5b94b5401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec7f6944_aaba793b",
