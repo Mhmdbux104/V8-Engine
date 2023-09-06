@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8c471d_d8731484",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-06T08:44:52Z",
+      "side": 1,
+      "message": "I wonder if we could do this batch insertion in the parser too, if it\u0027s a big savings.",
+      "range": {
+        "startLine": 832,
+        "startChar": 18,
+        "endLine": 832,
+        "endChar": 49
+      },
+      "revId": "a9e8dd480f5414f0ea55c5e48d680a38e6e351f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
