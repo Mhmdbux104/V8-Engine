@@ -16,6 +16,23 @@
       "message": "Darius, PTAL.",
       "revId": "b46ede0442c250375aa4533dd981568cf356e229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d10721_a999fbeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-06T13:56:02Z",
+      "side": 1,
+      "message": "Could you explain a bit the motivation for this change?\nThe goal of manually setting generating_unreachable_operations in some precise places was to avoid silently ignoring operations. For instance, consider:\n```\n__ Bind(B1);\n__ Word32Add(...);\n__ Goto(B2);\n__ Word32Add(...); // This is actually unreachable because we forgot a Bind!\n```\nIn this example, the last line is a bug since it\u0027s never reachable and we clearly just forgot a Bind. The current Assembler would crash in such cases, while with this CL, it would just silently ignore the last Word32Add.\n\n(I\u0027ve CCed Nico and Tobias to have their opinion as well)",
+      "revId": "b46ede0442c250375aa4533dd981568cf356e229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
