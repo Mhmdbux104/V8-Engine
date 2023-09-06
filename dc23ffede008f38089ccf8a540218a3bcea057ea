@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ce0c10_987bbb1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-06T12:55:25Z",
+      "side": 1,
+      "message": "PTAL\n\nNote all the new external refs are necessary s.t. the FunctionTemplateInfo objects can be serialized. I\u0027m open to better solutions re. how they\u0027re exposed and setup, if you have ideas.",
+      "revId": "dc23ffede008f38089ccf8a540218a3bcea057ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
