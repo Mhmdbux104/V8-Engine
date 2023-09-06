@@ -213,6 +213,30 @@
       },
       "revId": "45ee344f3f1a13b0a37058da76c90e4c2ce59c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee30b063_4f63fbbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-06T14:34:01Z",
+      "side": 1,
+      "message": "We have a PKU bot in the v8 CI now: https://chromium-review.googlesource.com/c/v8/v8/+/4846593",
+      "parentUuid": "05975e55_3871f664",
+      "range": {
+        "startLine": 12,
+        "startChar": 62,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "45ee344f3f1a13b0a37058da76c90e4c2ce59c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
