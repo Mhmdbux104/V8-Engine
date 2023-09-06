@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2587e5d9_2a24ef43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-06T04:42:49Z",
+      "side": 1,
+      "message": "LGTM with a nit comment.\nI don\u0027t have permission for actual CR+1.",
+      "revId": "edee181053a8e1e5ad3ea6b364cb18dbd2c691b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22bce87_5c02ef3b",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-09-06T04:42:49Z",
+      "side": 1,
+      "message": "Configure?",
+      "range": {
+        "startLine": 693,
+        "startChar": 4,
+        "endLine": 693,
+        "endChar": 12
+      },
+      "revId": "edee181053a8e1e5ad3ea6b364cb18dbd2c691b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
