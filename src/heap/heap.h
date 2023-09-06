@@ -371,17 +371,11 @@ class Heap final {
                                               TSlot start, TSlot end);
 
   // Implements slow path of both generational & shared heap barrier.
-  V8_EXPORT_PRIVATE static void CombinedGenerationalAndSharedBarrierSlow(
-      Tagged<HeapObject> object, Address slot, Tagged<HeapObject> value);
-  V8_EXPORT_PRIVATE static void
-  CombinedGenerationalAndSharedEphemeronBarrierSlow(
-      Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value);
-
   V8_EXPORT_PRIVATE static void GenerationalBarrierSlow(
       Tagged<HeapObject> object, Address slot, Tagged<HeapObject> value);
+  V8_EXPORT_PRIVATE static void GenerationalEphemeronBarrierSlow(
+      Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value);
 
-  V8_EXPORT_PRIVATE static void SharedHeapBarrierSlow(Tagged<HeapObject> object,
-                                                      Address slot);
   V8_EXPORT_PRIVATE static void GenerationalBarrierForCodeSlow(
       Tagged<InstructionStream> host, RelocInfo* rinfo,
       Tagged<HeapObject> value);

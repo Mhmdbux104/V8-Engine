@@ -1423,17 +1423,17 @@ MaybeHandle<Object> Object::Share(Isolate* isolate, Handle<Object> value,
 
 // https://tc39.es/ecma262/#sec-canbeheldweakly
 // static
-bool Object::CanBeHeldWeakly(Tagged<Object> obj) {
+bool Object::CanBeHeldWeakly(
+    Tagged<Object> obj,
+    SharedSpaceJSObjectsAllowance allow_shared_space_js_objects) {
   if (IsJSReceiver(obj)) {
-    // TODO(v8:12547) Shared structs and arrays should only be able to point
-    // to shared values in weak collections. For now, disallow them as weak
-    // collection keys.
-    if (v8_flags.harmony_struct) {
-      return !IsJSSharedStruct(obj) && !IsJSSharedArray(obj);
-    }
-    return true;
+    return (allow_shared_space_js_objects == kAllowSharedSpaceJSObjects) ||
+           !IsAlwaysSharedSpaceJSObject(obj);
   }
-  return IsSymbol(obj) && !Symbol::cast(obj)->is_in_public_symbol_table();
+  if (IsSymbol(obj)) {
+    return !Symbol::cast(obj)->is_in_public_symbol_table();
+  }
+  return false;
 }
 
 Handle<Object> ObjectHashTableShape::AsHandle(Handle<Object> key) {
