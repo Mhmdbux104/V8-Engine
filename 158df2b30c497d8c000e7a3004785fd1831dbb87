@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44975e61_2ebe169f",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-06T13:38:14Z",
+      "side": 1,
+      "message": "As discussed, one could use `FrameConstantOp`. As wasm requires load elimination for immutable loads to provide reasonable performance, depending on that seems fine and is the most generic solution to this.",
+      "parentUuid": "ed0954b9_33c52e0e",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 156,
+        "endChar": 76
+      },
+      "revId": "158df2b30c497d8c000e7a3004785fd1831dbb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2047fcaa_1adf9918",

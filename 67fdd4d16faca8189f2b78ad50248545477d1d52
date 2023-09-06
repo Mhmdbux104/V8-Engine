@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9f77a3_1e7707c8",
+        "filename": "src/compiler/turboshaft/wasm-optimize-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-06T13:38:14Z",
+      "side": 1,
+      "message": "As discussed, I documented it in the phase. Resolved.",
+      "parentUuid": "a0f19224_d94f206b",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "67fdd4d16faca8189f2b78ad50248545477d1d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d419646d_8bc56f0a",
