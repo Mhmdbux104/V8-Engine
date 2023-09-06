@@ -1367,6 +1367,7 @@ DEFINE_INT(
 DEFINE_BOOL(
     experimental_wasm_pgo_to_file, false,
     "experimental: dump Wasm PGO information to a local file (for testing)")
+DEFINE_NEG_IMPLICATION(experimental_wasm_pgo_to_file, single_threaded)
 DEFINE_BOOL(
     experimental_wasm_pgo_from_file, false,
     "experimental: read and use Wasm PGO data from a local file (for testing)")
@@ -2750,6 +2751,7 @@ DEFINE_NEG_IMPLICATION(single_threaded, parallel_compile_tasks_for_lazy)
 DEFINE_NEG_IMPLICATION(single_threaded, maglev_deopt_data_on_background)
 DEFINE_NEG_IMPLICATION(single_threaded, maglev_build_code_on_background)
 #endif  // V8_ENABLE_MAGLEV
+DEFINE_NEG_IMPLICATION(single_threaded, experimental_wasm_pgo_to_file)
 
 //
 // Parallel and concurrent GC (Orinoco) related flags.
