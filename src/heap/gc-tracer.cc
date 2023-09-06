@@ -66,6 +66,10 @@ double BoundedAverageSpeed(const base::RingBuffer<BytesAndDuration>& buffer) {
   return BoundedAverageSpeed(buffer, BytesAndDuration(), base::nullopt);
 }
 
+V8_INLINE int TruncateToMs(base::TimeDelta delta) {
+  return static_cast<int>(delta.InMilliseconds());
+}
+
 }  // namespace
 
 GCTracer::Event::Event(Type type, State state,
@@ -371,6 +375,13 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
   }
 
   heap_->UpdateTotalGCTime(duration);
+
+  if (current_.type == Event::Type::INCREMENTAL_MARK_COMPACTOR) {
+    base::TimeDelta incremental_walltime_duration =
+        current_.end_time - incremental_marking_start_time_;
+    heap_->isolate()->counters()->incremental_marking_time()->AddSample(
+        TruncateToMs(incremental_walltime_duration));
+  }
 
   if (v8_flags.trace_gc_ignore_scavenger && is_young) return;
 
@@ -1364,14 +1375,6 @@ void GCTracer::FetchBackgroundCounters() {
     background_scopes_[i] = base::TimeDelta();
   }
 }
-
-namespace {
-
-V8_INLINE int TruncateToMs(base::TimeDelta delta) {
-  return static_cast<int>(delta.InMilliseconds());
-}
-
-}  // namespace
 
 void GCTracer::RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode) {
   Counters* counters = heap_->isolate()->counters();
