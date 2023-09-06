@@ -674,7 +674,6 @@ void Scavenger::RememberPromotedEphemeron(Tagged<EphemeronHashTable> table,
 }
 
 void Scavenger::ScavengePage(MemoryChunk* page) {
-  CodePageMemoryModificationScope memory_modification_scope(page);
   const bool record_old_to_shared_slots = heap_->isolate()->has_shared_space();
 
   if (page->slot_set<OLD_TO_NEW, AccessMode::ATOMIC>() != nullptr) {
@@ -692,23 +691,34 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
         &empty_chunks_local_);
   }
 
-  RememberedSet<OLD_TO_NEW>::IterateTyped(
-      page, [this, page, record_old_to_shared_slots](SlotType slot_type,
-                                                     Address slot_address) {
-        return UpdateTypedSlotHelper::UpdateTypedSlot(
-            heap_, slot_type, slot_address,
-            [this, page, slot_type, slot_address,
-             record_old_to_shared_slots](FullMaybeObjectSlot slot) {
-              SlotCallbackResult result = CheckAndScavengeObject(heap(), slot);
-              // A new space string might have been promoted into the shared
-              // heap during GC.
-              if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-                CheckOldToNewSlotForSharedTyped(page, slot_type, slot_address,
-                                                *slot);
-              }
-              return result;
-            });
-      });
+  DCHECK_IMPLIES(
+      !page->executable(),
+      (page->typed_slot_set<OLD_TO_NEW, AccessMode::NON_ATOMIC>() == nullptr));
+  if (page->executable()) {
+    ThreadIsolation::WritableJitPage jit_page =
+        ThreadIsolation::LookupWritableJitPage(page->area_start(),
+                                               page->area_size());
+    RememberedSet<OLD_TO_NEW>::IterateTyped(
+        page, [this, page, record_old_to_shared_slots, &jit_page](
+                  SlotType slot_type, Address slot_address) {
+          ThreadIsolation::WritableJitAllocation jit_allocation =
+              jit_page.LookupAllocationContaining(slot_address);
+          return UpdateTypedSlotHelper::UpdateTypedSlot(
+              jit_allocation, heap_, slot_type, slot_address,
+              [this, page, slot_type, slot_address,
+               record_old_to_shared_slots](FullMaybeObjectSlot slot) {
+                SlotCallbackResult result =
+                    CheckAndScavengeObject(heap(), slot);
+                // A new space string might have been promoted into the shared
+                // heap during GC.
+                if (result == REMOVE_SLOT && record_old_to_shared_slots) {
+                  CheckOldToNewSlotForSharedTyped(page, slot_type, slot_address,
+                                                  *slot);
+                }
+                return result;
+              });
+        });
+  }
 
   if (page->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::ATOMIC>() != nullptr) {
     RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateAndTrackEmptyBuckets(
