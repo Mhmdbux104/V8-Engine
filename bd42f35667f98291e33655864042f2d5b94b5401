@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "962fb3f0_218dafb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-06T08:51:53Z",
+      "side": 1,
+      "message": "then maybe a gn flag for \"rehashing default enabled\" or similar? Or, doesn\u0027t Node have some capability for changing flag defaults?",
+      "parentUuid": "f4c7767b_edb0234a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "bd42f35667f98291e33655864042f2d5b94b5401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "371dd65e_349b69e1",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Hmm.. I agree we should keep coverage, but a new bot is overkill. We could keep the `rehash_snapshot` flag RW even when `v8_enable_snapshot_rehashing \u003d false`, and add a new cctest that deserializes an isolate+context with rehashing. Or, for slightly increased coverage and significantly increased costs, we could add an fyi variant.",
       "parentUuid": "ec7f6944_aaba793b",
+      "range": {
+        "startLine": 428,
+        "startChar": 2,
+        "endLine": 428,
+        "endChar": 30
+      },
+      "revId": "bd42f35667f98291e33655864042f2d5b94b5401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e1d08f_740a3777",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-06T08:51:53Z",
+      "side": 1,
+      "message": "fyi sounds like a good fit.",
+      "parentUuid": "34987904_0b037540",
       "range": {
         "startLine": 428,
         "startChar": 2,
