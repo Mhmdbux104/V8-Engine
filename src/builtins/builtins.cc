@@ -243,6 +243,7 @@ bool Builtins::HasJSLinkage(Builtin builtin) {
 const char* Builtins::name(Builtin builtin) {
   int index = ToInt(builtin);
   DCHECK(IsBuiltinId(index));
+  if (index >= kBuiltinCount) index -= kBuiltinCount;
   return builtin_metadata[index].name;
 }
 
