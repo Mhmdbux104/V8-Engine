@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3014454_313ee907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T00:39:36Z",
+      "side": 1,
+      "message": "Leszek, PTAL 😭\n\nI double-checked uses of `kPromiseAnyRejectElementErrorsSlot` and `kPromiseAllResolveElementValuesSlot` again and this looks like all of them. But please double check me.",
+      "revId": "fe1a9b81f0f7c80aa1fbdd651086f73dd1871aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
