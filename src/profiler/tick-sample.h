@@ -75,7 +75,7 @@ struct V8_EXPORT TickSample {
 
   void print() const;
 
-  static constexpr unsigned kMaxFramesCountLog2 = 8;
+  static constexpr unsigned kMaxFramesCountLog2 = 9;
   static constexpr unsigned kMaxFramesCount = (1 << kMaxFramesCountLog2) - 1;
 
   void* pc = nullptr;  // Instruction pointer.
