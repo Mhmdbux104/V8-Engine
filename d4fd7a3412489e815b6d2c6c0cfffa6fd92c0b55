@@ -212,6 +212,24 @@
       "parentUuid": "c85281f5_4248cf39",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb22975_a3d6262b",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-07T12:50:09Z",
+      "side": 1,
+      "message": "IIUC, we are able to hack the `BytecodeRegisterOptimizer::Flush()` to retain the initial equivalent set of `.for` and `key`. That is, we keep `key` and `.for` in a same equivalent set but flush everything else from the set. Does this make sense?\n\n+1 for the `maybe_assigned` idea, I will add this as a faster path.",
+      "parentUuid": "1ea7be7d_80fc1c4f",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
