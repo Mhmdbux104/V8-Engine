@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fca2b7_d6fddf1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "I\u0027d add something here that the array-like paths are not implemented by this CL.",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1b876f09_ef0e8e3a",
@@ -14,6 +31,275 @@
       "writtenOn": "2023-09-07T18:14:50Z",
       "side": 1,
       "message": "All related test262 tests are passed. This CL is ready for review. Thanks!",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c2f5b8_a18a86b7",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "Let\u0027s rename this to be more specific, like `ArrayFromAsyncResumeState`.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf0eaeb_b188dcc0",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "I wonder if Torque lets you unnest the `try` blocks here for easier reading. Something like:\n\n\n```\ntry {\n  GetMethod(...) otherwise L1, L2;\n} label L1 {\n  GetMethod(...) otherwise L2, L3;\n} label L2 {\n  ...\n} label L3 {\n  ...\n}\n```",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a1c443_cc0b80c3",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "This shouldn\u0027t throw by my reading of the spec draft. This is the unimplemented path for array-likes, right? If so, please add a TODO.",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438e5db1_98953397",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "For readability, perhaps add a macro that assigns an `IteratorRecord` into the context.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 78
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488cdc59_3b704675",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "What is this `catch` block for?",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03229096_4745ac30",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "For readability, perhaps add a macro that gets an `IteratorRecord` out of a context.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 59
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61eea180_b7b931c0",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "This snippet of setting the next step in the context, getting the resolve/reject functions, doing PerformPromiseThen is repeated for every step that suspends, so please refactor it into its own macro.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 25
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef7eca8_0ddbefe0",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "`kIteratorResultNotAnObject` is the more appropriate error message.",
+      "range": {
+        "startLine": 331,
+        "startChar": 29,
+        "endLine": 331,
+        "endChar": 47
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133579d6_06b2e435",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "This label doesn\u0027t seem necessary. On L359-L360 above you could directly do `mappedValue \u003d nextValue;` and set the step to `kAddIteratorValueToTheArray`.",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00a4538_0621573e",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "Nit: Make the name clearer it\u0027s for Array.fromAsync, like `RejectArrayFromAsyncPromise`.",
+      "range": {
+        "startLine": 579,
+        "startChar": 20,
+        "endLine": 579,
+        "endChar": 45
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08610861_a3c6b7ca",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "Please factor out this return statement out of the try-catch since it\u0027s done in both the try and the catch.",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 19
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfa3b73_b8bf1fc8",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "This whole block should be replaced with `IteratorComplete`, no? The current version is doing redundant map checks against `fast_iterator_result_map`,",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3554788c_9c4a766d",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-07T23:36:02Z",
+      "side": 1,
+      "message": "I think you have this overload because Torque wants `Label*` parameters to come at the end. I\u0027d just keep this one version then and use it in CSA as well.",
       "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
