@@ -16,6 +16,23 @@
       "message": "Hi Leszek, here is the change we have talked about at https://chromium-review.googlesource.com/c/v8/v8/+/4810831/comment/cf439edb_c84d2438/.\n\nThis change helps improve the following micro-bench by ~3%. PTAL, thanks!\n\nfunction test(target, source1, source2)\n{\n    Object.assign(target, source1, source2);\n}\n\nvar source1 \u003d {\n    a:42, b:42, c:42\n};\n\nvar source2 \u003d {\n    c: 24, d: 24, e: 24\n};\n\nfor (var i \u003d 0; i \u003c 5e7; ++i)\n    test({}, source1, source2);",
       "revId": "1370e2f84ae553a6ea6969997afe009d1755a158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bd8f4a_0267671d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-09-07T07:00:29Z",
+      "side": 1,
+      "message": "Hi Nico, would you please help take a look at the changes on machine operator reducer? Thanks!",
+      "revId": "1370e2f84ae553a6ea6969997afe009d1755a158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
