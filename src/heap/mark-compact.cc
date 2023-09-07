@@ -4795,13 +4795,12 @@ class EphemeronTableUpdatingItem : public UpdatingItem {
     PtrComprCageBase cage_base(heap_->isolate());
 
     auto* table_map = heap_->ephemeron_remembered_set()->tables();
-    for (auto it = table_map->begin(); it != table_map->end();) {
+    for (auto it = table_map->begin(); it != table_map->end(); ++it) {
       Tagged<EphemeronHashTable> table = it->first;
       auto& indices = it->second;
       if (table->map_word(cage_base, kRelaxedLoad).IsForwardingAddress()) {
         // The table has moved, and RecordMigratedSlotVisitor::VisitEphemeron
-        // inserts entries for the moved table into ephemeron_remembered_set_.
-        it = table_map->erase(it);
+        // inserts entries for the moved table into OLD_TO_NEW.
         continue;
       }
       DCHECK(IsMap(table->map(cage_base), cage_base));
@@ -4823,11 +4822,6 @@ class EphemeronTableUpdatingItem : public UpdatingItem {
         } else {
           ++iti;
         }
-      }
-      if (indices.size() == 0) {
-        it = table_map->erase(it);
-      } else {
-        ++it;
       }
     }
   }
