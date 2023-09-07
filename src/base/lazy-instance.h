@@ -239,6 +239,7 @@ class LeakyObject {
   LeakyObject& operator=(const LeakyObject&) = delete;
 
   T* get() { return reinterpret_cast<T*>(&storage_); }
+  T* operator->() { return get(); }
 
  private:
   typename std::aligned_storage<sizeof(T), alignof(T)>::type storage_;
