@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e786e82_5f03d267",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-07T14:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9715ef93_4901e6a7",
+      "revId": "3235cbacf9079c923f3a9e4d2af2b19639df770c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a3d001_5df2bef5",
@@ -67,6 +85,24 @@
       "writtenOn": "2023-09-07T13:44:23Z",
       "side": 1,
       "message": "Same here, maybe add some comments about why these are optional.",
+      "revId": "3235cbacf9079c923f3a9e4d2af2b19639df770c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80ba180_19a28d0b",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-07T14:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a3d001_5df2bef5",
       "revId": "3235cbacf9079c923f3a9e4d2af2b19639df770c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
