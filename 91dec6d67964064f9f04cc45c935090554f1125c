@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0b80c3_0ba003ee",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T12:07:15Z",
+      "side": 1,
+      "message": "No change to any logic in `MaglevSubGraphBuilder`. Just changes due to moving the definition to the header.\nSeems like gerrit isn\u0027t able to create a nice diff view here.",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "91dec6d67964064f9f04cc45c935090554f1125c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
