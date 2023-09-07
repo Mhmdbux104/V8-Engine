@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6ab223_26b9e48a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177474
+      },
+      "writtenOn": "2023-09-07T11:52:02Z",
+      "side": 1,
+      "message": "Hi Michael, this change is ready for review. This is apparently causing issues for Google-internal dogfooding builds for the next Pixel, this CL should fix the problem. We\u0027re awaiting verification on Google\u0027s end, but in the meantime could you check this CL so it\u0027s ready to land?",
+      "revId": "fc18bd819a27cf63b479aedc24ac2f955f7e4270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
