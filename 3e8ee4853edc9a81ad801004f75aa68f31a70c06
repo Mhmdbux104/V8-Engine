@@ -157,6 +157,24 @@
       "parentUuid": "c5640105_92e5f19a",
       "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54796274_b9b6d0b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-07T13:40:12Z",
+      "side": 1,
+      "message": "Sorry, I was OOO for a while.\n\nThis is a hard question because I don\u0027t have a lot of experience with lldb. \nAnyway, there are gdb/lldb macros which you can use from debugger for inspecting V8 state (see `tools/gdbinit` / `tools/lldb_commands.py`). I guess you are developing on MacOS... in that case you\u0027d probably not be able to run/test 32-bit binaries at all (ia32 and arm), so you might want to consider using a Linux machine (or VM) for this task.\n\nAs a general hint you can always put a `MacroAssembler::DebugBreak()` instruction into a builtin and once it hits in debugger you can try to inspect the V8 state.",
+      "parentUuid": "7bd5f193_a296e780",
+      "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
