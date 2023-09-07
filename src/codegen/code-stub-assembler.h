@@ -32,6 +32,7 @@
 #include "src/objects/string.h"
 #include "src/objects/swiss-name-dictionary.h"
 #include "src/objects/tagged-index.h"
+#include "src/objects/tagged.h"
 #include "src/roots/roots.h"
 #include "torque-generated/exported-macros-assembler.h"
 
@@ -1563,7 +1564,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void DispatchMaybeObject(TNode<MaybeObject> maybe_object, Label* if_smi,
                            Label* if_cleared, Label* if_weak, Label* if_strong,
                            TVariable<Object>* extracted);
-  // See MaybeObject for semantics of these functions.
+  // See MaybeObject for semantics of these functions. Use a templated helper
+  // to disambiguate conversions.
+  template <typename T>
+  TNode<BoolT> IsStrong(TNode<T> value) {
+    if constexpr (is_subtype_v<T, HeapObjectReference>) {
+      return IsStrong(TNode<HeapObjectReference>(value));
+    } else {
+      return IsStrong(TNode<MaybeObject>(value));
+    }
+  }
   TNode<BoolT> IsStrong(TNode<MaybeObject> value);
   TNode<BoolT> IsStrong(TNode<HeapObjectReference> value);
   TNode<HeapObject> GetHeapObjectIfStrong(TNode<MaybeObject> value,

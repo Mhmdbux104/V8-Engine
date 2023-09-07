@@ -698,6 +698,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   friend class FullObjectSlot;
   friend class LookupIterator;
   friend class StringStream;
+  friend class Tagged<Object>;
 
   // Return the map of the root of object's prototype chain.
   static Tagged<Map> GetPrototypeChainRootMap(Tagged<Object> obj,
