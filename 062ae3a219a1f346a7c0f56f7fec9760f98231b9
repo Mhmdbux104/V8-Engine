@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4648319d_6a8aac3e",
+        "filename": "include/v8-container.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-07T18:20:54Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "95d26928_f9940175",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01e414da_e195d58c",
@@ -78,6 +102,30 @@
       "writtenOn": "2023-09-07T09:12:22Z",
       "side": 1,
       "message": "we should document the constraints on what the callback is allowed to do, around no-execution and no-gc.",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e6d102_1bdea040",
+        "filename": "include/v8-container.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-07T18:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e414da_e195d58c",
       "range": {
         "startLine": 50,
         "startChar": 12,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c58123f_aef85253",
+        "filename": "include/v8-value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-07T18:20:54Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve replaced this with a `TypecheckWitness` class, and included the accuracy caveat in the comment. Good enough?",
+      "parentUuid": "28c8fb52_67b23159",
+      "range": {
+        "startLine": 469,
+        "startChar": 17,
+        "endLine": 469,
+        "endChar": 32
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c953bd2_e4d8acd9",
@@ -181,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "732b85e2_c7d68f6e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8025,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-07T18:20:54Z",
+      "side": 1,
+      "message": "Compromise: factored it out, but kept the decision-making in here (which is particularly convenient for the elements kind based bailouts below), returning an `enum` instead of `Maybe\u003cbool\u003e`.",
+      "parentUuid": "83a7aafa_789c8b57",
+      "range": {
+        "startLine": 8023,
+        "startChar": 0,
+        "endLine": 8025,
+        "endChar": 77
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "809c42bd_bfc2615d",
@@ -194,6 +290,30 @@
       "writtenOn": "2023-09-07T09:12:22Z",
       "side": 1,
       "message": "what happens if the callback invalidates the invariants (via the API rather than via JS execution)? Should we at least add DCHECKs that the invariants still hold after every callback call?",
+      "range": {
+        "startLine": 8040,
+        "startChar": 12,
+        "endLine": 8040,
+        "endChar": 20
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28c3e4f_fecb31be",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8040,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-07T18:20:54Z",
+      "side": 1,
+      "message": "Done: added SLOW_DCHECKs.",
+      "parentUuid": "809c42bd_bfc2615d",
       "range": {
         "startLine": 8040,
         "startChar": 12,
