@@ -168,10 +168,6 @@ class V8FileLogger : public LogEventListener {
   void ScriptEvent(ScriptEventType type, int script_id);
   void ScriptDetails(Tagged<Script> script);
 
-  // ==== Events logged by --log-code. ====
-  V8_EXPORT_PRIVATE void AddLogEventListener(LogEventListener* listener);
-  V8_EXPORT_PRIVATE void RemoveLogEventListener(LogEventListener* listener);
-
   // LogEventListener implementation.
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        const char* name) override;
@@ -304,6 +300,8 @@ class V8FileLogger : public LogEventListener {
 #endif  // V8_OS_WIN && V8_ENABLE_ETW_STACK_WALKING
 
  private:
+  Logger* logger() const;
+
   void UpdateIsLogging(bool value);
 
   // Emits the profiler's first message.
