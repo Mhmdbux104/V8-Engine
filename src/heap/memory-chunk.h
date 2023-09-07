@@ -10,6 +10,7 @@
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
+#include "src/execution/thread-id.h"
 #include "src/heap/base/active-system-pages.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/list.h"
@@ -22,6 +23,7 @@ namespace internal {
 
 class FreeListCategory;
 class Space;
+class ClientLivenessSnapshots;
 
 enum class MarkingMode { kNoMarking, kMinorMarking, kMajorMarking };
 
