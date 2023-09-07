@@ -50,6 +50,24 @@
       "message": "Do I understand the code here correctly that this here is only needed to put the functions into the right namespace? Would it be difficult to put all functions above into the `internal::wasm` namespace?",
       "revId": "6b8b2fdd6655fd4d967680a17f5d943466ce7609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f6180a_8926918a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-07T11:33:57Z",
+      "side": 1,
+      "message": "Yes. Not difficult, but the diff would be messy. We\u0027d have to move the code around, plus update the impl with `v8::` prefixes (since it\u0027d now live in a different namespace). IMO it\u0027d be better in a followup since this diff would be much harder to read. As you like!",
+      "parentUuid": "b9774f40_5bbb4ac2",
+      "revId": "6b8b2fdd6655fd4d967680a17f5d943466ce7609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
