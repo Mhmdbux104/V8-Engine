@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60511d30_fed47987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2023-09-07T16:29:22Z",
+      "side": 1,
+      "message": "LGTM: main issue is the complication of having two paths, one for filtering another one without filtering. Maybe we could further refactor this to always use the filter path (with an all-true filter when filter is not set).",
+      "revId": "eba297a8101cfb6197dd14dfbf547112ad86e958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf9329a_0fd00eba",
+        "filename": "src/diagnostics/etw-jit-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2023-09-07T16:29:22Z",
+      "side": 1,
+      "message": "Typo in the string variable name?",
+      "revId": "eba297a8101cfb6197dd14dfbf547112ad86e958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
