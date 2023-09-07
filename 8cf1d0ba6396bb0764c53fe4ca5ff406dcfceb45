@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7487310e_578632cb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-07T20:30:46Z",
+      "side": 1,
+      "message": "A young object can have a reference to an old object. Once the young object is evacuated/promoted to old space, that reference becomes OLD_TO_OLD and needs to be added to the rememtbered set. We have the same situation in promoted page sweeping for MinorMS.\nFurthermore, if you check the `VisitPointer` implementation, and get to `RecordMigratedSlot`, you see that there are branches there specifically for OLD_TO_OLD, OLD_TO_CODE and OLD_TO_SHARED.\nThe old code also only inserted to the ephemeron remembered set if the key was young. In other cases, it still visited the key to add it to the other remembered sets.",
+      "parentUuid": "35aff3ce_a5d17851",
+      "range": {
+        "startLine": 1261,
+        "startChar": 39,
+        "endLine": 1261,
+        "endChar": 49
+      },
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99853eab_327c3ade",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
