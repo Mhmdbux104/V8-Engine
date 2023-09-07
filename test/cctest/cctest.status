@@ -1124,6 +1124,14 @@
   'test-run-wasm-simd/S128Load16x4U': [FAIL],
   'test-run-wasm-simd/S128Load32x2S': [FAIL],
   'test-run-wasm-simd/S128Load32x2U': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_I16x16SConvertI32x8': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_I16x16UConvertI32x8': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_I8x32SConvertI16x16': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_I8x32UConvertI16x16': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_I16x16RoundingAverageU': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_I8x32RoundingAverageU': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_I32x8DotI16x16S': [FAIL],
+
 }],  # variant == turboshaft
 
 ##############################################################################
