@@ -2133,7 +2133,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
       }
       case StackFrame::WASM_TO_JS:
         if (v8_flags.experimental_wasm_stack_switching) {
-          // Decrement the Wasm-to-JS counter.
+          // Decrement the Wasm-to-JS counter and reset the central-stack info.
           Tagged<Object> suspender_obj = root(RootIndex::kActiveSuspender);
           if (!IsUndefined(suspender_obj)) {
             Tagged<WasmSuspenderObject> suspender =
@@ -2141,6 +2141,27 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
             int wasm_to_js_counter = suspender->wasm_to_js_counter();
             DCHECK_LT(0, wasm_to_js_counter);
             suspender->set_wasm_to_js_counter(wasm_to_js_counter - 1);
+
+#if V8_TARGET_X64
+            // If the wasm-to-js wrapper was on a secondary stack and switched
+            // to the central stack, handle the implicit switch back.
+            Address central_stack_sp = *reinterpret_cast<Address*>(
+                frame->fp() +
+                WasmImportWrapperFrameConstants::kCentralStackSPOffset);
+            Address secondary_stack_sp = *reinterpret_cast<Address*>(
+                frame->fp() +
+                WasmImportWrapperFrameConstants::kSecondaryStackSPOffset);
+            Address secondary_stack_limit = *reinterpret_cast<Address*>(
+                frame->fp() +
+                WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset);
+            bool switched_stacks = central_stack_sp != kNullAddress;
+            if (switched_stacks) {
+              thread_local_top()->is_on_central_stack_flag_ = false;
+              thread_local_top()->secondary_stack_sp_ = secondary_stack_sp;
+              thread_local_top()->secondary_stack_limit_ =
+                  secondary_stack_limit;
+            }
+#endif
           }
         }
         break;
