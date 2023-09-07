@@ -46,6 +46,30 @@
       },
       "revId": "91dec6d67964064f9f04cc45c935090554f1125c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf762f54_e58637bb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T13:58:02Z",
+      "side": 1,
+      "message": "Do you prefer hoisting out `MaglevSubGraphBuilder::Label` over moving the definition to the header? Because I honestly thought keeping it as a nested class of `MaglevSubGraphBuilder` is cleaner.",
+      "parentUuid": "13a53808_278c11ed",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "91dec6d67964064f9f04cc45c935090554f1125c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

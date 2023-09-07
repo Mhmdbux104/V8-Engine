@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5483238_799088d3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5929,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T13:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d989b5f7_0457e466",
+      "range": {
+        "startLine": 5929,
+        "startChar": 35,
+        "endLine": 5929,
+        "endChar": 44
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e85f21_80a89c66",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-07T12:42:36Z",
       "side": 1,
       "message": "these asserts belong in `elements_kind_to_index`",
+      "range": {
+        "startLine": 5945,
+        "startChar": 4,
+        "endLine": 5945,
+        "endChar": 17
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18aca19_da1822f7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5945,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T13:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e85f21_80a89c66",
       "range": {
         "startLine": 5945,
         "startChar": 4,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a9b8052_79a8ab6f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5961,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T13:58:02Z",
+      "side": 1,
+      "message": "Renamed to `BuildJSArrayBuiltinMapSwitchOnElementsKind` now. Other suggestions are very welcome 😊",
+      "parentUuid": "bdddf5ec_29481ce8",
+      "range": {
+        "startLine": 5961,
+        "startChar": 25,
+        "endLine": 5961,
+        "endChar": 54
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8f49c89_6bafd8dd",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 8
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-07T12:42:36Z",
       "side": 1,
       "message": "neat encoding!",
+      "range": {
+        "startLine": 6213,
+        "startChar": 12,
+        "endLine": 6213,
+        "endChar": 22
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8439fd_5b4381b4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6213,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T13:58:02Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "e8f49c89_6bafd8dd",
       "range": {
         "startLine": 6213,
         "startChar": 12,
@@ -123,6 +219,30 @@
       "writtenOn": "2023-09-07T12:42:36Z",
       "side": 1,
       "message": "this isn\u0027t a hole, this is a normal NaN. You want `GetFloat64Constant(Float64::FromBits(kHoleNanInt64))`\n\nYou should add a test that fails this implementation, e.g.\n\n```\nlet array \u003d [0.1, ,2,3]\n\narray.pop() // 3\narray.pop() // 2\n\narray[3] \u003d 3\nprint(array[2]) // Should be \"undefined\", will be \"NaN\"\n```",
+      "range": {
+        "startLine": 6279,
+        "startChar": 11,
+        "endLine": 6279,
+        "endChar": 29
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2570b2df_6674982e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6279,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T13:58:02Z",
+      "side": 1,
+      "message": "🙏 thank you!",
+      "parentUuid": "22fbce35_3cbd24e1",
       "range": {
         "startLine": 6279,
         "startChar": 11,
