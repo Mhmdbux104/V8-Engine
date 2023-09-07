@@ -469,6 +469,43 @@ class V8_EXPORT Value : public Data {
   static void CheckCast(Data* that);
 };
 
+/**
+ * Can be used to avoid repeated expensive type checks for groups of objects
+ * that are expected to be similar (e.g. when Blink converts a bunch of
+ * JavaScript objects to "ScriptWrappable" after a "HasInstance" check) by
+ * making use of V8-internal "hidden classes". An object that has passed the
+ * full check can be remembered via {Update}; further objects can be queried
+ * using {Matches}.
+ * Note that the answer will be conservative/"best-effort": when {Matches}
+ * returns true, then the {candidate} can be relied upon to have the same
+ * shape/constructor/prototype/etc. as the {baseline}. Otherwise, no reliable
+ * statement can be made (the objects might still have indistinguishable shapes
+ * for all intents and purposes, but this mechanism, being optimized for speed,
+ * couldn't determine that quickly).
+ * Important: this class is not GC safe. After allocating any V8 value,
+ * {Update} must be called, or the instance must be discarded.
+ */
+class V8_EXPORT TypecheckWitness {
+ public:
+  TypecheckWitness() = default;
+
+  /**
+   * Checks whether {candidate} can cheaply be identified as being "similar"
+   * to the {baseline} that was passed to {Update} earlier.
+   * It's safe to call this on an uninitialized {TypecheckWitness} instance:
+   * it will then return {false} for any input.
+   */
+  V8_INLINE bool Matches(Local<Value> candidate) const;
+
+  /**
+   * Remembers a new baseline for future {Matches} queries.
+   */
+  V8_INLINE void Update(Local<Value> baseline);
+
+ private:
+  internal::Address cached_map_{1};  // Internal "kTaggedNullAddress".
+};
+
 template <>
 V8_INLINE Value* Value::Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
@@ -560,6 +597,17 @@ bool Value::QuickIsString() const {
 #else
   return (I::GetInstanceType(obj) < I::kFirstNonstringType);
 #endif  // V8_STATIC_ROOTS_BOOL
+}
+
+void TypecheckWitness::Update(Local<Value> baseline) {
+  internal::Address obj = internal::ValueHelper::ValueAsAddress(*baseline);
+  cached_map_ = internal::Internals::LoadMap(obj);
+}
+
+bool TypecheckWitness::Matches(Local<Value> candidate) const {
+  internal::Address obj = internal::ValueHelper::ValueAsAddress(*candidate);
+  internal::Address obj_map = internal::Internals::LoadMap(obj);
+  return obj_map == cached_map_;
 }
 
 }  // namespace v8
