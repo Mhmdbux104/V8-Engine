@@ -158,6 +158,24 @@
       "parentUuid": "0aa0771f_3a52af74",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027ade10_34e5ddff",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-07T12:08:51Z",
+      "side": 1,
+      "message": "Thank you for this information!\n\nThe register will be flushed because when it is added to a equivalent set, it is marked as `reg-\u003eset_needs_flush(true);`\n\nWhat about we don\u0027t add this mark for `key`\u0027s register when it is initialized by `.for` in a for-in statement (the first block of for-in\u0027s AST)? If it ever leaves the equivalent set, it will be flushed normally.",
+      "parentUuid": "74ef0b31_bc164d28",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
