@@ -2730,6 +2730,64 @@ WASM_EXEC_TEST(I32x4DotI16x8S) {
   }
 }
 
+#ifdef V8_ENABLE_WASM_SIMD256_REVEC
+TEST(RunWasmTurbofan_I32x8DotI16x16S) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+
+  WasmRunner<int32_t, int32_t, int32_t, int32_t> r(
+      TestExecutionTier::kTurbofan);
+  int16_t* memory = r.builder().AddMemoryElems<int16_t>(48);
+  // Build fn perform binary operation on two 256 bit vectors a and b,
+  // store the result in c:
+  //   simd128 *a,*b,*c;
+  //   *c = *a bin_op *b;
+  //   *(c+1) = *(a+1) bin_op *(b+1);
+  uint8_t param1 = 0;
+  uint8_t param2 = 1;
+  uint8_t param3 = 2;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+  constexpr uint8_t offset = 16;
+
+  BUILD_AND_CHECK_REVEC_NODE(
+      r, compiler::IrOpcode::kI32x8DotI16x16S,
+      WASM_LOCAL_SET(
+          temp1, WASM_SIMD_BINOP(kExprI32x4DotI16x8S,
+                                 WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param1)),
+                                 WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param2)))),
+      WASM_LOCAL_SET(
+          temp2,
+          WASM_SIMD_BINOP(
+              kExprI32x4DotI16x8S,
+              WASM_SIMD_LOAD_MEM_OFFSET(offset, WASM_LOCAL_GET(param1)),
+              WASM_SIMD_LOAD_MEM_OFFSET(offset, WASM_LOCAL_GET(param2)))),
+      WASM_SIMD_STORE_MEM(WASM_LOCAL_GET(param3), WASM_LOCAL_GET(temp1)),
+      WASM_SIMD_STORE_MEM_OFFSET(offset, WASM_LOCAL_GET(param3),
+                                 WASM_LOCAL_GET(temp2)),
+      WASM_ONE);
+
+  for (int16_t x : compiler::ValueHelper::GetVector<int16_t>()) {
+    for (int16_t y : compiler::ValueHelper::GetVector<int16_t>()) {
+      for (int i = 0; i < 8; i++) {
+        r.builder().WriteMemory(&memory[i], x);
+        r.builder().WriteMemory(&memory[i + 8], x);
+        r.builder().WriteMemory(&memory[i + 16], y);
+        r.builder().WriteMemory(&memory[i + 24], y);
+      }
+      r.Call(0, 32, 64);
+      // x * y * 2 can overflow (0x8000), the behavior is to wraparound.
+      int32_t expected = base::MulWithWraparound(x * y, 2);
+      int32_t* output = reinterpret_cast<int32_t*>(memory + 32);
+      for (int i = 0; i < 4; i++) {
+        CHECK_EQ(expected, output[i]);
+        CHECK_EQ(expected, output[i + 4]);
+      }
+    }
+  }
+}
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
+
 WASM_EXEC_TEST(I16x8Shl) {
   RunI16x8ShiftOpTest(execution_tier, kExprI16x8Shl, LogicalShiftLeft);
 }
@@ -2838,6 +2896,32 @@ WASM_EXEC_TEST(I8x16ConvertI16x8) {
     }
   }
 }
+
+#ifdef V8_ENABLE_WASM_SIMD256_REVEC
+TEST(RunWasmTurbofan_I16x16SConvertI32x8) {
+  RunIntToIntNarrowingRevecTest<int32_t, int16_t>(
+      kExprI16x8SConvertI32x4, base::saturated_cast<int16_t>,
+      compiler::IrOpcode::kI16x16SConvertI32x8);
+}
+
+TEST(RunWasmTurbofan_I16x16UConvertI32x8) {
+  RunIntToIntNarrowingRevecTest<int32_t, uint16_t>(
+      kExprI16x8UConvertI32x4, base::saturated_cast<uint16_t>,
+      compiler::IrOpcode::kI16x16UConvertI32x8);
+}
+
+TEST(RunWasmTurbofan_I8x32SConvertI16x16) {
+  RunIntToIntNarrowingRevecTest<int16_t, int8_t>(
+      kExprI8x16SConvertI16x8, base::saturated_cast<int8_t>,
+      compiler::IrOpcode::kI8x32SConvertI16x16);
+}
+
+TEST(RunWasmTurbofan_I8x32UConvertI16x16) {
+  RunIntToIntNarrowingRevecTest<int16_t, uint8_t>(
+      kExprI8x16UConvertI16x8, base::saturated_cast<uint8_t>,
+      compiler::IrOpcode::kI8x32UConvertI16x16);
+}
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 WASM_EXEC_TEST(I8x16Add) {
   RunI8x16BinOpTest(execution_tier, kExprI8x16Add, base::AddWithWraparound);
@@ -2998,6 +3082,20 @@ WASM_EXEC_TEST(I8x16RoundingAverageU) {
   RunI8x16BinOpTest<uint8_t>(execution_tier, kExprI8x16RoundingAverageU,
                              RoundingAverageUnsigned);
 }
+
+#ifdef V8_ENABLE_WASM_SIMD256_REVEC
+TEST(RunWasmTurbofan_I16x16RoundingAverageU) {
+  RunI16x16BinOpRevecTest<uint16_t>(
+      kExprI16x8RoundingAverageU, RoundingAverageUnsigned,
+      compiler::IrOpcode::kI16x16RoundingAverageU);
+}
+
+TEST(RunWasmTurbofan_I8x32RoundingAverageU) {
+  RunI8x32BinOpRevecTest<uint8_t>(kExprI8x16RoundingAverageU,
+                                  RoundingAverageUnsigned,
+                                  compiler::IrOpcode::kI8x32RoundingAverageU);
+}
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 WASM_EXEC_TEST(I8x16Shl) {
   RunI8x16ShiftOpTest(execution_tier, kExprI8x16Shl, LogicalShiftLeft);

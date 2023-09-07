@@ -276,6 +276,10 @@ void RunI32x8ShiftOpRevecTest(WasmOpcode opcode, Int32ShiftOp expected_op,
 void RunI64x4ShiftOpRevecTest(WasmOpcode opcode, Int64ShiftOp expected_op,
                               compiler::IrOpcode::Value revec_opcode);
 
+template <typename S, typename T, typename OpType = T (*)(S)>
+void RunIntToIntNarrowingRevecTest(WasmOpcode opcode, OpType expected_op,
+                                   compiler::IrOpcode::Value revec_opcode);
+
 // TODO(yuhengwei): Add revec test for IGeU, IGeS, INe and IGtU
 #endif
 
