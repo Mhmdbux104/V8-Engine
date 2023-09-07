@@ -114,17 +114,18 @@ class LogEventListener {
   virtual bool allows_code_compaction() { return true; }
 };
 
-// Dispatches code events to a set of registered listeners.
+// Dispatches events to a set of registered listeners.
 class Logger {
  public:
   using Event = LogEventListener::Event;
   using CodeTag = LogEventListener::CodeTag;
 
-  Logger() = default;
+  Logger() : owner_thread_id_(ThreadId::Current()) {}
   Logger(const Logger&) = delete;
   Logger& operator=(const Logger&) = delete;
 
   bool AddListener(LogEventListener* listener) {
+    CHECK_EQ(ThreadId::Current(), owner_thread_id_);
     base::MutexGuard guard(&mutex_);
     auto position = std::find(listeners_.begin(), listeners_.end(), listener);
     if (position != listeners_.end()) return false;
@@ -132,21 +133,26 @@ class Logger {
     listeners_.push_back(listener);
     return true;
   }
-  void RemoveListener(LogEventListener* listener) {
+
+  bool RemoveListener(LogEventListener* listener) {
+    CHECK_EQ(ThreadId::Current(), owner_thread_id_);
     base::MutexGuard guard(&mutex_);
     auto position = std::find(listeners_.begin(), listeners_.end(), listener);
-    if (position == listeners_.end()) return;
+    if (position == listeners_.end()) return false;
     listeners_.erase(position);
+    return true;
   }
 
-  bool is_listening_to_code_events() const {
+  bool is_listening_to_code_events() {
+    DCHECK_EQ(ThreadId::Current(), owner_thread_id_);
     for (auto listener : listeners_) {
       if (listener->is_listening_to_code_events()) return true;
     }
     return false;
   }
 
-  bool allows_code_compaction() const {
+  bool allows_code_compaction() {
+    DCHECK_EQ(ThreadId::Current(), owner_thread_id_);
     for (auto listener : listeners_) {
       if (!listener->allows_code_compaction()) return false;
     }
@@ -160,6 +166,7 @@ class Logger {
       listener->CodeCreateEvent(tag, code, comment);
     }
   }
+
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<Name> name) {
     base::MutexGuard guard(&mutex_);
@@ -167,6 +174,7 @@ class Logger {
       listener->CodeCreateEvent(tag, code, name);
     }
   }
+
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<SharedFunctionInfo> shared, Handle<Name> name) {
     base::MutexGuard guard(&mutex_);
@@ -174,6 +182,7 @@ class Logger {
       listener->CodeCreateEvent(tag, code, shared, name);
     }
   }
+
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<SharedFunctionInfo> shared, Handle<Name> source,
                        int line, int column) {
@@ -182,6 +191,7 @@ class Logger {
       listener->CodeCreateEvent(tag, code, shared, source, line, column);
     }
   }
+
 #if V8_ENABLE_WEBASSEMBLY
   void CodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
                        wasm::WasmName name, const char* source_url,
@@ -193,30 +203,35 @@ class Logger {
     }
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
+
   void CallbackEvent(Handle<Name> name, Address entry_point) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->CallbackEvent(name, entry_point);
     }
   }
+
   void GetterCallbackEvent(Handle<Name> name, Address entry_point) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->GetterCallbackEvent(name, entry_point);
     }
   }
+
   void SetterCallbackEvent(Handle<Name> name, Address entry_point) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->SetterCallbackEvent(name, entry_point);
     }
   }
+
   void RegExpCodeCreateEvent(Handle<AbstractCode> code, Handle<String> source) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->RegExpCodeCreateEvent(code, source);
     }
   }
+
   void CodeMoveEvent(Tagged<InstructionStream> from,
                      Tagged<InstructionStream> to) {
     base::MutexGuard guard(&mutex_);
@@ -224,30 +239,35 @@ class Logger {
       listener->CodeMoveEvent(from, to);
     }
   }
+
   void BytecodeMoveEvent(Tagged<BytecodeArray> from, Tagged<BytecodeArray> to) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->BytecodeMoveEvent(from, to);
     }
   }
+
   void SharedFunctionInfoMoveEvent(Address from, Address to) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->SharedFunctionInfoMoveEvent(from, to);
     }
   }
+
   void NativeContextMoveEvent(Address from, Address to) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->NativeContextMoveEvent(from, to);
     }
   }
+
   void CodeMovingGCEvent() {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->CodeMovingGCEvent();
     }
   }
+
   void CodeDisableOptEvent(Handle<AbstractCode> code,
                            Handle<SharedFunctionInfo> shared) {
     base::MutexGuard guard(&mutex_);
@@ -255,6 +275,7 @@ class Logger {
       listener->CodeDisableOptEvent(code, shared);
     }
   }
+
   void CodeDeoptEvent(Handle<Code> code, DeoptimizeKind kind, Address pc,
                       int fp_to_sp_delta) {
     base::MutexGuard guard(&mutex_);
@@ -262,6 +283,7 @@ class Logger {
       listener->CodeDeoptEvent(code, kind, pc, fp_to_sp_delta);
     }
   }
+
   void CodeDependencyChangeEvent(Handle<Code> code,
                                  Handle<SharedFunctionInfo> sfi,
                                  const char* reason) {
@@ -270,6 +292,7 @@ class Logger {
       listener->CodeDependencyChangeEvent(code, sfi, reason);
     }
   }
+
   void WeakCodeClearEvent() {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
@@ -278,6 +301,7 @@ class Logger {
   }
 
  private:
+  ThreadId owner_thread_id_;
   std::vector<LogEventListener*> listeners_;
   base::Mutex mutex_;
 };
