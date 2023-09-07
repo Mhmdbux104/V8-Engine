@@ -651,6 +651,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> SmiFromUint32(TNode<Uint32T> value);
   TNode<IntPtrT> SmiToIntPtr(TNode<Smi> value) { return SmiUntag(value); }
   TNode<Int32T> SmiToInt32(TNode<Smi> value);
+  // Convert Smi to Uint32, when the sign bit can be ignored. E.g.
+  // an Smi used as bitfield.
+  TNode<Uint32T> UntagSmiBitField(TNode<Smi> value);
   TNode<Uint32T> PositiveSmiToUint32(TNode<Smi> value);
 
   // Smi operations.
@@ -1342,6 +1345,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Int32T> LoadAndUntagToWord32ObjectField(TNode<HeapObject> object,
                                                 int offset);
 
+  // Load an SMI used as bitfield and untag it with Word32Shr. The sign of value
+  // is ignored.
+  TNode<Uint32T> LoadAndUntagSmiBitFieldObjectField(TNode<HeapObject> object,
+                                                    int offset);
+
   TNode<MaybeObject> LoadMaybeWeakObjectField(TNode<HeapObject> object,
                                               int offset) {
     return UncheckedCast<MaybeObject>(LoadObjectField(object, offset));
@@ -1658,7 +1666,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Int32T> LoadAndUntagToWord32ArrayElement(TNode<Array> array,
                                                  int array_header_size,
                                                  TNode<IntPtrT> index,
-                                                 int additional_offset = 0);
+                                                 int additional_offset = 0,
+                                                 bool ignore_sign = false);
 
   // Load an array element from a FixedArray, untag it and return it as Word32.
   TNode<Int32T> LoadAndUntagToWord32FixedArrayElement(

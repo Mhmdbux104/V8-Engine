@@ -1995,6 +1995,19 @@ Reduction MachineOperatorReducer::ReduceWord32Shl(Node* node) {
         NodeProperties::ChangeOp(node, machine()->Word32And());
         return Changed(node).FollowedBy(ReduceWord32And(node));
       }
+    } else if (m.left().IsWord32Shl()) {
+      Int32BinopMatcher mleft(m.left().node());
+
+      // (x << c1) << c2 => x << (c1 + c2)
+      if (mleft.right().HasResolvedValue()) {
+        int32_t new_shift =
+            mleft.right().ResolvedValue() + m.right().ResolvedValue();
+        if (base::IsInRange(new_shift, 1, 31)) {
+          node->ReplaceInput(0, mleft.left().node());
+          node->ReplaceInput(1, Int32Constant(new_shift));
+          return Changed(node);
+        }
+      }
     }
   }
   return ReduceWord32Shifts(node);
@@ -2069,6 +2082,20 @@ Reduction MachineOperatorReducer::ReduceWord32Shr(Node* node) {
       }
     }
   }
+  if (m.right().IsInRange(1, 31) && m.left().IsWord32Shr()) {
+    Uint32BinopMatcher mleft(m.left().node());
+
+    // (x >>> c1) >>> c2 => x >>> (c1 + c2)
+    if (mleft.right().HasResolvedValue()) {
+      int32_t new_shift =
+          mleft.right().ResolvedValue() + m.right().ResolvedValue();
+      if (base::IsInRange(new_shift, 1, 31)) {
+        node->ReplaceInput(0, mleft.left().node());
+        node->ReplaceInput(1, Int32Constant(new_shift));
+        return Changed(node);
+      }
+    }
+  }
   return ReduceWord32Shifts(node);
 }
 
@@ -2112,6 +2139,20 @@ Reduction MachineOperatorReducer::ReduceWord32Sar(Node* node) {
           rep == MachineType::Int16()) {
         // Load[kMachInt16] << 16 >> 16 => Load[kMachInt8]
         return Replace(mleft.left().node());
+      }
+    }
+  }
+  if (m.right().IsInRange(1, 31) && m.left().IsWord32Sar()) {
+    Int32BinopMatcher mleft(m.left().node());
+
+    // (x >> c1) >> c2 => x >> (c1 + c2)
+    if (mleft.right().HasResolvedValue()) {
+      int32_t new_shift =
+          mleft.right().ResolvedValue() + m.right().ResolvedValue();
+      if (base::IsInRange(new_shift, 1, 31)) {
+        node->ReplaceInput(0, mleft.left().node());
+        node->ReplaceInput(1, Int32Constant(new_shift));
+        return Changed(node);
       }
     }
   }

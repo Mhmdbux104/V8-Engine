@@ -929,9 +929,19 @@ TNode<Int32T> CodeStubAssembler::SmiToInt32(TNode<Smi> value) {
   return TruncateIntPtrToInt32(result);
 }
 
+TNode<Uint32T> CodeStubAssembler::UntagSmiBitField(TNode<Smi> value) {
+  if (COMPRESS_POINTERS_BOOL) {
+    return Unsigned(Word32Shr(
+        TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(value)),
+        SmiShiftBitsConstant32()));
+  }
+  TNode<IntPtrT> result = SmiUntag(value);
+  return Unsigned(TruncateIntPtrToInt32(result));
+}
+
 TNode<Uint32T> CodeStubAssembler::PositiveSmiToUint32(TNode<Smi> value) {
   DCHECK(SmiGreaterThanOrEqual(value, SmiConstant(0)));
-  return Unsigned(SmiToInt32(value));
+  return UntagSmiBitField(value);
 }
 
 TNode<IntPtrT> CodeStubAssembler::PositiveSmiUntag(TNode<Smi> value) {
@@ -1905,6 +1915,20 @@ TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ObjectField(
   }
 }
 
+TNode<Uint32T> CodeStubAssembler::LoadAndUntagSmiBitFieldObjectField(
+    TNode<HeapObject> object, int offset) {
+  // Please use LoadMap(object) instead.
+  DCHECK_NE(offset, HeapObject::kMapOffset);
+  if (SmiValuesAre32Bits()) {
+#if V8_TARGET_LITTLE_ENDIAN
+    offset += 4;
+#endif
+    return LoadObjectField<Uint32T>(object, offset);
+  } else {
+    return UntagSmiBitField(LoadObjectField<Smi>(object, offset));
+  }
+}
+
 TNode<Float64T> CodeStubAssembler::LoadHeapNumberValue(
     TNode<HeapObject> object) {
   CSA_DCHECK(this, Word32Or(IsHeapNumber(object), IsTheHole(object)));
@@ -2270,7 +2294,7 @@ TNode<Uint32T> CodeStubAssembler::LoadJSReceiverIdentityHash(
 
   BIND(&if_property_array);
   {
-    TNode<Int32T> length_and_hash = LoadAndUntagToWord32ObjectField(
+    TNode<Uint32T> length_and_hash = LoadAndUntagSmiBitFieldObjectField(
         properties, PropertyArray::kLengthAndHashOffset);
     var_hash = DecodeWord32<PropertyArray::HashField>(length_and_hash);
     Goto(&done);
@@ -2633,7 +2657,7 @@ TNode<Object> CodeStubAssembler::LoadPropertyArrayElement(
 
 TNode<IntPtrT> CodeStubAssembler::LoadPropertyArrayLength(
     TNode<PropertyArray> object) {
-  TNode<Int32T> value = LoadAndUntagToWord32ObjectField(
+  TNode<Uint32T> value = LoadAndUntagSmiBitFieldObjectField(
       object, PropertyArray::kLengthAndHashOffset);
   return Signed(
       ChangeUint32ToWord(DecodeWord32<PropertyArray::LengthField>(value)));
@@ -2955,7 +2979,7 @@ template TNode<MaybeObject> CodeStubAssembler::LoadFeedbackVectorSlot(
 template <typename Array>
 TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ArrayElement(
     TNode<Array> object, int array_header_size, TNode<IntPtrT> index,
-    int additional_offset) {
+    int additional_offset, bool ignore_sign) {
   DCHECK(IsAligned(additional_offset, kTaggedSize));
   int endian_correction = 0;
 #if V8_TARGET_LITTLE_ENDIAN
@@ -2970,7 +2994,8 @@ TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ArrayElement(
   if (SmiValuesAre32Bits()) {
     return Load<Int32T>(object, offset);
   } else {
-    return SmiToInt32(Load<Smi>(object, offset));
+    return ignore_sign ? Signed(UntagSmiBitField(Load<Smi>(object, offset)))
+                       : SmiToInt32(Load<Smi>(object, offset));
   }
 }
 
@@ -3489,8 +3514,9 @@ void CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement(
           Select<IntPtrT>(
               IsPropertyArray(object),
               [=] {
-                TNode<Int32T> length_and_hash = LoadAndUntagToWord32ObjectField(
-                    object, PropertyArray::kLengthAndHashOffset);
+                TNode<Uint32T> length_and_hash =
+                    LoadAndUntagSmiBitFieldObjectField(
+                        object, PropertyArray::kLengthAndHashOffset);
                 return Signed(ChangeUint32ToWord(
                     DecodeWord32<PropertyArray::LengthField>(length_and_hash)));
               },
@@ -8842,8 +8868,9 @@ TNode<Uint32T> CodeStubAssembler::LoadDetailsByKeyIndex(
     TNode<DescriptorArray> container, TNode<IntPtrT> key_index) {
   const int kKeyToDetailsOffset =
       DescriptorArray::kEntryDetailsOffset - DescriptorArray::kEntryKeyOffset;
-  return Unsigned(LoadAndUntagToWord32ArrayElement(
-      container, DescriptorArray::kHeaderSize, key_index, kKeyToDetailsOffset));
+  return Unsigned(
+      LoadAndUntagToWord32ArrayElement(container, DescriptorArray::kHeaderSize,
+                                       key_index, kKeyToDetailsOffset, true));
 }
 
 TNode<Object> CodeStubAssembler::LoadValueByKeyIndex(
@@ -8887,14 +8914,14 @@ TNode<Uint32T> CodeStubAssembler::LoadDetailsByDescriptorEntry(
   return Unsigned(LoadAndUntagToWord32ArrayElement(
       container, DescriptorArray::kHeaderSize,
       DescriptorEntryToIndex(descriptor_entry),
-      DescriptorArray::ToDetailsIndex(0) * kTaggedSize));
+      DescriptorArray::ToDetailsIndex(0) * kTaggedSize, true));
 }
 
 TNode<Uint32T> CodeStubAssembler::LoadDetailsByDescriptorEntry(
     TNode<DescriptorArray> container, int descriptor_entry) {
   return Unsigned(LoadAndUntagToWord32ArrayElement(
       container, DescriptorArray::kHeaderSize, IntPtrConstant(0),
-      DescriptorArray::ToDetailsIndex(descriptor_entry) * kTaggedSize));
+      DescriptorArray::ToDetailsIndex(descriptor_entry) * kTaggedSize, true));
 }
 
 TNode<Object> CodeStubAssembler::LoadValueByDescriptorEntry(
@@ -9583,7 +9610,7 @@ TNode<Uint32T> CodeStubAssembler::NumberOfEntries<TransitionArray>(
       [=] {
         return Unsigned(LoadAndUntagToWord32ArrayElement(
             transitions, WeakFixedArray::kHeaderSize,
-            IntPtrConstant(TransitionArray::kTransitionLengthIndex)));
+            IntPtrConstant(TransitionArray::kTransitionLengthIndex), 0, true));
       });
 }
 
@@ -9592,7 +9619,7 @@ TNode<IntPtrT> CodeStubAssembler::EntryIndexToIndex(
     TNode<Uint32T> entry_index) {
   TNode<Int32T> entry_size = Int32Constant(Array::kEntrySize);
   TNode<Word32T> index = Int32Mul(entry_index, entry_size);
-  return ChangeInt32ToIntPtr(index);
+  return ChangePositiveInt32ToIntPtr(Signed(index));
 }
 
 template <typename Array>
@@ -9643,7 +9670,8 @@ TNode<Uint32T> CodeStubAssembler::DescriptorArrayGetDetails(
   const int details_offset = DescriptorArray::ToDetailsIndex(0) * kTaggedSize;
   return Unsigned(LoadAndUntagToWord32ArrayElement(
       descriptors, DescriptorArray::kHeaderSize,
-      EntryIndexToIndex<DescriptorArray>(descriptor_number), details_offset));
+      EntryIndexToIndex<DescriptorArray>(descriptor_number), details_offset,
+      true));
 }
 
 template <typename Array>
@@ -10370,8 +10398,8 @@ void CodeStubAssembler::LoadPropertyFromGlobalDictionary(
 
   *var_value = value;
 
-  TNode<Uint32T> details = Unsigned(LoadAndUntagToWord32ObjectField(
-      property_cell, PropertyCell::kPropertyDetailsRawOffset));
+  TNode<Uint32T> details = LoadAndUntagSmiBitFieldObjectField(
+      property_cell, PropertyCell::kPropertyDetailsRawOffset);
   *var_details = details;
 
   Comment("] LoadPropertyFromGlobalDictionary");
@@ -12625,7 +12653,7 @@ TNode<Int32T> CodeStubAssembler::LoadElementsKind(
   TNode<Smi> transition_info = LoadTransitionInfo(allocation_site);
   TNode<Int32T> elements_kind =
       Signed(DecodeWord32<AllocationSite::ElementsKindBits>(
-          SmiToInt32(transition_info)));
+          UntagSmiBitField(transition_info)));
   CSA_DCHECK(this, IsFastElementsKind(elements_kind));
   return elements_kind;
 }

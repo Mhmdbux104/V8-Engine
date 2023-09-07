@@ -460,7 +460,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   TVARIABLE(Float64T, var_double_value);
   Label rebox_double(this, &var_double_value);
 
-  TNode<Int32T> handler_word = SmiToInt32(smi_handler);
+  TNode<Uint32T> handler_word = UntagSmiBitField(smi_handler);
   TNode<Uint32T> handler_kind =
       DecodeWord32<LoadHandler::KindBits>(handler_word);
 
@@ -806,8 +806,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
     // Ensure the property cell doesn't contain the hole.
     TNode<Object> value =
         LoadObjectField(CAST(holder), PropertyCell::kValueOffset);
-    TNode<Uint32T> details = Unsigned(LoadAndUntagToWord32ObjectField(
-        CAST(holder), PropertyCell::kPropertyDetailsRawOffset));
+    TNode<Uint32T> details = LoadAndUntagSmiBitFieldObjectField(
+        CAST(holder), PropertyCell::kPropertyDetailsRawOffset);
     GotoIf(IsPropertyCellHole(value), miss);
 
     exit_point->Return(CallGetterIfAccessor(value, CAST(holder), details,
@@ -1231,7 +1231,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   BIND(&if_smi_handler);
   {
     TNode<Object> holder = p->receiver();
-    TNode<Int32T> handler_word = SmiToInt32(CAST(handler));
+    TNode<Uint32T> handler_word = UntagSmiBitField(CAST(handler));
 
     Label if_fast_smi(this), if_proxy(this), if_interceptor(this),
         if_slow(this);
@@ -1839,7 +1839,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
         if_accessor(this), if_native_data_property(this), if_slow(this);
 
     CSA_DCHECK(this, TaggedIsSmi(smi_handler));
-    TNode<Int32T> handler_word = SmiToInt32(CAST(smi_handler));
+    TNode<Uint32T> handler_word = UntagSmiBitField(CAST(smi_handler));
 
     TNode<Uint32T> handler_kind =
         DecodeWord32<StoreHandler::KindBits>(handler_word);
@@ -2222,13 +2222,14 @@ TNode<PropertyArray> AccessorAssembler::ExtendPropertiesBackingStore(
   BIND(&if_property_array);
   {
     var_properties = CAST(properties);
-    TNode<Int32T> length_and_hash_int32 = LoadAndUntagToWord32ObjectField(
+    TNode<Uint32T> length_and_hash_int32 = LoadAndUntagSmiBitFieldObjectField(
         var_properties.value(), PropertyArray::kLengthAndHashOffset);
-    var_encoded_hash = Word32And(
-        length_and_hash_int32, Int32Constant(PropertyArray::HashField::kMask));
+    var_encoded_hash =
+        Signed(Word32And(length_and_hash_int32,
+                         Uint32Constant(PropertyArray::HashField::kMask)));
     var_length = ChangeInt32ToIntPtr(
         Word32And(length_and_hash_int32,
-                  Int32Constant(PropertyArray::LengthField::kMask)));
+                  Uint32Constant(PropertyArray::LengthField::kMask)));
     Goto(&extend_store);
   }
 
@@ -3937,7 +3938,7 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
   // runtime.
   TNode<Object> cell_contents =
       LoadObjectField(property_cell, PropertyCell::kValueOffset);
-  TNode<Int32T> details = LoadAndUntagToWord32ObjectField(
+  TNode<Uint32T> details = LoadAndUntagSmiBitFieldObjectField(
       property_cell, PropertyCell::kPropertyDetailsRawOffset);
   GotoIf(IsSetWord32(details, PropertyDetails::kAttributesReadOnlyMask), miss);
   CSA_DCHECK(this,
