@@ -54,14 +54,32 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
                                       Tagged<HeapObject> target) {
   BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(target);
   if (target_page->IsEvacuationCandidate()) {
+    DCHECK_EQ(source_page->IsFlagSet(
+                  MemoryChunk::IN_CLIENT_HEAP_DURING_SHARED_MARKING),
+              IsInterHeapSlot(source_page, target_page));
     if (target_page->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
       RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(source_page,
                                                              slot.address());
+    } else if (source_page->IsFlagSet(
+                   MemoryChunk::IN_CLIENT_HEAP_DURING_SHARED_MARKING)) {
+      DCHECK(target_page->InWritableSharedSpace());
+      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(source_page,
+                                                               slot.address());
     } else {
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(source_page,
                                                             slot.address());
     }
   }
+}
+
+// static
+bool MarkCompactCollector::IsInterHeapSlot(BasicMemoryChunk* source,
+                                           BasicMemoryChunk* target) {
+  if (target->InWritableSharedSpace()) {
+    return source->heap() != target->heap();
+  }
+  DCHECK_IMPLIES(target->IsWritable(), source->heap() == target->heap());
+  return false;
 }
 
 void MarkCompactCollector::AddTransitionArray(Tagged<TransitionArray> array) {

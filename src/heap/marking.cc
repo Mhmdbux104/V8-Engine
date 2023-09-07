@@ -136,6 +136,19 @@ bool MarkingBitmap::IsClean() const {
   return true;
 }
 
+MarkingBitmap::CellSnapshot::CellSnapshot(CellType* const cell)
+    : cell_(cell), snapshot_(*cell) {}
+
+void MarkingBitmap::SnapshotAndClear(std::vector<CellSnapshot>& snapshots) {
+  for (size_t i = 0; i < kCellsCount; i++) {
+    CellType* const cell_ptr = &cells()[i];
+    if (*cell_ptr != 0) {
+      snapshots.emplace_back(CellSnapshot(cell_ptr));
+      *cell_ptr = 0;
+    }
+  }
+}
+
 // static
 MarkBit MarkBit::FromForTesting(Address address) {
   return MarkingBitmap::MarkBitFromAddress(address);
