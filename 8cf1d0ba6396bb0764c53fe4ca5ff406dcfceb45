@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35aff3ce_a5d17851",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-07T19:57:45Z",
+      "side": 1,
+      "message": "I might be missing something but in this case (migrated objects) I believe we always insert into OLD_TO_NEW. The VisitEphemeron is part of the `RecordMigratedSlotVisitor` which is only invoked on evacuated/relocated objects. Those can\u0027t have recorded slots yet and this visitor always inserts those slots into OLD_TO_NEW. I\u0027ve updated the comment to hopefully make this a bit clearer.",
+      "parentUuid": "6d0ba69e_a7009cc1",
+      "range": {
+        "startLine": 1261,
+        "startChar": 39,
+        "endLine": 1261,
+        "endChar": 49
+      },
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99853eab_327c3ade",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-07T18:33:09Z",
       "side": 1,
       "message": "This one is also inaccurate imo, since only some of the table entries would go into OLD_TO_NEW and the rest into other remembered sets.",
+      "range": {
+        "startLine": 4781,
+        "startChar": 52,
+        "endLine": 4781,
+        "endChar": 62
+      },
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310681f8_2a5a0837",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4781,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-07T19:57:45Z",
+      "side": 1,
+      "message": "I think this is the same as above. We enter this branch when we find a forwarding pointer, which means that the object got migrated and all its slots are in OLD_TO_NEW instead.",
+      "parentUuid": "99853eab_327c3ade",
       "range": {
         "startLine": 4781,
         "startChar": 52,
