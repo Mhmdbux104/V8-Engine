@@ -149,18 +149,21 @@ class ThreadLocalTop {
 
   // Wasm Stack Switching: The central stack.
   // If set, then we are currently executing code on the central stack.
-  bool is_on_central_stack_flag_;
+  static thread_local bool is_on_central_stack_flag_;
+  Address is_on_central_stack_flag_address_;
   // On switching from the central stack these fields are set
   // to the central stack's SP and stack limit accordingly,
   // to use for switching from secondary stacks.
-  Address central_stack_sp_;
-  Address central_stack_limit_;
+  static thread_local Address central_stack_sp_;
+  static thread_local Address central_stack_limit_;
   // On switching to the central stack these fields are set
   // to the secondary stack's SP and stack limit accordingly.
   // It is used if we need to check for the stack overflow condition
   // on the secondary stack, during execution on the central stack.
   Address secondary_stack_sp_;
   Address secondary_stack_limit_;
+  Address secondary_stack_sp_address_;
+  Address secondary_stack_limit_address_;
 };
 
 static_assert(ThreadLocalTop::kSizeInBytes == sizeof(ThreadLocalTop));
