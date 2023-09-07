@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb1356c_c8533d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-07T18:33:09Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0ba69e_a7009cc1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-07T18:33:09Z",
+      "side": 1,
+      "message": "We don\u0027t necessarily insert to OLD_TO_NEW. We may also insert to OLD_TO_OLD, OLD_TO_CODE or OLD_TO_SHARED based on the location of `key`. Please adjust the comment.",
+      "range": {
+        "startLine": 1261,
+        "startChar": 39,
+        "endLine": 1261,
+        "endChar": 49
+      },
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99853eab_327c3ade",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4781,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-07T18:33:09Z",
+      "side": 1,
+      "message": "This one is also inaccurate imo, since only some of the table entries would go into OLD_TO_NEW and the rest into other remembered sets.",
+      "range": {
+        "startLine": 4781,
+        "startChar": 52,
+        "endLine": 4781,
+        "endChar": 62
+      },
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
