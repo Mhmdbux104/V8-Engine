@@ -122,6 +122,24 @@
       "parentUuid": "ab6b8047_63320c69",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa0771f_3a52af74",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-07T10:17:05Z",
+      "side": 1,
+      "message": "If `key` is mutated, it will be moved out of the equivalent set of `each`, so the bytecode will not change.\n\nHere is an example that shows how equivalent set changes. For the code below:\n```\nfor (var key in obj) {\n  var a \u003d key;\n  var value \u003d obj[key];\n  if (...) {}\n  value \u003d obj[key];\n}\n```\nCurrently we have bytecode array like this:\n```\n// for (var key in obj)\n...\nForInNext r4, r8, r5-r6, [0]\nJumpIfUndefined [33]\nStar3  // \u0027each\u0027 variable, equivalent_set: {r3-\u003eacc}\nStar0  // \u0027var key\u0027, equivalent_set: {r3-\u003eacc-\u003er0}\n\n// var a \u003d key;\nStar1 // equivalent_set: {r3-\u003eacc-\u003er1-\u003er0}\n\n// var value \u003d obj[key];\nLdaImmutableCurrentContextSlot [2]\nStar9\nLdar r3 // equivalent_set: {r3-\u003er1-\u003er0-\u003eacc}\nGetEnumeratedKeyedProperty r9, r8, [2], [0]\n\n// if () {}\n... // will flush registers, equivalent_set: {r3}, {r1}, {r0}\n\n// value \u003d obj[key];\nLdaImmutableCurrentContextSlot [2]\nStar9\nLdar r0 // equivalent_set: {r0-\u003eacc}\nGetKeyedProperty r9, [5]\n```\n\nThe point is that if we can use `r3` as the key of `GetKeyedProperty`, this bytecode can be optimized to `GetEnumeratedKeyedProperty`.\n\nI think we can introduce a special equivalent set for `each` variable in a for-in expression. In this equivalent set, we:\n1. don\u0027t mark the members as `need_flush` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-register-optimizer.cc;l\u003d437)\n2. always return `each`\u0027s register when we need a materialized register.\n\nWDYT?",
+      "parentUuid": "b15d6d9a_52419e64",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

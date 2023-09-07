@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b127aed2_3f395c26",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-07T10:17:05Z",
+      "side": 1,
+      "message": "Due to the design of equivalent set, in this situation we are still able to match `key` to `each` variable, because the equivalent set looks like:\n```\n  each -\u003e a -\u003e key -\u003e accumulator --\n   ^                               |\n   |                               |\n   ---------------------------------\n```\n\nSo we will find `each` when accessing `accumulator`\u0027s equivalent register.\n\nBut if we have code like this, we are not able to match the variables:\n\n```\nfor (var key in obj) {\n  var num \u003d 1;\n  var a \u003d key;\n  var value \u003d obj[key];\n}\n```\nbecause the equivalent set would be:\n```\n  each -\u003e key -\u003e accumulator -\u003e a --\n   ^                               |\n   |                               |\n   ---------------------------------\n```\nand the bytecode will actually use `a` as the key of `GetKeyedProperty`.\n\nMy plan is to introduce a special equivalent set for for-in\u0027s `each` variable, please refer to the comment above for details.",
+      "parentUuid": "ecb260cc_1ff128e8",
+      "range": {
+        "startLine": 1723,
+        "startChar": 32,
+        "endLine": 1723,
+        "endChar": 64
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "710109e5_96a619de",
         "filename": "src/interpreter/bytecode-array-builder.h",
         "patchSetId": 11
