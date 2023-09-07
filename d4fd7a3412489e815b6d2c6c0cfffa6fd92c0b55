@@ -194,6 +194,24 @@
       "parentUuid": "027ade10_34e5ddff",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea7be7d_80fc1c4f",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:17:13Z",
+      "side": 1,
+      "message": "specifically, in the case\n```\nfor (var key in obj) {\n  var a \u003d key;\n  if (...) {...}\n  // Adding a to the equivalence set of `.for` will force it to be flushed.\n  \n  value \u003d obj[key];\n}\n```\n\nOne additional thing you could look at is `maybe_assigned` for `key`. In particular, for the case\n```\nfor (let key in obj) {\n  if (...) {...}\n  value \u003d obj[key];\n}\n```\nin the case where the `key` variable is `maybe_assigned \u003d false`, you can guarantee that it will always hold the `each` variable\u0027s value after being initialised with it.",
+      "parentUuid": "c85281f5_4248cf39",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
