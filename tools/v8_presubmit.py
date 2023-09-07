@@ -30,7 +30,8 @@
 import hashlib
 md5er = hashlib.md5
 
-
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import json
 import multiprocessing
 import optparse
@@ -41,8 +42,14 @@ import re
 import subprocess
 from subprocess import PIPE
 import sys
+import time
 
 from testrunner.local import statusfile
+
+V8_BASE = dirname(dirname(abspath(__file__)))
+path_to_depot_tools = os.path.join(V8_BASE, 'third_party', 'depot_tools')
+sys.path.append(path_to_depot_tools)
+import rdb_wrapper
 
 def decode(arg, encoding="utf-8"):
   return arg.decode(encoding)
@@ -811,21 +818,36 @@ def GetOptions():
 def run_checks(checks, workspace):
   failures = []
 
-  def run(check_function, named_object=None):
+  def capture_output(check_function):
+    start_time = time.time()
+    with redirect_stdout(io.StringIO()) as f:
+      with redirect_stderr(f):
+        success = check_function(workspace)
+        return (
+          rdb_wrapper.STATUS_PASS if success else rdb_wrapper.STATUS_FAIL,
+          '' if success else f.getvalue(),
+          time.time() - start_time)
+
+  def run(check_function, named_object=None, sink=None):
     name = (named_object or check_function).__name__
     print('__________________')
     print(f'Running {name}...')
-    if check_function(workspace):
+    status, output, duration = capture_output(check_function)
+    if status == rdb_wrapper.STATUS_PASS:
       print(f'{name} SUCCEDED')
-      return
-    failures.append(name)
-    print(f'!!! {name} FAILED')
-
-  for check in checks:
-    if callable(check):
-      run(check)
     else:
-      run(check.RunOnPath, check.__class__)
+      failures.append(name)
+      print(f'!!! {name} FAILED')
+    if sink:
+      sink.report(name, status, duration, output[:1024])
+
+  with rdb_wrapper.client('v8:full_presubmit/') as sink:
+    for check in checks:
+      if callable(check):
+        run(check, sink=sink)
+      else:
+        run(check.RunOnPath, check.__class__, sink=sink)
+
   return '\n'.join(failures)
 
 
