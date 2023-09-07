@@ -51,6 +51,24 @@
       "parentUuid": "d9d10721_a999fbeb",
       "revId": "b46ede0442c250375aa4533dd981568cf356e229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1494f0d5_5fa3c85b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-07T06:27:06Z",
+      "side": 1,
+      "message": "Tobias, Nico and I discussed it a bit, and we would prefer to keep the current generating_unreachable_operations to have at least some DCHECK failures when we forget a Bind.\n\nIf a Block is made unreachable by an optimization (eg, a replacement of a Goto into a Branch), then you don\u0027t need to check anything manually, and the framework will quietly ignore the operations you\u0027re trying to emit.\n\nFor the WASM Graph Builder, it unfortunately means that you have to manually check if blocks are reachable, but I think that\u0027s because the WASM code in the first place contained Blocks that control flow could not reach (ie, blocks without Branch/Goto/Switch going to them). If that\u0027s not the case, then let us know in what cases this happens, and we can maybe adapt the Assembler to not require checking if the blocks are reachable.\n\nTL;DR: we think that a bit of checking is better than no checking, and that the cost of this checking is having to write some `if (block-\u003ereachable)` sometimes, and that we can live with that.",
+      "parentUuid": "e776d828_8de3efc4",
+      "revId": "b46ede0442c250375aa4533dd981568cf356e229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
