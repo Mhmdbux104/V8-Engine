@@ -22,6 +22,30 @@
       },
       "revId": "91dec6d67964064f9f04cc45c935090554f1125c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a53808_278c11ed",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:42:36Z",
+      "side": 1,
+      "message": "You could avoid needing to move this to the header by hoisting out `MaglevSubGraphBuilder::Label` as `MaglevSubGraphLabel` or similar",
+      "parentUuid": "0f0b80c3_0ba003ee",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "91dec6d67964064f9f04cc45c935090554f1125c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d989b5f7_0457e466",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5929,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:42:36Z",
+      "side": 1,
+      "message": "nit: you could have the template parameter be `max_kind_count` and have this parameter be `std::array\u003cSmallZoneVector\u003ccompiler::MapRef, 2\u003e, max_kind_count\u003e\u0026`",
+      "range": {
+        "startLine": 5929,
+        "startChar": 35,
+        "endLine": 5929,
+        "endChar": 44
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e85f21_80a89c66",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5945,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:42:36Z",
+      "side": 1,
+      "message": "these asserts belong in `elements_kind_to_index`",
+      "range": {
+        "startLine": 5945,
+        "startChar": 4,
+        "endLine": 5945,
+        "endChar": 17
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdddf5ec_29481ce8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5961,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:42:36Z",
+      "side": 1,
+      "message": "nit: this builds a switch on maps, not on kinds (switching from maps to per-kind handlers). Maybe that\u0027s something to include in the naming?",
+      "range": {
+        "startLine": 5961,
+        "startChar": 25,
+        "endLine": 5961,
+        "endChar": 54
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f49c89_6bafd8dd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6213,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:42:36Z",
+      "side": 1,
+      "message": "neat encoding!",
+      "range": {
+        "startLine": 6213,
+        "startChar": 12,
+        "endLine": 6213,
+        "endChar": 22
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fbce35_3cbd24e1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6279,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:42:36Z",
+      "side": 1,
+      "message": "this isn\u0027t a hole, this is a normal NaN. You want `GetFloat64Constant(Float64::FromBits(kHoleNanInt64))`\n\nYou should add a test that fails this implementation, e.g.\n\n```\nlet array \u003d [0.1, ,2,3]\n\narray.pop() // 3\narray.pop() // 2\n\narray[3] \u003d 3\nprint(array[2]) // Should be \"undefined\", will be \"NaN\"\n```",
+      "range": {
+        "startLine": 6279,
+        "startChar": 11,
+        "endLine": 6279,
+        "endChar": 29
+      },
+      "revId": "c9d41ccb8778c3fea27d56fa032192ce36311e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
