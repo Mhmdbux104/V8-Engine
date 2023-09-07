@@ -16,6 +16,24 @@
       "message": "Hi there,\nBoth @yahan@iscas.ac.cn and I don\u0027t have permission the according issue: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1395058. Would you help us to unlock it?  Thank you!",
       "revId": "fbb9df7218ae348b56104ff8fdd82b578e42d189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f561dcca_9a39bcc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-07T08:12:15Z",
+      "side": 1,
+      "message": "Hi! I\u0027ve derestricted the issue, so you should be able to access it now.",
+      "parentUuid": "2ba58a7e_3eecd38d",
+      "revId": "fbb9df7218ae348b56104ff8fdd82b578e42d189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
