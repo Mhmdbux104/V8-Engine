@@ -94,6 +94,30 @@
       },
       "revId": "91dec6d67964064f9f04cc45c935090554f1125c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d937d8c2_13e8fdd0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-07T14:34:25Z",
+      "side": 1,
+      "message": "Ack. Will leave as is (moving definition to header and keeping Label and co as nested classes of the subgraph builder) then.",
+      "parentUuid": "ef4f22d7_b9963648",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "91dec6d67964064f9f04cc45c935090554f1125c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
