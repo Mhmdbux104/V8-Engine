@@ -176,6 +176,24 @@
       "parentUuid": "74ef0b31_bc164d28",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85281f5_4248cf39",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T12:12:47Z",
+      "side": 1,
+      "message": "Nice idea, that could work, though if I understand your idea correctly it means that the assignment `a \u003d key` without the clobbering of `key` will still cause an \"unnecessary\" flush.",
+      "parentUuid": "027ade10_34e5ddff",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
