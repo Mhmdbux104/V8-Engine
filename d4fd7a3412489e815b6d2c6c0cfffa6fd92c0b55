@@ -140,6 +140,24 @@
       "parentUuid": "b15d6d9a_52419e64",
       "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ef0b31_bc164d28",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T11:19:00Z",
+      "side": 1,
+      "message": "I see, the case I was concerned about is if `key` itself is mutated, i.e. you have\n\n```\nfor (var key in obj) {\n  key \u003d \"oops\";\n  var value \u003d obj[key]\n}\n```\n\nbut I forgot that `key` and the `each` variable (named `.for` in the AST) are distinct variables.\n\nI think not flushing the `each` variable\u0027s equivalence set will cause correctness issues, consider:\n\n```\nfor (var key in obj) {  // {.for, acc, key}\n  var a \u003d \"oops\";       // {.for, key}, {acc,a}\n  if (...) {\n    a \u003d key             // {.for, acc, key, a}\n    key \u003d \"\"            // {.for, a}, {acc, key}\n  }\n  // Not flushing each keeps the set {.for, a}\n  \n  // Unconditionally loads by the index, even though it should\n  // sometimes load obj[\"oops\"]\n  value \u003d obj[a];\n}\n```",
+      "parentUuid": "0aa0771f_3a52af74",
+      "revId": "d4fd7a3412489e815b6d2c6c0cfffa6fd92c0b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
