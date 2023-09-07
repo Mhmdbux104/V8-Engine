@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b876f09_ef0e8e3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-07T18:14:50Z",
+      "side": 1,
+      "message": "All related test262 tests are passed. This CL is ready for review. Thanks!",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
