@@ -16,6 +16,40 @@
       "message": "Setting AS just in case there are no comments.",
       "revId": "6b8b2fdd6655fd4d967680a17f5d943466ce7609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5b5e57_8ef8ae57",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-07T11:24:10Z",
+      "side": 1,
+      "message": "nit: `namespace internal::wasm {`",
+      "revId": "6b8b2fdd6655fd4d967680a17f5d943466ce7609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9774f40_5bbb4ac2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-07T11:24:10Z",
+      "side": 1,
+      "message": "Do I understand the code here correctly that this here is only needed to put the functions into the right namespace? Would it be difficult to put all functions above into the `internal::wasm` namespace?",
+      "revId": "6b8b2fdd6655fd4d967680a17f5d943466ce7609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
