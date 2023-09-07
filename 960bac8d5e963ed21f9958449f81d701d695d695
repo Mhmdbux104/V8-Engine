@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14b0422_ffe830f3",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-07T13:10:10Z",
+      "side": 1,
+      "message": "was this intentionally changed to dereference the `function_` handle, and check `is_null` of the `JSFunction` and not the `Handle\u003cJSFunction\u003e`?",
+      "range": {
+        "startLine": 396,
+        "startChar": 21,
+        "endLine": 396,
+        "endChar": 41
+      },
+      "revId": "960bac8d5e963ed21f9958449f81d701d695d695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
