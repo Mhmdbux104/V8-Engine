@@ -81,9 +81,12 @@ TNode<JSReceiver> IteratorBuiltinsAssembler::IteratorStep(
 
     // IteratorComplete
     // 2. Return ToBoolean(? Get(iterResult, "done")).
-    TNode<Object> done =
-        LoadObjectField(heap_object_result, JSIteratorResult::kDoneOffset);
-    BranchIfToBooleanIsTrue(done, if_done, &return_result);
+    IteratorComplete(context, heap_object_result, if_done,
+                     fast_iterator_result_map);
+    Goto(&return_result);
+    // TNode<Object> done =
+    //     LoadObjectField(heap_object_result, JSIteratorResult::kDoneOffset);
+    // BranchIfToBooleanIsTrue(done, if_done, &return_result);
 
     BIND(&if_generic);
   }
@@ -95,9 +98,12 @@ TNode<JSReceiver> IteratorBuiltinsAssembler::IteratorStep(
 
     // IteratorComplete
     // 2. Return ToBoolean(? Get(iterResult, "done")).
-    TNode<Object> done =
-        GetProperty(context, heap_object_result, factory()->done_string());
-    BranchIfToBooleanIsTrue(done, if_done, &return_result);
+    IteratorComplete(context, heap_object_result, if_done);
+    Goto(&return_result);
+
+    // TNode<Object> done =
+    //     GetProperty(context, heap_object_result, factory()->done_string());
+    // BranchIfToBooleanIsTrue(done, if_done, &return_result);
   }
 
   BIND(&if_notobject);
@@ -106,6 +112,42 @@ TNode<JSReceiver> IteratorBuiltinsAssembler::IteratorStep(
 
   BIND(&return_result);
   return CAST(heap_object_result);
+}
+
+void IteratorBuiltinsAssembler::IteratorComplete(
+    TNode<Context> context, const TNode<HeapObject> iterator, Label* if_done,
+    base::Optional<TNode<Map>> fast_iterator_result_map) {
+  DCHECK_NOT_NULL(if_done);
+
+  Label return_result(this);
+
+  TNode<Map> result_map = LoadMap(iterator);
+
+  if (fast_iterator_result_map) {
+    // Fast iterator result case:
+    Label if_generic(this);
+
+    // 4. Return result.
+    GotoIfNot(TaggedEqual(result_map, *fast_iterator_result_map), &if_generic);
+
+    // 2. Return ToBoolean(? Get(iterResult, "done")).
+    TNode<Object> done =
+        LoadObjectField(iterator, JSIteratorResult::kDoneOffset);
+    BranchIfToBooleanIsTrue(done, if_done, &return_result);
+
+    BIND(&if_generic);
+  }
+
+  // Generic iterator result case:
+  {
+    // 2. Return ToBoolean(? Get(iterResult, "done")).
+    TNode<Object> done =
+        GetProperty(context, iterator, factory()->done_string());
+    BranchIfToBooleanIsTrue(done, if_done, &return_result);
+  }
+
+  BIND(&return_result);
+  return;
 }
 
 TNode<Object> IteratorBuiltinsAssembler::IteratorValue(
