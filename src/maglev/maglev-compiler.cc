@@ -167,7 +167,70 @@ class MaxCallDepthProcessor {
 
 class UseMarkingProcessor {
  public:
+<<<<<<< HEAD   (c3f312 Version 11.8.172.2)
   explicit UseMarkingProcessor(MaglevCompilationInfo* compilation_info)
+=======
+  void PreProcessGraph(Graph* graph) {}
+  void PostProcessGraph(Graph* graph) {}
+  void PreProcessBasicBlock(BasicBlock* block) {}
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    if constexpr (IsValueNode(Node::opcode_of<NodeT>) &&
+                  !NodeT::kProperties.is_required_when_unused()) {
+      if (!node->is_used()) {
+        if (!node->unused_inputs_were_visited()) {
+          DropInputUses(node);
+        }
+        return ProcessResult::kRemove;
+      }
+    }
+    return ProcessResult::kContinue;
+  }
+
+ private:
+  void DropInputUses(ValueNode* node) {
+    for (Input& input : *node) {
+      ValueNode* input_node = input.node();
+      if (input_node->properties().is_required_when_unused()) continue;
+      input_node->remove_use();
+      if (!input_node->is_used() && !input_node->unused_inputs_were_visited()) {
+        DropInputUses(input_node);
+      }
+    }
+    DCHECK(!node->properties().can_eager_deopt());
+    DCHECK(!node->properties().can_lazy_deopt());
+    node->mark_unused_inputs_visited();
+  }
+};
+
+class DeadNodeSweepingProcessor {
+ public:
+  void PreProcessGraph(Graph* graph) {}
+  void PostProcessGraph(Graph* graph) {}
+  void PreProcessBasicBlock(BasicBlock* block) {}
+
+  ProcessResult Process(NodeBase* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(ValueNode* node, const ProcessingState& state) {
+    if (!node->is_used() && !node->properties().is_required_when_unused()) {
+      // The UseMarkingProcessor will clear dead forward jump Phis eagerly, so
+      // the only dead phis that should remain are loop and exception phis.
+      DCHECK_IMPLIES(node->Is<Phi>(),
+                     node->Cast<Phi>()->is_loop_phi() ||
+                         node->Cast<Phi>()->is_exception_phi());
+      return ProcessResult::kRemove;
+    }
+    return ProcessResult::kContinue;
+  }
+};
+
+class LiveRangeAndNextUseProcessor {
+ public:
+  explicit LiveRangeAndNextUseProcessor(MaglevCompilationInfo* compilation_info)
+>>>>>>> CHANGE (917cd3 [maglev] Fix DCE around re-visited nodes)
       : compilation_info_(compilation_info) {}
 
   void PreProcessGraph(Graph* graph) {}

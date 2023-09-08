@@ -1957,6 +1957,33 @@ class ValueNode : public Node {
   ValueLocation& result() { return result_; }
   const ValueLocation& result() const { return result_; }
 
+<<<<<<< HEAD   (c3f312 Version 11.8.172.2)
+=======
+  int use_count() const {
+    // Invalid to check use_count externally once an id is allocated.
+    DCHECK(!has_id());
+    return use_count_;
+  }
+  bool is_used() const { return use_count_ > 0; }
+  bool unused_inputs_were_visited() const { return use_count_ == -1; }
+  void add_use() {
+    // Make sure a saturated use count won't overflow.
+    DCHECK_LT(use_count_, kMaxInt);
+    use_count_++;
+  }
+  void remove_use() {
+    // Make sure a saturated use count won't drop below zero.
+    DCHECK_GT(use_count_, 0);
+    use_count_--;
+  }
+  // Avoid revisiting nodes when processing an unused node's inputs, by marking
+  // it as visited.
+  void mark_unused_inputs_visited() {
+    DCHECK_EQ(use_count_, 0);
+    use_count_ = -1;
+  }
+
+>>>>>>> CHANGE (917cd3 [maglev] Fix DCE around re-visited nodes)
   void SetHint(compiler::InstructionOperand hint);
 
   void ClearHint() { hint_ = compiler::InstructionOperand(); }
