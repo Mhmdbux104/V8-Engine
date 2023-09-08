@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc08ffc4_7369a891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-08T13:12:26Z",
+      "side": 1,
+      "message": "I am not sure if we will land the sharding CL, as it still has some problems and I could not measure a performance benefit yet (which is a bit surprising).\nI like this refactoring anyway, so sending out for review already.",
+      "revId": "2022e4c63b8c7d1700259c895bc07909d261e3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
