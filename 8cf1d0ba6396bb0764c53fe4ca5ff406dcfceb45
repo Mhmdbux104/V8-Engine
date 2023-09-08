@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "712138e1_ab4943d2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-08T07:53:30Z",
+      "side": 1,
+      "message": "Agreed, ephemeron keys may be recorded in OLD_TO_OLD as well. That comment specifically mentions \"if it points into the young generation\" and in that case we never record the migrated slot in the ephemeron_remembered_set but in OLD_TO_NEW.",
+      "parentUuid": "7487310e_578632cb",
+      "range": {
+        "startLine": 1261,
+        "startChar": 39,
+        "endLine": 1261,
+        "endChar": 49
+      },
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99853eab_327c3ade",
@@ -143,6 +167,30 @@
       "side": 1,
       "message": "I think this is the same as above. We enter this branch when we find a forwarding pointer, which means that the object got migrated and all its slots are in OLD_TO_NEW instead.",
       "parentUuid": "99853eab_327c3ade",
+      "range": {
+        "startLine": 4781,
+        "startChar": 52,
+        "endLine": 4781,
+        "endChar": 62
+      },
+      "revId": "8cf1d0ba6396bb0764c53fe4ca5ff406dcfceb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543b16f4_167b4106",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4781,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-08T07:53:30Z",
+      "side": 1,
+      "message": "I think this comment could indeed be a bit misleading. I wanted to say that the recorded slots in ephemeron_hash_table are re-recorded in OLD_TO_NEW instead. But it\u0027s true that VisitEphemeron may record slots in OLD_TO_OLD as well. I\u0027ve updated the comment now.",
+      "parentUuid": "310681f8_2a5a0837",
       "range": {
         "startLine": 4781,
         "startChar": 52,
