@@ -408,8 +408,11 @@ class RelocInfo {
 
 class WritableRelocInfo : public RelocInfo {
  public:
-  WritableRelocInfo(Address pc, Mode rmode) : RelocInfo(pc, rmode) {}
-  WritableRelocInfo(Address pc, Mode rmode, intptr_t data,
+  WritableRelocInfo(ThreadIsolation::WritableJitAllocation& jit_allocation,
+                    Address pc, Mode rmode)
+      : RelocInfo(pc, rmode) {}
+  WritableRelocInfo(ThreadIsolation::WritableJitAllocation& jit_allocation,
+                    Address pc, Mode rmode, intptr_t data,
                     Address constant_pool)
       : RelocInfo(pc, rmode, data, constant_pool) {}
 
@@ -511,6 +514,9 @@ class RelocIteratorBase {
   }
 
  protected:
+  RelocIteratorBase(ThreadIsolation::WritableJitAllocation& jit_allocation,
+                    Address pc, Address constant_pool, const uint8_t* pos,
+                    const uint8_t* end, int mode_mask);
   RelocIteratorBase(Address pc, Address constant_pool, const uint8_t* pos,
                     const uint8_t* end, int mode_mask);
 
@@ -541,10 +547,32 @@ class RelocIteratorBase {
   bool done_ = false;
   const int mode_mask_;
 };
+
+template <>
+RelocIteratorBase<RelocInfo>::RelocIteratorBase(Address pc,
+                                                Address constant_pool,
+                                                const uint8_t* pos,
+                                                const uint8_t* end,
+                                                int mode_mask);
+template <>
+RelocIteratorBase<WritableRelocInfo>::RelocIteratorBase(
+    ThreadIsolation::WritableJitAllocation& jit_allocation, Address pc,
+    Address constant_pool, const uint8_t* pos, const uint8_t* end,
+    int mode_mask);
+
+#if V8_CC_GNU
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wattributes"
+#endif  // V8_CC_GNU
+
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     RelocIteratorBase<RelocInfo>;
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     RelocIteratorBase<WritableRelocInfo>;
+
+#if V8_CC_GNU
+#pragma GCC diagnostic pop
+#endif  // V8_CC_GNU
 
 class V8_EXPORT_PRIVATE RelocIterator : public RelocIteratorBase<RelocInfo> {
  public:
