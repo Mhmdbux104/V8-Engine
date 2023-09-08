@@ -379,6 +379,7 @@ class V8_EXPORT ThreadIsolation {
 
   class WritableJitPage {
    public:
+    V8_INLINE WritableJitPage(Address addr, size_t size);
     WritableJitPage(const WritableJitPage&) = delete;
     WritableJitPage& operator=(const WritableJitPage&) = delete;
     V8_INLINE ~WritableJitPage();
@@ -387,8 +388,6 @@ class V8_EXPORT ThreadIsolation {
     V8_INLINE WritableJitAllocation LookupAllocationContaining(Address addr);
 
    private:
-    V8_INLINE WritableJitPage(Address addr, size_t size);
-
     RwxMemoryWriteScope write_scope_;
     JitPageReference page_ref_;
   };

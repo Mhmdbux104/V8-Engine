@@ -14,24 +14,25 @@ namespace v8 {
 namespace internal {
 
 template <typename Callback>
-SlotCallbackResult UpdateTypedSlotHelper::UpdateTypedSlot(Heap* heap,
-                                                          SlotType slot_type,
-                                                          Address addr,
-                                                          Callback callback) {
+SlotCallbackResult UpdateTypedSlotHelper::UpdateTypedSlot(
+    ThreadIsolation::WritableJitAllocation& jit_allocation, Heap* heap,
+    SlotType slot_type, Address addr, Callback callback) {
   switch (slot_type) {
     case SlotType::kCodeEntry: {
-      WritableRelocInfo rinfo(addr, RelocInfo::CODE_TARGET);
+      WritableRelocInfo rinfo(jit_allocation, addr, RelocInfo::CODE_TARGET);
       return UpdateCodeTarget(&rinfo, callback);
     }
     case SlotType::kConstPoolCodeEntry: {
       return UpdateCodeEntry(addr, callback);
     }
     case SlotType::kEmbeddedObjectCompressed: {
-      WritableRelocInfo rinfo(addr, RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
+      WritableRelocInfo rinfo(jit_allocation, addr,
+                              RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
     case SlotType::kEmbeddedObjectFull: {
-      WritableRelocInfo rinfo(addr, RelocInfo::FULL_EMBEDDED_OBJECT);
+      WritableRelocInfo rinfo(jit_allocation, addr,
+                              RelocInfo::FULL_EMBEDDED_OBJECT);
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
     case SlotType::kConstPoolEmbeddedObjectCompressed: {
@@ -54,6 +55,46 @@ SlotCallbackResult UpdateTypedSlotHelper::UpdateTypedSlot(Heap* heap,
       break;
   }
   UNREACHABLE();
+}
+
+void UpdateTypedSlotHelper::UpdateTypedSlotNoCallback(
+    ThreadIsolation::WritableJitAllocation& jit_allocation, Heap* heap,
+    SlotType slot_type, Address addr, Tagged<HeapObject> new_target) {
+  DCHECK(!HasWeakHeapObjectTag(new_target));
+  switch (slot_type) {
+    case SlotType::kCodeEntry: {
+      WritableRelocInfo rinfo(jit_allocation, addr, RelocInfo::CODE_TARGET);
+      rinfo.set_target_address(
+          InstructionStream::cast(new_target)->instruction_start());
+      break;
+    }
+    case SlotType::kConstPoolCodeEntry: {
+      base::Memory<Address>(addr) =
+          Tagged<InstructionStream>::cast(new_target)->instruction_start();
+      break;
+    }
+    case SlotType::kEmbeddedObjectCompressed:
+    case SlotType::kEmbeddedObjectFull: {
+      RelocInfo::Mode mode = slot_type == SlotType::kEmbeddedObjectCompressed
+                                 ? RelocInfo::COMPRESSED_EMBEDDED_OBJECT
+                                 : RelocInfo::FULL_EMBEDDED_OBJECT;
+      WritableRelocInfo rinfo(jit_allocation, addr, mode);
+      rinfo.set_target_object(HeapObject::cast(new_target));
+      break;
+    }
+    case SlotType::kConstPoolEmbeddedObjectCompressed: {
+      base::Memory<Tagged_t>(addr) =
+          V8HeapCompressionScheme::CompressObject(new_target.ptr());
+      break;
+    }
+    case SlotType::kConstPoolEmbeddedObjectFull: {
+      FullHeapObjectSlot slot(addr);
+      slot.StoreHeapObject(new_target);
+      break;
+    }
+    case SlotType::kCleared:
+      UNREACHABLE();
+  }
 }
 
 Tagged<HeapObject> UpdateTypedSlotHelper::GetTargetObject(Heap* heap,

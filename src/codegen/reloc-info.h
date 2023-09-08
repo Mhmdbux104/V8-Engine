@@ -408,8 +408,11 @@ class RelocInfo {
 
 class WritableRelocInfo : public RelocInfo {
  public:
-  WritableRelocInfo(Address pc, Mode rmode) : RelocInfo(pc, rmode) {}
-  WritableRelocInfo(Address pc, Mode rmode, intptr_t data,
+  WritableRelocInfo(ThreadIsolation::WritableJitAllocation& jit_allocation,
+                    Address pc, Mode rmode)
+      : RelocInfo(pc, rmode) {}
+  WritableRelocInfo(ThreadIsolation::WritableJitAllocation& jit_allocation,
+                    Address pc, Mode rmode, intptr_t data,
                     Address constant_pool)
       : RelocInfo(pc, rmode, data, constant_pool) {}
 
@@ -493,7 +496,7 @@ class RelocInfoWriter {
 //
 // A mask can be specified to skip unwanted modes.
 template <typename RelocInfoT>
-class RelocIteratorBase {
+class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) RelocIteratorBase {
  public:
   static constexpr int kAllModesMask = -1;
 
@@ -511,6 +514,9 @@ class RelocIteratorBase {
   }
 
  protected:
+  RelocIteratorBase(ThreadIsolation::WritableJitAllocation& jit_allocation,
+                    Address pc, Address constant_pool, const uint8_t* pos,
+                    const uint8_t* end, int mode_mask);
   RelocIteratorBase(Address pc, Address constant_pool, const uint8_t* pos,
                     const uint8_t* end, int mode_mask);
 
@@ -541,10 +547,21 @@ class RelocIteratorBase {
   bool done_ = false;
   const int mode_mask_;
 };
-extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-    RelocIteratorBase<RelocInfo>;
-extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-    RelocIteratorBase<WritableRelocInfo>;
+
+template <>
+RelocIteratorBase<RelocInfo>::RelocIteratorBase(Address pc,
+                                                Address constant_pool,
+                                                const uint8_t* pos,
+                                                const uint8_t* end,
+                                                int mode_mask);
+template <>
+RelocIteratorBase<WritableRelocInfo>::RelocIteratorBase(
+    ThreadIsolation::WritableJitAllocation& jit_allocation, Address pc,
+    Address constant_pool, const uint8_t* pos, const uint8_t* end,
+    int mode_mask);
+
+extern template class RelocIteratorBase<RelocInfo>;
+extern template class RelocIteratorBase<WritableRelocInfo>;
 
 class V8_EXPORT_PRIVATE RelocIterator : public RelocIteratorBase<RelocInfo> {
  public:
