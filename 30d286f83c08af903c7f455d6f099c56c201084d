@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8595927e_5af7efaf",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-08T14:32:17Z",
+      "side": 1,
+      "message": "Funnily enough, we actually _can\u0027t_ use packed layout here because of compilers\u0027 reluctance to pack non-trivial types. Instead, things like `HeapNumberLayout` are going to use a custom \"unaligned double\" type for the data, and this `-Wpadded` check ensures that there\u0027s no within-object padding.\n\nSee https://docs.google.com/document/d/1gu_pcSNRAGlbQGCR_r0oNcEPGw9dM_bceVdz01uIaKQ/edit#bookmark\u003did.x9n5kolj1ssq",
+      "parentUuid": "273ecf28_140ce231",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "30d286f83c08af903c7f455d6f099c56c201084d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c2e62b8_0baf55c7",
         "filename": "src/objects/tagged-field.h",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-08T12:23:12Z",
       "side": 1,
       "message": "I\u0027m confused. Isn\u0027t a key difference that `Tagged\u003cT\u003e` internally stores an uncompressed pointer, whereas `TaggedMember\u003cT\u003e` stores a compressed pointer (aka `Tagged_t`)? Is this a typo and you meant `Base class for all TaggedMember\u003cT\u003e classes`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "30d286f83c08af903c7f455d6f099c56c201084d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf32ab35_7ad48094",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-08T14:32:17Z",
+      "side": 1,
+      "message": "Oops, copy\u0026paste error.",
+      "parentUuid": "8c2e62b8_0baf55c7",
       "range": {
         "startLine": 21,
         "startChar": 3,
@@ -94,6 +142,30 @@
       "writtenOn": "2023-09-08T12:23:12Z",
       "side": 1,
       "message": "nit: perhaps this would look prettier if you duplicated it into the #ifdef? I.e. lines 30 through 37 would become:\n```\n#ifdef V8_COMPRESS_POINTERS\n      : TaggedMemberBase(CompressionScheme::CompressObject(value.ptr())) {}\n#else\n      : TaggedMemberBase(value.ptr()) {}\n#endif\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "30d286f83c08af903c7f455d6f099c56c201084d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351dec61_9ebe5d8e",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-08T14:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa81e27_8a35d7e8",
       "range": {
         "startLine": 36,
         "startChar": 8,
