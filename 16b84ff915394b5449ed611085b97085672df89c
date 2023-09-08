@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29f6e46_bd94b278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-08T14:21:49Z",
+      "side": 1,
+      "message": "LGTM modulo comments",
+      "revId": "16b84ff915394b5449ed611085b97085672df89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83cc7faf_489c0b1d",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-09-08T12:03:45Z",
       "side": 1,
       "message": "I\u0027m not sure about that LateLoadElimination can kCheckMaps, because of transitions, which can change the map of an object (and even maybe the elements themselves?).",
+      "range": {
+        "startLine": 51,
+        "startChar": 19,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "16b84ff915394b5449ed611085b97085672df89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c03e5e_8f9942e5",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-08T14:21:49Z",
+      "side": 1,
+      "message": "Hm, we should be able to allow it for wasm as within wasm, the result of map checks can never change (as maps of JS objects are not observable and maps of wasm objects never change).",
+      "parentUuid": "83cc7faf_489c0b1d",
       "range": {
         "startLine": 51,
         "startChar": 19,
