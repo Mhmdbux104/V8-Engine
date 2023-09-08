@@ -367,6 +367,14 @@ void IndirectPointerSlot::Release_StoreHandle(
   return base::AsAtomic32::Release_Store(location(), handle);
 }
 
+template <typename SlotT>
+void WriteProtectedSlot<SlotT>::Relaxed_Store(TObject value) const {
+  ThreadIsolation::WritableJitPage jit_page =
+      ThreadIsolation::LookupWritableJitPage(SlotT::address(),
+                                             sizeof(typename SlotT::TData));
+  SlotT::Relaxed_Store(value);
+}
+
 //
 // Utils.
 //
