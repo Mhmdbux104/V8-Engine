@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9436034c_78f54972",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-08T08:58:01Z",
+      "side": 1,
+      "message": "checked with Simon and this was a bug",
+      "range": {
+        "startLine": 408,
+        "startChar": 69,
+        "endLine": 408,
+        "endChar": 70
+      },
+      "revId": "00054311070592ae43cb4fa3f0cc53d49213d8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0b6049_a6bc9176",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-08T08:58:01Z",
+      "side": 1,
+      "message": "this was checking the wrong thing, the CHECK is supposed to be for nullness of the handle but it was derefing the handle and would segfault instead.",
+      "range": {
+        "startLine": 1620,
+        "startChar": 19,
+        "endLine": 1620,
+        "endChar": 20
+      },
+      "revId": "00054311070592ae43cb4fa3f0cc53d49213d8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ccfda32_7c6f1ebf",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-08T08:58:01Z",
+      "side": 1,
+      "message": "similar story here.",
+      "range": {
+        "startLine": 437,
+        "startChar": 23,
+        "endLine": 437,
+        "endChar": 24
+      },
+      "revId": "00054311070592ae43cb4fa3f0cc53d49213d8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
