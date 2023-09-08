@@ -2614,6 +2614,28 @@ const Operator* MachineOperatorBuilder::ExtractF128(int32_t lane_index) {
   return zone_->New<ExtractF128Operator>(lane_index);
 }
 
+// lane_mask[0] selects the first destination 128-bit field using the 128-bit
+// lane index from Input0. lane_mask[1] selects the second destination 128-bit
+// field using 128-bit lane index from Input1. E.g. Input0 = X0X1, Input1 =
+// Y0Y1, lane_mask = 0x10 will permute to Y0X1.
+const Operator* MachineOperatorBuilder::Permute128(uint8_t lane_mask) {
+  class Permute128Operator final : public Operator1<uint8_t> {
+   public:
+    explicit Permute128Operator(uint8_t lane_mask)
+        : Operator1<uint8_t>(IrOpcode::kPermute128, Operator::kPure,
+                             "Permute128", 2, 0, 0, 1, 0, 0, lane_mask) {
+      lane_mask_ = lane_mask;
+    }
+
+    void PrintParameter(std::ostream& os,
+                        PrintVerbosity verbose) const override {
+      os << "[" << lane_mask_ << "]";
+    }
+    uint8_t lane_mask_;
+  };
+  return zone_->New<Permute128Operator>(lane_mask);
+}
+
 #undef PURE_BINARY_OP_LIST_32
 #undef PURE_BINARY_OP_LIST_64
 #undef MACHINE_PURE_OP_LIST

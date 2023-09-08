@@ -6595,6 +6595,28 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       SetupSimd256ImmediateInRegister(masm(), imm, dst, kScratchDoubleReg);
       break;
     }
+    case kX64Perm2F128: {
+      CpuFeatureScope avx_scope(masm(), AVX);
+      uint8_t control = i.InputInt8(2);
+      if (i.IsSimd128Register(0)) {
+        DCHECK_EQ(control & 1, 0);
+        // The lower 128-bits of the YMM register is aliased to the respective
+        // XMM register.
+        __ vperm2f128(i.OutputSimd256Register(),
+                      i.InputAliasedSimd256Register(0),
+                      i.InputSimd256Register(1), (control & 2 << 3) | (1 << 5));
+      } else if (i.IsSimd128Register(1)) {
+        DCHECK_EQ(control & 2, 0);
+        // Similar to above.
+        __ vperm2f128(i.OutputSimd256Register(), i.InputSimd256Register(0),
+                      i.InputAliasedSimd256Register(1), control | (1 << 5));
+      } else {
+        __ vperm2f128(i.OutputSimd256Register(), i.InputSimd256Register(0),
+                      i.InputSimd256Register(1),
+                      (control & 1) | (control & 2 << 3) | (1 << 5));
+      }
+      break;
+    }
   }
   return kSuccess;
 }  // NOLadability/fn_size)

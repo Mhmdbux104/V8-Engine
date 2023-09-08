@@ -686,6 +686,68 @@ TEST_F(RevecTest, S128Zero) {
   EXPECT_TRUE(revec.TryRevectorize(nullptr));
 }
 
+// Create a graph which adds a F32x12 vector in intersecting way:
+// simd128 *a,*b;
+// *b = *a + *(a+4);
+// *(b+4) = *(a+4) + *(a+8);
+//
+// After revectorization, two simd 128 nodes can be combined into one 256 node:
+// simd256 *a, *b;
+// *b = *a + *(a+4);
+TEST_F(RevecTest, IntersectPackNode) {
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+
+  Node* start = graph()->NewNode(common()->Start(5));
+  graph()->SetStart(start);
+
+  Node* zero = graph()->NewNode(common()->Int32Constant(0));
+  Node* sixteen = graph()->NewNode(common()->Int64Constant(16));
+  // offset of memory start field in WASM instance object.
+  Node* offset = graph()->NewNode(common()->Int64Constant(23));
+
+  // Wasm array base address
+  Node* p0 = graph()->NewNode(common()->Parameter(0), start);
+  // Load base address a*
+  Node* p1 = graph()->NewNode(common()->Parameter(1), start);
+  // Store base address b*
+  Node* p2 = graph()->NewNode(common()->Parameter(2), start);
+
+  LoadRepresentation load_rep(MachineType::Simd128());
+  StoreRepresentation store_rep(MachineRepresentation::kSimd128,
+                                WriteBarrierKind::kNoWriteBarrier);
+  Node* base = graph()->NewNode(machine()->Load(MachineType::Int64()), p0,
+                                offset, start, start);
+  Node* load0 = graph()->NewNode(machine()->ProtectedLoad(load_rep), base, p1,
+                                 base, start);
+  Node* base16 = graph()->NewNode(machine()->Int64Add(), base, sixteen);
+  Node* load1 = graph()->NewNode(machine()->ProtectedLoad(load_rep), base16, p1,
+                                 load0, start);
+  Node* base32 = graph()->NewNode(machine()->Int64Add(), base16, sixteen);
+  Node* load2 = graph()->NewNode(machine()->ProtectedLoad(load_rep), base32, p1,
+                                 load1, start);
+  Node* add0 = graph()->NewNode(machine()->F32x4Add(), load0, load1);
+  Node* add1 = graph()->NewNode(machine()->F32x4Add(), load1, load2);
+  Node* store0 = graph()->NewNode(machine()->Store(store_rep), base, p2, add0,
+                                  load2, start);
+  Node* store1 = graph()->NewNode(machine()->Store(store_rep), base16, p2, add1,
+                                  store0, start);
+  Node* ret = graph()->NewNode(common()->Return(0), zero, store1, start);
+  Node* end = graph()->NewNode(common()->End(1), ret);
+  graph()->SetEnd(end);
+
+  graph()->RecordSimdStore(store0);
+  graph()->RecordSimdStore(store1);
+  graph()->SetSimd(true);
+
+  Revectorizer revec(zone(), graph(), mcgraph());
+  EXPECT_TRUE(revec.TryRevectorize(nullptr));
+
+  // Test whether the graph has been revectorized
+  Node* store_256 = ret->InputAt(1);
+  EXPECT_EQ(StoreRepresentationOf(store_256->op()).representation(),
+            MachineRepresentation::kSimd256);
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

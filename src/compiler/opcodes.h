@@ -1221,7 +1221,8 @@
   V(F64x4Pmax)                     \
   V(F64x4Splat)                    \
   V(F32x8Splat)                    \
-  V(I8x32Shuffle)
+  V(I8x32Shuffle)                  \
+  V(Permute128)
 
 #define VALUE_OP_LIST(V)     \
   COMMON_OP_LIST(V)          \
