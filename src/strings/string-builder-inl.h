@@ -118,7 +118,10 @@ class ReplacementStringBuilder {
 
 class IncrementalStringBuilder {
  public:
-  explicit IncrementalStringBuilder(Isolate* isolate);
+  explicit IncrementalStringBuilder(Isolate* isolate,
+                                    int initial_part_length = 32);
+
+  void Init();
 
   V8_INLINE String::Encoding CurrentEncoding() { return encoding_; }
 
@@ -241,6 +244,16 @@ class IncrementalStringBuilder {
       while (*u != '\0') Append(*(u++));
     }
 
+    // Appends all of the chars from the provided span, but only increases the
+    // cursor by `length`. This allows oversizing the span to the nearest
+    // convenient multiple, allowing CopyChars to run slightly faster.
+    V8_INLINE void AppendChars(base::Vector<const uint8_t> chars,
+                               size_t length) {
+      DCHECK_GE(chars.size(), length);
+      CopyChars(cursor_, chars.begin(), chars.size());
+      cursor_ += length;
+    }
+
     int written() { return static_cast<int>(cursor_ - start_); }
 
    private:
@@ -307,7 +320,6 @@ class IncrementalStringBuilder {
   void AppendStringByCopy(Handle<String> string);
   bool CanAppendByCopy(Handle<String> string);
 
-  static const int kInitialPartLength = 32;
   static const int kMaxPartLength = 16 * 1024;
   static const int kPartLengthGrowthFactor = 2;
   static const int kIntToCStringBufferSize = 100;
@@ -316,6 +328,7 @@ class IncrementalStringBuilder {
   String::Encoding encoding_;
   bool overflowed_;
   int part_length_;
+  int initial_part_length_;
   int current_index_;
   Handle<String> accumulator_;
   Handle<String> current_part_;
