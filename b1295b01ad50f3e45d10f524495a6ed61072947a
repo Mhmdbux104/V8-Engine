@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5af35b_aa63908e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-08T09:45:57Z",
+      "side": 1,
+      "message": "Hi Deepti, PTAL.\nDoes this fix make sense? According to the comment the scratch register should be zero here IIUC, but it was uninitialized.",
+      "revId": "b1295b01ad50f3e45d10f524495a6ed61072947a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
