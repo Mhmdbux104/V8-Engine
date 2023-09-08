@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edb132b_62b1b64b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-08T12:48:35Z",
+      "side": 1,
+      "message": "Adding myself as reviewer.\n\nLGTM, but I guess we need something like https://crrev.com/c/4742982/8/test/wasm-js/wasm-js.status again until the spec tests are update in the V8 repo. The previous annontation was resolved with this update of the tests: https://crrev.com/c/4807492",
+      "revId": "737a0557d60c7add752043233ebe489d40017867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
