@@ -16,6 +16,11 @@
 
 #include "src/base/memory.h"
 
+#define V8_OBJECT \
+  _Pragma("GCC diagnostic push") _Pragma("GCC diagnostic error \"-Wpadded\"")
+
+#define V8_OBJECT_END _Pragma("GCC diagnostic pop")
+
 // Since this changes visibility, it should always be last in a class
 // definition.
 #define OBJECT_CONSTRUCTORS(Type, ...)                                         \
