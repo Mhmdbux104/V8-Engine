@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf84739_f22776de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-08T11:55:42Z",
+      "side": 1,
+      "message": "Idea for a possible follow-up change: we could rename `Tagged\u003cT\u003e::is_null()` to `Tagged\u003cT\u003e::is_nullptr()`, to make it clearer that it\u0027s conceptually similar to a C++ `nullptr`, and has nothing to do with JavaScript `null`.",
+      "revId": "1096882680837178130f76bea2c4e8cbc600ee91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c74667c_bed6c9a1",
