@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3968636_ee09fd65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-08T14:05:36Z",
+      "side": 1,
+      "message": "Patrick, PTAL since I think Oli is out already.",
+      "revId": "bdcb161cdd7ba9dcdc826fea9239db9f727e8d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
