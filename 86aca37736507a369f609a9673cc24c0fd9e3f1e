@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40ac8e6c_1e8c989e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77fca2b7_d6fddf1e",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1b876f09_ef0e8e3a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0129e56_97ae41b2",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c2f5b8_a18a86b7",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf0eaeb_b188dcc0",
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a83491_2d27c036",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "It actually let me do that! Thanks for the suggestion.",
+      "parentUuid": "3bf0eaeb_b188dcc0",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a1c443_cc0b80c3",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-09-07T23:36:02Z",
       "side": 1,
       "message": "This shouldn\u0027t throw by my reading of the spec draft. This is the unimplemented path for array-likes, right? If so, please add a TODO.",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fc5c60_b5993d9b",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "I had a different understanding of the spec. Now that I read it again, I agree with you.",
+      "parentUuid": "44a1c443_cc0b80c3",
       "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9a9f93_401036ab",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "438e5db1_98953397",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 78
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488cdc59_3b704675",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12fcbc9f_1913c20f",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "It is related to my incorrect understanding of the spec. I thought falling into this `catch` block means we should go to array-like path. It is removed now.",
+      "parentUuid": "488cdc59_3b704675",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03229096_4745ac30",
@@ -145,6 +265,30 @@
       "writtenOn": "2023-09-07T23:36:02Z",
       "side": 1,
       "message": "For readability, perhaps add a macro that gets an `IteratorRecord` out of a context.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 59
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d6bf29_fbd9fb92",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03229096_4745ac30",
       "range": {
         "startLine": 280,
         "startChar": 0,
@@ -178,6 +322,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df4cefe_6b91c7cb",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61eea180_b7b931c0",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 25
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ef7eca8_0ddbefe0",
@@ -191,6 +359,30 @@
       "writtenOn": "2023-09-07T23:36:02Z",
       "side": 1,
       "message": "`kIteratorResultNotAnObject` is the more appropriate error message.",
+      "range": {
+        "startLine": 331,
+        "startChar": 29,
+        "endLine": 331,
+        "endChar": 47
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1938185_06eb25d6",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef7eca8_0ddbefe0",
       "range": {
         "startLine": 331,
         "startChar": 29,
@@ -218,6 +410,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0674b07f_59317d32",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Good catch. You are right.",
+      "parentUuid": "133579d6_06b2e435",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a00a4538_0621573e",
@@ -231,6 +441,30 @@
       "writtenOn": "2023-09-07T23:36:02Z",
       "side": 1,
       "message": "Nit: Make the name clearer it\u0027s for Array.fromAsync, like `RejectArrayFromAsyncPromise`.",
+      "range": {
+        "startLine": 579,
+        "startChar": 20,
+        "endLine": 579,
+        "endChar": 45
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8442258_183a4c14",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a00a4538_0621573e",
       "range": {
         "startLine": 579,
         "startChar": 20,
@@ -264,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7154671_59a90244",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08610861_a3c6b7ca",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 19
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cfa3b73_b8bf1fc8",
@@ -287,6 +545,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b11b16b_688ae8d9",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "That\u0027s right. I missed the point that checks are done inside `IteratorComplete` again.",
+      "parentUuid": "4cfa3b73_b8bf1fc8",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3554788c_9c4a766d",
@@ -300,6 +582,24 @@
       "writtenOn": "2023-09-07T23:36:02Z",
       "side": 1,
       "message": "I think you have this overload because Torque wants `Label*` parameters to come at the end. I\u0027d just keep this one version then and use it in CSA as well.",
+      "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7830c1_c7b3198a",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "The problem is that if I put `Label*` at the end, I cannot pass a default value to `fast_iterator_result_map`. So we need one version with `fast_iterator_result_map` at the end and one version with `Label*` at the end. Let me know if it does not make sense.",
+      "parentUuid": "3554788c_9c4a766d",
       "revId": "86aca37736507a369f609a9673cc24c0fd9e3f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

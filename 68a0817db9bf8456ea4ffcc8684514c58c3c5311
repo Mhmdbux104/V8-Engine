@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d7689e_9c5320e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-08T21:33:13Z",
+      "side": 1,
+      "message": "Still working on `CloseAsyncIteratorOnException`.",
+      "revId": "68a0817db9bf8456ea4ffcc8684514c58c3c5311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
