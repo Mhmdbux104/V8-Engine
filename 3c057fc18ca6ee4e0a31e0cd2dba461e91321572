@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3646c2_6811041f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-09-08T08:26:20Z",
+      "side": 1,
+      "message": "Hi Tobias and Deepti,\n\nThis patch is rebased and refactored. LLVM may optimize away the duplicate node if twp pairs of consective loads are intersected. We encountered this pattern when optimize JPEG XL decoder using Highway. PTAL, Thanks!",
+      "revId": "3c057fc18ca6ee4e0a31e0cd2dba461e91321572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
