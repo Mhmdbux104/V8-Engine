@@ -16,6 +16,46 @@
       "message": "A first little optimization, PTAL",
       "revId": "9f1ac2de6fc759b1dc59c872314cf0c8a1d2a1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b765fe2c_4bac8a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-09-08T08:11:18Z",
+      "side": 1,
+      "message": "otherwise lgtm",
+      "revId": "9f1ac2de6fc759b1dc59c872314cf0c8a1d2a1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b7fd1a_3917e1fe",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-09-08T08:11:18Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct; it\u0027s possible that the backing store got deleted after executing the condition but before executing this line.\n\nMaybe this?\n```\nDCHECK(backing_store \u003d\u003d node-\u003ebacking_store_.lock() || node-\u003ebacking_store_.expired());\n```",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 689,
+        "endChar": 60
+      },
+      "revId": "9f1ac2de6fc759b1dc59c872314cf0c8a1d2a1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
