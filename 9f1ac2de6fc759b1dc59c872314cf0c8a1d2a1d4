@@ -56,6 +56,30 @@
       },
       "revId": "9f1ac2de6fc759b1dc59c872314cf0c8a1d2a1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c277ae_79f5d003",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-09-08T08:15:42Z",
+      "side": 1,
+      "message": "Oops, missed that we *are* holding a strong ptr, because we have a JSArrayBuffer alive here, *and* its backing store must be the same as node\u0027s backing store because we got node from the per-location list. This is fine.",
+      "parentUuid": "e5b7fd1a_3917e1fe",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 689,
+        "endChar": 60
+      },
+      "revId": "9f1ac2de6fc759b1dc59c872314cf0c8a1d2a1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
