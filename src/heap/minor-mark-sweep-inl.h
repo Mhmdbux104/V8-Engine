@@ -172,11 +172,16 @@ void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
       chunk_->heap()->isolate()->has_shared_space();
   DCHECK_NULL(background_slot_set_);
   DCHECK_NOT_NULL(typed_slot_set_);
+  ThreadIsolation::WritableJitPage jit_page =
+      ThreadIsolation::LookupWritableJitPage(chunk_->area_start(),
+                                             chunk_->area_size());
   const auto slot_count = RememberedSet<OLD_TO_NEW>::IterateTyped(
-      typed_slot_set_, [this, visitor, record_old_to_shared_slots](
+      typed_slot_set_, [this, visitor, record_old_to_shared_slots, &jit_page](
                            SlotType slot_type, Address slot_address) {
+        ThreadIsolation::WritableJitAllocation jit_allocation =
+            jit_page.LookupAllocationContaining(slot_address);
         return UpdateTypedSlotHelper::UpdateTypedSlot(
-            heap(), slot_type, slot_address,
+            jit_allocation, heap(), slot_type, slot_address,
             [this, visitor, record_old_to_shared_slots, slot_address,
              slot_type](FullMaybeObjectSlot slot) {
               SlotCallbackResult result = CheckAndMarkObject(visitor, slot);
