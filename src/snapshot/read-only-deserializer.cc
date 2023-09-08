@@ -315,6 +315,7 @@ void ReadOnlyDeserializer::PostProcessNewObjects() {
         PushObjectToRehash(handle(o, isolate()));
       }
     }
+    // static int builtin_code_object_count = 0;
 
     post_processor.PostProcessIfNeeded(o);
   }

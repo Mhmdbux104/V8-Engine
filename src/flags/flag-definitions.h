@@ -1188,6 +1188,7 @@ DEFINE_BOOL(turbo_rewrite_far_jumps, true,
 DEFINE_BOOL_READONLY(turbo_rewrite_far_jumps, false,
                      "rewrite far to near jumps (ia32,x64)")
 #endif
+DEFINE_BOOL(is_mksnapshot, false, "rewrite far to near jumps (ia32,x64)")
 
 DEFINE_BOOL(
     turbo_rab_gsab, true,
@@ -1871,7 +1872,7 @@ DEFINE_STRING(arm_arch, ARM_ARCH_DEFAULT,
 DEFINE_BOOL(force_long_branches, false,
             "force all emitted branches to be in long mode (MIPS/PPC only)")
 DEFINE_STRING(mcpu, "auto", "enable optimization for specific cpu")
-DEFINE_BOOL(partial_constant_pool, true,
+DEFINE_BOOL(partial_constant_pool, false,
             "enable use of partial constant pools (X64 only)")
 DEFINE_STRING(sim_arm64_optional_features, "none",
               "enable optional features on the simulator for testing: none or "
