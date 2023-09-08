@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a35cde8_b1b21132",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-08T13:17:01Z",
+      "side": 1,
+      "message": "I\u0027d rewrite this slightly:\nDue to a preference against V8 specific configs in the Chromium repository...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "60870e20b5823fefe4d646e6872c372c569d9e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c120c856_41b26308",
+        "filename": "test/test262/tools/export.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-08T13:17:01Z",
+      "side": 1,
+      "message": "nit: Preferring pathlib in new files... But up to you.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "60870e20b5823fefe4d646e6872c372c569d9e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c70f6f_a1d3f475",
+        "filename": "test/test262/tools/v8configs.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-08T13:17:01Z",
+      "side": 1,
+      "message": "nit - optional: superfluous else:\njust return item.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "60870e20b5823fefe4d646e6872c372c569d9e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af09be7_13778f3b",
+        "filename": "test/test262/tools/v8configs.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-08T13:17:01Z",
+      "side": 1,
+      "message": "Is there any advantage now of having this class? Why not just instantiating a LocalRepo below and passing these config parameters directly in line 108?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "60870e20b5823fefe4d646e6872c372c569d9e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab50588d_0307276b",
+        "filename": "test/test262/tools/v8configs.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-08T13:17:01Z",
+      "side": 1,
+      "message": "nit: json.load(f)\n\nthen it\u0027s simple enough to just inline below?",
+      "range": {
+        "startLine": 78,
+        "startChar": 18,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "60870e20b5823fefe4d646e6872c372c569d9e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
