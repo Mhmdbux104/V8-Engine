@@ -3963,6 +3963,156 @@ TEST(RunWasmTurbofan_ShuffleVpshufd) {
   }
 }
 
+TEST(RunWasmTurbofan_SimdLoadIntersectRevec1) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<float, int32_t, int32_t> r(TestExecutionTier::kTurbofan);
+  float* memory =
+      r.builder().AddMemoryElems<float>(kWasmPageSize / sizeof(float));
+  uint8_t param1 = 0;
+  uint8_t param2 = 1;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+  uint8_t temp3 = r.AllocateLocal(kWasmS128);
+  uint8_t temp4 = r.AllocateLocal(kWasmF32);
+  uint8_t temp5 = r.AllocateLocal(kWasmF32);
+  constexpr uint8_t offset1 = 16;
+  constexpr uint8_t offset2 = 32;
+
+  // Sum of a F32x12 vector in an intersecting way:
+  // *b = *a + *(a+4);
+  // *(b+4) = *(a+4) + *(a+8);
+  BUILD_AND_CHECK_REVEC_NODE(
+      r, compiler::IrOpcode::kProtectedStore,
+      WASM_LOCAL_SET(
+          temp1, WASM_SIMD_LOAD_MEM_OFFSET(offset1, WASM_LOCAL_GET(param1))),
+      WASM_LOCAL_SET(temp2,
+                     WASM_SIMD_BINOP(kExprF32x4Add,
+                                     WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param1)),
+                                     WASM_LOCAL_GET(temp1))),
+      WASM_LOCAL_SET(temp3,
+                     WASM_SIMD_BINOP(kExprF32x4Add, WASM_LOCAL_GET(temp1),
+                                     WASM_SIMD_LOAD_MEM_OFFSET(
+                                         offset2, WASM_LOCAL_GET(param1)))),
+      WASM_SIMD_STORE_MEM(WASM_LOCAL_GET(param2), WASM_LOCAL_GET(temp2)),
+      WASM_SIMD_STORE_MEM_OFFSET(offset1, WASM_LOCAL_GET(param2),
+                                 WASM_LOCAL_GET(temp3)),
+      WASM_LOCAL_SET(temp4, WASM_SIMD_F32x4_EXTRACT_LANE(
+                                0, WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param2)))),
+      WASM_LOCAL_SET(temp5, WASM_SIMD_F32x4_EXTRACT_LANE(
+                                0, WASM_SIMD_LOAD_MEM_OFFSET(
+                                       offset1, WASM_LOCAL_GET(param2)))),
+      WASM_BINOP(kExprF32Add, WASM_LOCAL_GET(temp4), WASM_LOCAL_GET(temp5)));
+
+  r.builder().WriteMemory(&memory[0], 1.0f);
+  r.builder().WriteMemory(&memory[4], 2.0f);
+  r.builder().WriteMemory(&memory[8], 3.0f);
+  CHECK_EQ(8.0f, r.Call(0, 48));
+}
+
+TEST(RunWasmTurbofan_SimdLoadIntersectRevec2) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<float, int32_t, int32_t> r(TestExecutionTier::kTurbofan);
+  float* memory =
+      r.builder().AddMemoryElems<float>(kWasmPageSize / sizeof(float));
+  uint8_t param1 = 0;
+  uint8_t param2 = 1;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+  uint8_t temp3 = r.AllocateLocal(kWasmS128);
+  uint8_t temp4 = r.AllocateLocal(kWasmF32);
+  uint8_t temp5 = r.AllocateLocal(kWasmF32);
+  constexpr uint8_t offset1 = 16;
+  constexpr uint8_t offset2 = 32;
+
+  // Sum of a F32x12 vector in a different intersecting way:
+  // *b = *(a+4) + *a;
+  // *(b+4) = *(a+8) + *(a+4);
+  BUILD_AND_CHECK_REVEC_NODE(
+      r, compiler::IrOpcode::kProtectedStore,
+      WASM_LOCAL_SET(
+          temp1, WASM_SIMD_LOAD_MEM_OFFSET(offset1, WASM_LOCAL_GET(param1))),
+      WASM_LOCAL_SET(
+          temp2, WASM_SIMD_BINOP(kExprF32x4Add, WASM_LOCAL_GET(temp1),
+                                 WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param1)))),
+      WASM_LOCAL_SET(
+          temp3, WASM_SIMD_BINOP(
+                     kExprF32x4Add,
+                     WASM_SIMD_LOAD_MEM_OFFSET(offset2, WASM_LOCAL_GET(param1)),
+                     WASM_LOCAL_GET(temp1))),
+      WASM_SIMD_STORE_MEM(WASM_LOCAL_GET(param2), WASM_LOCAL_GET(temp2)),
+      WASM_SIMD_STORE_MEM_OFFSET(offset1, WASM_LOCAL_GET(param2),
+                                 WASM_LOCAL_GET(temp3)),
+      WASM_LOCAL_SET(temp4, WASM_SIMD_F32x4_EXTRACT_LANE(
+                                0, WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param2)))),
+      WASM_LOCAL_SET(temp5, WASM_SIMD_F32x4_EXTRACT_LANE(
+                                0, WASM_SIMD_LOAD_MEM_OFFSET(
+                                       offset1, WASM_LOCAL_GET(param2)))),
+      WASM_BINOP(kExprF32Add, WASM_LOCAL_GET(temp4), WASM_LOCAL_GET(temp5)));
+
+  r.builder().WriteMemory(&memory[0], 1.0f);
+  r.builder().WriteMemory(&memory[4], 2.0f);
+  r.builder().WriteMemory(&memory[8], 3.0f);
+  CHECK_EQ(8.0f, r.Call(0, 48));
+}
+
+TEST(RunWasmTurbofan_SimdLoadIntersectRevec3) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<float, int32_t, int32_t> r(TestExecutionTier::kTurbofan);
+  float* memory =
+      r.builder().AddMemoryElems<float>(kWasmPageSize / sizeof(float));
+  uint8_t param1 = 0;
+  uint8_t param2 = 1;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+  uint8_t temp3 = r.AllocateLocal(kWasmS128);
+  uint8_t temp4 = r.AllocateLocal(kWasmS128);
+  uint8_t temp5 = r.AllocateLocal(kWasmF32);
+  uint8_t temp6 = r.AllocateLocal(kWasmF32);
+  constexpr uint8_t offset1 = 16;
+  constexpr uint8_t offset2 = 32;
+  constexpr uint8_t offset3 = 48;
+
+  // Sum and product of a F32x16 vector in a different intersecting way:
+  // simd128 *a,*b;
+  // *b = (*a + *(a+8)) x *(a+4);
+  // *(b+4) = (*(a+4) + *(a+12)) x *(a+8);
+  BUILD_AND_CHECK_REVEC_NODE(
+      r, compiler::IrOpcode::kProtectedStore,
+      WASM_LOCAL_SET(
+          temp1, WASM_SIMD_LOAD_MEM_OFFSET(offset1, WASM_LOCAL_GET(param1))),
+      WASM_LOCAL_SET(
+          temp2, WASM_SIMD_LOAD_MEM_OFFSET(offset2, WASM_LOCAL_GET(param1))),
+      WASM_LOCAL_SET(temp3,
+                     WASM_SIMD_BINOP(kExprF32x4Add,
+                                     WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param1)),
+                                     WASM_LOCAL_GET(temp2))),
+      WASM_LOCAL_SET(temp4,
+                     WASM_SIMD_BINOP(kExprF32x4Add, WASM_LOCAL_GET(temp1),
+                                     WASM_SIMD_LOAD_MEM_OFFSET(
+                                         offset3, WASM_LOCAL_GET(param1)))),
+      WASM_SIMD_STORE_MEM(WASM_LOCAL_GET(param2),
+                          WASM_SIMD_BINOP(kExprF32x4Mul, WASM_LOCAL_GET(temp3),
+                                          WASM_LOCAL_GET(temp1))),
+      WASM_SIMD_STORE_MEM_OFFSET(
+          offset1, WASM_LOCAL_GET(param2),
+          WASM_SIMD_BINOP(kExprF32x4Mul, WASM_LOCAL_GET(temp4),
+                          WASM_LOCAL_GET(temp2))),
+      WASM_LOCAL_SET(temp5, WASM_SIMD_F32x4_EXTRACT_LANE(
+                                0, WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param2)))),
+      WASM_LOCAL_SET(temp6, WASM_SIMD_F32x4_EXTRACT_LANE(
+                                0, WASM_SIMD_LOAD_MEM_OFFSET(
+                                       offset1, WASM_LOCAL_GET(param2)))),
+      WASM_BINOP(kExprF32Add, WASM_LOCAL_GET(temp5), WASM_LOCAL_GET(temp6)));
+
+  r.builder().WriteMemory(&memory[0], 1.0f);
+  r.builder().WriteMemory(&memory[4], 2.0f);
+  r.builder().WriteMemory(&memory[8], 3.0f);
+  r.builder().WriteMemory(&memory[12], 4.0f);
+  CHECK_EQ(26.0f, r.Call(0, 64));
+}
 #endif
 
 WASM_EXEC_TEST(SimdLoadStoreLoad) {

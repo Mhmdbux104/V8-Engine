@@ -34,16 +34,19 @@ struct V8_EXPORT_PRIVATE MemoryOffsetComparer {
 
 using StoreNodeSet = ZoneSet<Node*, MemoryOffsetComparer>;
 
+class IntersectPackNode;
+
 // A PackNode consists of a fixed number of isomorphic simd128 nodes which can
 // execute in parallel and convert to a 256-bit simd node later. The nodes in a
 // PackNode must satisfy that they can be scheduled in the same basic block and
 // are mutually independent.
-class PackNode final : public NON_EXPORTED_BASE(ZoneObject) {
+class PackNode : public NON_EXPORTED_BASE(ZoneObject) {
  public:
   explicit PackNode(Zone* zone, const ZoneVector<Node*>& node_group)
       : nodes_(node_group.cbegin(), node_group.cend(), zone),
         operands_(zone),
-        revectorized_node_(nullptr) {}
+        revectorized_node_(nullptr),
+        is_intersecting_(false) {}
   const ZoneVector<Node*>& Nodes() const { return nodes_; }
   bool IsSame(const ZoneVector<Node*>& node_group) const {
     return nodes_ == node_group;
@@ -67,10 +70,39 @@ class PackNode final : public NON_EXPORTED_BASE(ZoneObject) {
 
   void Print() const;
 
+  bool IsIntersectPackNode() const { return is_intersecting_; }
+  const IntersectPackNode* AsIntersectPackNode() const {
+    return IsIntersectPackNode()
+               ? reinterpret_cast<const IntersectPackNode*>(this)
+               : nullptr;
+  }
+
  private:
+  friend class IntersectPackNode;
   ZoneVector<Node*> nodes_;
   ZoneVector<PackNode*> operands_;
   Node* revectorized_node_;
+  bool is_intersecting_;
+};
+
+// A PackNode that intersects with one or more other PackNodes.
+class IntersectPackNode : public PackNode {
+ public:
+  IntersectPackNode(Zone* zone, const ZoneVector<Node*>& node_group)
+      : PackNode(zone, node_group), overlap_bits_(0) {
+    is_intersecting_ = true;
+  }
+  void SetOverlap(size_t index) {
+    DCHECK_LE(index, 8);
+    overlap_bits_ |= 1 << index;
+  }
+  bool IsOverlapped(size_t index) const {
+    DCHECK_LE(index, 8);
+    return (overlap_bits_ >> index) & 1;
+  }
+
+ private:
+  uint8_t overlap_bits_;
 };
 
 // An auxillary tree structure with a set of PackNodes based on the Superword
@@ -93,7 +125,8 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
         root_(nullptr),
         on_stack_(zone),
         stack_(zone),
-        node_to_packnode_(zone) {
+        node_to_packnode_(zone),
+        node_to_intersect_packnodes_(zone) {
     scheduler_ = zone->New<LinearScheduler>(zone, graph);
   }
 
@@ -101,6 +134,7 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
   void DeleteTree();
 
   PackNode* GetPackNode(Node* node);
+  ZoneVector<IntersectPackNode*>* GetIntersectPackNodes(Node* node);
 
   void Print(const char* info);
 
@@ -120,6 +154,11 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
   // Baseline: create a new PackNode, and return.
   PackNode* NewPackNode(const ZoneVector<Node*>& node_group);
 
+  // Baseline: create a new IntersectPackNode that contains nodes existing in
+  // another PackNode, and return.
+  IntersectPackNode* NewIntersectPackNode(const ZoneVector<Node*>& node_group,
+                                          const ::std::vector<size_t>& indices);
+
   // Recursion: create a new PackNode and call BuildTreeRec recursively
   PackNode* NewPackNodeAndRecurs(const ZoneVector<Node*>& node_group,
                                  int start_index, int count, unsigned depth);
@@ -138,7 +177,7 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
   bool StackTopIsPhi();
 
   void TryReduceLoadChain(const ZoneVector<Node*>& loads);
-  bool IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group);
+  bool IsSideEffectFree(const ZoneVector<Node*>& node_group);
   bool SameBasicBlock(Node* node0, Node* node1) {
     return scheduler_->SameBasicBlock(node0, node1);
   }
@@ -151,6 +190,8 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
   ZoneStack<ZoneVector<Node*>> stack_;
   // Maps a specific node to PackNode.
   ZoneUnorderedMap<Node*, PackNode*> node_to_packnode_;
+  ZoneUnorderedMap<Node*, ZoneVector<IntersectPackNode*>>
+      node_to_intersect_packnodes_;
   static constexpr size_t RecursionMaxDepth = 1000;
 };
 
@@ -178,6 +219,9 @@ class V8_EXPORT_PRIVATE Revectorizer final
 
   PackNode* GetPackNode(Node* node) const {
     return slp_tree_->GetPackNode(node);
+  }
+  ZoneVector<IntersectPackNode*>* GetIntersectPackNodes(Node* node) const {
+    return slp_tree_->GetIntersectPackNodes(node);
   }
 
   bool DecideVectorize();

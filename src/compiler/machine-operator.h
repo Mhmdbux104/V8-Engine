@@ -1162,6 +1162,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* S256Not();
   const Operator* S256Select();
   const Operator* S256AndNot();
+  const Operator* Permute128(uint8_t lane_mask);
 
   // load [base + index]
   const Operator* Load(LoadRepresentation rep);

@@ -5590,6 +5590,14 @@ void InstructionSelectorT<Adapter>::VisitInt64AbsWithOverflow(node_t node) {
   UNREACHABLE();
 }
 
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitPermute128(Node* node) {
+  X64OperandGeneratorT<Adapter> g(this);
+  int32_t control = OpParameter<int32_t>(node->op());
+  Emit(kX64Perm2F128, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)),
+       g.UseRegister(node->InputAt(1)), g.UseImmediate(control));
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 namespace {
 
