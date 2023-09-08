@@ -33,6 +33,46 @@
       "message": "s/mlippautz/jkummerow/, due to OOO.",
       "revId": "10f5647eb314b9eb219ea8eab5e98639eee8a18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d2f040_b470b478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-08T11:48:05Z",
+      "side": 1,
+      "message": "LGTM with an optional nit.",
+      "revId": "10f5647eb314b9eb219ea8eab5e98639eee8a18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25605c89_120b8e8c",
+        "filename": "src/codegen/tnode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-08T11:48:05Z",
+      "side": 1,
+      "message": "nit: since the CL description says \"slightly modernised\", you can use `is_base_of_v` here, and drop the first occurrence of `::value`.\n\nThere\u0027s more opportunity for the same modernization below; I\u0027m also fine with postponing that to a separate cleanup CL.",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 36
+      },
+      "revId": "10f5647eb314b9eb219ea8eab5e98639eee8a18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
