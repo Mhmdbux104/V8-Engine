@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbaaf85_3e65a7f8",
+        "filename": "test/test262/tools/export.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-09-08T12:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f552abf5_f3dede5e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40185523_6444bfa5",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-01T12:47:54Z",
       "side": 1,
       "message": "nit: linebreak (only for formatting... not in the resulting string)",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 103
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0aa2e2b_b45efbc8",
+        "filename": "test/test262/tools/export.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-09-08T12:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40185523_6444bfa5",
       "range": {
         "startLine": 38,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb26c39_f4e5cae8",
+        "filename": "test/test262/tools/export.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-09-08T12:42:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd3b467c_fbf9a67d",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf49541_12768101",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-01T12:47:54Z",
       "side": 1,
       "message": "nit: These are constant.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "835e96122c0bdc1ab7a9c245e54400e685b9e281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d0fb56_e9691fb7",
+        "filename": "test/test262/tools/v8configs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-09-08T12:42:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cbf49541_12768101",
       "range": {
         "startLine": 67,
         "startChar": 8,
