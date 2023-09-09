@@ -486,6 +486,7 @@ Handle<JSObject> JSDurationFormat::ResolvedOptions(
   OUTPUT_DISPLAY_PROPERTY(p);
 
   OUTPUT_PROPERTY(locale_string, locale);
+  OUTPUT_PROPERTY(numberingSystem_string, numbering_system);
   OUTPUT_PROPERTY(style_string, StyleToString(isolate, format->style()));
 
   OUTPUT_STYLE_AND_DISPLAY_PROPERTIES(years);
@@ -500,14 +501,11 @@ Handle<JSObject> JSDurationFormat::ResolvedOptions(
   OUTPUT_STYLE_AND_DISPLAY_PROPERTIES(nanoseconds);
 
   int32_t fractional_digits = format->fractional_digits();
-  if (kUndefinedFractionalDigits == fractional_digits) {
-    OUTPUT_PROPERTY(fractionalDigits_string, factory->undefined_value());
-  } else {
+  if (kUndefinedFractionalDigits != fractional_digits) {
     Handle<Smi> fractional_digits_obj =
         handle(Smi::FromInt(fractional_digits), isolate);
     OUTPUT_PROPERTY(fractionalDigits_string, fractional_digits_obj);
   }
-  OUTPUT_PROPERTY(numberingSystem_string, numbering_system);
 #undef OUTPUT_PROPERTY
 #undef OUTPUT_STYLE_PROPERTY
 #undef OUTPUT_DISPLAY_PROPERTY
