@@ -532,6 +532,12 @@ MaybeHandle<String> JSDateTimeFormat::TimeZoneIdToString(
       id == UNICODE_STRING_SIMPLE("Etc/GMT")) {
     return isolate->factory()->UTC_string();
   }
+  // If the id is in the format of GMT[+-]hh:mm, change it to
+  // [+-]hh:mm or [+-]hh if mm is 00.
+  if (id.startsWith(u"GMT", 3)) {
+    int32_t limit = id.endsWith(u":00", 3) ? id.length() - 3 : id.length();
+    return Intl::ToString(isolate, id.tempSubStringBetween(3, limit));
+  }
   return Intl::ToString(isolate, id);
 }
 
@@ -1610,6 +1616,48 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::UnwrapDateTimeFormat(
   return Handle<JSDateTimeFormat>::cast(dtf);
 }
 
+// Convert the input in the form of
+// [+-\u2212]hh:?mm  to the ID acceptable for SimpleTimeZone
+// GMT[+-]hh or GMT[+-]hh:mm or empty
+std::string GetOffsetTimeZone(const char* timezone) {
+  std::string tz("GMT");
+  if (*timezone == '+' || *timezone == '-') {
+    tz += *timezone;
+    timezone++;
+    // handle U+2212 in UTF8 \xE2\x88\x92
+  } else if (timezone[0] == '\xe2' && timezone[1] == '\x88' &&
+             timezone[2] == '\x92') {
+    tz += '-';
+    timezone += 3;
+  }
+  // 00 - 23
+  if ((timezone[0] >= '0' && timezone[0] <= '1' && timezone[1] >= '0' &&
+       timezone[1] <= '9') ||
+      (timezone[0] == '2' && timezone[1] >= '0' && timezone[1] <= '3')) {
+    tz += timezone[0];
+    tz += timezone[1];
+    timezone += 2;
+  } else {
+    // Error
+    return "";
+  }
+  if (timezone[0] != '\0') {
+    if (timezone[0] == ':') {
+      timezone++;  // skip :
+    }
+    tz += ':';
+    // 00 - 59
+    if (timezone[0] >= '0' && timezone[0] <= '5' && timezone[1] >= '0' &&
+        timezone[1] <= '9' && timezone[2] == '\0') {
+      tz += timezone[0];
+      tz += timezone[1];
+    } else {
+      // Error
+      return "";
+    }
+  }
+  return tz;
+}
 std::unique_ptr<icu::TimeZone> JSDateTimeFormat::CreateTimeZone(
     const char* timezone) {
   // Create time zone as specified by the user. We have to re-create time zone
@@ -1617,6 +1665,12 @@ std::unique_ptr<icu::TimeZone> JSDateTimeFormat::CreateTimeZone(
   if (timezone == nullptr) {
     // 19.a. Else / Let timeZone be DefaultTimeZone().
     return std::unique_ptr<icu::TimeZone>(icu::TimeZone::createDefault());
+  }
+  std::string offsetTimeZone(GetOffsetTimeZone(timezone));
+  if (!offsetTimeZone.empty()) {
+    std::unique_ptr<icu::TimeZone> tz(
+        icu::TimeZone::createTimeZone(offsetTimeZone.c_str()));
+    return tz;
   }
   std::string canonicalized = CanonicalizeTimeZoneID(timezone);
   if (canonicalized.empty()) return std::unique_ptr<icu::TimeZone>();
