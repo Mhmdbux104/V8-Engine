@@ -154,6 +154,7 @@ function makeWtf8TestDataSegment() {
 };
 
 (function TestStringNewWtf8() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addMemory(1, undefined);
@@ -222,6 +223,7 @@ function makeWtf8TestDataSegment() {
 })();
 
 (function TestStringNewUtf8TryNullCheck() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addMemory(1, undefined);
@@ -274,6 +276,7 @@ function makeWtf16TestDataSegment() {
 };
 
 (function TestStringNewWtf16() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addMemory(1, undefined);
@@ -294,6 +297,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringConst() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   for (let [index, str] of interestingStrings.entries()) {
     builder.addLiteralStringRef(encodeWtf8(str));
@@ -315,6 +319,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringMeasureUtf8AndWtf8() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addFunction("string_measure_utf8", kSig_i_w)
@@ -363,6 +368,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringMeasureWtf16() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addFunction("string_measure_wtf16", kSig_i_w)
@@ -389,6 +395,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringEncodeWtf8() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addMemory(1, undefined);
@@ -488,6 +495,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringEncodeWtf16() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addMemory(1, undefined);
@@ -570,6 +578,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringConcat() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addFunction("concat", kSig_w_ww)
@@ -610,6 +619,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringEq() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addFunction("eq", kSig_i_ww)
@@ -658,6 +668,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringIsUSVSequence() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addFunction("is_usv_sequence", kSig_i_w)
@@ -686,6 +697,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringViewWtf16() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addMemory(1, undefined);
@@ -897,6 +909,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringViewWtf8() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   builder.addMemory(1, undefined);
@@ -1111,6 +1124,7 @@ function makeWtf16TestDataSegment() {
 })();
 
 (function TestStringViewIter() {
+  print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
   let global = builder.addGlobal(kWasmStringViewIter, true);
