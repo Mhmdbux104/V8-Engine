@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "3907539619185608c6db07dbc2da3113ffe899c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08420810_221b49ce",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-11T12:55:50Z",
+      "side": 1,
+      "message": "false?",
+      "range": {
+        "startLine": 478,
+        "startChar": 46,
+        "endLine": 478,
+        "endChar": 47
+      },
+      "revId": "3907539619185608c6db07dbc2da3113ffe899c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
