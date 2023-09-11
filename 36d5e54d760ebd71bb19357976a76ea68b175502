@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67758d3e_7fc072e4",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-11T12:18:17Z",
+      "side": 0,
+      "message": "I am a little confused by the existence of this comment and the flag in general. Persistent was always supposed to have a proper dtor.",
+      "range": {
+        "startLine": 320,
+        "startChar": 34,
+        "endLine": 320,
+        "endChar": 76
+      },
+      "revId": "36d5e54d760ebd71bb19357976a76ea68b175502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
