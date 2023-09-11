@@ -70,6 +70,30 @@
       },
       "revId": "2335eb6517da472ff88288bd1972b98cd6cb4feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17bb4a6_e34aec96",
+        "filename": "include/v8-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-11T08:37:16Z",
+      "side": 0,
+      "message": "We only deprecate after major version increments. (11.9 -\u003e 12.0)",
+      "parentUuid": "6f3ca6f3_ff294f07",
+      "range": {
+        "startLine": 177,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "2335eb6517da472ff88288bd1972b98cd6cb4feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
