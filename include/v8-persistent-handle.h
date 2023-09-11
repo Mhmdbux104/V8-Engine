@@ -220,20 +220,11 @@ class PersistentBase : public IndirectHandleBase {
 /**
  * Default traits for Persistent. This class does not allow
  * use of the copy constructor or assignment operator.
- * At present kResetInDestructor is not set, but that will change in a future
- * version.
  */
 template <class T>
 class NonCopyablePersistentTraits {
  public:
-  using NonCopyablePersistent = Persistent<T, NonCopyablePersistentTraits<T>>;
-  static const bool kResetInDestructor = false;
-  template <class S, class M>
-  V8_INLINE static void Copy(const Persistent<S, M>& source,
-                             NonCopyablePersistent* dest) {
-    static_assert(sizeof(S) < 0,
-                  "NonCopyablePersistentTraits::Copy is not instantiable");
-  }
+  static constexpr bool kAllowedToCopy = false;
 };
 
 /**
@@ -242,13 +233,7 @@ class NonCopyablePersistentTraits {
  */
 template <class T>
 struct V8_DEPRECATED("Use v8::Global instead") CopyablePersistentTraits {
-  using CopyablePersistent = Persistent<T, CopyablePersistentTraits<T>>;
-  static const bool kResetInDestructor = true;
-  template <class S, class M>
-  static V8_INLINE void Copy(const Persistent<S, M>& source,
-                             CopyablePersistent* dest) {
-    // do nothing, just allow copy
-  }
+  static constexpr bool kAllowedToCopy = true;
 };
 
 /**
@@ -314,14 +299,7 @@ class Persistent : public PersistentBase<T> {
     return *this;
   }
 
-  /**
-   * The destructor will dispose the Persistent based on the
-   * kResetInDestructor flags in the traits class.  Since not calling dispose
-   * can result in a memory leak, it is recommended to always set this flag.
-   */
-  V8_INLINE ~Persistent() {
-    if (M::kResetInDestructor) this->Reset();
-  }
+  V8_INLINE ~Persistent() { this->Reset(); }
 
   // TODO(dcarney): this is pretty useless, fix or remove
   template <class S, class M2>
@@ -449,6 +427,8 @@ template <class T, class M>
 template <class S, class M2>
 void Persistent<T, M>::Copy(const Persistent<S, M2>& that) {
   static_assert(std::is_base_of<T, S>::value, "type check");
+  static_assert(M::kAllowedToCopy,
+                "NonCopyablePersistentTraits prohibit copying.");
   this->Reset();
   if (that.IsEmpty()) return;
   this->slot() = api_internal::CopyGlobalReference(that.slot());
