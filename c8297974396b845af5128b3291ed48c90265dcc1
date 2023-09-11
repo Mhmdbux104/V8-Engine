@@ -16,6 +16,29 @@
       "message": "jarin@: Does this look reasonable?\nContext is https://chromium-review.googlesource.com/c/chromium/src/+/4820726.",
       "revId": "c8297974396b845af5128b3291ed48c90265dcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c10a25_6c05faa2",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-09-11T07:49:25Z",
+      "side": 1,
+      "message": "Does this have any effect? Nested pauses should be already prevented by the check on line 471 (https://chromium-review.googlesource.com/c/v8/v8/+/4856087/2/src/inspector/v8-debugger.cc#471).",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 3
+      },
+      "revId": "c8297974396b845af5128b3291ed48c90265dcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
