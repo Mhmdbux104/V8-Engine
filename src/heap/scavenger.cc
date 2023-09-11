@@ -148,12 +148,6 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
           MemoryChunk::FromHeapObject(host), slot.address());
     }
-
-    if (target.InWritableSharedSpace()) {
-      MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk,
-                                                               slot.address());
-    }
   }
 
   Scavenger* const scavenger_;
@@ -675,52 +669,29 @@ void Scavenger::RememberPromotedEphemeron(Tagged<EphemeronHashTable> table,
 
 void Scavenger::ScavengePage(MemoryChunk* page) {
   CodePageMemoryModificationScope memory_modification_scope(page);
-  const bool record_old_to_shared_slots = heap_->isolate()->has_shared_space();
 
   if (page->slot_set<OLD_TO_NEW, AccessMode::ATOMIC>() != nullptr) {
     RememberedSet<OLD_TO_NEW>::IterateAndTrackEmptyBuckets(
         page,
-        [this, page, record_old_to_shared_slots](MaybeObjectSlot slot) {
-          SlotCallbackResult result = CheckAndScavengeObject(heap_, slot);
-          // A new space string might have been promoted into the shared heap
-          // during GC.
-          if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-            CheckOldToNewSlotForSharedUntyped(page, slot);
-          }
-          return result;
+        [this](MaybeObjectSlot slot) {
+          return CheckAndScavengeObject(heap_, slot);
         },
         &empty_chunks_local_);
   }
 
   RememberedSet<OLD_TO_NEW>::IterateTyped(
-      page, [this, page, record_old_to_shared_slots](SlotType slot_type,
-                                                     Address slot_address) {
+      page, [this](SlotType slot_type, Address slot_address) {
         return UpdateTypedSlotHelper::UpdateTypedSlot(
-            heap_, slot_type, slot_address,
-            [this, page, slot_type, slot_address,
-             record_old_to_shared_slots](FullMaybeObjectSlot slot) {
-              SlotCallbackResult result = CheckAndScavengeObject(heap(), slot);
-              // A new space string might have been promoted into the shared
-              // heap during GC.
-              if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-                CheckOldToNewSlotForSharedTyped(page, slot_type, slot_address,
-                                                *slot);
-              }
-              return result;
+            heap_, slot_type, slot_address, [this](FullMaybeObjectSlot slot) {
+              return CheckAndScavengeObject(heap(), slot);
             });
       });
 
   if (page->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::ATOMIC>() != nullptr) {
     RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateAndTrackEmptyBuckets(
         page,
-        [this, page, record_old_to_shared_slots](MaybeObjectSlot slot) {
-          SlotCallbackResult result = CheckAndScavengeObject(heap_, slot);
-          // A new space string might have been promoted into the shared heap
-          // during GC.
-          if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-            CheckOldToNewSlotForSharedUntyped(page, slot);
-          }
-          return result;
+        [this](MaybeObjectSlot slot) {
+          return CheckAndScavengeObject(heap_, slot);
         },
         &empty_chunks_local_);
   }
@@ -846,36 +817,6 @@ void Scavenger::Publish() {
 
 void Scavenger::AddEphemeronHashTable(Tagged<EphemeronHashTable> table) {
   ephemeron_table_list_local_.Push(table);
-}
-
-template <typename TSlot>
-void Scavenger::CheckOldToNewSlotForSharedUntyped(MemoryChunk* chunk,
-                                                  TSlot slot) {
-  MaybeObject object = *slot;
-  Tagged<HeapObject> heap_object;
-
-  if (object.GetHeapObject(&heap_object) &&
-      heap_object.InWritableSharedSpace()) {
-    RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk,
-                                                             slot.address());
-  }
-}
-
-void Scavenger::CheckOldToNewSlotForSharedTyped(MemoryChunk* chunk,
-                                                SlotType slot_type,
-                                                Address slot_address,
-                                                MaybeObject new_target) {
-  Tagged<HeapObject> heap_object;
-
-  if (new_target.GetHeapObject(&heap_object) &&
-      heap_object.InWritableSharedSpace()) {
-    const uintptr_t offset = slot_address - chunk->address();
-    DCHECK_LT(offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
-
-    base::MutexGuard guard(chunk->mutex());
-    RememberedSet<OLD_TO_SHARED>::InsertTyped(chunk, slot_type,
-                                              static_cast<uint32_t>(offset));
-  }
 }
 
 void RootScavengeVisitor::VisitRootPointer(Root root, const char* description,

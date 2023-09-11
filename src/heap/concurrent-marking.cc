@@ -301,7 +301,19 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           break;
         }
         DCHECK(!object.InReadOnlySpace());
-        DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
+#ifdef DEBUG
+        if (isolate->is_shared_space_isolate() &&
+            heap_->incremental_marking()->IsStopped()) {
+#ifdef V8_COMPRESS_POINTERS
+          PtrComprCageBase isolate_cage_base(isolate);
+          PtrComprCageBase object_cage_base(
+              GetIsolateFromWritableObject(object));
+          DCHECK_EQ(isolate_cage_base, object_cage_base);
+#endif
+        } else {
+          DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
+        }
+#endif
         objects_processed++;
 
         Address new_space_top = kNullAddress;

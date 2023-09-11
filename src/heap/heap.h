@@ -371,17 +371,11 @@ class Heap final {
                                               TSlot start, TSlot end);
 
   // Implements slow path of both generational & shared heap barrier.
-  V8_EXPORT_PRIVATE static void CombinedGenerationalAndSharedBarrierSlow(
-      Tagged<HeapObject> object, Address slot, Tagged<HeapObject> value);
-  V8_EXPORT_PRIVATE static void
-  CombinedGenerationalAndSharedEphemeronBarrierSlow(
-      Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value);
-
   V8_EXPORT_PRIVATE static void GenerationalBarrierSlow(
       Tagged<HeapObject> object, Address slot, Tagged<HeapObject> value);
+  V8_EXPORT_PRIVATE static void GenerationalEphemeronBarrierSlow(
+      Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value);
 
-  V8_EXPORT_PRIVATE static void SharedHeapBarrierSlow(Tagged<HeapObject> object,
-                                                      Address slot);
   V8_EXPORT_PRIVATE static void GenerationalBarrierForCodeSlow(
       Tagged<InstructionStream> host, RelocInfo* rinfo,
       Tagged<HeapObject> value);
@@ -980,8 +974,13 @@ class Heap final {
   void IterateRoots(
       RootVisitor* v, base::EnumSet<SkipRoot> options,
       IterateRootsMode roots_mode = IterateRootsMode::kMainIsolate);
-  void IterateRootsIncludingClients(RootVisitor* v,
-                                    base::EnumSet<SkipRoot> options);
+
+  // Iterates over the strong roots and the weak roots contained in this heap,
+  // including those on client isolates. In other words, when iterating the
+  // shared space isolate, only client roots that are contained in the shared
+  // space are visited.
+  void IterateRootsContainedInThisHeapIncludingClients(
+      RootVisitor* v, base::EnumSet<SkipRoot> options);
 
   // Iterates over entries in the smi roots list.  Only interesting to the
   // serializer/deserializer, since GC does not care about smis.

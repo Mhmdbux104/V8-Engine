@@ -44,7 +44,8 @@ RUNTIME_FUNCTION(Runtime_JSWeakRefAddToKeptObjects) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<HeapObject> object = args.at<HeapObject>(0);
-  DCHECK(Object::CanBeHeldWeakly(*object));
+  DCHECK(
+      Object::CanBeHeldWeakly(*object, Object::kDisallowSharedSpaceJSObjects));
 
   isolate->heap()->KeepDuringJob(object);
 

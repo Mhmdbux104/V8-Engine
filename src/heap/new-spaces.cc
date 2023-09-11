@@ -909,7 +909,7 @@ Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
       page->area_size());
   // Make sure that categories are initialized before freeing the area.
   page->ResetAllocationStatistics();
-  page->SetFlags(Page::TO_PAGE);
+  page->SetFlag(Page::TO_PAGE);
   page->SetYoungGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
   page->ClearLiveness();
