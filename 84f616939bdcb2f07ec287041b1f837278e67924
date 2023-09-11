@@ -16,6 +16,80 @@
       "message": "PTAL",
       "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55310475_6f4721bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-11T10:19:36Z",
+      "side": 1,
+      "message": "LGTM, nice and easy opcodes",
+      "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe05a4a0_34ec1427",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-11T10:19:36Z",
+      "side": 1,
+      "message": "Why is this include suddenly needed, when it was not needed before?",
+      "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe2b273_c724565e",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-11T10:19:36Z",
+      "side": 1,
+      "message": "A question in general, independent of this CL: Would it be possible, from a register allocator POV to just return rbp without copying it to a separate register?",
+      "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbdb38a_026b55db",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-11T10:19:36Z",
+      "side": 1,
+      "message": "Why is there a control input?",
+      "range": {
+        "startLine": 2632,
+        "startChar": 25,
+        "endLine": 2632,
+        "endChar": 26
+      },
+      "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
