@@ -22,6 +22,30 @@
       },
       "revId": "2335eb6517da472ff88288bd1972b98cd6cb4feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e25f959_2a77e938",
+        "filename": "include/v8-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1543262
+      },
+      "writtenOn": "2023-09-11T08:33:32Z",
+      "side": 0,
+      "message": "Thanks for pointing out the problems in my patch.\n\nIn the meantime, I\u0027d like to confirm one thing, is this API going to be removed completely with the next minor release?\n\nFor example, if this patch is merged into version 11.9.48, when the V8 engine is released into version 11.9.49 (if it exists), this API can be removed completely?",
+      "parentUuid": "f0cb9135_262ccdd4",
+      "range": {
+        "startLine": 177,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "2335eb6517da472ff88288bd1972b98cd6cb4feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
