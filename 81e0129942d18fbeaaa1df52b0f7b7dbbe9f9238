@@ -128,6 +128,30 @@
       },
       "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be709624_a3c69d2e",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-11T18:17:52Z",
+      "side": 1,
+      "message": "I noticed that to to get to the implying `Flag` ptr, we still need to do a `FindFlagByName()` (`TriggerImplication()` also use this to find the conclusion flag), so it\u0027s probably still better only to do it in DEBUG mode. I added a new `implied_by_ptr_` that\u0027s only recorded in DEBUG mode and used it to avoid excess `FindFlagByName()` calls.",
+      "parentUuid": "c52b01f4_6efc1aa1",
+      "range": {
+        "startLine": 547,
+        "startChar": 13,
+        "endLine": 547,
+        "endChar": 21
+      },
+      "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
