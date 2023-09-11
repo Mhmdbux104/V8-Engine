@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22de05a_c6a2f18f",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-11T17:33:43Z",
+      "side": 1,
+      "message": "The code inside the if true branch is just indented and I replaced `OpIndex` with `V\u003cWordPtr\u003e` here.",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 16
+      },
+      "revId": "730c12d72872739fb81dc7ed08f5293ade0c6cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
