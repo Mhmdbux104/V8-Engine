@@ -1514,13 +1514,19 @@ class MachineOptimizationReducer : public Next {
 
   OpIndex REDUCE(Branch)(OpIndex condition, Block* if_true, Block* if_false,
                          BranchHint hint) {
-    if (ShouldSkipOptimizationStep()) {
+    LABEL_BLOCK(no_change) {
       return Next::ReduceBranch(condition, if_true, if_false, hint);
     }
+    if (ShouldSkipOptimizationStep()) goto no_change;
+
+    // Try to replace the Branch by a Goto.
     if (base::Optional<bool> decision = DecideBranchCondition(condition)) {
       __ Goto(*decision ? if_true : if_false);
       return OpIndex::Invalid();
     }
+
+    // Try to simplify the Branch's condition (eg, `if (x == 0) A else B` can
+    // become `if (x) B else A`).
     bool negated = false;
     if (base::Optional<OpIndex> new_condition =
             ReduceBranchCondition(condition, &negated)) {
@@ -1530,9 +1536,9 @@ class MachineOptimizationReducer : public Next {
       }
 
       return __ ReduceBranch(new_condition.value(), if_true, if_false, hint);
-    } else {
-      return Next::ReduceBranch(condition, if_true, if_false, hint);
     }
+
+    goto no_change;
   }
 
   OpIndex REDUCE(DeoptimizeIf)(OpIndex condition, OpIndex frame_state,
@@ -1580,6 +1586,22 @@ class MachineOptimizationReducer : public Next {
     } else {
       goto no_change;
     }
+  }
+
+  OpIndex REDUCE(Select)(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
+                         RegisterRepresentation rep, BranchHint hint,
+                         SelectOp::Implementation implem) {
+    LABEL_BLOCK(no_change) {
+      return Next::ReduceSelect(cond, vtrue, vfalse, rep, hint, implem);
+    }
+    if (ShouldSkipOptimizationStep()) goto no_change;
+
+    // Try to remove the Select.
+    if (base::Optional<bool> decision = DecideBranchCondition(cond)) {
+      return *decision ? vtrue : vfalse;
+    }
+
+    goto no_change;
   }
 
   OpIndex REDUCE(StaticAssert)(OpIndex condition, const char* source) {
@@ -2089,6 +2111,24 @@ class MachineOptimizationReducer : public Next {
           reduced = true;
           condition = left;
           continue;
+        }
+      }
+      // Select(x, true, false) => x
+      if (OpIndex sel_cond, left, right;
+          matcher.MatchSelect(condition, &sel_cond, &left, &right)) {
+        auto left_val = DecideBranchCondition(left);
+        auto right_val = DecideBranchCondition(right);
+        if (left_val && right_val) {
+          if (*left_val == *right_val) {
+            // Select(x, v, v) => v
+            return __ Word32Constant(*left_val);
+          }
+          if (*left_val == false) {
+            // Select(x, false, true) => !x
+            *negated = !*negated;
+          }
+          condition = sel_cond;
+          reduced = true;
         }
       }
       break;
