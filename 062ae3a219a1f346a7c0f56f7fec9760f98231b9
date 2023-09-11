@@ -392,6 +392,30 @@
       },
       "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f742a53e_7371557f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8071,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T09:04:56Z",
+      "side": 1,
+      "message": "(as discussed offline, this suggested alternative would be for future work)",
+      "parentUuid": "39bf069c_0b056cc7",
+      "range": {
+        "startLine": 8071,
+        "startChar": 31,
+        "endLine": 8071,
+        "endChar": 70
+      },
+      "revId": "062ae3a219a1f346a7c0f56f7fec9760f98231b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

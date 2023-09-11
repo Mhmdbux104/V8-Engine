@@ -16,6 +16,121 @@
       "message": "Thanks for the review! I\u0027ve updated the patch as discussed. PTAL.",
       "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4326a3a_d0aac348",
+        "filename": "include/v8-container.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T09:04:56Z",
+      "side": 1,
+      "message": "optional: possibly document that these restrictions could be lifted in the future.",
+      "range": {
+        "startLine": 60,
+        "startChar": 43,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703b90b9_0a028373",
+        "filename": "include/v8-value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T09:04:56Z",
+      "side": 1,
+      "message": "do we have precedent for non-GC safe APIs? I am weakly concerned about API users getting this wrong if they don\u0027t have gcmole. Could we use something like (d)checking the internal `Heap::gc_count` to check in `Matches` whether there was a GC since the last `Update`?",
+      "range": {
+        "startLine": 485,
+        "startChar": 3,
+        "endLine": 485,
+        "endChar": 39
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81600ea3_ac3dac91",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8059,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T09:04:56Z",
+      "side": 1,
+      "message": "is this slow enough to justify a SLOW_DCHECK? SLOW_DCHECK significantly reduces our test coverage, I\u0027m not sure we even run any chromium bots with it on",
+      "range": {
+        "startLine": 8059,
+        "startChar": 8,
+        "endLine": 8059,
+        "endChar": 19
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b66755e_210bc1b7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8089,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T09:04:56Z",
+      "side": 1,
+      "message": "you should document that the double case allocates between iterations -- in particular this means that the embedder is not allowed to use TypecheckWitness for double arrays -- actually I\u0027m not 100% sure how to deal with that...",
+      "range": {
+        "startLine": 8089,
+        "startChar": 51,
+        "endLine": 8089,
+        "endChar": 60
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c4060e_0f56e5d4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8169,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T09:04:56Z",
+      "side": 1,
+      "message": "come to think of it, this is true for TypeWitnesses used in the callback here as well. Maybe TypeWitnesses needs to actually track gc_count and clear its local after gc, rather than just DCHECKing for no gc...",
+      "range": {
+        "startLine": 8169,
+        "startChar": 20,
+        "endLine": 8169,
+        "endChar": 28
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
