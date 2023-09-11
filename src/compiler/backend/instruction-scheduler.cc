@@ -7,6 +7,7 @@
 #include "src/base/iterator.h"
 #include "src/base/optional.h"
 #include "src/base/utils/random-number-generator.h"
+#include "src/compiler/backend/instruction-codes.h"
 
 namespace v8 {
 namespace internal {
@@ -296,9 +297,10 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
       return kNoOpcodeFlags;
 
     case kArchStackPointerGreaterThan:
-      // The ArchStackPointerGreaterThan instruction loads the current stack
-      // pointer value and must not be reordered with instructions with side
-      // effects.
+    case kArchStackPointer:
+    case kArchSetStackPointer:
+      // Instructions that load or set the stack pointer must not be reordered
+      // with instructions with side effects.
       return kIsLoadOperation;
 
     case kArchPrepareCallCFunction:
