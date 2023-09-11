@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66da7d47_bc5acac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-11T17:00:03Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "9b9de55e7cfce0a8b5aabdbf575595c05e37ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c061d4c3_91dd7ff5",
+        "filename": "src/sandbox/indirect-pointer-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-11T17:00:03Z",
+      "side": 1,
+      "message": "It would be nice to express the connection between this value and `kHeapObjectTag` in a static assert somewhere.",
+      "range": {
+        "startLine": 71,
+        "startChar": 41,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "9b9de55e7cfce0a8b5aabdbf575595c05e37ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a228080f_ee0b8be1",
+        "filename": "src/sandbox/indirect-pointer-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-11T17:00:03Z",
+      "side": 1,
+      "message": "Hmm...",
+      "range": {
+        "startLine": 92,
+        "startChar": 77,
+        "endLine": 92,
+        "endChar": 80
+      },
+      "revId": "9b9de55e7cfce0a8b5aabdbf575595c05e37ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
