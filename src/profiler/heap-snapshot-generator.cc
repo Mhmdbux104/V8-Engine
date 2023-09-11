@@ -2089,17 +2089,44 @@ void V8HeapExplorer::ExtractWasmStructReferences(Tagged<WasmStruct> obj,
                                    ->native_module()
                                    ->GetNamesProvider();
   for (uint32_t i = 0; i < type->field_count(); i++) {
-    if (!type->field(i).is_reference()) continue;
     wasm::StringBuilder sb;
     names->PrintFieldName(sb, info->type_index(), i);
     sb << '\0';
     const char* field_name = names_->GetCopy(sb.start());
-    int field_offset = type->field_offset(i);
-    Tagged<Object> value = obj->RawField(field_offset).load(entry->isolate());
-    HeapEntry* value_entry = GetEntry(value);
-    entry->SetNamedReference(HeapGraphEdge::kProperty, field_name, value_entry,
-                             generator_);
-    MarkVisitedField(WasmStruct::kHeaderSize + field_offset);
+    switch (type->field(i).kind()) {
+      case wasm::kI8:
+      case wasm::kI16:
+      case wasm::kI32:
+      case wasm::kI64:
+      case wasm::kF32:
+      case wasm::kF64:
+      case wasm::kS128: {
+        if (!v8_flags.heap_profiler_show_primitive_values) continue;
+        std::string value_string = obj->GetFieldValue(i).to_string();
+        const char* value_name = names_->GetCopy(value_string.c_str());
+        SnapshotObjectId id = heap_object_map_->get_next_id();
+        HeapEntry* child_entry =
+            snapshot_->AddEntry(HeapEntry::kString, value_name, id, 0, 0);
+        entry->SetNamedReference(HeapGraphEdge::kInternal, field_name,
+                                 child_entry, generator_);
+        break;
+      }
+      case wasm::kRef:
+      case wasm::kRefNull: {
+        int field_offset = type->field_offset(i);
+        Tagged<Object> value =
+            obj->RawField(field_offset).load(entry->isolate());
+        HeapEntry* value_entry = GetEntry(value);
+        entry->SetNamedReference(HeapGraphEdge::kProperty, field_name,
+                                 value_entry, generator_);
+        MarkVisitedField(WasmStruct::kHeaderSize + field_offset);
+        break;
+      }
+      case wasm::kRtt:
+      case wasm::kVoid:
+      case wasm::kBottom:
+        UNREACHABLE();
+    }
   }
 }
 
