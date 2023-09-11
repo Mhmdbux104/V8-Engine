@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ab97962_2a6d51f7",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-11T13:35:51Z",
+      "side": 1,
+      "message": "I guess it was already included but only indirectly, my IDE added this automatically when I used the new opcodes below.",
+      "parentUuid": "fe05a4a0_34ec1427",
+      "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fe2b273_c724565e",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 5
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9752035_3db2d571",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-11T13:35:51Z",
+      "side": 1,
+      "message": "I looked a bit into it before and it didn\u0027t seem completely trivial, because there are a number of places where the allocator assumes that vregs are assigned to allocatable registers.\n\nHere is one potential problem that I can see if we remove that assumption: if the allocator wants to allocate the next live range and runs out of registers, it will try and spill a live range. So it might try and spill the live range assigned to rbp, and then it will still be blocked because rbp is not allocatable.",
+      "parentUuid": "6fe2b273_c724565e",
+      "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dbdb38a_026b55db",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 5
@@ -82,6 +118,30 @@
       "writtenOn": "2023-09-11T10:19:36Z",
       "side": 1,
       "message": "Why is there a control input?",
+      "range": {
+        "startLine": 2632,
+        "startChar": 25,
+        "endLine": 2632,
+        "endChar": 26
+      },
+      "revId": "84f616939bdcb2f07ec287041b1f837278e67924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e939870e_afc94fef",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-11T13:35:51Z",
+      "side": 1,
+      "message": "I don\u0027t know... removed.",
+      "parentUuid": "4dbdb38a_026b55db",
       "range": {
         "startLine": 2632,
         "startChar": 25,
