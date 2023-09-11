@@ -46,6 +46,30 @@
       },
       "revId": "2335eb6517da472ff88288bd1972b98cd6cb4feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3ca6f3_ff294f07",
+        "filename": "include/v8-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1543262
+      },
+      "writtenOn": "2023-09-11T08:34:22Z",
+      "side": 0,
+      "message": "This patch has been modified",
+      "parentUuid": "1e25f959_2a77e938",
+      "range": {
+        "startLine": 177,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "2335eb6517da472ff88288bd1972b98cd6cb4feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
