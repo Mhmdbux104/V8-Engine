@@ -46,6 +46,30 @@
       },
       "revId": "36d5e54d760ebd71bb19357976a76ea68b175502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e3ce5e_8fa52b0f",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-11T13:11:52Z",
+      "side": 0,
+      "message": "For posterity: I seem to remember Persistent\u0027s destruction semantics wrong and we never had a dtor/reset here. That\u0027s a little confusing to me personally since I always used Global and Persistent interchangibly with Global being the preferred _new_ version. (With the exception being the custom data structures with weakness clearing.)\n\nThe tests here would show us a few sites that we need to migrate before actually moving ahead with the removal.",
+      "parentUuid": "509993c0_6525417e",
+      "range": {
+        "startLine": 320,
+        "startChar": 34,
+        "endLine": 320,
+        "endChar": 76
+      },
+      "revId": "36d5e54d760ebd71bb19357976a76ea68b175502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
