@@ -16,6 +16,23 @@
       "message": "Should be resolved now",
       "revId": "e054a7ff997d86c05b8d5b30318d3cf57285c859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8128d492_09012710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-11T16:04:30Z",
+      "side": 1,
+      "message": "Thanks, this is looking good. Will land once the bots are all green.",
+      "revId": "e054a7ff997d86c05b8d5b30318d3cf57285c859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
