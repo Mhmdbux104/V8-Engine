@@ -693,6 +693,8 @@
   F(MC_SWEEP_OLD)                             \
   F(MC_SWEEP_SHARED)                          \
   F(MC_SWEEP_SHARED_LO)                       \
+  F(MC_SWEEP_TRUSTED)                         \
+  F(MC_SWEEP_TRUSTED_LO)                      \
   F(MC_SWEEP_START_JOBS)
 
 #define TRACER_SCOPES(F)                 \
@@ -735,6 +737,7 @@
   F(MC_BACKGROUND_SWEEPING)                 \
   F(MINOR_MS_BACKGROUND_MARKING)            \
   F(MINOR_MS_BACKGROUND_SWEEPING)           \
+  F(MINOR_MS_BACKGROUND_MARKING_CLOSURE)    \
   /* LAST_BACKGROUND_SCOPE = */             \
   F(SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL)
 
@@ -745,6 +748,7 @@
   MINOR_MS_MAIN_THREAD_SCOPES(F)         \
   F(MINOR_MS_BACKGROUND_MARKING)         \
   F(MINOR_MS_BACKGROUND_SWEEPING)        \
+  F(MINOR_MS_BACKGROUND_MARKING_CLOSURE) \
   SCAVENGER_MAIN_THREAD_SCOPES(F)        \
   F(SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL)
 

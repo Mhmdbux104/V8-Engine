@@ -636,7 +636,7 @@ void MaybePrintProvenance(std::ostream& os, std::vector<BasicBlock*> targets,
 
   // Print function every time the compilation unit changes.
   bool needs_function_print = provenance.unit != existing_provenance.unit;
-  Script script;
+  Tagged<Script> script;
   Script::PositionInfo position_info;
   bool has_position_info = false;
 
@@ -748,6 +748,9 @@ ProcessResult MaglevPrintingVisitor::Process(Phi* phi,
   if (phi->has_valid_live_range()) {
     os_ << ", live range: [" << phi->live_range().start << "-"
         << phi->live_range().end << "]";
+  }
+  if (!phi->has_id()) {
+    os_ << ", " << phi->use_count() << " uses";
   }
   os_ << "\n";
 

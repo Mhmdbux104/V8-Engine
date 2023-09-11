@@ -150,6 +150,10 @@ WasmCompilationResult WasmCompilationUnit::ExecuteFunctionCompilation(
       data.func_index = func_index_;
       data.wire_bytes_storage = wire_bytes_storage;
       bool use_turboshaft = v8_flags.turboshaft_wasm;
+      if (func_index_ < 32 && ((v8_flags.wasm_turboshaft_mask_for_testing &
+                                (1 << func_index_)) == 1)) {
+        use_turboshaft = true;
+      }
       if (use_turboshaft) {
         result = compiler::turboshaft::ExecuteTurboshaftWasmCompilation(
             env, data, detected);
@@ -211,8 +215,8 @@ bool UseGenericWrapper(const WasmModule* module, const FunctionSig* sig) {
 
 JSToWasmWrapperCompilationUnit::JSToWasmWrapperCompilationUnit(
     Isolate* isolate, const FunctionSig* sig, uint32_t canonical_sig_index,
-    const WasmModule* module, bool is_import,
-    const WasmFeatures& enabled_features, AllowGeneric allow_generic)
+    const WasmModule* module, bool is_import, WasmFeatures enabled_features,
+    AllowGeneric allow_generic)
     : isolate_(isolate),
       is_import_(is_import),
       sig_(sig),

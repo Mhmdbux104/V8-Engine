@@ -5,6 +5,11 @@
 #ifndef V8_OBJECTS_INSTRUCTION_STREAM_H_
 #define V8_OBJECTS_INSTRUCTION_STREAM_H_
 
+#ifdef DEBUG
+#include <set>
+#endif
+
+#include "src/codegen/code-desc.h"
 #include "src/objects/heap-object.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -64,17 +69,18 @@ class InstructionStream : public HeapObject {
   //
   // Set to Smi::zero() during initialization. Heap iterators may see
   // InstructionStream objects in this state.
-  inline Code code(AcquireLoadTag tag) const;
-  inline void set_code(Code value, ReleaseStoreTag tag);
-  inline Object raw_code(AcquireLoadTag tag) const;
+  inline Tagged<Code> code(AcquireLoadTag tag) const;
+  inline void set_code(Tagged<Code> value, ReleaseStoreTag tag);
+  inline Tagged<Object> raw_code(AcquireLoadTag tag) const;
   // Use when the InstructionStream may be uninitialized:
-  inline bool TryGetCode(Code* code_out, AcquireLoadTag tag) const;
-  inline bool TryGetCodeUnchecked(Code* code_out, AcquireLoadTag tag) const;
+  inline bool TryGetCode(Tagged<Code>* code_out, AcquireLoadTag tag) const;
+  inline bool TryGetCodeUnchecked(Tagged<Code>* code_out,
+                                  AcquireLoadTag tag) const;
 
   // [relocation_info]: InstructionStream relocation information.
-  inline ByteArray relocation_info() const;
+  inline Tagged<ByteArray> relocation_info() const;
   // Unchecked accessor to be used during GC.
-  inline ByteArray unchecked_relocation_info() const;
+  inline Tagged<ByteArray> unchecked_relocation_info() const;
 
   inline uint8_t* relocation_start() const;
   inline uint8_t* relocation_end() const;
@@ -94,16 +100,18 @@ class InstructionStream : public HeapObject {
   }
   inline int Size() const;
 
-  static inline InstructionStream FromTargetAddress(Address address);
-  static inline InstructionStream FromEntryAddress(Address location_of_address);
+  static inline Tagged<InstructionStream> FromTargetAddress(Address address);
+  static inline Tagged<InstructionStream> FromEntryAddress(
+      Address location_of_address);
 
   // Relocate the code by delta bytes.
   void Relocate(intptr_t delta);
 
-  static V8_INLINE InstructionStream Initialize(Tagged<HeapObject> self,
-                                                Tagged<Map> map,
-                                                uint32_t body_size,
-                                                ByteArray reloc_info);
+  static V8_INLINE Tagged<InstructionStream> Initialize(
+      Tagged<HeapObject> self, Tagged<Map> map, uint32_t body_size,
+      Tagged<ByteArray> reloc_info);
+  V8_INLINE void Finalize(Tagged<Code> code, Tagged<ByteArray> reloc_info,
+                          CodeDesc desc, Heap* heap);
 
   DECL_CAST(InstructionStream)
   DECL_PRINTER(InstructionStream)
@@ -138,6 +146,40 @@ class InstructionStream : public HeapObject {
 
  private:
   friend class Factory;
+
+  class V8_NODISCARD WriteBarrierPromise {
+   public:
+    WriteBarrierPromise() = default;
+    WriteBarrierPromise(WriteBarrierPromise&&) V8_NOEXCEPT = default;
+    WriteBarrierPromise(const WriteBarrierPromise&) = delete;
+    WriteBarrierPromise& operator=(const WriteBarrierPromise&) = delete;
+
+#ifdef DEBUG
+    void RegisterAddress(Address address);
+    void ResolveAddress(Address address);
+    ~WriteBarrierPromise();
+
+   private:
+    std::set<Address> delayed_write_barriers_;
+#else
+    void RegisterAddress(Address address) {}
+    void ResolveAddress(Address address) {}
+#endif
+  };
+
+  // Migrate code from desc without flushing the instruction cache. This
+  // function will not trigger any write barriers and the caller needs to call
+  // RelocateFromDescWriteBarriers afterwards. This is split into two functions,
+  // since the former needs write access to executable memory and we need to
+  // keep this critical section minimal since any memory write poses attack
+  // surface for CFI and will require special validation.
+  WriteBarrierPromise RelocateFromDesc(Heap* heap, const CodeDesc& desc,
+                                       Address constant_pool,
+                                       const DisallowGarbageCollection& no_gc);
+  void RelocateFromDescWriteBarriers(Heap* heap, const CodeDesc& desc,
+                                     Address constant_pool,
+                                     WriteBarrierPromise& promise,
+                                     const DisallowGarbageCollection& no_gc);
 
   // Must be used when loading any of InstructionStream's tagged fields.
   static inline PtrComprCageBase main_cage_base();

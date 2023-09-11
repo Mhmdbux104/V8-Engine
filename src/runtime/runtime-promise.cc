@@ -89,8 +89,8 @@ RUNTIME_FUNCTION(Runtime_PerformMicrotaskCheckpoint) {
 RUNTIME_FUNCTION(Runtime_RunMicrotaskCallback) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  Object microtask_callback = args[0];
-  Object microtask_data = args[1];
+  Tagged<Object> microtask_callback = args[0];
+  Tagged<Object> microtask_data = args[1];
   MicrotaskCallback callback = ToCData<MicrotaskCallback>(microtask_callback);
   void* data = ToCData<void*>(microtask_data);
   callback(data);
@@ -102,7 +102,6 @@ RUNTIME_FUNCTION(Runtime_PromiseStatus) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<JSPromise> promise = args.at<JSPromise>(0);
-
   return Smi::FromInt(promise->status());
 }
 
@@ -112,6 +111,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookInit) {
   Handle<JSPromise> promise = args.at<JSPromise>(0);
   Handle<Object> parent = args.at(1);
   isolate->RunPromiseHook(PromiseHookType::kInit, promise, parent);
+  RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
@@ -121,6 +121,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookBefore) {
   Handle<JSReceiver> promise = args.at<JSReceiver>(0);
   if (IsJSPromise(*promise)) {
     isolate->OnPromiseBefore(Handle<JSPromise>::cast(promise));
+    RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   }
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -131,6 +132,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookAfter) {
   Handle<JSReceiver> promise = args.at<JSReceiver>(0);
   if (IsJSPromise(*promise)) {
     isolate->OnPromiseAfter(Handle<JSPromise>::cast(promise));
+    RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   }
   return ReadOnlyRoots(isolate).undefined_value();
 }

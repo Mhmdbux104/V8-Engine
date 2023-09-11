@@ -95,12 +95,22 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
 #endif  // V8_INTL_SUPPORT
 
 #ifdef V8_ENABLE_WEBASSEMBLY
+// These operations should be lowered to Machine operations during
+// WasmLoweringPhase.
 #define TURBOSHAFT_WASM_OPERATION_LIST(V) \
   V(GlobalGet)                            \
   V(GlobalSet)                            \
-  V(IsNull)                               \
   V(Null)                                 \
-  V(AssertNotNull)
+  V(IsNull)                               \
+  V(AssertNotNull)                        \
+  V(RttCanon)                             \
+  V(WasmTypeCheck)                        \
+  V(WasmTypeCast)                         \
+  V(StructGet)                            \
+  V(StructSet)                            \
+  V(ArrayGet)                             \
+  V(ArraySet)                             \
+  V(ArrayLength)
 
 #define TURBOSHAFT_SIMD_OPERATION_LIST(V) \
   V(Simd128Constant)                      \
@@ -109,7 +119,13 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Simd128Shift)                         \
   V(Simd128Test)                          \
   V(Simd128Splat)                         \
-  V(Simd128Ternary)
+  V(Simd128Ternary)                       \
+  V(Simd128ExtractLane)                   \
+  V(Simd128ReplaceLane)                   \
+  V(Simd128LaneMemory)                    \
+  V(Simd128LoadTransform)                 \
+  V(Simd128Shuffle)
+
 #else
 #define TURBOSHAFT_WASM_OPERATION_LIST(V)
 #define TURBOSHAFT_SIMD_OPERATION_LIST(V)
@@ -221,7 +237,10 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Tuple)                                   \
   V(Projection)                              \
   V(DebugBreak)                              \
-  V(AssumeMap)
+  V(AssumeMap)                               \
+  V(AtomicRMW)                               \
+  V(AtomicWord32Pair)                        \
+  V(MemoryBarrier)
 
 // These are operations that are not Machine operations and need to be lowered
 // before Instruction Selection, but they are not lowered during the
@@ -1303,8 +1322,6 @@ struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
       : Base(left, right), kind(kind), rep(rep) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), rep));
-    DCHECK(ValidOpInputRep(graph, right(), rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
@@ -1314,6 +1331,10 @@ using WordBinopMask =
     MaskBuilder<WordBinopOp, FIELD(WordBinopOp, kind), FIELD(WordBinopOp, rep)>;
 
 namespace Opmask {
+using kWord32Sub =
+    WordBinopMask::For<WordBinopOp::Kind::kSub, WordRepresentation::Word32()>;
+using kWord32BitwiseAnd = WordBinopMask::For<WordBinopOp::Kind::kBitwiseAnd,
+                                             WordRepresentation::Word32()>;
 using kWord64Sub =
     WordBinopMask::For<WordBinopOp::Kind::kSub, WordRepresentation::Word64()>;
 using kWord64BitwiseAnd = WordBinopMask::For<WordBinopOp::Kind::kBitwiseAnd,
@@ -1370,8 +1391,6 @@ struct FloatBinopOp : FixedArityOperationT<2, FloatBinopOp> {
   void Validate(const Graph& graph) const {
     DCHECK_IMPLIES(kind == any_of(Kind::kPower, Kind::kAtan2, Kind::kMod),
                    rep == FloatRepresentation::Float64());
-    DCHECK(ValidOpInputRep(graph, left(), rep));
-    DCHECK(ValidOpInputRep(graph, right(), rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
@@ -1462,8 +1481,6 @@ struct OverflowCheckedBinopOp
       : Base(left, right), kind(kind), rep(rep) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), rep));
-    DCHECK(ValidOpInputRep(graph, right(), rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
   void PrintOptions(std::ostream& os) const;
@@ -1498,7 +1515,6 @@ struct WordUnaryOp : FixedArityOperationT<1, WordUnaryOp> {
       : Base(input), kind(kind), rep(rep) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
 };
@@ -1556,7 +1572,6 @@ struct FloatUnaryOp : FixedArityOperationT<1, FloatUnaryOp> {
       : Base(input), kind(kind), rep(rep) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
 };
@@ -1628,8 +1643,6 @@ struct ShiftOp : FixedArityOperationT<2, ShiftOp> {
       : Base(left, right), kind(kind), rep(rep) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), rep));
-    DCHECK(ValidOpInputRep(graph, right(), WordRepresentation::Word32()));
   }
   auto options() const { return std::tuple{kind, rep}; }
 };
@@ -1716,8 +1729,6 @@ struct ComparisonOp : FixedArityOperationT<2, ComparisonOp> {
         rep == any_of(RegisterRepresentation::Float32(),
                       RegisterRepresentation::Float64()),
         kind == any_of(Kind::kSignedLessThan, Kind::kSignedLessThanOrEqual));
-    DCHECK(ValidOpInputRep(graph, left(), rep));
-    DCHECK(ValidOpInputRep(graph, right(), rep));
   }
   auto options() const { return std::tuple{kind, rep}; }
 
@@ -1876,7 +1887,6 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
       : Base(input), kind(kind), assumption(assumption), from(from), to(to) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), from));
     // Bitcasts from and to Tagged should use a TaggedBitcast instead (which has
     // different effects, since it's unsafe to reorder such bitcasts accross
     // GCs).
@@ -1949,26 +1959,9 @@ struct ChangeOrDeoptOp : FixedArityOperationT<2, ChangeOrDeoptOp> {
         feedback(feedback) {}
 
   void Validate(const Graph& graph) const {
-    switch (kind) {
-      case Kind::kUint32ToInt32:
-        DCHECK(
-            ValidOpInputRep(graph, input(), RegisterRepresentation::Word32()));
-        break;
-      case Kind::kInt64ToInt32:
-      case Kind::kUint64ToInt32:
-      case Kind::kUint64ToInt64:
-        DCHECK(
-            ValidOpInputRep(graph, input(), RegisterRepresentation::Word64()));
-        break;
-      case Kind::kFloat64ToInt32:
-      case Kind::kFloat64ToInt64:
-      case Kind::kFloat64NotHole:
-        DCHECK(
-            ValidOpInputRep(graph, input(), RegisterRepresentation::Float64()));
-        break;
-    }
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
+
   auto options() const { return std::tuple{kind, minus_zero_mode, feedback}; }
 };
 std::ostream& operator<<(std::ostream& os, ChangeOrDeoptOp::Kind kind);
@@ -2011,7 +2004,6 @@ struct TryChangeOp : FixedArityOperationT<1, TryChangeOp> {
       : Base(input), kind(kind), from(from), to(to) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), from));
   }
   auto options() const { return std::tuple{kind, from, to}; }
 };
@@ -2037,10 +2029,6 @@ struct BitcastWord32PairToFloat64Op
       : Base(high_word32, low_word32) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, high_word32(),
-                           RegisterRepresentation::Word32()));
-    DCHECK(
-        ValidOpInputRep(graph, low_word32(), RegisterRepresentation::Word32()));
   }
   auto options() const { return std::tuple{}; }
 };
@@ -2072,7 +2060,6 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
             to == RegisterRepresentation::PointerSized()) ||
            (from == RegisterRepresentation::Compressed() &&
             to == RegisterRepresentation::Word32()));
-    DCHECK(ValidOpInputRep(graph, input(), from));
   }
   auto options() const { return std::tuple{from, to}; }
 };
@@ -2108,9 +2095,6 @@ struct SelectOp : FixedArityOperationT<3, SelectOp> {
                         SupportedOperations::float32_select()) ||
                        (rep == RegisterRepresentation::Float64() &&
                         SupportedOperations::float64_select()));
-    DCHECK(ValidOpInputRep(graph, cond(), RegisterRepresentation::Word32()));
-    DCHECK(ValidOpInputRep(graph, vtrue(), rep));
-    DCHECK(ValidOpInputRep(graph, vfalse(), rep));
   }
 
   OpIndex cond() const { return input(0); }
@@ -2147,11 +2131,6 @@ struct PhiOp : OperationT<PhiOp> {
       : Base(inputs), rep(rep) {}
 
   void Validate(const Graph& graph) const {
-#ifdef DEBUG
-    for (OpIndex input : inputs()) {
-      DCHECK(ValidOpInputRep(graph, input, rep));
-    }
-#endif
   }
   auto options() const { return std::tuple{rep}; }
 };
@@ -2177,7 +2156,6 @@ struct PendingLoopPhiOp : FixedArityOperationT<1, PendingLoopPhiOp> {
       : Base(first), rep(rep) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, first(), rep));
   }
   auto options() const { return std::tuple{rep}; }
 };
@@ -2472,6 +2450,10 @@ struct LoadOp : OperationT<LoadOp> {
     // loads/stores have this {always_canonically_accessed} set to false,
     // and all other loads have it to true.
     bool always_canonically_accessed : 1;
+    // The loaded value may not change.
+    bool is_immutable : 1;
+    // The load should be atomic.
+    bool is_atomic : 1;
 
     static constexpr Kind Aligned(BaseTaggedness base_is_tagged) {
       switch (base_is_tagged) {
@@ -2483,11 +2465,21 @@ struct LoadOp : OperationT<LoadOp> {
     }
 
     // TODO(dmercadier): use designed initializers once we move to C++20.
-    static constexpr Kind TaggedBase() { return {true, false, false, true}; }
-    static constexpr Kind RawAligned() { return {false, false, false, true}; }
-    static constexpr Kind RawUnaligned() { return {false, true, false, true}; }
-    static constexpr Kind Protected() { return {false, false, true, true}; }
-    static constexpr Kind TrapOnNull() { return {true, false, true, true}; }
+    static constexpr Kind TaggedBase() {
+      return {true, false, false, true, false, false};
+    }
+    static constexpr Kind RawAligned() {
+      return {false, false, false, true, false, false};
+    }
+    static constexpr Kind RawUnaligned() {
+      return {false, true, false, true, false, false};
+    }
+    static constexpr Kind Protected() {
+      return {false, false, true, true, false, false};
+    }
+    static constexpr Kind TrapOnNull() {
+      return {true, false, true, true, false, false};
+    }
 
     constexpr Kind NotAlwaysCanonicallyAccessed() {
       Kind kind = *this;
@@ -2495,11 +2487,24 @@ struct LoadOp : OperationT<LoadOp> {
       return kind;
     }
 
+    constexpr Kind Immutable() const {
+      Kind kind(*this);
+      kind.is_immutable = true;
+      return kind;
+    }
+
+    constexpr Kind Atomic() const {
+      Kind kind(*this);
+      kind.is_atomic = true;
+      return kind;
+    }
+
     bool operator==(const Kind& other) const {
       return tagged_base == other.tagged_base &&
              maybe_unaligned == other.maybe_unaligned &&
              with_trap_handler == other.with_trap_handler &&
-             always_canonically_accessed == other.always_canonically_accessed;
+             always_canonically_accessed == other.always_canonically_accessed &&
+             is_immutable == other.is_immutable && is_atomic == other.is_atomic;
     }
   };
   Kind kind;
@@ -2514,6 +2519,10 @@ struct LoadOp : OperationT<LoadOp> {
     // TODO(tebbi): Distinguish between on-heap and off-heap loads.
     OpEffects effects = OpEffects().CanReadMemory().CanDependOnChecks();
     if (kind.with_trap_handler) effects = effects.CanLeaveCurrentFunction();
+    if (kind.is_atomic) {
+      // Atomic load should not be reordered with other loads.
+      effects = effects.CanWriteMemory();
+    }
     return effects;
   }
   base::Vector<const RegisterRepresentation> outputs_rep() const {
@@ -2554,18 +2563,9 @@ struct LoadOp : OperationT<LoadOp> {
   void Validate(const Graph& graph) const {
     DCHECK(loaded_rep.ToRegisterRepresentation() == result_rep ||
            (loaded_rep.IsTagged() &&
-            result_rep == RegisterRepresentation::Compressed()));
+            result_rep == RegisterRepresentation::Compressed()) ||
+           kind.is_atomic);
     DCHECK_IMPLIES(element_size_log2 > 0, index().valid());
-    DCHECK(
-        kind.tagged_base
-            ? ValidOpInputRep(graph, base(), RegisterRepresentation::Tagged())
-            : ValidOpInputRep(graph, base(),
-                              {RegisterRepresentation::PointerSized(),
-                               RegisterRepresentation::Tagged()}));
-    if (index().valid()) {
-      DCHECK(ValidOpInputRep(graph, index(),
-                             RegisterRepresentation::PointerSized()));
-    }
   }
   static LoadOp& New(Graph* graph, OpIndex base, OpIndex index, Kind kind,
                      MemoryRepresentation loaded_rep,
@@ -2582,10 +2582,272 @@ struct LoadOp : OperationT<LoadOp> {
 };
 
 V8_INLINE size_t hash_value(LoadOp::Kind kind) {
-  return base::hash_value(static_cast<int>(kind.tagged_base) |
-                          (kind.maybe_unaligned << 1) |
-                          (kind.with_trap_handler << 2));
+  return base::hash_value(
+      static_cast<int>(kind.tagged_base) | (kind.maybe_unaligned << 1) |
+      (kind.always_canonically_accessed << 2) | (kind.is_immutable << 3) |
+      (kind.with_trap_handler << 4) | (kind.is_atomic << 5));
 }
+
+struct AtomicRMWOp : OperationT<AtomicRMWOp> {
+  enum class BinOp : uint8_t {
+    kAdd,
+    kSub,
+    kAnd,
+    kOr,
+    kXor,
+    kExchange,
+    kCompareExchange
+  };
+  BinOp bin_op;
+  RegisterRepresentation result_rep;
+  MemoryRepresentation input_rep;
+  MemoryAccessKind memory_access_kind;
+  OpEffects Effects() const {
+    OpEffects effects =
+        OpEffects().CanWriteMemory().CanDependOnChecks().CanReadMemory();
+    if (memory_access_kind == MemoryAccessKind::kProtected) {
+      effects = effects.CanLeaveCurrentFunction();
+    }
+    return effects;
+  }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return base::VectorOf(&result_rep, 1);
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    if (bin_op == BinOp::kCompareExchange) {
+      return InitVectorOf(storage, {RegisterRepresentation::PointerSized(),
+                                    RegisterRepresentation::PointerSized(),
+                                    input_rep.ToRegisterRepresentation(),
+                                    input_rep.ToRegisterRepresentation()});
+    }
+    return InitVectorOf(storage, {RegisterRepresentation::PointerSized(),
+                                  RegisterRepresentation::PointerSized(),
+                                  input_rep.ToRegisterRepresentation()});
+  }
+
+  V<WordPtr> base() const { return input(0); }
+  V<WordPtr> index() const { return input(1); }
+  OpIndex value() const { return input(2); }
+  OpIndex expected() const {
+    return (input_count == 4) ? input(3) : OpIndex::Invalid();
+  }
+
+  void Validate(const Graph& graph) const {
+    DCHECK_EQ(bin_op == BinOp::kCompareExchange, expected().valid());
+  }
+
+  AtomicRMWOp(OpIndex base, OpIndex index, OpIndex value, OpIndex expected,
+              BinOp bin_op, RegisterRepresentation result_rep,
+              MemoryRepresentation input_rep, MemoryAccessKind kind)
+      : Base(3 + expected.valid()),
+        bin_op(bin_op),
+        result_rep(result_rep),
+        input_rep(input_rep),
+        memory_access_kind(kind) {
+    input(0) = base;
+    input(1) = index;
+    input(2) = value;
+    if (expected.valid()) {
+      input(3) = expected;
+    }
+  }
+
+  static AtomicRMWOp& New(Graph* graph, OpIndex base, OpIndex index,
+                          OpIndex value, OpIndex expected, BinOp bin_op,
+                          RegisterRepresentation result_rep,
+                          MemoryRepresentation input_rep,
+                          MemoryAccessKind kind) {
+    return Base::New(graph, 3 + expected.valid(), base, index, value, expected,
+                     bin_op, result_rep, input_rep, kind);
+  }
+
+  void PrintInputs(std::ostream& os, const std::string& op_index_prefix) const;
+
+  void PrintOptions(std::ostream& os) const;
+
+  auto options() const {
+    return std::tuple{bin_op, result_rep, input_rep, memory_access_kind};
+  }
+};
+DEFINE_MULTI_SWITCH_INTEGRAL(AtomicRMWOp::BinOp, 8)
+
+std::ostream& operator<<(std::ostream& os, AtomicRMWOp::BinOp kind);
+
+struct AtomicWord32PairOp : OperationT<AtomicWord32PairOp> {
+  enum class OpKind : uint8_t {
+    kAdd,
+    kSub,
+    kAnd,
+    kOr,
+    kXor,
+    kExchange,
+    kCompareExchange,
+    kLoad,
+    kStore
+  };
+
+  static OpKind OpKindFromBinOp(AtomicRMWOp::BinOp bin_op) {
+    switch (bin_op) {
+      case AtomicRMWOp::BinOp::kAdd:
+        return OpKind::kAdd;
+      case AtomicRMWOp::BinOp::kSub:
+        return OpKind::kSub;
+      case AtomicRMWOp::BinOp::kAnd:
+        return OpKind::kAnd;
+      case AtomicRMWOp::BinOp::kOr:
+        return OpKind::kOr;
+      case AtomicRMWOp::BinOp::kXor:
+        return OpKind::kXor;
+      case AtomicRMWOp::BinOp::kExchange:
+        return OpKind::kExchange;
+      case AtomicRMWOp::BinOp::kCompareExchange:
+        return OpKind::kCompareExchange;
+    }
+  }
+
+  OpKind op_kind;
+  int32_t offset;
+  bool has_index;
+  OpEffects Effects() const {
+    OpEffects effects = OpEffects().CanDependOnChecks();
+    if (op_kind == OpKind::kLoad) {
+      return effects.CanReadMemory();
+    }
+    if (op_kind == OpKind::kStore) {
+      return effects.CanWriteMemory();
+    }
+    return effects.CanReadMemory().CanWriteMemory();
+  }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    if (op_kind == OpKind::kStore) return {};
+    return RepVector<RegisterRepresentation::Word32(),
+                     RegisterRepresentation::Word32()>();
+  }
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    storage.resize(input_count);
+    int idx = 0;
+    storage[idx++] = RegisterRepresentation::PointerSized();  // base
+    if (has_index) {
+      storage[idx++] = RegisterRepresentation::PointerSized();  // index
+    }
+    if (op_kind != OpKind::kLoad) {
+      storage[idx++] = RegisterRepresentation::Word32();  // value_low
+      storage[idx++] = RegisterRepresentation::Word32();  // value_high
+    }
+    if (op_kind == OpKind::kCompareExchange) {
+      storage[idx++] = RegisterRepresentation::Word32();  // expected_low
+      storage[idx++] = RegisterRepresentation::Word32();  // expected_high
+    }
+    DCHECK_EQ(idx, input_count);
+    return base::VectorOf(storage);
+  }
+
+  V<WordPtr> base() const { return input(0); }
+  V<WordPtr> index() const { return has_index ? input(1) : OpIndex::Invalid(); }
+  V<Word32> value_low() const {
+    return (input_count > 1 + has_index) ? input(1 + has_index)
+                                         : OpIndex::Invalid();
+  }
+  V<Word32> value_high() const {
+    return (input_count > 2 + has_index) ? input(2 + has_index)
+                                         : OpIndex::Invalid();
+  }
+  V<Word32> expected_low() const {
+    return (input_count > 3 + has_index) ? input(3 + has_index)
+                                         : OpIndex::Invalid();
+  }
+  V<Word32> expected_high() const {
+    return (input_count > 4 + has_index) ? input(4 + has_index)
+                                         : OpIndex::Invalid();
+  }
+
+  void Validate(const Graph& graph) const {
+    if (op_kind == OpKind::kLoad) {
+      DCHECK_EQ(input_count, 1 + has_index);
+    }
+    DCHECK_EQ(op_kind == OpKind::kLoad, input_count == 1 + has_index);
+    DCHECK_EQ(op_kind == OpKind::kCompareExchange,
+              input_count == 5 + has_index);
+    DCHECK_EQ(op_kind != OpKind::kCompareExchange && op_kind != OpKind::kLoad,
+              input_count == 3 + has_index);
+  }
+
+  AtomicWord32PairOp(V<WordPtr> base, V<WordPtr> index, V<Word32> value_low,
+                     V<Word32> value_high, V<Word32> expected_low,
+                     V<Word32> expected_high, OpKind op_kind, int32_t offset)
+      : Base(1 + index.valid() + value_low.valid() + value_high.valid() +
+             expected_low.valid() + expected_high.valid()),
+        op_kind(op_kind),
+        offset(offset) {
+    DCHECK_EQ(value_low.valid(), value_high.valid());
+    DCHECK_EQ(expected_low.valid(), expected_high.valid());
+    has_index = index.valid();
+    input(0) = base;
+    if (index.valid()) {
+      input(1) = index;
+    }
+    if (value_low.valid()) {
+      input(1 + has_index) = value_low;
+    }
+    if (value_high.valid()) {
+      input(2 + has_index) = value_high;
+    }
+    if (expected_low.valid()) {
+      input(3 + has_index) = expected_low;
+    }
+    if (expected_high.valid()) {
+      input(4 + has_index) = expected_high;
+    }
+  }
+
+  static AtomicWord32PairOp& New(Graph* graph, V<WordPtr> base,
+                                 V<WordPtr> index, V<Word32> value_low,
+                                 V<Word32> value_high, V<Word32> expected_low,
+                                 V<Word32> expected_high, OpKind op_kind,
+                                 int32_t offset) {
+    return Base::New(graph,
+                     1 + index.valid() + value_low.valid() +
+                         value_high.valid() + expected_low.valid() +
+                         expected_high.valid(),
+                     base, index, value_low, value_high, expected_low,
+                     expected_high, op_kind, offset);
+  }
+
+  void PrintInputs(std::ostream& os, const std::string& op_index_prefix) const;
+
+  void PrintOptions(std::ostream& os) const;
+
+  auto options() const { return std::tuple{op_kind, offset}; }
+};
+
+std::ostream& operator<<(std::ostream& os, AtomicWord32PairOp::OpKind kind);
+
+struct MemoryBarrierOp : FixedArityOperationT<0, MemoryBarrierOp> {
+  AtomicMemoryOrder memory_order;
+
+  static constexpr OpEffects effects =
+      OpEffects().CanReadHeapMemory().CanWriteMemory();
+
+  explicit MemoryBarrierOp(AtomicMemoryOrder memory_order)
+      : Base(), memory_order(memory_order) {}
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{memory_order}; }
+  void PrintOptions(std::ostream& os) const;
+};
 
 // Store `value` to: base + offset + index * 2^element_size_log2.
 // For Kind::tagged_base: subtract kHeapObjectTag,
@@ -2607,6 +2869,12 @@ struct StoreOp : OperationT<StoreOp> {
     if (kind.with_trap_handler) effects = effects.CanLeaveCurrentFunction();
     if (maybe_initializing_or_transitioning) {
       effects = effects.CanDoRawHeapAccess();
+    }
+    if (kind.is_atomic) {
+      // Atomic stores should not be eliminated away, even if the situation
+      // seems to allow e.g. store-store elimination. Elimination is avoided by
+      // setting the `CanReadMemory` effect.
+      effects = effects.CanReadMemory();
     }
     return effects;
   }
@@ -2652,19 +2920,6 @@ struct StoreOp : OperationT<StoreOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK_IMPLIES(element_size_log2 > 0, index().valid());
-    DCHECK(
-        kind.tagged_base
-            ? ValidOpInputRep(graph, base(), RegisterRepresentation::Tagged())
-            : ValidOpInputRep(graph, base(),
-                              {RegisterRepresentation::PointerSized(),
-                               RegisterRepresentation::Tagged()}));
-    DCHECK(ValidOpInputRep(graph, value(),
-                           stored_rep.ToRegisterRepresentationForStore()));
-    if (index().valid()) {
-      DCHECK(ValidOpInputRep(graph, index(),
-                             RegisterRepresentation::PointerSized()));
-    }
   }
   static StoreOp& New(Graph* graph, OpIndex base, OpIndex index, OpIndex value,
                       Kind kind, MemoryRepresentation stored_rep,
@@ -2711,8 +2966,6 @@ struct AllocateOp : FixedArityOperationT<1, AllocateOp> {
   AllocateOp(OpIndex size, AllocationType type) : Base(size), type(type) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, size(), RegisterRepresentation::PointerSized()));
   }
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{type}; }
@@ -2743,7 +2996,6 @@ struct DecodeExternalPointerOp
 
   void Validate(const Graph& graph) const {
     DCHECK_NE(tag, kExternalPointerNullTag);
-    DCHECK(ValidOpInputRep(graph, handle(), RegisterRepresentation::Word32()));
   }
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{tag}; }
@@ -2766,8 +3018,6 @@ struct RetainOp : FixedArityOperationT<1, RetainOp> {
   explicit RetainOp(OpIndex retained) : Base(retained) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, retained(), RegisterRepresentation::Tagged()));
   }
   auto options() const { return std::tuple{}; }
 };
@@ -2796,8 +3046,6 @@ struct StackPointerGreaterThanOp
       : Base(stack_limit), kind(kind) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, stack_limit(),
-                           RegisterRepresentation::PointerSized()));
   }
   auto options() const { return std::tuple{kind}; }
 };
@@ -2950,8 +3198,6 @@ struct DeoptimizeIfOp : FixedArityOperationT<2, DeoptimizeIfOp> {
     return fast_hash_combine(Opcode::kDeoptimizeIf, condition(), negated);
   }
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, condition(), RegisterRepresentation::Word32()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
   auto options() const { return std::tuple{negated, parameters}; }
@@ -2995,8 +3241,6 @@ struct TrapIfOp : OperationT<TrapIfOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, condition(), RegisterRepresentation::Word32()));
     if (frame_state().valid()) {
       DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
     }
@@ -3022,8 +3266,6 @@ struct StaticAssertOp : FixedArityOperationT<1, StaticAssertOp> {
       : Base(condition), source(source) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, condition(), RegisterRepresentation::Word32()));
   }
   auto options() const { return std::tuple{source}; }
 };
@@ -3112,12 +3354,7 @@ struct CallOp : OperationT<CallOp> {
   const TSCallDescriptor* descriptor;
   OpEffects callee_effects;
 
-  OpEffects Effects() const {
-    // TODO(dmercadier): return `callee_effects` instead of `CanCallAnything`.
-    // (This has been temporarily changed, because of stability issues)
-    return OpEffects().CanCallAnything();
-    // return callee_effects;
-  }
+  OpEffects Effects() const { return callee_effects; }
 
   // The outputs are produced by the `DidntThrow` operation.
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
@@ -3172,7 +3409,6 @@ struct CallOp : OperationT<CallOp> {
     if (frame_state().valid()) {
       DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
     }
-    // TODO(tebbi): Check call inputs based on `TSCallDescriptor`.
   }
 
   static CallOp& New(Graph* graph, OpIndex callee, OpIndex frame_state,
@@ -3374,8 +3610,6 @@ struct ReturnOp : OperationT<ReturnOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, pop_count(), RegisterRepresentation::Word32()));
   }
   static ReturnOp& New(Graph* graph, OpIndex pop_count,
                        base::Vector<const OpIndex> return_values) {
@@ -3419,8 +3653,6 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
       : Base(condition), if_true(if_true), if_false(if_false), hint(hint) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, condition(), RegisterRepresentation::Word32()));
   }
   auto options() const { return std::tuple{if_true, if_false, hint}; }
 };
@@ -3461,7 +3693,6 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
         default_hint(default_hint) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Word32()));
   }
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{cases, default_case, default_hint}; }
@@ -3475,7 +3706,6 @@ struct fast_hash<SwitchOp::Case> {
 };
 
 inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
-  DCHECK(op.IsBlockTerminator());
   switch (op.opcode) {
     case Opcode::kCheckException: {
       auto& casted = op.Cast<CheckExceptionOp>();
@@ -3490,6 +3720,7 @@ inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
       return {casted.if_true, casted.if_false};
     }
     case Opcode::kReturn:
+    case Opcode::kTailCall:
     case Opcode::kDeoptimize:
     case Opcode::kUnreachable:
       return base::SmallVector<Block*, 4>{};
@@ -3502,8 +3733,10 @@ inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
       result.push_back(casted.default_case);
       return result;
     }
-    default:
+#define NON_TERMINATOR_CASE(op) case Opcode::k##op:
+      TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(NON_TERMINATOR_CASE)
       UNREACHABLE();
+#undef NON_TERMINATOR_CASE
   }
 }
 
@@ -3577,7 +3810,6 @@ struct CheckTurboshaftTypeOfOp
       : Base(input), rep(rep), type(std::move(type)), successful(successful) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), rep));
   }
   auto options() const { return std::tuple{rep, type, successful}; }
 };
@@ -3627,7 +3859,6 @@ struct ObjectIsOp : FixedArityOperationT<1, ObjectIsOp> {
   ObjectIsOp(OpIndex input, Kind kind, InputAssumptions input_assumptions)
       : Base(input), kind(kind), input_assumptions(input_assumptions) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
   }
   auto options() const { return std::tuple{kind, input_assumptions}; }
 };
@@ -3664,7 +3895,6 @@ struct FloatIsOp : FixedArityOperationT<1, FloatIsOp> {
   OpIndex input() const { return Base::input(0); }
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), input_rep));
   }
   auto options() const { return std::tuple{kind, input_rep}; }
 };
@@ -3694,7 +3924,6 @@ struct ObjectIsNumericValueOp
   OpIndex input() const { return Base::input(0); }
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
   }
   auto options() const { return std::tuple{kind, input_rep}; }
 };
@@ -3736,7 +3965,6 @@ struct ConvertOp : FixedArityOperationT<1, ConvertOp> {
       : Base(input), from(from), to(to) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
   }
   auto options() const { return std::tuple{from, to}; }
 };
@@ -3790,19 +4018,16 @@ struct ConvertUntaggedToJSPrimitiveOp
     switch (kind) {
       case JSPrimitiveKind::kBigInt:
         DCHECK_EQ(input_rep, RegisterRepresentation::Word64());
-        DCHECK(ValidOpInputRep(graph, input(), input_rep));
         DCHECK_EQ(minus_zero_mode,
                   CheckForMinusZeroMode::kDontCheckForMinusZero);
         break;
       case JSPrimitiveKind::kBoolean:
         DCHECK_EQ(input_rep, RegisterRepresentation::Word32());
-        DCHECK(ValidOpInputRep(graph, input(), input_rep));
         DCHECK_EQ(minus_zero_mode,
                   CheckForMinusZeroMode::kDontCheckForMinusZero);
         break;
       case JSPrimitiveKind::kNumber:
       case JSPrimitiveKind::kHeapNumber:
-        DCHECK(ValidOpInputRep(graph, input(), input_rep));
         DCHECK_IMPLIES(
             minus_zero_mode == CheckForMinusZeroMode::kCheckForMinusZero,
             input_rep == RegisterRepresentation::Float64());
@@ -3811,14 +4036,12 @@ struct ConvertUntaggedToJSPrimitiveOp
         DCHECK_EQ(input_rep, WordRepresentation::Word32());
         DCHECK_EQ(minus_zero_mode,
                   CheckForMinusZeroMode::kDontCheckForMinusZero);
-        DCHECK(ValidOpInputRep(graph, input(), input_rep));
         break;
       case JSPrimitiveKind::kString:
         DCHECK_EQ(input_rep, WordRepresentation::Word32());
         DCHECK_EQ(input_interpretation,
                   any_of(InputInterpretation::kCharCode,
                          InputInterpretation::kCodePoint));
-        DCHECK(ValidOpInputRep(graph, input(), input_rep));
         break;
     }
   }
@@ -3870,7 +4093,6 @@ struct ConvertUntaggedToJSPrimitiveOrDeoptOp
         feedback(feedback) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), input_rep));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -3933,7 +4155,6 @@ struct ConvertJSPrimitiveToUntaggedOp
                                  InputAssumptions input_assumptions)
       : Base(input), kind(kind), input_assumptions(input_assumptions) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind, input_assumptions}; }
@@ -4000,7 +4221,6 @@ struct ConvertJSPrimitiveToUntaggedOrDeoptOp
         minus_zero_mode(minus_zero_mode),
         feedback(feedback) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -4057,7 +4277,6 @@ struct TruncateJSPrimitiveToUntaggedOp
                                   InputAssumptions input_assumptions)
       : Base(input), kind(kind), input_assumptions(input_assumptions) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind, input_assumptions}; }
@@ -4104,7 +4323,6 @@ struct TruncateJSPrimitiveToUntaggedOrDeoptOp
         input_requirement(input_requirement),
         feedback(feedback) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -4137,9 +4355,6 @@ struct ConvertJSPrimitiveToObjectOp
       : Base(value, global_proxy), mode(mode) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, value(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, global_proxy(),
-                           RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{mode}; }
@@ -4172,9 +4387,6 @@ struct NewConsStringOp : FixedArityOperationT<3, NewConsStringOp> {
   NewConsStringOp(OpIndex length, OpIndex first, OpIndex second)
       : Base(length, first, second) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, length(), RegisterRepresentation::Word32()));
-    DCHECK(ValidOpInputRep(graph, first(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, second(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4209,8 +4421,6 @@ struct NewArrayOp : FixedArityOperationT<1, NewArrayOp> {
   NewArrayOp(OpIndex length, Kind kind, AllocationType allocation_type)
       : Base(length), kind(kind), allocation_type(allocation_type) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, length(),
-                           RegisterRepresentation::PointerSized()));
   }
 
   auto options() const { return std::tuple{kind, allocation_type}; }
@@ -4245,7 +4455,6 @@ struct DoubleArrayMinMaxOp : FixedArityOperationT<1, DoubleArrayMinMaxOp> {
 
   DoubleArrayMinMaxOp(OpIndex array, Kind kind) : Base(array), kind(kind) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, array(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind}; }
@@ -4285,8 +4494,6 @@ struct LoadFieldByIndexOp : FixedArityOperationT<2, LoadFieldByIndexOp> {
 
   LoadFieldByIndexOp(OpIndex object, OpIndex index) : Base(object, index) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, index(), RegisterRepresentation::Word32()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4330,7 +4537,6 @@ struct DebugPrintOp : FixedArityOperationT<1, DebugPrintOp> {
   DebugPrintOp(OpIndex input, RegisterRepresentation rep)
       : Base(input), rep(rep) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), rep));
   }
 
   auto options() const { return std::tuple{rep}; }
@@ -4374,8 +4580,6 @@ struct BigIntBinopOp : FixedArityOperationT<3, BigIntBinopOp> {
   BigIntBinopOp(OpIndex left, OpIndex right, OpIndex frame_state, Kind kind)
       : Base(left, right, frame_state), kind(kind) {}
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -4404,8 +4608,6 @@ struct BigIntEqualOp : FixedArityOperationT<2, BigIntEqualOp> {
   BigIntEqualOp(OpIndex left, OpIndex right) : Base(left, right) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4439,8 +4641,6 @@ struct BigIntComparisonOp : FixedArityOperationT<2, BigIntComparisonOp> {
       : Base(left, right), kind(kind) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind}; }
@@ -4474,7 +4674,6 @@ struct BigIntUnaryOp : FixedArityOperationT<1, BigIntUnaryOp> {
   BigIntUnaryOp(OpIndex input, Kind kind) : Base(input), kind(kind) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind}; }
@@ -4526,9 +4725,6 @@ struct StringAtOp : FixedArityOperationT<2, StringAtOp> {
       : Base(string, position), kind(kind) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, string(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, position(),
-                           RegisterRepresentation::PointerSized()));
   }
 
   auto options() const { return std::tuple{kind}; }
@@ -4564,7 +4760,6 @@ struct StringToCaseIntlOp : FixedArityOperationT<1, StringToCaseIntlOp> {
   StringToCaseIntlOp(OpIndex string, Kind kind) : Base(string), kind(kind) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, string(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind}; }
@@ -4592,7 +4787,6 @@ struct StringLengthOp : FixedArityOperationT<1, StringLengthOp> {
   explicit StringLengthOp(OpIndex string) : Base(string) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, string(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4627,10 +4821,6 @@ struct StringIndexOfOp : FixedArityOperationT<3, StringIndexOfOp> {
       : Base(string, search, position) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, string(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, search(), RegisterRepresentation::Tagged()));
-    DCHECK(
-        ValidOpInputRep(graph, position(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4662,9 +4852,6 @@ struct StringFromCodePointAtOp
       : Base(string, index) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, string(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, index(),
-                           RegisterRepresentation::PointerSized()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4697,9 +4884,6 @@ struct StringSubstringOp : FixedArityOperationT<3, StringSubstringOp> {
       : Base(string, start, end) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, string(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, start(), RegisterRepresentation::Word32()));
-    DCHECK(ValidOpInputRep(graph, end(), RegisterRepresentation::Word32()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4729,8 +4913,6 @@ struct StringConcatOp : FixedArityOperationT<2, StringConcatOp> {
   StringConcatOp(OpIndex left, OpIndex right) : Base(left, right) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4758,8 +4940,6 @@ struct StringEqualOp : FixedArityOperationT<2, StringEqualOp> {
   StringEqualOp(OpIndex left, OpIndex right) : Base(left, right) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -4794,8 +4974,6 @@ struct StringComparisonOp : FixedArityOperationT<2, StringComparisonOp> {
       : Base(left, right), kind(kind) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind}; }
@@ -4861,8 +5039,6 @@ struct NewArgumentsElementsOp
         formal_parameter_count(formal_parameter_count) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, arguments_count(),
-                           RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{type, formal_parameter_count}; }
@@ -4929,12 +5105,6 @@ struct LoadTypedElementOp : FixedArityOperationT<4, LoadTypedElementOp> {
       : Base(buffer, base, external, index), array_type(array_type) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, buffer(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, base(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, external(),
-                           RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, index(),
-                           RegisterRepresentation::PointerSized()));
   }
 
   auto options() const { return std::tuple{array_type}; }
@@ -4972,12 +5142,6 @@ struct LoadDataViewElementOp : FixedArityOperationT<4, LoadDataViewElementOp> {
         element_type(element_type) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, storage(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, index(),
-                           RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, is_little_endian(),
-                           RegisterRepresentation::Word32()));
   }
 
   auto options() const { return std::tuple{element_type}; }
@@ -5005,10 +5169,6 @@ struct LoadStackArgumentOp : FixedArityOperationT<2, LoadStackArgumentOp> {
   LoadStackArgumentOp(OpIndex base, OpIndex index) : Base(base, index) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, base(), RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, index(),
-                           RegisterRepresentation::PointerSized()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -5048,14 +5208,6 @@ struct StoreTypedElementOp : FixedArityOperationT<5, StoreTypedElementOp> {
       : Base(buffer, base, external, index, value), array_type(array_type) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, buffer(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, base(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, external(),
-                           RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, index(),
-                           RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, value(),
-                           RegisterRepresentationForArrayType(array_type)));
   }
 
   auto options() const { return std::tuple{array_type}; }
@@ -5097,14 +5249,6 @@ struct StoreDataViewElementOp
         element_type(element_type) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, storage(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, index(),
-                           RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, value(),
-                           RegisterRepresentationForArrayType(element_type)));
-    DCHECK(ValidOpInputRep(graph, is_little_endian(),
-                           RegisterRepresentation::Word32()));
   }
 
   auto options() const { return std::tuple{element_type}; }
@@ -5152,10 +5296,6 @@ struct TransitionAndStoreArrayElementOp
         double_map(double_map) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, array(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, index(),
-                           RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, value(), value_representation()));
   }
 
   RegisterRepresentation value_representation() const {
@@ -5204,8 +5344,6 @@ struct CompareMapsOp : FixedArityOperationT<1, CompareMapsOp> {
       : Base(heap_object), maps(std::move(maps)) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, heap_object(),
-                           RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{maps}; }
@@ -5240,8 +5378,6 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
         feedback(feedback) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, heap_object(),
-                           RegisterRepresentation::Tagged()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -5272,8 +5408,6 @@ struct AssumeMapOp : FixedArityOperationT<1, AssumeMapOp> {
       : Base(heap_object), maps(std::move(maps)) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, heap_object(),
-                           RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{maps}; }
@@ -5301,7 +5435,6 @@ struct CheckedClosureOp : FixedArityOperationT<2, CheckedClosureOp> {
       : Base(input, frame_state), feedback_cell(feedback_cell) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -5322,7 +5455,8 @@ struct CheckEqualsInternalizedStringOp
 
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
-    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Tagged()>();
   }
 
   OpIndex expected() const { return Base::input(0); }
@@ -5334,9 +5468,6 @@ struct CheckEqualsInternalizedStringOp
       : Base(expected, value, frame_state) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, expected(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, value(), RegisterRepresentation::Tagged()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -5362,8 +5493,6 @@ struct LoadMessageOp : FixedArityOperationT<1, LoadMessageOp> {
   explicit LoadMessageOp(OpIndex offset) : Base(offset) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, offset(),
-                           RegisterRepresentation::PointerSized()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -5389,9 +5518,6 @@ struct StoreMessageOp : FixedArityOperationT<2, StoreMessageOp> {
       : Base(offset, object) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, offset(),
-                           RegisterRepresentation::PointerSized()));
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -5425,8 +5551,6 @@ struct SameValueOp : FixedArityOperationT<2, SameValueOp> {
       : Base(left, right), mode(mode) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{mode}; }
@@ -5451,8 +5575,6 @@ struct Float64SameValueOp : FixedArityOperationT<2, Float64SameValueOp> {
   Float64SameValueOp(OpIndex left, OpIndex right) : Base(left, right) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Float64()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Float64()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -5559,16 +5681,6 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, data_argument(),
-                           RegisterRepresentation::Tagged()));
-    for (unsigned int i = 0; i < parameters->c_signature()->ArgumentCount();
-         ++i) {
-      MaybeRegisterRepresentation maybe_rep = argument_representation(i);
-      if (maybe_rep != MaybeRegisterRepresentation::None()) {
-        DCHECK(ValidOpInputRep(graph, arguments()[i],
-                               RegisterRepresentation(maybe_rep)));
-      }
-    }
   }
 
   static FastApiCallOp& New(Graph* graph, OpIndex data_argument,
@@ -5620,9 +5732,6 @@ struct EnsureWritableFastElementsOp
       : Base(object, elements) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
-    DCHECK(
-        ValidOpInputRep(graph, elements(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{}; }
@@ -5662,12 +5771,6 @@ struct MaybeGrowFastElementsOp
         feedback(feedback) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
-    DCHECK(
-        ValidOpInputRep(graph, elements(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, index(), RegisterRepresentation::Word32()));
-    DCHECK(ValidOpInputRep(graph, elements_length(),
-                           RegisterRepresentation::Word32()));
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
@@ -5692,7 +5795,6 @@ struct TransitionElementsKindOp
       : Base(object), transition(transition) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{transition}; }
@@ -5735,12 +5837,6 @@ struct FindOrderedHashEntryOp
       : Base(data_structure, key), kind(kind) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, data_structure(),
-                           RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, key(),
-                           kind == Kind::kFindOrderedHashMapEntryForInt32Key
-                               ? RegisterRepresentation::Word32()
-                               : RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{kind}; }
@@ -5771,8 +5867,6 @@ struct GlobalGetOp : FixedArityOperationT<1, GlobalGetOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, instance(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{global}; }
@@ -5799,8 +5893,6 @@ struct GlobalSetOp : FixedArityOperationT<2, GlobalSetOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK(
-        ValidOpInputRep(graph, instance(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{global}; }
@@ -5846,7 +5938,6 @@ struct IsNullOp : FixedArityOperationT<1, IsNullOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, object(), RegisterRepresentation::Tagged()));
   }
 
   auto options() const { return std::tuple{type}; }
@@ -5883,7 +5974,311 @@ struct AssertNotNullOp : FixedArityOperationT<1, AssertNotNullOp> {
   auto options() const { return std::tuple{type, trap_id}; }
 };
 
+// The runtime type (RTT) is a value representing a conrete type (in this case
+// heap-type). The canonical RTTs are implicitly created values and invisible to
+// the user in wasm-gc MVP. (See
+// https://github.com/WebAssembly/gc/blob/main/proposals/gc/MVP.md#runtime-types)
+struct RttCanonOp : FixedArityOperationT<1, RttCanonOp> {
+  uint32_t type_index;
+
+  static constexpr OpEffects effects = OpEffects();
+
+  explicit RttCanonOp(OpIndex instance, uint32_t type_index)
+      : Base(instance), type_index(type_index) {}
+
+  OpIndex instance() const { return Base::input(0); }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{type_index}; }
+};
+
+struct WasmTypeCheckOp : OperationT<WasmTypeCheckOp> {
+  WasmTypeCheckConfig config;
+
+  static constexpr OpEffects effects = OpEffects().AssumesConsistentHeap();
+
+  explicit WasmTypeCheckOp(V<Tagged> object, V<Tagged> rtt,
+                           WasmTypeCheckConfig config)
+      : Base(1 + rtt.valid()), config(config) {
+    input(0) = object;
+    if (rtt.valid()) {
+      input(1) = rtt;
+    }
+  }
+
+  V<Tagged> object() const { return Base::input(0); }
+  V<Tagged> rtt() const {
+    return input_count > 1 ? input(1) : OpIndex::Invalid();
+  }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return input_count > 1
+               ? MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                                MaybeRegisterRepresentation::Tagged()>()
+               : MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{config}; }
+
+  static WasmTypeCheckOp& New(Graph* graph, V<Tagged> object, V<Tagged> rtt,
+                              WasmTypeCheckConfig config) {
+    return Base::New(graph, 1 + rtt.valid(), object, rtt, config);
+  }
+};
+
+struct WasmTypeCastOp : OperationT<WasmTypeCastOp> {
+  WasmTypeCheckConfig config;
+
+  static constexpr OpEffects effects = OpEffects().CanLeaveCurrentFunction();
+
+  explicit WasmTypeCastOp(V<Tagged> object, V<Tagged> rtt,
+                          WasmTypeCheckConfig config)
+      : Base(1 + rtt.valid()), config(config) {
+    input(0) = object;
+    if (rtt.valid()) {
+      input(1) = rtt;
+    }
+  }
+
+  V<Tagged> object() const { return Base::input(0); }
+  V<Tagged> rtt() const {
+    return input_count > 1 ? input(1) : OpIndex::Invalid();
+  }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return input_count > 1
+               ? MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                                MaybeRegisterRepresentation::Tagged()>()
+               : MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{config}; }
+
+  static WasmTypeCastOp& New(Graph* graph, V<Tagged> object, V<Tagged> rtt,
+                             WasmTypeCheckConfig config) {
+    return Base::New(graph, 1 + rtt.valid(), object, rtt, config);
+  }
+};
+
+struct StructGetOp : FixedArityOperationT<1, StructGetOp> {
+  const wasm::StructType* type;
+  int field_index;
+  bool is_signed;  // `false` only for unsigned packed type accesses.
+  CheckForNull null_check;
+
+  OpEffects Effects() const {
+    OpEffects result =
+        OpEffects()
+            // This should not float above a protective null check.
+            .CanDependOnChecks()
+            .CanReadMemory();
+    if (null_check == kWithNullCheck) {
+      // This may trap.
+      result = result.CanLeaveCurrentFunction();
+    }
+    return result;
+  }
+
+  StructGetOp(OpIndex object, const wasm::StructType* type, int field_index,
+              bool is_signed, CheckForNull null_check)
+      : Base(object),
+        type(type),
+        field_index(field_index),
+        is_signed(is_signed),
+        null_check(null_check) {}
+
+  OpIndex object() const { return input(0); }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return base::VectorOf(&RepresentationFor(type->field(field_index)), 1);
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  void Validate(const Graph& graph) const {
+    DCHECK_LT(field_index, type->field_count());
+    DCHECK_IMPLIES(!is_signed, type->field(field_index).is_packed());
+  }
+
+  auto options() const {
+    return std::tuple{type, field_index, is_signed, null_check};
+  }
+};
+
+struct StructSetOp : FixedArityOperationT<2, StructSetOp> {
+  const wasm::StructType* type;
+  int field_index;
+  CheckForNull null_check;
+
+  OpEffects Effects() const {
+    OpEffects result =
+        OpEffects()
+            // This should not float above a protective null check.
+            .CanDependOnChecks()
+            .CanWriteMemory();
+    if (null_check == kWithNullCheck) {
+      // This may trap.
+      result = result.CanLeaveCurrentFunction();
+    }
+    return result;
+  }
+
+  StructSetOp(OpIndex object, OpIndex value, const wasm::StructType* type,
+              int field_index, CheckForNull null_check)
+      : Base(object, value),
+        type(type),
+        field_index(field_index),
+        null_check(null_check) {}
+
+  OpIndex object() const { return input(0); }
+  OpIndex value() const { return input(1); }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    storage.resize(2);
+    storage[0] = RegisterRepresentation::Tagged();
+    storage[1] = RepresentationFor(type->field(field_index));
+    return base::VectorOf(storage);
+  }
+
+  void Validate(const Graph& graph) const {
+    DCHECK_LT(field_index, type->field_count());
+  }
+
+  auto options() const { return std::tuple{type, field_index, null_check}; }
+};
+
+struct ArrayGetOp : FixedArityOperationT<2, ArrayGetOp> {
+  wasm::ValueType element_type;
+  bool is_signed;
+
+  // ArrayGetOp may never trap as it is always protected by a length check.
+  static constexpr OpEffects effects =
+      OpEffects()
+          // This should not float above a protective null/length check.
+          .CanDependOnChecks()
+          .CanReadMemory();
+
+  ArrayGetOp(OpIndex array, OpIndex index, wasm::ValueType element_type,
+             bool is_signed)
+      : Base(array, index), element_type(element_type), is_signed(is_signed) {}
+
+  OpIndex array() const { return input(0); }
+  OpIndex index() const { return input(1); }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return base::VectorOf(&RepresentationFor(element_type), 1);
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Word32()>();
+  }
+
+  void Validate(const Graph& graph) const {
+  }
+
+  auto options() const { return std::tuple{element_type, is_signed}; }
+};
+
+struct ArraySetOp : FixedArityOperationT<3, ArraySetOp> {
+  wasm::ValueType element_type;
+
+  // ArraySetOp may never trap as it is always protected by a length check.
+  static constexpr OpEffects effects =
+      OpEffects()
+          // This should not float above a protective null/length check.
+          .CanDependOnChecks()
+          .CanWriteMemory();
+
+  ArraySetOp(OpIndex array, OpIndex index, OpIndex value,
+             wasm::ValueType element_type)
+      : Base(array, index, value), element_type(element_type) {}
+
+  OpIndex array() const { return input(0); }
+  OpIndex index() const { return input(1); }
+  OpIndex value() const { return input(2); }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return InitVectorOf(storage, {RegisterRepresentation::Tagged(),
+                                  RegisterRepresentation::Word32(),
+                                  RepresentationFor(element_type)});
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{element_type}; }
+};
+
+struct ArrayLengthOp : FixedArityOperationT<1, ArrayLengthOp> {
+  CheckForNull null_check;
+
+  OpEffects Effects() const {
+    OpEffects result =
+        OpEffects()
+            // This should not float above a protective null check.
+            .CanDependOnChecks()
+            .CanReadMemory();
+    if (null_check == kWithNullCheck) {
+      // This may trap.
+      result = result.CanLeaveCurrentFunction();
+    }
+    return result;
+  }
+
+  explicit ArrayLengthOp(OpIndex array, CheckForNull null_check)
+      : Base(array), null_check(null_check) {}
+
+  OpIndex array() const { return input(0); }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{null_check}; }
+};
+
 struct Simd128ConstantOp : FixedArityOperationT<0, Simd128ConstantOp> {
+  static constexpr uint8_t kZero[kSimd128Size] = {};
   uint8_t value[kSimd128Size];
 
   static constexpr OpEffects effects = OpEffects();
@@ -5906,7 +6301,10 @@ struct Simd128ConstantOp : FixedArityOperationT<0, Simd128ConstantOp> {
     // TODO(14108): Validate.
   }
 
+  bool IsZero() const { return std::memcmp(kZero, value, kSimd128Size) == 0; }
+
   auto options() const { return std::tuple{value}; }
+  void PrintOptions(std::ostream& os) const;
 };
 
 #define FOREACH_SIMD_128_BINARY_OPCODE(V) \
@@ -6039,7 +6437,6 @@ struct Simd128BinopOp : FixedArityOperationT<2, Simd128BinopOp> {
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     return MaybeRepVector<RegisterRepresentation::Simd128(),
                           RegisterRepresentation::Simd128()>();
-    ;
   }
 
   Simd128BinopOp(OpIndex left, OpIndex right, Kind kind)
@@ -6205,7 +6602,7 @@ std::ostream& operator<<(std::ostream& os, Simd128ShiftOp::Kind kind);
   V(I64x2BitMask)
 
 struct Simd128TestOp : FixedArityOperationT<1, Simd128TestOp> {
-  enum class Kind {
+  enum class Kind : uint8_t {
 #define DEFINE_KIND(kind) k##kind,
     FOREACH_SIMD_128_TEST_OPCODE(DEFINE_KIND)
 #undef DEFINE_KIND
@@ -6243,7 +6640,7 @@ std::ostream& operator<<(std::ostream& os, Simd128TestOp::Kind kind);
   V(F64x2)
 
 struct Simd128SplatOp : FixedArityOperationT<1, Simd128SplatOp> {
-  enum class Kind {
+  enum class Kind : uint8_t {
 #define DEFINE_KIND(kind) k##kind,
     FOREACH_SIMD_128_SPLAT_OPCODE(DEFINE_KIND)
 #undef DEFINE_KIND
@@ -6302,7 +6699,7 @@ std::ostream& operator<<(std::ostream& os, Simd128SplatOp::Kind kind);
   FOREACH_SIMD_128_TERNARY_OTHER_OPCODE(V)
 
 struct Simd128TernaryOp : FixedArityOperationT<3, Simd128TernaryOp> {
-  enum class Kind {
+  enum class Kind : uint8_t {
 #define DEFINE_KIND(kind) k##kind,
     FOREACH_SIMD_128_TERNARY_OPCODE(DEFINE_KIND)
 #undef DEFINE_KIND
@@ -6335,6 +6732,339 @@ struct Simd128TernaryOp : FixedArityOperationT<3, Simd128TernaryOp> {
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, Simd128TernaryOp::Kind kind);
+
+struct Simd128ExtractLaneOp : FixedArityOperationT<1, Simd128ExtractLaneOp> {
+  enum class Kind : uint8_t {
+    kI8x16S,
+    kI8x16U,
+    kI16x8S,
+    kI16x8U,
+    kI32x4,
+    kI64x2,
+    kF32x4,
+    kF64x2,
+  };
+
+  Kind kind;
+  uint8_t lane;
+
+  static constexpr OpEffects effects = OpEffects();
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    switch (kind) {
+      case Kind::kI8x16S:
+      case Kind::kI8x16U:
+      case Kind::kI16x8S:
+      case Kind::kI16x8U:
+      case Kind::kI32x4:
+        return RepVector<RegisterRepresentation::Word32()>();
+      case Kind::kI64x2:
+        return RepVector<RegisterRepresentation::Word64()>();
+      case Kind::kF32x4:
+        return RepVector<RegisterRepresentation::Float32()>();
+      case Kind::kF64x2:
+        return RepVector<RegisterRepresentation::Float64()>();
+    }
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<RegisterRepresentation::Simd128()>();
+  }
+
+  Simd128ExtractLaneOp(OpIndex input, Kind kind, uint8_t lane)
+      : Base(input), kind(kind), lane(lane) {}
+
+  OpIndex input() const { return Base::input(0); }
+
+  void Validate(const Graph& graph) const {
+#if DEBUG
+    uint8_t lane_count;
+    switch (kind) {
+      case Kind::kI8x16S:
+      case Kind::kI8x16U:
+        lane_count = 16;
+        break;
+      case Kind::kI16x8S:
+      case Kind::kI16x8U:
+        lane_count = 8;
+        break;
+      case Kind::kI32x4:
+      case Kind::kF32x4:
+        lane_count = 4;
+        break;
+      case Kind::kI64x2:
+      case Kind::kF64x2:
+        lane_count = 2;
+        break;
+    }
+    DCHECK_LT(lane, lane_count);
+#endif
+  }
+
+  auto options() const { return std::tuple{kind, lane}; }
+  void PrintOptions(std::ostream& os) const;
+};
+
+struct Simd128ReplaceLaneOp : FixedArityOperationT<2, Simd128ReplaceLaneOp> {
+  enum class Kind : uint8_t {
+    kI8x16,
+    kI16x8,
+    kI32x4,
+    kI64x2,
+    kF32x4,
+    kF64x2,
+  };
+
+  Kind kind;
+  uint8_t lane;
+
+  static constexpr OpEffects effects = OpEffects();
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Simd128()>();
+  }
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return InitVectorOf(storage,
+                        {RegisterRepresentation::Simd128(), new_lane_rep()});
+  }
+
+  Simd128ReplaceLaneOp(OpIndex into, OpIndex new_lane, Kind kind, uint8_t lane)
+      : Base(into, new_lane), kind(kind), lane(lane) {}
+
+  OpIndex into() const { return Base::input(0); }
+  OpIndex new_lane() const { return Base::input(1); }
+
+  void Validate(const Graph& graph) const {
+#if DEBUG
+    uint8_t lane_count;
+    switch (kind) {
+      case Kind::kI8x16:
+        lane_count = 16;
+        break;
+      case Kind::kI16x8:
+        lane_count = 8;
+        break;
+      case Kind::kI32x4:
+      case Kind::kF32x4:
+        lane_count = 4;
+        break;
+      case Kind::kI64x2:
+      case Kind::kF64x2:
+        lane_count = 2;
+        break;
+    }
+    DCHECK_LT(lane, lane_count);
+#endif
+  }
+
+  auto options() const { return std::tuple{kind, lane}; }
+  void PrintOptions(std::ostream& os) const;
+
+  RegisterRepresentation new_lane_rep() const {
+    switch (kind) {
+      case Kind::kI8x16:
+      case Kind::kI16x8:
+      case Kind::kI32x4:
+        return RegisterRepresentation::Word32();
+      case Kind::kI64x2:
+        return RegisterRepresentation::Word64();
+      case Kind::kF32x4:
+        return RegisterRepresentation::Float32();
+      case Kind::kF64x2:
+        return RegisterRepresentation::Float64();
+    }
+  }
+};
+
+// If `mode` is `kLoad`, load a value from `base() + index() + offset`, whose
+// size is determinded by `lane_kind`, and return the Simd128 `value()` with
+// the lane specified by `lane_kind` and `lane` replaced with the loaded value.
+// If `mode` is `kStore`, extract the lane specified by `lane` with size
+// `lane_kind` from `value()`, and store it to `base() + index() + offset`.
+struct Simd128LaneMemoryOp : FixedArityOperationT<3, Simd128LaneMemoryOp> {
+  enum class Mode : bool { kLoad, kStore };
+  using Kind = LoadOp::Kind;
+  enum class LaneKind : uint8_t { k8, k16, k32, k64 };
+
+  Mode mode;
+  Kind kind;
+  LaneKind lane_kind;
+  uint8_t lane;
+  int offset;
+
+  OpEffects Effects() const {
+    OpEffects effects = mode == Mode::kLoad ? OpEffects().CanReadMemory()
+                                            : OpEffects().CanWriteMemory();
+    effects = effects.CanDependOnChecks();
+    if (kind.with_trap_handler) effects = effects.CanLeaveCurrentFunction();
+    return effects;
+  }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return mode == Mode::kLoad ? RepVector<RegisterRepresentation::Simd128()>()
+                               : RepVector<>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<RegisterRepresentation::PointerSized(),
+                          RegisterRepresentation::PointerSized(),
+                          RegisterRepresentation::Simd128()>();
+  }
+
+  Simd128LaneMemoryOp(OpIndex base, OpIndex index, OpIndex value, Mode mode,
+                      Kind kind, LaneKind lane_kind, uint8_t lane, int offset)
+      : Base(base, index, value),
+        mode(mode),
+        kind(kind),
+        lane_kind(lane_kind),
+        lane(lane),
+        offset(offset) {}
+
+  OpIndex base() const { return input(0); }
+  OpIndex index() const { return input(1); }
+  OpIndex value() const { return input(2); }
+
+  void Validate(const Graph& graph) {
+    DCHECK(!kind.tagged_base);
+#if DEBUG
+    uint8_t lane_count;
+    switch (lane_kind) {
+      case LaneKind::k8:
+        lane_count = 16;
+        break;
+      case LaneKind::k16:
+        lane_count = 8;
+        break;
+      case LaneKind::k32:
+        lane_count = 4;
+        break;
+      case LaneKind::k64:
+        lane_count = 2;
+        break;
+    }
+    DCHECK_LT(lane, lane_count);
+#endif
+  }
+
+  auto options() const {
+    return std::tuple{mode, kind, lane_kind, lane, offset};
+  }
+  void PrintOptions(std::ostream& os) const;
+};
+
+#define FOREACH_SIMD_128_LOAD_TRANSFORM_OPCODE(V) \
+  V(8x8S)                                         \
+  V(8x8U)                                         \
+  V(16x4S)                                        \
+  V(16x4U)                                        \
+  V(32x2S)                                        \
+  V(32x2U)                                        \
+  V(8Splat)                                       \
+  V(16Splat)                                      \
+  V(32Splat)                                      \
+  V(64Splat)                                      \
+  V(32Zero)                                       \
+  V(64Zero)
+
+// Load a value from `base() + index() + offset`, whose size is determinded by
+// `transform_kind`, and generate a Simd128 value as follows:
+// - From 8x8S to 32x2U (extend kinds), the loaded value has size 8. It is
+//   interpreted as a vector of values according to the size of the kind, which
+//   populate the even lanes of the generated value. The odd lanes are zero- or
+//   sign-extended according to the kind.
+// - For splat kinds, the loaded value's size is determined by the kind, all
+//   lanes of the generated value are populated with the loaded value.
+// - For "zero" kinds, the loaded value's size is determined by the kind, and
+//   the generated value zero-extends the loaded value.
+struct Simd128LoadTransformOp
+    : FixedArityOperationT<2, Simd128LoadTransformOp> {
+  using LoadKind = LoadOp::Kind;
+  enum class TransformKind : uint8_t {
+#define DEFINE_KIND(kind) k##kind,
+    FOREACH_SIMD_128_LOAD_TRANSFORM_OPCODE(DEFINE_KIND)
+#undef DEFINE_KIND
+  };
+
+  LoadKind load_kind;
+  TransformKind transform_kind;
+  int offset;
+
+  OpEffects Effects() const {
+    OpEffects effects = OpEffects().CanReadMemory().CanDependOnChecks();
+    if (load_kind.with_trap_handler) {
+      effects = effects.CanLeaveCurrentFunction();
+    }
+    return effects;
+  }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Simd128()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<RegisterRepresentation::PointerSized(),
+                          RegisterRepresentation::PointerSized()>();
+  }
+
+  Simd128LoadTransformOp(OpIndex base, OpIndex index, LoadKind load_kind,
+                         TransformKind transform_kind, int offset)
+      : Base(base, index),
+        load_kind(load_kind),
+        transform_kind(transform_kind),
+        offset(offset) {}
+
+  OpIndex base() const { return input(0); }
+  OpIndex index() const { return input(1); }
+
+  void Validate(const Graph& graph) { DCHECK(!load_kind.tagged_base); }
+
+  auto options() const { return std::tuple{load_kind, transform_kind, offset}; }
+  void PrintOptions(std::ostream& os) const;
+};
+
+// Takes two Simd128 inputs and generates a Simd128 value. The 8-bit lanes of
+// both inputs are numbered 0-31, and each output 8-bit lane is selected from
+// among the input lanes according to `shuffle`.
+struct Simd128ShuffleOp : FixedArityOperationT<2, Simd128ShuffleOp> {
+  uint8_t shuffle[kSimd128Size];
+
+  static constexpr OpEffects effects = OpEffects();
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Simd128()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<RegisterRepresentation::Simd128(),
+                          RegisterRepresentation::Simd128()>();
+  }
+
+  Simd128ShuffleOp(OpIndex left, OpIndex right,
+                   const uint8_t incoming_shuffle[kSimd128Size])
+      : Base(left, right) {
+    std::copy(incoming_shuffle, incoming_shuffle + kSimd128Size, shuffle);
+  }
+
+  OpIndex left() const { return input(0); }
+  OpIndex right() const { return input(1); }
+
+  void Validate(const Graph& graph) {
+#if DEBUG
+    constexpr uint8_t kNumberOfLanesForShuffle = 32;
+    for (uint8_t index : shuffle) {
+      DCHECK_LT(index, kNumberOfLanesForShuffle);
+    }
+#endif
+  }
+
+  auto options() const { return std::tuple{shuffle}; }
+  void PrintOptions(std::ostream& os) const;
+};
 
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -6394,6 +7124,20 @@ inline OpEffects Operation::Effects() const {
       return Cast<StoreOp>().Effects();
     case Opcode::kCall:
       return Cast<CallOp>().Effects();
+    case Opcode::kAtomicRMW:
+      return Cast<AtomicRMWOp>().Effects();
+#if V8_ENABLE_WEBASSEMBLY
+    case Opcode::kStructGet:
+      return Cast<StructGetOp>().Effects();
+    case Opcode::kStructSet:
+      return Cast<StructSetOp>().Effects();
+    case Opcode::kArrayLength:
+      return Cast<ArrayLengthOp>().Effects();
+    case Opcode::kSimd128LaneMemory:
+      return Cast<Simd128LaneMemoryOp>().Effects();
+    case Opcode::kSimd128LoadTransform:
+      return Cast<Simd128LoadTransformOp>().Effects();
+#endif
     default:
       UNREACHABLE();
   }
@@ -6444,6 +7188,9 @@ inline base::Vector<const MaybeRegisterRepresentation> Operation::inputs_rep(
 #undef CASE
   }
 }
+
+bool IsUnlikelySuccessor(const Block* block, const Block* successor,
+                         const Graph& graph);
 
 #undef FIELD
 

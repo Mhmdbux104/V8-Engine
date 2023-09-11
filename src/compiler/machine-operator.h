@@ -44,16 +44,6 @@ class OptionalOperator final {
   const Operator* const op_;
 };
 
-enum class MemoryAccessKind {
-  kNormal,
-  kUnaligned,
-  kProtected,
-};
-
-size_t hash_value(MemoryAccessKind);
-
-V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, MemoryAccessKind);
-
 // A Load needs a MachineType.
 using LoadRepresentation = MachineType;
 
@@ -1162,6 +1152,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* F64x4Pmax();
   const Operator* F64x4Splat();
   const Operator* F32x8Splat();
+  const Operator* I8x32Shuffle(const uint8_t shuffle[32]);
 
   const Operator* S256Const(const uint8_t value[32]);
   const Operator* S256Zero();

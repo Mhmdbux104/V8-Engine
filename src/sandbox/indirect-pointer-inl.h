@@ -14,7 +14,7 @@
 namespace v8 {
 namespace internal {
 
-V8_INLINE Object ReadIndirectPointerField(Address field_address) {
+V8_INLINE Tagged<Object> ReadIndirectPointerField(Address field_address) {
 #ifdef V8_CODE_POINTER_SANDBOXING
   // Here we assume that the load from the table cannot be reordered before the
   // load of the code object pointer due to the data dependency between the two
@@ -23,7 +23,8 @@ V8_INLINE Object ReadIndirectPointerField(Address field_address) {
   auto location = reinterpret_cast<IndirectPointerHandle*>(field_address);
   IndirectPointerHandle handle = base::AsAtomic32::Relaxed_Load(location);
   static_assert(kAllIndirectPointerObjectsAreCode);
-  return Object(GetProcessWideCodePointerTable()->GetCodeObject(handle));
+  return Tagged<Object>(
+      GetProcessWideCodePointerTable()->GetCodeObject(handle));
 #else
   UNREACHABLE();
 #endif  // V8_CODE_POINTER_SANDBOXING

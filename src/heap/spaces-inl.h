@@ -55,13 +55,15 @@ ConstPageRange::ConstPageRange(Address start, Address limit)
 
 void Space::IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                size_t amount) {
-  base::CheckedIncrement(&external_backing_store_bytes_[type], amount);
+  base::CheckedIncrement(&external_backing_store_bytes_[static_cast<int>(type)],
+                         amount);
   heap()->IncrementExternalBackingStoreBytes(type, amount);
 }
 
 void Space::DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                size_t amount) {
-  base::CheckedDecrement(&external_backing_store_bytes_[type], amount);
+  base::CheckedDecrement(&external_backing_store_bytes_[static_cast<int>(type)],
+                         amount);
   heap()->DecrementExternalBackingStoreBytes(type, amount);
 }
 
@@ -70,8 +72,10 @@ void Space::MoveExternalBackingStoreBytes(ExternalBackingStoreType type,
                                           size_t amount) {
   if (from == to) return;
 
-  base::CheckedDecrement(&(from->external_backing_store_bytes_[type]), amount);
-  base::CheckedIncrement(&(to->external_backing_store_bytes_[type]), amount);
+  base::CheckedDecrement(
+      &(from->external_backing_store_bytes_[static_cast<int>(type)]), amount);
+  base::CheckedIncrement(
+      &(to->external_backing_store_bytes_[static_cast<int>(type)]), amount);
 }
 
 PageRange::PageRange(Page* page) : PageRange(page, page->next_page()) {}
@@ -127,7 +131,7 @@ AllocationResult LocalAllocationBuffer::AllocateRawAligned(
   if (!allocation_info_.CanIncrementTop(aligned_size)) {
     return AllocationResult::Failure();
   }
-  HeapObject object =
+  Tagged<HeapObject> object =
       HeapObject::FromAddress(allocation_info_.IncrementTop(aligned_size));
   return filler_size > 0 ? AllocationResult::FromObject(
                                heap_->PrecedeWithFiller(object, filler_size))
@@ -147,7 +151,7 @@ LocalAllocationBuffer LocalAllocationBuffer::FromResult(Heap* heap,
                                                         AllocationResult result,
                                                         intptr_t size) {
   if (result.IsFailure()) return InvalidBuffer();
-  HeapObject obj;
+  Tagged<HeapObject> obj;
   bool ok = result.To(&obj);
   USE(ok);
   DCHECK(ok);
@@ -159,7 +163,8 @@ bool LocalAllocationBuffer::TryMerge(LocalAllocationBuffer* other) {
   return allocation_info_.MergeIfAdjacent(other->allocation_info_);
 }
 
-bool LocalAllocationBuffer::TryFreeLast(HeapObject object, int object_size) {
+bool LocalAllocationBuffer::TryFreeLast(Tagged<HeapObject> object,
+                                        int object_size) {
   if (IsValid()) {
     const Address object_address = object.address();
     return allocation_info_.DecrementTopIfAdjacent(object_address, object_size);
@@ -185,44 +190,6 @@ MemoryChunk* MemoryChunkIterator::Next() {
   return chunk;
 }
 
-AllocationResult SpaceWithLinearArea::AllocateFastUnaligned(
-    int size_in_bytes, AllocationOrigin origin) {
-  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
-  if (!allocation_info_.CanIncrementTop(size_in_bytes)) {
-    return AllocationResult::Failure();
-  }
-  HeapObject obj =
-      HeapObject::FromAddress(allocation_info_.IncrementTop(size_in_bytes));
-
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
-
-  return AllocationResult::FromObject(obj);
-}
-
-AllocationResult SpaceWithLinearArea::AllocateFastAligned(
-    int size_in_bytes, int* result_aligned_size_in_bytes,
-    AllocationAlignment alignment, AllocationOrigin origin) {
-  Address top = allocation_info_.top();
-  int filler_size = Heap::GetFillToAlign(top, alignment);
-  int aligned_size_in_bytes = size_in_bytes + filler_size;
-
-  if (!allocation_info_.CanIncrementTop(aligned_size_in_bytes)) {
-    return AllocationResult::Failure();
-  }
-  HeapObject obj = HeapObject::FromAddress(
-      allocation_info_.IncrementTop(aligned_size_in_bytes));
-  if (result_aligned_size_in_bytes)
-    *result_aligned_size_in_bytes = aligned_size_in_bytes;
-
-  if (filler_size > 0) {
-    obj = heap()->PrecedeWithFiller(obj, filler_size);
-  }
-
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
-
-  return AllocationResult::FromObject(obj);
-}
-
 AllocationResult SpaceWithLinearArea::AllocateRaw(int size_in_bytes,
                                                   AllocationAlignment alignment,
                                                   AllocationOrigin origin) {
@@ -241,66 +208,42 @@ AllocationResult SpaceWithLinearArea::AllocateRaw(int size_in_bytes,
                             : result;
 }
 
-AllocationResult SpaceWithLinearArea::AllocateRawUnaligned(
+AllocationResult SpaceWithLinearArea::AllocateFastUnaligned(
     int size_in_bytes, AllocationOrigin origin) {
-  DCHECK(!v8_flags.enable_third_party_heap);
-  int max_aligned_size;
-  if (!EnsureAllocation(size_in_bytes, kTaggedAligned, origin,
-                        &max_aligned_size)) {
+  size_in_bytes = ALIGN_TO_ALLOCATION_ALIGNMENT(size_in_bytes);
+  if (!allocation_info_.CanIncrementTop(size_in_bytes)) {
     return AllocationResult::Failure();
   }
+  Tagged<HeapObject> obj =
+      HeapObject::FromAddress(allocation_info_.IncrementTop(size_in_bytes));
 
-  DCHECK_EQ(max_aligned_size, size_in_bytes);
-  DCHECK_LE(allocation_info_.start(), allocation_info_.top());
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
 
-  AllocationResult result = AllocateFastUnaligned(size_in_bytes, origin);
-  DCHECK(!result.IsFailure());
-
-  if (v8_flags.trace_allocations_origins) {
-    UpdateAllocationOrigins(origin);
-  }
-
-  InvokeAllocationObservers(result.ToAddress(), size_in_bytes, size_in_bytes,
-                            size_in_bytes);
-
-  return result;
+  return AllocationResult::FromObject(obj);
 }
 
-AllocationResult SpaceWithLinearArea::AllocateRawAligned(
-    int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
-  DCHECK(!v8_flags.enable_third_party_heap);
-  int max_aligned_size;
-  if (!EnsureAllocation(size_in_bytes, alignment, origin, &max_aligned_size)) {
+AllocationResult SpaceWithLinearArea::AllocateFastAligned(
+    int size_in_bytes, int* result_aligned_size_in_bytes,
+    AllocationAlignment alignment, AllocationOrigin origin) {
+  Address top = allocation_info_.top();
+  int filler_size = Heap::GetFillToAlign(top, alignment);
+  int aligned_size_in_bytes = size_in_bytes + filler_size;
+
+  if (!allocation_info_.CanIncrementTop(aligned_size_in_bytes)) {
     return AllocationResult::Failure();
   }
+  Tagged<HeapObject> obj = HeapObject::FromAddress(
+      allocation_info_.IncrementTop(aligned_size_in_bytes));
+  if (result_aligned_size_in_bytes)
+    *result_aligned_size_in_bytes = aligned_size_in_bytes;
 
-  DCHECK_GE(max_aligned_size, size_in_bytes);
-  DCHECK_LE(allocation_info_.start(), allocation_info_.top());
-
-  int aligned_size_in_bytes;
-
-  AllocationResult result = AllocateFastAligned(
-      size_in_bytes, &aligned_size_in_bytes, alignment, origin);
-  DCHECK_GE(max_aligned_size, aligned_size_in_bytes);
-  DCHECK(!result.IsFailure());
-
-  if (v8_flags.trace_allocations_origins) {
-    UpdateAllocationOrigins(origin);
+  if (filler_size > 0) {
+    obj = heap()->PrecedeWithFiller(obj, filler_size);
   }
 
-  InvokeAllocationObservers(result.ToAddress(), size_in_bytes,
-                            aligned_size_in_bytes, max_aligned_size);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
 
-  return result;
-}
-
-AllocationResult SpaceWithLinearArea::AllocateRawSlow(
-    int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
-  AllocationResult result =
-      USE_ALLOCATION_ALIGNMENT_BOOL && alignment != kTaggedAligned
-          ? AllocateRawAligned(size_in_bytes, alignment, origin)
-          : AllocateRawUnaligned(size_in_bytes, origin);
-  return result;
+  return AllocationResult::FromObject(obj);
 }
 
 }  // namespace internal

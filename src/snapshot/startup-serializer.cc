@@ -54,8 +54,8 @@ class V8_NODISCARD SanitizeIsolateScope final {
 
  private:
   Isolate* isolate_;
-  const Object feedback_vectors_for_profiling_tools_;
-  const WeakArrayList detached_contexts_;
+  const Tagged<Object> feedback_vectors_for_profiling_tools_;
+  const Tagged<WeakArrayList> detached_contexts_;
 };
 
 }  // namespace
@@ -95,7 +95,7 @@ void StartupSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
 #endif  // DEBUG
   {
     DisallowGarbageCollection no_gc;
-    HeapObject raw = *obj;
+    Tagged<HeapObject> raw = *obj;
     DCHECK(!IsInstructionStream(raw));
     if (SerializeHotObject(raw)) return;
     if (IsRootAndHasBeenSerialized(raw) && SerializeRoot(raw)) return;
@@ -139,7 +139,7 @@ void StartupSerializer::SerializeWeakReferencesAndDeferred() {
   // This comes right after serialization of the context snapshot, where we
   // add entries to the startup object cache of the startup snapshot. Add
   // one entry with 'undefined' to terminate the startup object cache.
-  Object undefined = ReadOnlyRoots(isolate()).undefined_value();
+  Tagged<Object> undefined = ReadOnlyRoots(isolate()).undefined_value();
   VisitRootPointer(Root::kStartupObjectCache, nullptr,
                    FullObjectSlot(&undefined));
 
@@ -166,8 +166,8 @@ void StartupSerializer::SerializeStrongReferences(
                                     SkipRoot::kTracedHandles});
 }
 
-SerializedHandleChecker::SerializedHandleChecker(Isolate* isolate,
-                                                 std::vector<Context>* contexts)
+SerializedHandleChecker::SerializedHandleChecker(
+    Isolate* isolate, std::vector<Tagged<Context>>* contexts)
     : isolate_(isolate) {
   AddToSet(isolate->heap()->serialized_objects());
   for (auto const& context : *contexts) {
@@ -196,7 +196,7 @@ void StartupSerializer::CheckNoDirtyFinalizationRegistries() {
       isolate->heap()->dirty_js_finalization_registries_list_tail(), isolate));
 }
 
-void SerializedHandleChecker::AddToSet(FixedArray serialized) {
+void SerializedHandleChecker::AddToSet(Tagged<FixedArray> serialized) {
   int length = serialized->length();
   for (int i = 0; i < length; i++) serialized_.insert(serialized->get(i));
 }

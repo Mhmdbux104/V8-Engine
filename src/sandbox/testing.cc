@@ -173,7 +173,7 @@ void SandboxIsValidObjectAt(const v8::FunctionCallbackInfo<v8::Value>& info) {
   }
 
   Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
-  auto IsLocatedInMappedMemory = [&](HeapObject obj) {
+  auto IsLocatedInMappedMemory = [&](Tagged<HeapObject> obj) {
     // Note that IsOutsideAllocatedSpace is imprecise and may return false for
     // some addresses outside the allocated space. However, it's probably good
     // enough for our purposes.
@@ -182,7 +182,7 @@ void SandboxIsValidObjectAt(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   bool is_valid = false;
   if (IsLocatedInMappedMemory(obj)) {
-    Map map = obj->map();
+    Tagged<Map> map = obj->map();
     if (IsLocatedInMappedMemory(map)) {
       is_valid = IsMap(map);
     }
@@ -289,7 +289,7 @@ Handle<JSFunction> CreateFunc(Isolate* isolate, FunctionCallback func,
                                                  : ConstructorBehavior::kThrow;
   Handle<FunctionTemplateInfo> function_template =
       NewFunctionTemplate(isolate, func, constructor_behavior);
-  return ApiNatives::InstantiateFunction(function_template, name)
+  return ApiNatives::InstantiateFunction(isolate, function_template, name)
       .ToHandleChecked();
 }
 
@@ -300,7 +300,7 @@ void InstallFunc(Isolate* isolate, Handle<JSObject> holder,
   Handle<String> function_name = factory->NewStringFromAsciiChecked(name);
   Handle<JSFunction> function =
       CreateFunc(isolate, func, function_name, is_constructor);
-  function->shared().set_length(num_parameters);
+  function->shared()->set_length(num_parameters);
   JSObject::AddProperty(isolate, holder, function_name, function, NONE);
 }
 
@@ -469,6 +469,8 @@ void SandboxSignalHandler(int signal, siginfo_t* info, void* void_context) {
     _exit(0);
   }
 
+  // TODO(saelo) also try to detect harmless stack overflows here if possible.
+
   // Otherwise it's a sandbox violation, so restore the original signal
   // handlers, then return from this handler. The faulting instruction will be
   // re-executed and will again trigger the access violation, but now the
@@ -494,12 +496,14 @@ void SandboxTesting::InstallSandboxCrashFilter() {
   CHECK(GetProcessWideSandbox()->is_initialized());
 #ifdef V8_OS_LINUX
   // Register an alternate stack for signal delivery so that signal handlers
-  // can run properly even if for example the stack pointer has been corrupted.
+  // can run properly even if for example the stack pointer has been corrupted
+  // or the stack has overflowed.
   // Note that the alternate stack is currently only registered for the main
-  // thread. Stack pointer corruption on background threads may therefore still
-  // cause the signal handler to crash.
-  void* alternate_stack = malloc(SIGSTKSZ);
-  CHECK_NE(alternate_stack, nullptr);
+  // thread. Stack pointer corruption or stack overflows on background threads
+  // may therefore still cause the signal handler to crash.
+  void* alternate_stack = mmap(nullptr, SIGSTKSZ, PROT_READ | PROT_WRITE,
+                               MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+  CHECK_NE(alternate_stack, MAP_FAILED);
   stack_t signalstack = {
       .ss_sp = alternate_stack,
       .ss_flags = 0,

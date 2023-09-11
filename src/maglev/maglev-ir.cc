@@ -158,6 +158,9 @@ void PrintResult(std::ostream& os, MaglevGraphLabeller* graph_labeller,
     os << ", live range: [" << node->live_range().start << "-"
        << node->live_range().end << "]";
   }
+  if (!node->has_id()) {
+    os << ", " << node->use_count() << " uses";
+  }
 }
 
 void PrintTargets(std::ostream& os, MaglevGraphLabeller* graph_labeller,
@@ -1252,6 +1255,28 @@ void UnsafeSmiTag::GenerateCode(MaglevAssembler* masm,
   }
 }
 
+void CheckedSmiIncrement::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineSameAsFirst(this);
+}
+
+void CheckedSmiIncrement::GenerateCode(MaglevAssembler* masm,
+                                       const ProcessingState& state) {
+  Label* deopt_label = __ GetDeoptLabel(this, DeoptimizeReason::kOverflow);
+  __ SmiAddConstant(ToRegister(value_input()), 1, deopt_label);
+}
+
+void CheckedSmiDecrement::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineSameAsFirst(this);
+}
+
+void CheckedSmiDecrement::GenerateCode(MaglevAssembler* masm,
+                                       const ProcessingState& state) {
+  Label* deopt_label = __ GetDeoptLabel(this, DeoptimizeReason::kOverflow);
+  __ SmiSubConstant(ToRegister(value_input()), 1, deopt_label);
+}
+
 namespace {
 
 void JumpToFailIfNotHeapNumberOrOddball(
@@ -1376,8 +1401,9 @@ void CheckedObjectToIndex::GenerateCode(MaglevAssembler* masm,
             Register map = temps.GetDefaultScratchRegister();
             Label check_string;
             __ LoadMap(map, object);
-            __ JumpIfNotRoot(map, RootIndex::kHeapNumberMap, &check_string,
-                             Label::kNear);
+            __ JumpIfNotRoot(
+                map, RootIndex::kHeapNumberMap, &check_string,
+                v8_flags.deopt_every_n_times > 0 ? Label::kFar : Label::kNear);
             {
               DoubleRegister number_value = temps.AcquireDouble();
               __ LoadHeapNumberValue(number_value, object);
@@ -1407,8 +1433,10 @@ void CheckedObjectToIndex::GenerateCode(MaglevAssembler* masm,
                 // No need for safepoint since this is a fast C call.
                 __ Move(result_reg, kReturnRegister0);
               }
-              __ CompareInt32AndJumpIf(result_reg, 0, kGreaterThanEqual, *done);
-              __ EmitEagerDeopt(node, DeoptimizeReason::kNotInt32);
+              __ CompareInt32AndJumpIf(
+                  result_reg, 0, kLessThan,
+                  __ GetDeoptLabel(node, DeoptimizeReason::kNotInt32));
+              __ Jump(*done);
             }
           },
           object, result_reg, done, this));
@@ -2026,8 +2054,8 @@ void LoadTaggedFieldByFieldIndex::GenerateCode(MaglevAssembler* masm,
               __ NegateInt32(field_index);
               __ LoadTaggedFieldByIndex(
                   result_reg, property_array, field_index, scale,
-                  FixedArray::kHeaderSize +
-                      ((kIsDoubleBit - 2) << (kTaggedSizeLog2 - 1)));
+                  FixedArray::kHeaderSize -
+                      ((2 - kIsDoubleBit) << (kTaggedSizeLog2 - 1)));
               __ Jump(&loaded_field);
             }
 
@@ -2093,8 +2121,8 @@ void LoadTaggedFieldByFieldIndex::GenerateCode(MaglevAssembler* masm,
       __ NegateInt32(field_index);
       __ LoadTaggedFieldByIndex(
           result_reg, property_array, field_index, scale,
-          FixedArray::kHeaderSize +
-              ((kIsDoubleBit - 2) << (kTaggedSizeLog2 - 1)));
+          FixedArray::kHeaderSize -
+              ((2 - kIsDoubleBit) << (kTaggedSizeLog2 - 1)));
       // Fallthrough to `done`.
     }
   }
@@ -2477,6 +2505,7 @@ void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
   Register object_map = temps.Acquire();
   Label done;
   Label is_number;
+  Label* deopt = __ GetDeoptLabel(node, DeoptimizeReason::kWrongMap);
 
   __ JumpIfSmi(object, &is_number);
   __ LoadMap(object_map, object);
@@ -2516,6 +2545,7 @@ void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
       __ bind(&is_number);
     }
     __ bind(&map_found);
+    __ EmitEagerDeoptStress(deopt);
     f(masm, node, access_info, object, object_map, std::forward<Args>(args)...);
     __ Jump(&done);
 
@@ -2529,7 +2559,7 @@ void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
   }
 
   // No map matched!
-  __ EmitEagerDeopt(node, DeoptimizeReason::kWrongMap);
+  __ JumpToDeopt(deopt);
   __ bind(&done);
 }
 
@@ -2556,9 +2586,7 @@ void LoadPolymorphicTaggedField::GenerateCode(MaglevAssembler* masm,
           case PolymorphicAccessInfo::kConstant: {
             Handle<Object> constant = access_info.constant();
             if (IsSmi(*constant)) {
-              // Remove the cast to Tagged<Smi> once Smi::cast returns Tagged.
-              static_assert(kTaggedCanConvertToRawObjects);
-              __ Move(result, Tagged<Smi>(Smi::cast(*constant)));
+              __ Move(result, Smi::cast(*constant));
             } else {
               DCHECK(IsHeapObject(*access_info.constant()));
               __ Move(result, Handle<HeapObject>::cast(constant));
@@ -2624,8 +2652,7 @@ void LoadPolymorphicDoubleField::GenerateCode(MaglevAssembler* masm,
             Handle<Object> constant = access_info.constant();
             if (IsSmi(*constant)) {
               // Remove the cast to Tagged<Smi> once Smi::cast returns Tagged.
-              static_assert(kTaggedCanConvertToRawObjects);
-              __ Move(scratch, Tagged<Smi>(Smi::cast(*constant)));
+              __ Move(scratch, Smi::cast(*constant));
               __ SmiToDouble(result, scratch);
             } else {
               DCHECK(IsHeapNumber(*constant));
@@ -2790,8 +2817,8 @@ void CheckValueEqualsString::GenerateCode(MaglevAssembler* masm,
           // correct register set.
           __ CompareRoot(kReturnRegister0, RootIndex::kTrueValue);
         }
-        __ JumpIf(kEqual, *end);
-        __ EmitEagerDeopt(node, DeoptimizeReason::kWrongValue);
+        __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kWrongValue, node);
+        __ Jump(*end);
       },
       this, end);
 

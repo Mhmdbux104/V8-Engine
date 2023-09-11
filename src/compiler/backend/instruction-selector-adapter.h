@@ -14,7 +14,7 @@
 #include "src/compiler/operator.h"
 #include "src/compiler/schedule.h"
 #include "src/compiler/turboshaft/graph.h"
-#include "src/compiler/turboshaft/operation-matching.h"
+#include "src/compiler/turboshaft/operation-matcher.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/use-map.h"
 
@@ -63,6 +63,8 @@ struct TurbofanAdapter {
   using opcode_t = IrOpcode::Value;
   using id_t = uint32_t;
   using source_position_table_t = SourcePositionTable;
+
+  explicit TurbofanAdapter(Schedule*) {}
 
   class ConstantView {
    public:
@@ -180,15 +182,24 @@ struct TurbofanAdapter {
 
   class LoadView {
    public:
-    explicit LoadView(node_t node) : node_(node) {
-      DCHECK(node_->opcode() == IrOpcode::kLoad ||
-             node_->opcode() == IrOpcode::kLoadImmutable ||
-             node_->opcode() == IrOpcode::kProtectedLoad ||
-             node_->opcode() == IrOpcode::kLoadTrapOnNull);
-    }
+    explicit LoadView(node_t node) : node_(node) {}
 
     LoadRepresentation loaded_rep() const {
       return LoadRepresentationOf(node_->op());
+    }
+    bool is_protected(bool* traps_on_null) const {
+      if (node_->opcode() == IrOpcode::kLoadTrapOnNull) {
+        *traps_on_null = true;
+        return true;
+      }
+      *traps_on_null = false;
+      return node_->opcode() == IrOpcode::kProtectedLoad ||
+             (is_atomic() && AtomicLoadParametersOf(node_->op()).kind() ==
+                                 MemoryAccessKind::kProtected);
+    }
+    bool is_atomic() const {
+      return node_->opcode() == IrOpcode::kWord32AtomicLoad ||
+             node_->opcode() == IrOpcode::kWord64AtomicLoad;
     }
 
     node_t base() const { return node_->InputAt(0); }
@@ -314,6 +325,46 @@ struct TurbofanAdapter {
     node_t node_;
   };
 
+  class AtomicRMWView {
+   public:
+    explicit AtomicRMWView(node_t node) : node_(node) {
+      DCHECK(node_->opcode() == IrOpcode::kWord32AtomicAdd ||
+             node_->opcode() == IrOpcode::kWord32AtomicSub ||
+             node_->opcode() == IrOpcode::kWord32AtomicAnd ||
+             node_->opcode() == IrOpcode::kWord32AtomicOr ||
+             node_->opcode() == IrOpcode::kWord32AtomicXor ||
+             node_->opcode() == IrOpcode::kWord32AtomicExchange ||
+             node_->opcode() == IrOpcode::kWord32AtomicCompareExchange ||
+             node_->opcode() == IrOpcode::kWord64AtomicAdd ||
+             node_->opcode() == IrOpcode::kWord64AtomicSub ||
+             node_->opcode() == IrOpcode::kWord64AtomicAnd ||
+             node_->opcode() == IrOpcode::kWord64AtomicOr ||
+             node_->opcode() == IrOpcode::kWord64AtomicXor ||
+             node_->opcode() == IrOpcode::kWord64AtomicExchange ||
+             node_->opcode() == IrOpcode::kWord64AtomicCompareExchange);
+    }
+
+    node_t base() const { return node_->InputAt(0); }
+    node_t index() const { return node_->InputAt(1); }
+    node_t value() const {
+      if (node_->opcode() == IrOpcode::kWord32AtomicCompareExchange ||
+          node_->opcode() == IrOpcode::kWord64AtomicCompareExchange) {
+        return node_->InputAt(3);
+      }
+      return node_->InputAt(2);
+    }
+    node_t expected() const {
+      DCHECK(node_->opcode() == IrOpcode::kWord32AtomicCompareExchange ||
+             node_->opcode() == IrOpcode::kWord64AtomicCompareExchange);
+      return node_->InputAt(2);
+    }
+
+    operator node_t() const { return node_; }
+
+   private:
+    node_t node_;
+  };
+
   bool is_constant(node_t node) const {
     switch (node->opcode()) {
       case IrOpcode::kInt32Constant:
@@ -334,7 +385,11 @@ struct TurbofanAdapter {
     return node->opcode() == IrOpcode::kLoad ||
            node->opcode() == IrOpcode::kLoadImmutable ||
            node->opcode() == IrOpcode::kProtectedLoad ||
-           node->opcode() == IrOpcode::kLoadTrapOnNull;
+           node->opcode() == IrOpcode::kLoadTrapOnNull ||
+           node->opcode() == IrOpcode::kWord32AtomicLoad ||
+           node->opcode() == IrOpcode::kWord64AtomicLoad ||
+           node->opcode() == IrOpcode::kLoadTransform ||
+           node->opcode() == IrOpcode::kF64x2PromoteLowF32x4;
   }
   ConstantView constant_view(node_t node) const { return ConstantView{node}; }
   CallView call_view(node_t node) { return CallView{node}; }
@@ -346,8 +401,7 @@ struct TurbofanAdapter {
   }
   StoreView store_view(node_t node) { return StoreView(node); }
   DeoptimizeView deoptimize_view(node_t node) { return DeoptimizeView(node); }
-
-  void InitializeAdapter(schedule_t) {}
+  AtomicRMWView atomic_rmw_view(node_t node) { return AtomicRMWView(node); }
 
   block_t block(schedule_t schedule, node_t node) const {
     return schedule->block(node);
@@ -473,8 +527,7 @@ struct TurbofanAdapter {
   }
 };
 
-struct TurboshaftAdapter
-    : public turboshaft::OperationMatching<TurboshaftAdapter> {
+struct TurboshaftAdapter : public turboshaft::OperationMatcher {
   static constexpr bool IsTurbofan = false;
   static constexpr bool IsTurboshaft = true;
   static constexpr bool AllowsImplicitWord64ToWord32Truncation = true;
@@ -488,10 +541,8 @@ struct TurboshaftAdapter
   using id_t = uint32_t;
   using source_position_table_t = turboshaft::GrowingSidetable<SourcePosition>;
 
-  bool Matches(node_t node,
-               const turboshaft::MatchOrBind<node_t>& pattern) const {
-    return pattern.MatchesWith(graph_, node);
-  }
+  explicit TurboshaftAdapter(turboshaft::Graph* graph)
+      : turboshaft::OperationMatcher(*graph), graph_(graph) {}
 
   class ConstantView {
     using Kind = turboshaft::ConstantOp::Kind;
@@ -544,12 +595,10 @@ struct TurboshaftAdapter
   class CallView {
    public:
     explicit CallView(turboshaft::Graph* graph, node_t node) : node_(node) {
-      if ((call_op_ = graph->Get(node_).TryCast<turboshaft::CallOp>())) {
-        return;
-      }
-      if (graph->Get(node_).Is<turboshaft::TailCallOp>()) {
-        UNIMPLEMENTED();
-      }
+      call_op_ = graph->Get(node_).TryCast<turboshaft::CallOp>();
+      if (call_op_ != nullptr) return;
+      tail_call_op_ = graph->Get(node_).TryCast<turboshaft::TailCallOp>();
+      if (tail_call_op_ != nullptr) return;
       UNREACHABLE();
     }
 
@@ -557,10 +606,14 @@ struct TurboshaftAdapter
       if (call_op_) {
         return static_cast<int>(call_op_->results_rep().size());
       }
+      if (tail_call_op_) {
+        return static_cast<int>(tail_call_op_->outputs_rep().size());
+      }
       UNREACHABLE();
     }
     node_t callee() const {
       if (call_op_) return call_op_->callee();
+      if (tail_call_op_) return tail_call_op_->callee();
       UNREACHABLE();
     }
     node_t frame_state() const {
@@ -569,10 +622,12 @@ struct TurboshaftAdapter
     }
     base::Vector<const node_t> arguments() const {
       if (call_op_) return call_op_->arguments();
+      if (tail_call_op_) return tail_call_op_->arguments();
       UNREACHABLE();
     }
     const CallDescriptor* call_descriptor() const {
       if (call_op_) return call_op_->descriptor->descriptor;
+      if (tail_call_op_) return tail_call_op_->descriptor->descriptor;
       UNREACHABLE();
     }
 
@@ -581,6 +636,7 @@ struct TurboshaftAdapter
    private:
     node_t node_;
     const turboshaft::CallOp* call_op_;
+    const turboshaft::TailCallOp* tail_call_op_;
   };
 
   class BranchView {
@@ -640,6 +696,14 @@ struct TurboshaftAdapter
     LoadRepresentation loaded_rep() const {
       return op_->loaded_rep.ToMachineType();
     }
+    bool is_protected(bool* traps_on_null) const {
+      if (op_->kind.with_trap_handler) {
+        *traps_on_null = op_->kind.tagged_base;
+        return true;
+      }
+      return false;
+    }
+    bool is_atomic() const { return op_->kind.is_atomic; }
 
     node_t base() const { return op_->base(); }
     node_t index() const { return op_->index(); }
@@ -679,11 +743,12 @@ struct TurboshaftAdapter
     }
     base::Optional<AtomicMemoryOrder> memory_order() const {
       // TODO(nicohartmann@): Currently we only have non-atomic stores.
+      DCHECK(!op_->kind.is_atomic);
       return base::nullopt;
     }
     MemoryAccessKind access_kind() const {
-      // TODO(nicohartmann@): Currently we only have non-atomic stores.
-      return MemoryAccessKind::kNormal;
+      return op_->kind.with_trap_handler ? MemoryAccessKind::kProtected
+                                         : MemoryAccessKind::kNormal;
     }
 
     node_t base() const { return op_->base(); }
@@ -706,7 +771,9 @@ struct TurboshaftAdapter
       return op_->element_size_log2;
     }
 
-    bool is_store_trap_on_null() const { return false; }
+    bool is_store_trap_on_null() const {
+      return op_->kind.with_trap_handler && op_->kind.tagged_base;
+    }
 
     operator node_t() const { return node_; }
 
@@ -717,8 +784,7 @@ struct TurboshaftAdapter
 
   class DeoptimizeView {
    public:
-    explicit DeoptimizeView(const turboshaft::Graph* graph, node_t node)
-        : node_(node) {
+    DeoptimizeView(const turboshaft::Graph* graph, node_t node) : node_(node) {
       const auto& op = graph->Get(node);
       if (op.Is<turboshaft::DeoptimizeOp>()) {
         deoptimize_op_ = &op.Cast<turboshaft::DeoptimizeOp>();
@@ -759,6 +825,27 @@ struct TurboshaftAdapter
     const DeoptimizeParameters* parameters_;
   };
 
+  class AtomicRMWView {
+   public:
+    AtomicRMWView(const turboshaft::Graph* graph, node_t node) : node_(node) {
+      op_ = &graph->Get(node).Cast<turboshaft::AtomicRMWOp>();
+    }
+
+    node_t base() const { return op_->base(); }
+    node_t index() const { return op_->index(); }
+    node_t value() const { return op_->value(); }
+    node_t expected() const {
+      DCHECK_EQ(op_->bin_op, turboshaft::AtomicRMWOp::BinOp::kCompareExchange);
+      return op_->expected();
+    }
+
+    operator node_t() const { return node_; }
+
+   private:
+    node_t node_;
+    const turboshaft::AtomicRMWOp* op_;
+  };
+
   bool is_constant(node_t node) const {
     return graph_->Get(node).Is<turboshaft::ConstantOp>();
   }
@@ -779,8 +866,10 @@ struct TurboshaftAdapter
   DeoptimizeView deoptimize_view(node_t node) {
     return DeoptimizeView(graph_, node);
   }
+  AtomicRMWView atomic_rmw_view(node_t node) {
+    return AtomicRMWView(graph_, node);
+  }
 
-  void InitializeAdapter(schedule_t schedule) { graph_ = schedule; }
   turboshaft::Graph* turboshaft_graph() const { return graph_; }
 
   block_t block(schedule_t schedule, node_t node) const {
@@ -858,12 +947,41 @@ struct TurboshaftAdapter
   bool is_exclusive_user_of(node_t user, node_t value) const {
     DCHECK(valid(user));
     DCHECK(valid(value));
-    const size_t use_count = base::count_if(
-        graph_->Get(user).inputs(),
-        [value](turboshaft::OpIndex input) { return input == value; });
-    DCHECK_LT(0, use_count);
-    DCHECK_LE(use_count, graph_->Get(value).saturated_use_count.Get());
     const turboshaft::Operation& value_op = graph_->Get(value);
+    const turboshaft::Operation& user_op = graph_->Get(user);
+    const size_t use_count = base::count_if(
+        user_op.inputs(),
+        [value](turboshaft::OpIndex input) { return input == value; });
+    if (V8_UNLIKELY(use_count == 0)) {
+      // We have a special case here:
+      //
+      //         value
+      //           |
+      // TruncateWord64ToWord32
+      //           |
+      //         user
+      //
+      // If emitting user performs the truncation implicitly, we end up calling
+      // CanCover with value and user such that user might have no (direct) uses
+      // of value. There are cases of other unnecessary operations that can lead
+      // to the same situation (e.g. bitwise and, ...). In this case, we still
+      // cover if value has only a single use and this is one of the direct
+      // inputs of user, which also only has a single use (in user).
+      // TODO(nicohartmann@): We might generalize this further if we see use
+      // cases.
+      if (!value_op.saturated_use_count.IsOne()) return false;
+      for (auto input : user_op.inputs()) {
+        const turboshaft::Operation& input_op = graph_->Get(input);
+        const size_t indirect_use_count = base::count_if(
+            input_op.inputs(),
+            [value](turboshaft::OpIndex input) { return input == value; });
+        if (indirect_use_count > 0) {
+          return input_op.saturated_use_count.IsOne();
+        }
+      }
+      return false;
+    }
+    DCHECK_LE(use_count, graph_->Get(value).saturated_use_count.Get());
     return (value_op.saturated_use_count.Get() == use_count) &&
            !value_op.saturated_use_count.IsSaturated();
   }
@@ -954,10 +1072,6 @@ struct TurboshaftAdapter
   }
 
  private:
-  friend class turboshaft::OperationMatching<TurboshaftAdapter>;
-  // Provide access to the graph for the OpMatcher.
-  const turboshaft::Graph& output_graph() const { return *graph_; }
-
   turboshaft::Graph* graph_;
 };
 

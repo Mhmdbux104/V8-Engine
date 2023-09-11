@@ -28,8 +28,6 @@
   const Type* operator->() const { return this; }                              \
                                                                                \
  protected:                                                                    \
-  template <typename TFieldType, int kFieldOffset, typename CompressionScheme> \
-  friend class TaggedField;                                                    \
   friend class Tagged<Type>;                                                   \
                                                                                \
   /* Special constructor for constexpr construction which allows skipping type \
@@ -177,12 +175,12 @@
   V8_INLINE static Tagged<Type> cast(Tagged<Object> object); \
   V8_INLINE static constexpr Tagged<Type> unchecked_cast(    \
       Tagged<Object> object) {                               \
-    return Tagged<Type>(object.ptr());                       \
+    return Tagged<Type>::unchecked_cast(object);             \
   }
 
 #define CAST_ACCESSOR(Type)                        \
   Tagged<Type> Type::cast(Tagged<Object> object) { \
-    return Tagged<Type>(Type(object.ptr()).ptr()); \
+    return Tagged<Type>(Type(object.ptr()));       \
   }
 
 #define DEF_PRIMITIVE_ACCESSORS(holder, name, offset, type)     \
@@ -247,6 +245,9 @@
 #define RENAME_TORQUE_ACCESSORS(holder, name, torque_name, type)      \
   inline type holder::name() const {                                  \
     return TorqueGeneratedClass::torque_name();                       \
+  }                                                                   \
+  inline type holder::name(PtrComprCageBase cage_base) const {        \
+    return TorqueGeneratedClass::torque_name(cage_base);              \
   }                                                                   \
   inline void holder::set_##name(type value, WriteBarrierMode mode) { \
     TorqueGeneratedClass::set_##torque_name(value, mode);             \
@@ -379,7 +380,7 @@
 #define SMI_ACCESSORS_CHECKED(holder, name, offset, condition)   \
   int holder::name() const {                                     \
     DCHECK(condition);                                           \
-    Smi value = TaggedField<Smi, offset>::load(*this);           \
+    Tagged<Smi> value = TaggedField<Smi, offset>::load(*this);   \
     return value.value();                                        \
   }                                                              \
   void holder::set_##name(int value) {                           \
@@ -396,7 +397,7 @@
 
 #define RELEASE_ACQUIRE_SMI_ACCESSORS(holder, name, offset)              \
   int holder::name(AcquireLoadTag) const {                               \
-    Smi value = TaggedField<Smi, offset>::Acquire_Load(*this);           \
+    Tagged<Smi> value = TaggedField<Smi, offset>::Acquire_Load(*this);   \
     return value.value();                                                \
   }                                                                      \
   void holder::set_##name(int value, ReleaseStoreTag) {                  \
@@ -409,7 +410,7 @@
 
 #define RELAXED_SMI_ACCESSORS(holder, name, offset)                      \
   int holder::name(RelaxedLoadTag) const {                               \
-    Smi value = TaggedField<Smi, offset>::Relaxed_Load(*this);           \
+    Tagged<Smi> value = TaggedField<Smi, offset>::Relaxed_Load(*this);   \
     return value.value();                                                \
   }                                                                      \
   void holder::set_##name(int value, RelaxedStoreTag) {                  \
