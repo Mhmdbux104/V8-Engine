@@ -175,14 +175,16 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   Handle<ExternalPointerArray> NewExternalPointerArray(
       int length, AllocationType allocation = AllocationType::kYoung);
 
+  Handle<TrustedByteArray> NewTrustedByteArray(int length);
+
   Handle<DeoptimizationLiteralArray> NewDeoptimizationLiteralArray(int length);
   Handle<DeoptimizationFrameTranslation> NewDeoptimizationFrameTranslation(
       int length);
 
-  Handle<BytecodeArray> NewBytecodeArray(int length,
-                                         const uint8_t* raw_bytecodes,
-                                         int frame_size, int parameter_count,
-                                         Handle<FixedArray> constant_pool);
+  Handle<BytecodeArray> NewBytecodeArray(
+      int length, const uint8_t* raw_bytecodes, int frame_size,
+      int parameter_count, Handle<FixedArray> constant_pool,
+      Handle<TrustedByteArray> handler_table);
 
   // Allocates a fixed array for name-value pairs of boilerplate properties and
   // calculates the number of properties we need to store in the backing store.

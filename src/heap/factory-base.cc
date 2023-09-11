@@ -282,6 +282,27 @@ Handle<ExternalPointerArray> FactoryBase<Impl>::NewExternalPointerArray(
 }
 
 template <typename Impl>
+Handle<TrustedByteArray> FactoryBase<Impl>::NewTrustedByteArray(int length) {
+  if (length < 0 || length > ByteArray::kMaxLength) {
+    FATAL("Fatal JavaScript invalid size error %d", length);
+    UNREACHABLE();
+  }
+  // TODO(saelo) introduce a empty_trusted_byte_array once we have a trusted RO
+  // space.
+  int size = ALIGN_TO_ALLOCATION_ALIGNMENT(TrustedByteArray::SizeFor(length));
+  Tagged<HeapObject> result =
+      AllocateRawWithImmortalMap(size, AllocationType::kTrusted,
+                                 read_only_roots().trusted_byte_array_map());
+  // DCHECK(IsInTrustedSpace(result));    // TODO
+  DisallowGarbageCollection no_gc;
+  Tagged<TrustedByteArray> array = Tagged<TrustedByteArray>::cast(result);
+  array->set_length(length);
+  array->init_self_indirect_pointer(isolate()->AsLocalIsolate());
+  // array->clear_padding();
+  return handle(array, isolate());
+}
+
+template <typename Impl>
 Handle<DeoptimizationLiteralArray>
 FactoryBase<Impl>::NewDeoptimizationLiteralArray(int length) {
   return Handle<DeoptimizationLiteralArray>::cast(
@@ -298,7 +319,8 @@ FactoryBase<Impl>::NewDeoptimizationFrameTranslation(int length) {
 template <typename Impl>
 Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
     int length, const uint8_t* raw_bytecodes, int frame_size,
-    int parameter_count, Handle<FixedArray> constant_pool) {
+    int parameter_count, Handle<FixedArray> constant_pool,
+    Handle<TrustedByteArray> handler_table) {
   if (length < 0 || length > BytecodeArray::kMaxLength) {
     FATAL("Fatal JavaScript invalid size error %d", length);
     UNREACHABLE();
@@ -318,8 +340,7 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
   instance->set_incoming_new_target_or_generator_register(
       interpreter::Register::invalid_value());
   instance->set_constant_pool(*constant_pool);
-  instance->set_handler_table(read_only_roots().empty_byte_array(),
-                              SKIP_WRITE_BARRIER);
+  instance->set_handler_table(*handler_table);
   instance->set_source_position_table(read_only_roots().undefined_value(),
                                       kReleaseStore, SKIP_WRITE_BARRIER);
   CopyBytes(reinterpret_cast<uint8_t*>(instance->GetFirstBytecodeAddress()),

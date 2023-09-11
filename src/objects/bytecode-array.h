@@ -6,6 +6,7 @@
 #define V8_OBJECTS_BYTECODE_ARRAY_H_
 
 #include "src/objects/fixed-array.h"
+#include "src/objects/trusted-byte-array.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -53,6 +54,8 @@ class BytecodeArray
   // If source positions have not been collected or an exception has been thrown
   // this will return empty_byte_array.
   DECL_GETTER(SourcePositionTable, Tagged<ByteArray>)
+
+  DECL_ACCESSORS(handler_table, Tagged<TrustedByteArray>)
 
   // Raw accessors to access these fields during code cache deserialization.
   DECL_GETTER(raw_constant_pool, Tagged<Object>)

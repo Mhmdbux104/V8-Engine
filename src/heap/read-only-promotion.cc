@@ -391,8 +391,6 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       // needs to update the entry to point to its new location. Currently, only
       // Code objects are referenced through indirect pointers, and they use the
       // code pointer table.
-      CHECK(IsCode(host));
-      CHECK_EQ(slot.tag(), kCodeIndirectPointerTag);
 
       // Due to the way we handle baseline code during serialization (we
       // manually skip over them), we may encounter such live Code objects in
@@ -402,6 +400,8 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       if (it == moves_reverse_lookup_.end()) return;
 
       // If we reach here, `host` is a moved Code object located in RO space.
+      CHECK(IsCode(host));
+      CHECK_EQ(slot.tag(), kCodeIndirectPointerTag);
       CHECK(host.InReadOnlySpace());
       RecordProcessedSlotIfDebug(slot.address());
 

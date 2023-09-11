@@ -16921,12 +16921,12 @@ TEST(GetHeapSpaceStatistics) {
   // Force allocation in LO_SPACE and TRUSTED_LO_SPACE so that every space has
   // non-zero size.
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  auto unused = i_isolate->factory()->TryNewFixedArray(512 * 1024,
-                                                       i::AllocationType::kOld);
-  USE(unused);
-  unused = i_isolate->factory()->TryNewFixedArray(512 * 1024,
-                                                  i::AllocationType::kTrusted);
-  USE(unused);
+  auto unused_old_space_object = i_isolate->factory()->TryNewFixedArray(
+      512 * 1024, i::AllocationType::kOld);
+  USE(unused_old_space_object);
+  auto unused_trusted_space_object =
+      i_isolate->factory()->NewTrustedByteArray(512 * 1024);
+  USE(unused_trusted_space_object);
 
   isolate->GetHeapStatistics(&heap_statistics);
 

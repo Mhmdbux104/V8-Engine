@@ -1156,12 +1156,19 @@ class IndexedReferencesExtractor : public ObjectVisitorWithCageBases {
 
   void VisitIndirectPointer(Tagged<HeapObject> host, IndirectPointerSlot slot,
                             IndirectPointerMode mode) override {
-    // The JSFunction::Code field is handled separately in
-    // ExtractJSObjectReferences but here we have to mark it as visited.
+    int field_index =
+        static_cast<int>(slot.address() - parent_start_.address()) /
+        kTaggedSize;
     if (IsJSFunction(host)) {
-      int field_index = JSFunction::kCodeOffset / kTaggedSize;
+      // The JSFunction::Code field is handled separately in
+      // ExtractJSObjectReferences but here we have to mark it as visited.
       DCHECK(generator_->visited_fields_[field_index]);
       generator_->visited_fields_[field_index] = false;
+    } else {
+      Tagged<Object> content = slot.load(generator_->isolate());
+      // The slot must be initialized at this point.
+      CHECK(IsHeapObject(content));
+      VisitHeapObjectImpl(HeapObject::cast(content), field_index);
     }
   }
 
@@ -2291,9 +2298,10 @@ bool V8HeapExplorer::IterateAndExtractReferences(
 
 bool V8HeapExplorer::IsEssentialObject(Tagged<Object> object) {
   if (!IsHeapObject(object)) return false;
-  // Avoid comparing InstructionStream objects with non-InstructionStream
-  // objects below.
-  if (IsCodeSpaceObject(HeapObject::cast(object))) {
+  // Avoid comparing objects in other pointer compression cages to objects
+  // inside the main cage as the comparison may only look at the lower 32 bits.
+  if (IsCodeSpaceObject(HeapObject::cast(object)) ||
+      IsTrustedSpaceObject(HeapObject::cast(object))) {
     return true;
   }
   Isolate* isolate = heap_->isolate();

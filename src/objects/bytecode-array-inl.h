@@ -10,6 +10,7 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/fixed-array-inl.h"
+#include "src/objects/trusted-byte-array-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -116,6 +117,31 @@ DEF_GETTER(BytecodeArray, SourcePositionTable, Tagged<ByteArray>) {
   return roots.empty_byte_array();
 }
 
+DEF_GETTER(BytecodeArray, handler_table, Tagged<TrustedByteArray>) {
+  Isolate* isolate = GetIsolateForSandbox(*this);
+  Tagged<Object> value =
+      ReadIndirectPointerField<kHandlerTableIndirectPointerTag>(
+          kHandlerTableOffset, isolate);
+  DCHECK(IsTrustedByteArray(value));
+  // TODO(saelo): move this into ReadIndirectPointerField and templatize with
+  // the return type?
+  return TrustedByteArray::cast(value);
+}
+
+void BytecodeArray::set_handler_table(Tagged<TrustedByteArray> value,
+                                      WriteBarrierMode mode) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // TODO(saelo): consider introducing WriteMaybeIndirectPointerField?
+  WriteIndirectPointerField<kHandlerTableIndirectPointerTag>(
+      kHandlerTableOffset, value);
+  CONDITIONAL_INDIRECT_POINTER_WRITE_BARRIER(
+      *this, kHandlerTableOffset, kHandlerTableIndirectPointerTag, value, mode);
+#else
+  WRITE_FIELD(*this, kHandlerTableOffset, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kHandlerTableOffset, value, mode);
+#endif
+}
+
 DEF_GETTER(BytecodeArray, raw_constant_pool, Tagged<Object>) {
   Tagged<Object> value =
       TaggedField<Object>::load(cage_base, *this, kConstantPoolOffset);
@@ -125,10 +151,18 @@ DEF_GETTER(BytecodeArray, raw_constant_pool, Tagged<Object>) {
 }
 
 DEF_GETTER(BytecodeArray, raw_handler_table, Tagged<Object>) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  Isolate* isolate = GetIsolateForSandbox(*this);
+  Tagged<Object> value =
+      RawIndirectPointerField(kHandlerTableOffset,
+                              kHandlerTableIndirectPointerTag)
+          .Relaxed_Load(isolate);
+#else
   Tagged<Object> value =
       TaggedField<Object>::load(cage_base, *this, kHandlerTableOffset);
+#endif
   // This field might be 0 during deserialization.
-  DCHECK(value == Smi::zero() || IsByteArray(value));
+  DCHECK(value == Smi::zero() || IsTrustedByteArray(value));
   return value;
 }
 
@@ -152,8 +186,8 @@ DEF_GETTER(BytecodeArray, SizeIncludingMetadata, int) {
     DCHECK_EQ(maybe_constant_pool, Smi::zero());
   }
   Tagged<Object> maybe_handler_table = raw_handler_table(cage_base);
-  if (IsByteArray(maybe_handler_table)) {
-    size += ByteArray::cast(maybe_handler_table)->Size();
+  if (IsTrustedByteArray(maybe_handler_table)) {
+    size += TrustedByteArray::cast(maybe_handler_table)->Size();
   } else {
     DCHECK_EQ(maybe_handler_table, Smi::zero());
   }

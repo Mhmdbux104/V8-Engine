@@ -462,7 +462,14 @@ class TrustedByteArray::BodyDescriptor final : public BodyDescriptorBase {
  public:
   template <typename ObjectVisitor>
   static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
-                                 int object_size, ObjectVisitor* v) {}
+                                 int object_size, ObjectVisitor* v) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+    // TODO we don't know the tag here...
+    v->VisitIndirectPointerTableEntry(
+        obj, obj->RawIndirectPointerField(kSelfIndirectPointerOffset,
+                                          kHandlerTableIndirectPointerTag));
+#endif
+  }
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> obj) {
     return TrustedByteArray::SizeFor(
@@ -475,6 +482,9 @@ class BytecodeArray::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
                                  int object_size, ObjectVisitor* v) {
+    IterateMaybeIndirectPointer(obj, kHandlerTableOffset, v,
+                                IndirectPointerMode::kStrong,
+                                kHandlerTableIndirectPointerTag);
     IteratePointer(obj, kConstantPoolOffset, v);
     IteratePointer(obj, kHandlerTableOffset, v);
     IteratePointer(obj, kSourcePositionTableOffset, v);
@@ -1254,6 +1264,8 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
       return CALL_APPLY(HeapNumber);
     case BYTE_ARRAY_TYPE:
       return CALL_APPLY(ByteArray);
+    case TRUSTED_BYTE_ARRAY_TYPE:
+      return CALL_APPLY(TrustedByteArray);
     case EXTERNAL_POINTER_ARRAY_TYPE:
       return CALL_APPLY(ExternalPointerArray);
     case BIGINT_TYPE:

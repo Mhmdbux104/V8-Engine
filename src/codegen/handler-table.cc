@@ -36,6 +36,10 @@ HandlerTable::HandlerTable(Tagged<ByteArray> byte_array)
     : HandlerTable(reinterpret_cast<Address>(byte_array->GetDataStartAddress()),
                    byte_array->length(), kRangeBasedEncoding) {}
 
+HandlerTable::HandlerTable(Tagged<TrustedByteArray> byte_array)
+    : HandlerTable(reinterpret_cast<Address>(byte_array->GetDataStartAddress()),
+                   byte_array->length(), kRangeBasedEncoding) {}
+
 HandlerTable::HandlerTable(Address handler_table, int handler_table_size,
                            EncodingMode encoding_mode)
     : number_of_entries_(handler_table_size / EntrySizeFromMode(encoding_mode) /

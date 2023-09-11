@@ -24,7 +24,15 @@ class TrustedByteArray
     : public TorqueGeneratedTrustedByteArray<TrustedByteArray,
                                              ExposedTrustedObject> {
  public:
+  // Forward declare the non-atomic (set_)length defined in torque.
+  using TorqueGeneratedTrustedByteArray::length;
+  using TorqueGeneratedTrustedByteArray::set_length;
   DECL_RELEASE_ACQUIRE_INT_ACCESSORS(length)
+
+  // Returns data start address.
+  inline uint8_t* GetDataStartAddress();
+  // Returns address of the past-the-end element.
+  inline uint8_t* GetDataEndAddress();
 
   DECL_CAST(TrustedByteArray)
   DECL_VERIFIER(TrustedByteArray)

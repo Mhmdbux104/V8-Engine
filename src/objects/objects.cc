@@ -1911,6 +1911,10 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     return ByteArray::SizeFor(
         ByteArray::unchecked_cast(*this)->length(kAcquireLoad));
   }
+  if (instance_type == TRUSTED_BYTE_ARRAY_TYPE) {
+    return TrustedByteArray::SizeFor(
+        TrustedByteArray::unchecked_cast(*this)->length(kAcquireLoad));
+  }
   if (instance_type == BYTECODE_ARRAY_TYPE) {
     return BytecodeArray::SizeFor(
         BytecodeArray::unchecked_cast(*this)->length(kAcquireLoad));

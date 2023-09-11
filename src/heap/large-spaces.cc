@@ -315,6 +315,7 @@ void LargeObjectSpace::Verify(Isolate* isolate,
         IsAbstractCode(object, cage_base) ||                       //
         IsBigInt(object, cage_base) ||                             //
         IsByteArray(object, cage_base) ||                          //
+        IsTrustedByteArray(object, cage_base) ||                   //
         IsExternalPointerArray(object, cage_base) ||               //
         IsContext(object, cage_base) ||                            //
         IsExternalString(object, cage_base) ||                     //

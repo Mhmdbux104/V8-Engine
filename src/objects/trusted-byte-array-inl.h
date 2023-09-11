@@ -18,6 +18,14 @@ namespace internal {
 
 RELEASE_ACQUIRE_SMI_ACCESSORS(TrustedByteArray, length, kLengthOffset)
 
+uint8_t* TrustedByteArray::GetDataStartAddress() {
+  return reinterpret_cast<uint8_t*>(address() + kHeaderSize);
+}
+
+uint8_t* TrustedByteArray::GetDataEndAddress() {
+  return GetDataStartAddress() + length();
+}
+
 CAST_ACCESSOR(TrustedByteArray)
 TQ_OBJECT_CONSTRUCTORS_IMPL(TrustedByteArray)
 

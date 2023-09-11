@@ -14,6 +14,7 @@ namespace internal {
 
 class Assembler;
 class ByteArray;
+class TrustedByteArray;
 class BytecodeArray;
 class InstructionStream;
 class Code;
@@ -57,7 +58,9 @@ class V8_EXPORT_PRIVATE HandlerTable {
   // Constructors for the various encodings.
   explicit HandlerTable(Tagged<InstructionStream> code);
   explicit HandlerTable(Tagged<Code> code);
+  // TODO can this one be deleted?
   explicit HandlerTable(Tagged<ByteArray> byte_array);
+  explicit HandlerTable(Tagged<TrustedByteArray> byte_array);
 #if V8_ENABLE_WEBASSEMBLY
   explicit HandlerTable(const wasm::WasmCode* code);
 #endif  // V8_ENABLE_WEBASSEMBLY

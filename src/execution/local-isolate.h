@@ -24,6 +24,7 @@ class Processor;
 namespace internal {
 
 class Isolate;
+class IndirectPointerTable;
 class LocalLogger;
 class RuntimeCallStats;
 
@@ -95,6 +96,10 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
     // Upcast to the privately inherited base-class using c-style casts to avoid
     // undefined behavior (as static_cast cannot cast across private bases).
     return (v8::internal::LocalFactory*)this;
+  }
+
+  IndirectPointerTable* indirect_pointer_table() const {
+    return &isolate_->indirect_pointer_table();
   }
 
   AccountingAllocator* allocator() { return isolate_->allocator(); }
