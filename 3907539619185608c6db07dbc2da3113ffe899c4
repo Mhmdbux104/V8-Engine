@@ -39,6 +39,30 @@
       },
       "revId": "3907539619185608c6db07dbc2da3113ffe899c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b0134a_dc8d4c8c",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-11T13:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08420810_221b49ce",
+      "range": {
+        "startLine": 478,
+        "startChar": 46,
+        "endLine": 478,
+        "endChar": 47
+      },
+      "revId": "3907539619185608c6db07dbc2da3113ffe899c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
