@@ -33,6 +33,24 @@
       "message": "lgtm\n\nCan you rebase this trivial CL?",
       "revId": "bdd697182c3e26e5da2a5aeaa1116106da8dfc3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bc7e3a_2505806f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-11T12:24:18Z",
+      "side": 1,
+      "message": "Thanks! You mean rebase on TOT? It depends on the CL before it (\"\n[sandbox] Generalize indirect pointers\"), so that\u0027s why it\u0027s in this position in the chain. I\u0027d have to split it into one part that I can apply to TOT (the ExternalPointerSlot part) and another part that I\u0027d incorporate into the CL before it (the IndirectPointerSlot part), but I\u0027d prefer to keep it like this, mostly because it\u0027ll now be easier this way... WDYT?",
+      "parentUuid": "8bf62ddb_23a7b34c",
+      "revId": "bdd697182c3e26e5da2a5aeaa1116106da8dfc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
