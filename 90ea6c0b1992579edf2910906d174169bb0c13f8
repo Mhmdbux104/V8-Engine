@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f69569e_37ac3304",
+        "filename": "src/objects/indirectly-referenceable-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-11T12:13:12Z",
+      "side": 1,
+      "message": "Ok I changed it now to `TrustedObject` and `ExposedTrustedObject` (which extends `TrustedObject` and has an indirect pointer table entry). See the comments for more details, but basically now all objects in trusted space must inherit from `TrustedObject`, and all `TrustedObjects` must live in trusted space. This makes it obvious which objects are considered trusted, and I think that\u0027s the important property here. It also allows easy verification that objects live in the right space (some CLs later in this chain add that verification).",
+      "parentUuid": "c52a572d_3803d4ae",
+      "revId": "90ea6c0b1992579edf2910906d174169bb0c13f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "732d0535_e35ce205",
         "filename": "src/objects/indirectly-referenceable-object.tq",
         "patchSetId": 1

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a706974_cc2e445f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-11T12:13:12Z",
+      "side": 1,
+      "message": "+Jakob for src/snapshot and code-generator-x64.cc\n+Igor for the Rest\n+Michael mostly FYI",
+      "revId": "d973c71f9123c2a3118a56f96d9264015e5a0609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e7a536_a5e308dc",
+        "filename": "src/objects/bytecode-array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-11T12:13:12Z",
+      "side": 1,
+      "message": "This should be `ExposedTrustedObject`",
+      "revId": "d973c71f9123c2a3118a56f96d9264015e5a0609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
