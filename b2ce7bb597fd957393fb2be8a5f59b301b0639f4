@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "b2ce7bb597fd957393fb2be8a5f59b301b0639f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42445ea3_2eb44668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-11T13:48:25Z",
+      "side": 1,
+      "message": "Fixed the failures by rebasing; and included the named-constants update for one more recently added test, to prepare it for switching to the final binary encoding. Need a fresh +1.",
+      "revId": "b2ce7bb597fd957393fb2be8a5f59b301b0639f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
