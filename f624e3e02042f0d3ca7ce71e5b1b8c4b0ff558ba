@@ -33,6 +33,24 @@
       "message": "LGTM, I wondered about the instruction scheduler already, but I couldn\u0027t think of a reason why another effect would be better.",
       "revId": "f624e3e02042f0d3ca7ce71e5b1b8c4b0ff558ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977d33aa_1d5531f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-11T15:55:22Z",
+      "side": 1,
+      "message": "I was also not sure tbh, but the stress instruction scheduler variant caught this in the dry run of the main change (see dependent CLs).",
+      "parentUuid": "16f55945_a0145652",
+      "revId": "f624e3e02042f0d3ca7ce71e5b1b8c4b0ff558ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
