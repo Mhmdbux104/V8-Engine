@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bf138c_280d1c2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-11T17:07:41Z",
+      "side": 1,
+      "message": "lgtm, even though the upstream spec fix isn\u0027t landed yet. Seems like obviously a spec bug to have the wrong default for some locales.",
+      "revId": "c72f6ba4a00593bbf2f266a230b8a22f1aa3a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1da90ac_72e3b2e8",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-11T17:07:41Z",
+      "side": 1,
+      "message": "Typo: strictly",
+      "range": {
+        "startLine": 529,
+        "startChar": 49,
+        "endLine": 529,
+        "endChar": 57
+      },
+      "revId": "c72f6ba4a00593bbf2f266a230b8a22f1aa3a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeef5471_234ae2d0",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-11T17:07:41Z",
+      "side": 1,
+      "message": "Does `UCOL_NON_IGNORABLE` mean \"use what the data says for the particular locale\"?",
+      "range": {
+        "startLine": 539,
+        "startChar": 44,
+        "endLine": 539,
+        "endChar": 62
+      },
+      "revId": "c72f6ba4a00593bbf2f266a230b8a22f1aa3a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
