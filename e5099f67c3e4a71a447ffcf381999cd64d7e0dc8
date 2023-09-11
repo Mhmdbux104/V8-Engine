@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "e5099f67c3e4a71a447ffcf381999cd64d7e0dc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a845ec84_ff33ee13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-11T12:08:58Z",
+      "side": 1,
+      "message": "LGTM! I\u0027m more than happy getting rid of the \"this test case should throw a runtime error with an old instruction but a compile error with the corresponding new instruction\" and similar configurations that make it incredibly hard to read. 😊",
+      "revId": "e5099f67c3e4a71a447ffcf381999cd64d7e0dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
