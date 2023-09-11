@@ -253,6 +253,7 @@ class V8_EXPORT V8InspectorClient {
  public:
   virtual ~V8InspectorClient() = default;
 
+  virtual bool canRunMessageLoopOnPause(int contextGroupId) { return true; }
   virtual void runMessageLoopOnPause(int contextGroupId) {}
   virtual void runMessageLoopOnInstrumentationPause(int contextGroupId) {
     runMessageLoopOnPause(contextGroupId);

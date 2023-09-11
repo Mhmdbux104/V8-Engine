@@ -505,6 +505,10 @@ void V8Debugger::handleProgramBreak(
       });
   if (!hasAgents) return;
 
+  if (!m_inspector->client()->canRunMessageLoopOnPause(contextGroupId)) {
+    return;
+  }
+
   if (breakpointIds.size() == 1 &&
       breakpointIds[0] == m_continueToLocationBreakpointId) {
     v8::Context::Scope contextScope(pausedContext);
