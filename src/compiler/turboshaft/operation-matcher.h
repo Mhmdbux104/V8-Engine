@@ -386,6 +386,37 @@ class OperationMatcher {
     return false;
   }
 
+  bool MatchSelect(OpIndex matched, OpIndex* cond, OpIndex* vtrue,
+                   OpIndex* vfalse) const {
+    if (const SelectOp* select = TryCast<SelectOp>(matched)) {
+      *cond = select->cond();
+      *vtrue = select->vtrue();
+      *vfalse = select->vfalse();
+      return true;
+    }
+    return false;
+  }
+
+  bool MatchSmallDiamond(Block* dst, Block** start, Block** if_true,
+                         Block** if_false) const {
+    Block* pred1 = dst->LastPredecessor();
+    if (!pred1 || !pred1->NeighboringPredecessor()) return false;
+    Block* pred2 = pred1->NeighboringPredecessor();
+    Block* common_pred = pred1->LastPredecessor();
+    if (!common_pred || common_pred != pred2->LastPredecessor()) return false;
+
+    if (const BranchOp* branch =
+            common_pred->LastOperation(graph_).TryCast<BranchOp>()) {
+      DCHECK((branch->if_true == pred1 || branch->if_true == pred2) &&
+             (branch->if_false == pred1 || branch->if_false == pred2));
+      *start = common_pred;
+      if (if_true) *if_true = branch->if_true;
+      if (if_false) *if_false = branch->if_false;
+      return true;
+    }
+    return false;
+  }
+
  private:
   Graph& graph_;
 };

@@ -269,6 +269,7 @@ Reduction CommonOperatorReducer::ReducePhi(Node* node) {
             vfalse->opcode() == IrOpcode::kFloat32Sub) {
           Float32BinopMatcher mvfalse(vfalse);
           if (mvfalse.left().IsZero() && mvfalse.right().Equals(vtrue)) {
+            std::cout << "TF did optimize [1]\n";
             // We might now be able to further reduce the {merge} node.
             Revisit(merge);
             return Change(node, machine()->Float32Abs(), vtrue);
@@ -281,6 +282,7 @@ Reduction CommonOperatorReducer::ReducePhi(Node* node) {
           Float64BinopMatcher mvfalse(vfalse);
           if (mvfalse.left().IsZero() && mvfalse.right().Equals(vtrue)) {
             // We might now be able to further reduce the {merge} node.
+            std::cout << "TF did optimize [2]\n";
             Revisit(merge);
             return Change(node, machine()->Float64Abs(), vtrue);
           }
@@ -293,6 +295,7 @@ Reduction CommonOperatorReducer::ReducePhi(Node* node) {
           if (mvfalse.left().Is(0) && mvfalse.right().Equals(vtrue)) {
             // We might now be able to further reduce the {merge} node.
             Revisit(merge);
+            std::cout << "TF did optimize [3]\n";
 
             if (machine()->Word32Select().IsSupported()) {
               // Select positive value with conditional move if is supported.
@@ -439,6 +442,7 @@ Reduction CommonOperatorReducer::ReduceSelect(Node* node) {
           vfalse->opcode() == IrOpcode::kFloat32Sub) {
         Float32BinopMatcher mvfalse(vfalse);
         if (mvfalse.left().IsZero() && mvfalse.right().Equals(vtrue)) {
+          std::cout << "TF did optimize [4]\n";
           return Change(node, machine()->Float32Abs(), vtrue);
         }
       }
@@ -450,6 +454,7 @@ Reduction CommonOperatorReducer::ReduceSelect(Node* node) {
           vfalse->opcode() == IrOpcode::kFloat64Sub) {
         Float64BinopMatcher mvfalse(vfalse);
         if (mvfalse.left().IsZero() && mvfalse.right().Equals(vtrue)) {
+          std::cout << "TF did optimize [5]\n";
           return Change(node, machine()->Float64Abs(), vtrue);
         }
       }

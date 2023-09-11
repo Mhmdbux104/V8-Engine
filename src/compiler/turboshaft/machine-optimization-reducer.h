@@ -1514,13 +1514,19 @@ class MachineOptimizationReducer : public Next {
 
   OpIndex REDUCE(Branch)(OpIndex condition, Block* if_true, Block* if_false,
                          BranchHint hint) {
-    if (ShouldSkipOptimizationStep()) {
+    LABEL_BLOCK(no_change) {
       return Next::ReduceBranch(condition, if_true, if_false, hint);
     }
+    if (ShouldSkipOptimizationStep()) goto no_change;
+
+    // Try to replace the Branch by a Goto.
     if (base::Optional<bool> decision = DecideBranchCondition(condition)) {
       __ Goto(*decision ? if_true : if_false);
       return OpIndex::Invalid();
     }
+
+    // Try to simplify the Branch's condition (eg, `if (x == 0) A else B` can
+    // become `if (x) B else A`).
     bool negated = false;
     if (base::Optional<OpIndex> new_condition =
             ReduceBranchCondition(condition, &negated)) {
@@ -1530,9 +1536,9 @@ class MachineOptimizationReducer : public Next {
       }
 
       return __ ReduceBranch(new_condition.value(), if_true, if_false, hint);
-    } else {
-      return Next::ReduceBranch(condition, if_true, if_false, hint);
     }
+
+    goto no_change;
   }
 
   OpIndex REDUCE(DeoptimizeIf)(OpIndex condition, OpIndex frame_state,
@@ -1580,6 +1586,117 @@ class MachineOptimizationReducer : public Next {
     } else {
       goto no_change;
     }
+  }
+
+  OpIndex REDUCE(Select)(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
+                         RegisterRepresentation rep, BranchHint hint,
+                         SelectOp::Implementation implem) {
+    LABEL_BLOCK(no_change) {
+      return Next::ReduceSelect(cond, vtrue, vfalse, rep, hint, implem);
+    }
+    if (ShouldSkipOptimizationStep()) goto no_change;
+
+    // Try to remove the Select.
+    if (base::Optional<bool> decision = DecideBranchCondition(cond)) {
+      std::cout << "Select condition is static\n";
+      return *decision ? vtrue : vfalse;
+    }
+
+    // Select(0 < v ? v : 0 - v) => fabs(v)
+    if (const ComparisonOp* cmp = matcher.TryCast<ComparisonOp>(cond);
+        cmp &&
+        (cmp->kind == ComparisonOp::Kind::kSignedLessThan ||
+         cmp->kind == ComparisonOp::Kind::kSignedLessThanOrEqual) &&
+        matcher.MatchZero(cmp->left()) && cmp->right() == vtrue) {
+      if (const FloatBinopOp* binop = matcher.TryCast<FloatBinopOp>(vfalse);
+          binop && matcher.MatchZero(binop->left()) &&
+          binop->right() == vtrue) {
+        std::cout << "Select computes Abs\n";
+        return __ FloatAbs(vtrue, FloatRepresentation(rep));
+      }
+    }
+
+    goto no_change;
+  }
+
+  OpIndex REDUCE(Phi)(base::Vector<const OpIndex> inputs,
+                      RegisterRepresentation rep) {
+    LABEL_BLOCK(no_change) { return Next::ReducePhi(inputs, rep); }
+    if (ShouldSkipOptimizationStep()) goto no_change;
+
+    if (inputs.size() != 2) goto no_change;
+
+    // (0 < v) ? v : 0 - v => fabs(v)
+    if (Block * diamond_start, *diamond_true, *diamond_false;
+        matcher.MatchSmallDiamond(__ current_block(), &diamond_start,
+                                  &diamond_true, &diamond_false)) {
+      OpIndex true_input = inputs[0], false_input = inputs[1];
+      if (__ current_block()->LastPredecessor() != diamond_false) {
+        // The predecessors of the current block are in swapped order compared
+        // to the successors of {diamond_start}. We thus swap {true_input} and
+        // {false_input}.
+        DCHECK_EQ(__ current_block()->LastPredecessor(), diamond_true);
+        DCHECK_EQ(
+            __ current_block()->LastPredecessor()->NeighboringPredecessor(),
+            diamond_false);
+        std::swap(true_input, false_input);
+      }
+
+      const BranchOp& branch = diamond_start->LastOperation(__ output_graph())
+                                   .template Cast<BranchOp>();
+      const ComparisonOp* cmp =
+          __ Get(branch.condition()).template TryCast<ComparisonOp>();
+      if (!cmp) goto no_change;
+
+      if (!matcher.MatchZero(cmp->left())) goto no_change;
+      if (cmp->right() != true_input) goto no_change;
+
+      if (cmp->rep.IsFloat()) {
+        DCHECK(cmp->kind == ComparisonOp::Kind::kSignedLessThan ||
+               cmp->kind == ComparisonOp::Kind::kSignedLessThanOrEqual);
+        if (const FloatBinopOp* binop =
+                __ Get(false_input).template TryCast<FloatBinopOp>();
+            binop && binop->rep == rep &&
+            binop->kind == FloatBinopOp::Kind::kSub &&
+            matcher.MatchZero(binop->left()) &&
+            binop->right() == cmp->right()) {
+          std::cout << "Diamong computs fabs\n";
+          return __ FloatAbs(cmp->right(), FloatRepresentation(rep));
+        }
+      } else if (cmp->rep.IsWord()) {
+        if (const WordBinopOp* binop =
+                __ Get(false_input).template TryCast<WordBinopOp>();
+            binop && binop->rep == rep &&
+            binop->kind == WordBinopOp::Kind::kSub &&
+            matcher.MatchZero(binop->left()) &&
+            binop->right() == cmp->right()) {
+          std::cout << "Diamong computs abs\n";
+          if ((rep == RegisterRepresentation::Word64() &&
+               SupportedOperations::word64_select()) ||
+              (rep == RegisterRepresentation::Word32() &&
+               SupportedOperations::word32_select())) {
+            // Use a Cmove if available.
+            return __ Select(branch.condition(), true_input, false_input, rep,
+                             BranchHint::kNone,
+                             SelectOp::Implementation::kCMove);
+          } else {
+            // Generate absolute integer value.
+            //
+            //    let sign = input >> 31 in
+            //    (input ^ sign) - sign
+            OpIndex sign = __ ShiftRightArithmetic(
+                true_input, rep == RegisterRepresentation::Word32() ? 31 : 63,
+                WordRepresentation(rep));
+            return __ WordBinop(
+                __ WordBinop(true_input, sign, WordBinopOp::Kind::kBitwiseXor,
+                             WordRepresentation(rep)),
+                sign, WordBinopOp::Kind::kSub, WordRepresentation(rep));
+          }
+        }
+      }
+    }
+
+    goto no_change;
   }
 
   OpIndex REDUCE(StaticAssert)(OpIndex condition, const char* source) {
@@ -2089,6 +2206,24 @@ class MachineOptimizationReducer : public Next {
           reduced = true;
           condition = left;
           continue;
+        }
+      }
+      // Select(x, true, false) => x
+      if (OpIndex sel_cond, left, right;
+          matcher.MatchSelect(condition, &sel_cond, &left, &right)) {
+        auto left_val = DecideBranchCondition(left);
+        auto right_val = DecideBranchCondition(right);
+        if (left_val && right_val) {
+          if (*left_val == *right_val) {
+            // Select(x, v, v) => v
+            return __ Word32Constant(*left_val);
+          }
+          if (*left_val == false) {
+            // Select(x, false, true) => !x
+            *negated = !*negated;
+          }
+          condition = sel_cond;
+          reduced = true;
         }
       }
       break;
