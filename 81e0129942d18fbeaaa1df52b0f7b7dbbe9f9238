@@ -80,6 +80,30 @@
       },
       "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af92762_de02693a",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T08:44:20Z",
+      "side": 1,
+      "message": "ideally we would search through the implication hierarchy recursively yeah, but I see your point about performance (this is calculated once per process, but on a potentially hot path). Maybe you could keep this list, and add a DCHECK that walks the flags and double-checks that this list is complete?",
+      "parentUuid": "fa093406_95fa36c3",
+      "range": {
+        "startLine": 547,
+        "startChar": 13,
+        "endLine": 547,
+        "endChar": 21
+      },
+      "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
