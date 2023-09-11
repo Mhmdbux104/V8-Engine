@@ -104,6 +104,30 @@
       },
       "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52b01f4_6efc1aa1",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T08:47:14Z",
+      "side": 1,
+      "message": "Alternatively, it looks like it wouldn\u0027t be too hard to change `implied_by_` to be a Flag ptr, to make the implication chain faster to walk.",
+      "parentUuid": "2af92762_de02693a",
+      "range": {
+        "startLine": 547,
+        "startChar": 13,
+        "endLine": 547,
+        "endChar": 21
+      },
+      "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
