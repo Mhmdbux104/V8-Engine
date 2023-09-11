@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "885dc6a32defb032071a53adc15edd9da52b23d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d35d898_062a1c28",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-11T08:49:58Z",
+      "side": 1,
+      "message": "Pleaes factor the assignment out of the condition. This is hard to follow.",
+      "range": {
+        "startLine": 1017,
+        "startChar": 7,
+        "endLine": 1017,
+        "endChar": 37
+      },
+      "revId": "885dc6a32defb032071a53adc15edd9da52b23d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
