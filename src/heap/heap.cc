@@ -5470,7 +5470,9 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   }
 
   task_runner_ = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
-      reinterpret_cast<v8::Isolate*>(isolate()));
+      reinterpret_cast<v8::Isolate*>(isolate()), TaskPriority::kUserBlocking);
+  low_priority_task_runner_ = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+      reinterpret_cast<v8::Isolate*>(isolate()), TaskPriority::kUserVisible);
 
   collection_barrier_.reset(new CollectionBarrier(this, this->task_runner_));
 
@@ -5691,6 +5693,10 @@ void Heap::InitializeHashSeed() {
 
 std::shared_ptr<v8::TaskRunner> Heap::GetForegroundTaskRunner() const {
   return task_runner_;
+}
+
+std::shared_ptr<v8::TaskRunner> Heap::GetLowPriorityForegroundTaskRunner() const {
+  return low_priority_task_runner_;
 }
 
 // static
