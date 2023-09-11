@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d6c9fe_f9e90bd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-11T12:17:10Z",
+      "side": 1,
+      "message": "Small refactoring, mostly trivial changes outside of slots.h/slots-inl.h",
+      "revId": "bdd697182c3e26e5da2a5aeaa1116106da8dfc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
