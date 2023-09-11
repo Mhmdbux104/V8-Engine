@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead6d374_cef24b2e",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-11T08:24:09Z",
+      "side": 1,
+      "message": "I removed the entry. If it is ever an issue, we will notice when the DCHECK below triggers.",
+      "parentUuid": "00c03e5e_8f9942e5",
+      "range": {
+        "startLine": 51,
+        "startChar": 19,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "16b84ff915394b5449ed611085b97085672df89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08c7e773_3a946325",
@@ -122,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fac546c_9edd5ac3",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-11T08:24:09Z",
+      "side": 1,
+      "message": "I removed the entry. If it is ever an issue, we will notice when the DCHECK below triggers.",
+      "parentUuid": "08c7e773_3a946325",
+      "range": {
+        "startLine": 54,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "16b84ff915394b5449ed611085b97085672df89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbde8619_3ec32e2e",
@@ -135,6 +183,30 @@
       "writtenOn": "2023-09-08T12:03:45Z",
       "side": 1,
       "message": "When does this happen exactly? The only case I can think of is when loading an immutable value with a different type (because we currently don\u0027t insert truncations), is that it?",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 13
+      },
+      "revId": "16b84ff915394b5449ed611085b97085672df89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf635b13_2a458603",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-11T08:24:09Z",
+      "side": 1,
+      "message": "This happens when the same load happens in different blocks. There was actually a `SetNoNotify` missing here. Thanks",
+      "parentUuid": "cbde8619_3ec32e2e",
       "range": {
         "startLine": 481,
         "startChar": 6,
