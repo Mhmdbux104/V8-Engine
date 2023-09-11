@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97826d48_44c85bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1591872
+      },
+      "writtenOn": "2023-09-11T15:09:33Z",
+      "side": 1,
+      "message": "Err. I guess i did something wrong with rebase",
+      "revId": "afe43d00c58dc6888d0d412c205023fd73bba00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
