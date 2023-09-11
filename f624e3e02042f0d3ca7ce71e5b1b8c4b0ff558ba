@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7d06f8_60a69d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-11T15:46:39Z",
+      "side": 1,
+      "message": "PTAL again, I addressed your comment and also updated the opcode flags to kHasSideEffect. Without this the instruction scheduler could still reorder the two new opcodes with each other, which is of course wrong because it affects the result of the load.",
+      "revId": "f624e3e02042f0d3ca7ce71e5b1b8c4b0ff558ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
