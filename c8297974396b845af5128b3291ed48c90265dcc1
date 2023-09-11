@@ -39,6 +39,30 @@
       },
       "revId": "c8297974396b845af5128b3291ed48c90265dcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20aac7b1_832a8841",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1115863
+      },
+      "writtenOn": "2023-09-11T07:56:28Z",
+      "side": 1,
+      "message": "Yes. A client can return true even when there is no pause. https://chromium-review.googlesource.com/c/chromium/src/+/4820726/10/third_party/blink/renderer/core/inspector/main_thread_debugger.cc returns true when there is active DevTools inspector(s) that are not paused.",
+      "parentUuid": "70c10a25_6c05faa2",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 3
+      },
+      "revId": "c8297974396b845af5128b3291ed48c90265dcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
