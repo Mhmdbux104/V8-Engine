@@ -16,6 +16,24 @@
       "message": "Err. I guess i did something wrong with rebase",
       "revId": "afe43d00c58dc6888d0d412c205023fd73bba00d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "828d0e88_853e4d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-11T15:16:04Z",
+      "side": 1,
+      "message": "Looks like it, yes :)",
+      "parentUuid": "97826d48_44c85bf9",
+      "revId": "afe43d00c58dc6888d0d412c205023fd73bba00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
