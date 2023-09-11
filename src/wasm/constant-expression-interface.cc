@@ -331,7 +331,7 @@ void ConstantExpressionInterface::ArrayNewSegment(
             instance_, segment_imm.index, offset, length, rtt);
     if (IsSmi(*array_object)) {
       // A smi result stands for an error code.
-      error_ = static_cast<MessageTemplate>(array_object->ToSmi().value());
+      error_ = static_cast<MessageTemplate>(Smi::cast(*array_object).value());
     } else {
       result->runtime_value = WasmValue(array_object, result_type);
     }
@@ -348,8 +348,8 @@ void ConstantExpressionInterface::I31New(FullDecoder* decoder,
   // same as i31.get_s.
   intptr_t shifted =
       static_cast<intptr_t>(raw << (kSmiTagSize + kSmiShiftSize + 1)) >> 1;
-  result->runtime_value =
-      WasmValue(handle(Smi(shifted), isolate_), wasm::kWasmI31Ref.AsNonNull());
+  result->runtime_value = WasmValue(handle(Tagged<Smi>(shifted), isolate_),
+                                    wasm::kWasmI31Ref.AsNonNull());
 }
 
 void ConstantExpressionInterface::DoReturn(FullDecoder* decoder,

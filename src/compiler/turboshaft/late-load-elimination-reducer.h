@@ -413,7 +413,11 @@ class MemoryContentTable
     OpIndex value = store.value();
     uint8_t size = store.stored_rep.SizeInBytes();
 
-    Insert(base, index, offset, element_size_log2, size, value);
+    if (store.kind.is_immutable) {
+      InsertImmutable(base, index, offset, element_size_log2, size, value);
+    } else {
+      Insert(base, index, offset, element_size_log2, size, value);
+    }
   }
 
   void Insert(const LoadOp& load, OpIndex load_idx) {
@@ -423,7 +427,11 @@ class MemoryContentTable
     uint8_t element_size_log2 = index.valid() ? load.element_size_log2 : 0;
     uint8_t size = load.loaded_rep.SizeInBytes();
 
-    Insert(base, index, offset, element_size_log2, size, load_idx);
+    if (load.kind.is_immutable) {
+      InsertImmutable(base, index, offset, element_size_log2, size, load_idx);
+    } else {
+      Insert(base, index, offset, element_size_log2, size, load_idx);
+    }
   }
 
 #ifdef DEBUG
@@ -462,6 +470,24 @@ class MemoryContentTable
     Key key = NewKey({mem});
     all_keys_.insert({mem, key});
     Set(key, value);
+  }
+
+  void InsertImmutable(OpIndex base, OpIndex index, int32_t offset,
+                       uint8_t element_size_log2, uint8_t size, OpIndex value) {
+    DCHECK_EQ(base, ResolveBase(base));
+
+    MemoryAddress mem{base, index, offset, element_size_log2, size};
+    auto existing_key = all_keys_.find(mem);
+    if (existing_key != all_keys_.end()) {
+      SetNoNotify(existing_key->second, value);
+      return;
+    }
+
+    // Creating a new key.
+    Key key = NewKey({mem});
+    all_keys_.insert({mem, key});
+    // Call `SetNoNotify` to avoid calls to `OnNewKey` and `OnValueChanged`.
+    SetNoNotify(key, value);
   }
 
   void InvalidateAtOffset(int32_t offset, OpIndex base) {
@@ -577,6 +603,9 @@ class LateLoadEliminationAnalyzer {
                               JSHeapBroker* broker)
       : graph_(graph),
         broker_(broker),
+#if V8_ENABLE_WEBASSEMBLY
+        is_wasm_(PipelineData::Get().is_wasm()),
+#endif
         replacements_(graph.op_id_count(), phase_zone),
         non_aliasing_objects_(graph, phase_zone),
         object_maps_(graph, phase_zone),
@@ -584,7 +613,8 @@ class LateLoadEliminationAnalyzer {
         block_to_snapshot_mapping_(graph.block_count(), phase_zone),
         predecessor_alias_snapshots_(phase_zone),
         predecessor_maps_snapshots_(phase_zone),
-        predecessor_memory_snapshots_(phase_zone) {}
+        predecessor_memory_snapshots_(phase_zone) {
+  }
 
   void Run() {
     bool compute_start_snapshot = true;
@@ -670,6 +700,10 @@ class LateLoadEliminationAnalyzer {
 
   Graph& graph_;
   JSHeapBroker* broker_;
+
+#if V8_ENABLE_WEBASSEMBLY
+  bool is_wasm_;
+#endif
 
   FixedSidetable<OpIndex> replacements_;
 

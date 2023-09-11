@@ -338,7 +338,7 @@ inline bool ClobberedBy(RegList written_registers, Handle<Object> handle) {
 inline bool ClobberedBy(RegList written_registers, Tagged<Smi> smi) {
   return false;
 }
-inline bool ClobberedBy(RegList written_registers, TaggedIndex index) {
+inline bool ClobberedBy(RegList written_registers, Tagged<TaggedIndex> index) {
   return false;
 }
 inline bool ClobberedBy(RegList written_registers, int32_t imm) {
@@ -365,7 +365,8 @@ inline bool ClobberedBy(DoubleRegList written_registers,
 inline bool ClobberedBy(DoubleRegList written_registers, Tagged<Smi> smi) {
   return false;
 }
-inline bool ClobberedBy(DoubleRegList written_registers, TaggedIndex index) {
+inline bool ClobberedBy(DoubleRegList written_registers,
+                        Tagged<TaggedIndex> index) {
   return false;
 }
 inline bool ClobberedBy(DoubleRegList written_registers, int32_t imm) {
@@ -396,7 +397,7 @@ inline bool MachineTypeMatches(MachineType type, Handle<HeapObject> handle) {
 inline bool MachineTypeMatches(MachineType type, Tagged<Smi> smi) {
   return type.IsTagged() && !type.IsTaggedPointer();
 }
-inline bool MachineTypeMatches(MachineType type, TaggedIndex index) {
+inline bool MachineTypeMatches(MachineType type, Tagged<TaggedIndex> index) {
   // TaggedIndex doesn't have a separate type, so check for the same type as for
   // Smis.
   return type.IsTagged() && !type.IsTaggedPointer();
@@ -716,11 +717,10 @@ inline void MaglevAssembler::SmiTagUint32AndJumpIfFail(
 
 inline void MaglevAssembler::SmiTagUint32AndJumpIfSuccess(
     Register dst, Register src, Label* success, Label::Distance distance) {
-  // Perform an unsigned comparison against Smi::kMaxValue.
-  CompareInt32AndJumpIf(src, Smi::kMaxValue, kUnsignedLessThanEqual, success,
-                        distance);
-  SmiTagInt32AndSetFlags(dst, src);
-  Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+  Label fail;
+  SmiTagUint32AndJumpIfFail(dst, src, &fail, Label::Distance::kNear);
+  Jump(success, distance);
+  bind(&fail);
 }
 
 inline void MaglevAssembler::SmiTagUint32AndJumpIfSuccess(
@@ -740,6 +740,18 @@ inline void MaglevAssembler::UncheckedSmiTagUint32(Register dst, Register src) {
 
 inline void MaglevAssembler::UncheckedSmiTagUint32(Register reg) {
   UncheckedSmiTagUint32(reg, reg);
+}
+
+inline void MaglevAssembler::SmiAddConstant(Register reg, int value,
+                                            Label* fail,
+                                            Label::Distance distance) {
+  return SmiAddConstant(reg, reg, value, fail, distance);
+}
+
+inline void MaglevAssembler::SmiSubConstant(Register reg, int value,
+                                            Label* fail,
+                                            Label::Distance distance) {
+  return SmiSubConstant(reg, reg, value, fail, distance);
 }
 
 inline void MaglevAssembler::StringLength(Register result, Register string) {

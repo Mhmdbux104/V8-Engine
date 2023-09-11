@@ -22,12 +22,12 @@ class DeoptimizationLiteralArray : public WeakFixedArray {
  public:
   // Getters for literals. These include runtime checks that the pointer was not
   // cleared, if the literal was held weakly.
-  inline Object get(int index) const;
-  inline Object get(PtrComprCageBase cage_base, int index) const;
+  inline Tagged<Object> get(int index) const;
+  inline Tagged<Object> get(PtrComprCageBase cage_base, int index) const;
 
   // Setter for literals. This will set the object as strong or weak depending
   // on InstructionStream::IsWeakObjectInOptimizedCode.
-  inline void set(int index, Object value);
+  inline void set(int index, Tagged<Object> value);
 
   DECL_CAST(DeoptimizationLiteralArray)
 
@@ -62,8 +62,9 @@ class DeoptimizationFrameTranslation : public ByteArray {
 #endif  // V8_USE_ZLIB
 
 #ifdef ENABLE_DISASSEMBLER
-  void PrintFrameTranslation(std::ostream& os, int index,
-                             DeoptimizationLiteralArray literal_array) const;
+  void PrintFrameTranslation(
+      std::ostream& os, int index,
+      Tagged<DeoptimizationLiteralArray> literal_array) const;
 #endif
 
   OBJECT_CONSTRUCTORS(DeoptimizationFrameTranslation, ByteArray);
@@ -71,7 +72,7 @@ class DeoptimizationFrameTranslation : public ByteArray {
 
 class DeoptimizationFrameTranslation::Iterator {
  public:
-  Iterator(DeoptimizationFrameTranslation buffer, int index);
+  Iterator(Tagged<DeoptimizationFrameTranslation> buffer, int index);
 
   int32_t NextOperand();
 
@@ -96,7 +97,7 @@ class DeoptimizationFrameTranslation::Iterator {
   void SkipOpcodeAndItsOperandsAtPreviousIndex();
 
   std::vector<int32_t> uncompressed_contents_;
-  DeoptimizationFrameTranslation buffer_;
+  Tagged<DeoptimizationFrameTranslation> buffer_;
   int index_;
 
   // This decrementing counter indicates how many more times to read operations
@@ -150,17 +151,18 @@ class DeoptimizationData : public FixedArray {
   inline type name() const;                \
   inline void Set##name(type value);
 
-  DECL_ELEMENT_ACCESSORS(FrameTranslation, DeoptimizationFrameTranslation)
-  DECL_ELEMENT_ACCESSORS(InlinedFunctionCount, Smi)
-  DECL_ELEMENT_ACCESSORS(LiteralArray, DeoptimizationLiteralArray)
-  DECL_ELEMENT_ACCESSORS(OsrBytecodeOffset, Smi)
-  DECL_ELEMENT_ACCESSORS(OsrPcOffset, Smi)
-  DECL_ELEMENT_ACCESSORS(OptimizationId, Smi)
-  DECL_ELEMENT_ACCESSORS(SharedFunctionInfo, Object)
-  DECL_ELEMENT_ACCESSORS(InliningPositions, PodArray<InliningPosition>)
-  DECL_ELEMENT_ACCESSORS(DeoptExitStart, Smi)
-  DECL_ELEMENT_ACCESSORS(EagerDeoptCount, Smi)
-  DECL_ELEMENT_ACCESSORS(LazyDeoptCount, Smi)
+  DECL_ELEMENT_ACCESSORS(FrameTranslation,
+                         Tagged<DeoptimizationFrameTranslation>)
+  DECL_ELEMENT_ACCESSORS(InlinedFunctionCount, Tagged<Smi>)
+  DECL_ELEMENT_ACCESSORS(LiteralArray, Tagged<DeoptimizationLiteralArray>)
+  DECL_ELEMENT_ACCESSORS(OsrBytecodeOffset, Tagged<Smi>)
+  DECL_ELEMENT_ACCESSORS(OsrPcOffset, Tagged<Smi>)
+  DECL_ELEMENT_ACCESSORS(OptimizationId, Tagged<Smi>)
+  DECL_ELEMENT_ACCESSORS(SharedFunctionInfo, Tagged<Object>)
+  DECL_ELEMENT_ACCESSORS(InliningPositions, Tagged<PodArray<InliningPosition>>)
+  DECL_ELEMENT_ACCESSORS(DeoptExitStart, Tagged<Smi>)
+  DECL_ELEMENT_ACCESSORS(EagerDeoptCount, Tagged<Smi>)
+  DECL_ELEMENT_ACCESSORS(LazyDeoptCount, Tagged<Smi>)
 
 #undef DECL_ELEMENT_ACCESSORS
 
@@ -169,11 +171,11 @@ class DeoptimizationData : public FixedArray {
   inline type name(int i) const;         \
   inline void Set##name(int i, type value);
 
-  DECL_ENTRY_ACCESSORS(BytecodeOffsetRaw, Smi)
-  DECL_ENTRY_ACCESSORS(TranslationIndex, Smi)
-  DECL_ENTRY_ACCESSORS(Pc, Smi)
+  DECL_ENTRY_ACCESSORS(BytecodeOffsetRaw, Tagged<Smi>)
+  DECL_ENTRY_ACCESSORS(TranslationIndex, Tagged<Smi>)
+  DECL_ENTRY_ACCESSORS(Pc, Tagged<Smi>)
 #ifdef DEBUG
-  DECL_ENTRY_ACCESSORS(NodeId, Smi)
+  DECL_ENTRY_ACCESSORS(NodeId, Tagged<Smi>)
 #endif  // DEBUG
 
 #undef DECL_ENTRY_ACCESSORS
@@ -193,7 +195,7 @@ class DeoptimizationData : public FixedArray {
 
   // Returns the inlined function at the given position in LiteralArray, or the
   // outer function if index == kNotInlinedIndex.
-  class SharedFunctionInfo GetInlinedFunction(int index);
+  Tagged<class SharedFunctionInfo> GetInlinedFunction(int index);
 
   // Allocates a DeoptimizationData.
   static Handle<DeoptimizationData> New(Isolate* isolate, int deopt_entry_count,

@@ -305,8 +305,9 @@ class UpdateTypedSlotHelper {
                                             Address addr, Callback callback);
 
   // Returns the HeapObject referenced by the given typed slot entry.
-  inline static HeapObject GetTargetObject(Heap* heap, SlotType slot_type,
-                                           Address addr);
+  inline static Tagged<HeapObject> GetTargetObject(Heap* heap,
+                                                   SlotType slot_type,
+                                                   Address addr);
 
  private:
   // Updates a code entry slot using an untyped slot callback.
@@ -314,8 +315,9 @@ class UpdateTypedSlotHelper {
   template <typename Callback>
   static SlotCallbackResult UpdateCodeEntry(Address entry_address,
                                             Callback callback) {
-    InstructionStream code = InstructionStream::FromEntryAddress(entry_address);
-    InstructionStream old_code = code;
+    Tagged<InstructionStream> code =
+        InstructionStream::FromEntryAddress(entry_address);
+    Tagged<InstructionStream> old_code = code;
     SlotCallbackResult result = callback(FullMaybeObjectSlot(&code));
     DCHECK(!HasWeakHeapObjectTag(code));
     if (code != old_code) {
@@ -327,12 +329,12 @@ class UpdateTypedSlotHelper {
   // Updates a code target slot using an untyped slot callback.
   // The callback accepts FullMaybeObjectSlot and returns SlotCallbackResult.
   template <typename Callback>
-  static SlotCallbackResult UpdateCodeTarget(RelocInfo* rinfo,
+  static SlotCallbackResult UpdateCodeTarget(WritableRelocInfo* rinfo,
                                              Callback callback) {
     DCHECK(RelocInfo::IsCodeTargetMode(rinfo->rmode()));
-    InstructionStream old_target =
+    Tagged<InstructionStream> old_target =
         InstructionStream::FromTargetAddress(rinfo->target_address());
-    InstructionStream new_target = old_target;
+    Tagged<InstructionStream> new_target = old_target;
     SlotCallbackResult result = callback(FullMaybeObjectSlot(&new_target));
     DCHECK(!HasWeakHeapObjectTag(new_target));
     if (new_target != old_target) {
@@ -345,11 +347,12 @@ class UpdateTypedSlotHelper {
   // Updates an embedded pointer slot using an untyped slot callback.
   // The callback accepts FullMaybeObjectSlot and returns SlotCallbackResult.
   template <typename Callback>
-  static SlotCallbackResult UpdateEmbeddedPointer(Heap* heap, RelocInfo* rinfo,
+  static SlotCallbackResult UpdateEmbeddedPointer(Heap* heap,
+                                                  WritableRelocInfo* rinfo,
                                                   Callback callback) {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
-    HeapObject old_target = rinfo->target_object(heap->isolate());
-    HeapObject new_target = old_target;
+    Tagged<HeapObject> old_target = rinfo->target_object(heap->isolate());
+    Tagged<HeapObject> new_target = old_target;
     SlotCallbackResult result = callback(FullMaybeObjectSlot(&new_target));
     DCHECK(!HasWeakHeapObjectTag(new_target));
     if (new_target != old_target) {

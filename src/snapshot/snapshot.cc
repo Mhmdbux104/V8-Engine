@@ -172,10 +172,6 @@ bool Snapshot::VersionIsValid(const v8::StartupData* data) {
 
 bool Snapshot::Initialize(Isolate* isolate) {
   if (!isolate->snapshot_available()) return false;
-  TRACE_EVENT0("v8", "V8.DeserializeIsolate");
-  RCS_SCOPE(isolate, RuntimeCallCounterId::kDeserializeIsolate);
-  base::ElapsedTimer timer;
-  if (v8_flags.profile_deserialization) timer.Start();
 
   const v8::StartupData* blob = isolate->snapshot_blob();
   SnapshotImpl::CheckVersion(blob);
@@ -196,25 +192,15 @@ bool Snapshot::Initialize(Isolate* isolate) {
   SnapshotData shared_heap_snapshot_data(
       MaybeDecompress(isolate, shared_heap_data));
 
-  bool success = isolate->InitWithSnapshot(
+  return isolate->InitWithSnapshot(
       &startup_snapshot_data, &read_only_snapshot_data,
       &shared_heap_snapshot_data, ExtractRehashability(blob));
-  if (v8_flags.profile_deserialization) {
-    double ms = timer.Elapsed().InMillisecondsF();
-    int bytes = startup_data.length();
-    PrintF("[Deserializing isolate (%d bytes) took %0.3f ms]\n", bytes, ms);
-  }
-  return success;
 }
 
 MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
     Isolate* isolate, Handle<JSGlobalProxy> global_proxy, size_t context_index,
     v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer) {
   if (!isolate->snapshot_available()) return Handle<Context>();
-  TRACE_EVENT0("v8", "V8.DeserializeContext");
-  RCS_SCOPE(isolate, RuntimeCallCounterId::kDeserializeContext);
-  base::ElapsedTimer timer;
-  if (v8_flags.profile_deserialization) timer.Start();
 
   const v8::StartupData* blob = isolate->snapshot_blob();
   bool can_rehash = ExtractRehashability(blob);
@@ -222,20 +208,9 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
       blob, static_cast<uint32_t>(context_index));
   SnapshotData snapshot_data(MaybeDecompress(isolate, context_data));
 
-  MaybeHandle<Context> maybe_result = ContextDeserializer::DeserializeContext(
-      isolate, &snapshot_data, can_rehash, global_proxy,
+  return ContextDeserializer::DeserializeContext(
+      isolate, &snapshot_data, context_index, can_rehash, global_proxy,
       embedder_fields_deserializer);
-
-  Handle<Context> result;
-  if (!maybe_result.ToHandle(&result)) return MaybeHandle<Context>();
-
-  if (v8_flags.profile_deserialization) {
-    double ms = timer.Elapsed().InMillisecondsF();
-    int bytes = context_data.length();
-    PrintF("[Deserializing context #%zu (%d bytes) took %0.3f ms]\n",
-           context_index, bytes, ms);
-  }
-  return result;
 }
 
 // static
@@ -249,9 +224,11 @@ void Snapshot::ClearReconstructableDataForSerialization(
     std::vector<i::Handle<i::SharedFunctionInfo>> sfis_to_clear;
     {
       i::HeapObjectIterator it(isolate->heap());
-      for (i::HeapObject o = it.Next(); !o.is_null(); o = it.Next()) {
+      for (i::Tagged<i::HeapObject> o = it.Next(); !o.is_null();
+           o = it.Next()) {
         if (clear_recompilable_data && IsSharedFunctionInfo(o, cage_base)) {
-          i::SharedFunctionInfo shared = i::SharedFunctionInfo::cast(o);
+          i::Tagged<i::SharedFunctionInfo> shared =
+              i::SharedFunctionInfo::cast(o);
           if (IsScript(shared->script(cage_base), cage_base) &&
               Script::cast(shared->script(cage_base))->type() ==
                   Script::Type::kExtension) {
@@ -261,7 +238,7 @@ void Snapshot::ClearReconstructableDataForSerialization(
             sfis_to_clear.emplace_back(shared, isolate);
           }
         } else if (IsJSRegExp(o, cage_base)) {
-          i::JSRegExp regexp = i::JSRegExp::cast(o);
+          i::Tagged<i::JSRegExp> regexp = i::JSRegExp::cast(o);
           if (regexp->HasCompiledCode()) {
             regexp->DiscardCompiledCodeForSerialization();
           }
@@ -287,41 +264,44 @@ void Snapshot::ClearReconstructableDataForSerialization(
   }
 
   // Clear JSFunctions.
+  {
+    i::HeapObjectIterator it(isolate->heap());
+    for (i::Tagged<i::HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
+      if (!IsJSFunction(o, cage_base)) continue;
 
-  i::HeapObjectIterator it(isolate->heap());
-  for (i::HeapObject o = it.Next(); !o.is_null(); o = it.Next()) {
-    if (!IsJSFunction(o, cage_base)) continue;
+      i::Tagged<i::JSFunction> fun = i::JSFunction::cast(o);
+      fun->CompleteInobjectSlackTrackingIfActive();
 
-    i::JSFunction fun = i::JSFunction::cast(o);
-    fun->CompleteInobjectSlackTrackingIfActive();
+      i::Tagged<i::SharedFunctionInfo> shared = fun->shared();
+      if (IsScript(shared->script(cage_base), cage_base) &&
+          Script::cast(shared->script(cage_base))->type() ==
+              Script::Type::kExtension) {
+        continue;  // Don't clear extensions, they cannot be recompiled.
+      }
 
-    i::SharedFunctionInfo shared = fun->shared();
-    if (IsScript(shared->script(cage_base), cage_base) &&
-        Script::cast(shared->script(cage_base))->type() ==
-            Script::Type::kExtension) {
-      continue;  // Don't clear extensions, they cannot be recompiled.
-    }
-
-    // Also, clear out feedback vectors and recompilable code.
-    if (fun->CanDiscardCompiled()) {
-      fun->set_code(*BUILTIN_CODE(isolate, CompileLazy));
-    }
-    if (!IsUndefined(fun->raw_feedback_cell(cage_base)->value(cage_base))) {
-      fun->raw_feedback_cell(cage_base)->set_value(
-          i::ReadOnlyRoots(isolate).undefined_value());
-    }
+      // Also, clear out feedback vectors and recompilable code.
+      if (fun->CanDiscardCompiled()) {
+        fun->set_code(*BUILTIN_CODE(isolate, CompileLazy));
+      }
+      if (!IsUndefined(fun->raw_feedback_cell(cage_base)->value(cage_base))) {
+        fun->raw_feedback_cell(cage_base)->set_value(
+            i::ReadOnlyRoots(isolate).undefined_value());
+      }
 #ifdef DEBUG
-    if (clear_recompilable_data) {
+      if (clear_recompilable_data) {
 #if V8_ENABLE_WEBASSEMBLY
-      DCHECK(fun->shared()->HasWasmExportedFunctionData() ||
-             fun->shared()->HasBuiltinId() || fun->shared()->IsApiFunction() ||
-             fun->shared()->HasUncompiledDataWithoutPreparseData());
+        DCHECK(fun->shared()->HasWasmExportedFunctionData() ||
+               fun->shared()->HasBuiltinId() ||
+               fun->shared()->IsApiFunction() ||
+               fun->shared()->HasUncompiledDataWithoutPreparseData());
 #else
-      DCHECK(fun.shared().HasBuiltinId() || fun.shared().IsApiFunction() ||
-             fun.shared().HasUncompiledDataWithoutPreparseData());
+        DCHECK(fun->shared()->HasBuiltinId() ||
+               fun->shared()->IsApiFunction() ||
+               fun->shared()->HasUncompiledDataWithoutPreparseData());
 #endif  // V8_ENABLE_WEBASSEMBLY
-    }
+      }
 #endif  // DEBUG
+    }
   }
 
   // PendingOptimizeTable also contains BytecodeArray, we need to clear the
@@ -329,6 +309,30 @@ void Snapshot::ClearReconstructableDataForSerialization(
   ReadOnlyRoots roots(isolate);
   isolate->heap()->SetFunctionsMarkedForManualOptimization(
       roots.undefined_value());
+
+#if V8_ENABLE_WEBASSEMBLY
+  {
+    // Check if there are any asm.js / wasm functions on the heap.
+    // These cannot be serialized due to restrictions with the js-to-wasm
+    // wrapper. A tiered-up wrapper would have to be replaced with a generic
+    // wrapper which isn't supported. For asm.js there also isn't any support
+    // for the generic wrapper at all.
+    i::HeapObjectIterator it(isolate->heap(),
+                             HeapObjectIterator::kFilterUnreachable);
+    for (i::Tagged<i::HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
+      if (IsJSFunction(o)) {
+        i::Tagged<i::JSFunction> fun = i::JSFunction::cast(o);
+        if (fun->shared()->HasAsmWasmData()) {
+          FATAL("asm.js functions are not supported in snapshots");
+        }
+        if (fun->shared()->HasWasmExportedFunctionData()) {
+          FATAL(
+              "Exported WebAssembly functions are not supported in snapshots");
+        }
+      }
+    }
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
 }
 
 // static
@@ -354,7 +358,7 @@ void Snapshot::SerializeDeserializeAndVerifyForTesting(
         ((isolate->has_shared_space() || ReadOnlyHeap::IsReadOnlySpaceShared())
              ? Snapshot::kReconstructReadOnlyAndSharedObjectCachesForTesting
              : 0));
-    std::vector<Context> contexts{*default_context};
+    std::vector<Tagged<Context>> contexts{*default_context};
     std::vector<SerializeInternalFieldsCallback> callbacks{{}};
     serialized_data = Snapshot::Create(isolate, &contexts, callbacks,
                                        safepoint_scope, no_gc, flags);
@@ -397,7 +401,7 @@ void Snapshot::SerializeDeserializeAndVerifyForTesting(
 
 // static
 v8::StartupData Snapshot::Create(
-    Isolate* isolate, std::vector<Context>* contexts,
+    Isolate* isolate, std::vector<Tagged<Context>>* contexts,
     const std::vector<SerializeInternalFieldsCallback>&
         embedder_fields_serializers,
     const SafepointScope& safepoint_scope,
@@ -908,7 +912,7 @@ size_t SnapshotCreatorImpl::AddData(Handle<NativeContext> context,
   DCHECK_NE(object, kNullAddress);
   DCHECK(!created());
   HandleScope scope(isolate_);
-  Handle<Object> obj(Object(object), isolate_);
+  Handle<Object> obj(Tagged<Object>(object), isolate_);
   Handle<ArrayList> list;
   if (!IsArrayList(context->serialized_objects())) {
     list = ArrayList::New(isolate_, 1);
@@ -926,7 +930,7 @@ size_t SnapshotCreatorImpl::AddData(Address object) {
   DCHECK_NE(object, kNullAddress);
   DCHECK(!created());
   HandleScope scope(isolate_);
-  Handle<Object> obj(Object(object), isolate_);
+  Handle<Object> obj(Tagged<Object>(object), isolate_);
   Handle<ArrayList> list;
   if (!IsArrayList(isolate_->heap()->serialized_objects())) {
     list = ArrayList::New(isolate_, 1);
@@ -1012,8 +1016,16 @@ StartupData SnapshotCreatorImpl::CreateBlob(
 
   // If we don't do this then we end up with a stray root pointing at the
   // context even after we have disposed of the context.
-  isolate_->heap()->CollectAllAvailableGarbage(
-      GarbageCollectionReason::kSnapshotCreator);
+  {
+    // Note that we need to run a garbage collection without stack at this
+    // point, so that all dead objects are reclaimed. This is required to avoid
+    // conservative stack scanning and guarantee deterministic behaviour.
+    EmbedderStackStateScope stack_scope(
+        isolate_->heap(), EmbedderStackStateScope::kExplicitInvocation,
+        StackState::kNoHeapPointers);
+    isolate_->heap()->CollectAllAvailableGarbage(
+        GarbageCollectionReason::kSnapshotCreator);
+  }
   {
     HandleScope scope(isolate_);
     isolate_->heap()->CompactWeakArrayLists();
@@ -1037,7 +1049,7 @@ StartupData SnapshotCreatorImpl::CreateBlob(
     // serialization. Objects can be promoted if a) they are themselves
     // immutable-after-deserialization and b) all objects in the transitive
     // object graph also satisfy condition a).
-    ReadOnlyPromotion::Promote(isolate_, safepoint_scope);
+    ReadOnlyPromotion::Promote(isolate_, safepoint_scope, no_gc_from_here_on);
     // When creating the snapshot from scratch, we are responsible for sealing
     // the RO heap here. Note we cannot delegate the responsibility e.g. to
     // Isolate::Init since it should still be possible to allocate into RO
@@ -1053,7 +1065,7 @@ StartupData SnapshotCreatorImpl::CreateBlob(
   // Note these contexts may be dead after calling Clear(), but will not be
   // collected until serialization completes and the DisallowGarbageCollection
   // scope above goes out of scope.
-  std::vector<Context> raw_contexts;
+  std::vector<Tagged<Context>> raw_contexts;
   raw_contexts.reserve(num_contexts);
   {
     HandleScope scope(isolate_);

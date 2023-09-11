@@ -10,6 +10,7 @@
 #include "src/compiler/machine-operator.h"
 #include "src/compiler/node-observer.h"
 #include "src/compiler/opcodes.h"
+#include "src/compiler/operator.h"
 #include "src/compiler/verifier.h"
 #include "src/execution/isolate-inl.h"
 #include "src/wasm/simd-shuffle.h"
@@ -118,7 +119,13 @@ namespace {
   V(F64x2Pmax, F64x4Pmax)                   \
   V(F32x4SConvertI32x4, F32x8SConvertI32x8) \
   V(F32x4UConvertI32x4, F32x8UConvertI32x8) \
-  V(I32x4UConvertF32x4, I32x8UConvertF32x8)
+  V(I32x4UConvertF32x4, I32x8UConvertF32x8) \
+  V(S128And, S256And)                       \
+  V(S128Or, S256Or)                         \
+  V(S128Xor, S256Xor)                       \
+  V(S128Not, S256Not)                       \
+  V(S128Select, S256Select)                 \
+  V(S128AndNot, S256AndNot)
 
 #define SIMD_SHIFT_OP(V)   \
   V(I64x2Shl, I64x4Shl)    \
@@ -265,22 +272,20 @@ bool IsSplat(const T& node_group) {
   return true;
 }
 
-// Returns true if all of the nodes in node_group have the same type.
-bool AllSameOperator(const ZoneVector<Node*>& node_group) {
-  // Two S128Const operators are equal only if they have same immediates,
-  // the revec algorithm can pack S128Const nodes with different immediates,
-  // so if all the nodes have S128Const opcode, ignore the immediates comparison
-  // and just return true.
-  bool all_consts = std::all_of(
-      node_group.cbegin(), node_group.cend(),
-      [](Node* node) { return node->opcode() == IrOpcode::kS128Const; });
-  if (all_consts) {
-    return true;
-  }
+// Some kinds of node (shuffle, s128const) will have different operator
+// instances even if they have the same properties, we can't simply compare the
+// operator's address. We should compare their opcode and properties.
+V8_INLINE static bool OperatorCanBePacked(const Operator* lhs,
+                                          const Operator* rhs) {
+  return lhs->opcode() == rhs->opcode() &&
+         lhs->properties() == rhs->properties();
+}
 
+// Returns true if all of the nodes in node_group have the same type.
+bool AllPackableOperator(const ZoneVector<Node*>& node_group) {
   auto op = node_group[0]->op();
   for (ZoneVector<Node*>::size_type i = 1; i < node_group.size(); i++) {
-    if (node_group[i]->op() != op) {
+    if (!OperatorCanBePacked(node_group[i]->op(), op)) {
       return false;
     }
   }
@@ -342,12 +347,14 @@ class EffectChainIterator {
     return node_;
   }
 
-  Node* Prev() { return prev_; }
+  Node* Prev() {
+    DCHECK_NE(prev_, nullptr);
+    return prev_;
+  }
 
   Node* Next() { return EffectInputOf(node_); }
 
   void Set(Node* node) {
-    DCHECK_NOT_NULL(prev_);
     node_ = node;
     prev_ = nullptr;
   }
@@ -364,24 +371,11 @@ class EffectChainIterator {
   Node* prev_;
 };
 
-void ReplaceEffectInput(Node* target, Node* value) {
-  DCHECK(IsSupportedLoad(target));
-  DCHECK(IsSupportedLoad(value));
-  target->ReplaceInput(2, value);
-}
-
-void Swap(EffectChainIterator& dest, EffectChainIterator& src) {
-  DCHECK_NE(dest.Prev(), nullptr);
-  DCHECK_NE(src.Prev(), nullptr);
-  ReplaceEffectInput(dest.Prev(), *src);
-  ReplaceEffectInput(src.Prev(), *dest);
-  Node* temp = dest.Next();
-  ReplaceEffectInput(*dest, src.Next());
-  ReplaceEffectInput(*src, temp);
-
-  temp = *dest;
-  dest.Set(*src);
-  src.Set(temp);
+void InsertAfter(EffectChainIterator& dest, EffectChainIterator& src) {
+  Node* dest_next = dest.Next();
+  NodeProperties::ReplaceEffectInput(src.Prev(), src.Next());
+  NodeProperties::ReplaceEffectInput(*dest, *src);
+  NodeProperties::ReplaceEffectInput(*src, dest_next);
 }
 
 }  // anonymous namespace
@@ -434,7 +428,7 @@ bool SLPTree::CanBePacked(const ZoneVector<Node*>& node_group) {
       return false;
     }
   }
-  if (!AllSameOperator(node_group)) {
+  if (!AllPackableOperator(node_group)) {
     TRACE(
         "%s(#%d, #%d) have different op, and are not sign extension operator\n",
         node_group[0]->op()->mnemonic(), node_group[0]->id(),
@@ -543,10 +537,12 @@ void SLPTree::TryReduceLoadChain(const ZoneVector<Node*>& loads) {
     while (SameBasicBlock(*it, load) && IsSupportedLoad(*it)) {
       if (std::find(loads.begin(), loads.end(), *it) != loads.end()) {
         visited.insert(*it);
-        dest.Advance();
-        if (*dest != *it) {
-          Swap(dest, it);
+        if (dest.Next() != *it) {
+          Node* prev = it.Prev();
+          InsertAfter(dest, it);
+          it.Set(prev);
         }
+        dest.Advance();
       }
       it.Advance();
     }
@@ -561,6 +557,11 @@ bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
         node_group[1]->op()->mnemonic());
 
   TryReduceLoadChain(node_group);
+  // We only allows Loads that are connected by effect edges.
+  if (node_group[0] != node_group[1] &&
+      NodeProperties::GetEffectInput(node_group[0]) != node_group[1] &&
+      NodeProperties::GetEffectInput(node_group[1]) != node_group[0])
+    return false;
 
   std::stack<Node*> to_visit;
   std::unordered_set<Node*> visited;
@@ -641,7 +642,7 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
     return nullptr;
   }
 
-  DCHECK(AllConstant(node_group) || AllSameOperator(node_group) ||
+  DCHECK(AllConstant(node_group) || AllPackableOperator(node_group) ||
          MaybePackSignExtensionOp(node_group));
 
   // Check if this is a duplicate of another entry.
@@ -661,6 +662,11 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
     }
   }
 
+  if (node0->opcode() == IrOpcode::kS128Zero) {
+    PackNode* p = NewPackNode(node_group);
+    PopStack();
+    return p;
+  }
   if (node0->opcode() == IrOpcode::kS128Const) {
     PackNode* p = NewPackNode(node_group);
     PopStack();
@@ -778,9 +784,14 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
           PopStack();
           return NewPackNode(node_group);
         }
+        TRACE("Failed to match splat\n");
+        PopStack();
+        return nullptr;
+      } else {
+        PopStack();
+        return NewPackNodeAndRecurs(node_group, 0, value_in_count,
+                                    recursion_depth);
       }
-      TRACE("Failed due to Unsupported I8x16Shuffle.\n");
-      return nullptr;
     }
       // clang-format off
     SIMPLE_SIMD_OP(CASE) {
@@ -997,7 +1008,6 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
       inputs[input_count - 1] = NodeProperties::GetControlInput(node0);
       break;
     }
-
 #define SIMPLE_CASE(from, to)           \
   case IrOpcode::k##from:               \
     new_op = mcgraph_->machine()->to(); \
@@ -1036,42 +1046,78 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
       SIMD_SPLAT_OP(SPLAT_CASE)
 #undef SPLAT_CASE
 #undef SIMD_SPLAT_OP
-
     case IrOpcode::kI8x16Shuffle: {
-      DCHECK(IsSplat(pnode->Nodes()));
-      const uint8_t* shuffle = S128ImmediateParameterOf(node0->op()).data();
-      int index, offset;
+      // clang-format off
+      if (IsSplat(pnode->Nodes())) {
+        const uint8_t* shuffle = S128ImmediateParameterOf(node0->op()).data();
+        int index, offset;
 
-      // Match Splat and Revectorize to LoadSplat as AVX-256 does not support
-      // shuffling across 128-bit lane.
-      if (wasm::SimdShuffle::TryMatchSplat<4>(shuffle, &index)) {
-        new_op = mcgraph_->machine()->LoadTransform(
-            MemoryAccessKind::kProtected, LoadTransformation::kS256Load32Splat);
-        offset = index * 4;
-      } else if (wasm::SimdShuffle::TryMatchSplat<2>(shuffle, &index)) {
-        new_op = mcgraph_->machine()->LoadTransform(
-            MemoryAccessKind::kProtected, LoadTransformation::kS256Load64Splat);
-        offset = index * 8;
-      } else {
-        UNREACHABLE();
-      }
+        // Match Splat and Revectorize to LoadSplat as AVX-256 does not support
+        // shuffling across 128-bit lane.
+        if (wasm::SimdShuffle::TryMatchSplat<4>(shuffle, &index)) {
+          new_op = mcgraph_->machine()->LoadTransform(
+              MemoryAccessKind::kProtected,
+              LoadTransformation::kS256Load32Splat);
+          offset = index * 4;
+        } else if (wasm::SimdShuffle::TryMatchSplat<2>(shuffle, &index)) {
+          new_op = mcgraph_->machine()->LoadTransform(
+              MemoryAccessKind::kProtected,
+              LoadTransformation::kS256Load64Splat);
+          offset = index * 8;
+        } else {
+          UNREACHABLE();
+        }
 
-      source = node0->InputAt(offset >> 4);
-      DCHECK_EQ(source->opcode(), IrOpcode::kProtectedLoad);
-      inputs.resize_no_init(4);
-      // Update LoadSplat offset.
-      if (index) {
-        inputs[0] = graph()->NewNode(mcgraph_->machine()->Int64Add(),
-                                     source->InputAt(0),
-                                     mcgraph_->Int64Constant(offset));
+        source = node0->InputAt(offset >> 4);
+        DCHECK_EQ(source->opcode(), IrOpcode::kProtectedLoad);
+        inputs.resize_no_init(4);
+        // Update LoadSplat offset.
+        if (index) {
+          inputs[0] = graph()->NewNode(mcgraph_->machine()->Int64Add(),
+                                       source->InputAt(0),
+                                       mcgraph_->Int64Constant(offset));
+        } else {
+          inputs[0] = source->InputAt(0);
+        }
+        // Keep source index, effect and control inputs.
+        inputs[1] = source->InputAt(1);
+        inputs[2] = source->InputAt(2);
+        inputs[3] = source->InputAt(3);
+        input_count = 4;
       } else {
-        inputs[0] = source->InputAt(0);
+        const uint8_t* shuffle0 = S128ImmediateParameterOf(node0->op()).data();
+        const uint8_t* shuffle1 = S128ImmediateParameterOf(node1->op()).data();
+        uint8_t new_shuffle[32];
+
+        if (node0->InputAt(0) == node0->InputAt(1) &&
+            node1->InputAt(0) == node1->InputAt(1)) {
+          // Shuffle is Swizzle
+          for (int i = 0; i < 16; ++i) {
+            new_shuffle[i] = shuffle0[i] % 16;
+            new_shuffle[i + 16] = 16 + shuffle1[i] % 16;
+          }
+        } else {
+          for (int i = 0; i < 16; ++i) {
+            if (shuffle0[i] < 16) {
+              new_shuffle[i] = shuffle0[i];
+            } else {
+              new_shuffle[i] = 16 + shuffle0[i];
+            }
+
+            if (shuffle1[i] < 16) {
+              new_shuffle[i + 16] = 16 + shuffle1[i];
+            } else {
+              new_shuffle[i + 16] = 32 + shuffle1[i];
+            }
+          }
+        }
+        new_op = mcgraph_->machine()->I8x32Shuffle(new_shuffle);
       }
-      // Keep source index, effect and control inputs.
-      inputs[1] = source->InputAt(1);
-      inputs[2] = source->InputAt(2);
-      inputs[3] = source->InputAt(3);
-      input_count = 4;
+      break;
+      // clang-format on
+    }
+    case IrOpcode::kS128Zero: {
+      new_op = mcgraph_->machine()->S256Zero();
       break;
     }
     case IrOpcode::kS128Const: {
@@ -1217,8 +1263,8 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
     }
 
     // Update effect use of NewNode from the dependent source.
-    if (op == IrOpcode::kI8x16Shuffle) {
-      DCHECK(IsSplat(nodes) && source);
+    if (op == IrOpcode::kI8x16Shuffle && IsSplat(nodes)) {
+      DCHECK(source);
       NodeProperties::ReplaceEffectInput(source, new_node, 0);
       TRACE("Replace Effect Edge from %d:%s, to %d:%s\n", source->id(),
             source->op()->mnemonic(), new_node->id(),

@@ -18,7 +18,7 @@
   'wpt/exception/getArg.tentative': [FAIL],
 
   # TODO(v8): Should work after
-  # https://github.com/WebAssembly/memory64/pull/39 landed and the
+  # https://github.com/WebAssembly/memory64/pull/41 landed and the
   # tests have been updated.
   'proposals/memory64/memory/constructor': [FAIL],
 

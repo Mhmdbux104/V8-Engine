@@ -22,7 +22,6 @@
 #include "src/base/vector.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/source-position.h"
-#include "src/common/code-memory-access.h"
 #include "src/handles/handles.h"
 #include "src/tasks/operations-barrier.h"
 #include "src/trap-handler/trap-handler.h"
@@ -157,7 +156,9 @@ enum class WellKnownImport : uint8_t;
   V(StringCompare)                       \
   V(WasmStringFromCodePoint)             \
   V(WasmStringHash)                      \
-  V(WasmExternInternalize)
+  V(WasmExternInternalize)               \
+  V(WasmStringFromDataSegment)           \
+  V(StringAdd_CheckNone)
 
 // Sorted, disjoint and non-overlapping memory regions. A region is of the
 // form [start, end). So there's no [start, end), [end, other_end),
@@ -713,7 +714,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // on the fly, and bypass the instance builder pipeline.
   void ReserveCodeTableForTesting(uint32_t max_functions);
 
-  void LogWasmCodes(Isolate*, Script);
+  // Log all owned code in the given isolate, using the given script as the
+  // containing script. Use this after transferring the module to a new isolate
+  // or when enabling a component that needs all code to be logged (profiler).
+  void LogWasmCodes(Isolate*, Tagged<Script>);
 
   CompilationState* compilation_state() const {
     return compilation_state_.get();
@@ -801,7 +805,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return import_wrapper_cache_.get();
   }
 
-  const WasmFeatures& enabled_features() const { return enabled_features_; }
+  WasmFeatures enabled_features() const { return enabled_features_; }
 
   // Returns the runtime stub id that corresponds to the given address (which
   // must be a far jump table slot). Returns {kRuntimeStubCount} on failure.
@@ -861,6 +865,20 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   size_t EstimateCurrentMemoryConsumption() const;
 
+  bool log_code() const { return log_code_.load(std::memory_order_relaxed); }
+
+  void EnableCodeLogging() { log_code_.store(true, std::memory_order_relaxed); }
+
+  void DisableCodeLogging() {
+    log_code_.store(false, std::memory_order_relaxed);
+  }
+
+  enum class JumpTableType {
+    kJumpTable,
+    kFarJumpTable,
+    kLazyCompileTable,
+  };
+
  private:
   friend class WasmCode;
   friend class WasmCodeAllocator;
@@ -874,8 +892,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   };
 
   // Private constructor, called via {WasmCodeManager::NewNativeModule()}.
-  NativeModule(const WasmFeatures& enabled_features,
-               DynamicTiering dynamic_tiering, VirtualMemory code_space,
+  NativeModule(WasmFeatures enabled_features, DynamicTiering dynamic_tiering,
+               VirtualMemory code_space,
                std::shared_ptr<const WasmModule> module,
                std::shared_ptr<Counters> async_counters,
                std::shared_ptr<NativeModule>* shared_this);
@@ -890,10 +908,11 @@ class V8_EXPORT_PRIVATE NativeModule final {
       bool frame_has_feedback_slot, base::Vector<uint8_t> code_space,
       const JumpTablesRef& jump_tables_ref);
 
-  WasmCode* CreateEmptyJumpTableLocked(int jump_table_size);
+  WasmCode* CreateEmptyJumpTableLocked(int jump_table_size, JumpTableType type);
 
   WasmCode* CreateEmptyJumpTableInRegionLocked(int jump_table_size,
-                                               base::AddressRegion);
+                                               base::AddressRegion,
+                                               JumpTableType type);
 
   // Finds the jump tables that should be used for given code region. This
   // information is then passed to {GetNearCallTargetForFunction} and
@@ -1039,6 +1058,13 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Whether the next instantiation should trigger repeated output of PGO data
   // (if --experimental-wasm-pgo-to-file is enabled).
   std::atomic<bool> should_pgo_data_be_written_{true};
+
+  // A lock-free quick-access flag to indicate whether code for this
+  // NativeModule might need to be logged in any isolate. This is updated by the
+  // {WasmEngine}, which keeps the source of truth. After checking this flag,
+  // you would typically call into {WasmEngine::LogCode} which then checks
+  // (under a mutex) which isolate needs logging.
+  std::atomic<bool> log_code_{false};
 };
 
 class V8_EXPORT_PRIVATE WasmCodeManager final {
@@ -1095,7 +1121,7 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   friend class WasmEngine;
 
   std::shared_ptr<NativeModule> NewNativeModule(
-      Isolate* isolate, const WasmFeatures& enabled_features,
+      Isolate* isolate, WasmFeatures enabled_features,
       size_t code_size_estimate, std::shared_ptr<const WasmModule> module);
 
   V8_WARN_UNUSED_RESULT VirtualMemory TryAllocate(size_t size,

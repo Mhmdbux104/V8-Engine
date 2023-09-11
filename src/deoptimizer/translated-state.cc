@@ -36,7 +36,7 @@ namespace internal {
 void DeoptimizationFrameTranslationPrintSingleOpcode(
     std::ostream& os, TranslationOpcode opcode,
     DeoptimizationFrameTranslation::Iterator& iterator,
-    DeoptimizationLiteralArray literal_array) {
+    Tagged<DeoptimizationLiteralArray> literal_array) {
   disasm::NameConverter converter;
   switch (opcode) {
     case TranslationOpcode::BEGIN_WITH_FEEDBACK:
@@ -64,7 +64,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
       } else {
         DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
       }
-      Object shared_info = literal_array->get(shared_info_id);
+      Tagged<Object> shared_info = literal_array->get(shared_info_id);
       os << "{bytecode_offset=" << bytecode_offset << ", function="
          << SharedFunctionInfo::cast(shared_info)->DebugNameCStr().get()
          << ", height=" << height << ", retval=@" << return_value_offset << "(#"
@@ -77,7 +77,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
       int bailout_id = iterator.NextOperand();
       int shared_info_id = iterator.NextOperand();
-      Object shared_info = literal_array->get(shared_info_id);
+      Tagged<Object> shared_info = literal_array->get(shared_info_id);
       unsigned height = iterator.NextOperand();
       os << "{bailout_id=" << bailout_id << ", function="
          << SharedFunctionInfo::cast(shared_info)->DebugNameCStr().get()
@@ -89,7 +89,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
     case TranslationOpcode::CONSTRUCT_CREATE_STUB_FRAME: {
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 2);
       int shared_info_id = iterator.NextOperand();
-      Object shared_info = literal_array->get(shared_info_id);
+      Tagged<Object> shared_info = literal_array->get(shared_info_id);
       unsigned height = iterator.NextOperand();
       os << "{construct create stub, function="
          << SharedFunctionInfo::cast(shared_info)->DebugNameCStr().get()
@@ -100,7 +100,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
     case TranslationOpcode::CONSTRUCT_INVOKE_STUB_FRAME: {
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 1);
       int shared_info_id = iterator.NextOperand();
-      Object shared_info = literal_array->get(shared_info_id);
+      Tagged<Object> shared_info = literal_array->get(shared_info_id);
       os << "{construct invoke stub, function="
          << SharedFunctionInfo::cast(shared_info)->DebugNameCStr().get() << "}";
       break;
@@ -112,7 +112,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
       int bailout_id = iterator.NextOperand();
       int shared_info_id = iterator.NextOperand();
-      Object shared_info = literal_array->get(shared_info_id);
+      Tagged<Object> shared_info = literal_array->get(shared_info_id);
       unsigned height = iterator.NextOperand();
       os << "{bailout_id=" << bailout_id << ", function="
          << SharedFunctionInfo::cast(shared_info)->DebugNameCStr().get()
@@ -125,7 +125,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 4);
       int bailout_id = iterator.NextOperand();
       int shared_info_id = iterator.NextOperand();
-      Object shared_info = literal_array->get(shared_info_id);
+      Tagged<Object> shared_info = literal_array->get(shared_info_id);
       unsigned height = iterator.NextOperand();
       int wasm_return_type = iterator.NextOperand();
       os << "{bailout_id=" << bailout_id << ", function="
@@ -139,7 +139,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
     case TranslationOpcode::INLINED_EXTRA_ARGUMENTS: {
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 2);
       int shared_info_id = iterator.NextOperand();
-      Object shared_info = literal_array->get(shared_info_id);
+      Tagged<Object> shared_info = literal_array->get(shared_info_id);
       unsigned height = iterator.NextOperand();
       os << "{function="
          << SharedFunctionInfo::cast(shared_info)->DebugNameCStr().get()
@@ -292,7 +292,7 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
     case TranslationOpcode::LITERAL: {
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 1);
       int literal_index = iterator.NextOperand();
-      Object literal_value = literal_array->get(literal_index);
+      Tagged<Object> literal_value = literal_array->get(literal_index);
       os << "{literal_id=" << literal_index << " (" << Brief(literal_value)
          << ")}";
       break;
@@ -428,7 +428,7 @@ TranslatedValue TranslatedValue::NewBool(TranslatedState* container,
 
 // static
 TranslatedValue TranslatedValue::NewTagged(TranslatedState* container,
-                                           Object literal) {
+                                           Tagged<Object> literal) {
   TranslatedValue slot(container, kTagged);
   slot.raw_literal_ = literal;
   return slot;
@@ -441,7 +441,7 @@ TranslatedValue TranslatedValue::NewInvalid(TranslatedState* container) {
 
 Isolate* TranslatedValue::isolate() const { return container_->isolate(); }
 
-Object TranslatedValue::raw_literal() const {
+Tagged<Object> TranslatedValue::raw_literal() const {
   DCHECK_EQ(kTagged, kind());
   return raw_literal_;
 }
@@ -486,7 +486,7 @@ int TranslatedValue::object_index() const {
   return materialization_info_.id_;
 }
 
-Object TranslatedValue::GetRawValue() const {
+Tagged<Object> TranslatedValue::GetRawValue() const {
   // If we have a value, return it.
   if (materialization_state() == kFinished) {
     int smi;
@@ -500,16 +500,16 @@ Object TranslatedValue::GetRawValue() const {
   // Otherwise, do a best effort to get the value without allocation.
   switch (kind()) {
     case kTagged: {
-      Object object = raw_literal();
+      Tagged<Object> object = raw_literal();
       if (IsSlicedString(object)) {
         // If {object} is a sliced string of length smaller than
         // SlicedString::kMinLength, then trim the underlying SeqString and
         // return it. This assumes that such sliced strings are only built by
         // the fast string builder optimization of Turbofan's
         // StringBuilderOptimizer/EffectControlLinearizer.
-        SlicedString string = SlicedString::cast(object);
+        Tagged<SlicedString> string = SlicedString::cast(object);
         if (string->length() < SlicedString::kMinLength) {
-          String backing_store = string->parent();
+          Tagged<String> backing_store = string->parent();
           CHECK(IsSeqString(backing_store));
 
           // Creating filler at the end of the backing store if needed.
@@ -765,13 +765,13 @@ void TranslatedValue::Handlify() {
   if (kind() == kTagged && IsHeapObject(raw_literal())) {
     set_initialized_storage(
         Handle<HeapObject>(HeapObject::cast(raw_literal()), isolate()));
-    raw_literal_ = Object();
+    raw_literal_ = Tagged<Object>();
   }
 }
 
 TranslatedFrame TranslatedFrame::UnoptimizedFrame(
-    BytecodeOffset bytecode_offset, SharedFunctionInfo shared_info, int height,
-    int return_value_offset, int return_value_count) {
+    BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
+    int height, int return_value_offset, int return_value_count) {
   TranslatedFrame frame(kUnoptimizedFunction, shared_info, height,
                         return_value_offset, return_value_count);
   frame.bytecode_offset_ = bytecode_offset;
@@ -779,22 +779,22 @@ TranslatedFrame TranslatedFrame::UnoptimizedFrame(
 }
 
 TranslatedFrame TranslatedFrame::InlinedExtraArguments(
-    SharedFunctionInfo shared_info, int height) {
+    Tagged<SharedFunctionInfo> shared_info, int height) {
   return TranslatedFrame(kInlinedExtraArguments, shared_info, height);
 }
 
 TranslatedFrame TranslatedFrame::ConstructCreateStubFrame(
-    SharedFunctionInfo shared_info, int height) {
+    Tagged<SharedFunctionInfo> shared_info, int height) {
   return TranslatedFrame(kConstructCreateStub, shared_info, height);
 }
 
 TranslatedFrame TranslatedFrame::ConstructInvokeStubFrame(
-    SharedFunctionInfo shared_info) {
+    Tagged<SharedFunctionInfo> shared_info) {
   return TranslatedFrame(kConstructInvokeStub, shared_info, 0);
 }
 
 TranslatedFrame TranslatedFrame::BuiltinContinuationFrame(
-    BytecodeOffset bytecode_offset, SharedFunctionInfo shared_info,
+    BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
     int height) {
   TranslatedFrame frame(kBuiltinContinuation, shared_info, height);
   frame.bytecode_offset_ = bytecode_offset;
@@ -803,7 +803,7 @@ TranslatedFrame TranslatedFrame::BuiltinContinuationFrame(
 
 #if V8_ENABLE_WEBASSEMBLY
 TranslatedFrame TranslatedFrame::WasmInlinedIntoJSFrame(
-    BytecodeOffset bytecode_offset, SharedFunctionInfo shared_info,
+    BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
     int height) {
   TranslatedFrame frame(kWasmInlinedIntoJS, shared_info, height);
   frame.bytecode_offset_ = bytecode_offset;
@@ -811,8 +811,8 @@ TranslatedFrame TranslatedFrame::WasmInlinedIntoJSFrame(
 }
 
 TranslatedFrame TranslatedFrame::JSToWasmBuiltinContinuationFrame(
-    BytecodeOffset bytecode_offset, SharedFunctionInfo shared_info, int height,
-    base::Optional<wasm::ValueKind> return_kind) {
+    BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
+    int height, base::Optional<wasm::ValueKind> return_kind) {
   TranslatedFrame frame(kJSToWasmBuiltinContinuation, shared_info, height);
   frame.bytecode_offset_ = bytecode_offset;
   frame.return_kind_ = return_kind;
@@ -821,7 +821,7 @@ TranslatedFrame TranslatedFrame::JSToWasmBuiltinContinuationFrame(
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 TranslatedFrame TranslatedFrame::JavaScriptBuiltinContinuationFrame(
-    BytecodeOffset bytecode_offset, SharedFunctionInfo shared_info,
+    BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
     int height) {
   TranslatedFrame frame(kJavaScriptBuiltinContinuation, shared_info, height);
   frame.bytecode_offset_ = bytecode_offset;
@@ -829,7 +829,7 @@ TranslatedFrame TranslatedFrame::JavaScriptBuiltinContinuationFrame(
 }
 
 TranslatedFrame TranslatedFrame::JavaScriptBuiltinContinuationWithCatchFrame(
-    BytecodeOffset bytecode_offset, SharedFunctionInfo shared_info,
+    BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
     int height) {
   TranslatedFrame frame(kJavaScriptBuiltinContinuationWithCatch, shared_info,
                         height);
@@ -891,13 +891,14 @@ void TranslatedFrame::Handlify(Isolate* isolate) {
 
 TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     DeoptimizationFrameTranslation::Iterator* iterator,
-    DeoptimizationLiteralArray literal_array, Address fp, FILE* trace_file) {
+    Tagged<DeoptimizationLiteralArray> literal_array, Address fp,
+    FILE* trace_file) {
   TranslationOpcode opcode = iterator->NextOpcode();
   switch (opcode) {
     case TranslationOpcode::INTERPRETED_FRAME_WITH_RETURN:
     case TranslationOpcode::INTERPRETED_FRAME_WITHOUT_RETURN: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->NextOperand());
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       int return_value_offset = 0;
@@ -923,7 +924,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     }
 
     case TranslationOpcode::INLINED_EXTRA_ARGUMENTS: {
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       if (trace_file != nullptr) {
@@ -935,7 +936,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     }
 
     case TranslationOpcode::CONSTRUCT_CREATE_STUB_FRAME: {
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       if (trace_file != nullptr) {
@@ -949,7 +950,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     }
 
     case TranslationOpcode::CONSTRUCT_INVOKE_STUB_FRAME: {
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info->DebugNameCStr();
@@ -962,7 +963,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
 
     case TranslationOpcode::BUILTIN_CONTINUATION_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->NextOperand());
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       if (trace_file != nullptr) {
@@ -979,7 +980,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
 #if V8_ENABLE_WEBASSEMBLY
     case TranslationOpcode::WASM_INLINED_INTO_JS_FRAME: {
       BytecodeOffset bailout_id = BytecodeOffset(iterator->NextOperand());
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       if (trace_file != nullptr) {
@@ -995,7 +996,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
 
     case TranslationOpcode::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME: {
       BytecodeOffset bailout_id = BytecodeOffset(iterator->NextOperand());
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       int return_kind_code = iterator->NextOperand();
@@ -1019,7 +1020,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
 
     case TranslationOpcode::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->NextOperand());
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       if (trace_file != nullptr) {
@@ -1035,7 +1036,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
 
     case TranslationOpcode::JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->NextOperand());
-      SharedFunctionInfo shared_info =
+      Tagged<SharedFunctionInfo> shared_info =
           SharedFunctionInfo::cast(literal_array->get(iterator->NextOperand()));
       int height = iterator->NextOperand();
       if (trace_file != nullptr) {
@@ -1165,7 +1166,7 @@ void TranslatedState::CreateArgumentsElementsTranslatedValues(
 // DeoptimizationFrameTranslation::Iterator.
 int TranslatedState::CreateNextTranslatedValue(
     int frame_index, DeoptimizationFrameTranslation::Iterator* iterator,
-    DeoptimizationLiteralArray literal_array, Address fp,
+    Tagged<DeoptimizationLiteralArray> literal_array, Address fp,
     RegisterValues* registers, FILE* trace_file) {
   disasm::NameConverter converter;
 
@@ -1248,10 +1249,10 @@ int TranslatedState::CreateNextTranslatedValue(
       if (trace_file != nullptr) {
         PrintF(trace_file, V8PRIxPTR_FMT " ; %s ", uncompressed_value,
                converter.NameOfCPURegister(input_reg));
-        ShortPrint(Object(uncompressed_value), trace_file);
+        ShortPrint(Tagged<Object>(uncompressed_value), trace_file);
       }
       TranslatedValue translated_value =
-          TranslatedValue::NewTagged(this, Object(uncompressed_value));
+          TranslatedValue::NewTagged(this, Tagged<Object>(uncompressed_value));
       frame.Add(translated_value);
       return translated_value.GetChildrenCount();
     }
@@ -1431,10 +1432,10 @@ int TranslatedState::CreateNextTranslatedValue(
         PrintF(trace_file, V8PRIxPTR_FMT " ;  [fp %c %3d]  ",
                uncompressed_value, slot_offset < 0 ? '-' : '+',
                std::abs(slot_offset));
-        ShortPrint(Object(uncompressed_value), trace_file);
+        ShortPrint(Tagged<Object>(uncompressed_value), trace_file);
       }
       TranslatedValue translated_value =
-          TranslatedValue::NewTagged(this, Object(uncompressed_value));
+          TranslatedValue::NewTagged(this, Tagged<Object>(uncompressed_value));
       frame.Add(translated_value);
       return translated_value.GetChildrenCount();
     }
@@ -1572,7 +1573,7 @@ int TranslatedState::CreateNextTranslatedValue(
 
     case TranslationOpcode::LITERAL: {
       int literal_index = iterator->NextOperand();
-      Object value = literal_array->get(literal_index);
+      Tagged<Object> value = literal_array->get(literal_index);
       if (trace_file != nullptr) {
         PrintF(trace_file, V8PRIxPTR_FMT " ; (literal %2d) ", value.ptr(),
                literal_index);
@@ -1612,7 +1613,7 @@ Address TranslatedState::DecompressIfNeeded(intptr_t value) {
 TranslatedState::TranslatedState(const JavaScriptFrame* frame)
     : purpose_(kFrameInspection) {
   int deopt_index = SafepointEntry::kNoDeoptIndex;
-  DeoptimizationData data =
+  Tagged<DeoptimizationData> data =
       static_cast<const OptimizedFrame*>(frame)->GetDeoptimizationData(
           &deopt_index);
   DCHECK(!data.is_null() && deopt_index != SafepointEntry::kNoDeoptIndex);
@@ -1630,7 +1631,7 @@ TranslatedState::TranslatedState(const JavaScriptFrame* frame)
 void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
                            Address stack_frame_pointer,
                            DeoptimizationFrameTranslation::Iterator* iterator,
-                           DeoptimizationLiteralArray literal_array,
+                           Tagged<DeoptimizationLiteralArray> literal_array,
                            RegisterValues* registers, FILE* trace_file,
                            int formal_parameter_count,
                            int actual_argument_count) {
@@ -1840,7 +1841,7 @@ void TranslatedState::EnsureObjectAllocatedAt(TranslatedValue* slot) {
 }
 
 int TranslatedValue::GetSmiValue() const {
-  Object value = GetRawValue();
+  Tagged<Object> value = GetRawValue();
   CHECK(IsSmi(value));
   return Smi::cast(value).value();
 }
@@ -2095,7 +2096,7 @@ void TranslatedState::EnsurePropertiesAllocatedAndMarked(
   Tagged<ByteArray> raw_object_storage = *object_storage;
 
   // Set markers for out-of-object properties.
-  DescriptorArray descriptors = map->instance_descriptors(isolate());
+  Tagged<DescriptorArray> descriptors = map->instance_descriptors(isolate());
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     FieldIndex index = FieldIndex::ForDescriptor(raw_map, i);
     Representation representation = descriptors->GetDetails(i).representation();
@@ -2134,7 +2135,7 @@ void TranslatedState::EnsureJSObjectAllocated(TranslatedValue* slot,
   DisallowGarbageCollection no_gc;
   Tagged<Map> raw_map = *map;
   Tagged<ByteArray> raw_object_storage = *object_storage;
-  DescriptorArray descriptors = map->instance_descriptors(isolate());
+  Tagged<DescriptorArray> descriptors = map->instance_descriptors(isolate());
 
   // Set markers for in-object properties.
   for (InternalIndex i : raw_map->IterateOwnDescriptors()) {
@@ -2230,7 +2231,7 @@ void TranslatedState::InitializeJSObjectAt(
       // value.
       Handle<HeapObject> field_value = slot->storage();
       CHECK(IsCode(*field_value));
-      Code value = Code::cast(*field_value);
+      Tagged<Code> value = Code::cast(*field_value);
       object_storage->RawIndirectPointerField(offset).Relaxed_Store(value);
       INDIRECT_POINTER_WRITE_BARRIER(*object_storage, offset, value);
     } else if (marker == kStoreHeapObject) {
@@ -2503,7 +2504,7 @@ bool TranslatedState::DoUpdateFeedback() {
 
 void TranslatedState::ReadUpdateFeedback(
     DeoptimizationFrameTranslation::Iterator* iterator,
-    DeoptimizationLiteralArray literal_array, FILE* trace_file) {
+    Tagged<DeoptimizationLiteralArray> literal_array, FILE* trace_file) {
   CHECK_EQ(TranslationOpcode::UPDATE_FEEDBACK, iterator->NextOpcode());
   feedback_vector_ =
       FeedbackVector::cast(literal_array->get(iterator->NextOperand()));

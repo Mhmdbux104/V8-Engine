@@ -1229,7 +1229,7 @@ void WebAssemblyTable(const v8::FunctionCallbackInfo<v8::Value>& info) {
   if (!GetInitialOrMinimumProperty(isolate, &thrower, context, descriptor,
                                    &initial, 0,
                                    i::wasm::max_table_init_entries())) {
-    DCHECK(i_isolate->has_pending_exception() || thrower.error());
+    DCHECK(i_isolate->has_scheduled_exception() || thrower.error());
     return;
   }
   // The descriptor's 'maximum'.
@@ -1239,7 +1239,7 @@ void WebAssemblyTable(const v8::FunctionCallbackInfo<v8::Value>& info) {
                                   v8_str(isolate, "maximum"), &has_maximum,
                                   &maximum, initial,
                                   std::numeric_limits<uint32_t>::max())) {
-    DCHECK(i_isolate->has_pending_exception() || thrower.error());
+    DCHECK(i_isolate->has_scheduled_exception() || thrower.error());
     return;
   }
 
@@ -1324,7 +1324,7 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& info) {
   v8::Local<v8::Value> index_value;
   if (!descriptor->Get(context, v8_str(isolate, "index"))
            .ToLocal(&index_value)) {
-    DCHECK(i_isolate->has_pending_exception());
+    DCHECK(i_isolate->has_scheduled_exception());
     return;
   }
 
@@ -1334,10 +1334,10 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& info) {
       DCHECK(i_isolate->has_scheduled_exception());
       return;
     }
-    if (index->StringEquals(v8_str(isolate, "u64"))) {
+    if (index->StringEquals(v8_str(isolate, "i64"))) {
       memory_flag = i::WasmMemoryFlag::kWasmMemory64;
       max_pages = i::wasm::kSpecMaxMemory64Pages;
-    } else if (!index->StringEquals(v8_str(isolate, "u32"))) {
+    } else if (!index->StringEquals(v8_str(isolate, "i32"))) {
       thrower.TypeError("Unknown memory index");
       return;
     }
@@ -2881,7 +2881,7 @@ Handle<JSFunction> CreateFunc(
   Handle<FunctionTemplateInfo> temp =
       NewFunctionTemplate(isolate, func, has_prototype, side_effect_type);
   Handle<JSFunction> function =
-      ApiNatives::InstantiateFunction(temp, name).ToHandleChecked();
+      ApiNatives::InstantiateFunction(isolate, temp, name).ToHandleChecked();
   DCHECK(function->shared()->HasSharedName());
   return function;
 }
@@ -3010,7 +3010,7 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   Handle<JSGlobalObject> global = isolate->global_object();
   Handle<Context> context(global->native_context(), isolate);
   // Install the JS API once only.
-  Object prev = context->get(Context::WASM_MODULE_CONSTRUCTOR_INDEX);
+  Tagged<Object> prev = context->get(Context::WASM_MODULE_CONSTRUCTOR_INDEX);
   if (!IsUndefined(prev, isolate)) {
     DCHECK(IsJSFunction(prev));
     return;

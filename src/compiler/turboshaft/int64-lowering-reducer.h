@@ -44,7 +44,8 @@ class Int64LoweringReducer : public Next {
         case WordBinopOp::Kind::kBitwiseXor:
           return ReduceBitwiseXor(left, right);
         default:
-          break;
+          FATAL("WordBinopOp kind %d not supported by int64 lowering",
+                static_cast<int>(kind));
       }
     }
     return Next::ReduceWordBinop(left, right, kind, rep);
@@ -66,7 +67,8 @@ class Int64LoweringReducer : public Next {
         case ShiftOp::Kind::kRotateRight:
           return ReduceRotateRight(left, right);
         default:
-          break;
+          FATAL("Shiftop kind %d not supported by int64 lowering",
+                static_cast<int>(kind));
       }
     }
     return Next::ReduceShift(left, right, kind, rep);
@@ -194,7 +196,8 @@ class Int64LoweringReducer : public Next {
         case WordUnaryOp::Kind::kSignExtend16:
           return ReduceSignExtend(__ Word32SignExtend16(Unpack(input).first));
         default:
-          UNIMPLEMENTED();
+          FATAL("WordUnaryOp kind %d not supported by int64 lowering",
+                static_cast<int>(kind));
       }
     }
     return Next::ReduceWordUnary(input, kind, rep);
@@ -235,13 +238,31 @@ class Int64LoweringReducer : public Next {
     if (from == word64 && to == word32 && kind == Kind::kTruncate) {
       return __ Projection(input, 0, word32);
     }
-    UNIMPLEMENTED();
+    std::stringstream str;
+    str << "ChangeOp " << kind << " from " << from << " to " << to
+        << "not supported by int64 lowering";
+    FATAL("%s", str.str().c_str());
   }
 
   OpIndex REDUCE(Load)(OpIndex base_idx, OpIndex index, LoadOp::Kind kind,
                        MemoryRepresentation loaded_rep,
                        RegisterRepresentation result_rep, int32_t offset,
                        uint8_t element_scale) {
+    if (kind.is_atomic) {
+      if (loaded_rep == MemoryRepresentation::Int64() ||
+          loaded_rep == MemoryRepresentation::Uint64()) {
+        return ProjectionTuple(Next::ReduceAtomicWord32Pair(
+            base_idx, index, OpIndex::Invalid(), OpIndex::Invalid(),
+            OpIndex::Invalid(), OpIndex::Invalid(),
+            AtomicWord32PairOp::OpKind::kLoad, offset));
+      }
+      if (kind.is_atomic && result_rep == RegisterRepresentation::Word64()) {
+        return __ Tuple(Next::ReduceLoad(base_idx, index, kind, loaded_rep,
+                                         RegisterRepresentation::Word32(),
+                                         offset, element_scale),
+                        __ Word32Constant(0));
+      }
+    }
     if (loaded_rep == MemoryRepresentation::Int64()) {
       return __ Tuple(
           Next::ReduceLoad(base_idx, index, kind, MemoryRepresentation::Int32(),
@@ -263,6 +284,11 @@ class Int64LoweringReducer : public Next {
     if (stored_rep == MemoryRepresentation::Int64() ||
         stored_rep == MemoryRepresentation::Uint64()) {
       auto [low, high] = Unpack(value);
+      if (kind.is_atomic) {
+        return Next::ReduceAtomicWord32Pair(
+            base, index, low, high, OpIndex::Invalid(), OpIndex::Invalid(),
+            AtomicWord32PairOp::OpKind::kStore, offset);
+      }
       return __ Tuple(
           Next::ReduceStore(base, index, low, kind,
                             MemoryRepresentation::Int32(), write_barrier,
@@ -276,6 +302,42 @@ class Int64LoweringReducer : public Next {
     return Next::ReduceStore(base, index, value, kind, stored_rep,
                              write_barrier, offset, element_size_log2,
                              maybe_initializing_or_transitioning);
+  }
+
+  OpIndex REDUCE(AtomicRMW)(OpIndex base, OpIndex index, OpIndex value,
+                            OpIndex expected, AtomicRMWOp::BinOp bin_op,
+                            RegisterRepresentation result_rep,
+                            MemoryRepresentation input_rep,
+                            MemoryAccessKind kind) {
+    if (result_rep != RegisterRepresentation::Word64()) {
+      return Next::ReduceAtomicRMW(base, index, value, expected, bin_op,
+                                   result_rep, input_rep, kind);
+    }
+    auto [value_low, value_high] = Unpack(value);
+    if (input_rep == MemoryRepresentation::Int64() ||
+        input_rep == MemoryRepresentation::Uint64()) {
+      if (bin_op == AtomicRMWOp::BinOp::kCompareExchange) {
+        auto [expected_low, expected_high] = Unpack(expected);
+        return ProjectionTuple(Next::ReduceAtomicWord32Pair(
+            base, index, value_low, value_high, expected_low, expected_high,
+            AtomicWord32PairOp::OpKind::kCompareExchange, 0));
+      } else {
+        return ProjectionTuple(Next::ReduceAtomicWord32Pair(
+            base, index, value_low, value_high, OpIndex::Invalid(),
+            OpIndex::Invalid(), AtomicWord32PairOp::OpKindFromBinOp(bin_op),
+            0));
+      }
+    }
+
+    OpIndex new_expected = OpIndex::Invalid();
+    if (bin_op == AtomicRMWOp::BinOp::kCompareExchange) {
+      auto [expected_low, expected_high] = Unpack(expected);
+      new_expected = expected_low;
+    }
+    return __ Tuple(Next::ReduceAtomicRMW(
+                        base, index, value_low, new_expected, bin_op,
+                        RegisterRepresentation::Word32(), input_rep, kind),
+                    __ Word32Constant(0));
   }
 
   OpIndex REDUCE(Phi)(base::Vector<const OpIndex> inputs,
@@ -312,8 +374,8 @@ class Int64LoweringReducer : public Next {
     if (input_phi.rep == RegisterRepresentation::Word64()) {
       const TupleOp& tuple = __ Get(output_index).template Cast<TupleOp>();
       DCHECK_EQ(tuple.input_count, 2);
-      OpIndex new_inputs[2] = {Asm().MapToNewGraph(input_phi.input(0)),
-                               Asm().MapToNewGraph(input_phi.input(1))};
+      OpIndex new_inputs[2] = {__ MapToNewGraph(input_phi.input(0)),
+                               __ MapToNewGraph(input_phi.input(1))};
       for (size_t i = 0; i < 2; ++i) {
         OpIndex phi_index = tuple.input(i);
         if (!output_graph_loop->Contains(phi_index)) {
@@ -340,24 +402,64 @@ class Int64LoweringReducer : public Next {
     return Next::FixLoopPhi(input_phi, output_index, output_graph_loop);
   }
 
+  OpIndex REDUCE(Simd128Splat)(OpIndex input, Simd128SplatOp::Kind kind) {
+    // TODO(14108): Introduce I32-pair splat for better codegen.
+    if (kind != Simd128SplatOp::Kind::kI64x2) {
+      return Next::ReduceSimd128Splat(input, kind);
+    }
+    auto [low, high] = Unpack(input);
+    V<Simd128> base = __ Simd128Splat(low, Simd128SplatOp::Kind::kI32x4);
+    V<Simd128> first_replaced = __ Simd128ReplaceLane(
+        base, high, Simd128ReplaceLaneOp::Kind::kI32x4, 1);
+    return __ Simd128ReplaceLane(first_replaced, high,
+                                 Simd128ReplaceLaneOp::Kind::kI32x4, 3);
+  }
+
+  OpIndex REDUCE(Simd128ExtractLane)(OpIndex input,
+                                     Simd128ExtractLaneOp::Kind kind,
+                                     uint8_t lane) {
+    if (kind != Simd128ExtractLaneOp::Kind::kI64x2) {
+      return Next::ReduceSimd128ExtractLane(input, kind, lane);
+    }
+    OpIndex low = __ Simd128ExtractLane(
+        input, Simd128ExtractLaneOp::Kind::kI32x4, 2 * lane);
+    OpIndex high = __ Simd128ExtractLane(
+        input, Simd128ExtractLaneOp::Kind::kI32x4, 2 * lane + 1);
+    return __ Tuple(low, high);
+  }
+
+  OpIndex REDUCE(Simd128ReplaceLane)(OpIndex into, OpIndex new_lane,
+                                     Simd128ReplaceLaneOp::Kind kind,
+                                     uint8_t lane) {
+    // TODO(14108): Introduce I32-pair lane replacement for better codegen.
+    if (kind != Simd128ReplaceLaneOp::Kind::kI64x2) {
+      return Next::ReduceSimd128ReplaceLane(into, new_lane, kind, lane);
+    }
+    auto [low, high] = Unpack(new_lane);
+    V<Simd128> low_replaced = __ Simd128ReplaceLane(
+        into, low, Simd128ReplaceLaneOp::Kind::kI32x4, 2 * lane);
+    return __ Simd128ReplaceLane(
+        low_replaced, high, Simd128ReplaceLaneOp::Kind::kI32x4, 2 * lane + 1);
+  }
+
  private:
   bool CheckPairOrPairOp(OpIndex input) {
 #ifdef DEBUG
-    if (const TupleOp* tuple = Asm().template TryCast<TupleOp>(input)) {
+    if (const TupleOp* tuple = matcher_.TryCast<TupleOp>(input)) {
       DCHECK_EQ(2, tuple->input_count);
     } else if (const DidntThrowOp* didnt_throw =
-                   Asm().template TryCast<DidntThrowOp>(input)) {
+                   matcher_.TryCast<DidntThrowOp>(input)) {
       // If it's a call, it must be a call that returns exactly one i64.
       // (Note that the CallDescriptor has already been lowered to [i32, i32].)
       const CallOp& call =
-          Asm().Get(didnt_throw->throwing_operation()).template Cast<CallOp>();
+          __ Get(didnt_throw->throwing_operation()).template Cast<CallOp>();
       DCHECK_EQ(call.descriptor->descriptor->ReturnCount(), 2);
       DCHECK_EQ(call.descriptor->descriptor->GetReturnType(0),
                 MachineType::Int32());
       DCHECK_EQ(call.descriptor->descriptor->GetReturnType(1),
                 MachineType::Int32());
     } else {
-      DCHECK(Asm().template Is<Word32PairBinopOp>(input));
+      DCHECK(matcher_.Is<Word32PairBinopOp>(input));
     }
 #endif
     return true;
@@ -468,7 +570,7 @@ class Int64LoweringReducer : public Next {
     V<Word32> shift = right;
     uint32_t constant_shift = 0;
 
-    if (Asm().MatchWord32Constant(shift, &constant_shift)) {
+    if (matcher_.MatchWord32Constant(shift, &constant_shift)) {
       // Precondition: 0 <= shift < 64.
       uint32_t shift_value = constant_shift & 0x3F;
       if (shift_value == 0) {
@@ -562,7 +664,7 @@ class Int64LoweringReducer : public Next {
 
     // Create descriptor with 2 i32s for every i64.
     const CallDescriptor* lowered_descriptor =
-        GetI32WasmCallDescriptor(Asm().graph_zone(), call_descriptor);
+        GetI32WasmCallDescriptor(__ graph_zone(), call_descriptor);
 
     // Map the arguments by unpacking i64 arguments (which have already been
     // lowered to Tuple(i32, i32).)
@@ -659,6 +761,7 @@ class Int64LoweringReducer : public Next {
   Zone* zone_ = PipelineData::Get().graph_zone();
   ZoneVector<int32_t> param_index_map_{__ phase_zone()};
   bool returns_i64_ = false;  // Returns at least one i64.
+  const OperationMatcher& matcher_{__ matcher()};
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"

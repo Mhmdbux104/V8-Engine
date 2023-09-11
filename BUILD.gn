@@ -673,6 +673,9 @@ assert(!v8_enable_sandbox || v8_enable_pointer_compression_shared_cage,
 assert(!v8_enable_sandbox || v8_enable_external_code_space,
        "The sandbox requires the external code space")
 
+assert(!v8_enable_sandbox || !v8_enable_third_party_heap,
+       "The sandbox is incompatible with the third-party heap")
+
 assert(!v8_code_pointer_sandboxing || v8_enable_sandbox,
        "Code pointer sandboxing requires the sandbox")
 
@@ -762,7 +765,7 @@ config("internal_config") {
 config("v8_tracing_config") {
   if (v8_use_perfetto) {
     include_dirs = [
-      "third_party/perfetto/include",
+      "//third_party/perfetto/include",
       "$root_gen_dir/third_party/perfetto",
       "$root_gen_dir/third_party/perfetto/build_config",
     ]
@@ -3329,7 +3332,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/machine-lowering-reducer.h",
     "src/compiler/turboshaft/machine-optimization-reducer.h",
     "src/compiler/turboshaft/memory-optimization-reducer.h",
-    "src/compiler/turboshaft/operation-matching.h",
+    "src/compiler/turboshaft/operation-matcher.h",
     "src/compiler/turboshaft/operations.h",
     "src/compiler/turboshaft/optimization-phase.h",
     "src/compiler/turboshaft/optimize-phase.h",
@@ -5184,6 +5187,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/objects/embedder-data-array.cc",
     "src/objects/feedback-vector.cc",
     "src/objects/field-type.cc",
+    "src/objects/fixed-array.cc",
     "src/objects/instruction-stream.cc",
     "src/objects/intl-objects.cc",
     "src/objects/js-array-buffer.cc",
