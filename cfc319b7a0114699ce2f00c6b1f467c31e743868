@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f10e5ca_b9bc204b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-11T12:30:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cfc319b7a0114699ce2f00c6b1f467c31e743868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3adc9a0_95484454",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-11T12:30:35Z",
+      "side": 1,
+      "message": "Can we instead just remove this method?\n`NonCopyablePersistentTraits` prohibits copying and `CopyablePersistentTraits` is deprecated, so I suppose we could never actually call this method.",
+      "range": {
+        "startLine": 428,
+        "startChar": 23,
+        "endLine": 428,
+        "endChar": 27
+      },
+      "revId": "cfc319b7a0114699ce2f00c6b1f467c31e743868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
