@@ -63,6 +63,30 @@
       },
       "revId": "cfc319b7a0114699ce2f00c6b1f467c31e743868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f052b6_3996cdda",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T12:47:12Z",
+      "side": 1,
+      "message": "I didn\u0027t push it into Node land so no idea, but it\u0027s been marked deprecated for a while so I think it\u0027s fair game to remove.",
+      "parentUuid": "ffe1c256_6b8d6ea8",
+      "range": {
+        "startLine": 428,
+        "startChar": 23,
+        "endLine": 428,
+        "endChar": 27
+      },
+      "revId": "cfc319b7a0114699ce2f00c6b1f467c31e743868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

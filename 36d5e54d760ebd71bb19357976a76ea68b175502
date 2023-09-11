@@ -22,6 +22,30 @@
       },
       "revId": "36d5e54d760ebd71bb19357976a76ea68b175502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509993c0_6525417e",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-11T12:47:12Z",
+      "side": 0,
+      "message": "I have a vague memory of this causing a problem but I cannot for the life of me remember what that problem was. Maybe move constructors?",
+      "parentUuid": "67758d3e_7fc072e4",
+      "range": {
+        "startLine": 320,
+        "startChar": 34,
+        "endLine": 320,
+        "endChar": 76
+      },
+      "revId": "36d5e54d760ebd71bb19357976a76ea68b175502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
