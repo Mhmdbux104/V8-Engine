@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10919aab_da38d3f2",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-12T08:58:03Z",
+      "side": 1,
+      "message": "Probably this dereference caused the crash in the test in PS1.",
+      "range": {
+        "startLine": 210,
+        "startChar": 48,
+        "endLine": 210,
+        "endChar": 60
+      },
+      "revId": "9074ab0282e37d7e08cfd91e874ab369884bcdfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
