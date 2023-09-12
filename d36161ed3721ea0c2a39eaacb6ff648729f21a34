@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1fb4a21_f81389f1",
+        "filename": "include/v8-value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-12T14:52:17Z",
+      "side": 1,
+      "message": "I don\u0027t think we have precedent like that and I am also concerned that this can easily break. \n\nIf we tie it to GC counts then we could add a CHECK which would be fine imho.",
+      "parentUuid": "703b90b9_0a028373",
+      "range": {
+        "startLine": 485,
+        "startChar": 3,
+        "endLine": 485,
+        "endChar": 39
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81600ea3_ac3dac91",
         "filename": "src/api/api.cc",
         "patchSetId": 3
@@ -77,6 +101,30 @@
       "writtenOn": "2023-09-11T09:04:56Z",
       "side": 1,
       "message": "is this slow enough to justify a SLOW_DCHECK? SLOW_DCHECK significantly reduces our test coverage, I\u0027m not sure we even run any chromium bots with it on",
+      "range": {
+        "startLine": 8059,
+        "startChar": 8,
+        "endLine": 8059,
+        "endChar": 19
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8549f6de_6064e8e2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8059,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-12T14:52:17Z",
+      "side": 1,
+      "message": "I don\u0027t think we run them on Chromium, no.",
+      "parentUuid": "81600ea3_ac3dac91",
       "range": {
         "startLine": 8059,
         "startChar": 8,
