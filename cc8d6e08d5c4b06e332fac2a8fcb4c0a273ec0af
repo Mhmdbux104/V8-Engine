@@ -16,6 +16,24 @@
       "message": "Nit: why #ifdef here but not in arm64?",
       "revId": "cc8d6e08d5c4b06e332fac2a8fcb4c0a273ec0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec3f786_900d5e50",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-12T11:18:10Z",
+      "side": 1,
+      "message": "Ah yeah that seems wrong. Maybe the Arm64 bots all run with the sandbox enabled. Thanks for catching it!\nAlso I think the `#else` branch in `LoadIndirectPointerField` should also be `UNREACHABLE()` like here, so changed that as well (here and in the arm64 assembler).",
+      "parentUuid": "0d919c48_5e87e5af",
+      "revId": "cc8d6e08d5c4b06e332fac2a8fcb4c0a273ec0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
