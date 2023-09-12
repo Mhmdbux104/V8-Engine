@@ -270,68 +270,6 @@ class ClientRootVisitor final : public RootVisitor {
   Visitor* const actual_visitor_;
 };
 
-// A wrapper class for object visitors that are used by client isolates during a
-// shared garbage collection. The wrapped visitor only visits heap objects in
-// the shared spaces and ignores everything else. The type parameter `Visitor`
-// should be a subclass of `ObjectVisitorWithCageBases`, or a similar class that
-// provides the required interface.
-template <typename Visitor = ObjectVisitorWithCageBases>
-class ClientObjectVisitor final : public ObjectVisitorWithCageBases {
- public:
-  explicit ClientObjectVisitor(Visitor* actual_visitor)
-      : ObjectVisitorWithCageBases(actual_visitor->cage_base(),
-                                   actual_visitor->code_cage_base()),
-        actual_visitor_(actual_visitor) {}
-
-  void VisitPointer(Tagged<HeapObject> host, ObjectSlot p) final {
-    if (!IsSharedHeapObject(p.load(cage_base()))) return;
-    actual_visitor_->VisitPointer(host, p);
-  }
-
-  inline void VisitMapPointer(Tagged<HeapObject> host) final;
-
-  void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
-                     ObjectSlot end) final {
-    for (ObjectSlot p = start; p < end; ++p) {
-      // The map slot should be handled in VisitMapPointer.
-      DCHECK_NE(host->map_slot(), p);
-      DCHECK(!HasWeakHeapObjectTag(p.load(cage_base())));
-      VisitPointer(host, p);
-    }
-  }
-
-  void VisitInstructionStreamPointer(Tagged<Code> host,
-                                     InstructionStreamSlot slot) final {
-#if DEBUG
-    Tagged<Object> istream_object = slot.load(code_cage_base());
-    Tagged<InstructionStream> istream;
-    if (istream_object.GetHeapObject(&istream)) {
-      DCHECK(!istream.InWritableSharedSpace());
-    }
-#endif
-  }
-
-  void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
-                     MaybeObjectSlot end) final {
-    // At the moment, custom roots cannot contain weak pointers.
-    UNREACHABLE();
-  }
-
-  inline void VisitCodeTarget(Tagged<InstructionStream> host,
-                              RelocInfo* rinfo) final;
-
-  inline void VisitEmbeddedPointer(Tagged<InstructionStream> host,
-                                   RelocInfo* rinfo) final;
-
- private:
-  V8_INLINE static bool IsSharedHeapObject(Tagged<Object> object) {
-    return IsHeapObject(object) &&
-           HeapObject::cast(object).InWritableSharedSpace();
-  }
-
-  Visitor* const actual_visitor_;
-};
-
 }  // namespace internal
 }  // namespace v8
 

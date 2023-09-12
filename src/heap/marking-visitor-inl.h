@@ -33,7 +33,8 @@ namespace internal {
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::MarkObject(
     Tagged<HeapObject> host, Tagged<HeapObject> object) {
-  DCHECK(ReadOnlyHeap::Contains(object) || heap_->Contains(object));
+  DCHECK(MarkCompactCollector::IsObjectContainedInMarkingClosure(
+      object, heap_, should_mark_shared_heap_));
   SynchronizePageAccess(object);
   concrete_visitor()->AddStrongReferenceForReferenceSummarizer(host, object);
   if (concrete_visitor()->TryMark(object)) {
@@ -66,7 +67,13 @@ void MarkingVisitorBase<ConcreteVisitor>::ProcessWeakHeapObject(
     Tagged<HeapObject> host, THeapObjectSlot slot,
     Tagged<HeapObject> heap_object) {
   SynchronizePageAccess(heap_object);
-  if (!ShouldMarkObject(heap_object)) return;
+  if (!ShouldMarkObject(heap_object) ||
+      concrete_visitor()->IsInClientHeapDuringSharedMarking(heap_object)) {
+    // Don't process weak references in client heaps during shared marking. They
+    // are not needed for ephemeron marking, nor is it safe to e.g. clear map
+    // transitions.
+    return;
+  }
   if (concrete_visitor()->IsMarked(heap_object)) {
     // Weak references with live values are directly processed here to
     // reduce the processing time of weak cells during the main GC
@@ -129,7 +136,8 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitEmbeddedPointer(
 
   if (!concrete_visitor()->IsMarked(object)) {
     Tagged<Code> code = Code::unchecked_cast(host->raw_code(kAcquireLoad));
-    if (code->IsWeakObject(object)) {
+    if (code->IsWeakObject(object) &&
+        !concrete_visitor()->IsInClientHeapDuringSharedMarking(code)) {
       local_weak_objects_->weak_objects_in_code_local.Push(
           std::make_pair(object, code));
       concrete_visitor()->AddWeakReferenceForReferenceSummarizer(host, object);
@@ -156,14 +164,22 @@ template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
     Tagged<HeapObject> host, ExternalPointerSlot slot, ExternalPointerTag tag) {
 #ifdef V8_ENABLE_SANDBOX
+
   DCHECK_NE(tag, kExternalPointerNullTag);
   ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
-  ExternalPointerTable* table = IsSharedExternalPointerType(tag)
-                                    ? shared_external_pointer_table_
-                                    : external_pointer_table_;
-  ExternalPointerTable::Space* space = IsSharedExternalPointerType(tag)
-                                           ? shared_external_pointer_space_
-                                           : heap_->external_pointer_space();
+  ExternalPointerTable* table;
+  ExternalPointerTable::Space* space;
+  if (IsSharedExternalPointerType(tag)) {
+    table = shared_external_pointer_table_;
+    space = shared_external_pointer_space_;
+  } else {
+    if (concrete_visitor()->IsInClientHeapDuringSharedMarking(host)) {
+      // Don't mark client isolates' external pointer tables.
+      return;
+    }
+    table = external_pointer_table_;
+    space = heap_->external_pointer_space();
+  }
   table->Mark(space, handle, slot.address());
 #endif  // V8_ENABLE_SANDBOX
 }
@@ -197,6 +213,10 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitIndirectPointerTableEntry(
     Tagged<HeapObject> host, IndirectPointerSlot slot) {
 #ifdef V8_CODE_POINTER_SANDBOXING
   static_assert(kAllIndirectPointerObjectsAreCode);
+  if (concrete_visitor()->IsInClientHeapDuringSharedMarking(host)) {
+    // Don't mark client isolates' code pointer tables.
+    return;
+  }
   CodePointerTable* table = GetProcessWideCodePointerTable();
   CodePointerTable::Space* space = heap_->code_pointer_space();
   IndirectPointerHandle handle = slot.Relaxed_LoadHandle();
@@ -239,7 +259,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
     // also include cases where there is old bytecode even when there is no
     // baseline code and remove this check here.
     if (IsByteCodeFlushingEnabled(code_flush_mode_) &&
-        js_function->NeedsResetDueToFlushedBytecode()) {
+        js_function->NeedsResetDueToFlushedBytecode() &&
+        !concrete_visitor()->IsInClientHeapDuringSharedMarking(js_function)) {
       local_weak_objects_->flushed_js_functions_local.Push(js_function);
     }
   }
@@ -317,7 +338,8 @@ bool MarkingVisitorBase<ConcreteVisitor>::HasBytecodeArrayForFlushing(
 template <typename ConcreteVisitor>
 bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushCode(
     Tagged<SharedFunctionInfo> sfi) const {
-  return IsStressFlushingEnabled(code_flush_mode_) || IsOld(sfi);
+  return (IsStressFlushingEnabled(code_flush_mode_) || IsOld(sfi)) &&
+         !concrete_visitor()->IsInClientHeapDuringSharedMarking(sfi);
 }
 
 template <typename ConcreteVisitor>
@@ -440,9 +462,10 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayRegularly(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArray(
     Tagged<Map> map, Tagged<FixedArray> object) {
-  ProgressBar& progress_bar =
-      MemoryChunk::FromHeapObject(object)->ProgressBar();
-  return concrete_visitor()->CanUpdateValuesInHeap() && progress_bar.IsEnabled()
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  ProgressBar& progress_bar = chunk->ProgressBar();
+  return concrete_visitor()->CanUpdateValuesInHeap(chunk->heap()) &&
+                 progress_bar.IsEnabled()
              ? VisitFixedArrayWithProgressBar(map, object, progress_bar)
              : VisitFixedArrayRegularly(map, object);
 }
@@ -534,11 +557,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     ObjectSlot value_slot =
         table->RawFieldOfElementAt(EphemeronHashTable::EntryToValueIndex(i));
 
-    // Objects in the shared heap are prohibited from being used as keys in
-    // WeakMaps and WeakSets and therefore cannot be ephemeron keys. See also
-    // MarkCompactCollector::ProcessEphemeron.
-    DCHECK(!key.InWritableSharedSpace());
-    if (key.InReadOnlySpace() || concrete_visitor()->IsMarked(key)) {
+    if (!ShouldMarkObject(key) || concrete_visitor()->IsMarked(key)) {
       VisitPointer(table, value_slot);
     } else {
       Tagged<Object> value_obj = table->ValueAt(i);
@@ -546,6 +565,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
       if (IsHeapObject(value_obj)) {
         Tagged<HeapObject> value = HeapObject::cast(value_obj);
         SynchronizePageAccess(value);
+
         concrete_visitor()->RecordSlot(table, value_slot, value);
         concrete_visitor()->AddWeakReferenceForReferenceSummarizer(table,
                                                                    value);
@@ -580,7 +600,10 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSWeakRef(
     } else {
       // JSWeakRef points to a potentially dead object. We have to process
       // them when we know the liveness of the whole transitive closure.
-      local_weak_objects_->js_weak_refs_local.Push(weak_ref);
+      if (!concrete_visitor()->IsInClientHeapDuringSharedMarking(weak_ref)) {
+        // TODO(v8:12547): Support shared objects in WeakRef.
+        local_weak_objects_->js_weak_refs_local.Push(weak_ref);
+      }
       concrete_visitor()->AddWeakReferenceForReferenceSummarizer(weak_ref,
                                                                  target);
     }
@@ -611,7 +634,10 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitWeakCell(
     // WeakCell points to a potentially dead object or a dead unregister
     // token. We have to process them when we know the liveness of the whole
     // transitive closure.
-    local_weak_objects_->weak_cells_local.Push(weak_cell);
+    if (!concrete_visitor()->IsInClientHeapDuringSharedMarking(weak_cell)) {
+      // TODO(v8:12547): Support shared objects in FinalizationRegistry.
+      local_weak_objects_->weak_cells_local.Push(weak_cell);
+    }
     concrete_visitor()->AddWeakReferenceForReferenceSummarizer(weak_cell,
                                                                target);
     concrete_visitor()->AddWeakReferenceForReferenceSummarizer(
@@ -640,7 +666,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArrayStrongly(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArray(
     Tagged<Map> map, Tagged<DescriptorArray> array) {
-  if (!concrete_visitor()->CanUpdateValuesInHeap()) {
+  if (!concrete_visitor()->CanUpdateValuesInHeap(
+          MemoryChunk::FromHeapObject(array)->heap())) {
     // If we cannot update the values in the heap, we just treat the array
     // strongly.
     return VisitDescriptorArrayStrongly(map, array);
@@ -675,7 +702,9 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArray(
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(
     Tagged<Map> map) {
-  if (!concrete_visitor()->CanUpdateValuesInHeap() || !map->CanTransition())
+  if (!concrete_visitor()->CanUpdateValuesInHeap(
+          BasicMemoryChunk::FromHeapObject(map)->heap()) ||
+      !map->CanTransition())
     return;
 
   // Maps that can transition share their descriptor arrays and require
@@ -745,8 +774,24 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitTransitionArray(
   this->VisitMapPointer(array);
   int size = TransitionArray::BodyDescriptor::SizeOf(map, array);
   TransitionArray::BodyDescriptor::IterateBody(map, array, size, this);
-  local_weak_objects_->transition_arrays_local.Push(array);
+  if (!concrete_visitor()->IsInClientHeapDuringSharedMarking(array)) {
+    local_weak_objects_->transition_arrays_local.Push(array);
+  }
   return size;
+}
+
+template <typename ConcreteVisitor>
+constexpr bool
+FullMarkingVisitorBase<ConcreteVisitor>::IsInClientHeapDuringSharedMarking(
+    Tagged<HeapObject> object) const {
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  // Inside client isolates or when there is no shared heap, GCs only see their
+  // own heap during marking.
+  if (!MarkingVisitorBase<ConcreteVisitor>::should_mark_shared_heap_) {
+    DCHECK(CanUpdateValuesInHeap(chunk->heap()));
+    return false;
+  }
+  return chunk->InClientHeapDuringSharedMarking();
 }
 
 }  // namespace internal
