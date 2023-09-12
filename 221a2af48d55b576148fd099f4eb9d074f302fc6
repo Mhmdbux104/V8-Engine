@@ -16,6 +16,23 @@
       "message": "Micheal ptal at the changed bot configs.",
       "revId": "221a2af48d55b576148fd099f4eb9d074f302fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f21e97_c8a5ed3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-12T08:13:27Z",
+      "side": 1,
+      "message": "FYI I landed https://github.com/nodejs/node/pull/49556 in Node.js to set the flag explicitly. Not sure if test/pummel/test-hash-seed.js is run in the integration test but if it starts failing with this patch, merging the PR mentioned should make it go away.",
+      "revId": "221a2af48d55b576148fd099f4eb9d074f302fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
