@@ -17,6 +17,22 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(TrustedObject)
 
+void ExposedTrustedObject::init_self_indirect_pointer(LocalIsolate* isolate) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // TODO maybe we need to inline this implementation here, make this function
+  // take an IndirectPointerTable*, and get that from a LocalIsolate as well...
+  InitSelfIndirectPointerField(kSelfIndirectPointerOffset, isolate);
+#endif
+}
+
+IndirectPointerHandle ExposedTrustedObject::self_indirect_pointer() const {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  return ReadField<IndirectPointerHandle>(kSelfIndirectPointerOffset);
+#else
+  UNREACHABLE();
+#endif
+}
+
 TQ_OBJECT_CONSTRUCTORS_IMPL(ExposedTrustedObject)
 
 }  // namespace internal

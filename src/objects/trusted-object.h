@@ -55,6 +55,19 @@ class ExposedTrustedObject
     : public TorqueGeneratedExposedTrustedObject<ExposedTrustedObject,
                                                  TrustedObject> {
  public:
+  // Initializes this object by creating its indirect pointer table entry. As
+  // these objects can be created on background threads, this method requires a
+  // LocalIsolate* instead of an Isolate*.
+  // TODO this is a bit odd since it requires the caller to do a
+  // `AsLocalIsolate()` call. Should we templatize this with an IsolateT instead
+  // or directly pass in the indirect pointer table instead?
+  inline void init_self_indirect_pointer(LocalIsolate* isolate);
+
+  // Returns the 'self' indirect pointer of this object. This indirect pointer
+  // references the indirect pointer table (IPT) entry through which this
+  // object can be referenced from inside the sandbox.
+  inline IndirectPointerHandle self_indirect_pointer() const;
+
   DECL_VERIFIER(ExposedTrustedObject)
 
  protected:
