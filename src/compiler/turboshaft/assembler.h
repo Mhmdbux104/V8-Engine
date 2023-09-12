@@ -3143,6 +3143,13 @@ class AssemblerOpInterface {
     return stack().ReduceWasmTypeCast(object, rtt, config);
   }
 
+  OpIndex ExternExternalize(V<Tagged> input, wasm::ValueType input_type) {
+    if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    return stack().ReduceExternExternalize(input, input_type);
+  }
+
   OpIndex StructGet(V<HeapObject> object, const wasm::StructType* type,
                     int field_index, bool is_signed, CheckForNull null_check) {
     if (V8_UNLIKELY(stack().generating_unreachable_operations())) {

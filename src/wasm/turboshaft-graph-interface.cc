@@ -3229,9 +3229,10 @@ class TurboshaftGraphBuildingInterface {
         // as a sentinel for the negation of ref.is_null.
         return asm_.Word32Equal(asm_.IsNull(arg, input_type), 0);
       case kExprExternInternalize:
-      case kExprExternExternalize:
         Bailout(decoder);
         return OpIndex::Invalid();
+      case kExprExternExternalize:
+        return asm_.ExternExternalize(arg, input_type);
       default:
         UNREACHABLE();
     }

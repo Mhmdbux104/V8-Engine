@@ -108,6 +108,14 @@ class WasmLoweringReducer : public Next {
     }
   }
 
+  OpIndex REDUCE(ExternExternalize)(OpIndex object, wasm::ValueType type) {
+    Label<Tagged> end(&Asm());
+    GOTO_IF(__ IsNull(object, type), end, Null(wasm::kWasmExternRef));
+    GOTO(end, object);
+    BIND(end, result);
+    return result;
+  }
+
   OpIndex REDUCE(StructGet)(OpIndex object, const wasm::StructType* type,
                             int field_index, bool is_signed,
                             CheckForNull null_check) {
