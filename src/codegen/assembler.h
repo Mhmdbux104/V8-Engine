@@ -118,6 +118,10 @@ struct JumpOptimizationInfo {
     return max_align;
   }
 
+  size_t MayOptimizableFarJumpNum() const {
+    return may_optimizable_farjmp.size();
+  }
+
   // Debug
   void Print() {
     std::cout << "align_pos_size:" << std::endl;

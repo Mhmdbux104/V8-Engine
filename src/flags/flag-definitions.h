@@ -1184,9 +1184,14 @@ DEFINE_BOOL_READONLY(turbo_typer_hardening, true,
 #if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)
 DEFINE_BOOL(turbo_rewrite_far_jumps, true,
             "rewrite far to near jumps (ia32,x64)")
+DEFINE_FLOAT(turbo_rewrite_far_jumps_jit_threshold, 0.01f,
+             "the threshold raito of near_jump_count/code_size (ia32,x64)")
 #else
 DEFINE_BOOL_READONLY(turbo_rewrite_far_jumps, false,
                      "rewrite far to near jumps (ia32,x64)")
+DEFINE_FLOAT_READONLY(
+    turbo_rewrite_far_jumps_jit_threshold, 0.01f,
+    "the threshold raito of near_jump_count/code_size (ia32,x64)")
 #endif
 
 DEFINE_BOOL(
