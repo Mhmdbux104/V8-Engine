@@ -699,9 +699,6 @@ intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t current_sp) {
   ThreadLocalTop* thread_local_top = isolate->thread_local_top();
   StackGuard* stack_guard = isolate->stack_guard();
 
-  CHECK_EQ(thread_local_top->secondary_stack_sp_, 0);
-  CHECK_EQ(thread_local_top->secondary_stack_limit_, 0);
-
   auto secondary_stack_limit = stack_guard->real_jslimit();
 
   stack_guard->SetStackLimitForStackSwitching(
@@ -731,6 +728,27 @@ void switch_from_the_central_stack(Isolate* isolate) {
 
   StackGuard* stack_guard = isolate->stack_guard();
   stack_guard->SetStackLimitForStackSwitching(secondary_stack_limit);
+}
+
+intptr_t switch_to_the_central_stack_for_js(Isolate* isolate) {
+  ThreadLocalTop* thread_local_top = isolate->thread_local_top();
+  StackGuard* stack_guard = isolate->stack_guard();
+  auto secondary_stack_limit = stack_guard->real_jslimit();
+  stack_guard->SetStackLimit(thread_local_top->central_stack_limit_);
+  thread_local_top->is_on_central_stack_flag_ = true;
+  thread_local_top->secondary_stack_limit_ = secondary_stack_limit;
+  return thread_local_top->central_stack_sp_;
+}
+
+void switch_from_the_central_stack_for_js(Isolate* isolate,
+                                          Address secondary_stack_sp,
+                                          Address secondary_stack_limit) {
+  ThreadLocalTop* thread_local_top = isolate->thread_local_top();
+  thread_local_top->is_on_central_stack_flag_ = false;
+  StackGuard* stack_guard = isolate->stack_guard();
+  stack_guard->SetStackLimit(thread_local_top->secondary_stack_limit_);
+  thread_local_top->secondary_stack_sp_ = secondary_stack_sp;
+  thread_local_top->secondary_stack_limit_ = secondary_stack_limit;
 }
 
 }  // namespace v8::internal::wasm

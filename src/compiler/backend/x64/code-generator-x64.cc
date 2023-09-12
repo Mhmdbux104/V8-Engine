@@ -2973,7 +2973,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       // Shorten "leaq" to "addq", "subq" or "shlq" if the register allocation
       // and addressing mode just happens to work out. The "addq"/"subq" forms
       // in these cases are faster based on measurements.
-      if (i.InputRegister(0) == i.OutputRegister()) {
+      if (mode != kMode_Root && i.InputRegister(0) == i.OutputRegister()) {
         if (mode == kMode_MRI) {
           int32_t constant_summand = i.InputInt32(1);
           if (constant_summand > 0) {
@@ -6937,6 +6937,16 @@ void CodeGenerator::AssembleConstructFrame() {
         // instead of the instance itself, which is taken care of in the frames
         // accessors.
         __ pushq(kWasmInstanceRegister);
+      }
+      if (call_descriptor->IsWasmImportWrapper()) {
+        // If the wrapper is running on a secondary stack, it will switch to the
+        // central stack and fill these three slots with the central stack
+        // pointer, the secondary stack pointer and secondary stack limit
+        // respectively (see WasmImportWrapperFrameConstants).  Otherwise the
+        // slots remain empty.
+        __ pushq(Immediate(kNullAddress));
+        __ pushq(Immediate(kNullAddress));
+        __ pushq(Immediate(kNullAddress));
       }
       if (call_descriptor->IsWasmCapiFunction()) {
         // Reserve space for saving the PC later.
