@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "aaef7a7dc5b48e26261a00cc01f6435591f08ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a559e0e5_72d3be42",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-12T08:54:14Z",
+      "side": 1,
+      "message": "The assumption here was that overshot by a large margin \u003d\u003e that L983 started IM. Why is that not the case?",
+      "range": {
+        "startLine": 986,
+        "startChar": 18,
+        "endLine": 986,
+        "endChar": 54
+      },
+      "revId": "aaef7a7dc5b48e26261a00cc01f6435591f08ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
