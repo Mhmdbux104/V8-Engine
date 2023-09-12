@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1699a929_15568ecb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-12T20:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9330de6f_cef79eeb",
+      "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a52f799_2b7b72ba",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "I think in the end we\u0027d like to reuse common parts but temporarily you are free to use whatever approach that works for you to make the CL working.",
       "parentUuid": "4a52f799_2b7b72ba",
+      "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1b2bb7_3d625585",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-12T20:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f351b8_de51a933",
       "revId": "3bed43d33205126c7062e5d680268ee49dffa44f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
