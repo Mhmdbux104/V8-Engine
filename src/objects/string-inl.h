@@ -76,6 +76,13 @@ class V8_NODISCARD SharedStringAccessGuardIfNeeded {
       return false;
     }
 
+    PtrComprCageBase cage_base = GetPtrComprCageBase(str);
+    StringShape shape(str, cage_base);
+    if (shape.IsInternalized()) {
+      // Internal strings are always safe to access.
+      return false;
+    }
+
     return true;
   }
 

@@ -834,14 +834,13 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     // Don't search on the prototype chain for special indices in case of
     // integer indexed exotic objects (see ES6 section 9.4.5).
     if (IsJSTypedArrayMap(*map.object()) && name.IsString()) {
-      // TODO(jgruber,v8:12790): Extend this to other strings in read-only
-      // space. When doing so, make sure there are no unexpected regressions on
-      // jetstream2.
-      if (!broker()->IsMainThread() &&
-          *name.object() != ReadOnlyRoots(isolate()).length_string()) {
+      StringRef name_str = name.AsString();
+      if (!broker()->IsMainThread() && !name_str.IsContentAccessible()) {
+        // If we can't access the string content safely, then we can't check if
+        // it's a special index or not, so we bail out.
         return Invalid();
       }
-      if (IsSpecialIndex(String::cast(*name.object()))) return Invalid();
+      if (IsSpecialIndex(*name_str.object())) return Invalid();
     }
 
     // Don't search on the prototype when storing in literals, or performing a
