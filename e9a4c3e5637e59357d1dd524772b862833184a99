@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cd09e8_766b9f52",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "I think this is unused now.",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da4bc38_e5e66b78",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "Nit: Please rename this macro to be specific to ArrayFromAsyncResolveContext.",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41fbd6e_bbbeb1f6",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "This macro should take a context of type `ArrayFromAsyncResolveContext` directly, and explicitly. I think having an implicit context reads pretty weird, since this macro explicitly manipulates contexts.",
+      "range": {
+        "startLine": 129,
+        "startChar": 22,
+        "endLine": 129,
+        "endChar": 29
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da143140_12d8e7e6",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "Same comment as above for context type and explicitly passing.",
+      "range": {
+        "startLine": 143,
+        "startChar": 53,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2895dcfd_35b09b47",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "Nit: Please rename this macro to be specific to ArrayFromAsyncResolveContext.",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0d6313_e5d37a99",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "I think the constructor is only needed when creating the result array, which happens at the start, so we don\u0027t need this slot.",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbf0715_bdb7cebb",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "`items`, like the constructor above, is also only used for the `kStart` label, so we don\u0027t need it in the context either.",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cd8bd8_a9929abb",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 245,
+        "startChar": 55,
+        "endLine": 245,
+        "endChar": 67
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6471583f_a3fabb7a",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "Checking for `mapping` should happen in `kStart` since it\u0027s step 3.a in https://tc39.es/proposal-array-from-async/, before getting the iterators. This is observable because error timing is observable: if `mapfn` is present and non-callable, that error needs to be thrown earlier than if e.g. an iterator isn\u0027t callable. Additionally, where it currently is it\u0027s being checked per iteration of the loop, instead of once up front.",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbf2286_c30a5c09",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "How does this work? What assigns `kRejectPromise` to `resumeState.step`?",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 78
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165f75d7_d3de8a7f",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "Currently you\u0027re allocating new resolve and reject closures at every await point, which is wasteful. You should allocate these at function startup and store them somewhere (I guess on the context), as they can be reused for each subsequent await point through the loop.",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca87bbe_7afd1225",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 580,
+        "startChar": 50,
+        "endLine": 580,
+        "endChar": 57
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cec8d0_d79803a5",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "This is kind of confusing, why is `step` read out only to be written back in the context? Shouldn\u0027t this macro itself set the `step` to `kRejectPromise` instead of its callers?",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38febd2_bf68d32f",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "This step should be `NewPromiseCapability(%Promise%)`.",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 59
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073cbe13_d4914d7a",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:50:21Z",
+      "side": 1,
+      "message": "This is an extra allocation that we shouldn\u0027t need to do. I think you\u0027re creating an empty array here to satisfy the type system, since the slot requires a `JSReceiver`.\n\nIn conjunction with the above comments, I think what we should do is to factor out the `kStart` step out of `CreateArrayFromITerableAsynchronously` and into this builtin. The steps in `kStart` always happen synchronously, so we can do them here, *then* create a context. After we run the `kStart` steps, we\u0027ll have created the result promise, the result array, the resolve/reject closures, etc.",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
