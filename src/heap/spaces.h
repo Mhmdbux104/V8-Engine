@@ -326,20 +326,14 @@ class LinearAreaOriginalData {
   base::SharedMutex linear_area_lock_;
 };
 
-class SpaceWithLinearArea : public Space {
+class MainAllocator {
  public:
-  SpaceWithLinearArea(Heap* heap, AllocationSpace id,
-                      std::unique_ptr<FreeList> free_list,
-                      AllocationCounter& allocation_counter,
-                      LinearAllocationArea& allocation_info,
-                      LinearAreaOriginalData& linear_area_original_data)
-      : Space(heap, id, std::move(free_list), allocation_counter),
-        allocation_info_(allocation_info),
-        linear_area_original_data_(linear_area_original_data) {}
-
-  virtual bool SupportsAllocationObserver() const = 0;
+  MainAllocator(Heap* heap, Space* space, AllocationCounter& allocation_counter,
+                LinearAllocationArea& allocation_info,
+                LinearAreaOriginalData& linear_area_original_data);
 
   // Returns the allocation pointer in this space.
+  Address start() const { return allocation_info_.start(); }
   Address top() const { return allocation_info_.top(); }
   Address limit() const { return allocation_info_.limit(); }
 
@@ -351,6 +345,73 @@ class SpaceWithLinearArea : public Space {
   // The allocation limit address.
   Address* allocation_limit_address() const {
     return allocation_info_.limit_address();
+  }
+
+  base::SharedMutex* linear_area_lock() {
+    return linear_area_original_data_.linear_area_lock();
+  }
+
+  Address original_top_acquire() const {
+    return linear_area_original_data_.get_original_top_acquire();
+  }
+
+  Address original_limit_relaxed() const {
+    return linear_area_original_data_.get_original_limit_relaxed();
+  }
+
+  void MoveOriginalTopForward() {
+    base::SharedMutexGuard<base::kExclusive> guard(linear_area_lock());
+    DCHECK_GE(top(), linear_area_original_data_.get_original_top_acquire());
+    DCHECK_LE(top(), linear_area_original_data_.get_original_limit_relaxed());
+    linear_area_original_data_.set_original_top_release(top());
+  }
+
+  LinearAllocationArea& allocation_info() { return allocation_info_; }
+
+  const LinearAllocationArea& allocation_info() const {
+    return allocation_info_;
+  }
+
+  LinearAreaOriginalData& linear_area_original_data() {
+    return linear_area_original_data_;
+  }
+
+  const LinearAreaOriginalData& linear_area_original_data() const {
+    return linear_area_original_data_;
+  }
+
+ private:
+  Heap* heap_;
+  Space* space_;
+
+  AllocationCounter& allocation_counter_;
+  LinearAllocationArea& allocation_info_;
+  LinearAreaOriginalData& linear_area_original_data_;
+};
+
+class SpaceWithLinearArea : public Space {
+ public:
+  SpaceWithLinearArea(Heap* heap, AllocationSpace id,
+                      std::unique_ptr<FreeList> free_list,
+                      AllocationCounter& allocation_counter,
+                      LinearAllocationArea& allocation_info,
+                      LinearAreaOriginalData& linear_area_original_data);
+
+  virtual bool SupportsAllocationObserver() const = 0;
+
+  // Returns the allocation pointer in this space.
+  Address start() const { return allocator_.start(); }
+  Address top() const { return allocator_.top(); }
+  Address limit() const { return allocator_.limit(); }
+
+  // The allocation top address.
+  Address* allocation_top_address() const {
+    return allocator_.allocation_top_address();
+  }
+
+  // The allocation limit address.
+  Address* allocation_limit_address() const {
+    return allocator_.allocation_limit_address();
   }
 
   // Methods needed for allocation observers.
@@ -390,21 +451,25 @@ class SpaceWithLinearArea : public Space {
       AllocationOrigin = AllocationOrigin::kRuntime);
 
   base::SharedMutex* linear_area_lock() {
-    return linear_area_original_data_.linear_area_lock();
+    return allocator_.linear_area_lock();
   }
 
   Address original_top_acquire() const {
-    return linear_area_original_data_.get_original_top_acquire();
+    return allocator_.original_top_acquire();
   }
   Address original_limit_relaxed() const {
-    return linear_area_original_data_.get_original_limit_relaxed();
+    return allocator_.original_limit_relaxed();
   }
 
   void MoveOriginalTopForward() {
     base::SharedMutexGuard<base::kExclusive> guard(linear_area_lock());
-    DCHECK_GE(top(), linear_area_original_data_.get_original_top_acquire());
-    DCHECK_LE(top(), linear_area_original_data_.get_original_limit_relaxed());
-    linear_area_original_data_.set_original_top_release(top());
+    DCHECK_GE(
+        top(),
+        allocator_.linear_area_original_data().get_original_top_acquire());
+    DCHECK_LE(
+        top(),
+        allocator_.linear_area_original_data().get_original_limit_relaxed());
+    allocator_.linear_area_original_data().set_original_top_release(top());
   }
 
  protected:
@@ -452,8 +517,7 @@ class SpaceWithLinearArea : public Space {
   V8_EXPORT_PRIVATE virtual void VerifyTop() const;
 #endif  // DEBUG
 
-  LinearAllocationArea& allocation_info_;
-  LinearAreaOriginalData& linear_area_original_data_;
+  MainAllocator allocator_;
 
   size_t allocations_origins_[static_cast<int>(
       AllocationOrigin::kNumberOfAllocationOrigins)] = {0};
