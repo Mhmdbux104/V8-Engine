@@ -39,6 +39,30 @@
       },
       "revId": "aaef7a7dc5b48e26261a00cc01f6435591f08ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc164630_9e73e3b2",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-12T09:00:43Z",
+      "side": 1,
+      "message": "L983 would, for example, bail out during loading.\n\nI suspect with Scavenger, during loading, minor GCs would keep\nallocation limits below the thresholds. Now with MinorMS, since there\nare no GCs during loading, the limits are reached and overshot but no GC\noccurs because we are still loading.",
+      "parentUuid": "a559e0e5_72d3be42",
+      "range": {
+        "startLine": 986,
+        "startChar": 18,
+        "endLine": 986,
+        "endChar": 54
+      },
+      "revId": "aaef7a7dc5b48e26261a00cc01f6435591f08ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
