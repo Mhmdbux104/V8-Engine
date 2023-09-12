@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df96eb7_63023c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-09-12T14:17:17Z",
+      "side": 1,
+      "message": "Hi Jaro! Could you please take a look at this tiny CL introducing a deep serialization of the `generator` type?",
+      "revId": "f860a325616b4b76305e18150431408fe3212415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
