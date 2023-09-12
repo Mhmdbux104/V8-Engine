@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f0d5f5_9645a895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-09-12T08:39:38Z",
+      "side": 1,
+      "message": "Sorry for introducing multiple issues after the patch \"[json] Postpone stack operation\". Could you please review this patch?",
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
