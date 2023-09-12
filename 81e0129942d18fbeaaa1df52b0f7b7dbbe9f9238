@@ -152,6 +152,30 @@
       },
       "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f5cc8f_dc311fa4",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-12T09:22:53Z",
+      "side": 1,
+      "message": "Ah, I see, `TriggerImplication` gets a `FlagValue` not a `Flag`. Ok, this looks good then -- I might clean up the flag code to avoid `FindFlagByName` in `TriggerImplication` but I won\u0027t ask you to do that here.",
+      "parentUuid": "be709624_a3c69d2e",
+      "range": {
+        "startLine": 547,
+        "startChar": 13,
+        "endLine": 547,
+        "endChar": 21
+      },
+      "revId": "81e0129942d18fbeaaa1df52b0f7b7dbbe9f9238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
