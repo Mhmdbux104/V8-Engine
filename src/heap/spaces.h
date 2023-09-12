@@ -91,7 +91,7 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
   // Return the available bytes without growing.
   virtual size_t Available() const = 0;
 
-  virtual int RoundSizeDownToObjectAlignment(int size) const {
+  int RoundSizeDownToObjectAlignment(int size) const {
     if (id_ == CODE_SPACE) {
       return RoundDown(size, kCodeAlignment);
     } else if (V8_COMPRESS_POINTERS_8GB_BOOL) {

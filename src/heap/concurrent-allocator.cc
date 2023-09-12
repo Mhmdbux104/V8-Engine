@@ -15,6 +15,7 @@
 #include "src/heap/local-heap.h"
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/parked-scope.h"
 
 namespace v8 {
@@ -301,6 +302,232 @@ void ConcurrentAllocator::MakeLabIterable() {
   if (IsLabValid()) {
     owning_heap()->CreateFillerObjectAtBackground(
         lab_.top(), static_cast<int>(lab_.limit() - lab_.top()));
+  }
+}
+
+void MainAllocator::AddAllocationObserver(AllocationObserver* observer) {
+  if (!allocation_counter_.IsStepInProgress()) {
+    AdvanceAllocationObservers();
+    allocation_counter_.AddAllocationObserver(observer);
+    UpdateInlineAllocationLimit();
+  } else {
+    allocation_counter_.AddAllocationObserver(observer);
+  }
+}
+
+void MainAllocator::RemoveAllocationObserver(AllocationObserver* observer) {
+  if (!allocation_counter_.IsStepInProgress()) {
+    AdvanceAllocationObservers();
+    allocation_counter_.RemoveAllocationObserver(observer);
+    UpdateInlineAllocationLimit();
+  } else {
+    allocation_counter_.RemoveAllocationObserver(observer);
+  }
+}
+
+void MainAllocator::PauseAllocationObservers() { AdvanceAllocationObservers(); }
+
+void MainAllocator::ResumeAllocationObservers() {
+  MarkLabStartInitialized();
+  UpdateInlineAllocationLimit();
+}
+
+bool MainAllocator::SupportsExtendingLAB() const {
+  return space_->identity() == NEW_SPACE;
+}
+
+AllocationSpace MainAllocator::identity() const { return space_->identity(); }
+
+bool MainAllocator::is_compaction_space() const {
+  return space_->is_compaction_space();
+}
+
+bool MainAllocator::SupportsAllocationObserver() const {
+  return !is_compaction_space();
+}
+
+void MainAllocator::AdvanceAllocationObservers() {
+  if (allocation_info_.top() &&
+      allocation_info_.start() != allocation_info_.top()) {
+    if (heap()->IsAllocationObserverActive()) {
+      allocation_counter_.AdvanceAllocationObservers(allocation_info_.top() -
+                                                     allocation_info_.start());
+    }
+    MarkLabStartInitialized();
+  }
+}
+
+void MainAllocator::MarkLabStartInitialized() {
+  allocation_info_.ResetStart();
+  if (space_->identity() == NEW_SPACE) {
+    heap()->new_space()->MoveOriginalTopForward();
+
+#if DEBUG
+    heap()->VerifyNewSpaceTop();
+#endif
+  }
+}
+
+void MainAllocator::FreeLinearAllocationArea() {
+  // Mark the old linear allocation area with a free space map so it can be
+  // skipped when scanning the heap.
+  Address current_top = top();
+  Address current_limit = limit();
+  if (current_top == kNullAddress) {
+    DCHECK_EQ(kNullAddress, current_limit);
+    return;
+  }
+  Address current_max_limit = original_limit_relaxed();
+  DCHECK_IMPLIES(!SupportsExtendingLAB(), current_max_limit == current_limit);
+
+  AdvanceAllocationObservers();
+
+  base::Optional<CodePageHeaderModificationScope> optional_scope;
+  if (identity() == CODE_SPACE) {
+    optional_scope.emplace(
+        "FreeLinearAllocationArea writes to the page header.");
+  }
+
+  if (identity() != NEW_SPACE && current_top != current_limit &&
+      heap()->incremental_marking()->black_allocation()) {
+    Page::FromAddress(current_top)
+        ->DestroyBlackArea(current_top, current_limit);
+  }
+
+  SetTopAndLimit(kNullAddress, kNullAddress, kNullAddress);
+  DCHECK_GE(current_limit, current_top);
+
+  DCHECK_IMPLIES(current_limit - current_top >= 2 * kTaggedSize,
+                 heap()->marking_state()->IsUnmarked(
+                     HeapObject::FromAddress(current_top)));
+  space_->Free(current_top, current_max_limit - current_top,
+               SpaceAccountingMode::kSpaceAccounted);
+}
+
+void MainAllocator::UpdateInlineAllocationLimit() {
+  // Ensure there are no unaccounted allocations.
+  DCHECK_EQ(allocation_info_.start(), allocation_info_.top());
+
+  Address new_limit = ComputeLimit(top(), limit(), 0);
+  DCHECK_LE(top(), new_limit);
+  DCHECK_LE(new_limit, limit());
+  DecreaseLimit(new_limit);
+}
+
+Address MainAllocator::ComputeLimit(Address start, Address end,
+                                    size_t min_size) const {
+  DCHECK_GE(end - start, min_size);
+
+  // During GCs we always use the full LAB.
+  if (heap()->IsInGC()) return end;
+
+  if (!heap()->IsInlineAllocationEnabled()) {
+    // LABs are disabled, so we fit the requested area exactly.
+    return start + min_size;
+  }
+
+  // When LABs are enabled, pick the largest possible LAB size by default.
+  size_t step_size = end - start;
+
+  if (SupportsAllocationObserver() && heap()->IsAllocationObserverActive()) {
+    // Ensure there are no unaccounted allocations.
+    DCHECK_EQ(allocation_info_.start(), allocation_info_.top());
+
+    size_t step = allocation_counter_.NextBytes();
+    DCHECK_NE(step, 0);
+    // Generated code may allocate inline from the linear allocation area. To
+    // make sure we can observe these allocations, we use a lower limit.
+    size_t rounded_step = static_cast<size_t>(
+        space_->RoundSizeDownToObjectAlignment(static_cast<int>(step - 1)));
+    step_size = std::min(step_size, rounded_step);
+  }
+
+  if (v8_flags.stress_marking) {
+    step_size = std::min(step_size, static_cast<size_t>(64));
+  }
+
+  DCHECK_LE(start + step_size, end);
+  return start + std::max(step_size, min_size);
+}
+
+void MainAllocator::SetTopAndLimit(Address top, Address limit, Address end) {
+  DCHECK_GE(end, limit);
+  DCHECK(top == limit ||
+         Page::FromAddress(top) == Page::FromAddress(limit - 1));
+  BasicMemoryChunk::UpdateHighWaterMark(allocation_info_.top());
+  allocation_info_.Reset(top, limit);
+
+  base::Optional<base::SharedMutexGuard<base::kExclusive>> optional_guard;
+  if (!is_compaction_space()) optional_guard.emplace(linear_area_lock());
+  linear_area_original_data_.set_original_limit_relaxed(end);
+  linear_area_original_data_.set_original_top_release(top);
+}
+
+void MainAllocator::SetLimit(Address limit) {
+  DCHECK(SupportsExtendingLAB());
+  DCHECK_LE(limit, original_limit_relaxed());
+  allocation_info_.SetLimit(limit);
+}
+
+void MainAllocator::DecreaseLimit(Address new_limit) {
+  Address old_limit = limit();
+  DCHECK_LE(top(), new_limit);
+  DCHECK_GE(old_limit, new_limit);
+  if (new_limit != old_limit) {
+    base::Optional<CodePageHeaderModificationScope> optional_scope;
+    if (identity() == CODE_SPACE) {
+      optional_scope.emplace("DecreaseLimit writes to the page header.");
+    }
+
+    PagedSpace::ConcurrentAllocationMutex guard(space_);
+    Address old_max_limit = original_limit_relaxed();
+    if (!SupportsExtendingLAB()) {
+      DCHECK_EQ(old_max_limit, old_limit);
+      SetTopAndLimit(top(), new_limit, new_limit);
+      space_->Free(new_limit, old_max_limit - new_limit,
+                   SpaceAccountingMode::kSpaceAccounted);
+    } else {
+      SetLimit(new_limit);
+      heap()->CreateFillerObjectAt(new_limit,
+                                   static_cast<int>(old_max_limit - new_limit));
+    }
+    if (heap()->incremental_marking()->black_allocation() &&
+        identity() != NEW_SPACE) {
+      Page::FromAllocationAreaAddress(new_limit)->DestroyBlackArea(new_limit,
+                                                                   old_limit);
+    }
+  }
+}
+
+void MainAllocator::MakeLinearAllocationAreaIterable() {
+  Address current_top = top();
+  Address current_limit = original_limit_relaxed();
+  DCHECK_GE(current_limit, limit());
+  // Only new space supports LAB extensions. For all other spaces,
+  // `original_limit_relaxed()` and `limit()` should be equivalent.
+  DCHECK_IMPLIES(!SupportsExtendingLAB(), current_limit == limit());
+  if (current_top != kNullAddress && current_top != current_limit) {
+    heap_->CreateFillerObjectAt(current_top,
+                                static_cast<int>(current_limit - current_top));
+  }
+}
+
+void MainAllocator::MarkLinearAllocationAreaBlack() {
+  DCHECK(heap()->incremental_marking()->black_allocation());
+  Address current_top = top();
+  Address current_limit = limit();
+  if (current_top != kNullAddress && current_top != current_limit) {
+    Page::FromAllocationAreaAddress(current_top)
+        ->CreateBlackArea(current_top, current_limit);
+  }
+}
+
+void MainAllocator::UnmarkLinearAllocationArea() {
+  Address current_top = top();
+  Address current_limit = limit();
+  if (current_top != kNullAddress && current_top != current_limit) {
+    Page::FromAllocationAreaAddress(current_top)
+        ->DestroyBlackArea(current_top, current_limit);
   }
 }
 

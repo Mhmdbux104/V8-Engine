@@ -113,6 +113,17 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   using iterator = PageIterator;
   using const_iterator = ConstPageIterator;
 
+  class ConcurrentAllocationMutex {
+   public:
+    explicit ConcurrentAllocationMutex(const PagedSpaceBase* space) {
+      if (space->SupportsConcurrentAllocation()) {
+        guard_.emplace(&space->space_mutex_);
+      }
+    }
+
+    base::Optional<base::MutexGuard> guard_;
+  };
+
   static const size_t kCompactionMemoryWanted = 500 * KB;
 
   // Creates a space with an id.
@@ -432,17 +443,6 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   size_t size_at_last_gc_ = 0;
 
  private:
-  class ConcurrentAllocationMutex {
-   public:
-    explicit ConcurrentAllocationMutex(const PagedSpaceBase* space) {
-      if (space->SupportsConcurrentAllocation()) {
-        guard_.emplace(&space->space_mutex_);
-      }
-    }
-
-    base::Optional<base::MutexGuard> guard_;
-  };
-
   bool SupportsConcurrentAllocation() const {
     return !is_compaction_space() && (identity() != NEW_SPACE);
   }
