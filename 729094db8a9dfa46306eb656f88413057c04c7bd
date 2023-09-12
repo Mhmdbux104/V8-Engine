@@ -364,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc4eef8_13ad756f",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T13:01:03Z",
+      "side": 1,
+      "message": "I see, I\u0027m fine with this solution then.",
+      "parentUuid": "74b58c85_c8761554",
+      "range": {
+        "startLine": 304,
+        "startChar": 54,
+        "endLine": 304,
+        "endChar": 70
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d29a91_2e00b064",
@@ -401,6 +425,30 @@
       "side": 1,
       "message": "See the inline-comment above (2494-2496) and the comment about the `kHeapObjectTag` in the prepare.\nThis load has to perform either a `TaggedBase()` load for non-external strings or a  `Raw()` load for external strings.\nI went for the raw load here and convert the tagged into a wordptr in this case.\nThe alternative would be a tagged load and add `KHeapObjectTag` as a static offset as the subtraction of it is already factored into the tagged load (see the other comment) and shouldn\u0027t be done for the external string case.",
       "parentUuid": "f2d29a91_2e00b064",
+      "range": {
+        "startLine": 2499,
+        "startChar": 55,
+        "endLine": 2499,
+        "endChar": 67
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97243398_2cb6403d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T13:01:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "146b8c01_4cc856dc",
       "range": {
         "startLine": 2499,
         "startChar": 55,
