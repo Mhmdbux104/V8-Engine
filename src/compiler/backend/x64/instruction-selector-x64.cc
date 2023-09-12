@@ -2204,9 +2204,15 @@ void InstructionSelectorT<TurbofanAdapter>::VisitInt64Sub(Node* node) {
     if (m.right().HasResolvedValue() && g.CanBeImmediate(m.right().node())) {
       // Turn subtractions of constant values into immediate "leaq" instructions
       // by negating the value.
-      Emit(kX64Lea | AddressingModeField::encode(kMode_MRI),
-           g.DefineAsRegister(node), g.UseRegister(m.left().node()),
-           g.TempImmediate(-static_cast<int32_t>(m.right().ResolvedValue())));
+      if (m.left().opcode() == IrOpcode::kLoadRootRegister) {
+        Emit(kX64Lea | AddressingModeField::encode(kMode_Root),
+             g.DefineAsRegister(node),
+             g.TempImmediate(-static_cast<int32_t>(m.right().ResolvedValue())));
+      } else {
+        Emit(kX64Lea | AddressingModeField::encode(kMode_MRI),
+             g.DefineAsRegister(node), g.UseRegister(m.left().node()),
+             g.TempImmediate(-static_cast<int32_t>(m.right().ResolvedValue())));
+      }
       return;
     }
     VisitBinop(this, node, kX64Sub);

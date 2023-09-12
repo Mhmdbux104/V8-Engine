@@ -193,8 +193,10 @@ bool Stack::IsOnCurrentStack(const void* ptr) {
 #endif  // DEBUG
 
 void Stack::AddStackSegment(const void* start, const void* top) {
+#if !V8_TARGET_ARCH_X64
   DCHECK_LE(top, start);
   inactive_stacks_.push_back({start, top});
+#endif
 }
 
 void Stack::ClearStackSegments() { inactive_stacks_.clear(); }

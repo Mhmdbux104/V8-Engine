@@ -638,7 +638,7 @@ function TestNestedSuspenders(suspend) {
   assertEquals(42, instance.exports.test(null));
 })();
 
-(function TestSwitchingToTheCentralStack() {
+(function TestSwitchingToTheCentralStackForRuntime() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   let table = builder.addTable(kWasmExternRef, 1);
@@ -666,4 +666,55 @@ function TestNestedSuspenders(suspend) {
   assertEquals(switchesToCS(wrapper), 1);
   // No runtime calls.
   assertEquals(switchesToCS(wrapper2), 0);
+})();
+
+(function TestSwitchingToTheCentralStackForJS() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  import_index = builder.addImport('m', 'import', kSig_i_r);
+  builder.addFunction("test", kSig_i_r)
+      .addBody([
+          kExprLocalGet, 0,
+          kExprCallFunction, import_index,
+      ]).exportFunc();
+  let js_import = new WebAssembly.Function(
+      {parameters: ['externref'], results: ['i32']},
+      () => {
+        %CheckIsOnCentralStack();
+        return 123;
+      },
+      {suspending: 'first'});
+  let instance = builder.instantiate({m: {import: js_import}});
+  let wrapped_export = ToPromising(instance.exports.test);
+  assertPromiseResult(wrapped_export(), v => assertEquals(123, v));
+})();
+
+// Test that the wasm-to-js stack params get scanned.
+(function TestSwitchingToTheCentralStackManyParams() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  const num_params = 10;
+  let params = Array(num_params).fill(kWasmExternRef);
+  const sig = makeSig(params, [kWasmExternRef]);
+  const import_index = builder.addImport('m', 'import_', sig);
+  let body = [];
+  for (let i = 0; i < num_params; ++i) {
+    body.push(kExprLocalGet, i);
+  }
+  body.push(kExprCallFunction, import_index);
+  builder.addFunction("test", sig)
+      .addBody(body).exportFunc();
+  function import_js() {
+    gc();
+    return arguments;
+  };
+  import_js();
+  let import_ = new WebAssembly.Function(
+      {parameters: Array(num_params).fill('externref'), results: ['externref']},
+      import_js,
+      {suspending: 'first'});
+  let instance = builder.instantiate({m: {import_}});
+  let wrapper = ToPromising(instance.exports.test);
+  let arg1 = Array(num_params).fill({});
+  wrapper(...arg1);
 })();
