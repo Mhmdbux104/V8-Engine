@@ -7,7 +7,6 @@
 
 #include "src/base/optional.h"
 #include "src/common/globals.h"
-#include "src/heap/heap.h"
 #include "src/heap/linear-allocation-area.h"
 #include "src/heap/spaces.h"
 #include "src/tasks/cancelable-task.h"
@@ -15,7 +14,9 @@
 namespace v8 {
 namespace internal {
 
+class Heap;
 class LocalHeap;
+class PagedSpace;
 
 class StressConcurrentAllocatorTask : public CancelableTask {
  public:
