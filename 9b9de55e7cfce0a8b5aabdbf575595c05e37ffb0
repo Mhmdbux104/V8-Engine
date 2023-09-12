@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0705b53c_5fe03e5f",
+        "filename": "src/sandbox/indirect-pointer-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-12T10:43:35Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, done.",
+      "parentUuid": "c061d4c3_91dd7ff5",
+      "range": {
+        "startLine": 71,
+        "startChar": 41,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "9b9de55e7cfce0a8b5aabdbf575595c05e37ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a228080f_ee0b8be1",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-11T17:00:03Z",
       "side": 1,
       "message": "Hmm...",
+      "range": {
+        "startLine": 92,
+        "startChar": 77,
+        "endLine": 92,
+        "endChar": 80
+      },
+      "revId": "9b9de55e7cfce0a8b5aabdbf575595c05e37ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b26259f_be764a74",
+        "filename": "src/sandbox/indirect-pointer-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-12T10:43:35Z",
+      "side": 1,
+      "message": "Whoops :) thanks!",
+      "parentUuid": "a228080f_ee0b8be1",
       "range": {
         "startLine": 92,
         "startChar": 77,

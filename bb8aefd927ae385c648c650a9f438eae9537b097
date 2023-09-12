@@ -16,6 +16,29 @@
       "message": "I\u0027ll bump this up once we actually use it.",
       "revId": "bb8aefd927ae385c648c650a9f438eae9537b097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794da007_df828fb8",
+        "filename": "src/sandbox/indirect-pointer-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-12T10:43:35Z",
+      "side": 1,
+      "message": "We could consider calling this `TrustedPointerTable` since I think we\u0027ll only use it for pointers into TrustedSpace. Then we can rename \u0027IndirectPointer\u0027 to \u0027TrustedPointer\u0027 as well. However, I\u0027d suggest we refrain from renaming things now (the term \"indirect pointer\" is already used in existing code) until we have a better picture of all the places/situations where these will be used. Renaming things later on should be fairly easy.",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 44
+      },
+      "revId": "bb8aefd927ae385c648c650a9f438eae9537b097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
