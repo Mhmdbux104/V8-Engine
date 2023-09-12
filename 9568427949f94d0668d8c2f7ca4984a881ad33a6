@@ -22,6 +22,30 @@
       },
       "revId": "9568427949f94d0668d8c2f7ca4984a881ad33a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721642d4_fa23dff4",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "9d3dfbaf_7c2182e6",
+      "range": {
+        "startLine": 900,
+        "startChar": 39,
+        "endLine": 900,
+        "endChar": 76
+      },
+      "revId": "9568427949f94d0668d8c2f7ca4984a881ad33a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce20080_a9643df6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "Nice work, thanks! I have a few comments.",
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfbd0a8c_24c25821",
@@ -36,6 +53,214 @@
         "startChar": 16,
         "endLine": 2344,
         "endChar": 54
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5574006b_554e26f5",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "LGTM.",
+      "parentUuid": "dfbd0a8c_24c25821",
+      "range": {
+        "startLine": 2344,
+        "startChar": 16,
+        "endLine": 2344,
+        "endChar": 54
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43746fa7_ee812fad",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "nit: This can be a constant offset.",
+      "range": {
+        "startLine": 251,
+        "startChar": 30,
+        "endLine": 251,
+        "endChar": 76
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624094e1_28f9e755",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "This one as well.",
+      "range": {
+        "startLine": 255,
+        "startChar": 26,
+        "endLine": 255,
+        "endChar": 72
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d6e54b_aa1fadd7",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "This one as well.",
+      "range": {
+        "startLine": 264,
+        "startChar": 26,
+        "endLine": 264,
+        "endChar": 70
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3399c73_19a6afb9",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "This one as well.",
+      "range": {
+        "startLine": 275,
+        "startChar": 26,
+        "endLine": 275,
+        "endChar": 69
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28156cb8_edd140b4",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "nit: could we jump directly to dispatch instead of having the intermediate `next` label? `LOOP` will generate the required merge block.",
+      "range": {
+        "startLine": 281,
+        "startChar": 6,
+        "endLine": 282,
+        "endChar": 64
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44535902_7611b5d3",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "Does this mean we use an untagged-base load later to load from a tagged object? Shouldn\u0027t we instead use kTaggedBase and remove this?",
+      "range": {
+        "startLine": 304,
+        "startChar": 54,
+        "endLine": 304,
+        "endChar": 70
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d29a91_2e00b064",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "See comment below.",
+      "range": {
+        "startLine": 2499,
+        "startChar": 55,
+        "endLine": 2499,
+        "endChar": 67
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11b735a_b5840ff0",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "Related to the comment above: Shouldn\u0027t this be TaggedBase?",
+      "range": {
+        "startLine": 2511,
+        "startChar": 55,
+        "endLine": 2511,
+        "endChar": 67
       },
       "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

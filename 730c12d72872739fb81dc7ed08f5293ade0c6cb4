@@ -22,6 +22,30 @@
       },
       "revId": "730c12d72872739fb81dc7ed08f5293ade0c6cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b32c411_f4f203c7",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T10:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c22de05a_c6a2f18f",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 16
+      },
+      "revId": "730c12d72872739fb81dc7ed08f5293ade0c6cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
