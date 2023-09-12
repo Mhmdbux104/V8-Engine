@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d919c48_5e87e5af",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-12T10:57:32Z",
+      "side": 1,
+      "message": "Nit: why #ifdef here but not in arm64?",
+      "revId": "cc8d6e08d5c4b06e332fac2a8fcb4c0a273ec0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
