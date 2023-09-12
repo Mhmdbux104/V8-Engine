@@ -16,6 +16,23 @@
       "message": "Manos: PTAL. Any concerns? If we can\u0027t do this for some reason (test suite seems to like it), then we\u0027ll have to adjust expectations in mjsunit/wasm/compiled-module-management.js when shipping WasmGC, because instances will stick around longer than before.\n\nMatthias: FYI.",
       "revId": "105d615562ecbf0db0145a58420073f1ec3572da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211098c9_b3eb23da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-09-12T16:37:37Z",
+      "side": 1,
+      "message": "No concerns, LGTM.",
+      "revId": "105d615562ecbf0db0145a58420073f1ec3572da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
