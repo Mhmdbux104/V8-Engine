@@ -230,18 +230,16 @@ bool WasmCode::ShouldBeLogged(Isolate* isolate) {
 }
 
 std::string WasmCode::DebugName() const {
-  if (IsAnonymous()) {
-    switch (kind()) {
-      case kWasmFunction:
-        UNREACHABLE();
-      case kWasmToCapiWrapper:
-        return "wasm to C-API wrapper";
-      case kWasmToJsWrapper:
-        return "wasm to js wrapper";
-      case kJumpTable:
-        return "jump table";
-    }
-    UNREACHABLE();
+  switch (kind()) {
+    case kWasmToCapiWrapper:
+      return "wasm-to-c";
+    case kWasmToJsWrapper:
+      return "wasm-to-js";
+    case kJumpTable:
+      return "jump-table";
+    case kWasmFunction:
+      // Gets handled below
+      break;
   }
 
   ModuleWireBytes wire_bytes(native_module()->wire_bytes());
@@ -278,7 +276,7 @@ std::string WasmCode::DebugName() const {
 void WasmCode::LogCode(Isolate* isolate, const char* source_url,
                        int script_id) const {
   DCHECK(ShouldBeLogged(isolate));
-  if (IsAnonymous()) return;
+  if (IsAnonymous() && kind() != WasmCode::Kind::kWasmToJsWrapper) return;
 
   ModuleWireBytes wire_bytes(native_module_->wire_bytes());
   const WasmModule* module = native_module_->module();
@@ -308,7 +306,10 @@ void WasmCode::LogCode(Isolate* isolate, const char* source_url,
                                                            source_positions()));
   }
 
-  int code_offset = module->functions[index_].code.offset();
+  int code_offset = 0;
+  if (kind() != WasmCode::Kind::kWasmToJsWrapper) {
+    code_offset = module->functions[index_].code.offset();
+  }
   PROFILE(isolate, CodeCreateEvent(LogEventListener::CodeTag::kFunction, this,
                                    name, source_url, code_offset, script_id));
 }

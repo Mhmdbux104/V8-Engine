@@ -9,6 +9,7 @@
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames.h"
 #include "src/heap/factory.h"
+#include "src/logging/code-events.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/objects-inl.h"
 #include "src/strings/unicode-inl.h"
@@ -456,6 +457,15 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
             isolate, &sig, kind, static_cast<int>(expected_arity),
             static_cast<wasm::Suspend>(ref->suspend()))
             .ToHandleChecked();
+
+    if (isolate->IsLoggingCodeCreation()) {
+      Handle<String> name =
+          isolate->factory()->NewStringFromAsciiChecked("js-to-wasm");
+      PROFILE(isolate,
+              CodeCreateEvent(
+                  LogEventListener::CodeTag::kStub,
+                  Handle<AbstractCode>::cast(wasm_to_js_wrapper_code), name));
+    }
     // We have to install the optimized wrapper as `code`, as the generated
     // code may move. `call_target` would become stale then.
     Handle<WasmInternalFunction>::cast(origin)->set_code(
@@ -515,6 +525,11 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
         wasm_code->instructions().length());
     isolate->counters()->wasm_reloc_size()->Increment(
         wasm_code->reloc_info().length());
+    if (V8_UNLIKELY(native_module->log_code())) {
+      wasm::GetWasmEngine()->LogCode(base::VectorOf(&wasm_code, 1));
+      // Log the code immediately in the current isolate.
+      wasm::GetWasmEngine()->LogOutstandingCodesForIsolate(isolate);
+    }
 
     wasm::WasmImportWrapperCache::ModificationScope cache_scope(cache);
     wasm::WasmImportWrapperCache::CacheKey key(kind, canonical_sig_index,
