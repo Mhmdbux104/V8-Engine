@@ -16,6 +16,23 @@
       "message": "Some smaller cleanups I accumulated along the way. PTAL.",
       "revId": "e8d45f08a3b7766593727881de1279f34179aaa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "266b24ba_d08b636c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-09-12T12:17:46Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "e8d45f08a3b7766593727881de1279f34179aaa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
