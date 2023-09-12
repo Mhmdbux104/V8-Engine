@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c1922d_c80a7e22",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43746fa7_ee812fad",
+      "range": {
+        "startLine": 251,
+        "startChar": 30,
+        "endLine": 251,
+        "endChar": 76
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "624094e1_28f9e755",
@@ -118,6 +142,30 @@
       "writtenOn": "2023-09-12T10:47:29Z",
       "side": 1,
       "message": "This one as well.",
+      "range": {
+        "startLine": 255,
+        "startChar": 26,
+        "endLine": 255,
+        "endChar": 72
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08576ddb_3f0d040c",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624094e1_28f9e755",
       "range": {
         "startLine": 255,
         "startChar": 26,
@@ -151,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be698ea_6f187c85",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d6e54b_aa1fadd7",
+      "range": {
+        "startLine": 264,
+        "startChar": 26,
+        "endLine": 264,
+        "endChar": 70
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3399c73_19a6afb9",
@@ -174,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7917d63_3a5ef8ce",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3399c73_19a6afb9",
+      "range": {
+        "startLine": 275,
+        "startChar": 26,
+        "endLine": 275,
+        "endChar": 69
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28156cb8_edd140b4",
@@ -187,6 +283,30 @@
       "writtenOn": "2023-09-12T10:47:29Z",
       "side": 1,
       "message": "nit: could we jump directly to dispatch instead of having the intermediate `next` label? `LOOP` will generate the required merge block.",
+      "range": {
+        "startLine": 281,
+        "startChar": 6,
+        "endLine": 282,
+        "endChar": 64
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57257d1_a0379400",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "I think the turbofan issue was that you could only have one backedge in a loop? But yes, you are right, this works out of the box in Turboshaft, so simplifying it by removing the `next` label.",
+      "parentUuid": "28156cb8_edd140b4",
       "range": {
         "startLine": 281,
         "startChar": 6,
@@ -222,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74b58c85_c8761554",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "The issue is that the branch below `external` doesn\u0027t use a tagged object but instead `0` + the pointer as the offset (`final_offset_external`).\nWe need to perform a single load in the `get_codegunit` which doesn\u0027t know whether the string is external or not.\nThat\u0027s why we either need to subtract the `kHeapObjectTag` here, or add it to the `final_offset_external` (which would be highly confusing).",
+      "parentUuid": "44535902_7611b5d3",
+      "range": {
+        "startLine": 304,
+        "startChar": 54,
+        "endLine": 304,
+        "endChar": 70
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2d29a91_2e00b064",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 5
@@ -245,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "146b8c01_4cc856dc",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "See the inline-comment above (2494-2496) and the comment about the `kHeapObjectTag` in the prepare.\nThis load has to perform either a `TaggedBase()` load for non-external strings or a  `Raw()` load for external strings.\nI went for the raw load here and convert the tagged into a wordptr in this case.\nThe alternative would be a tagged load and add `KHeapObjectTag` as a static offset as the subtraction of it is already factored into the tagged load (see the other comment) and shouldn\u0027t be done for the external string case.",
+      "parentUuid": "f2d29a91_2e00b064",
+      "range": {
+        "startLine": 2499,
+        "startChar": 55,
+        "endLine": 2499,
+        "endChar": 67
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b11b735a_b5840ff0",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 5
@@ -256,6 +424,30 @@
       "writtenOn": "2023-09-12T10:47:29Z",
       "side": 1,
       "message": "Related to the comment above: Shouldn\u0027t this be TaggedBase?",
+      "range": {
+        "startLine": 2511,
+        "startChar": 55,
+        "endLine": 2511,
+        "endChar": 67
+      },
+      "revId": "729094db8a9dfa46306eb656f88413057c04c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfcb3c3_ea7e74df",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-12T11:53:37Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "b11b735a_b5840ff0",
       "range": {
         "startLine": 2511,
         "startChar": 55,
