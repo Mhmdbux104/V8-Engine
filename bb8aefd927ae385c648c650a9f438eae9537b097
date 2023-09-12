@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1565766_5aedacbc",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-12T14:54:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3b156b8c_77eee24d",
+      "revId": "bb8aefd927ae385c648c650a9f438eae9537b097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "794da007_df828fb8",
