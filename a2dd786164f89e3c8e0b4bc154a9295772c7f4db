@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea2a5f7_8afb1ffa",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3139,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-12T14:00:06Z",
+      "side": 1,
+      "message": "This is the WasmSuspend frame, so there is no return address. Replace it with a pointer to the resume pc stored in the jump buffer.\nI added this because the DCHECK below started failing, but this is not really related to the rest of the CL. The DCHECK below must have passed by accident before, all it needs is a non-zero slot.\nTechnically I think we could just remove the DCHECK and leave the pc undefined for this frame, but that seems error prone.",
+      "revId": "a2dd786164f89e3c8e0b4bc154a9295772c7f4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

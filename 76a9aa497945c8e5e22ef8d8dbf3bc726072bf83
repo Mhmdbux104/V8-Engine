@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d19da3_ca4b5146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-12T14:00:06Z",
+      "side": 1,
+      "message": "PTAL,\nJakob for src/codegen and src/execution,\nAndreas for the rest",
+      "revId": "76a9aa497945c8e5e22ef8d8dbf3bc726072bf83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc0e228_e54f498d",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-12T14:00:06Z",
+      "side": 1,
+      "message": "This change is to allow loading the isolate as an offset from the root register in wasm-compiler.cc. Please let me know if you are aware of an easier/cleaner way to do this.\nAlternatively this could be a separate LoadIsolate operator so that at least we don\u0027t rely on some special case in Int64Sub.",
+      "range": {
+        "startLine": 2207,
+        "startChar": 0,
+        "endLine": 2211,
+        "endChar": 0
+      },
+      "revId": "76a9aa497945c8e5e22ef8d8dbf3bc726072bf83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
