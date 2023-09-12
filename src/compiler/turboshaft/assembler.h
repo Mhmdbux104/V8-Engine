@@ -25,6 +25,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/turboshaft/builtin-call-descriptors.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/operation-matcher.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/optimization-phase.h"
@@ -3141,6 +3142,13 @@ class AssemblerOpInterface {
       return OpIndex::Invalid();
     }
     return stack().ReduceWasmTypeCast(object, rtt, config);
+  }
+
+  OpIndex ExternExternalize(V<Tagged> input, wasm::ValueType type) {
+    if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    return stack().ReduceExternExternalize(input, type);
   }
 
   OpIndex StructGet(V<HeapObject> object, const wasm::StructType* type,

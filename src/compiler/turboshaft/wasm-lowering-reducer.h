@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/objects/oddball.h"
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
@@ -106,6 +107,14 @@ class WasmLoweringReducer : public Next {
     } else {
       return ReduceWasmTypeCastAbstract(object, config);
     }
+  }
+
+  OpIndex REDUCE(ExternExternalize)(OpIndex object, wasm::ValueType type) {
+    Label<Tagged> end(&Asm());
+    GOTO_IF(__ IsNull(object, type), end, Null(wasm::kWasmExternRef));
+    GOTO(end, object);
+    BIND(end, result);
+    return result;
   }
 
   OpIndex REDUCE(StructGet)(OpIndex object, const wasm::StructType* type,
