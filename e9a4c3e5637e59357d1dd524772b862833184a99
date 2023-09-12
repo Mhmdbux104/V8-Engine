@@ -180,6 +180,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ecc3d0a_344f2eb9",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-12T23:53:01Z",
+      "side": 1,
+      "message": "I\u0027m seeing the pattern of\n\n```\nresumeStep.step \u003d kFoo;\nreturn ArrayFromAsyncAwaitPoint(resumeStep.step);\n```\n\nIs it necessary to assign to `resumeStep.step` first? Could you pass `kFoo` directly to `ArrayFromAsyncAwaitPoint`?",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 78
+      },
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbbf2286_c30a5c09",
         "filename": "src/builtins/array-from-async.tq",
         "patchSetId": 24
