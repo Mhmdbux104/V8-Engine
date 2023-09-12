@@ -16,6 +16,115 @@
       "message": "Sorry for introducing multiple issues after the patch \"[json] Postpone stack operation\". Could you please review this patch?",
       "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd93fa1e_3c08ecee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-12T09:29:45Z",
+      "side": 1,
+      "message": "The fix itself LGTM.\n\nPlease spend a few minutes on improving the testcase. Testcases are long-lived; it\u0027s good when they\u0027re both readable (just imagine you\u0027re the next human who needs to understand what this testcase is trying to do) and efficient (a faster commit queue is better than a slow commit queue -- while each test only contributes a little bit, they do add up).",
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846652ea_27b6c706",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-12T09:29:45Z",
+      "side": 1,
+      "message": "This file shouldn\u0027t be marked as executable. If you\u0027re on Linux, you can use `chmod -x test/mjsunit/regress/regress-1481363.js` to fix that. (On other OSs I\u0027m not sure what the equivalent is.)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5891cbea_c96be616",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-12T09:29:45Z",
+      "side": 1,
+      "message": "Can you please try to simplify the testcase to the minimum that\u0027s needed to  reproduce the bug (before applying the fix)? For example, lines 5-12 are probably not needed.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e8f0af_2740ed3a",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-12T09:29:45Z",
+      "side": 1,
+      "message": "`__getRandomProperty` is a fuzzing trick that can be eliminated rather easily for more understandable regression tests: temporarily introduce a `console.log` to find out what `__getRandomProperty(__v_6, 110944)` returned, then replace the function call with that simple string. Once you\u0027ve done that, you can drop the definition of `__getRandomProperty` from the testcase.",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba44f525_d8a6a17a",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-12T09:29:45Z",
+      "side": 1,
+      "message": "Similar here. This returns an object rather than a string, so it might be slightly less straightforward to determine which object that is, but hopefully printing it will prove insightful. Or perhaps it\u0027s enough to simply `return {}`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
