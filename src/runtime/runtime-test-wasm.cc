@@ -9,6 +9,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
+#include "src/execution/frames.h"
 #include "src/heap/heap-inl.h"
 #include "src/objects/smi.h"
 #include "src/trap-handler/trap-handler.h"
@@ -634,6 +635,16 @@ RUNTIME_FUNCTION(Runtime_WasmCompiledExportWrappersCount) {
 RUNTIME_FUNCTION(Runtime_WasmSwitchToTheCentralStackCount) {
   int count = isolate->wasm_switch_to_the_central_stack_counter();
   return Smi::FromInt(count);
+}
+
+RUNTIME_FUNCTION(Runtime_CheckIsOnCentralStack) {
+#if V8_TARGET_ARCH_X64
+  uintptr_t sp = base::Stack::GetCurrentStackPosition();
+  uintptr_t base = base::Stack::GetStackStart();
+  CHECK_LT(sp, base);
+  CHECK_LT(base - sp, static_cast<uintptr_t>(v8_flags.stack_size * KB));
+#endif
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 }  // namespace internal

@@ -1282,22 +1282,27 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return &isolate_data_.thread_local_top_;
   }
 
-  static uint32_t thread_in_wasm_flag_address_offset() {
-    // For WebAssembly trap handlers there is a flag in thread-local storage
-    // which indicates that the executing thread executes WebAssembly code. To
-    // access this flag directly from generated code, we store a pointer to the
-    // flag in ThreadLocalTop in thread_in_wasm_flag_address_. This function
-    // here returns the offset of that member from {isolate_root()}.
-    return static_cast<uint32_t>(
-        OFFSET_OF(Isolate, isolate_data_) +
-        OFFSET_OF(IsolateData, thread_local_top_) +
-        OFFSET_OF(ThreadLocalTop, thread_in_wasm_flag_address_) -
-        isolate_root_bias());
+// Offset of a ThreadLocalTop member from {isolate_root()}.
+#define THREAD_LOCAL_TOP_MEMBER_OFFSET(Name)                                 \
+  static uint32_t Name##_offset() {                                          \
+    return static_cast<uint32_t>(OFFSET_OF(Isolate, isolate_data_) +         \
+                                 OFFSET_OF(IsolateData, thread_local_top_) + \
+                                 OFFSET_OF(ThreadLocalTop, Name##_) -        \
+                                 isolate_root_bias());                       \
   }
 
+  // For WebAssembly trap handlers there is a flag in thread-local storage
+  // which indicates that the executing thread executes WebAssembly code. To
+  // access this flag directly from generated code, we store a pointer to the
+  // flag in ThreadLocalTop in thread_in_wasm_flag_address_.
+  THREAD_LOCAL_TOP_MEMBER_OFFSET(thread_in_wasm_flag_address)
   THREAD_LOCAL_TOP_ADDRESS(Address, thread_in_wasm_flag_address)
 
   THREAD_LOCAL_TOP_ADDRESS(bool, is_on_central_stack_flag)
+
+  THREAD_LOCAL_TOP_MEMBER_OFFSET(is_on_central_stack_flag_address)
+  THREAD_LOCAL_TOP_MEMBER_OFFSET(secondary_stack_sp_address)
+  THREAD_LOCAL_TOP_MEMBER_OFFSET(secondary_stack_limit_address)
 
   MaterializedObjectStore* materialized_object_store() const {
     return materialized_object_store_;

@@ -240,6 +240,22 @@ class WasmFrameConstants : public TypedFrameConstants {
   DEFINE_TYPED_FRAME_SIZES(1);
 };
 
+class WasmImportWrapperFrameConstants : public WasmFrameConstants {
+ public:
+#if V8_TARGET_ARCH_X64
+  // FP-relative.
+  static constexpr int kCentralStackSPOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+  static constexpr int kSecondaryStackSPOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
+  static constexpr int kSecondaryStackLimitOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(3);
+  DEFINE_TYPED_FRAME_SIZES(4);
+#else
+  DEFINE_TYPED_FRAME_SIZES(1);
+#endif
+};
+
 class WasmExitFrameConstants : public WasmFrameConstants {
  public:
   // FP-relative.
