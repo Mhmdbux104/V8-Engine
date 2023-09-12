@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615888d8_21255b47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-12T11:37:01Z",
+      "side": 1,
+      "message": "Jakob, PTAL access-info.cc\nPatrick, PTAL string-inl.h",
+      "revId": "d5e43aba25d411a07d569d989584f2f7d7f7a19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
