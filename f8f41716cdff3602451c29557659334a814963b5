@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4959d2_f32c7f27",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f4d51c_09e62ebe",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9810bf0a_adc14444",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-13T05:50:30Z",
       "side": 1,
       "message": "Why not in Root mode?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacdc2f8_15f4f2a9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Because we expect a memory operand in root mode, so `i.InputRegister(0)` is invalid and we want to go to the `leaq` case.\nI removed it anyway since I found a nicer solution.",
+      "parentUuid": "9810bf0a_adc14444",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21eb5635_1ec5d130",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6947,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure what meaningful static assert I could add here... only a check in the generated code could make sure that the SP matches the expected offset from the FP.",
+      "parentUuid": "c1ce5ddd_89a3ca18",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb8b2ca_95c83fa1",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 16
@@ -65,6 +119,24 @@
       "writtenOn": "2023-09-13T05:50:30Z",
       "side": 1,
       "message": "Leftover?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64c9bee_e0342d94",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Not exactly, this is an intentional drive-by fix. I introduced this operator in my last CL and forgot to remove the extra control input.",
+      "parentUuid": "8bb8b2ca_95c83fa1",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +154,30 @@
       "writtenOn": "2023-09-13T08:59:49Z",
       "side": 1,
       "message": "I think you should configure your IDE to not insert includes automatically.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044bf106_1a7a8ec9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Acknowledged (but this particular include seems to make sense? We use the `WriteBarrierKind` enum in this file).",
+      "parentUuid": "91b0d151_174aa3f2",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56a6e9d_210327ca",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7767,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Your understanding is correct :)",
+      "parentUuid": "61f75182_d123f670",
+      "range": {
+        "startLine": 7767,
+        "startChar": 24,
+        "endLine": 7767,
+        "endChar": 40
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df998b2_83c6871e",
@@ -128,6 +248,30 @@
       "writtenOn": "2023-09-13T08:59:49Z",
       "side": 1,
       "message": "You probably mean `secondary_stack_limit_address_offset`. If so, can you add a test that would find this typo?",
+      "range": {
+        "startLine": 7772,
+        "startChar": 29,
+        "endLine": 7772,
+        "endChar": 62
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038aae23_f3131c7b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7772,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "I removed a lot of the secondary stack sp and stack limit related stuff now, including this. I think it was not actually needed.\nThe only use of these fields is for the stack guard, when it runs from a secondary stack. They are reset by the CEntry anyway so we don\u0027t need to keep them updated.",
+      "parentUuid": "7df998b2_83c6871e",
       "range": {
         "startLine": 7772,
         "startChar": 29,
@@ -161,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1f160a_9d5f99ee",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7786,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954fcf0b_d76facfb",
+      "range": {
+        "startLine": 7786,
+        "startChar": 8,
+        "endLine": 7786,
+        "endChar": 28
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6208385a_636c6002",
@@ -174,6 +342,30 @@
       "writtenOn": "2023-09-13T08:59:49Z",
       "side": 1,
       "message": "`kSecondaryStackLimitOffset`?",
+      "range": {
+        "startLine": 7808,
+        "startChar": 53,
+        "endLine": 7808,
+        "endChar": 76
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdc0475_65581854",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7808,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Also removed.",
+      "parentUuid": "6208385a_636c6002",
       "range": {
         "startLine": 7808,
         "startChar": 53,
@@ -203,6 +395,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfbf7283_1e948b57",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7840,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "I believe the root register actually contains the root here, but I don\u0027t think that helps. The import wrappers are isolate independent, so we can\u0027t use an ExternalConstant, can we?\nAnyway I found a simpler approach now which doesn\u0027t require the root-relative trick, I just pass the callable instead and I load the Isolate from there inside the C function.",
+      "parentUuid": "78f3d5ea_158d4c48",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d488b0d_d58da4f6",
         "filename": "src/execution/frames.cc",
         "patchSetId": 16
@@ -214,6 +424,24 @@
       "writtenOn": "2023-09-13T05:50:30Z",
       "side": 1,
       "message": "Leftover",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa7483b_0c6d00fd",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d488b0d_d58da4f6",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +463,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808172c8_e56f8b39",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ae5303_0a65e788",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47875ae6_ae724501",
@@ -248,6 +494,24 @@
       "writtenOn": "2023-09-13T05:50:30Z",
       "side": 1,
       "message": "Minor comment 1: Instead of the manual offset calc, I\u0027d use IsolateData::thread_local_top_offset().\n\nMinor comment 2: IMO these root-relative offset functions should be in IsolateData, where there\u0027s a bunch of related code.",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38a5774_6ee22ceb",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "1: Done.\n2: Done for the new fields only. I\u0027d rather move the existing `thread_in_wasm_flag_address_offset` in a follow-up CL if you don\u0027t mind, since this is used in a few places and is unrelated to this change.",
+      "parentUuid": "47875ae6_ae724501",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -269,6 +533,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0fd265_e9626090",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "641779c3_a827872c",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2d79b5_17e94971",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "641779c3_a827872c",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6311104b_7925516c",
@@ -282,6 +582,24 @@
       "writtenOn": "2023-09-13T05:50:30Z",
       "side": 1,
       "message": "Why do you need this `static thread_local` + address design?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac86c66_bf088135",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Maybe we don\u0027t, I simplified it now.\nMy idea was that this is a property independent of the Isolate, like the thread-in-wasm flag. But I can\u0027t think of a scenario where this actually makes a difference right now.",
+      "parentUuid": "6311104b_7925516c",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -303,6 +621,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a2d4a3_88c29311",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736aa4e1_f0e49653",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a196c5f8_277ca6e1",
@@ -316,6 +652,24 @@
       "writtenOn": "2023-09-13T05:50:30Z",
       "side": 1,
       "message": "We usually don\u0027t add these if we already have the -inl include.",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cf6bf9_2c8ba392",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a196c5f8_277ca6e1",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -355,6 +709,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bef475_65d98bee",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "CEntry only switches to the central stack for functions in the `FOR_EACH_INTRINSIC_WASM` macro list, which does not include these test functions.\nSo the test works as intended and fails if we don\u0027t switch for JS.",
+      "parentUuid": "574308c3_98898220",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b83bb2cc_c5644d4a",
@@ -378,6 +750,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a92c7d_289a5cd5",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "`secondary_stack_limit` was not actually needed.",
+      "parentUuid": "b83bb2cc_c5644d4a",
+      "range": {
+        "startLine": 749,
+        "startChar": 47,
+        "endLine": 749,
+        "endChar": 69
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fa8890b_6612e6a5",
@@ -391,6 +787,24 @@
       "writtenOn": "2023-09-13T08:59:49Z",
       "side": 1,
       "message": "Don\u0027t you want to check that the parameters are valid after the GC?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910b873c_58910dbb",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa8890b_6612e6a5",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

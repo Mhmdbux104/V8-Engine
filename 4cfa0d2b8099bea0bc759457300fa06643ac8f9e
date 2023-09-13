@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93710602_f7a7f154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-13T16:40:50Z",
+      "side": 1,
+      "message": "Thanks for the comments! I addressed them and made a few other simplifications, please take another look.\nJakob, could you also have a look at the parent CL in the chain?",
+      "revId": "4cfa0d2b8099bea0bc759457300fa06643ac8f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
