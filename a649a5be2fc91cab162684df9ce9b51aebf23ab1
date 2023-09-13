@@ -154,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1f8fee1_1361c283",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8059,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-13T19:07:33Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/main:v8/src/handles/handles.h;l\u003d91?q\u003dv8::internal::Handle\u0026ss\u003dchromium\n```\n// Handles are only valid within a HandleScope. When a handle is created\n// for an object a cell is allocated in the current HandleScope.\n```\n\nIt\u0027s just really painful to see that we still introduce new uses of things that make it harder to argue for CSS.",
+      "parentUuid": "222800e1_16c12365",
+      "range": {
+        "startLine": 8059,
+        "startChar": 8,
+        "endLine": 8059,
+        "endChar": 14
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8f589d8_e2a74c0e",
         "filename": "src/api/api.cc",
         "patchSetId": 5
