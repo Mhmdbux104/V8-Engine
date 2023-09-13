@@ -71,6 +71,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91b0d151_174aa3f2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "I think you should configure your IDE to not insert includes automatically.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f75182_d123f670",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7767,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "Do I understand correctly that the frame pointer is the same before and after the stack switch, so it\u0027s not a problem that in `BuildSwitchToTheCentralStack()` you spill on the secondary stack, but in `BuildSwitchBackFromCentralStack()` you load from the central stack.",
+      "range": {
+        "startLine": 7767,
+        "startChar": 24,
+        "endLine": 7767,
+        "endChar": 40
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df998b2_83c6871e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7772,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "You probably mean `secondary_stack_limit_address_offset`. If so, can you add a test that would find this typo?",
+      "range": {
+        "startLine": 7772,
+        "startChar": 29,
+        "endLine": 7772,
+        "endChar": 62
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954fcf0b_d76facfb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7786,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "`isolate_root` was already loaded above.",
+      "range": {
+        "startLine": 7786,
+        "startChar": 8,
+        "endLine": 7786,
+        "endChar": 28
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6208385a_636c6002",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7808,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "`kSecondaryStackLimitOffset`?",
+      "range": {
+        "startLine": 7808,
+        "startChar": 53,
+        "endLine": 7808,
+        "endChar": 76
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78f3d5ea_158d4c48",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 16
@@ -218,6 +333,64 @@
       "writtenOn": "2023-09-13T05:50:30Z",
       "side": 1,
       "message": "Won\u0027t this always be the case since CEntry switches to the central stack?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574308c3_98898220",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "I think this is exactly what this runtime function should check, that a runtime function always gets called on the central stack.\n\nThibaud, could you add a comment that explains the nature of this runtime function?",
+      "parentUuid": "f8ddb46f_8913ce6b",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83bb2cc_c5644d4a",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "Is `secondary_stack_limit` and `thread_local_top-\u003esecondary_stack_limit` the same? If not, maybe the naming could be reconsidered?",
+      "range": {
+        "startLine": 749,
+        "startChar": 47,
+        "endLine": 749,
+        "endChar": 69
+      },
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa8890b_6612e6a5",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-13T08:59:49Z",
+      "side": 1,
+      "message": "Don\u0027t you want to check that the parameters are valid after the GC?",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
