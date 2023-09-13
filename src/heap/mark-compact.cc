@@ -3576,6 +3576,20 @@ MaybeObject MakeSlotValue<MaybeObjectSlot, HeapObjectReferenceType::WEAK>(
 }
 
 template <>
+MaybeObject MakeSlotValue<WriteProtectedSlot<MaybeObjectSlot>,
+                          HeapObjectReferenceType::STRONG>(
+    Tagged<HeapObject> heap_object) {
+  return HeapObjectReference::Strong(heap_object);
+}
+
+template <>
+MaybeObject MakeSlotValue<WriteProtectedSlot<MaybeObjectSlot>,
+                          HeapObjectReferenceType::WEAK>(
+    Tagged<HeapObject> heap_object) {
+  return HeapObjectReference::Weak(heap_object);
+}
+
+template <>
 Tagged<Object>
 MakeSlotValue<OffHeapObjectSlot, HeapObjectReferenceType::STRONG>(
     Tagged<HeapObject> heap_object) {
@@ -3613,14 +3627,16 @@ template <HeapObjectReferenceType reference_type, typename TSlot>
 static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot,
                               typename TSlot::TObject old,
                               Tagged<HeapObject> heap_obj) {
-  static_assert(std::is_same<TSlot, FullObjectSlot>::value ||
-                    std::is_same<TSlot, ObjectSlot>::value ||
-                    std::is_same<TSlot, FullMaybeObjectSlot>::value ||
-                    std::is_same<TSlot, MaybeObjectSlot>::value ||
-                    std::is_same<TSlot, OffHeapObjectSlot>::value ||
-                    std::is_same<TSlot, InstructionStreamSlot>::value,
-                "Only [Full|OffHeap]ObjectSlot, [Full]MaybeObjectSlot "
-                "or InstructionStreamSlot are expected here");
+  static_assert(
+      std::is_same<TSlot, FullObjectSlot>::value ||
+          std::is_same<TSlot, ObjectSlot>::value ||
+          std::is_same<TSlot, FullMaybeObjectSlot>::value ||
+          std::is_same<TSlot, MaybeObjectSlot>::value ||
+          std::is_same<TSlot, OffHeapObjectSlot>::value ||
+          std::is_same<TSlot, InstructionStreamSlot>::value ||
+          std::is_same<TSlot, WriteProtectedSlot<MaybeObjectSlot>>::value,
+      "Only [Full|OffHeap]ObjectSlot, [Full]MaybeObjectSlot, "
+      "InstructionStreamSlot or WriteProtectedSlot are expected here");
   MapWord map_word = heap_obj->map_word(cage_base, kRelaxedLoad);
   if (map_word.IsForwardingAddress()) {
     DCHECK_IMPLIES((!v8_flags.minor_ms && !Heap::InFromPage(heap_obj)),
@@ -4549,7 +4565,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   void Process() override {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                  "RememberedSetUpdatingItem::Process");
-    CodePageMemoryModificationScope memory_modification_scope(chunk_);
+    CodePageHeaderModificationScope memory_modification_scope(
+        "Releasing slot sets requires header write access.");
     UpdateUntypedPointers();
     UpdateTypedPointers();
   }
@@ -4662,7 +4679,12 @@ class RememberedSetUpdatingItem : public UpdatingItem {
       RememberedSet<OLD_TO_OLD>::Iterate(
           chunk_,
           [this, cage_base](MaybeObjectSlot slot) {
-            UpdateSlot(cage_base, slot);
+            if (chunk_->executable()) {
+              UpdateSlot(cage_base,
+                         WriteProtectedSlot<MaybeObjectSlot>(slot.address()));
+            } else {
+              UpdateSlot(cage_base, slot);
+            }
             // A string might have been promoted into the shared heap during
             // GC.
             if (record_old_to_shared_slots_) {
