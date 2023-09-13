@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a0122e_0136f708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-13T17:03:14Z",
+      "side": 1,
+      "message": "Thanks for the reviews! I\u0027ve handlified the witness to make it GC safe.",
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

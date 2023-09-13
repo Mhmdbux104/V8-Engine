@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffd64ef_01aad077",
+        "filename": "include/v8-container.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-13T17:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4326a3a_d0aac348",
+      "range": {
+        "startLine": 60,
+        "startChar": 43,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "703b90b9_0a028373",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "I don\u0027t think we have precedent like that and I am also concerned that this can easily break. \n\nIf we tie it to GC counts then we could add a CHECK which would be fine imho.",
       "parentUuid": "703b90b9_0a028373",
+      "range": {
+        "startLine": 485,
+        "startChar": 3,
+        "endLine": 485,
+        "endChar": 39
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4508dd8e_d760315d",
+        "filename": "include/v8-value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-13T17:03:14Z",
+      "side": 1,
+      "message": "Handlified it.",
+      "parentUuid": "b1fb4a21_f81389f1",
       "range": {
         "startLine": 485,
         "startChar": 3,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e2ac40_90648432",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8059,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-13T17:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8549f6de_6064e8e2",
+      "range": {
+        "startLine": 8059,
+        "startChar": 8,
+        "endLine": 8059,
+        "endChar": 19
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b66755e_210bc1b7",
@@ -148,6 +220,30 @@
       "writtenOn": "2023-09-11T09:04:56Z",
       "side": 1,
       "message": "you should document that the double case allocates between iterations -- in particular this means that the embedder is not allowed to use TypecheckWitness for double arrays -- actually I\u0027m not 100% sure how to deal with that...",
+      "range": {
+        "startLine": 8089,
+        "startChar": 51,
+        "endLine": 8089,
+        "endChar": 60
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7dab2ef_83425ec3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8089,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-13T17:03:14Z",
+      "side": 1,
+      "message": "Handlified the witness.",
+      "parentUuid": "1b66755e_210bc1b7",
       "range": {
         "startLine": 8089,
         "startChar": 51,
