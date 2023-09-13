@@ -9,6 +9,7 @@
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames.h"
 #include "src/heap/factory.h"
+#include "src/logging/code-events.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/objects-inl.h"
 #include "src/strings/unicode-inl.h"
@@ -456,6 +457,7 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
             isolate, &sig, kind, static_cast<int>(expected_arity),
             static_cast<wasm::Suspend>(ref->suspend()))
             .ToHandleChecked();
+
     // We have to install the optimized wrapper as `code`, as the generated
     // code may move. `call_target` would become stale then.
     Handle<WasmInternalFunction>::cast(origin)->set_code(
@@ -502,10 +504,14 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
   wasm::WasmCode* wasm_code =
       cache->MaybeGet(kind, canonical_sig_index, expected_arity, suspend);
   if (!wasm_code) {
+    int func_index = -1;
+    if (WasmApiFunctionRef::CallOriginIsImportIndex(origin)) {
+      func_index = WasmApiFunctionRef::CallOriginAsIndex(origin);
+    }
     wasm::WasmCompilationResult result = compiler::CompileWasmImportCallWrapper(
         &env, kind, &sig, false, expected_arity, suspend);
     std::unique_ptr<wasm::WasmCode> compiled_code = native_module->AddCode(
-        result.func_index, result.code_desc, result.frame_slot_count,
+        func_index, result.code_desc, result.frame_slot_count,
         result.tagged_parameter_slots,
         result.protected_instructions_data.as_vector(),
         result.source_positions.as_vector(), GetCodeKind(result),
@@ -515,6 +521,11 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
         wasm_code->instructions().length());
     isolate->counters()->wasm_reloc_size()->Increment(
         wasm_code->reloc_info().length());
+    if (V8_UNLIKELY(native_module->log_code())) {
+      wasm::GetWasmEngine()->LogCode(base::VectorOf(&wasm_code, 1));
+      // Log the code immediately in the current isolate.
+      wasm::GetWasmEngine()->LogOutstandingCodesForIsolate(isolate);
+    }
 
     wasm::WasmImportWrapperCache::ModificationScope cache_scope(cache);
     wasm::WasmImportWrapperCache::CacheKey key(kind, canonical_sig_index,

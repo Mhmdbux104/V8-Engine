@@ -230,18 +230,19 @@ bool WasmCode::ShouldBeLogged(Isolate* isolate) {
 }
 
 std::string WasmCode::DebugName() const {
-  if (IsAnonymous()) {
-    switch (kind()) {
-      case kWasmFunction:
-        UNREACHABLE();
-      case kWasmToCapiWrapper:
-        return "wasm to C-API wrapper";
-      case kWasmToJsWrapper:
-        return "wasm to js wrapper";
-      case kJumpTable:
-        return "jump table";
-    }
-    UNREACHABLE();
+  switch (kind()) {
+    case kWasmToCapiWrapper:
+      return "wasm-to-c";
+    case kJumpTable:
+      return "jump-table";
+    case kWasmToJsWrapper:
+      if (IsAnonymous()) {
+        return "wasm-to-js";
+      }
+      V8_FALLTHROUGH;
+    case kWasmFunction:
+      // Gets handled below
+      break;
   }
 
   ModuleWireBytes wire_bytes(native_module()->wire_bytes());
@@ -260,10 +261,6 @@ std::string WasmCode::DebugName() const {
         base::VectorOf(&name_buffer[prefix_len], kMaxSigLength), sig);
     name_buffer.resize(prefix_len + sig_length);
     // If the import has a name, also append that (separated by "-").
-    if (!name.empty()) {
-      name_buffer += '-';
-      name_buffer.append(name.begin(), name.size());
-    }
   } else if (name.empty()) {
     name_buffer.resize(32);
     name_buffer.resize(
@@ -278,7 +275,7 @@ std::string WasmCode::DebugName() const {
 void WasmCode::LogCode(Isolate* isolate, const char* source_url,
                        int script_id) const {
   DCHECK(ShouldBeLogged(isolate));
-  if (IsAnonymous()) return;
+  if (IsAnonymous() && kind() != WasmCode::Kind::kWasmToJsWrapper) return;
 
   ModuleWireBytes wire_bytes(native_module_->wire_bytes());
   const WasmModule* module = native_module_->module();
@@ -308,7 +305,10 @@ void WasmCode::LogCode(Isolate* isolate, const char* source_url,
                                                            source_positions()));
   }
 
-  int code_offset = module->functions[index_].code.offset();
+  int code_offset = 0;
+  if (!IsAnonymous()) {
+    code_offset = module->functions[index_].code.offset();
+  }
   PROFILE(isolate, CodeCreateEvent(LogEventListener::CodeTag::kFunction, this,
                                    name, source_url, code_offset, script_id));
 }
