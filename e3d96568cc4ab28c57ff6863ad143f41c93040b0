@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb36b16_d853f269",
+        "filename": "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-13T08:05:23Z",
+      "side": 0,
+      "message": "This only works for `kNumCachedRegisters \u003e 0`. Can you add a `static_assert` to check that condition?",
+      "range": {
+        "startLine": 1020,
+        "startChar": 12,
+        "endLine": 1020,
+        "endChar": 14
+      },
+      "revId": "e3d96568cc4ab28c57ff6863ad143f41c93040b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
