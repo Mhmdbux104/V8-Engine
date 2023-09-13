@@ -21,18 +21,49 @@ class DebugFeatureLoweringReducer : public Next {
   TURBOSHAFT_REDUCER_BOILERPLATE()
 
   OpIndex REDUCE(DebugPrint)(OpIndex input, RegisterRepresentation rep) {
-    switch (rep.value()) {
-      case RegisterRepresentation::PointerSized():
-        __ CallBuiltin_DebugPrintWordPtr(isolate_, __ NoContextConstant(),
-                                         input);
-        break;
-      case RegisterRepresentation::Float64():
-        __ CallBuiltin_DebugPrintFloat64(isolate_, __ NoContextConstant(),
-                                         input);
-        break;
-      default:
-        // TODO(nicohartmann@): Support other representations.
-        UNIMPLEMENTED();
+    if (isolate_ != nullptr) {
+      switch (rep.value()) {
+        case RegisterRepresentation::PointerSized():
+          __ CallBuiltin_DebugPrintWordPtr(isolate_, __ NoContextConstant(),
+                                           input);
+          break;
+        case RegisterRepresentation::Float64():
+          __ CallBuiltin_DebugPrintFloat64(isolate_, __ NoContextConstant(),
+                                           input);
+          break;
+        default:
+          // TODO(nicohartmann@): Support other representations.
+          UNIMPLEMENTED();
+      }
+    } else {
+#if V8_ENABLE_WEBASSEMBLY
+      DCHECK(PipelineData::Get().is_wasm());
+      // TODO(14108): We shouldn't just use Parameter[0] but instead pass the
+      // native context as an input. the cleanest solution would probably be to
+      // not use isolate_ for JS but make the native context an input to the
+      // DebugPrint.
+      V<Tagged> instance_node =
+          __ Parameter(0, RegisterRepresentation::Tagged());
+      V<Tagged> native_context =
+          __ Load(instance_node, LoadOp::Kind::TaggedBase(),
+                  MemoryRepresentation::TaggedPointer(),
+                  WasmInstanceObject::kNativeContextOffset);
+      switch (rep.value()) {
+        case RegisterRepresentation::Float64():
+          __ CallBuiltin(wasm::WasmCode::kDebugPrintFloat64,
+                         {input, native_context}, Operator::kNoProperties);
+          break;
+        case RegisterRepresentation::PointerSized():
+          __ CallBuiltin(wasm::WasmCode::kDebugPrintWordPtr,
+                         {input, native_context}, Operator::kNoProperties);
+          break;
+        default:
+          // TODO(mliedtke): Support other representations.
+          UNIMPLEMENTED();
+      }
+#else
+      UNREACHABLE();
+#endif
     }
     return {};
   }
