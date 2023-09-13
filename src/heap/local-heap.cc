@@ -103,7 +103,9 @@ LocalHeap::~LocalHeap() {
     current_local_heap = nullptr;
   }
 
-  DCHECK(gc_epilogue_callbacks_.IsEmpty());
+  if (!gc_epilogue_callbacks_allowed_during_disposal_) {
+    DCHECK(gc_epilogue_callbacks_.IsEmpty());
+  }
 }
 
 void LocalHeap::SetUpMainThreadForTesting() {

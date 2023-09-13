@@ -190,6 +190,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
                              GCCallbacksInSafepoint::GCType gc_type =
                                  GCCallbacksInSafepoint::GCType::kAll);
   void RemoveGCEpilogueCallback(GCEpilogueCallback* callback, void* data);
+  void AllowGCEpilogueCallbacksDuringDisposal() {
+    gc_epilogue_callbacks_allowed_during_disposal_ = true;
+  }
 
   // Weakens StrongDescriptorArray objects into regular DescriptorArray objects.
   void WeakenDescriptorArrays(
@@ -357,6 +360,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   bool allocation_failed_;
   bool main_thread_parked_;
+  bool gc_epilogue_callbacks_allowed_during_disposal_ = false;
 
   LocalHeap* prev_;
   LocalHeap* next_;
