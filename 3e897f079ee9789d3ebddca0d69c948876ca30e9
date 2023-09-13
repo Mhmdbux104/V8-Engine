@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a53d809_d0982a44",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-13T09:35:14Z",
+      "side": 1,
+      "message": "Reassigning a Node is the issue. I commented in that other CL.",
+      "parentUuid": "a1fae735_8e8da276",
+      "revId": "3e897f079ee9789d3ebddca0d69c948876ca30e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f78ce9_fc9e9e78",

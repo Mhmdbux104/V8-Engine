@@ -16,6 +16,24 @@
       "message": "Hello syg!\n\nHope you are doing great! I rebased my CL on main it seems this revision https://chromium-review.googlesource.com/c/v8/v8/+/4810831 has changed a few function signatures, and this same function now throws when running the following error\n\n```console\n#\n# Fatal error in ../../src/objects/object-type.cc, line 82\n# Type cast failed in CAST(normalised_key) at ../../src/builtins/builtins-collections-gen.cc:1826\n  Expected HeapObject but found Smi: 0x0 (0)\n\n#\n#\n#\n#FailureMessage Object: 0x16b19fa88\n```\n\nwhich seems weird this error would mean the CAST(normalised_key) part is failing right? but well it didnt before 😅 maybe we have to go back to the original strategy of branching based on data type?",
       "revId": "3231621b1044f866b0d14b014eb056338a665ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7321559_b27d67b9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-13T09:35:14Z",
+      "side": 1,
+      "message": "That CL changed only the return type of the value while this cast fails when trying to convert a Smi argument to HeapObject. This is working as intended since the `CallGetHashRaw()` doesn\u0027t expect a Smi argument.\n\nI\u0027d suggest to revisit the new code you are adding. How does the \"slow\" counterpart for this \"fast\" code look like? How does it handle Smi keys? What does it do after number key normalization?",
+      "parentUuid": "e63cfef1_1e5778fb",
+      "revId": "3231621b1044f866b0d14b014eb056338a665ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
