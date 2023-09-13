@@ -3879,6 +3879,17 @@ void Shell::OnExit(v8::Isolate* isolate, bool dispose) {
     worker->EnterTerminatedState();
   }
 
+  if (!dispose) {
+    // If we're exiting with script execution on the stack, then it's possible
+    // that there are GC epilogue callbacks which would normally be cleaned up
+    // by a destructor. Set a flag to avoid a DCHECK failure when disposing the
+    // Isolate. We can't clear the GC epilogue callbacks here, because some of
+    // them will be cleared by other code during Isolate::Dispose.
+    reinterpret_cast<i::Isolate*>(isolate)
+        ->main_thread_local_heap()
+        ->AllowGCEpilogueCallbacksDuringDisposal();
+  }
+
   isolate->Dispose();
 
   // Simulate errors before disposing V8, as that resets flags (via
