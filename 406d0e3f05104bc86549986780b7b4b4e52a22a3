@@ -56,6 +56,30 @@
       },
       "revId": "406d0e3f05104bc86549986780b7b4b4e52a22a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c5a48d_76766a6d",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-13T13:15:02Z",
+      "side": 1,
+      "message": "Thanks for catching it! I removed the DCHECK_NOT_NULL() and added a comment. For the purpose of flag hash checking I think a missing implied_by_ptr_ is probably fine - if an implication is not recorded, it\u0027s just not going to be added into the sets and ignored.",
+      "parentUuid": "eeb409fc_c66fbd23",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 21
+      },
+      "revId": "406d0e3f05104bc86549986780b7b4b4e52a22a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
