@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "748094e77f95a8031491bebc7b8707b6c3e216e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3a71e2_b7e0fa46",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-13T08:57:38Z",
+      "side": 1,
+      "message": "This should be \"wasm-to-js\", no?\nAnd what about also appending the signature?",
+      "revId": "748094e77f95a8031491bebc7b8707b6c3e216e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10e8f13_31154791",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-13T08:57:38Z",
+      "side": 1,
+      "message": "This code is never hit now.\n\nI\u0027d suggest the following:\n1) We should make all wasm-to-js wrappers anonymous, as we share them (via the cache) anyway.\n2) Because of (1) we should not print an import name for them (we actually can\u0027t if we don\u0027t have a function index any more).\n3) We should still include the signature, because it carries some information that might be interesting when profiling (larger signatures are more expensive).",
+      "revId": "748094e77f95a8031491bebc7b8707b6c3e216e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4de9d3_0d0b8fa9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-13T08:57:38Z",
+      "side": 1,
+      "message": "nit: I think the condition `!IsAnonymous()` is more intuitive here.",
+      "revId": "748094e77f95a8031491bebc7b8707b6c3e216e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
