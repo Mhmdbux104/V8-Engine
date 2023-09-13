@@ -16,6 +16,23 @@
       "message": "Thanks for the review, it looks like there are a bunch of failures caused by timeouts in in logging tests, I am not sure if they are related, so just trying the CI again..",
       "revId": "4aa5d4466586f2d1e31ee905f174937636c9a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d585be0_62bec639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-13T10:24:20Z",
+      "side": 1,
+      "message": "So the timeout (infinite loop) is caused by a circular dependency of log_timer_events (which implies itself, must be some kind of refactoring leftover I think), I removed it and the timeout goes away locally.\n\nI wonder if we should verify there isn\u0027t a circular dependency in the implications, but that seems a bit out of scope of this CL. So I just added a `DCHECK_NE(implied_by_ptr_, this)` to prevent the simplest case here. Also I noticed that the implementation of ImpliedBy() can be simplified a bit so I did that too. PTAL again, thanks.",
+      "revId": "4aa5d4466586f2d1e31ee905f174937636c9a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
