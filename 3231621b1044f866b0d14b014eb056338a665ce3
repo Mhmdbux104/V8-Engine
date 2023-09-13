@@ -34,6 +34,24 @@
       "parentUuid": "e63cfef1_1e5778fb",
       "revId": "3231621b1044f866b0d14b014eb056338a665ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0f1551_74837120",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-13T11:12:47Z",
+      "side": 1,
+      "message": "Done! so I reverted it back to the behaviour we had in ps23 to branch based on the datatype and calculate hash, this method works and this is how i believe it happens on the slow path too, we had reverted it because it was kind of complicated and weirdly CallGetHashRaw() worked that time 😅 nonetheless the CL is back to working now!",
+      "parentUuid": "c7321559_b27d67b9",
+      "revId": "3231621b1044f866b0d14b014eb056338a665ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

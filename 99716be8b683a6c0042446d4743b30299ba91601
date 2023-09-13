@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc13a803_f9ffe942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-13T11:12:47Z",
+      "side": 1,
+      "message": "Hello!\n\nI have updated the CL to be working again! I have run `tools/dev/gm.py arm64.release.check` and it passes, I shall be running `tools/dev/gm.py arm64.debug.check` too but that would take a little time 😅 but this should be reviewable!\n\nSummarising the changes:\n\n1) I reverted to the older branching based hashing code which calculates the hash based on the type, which is more verbose but somehow CallGetHashRaw() isnt working now \n\n2) I have updated some of the functions and method signatures which were intriduced by CLs https://chromium-review.googlesource.com/c/v8/v8/+/4747084 and https://chromium-review.googlesource.com/c/v8/v8/+/4810831\n\nBenchmarking the following code:\n```js\nconst arr \u003d new Array(100).fill(0).map((_, i) \u003d\u003e i)\nconst s1 \u003d new Set(arr)\nconst start1 \u003d performance.now()\nlet s2;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s2 \u003d new Set(s1)\n}\nconsole.log(s2);\nconsole.log(performance.now() - start1)\n\nconst start2 \u003d performance.now()\nlet s3;\nfor (let i \u003d 0; i \u003c 1e6; i++) {\n  s3 \u003d new Set(arr)\n}\nconsole.log(s3);\nconsole.log(performance.now() - start2)\n```\ni get the following results:\n```console\n[object Set]\n670.1669999999999\n[object Set]\n1959.5839999999998\n```\n\nThank you very much! 😄",
+      "revId": "99716be8b683a6c0042446d4743b30299ba91601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
