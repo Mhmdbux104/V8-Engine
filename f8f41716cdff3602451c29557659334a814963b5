@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f4d51c_09e62ebe",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9810bf0a_adc14444",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Why not in Root mode?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ce5ddd_89a3ca18",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6947,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Could you establish some connection to the slot definitions here? E.g. just static asserts on the slot offset constants.",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb8b2ca_95c83fa1",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f3d5ea_158d4c48",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7840,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Oh I see now why you use low-level offset-based loads instead of extrefs.. I really wonder if it wouldn\u0027t be better to just enable the root register in wasm code, i.e. remove it from allocatable regs and (if needed) initialize it on entry. Then you could remove all this code and use an ExternalConstant instead. Not for this CL ofc.",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d488b0d_d58da4f6",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ae5303_0a65e788",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Do you mean V8_TARGET_ARCH_X64?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47875ae6_ae724501",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Minor comment 1: Instead of the manual offset calc, I\u0027d use IsolateData::thread_local_top_offset().\n\nMinor comment 2: IMO these root-relative offset functions should be in IsolateData, where there\u0027s a bunch of related code.",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641779c3_a827872c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Undef again here",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6311104b_7925516c",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Why do you need this `static thread_local` + address design?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736aa4e1_f0e49653",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand why these are necessary if they always store the well-known address of the fields just above.",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a196c5f8_277ca6e1",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "We usually don\u0027t add these if we already have the -inl include.",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ddb46f_8913ce6b",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Won\u0027t this always be the case since CEntry switches to the central stack?",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

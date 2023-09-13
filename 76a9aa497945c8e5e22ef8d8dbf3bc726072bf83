@@ -39,6 +39,30 @@
       },
       "revId": "76a9aa497945c8e5e22ef8d8dbf3bc726072bf83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9028ab3_64eef3b9",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-13T05:50:30Z",
+      "side": 1,
+      "message": "Could you explain the problem with the isolate load?",
+      "parentUuid": "4dc0e228_e54f498d",
+      "range": {
+        "startLine": 2207,
+        "startChar": 0,
+        "endLine": 2211,
+        "endChar": 0
+      },
+      "revId": "76a9aa497945c8e5e22ef8d8dbf3bc726072bf83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
