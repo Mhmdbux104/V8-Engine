@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3116881_bb4c6e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-13T06:48:13Z",
+      "side": 1,
+      "message": "Pinpoint finished, and performance-wise, it looks completely neutral on JetStream2. \nSo I think that we can land like that, and we\u0027ll think about reverting if we get performance alerts :)\n(Jakob, PTAL src/compiler and src/numbers; Patrick PTAL src/objects)",
+      "revId": "c74983b798831ca82eac2d8a7b4b7b44c8f3b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
