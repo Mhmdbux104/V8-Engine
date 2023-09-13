@@ -63,6 +63,30 @@
       },
       "revId": "017aae73656ceea0765a2e103c1ebe6b85ae2338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923a3b7d_1871a97e",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-13T14:10:14Z",
+      "side": 1,
+      "message": "It\u0027s definitely a follow up. I want to make sure that we are not merely moving things around without improving this situation as well.\n\nSomething like this is a bad smell 😊\n```\nvoid Foo(Dep* dep) {\n  dep-\u003e...\n  dep-\u003e...\n  dep-\u003e...\n}\n```",
+      "parentUuid": "10e4cfe7_5efacb3c",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 10
+      },
+      "revId": "017aae73656ceea0765a2e103c1ebe6b85ae2338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
