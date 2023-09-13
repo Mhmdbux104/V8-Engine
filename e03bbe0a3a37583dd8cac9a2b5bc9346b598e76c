@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7291f19c_00bc548a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-13T17:08:21Z",
+      "side": 1,
+      "message": "PTAL.\n\nManos: FYI. The end of a long road 😊",
+      "revId": "e03bbe0a3a37583dd8cac9a2b5bc9346b598e76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
