@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "047e02fd_d5d5c99f",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-09-13T03:27:46Z",
+      "side": 1,
+      "message": "Sorry for the mistake, I got the js test file should not be marked as executable.",
+      "parentUuid": "846652ea_27b6c706",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5891cbea_c96be616",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-12T09:29:45Z",
       "side": 1,
       "message": "Can you please try to simplify the testcase to the minimum that\u0027s needed to  reproduce the bug (before applying the fix)? For example, lines 5-12 are probably not needed.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9806d2c6_67cdba95",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-09-13T03:27:46Z",
+      "side": 1,
+      "message": "I simplified the testcase, could you please further review?",
+      "parentUuid": "5891cbea_c96be616",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f9d8ac_f240398f",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-09-13T03:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e8f0af_2740ed3a",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba44f525_d8a6a17a",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-09-12T09:29:45Z",
       "side": 1,
       "message": "Similar here. This returns an object rather than a string, so it might be slightly less straightforward to determine which object that is, but hopefully printing it will prove insightful. Or perhaps it\u0027s enough to simply `return {}`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "018147ca3af9231dcd0c8216257e395bf6699be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840e3ca2_1fdb3f9f",
+        "filename": "test/mjsunit/regress/regress-1481363.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-09-13T03:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba44f525_d8a6a17a",
       "range": {
         "startLine": 79,
         "startChar": 11,
