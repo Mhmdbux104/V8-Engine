@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec72aaee_dd4ebdb9",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-13T08:59:51Z",
+      "side": 0,
+      "message": "This `DCHECK` is in the destructor of the `AsyncState` now.",
+      "revId": "6b0da734ac6b3f9de8f62c33e3755be279b03b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

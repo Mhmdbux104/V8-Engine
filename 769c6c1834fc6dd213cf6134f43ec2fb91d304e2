@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c569961a_91260573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-13T08:59:51Z",
+      "side": 1,
+      "message": "PTAL; this makes the code a bit more verbose, but I think it\u0027s very helpful to clearly separate async state from general (sync/async) state.",
+      "revId": "769c6c1834fc6dd213cf6134f43ec2fb91d304e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
