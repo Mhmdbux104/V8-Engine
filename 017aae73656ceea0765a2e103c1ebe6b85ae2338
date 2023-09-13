@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "017aae73656ceea0765a2e103c1ebe6b85ae2338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "528a0fe6_e4e0cacc",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-13T09:45:20Z",
+      "side": 1,
+      "message": "There\u0027s lots of `space_-\u003e` in here. I like moving the method out but I guess we need a plan to avoid all these calls backwards into updating `space_`.",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 10
+      },
+      "revId": "017aae73656ceea0765a2e103c1ebe6b85ae2338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
