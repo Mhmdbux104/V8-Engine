@@ -135,6 +135,10 @@ void sync_stack_limit(Isolate* isolate);
 
 intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t sp);
 void switch_from_the_central_stack(Isolate* isolate);
+intptr_t switch_to_the_central_stack_for_js(Address api_func_ref);
+void switch_from_the_central_stack_for_js(Address api_func_ref,
+                                          Address secondary_stack_sp,
+                                          Address secondary_stack_limit);
 
 }  // namespace wasm
 }  // namespace internal

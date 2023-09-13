@@ -636,5 +636,15 @@ RUNTIME_FUNCTION(Runtime_WasmSwitchToTheCentralStackCount) {
   return Smi::FromInt(count);
 }
 
+RUNTIME_FUNCTION(Runtime_CheckIsOnCentralStack) {
+#if V8_TARGET_ARCH_X64
+  uintptr_t sp = base::Stack::GetCurrentStackPosition();
+  uintptr_t base = base::Stack::GetStackStart();
+  CHECK_LT(sp, base);
+  CHECK_LT(base - sp, static_cast<uintptr_t>(v8_flags.stack_size * KB));
+#endif
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 }  // namespace internal
 }  // namespace v8
