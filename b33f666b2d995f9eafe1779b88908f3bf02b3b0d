@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84ce5afa_1a952f9e",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-13T23:13:36Z",
+      "side": 1,
+      "message": "The motivation is that this is much simpler, both in code and in design.\nWe replace one path to GC with another, and by doing so we no longer need an allocation observer, we get rid of another \"magic\" parameter that needs to be tuned and will likely be \"fragile\" (`kMinorGCAllocationObserverStep`), and we simplify the code.",
+      "parentUuid": "6e89bd09_86dab89c",
+      "range": {
+        "startLine": 475,
+        "startChar": 41,
+        "endLine": 475,
+        "endChar": 50
+      },
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ffd4548_834b8ba3",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 4
