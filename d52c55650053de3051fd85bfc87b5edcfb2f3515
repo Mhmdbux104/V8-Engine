@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df1ffb3_b185a130",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-13T09:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32d54871_34b5ff46",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e4a27da_9a021666",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-09-04T08:09:07Z",
       "side": 1,
       "message": "I am wondering whether this would be slightly simpler to follow if we switch around the state of the field `markers_with_work` to e.g. `markers_without_work/markers_done`. Should we really want to enforce that all started markers are done, we could then use `std::atomic\u003cint\u003e markers_started, markers_done` and we are out of work if `markers_started \u003d\u003d markers_done (\u0026\u0026 markers_started \u003e 0)`.\n\nMaybe even a single field `is_done_` is enough. That field would initially be `false` but then set to `true` as soon as the first marker runs out of work. That way we wouldn\u0027t need to track `was_preempted` at all.",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "532f96e2_abbb8943",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-13T09:06:12Z",
+      "side": 1,
+      "message": "Revised to use separate `markers_started_` and `markers_done_` counters.\n\nBased on traces, I don\u0027t think a single `is_done_` set by the first marker to run out of work is what we want.",
+      "parentUuid": "1e4a27da_9a021666",
       "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8afb7f1_0b7a56db",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-13T09:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b51032_d48c5ef4",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f3e8f92_1f5419fe",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-09-04T08:09:07Z",
       "side": 1,
       "message": "Typo: has -\u003e as?",
+      "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1629f0b0_c7728cc0",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-13T09:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3e8f92_1f5419fe",
       "revId": "d52c55650053de3051fd85bfc87b5edcfb2f3515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
