@@ -29,13 +29,23 @@ namespace internal {
 #include "torque-generated/src/objects/fixed-array-tq-inl.inc"
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(FixedArrayBase)
-TQ_OBJECT_CONSTRUCTORS_IMPL(FixedArray)
-TQ_OBJECT_CONSTRUCTORS_IMPL(FixedDoubleArray)
-TQ_OBJECT_CONSTRUCTORS_IMPL(ArrayList)
-TQ_OBJECT_CONSTRUCTORS_IMPL(ByteArray)
-TQ_OBJECT_CONSTRUCTORS_IMPL(ExternalPointerArray)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WeakFixedArray)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WeakArrayList)
+
+CAST_ACCESSOR(FixedArray)
+OBJECT_CONSTRUCTORS_IMPL(FixedArray, FixedArrayBase)
+
+CAST_ACCESSOR(FixedDoubleArray)
+OBJECT_CONSTRUCTORS_IMPL(FixedDoubleArray, FixedArrayBase)
+
+CAST_ACCESSOR(ByteArray)
+OBJECT_CONSTRUCTORS_IMPL(ByteArray, FixedArrayBase)
+
+CAST_ACCESSOR(ExternalPointerArray)
+OBJECT_CONSTRUCTORS_IMPL(ExternalPointerArray, FixedArrayBase)
+
+CAST_ACCESSOR(ArrayList)
+OBJECT_CONSTRUCTORS_IMPL(ArrayList, FixedArray)
 
 NEVER_READ_ONLY_SPACE_IMPL(WeakArrayList)
 
@@ -46,6 +56,8 @@ RELEASE_ACQUIRE_SMI_ACCESSORS(WeakFixedArray, length, kLengthOffset)
 Tagged<Object> FixedArrayBase::unchecked_length(AcquireLoadTag) const {
   return ACQUIRE_READ_FIELD(*this, kLengthOffset);
 }
+
+int FixedArray::AllocatedSize() const { return SizeFor(length()); }
 
 ObjectSlot FixedArray::GetFirstElementAddress() {
   return RawField(OffsetOfElementAt(0));
