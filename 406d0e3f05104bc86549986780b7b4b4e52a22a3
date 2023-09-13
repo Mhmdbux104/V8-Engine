@@ -16,6 +16,46 @@
       "message": "Thanks, still +1!\n\nPatrick, FYI since you\u0027re looking at flags.",
       "revId": "406d0e3f05104bc86549986780b7b4b4e52a22a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72b7dea_5d799104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-13T11:01:13Z",
+      "side": 1,
+      "message": "Thanks for the info, Leszek.\n@joyee I have one additional comment.",
+      "revId": "406d0e3f05104bc86549986780b7b4b4e52a22a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb409fc_c66fbd23",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-13T11:01:13Z",
+      "side": 1,
+      "message": "Also note that `implied_by` is not necessarily a flag name, but could be a condition.\nSee e.g. `DEFINE_WEAK_VALUE_IMPLICATION(max_opt \u003c 3, turbofan, false)`.\nSo this DCHECK will fail if `--max-opt\u003d2` is passed.",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 21
+      },
+      "revId": "406d0e3f05104bc86549986780b7b4b4e52a22a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
