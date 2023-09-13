@@ -16,6 +16,115 @@
       "message": "Thanks for the reviews! I\u0027ve handlified the witness to make it GC safe.",
       "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670843ae_040fb9ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-13T17:15:40Z",
+      "side": 1,
+      "message": "Overall lgtm, with comments",
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28fbcb1_cfab526c",
+        "filename": "include/v8-container.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-13T17:15:40Z",
+      "side": 1,
+      "message": "we could loosen this to \"it cannot allocate any V8 objects and continue iterating -- allocations are allowed on the last iteration, including early termination\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87da56d9_d30a5ed4",
+        "filename": "include/v8-container.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-13T17:15:40Z",
+      "side": 1,
+      "message": "this is probably covered by \"must not allocate\" and \"must not modify the array\" -- in principle, callbacks into V8 that preserve these invariants would be fine, right?",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f589d8_e2a74c0e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8094,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-13T17:15:40Z",
+      "side": 1,
+      "message": "can you add a TODO to add a HandleScope to this for loop, or otherwise prevent us from keeping N HeapNumbers alive for an iteration over N doubles?",
+      "range": {
+        "startLine": 8094,
+        "startChar": 51,
+        "endLine": 8094,
+        "endChar": 60
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40497a5_e6a7927c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8190,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-13T17:15:40Z",
+      "side": 1,
+      "message": "this is subtle enough to deserve a comment.",
+      "range": {
+        "startLine": 8190,
+        "startChar": 8,
+        "endLine": 8190,
+        "endChar": 18
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
