@@ -39,6 +39,30 @@
       },
       "revId": "017aae73656ceea0765a2e103c1ebe6b85ae2338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e4cfe7_5efacb3c",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-13T11:06:36Z",
+      "side": 1,
+      "message": "Right. I guess there is some things that we could do. E.g. moving accounting out of space into a separate class would likely save the most `space_` invocations. But all of that work, should likely better be done in a follow-up CL at some point. Wdyt?",
+      "parentUuid": "528a0fe6_e4e0cacc",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 10
+      },
+      "revId": "017aae73656ceea0765a2e103c1ebe6b85ae2338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
