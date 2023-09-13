@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "425516e0_2f12d3e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-13T07:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fde2d345_b35bbe7d",
+      "revId": "431227a9f076910ee41db12102869d2f6c8173f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bd93661_8d3e1cb4",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-13T07:41:59Z",
       "side": 1,
       "message": "Nit: here you have a sentence, but above you just use the function name. Maybe settle for one of each?",
+      "revId": "431227a9f076910ee41db12102869d2f6c8173f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e3f99f_948a190d",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-09-13T07:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd93661_8d3e1cb4",
       "revId": "431227a9f076910ee41db12102869d2f6c8173f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
