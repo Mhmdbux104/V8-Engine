@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e503649b_4728a24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-13T11:14:19Z",
+      "side": 1,
+      "message": "Thank you so much taking a look and explaining 😄! Closing this CL",
+      "revId": "b9f28fd8aeb0a19f460a34c52bd4aad539b9d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0474e38c_d7186e45",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a35891_cb3f17fd",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-13T11:14:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6812b89_220d0a6c",
+      "revId": "b9f28fd8aeb0a19f460a34c52bd4aad539b9d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95a2f469_ec684958",
@@ -65,6 +100,30 @@
       "writtenOn": "2023-09-13T09:34:21Z",
       "side": 1,
       "message": "Thus the CSA compiler complains that the `is_fast_jsset` node is not guarnateed to be initialized when the control flow reaches the `start` block.\n\nSo, for this kind of control flow it\u0027s necessary to use CSA variables (TVARIABLE).",
+      "range": {
+        "startLine": 61,
+        "startChar": 48,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "b9f28fd8aeb0a19f460a34c52bd4aad539b9d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac41e63_43d75dce",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-09-13T11:14:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95a2f469_ec684958",
       "range": {
         "startLine": 61,
         "startChar": 48,
