@@ -7,6 +7,7 @@
 
 #include "src/common/code-memory-access.h"
 #include "src/flags/flags.h"
+#include "src/objects/tagged.h"
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
 #include "src/base/platform/memory-protection-key.h"
 #endif
@@ -41,8 +42,19 @@ ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
       write_scope_("WritableJitAllocation"),
       page_ref_(ThreadIsolation::LookupJitPage(addr, size)),
       allocation_(source == JitAllocationSource::kRegister
-                      ? page_ref_.RegisterAllocation(addr, size, type)
-                      : page_ref_.LookupAllocation(addr, size, type)) {}
+                      ? page_ref_->RegisterAllocation(addr, size, type)
+                      : page_ref_->LookupAllocation(addr, size, type)) {}
+
+ThreadIsolation::WritableJitAllocation::WritableJitAllocation(
+    Address addr, size_t size, JitAllocationType type)
+    : address_(addr), allocation_(size, type) {}
+
+// static
+ThreadIsolation::WritableJitAllocation
+ThreadIsolation::WritableJitAllocation::ForNonExecutableMemory(
+    Address addr, size_t size, JitAllocationType type) {
+  return WritableJitAllocation(addr, size, type);
+}
 
 ThreadIsolation::WritableJumpTablePair::WritableJumpTablePair(
     Address jump_table_address, size_t jump_table_size,
@@ -64,7 +76,7 @@ template <typename T, size_t offset>
 void ThreadIsolation::WritableJitAllocation::WriteHeaderSlot(T value) {
   // These asserts are no strict requirements, they just guard against
   // non-implemented functionality.
-  static_assert(!std::is_convertible_v<T, Object>);
+  static_assert(!is_taggable_v<T>);
   static_assert(offset != HeapObject::kMapOffset);
 
   WriteMaybeUnalignedValue<T>(address_ + offset, value);
@@ -75,7 +87,6 @@ void ThreadIsolation::WritableJitAllocation::WriteHeaderSlot(Tagged<T> value,
                                                              ReleaseStoreTag) {
   // These asserts are no strict requirements, they just guard against
   // non-implemented functionality.
-  static_assert(std::is_convertible_v<T, Object>);
   static_assert(offset != HeapObject::kMapOffset);
 
   TaggedField<T, offset>::Release_Store(HeapObject::FromAddress(address_),
@@ -85,10 +96,6 @@ void ThreadIsolation::WritableJitAllocation::WriteHeaderSlot(Tagged<T> value,
 template <typename T, size_t offset>
 void ThreadIsolation::WritableJitAllocation::WriteHeaderSlot(Tagged<T> value,
                                                              RelaxedStoreTag) {
-  // These asserts are no strict requirements, they just guard against
-  // non-implemented functionality.
-  static_assert(std::is_convertible_v<T, Object>);
-
   if constexpr (offset == HeapObject::kMapOffset) {
     TaggedField<T, offset>::Relaxed_Store_Map_Word(
         HeapObject::FromAddress(address_), value);
@@ -113,6 +120,19 @@ void ThreadIsolation::WritableJitAllocation::CopyData(size_t dst_offset,
 void ThreadIsolation::WritableJitAllocation::ClearBytes(size_t offset,
                                                         size_t len) {
   memset(reinterpret_cast<void*>(address_ + offset), 0, len);
+}
+
+ThreadIsolation::WritableJitPage::~WritableJitPage() = default;
+
+ThreadIsolation::WritableJitPage::WritableJitPage(Address addr, size_t size)
+    : write_scope_("WritableJitPage"),
+      page_ref_(ThreadIsolation::LookupJitPage(addr, size)) {}
+
+ThreadIsolation::WritableJitAllocation
+ThreadIsolation::WritableJitPage::LookupAllocationContaining(Address addr) {
+  auto pair = page_ref_.AllocationContaining(addr);
+  return WritableJitAllocation(pair.first, pair.second.Size(),
+                               pair.second.Type());
 }
 
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT

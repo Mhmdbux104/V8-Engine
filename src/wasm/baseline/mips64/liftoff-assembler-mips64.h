@@ -72,8 +72,8 @@ inline MemOperand GetMemOp(LiftoffAssembler* assm, Register addr,
     return MemOperand(addr, offset_imm32);
   } else {
     assm->li(kScratchReg2, Operand(offset_imm));
-    assm->daddu(kScratchReg2, addr, kScratchReg2);
-    return MemOperand(kScratchReg2, 0);
+    assm->daddu(kScratchReg, addr, kScratchReg2);
+    return MemOperand(kScratchReg, 0);
   }
 }
 
@@ -540,23 +540,22 @@ void LiftoffAssembler::LoadFullPointer(Register dst, Register src_addr,
 
 void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                                           Register offset_reg,
-                                          int32_t offset_imm,
-                                          LiftoffRegister src,
+                                          int32_t offset_imm, Register src,
                                           LiftoffRegList pinned,
                                           SkipWriteBarrier skip_write_barrier) {
   static_assert(kTaggedSize == kInt64Size);
-  Register scratch = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
+  Register scratch = kScratchReg2;
   MemOperand dst_op = liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm);
-  Sd(src.gp(), dst_op);
+  Sd(src, dst_op);
 
   if (skip_write_barrier || v8_flags.disable_write_barriers) return;
 
   Label exit;
   CheckPageFlag(dst_addr, scratch,
                 MemoryChunk::kPointersFromHereAreInterestingMask, kZero, &exit);
-  JumpIfSmi(src.gp(), &exit);
-  CheckPageFlag(src.gp(), scratch,
-                MemoryChunk::kPointersToHereAreInterestingMask, eq, &exit);
+  JumpIfSmi(src, &exit);
+  CheckPageFlag(src, scratch, MemoryChunk::kPointersToHereAreInterestingMask,
+                eq, &exit);
   Daddu(scratch, dst_op.rm(), dst_op.offset());
   CallRecordWriteStubSaveRegisters(dst_addr, scratch, SaveFPRegsMode::kSave,
                                    StubCallMode::kCallWasmRuntimeStub);
@@ -632,7 +631,7 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
 #if defined(V8_TARGET_BIG_ENDIAN)
   if (is_store_mem) {
     pinned.set(dst_op.rm());
-    LiftoffRegister tmp = GetUnusedRegister(src.reg_class(), pinned);
+    LiftoffRegister tmp = kScratchReg2;
     // Save original value.
     Move(tmp, src, type.value_type());
 

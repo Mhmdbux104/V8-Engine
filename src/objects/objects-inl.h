@@ -406,12 +406,6 @@ DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsHandlerTable) {
   return IsFixedArrayExact(obj, cage_base);
 }
 
-DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsTemplateList) {
-  if (!IsFixedArrayExact(obj, cage_base)) return false;
-  if (FixedArray::cast(obj)->length() < 1) return false;
-  return true;
-}
-
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsDependentCode) {
   return IsWeakArrayList(obj, cage_base);
 }
@@ -913,7 +907,8 @@ Tagged<HeapObject> MapWord::ToForwardingAddress(
 
 #ifdef VERIFY_HEAP
 void HeapObject::VerifyObjectField(Isolate* isolate, int offset) {
-  VerifyPointer(isolate, TaggedField<Object>::load(isolate, *this, offset));
+  Object::VerifyPointer(isolate,
+                        TaggedField<Object>::load(isolate, *this, offset));
   static_assert(!COMPRESS_POINTERS_BOOL || kTaggedSize == kInt32Size);
 }
 
@@ -1048,10 +1043,10 @@ void HeapObject::set_map_after_allocation(Tagged<Map> value,
   } else {
     SLOW_DCHECK(
         // We allow writes of a null map before root initialisation.
-        value->is_null() ? !GetIsolateFromWritableObject(*this)
-                                ->read_only_heap()
-                                ->roots_init_complete()
-                         : !WriteBarrier::IsRequired(*this, value));
+        value.is_null() ? !GetIsolateFromWritableObject(*this)
+                               ->read_only_heap()
+                               ->roots_init_complete()
+                        : !WriteBarrier::IsRequired(*this, value));
   }
 #endif
 }

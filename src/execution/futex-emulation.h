@@ -9,10 +9,8 @@
 
 #include "include/v8-persistent-handle.h"
 #include "src/base/atomicops.h"
-#include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
-#include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
@@ -94,25 +92,21 @@ class FutexWaitListNode {
   CancelableTaskManager* cancelable_task_manager_ = nullptr;
 
   base::ConditionVariable cond_;
-  // prev_ and next_ are protected by FutexEmulation::mutex_.
+  // prev_ and next_ are protected by FutexEmulationGlobalState::mutex.
   FutexWaitListNode* prev_ = nullptr;
   FutexWaitListNode* next_ = nullptr;
 
   std::weak_ptr<BackingStore> backing_store_;
-  size_t wait_addr_ = 0;
 
   // The memory location the FutexWaitListNode is waiting on. Equals
-  // backing_store_->buffer_start() + wait_addr_ at FutexWaitListNode creation
-  // time. Storing the wait_location_ separately is needed, since we can't
-  // necessarily reconstruct it, because the BackingStore might get deleted
-  // while the FutexWaitListNode is still alive. FutexWaitListNode must know its
-  // wait location, since they are stored in per-location lists, and to remove
-  // the node, we need to be able to find the list it's on (to be able to
-  // update the head and tail of the list).
-  int8_t* wait_location_ = nullptr;
+  // backing_store_->buffer_start() + wait_addr at FutexWaitListNode creation
+  // time. This address is used find the node in the per-location list, or to
+  // remove it.
+  // Note that the BackingStore might get deleted while this node is alive.
+  void* wait_location_ = nullptr;
 
-  // waiting_ and interrupted_ are protected by FutexEmulation::mutex_
-  // if this node is currently contained in FutexEmulation::wait_list_
+  // waiting_ and interrupted_ are protected by FutexEmulationGlobalState::mutex
+  // if this node is currently contained in FutexEmulationGlobalState::wait_list
   // or an AtomicsWaitWakeHandle has access to it.
   bool waiting_ = false;
   bool interrupted_ = false;
@@ -184,17 +178,17 @@ class FutexEmulation : public AllStatic {
 
   // Return the number of threads or async waiters waiting on |addr|. Should
   // only be used for testing.
-  static Tagged<Object> NumWaitersForTesting(Handle<JSArrayBuffer> array_buffer,
-                                             size_t addr);
+  static int NumWaitersForTesting(Handle<JSArrayBuffer> array_buffer,
+                                  size_t addr);
 
   // Return the number of async waiters (which belong to |isolate|) waiting.
   // Should only be used for testing.
-  static Tagged<Object> NumAsyncWaitersForTesting(Isolate* isolate);
+  static int NumAsyncWaitersForTesting(Isolate* isolate);
 
   // Return the number of async waiters which were waiting for |addr| and are
   // now waiting for the Promises to be resolved. Should only be used for
   // testing.
-  static Tagged<Object> NumUnresolvedAsyncPromisesForTesting(
+  static int NumUnresolvedAsyncPromisesForTesting(
       Handle<JSArrayBuffer> array_buffer, size_t addr);
 
  private:

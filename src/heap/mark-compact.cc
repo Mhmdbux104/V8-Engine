@@ -300,7 +300,7 @@ void MarkCompactCollector::AddEvacuationCandidate(Page* p) {
     PrintIsolate(
         heap_->isolate(),
         "Evacuation candidate: Free bytes: %6zu. Free Lists length: %4d.\n",
-        p->area_size() - p->allocated_bytes(), p->FreeListsLength());
+        p->area_size() - p->allocated_bytes(), p->ComputeFreeListsLength());
   }
 
   p->MarkEvacuationCandidate();
@@ -1210,11 +1210,8 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
 
 class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
  public:
-  explicit RecordMigratedSlotVisitor(
-      Heap* heap, EphemeronRememberedSet::TableMap* ephemeron_remembered_set)
-      : ObjectVisitorWithCageBases(heap->isolate()),
-        heap_(heap),
-        ephemeron_remembered_set_(ephemeron_remembered_set) {}
+  explicit RecordMigratedSlotVisitor(Heap* heap)
+      : ObjectVisitorWithCageBases(heap->isolate()), heap_(heap) {}
 
   inline void VisitPointer(Tagged<HeapObject> host, ObjectSlot p) final {
     DCHECK(!HasWeakHeapObjectTag(p.load(cage_base())));
@@ -1261,16 +1258,13 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     DCHECK(IsEphemeronHashTable(host));
     DCHECK(!Heap::InYoungGeneration(host));
 
+    // Simply record ephemeron keys in OLD_TO_NEW if it points into the young
+    // generation instead of recording it in ephemeron_remembered_set here for
+    // migrated objects. OLD_TO_NEW is per page and we can therefore easily
+    // record in OLD_TO_NEW on different pages in parallel without merging. Both
+    // sets are anyways guaranteed to be empty after a full GC.
+    VisitPointer(host, key);
     VisitPointer(host, value);
-
-    if (ephemeron_remembered_set_ && Heap::InYoungGeneration(*key)) {
-      auto table = EphemeronHashTable::unchecked_cast(host);
-      auto insert_result =
-          ephemeron_remembered_set_->insert({table, std::unordered_set<int>()});
-      insert_result.first->second.insert(index);
-    } else {
-      VisitPointer(host, key);
-    }
   }
 
   inline void VisitCodeTarget(Tagged<InstructionStream> host,
@@ -1350,7 +1344,6 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   }
 
   Heap* const heap_;
-  EphemeronRememberedSet::TableMap* ephemeron_remembered_set_;
 };
 
 class MigrationObserver {
@@ -1756,8 +1749,7 @@ class EvacuateRecordOnlyVisitor final : public HeapObjectVisitor {
       : heap_(heap), cage_base_(heap->isolate()) {}
 
   bool Visit(Tagged<HeapObject> object, int size) override {
-    RecordMigratedSlotVisitor visitor(
-        heap_, heap_->ephemeron_remembered_set()->tables());
+    RecordMigratedSlotVisitor visitor(heap_);
     Tagged<Map> map = object->map(cage_base_);
     // Instead of calling object.IterateFast(cage_base(), &visitor) here
     // we can shortcut and use the precomputed size value passed to the visitor.
@@ -2203,7 +2195,7 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     Tagged<Map> map = object->map(cage_base);
     if (is_per_context_mode) {
       Address context;
-      if (native_context_inferrer_.Infer(isolate, map, object, &context)) {
+      if (native_context_inferrer_.Infer(cage_base, map, object, &context)) {
         local_marking_worklists_->SwitchToContext(context);
       }
     }
@@ -3609,8 +3601,7 @@ MakeSlotValue<InstructionStreamSlot, HeapObjectReferenceType::STRONG>(
 // is not used.
 #endif  // V8_COMPRESS_POINTERS
 
-template <AccessMode access_mode, HeapObjectReferenceType reference_type,
-          typename TSlot>
+template <HeapObjectReferenceType reference_type, typename TSlot>
 static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot,
                               typename TSlot::TObject old,
                               Tagged<HeapObject> heap_obj) {
@@ -3630,14 +3621,10 @@ static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot,
                            Page::COMPACTION_WAS_ABORTED));
     typename TSlot::TObject target = MakeSlotValue<TSlot, reference_type>(
         map_word.ToForwardingAddress(heap_obj));
-    if (access_mode == AccessMode::NON_ATOMIC) {
-      // Needs to be atomic for map space compaction: This slot could be a map
-      // word which we update while loading the map word for updating the slot
-      // on another page.
-      slot.Relaxed_Store(target);
-    } else {
-      slot.Release_CompareAndSwap(old, target);
-    }
+    // Needs to be atomic for map space compaction: This slot could be a map
+    // word which we update while loading the map word for updating the slot
+    // on another page.
+    slot.Relaxed_Store(target);
     DCHECK(!Heap::InFromPage(target));
     DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
   } else {
@@ -3645,16 +3632,14 @@ static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot,
   }
 }
 
-template <AccessMode access_mode, typename TSlot>
+template <typename TSlot>
 static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot) {
   typename TSlot::TObject obj = slot.Relaxed_Load(cage_base);
   Tagged<HeapObject> heap_obj;
   if (TSlot::kCanBeWeak && obj.GetHeapObjectIfWeak(&heap_obj)) {
-    UpdateSlot<access_mode, HeapObjectReferenceType::WEAK>(cage_base, slot, obj,
-                                                           heap_obj);
+    UpdateSlot<HeapObjectReferenceType::WEAK>(cage_base, slot, obj, heap_obj);
   } else if (obj.GetHeapObjectIfStrong(&heap_obj)) {
-    UpdateSlot<access_mode, HeapObjectReferenceType::STRONG>(cage_base, slot,
-                                                             obj, heap_obj);
+    UpdateSlot<HeapObjectReferenceType::STRONG>(cage_base, slot, obj, heap_obj);
   }
 }
 
@@ -3665,11 +3650,10 @@ static inline SlotCallbackResult UpdateOldToSharedSlot(
 
   if (obj.GetHeapObject(&heap_obj)) {
     if (obj.IsWeak()) {
-      UpdateSlot<AccessMode::NON_ATOMIC, HeapObjectReferenceType::WEAK>(
-          cage_base, slot, obj, heap_obj);
+      UpdateSlot<HeapObjectReferenceType::WEAK>(cage_base, slot, obj, heap_obj);
     } else {
-      UpdateSlot<AccessMode::NON_ATOMIC, HeapObjectReferenceType::STRONG>(
-          cage_base, slot, obj, heap_obj);
+      UpdateSlot<HeapObjectReferenceType::STRONG>(cage_base, slot, obj,
+                                                  heap_obj);
     }
 
     return heap_obj.InWritableSharedSpace() ? KEEP_SLOT : REMOVE_SLOT;
@@ -3678,14 +3662,13 @@ static inline SlotCallbackResult UpdateOldToSharedSlot(
   }
 }
 
-template <AccessMode access_mode, typename TSlot>
+template <typename TSlot>
 static inline void UpdateStrongSlot(PtrComprCageBase cage_base, TSlot slot) {
   typename TSlot::TObject obj = slot.Relaxed_Load(cage_base);
   DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(obj.ptr()));
   Tagged<HeapObject> heap_obj;
   if (obj.GetHeapObject(&heap_obj)) {
-    UpdateSlot<access_mode, HeapObjectReferenceType::STRONG>(cage_base, slot,
-                                                             obj, heap_obj);
+    UpdateSlot<HeapObjectReferenceType::STRONG>(cage_base, slot, obj, heap_obj);
   }
 }
 
@@ -3695,15 +3678,13 @@ static inline SlotCallbackResult UpdateStrongOldToSharedSlot(
   DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(obj.ptr()));
   Tagged<HeapObject> heap_obj;
   if (obj.GetHeapObject(&heap_obj)) {
-    UpdateSlot<AccessMode::NON_ATOMIC, HeapObjectReferenceType::STRONG>(
-        cage_base, slot, obj, heap_obj);
+    UpdateSlot<HeapObjectReferenceType::STRONG>(cage_base, slot, obj, heap_obj);
     return heap_obj.InWritableSharedSpace() ? KEEP_SLOT : REMOVE_SLOT;
   }
 
   return REMOVE_SLOT;
 }
 
-template <AccessMode access_mode>
 static inline void UpdateStrongCodeSlot(Tagged<HeapObject> host,
                                         PtrComprCageBase cage_base,
                                         PtrComprCageBase code_cage_base,
@@ -3712,8 +3693,7 @@ static inline void UpdateStrongCodeSlot(Tagged<HeapObject> host,
   DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(obj.ptr()));
   Tagged<HeapObject> heap_obj;
   if (obj.GetHeapObject(&heap_obj)) {
-    UpdateSlot<access_mode, HeapObjectReferenceType::STRONG>(cage_base, slot,
-                                                             obj, heap_obj);
+    UpdateSlot<HeapObjectReferenceType::STRONG>(cage_base, slot, obj, heap_obj);
 
     Tagged<Code> code = Code::cast(HeapObject::FromAddress(
         slot.address() - Code::kInstructionStreamOffset));
@@ -3758,8 +3738,7 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
 
   void VisitInstructionStreamPointer(Tagged<Code> host,
                                      InstructionStreamSlot slot) override {
-    UpdateStrongCodeSlot<AccessMode::NON_ATOMIC>(host, cage_base(),
-                                                 code_cage_base(), slot);
+    UpdateStrongCodeSlot(host, cage_base(), code_cage_base(), slot);
   }
 
   void VisitRootPointer(Root root, const char* description,
@@ -3798,27 +3777,27 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
  private:
   static inline void UpdateRootSlotInternal(PtrComprCageBase cage_base,
                                             FullObjectSlot slot) {
-    UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+    UpdateStrongSlot(cage_base, slot);
   }
 
   static inline void UpdateRootSlotInternal(PtrComprCageBase cage_base,
                                             OffHeapObjectSlot slot) {
-    UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+    UpdateStrongSlot(cage_base, slot);
   }
 
   static inline void UpdateStrongMaybeObjectSlotInternal(
       PtrComprCageBase cage_base, MaybeObjectSlot slot) {
-    UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+    UpdateStrongSlot(cage_base, slot);
   }
 
   static inline void UpdateStrongSlotInternal(PtrComprCageBase cage_base,
                                               ObjectSlot slot) {
-    UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+    UpdateStrongSlot(cage_base, slot);
   }
 
   static inline void UpdateSlotInternal(PtrComprCageBase cage_base,
                                         MaybeObjectSlot slot) {
-    UpdateSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+    UpdateSlot(cage_base, slot);
   }
 };
 
@@ -3933,7 +3912,7 @@ class Evacuator final : public Malloced {
         local_allocator_(heap_,
                          CompactionSpaceKind::kCompactionSpaceForMarkCompact),
         shared_old_allocator_(CreateSharedOldAllocator(heap_)),
-        record_visitor_(heap_, &ephemeron_remembered_set_),
+        record_visitor_(heap_),
         new_space_visitor_(heap_, &local_allocator_,
                            shared_old_allocator_.get(), &record_visitor_,
                            &local_pretenuring_feedback_),
@@ -3977,7 +3956,6 @@ class Evacuator final : public Malloced {
   // Allocator for the shared heap.
   std::unique_ptr<ConcurrentAllocator> shared_old_allocator_;
 
-  EphemeronRememberedSet::TableMap ephemeron_remembered_set_;
   RecordMigratedSlotVisitor record_visitor_;
 
   // Visitors for the corresponding spaces.
@@ -4030,19 +4008,6 @@ void Evacuator::Finalize() {
       new_to_old_page_visitor_.moved_bytes());
   heap_->pretenuring_handler()->MergeAllocationSitePretenuringFeedback(
       local_pretenuring_feedback_);
-
-  auto* table_map = heap_->ephemeron_remembered_set()->tables();
-  for (auto it = ephemeron_remembered_set_.begin();
-       it != ephemeron_remembered_set_.end(); ++it) {
-    auto insert_result = table_map->insert({it->first, it->second});
-    if (!insert_result.second) {
-      // Insertion didn't happen, there was already an item.
-      auto set = insert_result.first->second;
-      for (int entry : it->second) {
-        set.insert(entry);
-      }
-    }
-  }
 }
 
 class LiveObjectVisitor final : AllStatic {
@@ -4673,7 +4638,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
       RememberedSet<OLD_TO_OLD>::Iterate(
           chunk_,
           [this, cage_base](MaybeObjectSlot slot) {
-            UpdateSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+            UpdateSlot(cage_base, slot);
             // A string might have been promoted into the shared heap during
             // GC.
             if (record_old_to_shared_slots_) {
@@ -4702,9 +4667,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
             Tagged<HeapObject> host = HeapObject::FromAddress(
                 slot.address() - Code::kInstructionStreamOffset);
             DCHECK(IsCode(host, cage_base));
-            UpdateStrongCodeSlot<AccessMode::NON_ATOMIC>(
-                host, cage_base, code_cage_base,
-                InstructionStreamSlot(slot.address()));
+            UpdateStrongCodeSlot(host, cage_base, code_cage_base,
+                                 InstructionStreamSlot(slot.address()));
             // Always keep slot since all slots are dropped at once after
             // iteration.
             return KEEP_SLOT;
@@ -4757,7 +4721,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
           PtrComprCageBase cage_base = heap_->isolate();
           SlotCallbackResult result = UpdateTypedSlotHelper::UpdateTypedSlot(
               heap_, slot_type, slot, [cage_base](FullMaybeObjectSlot slot) {
-                UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
+                UpdateStrongSlot(cage_base, slot);
                 // Always keep slot since all slots are dropped at once after
                 // iteration.
                 return KEEP_SLOT;
@@ -4809,39 +4773,30 @@ class EphemeronTableUpdatingItem : public UpdatingItem {
     PtrComprCageBase cage_base(heap_->isolate());
 
     auto* table_map = heap_->ephemeron_remembered_set()->tables();
-    for (auto it = table_map->begin(); it != table_map->end();) {
+    for (auto it = table_map->begin(); it != table_map->end(); it++) {
       Tagged<EphemeronHashTable> table = it->first;
       auto& indices = it->second;
       if (table->map_word(cage_base, kRelaxedLoad).IsForwardingAddress()) {
-        // The table has moved, and RecordMigratedSlotVisitor::VisitEphemeron
-        // inserts entries for the moved table into ephemeron_remembered_set_.
-        it = table_map->erase(it);
+        // The object has moved, so ignore slots in dead memory here.
         continue;
       }
       DCHECK(IsMap(table->map(cage_base), cage_base));
       DCHECK(IsEphemeronHashTable(table, cage_base));
-      for (auto iti = indices.begin(); iti != indices.end();) {
+      for (auto iti = indices.begin(); iti != indices.end(); ++iti) {
         // EphemeronHashTable keys must be heap objects.
-        HeapObjectSlot key_slot(table->RawFieldOfElementAt(
+        ObjectSlot key_slot(table->RawFieldOfElementAt(
             EphemeronHashTable::EntryToIndex(InternalIndex(*iti))));
-        Tagged<HeapObject> key = key_slot.ToHeapObject();
+        Tagged<Object> key_object = key_slot.Relaxed_Load();
+        Tagged<HeapObject> key;
+        CHECK(key_object.GetHeapObject(&key));
         MapWord map_word = key->map_word(cage_base, kRelaxedLoad);
         if (map_word.IsForwardingAddress()) {
           key = map_word.ToForwardingAddress(key);
-          key_slot.StoreHeapObject(key);
+          key_slot.Relaxed_Store(key);
         }
-        if (!heap_->InYoungGeneration(key)) {
-          iti = indices.erase(iti);
-        } else {
-          ++iti;
-        }
-      }
-      if (indices.size() == 0) {
-        it = table_map->erase(it);
-      } else {
-        ++it;
       }
     }
+    table_map->clear();
   }
 
  private:

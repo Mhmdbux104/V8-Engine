@@ -106,6 +106,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(RttCanon)                             \
   V(WasmTypeCheck)                        \
   V(WasmTypeCast)                         \
+  V(ExternExternalize)                    \
   V(StructGet)                            \
   V(StructSet)                            \
   V(ArrayGet)                             \
@@ -239,7 +240,8 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(DebugBreak)                              \
   V(AssumeMap)                               \
   V(AtomicRMW)                               \
-  V(AtomicWord32Pair)
+  V(AtomicWord32Pair)                        \
+  V(MemoryBarrier)
 
 // These are operations that are not Machine operations and need to be lowered
 // before Instruction Selection, but they are not lowered during the
@@ -2671,6 +2673,7 @@ struct AtomicRMWOp : OperationT<AtomicRMWOp> {
     return std::tuple{bin_op, result_rep, input_rep, memory_access_kind};
   }
 };
+DEFINE_MULTI_SWITCH_INTEGRAL(AtomicRMWOp::BinOp, 8)
 
 std::ostream& operator<<(std::ostream& os, AtomicRMWOp::BinOp kind);
 
@@ -2824,6 +2827,28 @@ struct AtomicWord32PairOp : OperationT<AtomicWord32PairOp> {
 };
 
 std::ostream& operator<<(std::ostream& os, AtomicWord32PairOp::OpKind kind);
+
+struct MemoryBarrierOp : FixedArityOperationT<0, MemoryBarrierOp> {
+  AtomicMemoryOrder memory_order;
+
+  static constexpr OpEffects effects =
+      OpEffects().CanReadHeapMemory().CanWriteMemory();
+
+  explicit MemoryBarrierOp(AtomicMemoryOrder memory_order)
+      : Base(), memory_order(memory_order) {}
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{memory_order}; }
+  void PrintOptions(std::ostream& os) const;
+};
 
 // Store `value` to: base + offset + index * 2^element_size_log2.
 // For Kind::tagged_base: subtract kHeapObjectTag,
@@ -3330,12 +3355,7 @@ struct CallOp : OperationT<CallOp> {
   const TSCallDescriptor* descriptor;
   OpEffects callee_effects;
 
-  OpEffects Effects() const {
-    // TODO(dmercadier): return `callee_effects` instead of `CanCallAnything`.
-    // (This has been temporarily changed, because of stability issues)
-    return OpEffects().CanCallAnything();
-    // return callee_effects;
-  }
+  OpEffects Effects() const { return callee_effects; }
 
   // The outputs are produced by the `DidntThrow` operation.
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
@@ -6064,6 +6084,27 @@ struct WasmTypeCastOp : OperationT<WasmTypeCastOp> {
   }
 };
 
+struct ExternExternalizeOp : FixedArityOperationT<1, ExternExternalizeOp> {
+  static constexpr OpEffects effects = OpEffects();
+
+  ExternExternalizeOp(OpIndex object) : Base(object) {}
+
+  OpIndex object() const { return Base::input(0); }
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple(); }
+};
+
 struct StructGetOp : FixedArityOperationT<1, StructGetOp> {
   const wasm::StructType* type;
   int field_index;
@@ -6909,8 +6950,7 @@ struct Simd128LaneMemoryOp : FixedArityOperationT<3, Simd128LaneMemoryOp> {
   OpIndex value() const { return input(2); }
 
   void Validate(const Graph& graph) {
-    DCHECK(kind ==
-           any_of(Kind::RawAligned(), Kind::RawUnaligned(), Kind::Protected()));
+    DCHECK(!kind.tagged_base);
 #if DEBUG
     uint8_t lane_count;
     switch (lane_kind) {
@@ -7002,10 +7042,7 @@ struct Simd128LoadTransformOp
   OpIndex base() const { return input(0); }
   OpIndex index() const { return input(1); }
 
-  void Validate(const Graph& graph) {
-    DCHECK(load_kind == any_of(LoadKind::RawAligned(), LoadKind::RawUnaligned(),
-                               LoadKind::Protected()));
-  }
+  void Validate(const Graph& graph) { DCHECK(!load_kind.tagged_base); }
 
   auto options() const { return std::tuple{load_kind, transform_kind, offset}; }
   void PrintOptions(std::ostream& os) const;

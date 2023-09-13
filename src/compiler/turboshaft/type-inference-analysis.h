@@ -235,6 +235,7 @@ class TypeInferenceAnalysis {
         case Opcode::kSelect:
         case Opcode::kLoad:
         case Opcode::kAtomicRMW:
+        case Opcode::kMemoryBarrier:
         case Opcode::kAllocate:
         case Opcode::kDecodeExternalPointer:
         case Opcode::kParameter:
@@ -308,6 +309,7 @@ class TypeInferenceAnalysis {
         case Opcode::kRttCanon:
         case Opcode::kWasmTypeCheck:
         case Opcode::kWasmTypeCast:
+        case Opcode::kExternExternalize:
         case Opcode::kStructGet:
         case Opcode::kStructSet:
         case Opcode::kArrayGet:

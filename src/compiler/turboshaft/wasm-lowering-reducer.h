@@ -108,6 +108,14 @@ class WasmLoweringReducer : public Next {
     }
   }
 
+  OpIndex REDUCE(ExternExternalize)(V<Tagged> object) {
+    Label<Tagged> end(&Asm());
+    GOTO_IF_NOT(__ IsNull(object, wasm::kWasmAnyRef), end, object);
+    GOTO(end, Null(wasm::kWasmExternRef));
+    BIND(end, result);
+    return result;
+  }
+
   OpIndex REDUCE(StructGet)(OpIndex object, const wasm::StructType* type,
                             int field_index, bool is_signed,
                             CheckForNull null_check) {
@@ -293,7 +301,7 @@ class WasmLoweringReducer : public Next {
       UNREACHABLE();
     } while (false);
 
-    DCHECK(result.valid());
+    DCHECK(__ generating_unreachable_operations() || result.valid());
     GOTO(end_label, result);
     BIND(end_label, final_result);
     return final_result;

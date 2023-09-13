@@ -5,9 +5,9 @@
 #ifndef V8_OBJECTS_HEAP_OBJECT_H_
 #define V8_OBJECTS_HEAP_OBJECT_H_
 
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/objects/instance-type.h"
-#include "src/objects/objects.h"
 #include "src/objects/tagged-field.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -20,16 +20,19 @@ class Heap;
 class PrimitiveHeapObject;
 class ExternalPointerSlot;
 class IndirectPointerSlot;
-template <typename T>
-class Tagged;
+
+V8_OBJECT class HeapObjectLayout {
+ private:
+  friend class HeapObject;
+
+  TaggedMember<Map> map_;
+} V8_OBJECT_END;
 
 // HeapObject is the superclass for all classes describing heap allocated
 // objects.
-class HeapObject : public Object {
+class HeapObject : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
  public:
-  bool is_null() const {
-    return static_cast<Tagged_t>(ptr()) == static_cast<Tagged_t>(kNullAddress);
-  }
+  constexpr HeapObject() = default;
 
   // [map]: Contains a map which contains the object's reflective
   // information.
@@ -295,13 +298,8 @@ class HeapObject : public Object {
   void RehashBasedOnMap(IsolateT* isolate);
 
   // Layout description.
-#define HEAP_OBJECT_FIELDS(V) \
-  V(kMapOffset, kTaggedSize)  \
-  /* Header size. */          \
-  V(kHeaderSize, 0)
-
-  DEFINE_FIELD_OFFSET_CONSTANTS(Object::kHeaderSize, HEAP_OBJECT_FIELDS)
-#undef HEAP_OBJECT_FIELDS
+  static constexpr int kMapOffset = offsetof(HeapObjectLayout, map_);
+  static constexpr int kHeaderSize = sizeof(HeapObjectLayout);
 
   static_assert(kMapOffset == Internals::kHeapObjectMapOffset);
 
@@ -309,8 +307,23 @@ class HeapObject : public Object {
 
   inline Address GetFieldAddress(int field_offset) const;
 
+  HeapObject* operator->() { return this; }
+  const HeapObject* operator->() const { return this; }
+
  protected:
-  OBJECT_CONSTRUCTORS(HeapObject, Object);
+  struct SkipTypeCheckTag {};
+  friend class Tagged<HeapObject>;
+  explicit constexpr inline HeapObject(Address ptr,
+                                       HeapObject::SkipTypeCheckTag)
+      : TaggedImpl(ptr) {}
+  explicit inline HeapObject(Address ptr);
+
+  // Static overwrites of TaggedImpl's IsSmi/IsHeapObject, to avoid conflicts
+  // with IsSmi(Tagged<HeapObject>) inside HeapObject subclasses' methods.
+  template <typename T>
+  static bool IsSmi(T obj);
+  template <typename T>
+  static bool IsHeapObject(T obj);
 
   inline Address field_address(size_t offset) const {
     return ptr() + offset - kHeapObjectTag;
@@ -332,8 +345,21 @@ class HeapObject : public Object {
                          VerificationMode mode);
 };
 
-OBJECT_CONSTRUCTORS_IMPL(HeapObject, Object)
+inline HeapObject::HeapObject(Address ptr) : TaggedImpl(ptr) {
+  IsHeapObject(*this);
+}
 CAST_ACCESSOR(HeapObject)
+
+template <typename T>
+// static
+bool HeapObject::IsSmi(T obj) {
+  return i::IsSmi(obj);
+}
+template <typename T>
+// static
+bool HeapObject::IsHeapObject(T obj) {
+  return i::IsHeapObject(obj);
+}
 
 // Define Tagged<HeapObject> now that HeapObject exists.
 constexpr HeapObject Tagged<HeapObject>::operator*() const {
