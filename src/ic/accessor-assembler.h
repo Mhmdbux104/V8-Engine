@@ -7,6 +7,7 @@
 
 #include "src/base/optional.h"
 #include "src/codegen/code-stub-assembler.h"
+#include "src/codegen/tnode.h"
 #include "src/compiler/code-assembler.h"
 #include "src/objects/dictionary.h"
 
@@ -31,6 +32,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICBaseline();
+  void GenerateLoadIC_Field_Baseline();
   void GenerateLoadICTrampoline_Megamorphic();
   void GenerateLoadSuperIC();
   void GenerateLoadSuperICBaseline();
@@ -161,6 +163,20 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
           lookup_start_object_(lookup_start_object ? lookup_start_object.value()
                                                    : receiver) {}
 
+    LazyLoadICParameters(LazyNode<Context> context, TNode<Object> receiver,
+                         LazyNode<Object> name, LazyNode<TaggedIndex> slot,
+                         TNode<HeapObject> vector,
+                         LazyNode<TaggedIndex> bytecode_offset,
+                         LazyNode<BytecodeArray> bytecode_array)
+        : context_(context),
+          receiver_(receiver),
+          name_(name),
+          slot_(slot),
+          vector_(vector),
+          lookup_start_object_(receiver),
+          bytecode_offset_(bytecode_offset),
+          bytecode_array_(bytecode_array) {}
+
     explicit LazyLoadICParameters(const LoadICParameters* p)
         : receiver_(p->receiver()),
           vector_(p->vector()),
@@ -176,6 +192,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<TaggedIndex> slot() const { return slot_(); }
     TNode<HeapObject> vector() const { return vector_; }
     TNode<Object> lookup_start_object() const { return lookup_start_object_; }
+    TNode<TaggedIndex> bytecode_offset() const { return bytecode_offset_(); }
+    TNode<BytecodeArray> bytecode_array() const { return bytecode_array_(); }
 
     // Usable in cases where the receiver and the lookup start object are
     // expected to be the same, i.e., when "receiver != lookup_start_object"
@@ -192,6 +210,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     LazyNode<TaggedIndex> slot_;
     TNode<HeapObject> vector_;
     TNode<Object> lookup_start_object_;
+    LazyNode<TaggedIndex> bytecode_offset_;
+    LazyNode<BytecodeArray> bytecode_array_;
   };
 
   void LoadGlobalIC(TNode<HeapObject> maybe_feedback_vector,

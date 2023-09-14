@@ -1996,6 +1996,10 @@ void BytecodeGraphBuilder::VisitGetNamedProperty() {
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
+void BytecodeGraphBuilder::VisitGetPropertyFromField() {
+  VisitGetNamedProperty();
+}
+
 void BytecodeGraphBuilder::VisitGetNamedPropertyFromSuper() {
   PrepareEagerCheckpoint();
   Node* receiver =
