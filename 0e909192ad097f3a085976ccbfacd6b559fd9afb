@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "0e909192ad097f3a085976ccbfacd6b559fd9afb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b94d19_8876f6f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T16:07:33Z",
+      "side": 1,
+      "message": "LGTM. Remove ALL the instructions! 😄",
+      "revId": "0e909192ad097f3a085976ccbfacd6b559fd9afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
