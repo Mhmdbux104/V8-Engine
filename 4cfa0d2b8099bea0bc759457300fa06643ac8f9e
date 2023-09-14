@@ -16,6 +16,23 @@
       "message": "Thanks for the comments! I addressed them and made a few other simplifications, please take another look.\nJakob, could you also have a look at the parent CL in the chain?",
       "revId": "4cfa0d2b8099bea0bc759457300fa06643ac8f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0765e3_b2bfe9cd",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T12:37:46Z",
+      "side": 1,
+      "message": "Perhaps add V8_UNLIKELY",
+      "revId": "4cfa0d2b8099bea0bc759457300fa06643ac8f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

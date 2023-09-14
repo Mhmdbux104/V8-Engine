@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1522098_013ef569",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6947,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T12:37:46Z",
+      "side": 1,
+      "message": "What I meant was to add *any* static asserts, e.g. `static_assert(WasmImportWrapperFrameConstants::kCentralStackSPOffset \u003d\u003d foo)`. Just so a \u0027find references\u0027 on the offset constant finds all relevant code spots. It\u0027s certainly interesting where the stack slot is reserved.",
+      "parentUuid": "21eb5635_1ec5d130",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb8b2ca_95c83fa1",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 16
@@ -407,6 +425,24 @@
       "side": 1,
       "message": "I believe the root register actually contains the root here, but I don\u0027t think that helps. The import wrappers are isolate independent, so we can\u0027t use an ExternalConstant, can we?\nAnyway I found a simpler approach now which doesn\u0027t require the root-relative trick, I just pass the callable instead and I load the Isolate from there inside the C function.",
       "parentUuid": "78f3d5ea_158d4c48",
+      "revId": "f8f41716cdff3602451c29557659334a814963b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5aaa3c_11a148be",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7840,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T12:37:46Z",
+      "side": 1,
+      "message": "\u003e import wrappers are isolate independent, so we can\u0027t use an ExternalConstant, can we?\n\nNo, you can. As long as the extref is addressable through the root reg, i.e. it\u0027s somewhere inside the Isolate object, you can load ExternalConstants in an isolate-independent way. We do that all over the place for builtins.\n\nThe current solution is fine for this CL, but it seems worth understanding if you can use ExternalConstants here. In other words, if the root reg is initialized and available.",
+      "parentUuid": "dfbf7283_1e948b57",
       "revId": "f8f41716cdff3602451c29557659334a814963b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
