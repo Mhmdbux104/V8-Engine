@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "7f6c5d9b2c600f16d4cab3c99a50fd77caee0be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155cb4fd_16f9c56b",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5076,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-14T09:36:57Z",
+      "side": 1,
+      "message": "Might be worth introducing a macro with all of the ReplaceLane::Kind to simplify this (same this for ExtractLane below).",
+      "range": {
+        "startLine": 5065,
+        "startChar": 7,
+        "endLine": 5076,
+        "endChar": 45
+      },
+      "revId": "7f6c5d9b2c600f16d4cab3c99a50fd77caee0be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
