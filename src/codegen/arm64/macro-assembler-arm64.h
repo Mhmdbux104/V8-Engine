@@ -2404,6 +2404,16 @@ class V8_NODISCARD UseScratchRegisterScope {
 #endif
     available_->Remove(list);
   }
+  void Exclude2(const CPURegList& list) {
+    // #if DEBUG
+    //     CPURegList copy(list);
+    //     while (!copy.IsEmpty()) {
+    //       const CPURegister& reg = copy.PopHighestIndex();
+    //       DCHECK(available_->IncludesAliasOf(reg));
+    //     }
+    // #endif
+    available_->Remove(list);
+  }
   void ExcludeFP(const CPURegList& list) {
 #if DEBUG
     CPURegList copy(list);
@@ -2421,6 +2431,10 @@ class V8_NODISCARD UseScratchRegisterScope {
   void Exclude(const Register& reg1, const Register& reg2 = NoReg) {
     CPURegList list(reg1, reg2);
     Exclude(list);
+  }
+  void Exclude2(const Register& reg1, const Register& reg2 = NoReg) {
+    CPURegList list(reg1, reg2);
+    Exclude2(list);
   }
   void ExcludeFP(const VRegister& reg) { ExcludeFP(CPURegList(reg)); }
 
@@ -2475,7 +2489,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
                               Register function_address,
                               ExternalReference thunk_ref, Register thunk_arg,
                               int stack_space, MemOperand* stack_space_operand,
-                              MemOperand return_value_operand);
+                              MemOperand return_value_operand, Label* done);
 
 }  // namespace internal
 }  // namespace v8
