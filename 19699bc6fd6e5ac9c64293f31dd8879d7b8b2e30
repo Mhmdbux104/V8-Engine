@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16648bfe_46d773f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-09-14T03:31:01Z",
+      "side": 1,
+      "message": "Hi Michael and Jakob, would you please review this change? The fix is a little different than what we discussed in the bug because I found that clearing all of the GC epilogue callbacks would then cause different failures when other components try to clean up after themselves and find that their callbacks don\u0027t exist.",
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
