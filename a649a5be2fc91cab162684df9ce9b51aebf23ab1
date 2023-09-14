@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62a707d_ad9e2754",
+        "filename": "include/v8-container.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T14:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d28fbcb1_cfab526c",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87da56d9_d30a5ed4",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "Isn\u0027t it really hard to phrase and follow that rule? I like that we explicitly say just don\u0027t call back into v8.",
       "parentUuid": "87da56d9_d30a5ed4",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f83470b_b33f3469",
+        "filename": "include/v8-container.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T14:17:57Z",
+      "side": 1,
+      "message": "Compromise: kept the \"must not\" wording, but added an \"(unless it can guarantee ..., which is difficult)\" note, because yeah, in principle that would be fine, it\u0027s just hard to get right.",
+      "parentUuid": "463876cb_af33b065",
       "range": {
         "startLine": 63,
         "startChar": 8,
@@ -176,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f24a12_69df19ad",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8059,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T14:17:57Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve added comments to document how this can be simplified once we have CSS.",
+      "parentUuid": "f1f8fee1_1361c283",
+      "range": {
+        "startLine": 8059,
+        "startChar": 8,
+        "endLine": 8059,
+        "endChar": 14
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8f589d8_e2a74c0e",
@@ -199,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d308a32e_ad85e127",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8094,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T14:17:57Z",
+      "side": 1,
+      "message": "Even better: I can add `FOR_WITH_HANDLE_SCOPE` right away.",
+      "parentUuid": "f8f589d8_e2a74c0e",
+      "range": {
+        "startLine": 8094,
+        "startChar": 51,
+        "endLine": 8094,
+        "endChar": 60
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40497a5_e6a7927c",
@@ -212,6 +308,30 @@
       "writtenOn": "2023-09-13T17:15:40Z",
       "side": 1,
       "message": "this is subtle enough to deserve a comment.",
+      "range": {
+        "startLine": 8190,
+        "startChar": 8,
+        "endLine": 8190,
+        "endChar": 18
+      },
+      "revId": "a649a5be2fc91cab162684df9ce9b51aebf23ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2bdb36_9e7a20e3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T14:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d40497a5_e6a7927c",
       "range": {
         "startLine": 8190,
         "startChar": 8,

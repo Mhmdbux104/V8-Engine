@@ -275,6 +275,30 @@
       },
       "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5783d072_bfe18d4f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8169,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T14:17:57Z",
+      "side": 1,
+      "message": "Handlification of the witness has addressed this.",
+      "parentUuid": "77c4060e_0f56e5d4",
+      "range": {
+        "startLine": 8169,
+        "startChar": 20,
+        "endLine": 8169,
+        "endChar": 28
+      },
+      "revId": "d36161ed3721ea0c2a39eaacb6ff648729f21a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
