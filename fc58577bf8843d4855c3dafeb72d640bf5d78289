@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9e67f9_97ba5ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-14T10:18:45Z",
+      "side": 1,
+      "message": "PTAL. Added a change to make Android happy. The DEPS file is untouched.",
+      "revId": "fc58577bf8843d4855c3dafeb72d640bf5d78289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
