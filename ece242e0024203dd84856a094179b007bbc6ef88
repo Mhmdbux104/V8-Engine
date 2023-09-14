@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca689fc_bbd147e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-14T11:36:56Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "ece242e0024203dd84856a094179b007bbc6ef88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ebc372_ca18e5d5",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-14T11:36:56Z",
+      "side": 1,
+      "message": "Load",
+      "range": {
+        "startLine": 731,
+        "startChar": 5,
+        "endLine": 731,
+        "endChar": 9
+      },
+      "revId": "ece242e0024203dd84856a094179b007bbc6ef88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
