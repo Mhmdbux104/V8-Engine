@@ -16,6 +16,23 @@
       "message": "Clemens, PTAL.",
       "revId": "8d66f1689501fffb882215967c34cd811f1ad63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c505de_accc2e67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T16:06:24Z",
+      "side": 1,
+      "message": "I am not sure if this is enough. Liftoff will also need to emit code for updating the feedback, and this will not happen after this CL. So inlining will be much less efficient.\n\nI guess what we need is a boolean flag on the module that we set during / after module decoding (but independent of any actual function bodies, which we only see later). Maybe depending on the defined types in the module?\nAnd this flag would then need to be used whereever we currently check for `enabled_.has_inlining()` (or similar).\n\n+Jakob in case I miss something.",
+      "revId": "8d66f1689501fffb882215967c34cd811f1ad63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
