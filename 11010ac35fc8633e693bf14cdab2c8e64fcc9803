@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae69174_6d2f4ef2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6091,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f0499b_d325dcb7",
+      "range": {
+        "startLine": 6091,
+        "startChar": 39,
+        "endLine": 6091,
+        "endChar": 50
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e463ba24_b7a62bb0",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-09-14T09:59:11Z",
       "side": 1,
       "message": "Let\u0027s add the type info here as well `V\u003cTagged\u003e`.\n(Most operations don\u0027t do that yet but they probably should.)",
+      "range": {
+        "startLine": 6093,
+        "startChar": 31,
+        "endLine": 6093,
+        "endChar": 38
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2d477f_64b1b974",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6093,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e463ba24_b7a62bb0",
       "range": {
         "startLine": 6093,
         "startChar": 31,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683aea67_fb92008e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6095,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb49085_ff854f44",
+      "range": {
+        "startLine": 6095,
+        "startChar": 2,
+        "endLine": 6095,
+        "endChar": 9
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a619724c_953e8d30",
@@ -134,6 +206,54 @@
       "writtenOn": "2023-09-14T09:59:11Z",
       "side": 1,
       "message": "Let\u0027s update it here as well and the `object()`\u0027s return type below.",
+      "range": {
+        "startLine": 6114,
+        "startChar": 31,
+        "endLine": 6114,
+        "endChar": 38
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ac0ed4_548ec39d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6114,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a619724c_953e8d30",
+      "range": {
+        "startLine": 6114,
+        "startChar": 31,
+        "endLine": 6114,
+        "endChar": 38
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9a8543_72ede1ff",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6114,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a619724c_953e8d30",
       "range": {
         "startLine": 6114,
         "startChar": 31,
@@ -167,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281d9e38_12c001e1",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605773b1_79c55a79",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bbc7814_f5b4c5d9",
@@ -180,6 +324,30 @@
       "writtenOn": "2023-09-14T09:59:11Z",
       "side": 1,
       "message": "As discussed offline, this should be `int_value`.",
+      "range": {
+        "startLine": 147,
+        "startChar": 51,
+        "endLine": 147,
+        "endChar": 57
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d8caa4_bfa7e10a",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Good catch, thank you.",
+      "parentUuid": "1bbc7814_f5b4c5d9",
       "range": {
         "startLine": 147,
         "startChar": 51,
@@ -213,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9846fe_470ed5ac",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8911b1e9_c82fa9e4",
+      "range": {
+        "startLine": 164,
+        "startChar": 47,
+        "endLine": 164,
+        "endChar": 76
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae97eae_716705ad",
@@ -226,6 +418,30 @@
       "writtenOn": "2023-09-14T09:51:53Z",
       "side": 1,
       "message": "`#include \"src/compiler/globals.h\"` and use the equivalent constant defined there.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 67
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2452cd32_03799fff",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae97eae_716705ad",
       "range": {
         "startLine": 168,
         "startChar": 6,
@@ -297,6 +513,30 @@
       "side": 1,
       "message": "No need to add a `TODO`. I don\u0027t think it\u0027s possible to remove it because the liftoff compiler uses the same function signature (the decoder either calls liftoff or turbofan and needs to do that generically, so the signatures have to match and liftoff seems to need the decoder here.",
       "parentUuid": "c729ae91_ea0b27b2",
+      "range": {
+        "startLine": 443,
+        "startChar": 12,
+        "endLine": 443,
+        "endChar": 32
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccdc842_554f389a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T12:27:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb9507ec_c366a112",
       "range": {
         "startLine": 443,
         "startChar": 12,
