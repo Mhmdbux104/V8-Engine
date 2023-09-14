@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f0f9f5_213c1825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-14T13:05:35Z",
+      "side": 1,
+      "message": "?",
+      "parentUuid": "5503cce8_a5a50c99",
+      "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84e87793_15cf9f56",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-14T11:56:07Z",
       "side": 1,
       "message": "Since stacks grow to towards lower addresses, should the \u0027\u003c\u003d\u0027 and \u0027\u003c\u0027 uses be reversed? `stack_begin \u003c addr \u003c\u003d stack_end`\n\nSame q below.",
+      "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0c6f69_aec04440",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-14T13:05:35Z",
+      "side": 1,
+      "message": "Done. I don\u0027t think the pointer can be exactly at the beginning or at the end in practice though, so that should not matter too much. There would always be something pushed on the stack already, and it would overflow before reaching the end.",
+      "parentUuid": "05e12f6f_cbc785f2",
       "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "high_address, low_address?",
       "parentUuid": "ce4e6244_6b0acaeb",
+      "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674a47bb_60f0b8b6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-14T13:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3ee1ee_fe148356",
       "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
