@@ -6605,6 +6605,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       SetupSimd256ImmediateInRegister(masm(), imm, dst, kScratchDoubleReg);
       break;
     }
+    case kX64InsertI128: {
+      CpuFeatureScope avx_scope(masm(), AVX2);
+      uint8_t imm = i.InputInt8(2);
+      __ vinserti128(i.OutputSimd256Register(), i.InputSimd128Register(0),
+                     i.InputSimd128Register(1), imm);
+      break;
+    }
   }
   return kSuccess;
 }  // NOLadability/fn_size)
