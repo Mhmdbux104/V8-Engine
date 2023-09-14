@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b2e115c7_29751ca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-14T19:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7458e68_4f193b8a",
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c5d62173_dc73a6f5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -279,6 +297,30 @@
       "side": 1,
       "message": "\u003e That\u0027s a great question.\n\u003e We haven\u0027t observed it on the bots because we don\u0027t run concurrent marking there, but I now expect that crrev.com/c/4833634 would have regressed some stories.\n\nIt\u0027s really hard to discuss any of this without data. In fact, the whole CL is just hard to review without actual data because we switch from solution a) to solution b) without really good evidence.\n\n\u003e Specifically, if we start concurrent marking, run out of work, and want to restart the markers for parallel marking (e.g. for stories that have large object graphs reachable only from stack), we would not get any parallel markers. The reason is that rescheduling the task would bail out if there is no work left. Reverting the change to this method (that happened in crrev.com/c/4833634) avoids this issue.\n\u003e I would need to change this method regardless of the rest of this CL.",
       "parentUuid": "872dcdf6_993fd16e",
+      "range": {
+        "startLine": 595,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 8
+      },
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cd4706_6db94938",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-14T19:13:44Z",
+      "side": 1,
+      "message": "Perhaps this should have been two separate CLs...\n\nFor requesting the GC directly from the concurrent marker:\nI don\u0027t think there\u0027s missing data because I\u0027m not pushing for it due to performance benefits. I\u0027m pushing for it because I think it simplifies the code and the design by 1) getting rid of the allocation observer and 2) reducing the number of magic constants that we need to tune and maintain. I also think it\u0027s a bit easier to reason about.\n\nFor reverting the change to `IsWorkLeft`:\nPlease see https://screenshot.googleplex.com/BiDb6CkcVd5qT5e.png for a screenshot that demonstrates the issue I expected to find. The screenshot shows a MinorMS cycle I found in a trace of JetStream2 running ToT concurrent marking (I don\u0027t know which specific story this was; I ran the whole suite and it\u0027s not annotated). What we see is that concurrent marking started, ran for a bit and then ran out of work. We then finalized the GC but parallel marking didn\u0027t trigger on background threads, resulting in a huge atomic marking slice. This could happen if e.g. there\u0027s a large object graph reachable only from stack. The problem is that `IsWorkLeft` returned false because all background markers ran out of work, which caused rescheduling of the job (for parallel marking) to bail out. Reverting the change to `IsWorkLeft` makes it such that we do get parallel marking and the atomic pause is thus shorter.",
+      "parentUuid": "dd78b487_02fe12fb",
       "range": {
         "startLine": 595,
         "startChar": 2,
