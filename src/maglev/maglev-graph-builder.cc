@@ -4558,6 +4558,10 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
       AddNewNode<LoadNamedGeneric>({context, object}, name, feedback_source));
 }
 
+void MaglevGraphBuilder::VisitGetPropertyFromField() {
+  VisitGetNamedProperty();
+}
+
 ValueNode* MaglevGraphBuilder::GetConstant(compiler::ObjectRef ref) {
   if (ref.IsSmi()) return GetSmiConstant(ref.AsSmi());
   compiler::HeapObjectRef constant = ref.AsHeapObject();
