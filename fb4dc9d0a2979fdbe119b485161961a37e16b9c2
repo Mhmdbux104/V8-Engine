@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39eae139_04fd60f7",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-14T13:54:19Z",
+      "side": 1,
+      "message": "Just to double check: You want to report the wall time from marking start to GC, right?\n\nIn case you \"just\" want the time spent actually marking, you can look at `V8.GC.Cycle.MainThread.Full.Incremental.Mark`",
+      "range": {
+        "startLine": 380,
+        "startChar": 20,
+        "endLine": 380,
+        "endChar": 49
+      },
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
