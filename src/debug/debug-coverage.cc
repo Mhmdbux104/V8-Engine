@@ -519,7 +519,7 @@ void CollectAndMaybeResetCounts(Isolate* isolate,
         Tagged<SharedFunctionInfo> shared = vector->shared_function_info();
         DCHECK(shared->IsSubjectToDebugging());
         uint32_t count = static_cast<uint32_t>(vector->invocation_count());
-        if (reset_count) vector->clear_invocation_count(kRelaxedStore);
+        if (reset_count) vector->clear_invocation_count();
         counter_map->Add(shared, count);
       }
       break;
@@ -799,7 +799,7 @@ void Coverage::SelectMode(Isolate* isolate, debug::CoverageMode mode) {
             shared->set_has_reported_binary_coverage(false);
           } else if (IsFeedbackVector(o)) {
             // In any case, clear any collected invocation counts.
-            FeedbackVector::cast(o)->clear_invocation_count(kRelaxedStore);
+            FeedbackVector::cast(o)->clear_invocation_count();
           }
         }
       }
