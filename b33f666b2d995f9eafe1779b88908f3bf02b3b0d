@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb932d0d_e537dc53",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-14T13:40:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand your question.\nThe idea in this CL is that there is no observer at all, which I think is simpler.\n\nOn ToT, concurrent marking can be finalized in either of these cases:\n1) The task we scheduled runs and finalizes the GC without a stack\n2) We reach an allocation failure due OOM in new space\n3) The current observer observes that concurrent marking is out of work and requests a GC finalization via the stack guard.\n\nAfter this CL, 3) changes to:\n3) The concurrent markers observes that concurrent marking is out of work and requests a GC finalization via the stack guard.\n\nIt\u0027s similar but simpler because we don\u0027t need an observer and thus don\u0027t need to tune an observer step size (which I\u0027ve observed can be problematic in some cases; recall motivation for crrev.com/c/4833634).\nThe heuristic for what counts as \"out of work\" for finalization remains the same.",
+      "parentUuid": "139cc71a_7a4c4434",
+      "range": {
+        "startLine": 475,
+        "startChar": 41,
+        "endLine": 475,
+        "endChar": 50
+      },
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ffd4548_834b8ba3",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 4
