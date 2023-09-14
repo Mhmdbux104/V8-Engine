@@ -33,6 +33,24 @@
       "message": "+CC Nikos. Are the CSS-related comments to your liking, or should I change/clarify anything?",
       "revId": "cec1399098622635571c8262cca842ceb3dc37b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b4c4ab_2efbf187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-09-14T16:35:14Z",
+      "side": 1,
+      "message": "Yes, they\u0027re fine, thanks!",
+      "parentUuid": "2728c454_c77b41dd",
+      "revId": "cec1399098622635571c8262cca842ceb3dc37b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
