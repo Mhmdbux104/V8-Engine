@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20454bcf_84616c33",
+        "filename": "src/objects/code.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T10:38:36Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "parentUuid": "a85ffc59_a4ec91eb",
+      "revId": "e3246514bbf816ef17249d536a6231f92c0df002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5bf2db9_84e0aa6e",

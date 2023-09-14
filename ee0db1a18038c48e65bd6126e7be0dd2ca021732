@@ -16,6 +16,40 @@
       "message": "src/wasm LGTM.",
       "revId": "ee0db1a18038c48e65bd6126e7be0dd2ca021732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82ae1e2_cc55b774",
+        "filename": "src/objects/trusted-object.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T10:38:36Z",
+      "side": 1,
+      "message": "This file should still be included for now, since it contains the auto-generated layout asserts.",
+      "revId": "ee0db1a18038c48e65bd6126e7be0dd2ca021732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9bacf1_2fc41d66",
+        "filename": "src/objects/trusted-object.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T10:38:36Z",
+      "side": 1,
+      "message": "While it doesn\u0027t change anything here, the pattern should be\n\n```\n  V(kUnalignedHeaderSize, OBJECT_POINTER_PADDING(kUnalignedHeaderSize)) \\\n  V(kHeaderSize, 0)\n```\n\njust to ensure the object is correctly aligned (e.g. in the case of int32 slots in no-ptr-compr builds).",
+      "revId": "ee0db1a18038c48e65bd6126e7be0dd2ca021732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
