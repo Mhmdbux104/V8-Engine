@@ -35,6 +35,115 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d9c273_31b49ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-14T09:59:11Z",
+      "side": 1,
+      "message": "Nice! See comments which are mostly minor things.",
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f0499b_d325dcb7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6091,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-14T09:59:11Z",
+      "side": 1,
+      "message": "We need to document some effects here.\n\nMy feeling would be:\n`OpEffects().CanAllocate().CanReadHeapMemory()`\nWe might allocate (the `HeapNumber` if we have 32 bit smis and the value doesn\u0027t fit into a `Smi` and we read heap memory (the value of a `HeapNumber` to check if we need to convert it to Smi).\n\n\nSo I guess, if we want to do it \"smart\", this could be:\n```\nstatic constexpr OpEffects effects \u003d SmiValuesAre31Bits()\n    ? OpEffects().CanReadMemory()\n    : OpEffects().CanReadMemory().CanAllocate();\n```",
+      "range": {
+        "startLine": 6091,
+        "startChar": 39,
+        "endLine": 6091,
+        "endChar": 50
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e463ba24_b7a62bb0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6093,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-14T09:59:11Z",
+      "side": 1,
+      "message": "Let\u0027s add the type info here as well `V\u003cTagged\u003e`.\n(Most operations don\u0027t do that yet but they probably should.)",
+      "range": {
+        "startLine": 6093,
+        "startChar": 31,
+        "endLine": 6093,
+        "endChar": 38
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb49085_ff854f44",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6095,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-14T09:59:11Z",
+      "side": 1,
+      "message": "`V\u003cTagged\u003e`",
+      "range": {
+        "startLine": 6095,
+        "startChar": 2,
+        "endLine": 6095,
+        "endChar": 9
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a619724c_953e8d30",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6114,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-14T09:59:11Z",
+      "side": 1,
+      "message": "Let\u0027s update it here as well and the `object()`\u0027s return type below.",
+      "range": {
+        "startLine": 6114,
+        "startChar": 31,
+        "endLine": 6114,
+        "endChar": 38
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "605773b1_79c55a79",
@@ -53,6 +162,29 @@
         "startChar": 31,
         "endLine": 128,
         "endChar": 43
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbc7814_f5b4c5d9",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-14T09:59:11Z",
+      "side": 1,
+      "message": "As discussed offline, this should be `int_value`.",
+      "range": {
+        "startLine": 147,
+        "startChar": 51,
+        "endLine": 147,
+        "endChar": 57
       },
       "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -140,6 +272,30 @@
       "writtenOn": "2023-09-14T09:51:53Z",
       "side": 1,
       "message": "No, this is the TS implementation of the function-body-decoder interface, it\u0027ll keep the `decoder` argument forever™.",
+      "parentUuid": "c729ae91_ea0b27b2",
+      "range": {
+        "startLine": 443,
+        "startChar": 12,
+        "endLine": 443,
+        "endChar": 32
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9507ec_c366a112",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-14T09:59:11Z",
+      "side": 1,
+      "message": "No need to add a `TODO`. I don\u0027t think it\u0027s possible to remove it because the liftoff compiler uses the same function signature (the decoder either calls liftoff or turbofan and needs to do that generically, so the signatures have to match and liftoff seems to need the decoder here.",
       "parentUuid": "c729ae91_ea0b27b2",
       "range": {
         "startLine": 443,
