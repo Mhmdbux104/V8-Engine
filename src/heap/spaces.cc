@@ -122,57 +122,28 @@ LocalAllocationBuffer& LocalAllocationBuffer::operator=(
 }
 
 void SpaceWithLinearArea::AddAllocationObserver(AllocationObserver* observer) {
-  if (!allocator_.allocation_counter().IsStepInProgress()) {
-    AdvanceAllocationObservers();
-    allocator_.allocation_counter().AddAllocationObserver(observer);
-    UpdateInlineAllocationLimit();
-  } else {
-    allocator_.allocation_counter().AddAllocationObserver(observer);
-  }
+  allocator_.AddAllocationObserver(observer);
 }
 
 void SpaceWithLinearArea::RemoveAllocationObserver(
     AllocationObserver* observer) {
-  if (!allocator_.allocation_counter().IsStepInProgress()) {
-    AdvanceAllocationObservers();
-    allocator_.allocation_counter().RemoveAllocationObserver(observer);
-    UpdateInlineAllocationLimit();
-  } else {
-    allocator_.allocation_counter().RemoveAllocationObserver(observer);
-  }
+  allocator_.RemoveAllocationObserver(observer);
 }
 
 void SpaceWithLinearArea::PauseAllocationObservers() {
-  AdvanceAllocationObservers();
+  allocator_.PauseAllocationObservers();
 }
 
 void SpaceWithLinearArea::ResumeAllocationObservers() {
-  MarkLabStartInitialized();
-  UpdateInlineAllocationLimit();
+  allocator_.ResumeAllocationObservers();
 }
 
 void SpaceWithLinearArea::AdvanceAllocationObservers() {
-  if (allocator_.allocation_info().top() &&
-      allocator_.allocation_info().start() !=
-          allocator_.allocation_info().top()) {
-    if (heap()->IsAllocationObserverActive()) {
-      allocator_.allocation_counter().AdvanceAllocationObservers(
-          allocator_.allocation_info().top() -
-          allocator_.allocation_info().start());
-    }
-    MarkLabStartInitialized();
-  }
+  allocator_.AdvanceAllocationObservers();
 }
 
 void SpaceWithLinearArea::MarkLabStartInitialized() {
-  allocator_.allocation_info().ResetStart();
-  if (identity() == NEW_SPACE) {
-    heap()->new_space()->MoveOriginalTopForward();
-
-#if DEBUG
-    heap()->VerifyNewSpaceTop();
-#endif
-  }
+  allocator_.MarkLabStartInitialized();
 }
 
 // Perform an allocation step when the step is reached. size_in_bytes is the
