@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff1edce_ce3d56dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T10:06:23Z",
+      "side": 1,
+      "message": "Thanks, LGTM with last nits.",
+      "revId": "153bdd86413e110ed98d895727840aae9bb6e1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3ef59a_4c1b02a8",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T10:06:23Z",
+      "side": 1,
+      "message": "This include looks unused.",
+      "revId": "153bdd86413e110ed98d895727840aae9bb6e1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555ac541_83cd5804",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-callref.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T10:06:23Z",
+      "side": 1,
+      "message": "any reason why does not use `else if` like the other cases?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "153bdd86413e110ed98d895727840aae9bb6e1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252f6781_26dd69fc",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-indirect.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T10:06:23Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "153bdd86413e110ed98d895727840aae9bb6e1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
