@@ -52,7 +52,7 @@ void Int64Lowering::LowerGraph() {
   state_[graph()->end()->id()] = State::kOnStack;
 
   while (!stack_.empty()) {
-    NodeState& top = stack_.back();
+    NodeState top = stack_.back();
     if (top.input_index == top.node->InputCount()) {
       // All inputs of top have already been lowered, now lower top.
       stack_.pop_back();
