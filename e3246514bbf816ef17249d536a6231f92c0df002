@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a85ffc59_a4ec91eb",
+        "filename": "src/objects/code.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-14T09:41:44Z",
+      "side": 1,
+      "message": "I did some refactoring to make this possible. PTAL to see what you think!",
+      "parentUuid": "1e27a85d_3a6508c7",
+      "revId": "e3246514bbf816ef17249d536a6231f92c0df002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5bf2db9_84e0aa6e",
         "filename": "src/objects/trusted-object.h",
         "patchSetId": 14
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-14T06:11:32Z",
       "side": 1,
       "message": "We\u0027ve begun porting object defs away from torque, see the latest CL: crrev.com/c/4861964. Please follow that style here as well, i.e. add @cppObjectDefinition to the tq def, inherit HeapObject directly, use non-TQ_ macros to define ctors, casts, etc. And use the DEFINE_FIELD_OFFSET_CONSTANTS (https://chromium-review.googlesource.com/c/v8/v8/+/4861964/9/src/objects/bytecode-array.h) to define obj layout in C++.",
+      "revId": "e3246514bbf816ef17249d536a6231f92c0df002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98970d4_d36b5199",
+        "filename": "src/objects/trusted-object.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-14T09:41:44Z",
+      "side": 1,
+      "message": "Done. Maybe take another look to double check that I did this the right way.",
+      "parentUuid": "c5bf2db9_84e0aa6e",
       "revId": "e3246514bbf816ef17249d536a6231f92c0df002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2023-09-14T06:11:32Z",
       "side": 1,
       "message": "IMO it\u0027d be clearer to just use kSelfIndirectPointerOffset here and elsewhere.",
+      "revId": "e3246514bbf816ef17249d536a6231f92c0df002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3471f0_8400c9e4",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-14T09:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290dafc4_ad6534e6",
       "revId": "e3246514bbf816ef17249d536a6231f92c0df002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
