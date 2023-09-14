@@ -314,6 +314,9 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Returns the offset from the BytecodeArrayPointer of the current bytecode.
   TNode<IntPtrT> BytecodeOffset();
 
+  // Returns a pointer to the current function's BytecodeArray object.
+  TNode<BytecodeArray> BytecodeArrayTaggedPointer();
+
  protected:
   Bytecode bytecode() const { return bytecode_; }
   static bool TargetSupportsUnalignedAccess();
@@ -326,9 +329,6 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   TNode<WordT> LoadBytecode(TNode<IntPtrT> bytecode_offset);
 
  private:
-  // Returns a pointer to the current function's BytecodeArray object.
-  TNode<BytecodeArray> BytecodeArrayTaggedPointer();
-
   // Returns a pointer to first entry in the interpreter dispatch table.
   TNode<ExternalReference> DispatchTablePointer();
 

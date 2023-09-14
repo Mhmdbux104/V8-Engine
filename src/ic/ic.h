@@ -9,8 +9,10 @@
 
 #include "src/common/message-template.h"
 #include "src/execution/isolate.h"
+#include "src/handles/handles.h"
 #include "src/heap/factory.h"
 #include "src/ic/stub-cache.h"
+#include "src/objects/bytecode-array.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/map.h"
 #include "src/objects/maybe-object.h"
@@ -180,8 +182,12 @@ class IC {
 class LoadIC : public IC {
  public:
   LoadIC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
-         FeedbackSlotKind kind)
-      : IC(isolate, vector, slot, kind) {
+         FeedbackSlotKind kind,
+         Handle<BytecodeArray> bytecode_array = Handle<BytecodeArray>(),
+         int bytecode_offset = 0)
+      : IC(isolate, vector, slot, kind),
+        bytecode_array_(bytecode_array),
+        bytecode_offset_(bytecode_offset) {
     DCHECK(IsAnyLoad() || IsAnyHas());
   }
 
@@ -192,6 +198,8 @@ class LoadIC : public IC {
   bool ShouldThrowReferenceError() const {
     return ShouldThrowReferenceError(kind());
   }
+
+  void PatchBytecode(const MaybeObjectHandle& handler);
 
   // If receiver is empty, use object as the receiver.
   V8_WARN_UNUSED_RESULT MaybeHandle<Object> Load(
@@ -204,6 +212,9 @@ class LoadIC : public IC {
   void UpdateCaches(LookupIterator* lookup);
 
  private:
+  Handle<BytecodeArray> bytecode_array_;
+  int bytecode_offset_;
+
   MaybeObjectHandle ComputeHandler(LookupIterator* lookup);
 
   friend class IC;

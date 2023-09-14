@@ -2992,7 +2992,7 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   // changes in control flow and logic. We currently have no way of ensuring
   // that no frame is constructed, so it's easy to break this optimization by
   // accident.
-  Label stub_call(this, Label::kDeferred), miss(this, Label::kDeferred),
+  Label /*stub_call(this, Label::kDeferred),*/ miss(this, Label::kDeferred),
       no_feedback(this, Label::kDeferred);
 
   GotoIf(IsUndefined(p->vector()), &no_feedback);
@@ -3021,23 +3021,26 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
     {
       TNode<HeapObject> strong_feedback =
           GetHeapObjectIfStrong(feedback, &miss);
-      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &stub_call);
+      // TODO: Skipping non inlined at the moment. Otherwise we need to change
+      // the LoadIC_Miss there as well.
+      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &miss);
       HandlePolymorphicCase(weak_lookup_start_object_map, CAST(strong_feedback),
                             &if_handler, &var_handler, &miss);
     }
   }
 
-  BIND(&stub_call);
-  {
-    Comment("LoadIC_BytecodeHandler_noninlined");
-
-    // Call into the stub that implements the non-inlined parts of LoadIC.
-    Callable ic = Builtins::CallableFor(isolate(), Builtin::kLoadIC_Noninlined);
-    TNode<Code> code_target = HeapConstant(ic.code());
-    exit_point->ReturnCallStub(ic.descriptor(), code_target, p->context(),
-                               p->receiver_and_lookup_start_object(), p->name(),
-                               p->slot(), p->vector());
-  }
+  // BIND(&stub_call);
+  // {
+  //   Comment("LoadIC_BytecodeHandler_noninlined");
+  //   Print("NonInlined");
+  //   // Call into the stub that implements the non-inlined parts of LoadIC.
+  //   Callable ic = Builtins::CallableFor(isolate(),
+  //   Builtin::kLoadIC_Noninlined); TNode<Code> code_target =
+  //   HeapConstant(ic.code()); exit_point->ReturnCallStub(ic.descriptor(),
+  //   code_target, p->context(),
+  //                              p->receiver_and_lookup_start_object(),
+  //                              p->name(), p->slot(), p->vector());
+  // }
 
   BIND(&no_feedback);
   {
@@ -3052,10 +3055,10 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   BIND(&miss);
   {
     Comment("LoadIC_BytecodeHandler_miss");
-
-    exit_point->ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
-                                  p->receiver(), p->name(), p->slot(),
-                                  p->vector());
+    exit_point->ReturnCallRuntime(Runtime::kLoadIC_BytecodeHandler_Miss,
+                                  p->context(), p->receiver(), p->name(),
+                                  p->slot(), p->vector(), p->bytecode_offset(),
+                                  p->bytecode_array());
   }
 }
 
@@ -4281,6 +4284,71 @@ void AccessorAssembler::GenerateLoadICTrampoline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
+}
+
+void AccessorAssembler::GenerateLoadIC_Field_Baseline() {
+  using Descriptor = LoadBaselineDescriptor;
+  Label if_miss(this);
+
+  auto recv = Parameter<JSReceiver>(Descriptor::kReceiver);
+  // auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  // TNode<Context> context = LoadContextFromBaseline();
+
+  ExitPoint direct_exit(this);
+
+  TNode<Map> recv_map = LoadReceiverMap(recv);
+  TNode<HeapObjectReference> weak_recv_map = MakeWeak(recv_map);
+
+  // TODO(ishell): add helper class that hides offset computations for a series
+  // of loads.
+  int32_t header_size =
+      FeedbackVector::kRawFeedbackSlotsOffset - kHeapObjectTag;
+  // Adding |header_size| with a separate IntPtrAdd rather than passing it
+  // into ElementOffsetFromIndex() allows it to be folded into a single
+  // [base, index, offset] indirect memory access on x64.
+  TNode<IntPtrT> feedback_offset = ElementOffsetFromIndex(slot, HOLEY_ELEMENTS);
+  TNode<HeapObjectReference> feedback = CAST(Load<MaybeObject>(
+      vector, IntPtrAdd(feedback_offset, IntPtrConstant(header_size))));
+
+  GotoIfNot(TaggedEqual(feedback, weak_recv_map), &if_miss);
+
+  TNode<Smi> handler = UncheckedCast<Smi>(Load(
+      MachineType::AnyTagged(), vector,
+      IntPtrAdd(feedback_offset, IntPtrConstant(header_size + kTaggedSize))));
+
+  TNode<Int32T> handler_word = SmiToInt32(handler);
+
+  TNode<IntPtrT> index =
+      Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+  TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+
+  TNode<BoolT> is_inobject =
+      IsSetWord32<LoadHandler::IsInobjectBits>(handler_word);
+  TNode<HeapObject> property_storage = Select<HeapObject>(
+      is_inobject, [&]() { return recv; },
+      [&]() { return LoadFastProperties(recv, true); });
+
+  Label is_double(this);
+  TNode<Object> value = LoadObjectField(property_storage, offset);
+  GotoIf(IsSetWord32<LoadHandler::IsDoubleBits>(handler_word), &is_double);
+  direct_exit.Return(value);
+
+  BIND(&is_double);
+  {
+    // TODO(victorgomes): Support loading doubles.
+    Abort(AbortReason::kAllocationIsNotDoubleAligned);
+    // direct_exit.Return(UndefinedConstant());
+  }
+
+  BIND(&if_miss);
+  {
+    // TODO(victorgomes): Fallback to slow mode.
+    Abort(AbortReason::kOperandIsNotAMap);
+    // Goto(&done);
+    // direct_exit.Return(UndefinedConstant());
+  }
 }
 
 void AccessorAssembler::GenerateLoadICBaseline() {
