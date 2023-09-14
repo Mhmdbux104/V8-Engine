@@ -2992,7 +2992,7 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   // changes in control flow and logic. We currently have no way of ensuring
   // that no frame is constructed, so it's easy to break this optimization by
   // accident.
-  Label stub_call(this, Label::kDeferred), miss(this, Label::kDeferred),
+  Label /*stub_call(this, Label::kDeferred),*/ miss(this, Label::kDeferred),
       no_feedback(this, Label::kDeferred);
 
   GotoIf(IsUndefined(p->vector()), &no_feedback);
@@ -3021,23 +3021,26 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
     {
       TNode<HeapObject> strong_feedback =
           GetHeapObjectIfStrong(feedback, &miss);
-      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &stub_call);
+      // TODO: Skipping non inlined at the moment. Otherwise we need to change
+      // the LoadIC_Miss there as well.
+      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &miss);
       HandlePolymorphicCase(weak_lookup_start_object_map, CAST(strong_feedback),
                             &if_handler, &var_handler, &miss);
     }
   }
 
-  BIND(&stub_call);
-  {
-    Comment("LoadIC_BytecodeHandler_noninlined");
-
-    // Call into the stub that implements the non-inlined parts of LoadIC.
-    Callable ic = Builtins::CallableFor(isolate(), Builtin::kLoadIC_Noninlined);
-    TNode<Code> code_target = HeapConstant(ic.code());
-    exit_point->ReturnCallStub(ic.descriptor(), code_target, p->context(),
-                               p->receiver_and_lookup_start_object(), p->name(),
-                               p->slot(), p->vector());
-  }
+  // BIND(&stub_call);
+  // {
+  //   Comment("LoadIC_BytecodeHandler_noninlined");
+  //   Print("NonInlined");
+  //   // Call into the stub that implements the non-inlined parts of LoadIC.
+  //   Callable ic = Builtins::CallableFor(isolate(),
+  //   Builtin::kLoadIC_Noninlined); TNode<Code> code_target =
+  //   HeapConstant(ic.code()); exit_point->ReturnCallStub(ic.descriptor(),
+  //   code_target, p->context(),
+  //                              p->receiver_and_lookup_start_object(),
+  //                              p->name(), p->slot(), p->vector());
+  // }
 
   BIND(&no_feedback);
   {
@@ -3052,10 +3055,10 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   BIND(&miss);
   {
     Comment("LoadIC_BytecodeHandler_miss");
-
-    exit_point->ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
-                                  p->receiver(), p->name(), p->slot(),
-                                  p->vector());
+    exit_point->ReturnCallRuntime(Runtime::kLoadIC_BytecodeHandler_Miss,
+                                  p->context(), p->receiver(), p->name(),
+                                  p->slot(), p->vector(), p->bytecode_offset(),
+                                  p->bytecode_array());
   }
 }
 

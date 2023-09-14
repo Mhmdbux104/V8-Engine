@@ -19,13 +19,16 @@
 #include "src/execution/tiering-manager.h"
 #include "src/handles/handles-inl.h"
 #include "src/handles/maybe-handles.h"
+#include "src/heap/read-only-heap.h"
 #include "src/ic/call-optimization.h"
 #include "src/ic/handler-configuration-inl.h"
 #include "src/ic/ic-inl.h"
 #include "src/ic/ic-stats.h"
 #include "src/ic/stub-cache.h"
+#include "src/interpreter/bytecodes.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/bytecode-array.h"
 #include "src/objects/field-type.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
@@ -723,7 +726,24 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
 void IC::UpdateMonomorphicIC(const MaybeObjectHandle& handler,
                              Handle<Name> name) {
   DCHECK(IsHandler(*handler));
+  if (IsLoadIC()) {
+    // Patch bytecode array.
+    LoadIC* ic = reinterpret_cast<LoadIC*>(this);
+    ic->PatchBytecode(handler);
+  }
   ConfigureVectorState(name, lookup_start_object_map(), handler);
+}
+
+void LoadIC::PatchBytecode(const MaybeObjectHandle& handler) {
+  if (handler.is_null()) return;
+  if (!IsSmi(*handler.object())) return;
+  Tagged<Smi> smi_handler = Smi::cast(*handler.object());
+  LoadHandler::Kind kind = LoadHandler::GetHandlerKind(smi_handler);
+  if (kind == LoadHandler::Kind::kField) {
+    bytecode_array_->set(bytecode_offset_,
+                         interpreter::Bytecodes::ToByte(
+                             interpreter::Bytecode::kGetPropertyFromField));
+  }
 }
 
 void IC::CopyICToMegamorphicCache(Handle<Name> name) {
@@ -2656,6 +2676,44 @@ RUNTIME_FUNCTION(Runtime_LoadIC_Miss) {
   FeedbackSlotKind kind = vector->GetKind(vector_slot);
   if (IsLoadICKind(kind)) {
     LoadIC ic(isolate, vector, vector_slot, kind);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+
+  } else if (IsLoadGlobalICKind(kind)) {
+    DCHECK_EQ(isolate->native_context()->global_proxy(), *receiver);
+    receiver = isolate->global_object();
+    LoadGlobalIC ic(isolate, vector, vector_slot, kind);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(isolate, ic.Load(key));
+
+  } else {
+    DCHECK(IsKeyedLoadICKind(kind));
+    KeyedLoadIC ic(isolate, vector, vector_slot, kind);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+  }
+}
+
+RUNTIME_FUNCTION(Runtime_LoadIC_BytecodeHandler_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(6, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> receiver = args.at(0);
+  Handle<Name> key = args.at<Name>(1);
+  int slot = args.tagged_index_value_at(2);
+  Handle<FeedbackVector> vector = args.at<FeedbackVector>(3);
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot);
+  int bytecode_offset = args.tagged_index_value_at(4);
+  bytecode_offset -= BytecodeArray::kHeaderSize - 1;
+  Handle<BytecodeArray> bytecode_array = args.at<BytecodeArray>(5);
+
+  // A monomorphic or polymorphic KeyedLoadIC with a string key can call the
+  // LoadIC miss handler if the handler misses. Since the vector Nexus is
+  // set up outside the IC, handle that here.
+  FeedbackSlotKind kind = vector->GetKind(vector_slot);
+  if (IsLoadICKind(kind)) {
+    LoadIC ic(isolate, vector, vector_slot, kind, bytecode_array,
+              bytecode_offset);
     ic.UpdateState(receiver, key);
     RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
 

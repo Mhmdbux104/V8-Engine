@@ -890,6 +890,8 @@ void BaselineCompiler::VisitGetNamedProperty() {
                                         IndexAsTagged(2));   // slot
 }
 
+void BaselineCompiler::VisitGetPropertyFromField() { VisitGetNamedProperty(); }
+
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {
   __ LoadPrototype(
       LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister(),
