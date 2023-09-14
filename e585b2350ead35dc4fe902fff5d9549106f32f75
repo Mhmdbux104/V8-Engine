@@ -16,6 +16,23 @@
       "message": "Thanks Jakob!\n\n+Igor PTAL as owner of src/ic\n+Dominik PTAL as owner of src/heap",
       "revId": "e585b2350ead35dc4fe902fff5d9549106f32f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4e4e2d_decb3871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-14T14:41:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e585b2350ead35dc4fe902fff5d9549106f32f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
