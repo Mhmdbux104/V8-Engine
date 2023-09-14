@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84cd8f0_94807db4",
+        "filename": "src/builtins/builtins-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-14T13:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "851f4577_49b137e3",
+      "revId": "c3ed88abf2bc17b946d6048f983226e22e51a5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01cb9696_a1b5635e",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-14T11:41:15Z",
       "side": 1,
       "message": "Is this dead code? We no longer have off-heap trampolines.",
+      "revId": "c3ed88abf2bc17b946d6048f983226e22e51a5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca511417_e12ae3b9",
+        "filename": "src/codegen/macro-assembler-base.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-14T13:11:52Z",
+      "side": 1,
+      "message": "Definitely not dead code, as it is used in several places.\nMaybe just the name (and the comment itself) is outdated?\nJust guessing here: Builtins were the last places that used off-heap trampolines before they get removed entirely?\nI guess the method should be renamed to `CommentForBuiltinCall` and the comment itself changed to `prefix \u003c\u003c \" to builtin \" \u003c\u003c Builtins::name(builtin)`, or something like that.\n\nI can do that in a follow-up. Doesn\u0027t really belong into this CL.",
+      "parentUuid": "01cb9696_a1b5635e",
       "revId": "c3ed88abf2bc17b946d6048f983226e22e51a5ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
