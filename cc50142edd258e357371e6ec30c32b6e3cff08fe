@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5503cce8_a5a50c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T11:56:07Z",
+      "side": 1,
+      "message": "nother",
+      "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e87793_15cf9f56",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T11:56:07Z",
+      "side": 1,
+      "message": "nit: please either #ifdef or use USE_SIMULATOR_BOOL",
+      "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e12f6f_cbc785f2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T11:56:07Z",
+      "side": 1,
+      "message": "Since stacks grow to towards lower addresses, should the \u0027\u003c\u003d\u0027 and \u0027\u003c\u0027 uses be reversed? `stack_begin \u003c addr \u003c\u003d stack_end`\n\nSame q below.",
+      "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4e6244_6b0acaeb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-14T11:56:07Z",
+      "side": 1,
+      "message": "Huh, `end \u003d Start`? Perhaps another naming would be less strange, such as \u0027upper_bound, lower_bound\u0027 or \u0027high_end, low_end\u0027.",
+      "revId": "cc50142edd258e357371e6ec30c32b6e3cff08fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
