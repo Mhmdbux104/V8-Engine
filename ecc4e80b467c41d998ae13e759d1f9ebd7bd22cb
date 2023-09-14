@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd64a9c_14abc037",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-14T09:56:37Z",
+      "side": 1,
+      "message": "As discussed offline, we don\u0027t store the func index anymore on the code object. The reason is that the wrapper gets cached, and it could be misleading that a wrapper with func_index 12 is used to call function 4.",
+      "parentUuid": "eed7a9db_a99666b5",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 5
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5df7664c_9c4e9bbd",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-14T08:57:47Z",
       "side": 1,
       "message": "This still does not look right. As noted above, all wasm-to-js wrappers should probably be anonymous. And didn\u0027t we want to include the signature in the name, like below for non-anonymous wrappers?",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 7
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30118ae3_3e81e6f5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-14T09:56:37Z",
+      "side": 1,
+      "message": "As discussed offline, there is not really a place to store the signature. I removed the func_index now from the wrapper, and the signature will not be shown in the profile.",
+      "parentUuid": "5df7664c_9c4e9bbd",
       "range": {
         "startLine": 239,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d7d174_ea63669c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-14T09:56:37Z",
+      "side": 1,
+      "message": "This is an `std::unique_ptr`, so `auto*` does not work. But I changed it now to `isolate_[isolate].get()`, and `auto* works.",
+      "parentUuid": "b1bbd990_9b0fa695",
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "631c0b52_964ea5c1",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-09-14T08:57:47Z",
       "side": 1,
       "message": "nit: code formatting (`} else if (...) {` in one line).\n\n(maybe run clang-format over the whole file? but only if it does not mess up some JS it does not understand...)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7989bbbe_3a46e2dd",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-callref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-14T09:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "631c0b52_964ea5c1",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2411cb_3a813057",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-callref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-14T09:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c74d15f_8c479ce3",
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed5da40_e9aefd61",
@@ -134,6 +242,30 @@
       "writtenOn": "2023-09-14T08:57:47Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf97b31_c759e272",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-indirect.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-14T09:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed5da40_e9aefd61",
       "range": {
         "startLine": 17,
         "startChar": 4,
