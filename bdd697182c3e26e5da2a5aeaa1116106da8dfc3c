@@ -87,6 +87,57 @@
       "parentUuid": "0d832475_e4cbbd36",
       "revId": "bdd697182c3e26e5da2a5aeaa1116106da8dfc3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974df894_16abf5c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-14T08:49:49Z",
+      "side": 1,
+      "message": "nice cleanup!\nlgtm with a nit",
+      "revId": "bdd697182c3e26e5da2a5aeaa1116106da8dfc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6e8a65_75f74e6f",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-14T08:49:49Z",
+      "side": 1,
+      "message": "Probably it\u0027s worth hiding this field behind `#ifdef V8_ENABLE_SANDBOX` in order to avoid passing extra data to `VisitExternalPointer/VisitIndirectPointer` virtual methods on unrelated architectures. Now it\u0027s much easier to make.",
+      "revId": "bdd697182c3e26e5da2a5aeaa1116106da8dfc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6d258a_b3133837",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-14T08:49:49Z",
+      "side": 1,
+      "message": "Ditto #ifdef.",
+      "revId": "bdd697182c3e26e5da2a5aeaa1116106da8dfc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
