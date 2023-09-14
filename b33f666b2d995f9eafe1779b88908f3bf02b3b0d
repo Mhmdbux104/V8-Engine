@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "139cc71a_7a4c4434",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-14T13:14:07Z",
+      "side": 1,
+      "message": "Since the observer is byte-based, I guess we can assume that we either\na) finalize through hitting our limit; or\nb) finalize by requesting the GC here\n?",
+      "parentUuid": "84ce5afa_1a952f9e",
+      "range": {
+        "startLine": 475,
+        "startChar": 41,
+        "endLine": 475,
+        "endChar": 50
+      },
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ffd4548_834b8ba3",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 4
