@@ -16,6 +16,29 @@
       "message": "Hi Michael and Jakob, would you please review this change? The fix is a little different than what we discussed in the bug because I found that clearing all of the GC epilogue callbacks would then cause different failures when other components try to clean up after themselves and find that their callbacks don\u0027t exist.",
       "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d74737_d2be8671",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-14T06:25:08Z",
+      "side": 1,
+      "message": "What case are you talking about? It feels like there\u0027s something off if we leave callbacks hanging even in the case of graceful teardown.",
+      "range": {
+        "startLine": 3885,
+        "startChar": 7,
+        "endLine": 3885,
+        "endChar": 22
+      },
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
