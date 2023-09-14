@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a190b2d_32e97a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T13:08:43Z",
+      "side": 1,
+      "message": "Looks fine to me, but I\u0027ll defer to Michael.",
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d74737_d2be8671",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-09-14T06:25:08Z",
       "side": 1,
       "message": "What case are you talking about? It feels like there\u0027s something off if we leave callbacks hanging even in the case of graceful teardown.",
+      "range": {
+        "startLine": 3885,
+        "startChar": 7,
+        "endLine": 3885,
+        "endChar": 22
+      },
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14792151_320d0b8c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T13:08:43Z",
+      "side": 1,
+      "message": "`~SimplePropertyKeyCache()` in json-stringifier.cc (in this CL) is an example of such a destructor. When a fuzzer decides to invoke d8\u0027s `quit()` halfway through the operation, things get torn down in an unexpected (and hence not exactly \"graceful\") order. See crbug.com/1475961 for discussion.",
+      "parentUuid": "22d74737_d2be8671",
       "range": {
         "startLine": 3885,
         "startChar": 7,
