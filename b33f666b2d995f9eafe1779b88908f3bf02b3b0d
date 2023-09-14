@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8952a8ae_54f55024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-14T14:00:09Z",
+      "side": 1,
+      "message": "Dominik, ptal at the RequestGC usage",
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73458cc5_b73809d4",
@@ -197,6 +214,30 @@
       "side": 1,
       "message": "This is subtle and will break in future. Does the distinction matter?",
       "parentUuid": "4ffd4548_834b8ba3",
+      "range": {
+        "startLine": 595,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 8
+      },
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872dcdf6_993fd16e",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-14T14:00:09Z",
+      "side": 1,
+      "message": "That\u0027s a great question.\nWe haven\u0027t observed it on the bots because we don\u0027t run concurrent marking there, but I now expect that crrev.com/c/4833634 would have regressed some stories.\nSpecifically, if we start concurrent marking, run out of work, and want to restart the markers for parallel marking (e.g. for stories that have large object graphs reachable only from stack), we would not get any parallel markers. The reason is that rescheduling the task would bail out if there is no work left. Reverting the change to this method (that happened in crrev.com/c/4833634) avoids this issue.\nI would need to change this method regardless of the rest of this CL.",
+      "parentUuid": "b76d42db_76a64f72",
       "range": {
         "startLine": 595,
         "startChar": 2,
