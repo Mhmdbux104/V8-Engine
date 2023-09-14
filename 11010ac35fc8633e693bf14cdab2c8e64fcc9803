@@ -18,6 +18,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8689fcaf_be4fa19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T09:51:53Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605773b1_79c55a79",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T09:51:53Z",
+      "side": 1,
+      "message": "nit: while this should work as-is, let\u0027s use `kWasmAnyRef`, for consistency with other code and for the mental model that this is \"the null value from the anyref type hierarchy\".",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8911b1e9_c82fa9e4",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T09:51:53Z",
+      "side": 1,
+      "message": "`kMinusZeroBits` (defined in `src/compiler/globals.h`)",
+      "range": {
+        "startLine": 164,
+        "startChar": 47,
+        "endLine": 164,
+        "endChar": 76
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae97eae_716705ad",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T09:51:53Z",
+      "side": 1,
+      "message": "`#include \"src/compiler/globals.h\"` and use the equivalent constant defined there.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 67
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c729ae91_ea0b27b2",
@@ -31,6 +117,30 @@
       "writtenOn": "2023-09-14T07:35:50Z",
       "side": 1,
       "message": "It\u0027s not so easy to remove the `decoder` from here. Should I add a TODO to remove it in the future?",
+      "range": {
+        "startLine": 443,
+        "startChar": 12,
+        "endLine": 443,
+        "endChar": 32
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbc7a74_9d7b527d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-14T09:51:53Z",
+      "side": 1,
+      "message": "No, this is the TS implementation of the function-body-decoder interface, it\u0027ll keep the `decoder` argument forever™.",
+      "parentUuid": "c729ae91_ea0b27b2",
       "range": {
         "startLine": 443,
         "startChar": 12,
