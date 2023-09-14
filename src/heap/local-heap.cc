@@ -55,7 +55,14 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
       prev_(nullptr),
       next_(nullptr),
       handles_(new LocalHandles),
-      persistent_handles_(std::move(persistent_handles)) {
+      persistent_handles_(std::move(persistent_handles))
+// TODO(ishell): remove #ifdef added as a workaround for
+// crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+      ,
+      ptr_compr_cage_access_scope_(heap->isolate())
+#endif
+{
   DCHECK_IMPLIES(!is_main_thread(), heap_->deserialization_complete());
   if (!is_main_thread()) SetUp();
 
