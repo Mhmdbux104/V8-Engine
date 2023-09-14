@@ -6467,6 +6467,16 @@ void InstructionSelectorT<Adapter>::VisitI64x2Abs(Node* node) {
 }
 
 template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitInsertI128(Node* node) {
+  X64OperandGeneratorT<Adapter> g(this);
+  int8_t imm = OpParameter<int8_t>(node->op());
+  DCHECK(CpuFeatures::IsSupported(AVX2));
+  Emit(kX64InsertI128, g.DefineAsRegister(node),
+       g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+       g.UseImmediate(imm));
+}
+
+template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitF64x2PromoteLowF32x4(Node* node) {
   X64OperandGeneratorT<Adapter> g(this);
   InstructionCode code = kX64F64x2PromoteLowF32x4;

@@ -65,12 +65,16 @@ class PackNode final : public NON_EXPORTED_BASE(ZoneObject) {
     operands_[index] = pnode;
   }
 
+  void SetMustGather(bool must_gather) { must_gather_ = must_gather; }
+  bool MustGather() const { return must_gather_; }
+
   void Print() const;
 
  private:
   ZoneVector<Node*> nodes_;
   ZoneVector<PackNode*> operands_;
   Node* revectorized_node_;
+  bool must_gather_ = false;
 };
 
 // An auxillary tree structure with a set of PackNodes based on the Superword
@@ -119,6 +123,9 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Baseline: create a new PackNode, and return.
   PackNode* NewPackNode(const ZoneVector<Node*>& node_group);
+
+  // create a new PackNode, and set must_gather_ true.
+  PackNode* NewPackNodeAndGather(const ZoneVector<Node*>& node_group);
 
   // Recursion: create a new PackNode and call BuildTreeRec recursively
   PackNode* NewPackNodeAndRecurs(const ZoneVector<Node*>& node_group,
