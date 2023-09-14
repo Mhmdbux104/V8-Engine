@@ -55,6 +55,7 @@ class V8_EXPORT PrefinalizerRegistration final {
  */
 #define CPPGC_USING_PRE_FINALIZER(Class, PreFinalizer)                         \
  public:                                                                       \
+  using IsPreFinalizedTypeMarker = void;                                        \
   static bool InvokePreFinalizer(const cppgc::LivenessBroker& liveness_broker, \
                                  void* object) {                               \
     static_assert(cppgc::IsGarbageCollectedOrMixinTypeV<Class>,                \
