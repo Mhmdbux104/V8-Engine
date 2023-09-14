@@ -16,6 +16,7 @@ namespace internal {
 class CodeLargeObjectSpace;
 class ConcurrentAllocator;
 class Heap;
+class MainAllocator;
 class NewSpace;
 class NewLargeObjectSpace;
 class OldLargeObjectSpace;
@@ -107,6 +108,11 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   Heap* const heap_;
   Space* spaces_[LAST_SPACE + 1];
   ReadOnlySpace* read_only_space_;
+
+  MainAllocator* new_space_allocator_;
+  MainAllocator* old_space_allocator_;
+  MainAllocator* trusted_space_allocator_;
+  MainAllocator* code_space_allocator_;
 
   ConcurrentAllocator* shared_old_allocator_;
   OldLargeObjectSpace* shared_lo_space_;

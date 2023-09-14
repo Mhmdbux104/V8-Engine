@@ -23,6 +23,11 @@ void HeapAllocator::Setup() {
     spaces_[i] = heap_->space(i);
   }
 
+  new_space_allocator_ = heap_->new_space()->main_allocator();
+  old_space_allocator_ = heap_->old_space()->main_allocator();
+  trusted_space_allocator_ = heap_->trusted_space()->main_allocator();
+  code_space_allocator_ = heap_->code_space()->main_allocator();
+
   shared_old_allocator_ = heap_->shared_space_allocator_.get();
   shared_lo_space_ = heap_->shared_lo_allocation_space();
 }
