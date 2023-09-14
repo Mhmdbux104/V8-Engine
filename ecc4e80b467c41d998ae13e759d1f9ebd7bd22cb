@@ -16,6 +16,132 @@
       "message": "PTAL\nClemens please do the overall review\nCamillo, please take a look at the changes in log.cc\nMatthias, I need an OWNER review for pipeline.cc",
       "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed7a9db_a99666b5",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T08:57:47Z",
+      "side": 1,
+      "message": "How does this play together with the `WasmImportWrapperCache` (above)? Does it make sense to register the code for a specific import index, but then use it also for other imports?",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 5
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df7664c_9c4e9bbd",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T08:57:47Z",
+      "side": 1,
+      "message": "This still does not look right. As noted above, all wasm-to-js wrappers should probably be anonymous. And didn\u0027t we want to include the signature in the name, like below for non-anonymous wrappers?",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 7
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bbd990_9b0fa695",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T08:57:47Z",
+      "side": 1,
+      "message": "This is a pointer, so effectively you create a reference to that pointer here. Since we don\u0027t use this to update the map entry, I would propose to use `auto*` instead.",
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631c0b52_964ea5c1",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-callref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T08:57:47Z",
+      "side": 1,
+      "message": "nit: code formatting (`} else if (...) {` in one line).\n\n(maybe run clang-format over the whole file? but only if it does not mess up some JS it does not understand...)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c74d15f_8c479ce3",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-callref.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T08:57:47Z",
+      "side": 1,
+      "message": "nit: the indentation is weird on this block.",
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed5da40_e9aefd61",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-indirect.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-14T08:57:47Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "ecc4e80b467c41d998ae13e759d1f9ebd7bd22cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
