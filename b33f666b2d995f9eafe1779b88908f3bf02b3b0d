@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b035e09_1bdb4227",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-14T13:47:27Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessarily simpler because we now add a non-main thread path to finalization. 3) is similarly annoying though.",
+      "parentUuid": "bb932d0d_e537dc53",
+      "range": {
+        "startLine": 475,
+        "startChar": 41,
+        "endLine": 475,
+        "endChar": 50
+      },
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ffd4548_834b8ba3",
@@ -149,6 +173,30 @@
       "writtenOn": "2023-09-13T15:49:58Z",
       "side": 1,
       "message": "This method is now only used for rescheduling tasks and not for finalizing the GC, so it can again look at available segments.",
+      "range": {
+        "startLine": 595,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 8
+      },
+      "revId": "b33f666b2d995f9eafe1779b88908f3bf02b3b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76d42db_76a64f72",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-14T13:47:27Z",
+      "side": 1,
+      "message": "This is subtle and will break in future. Does the distinction matter?",
+      "parentUuid": "4ffd4548_834b8ba3",
       "range": {
         "startLine": 595,
         "startChar": 2,
