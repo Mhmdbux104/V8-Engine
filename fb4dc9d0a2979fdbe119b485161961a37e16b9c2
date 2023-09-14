@@ -22,6 +22,30 @@
       },
       "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4113e216_856902d4",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-09-14T20:19:27Z",
+      "side": 1,
+      "message": "Yep, I\u0027m interested in wall time.\nSince incremental marking has the potential of slowing down v8 execution (even if marking itself isn\u0027t running on the main thread), I think it\u0027s relevant to compare wall time in experiments that affect scheduling.\nAs a casing point: we know that worker thread cap regresses MainThread Incremental Marking time, and improves Total Marking time (due to fewer work done in the thread pool), but it\u0027s hard to know how that affects overall Wall time of marking.",
+      "parentUuid": "39eae139_04fd60f7",
+      "range": {
+        "startLine": 380,
+        "startChar": 20,
+        "endLine": 380,
+        "endChar": 49
+      },
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
