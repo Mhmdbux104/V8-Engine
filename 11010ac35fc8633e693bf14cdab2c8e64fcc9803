@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab1ac0d_4b607330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T07:35:50Z",
+      "side": 1,
+      "message": "Hi, could you take a look, please?",
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c729ae91_ea0b27b2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-14T07:35:50Z",
+      "side": 1,
+      "message": "It\u0027s not so easy to remove the `decoder` from here. Should I add a TODO to remove it in the future?",
+      "range": {
+        "startLine": 443,
+        "startChar": 12,
+        "endLine": 443,
+        "endChar": 32
+      },
+      "revId": "11010ac35fc8633e693bf14cdab2c8e64fcc9803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
