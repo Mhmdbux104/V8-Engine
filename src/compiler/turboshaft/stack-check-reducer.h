@@ -1,0 +1,69 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_COMPILER_TURBOSHAFT_STACK_CHECK_REDUCER_H_
+#define V8_COMPILER_TURBOSHAFT_STACK_CHECK_REDUCER_H_
+
+#include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/index.h"
+#include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/uniform-reducer-adapter.h"
+#include "src/wasm/wasm-runtime-stub-ids.h"
+
+namespace v8::internal::compiler::turboshaft {
+
+#include "src/compiler/turboshaft/define-assembler-macros.inc"
+
+template <class Next>
+class StackCheckReducer : public Next {
+ public:
+  TURBOSHAFT_REDUCER_BOILERPLATE()
+
+  OpIndex REDUCE(StackCheck)(StackCheckOp::CheckOrigin origin,
+                             StackCheckOp::CheckKind kind) {
+    if (origin == StackCheckOp::CheckOrigin::kFromWasm) {
+      V<Tagged> instance_node =
+          __ Parameter(0, RegisterRepresentation::Tagged());
+      V<WordPtr> limit_address =
+          __ Load(instance_node, LoadOp ::Kind ::TaggedBase().Immutable(),
+                  MemoryRepresentation ::PointerSized(),
+                  WasmInstanceObject ::kStackLimitAddressOffset);
+      V<WordPtr> limit = __ Load(limit_address, LoadOp::Kind::RawAligned(),
+                                 MemoryRepresentation::PointerSized(), 0);
+      V<Word32> check =
+          __ StackPointerGreaterThan(limit, compiler::StackCheckKind::kWasm);
+      Block* continuation = __ NewBlock();
+      Block* call_builtin = __ NewBlock();
+      __ Branch(ConditionWithHint(check, BranchHint::kTrue), continuation,
+                call_builtin);
+
+      // TODO(14108): Cache descriptor.
+      __ Bind(call_builtin);
+      V<WordPtr> builtin = __ RelocatableConstant(
+          wasm::RuntimeStubId::kWasmStackGuard, RelocInfo::WASM_STUB_CALL);
+      const CallDescriptor* call_descriptor =
+          compiler::Linkage::GetStubCallDescriptor(
+              __ graph_zone(),                      // zone
+              NoContextDescriptor{},                // descriptor
+              0,                                    // stack parameter count
+              CallDescriptor::kNoFlags,             // flags
+              Operator::kNoProperties,              // properties
+              StubCallMode::kCallWasmRuntimeStub);  // stub call mode
+      const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
+          call_descriptor, compiler::CanThrow::kNo, __ graph_zone());
+      __ Call(builtin, {}, ts_call_descriptor);
+      __ Goto(continuation);
+
+      __ Bind(continuation);
+    }
+    // TODO(turboshaft): Implement stack checks for JavaScript.
+    UNIMPLEMENTED();
+  }
+};
+
+#include "src/compiler/turboshaft/undef-assembler-macros.inc"
+
+}  // namespace v8::internal::compiler::turboshaft
+#endif  // V8_COMPILER_TURBOSHAFT_STACK_CHECK_REDUCER_H_

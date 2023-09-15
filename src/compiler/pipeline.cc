@@ -3792,6 +3792,8 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
       pipeline.Run<turboshaft::Int64LoweringPhase>();
     }
 
+    pipeline.Run<turboshaft::DeadCodeEliminationPhase>();
+
     if (V8_UNLIKELY(v8_flags.turboshaft_enable_debug_features)) {
       // This phase has to run very late to allow all previous phases to use
       // debug features.

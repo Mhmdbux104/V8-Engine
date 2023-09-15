@@ -4862,6 +4862,7 @@ v8_source_set("v8_turboshaft") {
     "src/compiler/turboshaft/recreate-schedule.cc",
     "src/compiler/turboshaft/representations.cc",
     "src/compiler/turboshaft/simplify-tf-loops.cc",
+    "src/compiler/turboshaft/stack-check-reducer.h",
     "src/compiler/turboshaft/store-store-elimination-phase.cc",
     "src/compiler/turboshaft/type-assertions-phase.cc",
     "src/compiler/turboshaft/type-parser.cc",
