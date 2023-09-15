@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c7043f_23ebdb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-09-15T18:43:20Z",
+      "side": 1,
+      "message": "PTAnL?",
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39eae139_04fd60f7",
@@ -97,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3735f3ed_408434df",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-09-15T18:43:20Z",
+      "side": 1,
+      "message": "Done.\nI think IM::Stop is current_.start_time when current_ is INCREMENTAL_MARK_COMPACTOR. Is that correct?",
+      "parentUuid": "dad701f8_9ce8998e",
+      "range": {
+        "startLine": 381,
+        "startChar": 17,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b44725ca_001c2ab9",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 5
@@ -108,6 +149,30 @@
       "writtenOn": "2023-09-15T12:01:28Z",
       "side": 1,
       "message": "Can you add a\n  `incremental_marking_start_stop_wall_clock_duration_in_us`?\n  \nYou can pick that up in Blink here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/v8_metrics.cc\n\nSince this is interesting per GC cycle, I\u0027d suggest the following to UMA:\n  `V8.GC.Cycle.MainThread.Full.Incremental.Mark.StartStop`",
+      "range": {
+        "startLine": 1549,
+        "startChar": 15,
+        "endLine": 1549,
+        "endChar": 41
+      },
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a49c3d_60e1a526",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-09-15T18:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b44725ca_001c2ab9",
       "range": {
         "startLine": 1549,
         "startChar": 15,
