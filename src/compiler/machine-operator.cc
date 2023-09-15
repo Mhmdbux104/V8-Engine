@@ -2614,6 +2614,21 @@ const Operator* MachineOperatorBuilder::ExtractF128(int32_t lane_index) {
   return zone_->New<ExtractF128Operator>(lane_index);
 }
 
+const Operator* MachineOperatorBuilder::InsertI128(uint8_t imm) {
+  DCHECK(imm == 0 || imm == 1);
+  class InsertI128Operator final : public Operator1<uint8_t> {
+   public:
+    explicit InsertI128Operator(uint8_t imm)
+        : Operator1<uint8_t>(IrOpcode::kInsertI128, Operator::kPure,
+                             "InsertI128", 2, 0, 0, 1, 0, 0, imm) {
+      imm_ = imm;
+    }
+
+    int32_t imm_;
+  };
+  return zone_->New<InsertI128Operator>(imm);
+}
+
 const Operator* MachineOperatorBuilder::LoadStackPointer() {
   class LoadStackPointerOperator final : public Operator {
    public:
