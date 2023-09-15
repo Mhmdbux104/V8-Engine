@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a440ba_e211d436",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4344,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-15T08:40:31Z",
+      "side": 0,
+      "message": "\\o/",
+      "range": {
+        "startLine": 4344,
+        "startChar": 8,
+        "endLine": 4344,
+        "endChar": 21
+      },
+      "revId": "d169575320b330641d39820f7bdcb435e78c4092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
