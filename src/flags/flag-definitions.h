@@ -1454,7 +1454,6 @@ DEFINE_BOOL(wasm_final_types, true, "enable final types as default for wasm-gc")
 // spec any more but are kept in V8 until the final op-code reshuffling.
 DEFINE_BOOL(wasm_disable_deprecated, true, "disable deprecated gc instructions")
 
-DEFINE_WEAK_IMPLICATION(experimental_wasm_gc, experimental_wasm_inlining)
 DEFINE_WEAK_IMPLICATION(experimental_wasm_gc, experimental_wasm_js_inlining)
 // Stage wasm inlining in --future.
 DEFINE_WEAK_IMPLICATION(future, experimental_wasm_inlining)
