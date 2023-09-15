@@ -2865,7 +2865,7 @@ class AssemblerOpInterface {
     return ReduceIfReachableSimd128Shuffle(left, right, shuffle);
   }
 
-  OpIndex CallBuiltin(wasm::WasmCode::RuntimeStubId stub_id,
+  OpIndex CallBuiltin(wasm::RuntimeStubId stub_id,
                       std::initializer_list<OpIndex> args,
                       Operator::Properties properties) {
     Builtin builtin_name = RuntimeStubIdToBuiltinName(stub_id);

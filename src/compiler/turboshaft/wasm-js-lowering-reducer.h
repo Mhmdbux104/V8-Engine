@@ -32,7 +32,7 @@ class WasmJSLoweringReducer : public Next {
     // All TrapIf nodes in JS need to have a FrameState.
     DCHECK(frame_state.valid());
     Builtin trap = wasm::RuntimeStubIdToBuiltinName(
-        static_cast<wasm::WasmCode::RuntimeStubId>(trap_id));
+        static_cast<wasm::RuntimeStubId>(trap_id));
     // The call is not marked as Operator::kNoDeopt. While it cannot actually
     // deopt, deopt info based on the provided FrameState is required for stack
     // trace creation of the wasm trap.

@@ -2692,6 +2692,7 @@ filegroup(
             "src/wasm/wasm-opcodes-inl.h",
             "src/wasm/wasm-result.cc",
             "src/wasm/wasm-result.h",
+            "src/wasm/wasm-runtime-stub-ids.h",
             "src/wasm/wasm-serialization.cc",
             "src/wasm/wasm-serialization.h",
             "src/wasm/wasm-subtyping.cc",
