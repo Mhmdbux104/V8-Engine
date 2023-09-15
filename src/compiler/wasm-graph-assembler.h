@@ -36,7 +36,7 @@ class WasmGraphAssembler : public GraphAssembler {
   // generated code, this is encoded as a near call resulting in the instruction
   // being shorter than a direct call to the builtin.
   template <typename... Args>
-  Node* CallRuntimeStub(wasm::WasmCode::RuntimeStubId stub_id,
+  Node* CallRuntimeStub(wasm::RuntimeStubId stub_id,
                         Operator::Properties properties, Args... args) {
     auto* call_descriptor = GetBuiltinCallDescriptor(
         RuntimeStubIdToBuiltinName(stub_id), temp_zone(),

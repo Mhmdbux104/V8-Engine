@@ -621,25 +621,28 @@ ZoneUnorderedSet<Node*>* LoopFinder::FindSmallInnermostLoopFromHeader(
         }
         intptr_t info =
             OpParameter<RelocatablePtrConstantInfo>(callee->op()).value();
-        using WasmCode = v8::internal::wasm::WasmCode;
         constexpr intptr_t unrollable_builtins[] = {
             // Exists in every stack check.
-            WasmCode::kWasmStackGuard,
+            wasm::RuntimeStubId::kWasmStackGuard,
             // Fast table operations.
-            WasmCode::kWasmTableGet, WasmCode::kWasmTableSet,
-            WasmCode::kWasmTableGetFuncRef, WasmCode::kWasmTableSetFuncRef,
-            WasmCode::kWasmTableGrow,
+            wasm::RuntimeStubId::kWasmTableGet,
+            wasm::RuntimeStubId::kWasmTableSet,
+            wasm::RuntimeStubId::kWasmTableGetFuncRef,
+            wasm::RuntimeStubId::kWasmTableSetFuncRef,
+            wasm::RuntimeStubId::kWasmTableGrow,
             // Atomics.
-            WasmCode::kWasmAtomicNotify, WasmCode::kWasmI32AtomicWait,
-            WasmCode::kWasmI64AtomicWait,
+            wasm::RuntimeStubId::kWasmAtomicNotify,
+            wasm::RuntimeStubId::kWasmI32AtomicWait,
+            wasm::RuntimeStubId::kWasmI64AtomicWait,
             // Exceptions.
-            WasmCode::kWasmAllocateFixedArray, WasmCode::kWasmThrow,
-            WasmCode::kWasmRethrow, WasmCode::kWasmRethrowExplicitContext,
+            wasm::RuntimeStubId::kWasmAllocateFixedArray,
+            wasm::RuntimeStubId::kWasmThrow, wasm::RuntimeStubId::kWasmRethrow,
+            wasm::RuntimeStubId::kWasmRethrowExplicitContext,
             // Fast wasm-gc operations.
-            WasmCode::kWasmRefFunc,
+            wasm::RuntimeStubId::kWasmRefFunc,
             // While a built-in call, this is the slow path, so it should not
             // prevent loop unrolling for stringview_wtf16.get_codeunit.
-            WasmCode::kWasmStringViewWtf16GetCodeUnit};
+            wasm::RuntimeStubId::kWasmStringViewWtf16GetCodeUnit};
         if (std::count(std::begin(unrollable_builtins),
                        std::end(unrollable_builtins), info) == 0) {
           return nullptr;
