@@ -1140,6 +1140,29 @@ void Serializer::ObjectSerializer::VisitIndirectPointer(
   serializer_->SerializeObject(slot_value, SlotType::kAnySlot);
 }
 
+void Serializer::ObjectSerializer::VisitIndirectPointerTableEntry(
+    Tagged<HeapObject> host, IndirectPointerSlot slot) {
+  DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
+
+  // These slots will be recreated during deserialization. We zero them out in
+  // the snapshot so that (a) the snapshot is deterministic and (b) the field
+  // will contain the kIndirectPointerNullHandle prior to the object
+  // post-processing step during deserialization. This is important as a GC
+  // marker can see the object before this step.
+
+  // These fields only exist on the ExposedTrustedObject class, and they are
+  // located directly after the Map word.
+  DCHECK_EQ(bytes_processed_so_far_,
+            ExposedTrustedObject::kSelfIndirectPointerOffset);
+  bytes_processed_so_far_ += kIndirectPointerSlotSize;
+
+  sink_->Put(
+      FixedRawDataWithSize::Encode(kIndirectPointerSlotSize / kTaggedSize),
+      "SelfIndirectPointer");
+  static uint8_t field_value[kIndirectPointerSlotSize] = {0};
+  sink_->PutRaw(field_value, kIndirectPointerSlotSize, "Bytes");
+}
+
 namespace {
 
 // Similar to OutputRawData, but substitutes the given field with the given

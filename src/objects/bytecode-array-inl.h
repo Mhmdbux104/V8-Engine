@@ -21,6 +21,8 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(BytecodeArray)
 
+RELEASE_ACQUIRE_SMI_ACCESSORS(BytecodeArray, length, kLengthOffset)
+
 uint8_t BytecodeArray::get(int index) const {
   DCHECK(index >= 0 && index < this->length());
   return ReadField<uint8_t>(kHeaderSize + index * kCharSize);

@@ -1176,8 +1176,8 @@ void PropertyCell::PropertyCellVerify(Isolate* isolate) {
 void TrustedObject::TrustedObjectVerify(Isolate* isolate) {
 #if defined(V8_CODE_POINTER_SANDBOXING)
   // All trusted objects must live in trusted space.
-  // TODO(saelo): Code objects are trusted but do not yet live in trusted space.
-  CHECK(IsCode(*this) || IsTrustedSpaceObject(*this));
+  // TODO(saelo): Some objects are trusted but do not yet live in trusted space.
+  CHECK(IsCode(*this) || IsBytecodeArray(*this) || IsTrustedSpaceObject(*this));
 #endif
 }
 

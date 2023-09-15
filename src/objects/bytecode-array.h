@@ -5,7 +5,7 @@
 #ifndef V8_OBJECTS_BYTECODE_ARRAY_H_
 #define V8_OBJECTS_BYTECODE_ARRAY_H_
 
-#include "src/objects/fixed-array.h"
+#include "src/objects/trusted-object.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -21,8 +21,13 @@ class Register;
 
 // BytecodeArray represents a sequence of interpreter bytecodes.
 class BytecodeArray
-    : public TorqueGeneratedBytecodeArray<BytecodeArray, FixedArrayBase> {
+    : public TorqueGeneratedBytecodeArray<BytecodeArray, ExposedTrustedObject> {
  public:
+  // Forward declare the non-atomic (set_)length defined in torque.
+  using TorqueGeneratedBytecodeArray::length;
+  using TorqueGeneratedBytecodeArray::set_length;
+  DECL_RELEASE_ACQUIRE_INT_ACCESSORS(length)
+
   static constexpr int SizeFor(int length) {
     return OBJECT_POINTER_ALIGN(kHeaderSize + length);
   }

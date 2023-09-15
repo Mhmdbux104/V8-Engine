@@ -168,6 +168,17 @@ void BodyDescriptorBase::IterateMaybeIndirectPointer(Tagged<HeapObject> obj,
 #endif
 }
 
+template <typename ObjectVisitor>
+void BodyDescriptorBase::IterateSelfIndirectPointer(Tagged<HeapObject> obj,
+                                                    IndirectPointerTag tag,
+                                                    ObjectVisitor* v) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  v->VisitIndirectPointerTableEntry(
+      obj, obj->RawIndirectPointerField(
+               ExposedTrustedObject::kSelfIndirectPointerOffset, tag));
+#endif
+}
+
 class HeapNumber::BodyDescriptor final : public BodyDescriptorBase {
  public:
   template <typename ObjectVisitor>
@@ -462,6 +473,7 @@ class BytecodeArray::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
                                  int object_size, ObjectVisitor* v) {
+    IterateSelfIndirectPointer(obj, kBytecodeArrayIndirectPointerTag, v);
     IteratePointer(obj, kConstantPoolOffset, v);
     IteratePointer(obj, kHandlerTableOffset, v);
     IteratePointer(obj, kSourcePositionTableOffset, v);
@@ -933,6 +945,7 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
                                  int object_size, ObjectVisitor* v) {
+    IterateSelfIndirectPointer(obj, kCodeIndirectPointerTag, v);
     IteratePointers(obj, Code::kStartOfStrongFieldsOffset,
                     Code::kEndOfStrongFieldsWithMainCageBaseOffset, v);
 
@@ -943,11 +956,6 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
     v->VisitInstructionStreamPointer(
         Code::cast(obj),
         obj->RawInstructionStreamField(kInstructionStreamOffset));
-#ifdef V8_CODE_POINTER_SANDBOXING
-    v->VisitIndirectPointerTableEntry(
-        obj, obj->RawIndirectPointerField(kSelfIndirectPointerOffset,
-                                          kCodeIndirectPointerTag));
-#endif
   }
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
