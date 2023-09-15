@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63baddc_f194014d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-15T08:38:14Z",
+      "side": 1,
+      "message": "LGTM with a nit.\n\nDo you have any idea how much hard work it was to write all this code? And now you\u0027re just deleting it, as if we didn\u0027t want it! 😄",
+      "revId": "d169575320b330641d39820f7bdcb435e78c4092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bb8e2d_9bfcfe8f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5198,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-15T08:38:14Z",
+      "side": 1,
+      "message": "This is kind of unnecessary: we could fold line 5178 into 5184, and then drop both this and 5231. But I\u0027m fine with postponing more invasive cleanup to a later CL, along with the TODO in 5167.",
+      "range": {
+        "startLine": 5198,
+        "startChar": 4,
+        "endLine": 5198,
+        "endChar": 40
+      },
+      "revId": "d169575320b330641d39820f7bdcb435e78c4092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26784de8_7738eda6",
+        "filename": "test/mjsunit/regress/wasm/regress-1417908.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-15T08:38:14Z",
+      "side": 1,
+      "message": "stray edit?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "d169575320b330641d39820f7bdcb435e78c4092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
