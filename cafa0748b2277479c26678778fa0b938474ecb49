@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4d2e85_9c4e7703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-15T15:12:11Z",
+      "side": 1,
+      "message": "I just discussed another idea with Mathias yesterday, which would make all this unnecessary:\nWe could just use the builtin ID instead of the runtime stub ID throughout the code, and also encode that in the call in the assembler buffer. During relocation when we currently translate the runtime stub ID to the respective offset in the jump table, we would then do the same translation based on the builtin ID. Basically moving the translation from builtin ID to runtime stub ID to the relocation phase instead of the code generation phase.\n\nWDYT?",
+      "revId": "cafa0748b2277479c26678778fa0b938474ecb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
