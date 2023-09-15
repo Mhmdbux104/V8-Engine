@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15a2647_7b656a9e",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-15T07:17:14Z",
+      "side": 1,
+      "message": "This field update is the reason why we have to work on the reference and not on a copy.",
+      "range": {
+        "startLine": 64,
+        "startChar": 38,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "09bda89a296ca83f4392da07025783aa7eee154c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
