@@ -1214,7 +1214,6 @@ void Heap::GarbageCollectionPrologueInSafepoint() {
 
   DCHECK_EQ(ResizeNewSpaceMode::kNone, resize_new_space_mode_);
   if (new_space_) {
-    UpdateNewSpaceAllocationCounter();
     if (!v8_flags.minor_ms) {
       resize_new_space_mode_ = ShouldResizeNewSpace();
       // Pretenuring heuristics require that new space grows before pretenuring
@@ -2392,6 +2391,11 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
         });
   }
 
+  // Update allocation counters before computing allocation rate in
+  // StartInSafepoint.
+  if (new_space()) UpdateNewSpaceAllocationCounter();
+  UpdateOldGenerationAllocationCounter();
+
   tracer()->StartInSafepoint(atomic_pause_start_time);
 
   GarbageCollectionPrologueInSafepoint();
@@ -2679,7 +2683,6 @@ void Heap::MarkCompact() {
   CodePageHeaderModificationScope code_modification(
       "MarkCompact needs to access the marking bitmap in the page header");
 
-  UpdateOldGenerationAllocationCounter();
   uint64_t size_of_objects_before_gc = SizeOfObjects();
 
   mark_compact_collector()->Prepare();
