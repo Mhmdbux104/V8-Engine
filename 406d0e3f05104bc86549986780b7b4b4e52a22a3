@@ -80,6 +80,30 @@
       },
       "revId": "406d0e3f05104bc86549986780b7b4b4e52a22a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cb6b6b_8a0d6f39",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-15T11:21:53Z",
+      "side": 1,
+      "message": "PTAL again, Gerrit says it\u0027s read to submit but I want to confirm it\u0027s okay to push the button :).",
+      "parentUuid": "81c5a48d_76766a6d",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 21
+      },
+      "revId": "406d0e3f05104bc86549986780b7b4b4e52a22a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
