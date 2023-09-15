@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb2c7fbf_ab58a4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-15T08:45:09Z",
+      "side": 1,
+      "message": "Oh, we certainly do not want all these `br_on_cast` variants. 😄",
+      "parentUuid": "a63baddc_f194014d",
+      "revId": "d169575320b330641d39820f7bdcb435e78c4092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "76bb8e2d_9bfcfe8f",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -54,6 +72,30 @@
       "writtenOn": "2023-09-15T08:38:14Z",
       "side": 1,
       "message": "stray edit?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "d169575320b330641d39820f7bdcb435e78c4092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e313fa3a_f3a0f4bf",
+        "filename": "test/mjsunit/regress/wasm/regress-1417908.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-15T08:45:09Z",
+      "side": 1,
+      "message": "Mistake on merge conflict resolution on my end. 👍\nResolved",
+      "parentUuid": "26784de8_7738eda6",
       "range": {
         "startLine": 10,
         "startChar": 0,
