@@ -122,8 +122,11 @@ class TurboshaftGraphBuildingInterface {
 
   TurboshaftGraphBuildingInterface(Graph& graph, Zone* zone,
                                    compiler::NodeOriginTable* node_origins,
+                                   AssumptionsJournal* assumptions,
                                    int func_index)
-      : asm_(graph, graph, zone, node_origins), func_index_(func_index) {}
+      : asm_(graph, graph, zone, node_origins),
+        assumptions_(assumptions),
+        func_index_(func_index) {}
 
   void StartFunction(FullDecoder* decoder) {
     TSBlock* block = __ NewBlock();
@@ -879,9 +882,131 @@ class TurboshaftGraphBuildingInterface {
     }
   }
 
+  V<Tagged> ExternRefToString(FullDecoder* decoder, const Value value,
+                              bool null_succeeds = false) {
+    wasm::ValueType target_type =
+        null_succeeds ? kWasmStringRef : kWasmRefString;
+    compiler::WasmTypeCheckConfig config{value.type, target_type};
+    V<Map> rtt = OpIndex::Invalid();
+    return __ WasmTypeCast(value.op, rtt, config);
+  }
+
+  bool HandleWellKnownImport(FullDecoder* decoder, uint32_t index,
+                             const Value args[], Value returns[]) {
+    if (!decoder->module_) return false;  // Only needed for tests.
+    WellKnownImportsList& well_known_imports =
+        decoder->module_->type_feedback.well_known_imports;
+    using WKI = WellKnownImport;
+    WKI import = well_known_imports.get(index);
+    OpIndex result;
+    switch (import) {
+      case WKI::kUninstantiated:
+      case WKI::kGeneric:
+        return false;
+      case WKI::kStringCharCodeAt: {
+        V<Tagged> string = ExternRefToString(decoder, args[0]);
+        V<Tagged> view = __ StringAsWtf16(string);
+        // TODO(14108): Annotate `view`'s type.
+        result = GetCodeUnitImpl(decoder, view, args[1].op);
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+      }
+      // case WKI::kStringCodePointAt: {
+      //   V<Tagged> string = ExternRefToString(decoder, args[0]);
+      //   V<Tagged> view = __ StringAsWtf16(string);
+      //   // TODO(14108): Annotate `view`'s type.
+      //   result = TODO(evih) StringCodePointAt()
+      //   decoder->detected_->Add(kFeature_imported_strings);
+      //   break;
+      // }
+      case WKI::kStringCompare: {
+        V<Tagged> a_string = ExternRefToString(decoder, args[0]);
+        V<Tagged> b_string = ExternRefToString(decoder, args[1]);
+        result = __ UntagSmi(CallBuiltinFromRuntimeStub(
+            decoder, WasmCode::kStringCompare, {a_string, b_string},
+            Operator::kEliminatable));
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+      }
+      case WKI::kStringConcat: {
+        V<Tagged> head_string = ExternRefToString(decoder, args[0]);
+        V<Tagged> tail_string = ExternRefToString(decoder, args[1]);
+        V<HeapObject> native_context = LOAD_IMMUTABLE_INSTANCE_FIELD(
+            NativeContext, MemoryRepresentation::TaggedPointer());
+        result = CallBuiltinFromRuntimeStub(
+            decoder, WasmCode::kStringAdd_CheckNone,
+            {head_string, tail_string, native_context},
+            Operator::kNoDeopt | Operator::kNoThrow);
+        // TODO(14108): Annotate `result`'s type.
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+      }
+      case WKI::kStringEquals: {
+        // Using nullable type guards here because this instruction needs to
+        // handle {null} without trapping.
+        static constexpr bool kNullSucceeds = true;
+        V<Tagged> a_string = ExternRefToString(decoder, args[0], kNullSucceeds);
+        V<Tagged> b_string = ExternRefToString(decoder, args[1], kNullSucceeds);
+        result = GetStringEqImp(decoder, a_string, b_string, kWasmExternRef,
+                                kWasmExternRef);
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+      }
+      // case WKI::kStringFromCharCode:
+      //   result = builder_->StringFromCharCode(args[0].node);
+      //   builder_->SetType(result, kWasmRefString);
+      //   decoder->detected_->Add(kFeature_imported_strings);
+      //   break;
+      case WKI::kStringFromCodePoint:
+        result = CallBuiltinFromRuntimeStub(
+            decoder, WasmCode::kWasmStringFromCodePoint, {args[0].op},
+            Operator::kEliminatable);
+        // TODO(14108): Annotate `result`'s type.
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+      case WKI::kStringFromWtf16Array:
+        result = CallBuiltinFromRuntimeStub(
+            decoder, WasmCode::kWasmStringNewWtf16Array,
+            {NullCheck(args[0]), args[1].op, args[2].op},
+            Operator::kNoDeopt | Operator::kNoThrow);
+        // TODO(14108): Annotate `result`'s type.
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+
+      case WKI::kStringFromWtf8Array:
+        // TODO(14108): Nullcheck?
+        result = GetStringNewWtf8ArrayImpl(decoder, unibrow::Utf8Variant::kWtf8,
+                                           args[0].op, args[1].op, args[2].op);
+        // TODO(14108): Annotate `result`'s type.
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+
+      case WKI::kStringLength: {
+        V<Tagged> string = ExternRefToString(decoder, args[0]);
+        result = __ Load(string, LoadOp::Kind::TaggedBase(),
+                         MemoryRepresentation::Uint32(), String::kLengthOffset);
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+      }
+      default:
+        return false;
+    }
+
+    if (v8_flags.trace_wasm_inlining) {
+      PrintF("[function %d: call to %d is well-known %s]\n", func_index_, index,
+             WellKnownImportName(import));
+    }
+    assumptions_->RecordAssumption(index, import);
+    returns[0].op = result;
+    return true;
+  }
+
   void CallDirect(FullDecoder* decoder, const CallFunctionImmediate& imm,
                   const Value args[], Value returns[]) {
     if (imm.index < decoder->module_->num_imported_functions) {
+      if (HandleWellKnownImport(decoder, imm.index, args, returns)) {
+        return;
+      }
       auto [target, ref] = BuildImportedFunctionTargetAndRef(imm.index);
       BuildWasmCall(decoder, imm.sig, target, ref, args, returns);
     } else {
@@ -2249,17 +2374,17 @@ class TurboshaftGraphBuildingInterface {
     return stub_id == WasmCode::kWasmArrayNewSegment;
   }
 
-  void StringNewWtf8Array(FullDecoder* decoder,
-                          const unibrow::Utf8Variant variant,
-                          const Value& array, const Value& start,
-                          const Value& end, Value* result) {
+  V<Tagged> GetStringNewWtf8ArrayImpl(FullDecoder* decoder,
+                                      const unibrow::Utf8Variant variant,
+                                      V<Tagged> array, V<Tagged> start,
+                                      V<Tagged> end) {
     // Special case: shortcut a sequence "array from data segment" + "string
     // from wtf8 array" to directly create a string from the segment.
-    if (IsArrayNewSegment(array.op)) {
+    if (IsArrayNewSegment(array)) {
       // We can only pass 3 untagged parameters to the builtin (on 32-bit
       // platforms). The segment index is easy to tag: if it validated, it must
       // be in Smi range.
-      const Operation& array_new = __ output_graph().Get(array.op);
+      const Operation& array_new = __ output_graph().Get(array);
       OpIndex segment_index = array_new.input(1);
       int32_t index_val;
       OperationMatcher(__ output_graph())
@@ -2272,19 +2397,28 @@ class TurboshaftGraphBuildingInterface {
           OpIndex::Invalid(), TrapId::kTrapDataSegmentOutOfBounds);
       V<Object> offset_smi = __ TagSmi(segment_offset);
       OpIndex segment_length = array_new.input(3);
-      result->op = CallBuiltinFromRuntimeStub(
+      return CallBuiltinFromRuntimeStub(
           decoder, WasmCode::kWasmStringFromDataSegment,
-          {segment_length, start.op, end.op, index_smi, offset_smi},
+          {segment_length, start, end, index_smi, offset_smi},
           Operator::kNoDeopt | Operator::kNoThrow);
-      return;
     }
 
     // Regular path if the shortcut wasn't taken.
-    result->op = CallBuiltinFromRuntimeStub(
+    return CallBuiltinFromRuntimeStub(
         decoder, WasmCode::kWasmStringNewWtf8Array,
-        {start.op, end.op, NullCheck(array),
+        // TODO(evih): no viable conversion from 'V<Tagged>' (aka
+        // 'V<v8::internal::Object>') to 'const Value'
+        {start, end, NullCheck(array),
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
         Operator::kNoDeopt | Operator::kNoThrow);
+  }
+
+  void StringNewWtf8Array(FullDecoder* decoder,
+                          const unibrow::Utf8Variant variant,
+                          const Value& array, const Value& start,
+                          const Value& end, Value* result) {
+    result->op =
+        GetStringNewWtf8ArrayImpl(decoder, variant, array.op, start.op, end.op);
   }
 
   void StringNewWtf16(FullDecoder* decoder, const MemoryIndexImmediate& imm,
@@ -2386,23 +2520,27 @@ class TurboshaftGraphBuildingInterface {
         Operator::kNoDeopt | Operator::kNoThrow);
   }
 
-  void StringEq(FullDecoder* decoder, const Value& a, const Value& b,
-                Value* result) {
+  V<Word32> GetStringEqImp(FullDecoder* decoder, V<Tagged> a, V<Tagged> b,
+                           ValueType a_type, ValueType b_type) {
     Label<Word32> done(&asm_);
     // Covers "identical string pointer" and "both are null" cases.
-    GOTO_IF(__ TaggedEqual(a.op, b.op), done, __ Word32Constant(1));
-    if (a.type.is_nullable()) {
-      GOTO_IF(__ IsNull(a.op, a.type), done, __ Word32Constant(0));
+    GOTO_IF(__ TaggedEqual(a, b), done, __ Word32Constant(1));
+    if (a_type.is_nullable()) {
+      GOTO_IF(__ IsNull(a, a_type), done, __ Word32Constant(0));
     }
-    if (b.type.is_nullable()) {
-      GOTO_IF(__ IsNull(b.op, b.type), done, __ Word32Constant(0));
+    if (b_type.is_nullable()) {
+      GOTO_IF(__ IsNull(b, b_type), done, __ Word32Constant(0));
     }
     // TODO(jkummerow): Call Builtin::kStringEqual directly.
-    GOTO(done,
-         CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringEqual,
-                                    {a.op, b.op}, Operator::kEliminatable));
+    GOTO(done, CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringEqual,
+                                          {a, b}, Operator::kEliminatable));
     BIND(done, eq_result);
-    result->op = eq_result;
+    return eq_result;
+  }
+
+  void StringEq(FullDecoder* decoder, const Value& a, const Value& b,
+                Value* result) {
+    result->op = GetStringEqImp(decoder, a.op, b.op, a.type, b.type);
   }
 
   void StringIsUSVSequence(FullDecoder* decoder, const Value& str,
@@ -2455,9 +2593,8 @@ class TurboshaftGraphBuildingInterface {
     result->op = __ StringAsWtf16(NullCheck(str));
   }
 
-  void StringViewWtf16GetCodeUnit(FullDecoder* decoder, const Value& view,
-                                  const Value& pos, Value* result) {
-    V<Tagged> string = NullCheck(view);
+  V<Word32> GetCodeUnitImpl(FullDecoder* decoder, V<Tagged> string,
+                            V<Word32> pos) {
     OpIndex prepare = __ StringPrepareForGetCodeUnit(string);
     V<Tagged> base =
         __ Projection(prepare, 0, RegisterRepresentation::Tagged());
@@ -2469,7 +2606,7 @@ class TurboshaftGraphBuildingInterface {
     // Bounds check.
     V<Word32> length = __ template LoadField<Word32>(
         string, compiler::AccessBuilder::ForStringLength());
-    __ TrapIfNot(__ Uint32LessThan(pos.op, length), OpIndex::Invalid(),
+    __ TrapIfNot(__ Uint32LessThan(pos, length), OpIndex::Invalid(),
                  TrapId::kTrapStringOffsetOutOfBounds);
 
     Label<> onebyte(&asm_);
@@ -2483,7 +2620,7 @@ class TurboshaftGraphBuildingInterface {
 
     // Two-byte.
     V<WordPtr> object_offset = __ WordPtrAdd(
-        __ WordPtrMul(__ ChangeInt32ToIntPtr(pos.op), 2), base_offset);
+        __ WordPtrMul(__ ChangeInt32ToIntPtr(pos), 2), base_offset);
     // Bitcast the tagged to a wordptr as the offset already contains the
     // kHeapObjectTag handling. Furthermore, in case of external strings the
     // tagged value is a smi 0, which doesn't really encode a tagged load.
@@ -2495,7 +2632,7 @@ class TurboshaftGraphBuildingInterface {
 
     // One-byte.
     BIND(onebyte);
-    object_offset = __ WordPtrAdd(__ ChangeInt32ToIntPtr(pos.op), base_offset);
+    object_offset = __ WordPtrAdd(__ ChangeInt32ToIntPtr(pos), base_offset);
     // Bitcast the tagged to a wordptr as the offset already contains the
     // kHeapObjectTag handling. Furthermore, in case of external strings the
     // tagged value is a smi 0, which doesn't really encode a tagged load.
@@ -2508,14 +2645,20 @@ class TurboshaftGraphBuildingInterface {
     BIND(bailout);
     GOTO(done, CallBuiltinFromRuntimeStub(
                    decoder, WasmCode::kWasmStringViewWtf16GetCodeUnit,
-                   {string, pos.op}, Operator::kPure));
+                   {string, pos}, Operator::kPure));
 
     BIND(done, final_result);
     // Make sure the original string is kept alive as long as we're operating
     // on pointers extracted from it (otherwise e.g. external strings' resources
     // might get freed prematurely).
     __ Retain(string);
-    result->op = final_result;
+    return final_result;
+  }
+
+  void StringViewWtf16GetCodeUnit(FullDecoder* decoder, const Value& view,
+                                  const Value& pos, Value* result) {
+    V<Tagged> string = NullCheck(view);
+    result->op = GetCodeUnitImpl(decoder, string, pos.op);
   }
 
   void StringViewWtf16Encode(FullDecoder* decoder,
@@ -5009,6 +5152,7 @@ class TurboshaftGraphBuildingInterface {
   V<WasmInstanceObject> instance_node_;
   std::unordered_map<TSBlock*, BlockPhis> block_phis_;
   Assembler asm_;
+  AssumptionsJournal* assumptions_;
   std::vector<OpIndex> ssa_env_;
   bool did_bailout_ = false;
   compiler::NullCheckStrategy null_check_strategy_ =
@@ -5022,11 +5166,12 @@ class TurboshaftGraphBuildingInterface {
 V8_EXPORT_PRIVATE bool BuildTSGraph(
     AccountingAllocator* allocator, WasmFeatures enabled,
     const WasmModule* module, WasmFeatures* detected, const FunctionBody& body,
-    Graph& graph, compiler::NodeOriginTable* node_origins, int func_index) {
+    Graph& graph, compiler::NodeOriginTable* node_origins,
+    AssumptionsJournal* assumptions, int func_index) {
   Zone zone(allocator, ZONE_NAME);
   WasmFullDecoder<Decoder::FullValidationTag, TurboshaftGraphBuildingInterface>
       decoder(&zone, module, enabled, detected, body, graph, &zone,
-              node_origins, func_index);
+              node_origins, assumptions, func_index);
   decoder.Decode();
   // Turboshaft runs with validation, but the function should already be
   // validated, so graph building must always succeed, unless we bailed out.
