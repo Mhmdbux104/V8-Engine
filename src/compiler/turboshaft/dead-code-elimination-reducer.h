@@ -255,7 +255,15 @@ class DeadCodeAnalysis {
       if constexpr (trace_analysis) std::cout << index << ":" << op << "\n";
       OperationState::Liveness op_state = liveness_[index];
 
-      if (op.Is<BranchOp>()) {
+      if (op.Is<CallOp>()) {
+        // The function contains a call, so it's not a leaf function.
+        is_leaf_function = false;
+      } else if (is_leaf_function && op.Is<StackCheckOp>() &&
+                 op.Cast<StackCheckOp>().check_kind ==
+                     StackCheckOp::CheckKind::kFunctionHeaderCheck) {
+        liveness_[index] = OperationState::kDead;
+        op_state = OperationState::kDead;
+      } else if (op.Is<BranchOp>()) {
         if (control_state != ControlState::NotEliminatable()) {
           // Branch is still dead.
           DCHECK_EQ(op_state, OperationState::kDead);
@@ -409,6 +417,10 @@ class DeadCodeAnalysis {
   FixedSidetable<OperationState::Liveness> liveness_;
   FixedBlockSidetable<ControlState> entry_control_state_;
   ZoneMap<uint32_t, BlockIndex> rewritable_branch_targets_;
+  // The stack check at function entry of leaf functions can be eliminated, as
+  // it is guaranteed that another stack check will be hit eventually. This flag
+  // records if the current function is a leaf function.
+  bool is_leaf_function = true;
 };
 
 template <class Next>
