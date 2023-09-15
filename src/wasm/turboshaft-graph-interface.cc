@@ -488,7 +488,7 @@ class TurboshaftGraphBuildingInterface {
     IF (UNLIKELY(__ IsSmi(maybe_function))) {
       V<Word32> function_index_constant = __ Word32Constant(function_index);
       V<WasmInternalFunction> from_builtin = CallBuiltinFromRuntimeStub(
-          decoder, wasm::WasmCode::kWasmRefFunc, {function_index_constant});
+          decoder, wasm::kWasmRefFunc, {function_index_constant});
       GOTO(done, from_builtin);
     }
     ELSE {
@@ -855,16 +855,15 @@ class TurboshaftGraphBuildingInterface {
   void MemoryGrow(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                   const Value& value, Value* result) {
     if (!imm.memory->is_memory64) {
-      result->op =
-          CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmMemoryGrow,
-                                     {__ Word32Constant(imm.index), value.op});
+      result->op = CallBuiltinFromRuntimeStub(
+          decoder, kWasmMemoryGrow, {__ Word32Constant(imm.index), value.op});
     } else {
       Label<Word64> done(&asm_);
 
       IF (LIKELY(__ Uint64LessThanOrEqual(
               value.op, __ Word64Constant(static_cast<int64_t>(kMaxInt))))) {
         GOTO(done, __ ChangeInt32ToInt64(CallBuiltinFromRuntimeStub(
-                       decoder, WasmCode::kWasmMemoryGrow,
+                       decoder, kWasmMemoryGrow,
                        {__ Word32Constant(imm.index),
                         __ TruncateWord64ToWord32(value.op)})));
       }
@@ -1176,9 +1175,8 @@ class TurboshaftGraphBuildingInterface {
 
     uint32_t encoded_size = WasmExceptionPackage::GetEncodedSize(imm.tag);
 
-    V<FixedArray> values_array =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmAllocateFixedArray,
-                                   {__ IntPtrConstant(encoded_size)});
+    V<FixedArray> values_array = CallBuiltinFromRuntimeStub(
+        decoder, kWasmAllocateFixedArray, {__ IntPtrConstant(encoded_size)});
 
     uint32_t index = 0;
     const wasm::WasmTagSig* sig = imm.tag->sig;
@@ -1248,15 +1246,15 @@ class TurboshaftGraphBuildingInterface {
     auto tag =
         V<WasmTagObject>::Cast(LoadFixedArrayElement(instance_tags, imm.index));
 
-    CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmThrow,
-                               {tag, values_array}, Operator::kNoProperties,
+    CallBuiltinFromRuntimeStub(decoder, kWasmThrow, {tag, values_array},
+                               Operator::kNoProperties,
                                CheckForException::kYes);
     __ Unreachable();
   }
 
   void Rethrow(FullDecoder* decoder, Control* block) {
-    CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmRethrow,
-                               {block->exception}, Operator::kNoProperties,
+    CallBuiltinFromRuntimeStub(decoder, kWasmRethrow, {block->exception},
+                               Operator::kNoProperties,
                                CheckForException::kYes);
     __ Unreachable();
   }
@@ -1269,7 +1267,7 @@ class TurboshaftGraphBuildingInterface {
     V<NativeContext> native_context = LOAD_IMMUTABLE_INSTANCE_FIELD(
         NativeContext, MemoryRepresentation::TaggedPointer());
     V<WasmTagObject> caught_tag = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmGetOwnProperty,
+        decoder, kWasmGetOwnProperty,
         {block->exception, LOAD_IMMUTABLE_ROOT(wasm_exception_tag_symbol),
          native_context});
     V<FixedArray> instance_tags = LOAD_IMMUTABLE_INSTANCE_FIELD(
@@ -1341,8 +1339,7 @@ class TurboshaftGraphBuildingInterface {
     if (depth == decoder->control_depth() - 1) {
       // We just throw to the caller, no need to handle the exception in this
       // frame.
-      CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmRethrow,
-                                 {block->exception});
+      CallBuiltinFromRuntimeStub(decoder, kWasmRethrow, {block->exception});
       __ Unreachable();
     } else {
       DCHECK(decoder->control_at(depth)->is_try());
@@ -1362,9 +1359,8 @@ class TurboshaftGraphBuildingInterface {
 
   V<BigInt> BuildChangeInt64ToBigInt(V<Word64> input) {
     V<WordPtr> builtin =
-        Is64() ? __ RelocatableConstant(WasmCode::kI64ToBigInt,
-                                        RelocInfo::WASM_STUB_CALL)
-               : __ RelocatableConstant(WasmCode::kI32PairToBigInt,
+        Is64() ? __ RelocatableConstant(kI64ToBigInt, RelocInfo::WASM_STUB_CALL)
+               : __ RelocatableConstant(kI32PairToBigInt,
                                         RelocInfo::WASM_STUB_CALL);
     CallInterfaceDescriptor interface_descriptor =
         Is64()
@@ -1400,7 +1396,7 @@ class TurboshaftGraphBuildingInterface {
     OpIndex effective_offset = __ WordPtrAdd(converted_index, imm.offset);
 
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmAtomicNotify,
+        decoder, kWasmAtomicNotify,
         {__ Word32Constant(imm.memory->index), effective_offset, value});
   }
 
@@ -1421,7 +1417,7 @@ class TurboshaftGraphBuildingInterface {
 
     if (opcode == kExprI32AtomicWait) {
       result->op = CallBuiltinFromRuntimeStub(
-          decoder, WasmCode::kWasmI32AtomicWait,
+          decoder, kWasmI32AtomicWait,
           {__ Word32Constant(imm.memory->index), effective_offset, expected,
            bigint_timeout});
       return;
@@ -1429,7 +1425,7 @@ class TurboshaftGraphBuildingInterface {
     DCHECK_EQ(opcode, kExprI64AtomicWait);
     V<BigInt> bigint_expected = BuildChangeInt64ToBigInt(expected);
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmI64AtomicWait,
+        decoder, kWasmI64AtomicWait,
         {__ Word32Constant(imm.memory->index), effective_offset,
          bigint_expected, bigint_timeout});
   }
@@ -1686,8 +1682,8 @@ class TurboshaftGraphBuildingInterface {
                 const IndexImmediate& imm) {
     ValueType table_type = decoder->module_->tables[imm.index].type;
     auto stub = IsSubtypeOf(table_type, kWasmFuncRef, decoder->module_)
-                    ? WasmCode::kWasmTableGetFuncRef
-                    : WasmCode::kWasmTableGet;
+                    ? kWasmTableGetFuncRef
+                    : kWasmTableGet;
     result->op = CallBuiltinFromRuntimeStub(
         decoder, stub, {__ IntPtrConstant(imm.index), index.op});
   }
@@ -1696,8 +1692,8 @@ class TurboshaftGraphBuildingInterface {
                 const IndexImmediate& imm) {
     ValueType table_type = decoder->module_->tables[imm.index].type;
     auto stub = IsSubtypeOf(table_type, kWasmFuncRef, decoder->module_)
-                    ? WasmCode::kWasmTableSetFuncRef
-                    : WasmCode::kWasmTableSet;
+                    ? kWasmTableSetFuncRef
+                    : kWasmTableSet;
     CallBuiltinFromRuntimeStub(
         decoder, stub, {__ IntPtrConstant(imm.index), index.op, value.op});
   }
@@ -1708,7 +1704,7 @@ class TurboshaftGraphBuildingInterface {
     V<Word32> src = args[1].op;
     V<Word32> size = args[2].op;
     CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmTableInit,
+        decoder, kWasmTableInit,
         {dst, src, size, __ NumberConstant(imm.table.index),
          __ NumberConstant(imm.element_segment.index)});
   }
@@ -1719,7 +1715,7 @@ class TurboshaftGraphBuildingInterface {
     V<Word32> src = args[1].op;
     V<Word32> size = args[2].op;
     CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmTableCopy,
+        decoder, kWasmTableCopy,
         {dst, src, size, __ NumberConstant(imm.table_dst.index),
          __ NumberConstant(imm.table_src.index)});
   }
@@ -1727,7 +1723,7 @@ class TurboshaftGraphBuildingInterface {
   void TableGrow(FullDecoder* decoder, const IndexImmediate& imm,
                  const Value& value, const Value& delta, Value* result) {
     V<Smi> result_smi = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmTableGrow,
+        decoder, kWasmTableGrow,
         {__ NumberConstant(imm.index), delta.op, value.op});
     result->op = __ UntagSmi(result_smi);
   }
@@ -1735,7 +1731,7 @@ class TurboshaftGraphBuildingInterface {
   void TableFill(FullDecoder* decoder, const IndexImmediate& imm,
                  const Value& start, const Value& value, const Value& count) {
     CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmTableFill,
+        decoder, kWasmTableFill,
         {__ NumberConstant(imm.index), start.op, count.op, value.op});
   }
 
@@ -1992,7 +1988,7 @@ class TurboshaftGraphBuildingInterface {
                        const Value& length, Value* result) {
     bool is_element = array_imm.array_type->element_type().is_reference();
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmArrayNewSegment,
+        decoder, kWasmArrayNewSegment,
         {__ Word32Constant(segment_imm.index), offset.op, length.op,
          __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)),
          __ RttCanon(instance_node_, array_imm.index)});
@@ -2005,7 +2001,7 @@ class TurboshaftGraphBuildingInterface {
                         const Value& length) {
     bool is_element = array_imm.array_type->element_type().is_reference();
     CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmArrayInitSegment,
+        decoder, kWasmArrayInitSegment,
         {array_index.op, segment_offset.op, length.op,
          __ SmiConstant(Smi::FromInt(segment_imm.index)),
          __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)), array.op});
@@ -2206,7 +2202,7 @@ class TurboshaftGraphBuildingInterface {
     V<Object> variant_smi =
         __ SmiConstant(Smi::FromInt(static_cast<int>(variant)));
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringNewWtf8,
+        decoder, kWasmStringNewWtf8,
         {offset.op, size.op, memory_smi, variant_smi},
         Operator::kNoDeopt | Operator::kNoThrow);
   }
@@ -2221,8 +2217,8 @@ class TurboshaftGraphBuildingInterface {
              .MatchWasmStubCallConstant(call->callee(), &stub_id)) {
       return false;
     }
-    DCHECK_LT(stub_id, WasmCode::kRuntimeStubCount);
-    return stub_id == WasmCode::kWasmArrayNewSegment;
+    DCHECK_LT(stub_id, kRuntimeStubCount);
+    return stub_id == kWasmArrayNewSegment;
   }
 
   void StringNewWtf8Array(FullDecoder* decoder,
@@ -2249,7 +2245,7 @@ class TurboshaftGraphBuildingInterface {
       V<Object> offset_smi = __ TagSmi(segment_offset);
       OpIndex segment_length = array_new.input(3);
       result->op = CallBuiltinFromRuntimeStub(
-          decoder, WasmCode::kWasmStringFromDataSegment,
+          decoder, kWasmStringFromDataSegment,
           {segment_length, start.op, end.op, index_smi, offset_smi},
           Operator::kNoDeopt | Operator::kNoThrow);
       return;
@@ -2257,7 +2253,7 @@ class TurboshaftGraphBuildingInterface {
 
     // Regular path if the shortcut wasn't taken.
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringNewWtf8Array,
+        decoder, kWasmStringNewWtf8Array,
         {start.op, end.op, NullCheck(array),
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
         Operator::kNoDeopt | Operator::kNoThrow);
@@ -2266,7 +2262,7 @@ class TurboshaftGraphBuildingInterface {
   void StringNewWtf16(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                       const Value& offset, const Value& size, Value* result) {
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringNewWtf16,
+        decoder, kWasmStringNewWtf16,
         {__ Word32Constant(imm.index), offset.op, size.op},
         Operator::kNoDeopt | Operator::kNoThrow);
   }
@@ -2274,30 +2270,29 @@ class TurboshaftGraphBuildingInterface {
   void StringNewWtf16Array(FullDecoder* decoder, const Value& array,
                            const Value& start, const Value& end,
                            Value* result) {
-    result->op =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringNewWtf16Array,
-                                   {NullCheck(array), start.op, end.op},
-                                   Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinFromRuntimeStub(
+        decoder, kWasmStringNewWtf16Array, {NullCheck(array), start.op, end.op},
+        Operator::kNoDeopt | Operator::kNoThrow);
   }
 
   void StringConst(FullDecoder* decoder, const StringConstImmediate& imm,
                    Value* result) {
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringConst, {__ Word32Constant(imm.index)},
+        decoder, kWasmStringConst, {__ Word32Constant(imm.index)},
         Operator::kNoDeopt | Operator::kNoThrow);
   }
 
   void StringMeasureWtf8(FullDecoder* decoder,
                          const unibrow::Utf8Variant variant, const Value& str,
                          Value* result) {
-    WasmCode::RuntimeStubId builtin;
+    RuntimeStubId builtin;
     switch (variant) {
       case unibrow::Utf8Variant::kUtf8:
-        builtin = WasmCode::kWasmStringMeasureUtf8;
+        builtin = kWasmStringMeasureUtf8;
         break;
       case unibrow::Utf8Variant::kLossyUtf8:
       case unibrow::Utf8Variant::kWtf8:
-        builtin = WasmCode::kWasmStringMeasureWtf8;
+        builtin = kWasmStringMeasureWtf8;
         break;
       case unibrow::Utf8Variant::kUtf8NoTrap:
         UNREACHABLE();
@@ -2317,7 +2312,7 @@ class TurboshaftGraphBuildingInterface {
                         const unibrow::Utf8Variant variant, const Value& str,
                         const Value& offset, Value* result) {
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringEncodeWtf8,
+        decoder, kWasmStringEncodeWtf8,
         {NullCheck(str), offset.op, __ SmiConstant(Smi::FromInt(memory.index)),
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
         Operator::kNoDeopt | Operator::kNoThrow);
@@ -2328,7 +2323,7 @@ class TurboshaftGraphBuildingInterface {
                              const Value& str, const Value& array,
                              const Value& start, Value* result) {
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringEncodeWtf8Array,
+        decoder, kWasmStringEncodeWtf8Array,
         {NullCheck(str), NullCheck(array), start.op,
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
         Operator::kNoDeopt | Operator::kNoThrow);
@@ -2337,7 +2332,7 @@ class TurboshaftGraphBuildingInterface {
   void StringEncodeWtf16(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                          const Value& str, const Value& offset, Value* result) {
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringEncodeWtf16,
+        decoder, kWasmStringEncodeWtf16,
         {NullCheck(str), offset.op,
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(imm.index)))},
         Operator::kNoDeopt | Operator::kNoThrow);
@@ -2346,10 +2341,10 @@ class TurboshaftGraphBuildingInterface {
   void StringEncodeWtf16Array(FullDecoder* decoder, const Value& str,
                               const Value& array, const Value& start,
                               Value* result) {
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringEncodeWtf16Array,
-        {NullCheck(str), NullCheck(array), start.op},
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op =
+        CallBuiltinFromRuntimeStub(decoder, kWasmStringEncodeWtf16Array,
+                                   {NullCheck(str), NullCheck(array), start.op},
+                                   Operator::kNoDeopt | Operator::kNoThrow);
   }
 
   void StringConcat(FullDecoder* decoder, const Value& head, const Value& tail,
@@ -2357,7 +2352,7 @@ class TurboshaftGraphBuildingInterface {
     V<HeapObject> native_context = LOAD_IMMUTABLE_INSTANCE_FIELD(
         NativeContext, MemoryRepresentation::TaggedPointer());
     result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kStringAdd_CheckNone,
+        decoder, kStringAdd_CheckNone,
         {NullCheck(head), NullCheck(tail), native_context},
         Operator::kNoDeopt | Operator::kNoThrow);
   }
@@ -2375,8 +2370,8 @@ class TurboshaftGraphBuildingInterface {
     }
     // TODO(jkummerow): Call Builtin::kStringEqual directly.
     GOTO(done,
-         CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringEqual,
-                                    {a.op, b.op}, Operator::kEliminatable));
+         CallBuiltinFromRuntimeStub(decoder, kWasmStringEqual, {a.op, b.op},
+                                    Operator::kEliminatable));
     BIND(done, eq_result);
     result->op = eq_result;
   }
@@ -2384,22 +2379,21 @@ class TurboshaftGraphBuildingInterface {
   void StringIsUSVSequence(FullDecoder* decoder, const Value& str,
                            Value* result) {
     result->op =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringIsUSVSequence,
+        CallBuiltinFromRuntimeStub(decoder, kWasmStringIsUSVSequence,
                                    {NullCheck(str)}, Operator::kEliminatable);
   }
 
   void StringAsWtf8(FullDecoder* decoder, const Value& str, Value* result) {
-    result->op =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringAsWtf8,
-                                   {NullCheck(str)}, Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(
+        decoder, kWasmStringAsWtf8, {NullCheck(str)}, Operator::kEliminatable);
   }
 
   void StringViewWtf8Advance(FullDecoder* decoder, const Value& view,
                              const Value& pos, const Value& bytes,
                              Value* result) {
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewWtf8Advance,
-        {NullCheck(view), pos.op, bytes.op}, Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringViewWtf8Advance,
+                                            {NullCheck(view), pos.op, bytes.op},
+                                            Operator::kEliminatable);
   }
 
   void StringViewWtf8Encode(FullDecoder* decoder,
@@ -2409,7 +2403,7 @@ class TurboshaftGraphBuildingInterface {
                             const Value& pos, const Value& bytes,
                             Value* next_pos, Value* bytes_written) {
     OpIndex result = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewWtf8Encode,
+        decoder, kWasmStringViewWtf8Encode,
         {addr.op, pos.op, bytes.op, NullCheck(view),
          __ SmiConstant(Smi::FromInt(memory.index)),
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
@@ -2422,9 +2416,9 @@ class TurboshaftGraphBuildingInterface {
   void StringViewWtf8Slice(FullDecoder* decoder, const Value& view,
                            const Value& start, const Value& end,
                            Value* result) {
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewWtf8Slice,
-        {NullCheck(view), start.op, end.op}, Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringViewWtf8Slice,
+                                            {NullCheck(view), start.op, end.op},
+                                            Operator::kEliminatable);
   }
 
   void StringAsWtf16(FullDecoder* decoder, const Value& str, Value* result) {
@@ -2482,9 +2476,9 @@ class TurboshaftGraphBuildingInterface {
     GOTO(done, result_value);
 
     BIND(bailout);
-    GOTO(done, CallBuiltinFromRuntimeStub(
-                   decoder, WasmCode::kWasmStringViewWtf16GetCodeUnit,
-                   {string, pos.op}, Operator::kPure));
+    GOTO(done,
+         CallBuiltinFromRuntimeStub(decoder, kWasmStringViewWtf16GetCodeUnit,
+                                    {string, pos.op}, Operator::kPure));
 
     BIND(done, final_result);
     // Make sure the original string is kept alive as long as we're operating
@@ -2499,59 +2493,57 @@ class TurboshaftGraphBuildingInterface {
                              const Value& offset, const Value& pos,
                              const Value& codeunits, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewWtf16Encode,
-        {offset.op, pos.op, codeunits.op, string,
-         __ SmiConstant(Smi::FromInt(imm.index))},
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op =
+        CallBuiltinFromRuntimeStub(decoder, kWasmStringViewWtf16Encode,
+                                   {offset.op, pos.op, codeunits.op, string,
+                                    __ SmiConstant(Smi::FromInt(imm.index))},
+                                   Operator::kNoDeopt | Operator::kNoThrow);
   }
 
   void StringViewWtf16Slice(FullDecoder* decoder, const Value& view,
                             const Value& start, const Value& end,
                             Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewWtf16Slice,
-        {string, start.op, end.op}, Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringViewWtf16Slice,
+                                            {string, start.op, end.op},
+                                            Operator::kEliminatable);
   }
 
   void StringAsIter(FullDecoder* decoder, const Value& str, Value* result) {
     V<Tagged> string = NullCheck(str);
-    result->op =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringAsIter,
-                                   {string}, Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringAsIter,
+                                            {string}, Operator::kEliminatable);
   }
 
   void StringViewIterNext(FullDecoder* decoder, const Value& view,
                           Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringViewIterNext,
-                                   {string}, Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringViewIterNext,
+                                            {string}, Operator::kEliminatable);
   }
 
   void StringViewIterAdvance(FullDecoder* decoder, const Value& view,
                              const Value& codepoints, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewIterAdvance, {string, codepoints.op},
-        Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringViewIterAdvance,
+                                            {string, codepoints.op},
+                                            Operator::kEliminatable);
   }
 
   void StringViewIterRewind(FullDecoder* decoder, const Value& view,
                             const Value& codepoints, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewIterRewind, {string, codepoints.op},
-        Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringViewIterRewind,
+                                            {string, codepoints.op},
+                                            Operator::kEliminatable);
   }
 
   void StringViewIterSlice(FullDecoder* decoder, const Value& view,
                            const Value& codepoints, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmStringViewIterSlice, {string, codepoints.op},
-        Operator::kEliminatable);
+    result->op = CallBuiltinFromRuntimeStub(decoder, kWasmStringViewIterSlice,
+                                            {string, codepoints.op},
+                                            Operator::kEliminatable);
   }
 
   void StringCompare(FullDecoder* decoder, const Value& lhs, const Value& rhs,
@@ -2559,14 +2551,13 @@ class TurboshaftGraphBuildingInterface {
     V<Tagged> lhs_val = NullCheck(lhs);
     V<Tagged> rhs_val = NullCheck(rhs);
     result->op = __ UntagSmi(CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kStringCompare, {lhs_val, rhs_val},
-        Operator::kEliminatable));
+        decoder, kStringCompare, {lhs_val, rhs_val}, Operator::kEliminatable));
   }
 
   void StringFromCodePoint(FullDecoder* decoder, const Value& code_point,
                            Value* result) {
     result->op =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringFromCodePoint,
+        CallBuiltinFromRuntimeStub(decoder, kWasmStringFromCodePoint,
                                    {code_point.op}, Operator::kEliminatable);
   }
 
@@ -2593,9 +2584,8 @@ class TurboshaftGraphBuildingInterface {
     GOTO(end_label, hash);
 
     BIND(runtime_label);
-    V<Word32> hash_runtime =
-        CallBuiltinFromRuntimeStub(decoder, WasmCode::kWasmStringHash,
-                                   {string_val}, Operator::kEliminatable);
+    V<Word32> hash_runtime = CallBuiltinFromRuntimeStub(
+        decoder, kWasmStringHash, {string_val}, Operator::kEliminatable);
     GOTO(end_label, hash_runtime);
 
     BIND(end_label, hash_val);
@@ -4013,8 +4003,8 @@ class TurboshaftGraphBuildingInterface {
 
     // TODO(14108): Cache descriptor.
     __ Bind(call_builtin);
-    V<WordPtr> builtin = __ RelocatableConstant(WasmCode::kWasmStackGuard,
-                                                RelocInfo::WASM_STUB_CALL);
+    V<WordPtr> builtin =
+        __ RelocatableConstant(kWasmStackGuard, RelocInfo::WASM_STUB_CALL);
     const CallDescriptor* call_descriptor =
         compiler::Linkage::GetStubCallDescriptor(
             __ graph_zone(),                      // zone
@@ -4308,7 +4298,7 @@ class TurboshaftGraphBuildingInterface {
   }
 
   OpIndex CallBuiltinFromRuntimeStub(
-      FullDecoder* decoder, WasmCode::RuntimeStubId stub_id,
+      FullDecoder* decoder, RuntimeStubId stub_id,
       base::Vector<const OpIndex> args,
       Operator::Properties properties = Operator::kNoProperties,
       CheckForException check_for_exception = CheckForException::kNo) {
@@ -4335,7 +4325,7 @@ class TurboshaftGraphBuildingInterface {
   }
 
   OpIndex CallBuiltinFromRuntimeStub(
-      FullDecoder* decoder, WasmCode::RuntimeStubId stub_id,
+      FullDecoder* decoder, RuntimeStubId stub_id,
       std::initializer_list<OpIndex> args,
       Operator::Properties properties = Operator::kNoProperties,
       CheckForException check_for_exception = CheckForException::kNo) {
@@ -4574,7 +4564,7 @@ class TurboshaftGraphBuildingInterface {
   void UnpackWasmException(FullDecoder* decoder, V<Tagged> exception,
                            base::Vector<Value> values) {
     V<FixedArray> exception_values_array = CallBuiltinFromRuntimeStub(
-        decoder, WasmCode::kWasmGetOwnProperty,
+        decoder, kWasmGetOwnProperty,
         {exception, LOAD_IMMUTABLE_ROOT(wasm_exception_values_symbol),
          LOAD_IMMUTABLE_INSTANCE_FIELD(NativeContext,
                                        MemoryRepresentation::TaggedPointer())});
@@ -4940,9 +4930,8 @@ class TurboshaftGraphBuildingInterface {
     switch (reason) {
 #define TRAPREASON_TO_TRAPID(name)                                             \
   case wasm::k##name:                                                          \
-    static_assert(                                                             \
-        static_cast<int>(TrapId::k##name) == wasm::WasmCode::kThrowWasm##name, \
-        "trap id mismatch");                                                   \
+    static_assert(static_cast<int>(TrapId::k##name) == wasm::kThrowWasm##name, \
+                  "trap id mismatch");                                         \
     return TrapId::k##name;
       FOREACH_WASM_TRAPREASON(TRAPREASON_TO_TRAPID)
 #undef TRAPREASON_TO_TRAPID
