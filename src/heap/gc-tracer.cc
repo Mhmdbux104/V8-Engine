@@ -66,6 +66,10 @@ double BoundedAverageSpeed(const base::RingBuffer<BytesAndDuration>& buffer) {
   return BoundedAverageSpeed(buffer, BytesAndDuration(), base::nullopt);
 }
 
+V8_INLINE int TruncateToMs(base::TimeDelta delta) {
+  return static_cast<int>(delta.InMilliseconds());
+}
+
 }  // namespace
 
 GCTracer::Event::Event(Type type, State state,
@@ -1365,14 +1369,6 @@ void GCTracer::FetchBackgroundCounters() {
   }
 }
 
-namespace {
-
-V8_INLINE int TruncateToMs(base::TimeDelta delta) {
-  return static_cast<int>(delta.InMilliseconds());
-}
-
-}  // namespace
-
 void GCTracer::RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode) {
   Counters* counters = heap_->isolate()->counters();
   if (mode == RecordGCPhasesInfo::Mode::Finalize) {
@@ -1643,6 +1639,8 @@ void GCTracer::ReportFullCycleToRecorder() {
   if (current_.type == Event::Type::INCREMENTAL_MARK_COMPACTOR) {
     event.main_thread_incremental.mark_wall_clock_duration_in_us =
         incremental_marking.InMicroseconds();
+    event.incremental_marking_start_stop_wall_clock_duration_in_us =
+        (current_.start_time - incremental_marking_start_time_).InMicroseconds();
   } else {
     DCHECK(incremental_marking.IsZero());
     event.main_thread_incremental.mark_wall_clock_duration_in_us = -1;
