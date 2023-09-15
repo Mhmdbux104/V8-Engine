@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5a9040_1e5f8b39",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-15T12:30:12Z",
+      "side": 1,
+      "message": "I\u0027ve moved this here in the hope that we can eventually merge GC speed computation between MemoryBalancer and production. Similar to allocation rate in this CL.",
+      "revId": "bd396e3db392cc8cb0b1cbd53f0b4d03cd7fb9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a52cc6_8a10ead3",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-15T12:30:12Z",
+      "side": 1,
+      "message": "Note that the MemoryReducer invokes `SampleAllocation` and now conceptually invokes `AddAllocation` as well but that should be okay.",
+      "revId": "bd396e3db392cc8cb0b1cbd53f0b4d03cd7fb9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
