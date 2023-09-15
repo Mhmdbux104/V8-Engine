@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "504d9dd2_8b5a961f",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-15T12:44:52Z",
+      "side": 1,
+      "message": "Ack. Ideally we would just compute yet another speed that the memory balancer uses.",
+      "parentUuid": "cd5a9040_1e5f8b39",
+      "revId": "bd396e3db392cc8cb0b1cbd53f0b4d03cd7fb9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05a52cc6_8a10ead3",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-15T12:30:12Z",
       "side": 1,
       "message": "Note that the MemoryReducer invokes `SampleAllocation` and now conceptually invokes `AddAllocation` as well but that should be okay.",
+      "revId": "bd396e3db392cc8cb0b1cbd53f0b4d03cd7fb9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96e2363_18b1031e",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-15T12:44:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "05a52cc6_8a10ead3",
       "revId": "bd396e3db392cc8cb0b1cbd53f0b4d03cd7fb9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
