@@ -46,6 +46,76 @@
       },
       "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e7f6f4_b2cad6cd",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-15T12:01:28Z",
+      "side": 1,
+      "message": "Sg. I created separate comments.",
+      "parentUuid": "4113e216_856902d4",
+      "range": {
+        "startLine": 380,
+        "startChar": 20,
+        "endLine": 380,
+        "endChar": 49
+      },
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad701f8_9ce8998e",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-15T12:01:28Z",
+      "side": 1,
+      "message": "With the metric suggestion (see below), I think it would make sense to only cover IM::Start() -\u003e IM::Stop() which would require a separate timestamp.",
+      "range": {
+        "startLine": 381,
+        "startChar": 17,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44725ca_001c2ab9",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-15T12:01:28Z",
+      "side": 1,
+      "message": "Can you add a\n  `incremental_marking_start_stop_wall_clock_duration_in_us`?\n  \nYou can pick that up in Blink here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/v8_metrics.cc\n\nSince this is interesting per GC cycle, I\u0027d suggest the following to UMA:\n  `V8.GC.Cycle.MainThread.Full.Incremental.Mark.StartStop`",
+      "range": {
+        "startLine": 1549,
+        "startChar": 15,
+        "endLine": 1549,
+        "endChar": 41
+      },
+      "revId": "fb4dc9d0a2979fdbe119b485161961a37e16b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
