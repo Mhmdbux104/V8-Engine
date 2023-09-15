@@ -20,6 +20,11 @@
 // TODO(leszeks): Remove this by forward declaring JSRegExp::Flags.
 #include "src/objects/js-regexp.h"
 
+/* AIX has jmpbuf redefined in it's system header file. */
+#if defined(_AIX) && defined(jmpbuf)
+#undef jmpbuf
+#endif
+
 namespace unibrow {
 enum class Utf8Variant : uint8_t;
 }
