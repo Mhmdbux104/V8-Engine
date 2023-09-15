@@ -21,8 +21,8 @@
 #include "src/objects/smi.h"
 
 #if V8_ENABLE_WEBASSEMBLY
-#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-objects.h"
+#include "src/wasm/wasm-runtime-stub-ids.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 namespace v8 {
@@ -275,7 +275,7 @@ class OutOfLineTruncateDoubleToI final : public OutOfLineCode {
       // A direct call to a wasm runtime stub defined in this module.
       // Just encode the stub index. This will be patched when the code
       // is added to the native module and copied into wasm code space.
-      __ wasm_call(wasm::WasmCode::kDoubleToI, RelocInfo::WASM_STUB_CALL);
+      __ wasm_call(wasm::kDoubleToI, RelocInfo::WASM_STUB_CALL);
 #else
     // For balance.
     if (false) {
@@ -4084,8 +4084,7 @@ void CodeGenerator::AssembleConstructFrame() {
         __ j(above_equal, &done, Label::kNear);
       }
 
-      __ wasm_call(wasm::WasmCode::kWasmStackOverflow,
-                   RelocInfo::WASM_STUB_CALL);
+      __ wasm_call(wasm::kWasmStackOverflow, RelocInfo::WASM_STUB_CALL);
       // The call does not return, hence we can ignore any references and just
       // define an empty safepoint.
       ReferenceMap* reference_map = zone()->New<ReferenceMap>(zone());

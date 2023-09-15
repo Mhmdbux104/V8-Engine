@@ -420,7 +420,7 @@ class LiftoffCompiler {
   struct OutOfLineCode {
     MovableLabel label;
     MovableLabel continuation;
-    WasmCode::RuntimeStubId stub;
+    RuntimeStubId stub;
     WasmCodePosition position;
     LiftoffRegList regs_to_save;
     Register cached_instance;
@@ -432,7 +432,7 @@ class LiftoffCompiler {
 
     // Named constructors:
     static OutOfLineCode Trap(
-        Zone* zone, WasmCode::RuntimeStubId s, WasmCodePosition pos,
+        Zone* zone, RuntimeStubId s, WasmCodePosition pos,
         SpilledRegistersForInspection* spilled_registers,
         OutOfLineSafepointInfo* safepoint_info, uint32_t pc,
         DebugSideTableBuilder::EntryBuilder* debug_sidetable_entry_builder) {
@@ -458,7 +458,7 @@ class LiftoffCompiler {
       return {
           MovableLabel{zone},            // label
           MovableLabel{zone},            // continuation
-          WasmCode::kWasmStackGuard,     // stub
+          kWasmStackGuard,               // stub
           pos,                           // position
           regs_to_save,                  // regs_to_save
           cached_instance,               // cached_instance
@@ -476,7 +476,7 @@ class LiftoffCompiler {
       return {
           MovableLabel{zone},            // label
           MovableLabel{zone},            // continuation,
-          WasmCode::kWasmTriggerTierUp,  // stub
+          kWasmTriggerTierUp,            // stub
           pos,                           // position
           regs_to_save,                  // regs_to_save
           cached_instance,               // cached_instance
@@ -830,7 +830,7 @@ class LiftoffCompiler {
     __ SpillAllRegisters();
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), false);
-    __ CallRuntimeStub(WasmCode::kWasmTraceEnter);
+    __ CallRuntimeStub(kWasmTraceEnter);
     DefineSafepoint();
   }
 
@@ -947,8 +947,8 @@ class LiftoffCompiler {
         // need safepoint information (which would be difficult to compute if
         // the OOL code is shared).
         out_of_line_code_.push_back(OutOfLineCode::Trap(
-            zone_, WasmCode::kThrowWasmTrapUnreachable, decoder->position(),
-            nullptr, nullptr, 0, nullptr));
+            zone_, kThrowWasmTrapUnreachable, decoder->position(), nullptr,
+            nullptr, 0, nullptr));
 
         // Subtract 16 steps for the function call itself (including the
         // function prologue), plus 1 for each local (including parameters). Do
@@ -971,13 +971,13 @@ class LiftoffCompiler {
     CODE_COMMENT(
         (std::string("OOL: ") + GetRuntimeStubName(ool->stub)).c_str());
     __ bind(ool->label.get());
-    const bool is_stack_check = ool->stub == WasmCode::kWasmStackGuard;
-    const bool is_tierup = ool->stub == WasmCode::kWasmTriggerTierUp;
+    const bool is_stack_check = ool->stub == kWasmStackGuard;
+    const bool is_tierup = ool->stub == kWasmTriggerTierUp;
 
     // Only memory OOB traps need a {pc}, but not unconditionally. Static OOB
     // accesses do not need protected instruction information, hence they also
     // do not set {pc}.
-    DCHECK_IMPLIES(ool->stub != WasmCode::kThrowWasmTrapMemOutOfBounds,
+    DCHECK_IMPLIES(ool->stub != kThrowWasmTrapMemOutOfBounds,
                    ool->trapping_pc == 0);
 
     if (ool->trapping_pc != 0) {
@@ -1119,8 +1119,7 @@ class LiftoffCompiler {
       __ Store(max_steps_addr.gp(), no_reg, 0, max_steps, StoreType::kI32Store,
                pinned);
       // Abort if max steps have been executed.
-      DCHECK_EQ(WasmCode::kThrowWasmTrapUnreachable,
-                out_of_line_code_.front().stub);
+      DCHECK_EQ(kThrowWasmTrapUnreachable, out_of_line_code_.front().stub);
       Label* trap_label = out_of_line_code_.front().label.get();
       __ emit_i32_cond_jumpi(kLessThan, trap_label, max_steps.gp(), 0, frozen);
     }
@@ -1225,7 +1224,7 @@ class LiftoffCompiler {
     DCHECK(for_debugging_);
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), true);
-    __ CallRuntimeStub(WasmCode::kWasmDebugBreak);
+    __ CallRuntimeStub(kWasmDebugBreak);
     DefineSafepointWithCalleeSavedRegisters();
     RegisterDebugSideTableEntry(decoder,
                                 DebugSideTableBuilder::kAllowRegisters);
@@ -1288,7 +1287,7 @@ class LiftoffCompiler {
     VarState tag_symbol{kRef, tag_symbol_reg, 0};
     VarState context{kRef, context_reg, 0};
 
-    CallRuntimeStub(WasmCode::kWasmGetOwnProperty,
+    CallRuntimeStub(kWasmGetOwnProperty,
                     MakeSig::Returns(kRef).Params(kRef, kRef, kRef),
                     {exception, tag_symbol, context}, kNoSourcePosition);
 
@@ -1428,7 +1427,7 @@ class LiftoffCompiler {
   }
 
   void Rethrow(FullDecoder* decoder, const VarState& exception) {
-    CallRuntimeStub(WasmCode::kWasmRethrow, MakeSig::Params(kRef), {exception},
+    CallRuntimeStub(kWasmRethrow, MakeSig::Params(kRef), {exception},
                     decoder->position());
   }
 
@@ -1757,8 +1756,7 @@ class LiftoffCompiler {
                               ? __ GetUnusedRegister(dst_rc, {src}, {})
                               : __ GetUnusedRegister(dst_rc, {});
     Label* trap =
-        can_trap ? AddOutOfLineTrap(
-                       decoder, WasmCode::kThrowWasmTrapFloatUnrepresentable)
+        can_trap ? AddOutOfLineTrap(decoder, kThrowWasmTrapFloatUnrepresentable)
                  : nullptr;
     if (!__ emit_type_conversion(opcode, dst, src, trap)) {
       DCHECK_NOT_NULL(fallback_fn);
@@ -1931,7 +1929,7 @@ class LiftoffCompiler {
         return EmitIsNull(opcode, value.type);
       case kExprExternInternalize: {
         VarState input_state = __ cache_state()->stack_state.back();
-        CallRuntimeStub(WasmCode::kWasmExternInternalize,
+        CallRuntimeStub(kWasmExternInternalize,
                         MakeSig::Returns(kRefNull).Params(kRefNull),
                         {input_state}, decoder->position());
         __ DropValues(1);
@@ -2253,10 +2251,10 @@ class LiftoffCompiler {
         return EmitBinOp<kI32, kI32>([this, decoder](LiftoffRegister dst,
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapDivByZero);
           // Adding the second trap might invalidate the pointer returned for
           // the first one, thus get both pointers afterwards.
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivUnrepresentable);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapDivUnrepresentable);
           Label* div_by_zero = out_of_line_code_.end()[-2].label.get();
           Label* div_unrepresentable = out_of_line_code_.end()[-1].label.get();
           __ emit_i32_divs(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero,
@@ -2267,7 +2265,7 @@ class LiftoffCompiler {
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
           Label* div_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
+              AddOutOfLineTrap(decoder, kThrowWasmTrapDivByZero);
           __ emit_i32_divu(dst.gp(), lhs.gp(), rhs.gp(), div_by_zero);
         });
       case kExprI32RemS:
@@ -2275,7 +2273,7 @@ class LiftoffCompiler {
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
           Label* rem_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
+              AddOutOfLineTrap(decoder, kThrowWasmTrapRemByZero);
           __ emit_i32_rems(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
         });
       case kExprI32RemU:
@@ -2283,17 +2281,17 @@ class LiftoffCompiler {
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
           Label* rem_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
+              AddOutOfLineTrap(decoder, kThrowWasmTrapRemByZero);
           __ emit_i32_remu(dst.gp(), lhs.gp(), rhs.gp(), rem_by_zero);
         });
       case kExprI64DivS:
         return EmitBinOp<kI64, kI64>([this, decoder](LiftoffRegister dst,
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapDivByZero);
           // Adding the second trap might invalidate the pointer returned for
           // the first one, thus get both pointers afterwards.
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivUnrepresentable);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapDivUnrepresentable);
           Label* div_by_zero = out_of_line_code_.end()[-2].label.get();
           Label* div_unrepresentable = out_of_line_code_.end()[-1].label.get();
           if (!__ emit_i64_divs(dst, lhs, rhs, div_by_zero,
@@ -2308,7 +2306,7 @@ class LiftoffCompiler {
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
           Label* div_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapDivByZero);
+              AddOutOfLineTrap(decoder, kThrowWasmTrapDivByZero);
           if (!__ emit_i64_divu(dst, lhs, rhs, div_by_zero)) {
             ExternalReference ext_ref = ExternalReference::wasm_uint64_div();
             EmitDivOrRem64CCall(dst, lhs, rhs, ext_ref, div_by_zero);
@@ -2319,7 +2317,7 @@ class LiftoffCompiler {
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
           Label* rem_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
+              AddOutOfLineTrap(decoder, kThrowWasmTrapRemByZero);
           if (!__ emit_i64_rems(dst, lhs, rhs, rem_by_zero)) {
             ExternalReference ext_ref = ExternalReference::wasm_int64_mod();
             EmitDivOrRem64CCall(dst, lhs, rhs, ext_ref, rem_by_zero);
@@ -2330,7 +2328,7 @@ class LiftoffCompiler {
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
           Label* rem_by_zero =
-              AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapRemByZero);
+              AddOutOfLineTrap(decoder, kThrowWasmTrapRemByZero);
           if (!__ emit_i64_remu(dst, lhs, rhs, rem_by_zero)) {
             ExternalReference ext_ref = ExternalReference::wasm_uint64_mod();
             EmitDivOrRem64CCall(dst, lhs, rhs, ext_ref, rem_by_zero);
@@ -2397,7 +2395,7 @@ class LiftoffCompiler {
   }
 
   void RefFunc(FullDecoder* decoder, uint32_t function_index, Value* result) {
-    CallRuntimeStub(WasmCode::kWasmRefFunc, MakeSig::Returns(kRef).Params(kI32),
+    CallRuntimeStub(kWasmRefFunc, MakeSig::Returns(kRef).Params(kI32),
                     {VarState{kI32, static_cast<int>(function_index), 0}},
                     decoder->position());
     __ PushRegister(kRef, LiftoffRegister(kReturnRegister0));
@@ -2439,7 +2437,7 @@ class LiftoffCompiler {
 
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), false);
-    __ CallRuntimeStub(WasmCode::kWasmTraceExit);
+    __ CallRuntimeStub(kWasmTraceExit);
     DefineSafepoint();
   }
 
@@ -2678,8 +2676,7 @@ class LiftoffCompiler {
 
     ValueType type = env_->module->tables[imm.index].type;
     bool is_funcref = IsSubtypeOf(type, kWasmFuncRef, env_->module);
-    auto stub =
-        is_funcref ? WasmCode::kWasmTableGetFuncRef : WasmCode::kWasmTableGet;
+    auto stub = is_funcref ? kWasmTableGetFuncRef : kWasmTableGet;
 
     CallRuntimeStub(stub, MakeSig::Returns(type.kind()).Params(kI32, kI32),
                     {table_index, index}, decoder->position());
@@ -2698,8 +2695,7 @@ class LiftoffCompiler {
 
     ValueType type = env_->module->tables[imm.index].type;
     bool is_funcref = IsSubtypeOf(type, kWasmFuncRef, env_->module);
-    auto stub =
-        is_funcref ? WasmCode::kWasmTableSetFuncRef : WasmCode::kWasmTableSet;
+    auto stub = is_funcref ? kWasmTableSetFuncRef : kWasmTableSet;
 
     CallRuntimeStub(stub, MakeSig::Params(kI32, kI32, kRefNull),
                     {table_index, index, value}, decoder->position());
@@ -2707,11 +2703,11 @@ class LiftoffCompiler {
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
 
-  WasmCode::RuntimeStubId GetRuntimeStubIdForTrapReason(TrapReason reason) {
+  RuntimeStubId GetRuntimeStubIdForTrapReason(TrapReason reason) {
     switch (reason) {
 #define RUNTIME_STUB_FOR_TRAP(trap_reason) \
   case k##trap_reason:                     \
-    return WasmCode::kThrowWasm##trap_reason;
+    return kThrowWasm##trap_reason;
 
       FOREACH_WASM_TRAPREASON(RUNTIME_STUB_FOR_TRAP)
 #undef RUNTIME_STUB_FOR_TRAP
@@ -2731,8 +2727,7 @@ class LiftoffCompiler {
                                Value* result, Condition cond) {
     LiftoffRegList pinned;
     LiftoffRegister obj = pinned.set(__ PopToRegister(pinned));
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapIllegalCast);
+    Label* trap_label = AddOutOfLineTrap(decoder, kThrowWasmTrapIllegalCast);
     LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
     LoadNullValueForCompare(null.gp(), pinned, arg.type);
     {
@@ -2961,11 +2956,10 @@ class LiftoffCompiler {
     return spilled;
   }
 
-  Label* AddOutOfLineTrap(FullDecoder* decoder, WasmCode::RuntimeStubId stub,
+  Label* AddOutOfLineTrap(FullDecoder* decoder, RuntimeStubId stub,
                           uint32_t trapping_pc = 0) {
     // Only memory OOB traps need a {pc}.
-    DCHECK_IMPLIES(stub != WasmCode::kThrowWasmTrapMemOutOfBounds,
-                   trapping_pc == 0);
+    DCHECK_IMPLIES(stub != kThrowWasmTrapMemOutOfBounds, trapping_pc == 0);
     DCHECK(v8_flags.wasm_bounds_checks);
     OutOfLineSafepointInfo* safepoint_info = nullptr;
     // Execution does not return after a trap. Therefore we don't have to define
@@ -3025,7 +3019,7 @@ class LiftoffCompiler {
     // Set {pc} of the OOL code to {0} to avoid generation of protected
     // instruction information (see {GenerateOutOfLineCode}.
     Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds, 0);
+        AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds, 0);
 
     // Convert the index to ptrsize, bounds-checking the high word on 32-bit
     // systems for memory64.
@@ -3083,7 +3077,7 @@ class LiftoffCompiler {
                          LiftoffRegList pinned) {
     CODE_COMMENT("alignment check");
     Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapUnalignedAccess, 0);
+        AddOutOfLineTrap(decoder, kThrowWasmTrapUnalignedAccess, 0);
     Register address = __ GetUnusedRegister(kGpReg, pinned).gp();
 
     FREEZE_STATE(trapping);
@@ -3172,7 +3166,7 @@ class LiftoffCompiler {
 
     source_position_table_builder_.AddPosition(__ pc_offset(),
                                                SourcePosition(position), false);
-    __ CallRuntimeStub(WasmCode::kWasmTraceMemory);
+    __ CallRuntimeStub(kWasmTraceMemory);
     DefineSafepoint();
 
     __ DeallocateStackSlot(sizeof(MemoryTracingInfo));
@@ -3272,7 +3266,7 @@ class LiftoffCompiler {
       __ Load(value, mem, index, offset, type, &protected_load_pc, true,
               i64_offset);
       if (imm.memory->bounds_checks == kTrapHandler) {
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
+        AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds,
                          protected_load_pc);
       }
       __ PushRegister(kind, value);
@@ -3316,7 +3310,7 @@ class LiftoffCompiler {
                      &protected_load_pc);
 
     if (imm.memory->bounds_checks == kTrapHandler) {
-      AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
+      AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds,
                        protected_load_pc);
     }
     __ PushRegister(kS128, value);
@@ -3360,7 +3354,7 @@ class LiftoffCompiler {
     __ LoadLane(result, value, addr, index, offset, type, laneidx,
                 &protected_load_pc, i64_offset);
     if (imm.memory->bounds_checks == kTrapHandler) {
-      AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
+      AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds,
                        protected_load_pc);
     }
 
@@ -3415,7 +3409,7 @@ class LiftoffCompiler {
       __ Store(mem, index, offset, value, type, outer_pinned,
                &protected_store_pc, true, i64_offset);
       if (imm.memory->bounds_checks == kTrapHandler) {
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
+        AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds,
                          protected_store_pc);
       }
     }
@@ -3452,7 +3446,7 @@ class LiftoffCompiler {
     __ StoreLane(addr, index, offset, value, type, lane, &protected_store_pc,
                  i64_offset);
     if (imm.memory->bounds_checks == kTrapHandler) {
-      AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
+      AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds,
                        protected_store_pc);
     }
     if (V8_UNLIKELY(v8_flags.trace_wasm_memory)) {
@@ -3536,7 +3530,7 @@ class LiftoffCompiler {
     __ LoadConstant(LiftoffRegister{mem_index_param_reg},
                     WasmValue(imm.memory->index));
 
-    __ CallRuntimeStub(WasmCode::kWasmMemoryGrow);
+    __ CallRuntimeStub(kWasmMemoryGrow);
     DefineSafepoint();
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
@@ -4834,7 +4828,7 @@ class LiftoffCompiler {
 
     // Call the WasmAllocateFixedArray builtin to create the values array.
     CallRuntimeStub(
-        WasmCode::kWasmAllocateFixedArray,
+        kWasmAllocateFixedArray,
         MakeSig::Returns(kIntPtrKind).Params(kIntPtrKind),
         {VarState{kIntPtrKind, LiftoffRegister{encoded_size_reg}, 0}},
         decoder->position());
@@ -4867,8 +4861,7 @@ class LiftoffCompiler {
         wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(imm.index));
 
     // Finally, call WasmThrow.
-    CallRuntimeStub(WasmCode::kWasmThrow,
-                    MakeSig::Params(kIntPtrKind, kIntPtrKind),
+    CallRuntimeStub(kWasmThrow, MakeSig::Params(kIntPtrKind, kIntPtrKind),
                     {VarState{kIntPtrKind, exception_tag, 0},
                      VarState{kIntPtrKind, values_array, 0}},
                     decoder->position());
@@ -5053,7 +5046,7 @@ class LiftoffCompiler {
 #endif
   }
 
-  void CallRuntimeStub(WasmCode::RuntimeStubId stub_id, const ValueKindSig& sig,
+  void CallRuntimeStub(RuntimeStubId stub_id, const ValueKindSig& sig,
                        std::initializer_list<VarState> params, int position) {
     CODE_COMMENT(
         (std::string{"call builtin: "} + GetRuntimeStubName(stub_id)).c_str());
@@ -5125,10 +5118,9 @@ class LiftoffCompiler {
       // Convert the top value of the stack (the timeout) from I64 to a BigInt,
       // which we can then pass to the atomic.wait builtin.
       VarState i64_timeout = __ cache_state()->stack_state.back();
-      CallRuntimeStub(
-          kNeedI64RegPair ? WasmCode::kI32PairToBigInt : WasmCode::kI64ToBigInt,
-          MakeSig::Returns(kRef).Params(kI64), {i64_timeout},
-          decoder->position());
+      CallRuntimeStub(kNeedI64RegPair ? kI32PairToBigInt : kI64ToBigInt,
+                      MakeSig::Returns(kRef).Params(kI64), {i64_timeout},
+                      decoder->position());
       __ DropValues(1);
       // We put the result on the value stack so that it gets preserved across
       // a potential GC that may get triggered by the BigInt allocation below.
@@ -5140,10 +5132,9 @@ class LiftoffCompiler {
       expected = __ PeekToRegister(1, {}).gp();
     } else {
       VarState i64_expected = __ cache_state()->stack_state.end()[-2];
-      CallRuntimeStub(
-          kNeedI64RegPair ? WasmCode::kI32PairToBigInt : WasmCode::kI64ToBigInt,
-          MakeSig::Returns(kRef).Params(kI64), {i64_expected},
-          decoder->position());
+      CallRuntimeStub(kNeedI64RegPair ? kI32PairToBigInt : kI64ToBigInt,
+                      MakeSig::Returns(kRef).Params(kI64), {i64_expected},
+                      decoder->position());
       expected = kReturnRegister0;
     }
     ValueKind expected_kind = kind == kI32 ? kI32 : kRef;
@@ -5151,8 +5142,7 @@ class LiftoffCompiler {
     VarState timeout = __ cache_state()->stack_state.end()[-1];
     VarState index = __ cache_state()->stack_state.end()[-3];
 
-    auto target = kind == kI32 ? WasmCode::kWasmI32AtomicWait
-                               : WasmCode::kWasmI64AtomicWait;
+    auto target = kind == kI32 ? kWasmI32AtomicWait : kWasmI64AtomicWait;
 
     // The type of {index} can either by i32 or intptr, depending on whether
     // memory32 or memory64 is used. This is okay because both values get passed
@@ -5192,7 +5182,7 @@ class LiftoffCompiler {
 
     VarState count = __ cache_state()->stack_state.end()[-1];
 
-    CallRuntimeStub(WasmCode::kWasmAtomicNotify,
+    CallRuntimeStub(kWasmAtomicNotify,
                     MakeSig::Returns(kI32).Params(kI32, kIntPtrKind, kI32),
                     {{kI32, static_cast<int32_t>(imm.memory->index), 0},
                      {kIntPtrKind, LiftoffRegister{index_plus_offset}, 0},
@@ -5417,8 +5407,7 @@ class LiftoffCompiler {
 
     // Only allocate the OOB code now, so the state of the stack is reflected
     // correctly.
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds);
+    Label* trap_label = AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds);
     if (mem_offsets_high_word != no_reg) {
       // If any high word has bits set, jump to the OOB trap.
       FREEZE_STATE(trapping);
@@ -5486,8 +5475,7 @@ class LiftoffCompiler {
 
     // Only allocate the OOB code now, so the state of the stack is reflected
     // correctly.
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds);
+    Label* trap_label = AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds);
     if (mem_offsets_high_word != no_reg) {
       // If any high word has bits set, jump to the OOB trap.
       FREEZE_STATE(trapping);
@@ -5530,8 +5518,7 @@ class LiftoffCompiler {
 
     // Only allocate the OOB code now, so the state of the stack is reflected
     // correctly.
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds);
+    Label* trap_label = AddOutOfLineTrap(decoder, kThrowWasmTrapMemOutOfBounds);
     if (mem_offsets_high_word != no_reg) {
       // If any high word has bits set, jump to the OOB trap.
       FREEZE_STATE(trapping);
@@ -5577,10 +5564,9 @@ class LiftoffCompiler {
     VarState src = __ PopVarState();
     VarState dst = __ PopVarState();
 
-    CallRuntimeStub(WasmCode::kWasmTableInit,
-                    MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind),
-                    {dst, src, size, table_index, segment_index},
-                    decoder->position());
+    CallRuntimeStub(
+        kWasmTableInit, MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind),
+        {dst, src, size, table_index, segment_index}, decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
@@ -5627,7 +5613,7 @@ class LiftoffCompiler {
     VarState src = __ PopVarState();
     VarState dst = __ PopVarState();
 
-    CallRuntimeStub(WasmCode::kWasmTableCopy,
+    CallRuntimeStub(kWasmTableCopy,
                     MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind),
                     {dst, src, size, table_dst_index, table_src_index},
                     decoder->position());
@@ -5647,7 +5633,7 @@ class LiftoffCompiler {
     VarState delta = __ PopVarState();
     VarState value = __ PopVarState();
 
-    CallRuntimeStub(WasmCode::kWasmTableGrow,
+    CallRuntimeStub(kWasmTableGrow,
                     MakeSig::Returns(kSmiKind).Params(kSmiKind, kI32, kRefNull),
                     {table_index, delta, value}, decoder->position());
 
@@ -5694,7 +5680,7 @@ class LiftoffCompiler {
     VarState value = __ PopVarState();
     VarState start = __ PopVarState();
 
-    CallRuntimeStub(WasmCode::kWasmTableFill,
+    CallRuntimeStub(kWasmTableFill,
                     MakeSig::Params(kSmiKind, kI32, kI32, kRefNull),
                     {table_index, start, count, value}, decoder->position());
 
@@ -5705,7 +5691,7 @@ class LiftoffCompiler {
                  bool initial_values_on_stack) {
     LiftoffRegister rtt = RttCanon(imm.index, {});
 
-    CallRuntimeStub(WasmCode::kWasmAllocateStructWithRtt,
+    CallRuntimeStub(kWasmAllocateStructWithRtt,
                     MakeSig::Returns(kRef).Params(kRtt, kI32),
                     {VarState{kRtt, rtt, 0},
                      VarState{kI32, WasmStruct::Size(imm.struct_type), 0}},
@@ -5788,7 +5774,7 @@ class LiftoffCompiler {
       LiftoffRegister length =
           __ LoadToRegister(__ cache_state()->stack_state.end()[-1], {});
       Label* trap_label =
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapArrayTooLarge);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapArrayTooLarge);
       FREEZE_STATE(trapping);
       __ emit_i32_cond_jumpi(kUnsignedGreaterThan, trap_label, length.gp(),
                              WasmArray::MaxLength(imm.array_type), trapping);
@@ -5799,7 +5785,7 @@ class LiftoffCompiler {
     // Allocate the array.
     {
       LiftoffRegister rtt = RttCanon(imm.index, {});
-      CallRuntimeStub(WasmCode::kWasmAllocateArray_Uninitialized,
+      CallRuntimeStub(kWasmAllocateArray_Uninitialized,
                       MakeSig::Returns(kRef).Params(kRtt, kI32, kI32),
                       {VarState{kRtt, rtt, 0},
                        __ cache_state()->stack_state.end()[-1],  // length
@@ -5854,7 +5840,7 @@ class LiftoffCompiler {
 
       // Bounds checks.
       Label* trap_label =
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapArrayOutOfBounds);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapArrayOutOfBounds);
       LiftoffRegister array_length =
           pinned.set(__ GetUnusedRegister(kGpReg, pinned));
       LoadObjectField(array_length, array_reg.gp(), no_reg,
@@ -5944,8 +5930,8 @@ class LiftoffCompiler {
     // TODO(14034): Unify implementation with TF: Implement this with
     // GenerateCCall. Remove runtime function and builtin in wasm.tq.
     CallRuntimeStub(v8_flags.experimental_wasm_skip_bounds_checks
-                        ? WasmCode::kWasmArrayCopy
-                        : WasmCode::kWasmArrayCopyWithChecks,
+                        ? kWasmArrayCopy
+                        : kWasmArrayCopyWithChecks,
                     MakeSig::Params(kI32, kI32, kI32, kRefNull, kRefNull),
                     // Builtin parameter order:
                     // [dst_index, src_index, length, dst, src].
@@ -5965,7 +5951,7 @@ class LiftoffCompiler {
     ValueKind elem_kind = array_imm.array_type->element_type().kind();
     int32_t elem_count = length_imm.index;
     // Allocate the array.
-    CallRuntimeStub(WasmCode::kWasmAllocateArray_Uninitialized,
+    CallRuntimeStub(kWasmAllocateArray_Uninitialized,
                     MakeSig::Returns(kRef).Params(kRtt, kI32, kI32),
                     {VarState{kRtt, rtt, 0}, VarState{kI32, elem_count, 0},
                      VarState{kI32, value_kind_size(elem_kind), 0}},
@@ -6003,7 +5989,7 @@ class LiftoffCompiler {
             array_imm.array_type->element_type().is_reference());
 
     CallRuntimeStub(
-        WasmCode::kWasmArrayNewSegment,
+        kWasmArrayNewSegment,
         MakeSig::Returns(kRef).Params(kI32, kI32, kI32, kSmiKind, kRtt),
         {
             VarState{kI32, static_cast<int>(segment_imm.index), 0},  // segment
@@ -6039,7 +6025,7 @@ class LiftoffCompiler {
     // Builtin parameter order: array_index, segment_offset, length,
     //                          segment_index, array.
     CallRuntimeStub(
-        WasmCode::kWasmArrayInitSegment,
+        kWasmArrayInitSegment,
         MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind, kRefNull),
         {__ cache_state()->stack_state.end()[-3],
          __ cache_state()->stack_state.end()[-2],
@@ -6259,8 +6245,7 @@ class LiftoffCompiler {
                Value* result, bool null_succeeds) {
     if (v8_flags.experimental_wasm_assume_ref_cast_succeeds) return;
 
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapIllegalCast);
+    Label* trap_label = AddOutOfLineTrap(decoder, kThrowWasmTrapIllegalCast);
     LiftoffRegList pinned;
     LiftoffRegister rtt_reg = pinned.set(RttCanon(ref_index, pinned));
     LiftoffRegister obj_reg = pinned.set(__ PopToRegister(pinned));
@@ -6578,8 +6563,7 @@ class LiftoffCompiler {
   void AbstractTypeCast(const Value& object, FullDecoder* decoder,
                         ValueKind result_kind, bool null_succeeds = false) {
     Label match;
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapIllegalCast);
+    Label* trap_label = AddOutOfLineTrap(decoder, kThrowWasmTrapIllegalCast);
     TypeCheck check(object.type, trap_label, null_succeeds);
     Initialize(check, kPeek, object.type);
     FREEZE_STATE(frozen);
@@ -6760,7 +6744,7 @@ class LiftoffCompiler {
     VarState variant_var(kSmiKind, variant_reg, 0);
 
     CallRuntimeStub(
-        WasmCode::kWasmStringNewWtf8,
+        kWasmStringNewWtf8,
         MakeSig::Returns(kRefNull).Params(kI32, kI32, kSmiKind, kSmiKind),
         {
             __ cache_state()->stack_state.end()[-2],  // offset
@@ -6793,7 +6777,7 @@ class LiftoffCompiler {
     VarState variant_var(kSmiKind, variant_reg, 0);
 
     CallRuntimeStub(
-        WasmCode::kWasmStringNewWtf8Array,
+        kWasmStringNewWtf8Array,
         MakeSig::Returns(kRefNull).Params(kI32, kI32, kRef, kSmiKind),
         {
             __ cache_state()->stack_state.end()[-2],  // start
@@ -6813,7 +6797,7 @@ class LiftoffCompiler {
                       const Value& offset, const Value& size, Value* result) {
     VarState memory_var{kI32, static_cast<int32_t>(imm.index), 0};
 
-    CallRuntimeStub(WasmCode::kWasmStringNewWtf16,
+    CallRuntimeStub(kWasmStringNewWtf16,
                     MakeSig::Returns(kRef).Params(kI32, kI32, kI32),
                     {
                         memory_var,
@@ -6838,7 +6822,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, array_reg.gp(), pinned, array.type);
     VarState array_var(kRef, array_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringNewWtf16Array,
+    CallRuntimeStub(kWasmStringNewWtf16Array,
                     MakeSig::Returns(kRef).Params(kRef, kI32, kI32),
                     {
                         array_var,
@@ -6857,9 +6841,8 @@ class LiftoffCompiler {
                    Value* result) {
     VarState index_var{kI32, static_cast<int32_t>(imm.index), 0};
 
-    CallRuntimeStub(WasmCode::kWasmStringConst,
-                    MakeSig::Returns(kRef).Params(kI32), {index_var},
-                    decoder->position());
+    CallRuntimeStub(kWasmStringConst, MakeSig::Returns(kRef).Params(kI32),
+                    {index_var}, decoder->position());
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
 
     LiftoffRegister result_reg(kReturnRegister0);
@@ -6874,14 +6857,14 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, string_reg.gp(), pinned, str.type);
     VarState string_var(kRef, string_reg, 0);
 
-    WasmCode::RuntimeStubId stub_id;
+    RuntimeStubId stub_id;
     switch (variant) {
       case unibrow::Utf8Variant::kUtf8:
-        stub_id = WasmCode::kWasmStringMeasureUtf8;
+        stub_id = kWasmStringMeasureUtf8;
         break;
       case unibrow::Utf8Variant::kLossyUtf8:
       case unibrow::Utf8Variant::kWtf8:
-        stub_id = WasmCode::kWasmStringMeasureWtf8;
+        stub_id = kWasmStringMeasureWtf8;
         break;
       case unibrow::Utf8Variant::kUtf8NoTrap:
         UNREACHABLE();
@@ -6932,7 +6915,7 @@ class LiftoffCompiler {
     VarState variant_var(kSmiKind, variant_reg, 0);
 
     CallRuntimeStub(
-        WasmCode::kWasmStringEncodeWtf8,
+        kWasmStringEncodeWtf8,
         MakeSig::Returns(kI32).Params(kRef, kI32, kSmiKind, kSmiKind),
         {
             string_var,
@@ -6971,7 +6954,7 @@ class LiftoffCompiler {
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     VarState variant_var(kSmiKind, variant_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringEncodeWtf8Array,
+    CallRuntimeStub(kWasmStringEncodeWtf8Array,
                     MakeSig::Returns(kI32).Params(kRef, kRef, kI32, kSmiKind),
                     {
                         string_var,
@@ -7003,7 +6986,7 @@ class LiftoffCompiler {
     LoadSmi(memory_reg, imm.index);
     VarState memory_var(kSmiKind, memory_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringEncodeWtf16,
+    CallRuntimeStub(kWasmStringEncodeWtf16,
                     MakeSig::Returns(kI32).Params(kRef, kI32, kSmiKind),
                     {
                         string_var,
@@ -7035,7 +7018,7 @@ class LiftoffCompiler {
 
     VarState& start_var = __ cache_state()->stack_state.end()[-1];
 
-    CallRuntimeStub(WasmCode::kWasmStringEncodeWtf16Array,
+    CallRuntimeStub(kWasmStringEncodeWtf16Array,
                     MakeSig::Returns(kI32).Params(kRef, kRef, kI32),
                     {
                         string_var,
@@ -7062,7 +7045,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, head_reg.gp(), pinned, head.type);
     VarState head_var(kRef, head_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringConcat,
+    CallRuntimeStub(kWasmStringConcat,
                     MakeSig::Returns(kRef).Params(kRef, kRef),
                     {
                         head_var,
@@ -7122,8 +7105,7 @@ class LiftoffCompiler {
     // runtime.
     VarState a_var(kRef, a_reg, 0);
     VarState b_var(kRef, b_reg, 0);
-    CallRuntimeStub(WasmCode::kWasmStringEqual,
-                    MakeSig::Returns(kI32).Params(kRef, kRef),
+    CallRuntimeStub(kWasmStringEqual, MakeSig::Returns(kI32).Params(kRef, kRef),
                     {
                         a_var,
                         b_var,
@@ -7144,7 +7126,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, str_reg.gp(), pinned, str.type);
     VarState str_var(kRef, str_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringIsUSVSequence,
+    CallRuntimeStub(kWasmStringIsUSVSequence,
                     MakeSig::Returns(kI32).Params(kRef),
                     {
                         str_var,
@@ -7163,8 +7145,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, str_reg.gp(), pinned, str.type);
     VarState str_var(kRef, str_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringAsWtf8,
-                    MakeSig::Returns(kRef).Params(kRef),
+    CallRuntimeStub(kWasmStringAsWtf8, MakeSig::Returns(kRef).Params(kRef),
                     {
                         str_var,
                     },
@@ -7188,7 +7169,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewWtf8Advance,
+    CallRuntimeStub(kWasmStringViewWtf8Advance,
                     MakeSig::Returns(kI32).Params(kRef, kI32, kI32),
                     {
                         view_var,
@@ -7230,7 +7211,7 @@ class LiftoffCompiler {
     LoadSmi(variant_reg, static_cast<int32_t>(variant));
     VarState variant_var(kSmiKind, variant_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewWtf8Encode,
+    CallRuntimeStub(kWasmStringViewWtf8Encode,
                     MakeSig::Returns(kI32, kI32)
                         .Params(kI32, kI32, kI32, kRef, kSmiKind, kSmiKind),
                     {
@@ -7264,7 +7245,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewWtf8Slice,
+    CallRuntimeStub(kWasmStringViewWtf8Slice,
                     MakeSig::Returns(kRef).Params(kRef, kI32, kI32),
                     {
                         view_var,
@@ -7286,8 +7267,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, str_reg.gp(), pinned, str.type);
     VarState str_var(kRef, str_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringAsWtf16,
-                    MakeSig::Returns(kRef).Params(kRef),
+    CallRuntimeStub(kWasmStringAsWtf16, MakeSig::Returns(kRef).Params(kRef),
                     {
                         str_var,
                     },
@@ -7307,7 +7287,7 @@ class LiftoffCompiler {
     VarState view_var(kRef, view_reg, 0);
     VarState pos_var(kI32, pos_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewWtf16GetCodeUnit,
+    CallRuntimeStub(kWasmStringViewWtf16GetCodeUnit,
                     MakeSig::Returns(kI32).Params(kRef, kI32),
                     {
                         view_var,
@@ -7341,7 +7321,7 @@ class LiftoffCompiler {
     VarState memory_var(kSmiKind, memory_reg, 0);
 
     CallRuntimeStub(
-        WasmCode::kWasmStringViewWtf16Encode,
+        kWasmStringViewWtf16Encode,
         MakeSig::Returns(kI32).Params(kI32, kI32, kI32, kRef, kSmiKind),
         {
             offset_var,
@@ -7370,7 +7350,7 @@ class LiftoffCompiler {
     VarState start_var(kI32, start_reg, 0);
     VarState end_var(kI32, end_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewWtf16Slice,
+    CallRuntimeStub(kWasmStringViewWtf16Slice,
                     MakeSig::Returns(kRef).Params(kRef, kI32, kI32),
                     {
                         view_var,
@@ -7391,8 +7371,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, str_reg.gp(), pinned, str.type);
     VarState str_var(kRef, str_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringAsIter,
-                    MakeSig::Returns(kRef).Params(kRef),
+    CallRuntimeStub(kWasmStringAsIter, MakeSig::Returns(kRef).Params(kRef),
                     {
                         str_var,
                     },
@@ -7411,7 +7390,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewIterNext,
+    CallRuntimeStub(kWasmStringViewIterNext,
                     MakeSig::Returns(kI32).Params(kRef),
                     {
                         view_var,
@@ -7434,7 +7413,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewIterAdvance,
+    CallRuntimeStub(kWasmStringViewIterAdvance,
                     MakeSig::Returns(kI32).Params(kRef, kI32),
                     {
                         view_var,
@@ -7459,7 +7438,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewIterRewind,
+    CallRuntimeStub(kWasmStringViewIterRewind,
                     MakeSig::Returns(kI32).Params(kRef, kI32),
                     {
                         view_var,
@@ -7484,7 +7463,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, view_reg.gp(), pinned, view.type);
     VarState view_var(kRef, view_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringViewIterSlice,
+    CallRuntimeStub(kWasmStringViewIterSlice,
                     MakeSig::Returns(kRef).Params(kRef, kI32),
                     {
                         view_var,
@@ -7511,7 +7490,7 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, lhs_reg.gp(), pinned, lhs.type);
     VarState lhs_var(kRef, lhs_reg, 0);
 
-    CallRuntimeStub(WasmCode::kStringCompare,
+    CallRuntimeStub(kStringCompare,
                     MakeSig::Returns(kSmiKind).Params(kRef, kRef),
                     {lhs_var, rhs_var}, decoder->position());
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
@@ -7526,7 +7505,7 @@ class LiftoffCompiler {
                            Value* result) {
     VarState& codepoint_var = __ cache_state()->stack_state.end()[-1];
 
-    CallRuntimeStub(WasmCode::kWasmStringFromCodePoint,
+    CallRuntimeStub(kWasmStringFromCodePoint,
                     MakeSig::Returns(kRef).Params(kI32), {codepoint_var},
                     decoder->position());
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
@@ -7543,9 +7522,8 @@ class LiftoffCompiler {
     MaybeEmitNullCheck(decoder, string_reg.gp(), pinned, string.type);
     VarState string_var(kRef, string_reg, 0);
 
-    CallRuntimeStub(WasmCode::kWasmStringHash,
-                    MakeSig::Returns(kI32).Params(kRef), {string_var},
-                    decoder->position());
+    CallRuntimeStub(kWasmStringHash, MakeSig::Returns(kI32).Params(kRef),
+                    {string_var}, decoder->position());
 
     LiftoffRegister result_reg(kReturnRegister0);
     __ DropValues(1);
@@ -7683,7 +7661,7 @@ class LiftoffCompiler {
       // Bounds check against the table size: Compare against table size stored
       // in {instance->indirect_function_table_size}.
       Label* out_of_bounds_label =
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapTableOutOfBounds);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapTableOutOfBounds);
       {
         FREEZE_STATE(trapping);
         __ emit_cond_jump(kUnsignedGreaterThanEqual, out_of_bounds_label, kI32,
@@ -7726,7 +7704,7 @@ class LiftoffCompiler {
               imm.sig_imm.index * kInt32Size, LoadType::kI32Load);
 
       Label* sig_mismatch_label =
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapFuncSigMismatch);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapFuncSigMismatch);
       __ DropValues(1);
 
       if (decoder->enabled_.has_gc() &&
@@ -7811,7 +7789,7 @@ class LiftoffCompiler {
               LoadType::kI32Load, nullptr, false, false, true);
 
       Label* sig_mismatch_label =
-          AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapFuncSigMismatch);
+          AddOutOfLineTrap(decoder, kThrowWasmTrapFuncSigMismatch);
       __ DropValues(1);
 
       FREEZE_STATE(frozen);
@@ -7904,7 +7882,7 @@ class LiftoffCompiler {
 
       // CallRefIC(vector: FixedArray, index: intptr,
       //           funcref: WasmInternalFunction)
-      CallRuntimeStub(WasmCode::kCallRefIC,
+      CallRuntimeStub(kCallRefIC,
                       MakeSig::Returns(kIntPtrKind, kIntPtrKind)
                           .Params(kRef, kIntPtrKind, kRef),
                       {vector_var, index_var, func_ref_var},
@@ -8019,7 +7997,7 @@ class LiftoffCompiler {
       return;
     }
     Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapNullDereference);
+        AddOutOfLineTrap(decoder, kThrowWasmTrapNullDereference);
     LiftoffRegister null = __ GetUnusedRegister(kGpReg, pinned);
     LoadNullValueForCompare(null.gp(), pinned, type);
     FREEZE_STATE(trapping);
@@ -8031,7 +8009,7 @@ class LiftoffCompiler {
                         LiftoffRegister index, LiftoffRegList pinned) {
     if (V8_UNLIKELY(v8_flags.experimental_wasm_skip_bounds_checks)) return;
     Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapArrayOutOfBounds);
+        AddOutOfLineTrap(decoder, kThrowWasmTrapArrayOutOfBounds);
     LiftoffRegister length = __ GetUnusedRegister(kGpReg, pinned);
     constexpr int kLengthOffset =
         wasm::ObjectAccess::ToTagged(WasmArray::kLengthOffset);

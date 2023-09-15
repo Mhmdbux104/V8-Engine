@@ -9,7 +9,7 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
-#include "src/wasm/wasm-code-manager.h"
+#include "src/wasm/wasm-runtime-stub-ids.h"
 
 namespace v8::internal::compiler {
 
@@ -44,7 +44,7 @@ Reduction WasmJSLowering::Reduce(Node* node) {
       gasm_.Bind(&ool_trap);
       TrapId trap_id = TrapIdOf(node->op());
       Builtin trap = wasm::RuntimeStubIdToBuiltinName(
-          static_cast<wasm::WasmCode::RuntimeStubId>(trap_id));
+          static_cast<wasm::RuntimeStubId>(trap_id));
 
       // Create new FrameState with the correct source position (the position
       // of the trap location).
