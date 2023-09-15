@@ -6749,6 +6749,20 @@ void InstructionSelectorT<Adapter>::VisitI64x2Abs(node_t node) {
 }
 
 template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitInsertI128(node_t node) {
+  if constexpr (Adapter::IsTurbofan) {
+    X64OperandGeneratorT<Adapter> g(this);
+    int8_t imm = OpParameter<int8_t>(node->op());
+    DCHECK(CpuFeatures::IsSupported(AVX2));
+    Emit(kX64InsertI128, g.DefineAsRegister(node),
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+         g.UseImmediate(imm));
+  } else {
+    UNIMPLEMENTED();
+  }
+}
+
+template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitF64x2PromoteLowF32x4(node_t node) {
   X64OperandGeneratorT<Adapter> g(this);
   DCHECK_EQ(this->value_input_count(node), 1);
