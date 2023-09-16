@@ -20,6 +20,92 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e7de345e_0becbdf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "Almost there! I have a good feeling this is the last round of reviews, since almost all my comments are naming and style nits now.\n\nThe main one is about the unnecessary catch block. Can it be removed or did I miss the reason it\u0027s there?",
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6969deb6_bba88fa1",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "This is more accurately named as `OnFulfilled`. Please rename this slot and the bindings below.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6004e9f2_fba743a4",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "Similarly this is more accurately named as `OnRejected`, please rename accordingly.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595c4dce_cbf35bac",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "I would just remove these mapping comments, which are confusing here. In the spec draft the IsCallable check is before the loop anyway. I\u0027d just do\n\n```\n// When mapfn is not undefined, it is guaranteed to be callable as checked upon entry.\nconst mapping \u003d mapfn \u003d\u003d Undefined;\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 42
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95d85f4b_b55a81be",
         "filename": "src/builtins/array-from-async.tq",
         "patchSetId": 26
@@ -37,6 +123,179 @@
         "endLine": 248,
         "endChar": 59
       },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d531118d_7cd0fc8f",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "It\u0027s automagic if `arr` is an actual JSArray [1]. But I think it is fine to unconditionally set the length.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.cc;l\u003d5460-5464;drc\u003da5001584c36018ce64114a6711df733483079930",
+      "parentUuid": "95d85f4b_b55a81be",
+      "range": {
+        "startLine": 248,
+        "startChar": 10,
+        "endLine": 248,
+        "endChar": 59
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2451eb8e_b0f2bd75",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "Leftover comment?",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 58
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa97e170_f8106523",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this if does, but I\u0027m ignoring it for now since this CL doesn\u0027t fully implement the array-like path.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 9
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae4df1c_7aafd6b6",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "This assignment seems superfluous, since `ArrayFromAsyncAsyncIteratorCloseOnException` will assign the right step if it needs to await. Perhaps I missed something?",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 75
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6599d26e_ca3298a0",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "Eh I don\u0027t think you need this macro, and you should inline the `promise::RejectPromise` call into the single callsite.",
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a186227_5d4aa59e",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "Typo: `fromAsync`",
+      "range": {
+        "startLine": 496,
+        "startChar": 9,
+        "endLine": 496,
+        "endChar": 18
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ca574e_98789326",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "This catch block seems unnecessary to me. Doesn\u0027t `CreateArrayFromIterableAsynchronusly` catch all of its own exceptions?",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 58
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667fc9fb_6dc67164",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "Similarly these are better named as onFulfilled and onRejected rather than resolve and reject.",
       "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

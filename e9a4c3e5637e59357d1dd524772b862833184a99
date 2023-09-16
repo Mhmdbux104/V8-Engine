@@ -364,6 +364,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc70d32_03f3e0ae",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-16T00:00:25Z",
+      "side": 1,
+      "message": "Yeah, that makes sense. I left a comment below about removing the spec step comments because it\u0027s kind of confusing.",
+      "parentUuid": "d0c4c0cb_7a04d36b",
+      "revId": "e9a4c3e5637e59357d1dd524772b862833184a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ecc3d0a_344f2eb9",
