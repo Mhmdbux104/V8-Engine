@@ -67,12 +67,12 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   }
 
   // Materialize all live registers and flush equivalence sets.
-  void Flush();
+  void Flush(bool keep_type_hint = false);
   bool EnsureAllRegistersAreFlushed() const;
 
   // Prepares for |bytecode|.
   template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use>
-  V8_INLINE void PrepareForBytecode() {
+  V8_INLINE void PrepareForBytecode(bool keep_type_hint = false) {
     if (Bytecodes::IsJump(bytecode) || Bytecodes::IsSwitch(bytecode) ||
         bytecode == Bytecode::kDebugger ||
         bytecode == Bytecode::kSuspendGenerator ||
@@ -85,7 +85,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
       // - a call to the debugger (as it can manipulate locals and parameters),
       // - a generator suspend (as this involves saving all registers).
       // - a generator register restore.
-      Flush();
+      Flush(keep_type_hint);
     }
 
     // Materialize the accumulator if it is read by the bytecode. The
@@ -129,6 +129,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void SetTypeHintForAccumulator(TypeHint hint);
   void ResetTypeHintForAccumulator();
   bool IsAccumulatorReset();
+  void RestoreTypeHint(Register reg, TypeHint hint);
+  void CombineTypeHint(Register reg, TypeHint hint);
 
   int maxiumum_register_index() const { return max_register_index_; }
 

@@ -209,8 +209,10 @@ void TryFinallyBuilder::EndFinally() {
 }
 
 ConditionalControlFlowBuilder::~ConditionalControlFlowBuilder() {
-  if (!else_labels_.is_bound()) else_labels_.Bind(builder());
-  end_labels_.Bind(builder());
+  if (!else_labels_.is_bound()) {
+    else_labels_.Bind(builder(), node_->IsIfStatement());
+  }
+  end_labels_.Bind(builder(), node_->IsIfStatement());
 
   DCHECK(end_labels_.empty() || end_labels_.is_bound());
   DCHECK(then_labels_.empty() || then_labels_.is_bound());
@@ -226,18 +228,18 @@ ConditionalControlFlowBuilder::~ConditionalControlFlowBuilder() {
 
 void ConditionalControlFlowBuilder::JumpToEnd() {
   DCHECK(end_labels_.empty());  // May only be called once.
-  builder()->Jump(end_labels_.New());
+  builder()->Jump(end_labels_.New(), node_->IsIfStatement());
 }
 
 void ConditionalControlFlowBuilder::Then() {
-  then_labels()->Bind(builder());
+  then_labels()->Bind(builder(), node_->IsIfStatement());
   if (block_coverage_builder_ != nullptr) {
     block_coverage_builder_->IncrementBlockCounter(block_coverage_then_slot_);
   }
 }
 
 void ConditionalControlFlowBuilder::Else() {
-  else_labels()->Bind(builder());
+  else_labels()->Bind(builder(), node_->IsIfStatement());
   if (block_coverage_builder_ != nullptr) {
     block_coverage_builder_->IncrementBlockCounter(block_coverage_else_slot_);
   }

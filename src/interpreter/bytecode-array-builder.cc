@@ -47,6 +47,7 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
     : zone_(zone),
       feedback_vector_spec_(feedback_vector_spec),
       bytecode_generated_(false),
+      jump_keep_type_hint_(false),
       constant_array_builder_(zone),
       handler_table_builder_(zone),
       parameter_count_(parameter_count),
@@ -1106,7 +1107,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ToNumeric(int feedback_slot) {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label,
+                                                 bool keep_type_hint) {
   // Don't generate code for a label which hasn't had a corresponding forward
   // jump generated already. For backwards jumps, use BindLoopHeader.
   if (!label->has_referrer_jump()) return *this;
@@ -1114,7 +1116,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
   // Flush the register optimizer when binding a label to ensure all
   // expected registers are valid when jumping to this label.
   if (register_optimizer_) {
-    register_optimizer_->Flush();
+    register_optimizer_->Flush(keep_type_hint);
     register_optimizer_->ResetTypeHintForAccumulator();
   }
   bytecode_array_writer_.BindLabel(label);
@@ -1122,11 +1124,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(
-    BytecodeLoopHeader* loop_header) {
+    BytecodeLoopHeader* loop_header, bool keep_type_hint) {
   // Flush the register optimizer when starting a loop to ensure all expected
   // registers are valid when jumping to the loop header.
   if (register_optimizer_) {
-    register_optimizer_->Flush();
+    register_optimizer_->Flush(keep_type_hint);
     register_optimizer_->ResetTypeHintForAccumulator();
   }
   bytecode_array_writer_.BindLoopHeader(loop_header);
@@ -1134,11 +1136,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeJumpTable* jump_table,
-                                                 int case_value) {
+                                                 int case_value,
+                                                 bool keep_type_hint) {
   // Flush the register optimizer when binding a jump table entry to ensure
   // all expected registers are valid when jumping to this location.
   if (register_optimizer_) {
-    register_optimizer_->Flush();
+    register_optimizer_->Flush(keep_type_hint);
     register_optimizer_->ResetTypeHintForAccumulator();
   }
   bytecode_array_writer_.BindJumpTableEntry(jump_table, case_value);
@@ -1177,17 +1180,23 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryEnd(int handler_id) {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::Jump(BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::Jump(BytecodeLabel* label,
+                                                 bool keep_type_hint) {
   DCHECK(!label->is_bound());
+  jump_keep_type_hint_ = keep_type_hint;
   OutputJump(label, 0);
+  jump_keep_type_hint_ = false;
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(ToBooleanMode mode,
-                                                       BytecodeLabel* label) {
+                                                       BytecodeLabel* label,
+                                                       bool keep_type_hint) {
   DCHECK(!label->is_bound());
   if (mode == ToBooleanMode::kAlreadyBoolean) {
+    jump_keep_type_hint_ = keep_type_hint;
     OutputJumpIfTrue(label, 0);
+    jump_keep_type_hint_ = false;
   } else {
     DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
     OutputJumpIfToBooleanTrue(label, 0);
@@ -1196,10 +1205,13 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(ToBooleanMode mode,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(ToBooleanMode mode,
-                                                        BytecodeLabel* label) {
+                                                        BytecodeLabel* label,
+                                                        bool keep_type_hint) {
   DCHECK(!label->is_bound());
   if (mode == ToBooleanMode::kAlreadyBoolean) {
+    jump_keep_type_hint_ = keep_type_hint;
     OutputJumpIfFalse(label, 0);
+    jump_keep_type_hint_ = false;
   } else {
     DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
     OutputJumpIfToBooleanFalse(label, 0);
@@ -1631,7 +1643,8 @@ bool BytecodeArrayBuilder::RegisterListIsValid(RegisterList reg_list) const {
 template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use>
 void BytecodeArrayBuilder::PrepareToOutputBytecode() {
   if (register_optimizer_) {
-    register_optimizer_->PrepareForBytecode<bytecode, implicit_register_use>();
+    register_optimizer_->PrepareForBytecode<bytecode, implicit_register_use>(
+        jump_keep_type_hint_);
   }
 }
 
