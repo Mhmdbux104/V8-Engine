@@ -299,6 +299,7 @@ namespace internal {
   TFH(StoreGlobalIC_Slow, StoreWithVector)                                     \
   TFH(StoreIC_NoFeedback, Store)                                               \
   TFH(DefineNamedOwnIC_NoFeedback, Store)                                      \
+  TFH(SetNamedIC_NoFeedback, Store)                                            \
   TFH(KeyedLoadIC_SloppyArguments, LoadWithVector)                             \
   TFH(LoadIndexedInterceptorIC, LoadWithVector)                                \
   TFH(KeyedStoreIC_SloppyArguments_Standard, StoreWithVector)                  \
@@ -663,8 +664,6 @@ namespace internal {
   TFH(StoreGlobalICTrampoline, StoreGlobal)                                    \
   TFH(StoreGlobalICBaseline, StoreGlobalBaseline)                              \
   TFH(StoreIC, StoreWithVector)                                                \
-  TFH(StoreICTrampoline, Store)                                                \
-  TFH(StoreICBaseline, StoreBaseline)                                          \
   TFH(DefineNamedOwnIC, StoreWithVector)                                       \
   TFH(DefineNamedOwnICTrampoline, Store)                                       \
   TFH(DefineNamedOwnICBaseline, StoreBaseline)                                 \
@@ -676,6 +675,9 @@ namespace internal {
   TFH(DefineKeyedOwnICBaseline, DefineKeyedOwnBaseline)                        \
   TFH(StoreInArrayLiteralIC, StoreWithVector)                                  \
   TFH(StoreInArrayLiteralICBaseline, StoreBaseline)                            \
+  TFH(SetNamedIC, StoreWithVector)                                             \
+  TFH(SetNamedICTrampoline, Store)                                             \
+  TFH(SetNamedICBaseline, StoreBaseline)                                       \
   TFH(LookupContextTrampoline, LookupTrampoline)                               \
   TFH(LookupContextBaseline, LookupBaseline)                                   \
   TFH(LookupContextInsideTypeofTrampoline, LookupTrampoline)                   \

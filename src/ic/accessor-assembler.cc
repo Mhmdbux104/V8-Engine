@@ -3740,18 +3740,18 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
 
   BIND(&no_feedback);
   {
-    // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
-    // be called here and below when !p->IsDefineNamedOwn().
+    DCHECK(!p->IsDefineKeyedOwn());
     auto builtin = p->IsDefineNamedOwn() ? Builtin::kDefineNamedOwnIC_NoFeedback
-                                         : Builtin::kStoreIC_NoFeedback;
+                                         : Builtin::kSetNamedIC_NoFeedback;
     TailCallBuiltin(builtin, p->context(), p->receiver(), p->name(), p->value(),
                     p->slot());
   }
 
   BIND(&miss);
   {
+    DCHECK(!p->IsDefineKeyedOwn());
     auto runtime = p->IsDefineNamedOwn() ? Runtime::kDefineNamedOwnIC_Miss
-                                         : Runtime::kStoreIC_Miss;
+                                         : Runtime::kSetNamedIC_Miss;
     TailCallRuntime(runtime, p->context(), p->value(), p->slot(), p->vector(),
                     p->receiver(), p->name());
   }
@@ -4625,34 +4625,6 @@ void AccessorAssembler::GenerateStoreIC() {
   StoreIC(&p);
 }
 
-void AccessorAssembler::GenerateStoreICTrampoline() {
-  using Descriptor = StoreDescriptor;
-
-  auto receiver = Parameter<Object>(Descriptor::kReceiver);
-  auto name = Parameter<Object>(Descriptor::kName);
-  auto value = Parameter<Object>(Descriptor::kValue);
-  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
-  auto context = Parameter<Context>(Descriptor::kContext);
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
-
-  TailCallBuiltin(Builtin::kStoreIC, context, receiver, name, value, slot,
-                  vector);
-}
-
-void AccessorAssembler::GenerateStoreICBaseline() {
-  using Descriptor = StoreBaselineDescriptor;
-
-  auto receiver = Parameter<Object>(Descriptor::kReceiver);
-  auto name = Parameter<Object>(Descriptor::kName);
-  auto value = Parameter<Object>(Descriptor::kValue);
-  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
-  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
-  TNode<Context> context = LoadContextFromBaseline();
-
-  TailCallBuiltin(Builtin::kStoreIC, context, receiver, name, value, slot,
-                  vector);
-}
-
 void AccessorAssembler::GenerateDefineNamedOwnIC() {
   using Descriptor = StoreWithVectorDescriptor;
 
@@ -4818,6 +4790,50 @@ void AccessorAssembler::GenerateStoreInArrayLiteralICBaseline() {
 
   TailCallBuiltin(Builtin::kStoreInArrayLiteralIC, context, array, index, value,
                   slot, vector);
+}
+
+void AccessorAssembler::GenerateSetNamedIC() {
+  using Descriptor = StoreWithVectorDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto flags = base::nullopt;
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  StoreICParameters p(context, receiver, name, value, flags, slot, vector,
+                      StoreICMode::kDefault);
+  StoreIC(&p);
+}
+
+void AccessorAssembler::GenerateSetNamedICBaseline() {
+  using Descriptor = StoreBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  TailCallBuiltin(Builtin::kSetNamedIC, context, receiver, name, value, slot,
+                  vector);
+}
+
+void AccessorAssembler::GenerateSetNamedICTrampoline() {
+  using Descriptor = StoreDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+
+  TailCallBuiltin(Builtin::kSetNamedIC, context, receiver, name, value, slot,
+                  vector);
 }
 
 void AccessorAssembler::GenerateCloneObjectIC_Slow() {
