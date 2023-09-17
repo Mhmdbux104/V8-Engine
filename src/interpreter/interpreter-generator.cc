@@ -615,16 +615,11 @@ class InterpreterSetNamedPropertyAssembler : public InterpreterAssembler {
 
 // SetNamedProperty <object> <name_index> <slot>
 //
-// Calls the StoreIC at FeedBackVector slot <slot> for <object> and
+// Calls the SetNamedIC at FeedBackVector slot <slot> for <object> and
 // the name in constant pool entry <name_index> with the value in the
 // accumulator.
 IGNITION_HANDLER(SetNamedProperty, InterpreterSetNamedPropertyAssembler) {
-  // StoreIC is currently a base class for multiple property store operations
-  // and contains mixed logic for named and keyed, set and define operations,
-  // the paths are controlled by feedback.
-  // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can be
-  // called here.
-  Callable ic = Builtins::CallableFor(isolate(), Builtin::kStoreIC);
+  Callable ic = Builtins::CallableFor(isolate(), Builtin::kSetNamedIC);
   SetNamedProperty(ic, NamedPropertyType::kNotOwn);
 }
 

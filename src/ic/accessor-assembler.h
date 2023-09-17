@@ -42,7 +42,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateKeyedLoadICTrampoline_Megamorphic();
   void GenerateStoreIC();
   void GenerateStoreICTrampoline();
-  void GenerateStoreICBaseline();
+  // void GenerateStoreICBaseline();
   void GenerateDefineNamedOwnIC();
   void GenerateDefineNamedOwnICTrampoline();
   void GenerateDefineNamedOwnICBaseline();
@@ -76,6 +76,10 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
 
   void GenerateStoreInArrayLiteralIC();
   void GenerateStoreInArrayLiteralICBaseline();
+
+  void GenerateSetNamedIC();
+  void GenerateSetNamedICBaseline();
+  void GenerateSetNamedICTrampoline();
 
   void TryProbeStubCache(StubCache* stub_cache,
                          TNode<Object> lookup_start_object,
@@ -353,6 +357,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void KeyedStoreIC(const StoreICParameters* p);
   void DefineKeyedOwnIC(const StoreICParameters* p);
   void StoreInArrayLiteralIC(const StoreICParameters* p);
+  void SetNamedIC(const StoreICParameters* p);
 
   void LookupGlobalIC(LazyNode<Object> lazy_name, TNode<TaggedIndex> depth,
                       LazyNode<TaggedIndex> lazy_slot, TNode<Context> context,

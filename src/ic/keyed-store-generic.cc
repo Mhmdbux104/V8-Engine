@@ -205,6 +205,12 @@ void StoreICNoFeedbackGenerator::Generate(compiler::CodeAssemblerState* state) {
   assembler.StoreIC_NoFeedback();
 }
 
+void SetNamedICNoFeedbackGenerator::Generate(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
+  assembler.StoreIC_NoFeedback();
+}
+
 void DefineNamedOwnICNoFeedbackGenerator::Generate(
     compiler::CodeAssemblerState* state) {
   // TODO(v8:12548): it's a hack to reuse KeyedStoreGenericAssembler for
@@ -1190,6 +1196,7 @@ void KeyedStoreGenericAssembler::StoreIC_NoFeedback() {
   auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
   auto context = Parameter<Context>(Descriptor::kContext);
 
+  DCHECK(!IsDefineKeyedOwn());
   Label miss(this, Label::kDeferred), store_property(this);
 
   GotoIf(TaggedIsSmi(receiver_maybe_smi), &miss);
@@ -1214,7 +1221,7 @@ void KeyedStoreGenericAssembler::StoreIC_NoFeedback() {
   BIND(&miss);
   {
     auto runtime = IsDefineNamedOwn() ? Runtime::kDefineNamedOwnIC_Miss
-                                      : Runtime::kStoreIC_Miss;
+                                      : Runtime::kSetNamedIC_Miss;
     TailCallRuntime(runtime, context, value, slot, UndefinedConstant(),
                     receiver_maybe_smi, name);
   }
