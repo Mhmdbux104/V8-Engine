@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a598befc_5aab20f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-18T15:39:11Z",
+      "side": 1,
+      "message": "This tries to finally equalize the maximum byte lengths of ArrayBuffers and TypedArrays. The main concern on Shu\u0027s previous CL (https://crrev.com/c/3684809) was the lack of test coverage, so I added tests for all methods of TypedArrays where it made sense.\n\nBefore landing, this will need changes in Chromium and in Node, but please take a look already while I prepare those changes.",
+      "revId": "70b22513251189de5a17a4ecb08b4800b1751563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
