@@ -20,6 +20,161 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4013ddd2_65e8181a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "LGTM with minor comments. Great work!\n\nAdding Matthias for an additional pair of Turboshaft-trained eyes.",
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94c4322_19b96e6c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "nit: unused argument, please drop it",
+      "range": {
+        "startLine": 885,
+        "startChar": 30,
+        "endLine": 885,
+        "endChar": 50
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ded6537_b32df9ca",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "We may want to introduce a specialized `WasmStringFromCharCode` builtin for this, if we encounter cases where it\u0027s performance-sensitive. For now this is fine.",
+      "range": {
+        "startLine": 961,
+        "startChar": 54,
+        "endLine": 961,
+        "endChar": 78
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478d14e1_719b8172",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "I think this is overly optimistic; please add a `// TODO(14179): Fix trapping when the result is unused.` comment.",
+      "range": {
+        "startLine": 970,
+        "startChar": 22,
+        "endLine": 970,
+        "endChar": 35
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a60526_0f1135b1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need this explicit check, as `NullCheck(...)` does that internally anyway. Just use `NullCheck` directly, similar to line 977.",
+      "range": {
+        "startLine": 983,
+        "startChar": 8,
+        "endLine": 983,
+        "endChar": 41
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d233589f_6bf52f55",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "Taking inspiration from line 2706, this can be:\n```\n... \u003d __ template LoadField\u003cWord32\u003e(\n        string, compiler::AccessBuilder::ForStringLength());\n```",
+      "range": {
+        "startLine": 993,
+        "startChar": 17,
+        "endLine": 994,
+        "endChar": 80
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6d3417_8a354b73",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "naming nit: `Get` is out of place here, just call it `StringEqImpl`",
+      "range": {
+        "startLine": 2554,
+        "startChar": 12,
+        "endLine": 2554,
+        "endChar": 26
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c64ca694_abc04df8",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 8
@@ -31,6 +186,30 @@
       "writtenOn": "2023-09-18T14:14:04Z",
       "side": 1,
       "message": "Turbofan version: [`WasmGraphBuilder::StringCodePointAt()`](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler.cc;l\u003d6402;drc\u003d7972c3d25cbbd57b38bb275c36c105a7e03bcacb;bpv\u003d1;bpt\u003d1)\n\nInspiration: [`StringViewWtf16GetCodeUnit()`](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d2387;bpv\u003d1;bpt\u003d1?q\u003dStringViewWtf16GetCodeUnit\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc)",
+      "range": {
+        "startLine": 2695,
+        "startChar": 12,
+        "endLine": 2695,
+        "endChar": 36
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132e9cd1_a2f86456",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-18T15:04:00Z",
+      "side": 1,
+      "message": "Thanks for the links, very convenient!",
+      "parentUuid": "c64ca694_abc04df8",
       "range": {
         "startLine": 2695,
         "startChar": 12,
