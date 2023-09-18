@@ -380,7 +380,7 @@ Node* WasmGraphBuilder::RefFunc(uint32_t function_index) {
 
   gasm_->Bind(&create_funcref);
   Node* function_from_builtin =
-      gasm_->CallRuntimeStub(wasm::WasmCode::kWasmRefFunc, Operator::kNoThrow,
+      gasm_->NearCallBuiltin(Builtin::kWasmRefFunc, Operator::kNoThrow,
                              gasm_->Uint32Constant(function_index));
   gasm_->Goto(&done, function_from_builtin);
 
@@ -447,7 +447,8 @@ void WasmGraphBuilder::StackCheck(
     // A direct call to a wasm runtime stub defined in this module.
     // Just encode the stub index. This will be patched at relocation.
     stack_check_code_node_.set(mcgraph()->RelocatableIntPtrConstant(
-        wasm::WasmCode::kWasmStackGuard, RelocInfo::WASM_STUB_CALL));
+        static_cast<intptr_t>(Builtin::kWasmStackGuard),
+        RelocInfo::WASM_STUB_CALL));
 
     constexpr Operator::Properties properties =
         Operator::kNoThrow | Operator::kNoWrite;
@@ -1180,11 +1181,11 @@ Node* WasmGraphBuilder::Select(Node *cond, Node* true_node,
 
 TrapId WasmGraphBuilder::GetTrapIdForTrap(wasm::TrapReason reason) {
   switch (reason) {
-#define TRAPREASON_TO_TRAPID(name)                                             \
-  case wasm::k##name:                                                          \
-    static_assert(                                                             \
-        static_cast<int>(TrapId::k##name) == wasm::WasmCode::kThrowWasm##name, \
-        "trap id mismatch");                                                   \
+#define TRAPREASON_TO_TRAPID(name)                                 \
+  case wasm::k##name:                                              \
+    static_assert(static_cast<int>(TrapId::k##name) ==             \
+                      static_cast<int>(Builtin::kThrowWasm##name), \
+                  "trap id mismatch");                             \
     return TrapId::k##name;
     FOREACH_WASM_TRAPREASON(TRAPREASON_TO_TRAPID)
 #undef TRAPREASON_TO_TRAPID
@@ -2164,8 +2165,7 @@ Node* WasmGraphBuilder::MemoryGrow(const wasm::WasmMemory* memory,
   needs_stack_check_ = true;
   if (!memory->is_memory64) {
     // For 32-bit memories, just call the builtin.
-    return gasm_->CallRuntimeStub(wasm::WasmCode::kWasmMemoryGrow,
-                                  Operator::kNoThrow,
+    return gasm_->NearCallBuiltin(Builtin::kWasmMemoryGrow, Operator::kNoThrow,
                                   gasm_->Int32Constant(memory->index), input);
   }
 
@@ -2179,8 +2179,8 @@ Node* WasmGraphBuilder::MemoryGrow(const wasm::WasmMemory* memory,
 
   SetControl(is_32_bit.if_true);
 
-  Node* grow_result = gasm_->ChangeInt32ToInt64(gasm_->CallRuntimeStub(
-      wasm::WasmCode::kWasmMemoryGrow, Operator::kNoThrow,
+  Node* grow_result = gasm_->ChangeInt32ToInt64(gasm_->NearCallBuiltin(
+      Builtin::kWasmMemoryGrow, Operator::kNoThrow,
       gasm_->Int32Constant(memory->index), gasm_->TruncateInt64ToInt32(input)));
 
   Node* diamond_result = is_32_bit.Phi(MachineRepresentation::kWord64,
@@ -2195,8 +2195,8 @@ Node* WasmGraphBuilder::Throw(uint32_t tag_index, const wasm::WasmTag* tag,
   needs_stack_check_ = true;
   uint32_t encoded_size = WasmExceptionPackage::GetEncodedSize(tag);
 
-  Node* values_array = gasm_->CallRuntimeStub(
-      wasm::WasmCode::kWasmAllocateFixedArray, Operator::kNoThrow,
+  Node* values_array = gasm_->NearCallBuiltin(
+      Builtin::kWasmAllocateFixedArray, Operator::kNoThrow,
       gasm_->IntPtrConstant(encoded_size));
   SetSourcePosition(values_array, position);
 
@@ -2254,9 +2254,9 @@ Node* WasmGraphBuilder::Throw(uint32_t tag_index, const wasm::WasmTag* tag,
 
   Node* exception_tag = LoadTagFromTable(tag_index);
 
-  Node* throw_call = gasm_->CallRuntimeStub(wasm::WasmCode::kWasmThrow,
-                                            Operator::kNoProperties,
-                                            exception_tag, values_array);
+  Node* throw_call =
+      gasm_->NearCallBuiltin(Builtin::kWasmThrow, Operator::kNoProperties,
+                             exception_tag, values_array);
   SetSourcePosition(throw_call, position);
   return throw_call;
 }
@@ -2302,8 +2302,8 @@ Node* WasmGraphBuilder::Rethrow(Node* except_obj) {
   // TODO(v8:8091): Currently the message of the original exception is not being
   // preserved when rethrown to the console. The pending message will need to be
   // saved when caught and restored here while being rethrown.
-  return gasm_->CallRuntimeStub(wasm::WasmCode::kWasmRethrow,
-                                Operator::kNoProperties, except_obj);
+  return gasm_->NearCallBuiltin(Builtin::kWasmRethrow, Operator::kNoProperties,
+                                except_obj);
 }
 
 Node* WasmGraphBuilder::IsExceptionTagUndefined(Node* tag) {
@@ -3520,10 +3520,10 @@ Node* WasmGraphBuilder::TableGet(uint32_t table_index, Node* index,
                                  wasm::WasmCodePosition position) {
   const wasm::WasmTable& table = env_->module->tables[table_index];
   bool is_funcref = IsSubtypeOf(table.type, wasm::kWasmFuncRef, env_->module);
-  auto stub = is_funcref ? wasm::WasmCode::kWasmTableGetFuncRef
-                         : wasm::WasmCode::kWasmTableGet;
+  auto stub =
+      is_funcref ? Builtin::kWasmTableGetFuncRef : Builtin::kWasmTableGet;
 
-  return gasm_->CallRuntimeStub(stub, Operator::kNoThrow,
+  return gasm_->NearCallBuiltin(stub, Operator::kNoThrow,
                                 gasm_->IntPtrConstant(table_index), index);
 }
 
@@ -3531,10 +3531,10 @@ void WasmGraphBuilder::TableSet(uint32_t table_index, Node* index, Node* val,
                                 wasm::WasmCodePosition position) {
   const wasm::WasmTable& table = env_->module->tables[table_index];
   bool is_funcref = IsSubtypeOf(table.type, wasm::kWasmFuncRef, env_->module);
-  auto stub = is_funcref ? wasm::WasmCode::kWasmTableSetFuncRef
-                         : wasm::WasmCode::kWasmTableSet;
+  auto stub =
+      is_funcref ? Builtin::kWasmTableSetFuncRef : Builtin::kWasmTableSet;
 
-  gasm_->CallRuntimeStub(stub, Operator::kNoThrow,
+  gasm_->NearCallBuiltin(stub, Operator::kNoThrow,
                          gasm_->IntPtrConstant(table_index), index, val);
 }
 
@@ -5145,7 +5145,7 @@ Node* WasmGraphBuilder::AtomicOp(const wasm::WasmMemory* memory,
 
   switch (opcode) {
     case wasm::kExprAtomicNotify:
-      return gasm_->CallRuntimeStub(wasm::WasmCode::kWasmAtomicNotify,
+      return gasm_->NearCallBuiltin(Builtin::kWasmAtomicNotify,
                                     Operator::kNoThrow, memory_index,
                                     effective_offset, inputs[1]);
 
@@ -5154,7 +5154,7 @@ Node* WasmGraphBuilder::AtomicOp(const wasm::WasmMemory* memory,
       auto* call_descriptor = GetBuiltinCallDescriptor(
           Builtin::kWasmI32AtomicWait, zone_, kStubMode);
 
-      intptr_t target = wasm::WasmCode::kWasmI32AtomicWait;
+      intptr_t target = static_cast<intptr_t>(Builtin::kWasmI32AtomicWait);
       Node* call_target = mcgraph()->RelocatableIntPtrConstant(
           target, RelocInfo::WASM_STUB_CALL);
 
@@ -5168,7 +5168,7 @@ Node* WasmGraphBuilder::AtomicOp(const wasm::WasmMemory* memory,
       auto* call_descriptor = GetBuiltinCallDescriptor(
           Builtin::kWasmI64AtomicWait, zone_, kStubMode);
 
-      intptr_t target = wasm::WasmCode::kWasmI64AtomicWait;
+      intptr_t target = static_cast<intptr_t>(Builtin::kWasmI64AtomicWait);
       Node* call_target = mcgraph()->RelocatableIntPtrConstant(
           target, RelocInfo::WASM_STUB_CALL);
 
@@ -5327,8 +5327,8 @@ void WasmGraphBuilder::TableInit(uint32_t table_index,
                                  uint32_t elem_segment_index, Node* dst,
                                  Node* src, Node* size,
                                  wasm::WasmCodePosition position) {
-  gasm_->CallRuntimeStub(wasm::WasmCode::kWasmTableInit, Operator::kNoThrow,
-                         dst, src, size, gasm_->NumberConstant(table_index),
+  gasm_->NearCallBuiltin(Builtin::kWasmTableInit, Operator::kNoThrow, dst, src,
+                         size, gasm_->NumberConstant(table_index),
                          gasm_->NumberConstant(elem_segment_index));
 }
 
@@ -5349,15 +5349,15 @@ void WasmGraphBuilder::ElemDrop(uint32_t elem_segment_index,
 void WasmGraphBuilder::TableCopy(uint32_t table_dst_index,
                                  uint32_t table_src_index, Node* dst, Node* src,
                                  Node* size, wasm::WasmCodePosition position) {
-  gasm_->CallRuntimeStub(wasm::WasmCode::kWasmTableCopy, Operator::kNoThrow,
-                         dst, src, size, gasm_->NumberConstant(table_dst_index),
+  gasm_->NearCallBuiltin(Builtin::kWasmTableCopy, Operator::kNoThrow, dst, src,
+                         size, gasm_->NumberConstant(table_dst_index),
                          gasm_->NumberConstant(table_src_index));
 }
 
 Node* WasmGraphBuilder::TableGrow(uint32_t table_index, Node* value,
                                   Node* delta) {
   return gasm_->BuildChangeSmiToInt32(
-      gasm_->CallRuntimeStub(wasm::WasmCode::kWasmTableGrow, Operator::kNoThrow,
+      gasm_->NearCallBuiltin(Builtin::kWasmTableGrow, Operator::kNoThrow,
                              gasm_->NumberConstant(table_index), delta, value));
 }
 
@@ -5376,7 +5376,7 @@ Node* WasmGraphBuilder::TableSize(uint32_t table_index) {
 
 void WasmGraphBuilder::TableFill(uint32_t table_index, Node* start, Node* value,
                                  Node* count) {
-  gasm_->CallRuntimeStub(wasm::WasmCode::kWasmTableFill, Operator::kNoThrow,
+  gasm_->NearCallBuiltin(Builtin::kWasmTableFill, Operator::kNoThrow,
                          gasm_->NumberConstant(table_index), start, count,
                          value);
 }
@@ -6387,9 +6387,9 @@ Node* WasmGraphBuilder::StringViewWtf16GetCodeUnit(
   gasm_->Goto(&done, result);
 
   gasm_->Bind(&bailout);
-  gasm_->Goto(&done, gasm_->CallRuntimeStub(
-                         wasm::WasmCode::kWasmStringViewWtf16GetCodeUnit,
-                         Operator::kPure, string, offset));
+  gasm_->Goto(&done,
+              gasm_->NearCallBuiltin(Builtin::kWasmStringViewWtf16GetCodeUnit,
+                                     Operator::kPure, string, offset));
 
   gasm_->Bind(&done);
   // Make sure the original string is kept alive as long as we're operating
@@ -6461,9 +6461,8 @@ Node* WasmGraphBuilder::StringCodePointAt(Node* string, CheckForNull null_check,
   gasm_->Goto(&done, result);
 
   gasm_->Bind(&bailout);
-  gasm_->Goto(&done,
-              gasm_->CallRuntimeStub(wasm::WasmCode::kWasmStringCodePointAt,
-                                     Operator::kPure, string, offset));
+  gasm_->Goto(&done, gasm_->NearCallBuiltin(Builtin::kWasmStringCodePointAt,
+                                            Operator::kPure, string, offset));
 
   gasm_->Bind(&done);
   // Make sure the original string is kept alive as long as we're operating
@@ -6923,11 +6922,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         stub_mode_, needs_frame_state);
   }
 
-  Node* GetTargetForBuiltinCall(wasm::WasmCode::RuntimeStubId wasm_stub,
-                                Builtin builtin) {
+  Node* GetTargetForBuiltinCall(Builtin builtin) {
     return (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
-               ? mcgraph()->RelocatableIntPtrConstant(wasm_stub,
-                                                      RelocInfo::WASM_STUB_CALL)
+               ? mcgraph()->RelocatableIntPtrConstant(
+                     static_cast<intptr_t>(builtin), RelocInfo::WASM_STUB_CALL)
                : gasm_->GetBuiltinPointerTarget(builtin);
   }
 
@@ -6955,9 +6953,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Otherwise, call builtin, to convert to a HeapNumber.
     gasm_->Bind(&builtin);
     CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target =
-        GetTargetForBuiltinCall(wasm::WasmCode::kWasmInt32ToHeapNumber,
-                                Builtin::kWasmInt32ToHeapNumber);
+    Node* target = GetTargetForBuiltinCall(Builtin::kWasmInt32ToHeapNumber);
     if (!int32_to_heapnumber_operator_.is_set()) {
       auto call_descriptor = Linkage::GetStubCallDescriptor(
           mcgraph()->zone(), WasmInt32ToHeapNumberDescriptor(), 0,
@@ -6987,9 +6983,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Otherwise, call builtin which changes non-Smi to Int32.
     gasm_->Bind(&builtin);
     CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target =
-        GetTargetForBuiltinCall(wasm::WasmCode::kWasmTaggedNonSmiToInt32,
-                                Builtin::kWasmTaggedNonSmiToInt32);
+    Node* target = GetTargetForBuiltinCall(Builtin::kWasmTaggedNonSmiToInt32);
     if (!tagged_non_smi_to_int32_operator_.is_set()) {
       auto call_descriptor = Linkage::GetStubCallDescriptor(
           mcgraph()->zone(), WasmTaggedNonSmiToInt32Descriptor(), 0,
@@ -7013,8 +7007,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
   Node* BuildChangeFloat32ToNumber(Node* value) {
     CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmFloat32ToNumber,
-                                           Builtin::kWasmFloat32ToNumber);
+    Node* target = GetTargetForBuiltinCall(Builtin::kWasmFloat32ToNumber);
     if (!float32_to_number_operator_.is_set()) {
       auto call_descriptor = Linkage::GetStubCallDescriptor(
           mcgraph()->zone(), WasmFloat32ToNumberDescriptor(), 0,
@@ -7026,8 +7019,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
   Node* BuildChangeFloat64ToNumber(Node* value) {
     CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmFloat64ToNumber,
-                                           Builtin::kWasmFloat64ToNumber);
+    Node* target = GetTargetForBuiltinCall(Builtin::kWasmFloat64ToNumber);
     if (!float64_to_number_operator_.is_set()) {
       auto call_descriptor = Linkage::GetStubCallDescriptor(
           mcgraph()->zone(), WasmFloat64ToTaggedDescriptor(), 0,
@@ -7040,8 +7032,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   Node* BuildChangeTaggedToFloat64(Node* value, Node* context,
                                    Node* frame_state) {
     CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmTaggedToFloat64,
-                                           Builtin::kWasmTaggedToFloat64);
+    Node* target = GetTargetForBuiltinCall(Builtin::kWasmTaggedToFloat64);
     bool needs_frame_state = frame_state != nullptr;
     if (!tagged_to_float64_operator_.is_set()) {
       auto call_descriptor = Linkage::GetStubCallDescriptor(
@@ -7195,15 +7186,13 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                                  Node* frame_state) {
     Node* target;
     if (mcgraph()->machine()->Is64()) {
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI64,
-                                       Builtin::kBigIntToI64);
+      target = GetTargetForBuiltinCall(Builtin::kBigIntToI64);
     } else {
       DCHECK(mcgraph()->machine()->Is32());
       // On 32-bit platforms we already set the target to the
       // BigIntToI32Pair builtin here, so that we don't have to replace the
       // target in the int64-lowering.
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI32Pair,
-                                       Builtin::kBigIntToI32Pair);
+      target = GetTargetForBuiltinCall(Builtin::kBigIntToI32Pair);
     }
 
     return frame_state ? gasm_->Call(GetBigIntToI64CallDescriptor(true), target,
@@ -7699,8 +7688,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     auto* call_descriptor =
         GetBuiltinCallDescriptor(Builtin::kWasmSuspend, zone_, stub_mode_);
-    Node* call_target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmSuspend,
-                                                Builtin::kWasmSuspend);
+    Node* call_target = GetTargetForBuiltinCall(Builtin::kWasmSuspend);
     // Trap if there is any JS frame on the stack. Trap before decrementing the
     // wasm-to-js counter, since it will already be decremented by the stack
     // unwinder.
@@ -8052,7 +8040,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         interface_descriptor.GetStackParameterCount(), CallDescriptor::kNoFlags,
         Operator::kNoProperties, StubCallMode::kCallWasmRuntimeStub);
     Node* call_target = mcgraph()->RelocatableIntPtrConstant(
-        wasm::WasmCode::kWasmRethrowExplicitContext, RelocInfo::WASM_STUB_CALL);
+        static_cast<intptr_t>(Builtin::kWasmRethrowExplicitContext),
+        RelocInfo::WASM_STUB_CALL);
     Node* context = gasm_->Load(
         MachineType::TaggedPointer(), Param(0),
         wasm::ObjectAccess::ToTagged(WasmApiFunctionRef::kNativeContextOffset));
