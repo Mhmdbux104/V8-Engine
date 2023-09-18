@@ -9,11 +9,13 @@
 #include "src/builtins/builtins-constructor-gen.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/interface-descriptors-inl.h"
+#include "src/codegen/tnode.h"
 #include "src/ic/handler-configuration.h"
 #include "src/ic/ic.h"
 #include "src/ic/keyed-store-generic.h"
 #include "src/ic/stub-cache.h"
 #include "src/logging/counters.h"
+#include "src/objects/bytecode-array.h"
 #include "src/objects/cell.h"
 #include "src/objects/dictionary.h"
 #include "src/objects/feedback-vector.h"
@@ -23,6 +25,7 @@
 #include "src/objects/module.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-details.h"
+#include "src/objects/property.h"
 #include "src/objects/smi.h"
 
 namespace v8 {
@@ -2689,6 +2692,38 @@ void AccessorAssembler::GenericPropertyLoad(
   TVARIABLE(Object, var_value);
 
   TNode<Name> name = CAST(p->name());
+  TVARIABLE(IntPtrT, var_name_index);
+
+  Label desc_lookup(this);
+  Label if_descriptor_found(this);
+  if (p->has_prop_array_index()) {
+    Label done(this);
+    TNode<IntPtrT> prop_index = TaggedIndexToIntPtr(p->prop_array_index());
+    GotoIf(IntPtrEqual(prop_index, IntPtrConstant(0)), &done);
+
+    // Check if the lookup_start_object has fast or slow properties.
+    TNode<Uint32T> bitfield3 = LoadMapBitField3(lookup_start_object_map);
+    TNode<Uint32T> nof =
+        DecodeWord32<Map::Bits3::NumberOfOwnDescriptorsBits>(bitfield3);
+    TNode<IntPtrT> unof =
+        IntPtrMul(Signed(ChangeUint32ToWord(nof)),
+                  IntPtrConstant(DescriptorArray::kEntrySize));
+    GotoIfNot(IntPtrLessThan(prop_index, unof), &desc_lookup);
+    int32_t header_size = DescriptorArray::kHeaderSize - kHeapObjectTag;
+    TNode<IntPtrT> offset =
+        ElementOffsetFromIndex(prop_index, HOLEY_ELEMENTS, header_size);
+    constexpr MachineType machine_type = MachineTypeOf<MaybeObject>::value;
+    TNode<DescriptorArray> descriptors =
+        LoadMapDescriptors(lookup_start_object_map);
+    TNode<MaybeObject> element = UncheckedCast<MaybeObject>(
+        LoadFromObject(machine_type, descriptors, offset));
+    TNode<Name> candidate_name = CAST(element);
+    var_name_index = prop_index;
+    GotoIf(TaggedEqual(candidate_name, name), &if_descriptor_found);
+    Goto(&done);
+
+    BIND(&done);
+  }
 
   // Receivers requiring non-standard accesses (interceptors, access
   // checks, strings and string wrappers) are handled in the runtime.
@@ -2699,19 +2734,32 @@ void AccessorAssembler::GenericPropertyLoad(
   TNode<Uint32T> bitfield3 = LoadMapBitField3(lookup_start_object_map);
   GotoIf(IsSetWord32<Map::Bits3::IsDictionaryMapBit>(bitfield3),
          &if_property_dictionary);
+  Goto(&desc_lookup);
 
   {
     // Try looking up the property on the lookup_start_object; if unsuccessful,
     // look for a handler in the stub cache.
-    TNode<DescriptorArray> descriptors =
-        LoadMapDescriptors(lookup_start_object_map);
 
-    Label if_descriptor_found(this), try_stub_cache(this);
-    TVARIABLE(IntPtrT, var_name_index);
+    BIND(&desc_lookup);
+
+    Label try_stub_cache(this);
+    Label found(this);
     Label* notfound = use_stub_cache == kUseStubCache ? &try_stub_cache
                                                       : &lookup_prototype_chain;
-    DescriptorLookup(name, descriptors, bitfield3, &if_descriptor_found,
-                     &var_name_index, notfound);
+    TNode<DescriptorArray> descriptors =
+        LoadMapDescriptors(lookup_start_object_map);
+    DescriptorLookup(name, descriptors, bitfield3, &found, &var_name_index,
+                     notfound);
+
+    BIND(&found);
+    if (p->has_prop_array_index()) {
+      // Print("PATCHING INDEX");
+      StoreNoWriteBarrier(MachineRepresentation::kWord8, p->bytecode_array(),
+                          IntPtrAdd(TaggedIndexToIntPtr(p->bytecode_offset()),
+                                    IntPtrConstant(4)),
+                          var_name_index.value());
+    }
+    Goto(&if_descriptor_found);
 
     BIND(&if_descriptor_found);
     {
@@ -2992,7 +3040,7 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
   // changes in control flow and logic. We currently have no way of ensuring
   // that no frame is constructed, so it's easy to break this optimization by
   // accident.
-  Label stub_call(this, Label::kDeferred), miss(this, Label::kDeferred),
+  Label /*stub_call(this, Label::kDeferred),*/ miss(this, Label::kDeferred),
       no_feedback(this, Label::kDeferred);
 
   GotoIf(IsUndefined(p->vector()), &no_feedback);
@@ -3021,41 +3069,46 @@ void AccessorAssembler::LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
     {
       TNode<HeapObject> strong_feedback =
           GetHeapObjectIfStrong(feedback, &miss);
-      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &stub_call);
+      // TODO: Skipping non inlined at the moment. Otherwise we need to change
+      // the LoadIC_Miss there as well.
+      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &miss);
       HandlePolymorphicCase(weak_lookup_start_object_map, CAST(strong_feedback),
                             &if_handler, &var_handler, &miss);
     }
   }
 
-  BIND(&stub_call);
-  {
-    Comment("LoadIC_BytecodeHandler_noninlined");
-
-    // Call into the stub that implements the non-inlined parts of LoadIC.
-    Callable ic = Builtins::CallableFor(isolate(), Builtin::kLoadIC_Noninlined);
-    TNode<Code> code_target = HeapConstant(ic.code());
-    exit_point->ReturnCallStub(ic.descriptor(), code_target, p->context(),
-                               p->receiver_and_lookup_start_object(), p->name(),
-                               p->slot(), p->vector());
-  }
+  // BIND(&stub_call);
+  // {
+  //   Comment("LoadIC_BytecodeHandler_noninlined");
+  //   Print("NonInlined");
+  //   // Call into the stub that implements the non-inlined parts of LoadIC.
+  //   Callable ic = Builtins::CallableFor(isolate(),
+  //   Builtin::kLoadIC_Noninlined); TNode<Code> code_target =
+  //   HeapConstant(ic.code()); exit_point->ReturnCallStub(ic.descriptor(),
+  //   code_target, p->context(),
+  //                              p->receiver_and_lookup_start_object(),
+  //                              p->name(), p->slot(), p->vector());
+  // }
 
   BIND(&no_feedback);
   {
     Comment("LoadIC_BytecodeHandler_nofeedback");
     // Call into the stub that implements the non-inlined parts of LoadIC.
     exit_point->ReturnCallStub(
-        Builtins::CallableFor(isolate(), Builtin::kLoadIC_NoFeedback),
+        Builtins::CallableFor(isolate(),
+                              Builtin::kLoadIC_NoFeedback_WithPatching),
         p->context(), p->receiver(), p->name(),
-        SmiConstant(FeedbackSlotKind::kLoadProperty));
+        SmiConstant(FeedbackSlotKind::kLoadProperty), p->prop_array_index(),
+        p->bytecode_offset(), p->bytecode_array());
   }
 
   BIND(&miss);
   {
     Comment("LoadIC_BytecodeHandler_miss");
-
-    exit_point->ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
-                                  p->receiver(), p->name(), p->slot(),
-                                  p->vector());
+    exit_point->ReturnCallRuntime(
+        Runtime::kLoadIC_Miss, p->context(), p->receiver(), p->name(),
+        p->slot(),
+        p->vector());  //, p->bytecode_offset(), p->bytecode_array());
   }
 }
 
@@ -4271,6 +4324,25 @@ void AccessorAssembler::GenerateLoadIC_NoFeedback() {
   LoadIC_NoFeedback(&p, ic_kind);
 }
 
+void AccessorAssembler::GenerateLoadIC_NoFeedback_WithPatching() {
+  using Descriptor = LoadNoFeedbackWithPatchingDescriptor;
+
+  // auto bytecode_offset = Parameter<TaggedIndex>(Descriptor::kBytecodeOffset);
+  // auto bytecode_array = Parameter<BytecodeArray>(Descriptor::kBytecodeArray);
+  // auto prop_array_index =
+  //     Parameter<TaggedIndex>(Descriptor::kPropertyArrayIndex);
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto ic_kind = Parameter<Smi>(Descriptor::kICKind);
+
+  LoadICParameters p(context, receiver, name,
+                     TaggedIndexConstant(FeedbackSlot::Invalid().ToInt()),
+                     UndefinedConstant());  //, bytecode_offset, bytecode_array,
+                                            //  prop_array_index);
+  LoadIC_NoFeedback(&p, ic_kind);
+}
+
 void AccessorAssembler::GenerateLoadICTrampoline() {
   using Descriptor = LoadDescriptor;
 
@@ -4281,6 +4353,71 @@ void AccessorAssembler::GenerateLoadICTrampoline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
+}
+
+void AccessorAssembler::GenerateLoadIC_Field_Baseline() {
+  using Descriptor = LoadBaselineDescriptor;
+  Label if_miss(this);
+
+  auto recv = Parameter<JSReceiver>(Descriptor::kReceiver);
+  // auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  // TNode<Context> context = LoadContextFromBaseline();
+
+  ExitPoint direct_exit(this);
+
+  TNode<Map> recv_map = LoadReceiverMap(recv);
+  TNode<HeapObjectReference> weak_recv_map = MakeWeak(recv_map);
+
+  // TODO(ishell): add helper class that hides offset computations for a series
+  // of loads.
+  int32_t header_size =
+      FeedbackVector::kRawFeedbackSlotsOffset - kHeapObjectTag;
+  // Adding |header_size| with a separate IntPtrAdd rather than passing it
+  // into ElementOffsetFromIndex() allows it to be folded into a single
+  // [base, index, offset] indirect memory access on x64.
+  TNode<IntPtrT> feedback_offset = ElementOffsetFromIndex(slot, HOLEY_ELEMENTS);
+  TNode<HeapObjectReference> feedback = CAST(Load<MaybeObject>(
+      vector, IntPtrAdd(feedback_offset, IntPtrConstant(header_size))));
+
+  GotoIfNot(TaggedEqual(feedback, weak_recv_map), &if_miss);
+
+  TNode<Smi> handler = UncheckedCast<Smi>(Load(
+      MachineType::AnyTagged(), vector,
+      IntPtrAdd(feedback_offset, IntPtrConstant(header_size + kTaggedSize))));
+
+  TNode<Int32T> handler_word = SmiToInt32(handler);
+
+  TNode<IntPtrT> index =
+      Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+  TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+
+  TNode<BoolT> is_inobject =
+      IsSetWord32<LoadHandler::IsInobjectBits>(handler_word);
+  TNode<HeapObject> property_storage = Select<HeapObject>(
+      is_inobject, [&]() { return recv; },
+      [&]() { return LoadFastProperties(recv, true); });
+
+  Label is_double(this);
+  TNode<Object> value = LoadObjectField(property_storage, offset);
+  GotoIf(IsSetWord32<LoadHandler::IsDoubleBits>(handler_word), &is_double);
+  direct_exit.Return(value);
+
+  BIND(&is_double);
+  {
+    // TODO(victorgomes): Support loading doubles.
+    Abort(AbortReason::kAllocationIsNotDoubleAligned);
+    // direct_exit.Return(UndefinedConstant());
+  }
+
+  BIND(&if_miss);
+  {
+    // TODO(victorgomes): Fallback to slow mode.
+    Abort(AbortReason::kOperandIsNotAMap);
+    // Goto(&done);
+    // direct_exit.Return(UndefinedConstant());
+  }
 }
 
 void AccessorAssembler::GenerateLoadICBaseline() {

@@ -516,6 +516,20 @@ constexpr auto LoadNoFeedbackDescriptor::registers() {
 }
 
 // static
+constexpr auto LoadNoFeedbackWithPatchingDescriptor::registers() {
+  return RegisterArray(LoadDescriptor::ReceiverRegister(),
+                       LoadDescriptor::NameRegister(),
+                       LoadGlobalNoFeedbackDescriptor::ICKindRegister(),
+                       LoadWithVectorDescriptor::VectorRegister());
+  // return RegisterArray(LoadDescriptor::ReceiverRegister(),
+  //                      LoadDescriptor::NameRegister());
+  // return CallInterfaceDescriptor::DefaultRegisterArray();
+  // return RegisterArray(LoadDescriptor::ReceiverRegister(),
+  //                      LoadDescriptor::NameRegister(),
+  //                      LoadGlobalNoFeedbackDescriptor::ICKindRegister());
+}
+
+// static
 constexpr auto LoadGlobalNoFeedbackDescriptor::registers() {
   return RegisterArray(LoadDescriptor::NameRegister(), ICKindRegister());
 }

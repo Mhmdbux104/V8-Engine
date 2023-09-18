@@ -131,6 +131,9 @@ namespace interpreter {
                                                                                \
   /* Property loads (LoadIC) operations */                                     \
   V(GetNamedProperty, ImplicitRegisterUse::kWriteAccumulator,                  \
+    OperandType::kReg, OperandType::kIdx, OperandType::kIdx,                   \
+    OperandType::kIdx)                                                         \
+  V(GetPropertyFromField, ImplicitRegisterUse::kWriteAccumulator,              \
     OperandType::kReg, OperandType::kIdx, OperandType::kIdx)                   \
   V(GetNamedPropertyFromSuper, ImplicitRegisterUse::kReadWriteAccumulator,     \
     OperandType::kReg, OperandType::kIdx, OperandType::kIdx)                   \

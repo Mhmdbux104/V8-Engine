@@ -296,6 +296,7 @@ namespace internal {
   TFH(LoadIC_StringLength, LoadWithVector)                                     \
   TFH(LoadIC_StringWrapperLength, LoadWithVector)                              \
   TFH(LoadIC_NoFeedback, LoadNoFeedback)                                       \
+  TFH(LoadIC_NoFeedback_WithPatching, LoadNoFeedbackWithPatching)              \
   TFH(StoreGlobalIC_Slow, StoreWithVector)                                     \
   TFH(StoreIC_NoFeedback, Store)                                               \
   TFH(DefineNamedOwnIC_NoFeedback, Store)                                      \
@@ -651,6 +652,7 @@ namespace internal {
   TFH(LoadIC_Noninlined, LoadWithVector)                                       \
   TFH(LoadICTrampoline, Load)                                                  \
   TFH(LoadICBaseline, LoadBaseline)                                            \
+  TFH(LoadIC_Field_Baseline, LoadBaseline)                                     \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
   TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
   TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \

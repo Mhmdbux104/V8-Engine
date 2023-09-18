@@ -890,6 +890,12 @@ void BaselineCompiler::VisitGetNamedProperty() {
                                         IndexAsTagged(2));   // slot
 }
 
+void BaselineCompiler::VisitGetPropertyFromField() {
+  CallBuiltin<Builtin::kLoadIC_Field_Baseline>(RegisterOperand(0),  // object
+                                               Constant<Name>(1),   // name
+                                               IndexAsTagged(2));   // slot
+}
+
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {
   __ LoadPrototype(
       LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister(),

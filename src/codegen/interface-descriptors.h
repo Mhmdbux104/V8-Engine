@@ -103,6 +103,7 @@ namespace internal {
   V(LoadGlobalNoFeedback)                            \
   V(LoadGlobalWithVector)                            \
   V(LoadNoFeedback)                                  \
+  V(LoadNoFeedbackWithPatching)                      \
   V(LoadWithReceiverAndVector)                       \
   V(LoadWithReceiverBaseline)                        \
   V(LoadWithVector)                                  \
@@ -886,6 +887,25 @@ class LoadNoFeedbackDescriptor
   DECLARE_DESCRIPTOR(LoadNoFeedbackDescriptor)
 
   static constexpr inline Register ICKindRegister();
+
+  static constexpr auto registers();
+};
+
+class LoadNoFeedbackWithPatchingDescriptor
+    : public StaticCallInterfaceDescriptor<
+          LoadNoFeedbackWithPatchingDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kReceiver, kName, kICKind, kPropertyArrayIndex,
+                    kBytecodeOffset, kBytecodeArray)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kReceiver
+                         MachineType::AnyTagged(),  // kName
+                         MachineType::TaggedSigned(),
+                         MachineType::TaggedSigned(),
+                         MachineType::TaggedSigned(),
+                         MachineType::AnyTagged())  // kICKind
+  DECLARE_DESCRIPTOR(LoadNoFeedbackWithPatchingDescriptor)
+
+  // static constexpr inline Register ICKindRegister();
 
   static constexpr auto registers();
 };

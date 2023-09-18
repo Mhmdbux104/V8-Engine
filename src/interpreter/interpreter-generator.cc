@@ -9,6 +9,7 @@
 
 #include "src/builtins/builtins-constructor-gen.h"
 #include "src/builtins/profile-data-reader.h"
+#include "src/codegen/tnode.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/ic/binary-op-assembler.h"
 #include "src/ic/ic.h"
@@ -530,19 +531,101 @@ IGNITION_HANDLER(GetNamedProperty, InterpreterAssembler) {
     return CAST(LoadConstantPoolEntryAtOperandIndex(1));
   };
   LazyNode<Context> lazy_context = [=] { return GetContext(); };
+  LazyNode<TaggedIndex> lazy_bytecode_offset = [=] {
+    return IntPtrToTaggedIndex(BytecodeOffset());
+  };
+  LazyNode<BytecodeArray> lazy_bytecode_array = [=] {
+    return BytecodeArrayTaggedPointer();
+  };
+  LazyNode<TaggedIndex> lazy_prop_array_index = [=] {
+    return BytecodeOperandIdxTaggedIndex(3);
+  };
 
   Label done(this);
   TVARIABLE(Object, var_result);
   ExitPoint exit_point(this, &done, &var_result);
 
-  AccessorAssembler::LazyLoadICParameters params(lazy_context, recv, lazy_name,
-                                                 lazy_slot, feedback_vector);
+  AccessorAssembler::LazyLoadICParameters params(
+      lazy_context, recv, lazy_name, lazy_slot, feedback_vector,
+      lazy_bytecode_offset, lazy_bytecode_array, lazy_prop_array_index);
   AccessorAssembler accessor_asm(state());
   accessor_asm.LoadIC_BytecodeHandler(&params, &exit_point);
 
   BIND(&done);
   {
     SetAccumulator(var_result.value());
+    Dispatch();
+  }
+}
+
+// GetPropertyFromField <object> <name_index> <slot>
+//
+// Calls the LoadIC at FeedBackVector slot <slot> for <object> and the name at
+// constant pool entry <name_index>.
+IGNITION_HANDLER(GetPropertyFromField, InterpreterAssembler) {
+  Label if_miss(this);
+
+  TNode<HeapObject> vector = LoadFeedbackVector();
+  TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(2);
+
+  TNode<JSReceiver> recv =
+      UncheckedCast<JSReceiver>(LoadRegisterAtOperandIndex(0));
+  TNode<Map> recv_map = LoadReceiverMap(recv);
+  TNode<HeapObjectReference> weak_recv_map = MakeWeak(recv_map);
+
+  // TODO(ishell): add helper class that hides offset computations for a series
+  // of loads.
+  int32_t header_size =
+      FeedbackVector::kRawFeedbackSlotsOffset - kHeapObjectTag;
+  // Adding |header_size| with a separate IntPtrAdd rather than passing it
+  // into ElementOffsetFromIndex() allows it to be folded into a single
+  // [base, index, offset] indirect memory access on x64.
+  TNode<IntPtrT> feedback_offset = ElementOffsetFromIndex(slot, HOLEY_ELEMENTS);
+  TNode<HeapObjectReference> feedback = CAST(Load<MaybeObject>(
+      vector, IntPtrAdd(feedback_offset, IntPtrConstant(header_size))));
+
+  GotoIfNot(TaggedEqual(feedback, weak_recv_map), &if_miss);
+
+  TNode<Smi> handler = UncheckedCast<Smi>(Load(
+      MachineType::AnyTagged(), vector,
+      IntPtrAdd(feedback_offset, IntPtrConstant(header_size + kTaggedSize))));
+
+  TNode<Int32T> handler_word = SmiToInt32(handler);
+
+  TNode<IntPtrT> index =
+      Signed(DecodeWordFromWord32<LoadHandler::FieldIndexBits>(handler_word));
+  TNode<IntPtrT> offset = IntPtrMul(index, IntPtrConstant(kTaggedSize));
+
+  TNode<BoolT> is_inobject =
+      IsSetWord32<LoadHandler::IsInobjectBits>(handler_word);
+  TNode<HeapObject> property_storage = Select<HeapObject>(
+      is_inobject, [&]() { return recv; },
+      [&]() { return LoadFastProperties(recv, true); });
+
+  Label is_double(this);
+  Label done(this);
+  TNode<Object> value = LoadObjectField(property_storage, offset);
+  Branch(IsSetWord32<LoadHandler::IsDoubleBits>(handler_word), &is_double,
+         &done);
+
+  BIND(&done);
+  {
+    SetAccumulator(value);
+    Dispatch();
+  }
+
+  BIND(&is_double);
+  {
+    // TODO(victorgomes): Support loading doubles.
+    Abort(AbortReason::kAllocationIsNotDoubleAligned);
+    Goto(&done);
+  }
+
+  BIND(&if_miss);
+  {
+    // TODO(victorgomes): Fallback to slow mode.
+    Abort(AbortReason::kOperandIsNotAMap);
+    // Goto(&done);
     Dispatch();
   }
 }
