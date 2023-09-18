@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c694d583_788ead93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Thanks for the comments Shu! You were right about the unnecessary catch block. I removed it.",
+      "revId": "76e8d9b119ae08f15dc074c39a2f5bf8c9e21743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

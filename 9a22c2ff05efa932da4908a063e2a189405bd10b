@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7eebe9_1ba4a52b",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6969deb6_bba88fa1",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6004e9f2_fba743a4",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc2af14_257b4c25",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6004e9f2_fba743a4",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "595c4dce_cbf35bac",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-09-16T00:00:25Z",
       "side": 1,
       "message": "I would just remove these mapping comments, which are confusing here. In the spec draft the IsCallable check is before the loop anyway. I\u0027d just do\n\n```\n// When mapfn is not undefined, it is guaranteed to be callable as checked upon entry.\nconst mapping \u003d mapfn \u003d\u003d Undefined;\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 42
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "258ad38d_10a30851",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Sure. Thanks for the suggestion.",
+      "parentUuid": "595c4dce_cbf35bac",
       "range": {
         "startLine": 229,
         "startChar": 0,
@@ -174,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4d3034_d5fdb0ed",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Oh. I was sure I didn\u0027t miss any leftover comment this time. Sorry about it.",
+      "parentUuid": "2451eb8e_b0f2bd75",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 58
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa97e170_f8106523",
@@ -187,6 +283,30 @@
       "writtenOn": "2023-09-16T00:00:25Z",
       "side": 1,
       "message": "I don\u0027t understand what this if does, but I\u0027m ignoring it for now since this CL doesn\u0027t fully implement the array-like path.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 9
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe68024_9994d3a3",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "This `if` checks if we are done with reading all the elements in array-like. If yes, we go to the final label to resolve the promise with the array.",
+      "parentUuid": "aa97e170_f8106523",
       "range": {
         "startLine": 314,
         "startChar": 0,
@@ -220,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3178e5c_61afa539",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "This is definitely unnecessary and redundant. Thanks for catching it.",
+      "parentUuid": "0ae4df1c_7aafd6b6",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 75
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6599d26e_ca3298a0",
@@ -237,6 +381,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d21795b_0e01b1a3",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6599d26e_ca3298a0",
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a186227_5d4aa59e",
@@ -250,6 +412,30 @@
       "writtenOn": "2023-09-16T00:00:25Z",
       "side": 1,
       "message": "Typo: `fromAsync`",
+      "range": {
+        "startLine": 496,
+        "startChar": 9,
+        "endLine": 496,
+        "endChar": 18
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3477739_a36c6da8",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a186227_5d4aa59e",
       "range": {
         "startLine": 496,
         "startChar": 9,
@@ -283,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5947188a_13213468",
+        "filename": "src/builtins/array-from-async.tq",
+        "patchSetId": 26
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "That is a great point. It seems that I have added it when I was working on catching exceptions at some point and never looked back closely to make sure if it is really needed. Thanks for catching it.",
+      "parentUuid": "09ca574e_98789326",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 58
+      },
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "667fc9fb_6dc67164",
@@ -296,6 +506,24 @@
       "writtenOn": "2023-09-16T00:00:25Z",
       "side": 1,
       "message": "Similarly these are better named as onFulfilled and onRejected rather than resolve and reject.",
+      "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a88eb74_742e89b2",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-18T18:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "667fc9fb_6dc67164",
       "revId": "9a22c2ff05efa932da4908a063e2a189405bd10b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
