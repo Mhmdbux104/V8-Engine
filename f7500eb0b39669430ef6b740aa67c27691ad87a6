@@ -33,6 +33,23 @@
       "message": "I don\u0027t think this patch is doing what we had in mind when adding the TODO. The idea was that instead of having different branches for define / set named IC within `StoreIC::Store()`, we just have different ICs doing different code paths. Maybe they have shared helpers, but they should go through `DefineNamedOwnIC::Store()` / `SetNamedIC::Store()` separately instead, because the mixed logic is harder to grok and also can lead to incorrect behaviors if the branches aren\u0027t tweaked carefully or the lookup iterator isn\u0027t reset in just the right way so you go to the places meant for the other IC.",
       "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cddbeb_3e84978c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-18T22:00:49Z",
+      "side": 1,
+      "message": "I think it\u0027s more useful to split the define logic out here. Splitting the SetNamedIC out, as you can see, does not reduce the number of branches we need to place in `StoreIC::Store`, which was the goal of the TODO.",
+      "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
