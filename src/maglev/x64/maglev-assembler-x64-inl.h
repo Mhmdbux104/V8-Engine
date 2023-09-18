@@ -973,6 +973,12 @@ inline void MaglevAssembler::LoadHeapNumberValue(DoubleRegister result,
   Movsd(result, FieldOperand(heap_number, HeapNumber::kValueOffset));
 }
 
+inline void MaglevAssembler::LoadHeapNumberOrOddballValue(
+    DoubleRegister result, Register heap_number) {
+  static_assert(HeapNumber::kValueOffset == offsetof(Oddball, to_number_raw_));
+  Movsd(result, FieldOperand(heap_number, HeapNumber::kValueOffset));
+}
+
 inline void MaglevAssembler::Int32ToDouble(DoubleRegister result,
                                            Register src) {
   Cvtlsi2sd(result, src);

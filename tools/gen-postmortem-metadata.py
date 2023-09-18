@@ -537,7 +537,7 @@ extras_accessors = [
     'Map, bit_field2, char, kBitField2Offset',
     'Map, bit_field3, int, kBitField3Offset',
     'Map, prototype, Object, kPrototypeOffset',
-    'Oddball, kind_offset, int, kKindOffset',
+    'Oddball, kind_offset, int, ObjectTraits<Oddball>::kKindOffset',
     'HeapNumber, value, double, kValueOffset',
     'ExternalString, resource, Object, kResourceOffset',
     'SeqOneByteString, chars, char, kHeaderSize',
@@ -720,10 +720,10 @@ def load_objects_from_file(objfilename, checktypes):
 
     uncommented_file += '\n' + line
 
-  for match in re.finditer(r'\nclass(?:\s+V8_EXPORT(?:_PRIVATE)?)?'
-         r'\s+(\w[^:;]*)'
-         r'(?:: public (\w[^{]*))?\s*{\s*',
-         uncommented_file):
+  for match in re.finditer(
+      r'\n(?:V8_OBJECT\s+)?class(?:\s+V8_EXPORT(?:_PRIVATE)?)?'
+      r'\s+(\w[^:;]*)'
+      r'(?:: public (\w[^{]*))?\s*{\s*', uncommented_file):
     klass = match.group(1).strip();
     pklass = match.group(2);
     if (pklass):
@@ -856,12 +856,16 @@ def parse_field(call):
     offset = args[2];
     dtype = 'SMI'
 
+  if offset.startswith("ObjectTraits<"):
+    offset_def = offset
+  else:
+    offset_def = '%s::%s' % (klass, offset)
 
   assert(offset is not None and dtype is not None);
   return ({
       'name': 'class_%s__%s__%s' % (klass, field, dtype),
-      'value': '%s::%s' % (klass, offset)
-  });
+      'value': offset_def
+  })
 
 #
 # Load field offset information from objects-inl.h etc.
