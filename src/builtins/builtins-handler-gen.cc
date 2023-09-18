@@ -68,6 +68,11 @@ void Builtins::Generate_StoreIC_NoFeedback(
   StoreICNoFeedbackGenerator::Generate(state);
 }
 
+void Builtins::Generate_SetNamedIC_NoFeedback(
+    compiler::CodeAssemblerState* state) {
+  SetNamedICNoFeedbackGenerator::Generate(state);
+}
+
 void Builtins::Generate_DefineNamedOwnIC_NoFeedback(
     compiler::CodeAssemblerState* state) {
   DefineNamedOwnICNoFeedbackGenerator::Generate(state);
