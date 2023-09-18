@@ -74,6 +74,30 @@
       },
       "revId": "cafa0748b2277479c26678778fa0b938474ecb49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bae842_11791a35",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-18T15:31:16Z",
+      "side": 1,
+      "message": "This should be fixed now, there is no enum anymore, and the Builtin enum is an enum class.",
+      "parentUuid": "eb2ef862_a8316542",
+      "range": {
+        "startLine": 619,
+        "startChar": 10,
+        "endLine": 619,
+        "endChar": 23
+      },
+      "revId": "cafa0748b2277479c26678778fa0b938474ecb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
