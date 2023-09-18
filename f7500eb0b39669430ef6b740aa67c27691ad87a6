@@ -16,6 +16,23 @@
       "message": "Joyee, this was your TODO -- any thoughts?",
       "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2215a901_5bdb5008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-18T21:41:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this patch is doing what we had in mind when adding the TODO. The idea was that instead of having different branches for define / set named IC within `StoreIC::Store()`, we just have different ICs doing different code paths. Maybe they have shared helpers, but they should go through `DefineNamedOwnIC::Store()` / `SetNamedIC::Store()` separately instead, because the mixed logic is harder to grok and also can lead to incorrect behaviors if the branches aren\u0027t tweaked carefully or the lookup iterator isn\u0027t reset in just the right way so you go to the places meant for the other IC.",
+      "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
