@@ -16,6 +16,46 @@
       "message": "Let\u0027s unblock CQ for now by disabling.",
       "revId": "c96524c99223bc169e223a79bd5668f0f492df7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ab34b9_834b1f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-18T10:09:29Z",
+      "side": 1,
+      "message": "Maybe use No-Try - otherwise this CL might get blocked... and takes long.",
+      "revId": "c96524c99223bc169e223a79bd5668f0f492df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ab3bb2_b6199d15",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-18T10:09:29Z",
+      "side": 1,
+      "message": "Maybe we need all archs... We don\u0027t know yet the behavior in CI. But maybe let\u0027s do that in a separate CL as soon as we know.",
+      "range": {
+        "startLine": 382,
+        "startChar": 19,
+        "endLine": 382,
+        "endChar": 35
+      },
+      "revId": "c96524c99223bc169e223a79bd5668f0f492df7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
