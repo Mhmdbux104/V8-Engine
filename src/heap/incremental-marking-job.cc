@@ -91,6 +91,13 @@ void IncrementalMarkingJob::Task::RunInternal() {
   VMState<GC> state(isolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8",
                                 "V8.IncrementalMarkingJob.Task");
+  // TODO(ishell): remove #ifdef added as a workaround for
+  // crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+  // In case multi-cage pointer compression mode is enabled ensure that
+  // current thread's cage base values are properly initialized.
+  PtrComprCageAccessScope ptr_compr_cage_access_scope(isolate());
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
 
   isolate()->stack_guard()->ClearStartIncrementalMarking();
 
