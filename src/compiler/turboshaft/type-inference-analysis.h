@@ -156,7 +156,9 @@ class TypeInferenceAnalysis {
         case Opcode::kReturn:
         case Opcode::kStore:
         case Opcode::kRetain:
+#if V8_ENABLE_WEBASSEMBLY
         case Opcode::kTrapIf:
+#endif
         case Opcode::kUnreachable:
         case Opcode::kSwitch:
         case Opcode::kTuple:
