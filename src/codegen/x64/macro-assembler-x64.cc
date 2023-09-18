@@ -579,7 +579,8 @@ void MacroAssembler::CallRecordWriteStub(Register object, Register slot_address,
   if (mode == StubCallMode::kCallWasmRuntimeStub) {
     DCHECK_EQ(type, PointerType::kDirect);
     // Use {near_call} for direct Wasm call within a module.
-    auto wasm_target = wasm::WasmCode::GetRecordWriteStub(fp_mode);
+    intptr_t wasm_target =
+        static_cast<intptr_t>(wasm::WasmCode::GetRecordBuiltin(fp_mode));
     near_call(wasm_target, RelocInfo::WASM_STUB_CALL);
 #else
   if (false) {

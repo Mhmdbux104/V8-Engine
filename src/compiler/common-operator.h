@@ -55,7 +55,8 @@ inline BranchHint NegateBranchHint(BranchHint hint) {
 }
 
 enum class TrapId : uint32_t {
-#define DEF_ENUM(Name, ...) k##Name,
+#define DEF_ENUM(Name, ...) \
+  k##Name = static_cast<uint32_t>(Builtin::kThrowWasm##Name),
   FOREACH_WASM_TRAPREASON(DEF_ENUM)
 #undef DEF_ENUM
 };
