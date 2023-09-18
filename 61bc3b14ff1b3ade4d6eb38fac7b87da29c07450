@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10357ecb_6b6e7a47",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-18T16:37:52Z",
+      "side": 1,
+      "message": "Drive-by typo fix.",
+      "range": {
+        "startLine": 242,
+        "startChar": 19,
+        "endLine": 242,
+        "endChar": 35
+      },
+      "revId": "61bc3b14ff1b3ade4d6eb38fac7b87da29c07450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
