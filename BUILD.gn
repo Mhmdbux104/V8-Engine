@@ -3352,6 +3352,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/sidetable.h",
     "src/compiler/turboshaft/simplify-tf-loops.h",
     "src/compiler/turboshaft/snapshot-table.h",
+    "src/compiler/turboshaft/stack-check-reducer.h",
     "src/compiler/turboshaft/store-store-elimination-phase.h",
     "src/compiler/turboshaft/store-store-elimination-reducer.h",
     "src/compiler/turboshaft/structural-optimization-reducer.h",
@@ -3370,6 +3371,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/utils.h",
     "src/compiler/turboshaft/value-numbering-reducer.h",
     "src/compiler/turboshaft/variable-reducer.h",
+    "src/compiler/turboshaft/wasm-dead-code-elimination-phase.h",
     "src/compiler/type-cache.h",
     "src/compiler/type-narrowing-reducer.h",
     "src/compiler/typed-optimization.h",
@@ -4874,6 +4876,7 @@ v8_source_set("v8_turboshaft") {
     "src/compiler/turboshaft/types.cc",
     "src/compiler/turboshaft/use-map.cc",
     "src/compiler/turboshaft/utils.cc",
+    "src/compiler/turboshaft/wasm-dead-code-elimination-phase.cc",
   ]
 
   public_deps = [
