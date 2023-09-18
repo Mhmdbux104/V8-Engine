@@ -34,6 +34,46 @@
       "parentUuid": "6c4d2e85_9c4e7703",
       "revId": "cafa0748b2277479c26678778fa0b938474ecb49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bad3511_49bbbdd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-18T08:34:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cafa0748b2277479c26678778fa0b938474ecb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2ef862_a8316542",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-18T08:34:22Z",
+      "side": 1,
+      "message": "Nit: There is a decent amount of inconsistency between using and not using the enum as a prefix. I guess, it could be an enum class to enforce the prefix as otherwise we have a global `kRuntimeStubCount` in `namespace wasm`.\n[Feel free to ignore and resolve this comment, it\u0027s just a subjective nit; Also this would be a waste of time if we decided to use the builtin id in the future and map during relocation / link time]",
+      "range": {
+        "startLine": 619,
+        "startChar": 10,
+        "endLine": 619,
+        "endChar": 23
+      },
+      "revId": "cafa0748b2277479c26678778fa0b938474ecb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
