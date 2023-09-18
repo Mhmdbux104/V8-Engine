@@ -36,15 +36,15 @@ class WasmGraphAssembler : public GraphAssembler {
   // generated code, this is encoded as a near call resulting in the instruction
   // being shorter than a direct call to the builtin.
   template <typename... Args>
-  Node* CallRuntimeStub(wasm::WasmCode::RuntimeStubId stub_id,
-                        Operator::Properties properties, Args... args) {
+  Node* NearCallBuiltin(Builtin builtin, Operator::Properties properties,
+                        Args... args) {
     auto* call_descriptor = GetBuiltinCallDescriptor(
-        RuntimeStubIdToBuiltinName(stub_id), temp_zone(),
-        StubCallMode::kCallWasmRuntimeStub, false, properties);
+        builtin, temp_zone(), StubCallMode::kCallWasmRuntimeStub, false,
+        properties);
     // A direct call to a wasm runtime stub defined in this module.
     // Just encode the stub index. This will be patched at relocation.
     Node* call_target = mcgraph()->RelocatableIntPtrConstant(
-        stub_id, RelocInfo::WASM_STUB_CALL);
+        static_cast<intptr_t>(builtin), RelocInfo::WASM_STUB_CALL);
     return Call(call_descriptor, call_target, args...);
   }
 
