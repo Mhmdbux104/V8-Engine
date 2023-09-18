@@ -16,6 +16,24 @@
       "message": "shouldn\u0027t this change the cfg files?",
       "revId": "c4c362c34196cbb9260889daa878bbee6faebc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488110c8_4dfff226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-09-18T09:47:54Z",
+      "side": 1,
+      "message": "No. The files should remain unaltered. The removed utility_builder parameter was doing the same thing as the generator. But we had to always remember to set it to true for those builder. We know now that all cron scheduled builders should end up with no repo property and we can enforce it.",
+      "parentUuid": "4288c174_d1bbb850",
+      "revId": "c4c362c34196cbb9260889daa878bbee6faebc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
