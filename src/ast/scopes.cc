@@ -2840,6 +2840,21 @@ void ClassScope::FinalizeReparsedClassScope(
     DCHECK_NOT_NULL(var);
     var->AllocateTo(VariableLocation::CONTEXT, slot_index);
   }
+
+  // Unitialized .static_home_object variable might be introduced to the
+  // class scope if the static member initializer function contains super
+  // property access expressions. Since the variable is not going to be
+  // resolved as a part of the initializer function scope resolution, resolve
+  // it here manually.
+  if (!unresolved_list_.is_empty()) {
+    for (VariableProxy* proxy : unresolved_list_) {
+      DCHECK(AstRawString::Equal(
+          proxy->raw_name(),
+          ast_value_factory->dot_static_home_object_string()));
+      ResolveVariable(proxy);
+    }
+  }
+
   scope_info_ = scope_info;
 }
 
