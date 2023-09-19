@@ -50,6 +50,24 @@
       "message": "I think it\u0027s more useful to split the define logic out here. Splitting the SetNamedIC out, as you can see, does not reduce the number of branches we need to place in `StoreIC::Store`, which was the goal of the TODO.",
       "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82958a4_a0582451",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-09-19T08:19:18Z",
+      "side": 1,
+      "message": "Thanks for the explanation.\nAs you said, the main idea of these TODOs is to create some specific ICs (DefineNamedOwn \u0026 SetNamedIC) to handle corresponding cases, and thus reduce mixed code paths in the general method `StoreIC::Store`. This patch defines `SetNamedIC` and make it go through `SetNamedIC::Store` for such cases. However, `DefineNamedOwnIC` still get mixed in `StoreIC::Store`, which make it looks not very useful. \nActually, to make itself small, this CL only focuses on `SetNamedIC` and is the first part of the whole change to be made. The second part will focus on `DefineNamedOwnIC` and remove the unnecessary branches inside `StoreIC::Store`.\nIf we prefer to finish it with just one CL, `DefineNamedOwnIC` can also be handled.",
+      "parentUuid": "46cddbeb_3e84978c",
+      "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
