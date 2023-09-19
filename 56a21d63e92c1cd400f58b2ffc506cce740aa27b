@@ -16,6 +16,46 @@
       "message": "Shu, I managed to add the new failed tests to the best of my knowledge. I am not sure if I found the right bug for the two following tests. I found the bug following the mentioned harmony flag in the tests. I appreciate it if you double check it:\n\n```\n\u0027built-ins/ArrayBuffer/prototype/resize/name\u0027: [FAIL],\n\u0027built-ins/SharedArrayBuffer/prototype/grow/name\u0027: [FAIL],\n```",
       "revId": "56a21d63e92c1cd400f58b2ffc506cce740aa27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b2f669_2cccde80",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-19T23:09:49Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/v8/issues/detail?id\u003d11111 is the right issue.",
+      "range": {
+        "startLine": 2212,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 57
+      },
+      "revId": "56a21d63e92c1cd400f58b2ffc506cce740aa27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c7e58f_f1746a24",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-19T23:09:49Z",
+      "side": 1,
+      "message": "We shouldn\u0027t skip these without understanding why first. Could you file an issue for investigating why these are failing?",
+      "revId": "56a21d63e92c1cd400f58b2ffc506cce740aa27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
