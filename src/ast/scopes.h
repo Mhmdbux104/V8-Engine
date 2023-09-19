@@ -1493,7 +1493,8 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   void FinalizeReparsedClassScope(Isolate* isolate,
                                   MaybeHandle<ScopeInfo> maybe_class_scope_info,
                                   AstValueFactory* ast_value_factory,
-                                  bool needs_allocation_fixup);
+                                  bool needs_allocation_fixup,
+                                  FunctionKind initializer_kind);
 #ifdef DEBUG
   bool is_reparsed_class_scope() const { return is_reparsed_class_scope_; }
 #endif

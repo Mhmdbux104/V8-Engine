@@ -2807,7 +2807,8 @@ bool IsComplementaryAccessorPair(VariableMode a, VariableMode b) {
 
 void ClassScope::FinalizeReparsedClassScope(
     Isolate* isolate, MaybeHandle<ScopeInfo> maybe_class_scope_info,
-    AstValueFactory* ast_value_factory, bool needs_allocation_fixup) {
+    AstValueFactory* ast_value_factory, bool needs_allocation_fixup,
+    FunctionKind initializer_kind) {
   // Set this bit so that DeclarationScope::Analyze recognizes
   // the reparsed instance member initializer scope.
 #ifdef DEBUG
@@ -2815,6 +2816,8 @@ void ClassScope::FinalizeReparsedClassScope(
 #endif
 
   if (!needs_allocation_fixup) {
+    // If fixup is not necessary then the class scope is optimized away.
+    scope_info_ = isolate->factory()->empty_scope_info();
     return;
   }
 
@@ -2840,6 +2843,31 @@ void ClassScope::FinalizeReparsedClassScope(
     DCHECK_NOT_NULL(var);
     var->AllocateTo(VariableLocation::CONTEXT, slot_index);
   }
+
+  // Unitialized .static_home_object variable might be introduced to the
+  // class scope but it will not be resolved as a part of the static initializer
+  // function scope resolution even if the function contains super property
+  // access expression. So, if the function is marked as used resolve it here
+  // manually.
+  if (!unresolved_list_.is_empty() &&
+      initializer_kind == FunctionKind::kClassStaticInitializerFunction) {
+    const AstRawString* dot_static_home_object =
+        ast_value_factory->dot_static_home_object_string();
+    Variable* var = LookupLocal(dot_static_home_object);
+    // Quick-check if the variable is in the class scope.
+    if (var && var->is_used()) {
+      uint32_t dot_static_home_object_hash = dot_static_home_object->Hash();
+      // Find the variable in the unresolved variables list and resolve it.
+      for (VariableProxy* proxy : unresolved_list_) {
+        if (proxy->raw_name()->Hash() == dot_static_home_object_hash &&
+            AstRawString::Equal(proxy->raw_name(), dot_static_home_object)) {
+          ResolveVariable(proxy);
+          break;
+        }
+      }
+    }
+  }
+
   scope_info_ = scope_info;
 }
 
