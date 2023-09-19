@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac6f2e4_7e813114",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-19T12:24:26Z",
+      "side": 1,
+      "message": "FYI about the revert, I found two issues:\n- A very minor bug in the CL with a trivial fix\n- An older and more serious issue which was only uncovered by this CL: the AllocateInYoungGeneration runtime function can be called from wasm without switching to the central stack. This is because the AllocateInYoungGeneration builtin is shared by wasm and JS, so it is not in the list of wasm runtime functions, and does not use the special stack-switching CEntry variant.\n\nI will fix this in a separate CL. My plan is to duplicate the IR operator, the builtin and the runtime function to create a wasm-only variant of them, so that we can use the special CEntry stub without affecting JS.",
+      "revId": "9d9f49d2018c6e268fb4c5a484f6de26ba251b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
