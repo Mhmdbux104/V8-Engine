@@ -171,7 +171,8 @@ void WeakCell::Nullify(Isolate* isolate,
   // only called for WeakCells which haven't been unregistered yet, so they will
   // be in the active_cells list. (The caller must guard against calling this
   // for unregistered WeakCells by checking that the target is not undefined.)
-  DCHECK(Object::CanBeHeldWeakly(target()));
+  DCHECK(
+      Object::CanBeHeldWeakly(target(), Object::kDisallowSharedSpaceJSObjects));
   set_target(ReadOnlyRoots(isolate).undefined_value());
 
   Tagged<JSFinalizationRegistry> fr =
@@ -217,7 +218,9 @@ void WeakCell::RemoveFromFinalizationRegistryCells(Isolate* isolate) {
 
   // It's important to set_target to undefined here. This guards that we won't
   // call Nullify (which assumes that the WeakCell is in active_cells).
-  DCHECK(IsUndefined(target()) || Object::CanBeHeldWeakly(target()));
+  DCHECK(
+      IsUndefined(target()) ||
+      Object::CanBeHeldWeakly(target(), Object::kDisallowSharedSpaceJSObjects));
   set_target(ReadOnlyRoots(isolate).undefined_value());
 
   Tagged<JSFinalizationRegistry> fr =

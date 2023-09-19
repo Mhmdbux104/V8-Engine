@@ -538,9 +538,6 @@ class PromotedPageRecordMigratedSlotVisitor final
     if (value_chunk->InYoungGeneration()) {
       RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(
           host_chunk_, slot);
-    } else if (value_chunk->InWritableSharedSpace()) {
-      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(host_chunk_,
-                                                               slot);
     }
   }
 
@@ -650,10 +647,6 @@ bool ShouldUpdateRememberedSets(Heap* heap) {
   DCHECK_EQ(0, heap->new_lo_space()->Size());
   if (heap->new_space()->Size() > 0) {
     // Keep track of OLD_TO_NEW slots
-    return true;
-  }
-  if (heap->isolate()->has_shared_space()) {
-    // Keep track of OLD_TO_SHARED slots
     return true;
   }
   if (heap::ShouldZapGarbage()) {
@@ -851,18 +844,18 @@ V8_INLINE void Sweeper::CleanupRememberedSetEntriesForFreedMemory(
     RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
         page, free_start, free_end, SlotSet::KEEP_EMPTY_BUCKETS);
 
-    // While we only add old-to-old slots on live objects, we can still end up
-    // with old-to-old slots in free memory with e.g. right-trimming of objects.
+    // While we only add old-to-old and old-to-shared slots on live objects, we
+    // can still end up with old-to-old slots in free memory with e.g.
+    // right-trimming of objects.
     RememberedSet<OLD_TO_OLD>::RemoveRange(page, free_start, free_end,
                                            SlotSet::KEEP_EMPTY_BUCKETS);
+    RememberedSet<OLD_TO_SHARED>::RemoveRange(page, free_start, free_end,
+                                              SlotSet::KEEP_EMPTY_BUCKETS);
+
   } else {
     DCHECK_NULL(page->slot_set<OLD_TO_OLD>());
+    DCHECK_NULL(page->slot_set<OLD_TO_SHARED>());
   }
-
-  // Old-to-shared isn't reset after a full GC, so needs to be cleaned both
-  // during and after a full GC.
-  RememberedSet<OLD_TO_SHARED>::RemoveRange(page, free_start, free_end,
-                                            SlotSet::KEEP_EMPTY_BUCKETS);
 
   if (record_free_ranges) {
     free_ranges_map->insert(std::pair<uint32_t, uint32_t>(
@@ -892,7 +885,7 @@ void Sweeper::CleanupTypedSlotsInFreeMemory(
   // could create new slots but not in a free range.
   page->AssertNoTypedSlotsInFreeMemory<OLD_TO_NEW>(free_ranges_map);
   DCHECK_NULL(page->typed_slot_set<OLD_TO_OLD>());
-  page->ClearTypedSlotsInFreeMemory<OLD_TO_SHARED>(free_ranges_map);
+  DCHECK_NULL(page->typed_slot_set<OLD_TO_SHARED>());
 }
 
 void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(Page* page,
