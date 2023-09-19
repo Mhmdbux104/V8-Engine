@@ -39,6 +39,30 @@
       },
       "revId": "f1bda379d3e40247e4d57064fa962677c760e98d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0724acb_edf85f89",
+        "filename": "src/compiler/turboshaft/snapshot-table-opindex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-19T11:35:05Z",
+      "side": 1,
+      "message": "Yep, definitely agree that we want to keep snapshot-table.h generic :)",
+      "parentUuid": "1cbbfaf5_1434688c",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 42
+      },
+      "revId": "f1bda379d3e40247e4d57064fa962677c760e98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
