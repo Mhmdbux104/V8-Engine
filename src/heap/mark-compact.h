@@ -27,6 +27,24 @@ class LargePage;
 class MainMarkingVisitor;
 class RecordMigratedSlotVisitor;
 
+class ClientLivenessSnapshots {
+ private:
+  // TODO(syg): This data structure could be more packed.
+  std::vector<MarkingBitmap::CellSnapshot> markbits_;
+  std::vector<std::pair<MemoryChunk* const, size_t>> live_bytes_;
+#ifdef DEBUG
+  struct OtherCounters {
+    size_t external_backing_store_bytes[static_cast<int>(
+        ExternalBackingStoreType::kNumValues)] = {0};
+    size_t allocated_lab_size = 0;
+    size_t age_in_new_space = 0;
+  };
+  std::vector<std::pair<MemoryChunk* const, OtherCounters>> other_counters_;
+#endif  // DEBUG
+  friend class MarkCompactCollector;
+  friend class MemoryChunk;
+};
+
 // Collector for young and old generation.
 class MarkCompactCollector final {
  public:
@@ -105,6 +123,13 @@ class MarkCompactCollector final {
                                    HeapObjectSlot slot,
                                    Tagged<HeapObject> target);
 
+  V8_INLINE static void RecordInterHeapSlot(MemoryChunk* source_page,
+                                            HeapObjectSlot slot,
+                                            Tagged<HeapObject> target);
+
+  V8_INLINE static bool IsInterHeapSlot(BasicMemoryChunk* source,
+                                        BasicMemoryChunk* target);
+
   bool is_compacting() const { return compacting_; }
 
   V8_INLINE void AddTransitionArray(Tagged<TransitionArray> array);
@@ -161,6 +186,10 @@ class MarkCompactCollector final {
     return use_background_threads_in_cycle_;
   }
 
+  static bool IsObjectContainedInMarkingClosure(Tagged<HeapObject> obj,
+                                                Heap* heap,
+                                                bool should_mark_shared_heap);
+
   explicit MarkCompactCollector(Heap* heap);
   ~MarkCompactCollector();
 
@@ -178,6 +207,13 @@ class MarkCompactCollector final {
 
   // Free unmarked ArrayBufferExtensions.
   void SweepArrayBufferExtensions();
+
+  // During shared GC before all heaps are marked, snapshot the liveness
+  // (marking bitmaps and live bytes) of client heaps. This is equivalent to
+  // using a secondary marking bitmap during shared GC.
+  void SnapshotLivenessOfClientHeaps();
+  void SnapshotLivenessOfClientHeap(Isolate* client);
+  void RestoreLivenessOfClientHeaps();
 
   void MarkLiveObjects();
 
@@ -289,6 +325,8 @@ class MarkCompactCollector final {
   // The linked list of all encountered weak maps is destroyed.
   void ClearWeakCollections();
 
+  void ClearEphemeronRememberedSetInHeap(Heap* heap);
+
   // Goes through the list of encountered weak references and clears those with
   // dead values. If the value is a dead map and the parent map transitions to
   // the dead map via weak cell, then this function also clears the map
@@ -327,6 +365,8 @@ class MarkCompactCollector final {
 
   V8_INLINE bool ShouldMarkObject(Tagged<HeapObject>) const;
 
+  bool IsObjectContainedInMarkingClosure(Tagged<HeapObject> obj) const;
+
   void StartSweepNewSpace();
   void SweepLargeSpace(LargeObjectSpace* space);
 
@@ -336,13 +376,15 @@ class MarkCompactCollector final {
   base::Semaphore page_parallel_job_semaphore_{0};
 
 #ifdef DEBUG
-  enum CollectorState{IDLE,
-                      PREPARE_GC,
-                      MARK_LIVE_OBJECTS,
-                      SWEEP_SPACES,
-                      ENCODE_FORWARDING_ADDRESSES,
-                      UPDATE_POINTERS,
-                      RELOCATE_OBJECTS};
+  enum CollectorState {
+    IDLE,
+    PREPARE_GC,
+    MARK_LIVE_OBJECTS,
+    SWEEP_SPACES,
+    ENCODE_FORWARDING_ADDRESSES,
+    UPDATE_POINTERS,
+    RELOCATE_OBJECTS
+  };
 
   // The current stage of the collector.
   CollectorState state_;
@@ -382,6 +424,11 @@ class MarkCompactCollector final {
   std::vector<std::pair<Address, Page*>>
       aborted_evacuation_candidates_due_to_flags_;
   std::vector<LargePage*> promoted_large_pages_;
+
+  // During a shared GC all heaps are marked, and client heaps have their
+  // liveness snapshotted. This is equivalent to using a secondary marking
+  // bitmap during a shared GC.
+  ClientLivenessSnapshots client_liveness_snapshots_;
 
   MarkingState* const marking_state_;
   NonAtomicMarkingState* const non_atomic_marking_state_;

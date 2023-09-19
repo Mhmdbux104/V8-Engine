@@ -90,37 +90,6 @@ void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::Process(
   }
 }
 
-void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
-    CheckOldToNewSlotForSharedUntyped(MemoryChunk* chunk, Address slot_address,
-                                      MaybeObject object) {
-  Tagged<HeapObject> heap_object;
-  if (!object.GetHeapObject(&heap_object)) return;
-#ifdef THREAD_SANITIZER
-  BasicMemoryChunk::FromHeapObject(heap_object)->SynchronizedHeapLoad();
-#endif  // THREAD_SANITIZER
-  if (heap_object.InWritableSharedSpace()) {
-    RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk,
-                                                             slot_address);
-  }
-}
-
-void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
-    CheckOldToNewSlotForSharedTyped(MemoryChunk* chunk, SlotType slot_type,
-                                    Address slot_address,
-                                    MaybeObject new_target) {
-  Tagged<HeapObject> heap_object;
-  if (!new_target.GetHeapObject(&heap_object)) return;
-#ifdef THREAD_SANITIZER
-  BasicMemoryChunk::FromHeapObject(heap_object)->SynchronizedHeapLoad();
-#endif  // THREAD_SANITIZER
-  if (heap_object.InWritableSharedSpace()) {
-    const uintptr_t offset = slot_address - chunk->address();
-    DCHECK_LT(offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
-    RememberedSet<OLD_TO_SHARED>::InsertTyped(chunk, slot_type,
-                                              static_cast<uint32_t>(offset));
-  }
-}
-
 template <typename Visitor>
 void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
     MarkUntypedPointers(Visitor* visitor) {
@@ -138,7 +107,6 @@ void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
       } else {
         object = *slot;
       }
-      CheckOldToNewSlotForSharedUntyped(chunk_, slot.address(), object);
     }
     return result;
   };
@@ -177,8 +145,8 @@ void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
                            SlotType slot_type, Address slot_address) {
         return UpdateTypedSlotHelper::UpdateTypedSlot(
             heap(), slot_type, slot_address,
-            [this, visitor, record_old_to_shared_slots, slot_address,
-             slot_type](FullMaybeObjectSlot slot) {
+            [this, visitor,
+             record_old_to_shared_slots](FullMaybeObjectSlot slot) {
               SlotCallbackResult result = CheckAndMarkObject(visitor, slot);
               if (result == REMOVE_SLOT && record_old_to_shared_slots) {
                 MaybeObject object;
@@ -187,8 +155,6 @@ void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
                 } else {
                   object = *slot;
                 }
-                CheckOldToNewSlotForSharedTyped(chunk_, slot_type, slot_address,
-                                                object);
               }
               return result;
             });

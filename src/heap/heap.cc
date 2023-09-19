@@ -145,15 +145,15 @@ bool Heap_PageFlagsAreConsistent(Tagged<HeapObject> object) {
   return Heap::PageFlagsAreConsistent(object);
 }
 
-void Heap_CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
-                                                   Address slot,
-                                                   Tagged<HeapObject> value) {
-  Heap::CombinedGenerationalAndSharedBarrierSlow(object, slot, value);
+void Heap_GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
+                                  Tagged<HeapObject> value) {
+  Heap::GenerationalBarrierSlow(object, slot, value);
 }
 
-void Heap_CombinedGenerationalAndSharedEphemeronBarrierSlow(
-    Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value) {
-  Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(table, slot, value);
+void Heap_GenerationalEphemeronBarrierSlow(Tagged<EphemeronHashTable> table,
+                                           Address slot,
+                                           Tagged<HeapObject> value) {
+  Heap::GenerationalEphemeronBarrierSlow(table, slot, value);
 }
 
 void Heap_GenerationalBarrierForCodeSlow(Tagged<InstructionStream> host,
@@ -4788,8 +4788,8 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
   }
 }
 
-void Heap::IterateRootsIncludingClients(RootVisitor* v,
-                                        base::EnumSet<SkipRoot> options) {
+void Heap::IterateRootsContainedInThisHeapIncludingClients(
+    RootVisitor* v, base::EnumSet<SkipRoot> options) {
   IterateRoots(v, options, IterateRootsMode::kMainIsolate);
 
   if (isolate()->is_shared_space_isolate()) {
@@ -6914,51 +6914,31 @@ base::Optional<Tagged<Code>> Heap::TryFindCodeForInnerPointerForPrinting(
   return {};
 }
 
-void Heap::CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
-                                                    Address slot,
-                                                    Tagged<HeapObject> value) {
+void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
+                                   Tagged<HeapObject> value) {
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
   if (value_chunk->InYoungGeneration()) {
-    Heap::GenerationalBarrierSlow(object, slot, value);
-
-  } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!object->InWritableSharedSpace());
-    Heap::SharedHeapBarrierSlow(object, slot);
+    MemoryChunk* object_chunk = MemoryChunk::FromHeapObject(object);
+    if (LocalHeap::Current() == nullptr) {
+      RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(object_chunk,
+                                                                slot);
+    } else {
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(
+          object_chunk, slot);
+    }
   }
 }
 
-void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
-    Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value) {
+void Heap::GenerationalEphemeronBarrierSlow(Tagged<EphemeronHashTable> table,
+                                            Address slot,
+                                            Tagged<HeapObject> value) {
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
   if (value_chunk->InYoungGeneration()) {
     MemoryChunk* table_chunk = MemoryChunk::FromHeapObject(table);
     table_chunk->heap()->RecordEphemeronKeyWrite(table, slot);
-
-  } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!table->InWritableSharedSpace());
-    Heap::SharedHeapBarrierSlow(table, slot);
   }
-}
-
-void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
-                                   Tagged<HeapObject> value) {
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  if (LocalHeap::Current() == nullptr) {
-    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
-  } else {
-    RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(chunk,
-                                                                     slot);
-  }
-}
-
-void Heap::SharedHeapBarrierSlow(Tagged<HeapObject> object, Address slot) {
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  DCHECK(!chunk->InWritableSharedSpace());
-  RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
 }
 
 void Heap::RecordEphemeronKeyWrite(Tagged<EphemeronHashTable> table,
@@ -6977,7 +6957,7 @@ void Heap::EphemeronKeyWriteBarrierFromCode(Address raw_object,
 }
 
 enum RangeWriteBarrierMode {
-  kDoGenerationalOrShared = 1 << 0,
+  kDoGenerational = 1 << 0,
   kDoMarking = 1 << 1,
   kDoEvacuationSlotRecording = 1 << 2,
 };
@@ -6987,7 +6967,7 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
                                     Tagged<HeapObject> object, TSlot start_slot,
                                     TSlot end_slot) {
   // At least one of generational or marking write barrier should be requested.
-  static_assert(kModeMask & (kDoGenerationalOrShared | kDoMarking));
+  static_assert(kModeMask & (kDoGenerational | kDoMarking));
   // kDoEvacuationSlotRecording implies kDoMarking.
   static_assert(!(kModeMask & kDoEvacuationSlotRecording) ||
                 (kModeMask & kDoMarking));
@@ -7005,12 +6985,9 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
     Tagged<HeapObject> value_heap_object;
     if (!value.GetHeapObject(&value_heap_object)) continue;
 
-    if (kModeMask & kDoGenerationalOrShared) {
+    if (kModeMask & kDoGenerational) {
       if (Heap::InYoungGeneration(value_heap_object)) {
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
-            source_page, slot.address());
-      } else if (value_heap_object.InWritableSharedSpace()) {
-        RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
             source_page, slot.address());
       }
     }
@@ -7040,9 +7017,8 @@ void Heap::WriteBarrierForRange(Tagged<HeapObject> object, TSlot start_slot,
   MemoryChunk* source_page = MemoryChunk::FromHeapObject(object);
   base::Flags<RangeWriteBarrierMode> mode;
 
-  if (!source_page->InYoungGeneration() &&
-      !source_page->InWritableSharedSpace()) {
-    mode |= kDoGenerationalOrShared;
+  if (!source_page->InYoungGeneration()) {
+    mode |= kDoGenerational;
   }
 
   if (incremental_marking()->IsMarking()) {
@@ -7058,9 +7034,9 @@ void Heap::WriteBarrierForRange(Tagged<HeapObject> object, TSlot start_slot,
       return;
 
     // Generational only.
-    case kDoGenerationalOrShared:
-      return WriteBarrierForRangeImpl<kDoGenerationalOrShared>(
-          source_page, object, start_slot, end_slot);
+    case kDoGenerational:
+      return WriteBarrierForRangeImpl<kDoGenerational>(source_page, object,
+                                                       start_slot, end_slot);
     // Marking, no evacuation slot recording.
     case kDoMarking:
       return WriteBarrierForRangeImpl<kDoMarking>(source_page, object,
@@ -7071,13 +7047,13 @@ void Heap::WriteBarrierForRange(Tagged<HeapObject> object, TSlot start_slot,
           source_page, object, start_slot, end_slot);
 
     // Generational and marking, no evacuation slot recording.
-    case kDoGenerationalOrShared | kDoMarking:
-      return WriteBarrierForRangeImpl<kDoGenerationalOrShared | kDoMarking>(
+    case kDoGenerational | kDoMarking:
+      return WriteBarrierForRangeImpl<kDoGenerational | kDoMarking>(
           source_page, object, start_slot, end_slot);
 
     // Generational and marking with evacuation slot recording.
-    case kDoGenerationalOrShared | kDoMarking | kDoEvacuationSlotRecording:
-      return WriteBarrierForRangeImpl<kDoGenerationalOrShared | kDoMarking |
+    case kDoGenerational | kDoMarking | kDoEvacuationSlotRecording:
+      return WriteBarrierForRangeImpl<kDoGenerational | kDoMarking |
                                       kDoEvacuationSlotRecording>(
           source_page, object, start_slot, end_slot);
 

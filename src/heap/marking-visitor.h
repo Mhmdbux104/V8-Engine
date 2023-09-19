@@ -31,6 +31,7 @@ struct EphemeronMarking {
 //
 // Derived classes are expected to provide the following methods:
 // - CanUpdateValuesInHeap
+// - IsInClientHeapDuringSharedMarking
 // - AddStrongReferenceForReferenceSummarizer
 // - AddWeakReferenceForReferenceSummarizer
 // - TryMark
@@ -155,7 +156,7 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
   bool ShouldMarkObject(Tagged<HeapObject> object) const {
     if (object.InReadOnlySpace()) return false;
     if (should_mark_shared_heap_) return true;
-    return !object.InAnySharedSpace();
+    return !object.InWritableSharedSpace();
   }
 
   // Marks the object grey and pushes it on the marking work list.
@@ -258,7 +259,12 @@ class FullMarkingVisitorBase : public MarkingVisitorBase<ConcreteVisitor> {
   V8_INLINE void AddWeakReferenceForReferenceSummarizer(
       Tagged<HeapObject> host, Tagged<HeapObject> obj) {}
 
-  constexpr bool CanUpdateValuesInHeap() { return true; }
+  constexpr bool CanUpdateValuesInHeap(Heap* heap) const {
+    return heap == MarkingVisitorBase<ConcreteVisitor>::heap_;
+  }
+
+  V8_INLINE constexpr bool IsInClientHeapDuringSharedMarking(
+      Tagged<HeapObject> object) const;
 
   bool TryMark(Tagged<HeapObject> obj) {
     return MarkBit::From(obj).Set<AccessMode::ATOMIC>();

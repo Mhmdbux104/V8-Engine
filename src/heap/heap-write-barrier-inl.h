@@ -26,9 +26,10 @@ namespace internal {
 
 // Defined in heap.cc.
 V8_EXPORT_PRIVATE bool Heap_PageFlagsAreConsistent(Tagged<HeapObject> object);
-V8_EXPORT_PRIVATE void Heap_CombinedGenerationalAndSharedBarrierSlow(
-    Tagged<HeapObject> object, Address slot, Tagged<HeapObject> value);
-V8_EXPORT_PRIVATE void Heap_CombinedGenerationalAndSharedEphemeronBarrierSlow(
+V8_EXPORT_PRIVATE void Heap_GenerationalBarrierSlow(Tagged<HeapObject> object,
+                                                    Address slot,
+                                                    Tagged<HeapObject> value);
+V8_EXPORT_PRIVATE void Heap_GenerationalEphemeronBarrierSlow(
     Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value);
 
 V8_EXPORT_PRIVATE void Heap_GenerationalBarrierForCodeSlow(
@@ -112,13 +113,12 @@ inline void CombinedWriteBarrierInternal(Tagged<HeapObject> host,
       heap_internals::MemoryChunk::FromHeapObject(value);
 
   const bool pointers_from_here_are_interesting =
-      !host_chunk->IsYoungOrSharedChunk();
+      !host_chunk->InYoungGeneration();
   const bool is_marking = host_chunk->IsMarking();
 
-  if (pointers_from_here_are_interesting &&
-      value_chunk->IsYoungOrSharedChunk()) {
+  if (pointers_from_here_are_interesting && value_chunk->InYoungGeneration()) {
     // Generational or shared heap write barrier (old-to-new or old-to-shared).
-    Heap_CombinedGenerationalAndSharedBarrierSlow(host, slot.address(), value);
+    Heap_GenerationalBarrierSlow(host, slot.address(), value);
   }
 
   // Marking barrier: mark value & record slots when marking is on.
@@ -159,7 +159,6 @@ inline void WriteBarrierForCode(Tagged<InstructionStream> host,
 
   DCHECK_EQ(mode, UPDATE_WRITE_BARRIER);
   GenerationalBarrierForCode(host, rinfo, value);
-  WriteBarrier::Shared(host, rinfo, value);
   WriteBarrier::Marking(host, rinfo, value);
 }
 
@@ -207,13 +206,12 @@ inline void CombinedEphemeronWriteBarrier(Tagged<EphemeronHashTable> host,
       heap_internals::MemoryChunk::FromHeapObject(heap_object_value);
 
   const bool pointers_from_here_are_interesting =
-      !host_chunk->IsYoungOrSharedChunk();
+      !host_chunk->InYoungGeneration();
   const bool is_marking = host_chunk->IsMarking();
 
-  if (pointers_from_here_are_interesting &&
-      value_chunk->IsYoungOrSharedChunk()) {
-    Heap_CombinedGenerationalAndSharedEphemeronBarrierSlow(host, slot.address(),
-                                                           heap_object_value);
+  if (pointers_from_here_are_interesting && value_chunk->InYoungGeneration()) {
+    Heap_GenerationalEphemeronBarrierSlow(host, slot.address(),
+                                          heap_object_value);
   }
 
   // Marking barrier: mark value & record slots when marking is on.
@@ -331,17 +329,6 @@ void WriteBarrier::Marking(Tagged<InstructionStream> host,
                            RelocInfo* reloc_info, Tagged<HeapObject> value) {
   if (!IsMarking(host)) return;
   MarkingSlow(host, reloc_info, value);
-}
-
-void WriteBarrier::Shared(Tagged<InstructionStream> host, RelocInfo* reloc_info,
-                          Tagged<HeapObject> value) {
-  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
-
-  heap_internals::MemoryChunk* value_chunk =
-      heap_internals::MemoryChunk::FromHeapObject(value);
-  if (!value_chunk->InWritableSharedSpace()) return;
-
-  SharedSlow(host, reloc_info, value);
 }
 
 void WriteBarrier::Marking(Tagged<JSArrayBuffer> host,
