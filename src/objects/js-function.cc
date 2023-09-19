@@ -9,6 +9,7 @@
 #include "src/codegen/compiler.h"
 #include "src/common/globals.h"
 #include "src/diagnostics/code-tracer.h"
+#include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
 #include "src/execution/tiering-manager.h"
 #include "src/heap/heap-inl.h"
@@ -600,6 +601,19 @@ void JSFunction::CreateAndAttachFeedbackVector(
 
   DCHECK_EQ(v8_flags.log_function_events,
             feedback_vector->log_next_execution());
+
+  // Additionally, detect activations of this function on the stack, and update
+  // the feedback vector.
+  // TODO(victorgomes): I am not sure if JavaScriptStackFrameIterator iterates
+  // through inlined optimized functions. This is not needed here.
+  JavaScriptStackFrameIterator it(isolate);
+  while (!it.done()) {
+    if (it.frame()->is_interpreted() && it.frame()->function() == *function) {
+      static_cast<UnoptimizedFrame*>(it.frame())
+          ->SetFeedbackVector(*feedback_vector);
+    }
+    it.Advance();
+  }
 }
 
 // static
