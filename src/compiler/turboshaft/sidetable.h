@@ -84,6 +84,10 @@ class FixedSidetable {
   FixedSidetable(size_t size, const T& default_value, Zone* zone)
       : table_(size, default_value, zone) {}
 
+  template <class V = T, typename = typename std::enable_if_t<
+                             std::is_default_constructible_v<V>>>
+  FixedSidetable(size_t size, Zone* zone) : table_(size, T{}, zone) {}
+
   T& operator[](Key op) {
     DCHECK_LT(op.id(), table_.size());
     return table_[op.id()];
