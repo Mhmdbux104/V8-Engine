@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a625ec32_5a637aac",
+        "filename": "test/mjsunit/huge-typedarrays.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-19T15:43:11Z",
+      "side": 1,
+      "message": "nit: missing spaces around operator",
+      "range": {
+        "startLine": 186,
+        "startChar": 26,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "09e5b5a2336523e0edf063d74a4c7896f50ac45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3904d119_8a0b4ab7",
+        "filename": "test/mjsunit/huge-typedarrays.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-19T15:43:11Z",
+      "side": 1,
+      "message": "nit: out-of-place comment, we aren\u0027t iterating in this test",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 12
+      },
+      "revId": "09e5b5a2336523e0edf063d74a4c7896f50ac45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
