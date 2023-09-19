@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad785646_a30696fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-19T11:20:52Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m going to need this snapshot table for the wasm gc type reducer.",
+      "revId": "f1bda379d3e40247e4d57064fa962677c760e98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbbfaf5_1434688c",
+        "filename": "src/compiler/turboshaft/snapshot-table-opindex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-19T11:20:52Z",
+      "side": 1,
+      "message": "This is the main reason for not putting it directly into `snapshot-table.h`. The snapshot table is used by maglev as well and we really don\u0027t want to pollute that with the `OpIndex` plus the surprisingly large list of additional headers included there (for the `V\u003c...\u003e` support).",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 42
+      },
+      "revId": "f1bda379d3e40247e4d57064fa962677c760e98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
