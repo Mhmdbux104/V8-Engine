@@ -1038,14 +1038,20 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ LoadTaggedField(feedback_vector,
                      FieldOperand(feedback_cell, FeedbackCell::kValueOffset));
 
-  Label push_stack_frame;
+  Label check_tiering_state;
   // Check if feedback vector is valid. If valid, check for optimized code
-  // and update invocation count. Otherwise, setup the stack frame.
+  // and update invocation count.
   __ IsObjectType(feedback_vector, FEEDBACK_VECTOR_TYPE, rcx);
-  __ j(not_equal, &push_stack_frame);
+  __ j(equal, &check_tiering_state, Label::kNear);
 
-  // Check the tiering state.
+  Label push_stack_frame;
+  // Otherwise, FBV is undefined and we setup the stack frame.
+  __ LoadRoot(feedback_vector, RootIndex::kUndefinedValue);
+  __ jmp(&push_stack_frame, Label::kNear);
+
   Label flags_need_processing;
+  // Check the tiering state.
+  __ bind(&check_tiering_state);
   __ CheckFeedbackVectorFlagsAndJumpIfNeedsProcessing(
       feedback_vector, CodeKind::INTERPRETED_FUNCTION, &flags_need_processing);
 
@@ -1080,6 +1086,9 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ Push(kInterpreterBytecodeArrayRegister);
   __ SmiTag(rcx, kInterpreterBytecodeOffsetRegister);
   __ Push(rcx);
+
+  // Push feedback vector.
+  __ Push(feedback_vector);
 
   // Allocate the local and temporary register file on the stack.
   Label stack_overflow;
@@ -1772,6 +1781,8 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
 
       // Baseline code frames store the feedback vector where interpreter would
       // store the bytecode offset.
+      // TODO(victorgomes): The first push should actually be a free slot.
+      __ Push(feedback_vector);
       __ Push(feedback_vector);
     }
 
