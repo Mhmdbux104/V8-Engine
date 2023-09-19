@@ -383,13 +383,6 @@ int PagedSpaceBase::CountTotalPages() const {
 void PagedSpaceBase::SetLinearAllocationArea(Address top, Address limit,
                                              Address end) {
   SetTopAndLimit(top, limit, end);
-  if (top != kNullAddress && top != limit) {
-    Page* page = Page::FromAllocationAreaAddress(top);
-    if ((identity() != NEW_SPACE) &&
-        heap()->incremental_marking()->black_allocation()) {
-      page->CreateBlackArea(top, limit);
-    }
-  }
 }
 
 void PagedSpaceBase::DecreaseLimit(Address new_limit) {
@@ -414,30 +407,6 @@ void PagedSpaceBase::DecreaseLimit(Address new_limit) {
       heap()->CreateFillerObjectAt(new_limit,
                                    static_cast<int>(old_max_limit - new_limit));
     }
-    if (heap()->incremental_marking()->black_allocation() &&
-        identity() != NEW_SPACE) {
-      Page::FromAllocationAreaAddress(new_limit)->DestroyBlackArea(new_limit,
-                                                                   old_limit);
-    }
-  }
-}
-
-void PagedSpaceBase::MarkLinearAllocationAreaBlack() {
-  DCHECK(heap()->incremental_marking()->black_allocation());
-  Address current_top = top();
-  Address current_limit = limit();
-  if (current_top != kNullAddress && current_top != current_limit) {
-    Page::FromAllocationAreaAddress(current_top)
-        ->CreateBlackArea(current_top, current_limit);
-  }
-}
-
-void PagedSpaceBase::UnmarkLinearAllocationArea() {
-  Address current_top = top();
-  Address current_limit = limit();
-  if (current_top != kNullAddress && current_top != current_limit) {
-    Page::FromAllocationAreaAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
   }
 }
 
@@ -477,12 +446,6 @@ void PagedSpaceBase::FreeLinearAllocationArea() {
   if (identity() == CODE_SPACE) {
     optional_scope.emplace(
         "FreeLinearAllocationArea writes to the page header.");
-  }
-
-  if (identity() != NEW_SPACE && current_top != current_limit &&
-      heap()->incremental_marking()->black_allocation()) {
-    Page::FromAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
   }
 
   SetTopAndLimit(kNullAddress, kNullAddress, kNullAddress);

@@ -1707,10 +1707,6 @@ class Heap final {
   // Free all shared LABs of main thread.
   void FreeMainThreadSharedLinearAllocationAreas();
 
-  // Enables/Disables black allocation in shared LABs.
-  void MarkSharedLinearAllocationAreasBlack();
-  void UnmarkSharedLinearAllocationAreas();
-
   // Performs garbage collection in a safepoint.
   void PerformGarbageCollection(GarbageCollector collector,
                                 GarbageCollectionReason gc_reason,
