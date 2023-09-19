@@ -1985,6 +1985,13 @@ class AsyncCompileJSToWasmWrapperJob final
     }
 
     TRACE_EVENT0("v8.wasm", "wasm.JSToWasmWrapperCompilation");
+    // TODO(ishell): remove #ifdef added as a workaround for crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+#error BOOM
+    // In case multi-cage pointer compression mode is enabled ensure that
+    // current thread's cage base values are properly initialized.
+    PtrComprCageAccessScope ptr_compr_cage_access_scope(isolate);
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
     while (true) {
       DCHECK_EQ(isolate, wrapper_unit->isolate());
       wrapper_unit->Execute();

@@ -13,6 +13,7 @@
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 #include "src/common/assert-scope.h"
+#include "src/common/ptr-compr.h"
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
 #include "src/handles/persistent-handles.h"
@@ -373,6 +374,11 @@ class V8_EXPORT_PRIVATE LocalHeap {
   std::unique_ptr<ConcurrentAllocator> trusted_space_allocator_;
 
   MarkingBarrier* saved_marking_barrier_ = nullptr;
+  // TODO(ishell): remove #ifdef added as a workaround for
+  // crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+  PtrComprCageAccessScope ptr_compr_cage_access_scope_;
+#endif
 
   friend class CollectionBarrier;
   friend class ConcurrentAllocator;

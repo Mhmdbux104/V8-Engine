@@ -51,7 +51,15 @@ class BackgroundCollectionInterruptTask : public CancelableTask {
 
  private:
   // v8::internal::CancelableTask overrides.
-  void RunInternal() override { heap_->CheckCollectionRequested(); }
+  void RunInternal() override {
+    // TODO(ishell): remove #ifdef added as a workaround for crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+    // In case multi-cage pointer compression mode is enabled ensure that
+    // current thread's cage base values are properly initialized.
+    PtrComprCageAccessScope ptr_compr_cage_access_scope(heap_->isolate());
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+    heap_->CheckCollectionRequested();
+  }
 
   Heap* heap_;
 };
