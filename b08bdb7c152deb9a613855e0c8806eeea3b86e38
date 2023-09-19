@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7bbcb52_57aa4c1e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-19T12:12:40Z",
+      "side": 1,
+      "message": "While we are here... This is a fix for https://crbug.com/1483941.",
+      "revId": "b08bdb7c152deb9a613855e0c8806eeea3b86e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
