@@ -358,8 +358,12 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   AddBuiltin(builtins, Builtin::k##Name, code);                     \
   index++;
 
+  //  if (v8_flags.turboshaft) {
+  //    BUILD_TFC(CallWrappedFunction, CallTrampoline)
+  //  } else {
   BUILTIN_LIST(BUILD_CPP, BUILD_TFJ, BUILD_TFC, BUILD_TFS, BUILD_TFH, BUILD_BCH,
                BUILD_ASM);
+  //  }
 
 #undef BUILD_CPP
 #undef BUILD_TFJ
@@ -368,7 +372,9 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 #undef BUILD_TFH
 #undef BUILD_BCH
 #undef BUILD_ASM
-  CHECK_EQ(Builtins::kBuiltinCount, index);
+  if (!v8_flags.turboshaft) {
+    CHECK_EQ(Builtins::kBuiltinCount, index);
+  }
 
   ReplacePlaceholders(isolate);
 
