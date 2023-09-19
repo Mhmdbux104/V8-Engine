@@ -123,9 +123,9 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '147f65333c38ddd1ebf554e89965c243c8ce50b3',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '70708039787c1f115888504a37cd8de7aeb59e66',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '03b8d3cbcbd60a0d2a3a662ebda7fc070a0bc663',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '7d64f08b6b85ba27dccb516c2ff1e89e21bb8b60',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'a567506e78c95d3e7fc98263ce2dc1c7444a8b3a',
   'buildtools/linux64': {
     'packages': [
       {
@@ -218,14 +218,14 @@ deps = {
     'packages': [
       {
         'package': 'chromium/third_party/android_toolchain/android_toolchain',
-        'version': 'R_8suM8m0oHbZ1awdxGXvKEFpAOETscbfZxkkMthyk8C',
+        'version': '3vHltFqfgIw8wZ38ggGM9c7Eyw_AHZnwCgFIVtc9gngC',
       },
     ],
     'condition': 'checkout_android',
     'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '1eb44db04a81984ee2818b3b91479bab01babbbf',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '693c3fa3c2b617718dbbe1abd2ef0fc0910380b6',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -239,7 +239,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'f2e3352a0ecc9eef5cf42c620d02a3a5bea9c4dd',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '36bd52621f67a2ec560fa0e0e4ae892be28cc033',
   'third_party/fuchsia-gn-sdk': {
     'url': Var('chromium_url') + '/chromium/src/third_party/fuchsia-gn-sdk.git' + '@' + 'd1e0ff4350f77c7f6b246ff62c232318a73c8176',
     'condition': 'checkout_fuchsia',
@@ -276,7 +276,7 @@ deps = {
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/libc++/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '55030e041c650ced5c392ccc8b2749c4996e8f90',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '7cee6b00d34adc4da2ff2a4d373e44fc27a9a223',
   'third_party/libc++abi/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + 'f6a17c88dd9cb8e433f0181f747e2b49014485af',
   'third_party/libunwind/src':
