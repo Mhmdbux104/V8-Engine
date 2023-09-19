@@ -68,6 +68,24 @@
       "parentUuid": "46cddbeb_3e84978c",
       "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6410bdef_ce5e5f76",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-09-19T18:01:15Z",
+      "side": 1,
+      "message": "Yes, I think it would be clearer to handle `DefineNamedOwnIC` here, if only `SetNamedIC` is split out the overall complexity is increased because of the duplication (some of the duplication seem unnecessary too, for example I don\u0027t think private names can go through `SetNamedIC`).",
+      "parentUuid": "e82958a4_a0582451",
+      "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
