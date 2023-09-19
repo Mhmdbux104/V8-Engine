@@ -1084,7 +1084,7 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
 
 FunctionLiteral* Parser::ParseClassForMemberInitialization(
     Isolate* isolate, MaybeHandle<ScopeInfo> maybe_class_scope_info,
-    FunctionKind initalizer_kind, int initializer_pos, int initializer_id,
+    FunctionKind initializer_kind, int initializer_pos, int initializer_id,
     int initializer_end_pos, const AstRawString* class_name) {
   // When the function is a class members initializer function, we record the
   // source range of the entire class body as its positions in its SFI, so at
@@ -1146,10 +1146,10 @@ FunctionLiteral* Parser::ParseClassForMemberInitialization(
   if (has_error()) return nullptr;
 
   DCHECK(expr->IsClassLiteral());
-  DCHECK(IsClassMembersInitializerFunction(initalizer_kind));
+  DCHECK(IsClassMembersInitializerFunction(initializer_kind));
   ClassLiteral* literal = expr->AsClassLiteral();
   FunctionLiteral* initializer =
-      initalizer_kind == FunctionKind::kClassMembersInitializerFunction
+      initializer_kind == FunctionKind::kClassMembersInitializerFunction
           ? literal->instance_members_initializer_function()
           : literal->static_initializer();
 
@@ -1169,12 +1169,12 @@ FunctionLiteral* Parser::ParseClassForMemberInitialization(
           initializer_end_pos;
 
   ClassScope* reparsed_scope = literal->scope();
-  reparsed_scope->FinalizeReparsedClassScope(isolate, maybe_class_scope_info,
-                                             ast_value_factory(),
-                                             needs_allocation_fixup);
+  reparsed_scope->FinalizeReparsedClassScope(
+      isolate, maybe_class_scope_info, ast_value_factory(),
+      needs_allocation_fixup, initializer_kind);
   original_scope_ = reparsed_scope;
 
-  DCHECK_EQ(initializer->kind(), initalizer_kind);
+  DCHECK_EQ(initializer->kind(), initializer_kind);
   DCHECK_EQ(initializer->function_literal_id(), initializer_id);
   DCHECK_EQ(initializer->end_position(), initializer_end_pos);
 
