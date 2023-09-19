@@ -314,6 +314,8 @@ void GCTracer::StopInSafepoint(base::TimeTicks time) {
   current_.survived_young_object_size = heap_->SurvivedYoungObjectSize();
   current_.end_atomic_pause_time = time;
 
+  allocation_time_ = time;
+
   if (v8_flags.memory_balancer) {
     UpdateMemoryBalancerGCSpeed();
   }
