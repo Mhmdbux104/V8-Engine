@@ -68,7 +68,7 @@ void EvacuationVerifier::VisitEmbeddedPointer(Tagged<InstructionStream> host,
 }
 
 void EvacuationVerifier::VerifyRoots() {
-  heap_->IterateRootsIncludingClients(
+  heap_->IterateRootsContainedInThisHeapIncludingClients(
       this,
       base::EnumSet<SkipRoot>{SkipRoot::kWeak, SkipRoot::kConservativeStack});
 }

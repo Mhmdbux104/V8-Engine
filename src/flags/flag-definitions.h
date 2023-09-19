@@ -919,7 +919,8 @@ DEFINE_BOOL(trace_baseline_concurrent_compilation, false,
 #define FLAG FLAG_FULL
 
 // Internalize into a shared string table in the shared isolate
-DEFINE_BOOL(shared_string_table, false, "internalize strings into shared table")
+DEFINE_EXPERIMENTAL_FEATURE(shared_string_table,
+                            "internalize strings into shared table")
 DEFINE_IMPLICATION(harmony_struct, shared_string_table)
 DEFINE_EXPERIMENTAL_FEATURE(
     always_use_string_forwarding_table,

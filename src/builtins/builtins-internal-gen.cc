@@ -262,7 +262,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Branch(IsMarking(), &marking_is_on, &marking_is_off);
 
     BIND(&marking_is_off);
-    GenerationalOrSharedBarrierSlow(slot, &next, fp_mode);
+    GenerationalBarrierSlow(slot, &next, fp_mode);
 
     BIND(&marking_is_on);
     WriteBarrierDuringMarking(slot, &next, fp_mode);
@@ -299,45 +299,23 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     BIND(&next);
   }
 
-  void GenerationalOrSharedBarrierSlow(TNode<IntPtrT> slot, Label* next,
-                                       SaveFPRegsMode fp_mode) {
+  void GenerationalBarrierSlow(TNode<IntPtrT> slot, Label* next,
+                               SaveFPRegsMode fp_mode) {
     // When incremental marking is not on, the fast and out-of-line fast path of
     // the write barrier already checked whether we need to run the generational
-    // or shared barrier slow path.
-    Label generational_barrier(this), shared_barrier(this);
+    // barrier slow path.
+    Label generational_barrier(this);
 
     TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
 
-    InYoungGeneration(value, &generational_barrier, &shared_barrier);
+    InYoungGeneration(value, &generational_barrier, next);
 
     BIND(&generational_barrier);
     CSA_DCHECK(this,
                IsPageFlagSet(value, MemoryChunk::kIsInYoungGenerationMask));
-    GenerationalBarrierSlow(slot, next, fp_mode);
-
-    BIND(&shared_barrier);
-    CSA_DCHECK(this, IsPageFlagSet(value, MemoryChunk::kInSharedHeap));
-    SharedBarrierSlow(slot, next, fp_mode);
-  }
-
-  void GenerationalBarrierSlow(TNode<IntPtrT> slot, Label* next,
-                               SaveFPRegsMode fp_mode) {
     TNode<IntPtrT> object = BitcastTaggedToWord(
         UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
     InsertIntoRememberedSet(object, slot, fp_mode);
-    Goto(next);
-  }
-
-  void SharedBarrierSlow(TNode<IntPtrT> slot, Label* next,
-                         SaveFPRegsMode fp_mode) {
-    TNode<ExternalReference> function = ExternalConstant(
-        ExternalReference::shared_barrier_from_code_function());
-    TNode<IntPtrT> object = BitcastTaggedToWord(
-        UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
-    CallCFunctionWithCallerSavedRegisters(
-        function, MachineTypeOf<Int32T>::value, fp_mode,
-        std::make_pair(MachineTypeOf<IntPtrT>::value, object),
-        std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
     Goto(next);
   }
 
@@ -347,19 +325,16 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     // and incremental marking write barrier.
     Label incremental_barrier(this);
 
-    GenerationalOrSharedBarrierDuringMarking(slot, &incremental_barrier,
-                                             fp_mode);
+    GenerationalBarrierDuringMarking(slot, &incremental_barrier, fp_mode);
 
     BIND(&incremental_barrier);
     IncrementalWriteBarrier(slot, fp_mode);
     Goto(next);
   }
 
-  void GenerationalOrSharedBarrierDuringMarking(TNode<IntPtrT> slot,
-                                                Label* next,
-                                                SaveFPRegsMode fp_mode) {
-    Label generational_barrier_check(this), shared_barrier_check(this),
-        shared_barrier_slow(this), generational_barrier_slow(this);
+  void GenerationalBarrierDuringMarking(TNode<IntPtrT> slot, Label* next,
+                                        SaveFPRegsMode fp_mode) {
+    Label generational_barrier_check(this), generational_barrier_slow(this);
 
     // During incremental marking we always reach this slow path, so we need to
     // check whether this is a old-to-new or old-to-shared reference.
@@ -371,18 +346,10 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     BIND(&generational_barrier_check);
 
     TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
-    InYoungGeneration(value, &generational_barrier_slow, &shared_barrier_check);
+    InYoungGeneration(value, &generational_barrier_slow, next);
 
     BIND(&generational_barrier_slow);
     GenerationalBarrierSlow(slot, next, fp_mode);
-
-    BIND(&shared_barrier_check);
-
-    InSharedHeap(value, &shared_barrier_slow, next);
-
-    BIND(&shared_barrier_slow);
-
-    SharedBarrierSlow(slot, next, fp_mode);
   }
 
   void InYoungGeneration(TNode<IntPtrT> object, Label* true_label,

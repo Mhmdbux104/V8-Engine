@@ -916,11 +916,6 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
     // In-place-internalizable strings are promoted into the shared heap when
     // sharing.
     CHECK(heap->SharedHeapContains(*one_byte_seq));
-
-    // Since the GC promoted that string into shared heap, it also needs to
-    // create an OLD_TO_SHARED slot.
-    CHECK(RememberedSet<OLD_TO_SHARED>::Contains(old_object_chunk,
-                                                 slot.address()));
   }
 }
 
@@ -967,11 +962,6 @@ UNINITIALIZED_TEST(PromotionMarkCompactNewToShared) {
     // In-place-internalizable strings are promoted into the shared heap when
     // sharing.
     CHECK(heap->SharedHeapContains(*one_byte_seq));
-
-    // Since the GC promoted that string into shared heap, it also needs to
-    // create an OLD_TO_SHARED slot.
-    CHECK(RememberedSet<OLD_TO_SHARED>::Contains(old_object_chunk,
-                                                 slot.address()));
   }
 }
 
@@ -1031,11 +1021,6 @@ UNINITIALIZED_TEST(PromotionMarkCompactOldToShared) {
     // In-place-internalizable strings are promoted into the shared heap when
     // sharing.
     CHECK(heap->SharedHeapContains(*one_byte_seq));
-
-    // Since the GC promoted that string into shared heap, it also needs to
-    // create an OLD_TO_SHARED slot.
-    CHECK(RememberedSet<OLD_TO_SHARED>::Contains(old_object_chunk,
-                                                 slot.address()));
   }
 }
 
@@ -1082,12 +1067,6 @@ UNINITIALIZED_TEST(PagePromotionRecordingOldToShared) {
     // the same.
     CHECK(!Heap::InYoungGeneration(*shared_string));
     CHECK_EQ(young_object_address, young_object->address());
-
-    // Since the GC promoted that string into shared heap, it also needs to
-    // create an OLD_TO_SHARED slot.
-    ObjectSlot slot = young_object->GetFirstElementAddress();
-    CHECK(RememberedSet<OLD_TO_SHARED>::Contains(
-        MemoryChunk::FromHeapObject(*young_object), slot.address()));
   }
 }
 
@@ -2111,12 +2090,6 @@ class ClientIsolateThreadForPagePromotions : public v8::base::Thread {
       CHECK(!Heap::InYoungGeneration(*young_object));
       CHECK(heap->Contains(*young_object));
       CHECK_EQ(young_object_address, young_object->address());
-
-      // Since the GC promoted that string into shared heap, it also needs to
-      // create an OLD_TO_SHARED slot.
-      ObjectSlot slot = young_object->GetFirstElementAddress();
-      CHECK(RememberedSet<OLD_TO_SHARED>::Contains(
-          MemoryChunk::FromHeapObject(*young_object), slot.address()));
     }
 
     client->Dispose();
@@ -2224,11 +2197,11 @@ UNINITIALIZED_TEST(
   thread.Join();
 }
 
-class ClientIsolateThreadForRetainingByRememberedSet : public v8::base::Thread {
+class ClientIsolateThreadForRetaining : public v8::base::Thread {
  public:
-  ClientIsolateThreadForRetainingByRememberedSet(
-      const char* name, MultiClientIsolateTest* test,
-      Persistent<v8::String>* weak_ref)
+  ClientIsolateThreadForRetaining(const char* name,
+                                  MultiClientIsolateTest* test,
+                                  Persistent<v8::String>* weak_ref)
       : v8::base::Thread(base::Thread::Options(name)),
         test_(test),
         weak_ref_(weak_ref) {}
@@ -2285,12 +2258,6 @@ class ClientIsolateThreadForRetainingByRememberedSet : public v8::base::Thread {
             i::V8::GetCurrentPlatform(), isolate(),
             v8::platform::MessageLoopBehavior::kWaitForWork);
       }
-
-      // Since the GC promoted that string into shared heap, it also needs to
-      // create an OLD_TO_SHARED slot.
-      ObjectSlot slot = young_object->GetFirstElementAddress();
-      CHECK(RememberedSet<OLD_TO_SHARED>::Contains(
-          MemoryChunk::FromHeapObject(*young_object), slot.address()));
     }
 
     client_isolate_->Dispose();
@@ -2361,8 +2328,7 @@ UNINITIALIZED_TEST(SharedObjectRetainedByClientRememberedSet) {
     dead_weak_ref.SetWeak();
   }
 
-  ClientIsolateThreadForRetainingByRememberedSet thread("worker", &test,
-                                                        &live_weak_ref);
+  ClientIsolateThreadForRetaining thread("worker", &test, &live_weak_ref);
   CHECK(thread.Start());
 
   // Wait for client isolate to allocate objects and start a GC.
@@ -2372,8 +2338,8 @@ UNINITIALIZED_TEST(SharedObjectRetainedByClientRememberedSet) {
         v8::platform::MessageLoopBehavior::kWaitForWork);
   }
 
-  // Do shared GC. The live weak ref should be kept alive via a OLD_TO_SHARED
-  // slot in the client isolate.
+  // Do shared GC. The live weak ref should be kept alive via marking of client
+  // heaps during shared GC.
   CHECK(!live_weak_ref.IsEmpty());
   CHECK(!dead_weak_ref.IsEmpty());
   heap::CollectSharedGarbage(i_isolate->heap());

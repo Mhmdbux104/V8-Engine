@@ -1219,6 +1219,40 @@ RUNTIME_FUNCTION(Runtime_TakeHeapSnapshot) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_SimulateIncrementalMarking) {
+  static constexpr auto kStepSize = v8::base::TimeDelta::FromMilliseconds(100);
+
+  ReadOnlyRoots roots(isolate);
+  if (!v8_flags.incremental_marking) return roots.undefined_value();
+
+  HandleScope scope(isolate);
+  bool force_completion = false;
+  if (args.length() >= 1) {
+    force_completion = Object::BooleanValue(*args.at(0), isolate);
+  }
+
+  Heap* heap = isolate->heap();
+  i::IncrementalMarking* marking = heap->incremental_marking();
+
+  if (heap->sweeping_in_progress()) {
+    IsolateSafepointScope scope(heap);
+    heap->EnsureSweepingCompleted(
+        Heap::SweepingForcedFinalizationMode::kV8Only);
+  }
+
+  if (marking->IsStopped()) {
+    heap->StartIncrementalMarking(i::GCFlag::kNoFlags,
+                                  i::GarbageCollectionReason::kTesting);
+  }
+  CHECK(marking->IsMajorMarking());
+  if (!force_completion) return roots.undefined_value();
+
+  while (!marking->IsMajorMarkingComplete()) {
+    marking->AdvanceForTesting(kStepSize);
+  }
+  return roots.undefined_value();
+}
+
 static void DebugPrintImpl(MaybeObject maybe_object, std::ostream& os) {
   if (maybe_object->IsCleared()) {
     os << "[weak cleared]";

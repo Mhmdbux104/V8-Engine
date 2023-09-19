@@ -70,14 +70,10 @@ class V8_EXPORT_PRIVATE WriteBarrier {
                              int number_of_own_descriptors);
   static inline void Marking(Tagged<HeapObject> host, IndirectPointerSlot slot);
 
-  static inline void Shared(Tagged<InstructionStream> host, RelocInfo*,
-                            Tagged<HeapObject> value);
-
   // It is invoked from generated code and has to take raw addresses.
   static int MarkingFromCode(Address raw_host, Address raw_slot);
   static int IndirectPointerMarkingFromCode(Address raw_host, Address raw_slot);
   static int SharedMarkingFromCode(Address raw_host, Address raw_slot);
-  static int SharedFromCode(Address raw_host, Address raw_slot);
 
   // Invoked from global handles where no host object is available.
   static inline void MarkingFromGlobalHandle(Tagged<Object> value);
@@ -118,9 +114,6 @@ class V8_EXPORT_PRIVATE WriteBarrier {
       Tagged<JSObject> host, void* value);
   static inline void GenerationalBarrierFromInternalFields(
       Tagged<JSObject> host, size_t argc, void** values);
-
-  static void SharedSlow(Tagged<InstructionStream> host, RelocInfo*,
-                         Tagged<HeapObject> value);
 
   friend class Heap;
 };
