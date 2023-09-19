@@ -98,6 +98,24 @@
       "parentUuid": "d2c7e58f_f1746a24",
       "revId": "56a21d63e92c1cd400f58b2ffc506cce740aa27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559bdf9f_ee627257",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-19T23:29:33Z",
+      "side": 1,
+      "message": "The comment is correct for the `detachArrayBuffer` tests because V8\u0027s harness for detaching ArrayBuffers is hooked in differently than what it tests. I\u0027m not sure why the verifyProperty harness should be failing though.",
+      "parentUuid": "bebbb870_db27ab62",
+      "revId": "56a21d63e92c1cd400f58b2ffc506cce740aa27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
