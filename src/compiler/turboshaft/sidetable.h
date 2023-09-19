@@ -74,7 +74,7 @@ class GrowingSidetable {
 };
 
 // A fixed-size sidetable mapping from `Key` to `T`.
-// Elements are default-initialized.
+// Elements are initialized with a provided {default_value}.
 template <class T, class Key = OpIndex>
 class FixedSidetable {
  public:
