@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c1ae900_0fbd06dd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-19T10:09:17Z",
+      "side": 1,
+      "message": "Let\u0027s leave a `TODO` or change that in a separate CL.\nThis CL is already high-risk in terms of merge conflicts, so let\u0027s not increase the surface of it to reduce the risk of reverts and/or confusion on merge conflict resolution.",
+      "parentUuid": "93b2b411_87a61e1d",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e6f26ba_193ee934",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 10
