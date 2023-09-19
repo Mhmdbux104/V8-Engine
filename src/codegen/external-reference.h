@@ -237,6 +237,10 @@ class StatsCounter;
   V(array_indexof_includes_smi_or_object,                                      \
     "array_indexof_includes_smi_or_object")                                    \
   V(array_indexof_includes_double, "array_indexof_includes_double")            \
+  V(array_indexof_includes_smi_or_object_smi_wrapped,                          \
+    "array_indexof_includes_smi_or_object_smi_wrapped")                        \
+  V(array_indexof_includes_double_smi_wrapped,                                 \
+    "array_indexof_includes_double_smi_wrapped")                               \
   V(has_unpaired_surrogate, "Utf16::HasUnpairedSurrogate")                     \
   V(replace_unpaired_surrogates, "Utf16::ReplaceUnpairedSurrogates")           \
   V(try_string_to_index_or_lookup_existing,                                    \
