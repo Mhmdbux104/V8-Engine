@@ -1627,4 +1627,13 @@ bool IsUnlikelySuccessor(const Block* block, const Block* successor,
   }
 }
 
+bool HasFrameStateInput(Opcode op) {
+  switch (op) {
+    case Opcode::kStackCheck:
+      return true;
+    default:
+      return false;
+  }
+}
+
 }  // namespace v8::internal::compiler::turboshaft

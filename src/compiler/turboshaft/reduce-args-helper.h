@@ -189,6 +189,10 @@ class CallWithReduceArgsHelper {
 
   OpIndex operator()(const OsrValueOp& op) { return callback_(op.index); }
 
+  OpIndex operator()(const StackCheckOp& op) {
+    return callback_(op.frame_state(), op.kind);
+  }
+
   OpIndex operator()(const StackPointerGreaterThanOp& op) {
     return callback_(op.stack_limit(), op.kind);
   }

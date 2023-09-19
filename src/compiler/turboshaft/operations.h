@@ -145,6 +145,11 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Switch)                                           \
   V(Deoptimize)
 
+// These operations should be lowering to Simplified or Machine operations
+// before or during SimplifiedLowering.
+#define TURBOSHAFT_JS_OPERATION_LIST(V) \
+  V(StackCheck)
+
 // These operations should be lowered to Machine operations during
 // MachineLoweringPhase.
 #define TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(V) \
@@ -258,6 +263,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   TURBOSHAFT_SIMD_OPERATION_LIST(V)                       \
   TURBOSHAFT_MACHINE_OPERATION_LIST(V)                    \
   TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(V)                 \
+  TURBOSHAFT_JS_OPERATION_LIST(V)                         \
   TURBOSHAFT_OTHER_OPERATION_LIST(V)
 
 #define TURBOSHAFT_OPERATION_LIST(V)            \
@@ -3027,6 +3033,28 @@ struct RetainOp : FixedArityOperationT<1, RetainOp> {
   void Validate(const Graph& graph) const {
   }
   auto options() const { return std::tuple{}; }
+};
+
+struct StackCheckOp : FixedArityOperationT<1, StackCheckOp> {
+  StackCheckKind kind;
+
+  // TODO(dmercadier): refine effects depending on StackCheckKind.
+  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return {};
+  }
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  OpIndex frame_state() const { return input(0); }
+
+  explicit StackCheckOp(OpIndex frame_state, StackCheckKind kind)
+      : Base(frame_state), kind(kind) {}
+
+  void Validate(const Graph&) const {}
+  auto options() const { return std::tuple{kind}; }
 };
 
 // We compare the stack pointer register with the given limit and a
@@ -7296,6 +7324,8 @@ inline base::Vector<const MaybeRegisterRepresentation> Operation::inputs_rep(
 
 bool IsUnlikelySuccessor(const Block* block, const Block* successor,
                          const Graph& graph);
+
+bool HasFrameStateInput(Opcode op);
 
 #undef FIELD
 

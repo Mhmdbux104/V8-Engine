@@ -872,6 +872,10 @@ class GraphVisitor {
   OpIndex AssembleOutputGraphOsrValue(const OsrValueOp& op) {
     return assembler().ReduceOsrValue(op.index);
   }
+  OpIndex AssembleOutputGraphStackCheck(const StackCheckOp& op) {
+    return assembler().ReduceStackCheck(MapToNewGraph(op.frame_state()),
+                                        op.kind);
+  }
   OpIndex AssembleOutputGraphStackPointerGreaterThan(
       const StackPointerGreaterThanOp& op) {
     return assembler().ReduceStackPointerGreaterThan(

@@ -240,6 +240,7 @@ class TypeInferenceAnalysis {
         case Opcode::kDecodeExternalPointer:
         case Opcode::kParameter:
         case Opcode::kOsrValue:
+        case Opcode::kStackCheck:
         case Opcode::kStackPointerGreaterThan:
         case Opcode::kStackSlot:
         case Opcode::kFrameConstant:
