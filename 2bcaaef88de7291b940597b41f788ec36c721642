@@ -35,6 +35,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff2763e_a09908b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "Very nice, thanks a lot for doing this big refactoring!\n\nI left a number of comments, feel free to leave TODOs where appropriate, so we can get this landed soon.\nI\u0027ll take another look at the next PS when it\u0027s ready.",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d261e73f_edb663b8",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "The `Builtin` type uses `int32_t`. Let\u0027s do the same here, and assert that they don\u0027t diverge:\n`static_assert(std::is_same_v\u003cstd::underlying_type_t\u003cBuiltin\u003e, std::underlying_type_t\u003cTrapId\u003e\u003e);`",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da035cbd_acf5a760",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "Two comments:\n1) This seems unused (you still cast to `int64_t` in line 2888).\n2) This seems very wasm-call specific. I would suggest naming it as such, e.g. `RelocatableWasmBuiltinCallTarget`, and hard-coding the reloc mode.",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9bb5c4_24444ae9",
@@ -53,6 +104,109 @@
         "startChar": 0,
         "endLine": 159,
         "endChar": 25
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b2b411_87a61e1d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "Interesting, I forgot that we already have `TrapReason`. Should we merge that with `TrapId`? Or at least leave a TODO?",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6f26ba_193ee934",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6928,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "Another candidate for a specialized method for creating this constant?",
+      "range": {
+        "startLine": 6927,
+        "startChar": 0,
+        "endLine": 6928,
+        "endChar": 79
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b8d957_02c06638",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 8043,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "And another one (for completeness).",
+      "range": {
+        "startLine": 8042,
+        "startChar": 0,
+        "endLine": 8043,
+        "endChar": 68
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39a2ce3_7c5ad10d",
+        "filename": "src/compiler/wasm-graph-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "Please update this comment (including the text below).",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1698aa_29ba3309",
+        "filename": "src/compiler/wasm-graph-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "Next one :)",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 67
       },
       "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -77,6 +231,114 @@
         "endLine": 490,
         "endChar": 72
       },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca7a428_17c3b847",
+        "filename": "src/wasm/wasm-builtin-list.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "I am not sure if the compiler is smart enough to merge the three static instances of `BuiltinLookup`. I think we should make the two lookup tables themselves `static constexpr`, see below.",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89af37b3_faf24b1b",
+        "filename": "src/wasm/wasm-builtin-list.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "It should be possible to make these `static constexpr`, using `base::make_array`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/template-utils.h;l\u003d36;drc\u003deede856ad99f72bf573f3726f3543ee58ee202c1",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 74
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339bb69e_0ca9a503",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "This only checks an invariant of `BuiltinLookup`. It should hence be part of `BuiltinLookup` itself (and probably does not need to be a `CHECK` but can be a `DCHECK`).",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33e7b43_a9c091c2",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "This name is confusing now. It was called `GetRecordWriteStub` because it returned the runtime stub id for a `RecordWrite` builtin.\nMaybe call it `GetRecordWriteBuiltin` now.",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3f6d66_5f4e53cb",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "This should also say `Builtin` instead of `Stub` now.",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e46ae9_c213f880",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-19T09:45:52Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
