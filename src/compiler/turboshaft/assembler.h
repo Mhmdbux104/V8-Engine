@@ -1585,6 +1585,7 @@ class AssemblerOpInterface {
                     RegisterRepresentation result_rep,
                     MemoryRepresentation input_rep,
                     MemoryAccessKind memory_access_kind) {
+    DCHECK_NE(bin_op, AtomicRMWOp::BinOp::kCompareExchange);
     return ReduceIfReachableAtomicRMW(base, index, value, OpIndex::Invalid(),
                                       bin_op, result_rep, input_rep,
                                       memory_access_kind);

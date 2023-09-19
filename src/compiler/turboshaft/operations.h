@@ -2041,8 +2041,13 @@ struct BitcastWord32PairToFloat64Op
 };
 
 struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
+  //  enum class OutputGuarantee : uint8_t {
+  //    kNone,
+  //    kTaggedSigned,
+  //  };
   RegisterRepresentation from;
   RegisterRepresentation to;
+  //  OutputGuarantee output_guarantee;
 
   // Due to moving GC, converting from or to pointers doesn't commute with GC.
   static constexpr OpEffects effects = OpEffects().CanDoRawHeapAccess();
@@ -2062,6 +2067,8 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
       : Base(input), from(from), to(to) {}
 
   void Validate(const Graph& graph) const {
+    // TODO(nicohartmann@): Without implicit trucation, the first case might not
+    // be correct anymore.
     DCHECK((from.IsWord() && to == RegisterRepresentation::Tagged()) ||
            (from == RegisterRepresentation::Tagged() &&
             to == RegisterRepresentation::PointerSized()) ||
@@ -2070,6 +2077,16 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
   }
   auto options() const { return std::tuple{from, to}; }
 };
+
+// using TaggedBitcastMask = MaskBuilder<TaggedBitcastOp, FIELD(TaggedBitcastOp,
+// from), FIELD(TaggedBitcastOp, to), FIELD(TaggedBitcastOp, output_guarantee)>;
+//
+// namespace Opmask {
+// using TaggedBitcastWord64ToTaggedSigned =
+// TaggedBitcastMask::For<RegisterRepresentation::Word64(),
+// RegisterRepresentation::Tagged(),
+// TaggedBitcastOp::OutputGuarantee::kTaggedSigned>;
+// }
 
 struct SelectOp : FixedArityOperationT<3, SelectOp> {
   enum class Implementation : uint8_t { kBranch, kCMove };
@@ -2247,13 +2264,12 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
   }
 
   uint64_t integral() const {
-    DCHECK(kind == Kind::kWord32 || kind == Kind::kWord64 ||
-           kind == Kind::kRelocatableWasmCall ||
-           kind == Kind::kRelocatableWasmStubCall);
+    DCHECK(IsIntegral());
     return storage.integral;
   }
 
   int64_t signed_integral() const {
+    DCHECK(IsIntegral());
     switch (kind) {
       case Kind::kWord32:
         return static_cast<int32_t>(storage.integral);
@@ -2353,6 +2369,12 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       default:
         UNREACHABLE();
     }
+  }
+
+  bool IsIntegral() const {
+    return kind == Kind::kWord32 || kind == Kind::kWord64 ||
+           kind == Kind::kRelocatableWasmCall ||
+           kind == Kind::kRelocatableWasmStubCall;
   }
 
   auto options() const { return std::tuple{kind, storage}; }
