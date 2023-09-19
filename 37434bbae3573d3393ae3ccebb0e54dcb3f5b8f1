@@ -16,6 +16,23 @@
       "message": "Hi, Igor. Do you think this solution make sense? Thanks!",
       "revId": "37434bbae3573d3393ae3ccebb0e54dcb3f5b8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e567b2a_03d28920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-19T09:46:12Z",
+      "side": 1,
+      "message": "lgtm! good idea!",
+      "revId": "37434bbae3573d3393ae3ccebb0e54dcb3f5b8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
