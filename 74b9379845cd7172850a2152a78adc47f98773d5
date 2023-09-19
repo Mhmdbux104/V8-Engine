@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd0eddf_3bd20e20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-09-19T10:33:26Z",
+      "side": 1,
+      "message": "ptal.\n\nFix is in https://chromium-review.googlesource.com/c/v8/v8/+/4874381/1..3.\nThe problem was that preempted markers are not guaranteed to run again, and thus may not decrement their count. This is a problem also on ToT, but we don\u0027t have the DCHECK there.",
+      "revId": "74b9379845cd7172850a2152a78adc47f98773d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
