@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcaad11_d35969b4",
+        "filename": "test/unittests/interpreter/bytecode_expectations/WideRegisters.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-20T11:12:23Z",
+      "side": 0,
+      "message": "should we amend these tests to use one local fewer, to keep them similar to the old tests?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 9
+      },
+      "revId": "970e05f058c281aa8a2bab6dd48ded47e53d1733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
