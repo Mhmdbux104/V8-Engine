@@ -274,6 +274,18 @@ void ThreadManager::EagerlyArchiveThread() {
 }
 
 void ThreadManager::FreeThreadResources() {
+  // TODO(ishell): remove #ifdef added as a workaround for crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+#error BOOM
+#ifdef DEBUG
+  // This method might be called on a thread that's not bound to any Isolate
+  // and thus pointer compression schemes might have cage base value unset.
+  // Read-only roots accessors contain type DCHECKs which require access to
+  // V8 heap in order to check the object type. So, allow heap access here
+  // to let the checks work.
+  PtrComprCageAccessScope ptr_compr_cage_access_scope(isolate_);
+#endif  // DEBUG
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
   DCHECK(!isolate_->has_pending_exception());
   DCHECK(!isolate_->external_caught_exception());
   DCHECK_NULL(isolate_->try_catch_handler());

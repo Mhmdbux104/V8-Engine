@@ -2542,6 +2542,15 @@ class ClearStringTableJobItem final : public ParallelClearingJob::ClearingItem {
                           delegate->IsJoiningThread() ? ThreadKind::kMain
                                                       : ThreadKind::kBackground,
                           trace_id_, TRACE_EVENT_FLAG_FLOW_IN);
+      // TODO(ishell): remove #ifdef added as a workaround for
+      // crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+#error BOOM
+      // In case multi-cage pointer compression mode is enabled ensure that
+      // current thread's cage base values are properly initialized.
+      PtrComprCageAccessScope ptr_compr_cage_access_scope(isolate_);
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+
       // Prune the string table removing all strings only pointed to by the
       // string table.  Cannot use string_table() here because the string
       // table is marked.
@@ -4123,6 +4132,15 @@ class PageEvacuationJob : public v8::JobTask {
                   tracer_->CurrentEpoch(GCTracer::Scope::MC_EVACUATE)) {}
 
   void Run(JobDelegate* delegate) override {
+    // TODO(ishell): remove #ifdef added as a workaround for crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+#error BOOM
+    // In case multi-cage pointer compression mode is enabled ensure that
+    // current thread's cage base values are properly initialized.
+    PtrComprCageAccessScope ptr_compr_cage_access_scope(
+        collector_->heap()->isolate());
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+
     Evacuator* evacuator = (*evacuators_)[delegate->GetTaskId()].get();
     if (delegate->IsJoiningThread()) {
       TRACE_GC_WITH_FLOW(tracer_, GCTracer::Scope::MC_EVACUATE_COPY_PARALLEL,
@@ -4459,6 +4477,15 @@ class PointersUpdatingJob : public v8::JobTask {
                   tracer_->CurrentEpoch(GCTracer::Scope::MC_EVACUATE)) {}
 
   void Run(JobDelegate* delegate) override {
+    // TODO(ishell): remove #ifdef added as a workaround for crbug.com/1473373.
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+#error BOOM
+    // In case multi-cage pointer compression mode is enabled ensure that
+    // current thread's cage base values are properly initialized.
+    PtrComprCageAccessScope ptr_compr_cage_access_scope(
+        collector_->heap()->isolate());
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+
     if (delegate->IsJoiningThread()) {
       TRACE_GC_WITH_FLOW(tracer_,
                          GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_PARALLEL,
