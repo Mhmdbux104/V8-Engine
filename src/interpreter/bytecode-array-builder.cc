@@ -54,7 +54,8 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
       register_allocator_(fixed_register_count()),
       bytecode_array_writer_(zone, &constant_array_builder_,
                              source_position_mode),
-      register_optimizer_(nullptr) {
+      register_optimizer_(nullptr),
+      for_in_info_(zone) {
   DCHECK_GE(parameter_count_, 0);
   DCHECK_GE(local_register_count_, 0);
 
@@ -389,6 +390,42 @@ void BytecodeArrayBuilder::OutputSwitchOnSmiNoFeedback(
       jump_table->constant_pool_index(), jump_table->size(),
       jump_table->case_value_base()));
   WriteSwitch(&node, jump_table);
+}
+
+void BytecodeArrayBuilder::MarkForInInitAssignment(Variable* enum_key,
+                                                   Variable* each) {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  if (register_optimizer_) {
+    DCHECK(enum_key->IsStackLocal());
+    DCHECK(each->IsStackLocal());
+    Register enum_key_reg = Local(enum_key->index());
+    Register each_reg = Local(each->index());
+    register_optimizer_->MarkForInInitAssignment(enum_key_reg, each_reg);
+  }
+}
+
+void BytecodeArrayBuilder::UnmarkForInInitAssignment(Variable* each) {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  if (register_optimizer_) {
+    DCHECK(each->IsStackLocal());
+    Register each_reg = Local(each->index());
+    register_optimizer_->UnmarkForInInitAssignment(each_reg);
+  }
+}
+
+void BytecodeArrayBuilder::RecordCurrentForInInfo(Variable* each,
+                                                  Register enum_index,
+                                                  int feedback_slot) {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  Register each_reg = Local(each->index());
+  for_in_info_[each_reg] = std::make_pair(enum_index, feedback_slot);
+}
+
+void BytecodeArrayBuilder::RemoveCurrentForInInfo(Variable* each) {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  Register each_reg = Local(each->index());
+  UnmarkForInInitAssignment(each);
+  for_in_info_.erase(each_reg);
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperation(Token::Value op,
@@ -851,6 +888,30 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedPropertyFromSuper(
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadKeyedProperty(
     Register object, int feedback_slot) {
   OutputGetKeyedProperty(object, feedback_slot);
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::MaybeLoadEnumeratedKeyedProperty(
+    Register object, int feedback_slot) {
+  if (v8_flags.enable_enumerated_keyed_access_bytecode) {
+    Register key = GetForInEachRegisterFromAccumulator();
+    if (RegisterIsValid(key)) {
+      DCHECK_NE(for_in_info_.find(key), for_in_info_.end());
+      auto info = for_in_info_[key];
+      Register enum_index = info.first;
+      int for_in_feedback_slot = info.second;
+      return LoadEnumeratedKeyedProperty(object, enum_index, feedback_slot,
+                                         for_in_feedback_slot);
+    }
+  }
+  return LoadKeyedProperty(object, feedback_slot);
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::LoadEnumeratedKeyedProperty(
+    Register object, Register enum_index, int feedback_slot,
+    int for_in_feedback_slot) {
+  OutputGetEnumeratedKeyedProperty(object, enum_index, feedback_slot,
+                                   for_in_feedback_slot);
   return *this;
 }
 
@@ -1633,6 +1694,14 @@ void BytecodeArrayBuilder::PrepareToOutputBytecode() {
   if (register_optimizer_) {
     register_optimizer_->PrepareForBytecode<bytecode, implicit_register_use>();
   }
+}
+
+Register BytecodeArrayBuilder::GetForInEachRegisterFromAccumulator() {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  if (register_optimizer_) {
+    return register_optimizer_->GetForInEachRegisterFromAccumulator();
+  }
+  return Register::invalid_value();
 }
 
 uint32_t BytecodeArrayBuilder::GetInputRegisterOperand(Register reg) {

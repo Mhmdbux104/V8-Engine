@@ -130,6 +130,10 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void ResetTypeHintForAccumulator();
   bool IsAccumulatorReset();
 
+  Register GetForInEachRegisterFromAccumulator();
+  void MarkForInInitAssignment(Register enum_key, Register each);
+  void UnmarkForInInitAssignment(Register each);
+
   int maxiumum_register_index() const { return max_register_index_; }
 
  private:
