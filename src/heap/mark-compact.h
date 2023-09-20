@@ -161,6 +161,11 @@ class MarkCompactCollector final {
     return use_background_threads_in_cycle_;
   }
 
+#ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+#error BOOM
+  Heap* heap() { return heap_; }
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+
   explicit MarkCompactCollector(Heap* heap);
   ~MarkCompactCollector();
 
