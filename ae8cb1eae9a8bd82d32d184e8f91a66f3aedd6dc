@@ -16,6 +16,24 @@
       "message": "These are caused by some typos I just got fixed upstream: https://github.com/tc39/test262/pull/3927#event-10416336782\n\nIf you don\u0027t mind updating the commit SHA again, these should no longer fail.",
       "revId": "ae8cb1eae9a8bd82d32d184e8f91a66f3aedd6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec551936_b14b0c84",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-20T21:00:23Z",
+      "side": 1,
+      "message": "Sure. Done.",
+      "parentUuid": "5672a617_07216698",
+      "revId": "ae8cb1eae9a8bd82d32d184e8f91a66f3aedd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

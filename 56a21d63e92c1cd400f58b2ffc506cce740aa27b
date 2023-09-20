@@ -116,6 +116,24 @@
       "parentUuid": "bebbb870_db27ab62",
       "revId": "56a21d63e92c1cd400f58b2ffc506cce740aa27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96384353_ef0ef50c",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-09-20T21:00:23Z",
+      "side": 1,
+      "message": "Got it. Thanks for the clarification.",
+      "parentUuid": "559bdf9f_ee627257",
+      "revId": "56a21d63e92c1cd400f58b2ffc506cce740aa27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
