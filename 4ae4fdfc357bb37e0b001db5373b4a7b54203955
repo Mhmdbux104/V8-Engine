@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3260075a_4b124926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-20T12:03:11Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. The use-counter change is inspired by https://crrev.com/c/4756843. I\u0027m preparing a chromium CL that will depend on this CL.\n@leszeks@chromium.org: Please component-review the changes in `include/v8-isolate.h`.",
+      "revId": "4ae4fdfc357bb37e0b001db5373b4a7b54203955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
