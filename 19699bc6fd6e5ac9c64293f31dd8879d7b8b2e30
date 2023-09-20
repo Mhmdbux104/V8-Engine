@@ -97,6 +97,30 @@
       },
       "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2768efbd_4b8ae34d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-20T12:50:50Z",
+      "side": 1,
+      "message": "Thanks for clarifying!",
+      "parentUuid": "14792151_320d0b8c",
+      "range": {
+        "startLine": 3885,
+        "startChar": 7,
+        "endLine": 3885,
+        "endChar": 22
+      },
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
