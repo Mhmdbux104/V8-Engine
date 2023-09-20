@@ -4,6 +4,7 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <algorithm>
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
@@ -693,9 +694,11 @@ class V8_NODISCARD BytecodeGenerator::TestResultScope final
     : public ExpressionResultScope {
  public:
   TestResultScope(BytecodeGenerator* generator, BytecodeLabels* then_labels,
-                  BytecodeLabels* else_labels, TestFallthrough fallthrough)
+                  BytecodeLabels* else_labels, TestFallthrough fallthrough,
+                  bool keep_type_hint = false)
       : ExpressionResultScope(generator, Expression::kTest),
         result_consumed_by_test_(false),
+        keep_type_hint_(keep_type_hint),
         fallthrough_(fallthrough),
         then_labels_(then_labels),
         else_labels_(else_labels) {}
@@ -743,8 +746,11 @@ class V8_NODISCARD BytecodeGenerator::TestResultScope final
     fallthrough_ = fallthrough;
   }
 
+  bool keep_type_hint() const { return keep_type_hint_; }
+
  private:
   bool result_consumed_by_test_;
+  bool keep_type_hint_;
   TestFallthrough fallthrough_;
   BytecodeLabels* then_labels_;
   BytecodeLabels* else_labels_;
@@ -1169,8 +1175,52 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
-namespace {
+class V8_NODISCARD BytecodeGenerator::TypeHintSavePoint final {
+ public:
+  explicit TypeHintSavePoint(BytecodeArrayBuilder* builder, Zone* zone)
+      : builder_(builder),
+        optimizer_(builder->GetRegisterOptimizer()),
+        saved_type_hints_(0, zone) {}
 
+  ~TypeHintSavePoint() {}
+
+  void SaveLocalVariables() {
+    if (optimizer_ == nullptr) return;
+    int locals_count = builder_->locals_count();
+    saved_type_hints_.reserve(locals_count);
+    for (int i = 0; i < locals_count; ++i) {
+      Register reg = builder_->Local(i);
+      saved_type_hints_.push_back(optimizer_->GetTypeHint(reg));
+    }
+  }
+
+  void RestoreLocalVariables() {
+    if (optimizer_ == nullptr) return;
+    int count = std::min(builder_->locals_count(),
+                         static_cast<int>(saved_type_hints_.size()));
+    for (int i = 0; i < count; ++i) {
+      Register reg = builder_->Local(i);
+      optimizer_->RestoreTypeHint(reg, saved_type_hints_[i]);
+    }
+  }
+
+  void CombineLocalVariables() {
+    if (optimizer_ == nullptr) return;
+    int count = std::min(builder_->locals_count(),
+                         static_cast<int>(saved_type_hints_.size()));
+    for (int i = 0; i < count; ++i) {
+      Register reg = builder_->Local(i);
+      optimizer_->CombineTypeHint(reg, saved_type_hints_[i]);
+    }
+  }
+
+ private:
+  BytecodeArrayBuilder* const builder_;
+  BytecodeRegisterOptimizer* const optimizer_;
+  ZoneVector<TypeHint> saved_type_hints_;
+};
+
+namespace {
 template <typename PropertyT>
 struct Accessors : public ZoneObject {
   Accessors() : getter(nullptr), setter(nullptr) {}
@@ -1867,12 +1917,16 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
     // ContinueStatement we can reduce number of generated
     // jump/jump_ifs here. See BasicLoops test.
     VisitForTest(stmt->condition(), conditional_builder.then_labels(),
-                 conditional_builder.else_labels(), TestFallthrough::kThen);
+                 conditional_builder.else_labels(), TestFallthrough::kThen,
+                 true);
 
+    TypeHintSavePoint if_entry_save_point(builder(), zone());
+    TypeHintSavePoint if_then_save_point(builder(), zone());
     HoleCheckElisionMergeScope merge_elider(this);
     {
       HoleCheckElisionMergeScope::Branch branch(merge_elider);
       conditional_builder.Then();
+      if_entry_save_point.SaveLocalVariables();
       Visit(stmt->then_statement());
     }
 
@@ -1881,11 +1935,20 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
       if (stmt->HasElseStatement()) {
         conditional_builder.JumpToEnd();
         conditional_builder.Else();
+        if_then_save_point.SaveLocalVariables();
+        if_entry_save_point.RestoreLocalVariables();
         Visit(stmt->else_statement());
       }
     }
 
     merge_elider.Merge();
+
+    // Combine type hint after if block merge.
+    if (stmt->HasElseStatement()) {
+      if_then_save_point.CombineLocalVariables();
+    } else {
+      if_entry_save_point.CombineLocalVariables();
+    }
   }
 }
 
@@ -7026,19 +7089,21 @@ void BytecodeGenerator::VisitNaryCommaExpression(NaryOperation* expr) {
 
 void BytecodeGenerator::VisitLogicalTestSubExpression(
     Token::Value token, Expression* expr, BytecodeLabels* then_labels,
-    BytecodeLabels* else_labels, int coverage_slot) {
+    BytecodeLabels* else_labels, int coverage_slot, bool keep_type_hint) {
   DCHECK(token == Token::OR || token == Token::AND || token == Token::NULLISH);
 
   BytecodeLabels test_next(zone());
   if (token == Token::OR) {
-    VisitForTest(expr, then_labels, &test_next, TestFallthrough::kElse);
+    VisitForTest(expr, then_labels, &test_next, TestFallthrough::kElse,
+                 keep_type_hint);
   } else if (token == Token::AND) {
-    VisitForTest(expr, &test_next, else_labels, TestFallthrough::kThen);
+    VisitForTest(expr, &test_next, else_labels, TestFallthrough::kThen,
+                 keep_type_hint);
   } else {
     DCHECK_EQ(Token::NULLISH, token);
     VisitForNullishTest(expr, then_labels, &test_next, else_labels);
   }
-  test_next.Bind(builder());
+  test_next.Bind(builder(), keep_type_hint);
 
   BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
 }
@@ -7052,11 +7117,21 @@ void BytecodeGenerator::VisitLogicalTest(Token::Value token, Expression* left,
   BytecodeLabels* else_labels = test_result->else_labels();
   TestFallthrough fallthrough = test_result->fallthrough();
 
+  bool keep_type_hint = test_result->keep_type_hint();
   VisitLogicalTestSubExpression(token, left, then_labels, else_labels,
-                                right_coverage_slot);
+                                right_coverage_slot, keep_type_hint);
   // The last test has the same then, else and fallthrough as the parent test.
   HoleCheckElisionScope elider(this);
-  VisitForTest(right, then_labels, else_labels, fallthrough);
+  TypeHintSavePoint left_expr_save_point(builder(), zone());
+  if (keep_type_hint) {
+    left_expr_save_point.SaveLocalVariables();
+  }
+
+  VisitForTest(right, then_labels, else_labels, fallthrough, keep_type_hint);
+
+  if (keep_type_hint) {
+    left_expr_save_point.CombineLocalVariables();
+  }
 }
 
 void BytecodeGenerator::VisitNaryLogicalTest(
@@ -7213,10 +7288,12 @@ void BytecodeGenerator::VisitLogicalAndExpression(BinaryOperation* binop) {
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();
     if (left->ToBooleanIsFalse()) {
-      builder()->Jump(test_result->NewElseLabel());
+      builder()->Jump(test_result->NewElseLabel(),
+                      test_result->keep_type_hint());
     } else if (left->ToBooleanIsTrue() && right->ToBooleanIsTrue()) {
       BuildIncrementBlockCoverageCounterIfEnabled(right_coverage_slot);
-      builder()->Jump(test_result->NewThenLabel());
+      builder()->Jump(test_result->NewThenLabel(),
+                      test_result->keep_type_hint());
     } else {
       VisitLogicalTest(Token::AND, left, right, right_coverage_slot);
     }
@@ -7608,17 +7685,18 @@ void BytecodeGenerator::VisitAndPushIntoRegisterList(Expression* expr,
 void BytecodeGenerator::BuildTest(ToBooleanMode mode,
                                   BytecodeLabels* then_labels,
                                   BytecodeLabels* else_labels,
-                                  TestFallthrough fallthrough) {
+                                  TestFallthrough fallthrough,
+                                  bool keep_type_hint) {
   switch (fallthrough) {
     case TestFallthrough::kThen:
-      builder()->JumpIfFalse(mode, else_labels->New());
+      builder()->JumpIfFalse(mode, else_labels->New(), keep_type_hint);
       break;
     case TestFallthrough::kElse:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      builder()->JumpIfTrue(mode, then_labels->New(), keep_type_hint);
       break;
     case TestFallthrough::kNone:
-      builder()->JumpIfTrue(mode, then_labels->New());
-      builder()->Jump(else_labels->New());
+      builder()->JumpIfTrue(mode, then_labels->New(), keep_type_hint);
+      builder()->Jump(else_labels->New(), keep_type_hint);
       break;
   }
 }
@@ -7628,14 +7706,16 @@ void BytecodeGenerator::BuildTest(ToBooleanMode mode,
 void BytecodeGenerator::VisitForTest(Expression* expr,
                                      BytecodeLabels* then_labels,
                                      BytecodeLabels* else_labels,
-                                     TestFallthrough fallthrough) {
+                                     TestFallthrough fallthrough,
+                                     bool keep_type_hint) {
   bool result_consumed;
   TypeHint type_hint;
   {
     // To make sure that all temporary registers are returned before generating
     // jumps below, we ensure that the result scope is deleted before doing so.
     // Dead registers might be materialized otherwise.
-    TestResultScope test_result(this, then_labels, else_labels, fallthrough);
+    TestResultScope test_result(this, then_labels, else_labels, fallthrough,
+                                keep_type_hint);
     Visit(expr);
     result_consumed = test_result.result_consumed_by_test();
     type_hint = test_result.type_hint();
@@ -7647,7 +7727,7 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
   }
   if (!result_consumed) {
     BuildTest(ToBooleanModeFromTypeHint(type_hint), then_labels, else_labels,
-              fallthrough);
+              fallthrough, keep_type_hint);
   }
 }
 
