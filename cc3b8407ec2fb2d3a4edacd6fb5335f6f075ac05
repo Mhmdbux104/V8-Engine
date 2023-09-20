@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c1c7d3_b827e1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-20T18:20:29Z",
+      "side": 1,
+      "message": "Just a little detail I noticed while digging through code. PTAL.\nThe newly added tests would previously fail with e.g.:\n```\nexpected:\n\"Method DataView.prototype.getInt32 called on incompatible receiver xyz\"\nfound:\n\"Method DataView.prototype.getInt32 called on incompatible receiver undefined\"\n```",
+      "revId": "cc3b8407ec2fb2d3a4edacd6fb5335f6f075ac05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
