@@ -138,6 +138,30 @@
       },
       "revId": "d4c87463c2c65b19e108801c42a7b1de356cccd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46462cbf_4d1366ba",
+        "filename": "include/v8-typed-array.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-20T17:08:04Z",
+      "side": 1,
+      "message": "Ack, done. That also matches roughly the `kMaxInt` that we use internally:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-array-buffer.h;l\u003d35;drc\u003df4fc9e05f6931668879d7f0a90fe4dcf564f2d59",
+      "parentUuid": "abdbc2a2_c3ce39e1",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "d4c87463c2c65b19e108801c42a7b1de356cccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
