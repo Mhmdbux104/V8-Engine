@@ -145,6 +145,18 @@ namespace {
   V(I16x8SConvertI8x16Low, I16x8SConvertI8x16High, I16x16SConvertI8x16) \
   V(I16x8UConvertI8x16Low, I16x8UConvertI8x16High, I16x16UConvertI8x16)
 
+#define SIMD_EXTENDED_MULTIPLICATION_OP(V)                           \
+  V(I64x2ExtMulLowI32x4S, I64x2ExtMulHighI32x4S, I64x4ExtMulI32x4S)  \
+  V(I64x2ExtMulLowI32x4U, I64x2ExtMulHighI32x4U, I64x4ExtMulI32x4U)  \
+  V(I32x4ExtMulLowI16x8S, I32x4ExtMulHighI16x8S, I32x8ExtMulI16x8S)  \
+  V(I32x4ExtMulLowI16x8U, I32x4ExtMulHighI16x8U, I32x8ExtMulI16x8U)  \
+  V(I16x8ExtMulLowI8x16S, I16x8ExtMulHighI8x16S, I16x16ExtMulI8x16S) \
+  V(I16x8ExtMulLowI8x16U, I16x8ExtMulHighI8x16U, I16x16ExtMulI8x16U)
+
+#define SIMD_EXTENSION_OP(V)        \
+  SIMD_SIGN_EXTENSION_CONVERT_OP(V) \
+  SIMD_EXTENDED_MULTIPLICATION_OP(V)
+
 #define SIMD_SPLAT_OP(V)     \
   V(I8x16Splat, I8x32Splat)  \
   V(I16x8Splat, I16x16Splat) \
@@ -309,7 +321,7 @@ bool IsSignExtensionOperation(IrOpcode::Value op) {
   case IrOpcode::k##op_low:             \
   case IrOpcode::k##op_high:
   switch (op) {
-    SIMD_SIGN_EXTENSION_CONVERT_OP(CASE)
+    SIMD_EXTENSION_OP(CASE)
     return true;
     default:
       return false;
@@ -318,22 +330,35 @@ bool IsSignExtensionOperation(IrOpcode::Value op) {
   UNREACHABLE();
 }
 
+bool HasSameValueInput(const ZoneVector<Node*>& node_group) {
+  auto node0 = node_group[0];
+  for (ZoneVector<Node*>::size_type i = 1; i < node_group.size(); ++i) {
+    for (int j = 0; j < node0->op()->ValueInputCount(); ++j) {
+      if (NodeProperties::GetValueInput(node_group[i], j) !=
+          NodeProperties::GetValueInput(node0, j)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 bool MaybePackSignExtensionOp(const ZoneVector<Node*>& node_group) {
-#define CHECK_SIGN_EXTENSION_CASE(op_low, op_high, not_used)      \
-  case IrOpcode::k##op_low: {                                     \
-    if (node_group[1]->opcode() == IrOpcode::k##op_high &&        \
-        node_group[0]->InputAt(0) == node_group[1]->InputAt(0)) { \
-      return true;                                                \
-    }                                                             \
-    return false;                                                 \
+#define CHECK_SIMD_EXTENSION_CASE(op_low, op_high, not_used) \
+  case IrOpcode::k##op_low: {                                \
+    if (node_group[1]->opcode() == IrOpcode::k##op_high &&   \
+        HasSameValueInput(node_group)) {                     \
+      return true;                                           \
+    }                                                        \
+    return false;                                            \
   }
   switch (node_group[0]->opcode()) {
-    SIMD_SIGN_EXTENSION_CONVERT_OP(CHECK_SIGN_EXTENSION_CASE)
+    SIMD_EXTENSION_OP(CHECK_SIMD_EXTENSION_CASE)
     default: {
       return false;
     }
   }
-#undef CHECK_SIGN_EXTENSION_CASE
+#undef CHECK_SIMD_EXTENSION_CASE
   UNREACHABLE();
 }
 
@@ -746,7 +771,7 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
   int value_in_count = node0->op()->ValueInputCount();
 
 #define CASE(op128, op256) case IrOpcode::k##op128:
-#define SIGN_EXTENSION_CASE(op_low, not_used1, not_used2) \
+#define SIMD_EXTENSION_CASE(op_low, not_used1, not_used2) \
   case IrOpcode::k##op_low:
   switch (node0->opcode()) {
     case IrOpcode::kPhi: {
@@ -812,7 +837,7 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
       TRACE("Failed due to shift with different scalar!\n");
       return nullptr;
     }
-    SIMD_SIGN_EXTENSION_CONVERT_OP(SIGN_EXTENSION_CASE) {
+    SIMD_EXTENSION_OP(SIMD_EXTENSION_CASE) {
       TRACE("add a vector of sign extension op and stop building tree\n");
       PackNode* pnode = NewPackNode(node_group);
       PopStack();
@@ -847,7 +872,7 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
       break;
   }
 #undef CASE
-#undef SIGN_EXTENSION_CASE
+#undef SIMD_EXTENSION_CASE
   return nullptr;
 }
 
@@ -1027,16 +1052,20 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
 #undef SHIFT_CASE
 #undef SIMD_SHIFT_OP
 
-#define SIGN_EXTENSION_CONVERT_CASE(from, not_used, to)          \
-  case IrOpcode::k##from: {                                      \
-    DCHECK_EQ(node0->InputAt(0), pnode->Nodes()[1]->InputAt(0)); \
-    new_op = mcgraph_->machine()->to();                          \
-    inputs[0] = node0->InputAt(0);                               \
-    break;                                                       \
+#define SIMD_EXTENSION_CASE(from, not_used, to)                \
+  case IrOpcode::k##from: {                                    \
+    DCHECK_EQ(HasSameValueInput(pnode->Nodes()), true);        \
+    new_op = mcgraph_->machine()->to();                        \
+    for (int i = 0; i < node0->op()->ValueInputCount(); ++i) { \
+      inputs[i] = node0->InputAt(i);                           \
+    }                                                          \
+    break;                                                     \
   }
-      SIMD_SIGN_EXTENSION_CONVERT_OP(SIGN_EXTENSION_CONVERT_CASE)
-#undef SIGN_EXTENSION_CONVERT_CASE
+      SIMD_EXTENSION_OP(SIMD_EXTENSION_CASE)
+#undef SIMD_EXTENSION_CASE
+#undef SIMD_EXTENSION_OP
 #undef SIMD_SIGN_EXTENSION_CONVERT_OP
+#undef SIMD_EXTENDED_MULTIPLICATION_OP
 
 #define SPLAT_CASE(from, to)            \
   case IrOpcode::k##from:               \
