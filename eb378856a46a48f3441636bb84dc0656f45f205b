@@ -231,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f32c397_79a0957b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-20T11:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d55e32_82cc7040",
+      "range": {
+        "startLine": 179,
+        "startChar": 18,
+        "endLine": 179,
+        "endChar": 55
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c4847ad_c345734f",
@@ -256,6 +280,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9473383_c4157141",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-20T11:57:17Z",
+      "side": 1,
+      "message": "I can try that!",
+      "parentUuid": "5c4847ad_c345734f",
+      "range": {
+        "startLine": 2122,
+        "startChar": 35,
+        "endLine": 2122,
+        "endChar": 66
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fe84f6e_9d8047b6",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 5
@@ -267,6 +315,30 @@
       "writtenOn": "2023-09-20T11:53:17Z",
       "side": 1,
       "message": "you need to check IsFeedbackVector here for consistency with LoadFeedbackVector, and populate with undefined if necessary.",
+      "range": {
+        "startLine": 2125,
+        "startChar": 19,
+        "endLine": 2125,
+        "endChar": 34
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97590c5b_fd071a50",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-20T11:57:17Z",
+      "side": 1,
+      "message": "That shouldn\u0027t happen right? We are sure to have feedback vector if the function was optimized. I guess I could add a DCHECK.",
+      "parentUuid": "8fe84f6e_9d8047b6",
       "range": {
         "startLine": 2125,
         "startChar": 19,
