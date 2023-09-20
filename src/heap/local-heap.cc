@@ -55,7 +55,9 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
       prev_(nullptr),
       next_(nullptr),
       handles_(new LocalHandles),
-      persistent_handles_(std::move(persistent_handles)) {
+      persistent_handles_(std::move(persistent_handles)),
+      pending_object_handle_(
+          heap_->safepoint()->lab_original_limits().AllocateObjectHandle()) {
   DCHECK_IMPLIES(!is_main_thread(), heap_->deserialization_complete());
   if (!is_main_thread()) SetUp();
 
@@ -120,6 +122,7 @@ void LocalHeap::SetUpMainThread() {
 
 void LocalHeap::SetUp() {
   DCHECK_NULL(old_space_allocator_);
+
   old_space_allocator_ = std::make_unique<ConcurrentAllocator>(
       this, heap_->old_space(), ConcurrentAllocator::Context::kNotGC);
 
@@ -404,30 +407,6 @@ void LocalHeap::MakeLinearAllocationAreaIterable() {
 void LocalHeap::MakeSharedLinearAllocationAreaIterable() {
   if (shared_old_space_allocator_) {
     shared_old_space_allocator_->MakeLinearAllocationAreaIterable();
-  }
-}
-
-void LocalHeap::MarkLinearAllocationAreaBlack() {
-  old_space_allocator_->MarkLinearAllocationAreaBlack();
-  code_space_allocator_->MarkLinearAllocationAreaBlack();
-  trusted_space_allocator_->MarkLinearAllocationAreaBlack();
-}
-
-void LocalHeap::UnmarkLinearAllocationArea() {
-  old_space_allocator_->UnmarkLinearAllocationArea();
-  code_space_allocator_->UnmarkLinearAllocationArea();
-  trusted_space_allocator_->UnmarkLinearAllocationArea();
-}
-
-void LocalHeap::MarkSharedLinearAllocationAreaBlack() {
-  if (shared_old_space_allocator_) {
-    shared_old_space_allocator_->MarkLinearAllocationAreaBlack();
-  }
-}
-
-void LocalHeap::UnmarkSharedLinearAllocationArea() {
-  if (shared_old_space_allocator_) {
-    shared_old_space_allocator_->UnmarkLinearAllocationArea();
   }
 }
 
