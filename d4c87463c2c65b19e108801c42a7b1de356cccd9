@@ -114,6 +114,30 @@
       },
       "revId": "d4c87463c2c65b19e108801c42a7b1de356cccd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abdbc2a2_c3ce39e1",
+        "filename": "include/v8-typed-array.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-20T16:28:22Z",
+      "side": 1,
+      "message": "Thanks for explainng. I\u0027d go with `std::numeric_limits\u003cint\u003e::max()`.",
+      "parentUuid": "c1b88aa5_7e4fd6f8",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "d4c87463c2c65b19e108801c42a7b1de356cccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
