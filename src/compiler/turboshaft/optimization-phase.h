@@ -300,6 +300,13 @@ class GraphVisitor {
     return start;
   }
 
+  template <bool can_be_invalid = false>
+  OpIndex MapToNewGraphIfValid(OpIndex old_index, int predecessor_index = -1) {
+    return old_index.valid()
+               ? MapToNewGraph<can_be_invalid>(old_index, predecessor_index)
+               : OpIndex::Invalid();
+  }
+
  private:
   template <bool trace_reduction>
   void VisitAllBlocks() {
@@ -1213,6 +1220,10 @@ class GraphVisitor {
         MapToNewGraph(op.string()));
   }
 
+  OpIndex AssembleOutputGraphComment(const CommentOp& op) {
+    return assembler().ReduceComment(op.message);
+  }
+
   OpIndex AssembleOutputGraphSimd128Constant(const Simd128ConstantOp& op) {
     return assembler().ReduceSimd128Constant(op.value);
   }
@@ -1295,13 +1306,6 @@ class GraphVisitor {
     }
     DCHECK(!op_mapping_[old_index].valid());
     op_mapping_[old_index] = new_index;
-  }
-
-  template <bool can_be_invalid = false>
-  OpIndex MapToNewGraphIfValid(OpIndex old_index, int predecessor_index = -1) {
-    return old_index.valid()
-               ? MapToNewGraph<can_be_invalid>(old_index, predecessor_index)
-               : OpIndex::Invalid();
   }
 
   MaybeVariable GetVariableFor(OpIndex old_index) const {

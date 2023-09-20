@@ -244,7 +244,8 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(AssumeMap)                               \
   V(AtomicRMW)                               \
   V(AtomicWord32Pair)                        \
-  V(MemoryBarrier)
+  V(MemoryBarrier)                           \
+  V(Comment)
 
 // These are operations that are not Machine operations and need to be lowered
 // before Instruction Selection, but they are not lowered during the
@@ -2041,8 +2042,13 @@ struct BitcastWord32PairToFloat64Op
 };
 
 struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
+  //  enum class OutputGuarantee : uint8_t {
+  //    kNone,
+  //    kTaggedSigned,
+  //  };
   RegisterRepresentation from;
   RegisterRepresentation to;
+  //  OutputGuarantee output_guarantee;
 
   // Due to moving GC, converting from or to pointers doesn't commute with GC.
   static constexpr OpEffects effects = OpEffects().CanDoRawHeapAccess();
@@ -2062,6 +2068,8 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
       : Base(input), from(from), to(to) {}
 
   void Validate(const Graph& graph) const {
+    // TODO(nicohartmann@): Without implicit trucation, the first case might not
+    // be correct anymore.
     DCHECK((from.IsWord() && to == RegisterRepresentation::Tagged()) ||
            (from == RegisterRepresentation::Tagged() &&
             to == RegisterRepresentation::PointerSized()) ||
@@ -2070,6 +2078,16 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
   }
   auto options() const { return std::tuple{from, to}; }
 };
+
+// using TaggedBitcastMask = MaskBuilder<TaggedBitcastOp, FIELD(TaggedBitcastOp,
+// from), FIELD(TaggedBitcastOp, to), FIELD(TaggedBitcastOp, output_guarantee)>;
+//
+// namespace Opmask {
+// using TaggedBitcastWord64ToTaggedSigned =
+// TaggedBitcastMask::For<RegisterRepresentation::Word64(),
+// RegisterRepresentation::Tagged(),
+// TaggedBitcastOp::OutputGuarantee::kTaggedSigned>;
+// }
 
 struct SelectOp : FixedArityOperationT<3, SelectOp> {
   enum class Implementation : uint8_t { kBranch, kCMove };
@@ -2247,13 +2265,12 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
   }
 
   uint64_t integral() const {
-    DCHECK(kind == Kind::kWord32 || kind == Kind::kWord64 ||
-           kind == Kind::kRelocatableWasmCall ||
-           kind == Kind::kRelocatableWasmStubCall);
+    DCHECK(IsIntegral());
     return storage.integral;
   }
 
   int64_t signed_integral() const {
+    DCHECK(IsIntegral());
     switch (kind) {
       case Kind::kWord32:
         return static_cast<int32_t>(storage.integral);
@@ -2353,6 +2370,12 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       default:
         UNREACHABLE();
     }
+  }
+
+  bool IsIntegral() const {
+    return kind == Kind::kWord32 || kind == Kind::kWord64 ||
+           kind == Kind::kRelocatableWasmCall ||
+           kind == Kind::kRelocatableWasmStubCall;
   }
 
   auto options() const { return std::tuple{kind, storage}; }
@@ -6390,6 +6413,25 @@ struct StringPrepareForGetCodeUnitOp
   auto options() const { return std::tuple{}; }
 };
 
+struct CommentOp : FixedArityOperationT<0, CommentOp> {
+  const char* message;
+
+  // Comments should not be removed.
+  static constexpr OpEffects effects = OpEffects().RequiredWhenUnused();
+
+  explicit CommentOp(const char* message) : message(message) {}
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{message}; }
+};
+
 struct Simd128ConstantOp : FixedArityOperationT<0, Simd128ConstantOp> {
   static constexpr uint8_t kZero[kSimd128Size] = {};
   uint8_t value[kSimd128Size];
@@ -6420,116 +6462,122 @@ struct Simd128ConstantOp : FixedArityOperationT<0, Simd128ConstantOp> {
   void PrintOptions(std::ostream& os) const;
 };
 
-#define FOREACH_SIMD_128_BINARY_OPCODE(V) \
-  V(I8x16Swizzle)                         \
-  V(I8x16Eq)                              \
-  V(I8x16Ne)                              \
-  V(I8x16GtS)                             \
-  V(I8x16GtU)                             \
-  V(I8x16GeS)                             \
-  V(I8x16GeU)                             \
-  V(I16x8Eq)                              \
-  V(I16x8Ne)                              \
-  V(I16x8GtS)                             \
-  V(I16x8GtU)                             \
-  V(I16x8GeS)                             \
-  V(I16x8GeU)                             \
-  V(I32x4Eq)                              \
-  V(I32x4Ne)                              \
-  V(I32x4GtS)                             \
-  V(I32x4GtU)                             \
-  V(I32x4GeS)                             \
-  V(I32x4GeU)                             \
-  V(F32x4Eq)                              \
-  V(F32x4Ne)                              \
-  V(F32x4Lt)                              \
-  V(F32x4Le)                              \
-  V(F64x2Eq)                              \
-  V(F64x2Ne)                              \
-  V(F64x2Lt)                              \
-  V(F64x2Le)                              \
-  V(S128And)                              \
-  V(S128AndNot)                           \
-  V(S128Or)                               \
-  V(S128Xor)                              \
-  V(I8x16SConvertI16x8)                   \
-  V(I8x16UConvertI16x8)                   \
-  V(I8x16Add)                             \
-  V(I8x16AddSatS)                         \
-  V(I8x16AddSatU)                         \
-  V(I8x16Sub)                             \
-  V(I8x16SubSatS)                         \
-  V(I8x16SubSatU)                         \
-  V(I8x16MinS)                            \
-  V(I8x16MinU)                            \
-  V(I8x16MaxS)                            \
-  V(I8x16MaxU)                            \
-  V(I8x16RoundingAverageU)                \
-  V(I16x8Q15MulRSatS)                     \
-  V(I16x8SConvertI32x4)                   \
-  V(I16x8UConvertI32x4)                   \
-  V(I16x8Add)                             \
-  V(I16x8AddSatS)                         \
-  V(I16x8AddSatU)                         \
-  V(I16x8Sub)                             \
-  V(I16x8SubSatS)                         \
-  V(I16x8SubSatU)                         \
-  V(I16x8Mul)                             \
-  V(I16x8MinS)                            \
-  V(I16x8MinU)                            \
-  V(I16x8MaxS)                            \
-  V(I16x8MaxU)                            \
-  V(I16x8RoundingAverageU)                \
-  V(I16x8ExtMulLowI8x16S)                 \
-  V(I16x8ExtMulHighI8x16S)                \
-  V(I16x8ExtMulLowI8x16U)                 \
-  V(I16x8ExtMulHighI8x16U)                \
-  V(I32x4Add)                             \
-  V(I32x4Sub)                             \
-  V(I32x4Mul)                             \
-  V(I32x4MinS)                            \
-  V(I32x4MinU)                            \
-  V(I32x4MaxS)                            \
-  V(I32x4MaxU)                            \
-  V(I32x4DotI16x8S)                       \
-  V(I32x4ExtMulLowI16x8S)                 \
-  V(I32x4ExtMulHighI16x8S)                \
-  V(I32x4ExtMulLowI16x8U)                 \
-  V(I32x4ExtMulHighI16x8U)                \
-  V(I64x2Add)                             \
-  V(I64x2Sub)                             \
-  V(I64x2Mul)                             \
-  V(I64x2Eq)                              \
-  V(I64x2Ne)                              \
-  V(I64x2GtS)                             \
-  V(I64x2GeS)                             \
-  V(I64x2ExtMulLowI32x4S)                 \
-  V(I64x2ExtMulHighI32x4S)                \
-  V(I64x2ExtMulLowI32x4U)                 \
-  V(I64x2ExtMulHighI32x4U)                \
-  V(F32x4Add)                             \
-  V(F32x4Sub)                             \
-  V(F32x4Mul)                             \
-  V(F32x4Div)                             \
-  V(F32x4Min)                             \
-  V(F32x4Max)                             \
-  V(F32x4Pmin)                            \
-  V(F32x4Pmax)                            \
-  V(F64x2Add)                             \
-  V(F64x2Sub)                             \
-  V(F64x2Mul)                             \
-  V(F64x2Div)                             \
-  V(F64x2Min)                             \
-  V(F64x2Max)                             \
-  V(F64x2Pmin)                            \
-  V(F64x2Pmax)                            \
-  V(I8x16RelaxedSwizzle)                  \
-  V(F32x4RelaxedMin)                      \
-  V(F32x4RelaxedMax)                      \
-  V(F64x2RelaxedMin)                      \
-  V(F64x2RelaxedMax)                      \
-  V(I16x8RelaxedQ15MulRS)                 \
+#define FOREACH_SIMD_128_BINARY_BASIC_OPCODE(V) \
+  V(I8x16Eq)                                    \
+  V(I8x16Ne)                                    \
+  V(I8x16GtS)                                   \
+  V(I8x16GtU)                                   \
+  V(I8x16GeS)                                   \
+  V(I8x16GeU)                                   \
+  V(I16x8Eq)                                    \
+  V(I16x8Ne)                                    \
+  V(I16x8GtS)                                   \
+  V(I16x8GtU)                                   \
+  V(I16x8GeS)                                   \
+  V(I16x8GeU)                                   \
+  V(I32x4Eq)                                    \
+  V(I32x4Ne)                                    \
+  V(I32x4GtS)                                   \
+  V(I32x4GtU)                                   \
+  V(I32x4GeS)                                   \
+  V(I32x4GeU)                                   \
+  V(F32x4Eq)                                    \
+  V(F32x4Ne)                                    \
+  V(F32x4Lt)                                    \
+  V(F32x4Le)                                    \
+  V(F64x2Eq)                                    \
+  V(F64x2Ne)                                    \
+  V(F64x2Lt)                                    \
+  V(F64x2Le)                                    \
+  V(S128And)                                    \
+  V(S128AndNot)                                 \
+  V(S128Or)                                     \
+  V(S128Xor)                                    \
+  V(I8x16SConvertI16x8)                         \
+  V(I8x16UConvertI16x8)                         \
+  V(I8x16Add)                                   \
+  V(I8x16AddSatS)                               \
+  V(I8x16AddSatU)                               \
+  V(I8x16Sub)                                   \
+  V(I8x16SubSatS)                               \
+  V(I8x16SubSatU)                               \
+  V(I8x16MinS)                                  \
+  V(I8x16MinU)                                  \
+  V(I8x16MaxS)                                  \
+  V(I8x16MaxU)                                  \
+  V(I8x16RoundingAverageU)                      \
+  V(I16x8Q15MulRSatS)                           \
+  V(I16x8SConvertI32x4)                         \
+  V(I16x8UConvertI32x4)                         \
+  V(I16x8Add)                                   \
+  V(I16x8AddSatS)                               \
+  V(I16x8AddSatU)                               \
+  V(I16x8Sub)                                   \
+  V(I16x8SubSatS)                               \
+  V(I16x8SubSatU)                               \
+  V(I16x8Mul)                                   \
+  V(I16x8MinS)                                  \
+  V(I16x8MinU)                                  \
+  V(I16x8MaxS)                                  \
+  V(I16x8MaxU)                                  \
+  V(I16x8RoundingAverageU)                      \
+  V(I16x8ExtMulLowI8x16S)                       \
+  V(I16x8ExtMulHighI8x16S)                      \
+  V(I16x8ExtMulLowI8x16U)                       \
+  V(I16x8ExtMulHighI8x16U)                      \
+  V(I32x4Add)                                   \
+  V(I32x4Sub)                                   \
+  V(I32x4Mul)                                   \
+  V(I32x4MinS)                                  \
+  V(I32x4MinU)                                  \
+  V(I32x4MaxS)                                  \
+  V(I32x4MaxU)                                  \
+  V(I32x4DotI16x8S)                             \
+  V(I32x4ExtMulLowI16x8S)                       \
+  V(I32x4ExtMulHighI16x8S)                      \
+  V(I32x4ExtMulLowI16x8U)                       \
+  V(I32x4ExtMulHighI16x8U)                      \
+  V(I64x2Add)                                   \
+  V(I64x2Sub)                                   \
+  V(I64x2Mul)                                   \
+  V(I64x2Eq)                                    \
+  V(I64x2Ne)                                    \
+  V(I64x2GtS)                                   \
+  V(I64x2GeS)                                   \
+  V(I64x2ExtMulLowI32x4S)                       \
+  V(I64x2ExtMulHighI32x4S)                      \
+  V(I64x2ExtMulLowI32x4U)                       \
+  V(I64x2ExtMulHighI32x4U)                      \
+  V(F32x4Add)                                   \
+  V(F32x4Sub)                                   \
+  V(F32x4Mul)                                   \
+  V(F32x4Div)                                   \
+  V(F32x4Min)                                   \
+  V(F32x4Max)                                   \
+  V(F32x4Pmin)                                  \
+  V(F32x4Pmax)                                  \
+  V(F64x2Add)                                   \
+  V(F64x2Sub)                                   \
+  V(F64x2Mul)                                   \
+  V(F64x2Div)                                   \
+  V(F64x2Min)                                   \
+  V(F64x2Max)                                   \
+  V(F64x2Pmin)                                  \
+  V(F64x2Pmax)                                  \
+  V(F32x4RelaxedMin)                            \
+  V(F32x4RelaxedMax)                            \
+  V(F64x2RelaxedMin)                            \
+  V(F64x2RelaxedMax)                            \
+  V(I16x8RelaxedQ15MulRS)                       \
   V(I16x8DotI8x16I7x16S)
+
+#define FOREACH_SIMD_128_BINARY_SPECIAL_OPCODE(V) \
+  V(I8x16Swizzle)                                 \
+  V(I8x16RelaxedSwizzle)
+
+#define FOREACH_SIMD_128_BINARY_OPCODE(V) \
+  FOREACH_SIMD_128_BINARY_BASIC_OPCODE(V) \
+  FOREACH_SIMD_128_BINARY_SPECIAL_OPCODE(V)
 
 struct Simd128BinopOp : FixedArityOperationT<2, Simd128BinopOp> {
   enum class Kind : uint8_t {
