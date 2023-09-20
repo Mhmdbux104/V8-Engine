@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0ee6b0_b1445eef",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-20T10:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f99c8b58_85fcf776",
+      "range": {
+        "startLine": 3459,
+        "startChar": 7,
+        "endLine": 3459,
+        "endChar": 11
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fae2e98_6e42699b",
@@ -72,6 +96,30 @@
       "writtenOn": "2023-09-05T13:44:30Z",
       "side": 1,
       "message": "please avoid commented out code in code reviews",
+      "range": {
+        "startLine": 3573,
+        "startChar": 6,
+        "endLine": 3573,
+        "endChar": 8
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fbaa83_99456ec6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-20T10:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fae2e98_6e42699b",
       "range": {
         "startLine": 3573,
         "startChar": 6,
@@ -153,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f55224_4228ac16",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-20T10:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d2e540_7f44ed18",
+      "range": {
+        "startLine": 1723,
+        "startChar": 32,
+        "endLine": 1723,
+        "endChar": 64
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "710109e5_96a619de",
@@ -166,6 +238,30 @@
       "writtenOn": "2023-09-05T13:44:30Z",
       "side": 1,
       "message": "This can be a SmallZoneMap, since we\u0027re unlikely to have many nested for-in. Also, maybe make the key a `Register` to be explicit?",
+      "range": {
+        "startLine": 688,
+        "startChar": 41,
+        "endLine": 688,
+        "endChar": 53
+      },
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960c8c62_8fafcb16",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-20T10:47:48Z",
+      "side": 1,
+      "message": "It seems that `SmallZoneMap` require parameter `kArraySize`, how do we ensure that the bytecode array don\u0027t have that many of nested for-in?\n\nDone making key a `Register`.",
+      "parentUuid": "710109e5_96a619de",
       "range": {
         "startLine": 688,
         "startChar": 41,

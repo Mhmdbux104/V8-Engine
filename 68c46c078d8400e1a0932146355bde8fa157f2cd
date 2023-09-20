@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2fc139_0436305a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-09-20T10:47:48Z",
+      "side": 1,
+      "message": "Sorry for the late response, I realized that my previous commit doesn\u0027t work when there is no `.for` in the for-in loop\u0027s AST. For example,\n\n```\n  var key;\n  for (key in obj) {\n    key \u003d \u0027\u0027;\n    var value \u003d object[key];\n  }\n```\n\nFor the code like this, there is no \u0027.for\u0027 in the for-in statement and there will be a correctness issue in my previous commit.\n\nI fixed this issue and refactor the code in the latest commit, PTAL. Thank you!",
+      "revId": "68c46c078d8400e1a0932146355bde8fa157f2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
