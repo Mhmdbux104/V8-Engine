@@ -90,6 +90,30 @@
       },
       "revId": "d4c87463c2c65b19e108801c42a7b1de356cccd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b88aa5_7e4fd6f8",
+        "filename": "include/v8-typed-array.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-20T15:43:36Z",
+      "side": 1,
+      "message": "This is not connected to Smi sizes AFAICT. `internal::kSmiMaxValue` is 2^30-1, whereas this `kMaxByteLength` is 2^31-1.\nThis is the only mention of `0x7fffffff` in `include/`. We could introduce a new `kMaxInt` in `include/v8-internal.h`, or write it as `std::numeric_limits\u003cint\u003e::max()`, or as `(size_t{1} \u003c\u003c 31) - 1`.\nWould you find any of that nicer than the hex constant?",
+      "parentUuid": "41772157_0d656c68",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "d4c87463c2c65b19e108801c42a7b1de356cccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
