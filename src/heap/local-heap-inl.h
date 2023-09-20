@@ -46,9 +46,13 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
     if (large_object) {
       alloc =
           heap()->code_lo_space()->AllocateRawBackground(this, size_in_bytes);
+      if (!alloc.IsFailure()) {
+        pending_object_handle_.UpdateAddress(alloc.ToAddress());
+      }
     } else {
       alloc =
           code_space_allocator()->AllocateRaw(size_in_bytes, alignment, origin);
+      pending_object_handle_.Reset();
     }
     Tagged<HeapObject> object;
     if (heap::ShouldZapGarbage() && alloc.To(&object) &&
@@ -59,30 +63,46 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
   }
 
   if (type == AllocationType::kOld) {
-    if (large_object)
-      return heap()->lo_space()->AllocateRawBackground(this, size_in_bytes);
-    else
-      return old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
-                                                origin);
+    if (large_object) {
+      AllocationResult alloc =
+          heap()->lo_space()->AllocateRawBackground(this, size_in_bytes);
+      if (!alloc.IsFailure()) {
+        pending_object_handle_.UpdateAddress(alloc.ToAddress());
+      }
+      return alloc;
+    }
+    pending_object_handle_.Reset();
+    return old_space_allocator()->AllocateRaw(size_in_bytes, alignment, origin);
   }
 
   if (type == AllocationType::kTrusted) {
-    if (large_object)
-      return heap()->trusted_lo_space()->AllocateRawBackground(this,
-                                                               size_in_bytes);
-    else
-      return trusted_space_allocator()->AllocateRaw(size_in_bytes, alignment,
-                                                    origin);
+    if (large_object) {
+      AllocationResult alloc =
+          heap()->trusted_lo_space()->AllocateRawBackground(this,
+                                                            size_in_bytes);
+      if (!alloc.IsFailure()) {
+        pending_object_handle_.UpdateAddress(alloc.ToAddress());
+      }
+      return alloc;
+    }
+    pending_object_handle_.Reset();
+    return trusted_space_allocator()->AllocateRaw(size_in_bytes, alignment,
+                                                  origin);
   }
 
   DCHECK_EQ(type, AllocationType::kSharedOld);
   if (large_object) {
-    return heap()->shared_lo_allocation_space()->AllocateRawBackground(
-        this, size_in_bytes);
-  } else {
-    return shared_old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
-                                                     origin);
+    AllocationResult alloc =
+        heap()->shared_lo_allocation_space()->AllocateRawBackground(
+            this, size_in_bytes);
+    if (!alloc.IsFailure()) {
+      pending_object_handle_.UpdateAddress(alloc.ToAddress());
+    }
+    return alloc;
   }
+  pending_object_handle_.Reset();
+  return shared_old_space_allocator()->AllocateRaw(size_in_bytes, alignment,
+                                                   origin);
 }
 
 template <typename LocalHeap::AllocationRetryMode mode>
