@@ -68,6 +68,24 @@
       "parentUuid": "4a589c36_aff45b77",
       "revId": "dcaf2fd095d8fd2ade4039b543213ba016c48f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835b6104_dd3d3ee0",
+        "filename": "src/wasm/wasm-builtin-list.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-20T08:57:17Z",
+      "side": 1,
+      "message": "We couldn\u0027t make it `constexpr` then. I would have assumed that the linker merges the different instantiations. Is there any evidence that this could fail?",
+      "parentUuid": "5693b0ed_88e64e7f",
+      "revId": "dcaf2fd095d8fd2ade4039b543213ba016c48f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
