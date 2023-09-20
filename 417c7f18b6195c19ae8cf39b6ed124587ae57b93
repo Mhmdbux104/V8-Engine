@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b00a40b_1a015b36",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-20T13:17:24Z",
+      "side": 1,
+      "message": "Here and below: just a drive-by cleanup.",
+      "range": {
+        "startLine": 3521,
+        "startChar": 18,
+        "endLine": 3521,
+        "endChar": 46
+      },
+      "revId": "417c7f18b6195c19ae8cf39b6ed124587ae57b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
