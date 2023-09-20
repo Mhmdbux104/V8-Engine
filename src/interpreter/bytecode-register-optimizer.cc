@@ -29,7 +29,8 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
         type_hint_(TypeHint::kAny),
         var_in_reg_(nullptr),
         next_(this),
-        prev_(this) {}
+        prev_(this),
+        for_in_each_reg_(nullptr) {}
   RegisterInfo(const RegisterInfo&) = delete;
   RegisterInfo& operator=(const RegisterInfo&) = delete;
 
@@ -37,6 +38,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   void MoveToNewEquivalenceSet(uint32_t equivalence_id, bool materialized,
                                Variable* var = nullptr);
   bool IsOnlyMemberOfEquivalenceSet() const;
+  bool IsInForInInitAssignmentEquivalentSet() const;
   bool IsOnlyMaterializedMemberOfEquivalenceSet() const;
   bool IsInSameEquivalenceSet(RegisterInfo* info) const;
 
@@ -89,6 +91,11 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   Variable* var_in_reg() const { return var_in_reg_; }
   void set_var_in_reg(Variable* var) { var_in_reg_ = var; }
 
+  RegisterInfo* for_in_each_reg() { return for_in_each_reg_; }
+  void set_for_in_each_reg(RegisterInfo* for_in_each_reg) {
+    for_in_each_reg_ = for_in_each_reg;
+  }
+
  private:
   Register register_;
   uint32_t equivalence_id_;
@@ -101,6 +108,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   // Equivalence set pointers.
   RegisterInfo* next_;
   RegisterInfo* prev_;
+  RegisterInfo* for_in_each_reg_;
 };
 
 void BytecodeRegisterOptimizer::RegisterInfo::AddToEquivalenceSetOf(
@@ -118,6 +126,7 @@ void BytecodeRegisterOptimizer::RegisterInfo::AddToEquivalenceSetOf(
   set_materialized(false);
   set_var_in_reg(info->var_in_reg());
   type_hint_ = info->type_hint();
+  for_in_each_reg_ = nullptr;
 }
 
 void BytecodeRegisterOptimizer::RegisterInfo::MoveToNewEquivalenceSet(
@@ -129,11 +138,27 @@ void BytecodeRegisterOptimizer::RegisterInfo::MoveToNewEquivalenceSet(
   materialized_ = materialized;
   var_in_reg_ = var;
   type_hint_ = TypeHint::kAny;
+  for_in_each_reg_ = nullptr;
 }
 
 bool BytecodeRegisterOptimizer::RegisterInfo::IsOnlyMemberOfEquivalenceSet()
     const {
   return this->next_ == this;
+}
+
+// Check whether |enum_key| and |each| registers are the only two member of the
+// equivalent set
+bool BytecodeRegisterOptimizer::RegisterInfo::
+    IsInForInInitAssignmentEquivalentSet() const {
+  RegisterInfo* equivalent = next_;
+  if (equivalent == this) return false;
+  if (this->for_in_each_reg_ == this) {
+    return equivalent->for_in_each_reg_ == this && equivalent->next_ == this;
+  } else if (this->for_in_each_reg_ == equivalent) {
+    return equivalent->for_in_each_reg_ == equivalent &&
+           equivalent->next_ == this;
+  }
+  return false;
 }
 
 void BytecodeRegisterOptimizer::SetVariableInRegister(Variable* var,
@@ -324,7 +349,8 @@ bool BytecodeRegisterOptimizer::EnsureAllRegistersAreFlushed() const {
   for (RegisterInfo* reg_info : register_info_table_) {
     if (reg_info->needs_flush()) {
       return false;
-    } else if (!reg_info->IsOnlyMemberOfEquivalenceSet()) {
+    } else if (!reg_info->IsOnlyMemberOfEquivalenceSet() &&
+               !reg_info->IsInForInInitAssignmentEquivalentSet()) {
       return false;
     } else if (reg_info->allocated() && !reg_info->materialized()) {
       return false;
@@ -353,16 +379,36 @@ void BytecodeRegisterOptimizer::Flush() {
       // Walk equivalents of materialized registers, materializing
       // each equivalent register as necessary and placing in their
       // own equivalence set.
-      RegisterInfo* equivalent;
-      while ((equivalent = materialized->GetEquivalent()) != materialized) {
+      RegisterInfo* equivalent = materialized->GetEquivalent();
+      while (equivalent != materialized) {
+        // We don't flush |enum key| out of |for-in each|'s equivalent set if it
+        // never leaves this set.
+        if ((materialized->for_in_each_reg() == materialized &&
+             equivalent->for_in_each_reg() == materialized) ||
+            (materialized->for_in_each_reg() == equivalent &&
+             equivalent->for_in_each_reg() == equivalent)) {
+          DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+          equivalent->set_needs_flush(false);
+          materialized->set_needs_flush(false);
+          if (equivalent->GetEquivalent() == materialized) {
+            // Other registers in this equivalent set are all flushed.
+            break;
+          } else {
+            // Flush next register.
+            equivalent = equivalent->GetEquivalent();
+            continue;
+          }
+        }
         if (equivalent->allocated() && !equivalent->materialized()) {
           OutputRegisterTransfer(materialized, equivalent);
         }
+        RegisterInfo* next = equivalent->GetEquivalent();
         equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
         equivalent->set_needs_flush(false);
+        equivalent = next;
       }
     } else {
-      // Equivalernce class containing only unallocated registers.
+      // Equivalence class containing only unallocated registers.
       DCHECK_NULL(reg_info->GetAllocatedEquivalent());
       reg_info->MoveToNewEquivalenceSet(NextEquivalenceId(), false);
     }
@@ -436,6 +482,45 @@ void BytecodeRegisterOptimizer::AddToEquivalenceSet(
   // Equivalence class is now of size >= 2, so we make sure it will be flushed.
   PushToRegistersNeedingFlush(non_set_member);
   non_set_member->AddToEquivalenceSetOf(set_member);
+}
+
+void BytecodeRegisterOptimizer::MarkForInInitAssignment(Register enum_key,
+                                                        Register each) {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  RegisterInfo* enum_key_info = GetRegisterInfo(enum_key);
+  RegisterInfo* each_info = GetRegisterInfo(each);
+  // At this point |enum_key| and |each| must be in same equivalent set.
+  DCHECK(enum_key_info->IsInSameEquivalenceSet(each_info));
+  enum_key_info->set_for_in_each_reg(each_info);
+  each_info->set_for_in_each_reg(each_info);
+}
+
+void BytecodeRegisterOptimizer::UnmarkForInInitAssignment(Register each) {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  RegisterInfo* each_info = GetRegisterInfo(each);
+  if (each_info->for_in_each_reg() == nullptr) return;
+  DCHECK_EQ(each_info->for_in_each_reg(), each_info);
+  RegisterInfo* equivalent = each_info->GetEquivalent();
+  if (equivalent != each_info) {
+    // Only |enum key| can be in the same equivalent set.
+    DCHECK_EQ(equivalent->GetEquivalent(), each_info);
+    equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
+    equivalent->set_needs_flush(false);
+  }
+  each_info->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
+  each_info->set_needs_flush(false);
+}
+
+Register BytecodeRegisterOptimizer::GetForInEachRegisterFromAccumulator() {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  RegisterInfo* visitor = accumulator_info_->GetEquivalent();
+  while (visitor != accumulator_info_) {
+    if (visitor->for_in_each_reg() == visitor) {
+      return visitor->register_value();
+    }
+    visitor = visitor->GetEquivalent();
+  }
+  return Register::invalid_value();
 }
 
 void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,

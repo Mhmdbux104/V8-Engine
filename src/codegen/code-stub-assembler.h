@@ -3661,6 +3661,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                            TNode<HeapObject> maybe_feedback_vector,
                            TNode<UintPtrT> slot_id);
 
+  void UpdateForInFeedback(TNode<Smi> feedback, TNode<Map> map,
+                           TNode<HeapObject> maybe_feedback_vector,
+                           TNode<UintPtrT> slot_id, UpdateFeedbackMode mode);
+  void UpdateForInFeedback(TNode<Smi> feedback, TNode<Map> map,
+                           TNode<FeedbackVector> feedback_vector,
+                           TNode<UintPtrT> slot_id);
+  void MaybeUpdateForInFeedback(TNode<Smi> feedback, TNode<Map> map,
+                                TNode<HeapObject> maybe_feedback_vector,
+                                TNode<UintPtrT> slot_id);
+
   // Report that there was a feedback update, performing any tasks that should
   // be done after a feedback update.
   void ReportFeedbackUpdate(TNode<FeedbackVector> feedback_vector,

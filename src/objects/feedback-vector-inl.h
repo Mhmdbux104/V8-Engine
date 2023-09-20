@@ -64,7 +64,6 @@ int FeedbackMetadata::length() const {
 
 int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
   switch (kind) {
-    case FeedbackSlotKind::kForIn:
     case FeedbackSlotKind::kInstanceOf:
     case FeedbackSlotKind::kCompareOp:
     case FeedbackSlotKind::kBinaryOp:
@@ -90,6 +89,12 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral:
       return 2;
+    case FeedbackSlotKind::kForIn:
+      if (v8_flags.enable_enumerated_keyed_access_bytecode) {
+        return 2;
+      } else {
+        return 1;
+      }
 
     case FeedbackSlotKind::kInvalid:
       UNREACHABLE();

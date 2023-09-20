@@ -114,6 +114,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   FeedbackSlot define_named_own_slot = feedback_spec.AddDefineNamedOwnICSlot();
   FeedbackSlot store_array_element_slot =
       feedback_spec.AddStoreInArrayLiteralICSlot();
+  FeedbackSlot for_in_feedback_slot = feedback_spec.AddForInSlot();
 
   // Emit global load / store operations.
   const AstRawString* name = ast_factory.GetOneByteString("var_name");
@@ -142,6 +143,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   builder.LoadNamedProperty(reg, name, load_slot.ToInt())
       .LoadNamedPropertyFromSuper(reg, name, load_slot.ToInt())
       .LoadKeyedProperty(reg, keyed_load_slot.ToInt())
+      .LoadEnumeratedKeyedProperty(reg, reg, keyed_load_slot.ToInt(),
+                                   for_in_feedback_slot.ToInt())
       .SetNamedProperty(reg, name, sloppy_store_slot.ToInt(),
                         LanguageMode::kSloppy)
       .SetKeyedProperty(reg, reg, sloppy_keyed_store_slot.ToInt(),

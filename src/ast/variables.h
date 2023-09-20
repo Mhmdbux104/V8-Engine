@@ -41,7 +41,8 @@ class Variable final : public ZoneObject {
         hole_check_analysis_bit_field_(HoleCheckBitmapIndexField::encode(
                                            kUncacheableHoleCheckBitmapIndex) |
                                        ForceHoleInitializationFlagField::encode(
-                                           kHoleInitializationNotForced)) {
+                                           kHoleInitializationNotForced) |
+                                       IsDotForBit::encode(false)) {
     // Var declared variables never need initialization.
     DCHECK(!(mode == VariableMode::kVar &&
              initialization_flag == kNeedsInitialization));
@@ -241,6 +242,14 @@ class Variable final : public ZoneObject {
     return result;
   }
 
+  bool is_dot_for() {
+    return IsDotForBit::decode(hole_check_analysis_bit_field_);
+  }
+  void set_is_dot_for() {
+    hole_check_analysis_bit_field_ =
+        IsDotForBit::update(hole_check_analysis_bit_field_, true);
+  }
+
   bool throw_on_const_assignment(LanguageMode language_mode) const {
     return kind() != SLOPPY_FUNCTION_NAME_VARIABLE || is_strict(language_mode);
   }
@@ -355,6 +364,7 @@ class Variable final : public ZoneObject {
   using HoleCheckBitmapIndexField = base::BitField16<uint8_t, 0, 8>;
   using ForceHoleInitializationFlagField =
       HoleCheckBitmapIndexField::Next<ForceHoleInitializationFlag, 2>;
+  using IsDotForBit = ForceHoleInitializationFlagField::Next<bool, 1>;
 
   Variable** next() { return &next_; }
   friend List;

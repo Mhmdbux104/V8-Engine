@@ -1169,6 +1169,55 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
+class V8_NODISCARD BytecodeGenerator::ForInScope final {
+ public:
+  explicit ForInScope(BytecodeGenerator* bytecode_generator,
+                      ForInStatement* stmt, Register enum_index,
+                      int feedback_slot)
+      : bytecode_generator_(bytecode_generator),
+        parent_for_in_scope_(bytecode_generator_->current_for_in_scope()),
+        init_assignment_(nullptr),
+        each_variable_(nullptr) {
+    if (v8_flags.enable_enumerated_keyed_access_bytecode) {
+      Expression* each = stmt->each();
+      if (each->IsVariableProxy() &&
+          each->AsVariableProxy()->var()->is_dot_for()) {
+        Block* block = static_cast<Block*>(stmt->body());
+        if (block->statements()->length() > 0) {
+          block = static_cast<Block*>(block->statements()->at(0));
+          DCHECK(block->statements()->length() > 0);
+          each_variable_ = each->AsVariableProxy()->var();
+          init_assignment_ = static_cast<Assignment*>(
+              static_cast<ExpressionStatement*>(block->statements()->at(0))
+                  ->expression());
+
+          bytecode_generator_->builder()->RecordCurrentForInInfo(
+              each_variable_, enum_index, feedback_slot);
+        }
+      }
+      bytecode_generator_->set_current_for_in_scope(this);
+    }
+  }
+
+  ~ForInScope() {
+    if (v8_flags.enable_enumerated_keyed_access_bytecode) {
+      if (each_variable_ != nullptr) {
+        bytecode_generator_->builder()->RemoveCurrentForInInfo(each_variable_);
+      }
+      bytecode_generator_->set_current_for_in_scope(parent_for_in_scope_);
+    }
+  }
+
+  Assignment* init_assignment() { return init_assignment_; }
+  Variable* each_variable() { return each_variable_; }
+
+ private:
+  BytecodeGenerator* const bytecode_generator_;
+  ForInScope* const parent_for_in_scope_;
+  Assignment* init_assignment_;
+  Variable* each_variable_;
+};
+
 namespace {
 
 template <typename PropertyT>
@@ -1265,6 +1314,7 @@ BytecodeGenerator::BytecodeGenerator(
       loop_depth_(0),
       hole_check_bitmap_(0),
       current_loop_scope_(nullptr),
+      current_for_in_scope_(nullptr),
       catch_prediction_(HandlerTable::UNCAUGHT) {
   DCHECK_EQ(closure_scope(), closure_scope()->GetClosureScope());
   if (info->has_source_range_map()) {
@@ -2572,9 +2622,12 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
       BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
     }
 
-    VisitIterationBody(stmt, &loop_builder);
-    builder()->ForInStep(index);
-    builder()->StoreAccumulatorInRegister(index);
+    {
+      ForInScope scope(this, stmt, index, feedback_index(slot));
+      VisitIterationBody(stmt, &loop_builder);
+      builder()->ForInStep(index);
+      builder()->StoreAccumulatorInRegister(index);
+    }
   }
   builder()->Bind(&subject_undefined_label);
 }
@@ -4900,6 +4953,24 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
 
   builder()->SetExpressionPosition(expr);
   BuildAssignment(lhs_data, expr->op(), expr->lookup_hoisting_mode());
+
+  if (v8_flags.enable_enumerated_keyed_access_bytecode) {
+    // Mark |each| and |enum key|'s register when |expr| is init assignment of a
+    // for-in statement: |enum key| = |each|.
+    if (current_for_in_scope() != nullptr &&
+        current_for_in_scope()->init_assignment() == expr) {
+      Expression* enum_key = expr->target();
+      Expression* each = expr->value();
+      if (enum_key->IsVariableProxy() &&
+          enum_key->AsVariableProxy()->var()->IsStackLocal()) {
+        DCHECK(each->IsVariableProxy());
+        DCHECK_EQ(each->AsVariableProxy()->var(),
+                  current_for_in_scope()->each_variable());
+        builder()->MarkForInInitAssignment(enum_key->AsVariableProxy()->var(),
+                                           each->AsVariableProxy()->var());
+      }
+    }
+  }
 }
 
 void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
@@ -4922,7 +4993,8 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
       FeedbackSlot slot = feedback_spec()->AddKeyedLoadICSlot();
       builder()
           ->LoadAccumulatorWithRegister(lhs_data.key())
-          .LoadKeyedProperty(lhs_data.object(), feedback_index(slot));
+          .MaybeLoadEnumeratedKeyedProperty(lhs_data.object(),
+                                            feedback_index(slot));
       break;
     }
     case NAMED_SUPER_PROPERTY: {
@@ -5448,7 +5520,7 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
     case KEYED_PROPERTY: {
       VisitForAccumulatorValue(property->key());
       builder()->SetExpressionPosition(property);
-      builder()->LoadKeyedProperty(
+      builder()->MaybeLoadEnumeratedKeyedProperty(
           obj, feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
       break;
     }

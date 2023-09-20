@@ -81,6 +81,12 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   Register Parameter(int parameter_index) const;
   Register Receiver() const;
 
+  void RecordCurrentForInInfo(Variable* each, Register enum_index,
+                              int feedback_slot);
+  void RemoveCurrentForInInfo(Variable* each);
+  void MarkForInInitAssignment(Variable* enum_key, Variable* each);
+  void UnmarkForInInitAssignment(Variable* each);
+
   // Constant loads to accumulator.
   BytecodeArrayBuilder& LoadConstantPoolEntry(size_t entry);
   BytecodeArrayBuilder& LoadLiteral(Tagged<Smi> value);
@@ -139,6 +145,13 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
   // Keyed load property. The key should be in the accumulator.
   BytecodeArrayBuilder& LoadKeyedProperty(Register object, int feedback_slot);
+  BytecodeArrayBuilder& MaybeLoadEnumeratedKeyedProperty(Register object,
+                                                         int feedback_slot);
+
+  BytecodeArrayBuilder& LoadEnumeratedKeyedProperty(Register object,
+                                                    Register enum_index,
+                                                    int feedback_slot,
+                                                    int for_in_feedback_slot);
 
   // Named load property of the @@iterator symbol.
   BytecodeArrayBuilder& LoadIteratorProperty(Register object,
@@ -561,6 +574,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   uint32_t GetOutputRegisterOperand(Register reg);
   uint32_t GetInputRegisterListOperand(RegisterList reg_list);
   uint32_t GetOutputRegisterListOperand(RegisterList reg_list);
+  Register GetForInEachRegisterFromAccumulator();
 
   // Outputs raw register transfer bytecodes without going through the register
   // optimizer.
@@ -655,6 +669,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeRegisterOptimizer* register_optimizer_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
+  // Record (each, <enum_index, for_in_feedback_slot>) pair of for-in
+  // statements.
+  ZoneMap<Register, std::pair<Register, int>> for_in_info_;
 };
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(
