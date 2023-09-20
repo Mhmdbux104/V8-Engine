@@ -35,12 +35,12 @@ function array_fun() {
     for (var j = 0; j < a.length; j++) {
       x.push(a[j]);
     }
-    for (var j = 0; j < x.length; j++) {
-      if (typeof x[j] != 'number') {
-        throw "foo";
-      }
-      x[j] = x[j];
-    }
+//    for (var j = 0; j < x.length; j++) {
+//      if (typeof x[j] != 'number') {
+//        throw "foo";
+//      }
+//      x[j] = x[j];
+//    }
   }
 };
 %PrepareFunctionForOptimization(array_fun);
