@@ -905,7 +905,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(
 #ifndef V8_JITLESS
   Register closure = edi;
   Register feedback_vector = ecx;
-  Label push_stack_frame;
+  Label check_tiering_state;
   // Load feedback vector and check if it is valid. If valid, check for
   // optimized code and update invocation count. Otherwise, setup the stack
   // frame.
@@ -915,11 +915,18 @@ void Builtins::Generate_InterpreterEntryTrampoline(
          FieldOperand(feedback_vector, FeedbackCell::kValueOffset));
   __ mov(eax, FieldOperand(feedback_vector, HeapObject::kMapOffset));
   __ CmpInstanceType(eax, FEEDBACK_VECTOR_TYPE);
-  __ j(not_equal, &push_stack_frame);
+  __ j(equal, &check_tiering_state);
+
+  Label push_stack_frame;
+  // Otherwise, FBV is undefined and we setup the stack frame.
+  __ LoadRoot(feedback_vector, RootIndex::kUndefinedValue);
+  __ jmp(&push_stack_frame, Label::kNear);
 
   // Load the optimization state from the feedback vector and re-use the
   // register.
   Label flags_need_processing;
+  // Check the tiering state.
+  __ bind(&check_tiering_state);
   Register flags = ecx;
   __ LoadFeedbackVectorFlagsAndJumpIfNeedsProcessing(
       flags, xmm1, CodeKind::INTERPRETED_FUNCTION, &flags_need_processing);
@@ -979,6 +986,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ push(kInterpreterBytecodeArrayRegister);
   // Push Smi tagged initial bytecode array offset.
   __ push(Immediate(Smi::FromInt(BytecodeArray::kHeaderSize - kHeapObjectTag)));
+  __ push(feedback_vector);
 
   // Allocate the local and temporary register file on the stack.
   Label stack_overflow;
@@ -1809,6 +1817,8 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
 
     // Baseline code frames store the feedback vector where interpreter would
     // store the bytecode offset.
+    // TODO(victorgomes): The first push should actually be a free slot.
+    __ Push(saved_feedback_vector, scratch);
     __ Push(saved_feedback_vector, scratch);
   }
 
@@ -1877,6 +1887,8 @@ void Builtins::Generate_BaselineOutOfLinePrologueDeopt(MacroAssembler* masm) {
   // We're here because we got deopted during BaselineOutOfLinePrologue's stack
   // check. Undo all its frame creation and call into the interpreter instead.
 
+  // Drop the feedback vector.
+  __ Pop(ecx);
   // Drop bytecode offset (was the feedback vector but got replaced during
   // deopt).
   __ Pop(ecx);
