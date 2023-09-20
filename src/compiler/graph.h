@@ -95,11 +95,13 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   // Very simple print API usable in a debugger.
   void Print() const;
 
-  bool HasSimd() const { return has_simd_; }
-  void SetSimd(bool has_simd) { has_simd_ = has_simd; }
-
+#if V8_ENABLE_WASM_SIMD256_REVEC
   void RecordSimdStore(Node* store);
   ZoneVector<Node*> const& GetSimdStoreNodes();
+
+  void TryRecordSimdReducer(Node* reducer);
+  ZoneVector<Node*> const& GetSimdReducers();
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
  private:
   friend class NodeMarkerBase;
@@ -111,9 +113,13 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   Node* end_;
   Mark mark_max_;
   NodeId next_node_id_;
-  ZoneVector<GraphDecorator*> decorators_;
-  bool has_simd_;
+
+#if V8_ENABLE_WASM_SIMD256_REVEC
   ZoneVector<Node*> simd_stores_;
+  ZoneVector<Node*> simd_reducers_;
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
+
+  ZoneVector<GraphDecorator*> decorators_;
 };
 
 

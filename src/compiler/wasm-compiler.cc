@@ -3983,17 +3983,23 @@ void WasmGraphBuilder::StoreMem(const wasm::WasmMemory* memory,
     case MemoryAccessKind::kProtected: {
       Node* store = gasm_->ProtectedStore(mem_rep, mem_start, index, val);
       SetSourcePosition(store, position);
+#if V8_ENABLE_WASM_SIMD256_REVEC
       if (mem_rep == MachineRepresentation::kSimd128) {
         graph()->RecordSimdStore(store);
       }
+#endif
       break;
     }
     case MemoryAccessKind::kNormal: {
       Node* store = gasm_->Store(StoreRepresentation{mem_rep, kNoWriteBarrier},
                                  mem_start, index, val);
+#if V8_ENABLE_WASM_SIMD256_REVEC
       if (mem_rep == MachineRepresentation::kSimd128) {
         graph()->RecordSimdStore(store);
       }
+#else
+      USE(store);  // Suppress an unused-variable error
+#endif
       break;
     }
   }
@@ -4403,9 +4409,14 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI64x2ShrS:
       return graph()->NewNode(mcgraph()->machine()->I64x2ShrS(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI64x2Add:
-      return graph()->NewNode(mcgraph()->machine()->I64x2Add(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI64x2Add: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I64x2Add(), inputs[0],
+                                    inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI64x2Sub:
       return graph()->NewNode(mcgraph()->machine()->I64x2Sub(), inputs[0],
                               inputs[1]);
@@ -4467,9 +4478,14 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI32x4ShrS:
       return graph()->NewNode(mcgraph()->machine()->I32x4ShrS(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI32x4Add:
-      return graph()->NewNode(mcgraph()->machine()->I32x4Add(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI32x4Add: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I32x4Add(), inputs[0],
+                                    inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI32x4Sub:
       return graph()->NewNode(mcgraph()->machine()->I32x4Sub(), inputs[0],
                               inputs[1]);
@@ -4574,15 +4590,25 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
                               inputs[1]);
     case wasm::kExprI16x8Neg:
       return graph()->NewNode(mcgraph()->machine()->I16x8Neg(), inputs[0]);
-    case wasm::kExprI16x8SConvertI32x4:
-      return graph()->NewNode(mcgraph()->machine()->I16x8SConvertI32x4(),
-                              inputs[0], inputs[1]);
+    case wasm::kExprI16x8SConvertI32x4: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I16x8SConvertI32x4(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI16x8Add:
       return graph()->NewNode(mcgraph()->machine()->I16x8Add(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI16x8AddSatS:
-      return graph()->NewNode(mcgraph()->machine()->I16x8AddSatS(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI16x8AddSatS: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I16x8AddSatS(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI16x8Sub:
       return graph()->NewNode(mcgraph()->machine()->I16x8Sub(), inputs[0],
                               inputs[1]);
@@ -4622,15 +4648,25 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI16x8UConvertI8x16High:
       return graph()->NewNode(mcgraph()->machine()->I16x8UConvertI8x16High(),
                               inputs[0]);
-    case wasm::kExprI16x8UConvertI32x4:
-      return graph()->NewNode(mcgraph()->machine()->I16x8UConvertI32x4(),
-                              inputs[0], inputs[1]);
+    case wasm::kExprI16x8UConvertI32x4: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I16x8UConvertI32x4(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI16x8ShrU:
       return graph()->NewNode(mcgraph()->machine()->I16x8ShrU(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI16x8AddSatU:
-      return graph()->NewNode(mcgraph()->machine()->I16x8AddSatU(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI16x8AddSatU: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I16x8AddSatU(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI16x8SubSatU:
       return graph()->NewNode(mcgraph()->machine()->I16x8SubSatU(), inputs[0],
                               inputs[1]);
@@ -4699,15 +4735,30 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI8x16ShrS:
       return graph()->NewNode(mcgraph()->machine()->I8x16ShrS(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI8x16SConvertI16x8:
-      return graph()->NewNode(mcgraph()->machine()->I8x16SConvertI16x8(),
-                              inputs[0], inputs[1]);
-    case wasm::kExprI8x16Add:
-      return graph()->NewNode(mcgraph()->machine()->I8x16Add(), inputs[0],
-                              inputs[1]);
-    case wasm::kExprI8x16AddSatS:
-      return graph()->NewNode(mcgraph()->machine()->I8x16AddSatS(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI8x16SConvertI16x8: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16SConvertI16x8(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
+    case wasm::kExprI8x16Add: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16Add(), inputs[0],
+                                    inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
+    case wasm::kExprI8x16AddSatS: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16AddSatS(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI8x16Sub:
       return graph()->NewNode(mcgraph()->machine()->I8x16Sub(), inputs[0],
                               inputs[1]);
@@ -4741,12 +4792,22 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI8x16ShrU:
       return graph()->NewNode(mcgraph()->machine()->I8x16ShrU(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI8x16UConvertI16x8:
-      return graph()->NewNode(mcgraph()->machine()->I8x16UConvertI16x8(),
-                              inputs[0], inputs[1]);
-    case wasm::kExprI8x16AddSatU:
-      return graph()->NewNode(mcgraph()->machine()->I8x16AddSatU(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI8x16UConvertI16x8: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16UConvertI16x8(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
+    case wasm::kExprI8x16AddSatU: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16AddSatU(),
+                                    inputs[0], inputs[1]);
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      graph()->TryRecordSimdReducer(node);
+#endif
+      return node;
+    }
     case wasm::kExprI8x16SubSatU:
       return graph()->NewNode(mcgraph()->machine()->I8x16SubSatU(), inputs[0],
                               inputs[1]);
@@ -8913,12 +8974,6 @@ void BuildGraphForWasmFunction(wasm::CompilationEnv* env,
                      detected, data.func_body, data.loop_infos, nullptr,
                      data.node_origins, data.func_index, data.assumptions,
                      wasm::kRegularFunction);
-
-#ifdef V8_ENABLE_WASM_SIMD256_REVEC
-  if (v8_flags.experimental_wasm_revectorize && builder.has_simd()) {
-    mcgraph->graph()->SetSimd(true);
-  }
-#endif
 }
 
 }  // namespace

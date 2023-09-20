@@ -169,7 +169,7 @@ class V8_EXPORT_PRIVATE Revectorizer final
   void CollectSeeds();
 
   bool ReduceStoreChains(ZoneMap<Node*, StoreNodeSet>* store_chains);
-  bool ReduceStoreChain(const ZoneVector<Node*>& Stores);
+  bool TryRevectorizeFromRoot(const ZoneVector<Node*>& roots);
 
   void PrintStores(ZoneMap<Node*, StoreNodeSet>* store_chains);
   Zone* zone() const { return zone_; }
@@ -193,6 +193,7 @@ class V8_EXPORT_PRIVATE Revectorizer final
   MachineGraph* const mcgraph_;
   ZoneMap<Node*, ZoneMap<Node*, StoreNodeSet>*> group_of_stores_;
   std::unordered_set<Node*> sources_;
+  ZoneSet<Node*> revectorized_nodes;
   SLPTree* slp_tree_;
 
   bool support_simd256_;

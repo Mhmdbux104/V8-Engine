@@ -20,9 +20,11 @@ Graph::Graph(Zone* zone)
       end_(nullptr),
       mark_max_(0),
       next_node_id_(0),
-      decorators_(zone),
-      has_simd_(false),
-      simd_stores_(zone) {
+#if V8_ENABLE_WASM_SIMD256_REVEC
+      simd_stores_(zone),
+      simd_reducers_(zone),
+#endif
+      decorators_(zone) {
   // Nodes use compressed pointers, so zone must support pointer compression.
   // If the check fails, ensure the zone is created with kCompressGraphZone
   // flag.
@@ -80,9 +82,22 @@ NodeId Graph::NextNodeId() {
 
 void Graph::Print() const { StdoutStream{} << AsRPO(*this); }
 
+#if V8_ENABLE_WASM_SIMD256_REVEC
 void Graph::RecordSimdStore(Node* store) { simd_stores_.push_back(store); }
 
 ZoneVector<Node*> const& Graph::GetSimdStoreNodes() { return simd_stores_; }
+
+void Graph::TryRecordSimdReducer(Node* reducer) {
+  DCHECK_GE(reducer->InputCount(), 2);
+  const Node* input0 = reducer->InputAt(0);
+  const Node* input1 = reducer->InputAt(1);
+  if (input0 != input1 && input0->opcode() == input1->opcode()) {
+    simd_reducers_.push_back(reducer);
+  }
+}
+
+ZoneVector<Node*> const& Graph::GetSimdReducers() { return simd_reducers_; }
+#endif
 
 }  // namespace compiler
 }  // namespace internal
