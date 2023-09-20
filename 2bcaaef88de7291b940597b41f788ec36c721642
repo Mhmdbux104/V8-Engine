@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74dddce2_523e1f74",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d261e73f_edb663b8",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da035cbd_acf5a760",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "528db510_c2e9df3f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da035cbd_acf5a760",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9bb5c4_24444ae9",
@@ -99,6 +135,30 @@
       "writtenOn": "2023-09-19T08:22:26Z",
       "side": 1,
       "message": "Nit: I\u0027d move it down to line 169 as these `#if` macros decrease readability, so it\u0027s helpful not having too many of them.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedbb417_26dde296",
+        "filename": "src/compiler/turboshaft/type-inference-analysis.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9bb5c4_24444ae9",
       "range": {
         "startLine": 159,
         "startChar": 0,
@@ -144,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ced84f_14c19c44",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "I added the TODO, the CL is already big enough.",
+      "parentUuid": "93b2b411_87a61e1d",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6f26ba_193ee934",
@@ -157,6 +235,30 @@
       "writtenOn": "2023-09-19T09:45:52Z",
       "side": 1,
       "message": "Another candidate for a specialized method for creating this constant?",
+      "range": {
+        "startLine": 6927,
+        "startChar": 0,
+        "endLine": 6928,
+        "endChar": 79
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128a0de9_531572e6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6928,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6f26ba_193ee934",
       "range": {
         "startLine": 6927,
         "startChar": 0,
@@ -190,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2071d690_6f063932",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 8043,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b8d957_02c06638",
+      "range": {
+        "startLine": 8042,
+        "startChar": 0,
+        "endLine": 8043,
+        "endChar": 68
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f39a2ce3_7c5ad10d",
@@ -207,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c0fb79_0d088899",
+        "filename": "src/compiler/wasm-graph-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39a2ce3_7c5ad10d",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1698aa_29ba3309",
@@ -220,6 +364,30 @@
       "writtenOn": "2023-09-19T09:45:52Z",
       "side": 1,
       "message": "Next one :)",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 67
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382f0225_f46df32d",
+        "filename": "src/compiler/wasm-graph-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd1698aa_29ba3309",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -253,6 +421,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd69a9a_201b3a17",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Good comment. I actually renamed it now in TurboFan to `CallBuiltinThroughJumptable`, because I don\u0027t think anyone would expect the correct behavior based on the name `NearCallBuiltin`.",
+      "parentUuid": "46258a5a_f5110008",
+      "range": {
+        "startLine": 490,
+        "startChar": 45,
+        "endLine": 490,
+        "endChar": 72
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca7a428_17c3b847",
@@ -266,6 +458,24 @@
       "writtenOn": "2023-09-19T09:45:52Z",
       "side": 1,
       "message": "I am not sure if the compiler is smart enough to merge the three static instances of `BuiltinLookup`. I think we should make the two lookup tables themselves `static constexpr`, see below.",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29818c42_0a024098",
+        "filename": "src/wasm/wasm-builtin-list.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca7a428_17c3b847",
       "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -293,6 +503,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ca9aff_bfa62433",
+        "filename": "src/wasm/wasm-builtin-list.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89af37b3_faf24b1b",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 74
+      },
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "339bb69e_0ca9a503",
@@ -306,6 +540,24 @@
       "writtenOn": "2023-09-19T09:45:52Z",
       "side": 1,
       "message": "This only checks an invariant of `BuiltinLookup`. It should hence be part of `BuiltinLookup` itself (and probably does not need to be a `CHECK` but can be a `DCHECK`).",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45379a77_b5d80b2d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "339bb69e_0ca9a503",
       "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -327,6 +579,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934d7130_885305d9",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e33e7b43_a9c091c2",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a3f6d66_5f4e53cb",
@@ -344,6 +614,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb9454a_00e820b6",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3f6d66_5f4e53cb",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e46ae9_c213f880",
@@ -357,6 +645,24 @@
       "writtenOn": "2023-09-19T09:45:52Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5372770e_9a09250e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-20T06:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0e46ae9_c213f880",
       "revId": "2bcaaef88de7291b940597b41f788ec36c721642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
