@@ -84,6 +84,8 @@ ConcurrentAllocator::ConcurrentAllocator(LocalHeap* local_heap,
     : local_heap_(local_heap),
       space_(space),
       owning_heap_(space_->heap()),
+      lab_origins_(
+          owning_heap_->safepoint()->lab_original_limits().AllocateLabHandle()),
       context_(context) {
   DCHECK_IMPLIES(!local_heap_, context_ == Context::kGC);
 }
@@ -96,10 +98,6 @@ void ConcurrentAllocator::FreeLinearAllocationArea() {
     }
 
     Page* page = Page::FromAddress(lab_.top());
-
-    if (IsBlackAllocationEnabled()) {
-      page->DestroyBlackArea(lab_.top(), lab_.limit());
-    }
 
     // When starting incremental marking free lists are dropped for evacuation
     // candidates. So for evacuation candidates we just make the free memory
@@ -115,36 +113,6 @@ void ConcurrentAllocator::FreeLinearAllocationArea() {
 
 void ConcurrentAllocator::MakeLinearAllocationAreaIterable() {
   MakeLabIterable();
-}
-
-void ConcurrentAllocator::MarkLinearAllocationAreaBlack() {
-  Address top = lab_.top();
-  Address limit = lab_.limit();
-
-  if (top != kNullAddress && top != limit) {
-    base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
-    if (space_->identity() == CODE_SPACE) {
-      optional_rwx_write_scope.emplace(
-          "Marking InstructionStream objects requires write access to the "
-          "Code page header");
-    }
-    Page::FromAllocationAreaAddress(top)->CreateBlackArea(top, limit);
-  }
-}
-
-void ConcurrentAllocator::UnmarkLinearAllocationArea() {
-  Address top = lab_.top();
-  Address limit = lab_.limit();
-
-  if (top != kNullAddress && top != limit) {
-    base::Optional<CodePageHeaderModificationScope> optional_rwx_write_scope;
-    if (space_->identity() == CODE_SPACE) {
-      optional_rwx_write_scope.emplace(
-          "Marking InstructionStream objects requires write access to the "
-          "Code page header");
-    }
-    Page::FromAllocationAreaAddress(top)->DestroyBlackArea(top, limit);
-  }
 }
 
 AllocationResult ConcurrentAllocator::AllocateInLabSlow(
@@ -171,11 +139,7 @@ bool ConcurrentAllocator::AllocateLab(AllocationOrigin origin) {
   lab_ = LinearAllocationArea(lab_start, lab_end);
   DCHECK(IsLabValid());
 
-  if (IsBlackAllocationEnabled()) {
-    Address top = lab_.top();
-    Address limit = lab_.limit();
-    Page::FromAllocationAreaAddress(top)->CreateBlackArea(top, limit);
-  }
+  lab_origins_.UpdateLimits(lab_start, lab_end);
 
   return true;
 }
@@ -323,16 +287,12 @@ AllocationResult ConcurrentAllocator::AllocateOutsideLab(
         object, size_in_bytes, static_cast<int>(result->second), alignment);
   }
 
-  if (IsBlackAllocationEnabled()) {
-    owning_heap()->incremental_marking()->MarkBlackBackground(object,
-                                                              size_in_bytes);
-  }
   return AllocationResult::FromObject(object);
 }
 
-bool ConcurrentAllocator::IsBlackAllocationEnabled() const {
-  return context_ == Context::kNotGC &&
-         owning_heap()->incremental_marking()->black_allocation();
+void ConcurrentAllocator::ResetLab() {
+  lab_ = LinearAllocationArea(kNullAddress, kNullAddress);
+  lab_origins_.UpdateLimits(kNullAddress, kNullAddress);
 }
 
 void ConcurrentAllocator::MakeLabIterable() {
