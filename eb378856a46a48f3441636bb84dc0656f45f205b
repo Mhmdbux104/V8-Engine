@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "855fa140_4c5aea19",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-20T11:35:23Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure. In CSA we do load the undefined value, I just replicated the logic here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.cc;drc\u003d49a952fddb576b129aab7c6b333513b0d9e22adf;l\u003d11371",
+      "parentUuid": "ecf9f769_c7d9935d",
+      "range": {
+        "startLine": 1149,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 59
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d772bd84_6f1f04a6",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-20T11:12:23Z",
       "side": 1,
       "message": "we still want the feedback vector in jitless mode (for ICs)",
+      "range": {
+        "startLine": 1184,
+        "startChar": 16,
+        "endLine": 1185,
+        "endChar": 59
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9ffdc2_e5ef7b1a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-20T11:35:23Z",
+      "side": 1,
+      "message": "Do we use it for ICs in jitless (via gn args)? I wasn\u0027t sure... so I guess we would need to load it then....",
+      "parentUuid": "d772bd84_6f1f04a6",
       "range": {
         "startLine": 1184,
         "startChar": 16,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0d3b509_e21e906f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-20T11:35:23Z",
+      "side": 1,
+      "message": "The closure might be an `arguments_marker`, and it will materialized later. I wasn\u0027t sure if I could *just* materialized it here.",
+      "parentUuid": "13d335a6_6f91c815",
+      "range": {
+        "startLine": 179,
+        "startChar": 18,
+        "endLine": 179,
+        "endChar": 55
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5eeded40_17017003",
         "filename": "src/objects/js-function.cc",
         "patchSetId": 5
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-20T11:12:23Z",
       "side": 1,
       "message": "it doesn\u0027t (you need to call `frame-\u003eGetFunctions()` for inlined functions)",
+      "range": {
+        "startLine": 607,
+        "startChar": 24,
+        "endLine": 608,
+        "endChar": 42
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6c7e5a_a39c9d51",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-20T11:35:23Z",
+      "side": 1,
+      "message": "Perfect then! Thanks!",
+      "parentUuid": "5eeded40_17017003",
       "range": {
         "startLine": 607,
         "startChar": 24,
