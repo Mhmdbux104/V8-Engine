@@ -50,23 +50,23 @@ class LinearAreaOriginalData {
 class MainAllocator {
  public:
   MainAllocator(Heap* heap, SpaceWithLinearArea* space,
-                AllocationCounter& allocation_counter,
-                LinearAllocationArea& allocation_info,
-                LinearAreaOriginalData& linear_area_original_data);
+                LinearAllocationArea* allocation_info);
+
+  MainAllocator(Heap* heap, SpaceWithLinearArea* space);
 
   // Returns the allocation pointer in this space.
-  Address start() const { return allocation_info_.start(); }
-  Address top() const { return allocation_info_.top(); }
-  Address limit() const { return allocation_info_.limit(); }
+  Address start() const { return allocation_info_->start(); }
+  Address top() const { return allocation_info_->top(); }
+  Address limit() const { return allocation_info_->limit(); }
 
   // The allocation top address.
   Address* allocation_top_address() const {
-    return allocation_info_.top_address();
+    return allocation_info_->top_address();
   }
 
   // The allocation limit address.
   Address* allocation_limit_address() const {
-    return allocation_info_.limit_address();
+    return allocation_info_->limit_address();
   }
 
   base::SharedMutex* linear_area_lock() {
@@ -88,10 +88,10 @@ class MainAllocator {
     linear_area_original_data_.set_original_top_release(top());
   }
 
-  LinearAllocationArea& allocation_info() { return allocation_info_; }
+  LinearAllocationArea& allocation_info() { return *allocation_info_; }
 
   const LinearAllocationArea& allocation_info() const {
-    return allocation_info_;
+    return *allocation_info_;
   }
 
   AllocationCounter& allocation_counter() { return allocation_counter_; }
@@ -174,9 +174,11 @@ class MainAllocator {
   Heap* heap_;
   SpaceWithLinearArea* space_;
 
-  AllocationCounter& allocation_counter_;
-  LinearAllocationArea& allocation_info_;
-  LinearAreaOriginalData& linear_area_original_data_;
+  AllocationCounter allocation_counter_;
+  LinearAllocationArea* allocation_info_;
+  // This memory is used if no LinearAllocationArea* is passed in as argument.
+  LinearAllocationArea owned_allocation_info_;
+  LinearAreaOriginalData linear_area_original_data_;
 };
 
 }  // namespace internal

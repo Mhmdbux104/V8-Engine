@@ -296,28 +296,33 @@ class SpaceWithLinearArea : public Space {
  public:
   SpaceWithLinearArea(Heap* heap, AllocationSpace id,
                       std::unique_ptr<FreeList> free_list,
-                      AllocationCounter& allocation_counter,
-                      LinearAllocationArea& allocation_info,
-                      LinearAreaOriginalData& linear_area_original_data);
+                      LinearAllocationArea* allocation_info);
+
+  SpaceWithLinearArea(Heap* heap, AllocationSpace id,
+                      std::unique_ptr<FreeList> free_list);
+
+  SpaceWithLinearArea(Heap* heap, AllocationSpace id,
+                      std::unique_ptr<FreeList> free_list,
+                      MainAllocator* allocator);
 
   virtual bool SupportsAllocationObserver() const = 0;
 
   // Returns the allocation pointer in this space.
-  Address start() const { return allocator_.start(); }
-  Address top() const { return allocator_.top(); }
-  Address limit() const { return allocator_.limit(); }
+  Address start() const { return allocator_->start(); }
+  Address top() const { return allocator_->top(); }
+  Address limit() const { return allocator_->limit(); }
 
   // The allocation top address.
   Address* allocation_top_address() const {
-    return allocator_.allocation_top_address();
+    return allocator_->allocation_top_address();
   }
 
   // The allocation limit address.
   Address* allocation_limit_address() const {
-    return allocator_.allocation_limit_address();
+    return allocator_->allocation_limit_address();
   }
 
-  MainAllocator* main_allocator() { return &allocator_; }
+  MainAllocator* main_allocator() { return allocator_; }
 
   // Methods needed for allocation observers.
   V8_EXPORT_PRIVATE void AddAllocationObserver(
@@ -350,14 +355,14 @@ class SpaceWithLinearArea : public Space {
               AllocationOrigin origin = AllocationOrigin::kRuntime);
 
   base::SharedMutex* linear_area_lock() {
-    return allocator_.linear_area_lock();
+    return allocator_->linear_area_lock();
   }
 
   Address original_top_acquire() const {
-    return allocator_.original_top_acquire();
+    return allocator_->original_top_acquire();
   }
   Address original_limit_relaxed() const {
-    return allocator_.original_limit_relaxed();
+    return allocator_->original_limit_relaxed();
   }
 
  protected:
@@ -376,7 +381,8 @@ class SpaceWithLinearArea : public Space {
 #endif  // DEBUG
 
   // TODO(chromium:1480975): Move the LAB out of the space.
-  MainAllocator allocator_;
+  MainAllocator* allocator_;
+  base::Optional<MainAllocator> owned_allocator_;
 
   friend class MainAllocator;
 };
