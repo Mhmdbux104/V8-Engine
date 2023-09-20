@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26e5ab8_1a3c8a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-09-20T14:31:37Z",
+      "side": 1,
+      "message": "I tried that, but it caused other failures. After clearing all of the callbacks during Shell::QuitOnce, then Shell::OnExit calls Isolate::Dispose, which calls a bunch of other destructors. One of those destructors (I don\u0027t remember which) calls RemoveGCEpilogueCallback, which causes a DCHECK failure because the callback was already removed.",
+      "parentUuid": "56c820b2_58f2ec03",
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d74737_d2be8671",
