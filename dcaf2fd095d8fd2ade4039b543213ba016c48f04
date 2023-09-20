@@ -16,6 +16,40 @@
       "message": "LGTM",
       "revId": "dcaf2fd095d8fd2ade4039b543213ba016c48f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72043205_fc2ae922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-20T08:37:40Z",
+      "side": 1,
+      "message": "Nice, LGTM, with two final nits.",
+      "revId": "dcaf2fd095d8fd2ade4039b543213ba016c48f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a589c36_aff45b77",
+        "filename": "src/wasm/wasm-builtin-list.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-20T08:37:40Z",
+      "side": 1,
+      "message": "Anonymous namespaces don\u0027t work in headers (they don\u0027t have any effect AFAIK). What we usually do to \"hide\" a method that should not be used by users of the header is putting it in a `detail` or `impl` namespace, like here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/template-utils.h;l\u003d18;drc\u003deede856ad99f72bf573f3726f3543ee58ee202c1",
+      "revId": "dcaf2fd095d8fd2ade4039b543213ba016c48f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
