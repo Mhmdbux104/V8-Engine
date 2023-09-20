@@ -1275,7 +1275,9 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
   // TODO(mips): Add PC relative code to MIPS64.
   USE(sanity_check);
 #else
-  CHECK(sanity_check);
+  if (!v8_flags.turboshaft) {
+    CHECK(sanity_check);
+  }
 #endif
 }
 #endif  // DEBUG

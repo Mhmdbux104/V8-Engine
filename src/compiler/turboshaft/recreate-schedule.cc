@@ -1580,6 +1580,10 @@ Node* ScheduleBuilder::ProcessOperation(const Word32PairBinopOp& op) {
                   GetNode(op.right_low()), GetNode(op.right_high())});
 }
 
+Node* ScheduleBuilder::ProcessOperation(const CommentOp& op) {
+  return AddNode(machine.Comment(op.message), {});
+}
+
 #ifdef V8_ENABLE_WEBASSEMBLY
 Node* ScheduleBuilder::ProcessOperation(const Simd128ConstantOp& op) {
   return AddNode(machine.S128Const(op.value), {});
