@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762894af_418ee959",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-20T11:53:17Z",
+      "side": 1,
+      "message": "ah, it\u0027s because it could be a `ClosureFeedbackCellArray` instead. Ok, SG.",
+      "parentUuid": "855fa140_4c5aea19",
+      "range": {
+        "startLine": 1149,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 59
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d772bd84_6f1f04a6",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Do we use it for ICs in jitless (via gn args)? I wasn\u0027t sure... so I guess we would need to load it then....",
       "parentUuid": "d772bd84_6f1f04a6",
+      "range": {
+        "startLine": 1184,
+        "startChar": 16,
+        "endLine": 1185,
+        "endChar": 59
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdaa45f9_a67a3103",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-20T11:53:17Z",
+      "side": 1,
+      "message": "Yes we do, Load/StoreICs still want to remember object maps and cache the load handlers (to avoid needing to search the descriptor array on every load).",
+      "parentUuid": "0b9ffdc2_e5ef7b1a",
       "range": {
         "startLine": 1184,
         "startChar": 16,
@@ -154,6 +202,76 @@
         "startChar": 18,
         "endLine": 179,
         "endChar": 55
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d55e32_82cc7040",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-20T11:53:17Z",
+      "side": 1,
+      "message": "Ack, thanks.",
+      "parentUuid": "b0d3b509_e21e906f",
+      "range": {
+        "startLine": 179,
+        "startChar": 18,
+        "endLine": 179,
+        "endChar": 55
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4847ad_c345734f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-20T11:53:17Z",
+      "side": 1,
+      "message": "optional alternative: maybe instead of a custom list of FBVs to materialise, it would be more consistent with surrounding code to add a new \"feedback vector\" kind to TranslatedValue? It would work somewhat similar to `kDuplicateObject` of the closure value, except it would load the FBV from the materialised closure.",
+      "range": {
+        "startLine": 2122,
+        "startChar": 35,
+        "endLine": 2122,
+        "endChar": 66
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe84f6e_9d8047b6",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-20T11:53:17Z",
+      "side": 1,
+      "message": "you need to check IsFeedbackVector here for consistency with LoadFeedbackVector, and populate with undefined if necessary.",
+      "range": {
+        "startLine": 2125,
+        "startChar": 19,
+        "endLine": 2125,
+        "endChar": 34
       },
       "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
