@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nPlease audit the entire JSON stringifier code and try to proactively identify other places that also need a stack. IIUC, criteria include \"anything that can call JavaScript\" and \"anything that can throw\". Which means that at least `JsonStringifier::SerializeJSProxy` also needs a stack.",
       "revId": "510782da2b63e2f1d42aafd19fe99a5a678de7c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b218b0c8_1ae2ddbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-09-21T14:32:40Z",
+      "side": 1,
+      "message": "Thanks for your review! I\u0027ll audit the entire JSON stringifier code. As far as I know, the bit may_have_interesting_properties of JSProxy object\u0027s map is 1, the need stack check after MayHaveInterestingProperties can avoid JsonStringifier::SerializeJSProxy being executed without a stack, I\u0027ll double check.",
+      "parentUuid": "4355cef3_4b13547f",
+      "revId": "510782da2b63e2f1d42aafd19fe99a5a678de7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
