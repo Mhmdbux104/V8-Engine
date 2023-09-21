@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fc15bd_fd747c70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-21T14:12:10Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\nIlya, we should think about a more robust way to detect this kind of runtime functions that can be called from wasm but don\u0027t belong to `FOR_EACH_INTRINSIC_WASM`.",
+      "revId": "24e9e24b69175748fea274956444536ba2596ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
