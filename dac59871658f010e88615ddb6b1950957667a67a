@@ -16,6 +16,24 @@
       "message": "I think this block needs to be updated? Otherwise, x86 builds without WebAssembly do not compile.",
       "revId": "dac59871658f010e88615ddb6b1950957667a67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3382370d_2abb24c4",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3729,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2023-09-21T20:11:19Z",
+      "side": 1,
+      "message": "https://crrev.com/c/4883672",
+      "parentUuid": "9f421d1e_f99a5f1f",
+      "revId": "dac59871658f010e88615ddb6b1950957667a67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
