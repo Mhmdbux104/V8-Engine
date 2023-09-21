@@ -50,6 +50,24 @@
       "message": "@clemensb@chromium.org: Please component-review the added typedef in base/small-vector.h.\n@nicohartmann@chromium.org: Sorry for that, I got confused because the order in the `Reviewers` code ownership list is inverted (at least not alphabetically sorted)... 😞",
       "revId": "765803540f5198bad33da21c8556f780b297a46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bc7223_49d5a300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T10:17:33Z",
+      "side": 1,
+      "message": "Wow, now the files are ordered alphabetically. Maybe the \"this file has already a code owner assigned\" is also used for the order and files with owners appear in front of those without but that\u0027s highly counter-intuitive...",
+      "parentUuid": "0dc4c264_8221e8ac",
+      "revId": "765803540f5198bad33da21c8556f780b297a46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
