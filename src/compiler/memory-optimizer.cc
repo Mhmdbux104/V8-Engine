@@ -219,6 +219,8 @@ void MemoryOptimizer::VisitNode(Node* node, AllocationState const* state,
   tick_counter_->TickAndMaybeEnterSafepoint();
   DCHECK(!node->IsDead());
   DCHECK_LT(0, node->op()->EffectInputCount());
+  int index = node->id();
+  USE(index);
   switch (node->opcode()) {
     case IrOpcode::kAllocate:
       // Allocate nodes were purged from the graph in effect-control
