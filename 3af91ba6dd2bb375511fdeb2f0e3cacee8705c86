@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bf3688_8ed06a99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T10:59:10Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: PTAL.\n@clemensb@chromium.org: Please component review the new `resize()` function in `SmallVector`. If this is not desired, I could also push the initialization to the usage.",
+      "revId": "3af91ba6dd2bb375511fdeb2f0e3cacee8705c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
