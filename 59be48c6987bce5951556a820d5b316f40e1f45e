@@ -16,6 +16,23 @@
       "message": "Could you take a look?",
       "revId": "59be48c6987bce5951556a820d5b316f40e1f45e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5951037a_0ffff073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-21T05:50:23Z",
+      "side": 1,
+      "message": "Looks okay from my perspective, but Leszek ptal since this adds another reloc iteration on finalization.",
+      "revId": "59be48c6987bce5951556a820d5b316f40e1f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
