@@ -409,7 +409,9 @@ RegExpClassSetExpression::RegExpClassSetExpression(
       operands_(operands) {
   DCHECK_NOT_NULL(operands);
   DCHECK_IMPLIES(is_negated_, !may_contain_strings_);
-  max_match_ = 0;
+  // If the expression is negated, assume that there exists a unicode character
+  // (2 code points) that can match.
+  max_match_ = is_negated ? 2 : 0;
   for (auto op : *operands) {
     max_match_ = std::max(max_match_, op->max_match());
   }
