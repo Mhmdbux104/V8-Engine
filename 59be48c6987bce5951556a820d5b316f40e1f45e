@@ -33,6 +33,52 @@
       "message": "Looks okay from my perspective, but Leszek ptal since this adds another reloc iteration on finalization.",
       "revId": "59be48c6987bce5951556a820d5b316f40e1f45e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0d4a9d_cd2d5c52",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-21T08:01:08Z",
+      "side": 1,
+      "message": "could you split this method into collecting maps on the background thread, and retaining them on the foreground thread? This can be a followup.",
+      "range": {
+        "startLine": 507,
+        "startChar": 10,
+        "endLine": 507,
+        "endChar": 14
+      },
+      "revId": "59be48c6987bce5951556a820d5b316f40e1f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc03786_9497e419",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-21T08:01:08Z",
+      "side": 1,
+      "message": "please add a TODO to add a method for batching this, since every add call does a `WeakArrayList::AddToEnd`",
+      "range": {
+        "startLine": 513,
+        "startChar": 21,
+        "endLine": 513,
+        "endChar": 35
+      },
+      "revId": "59be48c6987bce5951556a820d5b316f40e1f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
