@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4355cef3_4b13547f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-21T11:54:25Z",
+      "side": 1,
+      "message": "LGTM.\n\nPlease audit the entire JSON stringifier code and try to proactively identify other places that also need a stack. IIUC, criteria include \"anything that can call JavaScript\" and \"anything that can throw\". Which means that at least `JsonStringifier::SerializeJSProxy` also needs a stack.",
+      "revId": "510782da2b63e2f1d42aafd19fe99a5a678de7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
