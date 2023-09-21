@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cf2994_d0aaec28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T08:32:30Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL",
+      "revId": "8f83684a51dac98d0b906f07843d5d1bfd5aa1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7c3650_1722367a",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T08:32:30Z",
+      "side": 1,
+      "message": "I don\u0027t know what this class is. It isn\u0027t really a container because it doesn\u0027t offer any element access, it isn\u0027t an iterator and you can\u0027t really do anything with it other than creating iterators. In Java, it\u0027d probably be a `PredecessorIteratorFactory`... 😄",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 25
+      },
+      "revId": "8f83684a51dac98d0b906f07843d5d1bfd5aa1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a4457d_7dfc6c8f",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T08:32:30Z",
+      "side": 1,
+      "message": "Has to be defined after `Block`.",
+      "range": {
+        "startLine": 503,
+        "startChar": 28,
+        "endLine": 503,
+        "endChar": 57
+      },
+      "revId": "8f83684a51dac98d0b906f07843d5d1bfd5aa1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd2cf41_75bbed86",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T08:32:30Z",
+      "side": 1,
+      "message": "Unfortunately we don\u0027t know the predecessor count and `block.PredecessorCount` needs to iterate the linked list to figure it out.\nIf you think the `std::back_insert_iterator` is too much magic, I can go back to a loop.",
+      "range": {
+        "startLine": 97,
+        "startChar": 33,
+        "endLine": 97,
+        "endChar": 42
+      },
+      "revId": "8f83684a51dac98d0b906f07843d5d1bfd5aa1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
