@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7c3365_026a2250",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-09-21T06:22:49Z",
+      "side": 1,
+      "message": "Could you add this to the footer of the CL desc:\nCq-Include-Trybots: luci.v8.try:v8_linux64_ubsan_rel",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "88d5b8b078bbc8b184d9633575d9493d20676da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
