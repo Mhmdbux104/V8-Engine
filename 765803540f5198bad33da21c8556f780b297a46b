@@ -16,6 +16,23 @@
       "message": "@nicohartmann@chromium.org: Plese component-review the change in `src/base`. The `value_type` typedef is needed to be able to use `SmallVector` as a container type in some `std` functions (in this case the `std::back_insert_iterator`).",
       "revId": "765803540f5198bad33da21c8556f780b297a46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9bafaa_54dcdf4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-21T10:13:19Z",
+      "side": 1,
+      "message": "src/base LGTM but unfortunately, I am not an owner",
+      "revId": "765803540f5198bad33da21c8556f780b297a46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
