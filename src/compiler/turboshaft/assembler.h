@@ -1585,6 +1585,7 @@ class AssemblerOpInterface {
                     RegisterRepresentation result_rep,
                     MemoryRepresentation input_rep,
                     MemoryAccessKind memory_access_kind) {
+    DCHECK_NE(bin_op, AtomicRMWOp::BinOp::kCompareExchange);
     return ReduceIfReachableAtomicRMW(base, index, value, OpIndex::Invalid(),
                                       bin_op, result_rep, input_rep,
                                       memory_access_kind);
@@ -2801,6 +2802,8 @@ class AssemblerOpInterface {
   V<Tagged> StringPrepareForGetCodeUnit(V<Tagged> string) {
     return ReduceIfReachableStringPrepareForGetCodeUnit(string);
   }
+
+  void Comment(const char* message) { ReduceIfReachableComment(message); }
 
   V<Simd128> Simd128Constant(const uint8_t value[kSimd128Size]) {
     return ReduceIfReachableSimd128Constant(value);
