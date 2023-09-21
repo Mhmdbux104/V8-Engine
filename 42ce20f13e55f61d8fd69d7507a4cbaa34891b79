@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c994f806_e02557ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-21T08:31:35Z",
+      "side": 1,
+      "message": "Nice! LGTM (mostly rubber-stamp because it\u0027s an externally maintained port). Two minor comments.",
+      "revId": "42ce20f13e55f61d8fd69d7507a4cbaa34891b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28deaa3d_602e1328",
+        "filename": "src/execution/loong64/simulator-loong64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-21T08:31:35Z",
+      "side": 1,
+      "message": "Is this a left-over from development / debugging?",
+      "revId": "42ce20f13e55f61d8fd69d7507a4cbaa34891b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643ab848_6de03f62",
+        "filename": "test/unittests/wasm/trap-handler-machine-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-21T08:31:35Z",
+      "side": 1,
+      "message": "Sorry, a minor nit about the new name of the file. I think the \"machine\" part does not really make clear what this tests, but I have a hard time coming up with a better name. Maybe \"native\" instead of \"machine\"?\nDo others have better ideas?",
+      "revId": "42ce20f13e55f61d8fd69d7507a4cbaa34891b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
