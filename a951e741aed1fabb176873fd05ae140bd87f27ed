@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a7c6a6_7df8cbc3",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-21T06:19:12Z",
+      "side": 1,
+      "message": "oO",
+      "revId": "a951e741aed1fabb176873fd05ae140bd87f27ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4dcd54b_26b90221",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-21T06:19:12Z",
+      "side": 1,
+      "message": "Nice.. do you think we could eventually introduce this platform-indep masm layer at a lower level (e.g. just above MacroAssembler, independent from maglev)? Could be a good way to impl assembly builtins.",
+      "revId": "a951e741aed1fabb176873fd05ae140bd87f27ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
