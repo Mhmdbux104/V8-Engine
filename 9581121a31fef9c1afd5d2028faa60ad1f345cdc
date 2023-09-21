@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79de347d_46d05891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-21T13:31:20Z",
+      "side": 1,
+      "message": "You can fix the try jobs by moving the test into the `test/mjsunit/regress/wasm/` directory, which is skipped in its entirety on no-Wasm configurations.",
+      "revId": "9581121a31fef9c1afd5d2028faa60ad1f345cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
