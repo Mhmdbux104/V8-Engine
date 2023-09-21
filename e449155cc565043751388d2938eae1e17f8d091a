@@ -46,6 +46,30 @@
       },
       "revId": "e449155cc565043751388d2938eae1e17f8d091a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabfe1e4_f02ced3e",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T08:59:51Z",
+      "side": 1,
+      "message": "Trying it now. I\u0027d be interested in the rules for what is exactly needed.\nI\u0027d love to have `operator\u003c\u003d\u003e(const PredecessorIterator\u0026) \u003d default`... 😞",
+      "parentUuid": "406ae064_e56f8e63",
+      "range": {
+        "startLine": 277,
+        "startChar": 22,
+        "endLine": 277,
+        "endChar": 36
+      },
+      "revId": "e449155cc565043751388d2938eae1e17f8d091a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

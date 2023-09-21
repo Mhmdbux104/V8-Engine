@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d021939e_97cd3081",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T08:59:51Z",
+      "side": 1,
+      "message": "Yeah, my initial feeling was \"this is just a helper class that nobody will have to use directly\" but then in the `loop-unrolling-reducer.cc` it actually made sense to use it directly...\nI changed the name.",
+      "parentUuid": "e0ce2510_edbcdc12",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 25
+      },
+      "revId": "8f83684a51dac98d0b906f07843d5d1bfd5aa1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a4457d_7dfc6c8f",
