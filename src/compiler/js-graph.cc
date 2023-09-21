@@ -124,6 +124,14 @@ DEFINE_GETTER(AllocateInYoungGenerationStubConstant, Code,
 DEFINE_GETTER(AllocateInOldGenerationStubConstant, Code,
               HeapConstant(BUILTIN_CODE(isolate(), AllocateInOldGeneration)))
 
+DEFINE_GETTER(WasmAllocateInYoungGenerationStubConstant, Code,
+              HeapConstant(BUILTIN_CODE(isolate(),
+                                        WasmAllocateInYoungGeneration)))
+
+DEFINE_GETTER(WasmAllocateInOldGenerationStubConstant, Code,
+              HeapConstant(BUILTIN_CODE(isolate(),
+                                        WasmAllocateInOldGeneration)))
+
 DEFINE_GETTER(ArrayConstructorStubConstant, Code,
               HeapConstant(BUILTIN_CODE(isolate(), ArrayConstructorImpl)))
 
