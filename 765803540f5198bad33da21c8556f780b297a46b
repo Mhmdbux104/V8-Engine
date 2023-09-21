@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f5fb63_c08ffa06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-21T10:02:19Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: Plese component-review the change in `src/base`. The `value_type` typedef is needed to be able to use `SmallVector` as a container type in some `std` functions (in this case the `std::back_insert_iterator`).",
+      "revId": "765803540f5198bad33da21c8556f780b297a46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
