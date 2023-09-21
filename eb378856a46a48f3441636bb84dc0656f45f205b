@@ -350,6 +350,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4748ecf1_928c94da",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-21T08:00:27Z",
+      "side": 1,
+      "message": "Sg, thanks for trying.",
+      "parentUuid": "8d72b315_0abd4dac",
+      "range": {
+        "startLine": 2122,
+        "startChar": 35,
+        "endLine": 2122,
+        "endChar": 66
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fe84f6e_9d8047b6",
@@ -411,6 +435,30 @@
       "side": 1,
       "message": "Added the DCHECK.",
       "parentUuid": "97590c5b_fd071a50",
+      "range": {
+        "startLine": 2125,
+        "startChar": 19,
+        "endLine": 2125,
+        "endChar": 34
+      },
+      "revId": "eb378856a46a48f3441636bb84dc0656f45f205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6387836a_7a2ef953",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-21T08:00:27Z",
+      "side": 1,
+      "message": "Can you absolutely guarantee that it can\u0027t happen, even in weird edge cases (an inlined function having no feedback vector)? Materialising and incorrect value here could mean OOB access, so this should at least be a CHECK.",
+      "parentUuid": "635ad255_ab6ca230",
       "range": {
         "startLine": 2125,
         "startChar": 19,
