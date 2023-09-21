@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bab2c692_23a395b8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2023-09-21T14:25:22Z",
+      "side": 1,
+      "message": "I\u0027ll do it in a followup CL. added a TODO for now.",
+      "parentUuid": "ba0d4a9d_cd2d5c52",
+      "range": {
+        "startLine": 507,
+        "startChar": 10,
+        "endLine": 507,
+        "endChar": 14
+      },
+      "revId": "59be48c6987bce5951556a820d5b316f40e1f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc03786_9497e419",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-21T08:01:08Z",
       "side": 1,
       "message": "please add a TODO to add a method for batching this, since every add call does a `WeakArrayList::AddToEnd`",
+      "range": {
+        "startLine": 513,
+        "startChar": 21,
+        "endLine": 513,
+        "endChar": 35
+      },
+      "revId": "59be48c6987bce5951556a820d5b316f40e1f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124e9340_27549cf8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2023-09-21T14:25:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0bc03786_9497e419",
       "range": {
         "startLine": 513,
         "startChar": 21,
