@@ -22,6 +22,30 @@
       },
       "revId": "e449155cc565043751388d2938eae1e17f8d091a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406ae064_e56f8e63",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-21T08:49:51Z",
+      "side": 1,
+      "message": "I think that `!\u003d` might be required for reverse iteration, but I think that it\u0027s fine omitting it for now.\n\nEDIT: actually, it looks like Basel is complaining of the lack of `operator!\u003d` already, so maybe you need it 😄",
+      "parentUuid": "6ccd3b52_f13d7d5e",
+      "range": {
+        "startLine": 277,
+        "startChar": 22,
+        "endLine": 277,
+        "endChar": 36
+      },
+      "revId": "e449155cc565043751388d2938eae1e17f8d091a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
