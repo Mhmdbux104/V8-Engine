@@ -744,7 +744,7 @@ config("internal_config") {
   visibility = [ "./*" ]
 
   configs = [
-    "//build/config/compiler:wexit_time_destructors",
+    #"//build/config/compiler:wexit_time_destructors",
     ":internal_config_base",
     ":v8_header_features",
     ":cppgc_header_features",
@@ -4134,6 +4134,7 @@ v8_header_set("v8_internal_headers") {
       "src/wasm/string-builder-multiline.h",
       "src/wasm/string-builder.h",
       "src/wasm/struct-types.h",
+      "src/wasm/timing.h",
       "src/wasm/turboshaft-graph-interface.h",
       "src/wasm/value-type.h",
       "src/wasm/wasm-arguments.h",

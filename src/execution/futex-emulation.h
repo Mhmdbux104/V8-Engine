@@ -7,11 +7,13 @@
 
 #include <stdint.h>
 
+#include "include/v8-isolate.h"
 #include "include/v8-persistent-handle.h"
 #include "src/base/atomicops.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/time.h"
+#include "src/common/assert-scope.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
 
@@ -200,6 +202,9 @@ class FutexEmulation : public AllStatic {
   // the number of woken waiters.
   V8_EXPORT_PRIVATE static int Wake(Tagged<JSArrayBuffer> array_buffer,
                                     size_t addr, uint32_t num_waiters_to_wake);
+  V8_NOINLINE static int WakeLocked(FutexWaitList* wait_list,
+                                    void* wait_location,
+                                    uint32_t num_waiters_to_wake);
 
   // Called before |isolate| dies. Removes async waiters owned by |isolate|.
   static void IsolateDeinit(Isolate* isolate);
@@ -235,6 +240,14 @@ class FutexEmulation : public AllStatic {
                              Handle<JSArrayBuffer> array_buffer, size_t addr,
                              T value, bool use_timeout, int64_t rel_timeout_ns,
                              CallType call_type = CallType::kIsNotWasm);
+
+  template <typename T>
+  V8_NOINLINE static std::pair<Handle<Object>, v8::Isolate::AtomicsWaitEvent>
+  WaitSyncLocked(Isolate* isolate, void* wait_location,
+                 FutexWaitList* wait_list, FutexWaitListNode* node, T value,
+                 NoGarbageCollectionMutexGuard& lock_guard,
+                 AtomicsWaitWakeHandle& stop_handle, bool use_timeout,
+                 base::TimeTicks timeout_time);
 
   template <typename T>
   static Tagged<Object> WaitSync(Isolate* isolate,

@@ -19,6 +19,7 @@
 #include "src/objects/js-promise-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/tasks/cancelable-task.h"
+#include "src/wasm/timing.h"
 
 namespace v8::internal {
 
@@ -378,12 +379,122 @@ Tagged<Object> FutexEmulation::Wait(Isolate* isolate, WaitMode mode,
                    rel_timeout_ns, call_type);
 }
 
+V8_NOINLINE void WaitForCond(base::ConditionVariable* cond,
+                             base::Mutex* mutex) {
+  static wasm::Timing timing{"Wait for condition variable"};
+  wasm::TimingScope timing_scope{timing};
+
+  cond->Wait(mutex);
+}
+
+V8_NOINLINE void WaitForCondWithTimeout(base::ConditionVariable* cond,
+                                        base::Mutex* mutex,
+                                        base::TimeDelta time_until_timeout) {
+  static wasm::Timing timing{"Wait for condition variable (with timeout)"};
+  wasm::TimingScope timing_scope{timing};
+
+  USE(cond->WaitFor(mutex, time_until_timeout));
+}
+
+template <typename T>
+std::pair<Handle<Object>, AtomicsWaitEvent> FutexEmulation::WaitSyncLocked(
+    Isolate* isolate, void* wait_location, FutexWaitList* wait_list,
+    FutexWaitListNode* node, T value, NoGarbageCollectionMutexGuard& lock_guard,
+    AtomicsWaitWakeHandle& stop_handle, bool use_timeout,
+    base::TimeTicks timeout_time) {
+  Handle<Object> result;
+  AtomicsWaitEvent callback_result = AtomicsWaitEvent::kWokenUp;
+
+  node->wait_location_ = wait_location;
+  node->waiting_ = true;
+
+  // Reset node->waiting_ = false when leaving this scope (but while
+  // still holding the lock).
+  FutexWaitListNode::ResetWaitingOnScopeExit reset_waiting(node);
+
+  wait_list->AddNode(node);
+
+  while (true) {
+    if (V8_UNLIKELY(node->interrupted_)) {
+      // Reset the interrupted flag while still holding the mutex.
+      node->interrupted_ = false;
+
+      // Unlock the mutex here to prevent deadlock from lock ordering between
+      // mutex and mutexes locked by HandleInterrupts.
+      lock_guard.Unlock();
+
+      // Because the mutex is unlocked, we have to be careful about not
+      // dropping an interrupt. The notification can happen in three different
+      // places:
+      // 1) Before Wait is called: the notification will be dropped, but
+      //    interrupted_ will be set to 1. This will be checked below.
+      // 2) After interrupted has been checked here, but before mutex is
+      //    acquired: interrupted is checked in a loop, with mutex locked.
+      //    Because the wakeup signal also acquires mutex, we know it will not
+      //    be able to notify until mutex is released below, when waiting on
+      //    the condition variable.
+      // 3) After the mutex is released in the call to WaitFor(): this
+      //    notification will wake up the condition variable. node->waiting()
+      //    will be false, so we'll loop and then check interrupts.
+      Tagged<Object> interrupt_object =
+          isolate->stack_guard()->HandleInterrupts();
+
+      lock_guard.Lock();
+
+      if (IsException(interrupt_object, isolate)) {
+        result = handle(interrupt_object, isolate);
+        callback_result = AtomicsWaitEvent::kTerminatedExecution;
+        break;
+      }
+    }
+
+    if (V8_UNLIKELY(node->interrupted_)) {
+      // An interrupt occurred while the mutex was unlocked. Don't wait yet.
+      continue;
+    }
+
+    if (stop_handle.has_stopped()) {
+      node->waiting_ = false;
+      callback_result = AtomicsWaitEvent::kAPIStopped;
+    }
+
+    if (!node->waiting_) {
+      result = handle(Smi::FromInt(WaitReturnValue::kOk), isolate);
+      break;
+    }
+
+    // No interrupts, now wait.
+    if (use_timeout) {
+      base::TimeTicks current_time = base::TimeTicks::Now();
+      if (current_time >= timeout_time) {
+        result = handle(Smi::FromInt(WaitReturnValue::kTimedOut), isolate);
+        callback_result = AtomicsWaitEvent::kTimedOut;
+      }
+
+      base::TimeDelta time_until_timeout = timeout_time - current_time;
+      DCHECK_GE(time_until_timeout.InMicroseconds(), 0);
+      WaitForCondWithTimeout(&node->cond_, wait_list->mutex(),
+                             time_until_timeout);
+    } else {
+      WaitForCond(&node->cond_, wait_list->mutex());
+    }
+
+    // Spurious wakeup, interrupt or timeout.
+  }
+
+  wait_list->RemoveNode(node);
+  return {result, callback_result};
+}
+
 template <typename T>
 Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
                                         Handle<JSArrayBuffer> array_buffer,
                                         size_t addr, T value, bool use_timeout,
                                         int64_t rel_timeout_ns,
                                         CallType call_type) {
+  static wasm::Timing timing{"FutexEmulation::WaitSync"};
+  wasm::TimingScope timing_scope{timing};
+
   VMState<ATOMICS_WAIT> state(isolate);
   base::TimeDelta rel_timeout =
       base::TimeDelta::FromNanoseconds(rel_timeout_ns);
@@ -416,16 +527,7 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
   // to break out early.
   // Keep the code in the loop as minimal as possible, because this is all in
   // the critical section.
-  do {
-    NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
-
-    node->wait_location_ = wait_location;
-    node->waiting_ = true;
-
-    // Reset node->waiting_ = false when leaving this scope (but while
-    // still holding the lock).
-    FutexWaitListNode::ResetWaitingOnScopeExit reset_waiting(node);
-
+  {
     std::atomic<T>* p = reinterpret_cast<std::atomic<T>*>(wait_location);
     T loaded_value = p->load();
 #if defined(V8_TARGET_BIG_ENDIAN)
@@ -438,83 +540,20 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
     if (loaded_value != value) {
       result = handle(Smi::FromInt(WaitReturnValue::kNotEqualValue), isolate);
       callback_result = AtomicsWaitEvent::kNotEqual;
-      break;
+    } else {
+      static wasm::Timing timing{"FutexEmulation::WaitSync -> locked scope"};
+      wasm::TimingScope timing_scope{timing};
+
+      NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
+      static wasm::Timing timing2{
+          "FutexEmulation::WaitSync -> inside locked scope"};
+      wasm::TimingScope timing_scope2{timing2};
+
+      std::tie(result, callback_result) =
+          WaitSyncLocked(isolate, wait_location, wait_list, node, value,
+                         lock_guard, stop_handle, use_timeout, timeout_time);
     }
-
-    wait_list->AddNode(node);
-
-    while (true) {
-      if (V8_UNLIKELY(node->interrupted_)) {
-        // Reset the interrupted flag while still holding the mutex.
-        node->interrupted_ = false;
-
-        // Unlock the mutex here to prevent deadlock from lock ordering between
-        // mutex and mutexes locked by HandleInterrupts.
-        lock_guard.Unlock();
-
-        // Because the mutex is unlocked, we have to be careful about not
-        // dropping an interrupt. The notification can happen in three different
-        // places:
-        // 1) Before Wait is called: the notification will be dropped, but
-        //    interrupted_ will be set to 1. This will be checked below.
-        // 2) After interrupted has been checked here, but before mutex is
-        //    acquired: interrupted is checked in a loop, with mutex locked.
-        //    Because the wakeup signal also acquires mutex, we know it will not
-        //    be able to notify until mutex is released below, when waiting on
-        //    the condition variable.
-        // 3) After the mutex is released in the call to WaitFor(): this
-        //    notification will wake up the condition variable. node->waiting()
-        //    will be false, so we'll loop and then check interrupts.
-        Tagged<Object> interrupt_object =
-            isolate->stack_guard()->HandleInterrupts();
-
-        lock_guard.Lock();
-
-        if (IsException(interrupt_object, isolate)) {
-          result = handle(interrupt_object, isolate);
-          callback_result = AtomicsWaitEvent::kTerminatedExecution;
-          break;
-        }
-      }
-
-      if (V8_UNLIKELY(node->interrupted_)) {
-        // An interrupt occurred while the mutex was unlocked. Don't wait yet.
-        continue;
-      }
-
-      if (stop_handle.has_stopped()) {
-        node->waiting_ = false;
-        callback_result = AtomicsWaitEvent::kAPIStopped;
-      }
-
-      if (!node->waiting_) {
-        result = handle(Smi::FromInt(WaitReturnValue::kOk), isolate);
-        break;
-      }
-
-      // No interrupts, now wait.
-      if (use_timeout) {
-        base::TimeTicks current_time = base::TimeTicks::Now();
-        if (current_time >= timeout_time) {
-          result = handle(Smi::FromInt(WaitReturnValue::kTimedOut), isolate);
-          callback_result = AtomicsWaitEvent::kTimedOut;
-          break;
-        }
-
-        base::TimeDelta time_until_timeout = timeout_time - current_time;
-        DCHECK_GE(time_until_timeout.InMicroseconds(), 0);
-        bool wait_for_result =
-            node->cond_.WaitFor(wait_list->mutex(), time_until_timeout);
-        USE(wait_for_result);
-      } else {
-        node->cond_.Wait(wait_list->mutex());
-      }
-
-      // Spurious wakeup, interrupt or timeout.
-    }
-
-    wait_list->RemoveNode(node);
-  } while (false);
+  }
 
   isolate->RunAtomicsWaitCallback(callback_result, array_buffer, addr, value,
                                   rel_timeout_ms, nullptr);
@@ -677,20 +716,40 @@ Tagged<Object> FutexEmulation::WaitAsync(Isolate* isolate,
   return *result;
 }
 
-int FutexEmulation::Wake(Tagged<JSArrayBuffer> array_buffer, size_t addr,
-                         uint32_t num_waiters_to_wake) {
-  int num_waiters_woken = 0;
-  void* wait_location = FutexWaitList::ToWaitLocation(array_buffer, addr);
-  FutexWaitList* wait_list = GetWaitList();
-  NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
+struct Statistics {
+  std::atomic<size_t> not_in_list{0};
+  std::atomic<size_t> node_not_waiting{0};
+  std::atomic<size_t> returned_0{0};
+  std::atomic<size_t> returned_1{0};
 
+  ~Statistics() {
+    printf("Not in list: %zu\n", not_in_list.load(std::memory_order_relaxed));
+    printf("Node not waiting: %zu\n",
+           node_not_waiting.load(std::memory_order_relaxed));
+    printf("Returned 0: %zu\n", returned_0.load(std::memory_order_relaxed));
+    printf("Returned 1: %zu\n", returned_1.load(std::memory_order_relaxed));
+  }
+};
+
+int FutexEmulation::WakeLocked(FutexWaitList* wait_list, void* wait_location,
+                               uint32_t num_waiters_to_wake) {
+  static wasm::Timing timing{"FutexEmulation::WakeLocked"};
+  wasm::TimingScope timing_scope{timing};
+
+  static Statistics statistics;
+
+  int num_waiters_woken = 0;
   auto& location_lists = wait_list->location_lists_;
   auto it = location_lists.find(wait_location);
-  if (it == location_lists.end()) return num_waiters_woken;
+  if (it == location_lists.end()) {
+    statistics.not_in_list.fetch_add(1, std::memory_order_relaxed);
+    return num_waiters_woken;
+  }
 
   FutexWaitListNode* node = it->second.head;
   while (node && num_waiters_to_wake > 0) {
     if (!node->waiting_) {
+      statistics.node_not_waiting.fetch_add(1, std::memory_order_relaxed);
       node = node->next_;
       continue;
     }
@@ -769,7 +828,31 @@ int FutexEmulation::Wake(Tagged<JSArrayBuffer> array_buffer, size_t addr,
     node = next_node;
   }
 
+  if (num_waiters_woken == 0) {
+    statistics.returned_0.fetch_add(1, std::memory_order_relaxed);
+  } else if (num_waiters_woken == 1) {
+    statistics.returned_1.fetch_add(1, std::memory_order_relaxed);
+  }
+
   return num_waiters_woken;
+}
+
+int FutexEmulation::Wake(Tagged<JSArrayBuffer> array_buffer, size_t addr,
+                         uint32_t num_waiters_to_wake) {
+  static wasm::Timing timing{"FutexEmulation::Wake"};
+  wasm::TimingScope timing_scope{timing};
+  DCHECK_LT(addr, array_buffer->GetByteLength());
+
+  auto wait_location = FutexWaitList::ToWaitLocation(array_buffer, addr);
+
+  FutexWaitList* wait_list = GetWaitList();
+  static wasm::Timing timing2{"FutexEmulation::Wake -> locked scope"};
+  wasm::TimingScope timing_scope2{timing2};
+  NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
+  static wasm::Timing timing3{"FutexEmulation::Wake -> inside locked scope"};
+  wasm::TimingScope timing_scope3{timing3};
+
+  return WakeLocked(wait_list, wait_location, num_waiters_to_wake);
 }
 
 void FutexEmulation::CleanupAsyncWaiterPromise(FutexWaitListNode* node) {
