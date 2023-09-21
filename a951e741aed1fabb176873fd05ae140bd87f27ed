@@ -33,6 +33,24 @@
       "message": "Nice.. do you think we could eventually introduce this platform-indep masm layer at a lower level (e.g. just above MacroAssembler, independent from maglev)? Could be a good way to impl assembly builtins.",
       "revId": "a951e741aed1fabb176873fd05ae140bd87f27ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fb3b91_1b57ace5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-21T09:24:22Z",
+      "side": 1,
+      "message": "Maybe if we have more such cases... Good idea!",
+      "parentUuid": "e4dcd54b_26b90221",
+      "revId": "a951e741aed1fabb176873fd05ae140bd87f27ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
