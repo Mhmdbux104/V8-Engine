@@ -62,10 +62,12 @@
   explicit constexpr inline Type(Address ptr, HeapObject::SkipTypeCheckTag)    \
       : __VA_ARGS__(ptr, HeapObject::SkipTypeCheckTag()) {}                    \
                                                                                \
+  inline void CheckTypeOnCast();                                               \
   explicit inline Type(Address ptr)
 
-#define OBJECT_CONSTRUCTORS_IMPL(Type, Super) \
-  inline Type::Type(Address ptr) : Super(ptr) { SLOW_DCHECK(Is##Type(*this)); }
+#define OBJECT_CONSTRUCTORS_IMPL(Type, Super)                           \
+  inline void Type::CheckTypeOnCast() { SLOW_DCHECK(Is##Type(*this)); } \
+  inline Type::Type(Address ptr) : Super(ptr) { CheckTypeOnCast(); }
 
 #define NEVER_READ_ONLY_SPACE   \
   inline Heap* GetHeap() const; \
@@ -638,6 +640,11 @@
   do {                                                                     \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                    \
     CombinedWriteBarrier(object, (object)->RawField(offset), value, mode); \
+  } while (false)
+#define CONDITIONAL_WRITE_BARRIER_CPP(object, field, value, mode) \
+  do {                                                            \
+    DCHECK_NOT_NULL(GetHeapFromWritableObject(Tagged(object)));   \
+    CombinedWriteBarrier(object, &object->field, value, mode);    \
   } while (false)
 #endif
 
