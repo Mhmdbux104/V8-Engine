@@ -1126,9 +1126,13 @@ void JSGlobalObject::JSGlobalObjectVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
 }
 
+void PrimitiveHeapObjectLayout::PrimitiveHeapObjectVerify(Isolate* isolate) {
+  CHECK(IsPrimitiveHeapObject(this, isolate));
+}
+
 void Oddball::OddballVerify(Isolate* isolate) {
   PrimitiveHeapObjectVerify(isolate);
-  CHECK(IsOddball(*this, isolate));
+  CHECK(IsOddball(this, isolate));
 
   Heap* heap = isolate->heap();
   Tagged<Object> string = to_string();
@@ -1137,7 +1141,7 @@ void Oddball::OddballVerify(Isolate* isolate) {
   Tagged<Object> type = type_of();
   Object::VerifyPointer(isolate, type);
   CHECK(IsString(type));
-  Tagged<Object> kind_value = TaggedField<Object>::load(*this, kKindOffset);
+  Tagged<Object> kind_value = kind_.load();
   Object::VerifyPointer(isolate, kind_value);
   CHECK(IsSmi(kind_value));
 
@@ -1158,28 +1162,28 @@ void Oddball::OddballVerify(Isolate* isolate) {
 
   ReadOnlyRoots roots(heap);
   if (map() == roots.undefined_map()) {
-    CHECK(*this == roots.undefined_value());
+    CHECK(this == roots.undefined_value());
   } else if (map() == roots.null_map()) {
-    CHECK(*this == roots.null_value());
+    CHECK(this == roots.null_value());
   } else if (map() == roots.boolean_map()) {
-    CHECK(*this == roots.true_value() || *this == roots.false_value());
+    CHECK(this == roots.true_value() || this == roots.false_value());
   } else if (map() == roots.uninitialized_map()) {
-    CHECK(*this == roots.uninitialized_value());
+    CHECK(this == roots.uninitialized_value());
   } else if (map() == roots.arguments_marker_map()) {
-    CHECK(*this == roots.arguments_marker());
+    CHECK(this == roots.arguments_marker());
   } else if (map() == roots.termination_exception_map()) {
-    CHECK(*this == roots.termination_exception());
+    CHECK(this == roots.termination_exception());
   } else if (map() == roots.exception_map()) {
-    CHECK(*this == roots.exception());
+    CHECK(this == roots.exception());
   } else if (map() == roots.optimized_out_map()) {
-    CHECK(*this == roots.optimized_out());
+    CHECK(this == roots.optimized_out());
   } else if (map() == roots.stale_register_map()) {
-    CHECK(*this == roots.stale_register());
+    CHECK(this == roots.stale_register());
   } else if (map() == roots.self_reference_marker_map()) {
     // Multiple instances of this oddball may exist at once.
     CHECK_EQ(kind(), Oddball::kSelfReferenceMarker);
   } else if (map() == roots.basic_block_counters_marker_map()) {
-    CHECK(*this == roots.basic_block_counters_marker());
+    CHECK(this == roots.basic_block_counters_marker());
   } else {
     UNREACHABLE();
   }
