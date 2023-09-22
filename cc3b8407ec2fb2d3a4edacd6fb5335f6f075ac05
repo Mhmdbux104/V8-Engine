@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b2354e_5f4c0493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-22T12:13:18Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "cc3b8407ec2fb2d3a4edacd6fb5335f6f075ac05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8bc40a_d921367b",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-09-22T05:44:16Z",
       "side": 1,
       "message": "Many of these tests could be in test/message/ instead, as those tests are for testing exactly this kind of error messages.\n\nBut your call!",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 12
+      },
+      "revId": "cc3b8407ec2fb2d3a4edacd6fb5335f6f075ac05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb67774_c12c7a13",
+        "filename": "test/mjsunit/es6/string-replace.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-22T12:13:18Z",
+      "side": 1,
+      "message": "I\u0027ll keep them in mjsunit:\n- there is plenty of precedent for testing error messages in mjsunit\n- I tend to find mjsunit tests slightly easier to read/debug/maintain",
+      "parentUuid": "eb8bc40a_d921367b",
       "range": {
         "startLine": 23,
         "startChar": 0,
