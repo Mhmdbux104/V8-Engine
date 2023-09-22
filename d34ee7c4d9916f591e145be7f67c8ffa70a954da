@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0475a6d_b08bef5e",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T10:19:12Z",
+      "side": 1,
+      "message": "Sure why not! :)",
+      "parentUuid": "0f68c222_6d04b812",
+      "range": {
+        "startLine": 615,
+        "startChar": 4,
+        "endLine": 621,
+        "endChar": 5
+      },
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cac3d78_ab18ec3a",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4be1aa1_274b367d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T10:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cac3d78_ab18ec3a",
+      "range": {
+        "startLine": 627,
+        "startChar": 39,
+        "endLine": 627,
+        "endChar": 74
+      },
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86913097_82de3279",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-09-22T09:45:34Z",
       "side": 1,
       "message": "nit: There is an `opcode_to_operation_map` already that does exactly that.",
+      "range": {
+        "startLine": 7308,
+        "startChar": 0,
+        "endLine": 7316,
+        "endChar": 13
+      },
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e71f8e_f6061d71",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 7316,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T10:19:12Z",
+      "side": 1,
+      "message": "Ahaha, I was about to send you a message saying \"do we already have that?\" and then I thought \"nah, I\u0027m pretty such I didn\u0027t review that\". Whups, removed.",
+      "parentUuid": "86913097_82de3279",
       "range": {
         "startLine": 7308,
         "startChar": 0,
