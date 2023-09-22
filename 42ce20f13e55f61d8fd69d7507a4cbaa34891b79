@@ -86,6 +86,24 @@
       "parentUuid": "643ab848_6de03f62",
       "revId": "42ce20f13e55f61d8fd69d7507a4cbaa34891b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81948587_520a90f5",
+        "filename": "test/unittests/wasm/trap-handler-machine-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-22T09:06:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4e022850_8f012181",
+      "revId": "42ce20f13e55f61d8fd69d7507a4cbaa34891b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
