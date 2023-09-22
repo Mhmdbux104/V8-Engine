@@ -16,6 +16,92 @@
       "message": "Thanks. PTAL patchet 6 :)",
       "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad60598_d6820873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T09:45:34Z",
+      "side": 1,
+      "message": "LGTM with a few nit-ty improvements",
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f68c222_6d04b812",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T09:45:34Z",
+      "side": 1,
+      "message": "nit: You could pull this out into a normal `REDUCE(CatchBlockBegin)` then this will not go into the generic `ReduceOperation` if you use `Next::ReduceCatchBlockBegin` (with `UniformReducerAdapter::ReduceCatchBlockBegin` it would).\n\nI\u0027m not sure what\u0027s better here, so feel free to keep it as is.",
+      "range": {
+        "startLine": 615,
+        "startChar": 4,
+        "endLine": 621,
+        "endChar": 5
+      },
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cac3d78_ab18ec3a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T09:45:34Z",
+      "side": 1,
+      "message": "nit: That seems useful, I think we should just have an `Continuation::operation_t`. That\u0027s easy to add in `uniform-reducer-adapter.h:124`. Wdyt?",
+      "range": {
+        "startLine": 627,
+        "startChar": 39,
+        "endLine": 627,
+        "endChar": 74
+      },
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86913097_82de3279",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 7316,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T09:45:34Z",
+      "side": 1,
+      "message": "nit: There is an `opcode_to_operation_map` already that does exactly that.",
+      "range": {
+        "startLine": 7308,
+        "startChar": 0,
+        "endLine": 7316,
+        "endChar": 13
+      },
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
