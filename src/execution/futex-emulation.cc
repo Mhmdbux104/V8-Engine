@@ -440,10 +440,6 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
     node->wait_location_ = wait_location;
     node->waiting_ = true;
 
-    // Reset node->waiting_ = false when leaving this scope (but while
-    // still holding the lock).
-    FutexWaitListNode::ResetWaitingOnScopeExit reset_waiting(node);
-
     wait_list->AddNode(node);
 
     while (true) {
@@ -491,6 +487,7 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
       }
 
       if (!node->waiting_) {
+        // We were woken either via the stop_handle or via Wake.
         result = handle(Smi::FromInt(WaitReturnValue::kOk), isolate);
         break;
       }
@@ -516,6 +513,7 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
       // Spurious wakeup, interrupt or timeout.
     }
 
+    node->waiting_ = false;
     wait_list->RemoveNode(node);
   } while (false);
 
