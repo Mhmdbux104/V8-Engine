@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3f12a1_7c334fb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T08:53:02Z",
+      "side": 1,
+      "message": "Thanks for taking care of this!\n\nLGTM",
+      "revId": "eb01a9996b1635af23ab6ec73d8da2bbdc38121c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df7e7de_24283b1b",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3736,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T08:53:02Z",
+      "side": 1,
+      "message": "nit: Both adapters define a corresponding `node_t` type, so you don\u0027t need specializations here, you can just define a single\n```\ntemplate \u003ctypename Adapter\u003e\nvoid InstructionSelectorT::VisitI8x16Shuffle(node_t node) {\n  UNREACHABLE();\n}\n```\nhere (and same below). But this is also fine.",
+      "range": {
+        "startLine": 3729,
+        "startChar": 0,
+        "endLine": 3736,
+        "endChar": 1
+      },
+      "revId": "eb01a9996b1635af23ab6ec73d8da2bbdc38121c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
