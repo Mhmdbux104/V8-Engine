@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aae1296_612c9404",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T09:33:15Z",
+      "side": 1,
+      "message": "Ah right indeed. It\u0027s actually more verbose to use `reducer_list_contain`, but probably clearer, so let\u0027s use it! :)",
+      "parentUuid": "3117e3dd_5daf68e0",
+      "range": {
+        "startLine": 524,
+        "startChar": 5,
+        "endLine": 525,
+        "endChar": 71
+      },
+      "revId": "29fd9c52868c3590468db1339b95cd88f60b491e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70425336_52f42f7f",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-22T08:33:29Z",
       "side": 1,
       "message": "nit: Did you consider `UniformReducerAdapter`? Imho that\u0027s a bit nicer than the macro solution, wdyt?",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 23
+      },
+      "revId": "29fd9c52868c3590468db1339b95cd88f60b491e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64c6ece_79bd4a76",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T09:33:15Z",
+      "side": 1,
+      "message": "Ah right good idea, I just forgot about it :x",
+      "parentUuid": "70425336_52f42f7f",
       "range": {
         "startLine": 609,
         "startChar": 0,

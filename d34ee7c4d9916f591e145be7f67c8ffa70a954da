@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210f4a80_ce5ab7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T09:33:15Z",
+      "side": 1,
+      "message": "Thanks. PTAL patchet 6 :)",
+      "revId": "d34ee7c4d9916f591e145be7f67c8ffa70a954da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
