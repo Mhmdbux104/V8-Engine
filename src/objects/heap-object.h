@@ -22,11 +22,37 @@ class ExternalPointerSlot;
 class IndirectPointerSlot;
 
 V8_OBJECT class HeapObjectLayout {
+ public:
+  inline Tagged<Map> map() const;
+
+  // Given a heap object's map pointer, returns the heap size in bytes
+  // Useful when the map pointer field is used for other purposes.
+  // GC internal.
+  V8_EXPORT_PRIVATE int SizeFromMap(Tagged<Map> map) const;
+
  private:
   friend class HeapObject;
 
   TaggedMember<Map> map_;
 } V8_OBJECT_END;
+
+inline bool operator==(const HeapObjectLayout* obj, TaggedBase ptr) {
+  return Tagged<HeapObject>(obj) == ptr;
+}
+inline bool operator==(TaggedBase ptr, const HeapObjectLayout* obj) {
+  return ptr == Tagged<HeapObject>(obj);
+}
+inline bool operator!=(const HeapObjectLayout* obj, TaggedBase ptr) {
+  return Tagged<HeapObject>(obj) != ptr;
+}
+inline bool operator!=(TaggedBase ptr, const HeapObjectLayout* obj) {
+  return ptr != Tagged<HeapObject>(obj);
+}
+
+template <typename T>
+struct ObjectTraits {
+  using BodyDescriptor = typename T::BodyDescriptor;
+};
 
 // HeapObject is the superclass for all classes describing heap allocated
 // objects.
@@ -379,7 +405,10 @@ constexpr HeapObject Tagged<HeapObject>::ToRawPtr() const {
   V8_INLINE bool Is##Type(Tagged<HeapObject> obj);                             \
   V8_INLINE bool Is##Type(Tagged<HeapObject> obj, PtrComprCageBase cage_base); \
   V8_INLINE bool Is##Type(HeapObject obj);                                     \
-  V8_INLINE bool Is##Type(HeapObject obj, PtrComprCageBase cage_base);
+  V8_INLINE bool Is##Type(HeapObject obj, PtrComprCageBase cage_base);         \
+  V8_INLINE bool Is##Type(const HeapObjectLayout* obj);                        \
+  V8_INLINE bool Is##Type(const HeapObjectLayout* obj,                         \
+                          PtrComprCageBase cage_base);
 HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DECL)
 IS_TYPE_FUNCTION_DECL(HashTableBase)
 IS_TYPE_FUNCTION_DECL(SmallOrderedHashTable)
@@ -387,9 +416,11 @@ IS_TYPE_FUNCTION_DECL(SmallOrderedHashTable)
 
 // Most calls to Is<Oddball> should go via the Tagged<Object> overloads, withst
 // an Isolate/LocalIsolate/ReadOnlyRoots parameter.
-#define IS_TYPE_FUNCTION_DECL(Type, Value, _)      \
-  V8_INLINE bool Is##Type(Tagged<HeapObject> obj); \
-  V8_INLINE bool Is##Type(HeapObject obj);
+#define IS_TYPE_FUNCTION_DECL(Type, Value, _)                             \
+  V8_INLINE bool Is##Type(Tagged<HeapObject> obj);                        \
+  V8_INLINE bool Is##Type(HeapObject obj);                                \
+  V8_INLINE bool Is##Type(const HeapObjectLayout* obj, Isolate* isolate); \
+  V8_INLINE bool Is##Type(const HeapObjectLayout* obj);
 ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)
 HOLE_LIST(IS_TYPE_FUNCTION_DECL)
 IS_TYPE_FUNCTION_DECL(NullOrUndefined, , /* unused */)
@@ -399,7 +430,10 @@ IS_TYPE_FUNCTION_DECL(NullOrUndefined, , /* unused */)
   V8_INLINE bool Is##Name(Tagged<HeapObject> obj);                             \
   V8_INLINE bool Is##Name(Tagged<HeapObject> obj, PtrComprCageBase cage_base); \
   V8_INLINE bool Is##Name(HeapObject obj);                                     \
-  V8_INLINE bool Is##Name(HeapObject obj, PtrComprCageBase cage_base);
+  V8_INLINE bool Is##Name(HeapObject obj, PtrComprCageBase cage_base);         \
+  V8_INLINE bool Is##Name(const HeapObjectLayout* obj);                        \
+  V8_INLINE bool Is##Name(const HeapObjectLayout* obj,                         \
+                          PtrComprCageBase cage_base);
 STRUCT_LIST(DECL_STRUCT_PREDICATE)
 #undef DECL_STRUCT_PREDICATE
 
