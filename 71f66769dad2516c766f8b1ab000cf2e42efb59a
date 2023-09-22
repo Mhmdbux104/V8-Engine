@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44322bc6_95757af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T08:38:25Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "71f66769dad2516c766f8b1ab000cf2e42efb59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967be4a2_a415ad8c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T08:38:25Z",
+      "side": 1,
+      "message": "nit: I would turn this into:\n```\nif (cache_location \u003e\u003d cached_parameters_.size()) {\n  cached_parameters_.resize(cache_location + 1);\n}\n```\nI think that\u0027s slightly more readable.",
+      "range": {
+        "startLine": 1885,
+        "startChar": 4,
+        "endLine": 1886,
+        "endChar": 73
+      },
+      "revId": "71f66769dad2516c766f8b1ab000cf2e42efb59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
