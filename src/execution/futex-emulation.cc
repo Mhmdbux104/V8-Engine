@@ -1006,8 +1006,35 @@ int FutexEmulation::NumUnresolvedAsyncPromisesForTesting(
       DCHECK(node->IsAsync());
       if (node->waiting_) continue;
       if (node->async_state_->backing_store.expired()) continue;
-      DCHECK_EQ(array_buffer->GetBackingStore(),
-                node->async_state_->backing_store.lock());
+      // If the old backing store is still alive, then it *must* be the same as
+      // the array_buffer's backing store, as address ranges of live backing
+      // stores never overlap.
+      // TODO(clemensb): Clean this up again after investigating
+      // https://crbug.com/v8/14330.
+      auto backing_store = array_buffer->GetBackingStore();
+      auto old_backing_store = node->async_state_->backing_store.lock();
+      CHECK_NOT_NULL(backing_store);
+      CHECK_NOT_NULL(old_backing_store);
+      if (backing_store != old_backing_store) {
+        uint8_t* old_start =
+            static_cast<uint8_t*>(old_backing_store->buffer_start());
+        uint8_t* new_start =
+            static_cast<uint8_t*>(backing_store->buffer_start());
+        FATAL(
+            "Unexpected clash of backing stores at address %p:\n"
+            "Old: %p @%p-%p/%p\n"
+            "New: %p @%p-%p/%p\n",
+            wait_location,
+            old_backing_store.get(),  // identify of old backing store
+            old_start,                // old start
+            old_start + old_backing_store->byte_length(),    // old end
+            old_start + old_backing_store->byte_capacity(),  // old capacity end
+            backing_store.get(),  // identify of new backing store
+            new_start,            // new start
+            new_start + backing_store->byte_length(),     // new end
+            new_start + backing_store->byte_capacity());  // new capacity end
+      }
+      // -- end of code to debug https://crbug.com/v8/14330
       if (wait_location != node->wait_location_) continue;
       num_waiters++;
     }
