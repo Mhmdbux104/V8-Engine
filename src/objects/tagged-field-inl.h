@@ -13,6 +13,57 @@ namespace v8 {
 namespace internal {
 
 // static
+template <typename T, typename CompressionScheme>
+Address TaggedMember<T, CompressionScheme>::tagged_to_full(
+    Tagged_t tagged_value) {
+#ifdef V8_COMPRESS_POINTERS
+  if (std::is_same_v<Smi, T>) {
+    return CompressionScheme::DecompressTaggedSigned(tagged_value);
+  } else {
+    return CompressionScheme::DecompressTagged(GetPtrComprCageBase(),
+                                               tagged_value);
+  }
+#else
+  return tagged_value;
+#endif
+}
+
+// static
+template <typename T, typename CompressionScheme>
+Tagged_t TaggedMember<T, CompressionScheme>::full_to_tagged(Address value) {
+#ifdef V8_COMPRESS_POINTERS
+  return CompressionScheme::CompressObject(value);
+#else
+  return value;
+#endif
+}
+
+template <typename T, typename CompressionScheme>
+TaggedMember<T, CompressionScheme>::TaggedMember(Tagged<T> value) {
+  store(value);
+}
+
+template <typename T, typename CompressionScheme>
+Tagged<T> TaggedMember<T, CompressionScheme>::load() const {
+  return Tagged<T>(tagged_to_full(ptr()));
+}
+
+template <typename T, typename CompressionScheme>
+void TaggedMember<T, CompressionScheme>::store(Tagged<T> value) {
+#ifdef V8_ATOMIC_OBJECT_FIELD_WRITES
+  Relaxed_Store(value);
+#else
+  *this->ptr_location() = full_to_tagged(value.ptr());
+#endif
+}
+
+template <typename T, typename CompressionScheme>
+void TaggedMember<T, CompressionScheme>::Relaxed_Store(Tagged<T> value) {
+  AsAtomicTagged::Relaxed_Store(this->ptr_location(),
+                                full_to_tagged(value.ptr()));
+}
+
+// static
 template <typename T, int kFieldOffset, typename CompressionScheme>
 Address TaggedField<T, kFieldOffset, CompressionScheme>::address(
     Tagged<HeapObject> host, int offset) {
