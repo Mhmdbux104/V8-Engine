@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5b6d66_5bb48d85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Thank you for the comments. Could you take another quick look please?",
+      "revId": "6bf19a4e7868efacdc79e1846c4f2fa953d3a4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa1964f_a7e40fa6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "I moved the `NullCheck` to `StringNewWtf8Array` so I can have an `OpIndex` as parameter in this function.",
+      "range": {
+        "startLine": 2365,
+        "startChar": 21,
+        "endLine": 2365,
+        "endChar": 26
+      },
+      "revId": "6bf19a4e7868efacdc79e1846c4f2fa953d3a4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2baeb258_913585f6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Removed the \"Get\" and \"Impl\" pre/suffix here too.",
+      "range": {
+        "startLine": 2617,
+        "startChar": 12,
+        "endLine": 2617,
+        "endChar": 29
+      },
+      "revId": "6bf19a4e7868efacdc79e1846c4f2fa953d3a4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

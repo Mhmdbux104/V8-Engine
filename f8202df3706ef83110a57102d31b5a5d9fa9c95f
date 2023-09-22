@@ -77,6 +77,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c27ad4df_b937715a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a94c4322_19b96e6c",
+      "range": {
+        "startLine": 885,
+        "startChar": 30,
+        "endLine": 885,
+        "endChar": 50
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "94406276_b9d45cfc",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 8
@@ -121,6 +145,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefb45f8_7f32b7ca",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd3f1f13_7439ec0e",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 900,
+        "endChar": 14
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e621e95_9716e880",
@@ -144,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20870b5_d42297c6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e621e95_9716e880",
+      "range": {
+        "startLine": 927,
+        "startChar": 29,
+        "endLine": 927,
+        "endChar": 55
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ae36b2b_db501a17",
@@ -157,6 +229,30 @@
       "writtenOn": "2023-09-19T10:03:06Z",
       "side": 1,
       "message": "`Impl`",
+      "range": {
+        "startLine": 952,
+        "startChar": 28,
+        "endLine": 952,
+        "endChar": 31
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7762984_c540b3f8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ae36b2b_db501a17",
       "range": {
         "startLine": 952,
         "startChar": 28,
@@ -213,6 +309,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58a45cb_dc4e555d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478d14e1_719b8172",
+      "range": {
+        "startLine": 970,
+        "startChar": 22,
+        "endLine": 970,
+        "endChar": 35
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0a60526_0f1135b1",
@@ -226,6 +346,30 @@
       "writtenOn": "2023-09-18T15:04:00Z",
       "side": 1,
       "message": "nit: you don\u0027t need this explicit check, as `NullCheck(...)` does that internally anyway. Just use `NullCheck` directly, similar to line 977.",
+      "range": {
+        "startLine": 983,
+        "startChar": 8,
+        "endLine": 983,
+        "endChar": 41
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f61bb2_ef570ff7",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Ok, I changed the function signature then to get an OpIndex.",
+      "parentUuid": "f0a60526_0f1135b1",
       "range": {
         "startLine": 983,
         "startChar": 8,
@@ -283,6 +427,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7be515b_eeaf20bb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068d7bfc_6b46daa3",
+      "range": {
+        "startLine": 993,
+        "startChar": 17,
+        "endLine": 994,
+        "endChar": 80
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb8d4fd8_02a61882",
@@ -306,6 +474,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cf0939_f7ca3dee",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8d4fd8_02a61882",
+      "range": {
+        "startLine": 2411,
+        "startChar": 12,
+        "endLine": 2411,
+        "endChar": 15
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed6d3417_8a354b73",
@@ -319,6 +511,30 @@
       "writtenOn": "2023-09-18T15:04:00Z",
       "side": 1,
       "message": "naming nit: `Get` is out of place here, just call it `StringEqImpl`",
+      "range": {
+        "startLine": 2554,
+        "startChar": 12,
+        "endLine": 2554,
+        "endChar": 26
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cb9c5e_ba84c68c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6d3417_8a354b73",
       "range": {
         "startLine": 2554,
         "startChar": 12,
@@ -389,6 +605,30 @@
       "writtenOn": "2023-09-19T10:03:06Z",
       "side": 1,
       "message": "Note: In Turboshaft, if the assembler operation is strongly typed (i.e. it knows which type to expect like `Word32Equal`, you can use integer constants directly if desired.\n\nSo this could also be written as:\n`__ Word32Equal(__ Word32BitwiseAnd(lead, 0xFC00), 0xD800);`\n(You\u0027ll see this in the code you took over from `StringViewWtf16GetCodeUnit`, e.g. in line 2717 with the `__ Word32Equal(charwidth_shift, 0)`.\n\nMy suggestion would be to omit the constant constructor wherever it is obvious that it is a constant and when it helps readability. (In the lines below I think it should really help.)\nI wouldn\u0027t use it in `GOTO_IF` and similar variants as there the expected type is encoded in the label which is \"far away\", so it is not obvious to the reader what type it expects.",
+      "range": {
+        "startLine": 2730,
+        "startChar": 8,
+        "endLine": 2731,
+        "endChar": 50
+      },
+      "revId": "f8202df3706ef83110a57102d31b5a5d9fa9c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b905a91_b5a6176c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-09-22T10:13:04Z",
+      "side": 1,
+      "message": "Thank you, I tried to change it to pure constants everywhere where you suggested.",
+      "parentUuid": "0a62df97_ba379df8",
       "range": {
         "startLine": 2730,
         "startChar": 8,
