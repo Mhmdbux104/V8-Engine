@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaed816b_6bbdbf5f",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3734,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-09-22T08:19:46Z",
+      "side": 0,
+      "message": "Is this not required anymore?",
+      "range": {
+        "startLine": 3734,
+        "startChar": 36,
+        "endLine": 3734,
+        "endChar": 53
+      },
+      "revId": "27dd6178089d11cabb23c4cd5e9902440be7e5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
