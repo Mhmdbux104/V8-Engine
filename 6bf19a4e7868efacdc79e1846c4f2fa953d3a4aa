@@ -37,6 +37,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6c373e25_b48aaa01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-22T11:32:52Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "6bf19a4e7868efacdc79e1846c4f2fa953d3a4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777c2dbe_a66adaad",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-22T11:32:52Z",
+      "side": 1,
+      "message": "I think this works, but it\u0027s a bit brittle: if `NullCheck(array)` at the caller happened to actually emit a node, then the detection here wouldn\u0027t trigger any more. So this depends on `NullCheck()` not emitting anything, which in turn depends on the result of `array.new_data` being non-nullable. We should document that somewhere. Suggestion: at the end of `ArrayNewSegment`, add:\n```\n  // The way we currently recognize array.new_data + String.newWtf8Array\n  // sequences relies on this being non-nullable. If that ever changes,\n  // we\u0027ll have to make said implementation more robust.\n  DCHECK(result-\u003etype.is_non_nullable());\n```\n\nOr, as just discussed offline, it may be even better (more concise, more robust) to keep this function\u0027s signature as it was (taking `const Value\u0026 array`), and keeping the `NullCheck(...)` where it was, seeing that both callers have the same requirements.",
+      "range": {
+        "startLine": 2339,
+        "startChar": 8,
+        "endLine": 2339,
+        "endChar": 32
+      },
+      "revId": "6bf19a4e7868efacdc79e1846c4f2fa953d3a4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bfa1964f_a7e40fa6",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 10
