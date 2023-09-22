@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32139ddd_f102b6de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T08:45:06Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c26453e_796d3b9f",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T08:45:06Z",
+      "side": 1,
+      "message": "I assume that you\u0027ll add this in the next few days / weeks? If so, it\u0027s fine to leave the TODO like that, otherwise add maybe a short description :)",
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8862246c_f05e506e",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T08:45:06Z",
+      "side": 1,
+      "message": "You can omit these parameters, I think that they default to 0 anyways",
+      "range": {
+        "startLine": 2251,
+        "startChar": 21,
+        "endLine": 2251,
+        "endChar": 25
+      },
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a424ed1_89b7e3ca",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5872,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-22T08:45:06Z",
+      "side": 1,
+      "message": "Should Comments be CanCallAnything so that they cannot be reordered to random places?",
+      "range": {
+        "startLine": 5872,
+        "startChar": 51,
+        "endLine": 5872,
+        "endChar": 69
+      },
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
