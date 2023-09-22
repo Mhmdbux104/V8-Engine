@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db16f7da_7c99fa3f",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-22T09:21:13Z",
+      "side": 1,
+      "message": "Due to https://chromium-review.googlesource.com/c/v8/v8/+/4882479/comment/967be4a2_a415ad8c/ I\u0027ll now do that check anyways. Still I think that `resize` is the cleaner and more obvious interface.",
+      "parentUuid": "e3c09959_c04e9de6",
+      "revId": "3af91ba6dd2bb375511fdeb2f0e3cacee8705c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c15b95f1_fdd863ca",
         "filename": "src/base/small-vector.h",
         "patchSetId": 1
