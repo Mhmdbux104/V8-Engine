@@ -417,15 +417,9 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
   // Keep the code in the loop as minimal as possible, because this is all in
   // the critical section.
   do {
-    NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
-
-    node->wait_location_ = wait_location;
-    node->waiting_ = true;
-
-    // Reset node->waiting_ = false when leaving this scope (but while
-    // still holding the lock).
-    FutexWaitListNode::ResetWaitingOnScopeExit reset_waiting(node);
-
+    // Do a seq-cst read from the wait_location. This synchronizes with a
+    // previous seq-cst write from another thread. We can do this before locking
+    // the mutex - the writing thread will also not hold the mutex.
     std::atomic<T>* p = reinterpret_cast<std::atomic<T>*>(wait_location);
     T loaded_value = p->load();
 #if defined(V8_TARGET_BIG_ENDIAN)
@@ -440,6 +434,15 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
       callback_result = AtomicsWaitEvent::kNotEqual;
       break;
     }
+
+    NoGarbageCollectionMutexGuard lock_guard(wait_list->mutex());
+
+    node->wait_location_ = wait_location;
+    node->waiting_ = true;
+
+    // Reset node->waiting_ = false when leaving this scope (but while
+    // still holding the lock).
+    FutexWaitListNode::ResetWaitingOnScopeExit reset_waiting(node);
 
     wait_list->AddNode(node);
 
