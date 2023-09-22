@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f688dc_79d693e6",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-22T10:17:00Z",
+      "side": 1,
+      "message": "As an alternative to a \"resize_and_init\" method, you could also implement this via reserve + emplace_back in a loop:\n\n    cached_parameters_.reserve(cache_location + 1);\n    while (cached_parameters_.size() \u003c\u003d cache_location) {\n      cached_parameters_.emplace_back();\n    }",
+      "range": {
+        "startLine": 1885,
+        "startChar": 0,
+        "endLine": 1887,
+        "endChar": 5
+      },
+      "revId": "b2208489a0e10cc5be83d1811b39b8e6c63f8e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
