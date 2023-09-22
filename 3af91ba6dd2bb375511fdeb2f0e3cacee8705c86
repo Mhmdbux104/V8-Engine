@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32dc913a_8f62cfaa",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-22T10:08:31Z",
+      "side": 1,
+      "message": "The point of `SmallVector` is to be as fast as possible, and that\u0027s achieved by being very restrictive in the types it allows and being very explicit in what operations should be performed. There should be no performance surprises. That\u0027s why we only had `resize_no_init` so far. It was enough for all use cases we saw so far, and it saves a default-initialization that is not needed in the majority of cases.\nIf we now have call sites that require initialization of the new elements, the caller should explicitly request that.\nI am fine with either a `resize_and_init` or `grow_and_init` method, but I stand my point that initialization should be explicitly requested by the call site.",
+      "parentUuid": "db16f7da_7c99fa3f",
+      "revId": "3af91ba6dd2bb375511fdeb2f0e3cacee8705c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c15b95f1_fdd863ca",
         "filename": "src/base/small-vector.h",
         "patchSetId": 1
