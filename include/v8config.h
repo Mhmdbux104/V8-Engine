@@ -451,12 +451,12 @@ path. Add it with -I<path> to the command line
 // -----------------------------------------------------------------------------
 // Helper macros
 
-// A macro used to make better inlining. Don't bother for debug builds.
+// A macro used to make better inlining.
 // Use like:
 //   V8_INLINE int GetZero() { return 0; }
-#if !defined(DEBUG) && V8_HAS_ATTRIBUTE_ALWAYS_INLINE
+#if V8_HAS_ATTRIBUTE_ALWAYS_INLINE
 # define V8_INLINE inline __attribute__((always_inline))
-#elif !defined(DEBUG) && V8_HAS___FORCEINLINE
+#elif V8_HAS___FORCEINLINE
 # define V8_INLINE __forceinline
 #else
 # define V8_INLINE inline
