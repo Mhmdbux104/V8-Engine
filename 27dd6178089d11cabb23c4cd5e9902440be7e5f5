@@ -22,6 +22,30 @@
       },
       "revId": "27dd6178089d11cabb23c4cd5e9902440be7e5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321d57d5_1df777da",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3734,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2023-09-22T08:34:58Z",
+      "side": 0,
+      "message": "Updated. VisitI8x16Shuffle/VisitI8x16Swizzle look too similar, and TurboshaftAdapter/TurbofanAdapter does as well. @_@",
+      "parentUuid": "eaed816b_6bbdbf5f",
+      "range": {
+        "startLine": 3734,
+        "startChar": 36,
+        "endLine": 3734,
+        "endChar": 53
+      },
+      "revId": "27dd6178089d11cabb23c4cd5e9902440be7e5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
