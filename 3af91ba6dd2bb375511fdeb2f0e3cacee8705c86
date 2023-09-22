@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb85c50_3f5650ed",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-22T10:24:09Z",
+      "side": 1,
+      "message": "Got your point, thanks for clarifying, I renamed it to `resize_and_init` to make this explicit.",
+      "parentUuid": "32dc913a_8f62cfaa",
+      "revId": "3af91ba6dd2bb375511fdeb2f0e3cacee8705c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15b95f1_fdd863ca",
@@ -102,6 +120,24 @@
       "writtenOn": "2023-09-21T12:45:45Z",
       "side": 1,
       "message": "This check can be dropped then.",
+      "revId": "3af91ba6dd2bb375511fdeb2f0e3cacee8705c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44824f21_055961ef",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-22T10:24:09Z",
+      "side": 1,
+      "message": "Resolving as I went for the `resize_and_init`.",
+      "parentUuid": "c15b95f1_fdd863ca",
       "revId": "3af91ba6dd2bb375511fdeb2f0e3cacee8705c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -22,6 +22,30 @@
       },
       "revId": "b2208489a0e10cc5be83d1811b39b8e6c63f8e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecda5610_70b1c73c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-22T10:24:09Z",
+      "side": 1,
+      "message": "Yes, that would work but it\u0027s in my opinion somewhat less clear what the code is trying to achieve then.",
+      "parentUuid": "b2f688dc_79d693e6",
+      "range": {
+        "startLine": 1885,
+        "startChar": 0,
+        "endLine": 1887,
+        "endChar": 5
+      },
+      "revId": "b2208489a0e10cc5be83d1811b39b8e6c63f8e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
