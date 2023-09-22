@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e564c028_1b66f06f",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-22T16:18:54Z",
+      "side": 1,
+      "message": "Introducing this variable caused a crash on arm64 release builds. I fixed the crash for now by not using the variable, but it may be worth investigating what caused the crash in the first place.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "049e02636158c0f804accab19f5007dd8e04a796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
