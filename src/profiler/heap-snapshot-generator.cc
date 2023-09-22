@@ -3003,6 +3003,30 @@ bool HeapSnapshotGenerator::GenerateSnapshot() {
   return true;
 }
 
+bool HeapSnapshotGenerator::GenerateSnapshotAfterGC() {
+  // We can't allocate here (because this is meant to be called for dumping
+  // a snapshot to disk in an OOM situation), so line ends must have been
+  // populated before.
+  {
+    Script::Iterator iterator(heap_->isolate());
+    for (Tagged<Script> script = iterator.Next(); !script.is_null();
+         script = iterator.Next()) {
+      DCHECK(script->has_line_ends());
+    }
+  }
+  IsolateSafepointScope scope(heap_);
+  auto temporary_global_object_tags =
+      v8_heap_explorer_.CollectTemporaryGlobalObjectsTags();
+  NullContextForSnapshotScope null_context_scope(heap_->isolate());
+  v8_heap_explorer_.MakeGlobalObjectTagMap(
+      std::move(temporary_global_object_tags));
+  snapshot_->AddSyntheticRootEntries();
+  if (!FillReferences()) return false;
+  snapshot_->FillChildren();
+  snapshot_->RememberLastJSObjectId();
+  return true;
+}
+
 void HeapSnapshotGenerator::ProgressStep() {
   // Only increment the progress_counter_ until
   // equal to progress_total -1 == progress_counter.
