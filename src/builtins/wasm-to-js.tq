@@ -62,6 +62,8 @@ transitioning macro WasmToJSWrapper(ref: WasmApiFunctionRef): WasmToJSResult {
   const paramTypes = Subslice(serializedSig, returnCount + 1, paramCount)
       otherwise unreachable;
 
+  // The number of parameters that get pushed on the stack is (at least) the
+  // number of incoming parameters plus the receiver.
   const outParams = WasmAllocateZeroedFixedArray(paramCount + 1);
   let nextIndex: intptr = 0;
   // Set the receiver to `Undefined` as the default. If the receiver would be
@@ -134,9 +136,10 @@ transitioning macro WasmToJSWrapper(ref: WasmApiFunctionRef): WasmToJSResult {
 
   const context = ref.native_context;
   // Reset the signature on the stack, so that incoming parameters don't get
-  // scanned anymore. This performance optimization is possible because the
-  // incoming parameters are not accessed anymore.
-  *GetRefAt<intptr>(sigSlot, 0) = 0;
+  // scanned anymore. Instead we store the number of parameters, so that
+  // outgoing parameters can be scanned.
+  *GetRefAt<intptr>(sigSlot, 0) =
+      BitcastTaggedToWord(Convert<Smi>(paramCount + 1));
 
   const result = CallVarargs(
       context, target, 0, Convert<int32>(paramCount) + 1, outParams);
@@ -145,7 +148,7 @@ transitioning macro WasmToJSWrapper(ref: WasmApiFunctionRef): WasmToJSResult {
   // to JavaScript is finished. For asm.js source positions it is important to
   // know if an exception happened in the call to JS, or in the ToNumber
   // conversion afterwards.
-  *GetRefAt<intptr>(sigSlot, 0) = BitcastTaggedToWord(SmiConstant(2));
+  *GetRefAt<intptr>(sigSlot, 0) = BitcastTaggedToWord(SmiConstant(-1));
   let resultFixedArray: FixedArray;
   if (returnCount > 1) {
     resultFixedArray =
