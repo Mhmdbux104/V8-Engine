@@ -101,14 +101,6 @@ void Builtins::Generate_StoreIC(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateStoreIC();
 }
-void Builtins::Generate_StoreICTrampoline(compiler::CodeAssemblerState* state) {
-  AccessorAssembler assembler(state);
-  assembler.GenerateStoreICTrampoline();
-}
-void Builtins::Generate_StoreICBaseline(compiler::CodeAssemblerState* state) {
-  AccessorAssembler assembler(state);
-  assembler.GenerateStoreICBaseline();
-}
 void Builtins::Generate_DefineNamedOwnIC(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateDefineNamedOwnIC();
@@ -160,6 +152,20 @@ void Builtins::Generate_StoreInArrayLiteralICBaseline(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateStoreInArrayLiteralICBaseline();
+}
+void Builtins::Generate_SetNamedIC(compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateSetNamedIC();
+}
+void Builtins::Generate_SetNamedICBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateSetNamedICBaseline();
+}
+void Builtins::Generate_SetNamedICTrampoline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateSetNamedICTrampoline();
 }
 void Builtins::Generate_CloneObjectIC(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
