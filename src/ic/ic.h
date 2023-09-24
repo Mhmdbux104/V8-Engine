@@ -348,6 +348,30 @@ class StoreInArrayLiteralIC : public KeyedStoreIC {
                             Handle<Object> value);
 };
 
+class SetNamedIC : public StoreIC {
+ public:
+  SetNamedIC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
+             FeedbackSlotKind kind)
+      : StoreIC(isolate, vector, slot, kind) {
+    DCHECK(IsSetNamedIC());
+  }
+  MaybeHandle<Object> Store(Handle<Object> object, Handle<Name> name,
+                            Handle<Object> value,
+                            StoreOrigin store_origin = StoreOrigin::kNamed);
+};
+
+class DefineNamedOwnIC : public StoreIC {
+ public:
+  DefineNamedOwnIC(Isolate* isolate, Handle<FeedbackVector> vector,
+                   FeedbackSlot slot, FeedbackSlotKind kind)
+      : StoreIC(isolate, vector, slot, kind) {
+    DCHECK(IsDefineNamedOwnIC());
+  }
+  MaybeHandle<Object> Store(Handle<Object> object, Handle<Name> name,
+                            Handle<Object> value,
+                            StoreOrigin store_origin = StoreOrigin::kNamed);
+};
+
 }  // namespace internal
 }  // namespace v8
 

@@ -44,6 +44,11 @@ class StoreICNoFeedbackGenerator {
   static void Generate(compiler::CodeAssemblerState* state);
 };
 
+class SetNamedICNoFeedbackGenerator {
+ public:
+  static void Generate(compiler::CodeAssemblerState* state);
+};
+
 class DefineNamedOwnICNoFeedbackGenerator {
  public:
   static void Generate(compiler::CodeAssemblerState* state);

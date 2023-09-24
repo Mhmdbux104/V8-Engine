@@ -1739,26 +1739,9 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
                                    StoreOrigin store_origin) {
   // TODO(verwaest): Let SetProperty do the migration, since storing a property
   // might deprecate the current map again, if value does not fit.
-  if (MigrateDeprecated(isolate(), object)) {
-    // KeyedStoreIC should handle DefineKeyedOwnIC with deprecated maps directly
-    // instead of reusing this method.
-    DCHECK(!IsDefineKeyedOwnIC());
-    DCHECK(!name->IsPrivateName());
-
-    PropertyKey key(isolate(), name);
-    LookupIterator it(
-        isolate(), object, key,
-        IsDefineNamedOwnIC() ? LookupIterator::OWN : LookupIterator::DEFAULT);
-    // TODO(v8:12548): refactor DefinedNamedOwnIC and SetNamedIC as subclasses
-    // of StoreIC so their logic doesn't get mixed here.
-    if (IsDefineNamedOwnIC()) {
-      MAYBE_RETURN_NULL(
-          JSReceiver::CreateDataProperty(&it, value, Nothing<ShouldThrow>()));
-    } else {
-      MAYBE_RETURN_NULL(Object::SetProperty(&it, value, StoreOrigin::kNamed));
-    }
-    return value;
-  }
+  DCHECK(!IsDefineNamedOwnIC());
+  DCHECK(!IsSetNamedIC());
+  DCHECK(!MigrateDeprecated(isolate(), object));
 
   bool use_ic = (state() != NO_FEEDBACK) && v8_flags.use_ic;
   // If the object is undefined or null it's illegal to try to set any
@@ -1779,11 +1762,10 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
   PropertyKey key(isolate(), name);
   LookupIterator it(
       isolate(), object, key,
-      IsAnyDefineOwn() ? LookupIterator::OWN : LookupIterator::DEFAULT);
+      IsDefineKeyedOwnIC() ? LookupIterator::OWN : LookupIterator::DEFAULT);
 
   if (name->IsPrivate()) {
     if (name->IsPrivateName()) {
-      DCHECK(!IsDefineNamedOwnIC());
       Maybe<bool> can_store =
           JSReceiver::CheckPrivateNameStore(&it, IsDefineKeyedOwnIC());
       MAYBE_RETURN_NULL(can_store);
@@ -1808,7 +1790,7 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
   // present. We can also skip this for private names since they are not
   // bound by configurability or extensibility checks, and errors would've
   // been thrown if the private field already exists in the object.
-  if (IsAnyDefineOwn() && !name->IsPrivateName() && !IsJSProxy(*object) &&
+  if (IsDefineKeyedOwnIC() && !name->IsPrivateName() && !IsJSProxy(*object) &&
       !Handle<JSObject>::cast(object)->HasNamedInterceptor()) {
     Maybe<bool> can_define = JSObject::CheckIfCanDefineAsConfigurable(
         isolate(), &it, value, Nothing<ShouldThrow>());
@@ -1831,12 +1813,8 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
                       : TraceIC("StoreIC", name);
   }
 
-  // TODO(v8:12548): refactor DefinedNamedOwnIC and SetNamedIC as subclasses
-  // of StoreIC so their logic doesn't get mixed here.
-  // ES #sec-definefield
-  // ES #sec-runtime-semantics-propertydefinitionevaluation
   // IsAnyDefineOwn() can be true when this method is reused by KeyedStoreIC.
-  if (IsAnyDefineOwn()) {
+  if (IsDefineKeyedOwnIC()) {
     if (name->IsPrivateName()) {
       // We should define private fields without triggering traps or checking
       // extensibility.
@@ -2636,6 +2614,109 @@ MaybeHandle<Object> StoreInArrayLiteralIC::Store(Handle<JSArray> array,
   return value;
 }
 
+MaybeHandle<Object> SetNamedIC::Store(Handle<Object> object, Handle<Name> name,
+                                      Handle<Object> value,
+                                      StoreOrigin store_origin) {
+  if (MigrateDeprecated(isolate(), object)) {
+    DCHECK(!name->IsPrivateName());
+
+    PropertyKey key(isolate(), name);
+    LookupIterator it(isolate(), object, key, LookupIterator::DEFAULT);
+    MAYBE_RETURN_NULL(Object::SetProperty(&it, value, StoreOrigin::kNamed));
+    return value;
+  }
+
+  bool use_ic = (state() != NO_FEEDBACK) && v8_flags.use_ic;
+  if (IsNullOrUndefined(*object, isolate())) {
+    if (use_ic) {
+      // Ensure the IC state progresses.
+      TRACE_HANDLER_STATS(isolate(), StoreIC_NonReceiver);
+      update_lookup_start_object_map(object);
+      SetCache(name, StoreHandler::StoreSlow(isolate()));
+      TraceIC("SetNamedIC", name);
+    }
+    return TypeError(MessageTemplate::kNonObjectPropertyStoreWithProperty, name,
+                     object);
+  }
+
+  JSObject::MakePrototypesFast(object, kStartAtPrototype, isolate());
+  PropertyKey key(isolate(), name);
+  LookupIterator it(isolate(), object, key, LookupIterator::DEFAULT);
+
+  if (use_ic) {
+    UpdateCaches(&it, value, store_origin);
+  } else if (state() == NO_FEEDBACK) {
+    // Tracing IC Stats for No Feedback State.
+    TraceIC("SetNamedIC", name);
+  }
+
+  MAYBE_RETURN_NULL(Object::SetProperty(&it, value, store_origin));
+  return value;
+}
+
+MaybeHandle<Object> DefineNamedOwnIC::Store(Handle<Object> object,
+                                            Handle<Name> name,
+                                            Handle<Object> value,
+                                            StoreOrigin store_origin) {
+  DCHECK(!name->IsPrivate());
+  if (MigrateDeprecated(isolate(), object)) {
+    PropertyKey key(isolate(), name);
+    LookupIterator it(isolate(), object, key, LookupIterator::OWN);
+    MAYBE_RETURN_NULL(
+        JSReceiver::CreateDataProperty(&it, value, Nothing<ShouldThrow>()));
+    return value;
+  }
+
+  bool use_ic = (state() != NO_FEEDBACK) && v8_flags.use_ic;
+  if (IsNullOrUndefined(*object, isolate())) {
+    if (use_ic) {
+      // Ensure the IC state progresses.
+      TRACE_HANDLER_STATS(isolate(), StoreIC_NonReceiver);
+      update_lookup_start_object_map(object);
+      SetCache(name, StoreHandler::StoreSlow(isolate()));
+      TraceIC("DefineNamedOwnIC", name);
+    }
+    return TypeError(MessageTemplate::kNonObjectPropertyStoreWithProperty, name,
+                     object);
+  }
+
+  JSObject::MakePrototypesFast(object, kStartAtPrototype, isolate());
+  PropertyKey key(isolate(), name);
+  LookupIterator it(isolate(), object, key, LookupIterator::OWN);
+
+  LookupIterator::State original_state = it.state();
+  // We'll defer the check for JSProxy and objects with named interceptors,
+  // because the defineProperty traps need to be called first if they are
+  // present. We can also skip this for private names since they are not
+  // bound by configurability or extensibility checks, and errors would've
+  // been thrown if the private field already exists in the object.
+  if (!IsJSProxy(*object) &&
+      !Handle<JSObject>::cast(object)->HasNamedInterceptor()) {
+    Maybe<bool> can_define = JSObject::CheckIfCanDefineAsConfigurable(
+        isolate(), &it, value, Nothing<ShouldThrow>());
+    MAYBE_RETURN_NULL(can_define);
+    if (!can_define.FromJust()) {
+      return isolate()->factory()->undefined_value();
+    }
+    // Restart the lookup iterator updated by CheckIfCanDefineAsConfigurable()
+    // for UpdateCaches() to handle access checks.
+    if (use_ic && IsAccessCheckNeeded(*object)) {
+      it.Restart();
+    }
+  }
+
+  if (use_ic) {
+    UpdateCaches(&it, value, store_origin);
+  } else if (state() == NO_FEEDBACK) {
+    // Tracing IC Stats for No Feedback State.
+    TraceIC("DefineNamedOwnIC", name);
+  }
+
+  MAYBE_RETURN_NULL(DefineOwnDataProperty(
+      &it, original_state, value, Nothing<ShouldThrow>(), store_origin));
+  return value;
+}
+
 // ----------------------------------------------------------------------------
 // Static IC stub generators.
 //
@@ -2814,7 +2895,39 @@ RUNTIME_FUNCTION(Runtime_StoreIC_Miss) {
   }
 
   DCHECK(IsSetNamedICKind(kind) || IsDefineNamedOwnICKind(kind));
-  StoreIC ic(isolate, vector, vector_slot, kind);
+  if (IsSetNamedICKind(kind)) {
+    SetNamedIC ic(isolate, vector, vector_slot, kind);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+  } else {
+    DefineNamedOwnIC ic(isolate, vector, vector_slot, kind);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+  }
+}
+
+RUNTIME_FUNCTION(Runtime_SetNamedIC_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(5, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> value = args.at(0);
+  int slot = args.tagged_index_value_at(1);
+  Handle<HeapObject> maybe_vector = args.at<HeapObject>(2);
+  Handle<Object> receiver = args.at(3);
+  Handle<Name> key = args.at<Name>(4);
+
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot);
+
+  FeedbackSlotKind kind = FeedbackSlotKind::kSetNamedStrict;
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>();
+  if (!IsUndefined(*maybe_vector, isolate)) {
+    DCHECK(IsFeedbackVector(*maybe_vector));
+    vector = Handle<FeedbackVector>::cast(maybe_vector);
+    kind = vector->GetKind(vector_slot);
+  }
+
+  DCHECK(IsSetNamedICKind(kind));
+  SetNamedIC ic(isolate, vector, vector_slot, kind);
   ic.UpdateState(receiver, key);
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
 }
@@ -2843,9 +2956,7 @@ RUNTIME_FUNCTION(Runtime_DefineNamedOwnIC_Miss) {
 
   DCHECK(IsDefineNamedOwnICKind(kind));
 
-  // TODO(v8:12548): refactor DefineNamedOwnIC as a subclass of StoreIC, which
-  // can be called here.
-  StoreIC ic(isolate, vector, vector_slot, kind);
+  DefineNamedOwnIC ic(isolate, vector, vector_slot, kind);
   ic.UpdateState(receiver, key);
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
 }
