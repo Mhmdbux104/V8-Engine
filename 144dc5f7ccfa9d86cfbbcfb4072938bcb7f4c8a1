@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4252614_60fd3586",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-25T14:07:17Z",
+      "side": 1,
+      "message": "Note that we are now using the \"new_space_observer\" for new_lo_space. But this wasn\u0027t the case previously.",
+      "revId": "144dc5f7ccfa9d86cfbbcfb4072938bcb7f4c8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
