@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a821d93e_c6ab5467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-25T12:40:24Z",
+      "side": 1,
+      "message": "Shu and Marja, can you please check if you see any reason to have the atomic read inside the critical section? According to my understanding of the synchronization here, it does not give any more guarantees than having it outside (in particular since the writing thread also writes without holding the mutex).\n\nPulling it out would make the critical section even smaller, increasing throughput for multiple threads.",
+      "revId": "6eca22875e039b63a12f0fdaeb80f73b959bf486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
