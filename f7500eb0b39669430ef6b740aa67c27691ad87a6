@@ -86,6 +86,24 @@
       "parentUuid": "e82958a4_a0582451",
       "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052be8cd_5367174d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-09-25T06:10:50Z",
+      "side": 1,
+      "message": "Got it~\nThe new patch now splits `DefinenamedOwnIC` out too and removes some branches in `StoreIC::Store`. But some code of `DefinedKeyedOwnIC` still exists in `StoreIC::Store`, can we handle it with another CL?\nPTAL, thanks",
+      "parentUuid": "6410bdef_ce5e5f76",
+      "revId": "f7500eb0b39669430ef6b740aa67c27691ad87a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
