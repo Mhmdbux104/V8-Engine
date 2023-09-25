@@ -367,7 +367,8 @@ class V8_EXPORT_PRIVATE Debug {
   // Check whether this frame is just about to return.
   bool IsBreakAtReturn(JavaScriptFrame* frame);
 
-  bool AllFramesOnStackAreBlackboxed();
+  bool AllFramesOnStackAreBlackboxed(bool include_async = false,
+                                     bool stop_at_caught = false);
 
   // Set new script source, throw an exception if error occurred. When preview
   // is true: try to set source, throw exception if any without actual script
@@ -507,8 +508,6 @@ class V8_EXPORT_PRIVATE Debug {
   bool has_suspended_generator() const {
     return thread_local_.suspended_generator_ != Smi::zero();
   }
-
-  bool IsExceptionBlackboxed(bool uncaught);
 
   void OnException(Handle<Object> exception, Handle<Object> promise,
                    v8::debug::ExceptionType exception_type);
