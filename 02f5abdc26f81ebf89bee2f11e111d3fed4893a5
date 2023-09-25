@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5d9b07_a722f8ac",
+        "filename": "test/mjsunit/regress/wasm/regress-1486237.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-25T14:39:16Z",
+      "side": 1,
+      "message": "I tried my best in simplifying it, this is the result.\nI also tried to manually build a test case that reproduces the crashes, unfortunately this doesn\u0027t only require to expose the correct optimization pattern (which is easy) but to also make it map to invalid OpIndex after optimization which I didn\u0027t succeed in.\n\nThis is also the reason why straight forward test cases just don\u0027t catch these errors.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "02f5abdc26f81ebf89bee2f11e111d3fed4893a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
