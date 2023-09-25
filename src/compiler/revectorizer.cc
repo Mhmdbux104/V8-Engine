@@ -448,6 +448,12 @@ PackNode* SLPTree::NewPackNode(const ZoneVector<Node*>& node_group) {
   return pnode;
 }
 
+PackNode* SLPTree::NewPackNodeAndGather(const ZoneVector<Node*>& node_group) {
+  PackNode* pnode = NewPackNode(node_group);
+  pnode->SetMustGather(true);
+  return pnode;
+}
+
 PackNode* SLPTree::NewPackNodeAndRecurs(const ZoneVector<Node*>& node_group,
                                         int start_index, int count,
                                         unsigned recursion_depth) {
@@ -639,7 +645,8 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
   PushStack(node_group);
 
   if (!CanBePacked(node_group)) {
-    return nullptr;
+    PackNode* p = NewPackNodeAndGather(node_group);
+    return p;
   }
 
   DCHECK(AllConstant(node_group) || AllPackableOperator(node_group) ||
@@ -694,9 +701,9 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
   if (IsSupportedLoad(node0)) {
     TRACE("Load leaf node\n");
     if (!AllSameAddress(node_group)) {
-      TRACE("Failed due to different load addr!\n");
+      TRACE("Gather load nodes with different addr!\n");
       PopStack();
-      return nullptr;
+      return NewPackNodeAndGather(node_group);
     }
 
     if (!IsSplat(node_group)) {
@@ -719,9 +726,9 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
                              sorted_node_group.begin(), sorted_node_group.end(),
                              MemoryOffsetComparer());
       if (!IsContinuousAccess(sorted_node_group)) {
-        TRACE("Failed due to non-continuous load!\n");
+        TRACE("Gather non-continuous load!\n");
         PopStack();
-        return nullptr;
+        return NewPackNodeAndGather(node_group);
       }
     } else if (node0->opcode() == IrOpcode::kLoadTransform) {
       LoadTransformParameters params = LoadTransformParametersOf(node0->op());
@@ -913,6 +920,11 @@ bool Revectorizer::DecideVectorize() {
       save++;
     }
 
+    if (pnode->MustGather()) {
+      cost += 2;
+      return;
+    }
+
     for (size_t i = 0; i < nodes.size(); i++) {
       if (i > 0 && nodes[i] == nodes[0]) continue;
 
@@ -950,7 +962,7 @@ void Revectorizer::SetEffectInput(PackNode* pnode, int index, Node*& input) {
     Node* node128 = nodes[i];
     PackNode* effect = GetPackNode(node128->InputAt(index));
     if (effect == pnode) continue;
-    if (effect)
+    if (effect && !effect->MustGather())
       pnode->SetOperand(index, effect);
     else
       input = node128->InputAt(index);
@@ -978,6 +990,23 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
   if (pnode->RevectorizedNode()) {
     TRACE("Diamond merged for #%d:%s\n", node0->id(), node0->op()->mnemonic());
     return pnode->RevectorizedNode();
+  }
+
+  if (pnode->MustGather()) {
+    Node* node1 = pnode->Nodes()[1];
+    TRACE("Gather nodes #%d:%s, #%d:%s\n", node0->id(), node0->op()->mnemonic(),
+          node1->id(), node1->op()->mnemonic());
+    // vinserti128 dst, src1, src2, imm8
+    // When the imm8 is 1 (0000'0001), it will perform like this:
+    // dst[255:0]   :=  src1[255:0]
+    // dst[255:128] :=  src2[127:0]
+    base::SmallVector<Node*, 2> inputs(2);
+    inputs[0] = node0;
+    inputs[1] = node1;
+    Node* gather_node = graph()->NewNode(mcgraph_->machine()->InsertI128Low(),
+                                         2, inputs.begin(), true);
+    pnode->SetRevectorizedNode(gather_node);
+    return gather_node;
   }
 
   int input_count = node0->InputCount();

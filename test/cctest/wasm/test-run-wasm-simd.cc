@@ -4368,6 +4368,46 @@ TEST(S128Load32x2U) {
 TEST(S128Load32x2S) {
   RunLoadExtendRevecTest<int32_t, int64_t>(kExprS128Load32x2S);
 }
+
+TEST(RunWasmTurbofan_GatherInContinuousLoad) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<int32_t> r(TestExecutionTier::kTurbofan);
+  int32_t* memory = r.builder().AddMemoryElems<int32_t>(16);
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+
+  // Load from [0:15] and [32:47], they are not continuous.
+  // Perform bitwise not then I32x4Abs.
+  // Store result at [16:47]
+
+  BUILD_AND_CHECK_REVEC_NODE(
+      r, compiler::IrOpcode::kInsertI128Low,
+      WASM_LOCAL_SET(
+          temp1, WASM_SIMD_UNOP(kExprI32x4Abs,
+                                WASM_SIMD_UNOP(kExprS128Not,
+                                               WASM_SIMD_LOAD_MEM(WASM_ZERO)))),
+      WASM_LOCAL_SET(
+          temp2,
+          WASM_SIMD_UNOP(kExprI32x4Abs,
+                         WASM_SIMD_UNOP(kExprS128Not, WASM_SIMD_LOAD_MEM_OFFSET(
+                                                          48, WASM_ZERO)))),
+
+      WASM_SIMD_STORE_MEM_OFFSET(16, WASM_ZERO, WASM_LOCAL_GET(temp1)),
+      WASM_SIMD_STORE_MEM_OFFSET(32, WASM_ZERO, WASM_LOCAL_GET(temp2)),
+
+      WASM_ONE);
+
+  FOR_INT32_INPUTS(x) {
+    r.builder().WriteMemory(&memory[1], x);
+    r.builder().WriteMemory(&memory[13], x);
+    r.Call();
+    int32_t expected = std::abs(~x);
+    CHECK_EQ(expected, memory[5]);
+    CHECK_EQ(expected, memory[9]);
+  }
+}
+
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 template <typename S, typename T>

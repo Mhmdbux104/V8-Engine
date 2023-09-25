@@ -802,7 +802,8 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(S256Xor, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)     \
   V(S256Not, Operator::kNoProperties, 1, 0, 1)                             \
   V(S256Select, Operator::kNoProperties, 3, 0, 1)                          \
-  V(S256AndNot, Operator::kNoProperties, 2, 0, 1)
+  V(S256AndNot, Operator::kNoProperties, 2, 0, 1)                          \
+  V(InsertI128Low, Operator::kNoProperties, 2, 0, 1)
 
 // The format is:
 // V(Name, properties, value_input_count, control_input_count, output_count)
