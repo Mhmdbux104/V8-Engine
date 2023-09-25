@@ -1131,6 +1131,7 @@
   'test-run-wasm-simd/S128Load32x2S': [FAIL],
   'test-run-wasm-simd/S128Load32x2U': [FAIL],
   'test-run-wasm-simd/RunWasmTurbofan_ExtractF128': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_GatherInContinuousLoad': [FAIL],
 }],  # variant == turboshaft
 
 ##############################################################################

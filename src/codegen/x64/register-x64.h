@@ -233,6 +233,10 @@ class YMMRegister : public XMMRegister {
     return YMMRegister(code);
   }
 
+  static constexpr YMMRegister from_xmm(XMMRegister xmm) {
+    return from_code(xmm.code());
+  }
+
  private:
   friend class XMMRegister;
   explicit constexpr YMMRegister(int code) : XMMRegister(code) {}

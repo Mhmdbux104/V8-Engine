@@ -1144,6 +1144,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* I16x16ExtAddPairwiseI8x32S();
   const Operator* I16x16ExtAddPairwiseI8x32U();
   const Operator* ExtractF128(int32_t lane_index);
+  const Operator* InsertI128High();
   const Operator* I64x4Splat();
   const Operator* I32x8Splat();
   const Operator* I16x16Splat();
