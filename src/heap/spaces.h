@@ -318,12 +318,6 @@ class V8_EXPORT_PRIVATE SpaceWithLinearArea : public Space {
 
   virtual void FreeLinearAllocationArea() = 0;
 
-  // When allocation observers are active we may use a lower limit to allow the
-  // observers to 'interrupt' earlier than the natural limit. Given a linear
-  // area bounded by [start, end), this function computes the limit to use to
-  // allow proper observation based on existing observers. min_size specifies
-  // the minimum size that the limited area should have.
-  Address ComputeLimit(Address start, Address end, size_t min_size) const;
   virtual void UpdateInlineAllocationLimit() = 0;
 
   V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult
