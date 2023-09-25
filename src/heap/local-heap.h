@@ -118,15 +118,6 @@ class V8_EXPORT_PRIVATE LocalHeap {
     return trusted_space_allocator_.get();
   }
 
-  // Mark/Unmark linear allocation areas black. Used for black allocation.
-  void MarkLinearAllocationAreaBlack();
-  void UnmarkLinearAllocationArea();
-
-  // Mark/Unmark linear allocation areas in shared heap black. Used for black
-  // allocation.
-  void MarkSharedLinearAllocationAreaBlack();
-  void UnmarkSharedLinearAllocationArea();
-
   // Give up linear allocation areas. Used for mark-compact GC.
   void FreeLinearAllocationArea();
 
@@ -373,6 +364,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   std::unique_ptr<ConcurrentAllocator> code_space_allocator_;
   std::unique_ptr<ConcurrentAllocator> shared_old_space_allocator_;
   std::unique_ptr<ConcurrentAllocator> trusted_space_allocator_;
+
+  LabOriginalLimits::ObjectHandle pending_object_handle_;
 
   MarkingBarrier* saved_marking_barrier_ = nullptr;
 

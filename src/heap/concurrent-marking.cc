@@ -285,6 +285,10 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
   bool another_ephemeron_iteration = false;
   MainAllocator* const new_space_allocator =
       heap_->new_space() ? heap_->new_space()->main_allocator() : nullptr;
+  MainAllocator* const old_space_allocator =
+      heap_->old_space()->main_allocator();
+
+  LabOriginalLimits& lab_limits = heap_->safepoint()->lab_original_limits();
 
   {
     TimedScope scope(&time_ms);
@@ -303,6 +307,7 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
     CodePageHeaderModificationScope rwx_write_scope(
         "Marking a InstructionStream object requires write access to the "
         "Code page header");
+    LabOriginalLimits::Snapshot snapshot = lab_limits.CreateEmptySnapshot();
     while (!done) {
       size_t current_marked_bytes = 0;
       int objects_processed = 0;
@@ -327,8 +332,8 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           new_space_limit = new_space_allocator->original_limit_relaxed();
         }
 
-        if (heap_->new_lo_space()) {
-          new_large_object = heap_->new_lo_space()->pending_object();
+        if (auto* new_lo_space = heap_->new_lo_space()) {
+          new_large_object = new_lo_space->pending_object();
         }
 
         Address addr = object.address();
@@ -336,27 +341,45 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
         if ((new_space_top <= addr && addr < new_space_limit) ||
             addr == new_large_object) {
           local_marking_worklists.PushOnHold(object);
-        } else {
-          Tagged<Map> map = object->map(cage_base, kAcquireLoad);
-          // The marking worklist should never contain filler objects.
-          CHECK(!IsFreeSpaceOrFillerMap(map));
-          if (is_per_context_mode) {
-            Address context;
-            if (native_context_inferrer.Infer(cage_base, map, object,
-                                              &context)) {
-              local_marking_worklists.SwitchToContext(context);
-            }
-          }
-          const auto visited_size = visitor.Visit(map, object);
-          visitor.IncrementLiveBytesCached(
-              MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(object)),
-              ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
-          if (is_per_context_mode) {
-            native_context_stats.IncrementSize(
-                local_marking_worklists.Context(), map, object, visited_size);
-          }
-          current_marked_bytes += visited_size;
+          continue;
         }
+
+        const Address old_space_top =
+            old_space_allocator->original_top_acquire();
+        const Address old_space_limit =
+            old_space_allocator->original_limit_relaxed();
+        const Address old_large_object = heap_->lo_space()->pending_object();
+
+        if ((old_space_top <= addr && addr < old_space_limit) ||
+            addr == old_large_object) {
+          local_marking_worklists.PushOnHold(object);
+          continue;
+        }
+
+        lab_limits.ActualizeSnapshotIfNeeded(snapshot);
+        if (snapshot.IsAddressInAnyLab(addr)) {
+          local_marking_worklists.PushOnHold(object);
+          continue;
+        }
+
+        Tagged<Map> map = object->map(cage_base, kAcquireLoad);
+        // The marking worklist should never contain filler objects.
+        CHECK(!IsFreeSpaceOrFillerMap(map));
+        if (is_per_context_mode) {
+          Address context;
+          if (native_context_inferrer.Infer(cage_base, map, object, &context)) {
+            local_marking_worklists.SwitchToContext(context);
+          }
+        }
+        const auto visited_size = visitor.Visit(map, object);
+        visitor.IncrementLiveBytesCached(
+            MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(object)),
+            ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+        if (is_per_context_mode) {
+          native_context_stats.IncrementSize(local_marking_worklists.Context(),
+                                             map, object, visited_size);
+        }
+        current_marked_bytes += visited_size;
       }
       if (objects_processed > 0) another_ephemeron_iteration = true;
       marked_bytes += current_marked_bytes;
