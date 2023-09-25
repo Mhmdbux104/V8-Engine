@@ -3766,7 +3766,9 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
 
     // TODO(mliedtke): This phase could potentially be skipped for non-wasm-gc
     // functions.
-    if (v8_flags.wasm_opt) {
+    // TODO(mliedtke): Temporarily disabled due to out of memory situations in
+    // psdpdfkit.
+    if (v8_flags.wasm_opt && (false)) {
       pipeline.Run<turboshaft::WasmGCOptimizePhase>();
     }
 
