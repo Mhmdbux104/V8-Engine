@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbcc14c_ad042559",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-25T08:34:51Z",
+      "side": 1,
+      "message": "you could move the `AssertNotSmi` into `CompareObjectTypeAndAssert` (throughout). This will create a few unnecessary `AssertNotSmi`s, but that\u0027s ok, it\u0027s just debug code anyway.",
+      "range": {
+        "startLine": 552,
+        "startChar": 4,
+        "endLine": 552,
+        "endChar": 16
+      },
+      "revId": "bb41fdaa3bfc63077f10f5e3abb127456131f238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8393b38f_2becea8c",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-25T08:34:51Z",
+      "side": 1,
+      "message": "make `nan_failed` also a `BasicBlock*`, for consistency (and move the argument to be alongside `if_true`/`if_false`).",
+      "range": {
+        "startLine": 950,
+        "startChar": 11,
+        "endLine": 950,
+        "endChar": 21
+      },
+      "revId": "bb41fdaa3bfc63077f10f5e3abb127456131f238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372ab507_570ba688",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-25T08:34:51Z",
+      "side": 1,
+      "message": "please make this jump to the deopt, not jump over a jump to the deopt.",
+      "range": {
+        "startLine": 1536,
+        "startChar": 14,
+        "endLine": 1536,
+        "endChar": 22
+      },
+      "revId": "bb41fdaa3bfc63077f10f5e3abb127456131f238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ef5c9b_fb1072db",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-25T08:34:51Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 1609,
+        "startChar": 16,
+        "endLine": 1609,
+        "endChar": 24
+      },
+      "revId": "bb41fdaa3bfc63077f10f5e3abb127456131f238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
