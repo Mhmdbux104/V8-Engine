@@ -34,6 +34,24 @@
       "parentUuid": "648113ef_94e5c174",
       "revId": "5e10d4d2fe679f3d124cacab7847f089a3be2fb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df70d8c2_75745969",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-25T09:45:08Z",
+      "side": 1,
+      "message": "FYI: I uploaded https://crrev.com/c/4887457 to fix this.",
+      "parentUuid": "4bf2c6bc_d3dcba50",
+      "revId": "5e10d4d2fe679f3d124cacab7847f089a3be2fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
