@@ -7,6 +7,7 @@
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 #include "src/heap/heap.h"
+#include "src/heap/local-heap-inl.h"
 #include "src/heap/parked-scope.h"
 #include "src/heap/safepoint.h"
 #include "test/unittests/heap/heap-utils.h"
@@ -179,6 +180,66 @@ TEST_F(LocalHeapTest, GCEpilogue) {
   lh->RemoveGCEpilogueCallback(&GCEpilogue::Callback, &epilogue[0]);
   for (auto& e : epilogue) {
     CHECK(e.WasInvoked());
+  }
+}
+
+namespace {
+class AllocatingBackgroundThread final : public v8::base::Thread {
+ public:
+  explicit AllocatingBackgroundThread(Heap* heap)
+      : v8::base::Thread(base::Thread::Options("BackgroundThread")),
+        heap_(heap),
+        lab_limits_(heap_->safepoint()->lab_original_limits()) {}
+
+  void Run() override {
+    auto lab_snapshot = lab_limits_.CreateEmptySnapshot();
+    EXPECT_TRUE(lab_limits_.ActualizeSnapshotIfNeeded(lab_snapshot));
+    {
+      for (auto space : {AllocationType::kOld, AllocationType::kCode,
+                         AllocationType::kTrusted}) {
+        LocalHeap lh(heap_, ThreadKind::kBackground);
+        UnparkedScope unparked_scope(&lh);
+
+        // Check that object is saved in a lab handle.
+        auto alloc = lh.AllocateRaw(4 * kTaggedSize, space);
+        CHECK(!alloc.IsFailure());
+
+        EXPECT_FALSE(lab_snapshot.IsAddressInAnyLab(alloc.ToAddress()));
+        EXPECT_TRUE(lab_limits_.ActualizeSnapshotIfNeeded(lab_snapshot));
+        EXPECT_TRUE(lab_snapshot.IsAddressInAnyLab(alloc.ToAddress()));
+
+        // Check that object allocated outside the lab is registered as well.
+        alloc = lh.AllocateRaw(
+            ConcurrentAllocator::kMaxLabObjectSize + kTaggedSize, space);
+        CHECK(!alloc.IsFailure());
+
+        EXPECT_FALSE(lab_snapshot.IsAddressInAnyLab(alloc.ToAddress()));
+        EXPECT_TRUE(lab_limits_.ActualizeSnapshotIfNeeded(lab_snapshot));
+        EXPECT_TRUE(lab_snapshot.IsAddressInAnyLab(alloc.ToAddress()));
+
+        // Check that large object is saved in an object handle.
+        alloc = lh.AllocateRaw(
+            heap_->MaxRegularHeapObjectSize(space) + kTaggedSize, space);
+        CHECK(!alloc.IsFailure());
+
+        EXPECT_FALSE(lab_snapshot.IsAddressInAnyLab(alloc.ToAddress()));
+        EXPECT_TRUE(lab_limits_.ActualizeSnapshotIfNeeded(lab_snapshot));
+        EXPECT_TRUE(lab_snapshot.IsAddressInAnyLab(alloc.ToAddress()));
+      }
+    }
+  }
+
+  Heap* heap_;
+  LabOriginalLimits& lab_limits_;
+};
+}  // anonymous namespace
+
+TEST_F(LocalHeapTest, ConcurrentAllocationLabInSnapshot) {
+  Heap* heap = i_isolate()->heap();
+  {
+    auto thread = std::make_unique<AllocatingBackgroundThread>(heap);
+    CHECK(thread->Start());
+    thread->Join();
   }
 }
 

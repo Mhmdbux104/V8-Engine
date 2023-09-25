@@ -121,9 +121,6 @@ class MainAllocator {
 
   void MakeLinearAllocationAreaIterable();
 
-  void MarkLinearAllocationAreaBlack();
-  void UnmarkLinearAllocationArea();
-
   V8_INLINE bool TryFreeLast(Address object_address, int object_size);
 
 #if DEBUG
