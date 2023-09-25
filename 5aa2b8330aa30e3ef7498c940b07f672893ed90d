@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "5aa2b8330aa30e3ef7498c940b07f672893ed90d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481b250c_d4ec1b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-25T07:31:27Z",
+      "side": 1,
+      "message": "Nice CL, thanks! LGTM with nits.",
+      "revId": "5aa2b8330aa30e3ef7498c940b07f672893ed90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a13afeb_025ac79c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5133,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-25T07:31:27Z",
+      "side": 1,
+      "message": "Maybe we should also include:\n```\n  using D \u003d CallInterfaceDescriptorFor\u003ckCEntry_Builtin\u003e::type;\n  RequireSpecificTemporary(D::GetRegisterParameter(D::kArity));\n  RequireSpecificTemporary(D::GetRegisterParameter(D::kCFunction));\n```",
+      "range": {
+        "startLine": 5133,
+        "startChar": 1,
+        "endLine": 5133,
+        "endChar": 28
+      },
+      "revId": "5aa2b8330aa30e3ef7498c940b07f672893ed90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c1b296_af5f80b3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5155,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-09-25T07:31:27Z",
+      "side": 1,
+      "message": "This is nice! But we should maybe tight this to `BuiltinArguments` with some asserts, in case someone changes that class.\nWe could do something like:\n`static_assert(BuiltinArguments::kNumExtraArgs \u003d\u003d 4)`, since we are pushing 4 extras.\nMaybe overblown, not sure if necessary, but we could also assert the order:\n`static_assert(BuiltinArguments::kNewTargetOffset \u003d\u003d 0)`",
+      "range": {
+        "startLine": 5151,
+        "startChar": 0,
+        "endLine": 5155,
+        "endChar": 67
+      },
+      "revId": "5aa2b8330aa30e3ef7498c940b07f672893ed90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
