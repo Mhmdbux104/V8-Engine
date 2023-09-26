@@ -1,0 +1,216 @@
+Checks that exceptions in framework code have correct stopping behavior.
+
+Running test: testCase
+> Running scenario throwUncaughtError, breaking on caught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario throwUncaughtError, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario throwCaughtError, breaking on caught exceptions:
+console: Caught at Error
+    at throwCaughtError (framework.js:17:11)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario throwCaughtError, breaking on uncaught exceptions:
+console: Caught at Error
+    at throwCaughtError (framework.js:17:11)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario catchErrorInFramework, breaking on caught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchErrorInFramework (framework.js:24:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario catchErrorInFramework, breaking on uncaught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchErrorInFramework (framework.js:24:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario catchErrorInUserCode, breaking on caught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at catchErrorInUserCode (user.js:61:5)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario catchErrorInUserCode, breaking on uncaught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at catchErrorInUserCode (user.js:61:5)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario passErrorThroughUserCode, breaking on caught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario passErrorThroughUserCode, breaking on uncaught exceptions:
+Paused
+throwUncaughtError (framework.js:11:2)
+passErrorThroughUserCode (user.js:67:2)
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error
+from: framework.js:52
+
+Running test: testCase
+> Running scenario notAffectingUserCode, breaking on caught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchErrorInFramework (framework.js:24:3)
+    at notAffectingUserCode (user.js:72:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario notAffectingUserCode, breaking on uncaught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchErrorInFramework (framework.js:24:3)
+    at notAffectingUserCode (user.js:72:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario uncaughtWithAsyncUserCode, breaking on caught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario uncaughtWithAsyncUserCode, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario uncaughtWithAsyncUserCodeAndDelay, breaking on caught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario uncaughtWithAsyncUserCodeAndDelay, breaking on uncaught exceptions:
+Paused
+throwUncaughtError (framework.js:11:2)
+uncaughtWithAsyncUserCodeAndDelay (user.js:80:2)
+Async:
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error
+from: framework.js:52
+
+Running test: testCase
+> Running scenario uncaughtWithAsyncUserCodeMissingAwait, breaking on caught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario uncaughtWithAsyncUserCodeMissingAwait, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error
+from: framework.js:11
+
+Running test: testCase
+> Running scenario catchPassingThroughUserCode, breaking on caught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at passErrorThroughUserCode (user.js:68:3)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchPassingThroughUserCode (user.js:89:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario catchPassingThroughUserCode, breaking on uncaught exceptions:
+console: Caught at Error
+    at throwUncaughtError (framework.js:12:9)
+    at passErrorThroughUserCode (user.js:68:3)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchPassingThroughUserCode (user.js:89:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario userException, breaking on caught exceptions:
+Uncaught exception: Uncaught Error
+from: user.js:92
+
+Running test: testCase
+> Running scenario userException, breaking on uncaught exceptions:
+Paused
+userException (user.js:92:2)
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error
+from: framework.js:52
+
+Running test: testCase
+> Running scenario catchUserException, breaking on caught exceptions:
+Paused
+userException (user.js:92:2)
+wrapErrorHandler (framework.js:37:4)
+catchUserException (user.js:96:2)
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
+console: Caught at Error
+    at userException (user.js:93:9)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchUserException (user.js:97:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario catchUserException, breaking on uncaught exceptions:
+console: Caught at Error
+    at userException (user.js:93:9)
+    at wrapErrorHandler (framework.js:38:5)
+    at catchUserException (user.js:97:3)
+    at runWithResolution (framework.js:47:13)
+console: finished without error
+
+Running test: testCase
+> Running scenario nowhereToStop, breaking on caught exceptions:
+console: finished without error
+Uncaught exception: Uncaught SyntaxError: Unexpected token 'p', "ping" is not valid JSON
+from: undefined:0
+
+Running test: testCase
+> Running scenario nowhereToStop, breaking on uncaught exceptions:
+console: finished without error
+Uncaught exception: Uncaught SyntaxError: Unexpected token 'p', "ping" is not valid JSON
+from: undefined:0

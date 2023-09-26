@@ -1,0 +1,816 @@
+Checks when promise rejections are predicted to be caught.
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with dontHandleAsync, breaking on caught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:11
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with dontHandleAsync, breaking on uncaught exceptions:
+console: awaiting promise
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+dontHandleAsync (catch-prediction.js:74:8)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from promiseReject, handling with dontHandleAsync, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from promiseReject, handling with dontHandleAsync, breaking on uncaught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+dontHandleAsync (catch-prediction.js:74:8)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from throwInPromiseConstructor, handling with dontHandleAsync, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:19
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from throwInPromiseConstructor, handling with dontHandleAsync, breaking on uncaught exceptions:
+Paused
+(anonymous) (catch-prediction.js:19:28)
+throwInPromiseConstructor (catch-prediction.js:19:9)
+dontHandleAsync (catch-prediction.js:74:8)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:19
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from rejectInPromiseConstructor, handling with dontHandleAsync, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:24
+console: after reject
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from rejectInPromiseConstructor, handling with dontHandleAsync, breaking on uncaught exceptions:
+Paused
+(anonymous) (catch-prediction.js:24:4)
+rejectInPromiseConstructor (catch-prediction.js:23:9)
+dontHandleAsync (catch-prediction.js:74:8)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:24
+console: after reject
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from rejectAfterDelayInTryInPromiseConstructor, handling with dontHandleAsync, breaking on caught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:32
+
+Running test: testCase
+> Throwing from rejectAfterDelayInTryInPromiseConstructor, handling with dontHandleAsync, breaking on uncaught exceptions:
+console: awaiting promise
+Paused
+(anonymous) (catch-prediction.js:32:6)
+Async:
+(anonymous) (catch-prediction.js:30:39)
+rejectAfterDelayInTryInPromiseConstructor (catch-prediction.js:30:9)
+dontHandleAsync (catch-prediction.js:74:8)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from rejectBindAfterDelay, handling with dontHandleAsync, breaking on caught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:41
+
+Running test: testCase
+> Throwing from rejectBindAfterDelay, handling with dontHandleAsync, breaking on uncaught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:41
+
+Running test: testCase
+> Throwing from throwFromAsync, handling with dontHandleAsync, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:45
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from throwFromAsync, handling with dontHandleAsync, breaking on uncaught exceptions:
+Paused
+throwFromAsync (catch-prediction.js:45:2)
+dontHandleAsync (catch-prediction.js:74:8)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:45
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from throwFromAsyncAfterDelay, handling with dontHandleAsync, breaking on caught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:50
+
+Running test: testCase
+> Throwing from throwFromAsyncAfterDelay, handling with dontHandleAsync, breaking on uncaught exceptions:
+console: awaiting promise
+Paused
+throwFromAsyncAfterDelay (catch-prediction.js:50:2)
+Async:
+dontHandleAsync (catch-prediction.js:74:8)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from customRejectingThenable, handling with dontHandleAsync, breaking on caught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:57
+
+Running test: testCase
+> Throwing from customRejectingThenable, handling with dontHandleAsync, breaking on uncaught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:57
+
+Running test: testCase
+> Throwing from customRejectingThenableAfterDelay, handling with dontHandleAsync, breaking on caught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:66
+
+Running test: testCase
+> Throwing from customRejectingThenableAfterDelay, handling with dontHandleAsync, breaking on uncaught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:66
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with awaitAndCreateInTry, breaking on caught exceptions:
+console: awaiting promise
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+awaitAndCreateInTry (catch-prediction.js:80:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from promiseReject, handling with awaitAndCreateInTry, breaking on caught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+awaitAndCreateInTry (catch-prediction.js:80:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from promiseReject, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from throwInPromiseConstructor, handling with awaitAndCreateInTry, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:19
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from throwInPromiseConstructor, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+Paused
+(anonymous) (catch-prediction.js:19:28)
+throwInPromiseConstructor (catch-prediction.js:19:9)
+awaitAndCreateInTry (catch-prediction.js:80:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:19
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectInPromiseConstructor, handling with awaitAndCreateInTry, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:24
+console: after reject
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectInPromiseConstructor, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+Paused
+(anonymous) (catch-prediction.js:24:4)
+rejectInPromiseConstructor (catch-prediction.js:23:9)
+awaitAndCreateInTry (catch-prediction.js:80:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:24
+console: after reject
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInTryInPromiseConstructor, handling with awaitAndCreateInTry, breaking on caught exceptions:
+console: awaiting promise
+Paused
+(anonymous) (catch-prediction.js:32:6)
+Async:
+(anonymous) (catch-prediction.js:30:39)
+rejectAfterDelayInTryInPromiseConstructor (catch-prediction.js:30:9)
+awaitAndCreateInTry (catch-prediction.js:80:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInTryInPromiseConstructor, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectBindAfterDelay, handling with awaitAndCreateInTry, breaking on caught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectBindAfterDelay, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from throwFromAsync, handling with awaitAndCreateInTry, breaking on caught exceptions:
+Paused
+throwFromAsync (catch-prediction.js:45:2)
+awaitAndCreateInTry (catch-prediction.js:80:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:45
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from throwFromAsync, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:45
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from throwFromAsyncAfterDelay, handling with awaitAndCreateInTry, breaking on caught exceptions:
+console: awaiting promise
+Paused
+throwFromAsyncAfterDelay (catch-prediction.js:50:2)
+Async:
+awaitAndCreateInTry (catch-prediction.js:80:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from throwFromAsyncAfterDelay, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from customRejectingThenable, handling with awaitAndCreateInTry, breaking on caught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from customRejectingThenable, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from customRejectingThenableAfterDelay, handling with awaitAndCreateInTry, breaking on caught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from customRejectingThenableAfterDelay, handling with awaitAndCreateInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with catchMethod, breaking on caught exceptions:
+console: awaiting promise
+console: finished without error
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+catchMethod (catch-prediction.js:88:2)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: caught
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with catchMethod, breaking on uncaught exceptions:
+console: awaiting promise
+console: finished without error
+console: caught
+
+Running test: testCase
+> Throwing from promiseReject, handling with catchMethod, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from promiseReject, handling with catchMethod, breaking on uncaught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+catchMethod (catch-prediction.js:88:2)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with finallyMethod, breaking on caught exceptions:
+console: awaiting promise
+console: finished without error
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+finallyMethod (catch-prediction.js:93:2)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: finally handler
+Uncaught exception: Uncaught Error: fail
+from: undefined:0
+Exception revoked for reason: Handler added to rejected promise
+Uncaught exception: Uncaught Error: fail
+from: undefined:0
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with finallyMethod, breaking on uncaught exceptions:
+console: awaiting promise
+console: finished without error
+console: finally handler
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:11
+Exception revoked for reason: Handler added to rejected promise
+Uncaught exception: Uncaught Error: fail
+from: undefined:0
+
+Running test: testCase
+> Throwing from promiseReject, handling with finallyMethod, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: finally handler
+console: finished without error
+Uncaught exception: Uncaught Error: fail
+from: undefined:0
+Exception revoked for reason: Handler added to rejected promise
+Uncaught exception: Uncaught Error: fail
+from: undefined:0
+
+Running test: testCase
+> Throwing from promiseReject, handling with finallyMethod, breaking on uncaught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+finallyMethod (catch-prediction.js:93:2)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: finally handler
+console: finished without error
+Uncaught exception: Uncaught Error: fail
+from: undefined:0
+Exception revoked for reason: Handler added to rejected promise
+Uncaught exception: Uncaught Error: fail
+from: undefined:0
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with catchMethodInTry, breaking on caught exceptions:
+console: awaiting promise
+console: finished without error
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+catchMethodInTry (catch-prediction.js:98:4)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: caught
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with catchMethodInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: finished without error
+console: caught
+
+Running test: testCase
+> Throwing from promiseReject, handling with catchMethodInTry, breaking on caught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+catchMethodInTry (catch-prediction.js:98:4)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from promiseReject, handling with catchMethodInTry, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with awaitInTry, breaking on caught exceptions:
+console: awaiting promise
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+awaitInTry (catch-prediction.js:106:18)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with awaitInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from promiseReject, handling with awaitInTry, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from promiseReject, handling with awaitInTry, breaking on uncaught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+awaitInTry (catch-prediction.js:106:18)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: caught
+console: finished without error
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with awaitAndCreateInTryFinally, breaking on caught exceptions:
+console: awaiting promise
+console: finally handler
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:11
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with awaitAndCreateInTryFinally, breaking on uncaught exceptions:
+console: awaiting promise
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+awaitAndCreateInTryFinally (catch-prediction.js:116:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+console: finally handler
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from promiseReject, handling with awaitAndCreateInTryFinally, breaking on caught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: finally handler
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from promiseReject, handling with awaitAndCreateInTryFinally, breaking on uncaught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+awaitAndCreateInTryFinally (catch-prediction.js:116:10)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+console: finally handler
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with createInTry, breaking on caught exceptions:
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:11
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with createInTry, breaking on uncaught exceptions:
+console: awaiting promise
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+createInTry (catch-prediction.js:128:14)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from promiseReject, handling with createInTry, breaking on caught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+createInTry (catch-prediction.js:128:14)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from promiseReject, handling with createInTry, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+Exception revoked for reason: Handler added to rejected promise
+console: awaiting promise
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:162
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with fireAndForgetInTry, breaking on caught exceptions:
+console: awaiting promise
+console: finished without error
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:11
+
+Running test: testCase
+> Throwing from rejectAfterDelayInPromiseConstructor, handling with fireAndForgetInTry, breaking on uncaught exceptions:
+console: awaiting promise
+console: finished without error
+Paused
+(anonymous) (catch-prediction.js:11:56)
+Async:
+(anonymous) (catch-prediction.js:11:39)
+rejectAfterDelayInPromiseConstructor (catch-prediction.js:11:9)
+fireAndForgetInTry (catch-prediction.js:141:4)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:11
+
+Running test: testCase
+> Throwing from promiseReject, handling with fireAndForgetInTry, breaking on caught exceptions:
+Paused
+promiseReject (catch-prediction.js:15:17)
+fireAndForgetInTry (catch-prediction.js:141:4)
+runWithResolution (catch-prediction.js:154:22)
+Async:
+(anonymous) (catch-prediction.js:163:31)
+testWrapper (catch-prediction.js:163:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+console: awaiting promise
+console: finished without error
+
+Running test: testCase
+> Throwing from promiseReject, handling with fireAndForgetInTry, breaking on uncaught exceptions:
+Uncaught exception: Uncaught Error: fail
+from: catch-prediction.js:15
+console: awaiting promise
+console: finished without error

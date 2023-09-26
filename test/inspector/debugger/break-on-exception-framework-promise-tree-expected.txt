@@ -1,0 +1,374 @@
+Checks that exceptions in framework code have correct stopping behavior.
+
+Running test: testCase
+> Running scenario frameworkUncaught, breaking on caught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario frameworkUncaught, breaking on caught exceptions, ignore listing off:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario frameworkUncaught, breaking on uncaught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario frameworkUncaught, breaking on uncaught exceptions, ignore listing off:
+Paused
+uncaughtAsync (framework.js:20:2)
+Async:
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+complicatedThrow (framework.js:42:9)
+frameworkUncaught (framework.js:11:8)
+runWithResolution (framework.js:48:12)
+Async:
+(anonymous) (framework.js:55:31)
+testWrapper (framework.js:55:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario frameworkCaught, breaking on caught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario frameworkCaught, breaking on caught exceptions, ignore listing off:
+Paused
+uncaughtAsync (framework.js:20:2)
+Async:
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+complicatedThrow (framework.js:42:9)
+frameworkCaught (framework.js:15:8)
+runWithResolution (framework.js:48:12)
+Async:
+(anonymous) (framework.js:55:31)
+testWrapper (framework.js:55:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario frameworkCaught, breaking on uncaught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario frameworkCaught, breaking on uncaught exceptions, ignore listing off:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario caughtInUser, breaking on caught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario caughtInUser, breaking on caught exceptions, ignore listing off:
+Paused
+uncaughtAsync (framework.js:20:2)
+Async:
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+complicatedThrow (framework.js:42:9)
+caughtInUser (user.js:62:10)
+runWithResolution (framework.js:48:12)
+Async:
+(anonymous) (framework.js:55:31)
+testWrapper (framework.js:55:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario caughtInUser, breaking on uncaught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario caughtInUser, breaking on uncaught exceptions, ignore listing off:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario caughtInUserAndFramework, breaking on caught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario caughtInUserAndFramework, breaking on caught exceptions, ignore listing off:
+Paused
+uncaughtAsync (framework.js:20:2)
+Async:
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+complicatedThrow (framework.js:42:9)
+caughtInUserAndFramework (user.js:70:10)
+runWithResolution (framework.js:48:12)
+Async:
+(anonymous) (framework.js:55:31)
+testWrapper (framework.js:55:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario caughtInUserAndFramework, breaking on uncaught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario caughtInUserAndFramework, breaking on uncaught exceptions, ignore listing off:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+console: finished without error
+
+Running test: testCase
+> Running scenario uncaughtInUser, breaking on caught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario uncaughtInUser, breaking on caught exceptions, ignore listing off:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario uncaughtInUser, breaking on uncaught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario uncaughtInUser, breaking on uncaught exceptions, ignore listing off:
+Paused
+uncaughtAsync (framework.js:20:2)
+Async:
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+complicatedThrow (framework.js:42:9)
+uncaughtInUser (user.js:77:8)
+runWithResolution (framework.js:48:12)
+Async:
+(anonymous) (framework.js:55:31)
+testWrapper (framework.js:55:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario uncaughtInUserCaughtInFramework, breaking on caught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario uncaughtInUserCaughtInFramework, breaking on caught exceptions, ignore listing off:
+Paused
+uncaughtAsync (framework.js:20:2)
+Async:
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+complicatedThrow (framework.js:42:9)
+uncaughtInUserCaughtInFramework (user.js:81:8)
+runWithResolution (framework.js:48:12)
+Async:
+(anonymous) (framework.js:55:31)
+testWrapper (framework.js:55:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario uncaughtInUserCaughtInFramework, breaking on uncaught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario uncaughtInUserCaughtInFramework, breaking on uncaught exceptions, ignore listing off:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+console: Caught at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario branchInUser, breaking on caught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario branchInUser, breaking on caught exceptions, ignore listing off:
+Paused
+uncaughtAsync (framework.js:20:2)
+Async:
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+branchPromise (framework.js:28:21)
+frameworkAsync (framework.js:38:8)
+complicatedThrow (framework.js:42:9)
+branchInUser (user.js:85:12)
+runWithResolution (framework.js:48:12)
+Async:
+(anonymous) (framework.js:55:31)
+testWrapper (framework.js:55:8)
+(anonymous) (test_framework.js:0:0)
+
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario branchInUser, breaking on uncaught exceptions, ignore listing on:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
+
+Running test: testCase
+> Running scenario branchInUser, breaking on uncaught exceptions, ignore listing off:
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:20
+Uncaught exception: Uncaught Error: Failed
+from: undefined:0
+console: Caught in user code at Error: Failed
+    at uncaughtAsync (framework.js:21:9)
+Uncaught exception: Uncaught Error: Failed
+from: framework.js:54
