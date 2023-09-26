@@ -21,9 +21,6 @@ class MinorGCJob {
   explicit MinorGCJob(Heap* heap) V8_NOEXCEPT : heap_(heap) {}
 
   void ScheduleTask();
-  void SchedulePreviouslyRequestedTask();
-
-  void CancelTaskIfScheduled();
 
   static size_t YoungGenerationTaskTriggerSize(Heap* heap);
 
@@ -33,9 +30,7 @@ class MinorGCJob {
   static bool YoungGenerationSizeTaskTriggerReached(Heap* heap);
 
   Heap* const heap_;
-  CancelableTaskManager::Id current_task_id_ =
-      CancelableTaskManager::kInvalidTaskId;
-  bool task_requested_ = false;
+  bool task_pending_ = false;
 };
 }  // namespace internal
 }  // namespace v8

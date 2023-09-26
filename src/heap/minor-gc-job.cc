@@ -44,7 +44,7 @@ bool MinorGCJob::YoungGenerationSizeTaskTriggerReached(Heap* heap) {
 
 void MinorGCJob::ScheduleTask() {
   if (!v8_flags.minor_gc_task) return;
-  if (current_task_id_ != CancelableTaskManager::kInvalidTaskId) return;
+  if (task_pending_) return;
   if (heap_->IsTearingDown()) return;
   // A task should be scheduled when young generation size reaches the task
   // trigger, but may also occur before the trigger is reached. For example,
@@ -53,49 +53,34 @@ void MinorGCJob::ScheduleTask() {
   // due to refining allocated bytes after sweeping (allocated bytes after
   // sweeping may be less than live bytes during marking), new space size may
   // decrease while the observer step size remains the same.
-  if (v8_flags.minor_ms && heap_->ShouldOptimizeForLoadTime()) {
-    task_requested_ = true;
-    return;
-  }
-  task_requested_ = false;
   std::shared_ptr<v8::TaskRunner> taskrunner = heap_->GetForegroundTaskRunner();
   if (taskrunner->NonNestableTasksEnabled()) {
-    std::unique_ptr<Task> task = std::make_unique<Task>(heap_->isolate(), this);
-    current_task_id_ = task->id();
-    taskrunner->PostNonNestableTask(std::move(task));
+    taskrunner->PostNonNestableTask(
+        std::make_unique<Task>(heap_->isolate(), this));
+    task_pending_ = true;
   }
-}
-
-void MinorGCJob::SchedulePreviouslyRequestedTask() {
-  if (!task_requested_) return;
-  ScheduleTask();
-}
-
-void MinorGCJob::CancelTaskIfScheduled() {
-  task_requested_ = false;
-  if (current_task_id_ == CancelableTaskManager::kInvalidTaskId) return;
-  // The task may have ran and bailed out already if major incremental marking
-  // was running, in which `TryAbort` will return `kTaskRemoved`.
-  heap_->isolate()->cancelable_task_manager()->TryAbort(current_task_id_);
-  current_task_id_ = CancelableTaskManager::kInvalidTaskId;
 }
 
 void MinorGCJob::Task::RunInternal() {
   VMState<GC> state(isolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.MinorGCJob.Task");
 
-  DCHECK_EQ(job_->current_task_id_, id());
-  job_->current_task_id_ = CancelableTaskManager::kInvalidTaskId;
+  job_->task_pending_ = false;
 
   Heap* heap = isolate()->heap();
-  if (v8_flags.minor_ms && heap->ShouldOptimizeForLoadTime()) {
-    job_->task_requested_ = true;
-    return;
-  }
-
   if (v8_flags.minor_ms &&
       isolate()->heap()->incremental_marking()->IsMajorMarking()) {
     // Don't trigger a MinorMS cycle while major incremental marking is active.
+    return;
+  }
+  if (!MinorGCJob::YoungGenerationSizeTaskTriggerReached(isolate()->heap()))
+    return;
+
+  if (v8_flags.minor_ms && heap->ShouldOptimizeForLoadTime()) {
+    // GC is not possible right now. Reschedule the task so that it runs again
+    // later (hopefuly after loading is done) to avoid reaching an allocation
+    // failure if possible.
+    heap->ScheduleMinorGCTaskIfNeeded();
     return;
   }
 
