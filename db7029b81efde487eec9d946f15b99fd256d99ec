@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e1dd184_90b89bd8",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-26T16:01:55Z",
+      "side": 1,
+      "message": "I\u0027m planning to unify all impls (and get rid of LinearAllocataionOriginalData) in a followup.",
+      "parentUuid": "58187b5f_56424656",
+      "revId": "db7029b81efde487eec9d946f15b99fd256d99ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "941ba6b6_7874b2e5",
         "filename": "src/heap/linear-allocation-area.cc",
         "patchSetId": 17
@@ -48,6 +66,30 @@
       "writtenOn": "2023-09-26T15:21:37Z",
       "side": 1,
       "message": "Here and below: There\u0027s `CHECK_WITH_MSG()` that does the proper discarding for different configurations automatically.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "db7029b81efde487eec9d946f15b99fd256d99ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281532ff_6871e698",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-26T16:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "941ba6b6_7874b2e5",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fdb58c_d6799b39",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-26T16:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234228b3_2e9d7603",
+      "range": {
+        "startLine": 168,
+        "startChar": 26,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "db7029b81efde487eec9d946f15b99fd256d99ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e1eaac6_f3fd3108",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45fb9a6_4b8b8b8f",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-26T16:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e1eaac6_f3fd3108",
+      "range": {
+        "startLine": 217,
+        "startChar": 7,
+        "endLine": 217,
+        "endChar": 32
+      },
+      "revId": "db7029b81efde487eec9d946f15b99fd256d99ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf99b84b_18aee6a4",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-09-26T15:21:37Z",
       "side": 1,
       "message": "Can you factor out a few smaller tests as well?",
+      "range": {
+        "startLine": 277,
+        "startChar": 16,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "db7029b81efde487eec9d946f15b99fd256d99ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c2e8b2_879dbf54",
+        "filename": "test/unittests/heap/lab-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-26T16:01:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf99b84b_18aee6a4",
       "range": {
         "startLine": 277,
         "startChar": 16,
