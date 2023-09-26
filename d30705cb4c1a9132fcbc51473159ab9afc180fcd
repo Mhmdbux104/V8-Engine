@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d30705cb4c1a9132fcbc51473159ab9afc180fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ea5ed2_55e0462f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-26T14:59:50Z",
+      "side": 1,
+      "message": "Can we fix the fence so that we can actually try out what we wanted?\n\n/cc @bikineev@chromium.org",
+      "revId": "d30705cb4c1a9132fcbc51473159ab9afc180fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
