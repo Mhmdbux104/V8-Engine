@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d41a3a8ffee229e84a5092bf81ae06c4acd76427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065887d8_a52e382c",
+        "filename": "src/regexp/regexp-ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-09-26T12:04:38Z",
+      "side": 1,
+      "message": "Does it make sense to rephrase to say that we have no clue about the max_match_ in the negated case? Also, I think we can skip the loop in the negated case.",
+      "revId": "d41a3a8ffee229e84a5092bf81ae06c4acd76427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
