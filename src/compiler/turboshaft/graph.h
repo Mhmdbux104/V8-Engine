@@ -99,7 +99,11 @@ class OperationBuffer {
   }
 
   void RemoveLast() {
+#ifdef DEBUG
+    size_t slot_count = operation_sizes_[EndIndex(0).id() - 1];
+#else
     size_t slot_count = operation_sizes_[EndIndex().id() - 1];
+#endif
     end_ -= slot_count;
     DCHECK_GE(end_, begin_);
   }
@@ -135,6 +139,9 @@ class OperationBuffer {
                                                 sizeof(OperationStorageSlot));
     DCHECK_LT(0, result.offset());
     DCHECK_LE(result.offset(), capacity() * sizeof(OperationStorageSlot));
+#ifdef DEBUG
+    result.set_generation_mod2(idx.generation_mod2());
+#endif
     return result;
   }
   OpIndex Previous(OpIndex idx) const {
@@ -144,13 +151,29 @@ class OperationBuffer {
                                                 sizeof(OperationStorageSlot));
     DCHECK_LE(0, result.offset());
     DCHECK_LT(result.offset(), capacity() * sizeof(OperationStorageSlot));
+#ifdef DEBUG
+    result.set_generation_mod2(idx.generation_mod2());
+#endif
     return result;
   }
 
+#ifdef DEBUG
   // Offset of the first operation.
-  OpIndex BeginIndex() const { return OpIndex(0); }
+  OpIndex BeginIndex(int generation_mod2) const {
+    OpIndex result = OpIndex(0);
+    result.set_generation_mod2(generation_mod2);
+    return result;
+  }
   // One-past-the-end offset.
+  OpIndex EndIndex(int generation_mod2) const {
+    OpIndex result = Index(end_);
+    result.set_generation_mod2(generation_mod2);
+    return result;
+  }
+#else
+  OpIndex BeginIndex() const { return OpIndex(0); }
   OpIndex EndIndex() const { return Index(end_); }
+#endif
 
   uint32_t size() const { return static_cast<uint32_t>(end_ - begin_); }
   uint32_t capacity() const { return static_cast<uint32_t>(end_cap_ - begin_); }
@@ -509,6 +532,12 @@ inline PredecessorIterator& PredecessorIterator::operator++() {
   return *this;
 }
 
+#ifdef DEBUG
+#define GENERATION_MOD2() generation_mod2()
+#else
+#define GENERATION_MOD2()
+#endif
+
 class Graph {
  public:
   // A big initial capacity prevents many growing steps. It also makes sense
@@ -545,6 +574,7 @@ class Graph {
   }
 
   V8_INLINE const Operation& Get(OpIndex i) const {
+    DCHECK_EQ(i.generation_mod2(), generation_mod2());
     // `Operation` contains const fields and can be overwritten with placement
     // new. Therefore, std::launder is necessary to avoid undefined behavior.
     const Operation* ptr =
@@ -554,6 +584,7 @@ class Graph {
     return *ptr;
   }
   V8_INLINE Operation& Get(OpIndex i) {
+    DCHECK_EQ(i.generation_mod2(), generation_mod2());
     // `Operation` contains const fields and can be overwritten with placement
     // new. Therefore, std::launder is necessary to avoid undefined behavior.
     Operation* ptr =
@@ -577,7 +608,13 @@ class Graph {
     return *bound_blocks_[i.id()];
   }
 
-  OpIndex Index(const Operation& op) const { return operations_.Index(op); }
+  OpIndex Index(const Operation& op) const {
+    OpIndex result = operations_.Index(op);
+#ifdef DEBUG
+    result.set_generation_mod2(generation_mod2());
+#endif
+    return result;
+  }
   BlockIndex BlockOf(OpIndex index) const {
     ZoneVector<Block*>::const_iterator it;
     if (block_permutation_.empty()) {
@@ -630,8 +667,10 @@ class Graph {
 #ifdef DEBUG
     for (OpIndex input : op.inputs()) {
       DCHECK_LT(input, result);
+      DCHECK_EQ(input.generation_mod2(), generation_mod2());
     }
 #endif  // DEBUG
+
     return op;
   }
 
@@ -695,6 +734,9 @@ class Graph {
   void Finalize(Block* block) {
     DCHECK(!block->end_.valid());
     block->end_ = next_operation_index();
+#ifdef DEBUG
+    block->end_.set_generation_mod2(generation_mod2());
+#endif
   }
 
   void TurnLoopIntoMerge(Block* loop) {
@@ -710,7 +752,9 @@ class Graph {
     }
   }
 
-  OpIndex next_operation_index() const { return operations_.EndIndex(); }
+  OpIndex next_operation_index() const {
+    return operations_.EndIndex(GENERATION_MOD2());
+  }
   BlockIndex next_block_index() const {
     return BlockIndex(static_cast<uint32_t>(bound_blocks_.size()));
   }
@@ -796,14 +840,17 @@ class Graph {
       OperationIterator<const Operation, const Graph>;
 
   base::iterator_range<MutableOperationIterator> AllOperations() {
-    return operations(operations_.BeginIndex(), operations_.EndIndex());
+    return operations(operations_.BeginIndex(GENERATION_MOD2()),
+                      operations_.EndIndex(GENERATION_MOD2()));
   }
   base::iterator_range<ConstOperationIterator> AllOperations() const {
-    return operations(operations_.BeginIndex(), operations_.EndIndex());
+    return operations(operations_.BeginIndex(GENERATION_MOD2()),
+                      operations_.EndIndex(GENERATION_MOD2()));
   }
 
   base::iterator_range<OpIndexIterator> AllOperationIndices() const {
-    return OperationIndices(operations_.BeginIndex(), operations_.EndIndex());
+    return OperationIndices(operations_.BeginIndex(GENERATION_MOD2()),
+                            operations_.EndIndex(GENERATION_MOD2()));
   }
 
   base::iterator_range<MutableOperationIterator> operations(
@@ -937,6 +984,7 @@ class Graph {
 
 #ifdef DEBUG
   size_t generation() const { return generation_; }
+  int generation_mod2() const { return generation_ % 2; }
 #endif  // DEBUG
 
  private:
@@ -983,6 +1031,7 @@ class Graph {
   size_t generation_ = 1;
 #endif  // DEBUG
 };
+#undef GENERATION_MOD2
 
 V8_INLINE OperationStorageSlot* AllocateOpStorage(Graph* graph,
                                                   size_t slot_count) {
