@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08de0ac_d8257a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-26T06:27:22Z",
+      "side": 1,
+      "message": "Actually, I\u0027ve used DEBUG instead of V8_ENABLE_SLOW_TRACING because a bit too many places assume that DEBUG mode is on when tracing. We\u0027ll clean that up later, but for now just the 130KB size reduction will be good enough. \nI\u0027ll need another +1 please :)",
+      "revId": "6232538a4e1938f52939118f94721bf1334cd154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
