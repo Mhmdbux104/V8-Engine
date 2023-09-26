@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "619860c64b8cb0c8a7c028da2753612ff35177dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901e96bc_0262b407",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-09-26T13:12:26Z",
+      "side": 1,
+      "message": "Private field stores use KeyedStoreICs and thus can legitimately reach here. Removing the DCHECK.",
+      "revId": "619860c64b8cb0c8a7c028da2753612ff35177dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
