@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52eba8d1_6f4a66d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-09-26T08:20:30Z",
+      "side": 1,
+      "message": "I will split this into multiple CLs, starting with all of the tests to verify that only the last change with changes in debug.cc alters the behavior.",
+      "parentUuid": "a9f4159d_a9be3717",
+      "revId": "4fc94ade8c24c9dec0cf756bc7dd78bb7dd72f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4cfe025_87cd1c85",
         "filename": "src/debug/debug.cc",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-26T05:46:29Z",
       "side": 1,
       "message": "```suggestion\n  if (!IsJSFunction(*receiver)) return true;\n  \n  Handle\u003cSharedFunctionInfo\u003e function_info(\n      Handle\u003cJSFunction\u003e::cast(receiver)-\u003eshared(), isolate);\n  return isolate-\u003edebug()-\u003eIsBlackboxed(function_info);\n```",
+      "range": {
+        "startLine": 2517,
+        "startChar": 0,
+        "endLine": 2522,
+        "endChar": 14
+      },
+      "revId": "4fc94ade8c24c9dec0cf756bc7dd78bb7dd72f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c6d25e_14573260",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-09-26T08:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4cfe025_87cd1c85",
       "range": {
         "startLine": 2517,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1550f82c_cc130cc1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-09-26T08:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f554de43_ba56ad72",
+      "range": {
+        "startLine": 2534,
+        "startChar": 0,
+        "endLine": 2536,
+        "endChar": 5
+      },
+      "revId": "4fc94ade8c24c9dec0cf756bc7dd78bb7dd72f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5978d996_1e0e8099",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79178bd_ac43139e",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-09-26T08:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5978d996_1e0e8099",
+      "revId": "4fc94ade8c24c9dec0cf756bc7dd78bb7dd72f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bbb5ff6_ce4c551f",
@@ -94,6 +178,30 @@
       "writtenOn": "2023-09-26T05:46:29Z",
       "side": 1,
       "message": "The convention normally is that `MaybeHandle` is signals that a function can throw a JS exception. That is if the `MaybeHandle` is empty, there is a `pending_exception()`.\n\nIt is perfectly fine in this case to return an empty `Handle\u003cJSGeneratorObject\u003e` and check whether it\u0027s present via `is_null()`.",
+      "range": {
+        "startLine": 718,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 11
+      },
+      "revId": "4fc94ade8c24c9dec0cf756bc7dd78bb7dd72f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31280c5_e0d23fba",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-09-26T08:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbb5ff6_ce4c551f",
       "range": {
         "startLine": 718,
         "startChar": 0,
@@ -129,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b69a351_9dcba22d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-09-26T08:20:30Z",
+      "side": 1,
+      "message": "I will split this into a few refactorings, and this change will go with WalkPromiseTree as it was refactored to be shared with that.",
+      "parentUuid": "5066f807_51650152",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 1
+      },
+      "revId": "4fc94ade8c24c9dec0cf756bc7dd78bb7dd72f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8585b50_bccd42e3",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -140,6 +272,30 @@
       "writtenOn": "2023-09-26T05:46:29Z",
       "side": 1,
       "message": "Could we split the extraction of `PredictExceptionCatchAtFrame` into a separate small CL to reduce the noise here?",
+      "range": {
+        "startLine": 2401,
+        "startChar": 0,
+        "endLine": 2402,
+        "endChar": 52
+      },
+      "revId": "4fc94ade8c24c9dec0cf756bc7dd78bb7dd72f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08cea91_0d4e4b0e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-09-26T08:20:30Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "c8585b50_bccd42e3",
       "range": {
         "startLine": 2401,
         "startChar": 0,
