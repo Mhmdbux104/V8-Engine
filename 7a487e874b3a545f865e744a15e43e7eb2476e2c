@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8914eb_b92ad495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-09-26T00:35:41Z",
+      "side": 1,
+      "message": "Hi Dominik, would you pls take a look at my CL? Thank you! @dinfuehr@chromium.org",
+      "revId": "7a487e874b3a545f865e744a15e43e7eb2476e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
