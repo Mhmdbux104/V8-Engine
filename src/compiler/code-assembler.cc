@@ -287,6 +287,11 @@ TNode<HeapObject> CodeAssembler::UntypedHeapConstant(
   return UncheckedCast<HeapObject>(jsgraph()->HeapConstant(object));
 }
 
+TNode<HeapObject> CodeAssembler::UntypedHeapConstantHole(
+    Handle<HeapObject> object) {
+  return UncheckedCast<HeapObject>(jsgraph()->HeapConstantHole(object));
+}
+
 TNode<String> CodeAssembler::StringConstant(const char* str) {
   Handle<String> internalized_string =
       factory()->InternalizeString(base::OneByteVector(str));
@@ -746,7 +751,11 @@ TNode<Object> CodeAssembler::LoadRoot(RootIndex root_index) {
     if (IsSmi(*root)) {
       return SmiConstant(Smi::cast(*root));
     } else {
-      return HeapConstant(Handle<HeapObject>::cast(root));
+      if (IsTheHole(*root)) {
+        return HeapConstantHole(Handle<HeapObject>::cast(root));
+      } else {
+        return HeapConstant(Handle<HeapObject>::cast(root));
+      }
     }
   }
 

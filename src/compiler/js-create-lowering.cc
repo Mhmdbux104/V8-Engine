@@ -1895,7 +1895,11 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteralElements(
         if (!object.has_value()) return {};
         elements_values[i] = effect = *object;
       } else {
-        elements_values[i] = jsgraph()->Constant(*element_value, broker());
+        if (element_value->IsTheHole()) {
+          elements_values[i] = jsgraph()->TheHoleConstant();
+        } else {
+          elements_values[i] = jsgraph()->Constant(*element_value, broker());
+        }
       }
     }
   }

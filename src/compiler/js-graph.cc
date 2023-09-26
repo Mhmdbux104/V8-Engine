@@ -56,11 +56,9 @@ Node* JSGraph::Constant(ObjectRef ref, JSHeapBroker* broker) {
     case HoleType::kNone:
       break;
     case HoleType::kGeneric:
-      return TheHoleConstant();
     case HoleType::kPropertyCell:
-      return PropertyCellHoleConstant();
     case HoleType::kHashTable:
-      return HashTableHoleConstant();
+      UNREACHABLE();
   }
 
   OddballType oddball_type =
@@ -101,6 +99,16 @@ Node* JSGraph::NumberConstant(double value) {
 }
 
 Node* JSGraph::HeapConstant(Handle<HeapObject> value) {
+  CHECK(!IsTheHole(*value));
+  Node** loc = cache_.FindHeapConstant(value);
+  if (*loc == nullptr) {
+    *loc = graph()->NewNode(common()->HeapConstant(value));
+  }
+  return *loc;
+}
+
+Node* JSGraph::HeapConstantHole(Handle<HeapObject> value) {
+  DCHECK(IsTheHole(*value));
   Node** loc = cache_.FindHeapConstant(value);
   if (*loc == nullptr) {
     *loc = graph()->NewNode(common()->HeapConstant(value));
@@ -167,7 +175,8 @@ DEFINE_GETTER(StaleRegisterConstant, Oddball,
 DEFINE_GETTER(UndefinedConstant, Undefined,
               HeapConstant(factory()->undefined_value()))
 
-DEFINE_GETTER(TheHoleConstant, Hole, HeapConstant(factory()->the_hole_value()))
+DEFINE_GETTER(TheHoleConstant, Hole,
+              HeapConstantHole(factory()->the_hole_value()))
 
 DEFINE_GETTER(PropertyCellHoleConstant, Hole,
               HeapConstant(factory()->property_cell_hole_value()))

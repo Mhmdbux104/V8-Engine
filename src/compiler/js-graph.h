@@ -48,7 +48,12 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   TNode<Number> NoContextConstant() { return ZeroConstant(); }
 
   // Creates a HeapConstant node, possibly canonicalized.
+  // Checks for Hole values.
   Node* HeapConstant(Handle<HeapObject> value);
+
+  // Creates a HeapConstant node, possibly canonicalized.
+  // This is only used to emit the hole value
+  Node* HeapConstantHole(Handle<HeapObject> value);
 
   // Creates a Constant node of the appropriate type for the given object.
   // Inspect the (serialized) object and determine whether one of the
