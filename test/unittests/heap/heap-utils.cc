@@ -56,9 +56,7 @@ void FillPageInPagedSpace(Page* page,
   ManualGCScope manual_gc_scope(heap->isolate());
   DCHECK(page->SweepingDone());
   PagedSpaceBase* paged_space = static_cast<PagedSpaceBase*>(page->owner());
-  // Make sure the LAB is empty to guarantee that all free space is accounted
-  // for in the freelist.
-  DCHECK_EQ(paged_space->limit(), paged_space->top());
+  heap->FreeLinearAllocationAreas();
 
   PauseAllocationObserversScope no_observers_scope(heap);
 
@@ -189,13 +187,13 @@ void HeapInternalsBase::SimulateFullSpace(v8::internal::PagedSpace* space) {
 
 namespace {
 int GetSpaceRemainingOnCurrentSemiSpacePage(v8::internal::NewSpace* space) {
-  Address top = space->top();
+  const Address top = space->heap()->NewSpaceTop();
   if ((top & kPageAlignmentMask) == 0) {
     // `top` points to the start of a page signifies that there is not room in
     // the current page.
     return 0;
   }
-  return static_cast<int>(Page::FromAddress(space->top())->area_end() - top);
+  return static_cast<int>(Page::FromAddress(top)->area_end() - top);
 }
 
 std::vector<Handle<FixedArray>> CreatePadding(Heap* heap, int padding_size,
@@ -248,8 +246,9 @@ void FillCurrentSemiSpacePage(v8::internal::NewSpace* space,
   // We cannot rely on `space->limit()` to point to the end of the current page
   // in the case where inline allocations are disabled, it actually points to
   // the current allocation pointer.
-  DCHECK_IMPLIES(!space->heap()->IsInlineAllocationEnabled(),
-                 space->limit() == space->top());
+  DCHECK_IMPLIES(
+      !space->heap()->IsInlineAllocationEnabled(),
+      space->heap()->NewSpaceTop() == space->heap()->NewSpaceLimit());
   int space_remaining = GetSpaceRemainingOnCurrentSemiSpacePage(space);
   if (space_remaining == 0) return;
   std::vector<Handle<FixedArray>> handles =
@@ -261,8 +260,9 @@ void FillCurrentSemiSpacePage(v8::internal::NewSpace* space,
 
 void FillCurrenPagedSpacePage(v8::internal::NewSpace* space,
                               std::vector<Handle<FixedArray>>* out_handles) {
-  if (space->top() == kNullAddress) return;
-  Page* page = Page::FromAllocationAreaAddress(space->top());
+  const Address top = space->heap()->NewSpaceTop();
+  if (top == kNullAddress) return;
+  Page* page = Page::FromAllocationAreaAddress(top);
   space->heap()->EnsureSweepingCompleted(
       Heap::SweepingForcedFinalizationMode::kV8Only);
   space->FreeLinearAllocationArea();
