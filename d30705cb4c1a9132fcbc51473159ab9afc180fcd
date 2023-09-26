@@ -33,6 +33,23 @@
       "message": "Can we fix the fence so that we can actually try out what we wanted?\n\n/cc @bikineev@chromium.org",
       "revId": "d30705cb4c1a9132fcbc51473159ab9afc180fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ef3aeb_f454ea01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-26T17:34:27Z",
+      "side": 1,
+      "message": "Thanks for fixing it!",
+      "revId": "d30705cb4c1a9132fcbc51473159ab9afc180fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
