@@ -5422,6 +5422,13 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
           shared.object(), bytecode.object(), current_source_position_));
   int inlining_id = static_cast<int>(graph()->inlined_functions().size() - 1);
 
+  if (compilation_unit_->is_osr()) {
+    // The OSR context value could alias with a leaked context.
+    // See https://crbug.com/1486522.
+    current_interpreter_frame_.known_node_aspects()
+        ->loaded_context_slots.clear();
+  }
+
   // Create a new compilation unit and graph builder for the inlined
   // function.
   MaglevCompilationUnit* inner_unit = MaglevCompilationUnit::NewInner(
@@ -5451,6 +5458,13 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   // Propagate KnownNodeAspects back to the caller.
   current_interpreter_frame_.set_known_node_aspects(
       inner_graph_builder.current_interpreter_frame_.known_node_aspects());
+
+  if (compilation_unit_->is_osr()) {
+    // The OSR context value could alias with a leaked context.
+    // See https://crbug.com/1486522.
+    current_interpreter_frame_.known_node_aspects()
+        ->loaded_context_slots.clear();
+  }
 
   DCHECK(result.IsDoneWithValue());
   // Resume execution using the final block of the inner builder.
