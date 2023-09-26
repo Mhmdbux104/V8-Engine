@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561c39b0_ef24a788",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-26T17:27:15Z",
+      "side": 1,
+      "message": "These are also available via IsolateData, right? Could we change the callers to directly use IsolateData as shortcut?",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 199,
+        "endChar": 43
+      },
+      "revId": "e8a776be8a2ebb6f54aec90a902c8ab86ad5e823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
