@@ -45,9 +45,9 @@ void MarkingBarrier::Write(Tagged<HeapObject> host, HeapObjectSlot slot,
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
-  if ((is_major() || Heap::InYoungGeneration(host)) &&
-      !marking_state_.IsMarked(host))
+  if (is_minor() && !Heap::InYoungGeneration(host)) {
     return;
+  }
 
   MarkValue(host, value);
 
@@ -60,8 +60,6 @@ void MarkingBarrier::Write(Tagged<HeapObject> host, IndirectPointerSlot slot) {
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
-
-  if (!marking_state_.IsMarked(host)) return;
 
   // An indirect pointer slot can only contain a Smi if it is uninitialized (in
   // which case the vaue will be Smi::zero()). However, at this point the slot
@@ -106,9 +104,9 @@ void MarkingBarrier::Write(Tagged<InstructionStream> host,
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
-  if (!marking_state_.IsMarked(host) &&
-      (is_major() || Heap::InYoungGeneration(host)))
+  if (is_minor() && !Heap::InYoungGeneration(host)) {
     return;
+  }
 
   MarkValue(host, value);
   if (is_compacting_) {
@@ -129,9 +127,9 @@ void MarkingBarrier::Write(Tagged<JSArrayBuffer> host,
   DCHECK(!host.InWritableSharedSpace());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
-  if (!marking_state_.IsMarked(host) &&
-      (is_major() || Heap::InYoungGeneration(host)))
+  if (is_minor() && !Heap::InYoungGeneration(host)) {
     return;
+  }
 
   if (is_minor()) {
     if (Heap::InYoungGeneration(host)) {
