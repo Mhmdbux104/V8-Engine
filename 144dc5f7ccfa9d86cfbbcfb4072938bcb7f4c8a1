@@ -16,6 +16,24 @@
       "message": "Note that we are now using the \"new_space_observer\" for new_lo_space. But this wasn\u0027t the case previously.",
       "revId": "144dc5f7ccfa9d86cfbbcfb4072938bcb7f4c8a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3deaad16_81002670",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-26T10:23:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4252614_60fd3586",
+      "revId": "144dc5f7ccfa9d86cfbbcfb4072938bcb7f4c8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
