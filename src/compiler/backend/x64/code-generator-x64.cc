@@ -6948,6 +6948,7 @@ void CodeGenerator::AssembleConstructFrame() {
             WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset == -32);
         __ pushq(Immediate(kNullAddress));
         __ pushq(Immediate(kNullAddress));
+
       } else if (call_descriptor->IsWasmCapiFunction()) {
         // Reserve space for saving the PC later.
         __ AllocateStackSpace(kSystemPointerSize);

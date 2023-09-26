@@ -562,10 +562,24 @@ TNode<RawPtrT> CodeAssembler::LoadParentFramePointer() {
   return UncheckedCast<RawPtrT>(raw_assembler()->LoadParentFramePointer());
 }
 
+TNode<RawPtrT> CodeAssembler::LoadStackPointer() {
+  return UncheckedCast<RawPtrT>(raw_assembler()->LoadStackPointer());
+}
+
+void CodeAssembler::SetStackPointer(TNode<RawPtrT> ptr,
+                                    bool disable_sp_access) {
+  raw_assembler()->SetStackPointer(ptr, disable_sp_access);
+}
+
 TNode<RawPtrT> CodeAssembler::LoadPointerFromRootRegister(
     TNode<IntPtrT> offset) {
   return UncheckedCast<RawPtrT>(
       Load(MachineType::IntPtr(), raw_assembler()->LoadRootRegister(), offset));
+}
+
+TNode<Int32T> CodeAssembler::LoadInt32FromRootRegister(TNode<IntPtrT> offset) {
+  return UncheckedCast<Int32T>(
+      Load(MachineType::Int32(), raw_assembler()->LoadRootRegister(), offset));
 }
 
 TNode<RawPtrT> CodeAssembler::StackSlotPtr(int size, int alignment) {
