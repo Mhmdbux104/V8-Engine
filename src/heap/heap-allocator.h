@@ -79,9 +79,6 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
 
   void MakeLinearAllocationAreaIterable();
 
-  void MarkLinearAllocationAreaBlack();
-  void UnmarkLinearAllocationArea();
-
   MainAllocator* new_space_allocator() { return new_space_allocator_; }
   MainAllocator* old_space_allocator() { return old_space_allocator_; }
   MainAllocator* trusted_space_allocator() { return trusted_space_allocator_; }
