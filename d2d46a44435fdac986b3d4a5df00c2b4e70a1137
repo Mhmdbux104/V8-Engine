@@ -33,6 +33,24 @@
       "message": "Hey, sorry for the delay, you caught my long weekend. I think we discussed this topic in the original CEntry stack switching CL already. Before we continue spreading such workarounds, IMO we should reconsider a design that selects whether to switch stacks not based on the runtime function target, but based on whether the code that is currently being generated is wasm.\n\nIn other words, instead of `ShouldUseCEntryWithStackSwitch(target_function)` we could use `ShouldUseCEntryWithStackSwitch(assembler_options.is_wasm || assembler_options.is_wasm_builtin)`. \n\nNote this was also why I argued for switching stacks at the builtin-call boundary as well - then we wouldn\u0027t have to worry about \u0027wasm builtins\u0027.\n\nWdyt? We can also discuss over chat/vc if you like.",
       "revId": "d2d46a44435fdac986b3d4a5df00c2b4e70a1137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e385fe00_7305299f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-09-26T12:06:40Z",
+      "side": 1,
+      "message": "No worries, sorry, I didn\u0027t see you were ooo. I think your suggestion makes a lot of sense, I was thinking about something like this too, and maybe adding a dcheck in the runtime macro to enforce this. This workaround was mostly to unblock my other CLs (switching for JS) but I can also wait for the cleaner solution if you prefer.\nIlya, could you take this as the owner of the CEntry switch?",
+      "parentUuid": "366c82f9_0494665d",
+      "revId": "d2d46a44435fdac986b3d4a5df00c2b4e70a1137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
