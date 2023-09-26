@@ -33,6 +33,9 @@ AllocationResult ConcurrentAllocator::AllocateRaw(int size_in_bytes,
     return AllocateOutsideLab(size_in_bytes, alignment, origin);
   }
 
+  // New allocation from LAB is happening, so reset the the pending object.
+  if (pending_object_handle_) pending_object_handle_->Reset();
+
   AllocationResult result;
   if (USE_ALLOCATION_ALIGNMENT_BOOL && alignment != kTaggedAligned) {
     result = AllocateInLabFastAligned(size_in_bytes, alignment);
