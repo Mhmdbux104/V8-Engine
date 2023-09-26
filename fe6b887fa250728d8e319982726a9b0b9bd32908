@@ -39,6 +39,30 @@
       },
       "revId": "fe6b887fa250728d8e319982726a9b0b9bd32908",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8b7256_e89ffd9c",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-26T13:18:20Z",
+      "side": 1,
+      "message": "I intentionally did not use `numStackParams` here because not using the variable fixed failing tests. I found the issue though in the meantime, so now I can use the variable.\n\nThe problem was that `CallVarargs` overwrite one of the spill slots, and by using `numStackParam` here the stack frame layout changed and the overwritten spill slot got important. I fixed `CallVarargs` now.",
+      "parentUuid": "5883deb9_35bca304",
+      "range": {
+        "startLine": 143,
+        "startChar": 39,
+        "endLine": 143,
+        "endChar": 53
+      },
+      "revId": "fe6b887fa250728d8e319982726a9b0b9bd32908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
