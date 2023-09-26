@@ -16,6 +16,142 @@
       "message": "ptal",
       "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc12d8b3_b930f9fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "Very cool!",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31447875_e93d54de",
+        "filename": "src/heap/concurrent-allocator-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "Do we want this here on the \"fast path\" or can/should we move this into the slow path?",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb2b927_4446409a",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "Can we treat new/old space just like any other LAB in keep it in the snapshot? I guess we don\u0027t have support in MainAllocator but don\u0027t we need it to also support the other main thread spaces like code space or trusted space?",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50f9894_3e86430c",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "Nit: Update",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d91cf8_5878f4fc",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "I suppose it would be nice to use seqcst memory ordering for increasing version here. This would give us a total order of all memory operations and we would be guaranteed to read the most current update. With load-acquire according to the standard we will only observe that update eventually afaiu. I guess in our current set up it\u0027s okay in practice because the concurrent marker doesn\u0027t increment the version counter. I guess it\u0027s good though to be on the safe side.\n\nPerformance shouldn\u0027t be an issue because the seqcst load in the concurrent marker is just as expensive as the acquire load. Only the slow path when updating the version counter gets more expensive but it is a CAS already and we already lock multiple locks so it probably doesn\u0027t matter anyways.",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb584d1e_edef3807",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "Nit: This is certainly not a big issue but it feels a bit restrictive to have an upper limit on the number of LABs. Could we have a vector of `std::array\u003cNode, kMaxEntries\u003e` here and and just push another array when the free list is empty? That way we should be able to reduce kMaxEntries as well. And during full GC we can always clear the vector (as all LABs are anyways invalidated and the first LAB allocation after the GC will also get a new handle).",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73159a09_94cc2df8",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "Nit: up-to-date",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e23d97_fd9adbe9",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 1,
+      "message": "Same as above. If possible I wouldn\u0027t update the \"pending object\" on every allocation fast path but only in the slow path.",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

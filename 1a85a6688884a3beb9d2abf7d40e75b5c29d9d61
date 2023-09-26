@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191d02ff_87a9c87f",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-26T14:03:51Z",
+      "side": 0,
+      "message": "Looks like we can get rid of this method as well.",
+      "revId": "1a85a6688884a3beb9d2abf7d40e75b5c29d9d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
