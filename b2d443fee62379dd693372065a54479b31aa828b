@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e63d90_599f13a3",
+        "filename": "src/compiler/js-graph.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-09-26T10:44:21Z",
+      "side": 1,
+      "message": "It seems like we are not allowed to dereference value here.\nIs there another way to make sure that we do not have TheHole here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
