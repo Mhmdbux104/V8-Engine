@@ -44,6 +44,15 @@ console: finished without error
 
 Running test: testCase
 > Running scenario catchErrorInUserCode, breaking on caught exceptions:
+Paused
+throwUncaughtError (framework.js:11:2)
+catchErrorInUserCode (user.js:60:4)
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
 console: Caught at Error
     at throwUncaughtError (framework.js:12:9)
     at catchErrorInUserCode (user.js:61:5)
@@ -104,8 +113,19 @@ from: framework.js:11
 
 Running test: testCase
 > Running scenario uncaughtWithAsyncUserCode, breaking on uncaught exceptions:
+Paused
+throwUncaughtError (framework.js:11:2)
+uncaughtAsync (framework.js:28:2)
+Async:
+uncaughtWithAsyncUserCode (user.js:75:8)
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
 Uncaught exception: Uncaught Error
-from: framework.js:11
+from: framework.js:52
 
 Running test: testCase
 > Running scenario uncaughtWithAsyncUserCodeAndDelay, breaking on caught exceptions:
@@ -129,8 +149,19 @@ from: framework.js:52
 
 Running test: testCase
 > Running scenario uncaughtWithAsyncUserCodeMissingAwait, breaking on caught exceptions:
+Paused
+throwUncaughtError (framework.js:11:2)
+uncaughtWithAsyncUserCodeAndDelay (user.js:80:2)
+Async:
+uncaughtWithAsyncUserCodeMissingAwait (user.js:84:9)
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
 Uncaught exception: Uncaught Error
-from: framework.js:11
+from: framework.js:52
 
 Running test: testCase
 > Running scenario uncaughtWithAsyncUserCodeMissingAwait, breaking on uncaught exceptions:
@@ -139,6 +170,17 @@ from: framework.js:11
 
 Running test: testCase
 > Running scenario catchPassingThroughUserCode, breaking on caught exceptions:
+Paused
+throwUncaughtError (framework.js:11:2)
+passErrorThroughUserCode (user.js:67:2)
+wrapErrorHandler (framework.js:37:4)
+catchPassingThroughUserCode (user.js:88:2)
+runWithResolution (framework.js:46:12)
+Async:
+(anonymous) (framework.js:53:31)
+testWrapper (framework.js:53:8)
+(anonymous) (test_framework.js:0:0)
+
 console: Caught at Error
     at throwUncaughtError (framework.js:12:9)
     at passErrorThroughUserCode (user.js:68:3)
