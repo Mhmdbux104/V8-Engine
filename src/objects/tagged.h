@@ -78,6 +78,32 @@ struct is_subtype<Base, Object,
                   std::enable_if_t<std::is_base_of_v<HeapObject, Base>>>
     : public std::true_type {};
 
+// TODO(jgruber): Clean up this artificial FixedArrayBase hierarchy. Only types
+// that can be used as elements should be in it.
+class FixedArrayBase;
+class FixedArray;
+class NameDictionary;
+class NumberDictionary;
+class OrderedHashMap;
+class OrderedHashSet;
+class OrderedNameDictionary;
+class ArrayList;
+template <>
+struct is_subtype<FixedArray, FixedArrayBase> : public std::true_type {};
+template <>
+struct is_subtype<NameDictionary, FixedArrayBase> : public std::true_type {};
+template <>
+struct is_subtype<NumberDictionary, FixedArrayBase> : public std::true_type {};
+template <>
+struct is_subtype<OrderedHashMap, FixedArrayBase> : public std::true_type {};
+template <>
+struct is_subtype<OrderedHashSet, FixedArrayBase> : public std::true_type {};
+template <>
+struct is_subtype<OrderedNameDictionary, FixedArrayBase>
+    : public std::true_type {};
+template <>
+struct is_subtype<ArrayList, FixedArrayBase> : public std::true_type {};
+
 static_assert(is_subtype_v<Smi, Object>);
 static_assert(is_subtype_v<HeapObject, Object>);
 

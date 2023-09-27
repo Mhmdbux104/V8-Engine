@@ -7690,12 +7690,12 @@ void AddPropertiesAndElementsToObject(i::Isolate* i_isolate,
       // If this is the first element, allocate a proper
       // dictionary elements backing store for {elements}.
       if (!IsNumberDictionary(*elements)) {
-        elements =
-            i::NumberDictionary::New(i_isolate, static_cast<int>(length));
+        elements = i::Handle<i::FixedArrayBase>::cast(
+            i::NumberDictionary::New(i_isolate, static_cast<int>(length)));
       }
-      elements = i::NumberDictionary::Set(
+      elements = i::Handle<i::FixedArrayBase>::cast(i::NumberDictionary::Set(
           i_isolate, i::Handle<i::NumberDictionary>::cast(elements), index,
-          value);
+          value));
     } else {
       // Internalize the {name} first.
       name = i_isolate->factory()->InternalizeName(name);
