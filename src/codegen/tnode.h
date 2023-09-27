@@ -13,8 +13,9 @@
 namespace v8 {
 namespace internal {
 
-class HeapNumber;
 class BigInt;
+class FixedArrayBase;
+class HeapNumber;
 
 namespace compiler {
 

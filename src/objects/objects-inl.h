@@ -383,10 +383,6 @@ DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsArrayList) {
          obj->GetReadOnlyRoots().unchecked_array_list_map();
 }
 
-DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsRegExpMatchInfo) {
-  return IsFixedArrayExact(obj, cage_base);
-}
-
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsDeoptimizationData) {
   // Must be a fixed array.
   if (!IsFixedArrayExact(obj, cage_base)) return false;
@@ -1466,8 +1462,8 @@ static inline Handle<Object> MakeEntryPair(Isolate* isolate, size_t index,
     entry_storage->set(0, *key, SKIP_WRITE_BARRIER);
     entry_storage->set(1, *value, SKIP_WRITE_BARRIER);
   }
-  return isolate->factory()->NewJSArrayWithElements(entry_storage,
-                                                    PACKED_ELEMENTS, 2);
+  return isolate->factory()->NewJSArrayWithElements(
+      Handle<FixedArrayBase>::cast(entry_storage), PACKED_ELEMENTS, 2);
 }
 
 static inline Handle<Object> MakeEntryPair(Isolate* isolate, Handle<Object> key,
@@ -1477,8 +1473,8 @@ static inline Handle<Object> MakeEntryPair(Isolate* isolate, Handle<Object> key,
     entry_storage->set(0, *key, SKIP_WRITE_BARRIER);
     entry_storage->set(1, *value, SKIP_WRITE_BARRIER);
   }
-  return isolate->factory()->NewJSArrayWithElements(entry_storage,
-                                                    PACKED_ELEMENTS, 2);
+  return isolate->factory()->NewJSArrayWithElements(
+      Handle<FixedArrayBase>::cast(entry_storage), PACKED_ELEMENTS, 2);
 }
 
 Tagged<FreshlyAllocatedBigInt> FreshlyAllocatedBigInt::cast(
