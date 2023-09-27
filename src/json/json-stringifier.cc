@@ -299,7 +299,7 @@ class JsonStringifier {
 
   // Returns whether any escape sequences were used.
   template <typename SrcChar, typename DestChar, bool raw_json>
-  V8_INLINE bool SerializeString_(Handle<String> string);
+  V8_INLINE bool SerializeString_(Tagged<String> string);
 
   // Tries to do fast-path serialization for a property key, and returns whether
   // it was successful.
@@ -1314,24 +1314,23 @@ bool JsonStringifier::SerializeStringUnchecked_(
 }
 
 template <typename SrcChar, typename DestChar, bool raw_json>
-bool JsonStringifier::SerializeString_(Handle<String> string) {
+bool JsonStringifier::SerializeString_(Tagged<String> string) {
+  DisallowGarbageCollection no_gc;
   int length = string->length();
   bool required_escaping = false;
   if (!raw_json) Append<uint8_t, DestChar>('"');
   // We might be able to fit the whole escaped string in the current string
   // part, or we might need to allocate.
+  base::Vector<const SrcChar> vector = string->GetCharVector<SrcChar>(no_gc);
   if V8_LIKELY (EscapedLengthIfCurrentPartFits(length)) {
-    DisallowGarbageCollection no_gc;
-    base::Vector<const SrcChar> vector = string->GetCharVector<SrcChar>(no_gc);
     NoExtendBuilder<DestChar> no_extend(
         reinterpret_cast<DestChar*>(part_ptr_) + current_index_,
         &current_index_);
     required_escaping = SerializeStringUnchecked_<SrcChar, DestChar, raw_json>(
         vector, &no_extend);
   } else {
-    FlatStringReader reader(isolate_, string);
-    for (int i = 0; i < reader.length(); i++) {
-      SrcChar c = reader.Get<SrcChar>(i);
+    for (int i = 0; i < vector.length(); i++) {
+      SrcChar c = vector.at(i);
       if (raw_json || DoNotEscape(c)) {
         Append<SrcChar, DestChar>(c);
       } else if (sizeof(SrcChar) != 1 &&
@@ -1341,9 +1340,9 @@ bool JsonStringifier::SerializeString_(Handle<String> string) {
         required_escaping = true;
         if (c <= 0xDBFF) {
           // The current character is a leading surrogate.
-          if (i + 1 < reader.length()) {
+          if (i + 1 < vector.length()) {
             // There is a next character.
-            SrcChar next = reader.Get<SrcChar>(i + 1);
+            SrcChar next = vector.at(i + 1);
             if (base::IsInRange(next, static_cast<SrcChar>(0xDC00),
                                 static_cast<SrcChar>(0xDFFF))) {
               // The next character is a trailing surrogate, meaning this is a
@@ -1486,19 +1485,20 @@ void JsonStringifier::SerializeDeferredKey(bool deferred_comma,
 template <bool raw_json>
 bool JsonStringifier::SerializeString(Handle<String> object) {
   object = String::Flatten(isolate_, object);
+  DisallowHeapAllocation no_gc;
+  auto string = *object;
   if (encoding_ == String::ONE_BYTE_ENCODING) {
-    if (String::IsOneByteRepresentationUnderneath(*object)) {
-      return SerializeString_<uint8_t, uint8_t, raw_json>(object);
+    if (String::IsOneByteRepresentationUnderneath(string)) {
+      return SerializeString_<uint8_t, uint8_t, raw_json>(string);
     } else {
       ChangeEncoding();
-      return SerializeString<raw_json>(object);
     }
+  }
+  DCHECK_EQ(encoding_, String::TWO_BYTE_ENCODING);
+  if (String::IsOneByteRepresentationUnderneath(string)) {
+    return SerializeString_<uint8_t, base::uc16, raw_json>(string);
   } else {
-    if (String::IsOneByteRepresentationUnderneath(*object)) {
-      return SerializeString_<uint8_t, base::uc16, raw_json>(object);
-    } else {
-      return SerializeString_<base::uc16, base::uc16, raw_json>(object);
-    }
+    return SerializeString_<base::uc16, base::uc16, raw_json>(string);
   }
 }
 
