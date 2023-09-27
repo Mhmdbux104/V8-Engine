@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b500d63_c9b929dd",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-27T15:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e1dd184_90b89bd8",
+      "revId": "db7029b81efde487eec9d946f15b99fd256d99ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "941ba6b6_7874b2e5",
@@ -315,6 +333,30 @@
       "side": 1,
       "message": "I mentioned that I\u0027ll update it in the next PS 😊",
       "parentUuid": "64a0692a_d796a3d5",
+      "range": {
+        "startLine": 277,
+        "startChar": 16,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "db7029b81efde487eec9d946f15b99fd256d99ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641dc28e_ed03c68f",
+        "filename": "test/unittests/heap/lab-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-27T15:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27091ff1_a6de8454",
       "range": {
         "startLine": 277,
         "startChar": 16,
