@@ -372,7 +372,10 @@ base::Optional<std::pair<Address, size_t>> PagedSpaceBase::TryExpandBackground(
     return {};
   }
   Page* page = heap()->memory_allocator()->AllocatePage(
-      MemoryAllocator::AllocationMode::kRegular, this, executable());
+      executable() == NOT_EXECUTABLE
+          ? MemoryAllocator::AllocationMode::kUsePool
+          : MemoryAllocator::AllocationMode::kRegular,
+      this, executable());
   if (page == nullptr) return {};
   DCHECK_EQ(page->area_size(), accounted_size);
   base::MutexGuard lock(&space_mutex_);
@@ -479,7 +482,9 @@ void PagedSpaceBase::FreeLinearAllocationArea() {
 }
 
 void PagedSpaceBase::ReleasePage(Page* page) {
-  ReleasePageImpl(page, MemoryAllocator::FreeMode::kConcurrently);
+  ReleasePageImpl(page, executable() == NOT_EXECUTABLE
+                            ? MemoryAllocator::FreeMode::kConcurrentlyAndPool
+                            : MemoryAllocator::FreeMode::kConcurrently);
 }
 
 void PagedSpaceBase::ReleasePageImpl(Page* page,
@@ -783,7 +788,9 @@ bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
   if (identity() == CODE_SPACE) {
     optional_scope.emplace("TryExpand writes to the page header.");
   }
-  Page* page = TryExpandImpl(MemoryAllocator::AllocationMode::kRegular);
+  Page* page = TryExpandImpl(executable() == NOT_EXECUTABLE
+                                 ? MemoryAllocator::AllocationMode::kUsePool
+                                 : MemoryAllocator::AllocationMode::kRegular);
   if (!page) return false;
   if (!is_compaction_space() && identity() != NEW_SPACE) {
     heap()->NotifyOldGenerationExpansion(identity(), page);

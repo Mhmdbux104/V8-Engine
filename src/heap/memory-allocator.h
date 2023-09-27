@@ -49,6 +49,14 @@ class MemoryAllocator {
    public:
     class UnmapFreeMemoryJob;
 
+    enum class FreeMode {
+      // Disables any access on pooled pages before adding them to the pool.
+      kUncommitPooled,
+
+      // Free pooled pages. Only used on tear down and last-resort GCs.
+      kFreePooled,
+    };
+
     Unmapper(Heap* heap, MemoryAllocator* allocator)
         : heap_(heap), allocator_(allocator) {
       chunks_[ChunkQueueType::kRegular].reserve(kReservedQueueingSlots);
@@ -83,7 +91,7 @@ class MemoryAllocator {
     V8_EXPORT_PRIVATE void FreeQueuedChunks();
     void CancelAndWaitForPendingTasks();
     void PrepareForGC();
-    V8_EXPORT_PRIVATE void EnsureUnmappingCompleted();
+    V8_EXPORT_PRIVATE void EnsureUnmappingCompleted(FreeMode free_mode);
     V8_EXPORT_PRIVATE void TearDown();
     size_t NumberOfCommittedChunks();
     V8_EXPORT_PRIVATE int NumberOfChunks();
@@ -102,14 +110,6 @@ class MemoryAllocator {
       kNonRegular,  // Large chunks and executable chunks.
       kPooled,      // Pooled chunks, already freed and ready for reuse.
       kNumberOfChunkQueues,
-    };
-
-    enum class FreeMode {
-      // Disables any access on pooled pages before adding them to the pool.
-      kUncommitPooled,
-
-      // Free pooled pages. Only used on tear down and last-resort GCs.
-      kFreePooled,
     };
 
     void AddMemoryChunkSafe(ChunkQueueType type, MemoryChunk* chunk) {
