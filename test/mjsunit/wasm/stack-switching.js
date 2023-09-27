@@ -19,19 +19,6 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
       /WebAssembly.Suspender must be invoked with 'new'/);
 })();
 
-function ToPromising(wasm_export) {
-  let sig = WebAssembly.Function.type(wasm_export);
-  assertTrue(sig.parameters.length > 0);
-  assertEquals('externref', sig.parameters[0]);
-  let wrapper_sig = {
-    parameters: sig.parameters.slice(1),
-    results: ['externref']
-  };
-  return new WebAssembly.Function(
-      wrapper_sig, wasm_export, {promising: 'first'});
-
-}
-
 (function TestSuspenderTypes() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();

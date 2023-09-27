@@ -337,6 +337,8 @@ class WasmToJSWrapperConstants {
  public:
   // FP-relative.
   static constexpr size_t kSignatureOffset = 2 * kSystemPointerSize;
+  static constexpr size_t kCentralStackSPOffset = 3 * kSystemPointerSize;
+  static constexpr size_t kSecondaryStackLimitOffset = 4 * kSystemPointerSize;
 };
 #endif  // V8_ENABLE_WEBASSEMBLY
 
