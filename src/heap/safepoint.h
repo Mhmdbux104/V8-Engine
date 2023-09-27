@@ -9,6 +9,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
 #include "src/handles/persistent-handles.h"
+#include "src/heap/linear-allocation-area.h"
 #include "src/heap/local-heap.h"
 #include "src/objects/visitors.h"
 
@@ -22,7 +23,7 @@ class RootVisitor;
 
 // Used to bring all threads with heap access in an isolate to a safepoint such
 // that e.g. a garbage collection can be performed.
-class IsolateSafepoint final {
+class V8_EXPORT_PRIVATE IsolateSafepoint final {
  public:
   explicit IsolateSafepoint(Heap* heap);
 
@@ -40,8 +41,9 @@ class IsolateSafepoint final {
   }
 
   void AssertActive() { local_heaps_mutex_.AssertHeld(); }
+  void AssertMainThreadIsOnlyThread();
 
-  V8_EXPORT_PRIVATE void AssertMainThreadIsOnlyThread();
+  LabOriginalLimits& lab_original_limits() { return lab_limits_; }
 
  private:
   class Barrier {
@@ -144,6 +146,8 @@ class IsolateSafepoint final {
   LocalHeap* local_heaps_head_ = nullptr;
 
   int active_safepoint_scopes_ = 0;
+
+  LabOriginalLimits lab_limits_;
 
   friend class GlobalSafepoint;
   friend class GlobalSafepointScope;
