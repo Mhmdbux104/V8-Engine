@@ -16,6 +16,23 @@
       "message": "Shu and Marja, can you please check if you see any reason to have the atomic read inside the critical section? According to my understanding of the synchronization here, it does not give any more guarantees than having it outside (in particular since the writing thread also writes without holding the mutex).\n\nPulling it out would make the critical section even smaller, increasing throughput for multiple threads.",
       "revId": "6eca22875e039b63a12f0fdaeb80f73b959bf486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01f83f5_9ffdd701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-09-27T01:03:16Z",
+      "side": 1,
+      "message": "The lock cannot be moved down AFAIU because it changes the synchronization behavior of the futex. Currently, Atomics.wait has the guarantee that all of the following operations are performed as one atomic step, and all racing operations are totally ordered. The following operations must appear as one atomic operation:\n\n1. The futex word is read\n2. If the read value is equal to the value, the thread is put to sleep\n\nMoving this lock down means, AFAIU, that steps 1 and 2 are now decoupled and no longer happen atomically in racing calls to Atomic.wait, so the following example can happen:\n\nThread A:\n\nA1: ta[0] \u003d v1;\nA2: Atomics.wait(ta, 0, v1);\n\nThread B:\n\nB1: ta[0] \u003d v2;\nB2: Atomics.wait(ta, 0, v2);\n\nA2 can read `ta[0]` and can observe v1, but does not yet enter the critical section to start waiting. Then B2 can read `ta[0]` and observe v2, and wins the race to start waiting. Now `ta[0] \u003d\u003d\u003d v2`, and A2 resumes execution and enters its critical section and also starts waiting. Now the lock doesn\u0027t work.\n\nIt\u0027s been a while since I\u0027ve looked at this part though, perhaps I\u0027m misunderstanding.",
+      "revId": "6eca22875e039b63a12f0fdaeb80f73b959bf486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
