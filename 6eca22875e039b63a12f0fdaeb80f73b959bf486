@@ -33,6 +33,24 @@
       "message": "The lock cannot be moved down AFAIU because it changes the synchronization behavior of the futex. Currently, Atomics.wait has the guarantee that all of the following operations are performed as one atomic step, and all racing operations are totally ordered. The following operations must appear as one atomic operation:\n\n1. The futex word is read\n2. If the read value is equal to the value, the thread is put to sleep\n\nMoving this lock down means, AFAIU, that steps 1 and 2 are now decoupled and no longer happen atomically in racing calls to Atomic.wait, so the following example can happen:\n\nThread A:\n\nA1: ta[0] \u003d v1;\nA2: Atomics.wait(ta, 0, v1);\n\nThread B:\n\nB1: ta[0] \u003d v2;\nB2: Atomics.wait(ta, 0, v2);\n\nA2 can read `ta[0]` and can observe v1, but does not yet enter the critical section to start waiting. Then B2 can read `ta[0]` and observe v2, and wins the race to start waiting. Now `ta[0] \u003d\u003d\u003d v2`, and A2 resumes execution and enters its critical section and also starts waiting. Now the lock doesn\u0027t work.\n\nIt\u0027s been a while since I\u0027ve looked at this part though, perhaps I\u0027m misunderstanding.",
       "revId": "6eca22875e039b63a12f0fdaeb80f73b959bf486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3b3faf_8e9f6ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-27T12:30:33Z",
+      "side": 1,
+      "message": "Ah, thanks, this makes sense.\n\nI think the same situation can be created with notify where it is even more obvious that this would be wrong:\n\nThread A:\nA1: `ta[0] \u003d 1;`\nA2: `Atomics.notify(ta, 0, 1);`\n\nThread B:\nB1: `Atomics.wait(ta, 0, 0);`\n\nAfter this CL is could happen that B1 sees `ta[0] \u003d\u003d 0`, then A executes A1 and A2 (without notifying anyone), then B1 takes the mutex and sleeps. That would be broken.\nSo even though the write in A1 happens outside the mutex, we need to execute both steps of B1 inside the mutex.\n\nThanks again, not I understand the design of wait and notify a bit better!",
+      "parentUuid": "b01f83f5_9ffdd701",
+      "revId": "6eca22875e039b63a12f0fdaeb80f73b959bf486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
