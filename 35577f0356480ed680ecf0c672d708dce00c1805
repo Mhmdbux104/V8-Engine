@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "35577f0356480ed680ecf0c672d708dce00c1805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7f2ad2_9bb75e5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-27T16:41:11Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "35577f0356480ed680ecf0c672d708dce00c1805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5cc648_3aec7fc7",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-09-27T16:41:11Z",
+      "side": 1,
+      "message": "nit: Since you accept a `Tagged` instead of a `Handle` there must be an active `DisallowGarbageCollection` scope already, so passing it as an argument makes sense imo.",
+      "range": {
+        "startLine": 1318,
+        "startChar": 2,
+        "endLine": 1318,
+        "endChar": 27
+      },
+      "revId": "35577f0356480ed680ecf0c672d708dce00c1805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
