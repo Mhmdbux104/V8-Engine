@@ -345,9 +345,6 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
       AllocationType allocation, Tagged<Map> string_map);
 
  protected:
-  // Must be large enough to fit any double, int, or size_t.
-  static constexpr int kNumberToStringBufferSize = 32;
-
   // Allocate memory for an uninitialized array (e.g., a FixedArray or similar).
   Tagged<HeapObject> AllocateRawArray(int size, AllocationType allocation);
   Tagged<HeapObject> AllocateRawFixedArray(int length,

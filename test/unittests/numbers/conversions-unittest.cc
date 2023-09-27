@@ -493,11 +493,12 @@ static IntStringPair int_pairs[] = {{0, "0"},
                                     {kMaxInt, "2147483647"}};
 
 TEST_F(ConversionsTest, IntToCString) {
-  std::unique_ptr<char[]> buf(new char[4096]);
+  char buffer[kNumberToStringBufferSize];
 
   for (size_t i = 0; i < arraysize(int_pairs); i++) {
-    ASSERT_STREQ(IntToCString(int_pairs[i].integer, {buf.get(), 4096}),
-                 int_pairs[i].string.c_str());
+    ASSERT_STREQ(
+        IntToCString(int_pairs[i].integer, {buffer, arraysize(buffer)}),
+        int_pairs[i].string.c_str());
   }
 }
 

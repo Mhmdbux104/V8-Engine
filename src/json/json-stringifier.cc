@@ -95,9 +95,14 @@ class JsonStringifier {
     // Note that the literal contains the zero char.
     const int length = N - 1;
     static_assert(length > 0);
-    if (length == 1) return AppendCharacter(literal[0]);
-    if (encoding_ == String::ONE_BYTE_ENCODING && CurrentPartCanFit(N)) {
-      const uint8_t* chars = reinterpret_cast<const uint8_t*>(literal);
+    AppendCString(literal, length);
+  }
+
+  template <typename SrcChar>
+  V8_INLINE void AppendCString(const SrcChar s, int length) {
+    if (length == 1) return AppendCharacter(s[0]);
+    if (encoding_ == String::ONE_BYTE_ENCODING && CurrentPartCanFit(length)) {
+      const uint8_t* chars = reinterpret_cast<const uint8_t*>(s);
       CopyChars<uint8_t, uint8_t>(one_byte_ptr_ + current_index_, chars,
                                   length);
       current_index_ += length;
@@ -105,7 +110,7 @@ class JsonStringifier {
       DCHECK(HasValidCurrentIndex());
       return;
     }
-    return AppendCString(literal);
+    return AppendCString(s);
   }
 
   template <typename SrcChar>
@@ -707,9 +712,8 @@ class CircularStructureMessageBuilder {
   }
 
   void AppendSmi(Tagged<Smi> smi) {
-    static const int kBufferSize = 100;
-    char chars[kBufferSize];
-    base::Vector<char> buffer(chars, kBufferSize);
+    char chars[kNumberToStringBufferSize];
+    base::Vector<char> buffer(chars, arraysize(chars));
     builder_.AppendCString(IntToCString(smi.value(), buffer));
   }
 
@@ -935,10 +939,11 @@ JsonStringifier::Result JsonStringifier::SerializeJSPrimitiveWrapper(
 }
 
 JsonStringifier::Result JsonStringifier::SerializeSmi(Tagged<Smi> object) {
-  static const int kBufferSize = 100;
-  char chars[kBufferSize];
-  base::Vector<char> buffer(chars, kBufferSize);
-  AppendCString(IntToCString(object.value(), buffer));
+  char chars[kNumberToStringBufferSize];
+  base::Vector<char> buffer(chars, arraysize(chars));
+  const char* start = IntToCString(object.value(), buffer);
+  size_t length = buffer.end() - start;
+  AppendCString(start, static_cast<int>(length));
   return SUCCESS;
 }
 

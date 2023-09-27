@@ -21,6 +21,7 @@
 #include "src/objects/string-inl.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/utils/allocation.h"
+#include "src/utils/memcopy.h"
 
 #if defined(_STLP_VENDOR_CSTD)
 // STLPort doesn't import fpclassify into the std namespace.
@@ -1124,20 +1125,42 @@ const char* DoubleToCString(double v, base::Vector<char> buffer) {
   }
 }
 
+constexpr const char* int_to_digit_pair(size_t value) {
+  // GCC generates slightly better code when value is pointer-size.
+  return &"00010203040506070809"
+         "10111213141516171819"
+         "20212223242526272829"
+         "30313233343536373839"
+         "40414243444546474849"
+         "50515253545556575859"
+         "60616263646566676869"
+         "70717273747576777879"
+         "80818283848586878889"
+         "90919293949596979899"[value * 2];
+}
+
 const char* IntToCString(int n, base::Vector<char> buffer) {
-  bool negative = true;
-  if (n >= 0) {
+  bool negative = false;
+  if (n < 0) {
     n = -n;
-    negative = false;
+    negative = true;
   }
   // Build the string backwards from the least significant digit.
   int i = buffer.length();
   buffer[--i] = '\0';
-  do {
-    // We ensured n <= 0, so the subtraction does the right addition.
-    buffer[--i] = '0' - (n % 10);
-    n /= 10;
-  } while (n);
+  while (n >= 100) {
+    i -= 2;
+    const char* digits = int_to_digit_pair(n % 100);
+    MemCopy(&buffer[i], digits, 2);
+    n /= 100;
+  }
+  if (n < 10) {
+    buffer[--i] = '0' + n;
+  } else {
+    i -= 2;
+    const char* digits = int_to_digit_pair(n % 100);
+    MemCopy(&buffer[i], digits, 2);
+  }
   if (negative) buffer[--i] = '-';
   return buffer.begin() + i;
 }

@@ -1844,7 +1844,7 @@ void V8HeapExplorer::ExtractNumberReference(HeapEntry* entry,
   DCHECK(IsNumber(number));
 
   // Must be large enough to fit any double, int, or size_t.
-  char arr[32];
+  char arr[kNumberToStringBufferSize];
   base::Vector<char> buffer(arr, arraysize(arr));
 
   const char* string;
