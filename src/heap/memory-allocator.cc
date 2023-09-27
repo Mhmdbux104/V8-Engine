@@ -145,9 +145,9 @@ void MemoryAllocator::Unmapper::PrepareForGC() {
   PerformFreeMemoryOnQueuedNonRegularChunks();
 }
 
-void MemoryAllocator::Unmapper::EnsureUnmappingCompleted() {
+void MemoryAllocator::Unmapper::EnsureUnmappingCompleted(FreeMode free_mode) {
   CancelAndWaitForPendingTasks();
-  PerformFreeMemoryOnQueuedChunks(FreeMode::kFreePooled);
+  PerformFreeMemoryOnQueuedChunks(free_mode);
 }
 
 void MemoryAllocator::Unmapper::PerformFreeMemoryOnQueuedNonRegularChunks(
