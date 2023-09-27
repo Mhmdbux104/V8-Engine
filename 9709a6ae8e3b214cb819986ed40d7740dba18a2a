@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9da7c88_7f3a4923",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-09-27T13:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07721f9e_eb439fa4",
+      "revId": "9709a6ae8e3b214cb819986ed40d7740dba18a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b193fc94_9bb268cb",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-27T13:01:59Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "9709a6ae8e3b214cb819986ed40d7740dba18a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931015dd_af13d42c",
+        "filename": "test/test262/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-09-27T13:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b193fc94_9bb268cb",
       "range": {
         "startLine": 1,
         "startChar": 12,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6d4a8f_b3455859",
+        "filename": "test/test262/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-09-27T13:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ee9ef25_2e2b5a10",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "9709a6ae8e3b214cb819986ed40d7740dba18a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c5de33_3a7aac7f",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1ba0f6_53295f73",
+        "filename": "test/test262/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-09-27T13:23:04Z",
+      "side": 1,
+      "message": "Skipping. Not aware of any and is what v8_presubmit.py seems to also employ.",
+      "parentUuid": "83c5de33_3a7aac7f",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "9709a6ae8e3b214cb819986ed40d7740dba18a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289d5a09_2881353c",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-09-27T13:01:59Z",
       "side": 1,
       "message": "Out of curiosity: Why this dir? Does it matter? Intuitively I\u0027d rather choose a dir that hosts the tests we\u0027re processing. Or the overall root.",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "9709a6ae8e3b214cb819986ed40d7740dba18a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66af39f9_68868150",
+        "filename": "test/test262/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-09-27T13:23:04Z",
+      "side": 1,
+      "message": "test/test262/data is the root of our test262 dependency. It needs to be the cwd for lint.py because it still tries to find some additional files next to it in order to properly run.",
+      "parentUuid": "289d5a09_2881353c",
       "range": {
         "startLine": 22,
         "startChar": 38,
