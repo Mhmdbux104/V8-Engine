@@ -2151,6 +2151,11 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
             bool switched_stacks = central_stack_sp != kNullAddress;
             if (switched_stacks) {
               thread_local_top()->is_on_central_stack_flag_ = false;
+              Address secondary_stack_limit = *reinterpret_cast<Address*>(
+                  frame->fp() +
+                  WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset);
+              stack_guard()->SetStackLimitForStackSwitching(
+                  secondary_stack_limit);
             }
 #endif
           }
@@ -2193,9 +2198,34 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         // Some stubs are able to handle exceptions.
         if (!catchable_by_js) break;
         StubFrame* stub_frame = static_cast<StubFrame*>(frame);
-#if defined(DEBUG) && V8_ENABLE_WEBASSEMBLY
-        wasm::WasmCodeRefScope code_ref_scope;
-        DCHECK_NULL(wasm::GetWasmCodeManager()->LookupCode(frame->pc()));
+#if V8_ENABLE_WEBASSEMBLY
+#if defined(DEBUG)
+        {
+          wasm::WasmCodeRefScope code_ref_scope;
+          DCHECK_NULL(wasm::GetWasmCodeManager()->LookupCode(frame->pc()));
+        }
+#endif
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+        if (v8_flags.experimental_wasm_stack_switching) {
+          Tagged<Code> code = stub_frame->LookupCode();
+          if (code->is_builtin() &&
+              code->builtin_id() == Builtin::kWasmToJsWrapperCSA) {
+            // If the wasm-to-js wrapper was on a secondary stack and switched
+            // to the central stack, handle the implicit switch back.
+            Address central_stack_sp = *reinterpret_cast<Address*>(
+                frame->fp() + WasmToJSWrapperConstants::kCentralStackSPOffset);
+            bool switched_stacks = central_stack_sp != kNullAddress;
+            if (switched_stacks) {
+              thread_local_top()->is_on_central_stack_flag_ = false;
+              Address secondary_stack_limit = *reinterpret_cast<Address*>(
+                  frame->fp() +
+                  WasmToJSWrapperConstants::kSecondaryStackLimitOffset);
+              stack_guard()->SetStackLimitForStackSwitching(
+                  secondary_stack_limit);
+            }
+          }
+        }
+#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
 #endif  // defined(DEBUG) && V8_ENABLE_WEBASSEMBLY
 
         // The code might be a dynamically generated stub or a turbofanned
