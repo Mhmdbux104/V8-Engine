@@ -83,11 +83,19 @@ void JSArrayBuffer::Attach(std::shared_ptr<BackingStore> backing_store) {
     // Wasm memory always needs a backing store; this is guaranteed by reserving
     // at least one page for the BackingStore (so {IsEmpty()} is always false).
     CHECK(!backing_store->is_wasm_memory());
-    set_backing_store(isolate, EmptyBackingStoreBuffer());
+    // Empty backing stores can be backed by a null pointer or an externally
+    // provided pointer: Either is acceptable.
   } else {
+    // Non-empty backing stores must start at a non-null pointer.
     DCHECK_NE(nullptr, backing_store->buffer_start());
-    set_backing_store(isolate, backing_store->buffer_start());
   }
+
+  // Whether the backing store is empty or not, its start pointer is stored
+  // in the ArrayBuffer. This ensures that `ArrayBuffer::Data()` method always
+  // gets the true backing store pointer, even when an empty buffer is backed by
+  // an external pointer. (This is used to pass opaque pointers through
+  // JavaScript as ArrayBuffers.)
+  set_backing_store(isolate, backing_store->buffer_start());
 
   // GSABs need to read their byte_length from the BackingStore. Maintain the
   // invariant that their byte_length field is always 0.
