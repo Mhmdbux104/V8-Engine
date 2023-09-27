@@ -34,6 +34,29 @@
       "parentUuid": "191d02ff_87a9c87f",
       "revId": "1a85a6688884a3beb9d2abf7d40e75b5c29d9d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e555dd_7d0f666b",
+        "filename": "src/heap/page.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-27T17:36:19Z",
+      "side": 0,
+      "message": "Bitmap `SetRange` may be unused now? (not sure about `ClearRange`?)",
+      "range": {
+        "startLine": 157,
+        "startChar": 20,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "1a85a6688884a3beb9d2abf7d40e75b5c29d9d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
