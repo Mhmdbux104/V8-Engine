@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac688f0_04bde4cd",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-27T13:39:29Z",
+      "side": 1,
+      "message": "Isn\u0027t this overly complicated? Alignment can be either 1 or 2. In both cases `/alignment) * alignment` is not necessary.",
+      "revId": "88de791ea7d6d125f7082b131b76a8062104ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a19337d_d153ff06",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-27T13:39:29Z",
+      "side": 1,
+      "message": "I pushed $rax here because I thought the resulting code may be smaller. Do you think that was an unnecessary optimization?\n\nWith 3 pushes now we could consider just decrementing $rsp.",
+      "revId": "88de791ea7d6d125f7082b131b76a8062104ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
