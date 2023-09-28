@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2c2d74_eb487ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-09-28T12:21:37Z",
+      "side": 1,
+      "message": "Hey, Joyee, this new patch is ready to be reviewed, would you please help to take a look? 😊",
+      "revId": "9235b06c46564f5740143b40fa7c50166e05aa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
