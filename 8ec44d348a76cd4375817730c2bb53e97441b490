@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b54006d_7388b2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-28T13:35:30Z",
+      "side": 1,
+      "message": "Clemens, PTAL -- I\u0027ve tried to preserve the existing `inline` behaviour around debugger visibility.",
+      "revId": "8ec44d348a76cd4375817730c2bb53e97441b490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
