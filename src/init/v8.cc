@@ -257,7 +257,7 @@ void V8::Initialize() {
   GetProcessWideSandbox()->Initialize(GetPlatformVirtualAddressSpace());
   CHECK_EQ(kSandboxSize, GetProcessWideSandbox()->size());
 
-#if defined(V8_CODE_POINTER_SANDBOXING)
+#if defined(V8_ENABLE_SANDBOX)
   GetProcessWideCodePointerTable()->Initialize();
 #endif
 #endif
