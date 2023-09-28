@@ -33,6 +33,24 @@
       "message": "Before we move around more things: Can you clarify the final relationship between\n- LAB\n- Space\n- Allocator\n\nInitially we said we want this to look like Oilpan\u0027s `ObjectAllocator` which will not work anymore because V8 has \u003e1 LAB\u0027s per Space (and this CL already removes the getters for LAB from space).\n\nWithout thinking this through to the end, how about:\n- LABs are owned by their allocators\n- Spaces have shortcuts to their main allocator (optional?)\n- How do spaces deal with other non-main thread LABs in things like `Space::size()`?",
       "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e622a2cf_c654e036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-28T14:16:35Z",
+      "side": 1,
+      "message": "Sure.\n\n1) MainAllocator and ConcurrentAllocator implement the LAB. MainAllocator for the main thread and ConcurrentAllocator for the background thread.\n\nSo each MainAllocator and/or ConcurrentAllocator instance is exactly one thread-local LAB. And each LAB is specific to a space. So there will be a LAB (\u003dallocator instance) for e.g. new space, old space, etc.\n\nMainAllocator and ConcurrentAllocator should implement both fast and slow path (MainAllocator only implements the fast path so far but I am working on the slow path atm).\n\n2) HeapAllocator is already used for all main thread allocations. As soon as we move the MainAllocators out of the space, HeapAllocator will own all those allocator instances.\n\nThe same is true for LocalHeaps. ConcurrentAllocators are currently already owned by the LocalHeap. I think it would be nice to have a LocalHeapAllocator instance for each LocalHeap which owns all ConcurrentAllocator instances for this particular thread.\n\nSo it will look like this:\n\nHeap \u003c--- 1:1 ----\u003e HeapAllocator --- 1:n --\u003e MainAllocator 1\n                                              MainAllocator 2\n                                              ...\n                                              MainAllocator n\n\nLocalHeap \u003c--- 1:1 ----\u003e LocalHeapAllocator --- 1:n --\u003e ConcurrentAllocator 1\n                                                        ConcurrentAllocator 2\n                                                        ...\n                                                        ConcurrentAllocator n\n\n3) The goal is to unify MainAllocator and ConcurrentAllocator eventually, maybe in a class called ObjectAllocator (I don\u0027t care too much about the name). But I don\u0027t have any plans to unify HeapAllocator and LocalHeapAllocator so far. But if it just falls out at the end, we could do that as well.\n\n------------------------------------------------------------\n\n\"LABs are owned by their allocators\"\nThat\u0027s exactly the MainAllocator/ConcurrentAllocator design, the allocator instance is the LAB.\n\n\"Spaces have shortcuts to their main allocator (optional?)\"\nIMHO spaces shouldn\u0027t know about LABs on them at all. They already don\u0027t know about background thread LABs. Spaces couldn\u0027t even do much with those LABs, because it couldn\u0027t even touch them without enforcing a safepoint. Without the safepoint we would have data races on the top pointer.\n\n\"How do spaces deal with other non-main thread LABs\"\nSpaces don\u0027t know about their background LABs at all, so `Space::Size()` can\u0027t incorporate them already. BUT AFAIK we already don\u0027t even do that for main thread LABs. We only do that for new space (to be clear I mean that we deduct `limit-top` from the space size) but even for new space I really doubt that this is actually necessary. Apart from new space all LABs simply count as allocated. Including the main thread ones.",
+      "parentUuid": "0968710b_3077c027",
+      "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
