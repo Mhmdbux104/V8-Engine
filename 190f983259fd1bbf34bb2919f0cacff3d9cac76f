@@ -16,6 +16,69 @@
       "message": "Thanks, PTAnotherL :)",
       "revId": "190f983259fd1bbf34bb2919f0cacff3d9cac76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0110fc_21f0a64a",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-09-28T08:33:17Z",
+      "side": 1,
+      "message": "Maybe add a comment here and at the other `DCHECK`s saying that an `OpIndex` from the wrong graph was used. Maybe also hint at `MapToNewGraph`?",
+      "revId": "190f983259fd1bbf34bb2919f0cacff3d9cac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6403aec6_6e678cb4",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-09-28T08:33:17Z",
+      "side": 1,
+      "message": "How about writing this as `~uint32_t{1}` to avoid any confusion of what this calculates?",
+      "range": {
+        "startLine": 120,
+        "startChar": 52,
+        "endLine": 120,
+        "endChar": 54
+      },
+      "revId": "190f983259fd1bbf34bb2919f0cacff3d9cac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed69251a_ec92464e",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-09-28T08:33:17Z",
+      "side": 1,
+      "message": "bit collision?",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 52
+      },
+      "revId": "190f983259fd1bbf34bb2919f0cacff3d9cac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
