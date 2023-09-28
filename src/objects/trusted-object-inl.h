@@ -20,6 +20,22 @@ OBJECT_CONSTRUCTORS_IMPL(TrustedObject, HeapObject)
 CAST_ACCESSOR(ExposedTrustedObject)
 OBJECT_CONSTRUCTORS_IMPL(ExposedTrustedObject, TrustedObject)
 
+void ExposedTrustedObject::init_self_indirect_pointer(LocalIsolate* isolate) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // TODO maybe we need to inline this implementation here, make this function
+  // take an IndirectPointerTable*, and get that from a LocalIsolate as well...
+  InitSelfIndirectPointerField(kSelfIndirectPointerOffset, isolate);
+#endif
+}
+
+IndirectPointerHandle ExposedTrustedObject::self_indirect_pointer() const {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  return ReadField<IndirectPointerHandle>(kSelfIndirectPointerOffset);
+#else
+  UNREACHABLE();
+#endif
+}
+
 }  // namespace internal
 }  // namespace v8
 
