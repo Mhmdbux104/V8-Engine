@@ -57,6 +57,30 @@
       },
       "revId": "1a85a6688884a3beb9d2abf7d40e75b5c29d9d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238fc49e_2813027f",
+        "filename": "src/heap/page.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-28T08:16:52Z",
+      "side": 0,
+      "message": "`ClearRange()` is still used on evacuation. However, `SetRange()` is used only for tests, so I renamed it to `SetRangeForTesting()` (not sure we want to remove it from the tests).",
+      "parentUuid": "d4e555dd_7d0f666b",
+      "range": {
+        "startLine": 157,
+        "startChar": 20,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "1a85a6688884a3beb9d2abf7d40e75b5c29d9d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
