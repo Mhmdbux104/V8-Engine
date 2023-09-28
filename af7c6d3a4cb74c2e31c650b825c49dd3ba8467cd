@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1346ff_5e6c9c70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-28T09:06:31Z",
+      "side": 1,
+      "message": "WDYT?\nWe now allow slots to transition to and from the kNullExternalPointerHandle, but not to any other handle. This should work for JSArrayBuffers since, IIUC, they cannot be re-attached.\n\nWe could also allow double-initialization (by essentially turning these DCHECKs into an if: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.cc;l\u003d208;drc\u003d150d8c7e45daeef094be8ec8852e3486eed8f59d), but I really like the simplicity of these dchecks to ensure optimal behavior of the algorithm. And I think double-initialization of slots is always a bug since it\u0027ll lead to stale pointer table entries.",
+      "revId": "af7c6d3a4cb74c2e31c650b825c49dd3ba8467cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
