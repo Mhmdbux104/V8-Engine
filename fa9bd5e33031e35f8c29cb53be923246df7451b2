@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ed8583_16c43e56",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T14:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6770e293_1bd9068d",
+      "range": {
+        "startLine": 439,
+        "startChar": 19,
+        "endLine": 440,
+        "endChar": 67
+      },
+      "revId": "fa9bd5e33031e35f8c29cb53be923246df7451b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f590fc7_bcae4efa",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-28T13:59:24Z",
       "side": 1,
       "message": "How about using `BelongsToThisGraph` for the input- and output graph?",
+      "range": {
+        "startLine": 1291,
+        "startChar": 19,
+        "endLine": 1291,
+        "endChar": 77
+      },
+      "revId": "fa9bd5e33031e35f8c29cb53be923246df7451b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b30ecac_ae34600b",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T14:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f590fc7_bcae4efa",
       "range": {
         "startLine": 1291,
         "startChar": 19,
