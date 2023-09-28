@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e09dc66_c7ee2d51",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T07:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ff4ee1_65a5e655",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 6
+      },
+      "revId": "aa092a282a0920f6cf7b0de4c986d8a4e3f64ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3653379_53306290",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-27T16:44:12Z",
       "side": 1,
       "message": "This implication sounds strange. How about renaming `LooksValid()` to `CheckInvariants()` or something similar and moving the implication inside.",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "aa092a282a0920f6cf7b0de4c986d8a4e3f64ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e20e9c3_30adad29",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T07:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3653379_53306290",
       "range": {
         "startLine": 64,
         "startChar": 19,
