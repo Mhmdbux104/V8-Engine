@@ -159,7 +159,7 @@ void HeapInternalsBase::SimulateFullSpace(
   CHECK(!v8_flags.stress_concurrent_allocation);
   space->heap()->EnsureSweepingCompleted(
       Heap::SweepingForcedFinalizationMode::kV8Only);
-  space->FreeLinearAllocationArea();
+  space->heap()->allocator()->new_space_allocator()->FreeLinearAllocationArea();
   if (v8_flags.minor_ms) {
     while (space->AddFreshPage()) {}
     for (Page* page : *space) {
@@ -265,7 +265,6 @@ void FillCurrenPagedSpacePage(v8::internal::NewSpace* space,
   Page* page = Page::FromAllocationAreaAddress(space->top());
   space->heap()->EnsureSweepingCompleted(
       Heap::SweepingForcedFinalizationMode::kV8Only);
-  space->FreeLinearAllocationArea();
   FillPageInPagedSpace(page, out_handles);
 }
 
@@ -275,6 +274,7 @@ void HeapInternalsBase::FillCurrentPage(
     v8::internal::NewSpace* space,
     std::vector<Handle<FixedArray>>* out_handles) {
   PauseAllocationObserversScope pause_observers(space->heap());
+  space->heap()->allocator()->new_space_allocator()->FreeLinearAllocationArea();
   if (v8_flags.minor_ms)
     FillCurrenPagedSpacePage(space, out_handles);
   else
