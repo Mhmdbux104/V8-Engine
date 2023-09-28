@@ -4410,10 +4410,10 @@ void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
   Ret();
 }
 
-void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
-                             const LiftoffRegister* rets, ValueKind return_kind,
-                             ValueKind out_argument_kind, int stack_bytes,
-                             ExternalReference ext_ref) {
+void LiftoffAssembler::CallCWithStackBuffer(
+    const std::initializer_list<VarState> args, const LiftoffRegister* rets,
+    ValueKind return_kind, ValueKind out_argument_kind, int stack_bytes,
+    ExternalReference ext_ref) {
   // Arguments are passed by pushing them all to the stack and then passing
   // a pointer to them.
   DCHECK(IsAligned(stack_bytes, kSystemPointerSize));
@@ -4471,6 +4471,29 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
     liftoff::Load(this, *result_reg, MemOperand{sp}, out_argument_kind);
   }
   add(sp, sp, Operand(stack_bytes));
+}
+
+void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
+                             ExternalReference ext_ref) {
+  constexpr Register kArgRegs[] = {arg_reg_1, arg_reg_2, arg_reg_3, arg_reg_4};
+  DCHECK_LE(args.size(), arraysize(kArgRegs));
+  const Register* next_arg_reg = kArgRegs;
+  for (const VarState& arg : args) {
+    if (arg.is_reg()) {
+      DCHECK_EQ(kGpReg, arg.reg_class());
+      if (arg.gp_reg() != *next_arg_reg) {
+        Move(*next_arg_reg, arg.gp_reg(), arg.kind());
+      }
+    } else {
+      LoadToFixedRegister(arg, LiftoffRegister{*next_arg_reg});
+    }
+    ++next_arg_reg;
+  }
+
+  // Now call the C function.
+  int num_args = static_cast<int>(args.size());
+  PrepareCallCFunction(num_args);
+  CallCFunction(ext_ref, num_args);
 }
 
 void LiftoffAssembler::CallNativeWasmCode(Address addr) {

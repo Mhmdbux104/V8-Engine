@@ -200,6 +200,7 @@ class FutexEmulation : public AllStatic {
   // the number of woken waiters.
   V8_EXPORT_PRIVATE static int Wake(Tagged<JSArrayBuffer> array_buffer,
                                     size_t addr, uint32_t num_waiters_to_wake);
+  static int Wake(void* addr, uint32_t num_waiters_to_wake);
 
   // Called before |isolate| dies. Removes async waiters owned by |isolate|.
   static void IsolateDeinit(Isolate* isolate);

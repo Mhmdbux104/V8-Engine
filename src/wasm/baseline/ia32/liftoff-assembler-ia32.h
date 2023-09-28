@@ -4729,10 +4729,10 @@ void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
   ret(static_cast<int>(num_stack_slots * kSystemPointerSize));
 }
 
-void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
-                             const LiftoffRegister* rets, ValueKind return_kind,
-                             ValueKind out_argument_kind, int stack_bytes,
-                             ExternalReference ext_ref) {
+void LiftoffAssembler::CallCWithStackBuffer(
+    const std::initializer_list<VarState> args, const LiftoffRegister* rets,
+    ValueKind return_kind, ValueKind out_argument_kind, int stack_bytes,
+    ExternalReference ext_ref) {
   AllocateStackSpace(stack_bytes);
 
   int arg_offset = 0;
@@ -4788,6 +4788,42 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
   }
 
   add(esp, Immediate(stack_bytes));
+}
+
+void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
+                             ExternalReference ext_ref) {
+  RegList arg_regs;
+  for (const VarState arg : args) {
+    if (arg.is_reg()) arg_regs.set(arg.gp_reg());
+  }
+
+  RegList usable_regs = kLiftoffAssemblerGpCacheRegs - arg_regs;
+  Register scratch = usable_regs.first();
+  int num_args = static_cast<int>(args.size());
+  PrepareCallCFunction(num_args, scratch);
+
+  // Ia32 does passes all arguments via the stack. Store them now in the stack
+  // space allocated by {PrepareCallCFunction}.
+  int arg_offset = 0;
+  for (const VarState& arg : args) {
+    Operand dst{esp, arg_offset};
+    if (arg.is_reg()) {
+      DCHECK(arg.is_gp_reg());
+      mov(dst, arg.gp_reg());
+    } else if (arg.is_const()) {
+      DCHECK_EQ(kI32, arg.kind());
+      mov(dst, Immediate(arg.i32_const()));
+    } else {
+      DCHECK(arg.is_stack());
+      DCHECK_EQ(kSystemPointerSize, value_kind_size(arg.kind()));
+      mov(scratch, liftoff::GetStackSlot(arg.offset()));
+      mov(dst, scratch);
+    }
+    arg_offset += kSystemPointerSize;
+  }
+
+  // Now call the C function.
+  CallCFunction(ext_ref, num_args);
 }
 
 void LiftoffAssembler::CallNativeWasmCode(Address addr) {
