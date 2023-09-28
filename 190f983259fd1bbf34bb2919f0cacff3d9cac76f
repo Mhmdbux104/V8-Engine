@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fffa857_79aed712",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0110fc_21f0a64a",
+      "revId": "190f983259fd1bbf34bb2919f0cacff3d9cac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6403aec6_6e678cb4",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be2fc18_62e05947",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:28:45Z",
+      "side": 1,
+      "message": "It\u0027s now ~kGenerationMask",
+      "parentUuid": "6403aec6_6e678cb4",
+      "range": {
+        "startLine": 120,
+        "startChar": 52,
+        "endLine": 120,
+        "endChar": 54
+      },
+      "revId": "190f983259fd1bbf34bb2919f0cacff3d9cac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed69251a_ec92464e",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-09-28T08:33:17Z",
       "side": 1,
       "message": "bit collision?",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 52
+      },
+      "revId": "190f983259fd1bbf34bb2919f0cacff3d9cac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0701e245_29a47d35",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed69251a_ec92464e",
       "range": {
         "startLine": 126,
         "startChar": 2,
