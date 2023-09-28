@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0968710b_3077c027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-28T13:20:19Z",
+      "side": 1,
+      "message": "Before we move around more things: Can you clarify the final relationship between\n- LAB\n- Space\n- Allocator\n\nInitially we said we want this to look like Oilpan\u0027s `ObjectAllocator` which will not work anymore because V8 has \u003e1 LAB\u0027s per Space (and this CL already removes the getters for LAB from space).\n\nWithout thinking this through to the end, how about:\n- LABs are owned by their allocators\n- Spaces have shortcuts to their main allocator (optional?)\n- How do spaces deal with other non-main thread LABs in things like `Space::size()`?",
+      "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
