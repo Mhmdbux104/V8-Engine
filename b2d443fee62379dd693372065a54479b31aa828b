@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "779dc647_7fb38ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:35:53Z",
+      "side": 1,
+      "message": "Overall looks good. Tobias is a bit worried that this might a bunch of crashes where we would introduce valid HeapConstant(the_hole), but 1) it looks like the current test base is happy with this change, and 2) thanks for the fuzzers, we should be able to quickly see if that works or not. If it does indeed cause crashes, then I guess we\u0027ll have to manually go over each -\u003eHeapConstant/-\u003eConstant in the compiler and decide one by one whether the_hole should be allowed or not...",
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedb4f0e_562a7a15",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:35:53Z",
+      "side": 1,
+      "message": "This pattern is a bit sad. What about having `HeapConstantNoHole`, `HeapConstantMaybeHole`, and `HeapConstantHole`? Here, this would be `HeapConstantMaybeHole`. And you\u0027d have to replace all occurrences of `HeapConstant` to become `HeapConstantMaybeHole`. It\u0027s a bit of work, but I think that it would make the code clearer.",
+      "range": {
+        "startLine": 754,
+        "startChar": 6,
+        "endLine": 758,
+        "endChar": 7
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63dec62_c002415b",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:35:53Z",
+      "side": 1,
+      "message": "Same thing, having `ConstantMaybeHole` / `ConstantNoHole` / `ConstantHole` would be nicer.",
+      "range": {
+        "startLine": 1898,
+        "startChar": 8,
+        "endLine": 1902,
+        "endChar": 9
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e63d90_599f13a3",
@@ -14,6 +77,30 @@
       "writtenOn": "2023-09-26T10:44:21Z",
       "side": 1,
       "message": "It seems like we are not allowed to dereference value here.\nIs there another way to make sure that we do not have TheHole here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffca7a0_5fffc880",
+        "filename": "src/compiler/js-graph.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:35:53Z",
+      "side": 1,
+      "message": "I think that a slower (but working) alternative would be `CHECK(value.equals(isolate()-\u003eroot_handle(RootIndex::kTheHoleValue))`. You should ask Dominik about this though, since he knows more about it.",
+      "parentUuid": "04e63d90_599f13a3",
       "range": {
         "startLine": 102,
         "startChar": 2,
