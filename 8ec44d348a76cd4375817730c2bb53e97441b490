@@ -16,6 +16,46 @@
       "message": "Clemens, PTAL -- I\u0027ve tried to preserve the existing `inline` behaviour around debugger visibility.",
       "revId": "8ec44d348a76cd4375817730c2bb53e97441b490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4801e32_49074962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-28T13:51:26Z",
+      "side": 1,
+      "message": "Nice, LGTM. More faster is more better.\n\nOne proposal to make this a bit simpler, but maybe this does not work for some reason, then ignore it.",
+      "revId": "8ec44d348a76cd4375817730c2bb53e97441b490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bd7789_095616ab",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-09-28T13:51:26Z",
+      "side": 1,
+      "message": "Does this actually need the new templates introduced above, or couldn\u0027t you write this as\n\n    if constexpr (constexpr auto unique_map \u003d UniqueMapOfInstanceType(forinstancetype)) {\n      return CheckInstanceMap(*unique_map, map_object);\n    }\n\n(and similarly for the other cases below)",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 7
+      },
+      "revId": "8ec44d348a76cd4375817730c2bb53e97441b490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
