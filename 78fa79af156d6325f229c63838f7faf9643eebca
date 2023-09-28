@@ -86,6 +86,24 @@
       "message": "lgtm",
       "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37429323_5c51b9bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-28T15:18:04Z",
+      "side": 1,
+      "message": "So far I haven\u0027t seen anything that convinced me otherwise. Most usages of `allocator_` left are part of the slow allocation path and will move to MainAllocator eventually. Maybe usages like `ShrinkImmortalImmovablePages()` are more tricky but we can always just pass in a `MainAllocator*` for that. But I don\u0027t see any need to store this as a field.",
+      "parentUuid": "2dbf9fe2_e3cf381c",
+      "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
