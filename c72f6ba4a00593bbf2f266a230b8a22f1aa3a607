@@ -110,6 +110,30 @@
       },
       "revId": "c72f6ba4a00593bbf2f266a230b8a22f1aa3a607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f87092_426a5c93",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-09-28T16:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e108bbd4_0621db75",
+      "range": {
+        "startLine": 539,
+        "startChar": 44,
+        "endLine": 539,
+        "endChar": 62
+      },
+      "revId": "c72f6ba4a00593bbf2f266a230b8a22f1aa3a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
