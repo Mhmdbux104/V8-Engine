@@ -51,6 +51,41 @@
       "parentUuid": "0968710b_3077c027",
       "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbf9fe2_e3cf381c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-28T14:41:56Z",
+      "side": 1,
+      "message": "\u003e Sure.\n\u003e \n\u003e 1) MainAllocator and ConcurrentAllocator implement the LAB. MainAllocator for the main thread and ConcurrentAllocator for the background thread.\n\u003e \n\u003e So each MainAllocator and/or ConcurrentAllocator instance is exactly one thread-local LAB. And each LAB is specific to a space. So there will be a LAB (\u003dallocator instance) for e.g. new space, old space, etc.\n\u003e \n\u003e MainAllocator and ConcurrentAllocator should implement both fast and slow path (MainAllocator only implements the fast path so far but I am working on the slow path atm).\n\u003e \n\u003e 2) HeapAllocator is already used for all main thread allocations. As soon as we move the MainAllocators out of the space, HeapAllocator will own all those allocator instances.\n\u003e \n\u003e The same is true for LocalHeaps. ConcurrentAllocators are currently already owned by the LocalHeap. I think it would be nice to have a LocalHeapAllocator instance for each LocalHeap which owns all ConcurrentAllocator instances for this particular thread.\n\u003e \n\u003e So it will look like this:\n\u003e \n\u003e Heap \u003c--- 1:1 ----\u003e HeapAllocator --- 1:n --\u003e MainAllocator 1\n\u003e                                               MainAllocator 2\n\u003e                                               ...\n\u003e                                               MainAllocator n\n\u003e \n\u003e LocalHeap \u003c--- 1:1 ----\u003e LocalHeapAllocator --- 1:n --\u003e ConcurrentAllocator 1\n\u003e                                                         ConcurrentAllocator 2\n\u003e                                                         ...\n\u003e                                                         ConcurrentAllocator n\n\u003e \n\nSG!\n\n\u003e 3) The goal is to unify MainAllocator and ConcurrentAllocator eventually, maybe in a class called ObjectAllocator (I don\u0027t care too much about the name). But I don\u0027t have any plans to unify HeapAllocator and LocalHeapAllocator so far. But if it just falls out at the end, we could do that as well.\n\u003e \n\u003e ------------------------------------------------------------\n\u003e \n\u003e \"LABs are owned by their allocators\"\n\u003e That\u0027s exactly the MainAllocator/ConcurrentAllocator design, the allocator instance is the LAB.\n\u003e \n\u003e \"Spaces have shortcuts to their main allocator (optional?)\"\n\u003e IMHO spaces shouldn\u0027t know about LABs on them at all. They already don\u0027t know about background thread LABs. Spaces couldn\u0027t even do much with those LABs, because it couldn\u0027t even touch them without enforcing a safepoint. Without the safepoint we would have data races on the top pointer.\n\u003e \n\u003e \"How do spaces deal with other non-main thread LABs\"\n\u003e Spaces don\u0027t know about their background LABs at all, so `Space::Size()` can\u0027t incorporate them already. BUT AFAIK we already don\u0027t even do that for main thread LABs. We only do that for new space (to be clear I mean that we deduct `limit-top` from the space size) but even for new space I really doubt that this is actually necessary. Apart from new space all LABs simply count as allocated. Including the main thread ones.\n\nCan we really remove all the uses of LABs? I think that would be ideal but is that realistic?",
+      "parentUuid": "e622a2cf_c654e036",
+      "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e12e5b6_93b9cc89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-28T14:41:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "78fa79af156d6325f229c63838f7faf9643eebca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
