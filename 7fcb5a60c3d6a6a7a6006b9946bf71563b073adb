@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669b8141_5297f82d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-09-28T12:32:43Z",
+      "side": 1,
+      "message": "Hi Lutz. This CL fix a bug in loong64 and mips64 port that introduced in 11.7 version, which caused the debug build basically unusable. So I wish to merge it to 11.7 and 11.8 branches. PTAL, thanks!",
+      "revId": "7fcb5a60c3d6a6a7a6006b9946bf71563b073adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
