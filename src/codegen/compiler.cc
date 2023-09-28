@@ -511,11 +511,7 @@ void OptimizedCompilationJob::RegisterWeakObjectsInOptimizedCode(
       }
     }
   }
-  for (Handle<Map> map : maps) {
-    // TODO(choongwoo.han): Batch this to avoid calling WeakArrayList::AddToEnd
-    // for each call.
-    isolate->heap()->AddRetainedMap(context, map);
-  }
+  isolate->heap()->AddRetainedMaps(context, maps);
   code->set_can_have_weak_objects(true);
 }
 
