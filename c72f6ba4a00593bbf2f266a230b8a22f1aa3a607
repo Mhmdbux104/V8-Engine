@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b92810_ce97a715",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-09-28T16:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1da90ac_72e3b2e8",
+      "range": {
+        "startLine": 529,
+        "startChar": 49,
+        "endLine": 529,
+        "endChar": 57
+      },
+      "revId": "c72f6ba4a00593bbf2f266a230b8a22f1aa3a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeef5471_234ae2d0",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-11T17:07:41Z",
       "side": 1,
       "message": "Does `UCOL_NON_IGNORABLE` mean \"use what the data says for the particular locale\"?",
+      "range": {
+        "startLine": 539,
+        "startChar": 44,
+        "endLine": 539,
+        "endChar": 62
+      },
+      "revId": "c72f6ba4a00593bbf2f266a230b8a22f1aa3a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e108bbd4_0621db75",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-09-28T16:08:15Z",
+      "side": 1,
+      "message": "no, per https://unicode-org.github.io/icu-docs/apidoc/dev/icu4c/ucol_8h.html#acc801048729e684bcabed328be85f77aac90c0ea41c9c79eeb0054060b4f598dd\n\nit said\n\"\nUCOL_NON_IGNORABLE \t\nValid for UCOL_ALTERNATE_HANDLING.\n\nAlternate handling will be non ignorable\n\"\n\nso UCOL_NON_IGNORABLE means NOT to \"ignore_punctuation\"\nvs \"UCOL_SHIFTED \u003d Alternate handling will be shifted\" \n\nSee the rows of \"ka|noignore\" and \"ka|shifted\" in https://unicode.org/reports/tr35/tr35-collation.html#Collation_Settings\n\nThe fix basically say if the user set the ignorePunctuation (because if (found_ignore_punctuation.FromJust())  is true if the option bag has \"ignorePunctuation\", and will be false if the option bag has no such data), we will use the true or false to set the Collator, but if the user does not set that in the option bag, we will not change the icu collator. \n\nPrior to this fix, we (landed in #1 2018-08-08 by gsathya@chromium.org ) have a misunderstanding of the definition of \"default\" (see the issue I raised in https://unicode-org.atlassian.net/browse/ICU-22489 ). \n\nThe code default that setting to UCOL_NON_IGNORABLE but after the factory method load the locale data from the resource, the return object by the ICU factory method is not always default to  UCOL_NON_IGNORABLE because the factory method tweak the value based on the locale data before it return. Unfortunately since only Thai resource has this different setting, it work most of the time except in Thai locale and delay the discovery of this issue.",
+      "parentUuid": "eeef5471_234ae2d0",
       "range": {
         "startLine": 539,
         "startChar": 44,
