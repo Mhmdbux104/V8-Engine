@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "34cb7a40b7fc9ad9d2c22023fef30ef2f9877447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe441f6_6913dd0e",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-28T14:45:18Z",
+      "side": 1,
+      "message": "This is only needed for LAB manipulation?\n\nCan we avoid introducing the extended LAB getters if you also move those right away?",
+      "range": {
+        "startLine": 407,
+        "startChar": 5,
+        "endLine": 407,
+        "endChar": 34
+      },
+      "revId": "34cb7a40b7fc9ad9d2c22023fef30ef2f9877447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
