@@ -62,6 +62,11 @@ class BodyDescriptorBase {
                                           IndirectPointerMode mode,
                                           IndirectPointerTag tag);
 
+  template <typename ObjectVisitor>
+  static void IterateSelfIndirectPointer(Tagged<HeapObject> obj,
+                                         IndirectPointerTag tag,
+                                         ObjectVisitor* v);
+
  protected:
   // Returns true for all header and embedder fields.
   static inline bool IsValidEmbedderJSObjectSlotImpl(Tagged<Map> map,
