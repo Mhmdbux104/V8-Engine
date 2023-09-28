@@ -56,6 +56,30 @@
       },
       "revId": "8ec44d348a76cd4375817730c2bb53e97441b490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12166bcd_ac7a9cea",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-28T13:52:50Z",
+      "side": 1,
+      "message": "I tried this, but clang still emitted calls to `base::Optional::operator*` 😞.",
+      "parentUuid": "b1bd7789_095616ab",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 7
+      },
+      "revId": "8ec44d348a76cd4375817730c2bb53e97441b490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
