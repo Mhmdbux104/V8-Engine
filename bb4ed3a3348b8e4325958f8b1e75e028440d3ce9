@@ -16,6 +16,23 @@
       "message": "It seems that I reverted it by mistake. Sorry for any inconvenience. You can submit it with no modification.",
       "revId": "bb4ed3a3348b8e4325958f8b1e75e028440d3ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a4bbb7_80ed4204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-09-28T20:13:47Z",
+      "side": 1,
+      "message": "rubberstamp LGTM",
+      "revId": "bb4ed3a3348b8e4325958f8b1e75e028440d3ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
