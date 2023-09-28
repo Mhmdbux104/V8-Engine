@@ -16,6 +16,24 @@
       "message": "Why are we storing this field in IsolateSafepoint? IsolateSafepoint implements the safepoint mechanism and tracks LocalHeaps but doesn\u0027t know about LABs at all. Wouldn\u0027t this field fit better into the Heap class?",
       "revId": "558a21fdbac5436c3cfbe9f62d314d1cd56a5728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a2b1a8_24bae941",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-28T10:37:15Z",
+      "side": 1,
+      "message": "I questioned this myself. I put it into the IsolateSafepoint initially, but I agree that it should rather belong to `Heap`.",
+      "parentUuid": "424b880b_602cc1a7",
+      "revId": "558a21fdbac5436c3cfbe9f62d314d1cd56a5728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

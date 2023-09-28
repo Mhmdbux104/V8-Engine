@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bfea21_9867f36d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-28T10:37:15Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "74466a890cf597b1f93f1303cdc42ae1154d3c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788af8f6_4f8c5275",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-09-28T09:20:59Z",
       "side": 1,
       "message": "I am not sure that we can infer from `top \u003d\u003d limit` that this is indeed a large object. So for example `AdvanceTop()` explicitly allows to move the top pointer to be less or equal to the limit. In such a scenario we might identify an object directly allocated after a LAB at some point as \"in construction\" as well. While this is fine for concurrent marking, we also use this mechanism for IsPendingAllocation already where it may cause trouble. However, this shouldn\u0027t be an issue because IsPendingAllocation currently directly checks the space and doesn\u0027t use the snapshot mechanism. But that may change as well.\n\nWdyt about adding a TODO or comment here?",
+      "revId": "74466a890cf597b1f93f1303cdc42ae1154d3c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388a06ac_2ad0019e",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-09-28T10:37:15Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! As discussed offline, we will need to differentiate labs vs objects in the backend. I\u0027ll add a TODO for now.",
+      "parentUuid": "788af8f6_4f8c5275",
       "revId": "74466a890cf597b1f93f1303cdc42ae1154d3c88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
