@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9acdaba3_05237022",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-28T12:36:37Z",
+      "side": 1,
+      "message": "Actually, small mistake: you\u0027d replace all occurrences of `HeapConstant` by `HeapConstantNoHole` to keep the behavior of your CL.",
+      "parentUuid": "eedb4f0e_562a7a15",
+      "range": {
+        "startLine": 754,
+        "startChar": 6,
+        "endLine": 758,
+        "endChar": 7
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f63dec62_c002415b",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 1
