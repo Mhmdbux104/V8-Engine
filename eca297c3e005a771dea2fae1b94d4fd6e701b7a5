@@ -231,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7488ee2e_e891ae7b",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-28T09:20:59Z",
+      "side": 1,
+      "message": "In any case, I think it would be nice to document our choice of memory ordering here.\n\nI think we should either use relaxed or seqcst for bumping/loading the version counter. We shouldn\u0027t need acquire/release because we do not publish any data here, this is done by the mutex. I still believe we should go for seqcst to get the total order on loads/stores of the version counter though.",
+      "parentUuid": "80e160e7_b2121853",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb584d1e_edef3807",
         "filename": "src/heap/linear-allocation-area.h",
         "patchSetId": 16
@@ -260,6 +278,24 @@
       "side": 1,
       "message": "I had this idea, but I thought that it supporting a deque would introduce more complexity (+ having another explicit method for all labs invalidation). I\u0027d honestly reevalute this if having the limit turns out to be an issue.",
       "parentUuid": "eb584d1e_edef3807",
+      "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ff03bc_15871075",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-28T09:20:59Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "31cf18c8_d7c8a82e",
       "revId": "eca297c3e005a771dea2fae1b94d4fd6e701b7a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
