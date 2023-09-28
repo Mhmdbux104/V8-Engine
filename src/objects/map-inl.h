@@ -264,11 +264,12 @@ Tagged<FixedArrayBase> Map::GetInitialElements() const {
   Tagged<FixedArrayBase> result;
   if (has_fast_elements() || has_fast_string_wrapper_elements() ||
       has_any_nonextensible_elements()) {
-    result = GetReadOnlyRoots().empty_fixed_array();
+    result = FixedArrayBase::cast(GetReadOnlyRoots().empty_fixed_array());
   } else if (has_typed_array_or_rab_gsab_typed_array_elements()) {
-    result = GetReadOnlyRoots().empty_byte_array();
+    result = FixedArrayBase::cast(GetReadOnlyRoots().empty_byte_array());
   } else if (has_dictionary_elements()) {
-    result = GetReadOnlyRoots().empty_slow_element_dictionary();
+    result = FixedArrayBase::cast(
+        GetReadOnlyRoots().empty_slow_element_dictionary());
   } else {
     UNREACHABLE();
   }

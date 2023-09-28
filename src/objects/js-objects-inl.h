@@ -136,8 +136,8 @@ bool JSObject::PrototypeHasNoElements(Isolate* isolate,
   Tagged<HeapObject> prototype = HeapObject::cast(object->map()->prototype());
   ReadOnlyRoots roots(isolate);
   Tagged<HeapObject> null = roots.null_value();
-  Tagged<FixedArrayBase> empty_fixed_array = roots.empty_fixed_array();
-  Tagged<FixedArrayBase> empty_slow_element_dictionary =
+  Tagged<HeapObject> empty_fixed_array = roots.empty_fixed_array();
+  Tagged<HeapObject> empty_slow_element_dictionary =
       roots.empty_slow_element_dictionary();
   while (prototype != null) {
     Tagged<Map> map = prototype->map();
@@ -224,7 +224,7 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
       mode = DONT_ALLOW_DOUBLE_ELEMENTS;
     }
     ObjectSlot objects =
-        Handle<FixedArray>::cast(elements)->GetFirstElementAddress();
+        Handle<FixedArray>::cast(elements)->RawFieldOfFirstElement();
     EnsureCanContainElements(object, objects, length, mode);
     return;
   }

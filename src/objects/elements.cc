@@ -488,7 +488,7 @@ void SortIndices(Isolate* isolate, Handle<FixedArray> indices,
 
   // Use AtomicSlot wrapper to ensure that std::sort uses atomic load and
   // store operations that are safe for concurrent marking.
-  AtomicSlot start(indices->GetFirstElementAddress());
+  AtomicSlot start(indices->RawFieldOfFirstElement());
   AtomicSlot end(start + sort_size);
   std::sort(start, end, [isolate](Tagged_t elementA, Tagged_t elementB) {
 #ifdef V8_COMPRESS_POINTERS
@@ -1573,7 +1573,7 @@ class DictionaryElementsAccessor
     Handle<NumberDictionary> dict(NumberDictionary::cast(obj->elements()),
                                   obj->GetIsolate());
     dict = NumberDictionary::DeleteEntry(obj->GetIsolate(), dict, entry);
-    obj->set_elements(*dict);
+    obj->set_elements(FixedArrayBase::cast(*dict));
   }
 
   static bool HasAccessorsImpl(Tagged<JSObject> holder,
@@ -1673,7 +1673,7 @@ class DictionaryElementsAccessor
     new_dictionary->UpdateMaxNumberKey(index, object);
     if (attributes != NONE) object->RequireSlowElements(*new_dictionary);
     if (dictionary.is_identical_to(new_dictionary)) return Just(true);
-    object->set_elements(*new_dictionary);
+    object->set_elements(FixedArrayBase::cast(*new_dictionary));
     return Just(true);
   }
 
@@ -1874,7 +1874,8 @@ class DictionaryElementsAccessor
         continue;
       }
 
-      PropertyDetails details = GetDetailsImpl(*dictionary, entry);
+      PropertyDetails details =
+          GetDetailsImpl(FixedArrayBase::cast(*dictionary), entry);
       switch (details.kind()) {
         case PropertyKind::kData: {
           Tagged<Object> element_k = dictionary->ValueAt(entry);
@@ -1945,8 +1946,8 @@ class DictionaryElementsAccessor
           dictionary->FindEntry(isolate, static_cast<uint32_t>(k));
       if (entry.is_not_found()) continue;
 
-      PropertyDetails details =
-          GetDetailsImpl(*dictionary, InternalIndex(entry));
+      PropertyDetails details = GetDetailsImpl(
+          FixedArrayBase::cast(*dictionary), InternalIndex(entry));
       switch (details.kind()) {
         case PropertyKind::kData: {
           Tagged<Object> element_k = dictionary->ValueAt(entry);
@@ -2165,8 +2166,9 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
     entry = InternalIndex(
         dictionary->FindEntry(object->GetIsolate(), entry.as_uint32()));
-    DictionaryElementsAccessor::ReconfigureImpl(object, dictionary, entry,
-                                                value, attributes);
+    DictionaryElementsAccessor::ReconfigureImpl(
+        object, Handle<FixedArrayBase>::cast(dictionary), entry, value,
+        attributes);
   }
 
   static Maybe<bool> AddImpl(Handle<JSObject> object, uint32_t index,
@@ -2272,9 +2274,9 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     if (IsSmiElementsKind(KindTraits::Kind)) {
       HandleScope scope(isolate);
       for (int i = 0; i < length_int; i++) {
-        DCHECK(IsSmi(*BackingStore::get(backing_store, i, isolate)) ||
-               (IsHoleyElementsKind(KindTraits::Kind) &&
-                backing_store->is_the_hole(isolate, i)));
+        Tagged<Object> element = FixedArray::cast(backing_store)->get(i);
+        DCHECK(IsSmi(element) || (IsHoleyElementsKind(KindTraits::Kind) &&
+                                  IsTheHole(element, isolate)));
       }
     } else if (KindTraits::Kind == PACKED_ELEMENTS ||
                KindTraits::Kind == PACKED_DOUBLE_ELEMENTS) {
@@ -2823,7 +2825,7 @@ class FastNonextensibleObjectElementsAccessor
     JSObject::MigrateToMap(isolate, array, new_map);
 
     if (!new_element_dictionary.is_null()) {
-      array->set_elements(*new_element_dictionary);
+      array->set_elements(FixedArrayBase::cast(*new_element_dictionary));
     }
 
     if (array->elements() !=
@@ -2921,7 +2923,7 @@ class FastSealedObjectElementsAccessor
     JSObject::MigrateToMap(isolate, array, new_map);
 
     if (!new_element_dictionary.is_null()) {
-      array->set_elements(*new_element_dictionary);
+      array->set_elements(FixedArrayBase::cast(*new_element_dictionary));
     }
 
     if (array->elements() !=
