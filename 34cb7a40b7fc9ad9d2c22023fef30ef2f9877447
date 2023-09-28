@@ -39,6 +39,30 @@
       },
       "revId": "34cb7a40b7fc9ad9d2c22023fef30ef2f9877447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9ebb56_6794922f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-09-28T15:06:58Z",
+      "side": 1,
+      "message": "There are more uses of extending the LAB here in paged-spaces.cc and new-spaces.cc. So I don\u0027t believe we can do that right away, but it shouldn\u0027t be far away. I would like to anyways land such a change as a separate CL, as I believe it deserves its own discussion.",
+      "parentUuid": "6fe441f6_6913dd0e",
+      "range": {
+        "startLine": 407,
+        "startChar": 5,
+        "endLine": 407,
+        "endChar": 34
+      },
+      "revId": "34cb7a40b7fc9ad9d2c22023fef30ef2f9877447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
