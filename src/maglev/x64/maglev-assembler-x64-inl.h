@@ -112,11 +112,13 @@ inline MapCompare::MapCompare(MaglevAssembler* masm, Register object,
   }
 }
 
-void MapCompare::Generate(Handle<Map> map) {
+void MapCompare::Generate(Handle<Map> map, Condition cond, Label* if_true,
+                          Label::Distance distance) {
   if (map_count_ == 1) {
     masm_->Cmp(FieldOperand(object_, HeapObject::kMapOffset), map);
+    masm_->JumpIf(cond, if_true, distance);
   } else {
-    masm_->CompareTagged(map_, map);
+    masm_->CompareTaggedAndJumpIf(map_, map, cond, if_true, distance);
   }
 }
 
@@ -245,6 +247,38 @@ inline void MaglevAssembler::SmiTagInt32AndSetFlags(Register dst,
   }
 }
 
+inline void MaglevAssembler::UncheckedSmiTagUint32(Register dst, Register src) {
+  if (v8_flags.debug_code) {
+    // Perform an unsigned comparison against Smi::kMaxValue.
+    CompareInt32AndAssert(src, Smi::kMaxValue, kUnsignedLessThanEqual,
+                          AbortReason::kInputDoesNotFitSmi);
+  }
+  SmiTagInt32AndSetFlags(dst, src);
+  Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+}
+
+inline void MaglevAssembler::UncheckedSmiTagInt32(Register dst, Register src) {
+  SmiTagInt32AndSetFlags(dst, src);
+  Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+}
+
+inline void MaglevAssembler::SmiTagUint32AndJumpIfFail(
+    Register dst, Register src, Label* fail, Label::Distance distance) {
+  // Perform an unsigned comparison against Smi::kMaxValue.
+  CompareInt32AndJumpIf(src, Smi::kMaxValue, kUnsignedGreaterThan, fail,
+                        distance);
+  SmiTagInt32AndSetFlags(dst, src);
+  Assert(kNoOverflow, AbortReason::kInputDoesNotFitSmi);
+}
+
+inline void MaglevAssembler::SmiTagUint32AndJumpIfSuccess(
+    Register dst, Register src, Label* success, Label::Distance distance) {
+  Label fail;
+  SmiTagUint32AndJumpIfFail(dst, src, &fail, Label::Distance::kNear);
+  Jump(success, distance);
+  bind(&fail);
+}
+
 inline void MaglevAssembler::CheckInt32IsSmi(Register obj, Label* fail,
                                              Register scratch) {
   DCHECK(!SmiValuesAre32Bits());
@@ -291,19 +325,39 @@ inline void MaglevAssembler::SmiSubConstant(Register dst, Register src,
   }
 }
 
+inline void MaglevAssembler::SmiTagInt32AndJumpIfFail(
+    Register dst, Register src, Label* fail, Label::Distance distance) {
+  SmiTagInt32AndSetFlags(dst, src);
+  if (!SmiValuesAre32Bits()) {
+    JumpIf(kOverflow, fail, distance);
+  }
+}
+
+inline void MaglevAssembler::SmiTagInt32AndJumpIfSuccess(
+    Register dst, Register src, Label* success, Label::Distance distance) {
+  SmiTagInt32AndSetFlags(dst, src);
+  if (!SmiValuesAre32Bits()) {
+    JumpIf(kNoOverflow, success, distance);
+  } else {
+    jmp(success);
+  }
+}
+
 inline void MaglevAssembler::MoveHeapNumber(Register dst, double value) {
   movq_heap_number(dst, value);
 }
 
-inline Condition MaglevAssembler::IsRootConstant(Input input,
-                                                 RootIndex root_index) {
+inline void MaglevAssembler::IsRootConstantAndJumpIf(Input input,
+                                                     RootIndex root_index,
+                                                     Condition condition,
+                                                     Label* target) {
   if (input.operand().IsRegister()) {
     CompareRoot(ToRegister(input), root_index);
   } else {
     DCHECK(input.operand().IsStackSlot());
     CompareRoot(ToMemOperand(input), root_index);
   }
-  return equal;
+  JumpIf(condition, target);
 }
 
 inline MemOperand MaglevAssembler::GetStackSlot(
@@ -376,8 +430,8 @@ void MaglevAssembler::LoadFixedArrayElement(Register result, Register array,
                                             Register index) {
   if (v8_flags.debug_code) {
     AssertNotSmi(array);
-    IsObjectType(array, FIXED_ARRAY_TYPE);
-    Assert(kEqual, AbortReason::kUnexpectedValue);
+    CompareObjectTypeAndAssert(array, FIXED_ARRAY_TYPE, kEqual,
+                               AbortReason::kUnexpectedValue);
     CompareInt32AndAssert(index, 0, kUnsignedGreaterThanEqual,
                           AbortReason::kUnexpectedNegativeValue);
   }
@@ -389,8 +443,8 @@ void MaglevAssembler::LoadFixedArrayElementWithoutDecompressing(
     Register result, Register array, Register index) {
   if (v8_flags.debug_code) {
     AssertNotSmi(array);
-    IsObjectType(array, FIXED_ARRAY_TYPE);
-    Assert(kEqual, AbortReason::kUnexpectedValue);
+    CompareObjectTypeAndAssert(array, FIXED_ARRAY_TYPE, kEqual,
+                               AbortReason::kUnexpectedValue);
     CompareInt32AndAssert(index, 0, kUnsignedGreaterThanEqual,
                           AbortReason::kUnexpectedNegativeValue);
   }
@@ -404,8 +458,8 @@ void MaglevAssembler::LoadFixedDoubleArrayElement(DoubleRegister result,
                                                   Register index) {
   if (v8_flags.debug_code) {
     AssertNotSmi(array);
-    IsObjectType(array, FIXED_DOUBLE_ARRAY_TYPE);
-    Assert(kEqual, AbortReason::kUnexpectedValue);
+    CompareObjectTypeAndAssert(array, FIXED_DOUBLE_ARRAY_TYPE, kEqual,
+                               AbortReason::kUnexpectedValue);
     CompareInt32AndAssert(index, 0, kUnsignedGreaterThanEqual,
                           AbortReason::kUnexpectedNegativeValue);
   }
@@ -702,15 +756,39 @@ inline void MaglevAssembler::LoadInstanceType(Register instance_type,
   movzxwl(instance_type, FieldOperand(instance_type, Map::kInstanceTypeOffset));
 }
 
-inline void MaglevAssembler::IsObjectType(Register heap_object,
-                                          InstanceType type) {
-  MacroAssembler::IsObjectType(heap_object, type, kScratchRegister);
-}
-
-inline void MaglevAssembler::CompareObjectType(Register heap_object,
-                                               InstanceType type) {
+inline void MaglevAssembler::CompareObjectTypeAndJumpIf(
+    Register heap_object, InstanceType type, Condition cond, Label* target,
+    Label::Distance distance) {
   LoadMap(kScratchRegister, heap_object);
   CmpInstanceType(kScratchRegister, type);
+  JumpIf(cond, target, distance);
+}
+
+inline void MaglevAssembler::CompareAndJumpIf(Register left, int32_t right,
+                                              Condition cond, Label* target,
+                                              Label::Distance distance) {
+  MacroAssembler::Cmp(left, right);
+  JumpIf(cond, target, distance);
+}
+
+inline void MaglevAssembler::CompareObjectTypeAndAssert(Register heap_object,
+                                                        InstanceType type,
+                                                        Condition cond,
+                                                        AbortReason reason) {
+  LoadMap(kScratchRegister, heap_object);
+  CmpInstanceType(kScratchRegister, type);
+  Assert(cond, reason);
+}
+
+inline void MaglevAssembler::CompareObjectTypeAndBranch(
+    Register heap_object, InstanceType type, Condition condition,
+    Label* if_true, Label::Distance true_distance, bool fallthrough_when_true,
+    Label* if_false, Label::Distance false_distance,
+    bool fallthrough_when_false) {
+  LoadMap(kScratchRegister, heap_object);
+  CmpInstanceType(kScratchRegister, type);
+  Branch(condition, if_true, true_distance, fallthrough_when_true, if_false,
+         false_distance, fallthrough_when_false);
 }
 
 inline void MaglevAssembler::JumpIfJSAnyIsNotPrimitive(
@@ -719,66 +797,143 @@ inline void MaglevAssembler::JumpIfJSAnyIsNotPrimitive(
                                             target, distance);
 }
 
-inline void MaglevAssembler::CompareObjectType(Register heap_object,
-                                               InstanceType type,
-                                               Register scratch) {
-  CompareObjectType(heap_object, type);
+inline void MaglevAssembler::CompareObjectTypeRangeAndAssert(
+    Register heap_object, InstanceType lower_limit, InstanceType higher_limit,
+    Condition cond, AbortReason reason) {
+  LoadMap(kScratchRegister, heap_object);
+  CmpInstanceTypeRange(kScratchRegister, kScratchRegister, lower_limit,
+                       higher_limit);
+  Assert(cond, reason);
 }
 
-inline void MaglevAssembler::CompareObjectTypeRange(Register heap_object,
-                                                    InstanceType lower_limit,
-                                                    InstanceType higher_limit) {
-  CompareObjectTypeRange(heap_object, kScratchRegister, lower_limit,
-                         higher_limit);
+inline void MaglevAssembler::CompareObjectTypeRangeAndJumpIf(
+    Register heap_object, InstanceType lower_limit, InstanceType higher_limit,
+    Condition cond, Label* target, Label::Distance distance) {
+  CompareObjectTypeRangeAndJumpIf(heap_object, kScratchRegister, lower_limit,
+                                  higher_limit, cond, target, distance);
 }
 
-inline void MaglevAssembler::CompareObjectTypeRange(Register heap_object,
-                                                    Register scratch,
-                                                    InstanceType lower_limit,
-                                                    InstanceType higher_limit) {
+inline void MaglevAssembler::CompareObjectTypeRangeAndJumpIf(
+    Register heap_object, Register scratch, InstanceType lower_limit,
+    InstanceType higher_limit, Condition cond, Label* target,
+    Label::Distance distance) {
   LoadMap(scratch, heap_object);
   CmpInstanceTypeRange(scratch, scratch, lower_limit, higher_limit);
+  JumpIf(cond, target, distance);
 }
 
-inline void MaglevAssembler::CompareMapWithRoot(Register object,
-                                                RootIndex index,
-                                                Register scratch) {
+inline void MaglevAssembler::CompareObjectTypeRangeAndBranch(
+    Register heap_object, Register scratch, InstanceType lower_limit,
+    InstanceType higher_limit, Condition condition, Label* if_true,
+    Label::Distance true_distance, bool fallthrough_when_true, Label* if_false,
+    Label::Distance false_distance, bool fallthrough_when_false) {
+  LoadMap(scratch, heap_object);
+  CmpInstanceTypeRange(scratch, scratch, lower_limit, higher_limit);
+  Branch(condition, if_true, true_distance, fallthrough_when_true, if_false,
+         false_distance, fallthrough_when_false);
+}
+
+inline void MaglevAssembler::CompareRootAndJumpIf(Register with,
+                                                  RootIndex index,
+                                                  Condition cond, Label* target,
+                                                  Label::Distance distance) {
+  MacroAssembler::CompareRoot(with, index);
+  JumpIf(cond, target, distance);
+}
+inline void MaglevAssembler::CompareRootAndAssert(Register with,
+                                                  RootIndex index,
+                                                  Condition cond,
+                                                  AbortReason reason) {
+  MacroAssembler::CompareRoot(with, index);
+  Assert(cond, reason);
+}
+inline void MaglevAssembler::CompareRootAndBranch(
+    Register with, RootIndex index, Condition cond, BasicBlock* if_true,
+    BasicBlock* if_false, BasicBlock* next_block) {
+  MacroAssembler::CompareRoot(with, index);
+  Branch(cond, if_true, if_false, next_block);
+}
+inline void MaglevAssembler::CompareRootAndBranch(
+    Register with, RootIndex index, Condition condition, Label* if_true,
+    Label::Distance true_distance, bool fallthrough_when_true, Label* if_false,
+    Label::Distance false_distance, bool fallthrough_when_false) {
+  MacroAssembler::CompareRoot(with, index);
+  Branch(condition, if_true, true_distance, fallthrough_when_true, if_false,
+         false_distance, fallthrough_when_false);
+}
+
+inline void MaglevAssembler::CompareMapWithRootAndJumpIf(
+    Register object, RootIndex index, Register scratch, Condition cond,
+    Label* target, Label::Distance distance) {
   if (CanBeImmediate(index)) {
     cmp_tagged(FieldOperand(object, HeapObject::kMapOffset),
                Immediate(static_cast<uint32_t>(ReadOnlyRootPtr(index))));
-    return;
+  } else {
+    LoadMap(scratch, object);
+    CompareRoot(scratch, index);
   }
-  LoadMap(scratch, object);
-  CompareRoot(scratch, index);
+  JumpIf(cond, target, distance);
 }
 
-inline void MaglevAssembler::CompareInstanceType(Register map,
-                                                 InstanceType instance_type) {
+inline void MaglevAssembler::CompareMapWithRootAndBranch(
+    Register object, RootIndex index, Register scratch, Condition condition,
+    Label* if_true, Label::Distance true_distance, bool fallthrough_when_true,
+    Label* if_false, Label::Distance false_distance,
+    bool fallthrough_when_false) {
+  if (CanBeImmediate(index)) {
+    cmp_tagged(FieldOperand(object, HeapObject::kMapOffset),
+               Immediate(static_cast<uint32_t>(ReadOnlyRootPtr(index))));
+  } else {
+    LoadMap(scratch, object);
+    CompareRoot(scratch, index);
+  }
+  Branch(condition, if_true, true_distance, fallthrough_when_true, if_false,
+         false_distance, fallthrough_when_false);
+}
+
+inline void MaglevAssembler::CompareInstanceTypeAndJumpIf(
+    Register map, InstanceType instance_type, Condition cond, Label* target,
+    Label::Distance distance) {
   CmpInstanceType(map, instance_type);
+  JumpIf(cond, target, distance);
 }
 
-inline void MaglevAssembler::CompareInstanceTypeRange(
+inline void MaglevAssembler::CompareInstanceTypeRangeAndAssert(
     Register map, Register instance_type_out, InstanceType lower_limit,
-    InstanceType higher_limit) {
+    InstanceType higher_limit, Condition cond, AbortReason reason) {
   CmpInstanceTypeRange(map, instance_type_out, lower_limit, higher_limit);
+  Assert(cond, reason);
 }
 
-inline void MaglevAssembler::CompareTagged(Register reg, Tagged<Smi> obj) {
-  Cmp(reg, obj);
+inline void MaglevAssembler::CompareInstanceTypeRangeAndJumpIf(
+    Register map, Register instance_type_out, InstanceType lower_limit,
+    InstanceType higher_limit, Condition cond, Label* target,
+    Label::Distance distance) {
+  CmpInstanceTypeRange(map, instance_type_out, lower_limit, higher_limit);
+  JumpIf(cond, target, distance);
 }
 
-inline void MaglevAssembler::CompareTagged(Register reg,
-                                           Handle<HeapObject> obj) {
-  Cmp(reg, obj);
-}
-
-inline void MaglevAssembler::CompareTagged(Register src1, Register src2) {
-  cmp_tagged(src1, src2);
-}
-
-inline void MaglevAssembler::CompareFloat64(DoubleRegister src1,
-                                            DoubleRegister src2) {
+inline void MaglevAssembler::CompareFloat64AndJumpIf(
+    DoubleRegister src1, DoubleRegister src2, Condition cond, Label* target,
+    Label* nan_failed, Label::Distance distance) {
   Ucomisd(src1, src2);
+  // Ucomisd sets these flags accordingly:
+  //   UNORDERED(one of the operands is a NaN): ZF,PF,CF := 111;
+  //   GREATER_THAN: ZF,PF,CF := 000;
+  //   LESS_THAN: ZF,PF,CF := 001;
+  //   EQUAL: ZF,PF,CF := 100;
+  // Since ZF can be set by NaN or EQUAL, we check for NaN first.
+  JumpIf(ConditionForNaN(), nan_failed);
+  JumpIf(cond, target, distance);
+}
+
+inline void MaglevAssembler::CompareFloat64AndBranch(
+    DoubleRegister src1, DoubleRegister src2, Condition cond,
+    BasicBlock* if_true, BasicBlock* if_false, BasicBlock* next_block,
+    Label* nan_failed) {
+  Ucomisd(src1, src2);
+  JumpIf(ConditionForNaN(), nan_failed);
+  Branch(cond, if_true, if_false, next_block);
 }
 
 inline void MaglevAssembler::PrepareCallCFunction(int num_reg_arguments,
@@ -970,6 +1125,24 @@ inline void MaglevAssembler::CompareTaggedAndJumpIf(Register r1,
   JumpIf(cond, target, distance);
 }
 
+inline void MaglevAssembler::CompareTaggedAndJumpIf(Register r1,
+                                                    Handle<HeapObject> obj,
+                                                    Condition cond,
+                                                    Label* target,
+                                                    Label::Distance distance) {
+  Cmp(r1, obj);
+  JumpIf(cond, target, distance);
+}
+
+inline void MaglevAssembler::CompareTaggedAndJumpIf(Register src1,
+                                                    Register src2,
+                                                    Condition cond,
+                                                    Label* target,
+                                                    Label::Distance distance) {
+  cmp_tagged(src1, src2);
+  JumpIf(cond, target, distance);
+}
+
 inline void MaglevAssembler::CompareDoubleAndJumpIfZeroOrNaN(
     DoubleRegister reg, Label* target, Label::Distance distance) {
   // Sets scratch register to 0.0.
@@ -1049,8 +1222,9 @@ inline void MaglevAssembler::AssertStackSizeCorrect() {
   }
 }
 
-inline Condition MaglevAssembler::FunctionEntryStackCheck(
-    int stack_check_offset) {
+inline void MaglevAssembler::FunctionEntryStackCheckAndJumpIf(
+    int stack_check_offset, Condition cond, Label* target,
+    Label::Distance distance) {
   Register stack_cmp_reg = rsp;
   if (stack_check_offset >= kStackLimitSlackForDeoptimizationInBytes) {
     stack_cmp_reg = kScratchRegister;
@@ -1058,7 +1232,7 @@ inline Condition MaglevAssembler::FunctionEntryStackCheck(
   }
   cmpq(stack_cmp_reg,
        StackLimitAsOperand(StackLimitKind::kInterruptStackLimit));
-  return kUnsignedGreaterThanEqual;
+  JumpIf(cond, target);
 }
 
 inline void MaglevAssembler::FinishCode() {}
