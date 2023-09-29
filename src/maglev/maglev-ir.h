@@ -2316,8 +2316,11 @@ class NodeTMixin : public Base {
   template <typename... Args>
   explicit NodeTMixin(uint64_t bitfield, Args&&... args)
       : Base(bitfield, std::forward<Args>(args)...) {
+#if !defined(_MSC_VER) || defined(__clang__)
+    // Skip for MSVC, which generates a C2352 error.
     DCHECK_EQ(NodeBase::opcode(), NodeBase::opcode_of<Derived>);
     DCHECK_EQ(NodeBase::properties(), Derived::kProperties);
+#endif
   }
 };
 
@@ -2384,7 +2387,10 @@ class FixedInputNodeTMixin : public NodeTMixin<Base, Derived> {
   template <typename... Args>
   explicit FixedInputNodeTMixin(uint64_t bitfield, Args&&... args)
       : NodeTMixin<Base, Derived>(bitfield, std::forward<Args>(args)...) {
+#if !defined(_MSC_VER) || defined(__clang__)
+    // Skip for MSVC, which generates a C2352 error.
     DCHECK_EQ(NodeBase::input_count(), kInputCount);
+#endif
   }
 };
 
