@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0859e1_f7ef85cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-29T13:22:44Z",
+      "side": 1,
+      "message": "Andreas, PTAL everything.\nMichael, PTAL test/js-perf-test/JSTest6.json (and anything else that you think is relevant for you...).\n\nI wasn\u0027t sure who to send this to for review, so feel free to let me know if I should find other reviewers ;)\n\nI ran locally \"tools/run_perf.py test/js-perf-test/JSTests6.json\" and it seems to produce a reasonable JSON output with the scores of the benchmarks as one would expect, so I assume that this is working. Michael, do I need to do anything else to have the bots run these benchmarks?",
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
