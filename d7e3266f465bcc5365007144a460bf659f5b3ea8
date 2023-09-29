@@ -16,6 +16,23 @@
       "message": "This doesn\u0027t show up on the V8 waterfalls because the MSVC builder there does a release build. In V8-enabled PDFium builds, this showed up when I tried to switch from C++17 to C++20.",
       "revId": "d7e3266f465bcc5365007144a460bf659f5b3ea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f13870a_9d6072f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-29T06:58:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about silencing this error, this looks like MSVC is miscompiling this DCHECK? Maybe we could fix it by calling the method on `this` explicitly, e.g. `this-\u003eNodeBase::opcode()`?",
+      "revId": "d7e3266f465bcc5365007144a460bf659f5b3ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
