@@ -6512,6 +6512,13 @@ bool v8::V8::IsSandboxConfiguredSecurely() {
   // the sandbox address space where they could be corrupted by an attacker.
   return !i::GetProcessWideSandbox()->is_partially_reserved();
 }
+
+bool v8::V8::IsInsideSandboxAddressSpace(void* ptr) {
+  Utils::ApiCheck(i::GetProcessWideSandbox()->is_initialized(),
+                  "v8::V8::IsInsideSandboxAddressSpace",
+                  "The sandbox must be initialized first");
+  return i::GetProcessWideSandbox()->Contains(ptr);
+}
 #endif  // V8_ENABLE_SANDBOX
 
 void V8::GetSharedMemoryStatistics(SharedMemoryStatistics* statistics) {
