@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1016c477_97e4fce1",
+        "filename": "test/js-perf-test/Compiler/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-29T13:59:14Z",
+      "side": 1,
+      "message": "I have no idea what the unit of the score is. I\u0027ll have a look and I\u0027ll report back here 😄",
+      "parentUuid": "0cedd65a_aa479e67",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5a3bbef_d717944b",
         "filename": "test/js-perf-test/JSTests6.json",
         "patchSetId": 2
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38676eb8_87a6ef01",
+        "filename": "test/js-perf-test/JSTests6.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-29T13:59:14Z",
+      "side": 1,
+      "message": "If I understand correctly, with the JSTests name here and the Compiler name later down this file, this will show as JSTests/Compiler as benchmark name in chromeperf.",
+      "parentUuid": "a5a3bbef_d717944b",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d4365ca_057447cb",
         "filename": "test/js-perf-test/JSTests6.json",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2023-09-29T13:40:45Z",
       "side": 1,
       "message": "You have to mention all files I think, otherwise the benchmark does not run on android (except if js-perf-test is different the the v8-perf benchmarks).",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9c8471_7f51305c",
+        "filename": "test/js-perf-test/JSTests6.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-09-29T13:59:14Z",
+      "side": 1,
+      "message": "The other JSTests*.json files just say \"base.js\" in \"resources\". Looking at existing chromeperf graphs (eg, https://chromeperf.appspot.com/report?sid\u003d788e79499ef9ad38dd031cfe03ac81552538d4f6b9c2851fbf1996e15fdc6119), this seems to work.",
+      "parentUuid": "3d4365ca_057447cb",
       "range": {
         "startLine": 10,
         "startChar": 3,
