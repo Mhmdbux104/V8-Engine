@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecfcf8e_da63e5ee",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-09-29T19:25:15Z",
+      "side": 0,
+      "message": "this test require both this cl and cl/4863702 together to fix",
+      "range": {
+        "startLine": 2178,
+        "startChar": 3,
+        "endLine": 2178,
+        "endChar": 75
+      },
+      "revId": "595ba25b48ba79a32ae03c67a82c2d87ea00dc4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
