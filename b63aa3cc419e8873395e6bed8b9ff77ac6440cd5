@@ -16,6 +16,23 @@
       "message": "Could you take a look?",
       "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5e73af_3d4c17f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-09-29T06:54:38Z",
+      "side": 1,
+      "message": "Looks great, thanks! Maybe in the future we also want to somehow avoid the vector allocation, but this is already a big improvement over what we had.",
+      "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
