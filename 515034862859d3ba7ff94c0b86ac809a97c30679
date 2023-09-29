@@ -98,6 +98,29 @@
       },
       "revId": "515034862859d3ba7ff94c0b86ac809a97c30679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d113ee92_5eac3e13",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-09-29T13:53:41Z",
+      "side": 1,
+      "message": "in JS these two phases happen at a much later point in time during the MachineLoweringPhase. I\u0027m not sure if we should dump them into the assembler or keep the high level nodes until we did all the high level wasm optimizations.",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "515034862859d3ba7ff94c0b86ac809a97c30679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
