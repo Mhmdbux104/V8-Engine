@@ -3622,6 +3622,12 @@ void Builtins::Generate_WasmToJsWrapperAsm(MacroAssembler* masm) {
   __ TailCallBuiltin(Builtin::kWasmToJsWrapperCSA);
 }
 
+void Builtins::Generate_WasmTrapHandlerLandingPad(MacroAssembler* masm) {
+  // x16 was written in the trap handler
+  __ Mov(lr, x16);
+  __ TailCallBuiltin(Builtin::kTrapHandlerThrowWasmTrapMemOutOfBounds);
+}
+
 void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   auto regs = RegisterAllocator::WithAllocatableGeneralRegisters();
   // Set up the stackframe.

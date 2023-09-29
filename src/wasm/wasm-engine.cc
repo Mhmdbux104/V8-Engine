@@ -442,8 +442,23 @@ struct WasmEngine::NativeModuleInfo {
   // potentially dead.
   int8_t num_code_gcs_triggered = 0;
 };
+extern "C" const uint8_t v8_Default_embedded_blob_code_[];
+extern "C" uint32_t v8_Default_embedded_blob_code_size_;
+extern "C" const uint8_t v8_Default_embedded_blob_data_[];
+extern "C" uint32_t v8_Default_embedded_blob_data_size_;
 
-WasmEngine::WasmEngine() : call_descriptors_(&allocator_) {}
+WasmEngine::WasmEngine() : call_descriptors_(&allocator_) {
+  const uint8_t* code = v8_Default_embedded_blob_code_;
+  uint32_t code_size = v8_Default_embedded_blob_code_size_;
+  const uint8_t* data = v8_Default_embedded_blob_data_;
+  uint32_t data_size = v8_Default_embedded_blob_data_size_;
+  if (code_size) {
+    EmbeddedData embedded_data(code, code_size, data, data_size);
+    Address landing_pad =
+        embedded_data.InstructionStartOf(Builtin::kWasmTrapHandlerLandingPad);
+    i::trap_handler::SetLandingPad(landing_pad);
+  }
+}
 
 WasmEngine::~WasmEngine() {
 #ifdef V8_ENABLE_WASM_GDB_REMOTE_DEBUGGING

@@ -258,7 +258,6 @@ class EmbeddedData final {
   // Code is in its own dedicated section.
   static constexpr uint32_t RawCodeOffset() { return 0; }
 
- private:
   EmbeddedData(const uint8_t* code, uint32_t code_size, const uint8_t* data,
                uint32_t data_size)
       : code_(code), code_size_(code_size), data_(data), data_size_(data_size) {
@@ -268,6 +267,7 @@ class EmbeddedData final {
     DCHECK_LT(0, data_size);
   }
 
+ private:
   const uint8_t* RawCode() const { return code_ + RawCodeOffset(); }
 
   const LayoutDescription& LayoutDescription(Builtin builtin) const {
