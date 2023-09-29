@@ -56,6 +56,30 @@
       },
       "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bff022_76af0774",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6079,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2023-09-29T16:42:39Z",
+      "side": 1,
+      "message": "Thanks. Updated and perf also looks good to me with this. But I thought `Handle` is enough to be a root unless it\u0027s out of handle scope, and conservative stack scanning is only for raw pointers on a stack. Could you point me out to any doc or code that I can understand this problem more?",
+      "parentUuid": "2e8bc67b_a2974427",
+      "range": {
+        "startLine": 6079,
+        "startChar": 26,
+        "endLine": 6079,
+        "endChar": 57
+      },
+      "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
