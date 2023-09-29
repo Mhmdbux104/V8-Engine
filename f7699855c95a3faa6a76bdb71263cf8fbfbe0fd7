@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3a0ed8_e686250e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534627
+      },
+      "writtenOn": "2023-09-29T04:56:36Z",
+      "side": 1,
+      "message": "Just filed a bug related to this change, as it introduced a build failure for us:\nhttps://crbug.com/1487855",
+      "revId": "f7699855c95a3faa6a76bdb71263cf8fbfbe0fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fcd2096_c1e61517",
