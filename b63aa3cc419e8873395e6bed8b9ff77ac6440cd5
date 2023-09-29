@@ -80,6 +80,30 @@
       },
       "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803ad753_42023a87",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6079,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-29T20:31:18Z",
+      "side": 1,
+      "message": "This is currently work in progress. We will send out a doc as it\u0027s more polished.\n\n`Handle` is generally required to live on the stack. `std::vector\u003cHandlke\u003cT\u003e\u003e` violates this, causing problems with something like `DirectHandle` which is not found during a stack wallk.",
+      "parentUuid": "f4bff022_76af0774",
+      "range": {
+        "startLine": 6079,
+        "startChar": 26,
+        "endLine": 6079,
+        "endChar": 57
+      },
+      "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
