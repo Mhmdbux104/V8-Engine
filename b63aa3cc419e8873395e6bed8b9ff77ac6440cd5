@@ -33,6 +33,29 @@
       "message": "Looks great, thanks! Maybe in the future we also want to somehow avoid the vector allocation, but this is already a big improvement over what we had.",
       "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8bc67b_a2974427",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6079,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-09-29T14:43:06Z",
+      "side": 1,
+      "message": "This is not safe for conservative stack scanning. Can we use `GlobalHandleVector` for the maps instead?",
+      "range": {
+        "startLine": 6079,
+        "startChar": 26,
+        "endLine": 6079,
+        "endChar": 57
+      },
+      "revId": "b63aa3cc419e8873395e6bed8b9ff77ac6440cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
