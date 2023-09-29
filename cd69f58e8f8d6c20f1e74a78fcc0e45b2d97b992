@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaca6fb2_9ebe97b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-09-29T11:12:44Z",
+      "side": 1,
+      "message": "Hi Igor! Could you take a first look at this CL?\nI\u0027m unsure what the best way to implement the init_self_indirect_pointer method is. It will be called from background threads (see e.g. https://chromium-review.googlesource.com/c/v8/v8/+/4866547/4/src/heap/factory-base.cc), so I think I\u0027ll only have access to a `LocalIsolate` (not an `Isolate`). But is directly passing a `LocalIsolate` the right approach in that case or should I for example templatize the method or directly pass the `IndirectPointerTable*` into the init method?",
+      "revId": "cd69f58e8f8d6c20f1e74a78fcc0e45b2d97b992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
