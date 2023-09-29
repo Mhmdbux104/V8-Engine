@@ -50,13 +50,33 @@ class LinearAreaOriginalData {
 class MainAllocator {
  public:
   enum SupportsExtendingLAB { kYes, kNo };
+  enum SpaceKind { kSemiSpaceNewSpace, kPagedNewSpace, kRegularPagedSpace };
 
-  MainAllocator(Heap* heap, SpaceWithLinearArea* space,
+  class AllocationPolicy {
+   public:
+    virtual ~AllocationPolicy() {}
+
+    // Sets up a linear allocation area that fits the given number of bytes.
+    // Returns false if there is not enough space and the caller has to retry
+    // after collecting garbage.
+    // Writes to `max_aligned_size` the actual number of bytes used for checking
+    // that there is enough space.
+    virtual bool EnsureAllocation(int size_in_bytes,
+                                  AllocationAlignment alignment,
+                                  AllocationOrigin origin,
+                                  int* out_max_aligned_size) = 0;
+
+    virtual void FreeLinearAllocationArea() = 0;
+
+    virtual void UpdateInlineAllocationLimit() = 0;
+  };
+
+  MainAllocator(Heap* heap, SpaceKind space_kind_, SpaceWithLinearArea* space,
                 CompactionSpaceKind compaction_space_kind,
                 SupportsExtendingLAB supports_extending_lab);
 
   // This constructor allows to pass in the address of a LinearAllocationArea.
-  MainAllocator(Heap* heap, SpaceWithLinearArea* space,
+  MainAllocator(Heap* heap, SpaceKind space_kind_, SpaceWithLinearArea* space,
                 CompactionSpaceKind compaction_space_kind,
                 SupportsExtendingLAB supports_extending_lab,
                 LinearAllocationArea& allocation_info);
@@ -177,6 +197,8 @@ class MainAllocator {
   AllocateRawSlowAligned(int size_in_bytes, AllocationAlignment alignment,
                          AllocationOrigin origin = AllocationOrigin::kRuntime);
 
+  void SetupAllocationPolicy();
+
   bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
                         AllocationOrigin origin, int* out_max_aligned_size);
 
@@ -196,9 +218,10 @@ class MainAllocator {
 
   Heap* heap() const { return heap_; }
 
-  Heap* heap_;
-  SpaceWithLinearArea* space_;
-  CompactionSpaceKind compaction_space_kind_;
+  Heap* const heap_;
+  const SpaceKind space_kind_;
+  SpaceWithLinearArea* const space_;
+  const CompactionSpaceKind compaction_space_kind_;
   const SupportsExtendingLAB supports_extending_lab_;
 
   AllocationCounter allocation_counter_;
@@ -206,6 +229,8 @@ class MainAllocator {
   // This memory is used if no LinearAllocationArea& is passed in as argument.
   LinearAllocationArea owned_allocation_info_;
   LinearAreaOriginalData linear_area_original_data_;
+
+  std::unique_ptr<AllocationPolicy> allocation_policy_;
 };
 
 }  // namespace internal

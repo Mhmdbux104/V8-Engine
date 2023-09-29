@@ -80,6 +80,9 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
 
   void MakeLinearAllocationAreaIterable();
 
+  // Give up linear allocation areas. Used for mark-compact GC.
+  void FreeLinearAllocationArea();
+
   void MarkLinearAllocationAreaBlack();
   void UnmarkLinearAllocationArea();
 

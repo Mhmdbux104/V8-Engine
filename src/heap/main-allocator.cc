@@ -2,30 +2,44 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/heap/main-allocator.h"
+
+#include "src/heap/heap.h"
+#include "src/heap/incremental-marking.h"
 #include "src/heap/main-allocator-inl.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/spaces.h"
 
 namespace v8 {
 namespace internal {
 
-MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space,
+MainAllocator::MainAllocator(Heap* heap, SpaceKind space_kind,
+                             SpaceWithLinearArea* space,
                              CompactionSpaceKind compaction_space_kind,
                              SupportsExtendingLAB supports_extending_lab,
                              LinearAllocationArea& allocation_info)
     : heap_(heap),
+      space_kind_(space_kind),
       space_(space),
       compaction_space_kind_(compaction_space_kind),
       supports_extending_lab_(supports_extending_lab),
-      allocation_info_(allocation_info) {}
+      allocation_info_(allocation_info) {
+  SetupAllocationPolicy();
+}
 
-MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space,
+MainAllocator::MainAllocator(Heap* heap, SpaceKind space_kind,
+                             SpaceWithLinearArea* space,
                              CompactionSpaceKind compaction_space_kind,
                              SupportsExtendingLAB supports_extending_lab)
     : heap_(heap),
+      space_kind_(space_kind),
       space_(space),
       compaction_space_kind_(compaction_space_kind),
       supports_extending_lab_(supports_extending_lab),
-      allocation_info_(owned_allocation_info_) {}
+      allocation_info_(owned_allocation_info_) {
+  SetupAllocationPolicy();
+}
 
 AllocationResult MainAllocator::AllocateRawForceAlignmentForTesting(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
@@ -276,16 +290,16 @@ bool MainAllocator::EnsureAllocation(int size_in_bytes,
                                      AllocationAlignment alignment,
                                      AllocationOrigin origin,
                                      int* out_max_aligned_size) {
-  return space_->EnsureAllocation(size_in_bytes, alignment, origin,
-                                  out_max_aligned_size);
+  return allocation_policy_->EnsureAllocation(size_in_bytes, alignment, origin,
+                                              out_max_aligned_size);
 }
 
 void MainAllocator::UpdateInlineAllocationLimit() {
-  return space_->UpdateInlineAllocationLimit();
+  return allocation_policy_->UpdateInlineAllocationLimit();
 }
 
 void MainAllocator::FreeLinearAllocationArea() {
-  space_->FreeLinearAllocationArea();
+  allocation_policy_->FreeLinearAllocationArea();
 }
 
 void MainAllocator::ExtendLAB(Address limit) {
@@ -312,6 +326,95 @@ void MainAllocator::Verify() const {
 #endif  // DEBUG
 
 AllocationSpace MainAllocator::identity() const { return space_->identity(); }
+
+class AllocationPolicySemiSpaceNewSpace final
+    : public MainAllocator::AllocationPolicy {
+ public:
+  explicit AllocationPolicySemiSpaceNewSpace(SpaceWithLinearArea* space)
+      : semi_space_new_space_(static_cast<SemiSpaceNewSpace*>(space)) {}
+
+  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
+                        AllocationOrigin origin,
+                        int* out_max_aligned_size) final {
+    return semi_space_new_space_->EnsureAllocation(
+        size_in_bytes, alignment, origin, out_max_aligned_size);
+  }
+
+  void FreeLinearAllocationArea() final {
+    semi_space_new_space_->FreeLinearAllocationArea();
+  }
+
+  void UpdateInlineAllocationLimit() final {
+    semi_space_new_space_->UpdateInlineAllocationLimit();
+  }
+
+ private:
+  SemiSpaceNewSpace* const semi_space_new_space_;
+};
+
+class AllocationPolicyPagedNewSpace final
+    : public MainAllocator::AllocationPolicy {
+ public:
+  explicit AllocationPolicyPagedNewSpace(SpaceWithLinearArea* space)
+      : paged_new_space_(static_cast<PagedNewSpace*>(space)) {}
+
+  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
+                        AllocationOrigin origin,
+                        int* out_max_aligned_size) final {
+    return paged_new_space_->EnsureAllocation(size_in_bytes, alignment, origin,
+                                              out_max_aligned_size);
+  }
+
+  void FreeLinearAllocationArea() final {
+    paged_new_space_->FreeLinearAllocationArea();
+  }
+
+  void UpdateInlineAllocationLimit() final {
+    paged_new_space_->UpdateInlineAllocationLimit();
+  }
+
+ private:
+  PagedNewSpace* const paged_new_space_;
+};
+
+class AllocationPolicyRegularPagedSpace final
+    : public MainAllocator::AllocationPolicy {
+ public:
+  explicit AllocationPolicyRegularPagedSpace(SpaceWithLinearArea* space)
+      : paged_space_(static_cast<PagedSpace*>(space)) {}
+
+  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
+                        AllocationOrigin origin,
+                        int* out_max_aligned_size) final {
+    return paged_space_->EnsureAllocation(size_in_bytes, alignment, origin,
+                                          out_max_aligned_size);
+  }
+
+  void FreeLinearAllocationArea() final {
+    paged_space_->FreeLinearAllocationArea();
+  }
+
+  void UpdateInlineAllocationLimit() final {
+    paged_space_->UpdateInlineAllocationLimit();
+  }
+
+ private:
+  PagedSpace* const paged_space_;
+};
+
+void MainAllocator::SetupAllocationPolicy() {
+  switch (space_kind_) {
+    case SpaceKind::kSemiSpaceNewSpace:
+      allocation_policy_.reset(new AllocationPolicySemiSpaceNewSpace(space_));
+      break;
+    case SpaceKind::kPagedNewSpace:
+      allocation_policy_.reset(new AllocationPolicyPagedNewSpace(space_));
+      break;
+    case SpaceKind::kRegularPagedSpace:
+      allocation_policy_.reset(new AllocationPolicyRegularPagedSpace(space_));
+      break;
+  }
+}
 
 }  // namespace internal
 }  // namespace v8
