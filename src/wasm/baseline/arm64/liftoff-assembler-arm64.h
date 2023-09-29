@@ -3477,10 +3477,10 @@ void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
   Ret();
 }
 
-void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
-                             const LiftoffRegister* rets, ValueKind return_kind,
-                             ValueKind out_argument_kind, int stack_bytes,
-                             ExternalReference ext_ref) {
+void LiftoffAssembler::CallCWithStackBuffer(
+    const std::initializer_list<VarState> args, const LiftoffRegister* rets,
+    ValueKind return_kind, ValueKind out_argument_kind, int stack_bytes,
+    ExternalReference ext_ref) {
   // The stack pointer is required to be quadword aligned.
   int total_size = RoundUp(stack_bytes, kQuadWordSizeInBytes);
   // Reserve space in the stack.
@@ -3540,6 +3540,28 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
   }
 
   Drop(total_size, 1);
+}
+
+void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
+                             ExternalReference ext_ref) {
+  constexpr Register kArgRegs[] = {arg_reg_1, arg_reg_2, arg_reg_3, arg_reg_4};
+  DCHECK_LE(args.size(), arraysize(kArgRegs));
+  const Register* next_arg_reg = kArgRegs;
+  for (const VarState& arg : args) {
+    if (arg.is_reg()) {
+      DCHECK_EQ(kGpReg, arg.reg_class());
+      if (arg.gp_reg() != *next_arg_reg) {
+        Move(*next_arg_reg, arg.gp_reg(), arg.kind());
+      }
+    } else {
+      LoadToFixedRegister(arg, LiftoffRegister{*next_arg_reg});
+    }
+    ++next_arg_reg;
+  }
+
+  // Now call the C function.
+  int num_args = static_cast<int>(args.size());
+  CallCFunction(ext_ref, num_args);
 }
 
 void LiftoffAssembler::CallNativeWasmCode(Address addr) {
