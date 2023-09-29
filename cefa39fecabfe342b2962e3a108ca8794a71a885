@@ -16,6 +16,29 @@
       "message": "Andreas, PTAL everything.\nMichael, PTAL test/js-perf-test/JSTest6.json (and anything else that you think is relevant for you...).\n\nI wasn\u0027t sure who to send this to for review, so feel free to let me know if I should find other reviewers ;)\n\nI ran locally \"tools/run_perf.py test/js-perf-test/JSTests6.json\" and it seems to produce a reasonable JSON output with the scores of the benchmarks as one would expect, so I assume that this is working. Michael, do I need to do anything else to have the bots run these benchmarks?",
       "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cedd65a_aa479e67",
+        "filename": "test/js-perf-test/Compiler/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-09-29T13:38:11Z",
+      "side": 1,
+      "message": "nit: `Score(lower is better)` would be helpful. Isn\u0027t the score on nanoseconds? Could you not use that unit?",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
