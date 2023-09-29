@@ -228,6 +228,13 @@ class V8_EXPORT V8 {
    * address space than what has actually been reserved.
    */
   static size_t GetSandboxReservationSizeInBytes();
+
+  /**
+   * Returns if the ptr address is inside the sandbox.
+   *
+   * \param ptr address to check.
+   */
+  static bool IsInsideSandboxAddressSpace(void* ptr);
 #endif  // V8_ENABLE_SANDBOX
 
   /**
