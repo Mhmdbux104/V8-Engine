@@ -361,6 +361,7 @@ Page* PagedSpaceBase::TryExpandImpl(
 base::Optional<std::pair<Address, size_t>> PagedSpaceBase::TryExpandBackground(
     size_t size_in_bytes) {
   DCHECK_NE(NEW_SPACE, identity());
+  fprintf(stderr, "expand space by one page\n");
   base::MutexGuard expansion_guard(heap_->heap_expansion_mutex());
   const size_t accounted_size =
       MemoryChunkLayout::AllocatableMemoryInMemoryChunk(identity());
@@ -779,6 +780,7 @@ bool PagedSpaceBase::RefillLabMain(int size_in_bytes, AllocationOrigin origin) {
 
 bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
   DCHECK_NE(NEW_SPACE, identity());
+  fprintf(stderr, "expand space by one page on main\n");
   base::Optional<CodePageHeaderModificationScope> optional_scope;
   if (identity() == CODE_SPACE) {
     optional_scope.emplace("TryExpand writes to the page header.");

@@ -305,6 +305,7 @@ ConcurrentAllocator::TryFreeListAllocation(size_t min_size_in_bytes,
 
 AllocationResult ConcurrentAllocator::AllocateOutsideLab(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
+  // fprintf(stderr, "allocate outside of LAB\n");
   // Conservative estimate as we don't know the alignment of the allocation.
   const int requested_filler_size = Heap::GetMaximumFillToAlign(alignment);
   const int aligned_size_in_bytes = size_in_bytes + requested_filler_size;

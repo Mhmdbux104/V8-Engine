@@ -347,6 +347,9 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   void RefineAllocatedBytesAfterSweeping(Page* page);
 
+  V8_WARN_UNUSED_RESULT bool TryExpand(int size_in_bytes,
+                                       AllocationOrigin origin);
+
  protected:
   void UpdateInlineAllocationLimit() override;
 
@@ -389,9 +392,6 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
                                               AllocationOrigin origin);
 
   V8_WARN_UNUSED_RESULT bool TryExtendLAB(int size_in_bytes);
-
-  V8_WARN_UNUSED_RESULT bool TryExpand(int size_in_bytes,
-                                       AllocationOrigin origin);
 
   size_t committed_physical_memory() const {
     return committed_physical_memory_.load(std::memory_order_relaxed);

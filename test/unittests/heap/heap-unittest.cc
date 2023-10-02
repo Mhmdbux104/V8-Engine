@@ -487,5 +487,63 @@ TEST_F(HeapTest, Regress978156) {
   heap->marking_state()->TryMarkAndAccountLiveBytes(filler);
 }
 
+TEST_F(HeapTest, MidSizedObjectsAllocation) {
+  HandleScope handle_scope(isolate());
+  LocalIsolate* local_isolate = isolate()->main_thread_local_isolate();
+
+  constexpr int kIterations = 5000;
+  constexpr int k16KLength = 4094;
+  constexpr int k8192Length = 2046;
+  constexpr int k4096Length = 1022;
+  constexpr int k2048Length = 510;
+  constexpr int k1024Length = 254;
+
+  USE(k8192Length);
+  USE(k4096Length);
+  USE(k2048Length);
+  USE(k1024Length);
+
+  Handle<FixedArray> array;
+
+  array =
+      local_isolate->factory()->NewFixedArray(k16KLength, AllocationType::kOld);
+  CHECK_EQ(array->Size(), 1 << 14);
+
+  array = local_isolate->factory()->NewFixedArray(k8192Length,
+                                                  AllocationType::kOld);
+  CHECK_EQ(array->Size(), 8192);
+
+  array = local_isolate->factory()->NewFixedArray(k4096Length,
+                                                  AllocationType::kOld);
+  CHECK_EQ(array->Size(), 4096);
+
+  array = local_isolate->factory()->NewFixedArray(k2048Length,
+                                                  AllocationType::kOld);
+  CHECK_EQ(array->Size(), 2048);
+
+  array = local_isolate->factory()->NewFixedArray(k1024Length,
+                                                  AllocationType::kOld);
+  CHECK_EQ(array->Size(), 1024);
+
+  for (int i = 0; i < 100; i++) {
+    CHECK(i_isolate()->heap()->old_space()->TryExpand(
+        0, AllocationOrigin::kRuntime));
+  }
+
+  fprintf(stderr, "start benchmark\n");
+  base::TimeTicks start = base::TimeTicks::Now();
+
+  base::Mutex my_mutex;
+
+  for (int i = 0; i < kIterations; i++) {
+    local_isolate->factory()->NewFixedArray(k4096Length, AllocationType::kOld);
+  }
+
+  base::TimeDelta duration = base::TimeTicks::Now() - start;
+  fprintf(stderr, "allocation in ns=%.1lf\n",
+          static_cast<double>(duration.InNanoseconds()) / kIterations);
+  CHECK(duration.InNanoseconds() > 0);
+}
+
 }  // namespace internal
 }  // namespace v8

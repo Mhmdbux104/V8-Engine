@@ -40,9 +40,9 @@ class ConcurrentAllocator {
     kNotGC,
   };
 
-  static constexpr int kMinLabSize = 4 * KB;
-  static constexpr int kMaxLabSize = 32 * KB;
-  static constexpr int kMaxLabObjectSize = 2 * KB;
+  static constexpr int kMinLabSize = 16 * KB;
+  static constexpr int kMaxLabSize = 64 * KB;
+  static constexpr int kMaxLabObjectSize = 4 * KB - 1;
 
   ConcurrentAllocator(LocalHeap* local_heap, PagedSpace* space,
                       Context context);
@@ -60,12 +60,12 @@ class ConcurrentAllocator {
   V8_INLINE bool IsLabValid() { return lab_.top() != kNullAddress; }
 
  private:
-  static_assert(
-      kMinLabSize > kMaxLabObjectSize,
-      "LAB size must be larger than max LAB object size as the fast "
-      "paths do not consider alignment. The assumption is that any object with "
-      "size <= kMaxLabObjectSize will fit into a newly allocated LAB of size "
-      "kLabSize after computing the alignment requirements.");
+  // static_assert(
+  //     kMinLabSize >= kMaxLabObjectSize,
+  //     "LAB size must be larger than max LAB object size as the fast "
+  //     "paths do not consider alignment. The assumption is that any object
+  //     with " "size <= kMaxLabObjectSize will fit into a newly allocated LAB
+  //     of size " "kLabSize after computing the alignment requirements.");
 
   V8_EXPORT_PRIVATE V8_INLINE AllocationResult
   AllocateInLabFastUnaligned(int size_in_bytes);
