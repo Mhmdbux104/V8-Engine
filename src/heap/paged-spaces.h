@@ -117,11 +117,13 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   PagedSpaceBase(Heap* heap, AllocationSpace id, Executability executable,
                  std::unique_ptr<FreeList> free_list,
+                 MainAllocator::SpaceKind space_kind,
                  CompactionSpaceKind compaction_space_kind,
                  MainAllocator::SupportsExtendingLAB supports_extending_lab);
 
   PagedSpaceBase(Heap* heap, AllocationSpace id, Executability executable,
                  std::unique_ptr<FreeList> free_list,
+                 MainAllocator::SpaceKind space_kind,
                  CompactionSpaceKind compaction_space_kind,
                  MainAllocator::SupportsExtendingLAB supports_extending_lab,
                  LinearAllocationArea& allocation_info);
@@ -217,9 +219,6 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   }
 
   void ResetFreeList();
-
-  // Empty space linear allocation area, returning unused area to free list.
-  void FreeLinearAllocationArea() override;
 
   void DecreaseAllocatedBytes(size_t bytes, Page* page) {
     accounting_stats_.DecreaseAllocatedBytes(bytes, page);
@@ -348,7 +347,13 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   void RefineAllocatedBytesAfterSweeping(Page* page);
 
  protected:
-  void UpdateInlineAllocationLimit() override;
+  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
+                        AllocationOrigin origin, int* out_max_aligned_size);
+
+  // Empty space linear allocation area, returning unused area to free list.
+  void FreeLinearAllocationArea();
+
+  void UpdateInlineAllocationLimit();
 
   // PagedSpaces that should be included in snapshots have different, i.e.,
   // smaller, initial pages.
@@ -364,10 +369,6 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   // it cannot allocate requested number of pages from OS, or if the hard heap
   // size limit has been hit.
   virtual Page* TryExpandImpl(MemoryAllocator::AllocationMode allocation_mode);
-
-  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
-                        AllocationOrigin origin,
-                        int* out_max_aligned_size) override;
 
   V8_WARN_UNUSED_RESULT bool TryAllocationFromFreeListMain(
       size_t size_in_bytes, AllocationOrigin origin);
@@ -438,6 +439,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   void SetTopAndLimit(Address top, Address limit, Address end);
   void DecreaseLimit(Address new_limit);
 
+  friend class AllocationPolicyRegularPagedSpace;
   friend class ConcurrentAllocator;
   friend class IncrementalMarking;
   friend class MarkCompactCollector;
@@ -451,18 +453,20 @@ class V8_EXPORT_PRIVATE PagedSpace : public PagedSpaceBase {
   // Creates a space with an id.
   PagedSpace(Heap* heap, AllocationSpace id, Executability executable,
              std::unique_ptr<FreeList> free_list,
+             MainAllocator::SpaceKind space_kind,
              CompactionSpaceKind compaction_space_kind,
              MainAllocator::SupportsExtendingLAB supports_extending_lab,
              LinearAllocationArea& allocation_info)
-      : PagedSpaceBase(heap, id, executable, std::move(free_list),
+      : PagedSpaceBase(heap, id, executable, std::move(free_list), space_kind,
                        compaction_space_kind, supports_extending_lab,
                        allocation_info) {}
 
   PagedSpace(Heap* heap, AllocationSpace id, Executability executable,
              std::unique_ptr<FreeList> free_list,
+             MainAllocator::SpaceKind space_kind,
              CompactionSpaceKind compaction_space_kind,
              MainAllocator::SupportsExtendingLAB supports_extending_lab)
-      : PagedSpaceBase(heap, id, executable, std::move(free_list),
+      : PagedSpaceBase(heap, id, executable, std::move(free_list), space_kind,
                        compaction_space_kind, supports_extending_lab) {}
 };
 
@@ -474,6 +478,7 @@ class V8_EXPORT_PRIVATE CompactionSpace final : public PagedSpace {
   CompactionSpace(Heap* heap, AllocationSpace id, Executability executable,
                   CompactionSpaceKind compaction_space_kind)
       : PagedSpace(heap, id, executable, FreeList::CreateFreeList(),
+                   MainAllocator::SpaceKind::kRegularPagedSpace,
                    compaction_space_kind,
                    MainAllocator::SupportsExtendingLAB::kNo) {
     DCHECK(is_compaction_space());
@@ -541,6 +546,7 @@ class OldSpace final : public PagedSpace {
   // from OS.
   explicit OldSpace(Heap* heap, LinearAllocationArea& allocation_info)
       : PagedSpace(heap, OLD_SPACE, NOT_EXECUTABLE, FreeList::CreateFreeList(),
+                   MainAllocator::SpaceKind::kRegularPagedSpace,
                    CompactionSpaceKind::kNone,
                    MainAllocator::SupportsExtendingLAB::kNo, allocation_info) {}
 
@@ -567,6 +573,7 @@ class CodeSpace final : public PagedSpace {
   // OS.
   explicit CodeSpace(Heap* heap)
       : PagedSpace(heap, CODE_SPACE, EXECUTABLE, FreeList::CreateFreeList(),
+                   MainAllocator::SpaceKind::kRegularPagedSpace,
                    CompactionSpaceKind::kNone,
                    MainAllocator::SupportsExtendingLAB::kNo) {}
 };
@@ -580,7 +587,9 @@ class SharedSpace final : public PagedSpace {
   // OS.
   explicit SharedSpace(Heap* heap)
       : PagedSpace(heap, SHARED_SPACE, NOT_EXECUTABLE,
-                   FreeList::CreateFreeList(), CompactionSpaceKind::kNone,
+                   FreeList::CreateFreeList(),
+                   MainAllocator::SpaceKind::kRegularPagedSpace,
+                   CompactionSpaceKind::kNone,
                    MainAllocator::SupportsExtendingLAB::kNo) {}
 
   static bool IsAtPageStart(Address addr) {
@@ -607,7 +616,9 @@ class TrustedSpace final : public PagedSpace {
   // from OS.
   explicit TrustedSpace(Heap* heap)
       : PagedSpace(heap, TRUSTED_SPACE, NOT_EXECUTABLE,
-                   FreeList::CreateFreeList(), CompactionSpaceKind::kNone,
+                   FreeList::CreateFreeList(),
+                   MainAllocator::SpaceKind::kRegularPagedSpace,
+                   CompactionSpaceKind::kNone,
                    MainAllocator::SupportsExtendingLAB::kNo) {}
 
   static bool IsAtPageStart(Address addr) {
