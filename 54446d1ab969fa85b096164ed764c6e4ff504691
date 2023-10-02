@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "54446d1ab969fa85b096164ed764c6e4ff504691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74f28cc_6181a1d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-02T12:50:38Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "54446d1ab969fa85b096164ed764c6e4ff504691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a02709_8741d718",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6717,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-02T12:50:38Z",
+      "side": 1,
+      "message": "Nice, I\u0027ve always dislike that we use parity_even to mean NaN; this will be much more readable IMO :)",
+      "range": {
+        "startLine": 6696,
+        "startChar": 0,
+        "endLine": 6717,
+        "endChar": 3
+      },
+      "revId": "54446d1ab969fa85b096164ed764c6e4ff504691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
