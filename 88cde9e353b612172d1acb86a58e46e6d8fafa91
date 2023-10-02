@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "88cde9e353b612172d1acb86a58e46e6d8fafa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766426c1_2a5ec861",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-02T11:51:44Z",
+      "side": 1,
+      "message": "Instead of passing the space kind, can we pass the policy? Alternatively, can we pass the policy after setup and still avoid the space kind.",
+      "range": {
+        "startLine": 453,
+        "startChar": 9,
+        "endLine": 453,
+        "endChar": 18
+      },
+      "revId": "88cde9e353b612172d1acb86a58e46e6d8fafa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
