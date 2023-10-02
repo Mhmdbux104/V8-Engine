@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01826e7e_8a745e4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-02T10:59:16Z",
+      "side": 1,
+      "message": "@Jakob: Please lgtm src/wasm/\n\nThanks",
+      "revId": "504c2c67727c53a51cd290343bec0f7d99573bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
