@@ -16,6 +16,29 @@
       "message": "After some internal discussions: let V8 folks add a switch to dis-/enable continuation preserved embedder data.\nYour change doesn\u0027t make things worst, given that thenables are barely used in the web.",
       "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4d2729_499390a4",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-02T07:15:21Z",
+      "side": 1,
+      "message": "Let\u0027s put this under `d8.promise...` to not further pollute the global space.",
+      "range": {
+        "startLine": 3816,
+        "startChar": 0,
+        "endLine": 3847,
+        "endChar": 20
+      },
+      "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dbceaf_88988344",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-02T07:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1862508_b83b9706",
+      "range": {
+        "startLine": 1698,
+        "startChar": 0,
+        "endLine": 1698,
+        "endChar": 69
+      },
+      "revId": "8761dfa388430aaedb4743a64f03ad798b5fef2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0211db64_83234806",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "We need it on the extras binding object to be able to access the functions from Node.js. I\u0027m not sure how else we could access these if not from here. 🤔",
       "parentUuid": "0211db64_83234806",
+      "range": {
+        "startLine": 6280,
+        "startChar": 0,
+        "endLine": 6290,
+        "endChar": 0
+      },
+      "revId": "8761dfa388430aaedb4743a64f03ad798b5fef2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad911bb_0b613cf6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6290,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-02T07:15:21Z",
+      "side": 1,
+      "message": "Then we should add a compile-time switch to expose them just in node (or this becomes a floating patch in node). \nThis will not be used by chrome and just add\u0027s some extra work at startup that we don\u0027t have to do.",
+      "parentUuid": "63eef4ec_d12e8051",
       "range": {
         "startLine": 6280,
         "startChar": 0,
