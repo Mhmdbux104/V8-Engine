@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9007b83_6591d57a",
+        "filename": "test/js-perf-test/Compiler/run.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-02T06:30:49Z",
+      "side": 1,
+      "message": "Actually, it\u0027s \"higher is better\", not \"lower is better\". As far as I can tell, each benchmark runs in a loop during 1 or 2 seconds, and the \"score\" that is reported is based on how many iterations ran in how much time.\nAlso, I think that the annotation \"higher is better\" is automatically added by chromeperf (see for instance https://chromeperf.appspot.com/report?sid\u003d788e79499ef9ad38dd031cfe03ac81552538d4f6b9c2851fbf1996e15fdc6119)",
+      "parentUuid": "1016c477_97e4fce1",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5a3bbef_d717944b",
         "filename": "test/js-perf-test/JSTests6.json",
         "patchSetId": 2
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "If I understand correctly, with the JSTests name here and the Compiler name later down this file, this will show as JSTests/Compiler as benchmark name in chromeperf.",
       "parentUuid": "a5a3bbef_d717944b",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9342e369_83df263e",
+        "filename": "test/js-perf-test/JSTests6.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-02T06:30:49Z",
+      "side": 1,
+      "message": "Regarding the file name: I followed the pre-existing convention in js-perf-test. I\u0027m happy to rename JSTest6.json to CompilerTest.json or something like that, but I\u0027m wondering if the bots will take it into account if I do this. Does anybody know how this works?",
+      "parentUuid": "38676eb8_87a6ef01",
       "range": {
         "startLine": 3,
         "startChar": 11,
