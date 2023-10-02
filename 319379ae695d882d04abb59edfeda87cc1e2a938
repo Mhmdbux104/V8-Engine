@@ -70,6 +70,24 @@
       "parentUuid": "22e2f77d_30314735",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cba224d_a4f39015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-02T16:07:33Z",
+      "side": 1,
+      "message": "Node.js captures all the essential builtins (that are likely used by most users) in the snapshot via `SnapshotCreator::FunctionCodeHandling::kKeep`, and for the growing number of non-essential builtins implemented in JS that not every user would use, we prebuild the code cache for the scripts of those builtins, and compile these builtins when the users actually need them. Without code cache, loading builtins would be about 30% slower. It\u0027s not impossible to stop using prebuilt code cache, but if it is safe to use, it\u0027s still nicer to have a faster loading performance.",
+      "parentUuid": "2af8d37d_a24157f2",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
