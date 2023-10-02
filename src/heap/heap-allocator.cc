@@ -148,6 +148,15 @@ void HeapAllocator::MakeLinearAllocationAreaIterable() {
   code_space_allocator_->MakeLinearAllocationAreaIterable();
 }
 
+void HeapAllocator::FreeLinearAllocationArea() {
+  if (new_space_allocator_) {
+    new_space_allocator_->FreeLinearAllocationArea();
+  }
+  old_space_allocator_->FreeLinearAllocationArea();
+  trusted_space_allocator_->FreeLinearAllocationArea();
+  code_space_allocator_->FreeLinearAllocationArea();
+}
+
 void HeapAllocator::MarkLinearAllocationAreaBlack() {
   old_space_allocator_->MarkLinearAllocationAreaBlack();
   trusted_space_allocator_->MarkLinearAllocationAreaBlack();

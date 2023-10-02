@@ -81,11 +81,11 @@ Page* PagedSpaceBase::InitializePage(MemoryChunk* chunk) {
 
 PagedSpaceBase::PagedSpaceBase(
     Heap* heap, AllocationSpace space, Executability executable,
-    std::unique_ptr<FreeList> free_list,
+    std::unique_ptr<FreeList> free_list, MainAllocator::SpaceKind space_kind,
     CompactionSpaceKind compaction_space_kind,
     MainAllocator::SupportsExtendingLAB supports_extending_lab,
     LinearAllocationArea& allocation_info)
-    : SpaceWithLinearArea(heap, space, std::move(free_list),
+    : SpaceWithLinearArea(heap, space, std::move(free_list), space_kind,
                           compaction_space_kind, supports_extending_lab,
                           allocation_info),
       executable_(executable),
@@ -109,10 +109,10 @@ PagedSpaceBase::PagedSpaceBase(Heap* heap, AllocationSpace space,
 
 PagedSpaceBase::PagedSpaceBase(
     Heap* heap, AllocationSpace space, Executability executable,
-    std::unique_ptr<FreeList> free_list,
+    std::unique_ptr<FreeList> free_list, MainAllocator::SpaceKind space_kind,
     CompactionSpaceKind compaction_space_kind,
     MainAllocator::SupportsExtendingLAB supports_extending_lab)
-    : SpaceWithLinearArea(heap, space, std::move(free_list),
+    : SpaceWithLinearArea(heap, space, std::move(free_list), space_kind,
                           compaction_space_kind, supports_extending_lab),
       executable_(executable),
       compaction_space_kind_(compaction_space_kind) {
