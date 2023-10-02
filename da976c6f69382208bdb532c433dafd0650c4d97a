@@ -16,6 +16,69 @@
       "message": "ptal, hopefully it passes this time!",
       "revId": "da976c6f69382208bdb532c433dafd0650c4d97a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e421ff1_4c362dc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-02T14:15:38Z",
+      "side": 1,
+      "message": "LGTM!\n\nThis is a relatively large CL: Since there\u0027s a good chance for reverts, it could be worthwhile to factor out any unrelated changes.",
+      "revId": "da976c6f69382208bdb532c433dafd0650c4d97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc71d0b_03866fd2",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-02T14:15:38Z",
+      "side": 1,
+      "message": "yay!",
+      "range": {
+        "startLine": 305,
+        "startChar": 32,
+        "endLine": 305,
+        "endChar": 40
+      },
+      "revId": "da976c6f69382208bdb532c433dafd0650c4d97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb8dd96_ee50dd48",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-02T14:15:38Z",
+      "side": 1,
+      "message": "I guess you put the handle here instead of `ConcurrentAllocator` to minimize the # of pending objects? There can only always be one such object pending. \n\nLet\u0027s mention this in a comment, as generally it would seem more intuitive to have the `PendingObjectHandle` next to the `LabHandle`.",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 19
+      },
+      "revId": "da976c6f69382208bdb532c433dafd0650c4d97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
