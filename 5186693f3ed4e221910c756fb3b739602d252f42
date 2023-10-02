@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c04701_eadd5bdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-10-02T04:35:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5186693f3ed4e221910c756fb3b739602d252f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535c3e21_7cb942a7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2893,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-10-02T04:35:04Z",
+      "side": 1,
+      "message": "nit: I think you can also remove the constructor and create the struct instance via curly-brace initialisation: `{reject_handler, true}` (here and above).",
+      "range": {
+        "startLine": 2893,
+        "startChar": 27,
+        "endLine": 2893,
+        "endChar": 73
+      },
+      "revId": "5186693f3ed4e221910c756fb3b739602d252f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
