@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5db65d_56c6d86d",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-02T10:20:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c26453e_796d3b9f",
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8862246c_f05e506e",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081054bd_7e399e8e",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-02T10:20:15Z",
+      "side": 1,
+      "message": "Yes, I saw that, but wanted to be explicit here.",
+      "parentUuid": "8862246c_f05e506e",
+      "range": {
+        "startLine": 2251,
+        "startChar": 21,
+        "endLine": 2251,
+        "endChar": 25
+      },
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a424ed1_89b7e3ca",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-09-22T08:45:06Z",
       "side": 1,
       "message": "Should Comments be CanCallAnything so that they cannot be reordered to random places?",
+      "range": {
+        "startLine": 5872,
+        "startChar": 51,
+        "endLine": 5872,
+        "endChar": 69
+      },
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2985f8_93119653",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5872,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-02T10:20:15Z",
+      "side": 1,
+      "message": "I thought about that but I think it would also be very unfortunate if a comment changes the actual program you are getting. I.e. if you add comments to debug and the program then changes significantly because the comment prevents all optimizations (reorderings) around it. Wdyt?",
+      "parentUuid": "6a424ed1_89b7e3ca",
       "range": {
         "startLine": 5872,
         "startChar": 51,
