@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f007ef9_816d6219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-02T20:16:28Z",
+      "side": 1,
+      "message": "I\u0027ve left a few questions. In the meantime I will see about moving those builtins under MicrotaskQueueBuiltinsAssembler, as you suggested.",
+      "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e44ed82e_94159c30",
@@ -77,6 +94,30 @@
       "writtenOn": "2023-10-02T07:15:21Z",
       "side": 1,
       "message": "Let\u0027s put this under `d8.promise...` to not further pollute the global space.",
+      "range": {
+        "startLine": 3816,
+        "startChar": 0,
+        "endLine": 3847,
+        "endChar": 20
+      },
+      "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5301099_23010362",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-02T20:16:28Z",
+      "side": 1,
+      "message": "How would you suggest I handle that given that this needs to be set in CreateEvaluationContext due to needing to get the functions off `context-\u003eGetExtrasBindingObject()`? Just look up the d8 object on the global within `CreateEvaluationContext`? Or is there some way I can get the CSA builtins before a Context is constructed?\n\nAs far as I can tell, that\u0027s not possible so the code would still live here, it\u0027d just change what object it\u0027s getting set on?",
+      "parentUuid": "ae4d2729_499390a4",
       "range": {
         "startLine": 3816,
         "startChar": 0,
