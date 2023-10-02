@@ -52,6 +52,24 @@
       "parentUuid": "22e2f77d_30314735",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af8d37d_a24157f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-02T15:55:17Z",
+      "side": 1,
+      "message": "About Node.js\u0027s specific use case - basically the check is done in two places:\n\n1. At startup time Node.js checks that CachedDataVersionTag() match for the pre-built code cache\n2. When code is compiled, Node.js checks that the code cache is not rejected.\n\nSo CachedDataVersionTag() is used as an early check to see if the cache is going to be rejected, before V8 actually rejects it.\n\nIf future optimizations is done in a way that pre-built code caches is just not feasible anymore, Node.js can ignore the cache miss silently and take an unfortunate performance hit. But while it\u0027s still possible to have pre-built code caches, Node.js checks that the code cache is accepted when the builtins are compiled to avoid accidental performance regressions.",
+      "parentUuid": "22e2f77d_30314735",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
