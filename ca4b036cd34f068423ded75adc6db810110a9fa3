@@ -16,6 +16,23 @@
       "message": "Igor, PTAL zone change",
       "revId": "ca4b036cd34f068423ded75adc6db810110a9fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9caebe2d_33250f56",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-02T13:31:25Z",
+      "side": 1,
+      "message": "This seems to be complicated on arm. See https://developer.arm.com/documentation/dui0056/d/using-the-procedure-call-standard/floating-point-options\n\nFPA: \"Little-endian double-precision values are neither pure little-endian nor pure big-endian.\" So there you should load the first 32bit word.\n\nVFP: \"Little-endian double-precision values in VFP are pure little-endian. This is different from FPA architecture.\"\n\nI am actually not sure what our supported arm targets are...",
+      "revId": "ca4b036cd34f068423ded75adc6db810110a9fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
