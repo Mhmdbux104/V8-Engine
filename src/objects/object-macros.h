@@ -62,10 +62,12 @@
   explicit constexpr inline Type(Address ptr, HeapObject::SkipTypeCheckTag)    \
       : __VA_ARGS__(ptr, HeapObject::SkipTypeCheckTag()) {}                    \
                                                                                \
+  inline void CheckTypeOnCast();                                               \
   explicit inline Type(Address ptr)
 
-#define OBJECT_CONSTRUCTORS_IMPL(Type, Super) \
-  inline Type::Type(Address ptr) : Super(ptr) { SLOW_DCHECK(Is##Type(*this)); }
+#define OBJECT_CONSTRUCTORS_IMPL(Type, Super)                           \
+  inline void Type::CheckTypeOnCast() { SLOW_DCHECK(Is##Type(*this)); } \
+  inline Type::Type(Address ptr) : Super(ptr) { CheckTypeOnCast(); }
 
 #define NEVER_READ_ONLY_SPACE   \
   inline Heap* GetHeap() const; \
@@ -579,6 +581,7 @@
 
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define WRITE_BARRIER(object, offset, value)
+#define WRITE_BARRIER_CPP(object, offset, value)
 #else
 #define WRITE_BARRIER(object, offset, value)                              \
   do {                                                                    \
@@ -586,6 +589,11 @@
     static_assert(kTaggedCanConvertToRawObjects);                         \
     CombinedWriteBarrier(object, Tagged(object)->RawField(offset), value, \
                          UPDATE_WRITE_BARRIER);                           \
+  } while (false)
+#define WRITE_BARRIER_CPP(object, field, value)                                \
+  do {                                                                         \
+    DCHECK_NOT_NULL(GetHeapFromWritableObject(Tagged(object)));                \
+    CombinedWriteBarrier(object, &object->field, value, UPDATE_WRITE_BARRIER); \
   } while (false)
 #endif
 
@@ -630,14 +638,22 @@
 
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode)
+#define CONDITIONAL_WRITE_BARRIER_CPP(object, field, value, mode)
 #elif V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
 #define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode) \
   WRITE_BARRIER(object, offset, value)
+#define CONDITIONAL_WRITE_BARRIER_CPP(object, field, value, mode) \
+  WRITE_BARRIER_CPP(object, field, value)
 #else
 #define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode)             \
   do {                                                                     \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                    \
     CombinedWriteBarrier(object, (object)->RawField(offset), value, mode); \
+  } while (false)
+#define CONDITIONAL_WRITE_BARRIER_CPP(object, field, value, mode) \
+  do {                                                            \
+    DCHECK_NOT_NULL(GetHeapFromWritableObject(Tagged(object)));   \
+    CombinedWriteBarrier(object, &object->field, value, mode);    \
   } while (false)
 #endif
 

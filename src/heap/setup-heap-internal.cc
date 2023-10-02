@@ -360,8 +360,8 @@ bool Heap::CreateEarlyReadOnlyMaps() {
     ALLOCATE_PARTIAL_MAP(DESCRIPTOR_ARRAY_TYPE, kVariableSizeSentinel,
                          descriptor_array)
 
-    ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, Oddball::kSize, undefined);
-    ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, Oddball::kSize, null);
+    ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, sizeof(Oddball), undefined);
+    ALLOCATE_PARTIAL_MAP(ODDBALL_TYPE, sizeof(Oddball), null);
     ALLOCATE_PARTIAL_MAP(HOLE_TYPE, Hole::kSize, hole);
 
     // Some struct maps which we need for later dependencies
@@ -501,16 +501,16 @@ bool Heap::CreateEarlyReadOnlyMaps() {
     ALLOCATE_MAP(FOREIGN_TYPE, Foreign::kSize, foreign)
     ALLOCATE_MAP(MEGA_DOM_HANDLER_TYPE, MegaDomHandler::kSize, mega_dom_handler)
 
-    ALLOCATE_PRIMITIVE_MAP(ODDBALL_TYPE, Oddball::kSize, boolean,
+    ALLOCATE_PRIMITIVE_MAP(ODDBALL_TYPE, sizeof(Oddball), boolean,
                            Context::BOOLEAN_FUNCTION_INDEX);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, uninitialized);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, arguments_marker);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, exception);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, termination_exception);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, optimized_out);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, stale_register);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, self_reference_marker);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, basic_block_counters_marker);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), uninitialized);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), arguments_marker);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), exception);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), termination_exception);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), optimized_out);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), stale_register);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), self_reference_marker);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), basic_block_counters_marker);
     ALLOCATE_VARSIZE_MAP(BIGINT_TYPE, bigint);
 
     ALLOCATE_PRIMITIVE_MAP(SYMBOL_TYPE, Symbol::kSize, symbol,
