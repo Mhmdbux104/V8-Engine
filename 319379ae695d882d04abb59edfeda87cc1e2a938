@@ -16,6 +16,24 @@
       "message": "While I believe this is OK at the moment, I\u0027m mildly concerned about the future -- if this is a necessary constraint for Node, then it effectively blocks us from ever having code in code caches (killing any future projects to cache optimised code). Is this worth it? Should we consider having a \"CPU independent\" option for caches that enforces this constraint?",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e2f77d_30314735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-02T15:43:34Z",
+      "side": 1,
+      "message": "I think when that happens the code cache can just be rejected right? V8 does not use this internally when verifying code caches, so this is just a preliminary check for embedders to see if the cache needs to be regenerated. Even if it passes, the code cache can still get rejected for other reasons (e.g. it seems Chromium is adding additional checks for encodings https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/v8_code_cache.cc;l\u003d55?q\u003dCachedDataVersionTag\u0026ss\u003dchromium).\n\nWhen optimized code does get included in the cache, I think the CPU features can just be added back into the mix (hopefully just a subset of the CPU features actually used, instead of the entire set of CPU features).",
+      "parentUuid": "a4233f3e_f232d16a",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
