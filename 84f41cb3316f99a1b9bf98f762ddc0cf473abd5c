@@ -145,6 +145,30 @@
       },
       "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "783de17d_4fa7b775",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5872,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-02T10:31:50Z",
+      "side": 1,
+      "message": "And indeed, that makes sense. CanCallAnything will impact StoreStoreElimination, LoadElimination and EscapeAnalysis in addition to the scheduling. So it\u0027s probably better to special case the (hypothetical) scheduler instead.",
+      "parentUuid": "6e2985f8_93119653",
+      "range": {
+        "startLine": 5872,
+        "startChar": 51,
+        "endLine": 5872,
+        "endChar": 69
+      },
+      "revId": "84f41cb3316f99a1b9bf98f762ddc0cf473abd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
