@@ -87,6 +87,52 @@
       "parentUuid": "86b6a3df_669cb993",
       "revId": "16b188cc8da3e957fabcdba693efe230c250b501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9bf3aa_3c91901e",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-02T07:30:44Z",
+      "side": 1,
+      "message": "nit: while we\u0027re at it, let\u0027s move this to a separate helper and use it in the other functions as well",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 31
+      },
+      "revId": "16b188cc8da3e957fabcdba693efe230c250b501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a118fea_e2e1442f",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-02T07:30:44Z",
+      "side": 1,
+      "message": "nit: while we\u0027re at it, let\u0027s move this to a separate helper and use it in the other existing functions as well.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 37
+      },
+      "revId": "16b188cc8da3e957fabcdba693efe230c250b501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
