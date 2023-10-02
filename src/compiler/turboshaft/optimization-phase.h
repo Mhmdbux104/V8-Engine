@@ -240,6 +240,13 @@ class GraphVisitor {
     return new_block;
   }
 
+  template <bool can_be_invalid = false>
+  OpIndex MapToNewGraphIfValid(OpIndex old_index, int predecessor_index = -1) {
+    return old_index.valid()
+               ? MapToNewGraph<can_be_invalid>(old_index, predecessor_index)
+               : OpIndex::Invalid();
+  }
+
   // The block from the input graph that corresponds to the current block as a
   // branch destination. Such a block might not exist, and this function uses a
   // trick to compute such a block in almost all cases, but might rarely fail
@@ -1327,13 +1334,6 @@ class GraphVisitor {
     }
     DCHECK(!op_mapping_[old_index].valid());
     op_mapping_[old_index] = new_index;
-  }
-
-  template <bool can_be_invalid = false>
-  OpIndex MapToNewGraphIfValid(OpIndex old_index, int predecessor_index = -1) {
-    return old_index.valid()
-               ? MapToNewGraph<can_be_invalid>(old_index, predecessor_index)
-               : OpIndex::Invalid();
   }
 
   MaybeVariable GetVariableFor(OpIndex old_index) const {
