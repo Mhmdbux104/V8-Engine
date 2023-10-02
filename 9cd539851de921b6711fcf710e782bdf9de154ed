@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd859bf5_8dea2d1e",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-02T11:56:39Z",
+      "side": 0,
+      "message": "Moved to wasm-subtyping.h.",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "9cd539851de921b6711fcf710e782bdf9de154ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
