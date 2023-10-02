@@ -37,6 +37,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ec183897_3a408a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-02T17:01:28Z",
+      "side": 1,
+      "message": "Agreed, but let\u0027s be optimistic 😊",
+      "parentUuid": "1e421ff1_4c362dc9",
+      "revId": "da976c6f69382208bdb532c433dafd0650c4d97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5884e30b_7ffe4deb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-02T17:01:28Z",
+      "side": 1,
+      "message": "Thanks a lot for taking a look!",
+      "revId": "da976c6f69382208bdb532c433dafd0650c4d97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ebc71d0b_03866fd2",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 26
@@ -71,6 +106,30 @@
       "writtenOn": "2023-10-02T14:15:38Z",
       "side": 1,
       "message": "I guess you put the handle here instead of `ConcurrentAllocator` to minimize the # of pending objects? There can only always be one such object pending. \n\nLet\u0027s mention this in a comment, as generally it would seem more intuitive to have the `PendingObjectHandle` next to the `LabHandle`.",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 19
+      },
+      "revId": "da976c6f69382208bdb532c433dafd0650c4d97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a86ec99_a01f95db",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-02T17:01:28Z",
+      "side": 1,
+      "message": "True. I keep the pointer to it instead in a ConcurrentAllocator. I agree that it\u0027s slighly not intuitive and worth a comment.",
+      "parentUuid": "6fb8dd96_ee50dd48",
       "range": {
         "startLine": 372,
         "startChar": 2,
