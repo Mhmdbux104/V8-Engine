@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65f54f0_8a9f2850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-03T03:48:04Z",
+      "side": 1,
+      "message": "I\u0027ve dealt with everything apart from flagging the extras binding changes. Should that be placed behind the flag in https://crrev.com/c/4903009 when that lands or should it get its own separate flag?",
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

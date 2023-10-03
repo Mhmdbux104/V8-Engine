@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6b0ff5_064dc859",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-03T03:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44ed82e_94159c30",
+      "range": {
+        "startLine": 1675,
+        "startChar": 0,
+        "endLine": 1696,
+        "endChar": 1
+      },
+      "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63335a2b_939af1b2",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-02T07:26:34Z",
       "side": 1,
       "message": "Let\u0027s move these builtins to the `MicrotaskQueueBuiltinsAssembler` in `builtins-microtask-queue-gen.cc`, I think they\u0027re better suited there.",
+      "range": {
+        "startLine": 1697,
+        "startChar": 0,
+        "endLine": 1718,
+        "endChar": 1
+      },
+      "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6266cd_7865160a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-03T03:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63335a2b_939af1b2",
       "range": {
         "startLine": 1697,
         "startChar": 0,
@@ -128,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac526a34_e210c4df",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-03T03:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5301099_23010362",
+      "range": {
+        "startLine": 3816,
+        "startChar": 0,
+        "endLine": 3847,
+        "endChar": 20
+      },
+      "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "739f94f5_79a9d130",
@@ -141,6 +213,30 @@
       "writtenOn": "2023-10-02T07:26:34Z",
       "side": 1,
       "message": "nit: This is referrtng to https://crrev.com/c/4674242 , right?\nMaybe just add that as a comment.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 63
+      },
+      "revId": "04b3fb07513cc05fe4e1462eea2544f50e55a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582ac3dc_e8ff915a",
+        "filename": "test/mjsunit/continuation-preserved-embedder-data.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-03T03:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "739f94f5_79a9d130",
       "range": {
         "startLine": 63,
         "startChar": 0,
