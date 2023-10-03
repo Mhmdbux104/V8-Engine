@@ -33,6 +33,24 @@
       "message": "Adam, could you please submit this CL? I don\u0027t seem to have permissions in V8",
       "revId": "92d177a2f487866ebaa0b75afffab8b232b1fbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efe6edd_34fc924b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-10-03T20:19:31Z",
+      "side": 1,
+      "message": "Done. But we should follow up with the infra folks, I think, since it would be best if you had the right permissions to do this yourself. I\u0027ll kick off a thread.",
+      "parentUuid": "64e94920_5a70bfcb",
+      "revId": "92d177a2f487866ebaa0b75afffab8b232b1fbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
