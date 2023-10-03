@@ -55,6 +55,8 @@ class MaglevCompilationJob final : public OptimizedCompilationJob {
   Status ExecuteJobImpl(RuntimeCallStats* stats,
                         LocalIsolate* local_isolate) override;
   Status FinalizeJobImpl(Isolate* isolate) override;
+  GlobalHandleVector<Map> CollectRetainedMaps(Isolate* isolate,
+                                              Handle<Code> code) override;
 
   Handle<JSFunction> function() const;
   MaybeHandle<Code> code() const;
