@@ -16,6 +16,29 @@
       "message": "I\u0027ve dealt with everything apart from flagging the extras binding changes. Should that be placed behind the flag in https://crrev.com/c/4903009 when that lands or should it get its own separate flag?",
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74135af_e8ead511",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-03T07:58:06Z",
+      "side": 1,
+      "message": "Sorry, I wasn\u0027t explicit enough: There is already an existing `promise_template` that you can use for this on line 3572.",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
