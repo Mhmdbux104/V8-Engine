@@ -189,6 +189,30 @@
       },
       "revId": "8761dfa388430aaedb4743a64f03ad798b5fef2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba829fd_e0bc47c8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6290,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-03T23:18:46Z",
+      "side": 1,
+      "message": "Alright, is https://crrev.com/c/4903009 ready to land then? I have not received any response to that one. If I can get that landed I can rebase this on top of that and add the additional flag. I\u0027ll need this part in both flags I suppose, since this would also depend on the CPED feature as a whole being turned on.\n\nWhat\u0027s a good name for this flag? `V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA_BUILTINS`? `V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA_BUILTIN_EXTRAS`? Seems like the flag names are getting pretty long. 😄",
+      "parentUuid": "aa067913_b8db58df",
+      "range": {
+        "startLine": 6280,
+        "startChar": 0,
+        "endLine": 6290,
+        "endChar": 0
+      },
+      "revId": "8761dfa388430aaedb4743a64f03ad798b5fef2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

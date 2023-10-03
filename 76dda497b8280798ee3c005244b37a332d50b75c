@@ -39,6 +39,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa57b71_6042656d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-03T23:18:46Z",
+      "side": 1,
+      "message": "I don\u0027t see how it\u0027s possible to put it on `promise_template` though as I need the context to already be created to do `context-\u003eGetExtrasBindingObject()` to retrieve the builtins. Am I missing something?",
+      "parentUuid": "f74135af_e8ead511",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
