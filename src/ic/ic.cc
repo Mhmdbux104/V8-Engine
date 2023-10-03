@@ -3205,9 +3205,10 @@ bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
       source_used_inobj_properties > target_inobj_properties) {
     return false;
   }
-  // The properties backing store must be of the same size as the clone ic again
-  // blindly copies it.
-  if (source_map->HasOutOfObjectProperties() !=
+  // The properties backing store must be of the same size and kind as the clone
+  // ic again blindly copies it.
+  if (source_map->elements_kind() != target_map->elements_kind() ||
+      source_map->HasOutOfObjectProperties() !=
           target_map->HasOutOfObjectProperties() ||
       (target_map->HasOutOfObjectProperties() &&
        source_map->UnusedPropertyFields() !=
