@@ -61,6 +61,7 @@ class BodyDescriptorBase {
                                           ObjectVisitor* visitor,
                                           IndirectPointerMode mode,
                                           IndirectPointerTag tag);
+
   template <typename ObjectVisitor>
   static void IterateSelfIndirectPointer(Tagged<HeapObject> obj,
                                          IndirectPointerTag tag,
