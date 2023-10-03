@@ -3758,6 +3758,51 @@ MaybeLocal<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
         context->GetExtrasBindingObject()->Get(context, name).ToLocalChecked();
     context->Global()->Set(context, name, console).FromJust();
   }
+  {
+    // setup continuationPreservedEmbedderData global.
+    Local<String> getTarget = String::NewFromUtf8Literal(
+        isolate, "get", NewStringType::kInternalized);
+    Local<String> setTarget = String::NewFromUtf8Literal(
+        isolate, "set", NewStringType::kInternalized);
+
+    Local<String> getSource = String::NewFromUtf8Literal(
+        isolate, "GetContinuationPreservedEmbedderData",
+        NewStringType::kInternalized);
+    Local<String> setSource = String::NewFromUtf8Literal(
+        isolate, "SetContinuationPreservedEmbedderData",
+        NewStringType::kInternalized);
+
+    Local<String> d8 =
+        String::NewFromUtf8Literal(isolate, "d8", NewStringType::kInternalized);
+    Local<String> promise = String::NewFromUtf8Literal(
+        isolate, "promise", NewStringType::kInternalized);
+
+    Local<Object> continuationPreservedEmbedderData = v8::Object::New(isolate);
+
+    Local<Object> binding = context->GetExtrasBindingObject();
+    continuationPreservedEmbedderData
+        ->Set(context, getTarget,
+              binding->Get(context, getSource).ToLocalChecked())
+        .FromJust();
+    continuationPreservedEmbedderData
+        ->Set(context, setTarget,
+              binding->Get(context, setSource).ToLocalChecked())
+        .FromJust();
+
+    context->Global()
+        ->Get(context, d8)
+        .ToLocalChecked()
+        .As<Object>()
+        ->Get(context, promise)
+        .ToLocalChecked()
+        .As<Object>()
+        ->Set(context,
+              String::NewFromUtf8Literal(isolate,
+                                         "continuationPreservedEmbedderData",
+                                         NewStringType::kInternalized),
+              continuationPreservedEmbedderData)
+        .FromJust();
+  }
 
   return handle_scope.Escape(context);
 }
