@@ -16,6 +16,23 @@
       "message": "Tests passing locally:\n\n$ tools/dev/gm.py x64.release.check\n# mkdir -p out/x64.release\n# echo \u003e out/x64.release/args.gn \u003c\u003c EOF\nis_component_build \u003d false\nis_debug \u003d false\ntarget_cpu \u003d \"x64\"\nv8_enable_sandbox \u003d true\nuse_goma \u003d false\nv8_enable_backtrace \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_verify_heap \u003d true\ndcheck_always_on \u003d false\nEOF\n# gn gen out/x64.release\nDone. Made 189 targets from 103 files in 241ms\n# autoninja -C out/x64.release cctest bigint_shell inspector-test wasm_api_tests d8 v8_unittests\nninja: Entering directory `out/x64.release\u0027\n[2616/2616] LINK ./v8_unittests\n# \"/usr/bin/python3\" tools/run-tests.py --outdir\u003dout/x64.release message mjsunit cctest intl unittests debugger \nBuild found: /usr/local/google/home/rzanoni/projects/v8/out/x64.release\n\u003e\u003e\u003e Autodetected:\ndisassembler, gdbjit, maglev, pointer_compression, pointer_compression_shared_cage, sandbox, turbofan, verify_heap, webassembly\n\u003e\u003e\u003e Running tests for x64.release\n\u003e\u003e\u003e Running with test processors\n[00:28|%  96|+ 18054|-   0]: Done                                             \n\u003e\u003e\u003e 18627 base tests produced 18054 (96%) non-filtered tests\n\u003e\u003e\u003e 18054 tests ran",
       "revId": "92d177a2f487866ebaa0b75afffab8b232b1fbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e94920_5a70bfcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306504
+      },
+      "writtenOn": "2023-10-03T04:56:32Z",
+      "side": 1,
+      "message": "Adam, could you please submit this CL? I don\u0027t seem to have permissions in V8",
+      "revId": "92d177a2f487866ebaa0b75afffab8b232b1fbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
