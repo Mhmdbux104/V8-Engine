@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_H_
-#define V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_H_
+#ifndef V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_INL_H_
+#define V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_INL_H_
 
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/assembler.h"
@@ -1135,7 +1135,6 @@ void LiftoffAssembler::AtomicCompareExchange(
       value_reg = safe_value_reg;
       pinned.clear(LiftoffRegister(value_reg));
     }
-
 
     Operand dst_op = Operand(dst_addr, offset_imm);
 
@@ -4918,4 +4917,4 @@ void LiftoffStackSlots::Construct(int param_slots) {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_H_
+#endif  // V8_WASM_BASELINE_IA32_LIFTOFF_ASSEMBLER_IA32_INL_H_
