@@ -106,6 +106,24 @@
       "parentUuid": "9cba224d_a4f39015",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be14b8e2_405011cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-04T10:58:41Z",
+      "side": 1,
+      "message": "I see, perhaps we can add a bool/enum `needs_portability` for this and assume that it can be ignored it in the computation for now, until non-portable changes come up/are confirmed?",
+      "parentUuid": "9825d561_2f29ef7a",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
