@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1e6371_1d9b166f",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1544232
+      },
+      "writtenOn": "2023-10-04T13:05:46Z",
+      "side": 1,
+      "message": "Today I have ran several random browser tests locally, and encountered this error. What does this really mean?\n\nFor example,\n\n```\ntools/autotest.py -C out/Debug --run-all chrome/browser/extensions/api/declarative_net_request/declarative_net_request_browsertest.cc\n```\n\nProduces https://paste.googleplex.com/5567433808019456\n\nMy gn args are\n\n```\nuse_remoteexec\u003dtrue\n\nis_debug\u003dtrue\nenable_nacl\u003dfalse\nsymbol_level\u003d2\ndcheck_always_on\u003dtrue\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "887dfc1308abdd182ae307d0eb40d0dc60a5d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
