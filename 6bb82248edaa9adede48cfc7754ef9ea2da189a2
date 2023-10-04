@@ -16,6 +16,52 @@
       "message": "Very nice! LGTM",
       "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479f52bf_6b575177",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-04T12:40:44Z",
+      "side": 1,
+      "message": "Why do we need linear compacton here? Isn\u0027t it not enough to swap out the `node_index` with the last node and then remove the last node?\n\nE.g. something along the lines of\n```\nstd::swap(nodes_.end(), nodes_[nodex_index]);\nnodes_[nodex_index]-\u003enodex_index_\u003d nodex_index;\nnodes_.pop_back();\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836d1c1f_f700f3a2",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-04T12:40:44Z",
+      "side": 1,
+      "message": "nit: `node_index`",
+      "range": {
+        "startLine": 245,
+        "startChar": 23,
+        "endLine": 245,
+        "endChar": 26
+      },
+      "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
