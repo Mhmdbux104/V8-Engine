@@ -88,6 +88,24 @@
       "parentUuid": "21f68f74_ec4728e2",
       "revId": "f6e528ea599f3ee6dc470d27ae2054bd6f8b2772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d0a85a_d0a3e2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-04T07:22:44Z",
+      "side": 1,
+      "message": "We are almost done with porting the x64 instruction selector to run on the Turboshaft IR directly. The few missing things are a handfull of simd instructions. We are planning to port more platforms over the next months. We are planning to get rid of the Turbofan IR completely at some point, so eventually all selectors have to implement the Turboshaft specializations. We don\u0027t have a time frame for this yet, though.",
+      "parentUuid": "750bab44_4ef8195f",
+      "revId": "f6e528ea599f3ee6dc470d27ae2054bd6f8b2772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
