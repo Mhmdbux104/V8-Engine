@@ -3622,6 +3622,20 @@ void Builtins::Generate_WasmToJsWrapperAsm(MacroAssembler* masm) {
   __ TailCallBuiltin(Builtin::kWasmToJsWrapperCSA);
 }
 
+void Builtins::Generate_WasmTrapHandlerLandingPad(MacroAssembler* masm) {
+  // This builtin gets called from the WebAssembly TrapHandler when an
+  // out-of-bounds memory access happened or when a null reference gets
+  // dereferenced. This builtin then fakes a call from the instruction that
+  // triggered the signal to the runtime. This is done by setting a return
+  // address and then jumping to a builtin which will call further to the
+  // runtime. The return address is the address of the instruction + 1, which
+  // already gets calculated in the TrapHandler and stored in x16. The + 1 is
+  // added because a return address is always greater than the address of a
+  // call.
+  __ Mov(lr, x16);
+  __ TailCallBuiltin(Builtin::kTrapHandlerThrowWasmTrapMemOutOfBounds);
+}
+
 void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   auto regs = RegisterAllocator::WithAllocatableGeneralRegisters();
   // Set up the stackframe.
