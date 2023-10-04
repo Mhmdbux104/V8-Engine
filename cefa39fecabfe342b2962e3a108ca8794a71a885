@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5194ee9a_c4d1c1ae",
+        "filename": "test/js-perf-test/JSTests6.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-04T06:15:07Z",
+      "side": 1,
+      "message": "I see, thanks.\n\nI wanted to have 2 variants for this micro-benchmark (\"default\" and \"turboshaft\"), and was planning on adding a \"maglev\" variant a bit later. Currently, all of the other JSTests*.json files don\u0027t have variants.\n\nI have no idea what bot config needs to be changed to add a new file, but if it\u0027s not too much work, then I\u0027d prefer to do this. (and if it\u0027s too much work, I guess we can add variants to one of the existing JSTests file)",
+      "parentUuid": "24de28ee_55485d47",
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5a3bbef_d717944b",
         "filename": "test/js-perf-test/JSTests6.json",
         "patchSetId": 2
