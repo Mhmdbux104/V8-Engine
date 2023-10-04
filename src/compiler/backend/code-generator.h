@@ -170,8 +170,7 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
 
   Label* GetLabel(RpoNumber rpo) { return &labels_[rpo.ToSize()]; }
 
-  void AddProtectedInstructionLanding(uint32_t instr_offset,
-                                      uint32_t landing_offset);
+  void AddProtectedInstructionLanding(uint32_t instr_offset);
 
   SourcePosition start_source_position() const {
     return start_source_position_;
@@ -182,6 +181,8 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
 
   // Record a safepoint with the given pointer map.
   void RecordSafepoint(ReferenceMap* references);
+  // Allow to add an offset to avoid safepoint collisions.
+  void RecordSafepoint(ReferenceMap* references, int offset);
 
   Zone* zone() const { return zone_; }
   MacroAssembler* masm() { return &masm_; }
