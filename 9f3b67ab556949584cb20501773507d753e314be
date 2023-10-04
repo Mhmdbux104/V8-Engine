@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182fc810_78a83214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-04T10:11:18Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "9f3b67ab556949584cb20501773507d753e314be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33e5db2_592f240e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-04T10:11:18Z",
+      "side": 1,
+      "message": "Nit: this part doesn\u0027t seem necessary given the previous line.",
+      "range": {
+        "startLine": 3196,
+        "startChar": 39,
+        "endLine": 3196,
+        "endChar": 74
+      },
+      "revId": "9f3b67ab556949584cb20501773507d753e314be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
