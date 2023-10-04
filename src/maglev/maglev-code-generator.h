@@ -27,6 +27,7 @@ class MaglevCodeGenerator final {
   V8_NODISCARD bool Assemble();
 
   MaybeHandle<Code> Generate(Isolate* isolate);
+  GlobalHandleVector<Map> RetainedMaps(Isolate* isolate);
 
  private:
   V8_NODISCARD bool EmitCode();
@@ -36,6 +37,7 @@ class MaglevCodeGenerator final {
   void EmitMetadata();
   void RecordInlinedFunctions();
 
+  Handle<FixedArray> CollectRetainedMaps(Handle<Code> code);
   Handle<DeoptimizationData> GenerateDeoptimizationData(
       LocalIsolate* local_isolate);
   MaybeHandle<Code> BuildCodeObject(LocalIsolate* local_isolate);
@@ -63,6 +65,7 @@ class MaglevCodeGenerator final {
 
   Handle<DeoptimizationData> deopt_data_;
   MaybeHandle<Code> code_;
+  Handle<FixedArray> retained_maps_;
 };
 
 }  // namespace maglev
