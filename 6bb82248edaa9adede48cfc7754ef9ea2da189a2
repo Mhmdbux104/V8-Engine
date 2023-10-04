@@ -138,6 +138,30 @@
       },
       "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce72e4c8_18bea9f6",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-04T13:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "836d1c1f_f700f3a2",
+      "range": {
+        "startLine": 245,
+        "startChar": 23,
+        "endLine": 245,
+        "endChar": 26
+      },
+      "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
