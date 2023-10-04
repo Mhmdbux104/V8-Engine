@@ -140,12 +140,6 @@ namespace internal {
 #define V8_ENABLE_SANDBOX_BOOL false
 #endif
 
-#ifdef V8_CODE_POINTER_SANDBOXING
-#define V8_CODE_POINTER_SANDBOXING_BOOL true
-#else
-#define V8_CODE_POINTER_SANDBOXING_BOOL false
-#endif
-
 // D8's MultiMappedAllocator is only available on Linux, and only if the sandbox
 // is not enabled.
 #if V8_OS_LINUX && !V8_ENABLE_SANDBOX_BOOL
@@ -177,6 +171,13 @@ namespace internal {
 // So we speculatively lower the ia32 limit to the ARM limit for the time
 // being. See crbug.com/1346791.
 #define V8_DEFAULT_STACK_SIZE_KB 864
+#elif V8_USE_ADDRESS_SANITIZER
+// ASan makes C++ frames consume more stack, so V8 should leave more stack
+// space available in case a C++ call happens. ClusterFuzz found a case where
+// even just 1 KB less than the default stack size would be enough (see
+// crbug.com/1486275); to be more robust towards future CF reports we'll
+// use an even lower limit.
+#define V8_DEFAULT_STACK_SIZE_KB 960
 #else
 // Slightly less than 1MB, since Windows' default stack size for
 // the main execution thread is 1MB.
@@ -685,16 +686,6 @@ enum class TypeofMode { kInside, kNotInside };
 
 // Whether floating point registers should be saved (and restored).
 enum class SaveFPRegsMode { kIgnore, kSave };
-
-// Whether a field contains a direct (i.e. tagged) pointer to another HeapObject
-// or an indirect (i.e. an index into a pointer table) one.
-enum class PointerType { kDirect, kIndirect };
-
-// The type of pointers to Code objects. When the sandbox is enabled, these are
-// referenced through indirect pointers, otherwise regular/direct pointers.
-constexpr PointerType kCodePointerType = V8_CODE_POINTER_SANDBOXING_BOOL
-                                             ? PointerType::kIndirect
-                                             : PointerType::kDirect;
 
 // This enum describes the ownership semantics of an indirect pointer.
 enum class IndirectPointerMode {

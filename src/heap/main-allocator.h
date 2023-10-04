@@ -18,43 +18,18 @@ namespace internal {
 class Heap;
 class SpaceWithLinearArea;
 
-class LinearAreaOriginalData {
- public:
-  Address get_original_top_acquire() const {
-    return original_top_.load(std::memory_order_acquire);
-  }
-  Address get_original_limit_relaxed() const {
-    return original_limit_.load(std::memory_order_relaxed);
-  }
-
-  void set_original_top_release(Address top) {
-    original_top_.store(top, std::memory_order_release);
-  }
-  void set_original_limit_relaxed(Address limit) {
-    original_limit_.store(limit, std::memory_order_relaxed);
-  }
-
-  base::SharedMutex* linear_area_lock() { return &linear_area_lock_; }
-
- private:
-  // The top and the limit at the time of setting the linear allocation area.
-  // These values can be accessed by background tasks. Protected by
-  // pending_allocation_mutex_.
-  std::atomic<Address> original_top_ = 0;
-  std::atomic<Address> original_limit_ = 0;
-
-  // Protects original_top_ and original_limit_.
-  base::SharedMutex linear_area_lock_;
-};
-
 class MainAllocator {
  public:
+  enum SupportsExtendingLAB { kYes, kNo };
+
   MainAllocator(Heap* heap, SpaceWithLinearArea* space,
-                CompactionSpaceKind compaction_space_kind);
+                CompactionSpaceKind compaction_space_kind,
+                SupportsExtendingLAB supports_extending_lab);
 
   // This constructor allows to pass in the address of a LinearAllocationArea.
   MainAllocator(Heap* heap, SpaceWithLinearArea* space,
                 CompactionSpaceKind compaction_space_kind,
+                SupportsExtendingLAB supports_extending_lab,
                 LinearAllocationArea& allocation_info);
 
   // Returns the allocation pointer in this space.
@@ -72,16 +47,17 @@ class MainAllocator {
     return allocation_info_.limit_address();
   }
 
-  Address original_top_acquire() const {
-    return linear_area_original_data_.get_original_top_acquire();
+  Address original_top() const {
+    return lab_origins_handle_.top_and_limit().first;
   }
 
-  Address original_limit_relaxed() const {
-    return linear_area_original_data_.get_original_limit_relaxed();
+  Address original_limit() const {
+    return lab_origins_handle_.top_and_limit().second;
   }
 
   void MoveOriginalTopForward();
-  void ResetLab(Address start, Address end, Address extended_end);
+  V8_EXPORT_PRIVATE void ResetLab(Address start, Address end,
+                                  Address extended_end);
   V8_EXPORT_PRIVATE bool IsPendingAllocation(Address object_address);
   void MaybeFreeUnusedLab(LinearAllocationArea lab);
 
@@ -106,8 +82,8 @@ class MainAllocator {
                                       AllocationAlignment alignment,
                                       AllocationOrigin);
 
-  void AddAllocationObserver(AllocationObserver* observer);
-  void RemoveAllocationObserver(AllocationObserver* observer);
+  V8_EXPORT_PRIVATE void AddAllocationObserver(AllocationObserver* observer);
+  V8_EXPORT_PRIVATE void RemoveAllocationObserver(AllocationObserver* observer);
   void PauseAllocationObservers();
   void ResumeAllocationObservers();
 
@@ -121,14 +97,35 @@ class MainAllocator {
 
   void MakeLinearAllocationAreaIterable();
 
-  void MarkLinearAllocationAreaBlack();
-  void UnmarkLinearAllocationArea();
-
   V8_INLINE bool TryFreeLast(Address object_address, int object_size);
+
+  // When allocation observers are active we may use a lower limit to allow the
+  // observers to 'interrupt' earlier than the natural limit. Given a linear
+  // area bounded by [start, end), this function computes the limit to use to
+  // allow proper observation based on existing observers. min_size specifies
+  // the minimum size that the limited area should have.
+  Address ComputeLimit(Address start, Address end, size_t min_size) const;
+
+  LabOriginalLimits::LabHandle& lab_origins_handle() {
+    return lab_origins_handle_;
+  }
 
 #if DEBUG
   void Verify() const;
 #endif  // DEBUG
+
+  // Checks whether the LAB is currently in use.
+  V8_INLINE bool IsLabValid() { return allocation_info_.top() != kNullAddress; }
+
+  void UpdateInlineAllocationLimit();
+
+  V8_EXPORT_PRIVATE void FreeLinearAllocationArea();
+
+  void ExtendLAB(Address limit);
+
+  bool supports_extending_lab() const {
+    return supports_extending_lab_ == SupportsExtendingLAB::kYes;
+  }
 
  private:
   // Allocates an object from the linear allocation area. Assumes that the
@@ -139,9 +136,9 @@ class MainAllocator {
   // Tries to allocate an aligned object from the linear allocation area.
   // Returns nullptr if the linear allocation area does not fit the object.
   // Otherwise, returns the object pointer and writes the allocation size
-  // (object size + alignment filler size) to the size_in_bytes.
+  // (object size + alignment filler size) to the result_aligned_size_in_bytes.
   V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult
-  AllocateFastAligned(int size_in_bytes, int* aligned_size_in_bytes,
+  AllocateFastAligned(int size_in_bytes, int* result_aligned_size_in_bytes,
                       AllocationAlignment alignment, AllocationOrigin origin);
 
   // Slow path of allocation function
@@ -160,15 +157,14 @@ class MainAllocator {
   AllocateRawSlowAligned(int size_in_bytes, AllocationAlignment alignment,
                          AllocationOrigin origin = AllocationOrigin::kRuntime);
 
-  LinearAreaOriginalData& linear_area_original_data() {
-    return linear_area_original_data_;
-  }
+  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
+                        AllocationOrigin origin, int* out_max_aligned_size);
 
-  const LinearAreaOriginalData& linear_area_original_data() const {
-    return linear_area_original_data_;
-  }
+  int ObjectAlignment() const;
 
   AllocationSpace identity() const;
+
+  bool SupportsAllocationObserver() const { return !is_compaction_space(); }
 
   bool is_compaction_space() const {
     return compaction_space_kind_ != CompactionSpaceKind::kNone;
@@ -179,12 +175,13 @@ class MainAllocator {
   Heap* heap_;
   SpaceWithLinearArea* space_;
   CompactionSpaceKind compaction_space_kind_;
+  const SupportsExtendingLAB supports_extending_lab_;
 
   AllocationCounter allocation_counter_;
   LinearAllocationArea& allocation_info_;
   // This memory is used if no LinearAllocationArea& is passed in as argument.
   LinearAllocationArea owned_allocation_info_;
-  LinearAreaOriginalData linear_area_original_data_;
+  LabOriginalLimits::LabHandle lab_origins_handle_;
 };
 
 }  // namespace internal

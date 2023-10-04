@@ -10,18 +10,24 @@ namespace internal {
 
 MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space,
                              CompactionSpaceKind compaction_space_kind,
+                             SupportsExtendingLAB supports_extending_lab,
                              LinearAllocationArea& allocation_info)
     : heap_(heap),
       space_(space),
       compaction_space_kind_(compaction_space_kind),
-      allocation_info_(allocation_info) {}
+      supports_extending_lab_(supports_extending_lab),
+      allocation_info_(allocation_info),
+      lab_origins_handle_(heap->lab_original_limits().AllocateLabHandle()) {}
 
 MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space,
-                             CompactionSpaceKind compaction_space_kind)
+                             CompactionSpaceKind compaction_space_kind,
+                             SupportsExtendingLAB supports_extending_lab)
     : heap_(heap),
       space_(space),
       compaction_space_kind_(compaction_space_kind),
-      allocation_info_(owned_allocation_info_) {}
+      supports_extending_lab_(supports_extending_lab),
+      allocation_info_(owned_allocation_info_),
+      lab_origins_handle_(heap->lab_original_limits().AllocateLabHandle()) {}
 
 AllocationResult MainAllocator::AllocateRawForceAlignmentForTesting(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
@@ -39,7 +45,7 @@ void MainAllocator::AddAllocationObserver(AllocationObserver* observer) {
   if (!allocation_counter().IsStepInProgress()) {
     AdvanceAllocationObservers();
     allocation_counter().AddAllocationObserver(observer);
-    space_->UpdateInlineAllocationLimit();
+    UpdateInlineAllocationLimit();
   } else {
     allocation_counter().AddAllocationObserver(observer);
   }
@@ -49,7 +55,7 @@ void MainAllocator::RemoveAllocationObserver(AllocationObserver* observer) {
   if (!allocation_counter().IsStepInProgress()) {
     AdvanceAllocationObservers();
     allocation_counter().RemoveAllocationObserver(observer);
-    space_->UpdateInlineAllocationLimit();
+    UpdateInlineAllocationLimit();
   } else {
     allocation_counter().RemoveAllocationObserver(observer);
   }
@@ -59,7 +65,7 @@ void MainAllocator::PauseAllocationObservers() { AdvanceAllocationObservers(); }
 
 void MainAllocator::ResumeAllocationObservers() {
   MarkLabStartInitialized();
-  space_->UpdateInlineAllocationLimit();
+  UpdateInlineAllocationLimit();
 }
 
 void MainAllocator::AdvanceAllocationObservers() {
@@ -101,8 +107,7 @@ void MainAllocator::InvokeAllocationObservers(Address soon_object,
   DCHECK(size_in_bytes == aligned_size_in_bytes ||
          aligned_size_in_bytes == allocation_size);
 
-  if (!space_->SupportsAllocationObserver() ||
-      !heap()->IsAllocationObserverActive())
+  if (!SupportsAllocationObserver() || !heap()->IsAllocationObserverActive())
     return;
 
   if (allocation_size >= allocation_counter().NextBytes()) {
@@ -151,8 +156,8 @@ AllocationResult MainAllocator::AllocateRawSlowUnaligned(
     int size_in_bytes, AllocationOrigin origin) {
   DCHECK(!v8_flags.enable_third_party_heap);
   int max_aligned_size;
-  if (!space_->EnsureAllocation(size_in_bytes, kTaggedAligned, origin,
-                                &max_aligned_size)) {
+  if (!EnsureAllocation(size_in_bytes, kTaggedAligned, origin,
+                        &max_aligned_size)) {
     return AllocationResult::Failure();
   }
 
@@ -172,8 +177,7 @@ AllocationResult MainAllocator::AllocateRawSlowAligned(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
   DCHECK(!v8_flags.enable_third_party_heap);
   int max_aligned_size;
-  if (!space_->EnsureAllocation(size_in_bytes, alignment, origin,
-                                &max_aligned_size)) {
+  if (!EnsureAllocation(size_in_bytes, alignment, origin, &max_aligned_size)) {
     return AllocationResult::Failure();
   }
 
@@ -195,7 +199,7 @@ AllocationResult MainAllocator::AllocateRawSlowAligned(
 
 void MainAllocator::MakeLinearAllocationAreaIterable() {
   Address current_top = top();
-  Address current_limit = original_limit_relaxed();
+  Address current_limit = lab_origins_handle_.top_and_limit().second;
   DCHECK_GE(current_limit, limit());
   if (current_top != kNullAddress && current_top != current_limit) {
     heap_->CreateFillerObjectAt(current_top,
@@ -203,53 +207,27 @@ void MainAllocator::MakeLinearAllocationAreaIterable() {
   }
 }
 
-void MainAllocator::MarkLinearAllocationAreaBlack() {
-  DCHECK(heap()->incremental_marking()->black_allocation());
-  Address current_top = top();
-  Address current_limit = limit();
-  if (current_top != kNullAddress && current_top != current_limit) {
-    Page::FromAllocationAreaAddress(current_top)
-        ->CreateBlackArea(current_top, current_limit);
-  }
-}
-
-void MainAllocator::UnmarkLinearAllocationArea() {
-  Address current_top = top();
-  Address current_limit = limit();
-  if (current_top != kNullAddress && current_top != current_limit) {
-    Page::FromAllocationAreaAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
-  }
-}
-
 void MainAllocator::MoveOriginalTopForward() {
   DCHECK(!is_compaction_space());
-  base::SharedMutexGuard<base::kExclusive> guard(
-      linear_area_original_data_.linear_area_lock());
-  DCHECK_GE(top(), linear_area_original_data_.get_original_top_acquire());
-  DCHECK_LE(top(), linear_area_original_data_.get_original_limit_relaxed());
-  linear_area_original_data_.set_original_top_release(top());
+  lab_origins_handle_.AdvanceTop(top());
 }
 
 void MainAllocator::ResetLab(Address start, Address end, Address extended_end) {
   DCHECK_LE(start, end);
   DCHECK_LE(end, extended_end);
 
+  if (IsLabValid()) {
+    BasicMemoryChunk::UpdateHighWaterMark(top());
+  }
+
   allocation_info().Reset(start, end);
 
-  base::Optional<base::SharedMutexGuard<base::kExclusive>> guard;
-  if (!is_compaction_space())
-    guard.emplace(linear_area_original_data_.linear_area_lock());
-  linear_area_original_data().set_original_limit_relaxed(extended_end);
-  linear_area_original_data().set_original_top_release(start);
+  lab_origins_handle_.UpdateLimits(start, extended_end);
 }
 
 bool MainAllocator::IsPendingAllocation(Address object_address) {
   DCHECK(!is_compaction_space());
-  base::SharedMutexGuard<base::kShared> guard(
-      linear_area_original_data_.linear_area_lock());
-  Address top = original_top_acquire();
-  Address limit = original_limit_relaxed();
+  auto [top, limit] = lab_origins_handle_.top_and_limit();
   DCHECK_LE(top, limit);
   return top && top <= object_address && object_address < limit;
 }
@@ -258,15 +236,71 @@ void MainAllocator::MaybeFreeUnusedLab(LinearAllocationArea lab) {
   DCHECK(!is_compaction_space());
 
   if (allocation_info().MergeIfAdjacent(lab)) {
-    base::SharedMutexGuard<base::kExclusive> guard(
-        linear_area_original_data_.linear_area_lock());
-    linear_area_original_data().set_original_top_release(
-        allocation_info().top());
+    lab_origins_handle_.SetTop(allocation_info().top());
   }
 
 #if DEBUG
   Verify();
 #endif
+}
+
+bool MainAllocator::EnsureAllocation(int size_in_bytes,
+                                     AllocationAlignment alignment,
+                                     AllocationOrigin origin,
+                                     int* out_max_aligned_size) {
+  return space_->EnsureAllocation(size_in_bytes, alignment, origin,
+                                  out_max_aligned_size);
+}
+
+void MainAllocator::UpdateInlineAllocationLimit() {
+  return space_->UpdateInlineAllocationLimit();
+}
+
+void MainAllocator::FreeLinearAllocationArea() {
+  BasicMemoryChunk::UpdateHighWaterMark(top());
+  space_->FreeLinearAllocationArea();
+}
+
+void MainAllocator::ExtendLAB(Address limit) {
+  DCHECK(supports_extending_lab());
+  DCHECK_LE(limit, original_limit());
+  allocation_info().SetLimit(limit);
+}
+
+Address MainAllocator::ComputeLimit(Address start, Address end,
+                                    size_t min_size) const {
+  DCHECK_GE(end - start, min_size);
+
+  // During GCs we always use the full LAB.
+  if (heap()->IsInGC()) return end;
+
+  if (!heap()->IsInlineAllocationEnabled()) {
+    // LABs are disabled, so we fit the requested area exactly.
+    return start + min_size;
+  }
+
+  // When LABs are enabled, pick the largest possible LAB size by default.
+  size_t step_size = end - start;
+
+  if (SupportsAllocationObserver() && heap()->IsAllocationObserverActive()) {
+    // Ensure there are no unaccounted allocations.
+    DCHECK_EQ(allocation_info().start(), allocation_info().top());
+
+    size_t step = allocation_counter().NextBytes();
+    DCHECK_NE(step, 0);
+    // Generated code may allocate inline from the linear allocation area. To
+    // make sure we can observe these allocations, we use a lower limit.
+    size_t rounded_step = static_cast<size_t>(
+        RoundDown(static_cast<int>(step - 1), ObjectAlignment()));
+    step_size = std::min(step_size, rounded_step);
+  }
+
+  if (v8_flags.stress_marking) {
+    step_size = std::min(step_size, static_cast<size_t>(64));
+  }
+
+  DCHECK_LE(start + step_size, end);
+  return start + std::max(step_size, min_size);
 }
 
 #if DEBUG
@@ -275,16 +309,25 @@ void MainAllocator::Verify() const {
   DCHECK_LE(allocation_info().start(), allocation_info().top());
   DCHECK_LE(allocation_info().top(), allocation_info().limit());
 
+  auto [top, limit] = lab_origins_handle_.top_and_limit();
   // Ensure that original_top_ always >= LAB start. The delta between start_
   // and top_ is still to be processed by allocation observers.
-  DCHECK_GE(linear_area_original_data().get_original_top_acquire(),
-            allocation_info().start());
+  DCHECK_GE(top, allocation_info().start());
 
-  // Ensure that limit() is <= original_limit_.
-  DCHECK_LE(allocation_info().limit(),
-            linear_area_original_data().get_original_limit_relaxed());
+  // Ensure that limit() is <= original limit.
+  DCHECK_LE(allocation_info().limit(), limit);
 }
 #endif  // DEBUG
+
+int MainAllocator::ObjectAlignment() const {
+  if (identity() == CODE_SPACE) {
+    return kCodeAlignment;
+  } else if (V8_COMPRESS_POINTERS_8GB_BOOL) {
+    return kObjectAlignment8GbHeap;
+  } else {
+    return kTaggedSize;
+  }
+}
 
 AllocationSpace MainAllocator::identity() const { return space_->identity(); }
 
