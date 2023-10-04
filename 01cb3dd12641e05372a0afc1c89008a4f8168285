@@ -16,6 +16,57 @@
       "message": "PTAL :)",
       "revId": "01cb3dd12641e05372a0afc1c89008a4f8168285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782a33f8_21153cef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-04T07:00:43Z",
+      "side": 1,
+      "message": "Thanks for finding this optimization opportunity.",
+      "revId": "01cb3dd12641e05372a0afc1c89008a4f8168285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a6120d_1120f4ed",
+        "filename": "src/compiler/turboshaft/stack-check-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-04T07:00:43Z",
+      "side": 1,
+      "message": "I wonder if we could do this load only when there is a stack check. Otherwise we do the most expensive part of the stack check even in leaf functions where a stack check should not happen.",
+      "revId": "01cb3dd12641e05372a0afc1c89008a4f8168285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da9c001_3fd318b3",
+        "filename": "src/compiler/turboshaft/stack-check-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-04T07:00:43Z",
+      "side": 1,
+      "message": "I guess this load has to be behind a #ifdef V8_ENABLE_WEBASSEMBLY",
+      "revId": "01cb3dd12641e05372a0afc1c89008a4f8168285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
