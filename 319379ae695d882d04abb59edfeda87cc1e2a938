@@ -88,6 +88,24 @@
       "parentUuid": "2af8d37d_a24157f2",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9825d561_2f29ef7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-04T10:53:19Z",
+      "side": 1,
+      "message": "I understand the benefits of code caches -- my fear here is that code caches are not designed with portability in mind. It does seem to work (once you remove CPUFeatures from the hash), but it\u0027s \"by accident\" that it does, and there\u0027s currently no verification that they are. We learned this lesson the hard way with A/B testing pointer compression, which is why flags are now part of the cache.\n\nIt\u0027s not just a question of CPU features or `FunctionCodeHandling`, it\u0027s about setting the precedent that code caches are expected to be portable. I\u0027m wondering if maybe we want to amend the API to make the distinction between portable and not-guaranteed-portable code caches, so there\u0027s at least some contract between the embedder and implementation. Thoughts?",
+      "parentUuid": "9cba224d_a4f39015",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
