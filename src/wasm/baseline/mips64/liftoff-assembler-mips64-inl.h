@@ -1,9 +1,9 @@
-// Copyright 2021 the V8 project authors. All rights reserved.
+// Copyright 2017 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_WASM_BASELINE_LOONG64_LIFTOFF_ASSEMBLER_LOONG64_H_
-#define V8_WASM_BASELINE_LOONG64_LIFTOFF_ASSEMBLER_LOONG64_H_
+#ifndef V8_WASM_BASELINE_MIPS64_LIFTOFF_ASSEMBLER_MIPS64_INL_H_
+#define V8_WASM_BASELINE_MIPS64_LIFTOFF_ASSEMBLER_MIPS64_INL_H_
 
 #include "src/codegen/machine-type.h"
 #include "src/heap/memory-chunk.h"
@@ -57,13 +57,13 @@ inline MemOperand GetMemOp(LiftoffAssembler* assm, Register addr,
                            bool i64_offset = false, unsigned shift_amount = 0) {
   if (offset != no_reg) {
     if (!i64_offset) {
-      assm->bstrpick_d(kScratchReg, offset, 31, 0);
+      assm->Dext(kScratchReg, offset, 0, 32);
       offset = kScratchReg;
     }
     if (shift_amount != 0) {
-      assm->alsl_d(kScratchReg, offset, addr, shift_amount);
+      assm->Dlsa(kScratchReg, addr, offset, shift_amount);
     } else {
-      assm->add_d(kScratchReg, offset, addr);
+      assm->daddu(kScratchReg, offset, addr);
     }
     addr = kScratchReg;
   }
@@ -72,8 +72,8 @@ inline MemOperand GetMemOp(LiftoffAssembler* assm, Register addr,
     return MemOperand(addr, offset_imm32);
   } else {
     assm->li(kScratchReg2, Operand(offset_imm));
-    assm->add_d(kScratchReg2, addr, kScratchReg2);
-    return MemOperand(kScratchReg2, 0);
+    assm->daddu(kScratchReg, addr, kScratchReg2);
+    return MemOperand(kScratchReg, 0);
   }
 }
 
@@ -81,22 +81,22 @@ inline void Load(LiftoffAssembler* assm, LiftoffRegister dst, MemOperand src,
                  ValueKind kind) {
   switch (kind) {
     case kI32:
-      assm->Ld_w(dst.gp(), src);
+      assm->Lw(dst.gp(), src);
       break;
     case kI64:
     case kRef:
     case kRefNull:
     case kRtt:
-      assm->Ld_d(dst.gp(), src);
+      assm->Ld(dst.gp(), src);
       break;
     case kF32:
-      assm->Fld_s(dst.fp(), src);
+      assm->Lwc1(dst.fp(), src);
       break;
     case kF64:
-      assm->Fld_d(dst.fp(), src);
+      assm->Ldc1(dst.fp(), src);
       break;
     case kS128:
-      UNREACHABLE();
+      assm->ld_b(dst.fp().toW(), src);
       break;
     default:
       UNREACHABLE();
@@ -108,19 +108,22 @@ inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
   MemOperand dst(base, offset);
   switch (kind) {
     case kI32:
-      assm->St_w(src.gp(), dst);
+      assm->Usw(src.gp(), dst);
       break;
     case kI64:
     case kRefNull:
     case kRef:
     case kRtt:
-      assm->St_d(src.gp(), dst);
+      assm->Usd(src.gp(), dst);
       break;
     case kF32:
-      assm->Fst_s(src.fp(), dst);
+      assm->Uswc1(src.fp(), dst, t8);
       break;
     case kF64:
-      assm->Fst_d(src.fp(), dst);
+      assm->Usdc1(src.fp(), dst, t8);
+      break;
+    case kS128:
+      assm->st_b(src.fp().toW(), dst);
       break;
     default:
       UNREACHABLE();
@@ -130,39 +133,154 @@ inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
 inline void push(LiftoffAssembler* assm, LiftoffRegister reg, ValueKind kind) {
   switch (kind) {
     case kI32:
-      assm->addi_d(sp, sp, -kSystemPointerSize);
-      assm->St_w(reg.gp(), MemOperand(sp, 0));
+      assm->daddiu(sp, sp, -kSystemPointerSize);
+      assm->sw(reg.gp(), MemOperand(sp, 0));
       break;
     case kI64:
     case kRefNull:
     case kRef:
     case kRtt:
-      assm->Push(reg.gp());
+      assm->push(reg.gp());
       break;
     case kF32:
-      assm->addi_d(sp, sp, -kSystemPointerSize);
-      assm->Fst_s(reg.fp(), MemOperand(sp, 0));
+      assm->daddiu(sp, sp, -kSystemPointerSize);
+      assm->swc1(reg.fp(), MemOperand(sp, 0));
       break;
     case kF64:
-      assm->addi_d(sp, sp, -kSystemPointerSize);
-      assm->Fst_d(reg.fp(), MemOperand(sp, 0));
+      assm->daddiu(sp, sp, -kSystemPointerSize);
+      assm->Sdc1(reg.fp(), MemOperand(sp, 0));
       break;
     case kS128:
-      UNREACHABLE();
+      assm->daddiu(sp, sp, -kSystemPointerSize * 2);
+      assm->st_b(reg.fp().toW(), MemOperand(sp, 0));
       break;
     default:
       UNREACHABLE();
   }
 }
 
+#if defined(V8_TARGET_BIG_ENDIAN)
+inline void ChangeEndiannessLoad(LiftoffAssembler* assm, LiftoffRegister dst,
+                                 LoadType type, LiftoffRegList pinned) {
+  bool is_float = false;
+  LiftoffRegister tmp = dst;
+  switch (type.value()) {
+    case LoadType::kI64Load8U:
+    case LoadType::kI64Load8S:
+    case LoadType::kI32Load8U:
+    case LoadType::kI32Load8S:
+      // No need to change endianness for byte size.
+      return;
+    case LoadType::kF32Load:
+      is_float = true;
+      tmp = assm->GetUnusedRegister(kGpReg, pinned);
+      assm->emit_type_conversion(kExprI32ReinterpretF32, tmp, dst);
+      V8_FALLTHROUGH;
+    case LoadType::kI64Load32U:
+      assm->MacroAssembler::ByteSwapUnsigned(tmp.gp(), tmp.gp(), 4);
+      break;
+    case LoadType::kI32Load:
+    case LoadType::kI64Load32S:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 4);
+      break;
+    case LoadType::kI32Load16S:
+    case LoadType::kI64Load16S:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 2);
+      break;
+    case LoadType::kI32Load16U:
+    case LoadType::kI64Load16U:
+      assm->MacroAssembler::ByteSwapUnsigned(tmp.gp(), tmp.gp(), 2);
+      break;
+    case LoadType::kF64Load:
+      is_float = true;
+      tmp = assm->GetUnusedRegister(kGpReg, pinned);
+      assm->emit_type_conversion(kExprI64ReinterpretF64, tmp, dst);
+      V8_FALLTHROUGH;
+    case LoadType::kI64Load:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 8);
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  if (is_float) {
+    switch (type.value()) {
+      case LoadType::kF32Load:
+        assm->emit_type_conversion(kExprF32ReinterpretI32, dst, tmp);
+        break;
+      case LoadType::kF64Load:
+        assm->emit_type_conversion(kExprF64ReinterpretI64, dst, tmp);
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+}
+
+inline void ChangeEndiannessStore(LiftoffAssembler* assm, LiftoffRegister src,
+                                  StoreType type, LiftoffRegList pinned) {
+  bool is_float = false;
+  LiftoffRegister tmp = src;
+  switch (type.value()) {
+    case StoreType::kI64Store8:
+    case StoreType::kI32Store8:
+      // No need to change endianness for byte size.
+      return;
+    case StoreType::kF32Store:
+      is_float = true;
+      tmp = assm->GetUnusedRegister(kGpReg, pinned);
+      assm->emit_type_conversion(kExprI32ReinterpretF32, tmp, src);
+      V8_FALLTHROUGH;
+    case StoreType::kI32Store:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 4);
+      break;
+    case StoreType::kI32Store16:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 2);
+      break;
+    case StoreType::kF64Store:
+      is_float = true;
+      tmp = assm->GetUnusedRegister(kGpReg, pinned);
+      assm->emit_type_conversion(kExprI64ReinterpretF64, tmp, src);
+      V8_FALLTHROUGH;
+    case StoreType::kI64Store:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 8);
+      break;
+    case StoreType::kI64Store32:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 4);
+      break;
+    case StoreType::kI64Store16:
+      assm->MacroAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 2);
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  if (is_float) {
+    switch (type.value()) {
+      case StoreType::kF32Store:
+        assm->emit_type_conversion(kExprF32ReinterpretI32, src, tmp);
+        break;
+      case StoreType::kF64Store:
+        assm->emit_type_conversion(kExprF64ReinterpretI64, src, tmp);
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+}
+#endif  // V8_TARGET_BIG_ENDIAN
+
 }  // namespace liftoff
 
 int LiftoffAssembler::PrepareStackFrame() {
   int offset = pc_offset();
-  // When constant that represents size of stack frame can't be represented
-  // as 16bit we need three instructions to add it to sp, so we reserve space
-  // for this case.
-  addi_d(sp, sp, 0);
+  // When the frame size is bigger than 4KB, we need seven instructions for
+  // stack checking, so we reserve space for this case.
+  daddiu(sp, sp, 0);
+  nop();
+  nop();
+  nop();
+  nop();
   nop();
   nop();
   return offset;
@@ -175,7 +293,7 @@ void LiftoffAssembler::CallFrameSetupStub(int declared_function_index) {
   //                         kLiftoffFrameSetupFunctionReg) ==
   //                         std::end(wasm::kGpParamRegisters));
 
-  // On LOONG64, we must push at least {ra} before calling the stub, otherwise
+  // On MIPS64, we must push at least {ra} before calling the stub, otherwise
   // it would get clobbered with no possibility to recover it. So just set
   // up the frame here.
   EnterFrame(StackFrame::WASM);
@@ -190,20 +308,20 @@ void LiftoffAssembler::PrepareTailCall(int num_callee_stack_params,
   Register scratch = temps.Acquire();
 
   // Push the return address and frame pointer to complete the stack frame.
-  Ld_d(scratch, MemOperand(fp, 8));
+  Ld(scratch, MemOperand(fp, 8));
   Push(scratch);
-  Ld_d(scratch, MemOperand(fp, 0));
+  Ld(scratch, MemOperand(fp, 0));
   Push(scratch);
 
   // Shift the whole frame upwards.
   int slot_count = num_callee_stack_params + 2;
   for (int i = slot_count - 1; i >= 0; --i) {
-    Ld_d(scratch, MemOperand(sp, i * 8));
-    St_d(scratch, MemOperand(fp, (i - stack_param_delta) * 8));
+    Ld(scratch, MemOperand(sp, i * 8));
+    Sd(scratch, MemOperand(fp, (i - stack_param_delta) * 8));
   }
 
   // Set the new stack and frame pointer.
-  addi_d(sp, fp, -stack_param_delta * 8);
+  daddiu(sp, fp, -stack_param_delta * 8);
   Pop(ra, fp);
 }
 
@@ -231,7 +349,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   if (V8_LIKELY(frame_size < 4 * KB)) {
     // This is the standard case for small frames: just subtract from SP and be
     // done with it.
-    patching_assembler.Add_d(sp, sp, Operand(-frame_size));
+    patching_assembler.Daddu(sp, sp, Operand(-frame_size));
     return;
   }
 
@@ -239,7 +357,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   // space if we first allocate the frame and then do the stack check (we will
   // need some remaining stack space for throwing the exception). That's why we
   // check the available stack space before we allocate the frame. To do this we
-  // replace the {__ Add_d(sp, sp, -frame_size)} with a jump to OOL code that
+  // replace the {__ Daddu(sp, sp, -frame_size)} with a jump to OOL code that
   // does this "extended stack check".
   //
   // The OOL code can simply be generated here with the normal assembler,
@@ -250,9 +368,8 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   // Emit the unconditional branch in the function prologue (from {offset} to
   // {pc_offset()}).
 
-  int imm32 = pc_offset() - offset;
-  CHECK(is_int26(imm32));
-  patching_assembler.b(imm32 >> 2);
+  int imm32 = pc_offset() - offset - 3 * kInstrSize;
+  patching_assembler.BranchLong(imm32);
 
   // If the frame is bigger than the stack, we throw the stack overflow
   // exception unconditionally. Thereby we can avoid the integer overflow
@@ -261,11 +378,11 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   Label continuation;
   if (frame_size < v8_flags.stack_size * 1024) {
     Register stack_limit = kScratchReg;
-    Ld_d(stack_limit,
-         FieldMemOperand(kWasmInstanceRegister,
-                         WasmInstanceObject::kRealStackLimitAddressOffset));
-    Ld_d(stack_limit, MemOperand(stack_limit, 0));
-    Add_d(stack_limit, stack_limit, Operand(frame_size));
+    Ld(stack_limit,
+       FieldMemOperand(kWasmInstanceRegister,
+                       WasmInstanceObject::kRealStackLimitAddressOffset));
+    Ld(stack_limit, MemOperand(stack_limit));
+    Daddu(stack_limit, stack_limit, Operand(frame_size));
     Branch(&continuation, uge, sp, Operand(stack_limit));
   }
 
@@ -279,15 +396,14 @@ void LiftoffAssembler::PatchPrepareStackFrame(
 
   // Now allocate the stack space. Note that this might do more than just
   // decrementing the SP;
-  Add_d(sp, sp, Operand(-frame_size));
+  Daddu(sp, sp, Operand(-frame_size));
 
   // Jump back to the start of the function, from {pc_offset()} to
-  // right after the reserved space for the {__ Add_d(sp, sp, -framesize)}
+  // right after the reserved space for the {__ Daddu(sp, sp, -framesize)}
   // (which is a Branch now).
-  int func_start_offset = offset + 3 * kInstrSize;
-  imm32 = func_start_offset - pc_offset();
-  CHECK(is_int26(imm32));
-  b(imm32 >> 2);
+  int func_start_offset = offset + 7 * kInstrSize;
+  imm32 = func_start_offset - pc_offset() - 3 * kInstrSize;
+  BranchLong(imm32);
 }
 
 void LiftoffAssembler::FinishCode() {}
@@ -325,15 +441,15 @@ void LiftoffAssembler::CheckTierUp(int declared_func_index, int budget_used,
 
   constexpr int kArrayOffset = wasm::ObjectAccess::ToTagged(
       WasmInstanceObject::kTieringBudgetArrayOffset);
-  Ld_d(budget_array, MemOperand(instance, kArrayOffset));
+  Ld(budget_array, MemOperand(instance, kArrayOffset));
 
   int budget_arr_offset = kInt32Size * declared_func_index;
 
   Register budget = kScratchReg2;
   MemOperand budget_addr(budget_array, budget_arr_offset);
-  Ld_w(budget, budget_addr);
-  Sub_w(budget, budget, budget_used);
-  St_w(budget, budget_addr);
+  Lw(budget, budget_addr);
+  Subu(budget, budget, budget_used);
+  Sw(budget, budget_addr);
 
   Branch(ool_label, less, budget, Operand(zero_reg));
 }
@@ -358,7 +474,7 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value) {
 }
 
 void LiftoffAssembler::LoadInstanceFromFrame(Register dst) {
-  Ld_d(dst, liftoff::GetInstanceOperand());
+  Ld(dst, liftoff::GetInstanceOperand());
 }
 
 void LiftoffAssembler::LoadFromInstance(Register dst, Register instance,
@@ -366,13 +482,13 @@ void LiftoffAssembler::LoadFromInstance(Register dst, Register instance,
   DCHECK_LE(0, offset);
   switch (size) {
     case 1:
-      Ld_b(dst, MemOperand(instance, offset));
+      Lb(dst, MemOperand(instance, offset));
       break;
     case 4:
-      Ld_w(dst, MemOperand(instance, offset));
+      Lw(dst, MemOperand(instance, offset));
       break;
     case 8:
-      Ld_d(dst, MemOperand(instance, offset));
+      Ld(dst, MemOperand(instance, offset));
       break;
     default:
       UNIMPLEMENTED();
@@ -382,27 +498,27 @@ void LiftoffAssembler::LoadFromInstance(Register dst, Register instance,
 void LiftoffAssembler::LoadTaggedPointerFromInstance(Register dst,
                                                      Register instance,
                                                      int32_t offset) {
-  LoadTaggedField(dst, MemOperand(instance, offset));
+  static_assert(kTaggedSize == kSystemPointerSize);
+  Ld(dst, MemOperand(instance, offset));
 }
 
 void LiftoffAssembler::LoadExternalPointer(Register dst, Register src_addr,
                                            int offset, ExternalPointerTag tag,
-                                           Register /* scratch */) {
-  LoadExternalPointerField(dst, MemOperand(src_addr, offset), tag,
-                           kRootRegister);
+                                           Register scratch) {
+  LoadFullPointer(dst, src_addr, offset);
 }
 
 void LiftoffAssembler::LoadExternalPointer(Register dst, Register src_addr,
                                            int offset, Register index,
                                            ExternalPointerTag tag,
-                                           Register /* scratch */) {
+                                           Register scratch) {
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, index, offset, false,
-                                        V8_ENABLE_SANDBOX_BOOL ? 2 : 3);
-  LoadExternalPointerField(dst, src_op, tag, kRootRegister);
+                                        kSystemPointerSizeLog2);
+  Ld(dst, src_op);
 }
 
 void LiftoffAssembler::SpillInstance(Register instance) {
-  St_d(instance, liftoff::GetInstanceOperand());
+  Sd(instance, liftoff::GetInstanceOperand());
 }
 
 void LiftoffAssembler::ResetOSRTarget() {}
@@ -410,16 +526,17 @@ void LiftoffAssembler::ResetOSRTarget() {}
 void LiftoffAssembler::LoadTaggedPointer(Register dst, Register src_addr,
                                          Register offset_reg,
                                          int32_t offset_imm, bool needs_shift) {
-  unsigned shift_amount = !needs_shift ? 0 : COMPRESS_POINTERS_BOOL ? 2 : 3;
+  static_assert(kTaggedSize == kInt64Size);
+  unsigned shift_amount = !needs_shift ? 0 : 3;
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm,
                                         false, shift_amount);
-  LoadTaggedField(dst, src_op);
+  Ld(dst, src_op);
 }
 
 void LiftoffAssembler::LoadFullPointer(Register dst, Register src_addr,
                                        int32_t offset_imm) {
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, no_reg, offset_imm);
-  Ld_d(dst, src_op);
+  Ld(dst, src_op);
 }
 
 void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
@@ -427,31 +544,21 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                                           int32_t offset_imm, Register src,
                                           LiftoffRegList pinned,
                                           SkipWriteBarrier skip_write_barrier) {
-  UseScratchRegisterScope temps(this);
-  Operand offset_op =
-      offset_reg.is_valid() ? Operand(offset_reg) : Operand(offset_imm);
-  // For the write barrier (below), we cannot have both an offset register and
-  // an immediate offset. Add them to a 32-bit offset initially, but in a 64-bit
-  // register, because that's needed in the MemOperand below.
-  if (offset_reg.is_valid() && offset_imm) {
-    Register effective_offset = temps.Acquire();
-    Add_d(effective_offset, offset_reg, Operand(offset_imm));
-    offset_op = Operand(effective_offset);
-  }
-  if (offset_op.is_reg()) {
-    StoreTaggedField(src, MemOperand(dst_addr, offset_op.rm()));
-  } else {
-    StoreTaggedField(src, MemOperand(dst_addr, offset_imm));
-  }
+  static_assert(kTaggedSize == kInt64Size);
+  Register scratch = kScratchReg2;
+  MemOperand dst_op = liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm);
+  Sd(src, dst_op);
 
   if (skip_write_barrier || v8_flags.disable_write_barriers) return;
 
   Label exit;
-  CheckPageFlag(dst_addr, MemoryChunk::kPointersFromHereAreInterestingMask,
-                kZero, &exit);
+  CheckPageFlag(dst_addr, scratch,
+                MemoryChunk::kPointersFromHereAreInterestingMask, kZero, &exit);
   JumpIfSmi(src, &exit);
-  CheckPageFlag(src, MemoryChunk::kPointersToHereAreInterestingMask, eq, &exit);
-  CallRecordWriteStubSaveRegisters(dst_addr, offset_op, SaveFPRegsMode::kSave,
+  CheckPageFlag(src, scratch, MemoryChunk::kPointersToHereAreInterestingMask,
+                eq, &exit);
+  Daddu(scratch, dst_op.rm(), dst_op.offset());
+  CallRecordWriteStubSaveRegisters(dst_addr, scratch, SaveFPRegsMode::kSave,
                                    StubCallMode::kCallWasmRuntimeStub);
   bind(&exit);
 }
@@ -461,54 +568,57 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
                             LoadType type, uint32_t* protected_load_pc,
                             bool is_load_mem, bool i64_offset,
                             bool needs_shift) {
-  BlockTrampolinePoolScope block_trampoline_pool(this);
   unsigned shift_amount = needs_shift ? type.size_log_2() : 0;
   MemOperand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm,
                                         i64_offset, shift_amount);
 
+  if (protected_load_pc) *protected_load_pc = pc_offset();
   switch (type.value()) {
     case LoadType::kI32Load8U:
     case LoadType::kI64Load8U:
-      Ld_bu(dst.gp(), src_op);
+      Lbu(dst.gp(), src_op);
       break;
     case LoadType::kI32Load8S:
     case LoadType::kI64Load8S:
-      Ld_b(dst.gp(), src_op);
+      Lb(dst.gp(), src_op);
       break;
     case LoadType::kI32Load16U:
     case LoadType::kI64Load16U:
-      MacroAssembler::Ld_hu(dst.gp(), src_op);
+      MacroAssembler::Ulhu(dst.gp(), src_op);
       break;
     case LoadType::kI32Load16S:
     case LoadType::kI64Load16S:
-      MacroAssembler::Ld_h(dst.gp(), src_op);
+      MacroAssembler::Ulh(dst.gp(), src_op);
       break;
     case LoadType::kI64Load32U:
-      MacroAssembler::Ld_wu(dst.gp(), src_op);
+      MacroAssembler::Ulwu(dst.gp(), src_op);
       break;
     case LoadType::kI32Load:
     case LoadType::kI64Load32S:
-      MacroAssembler::Ld_w(dst.gp(), src_op);
+      MacroAssembler::Ulw(dst.gp(), src_op);
       break;
     case LoadType::kI64Load:
-      MacroAssembler::Ld_d(dst.gp(), src_op);
+      MacroAssembler::Uld(dst.gp(), src_op);
       break;
     case LoadType::kF32Load:
-      MacroAssembler::Fld_s(dst.fp(), src_op);
+      MacroAssembler::Ulwc1(dst.fp(), src_op, t8);
       break;
     case LoadType::kF64Load:
-      MacroAssembler::Fld_d(dst.fp(), src_op);
+      MacroAssembler::Uldc1(dst.fp(), src_op, t8);
       break;
     case LoadType::kS128Load:
-      UNREACHABLE();
+      MacroAssembler::ld_b(dst.fp().toW(), src_op);
       break;
     default:
       UNREACHABLE();
   }
-  // protected_store_pc should be the address of the load/store instruction.
-  // The MacroAssembler load/store may contain some instructions for adjusting
-  // MemOperand, so use pc_offset-4 to locate.
-  if (protected_load_pc) *protected_load_pc = pc_offset() - 4;
+
+#if defined(V8_TARGET_BIG_ENDIAN)
+  if (is_load_mem) {
+    pinned.set(src_op.rm());
+    liftoff::ChangeEndiannessLoad(this, dst, type, pinned);
+  }
+#endif
 }
 
 void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
@@ -516,42 +626,51 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
                              StoreType type, LiftoffRegList pinned,
                              uint32_t* protected_store_pc, bool is_store_mem,
                              bool i64_offset) {
-  BlockTrampolinePoolScope block_trampoline_pool(this);
   MemOperand dst_op =
       liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm, i64_offset);
 
+#if defined(V8_TARGET_BIG_ENDIAN)
+  if (is_store_mem) {
+    pinned.set(dst_op.rm());
+    LiftoffRegister tmp = kScratchReg2;
+    // Save original value.
+    Move(tmp, src, type.value_type());
+
+    src = tmp;
+    pinned.set(tmp);
+    liftoff::ChangeEndiannessStore(this, src, type, pinned);
+  }
+#endif
+
+  if (protected_store_pc) *protected_store_pc = pc_offset();
   switch (type.value()) {
     case StoreType::kI32Store8:
     case StoreType::kI64Store8:
-      St_b(src.gp(), dst_op);
+      Sb(src.gp(), dst_op);
       break;
     case StoreType::kI32Store16:
     case StoreType::kI64Store16:
-      MacroAssembler::St_h(src.gp(), dst_op);
+      MacroAssembler::Ush(src.gp(), dst_op, t8);
       break;
     case StoreType::kI32Store:
     case StoreType::kI64Store32:
-      MacroAssembler::St_w(src.gp(), dst_op);
+      MacroAssembler::Usw(src.gp(), dst_op);
       break;
     case StoreType::kI64Store:
-      MacroAssembler::St_d(src.gp(), dst_op);
+      MacroAssembler::Usd(src.gp(), dst_op);
       break;
     case StoreType::kF32Store:
-      MacroAssembler::Fst_s(src.fp(), dst_op);
+      MacroAssembler::Uswc1(src.fp(), dst_op, t8);
       break;
     case StoreType::kF64Store:
-      MacroAssembler::Fst_d(src.fp(), dst_op);
+      MacroAssembler::Usdc1(src.fp(), dst_op, t8);
       break;
     case StoreType::kS128Store:
-      UNREACHABLE();
+      MacroAssembler::st_b(src.fp().toW(), dst_op);
       break;
     default:
       UNREACHABLE();
   }
-  // protected_store_pc should be the address of the load/store instruction.
-  // The MacroAssembler load/store may contain some instructions for adjusting
-  // MemOperand, so use pc_offset-4 to locate.
-  if (protected_store_pc) *protected_store_pc = pc_offset() - 4;
 }
 
 void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
@@ -564,29 +683,29 @@ void LiftoffAssembler::AtomicLoad(LiftoffRegister dst, Register src_addr,
   switch (type.value()) {
     case LoadType::kI32Load8U:
     case LoadType::kI64Load8U: {
-      Ld_bu(dst.gp(), src_op);
-      dbar(0);
+      Lbu(dst.gp(), src_op);
+      sync();
       return;
     }
     case LoadType::kI32Load16U:
     case LoadType::kI64Load16U: {
-      Ld_hu(dst.gp(), src_op);
-      dbar(0);
+      Lhu(dst.gp(), src_op);
+      sync();
       return;
     }
     case LoadType::kI32Load: {
-      Ld_w(dst.gp(), src_op);
-      dbar(0);
+      Lw(dst.gp(), src_op);
+      sync();
       return;
     }
     case LoadType::kI64Load32U: {
-      Ld_wu(dst.gp(), src_op);
-      dbar(0);
+      Lwu(dst.gp(), src_op);
+      sync();
       return;
     }
     case LoadType::kI64Load: {
-      Ld_d(dst.gp(), src_op);
-      dbar(0);
+      Ld(dst.gp(), src_op);
+      sync();
       return;
     }
     default:
@@ -604,25 +723,25 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   switch (type.value()) {
     case StoreType::kI64Store8:
     case StoreType::kI32Store8: {
-      dbar(0);
-      St_b(src.gp(), dst_op);
+      sync();
+      Sb(src.gp(), dst_op);
       return;
     }
     case StoreType::kI64Store16:
     case StoreType::kI32Store16: {
-      dbar(0);
-      St_h(src.gp(), dst_op);
+      sync();
+      Sh(src.gp(), dst_op);
       return;
     }
     case StoreType::kI64Store32:
     case StoreType::kI32Store: {
-      dbar(0);
-      St_w(src.gp(), dst_op);
+      sync();
+      Sw(src.gp(), dst_op);
       return;
     }
     case StoreType::kI64Store: {
-      dbar(0);
-      St_d(src.gp(), dst_op);
+      sync();
+      Sd(src.gp(), dst_op);
       return;
     }
     default:
@@ -630,25 +749,37 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   }
 }
 
+#define ASSEMBLE_ATOMIC_BINOP(load_linked, store_conditional, bin_instr) \
+  do {                                                                   \
+    Label binop;                                                         \
+    sync();                                                              \
+    bind(&binop);                                                        \
+    load_linked(result.gp(), MemOperand(temp0, 0));                      \
+    bin_instr(temp1, result.gp(), Operand(value.gp()));                  \
+    store_conditional(temp1, MemOperand(temp0, 0));                      \
+    BranchShort(&binop, eq, temp1, Operand(zero_reg));                   \
+    sync();                                                              \
+  } while (0)
+
 #define ASSEMBLE_ATOMIC_BINOP_EXT(load_linked, store_conditional, size, \
                                   bin_instr, aligned)                   \
   do {                                                                  \
     Label binop;                                                        \
     andi(temp3, temp0, aligned);                                        \
-    Sub_d(temp0, temp0, Operand(temp3));                                \
-    slli_w(temp3, temp3, 3);                                            \
-    dbar(0);                                                            \
+    Dsubu(temp0, temp0, Operand(temp3));                                \
+    sll(temp3, temp3, 3);                                               \
+    sync();                                                             \
     bind(&binop);                                                       \
     load_linked(temp1, MemOperand(temp0, 0));                           \
     ExtractBits(result.gp(), temp1, temp3, size, false);                \
-    bin_instr(temp2, result.gp(), Operand(value.gp()));                 \
+    bin_instr(temp2, result.gp(), value.gp());                          \
     InsertBits(temp1, temp2, temp3, size);                              \
     store_conditional(temp1, MemOperand(temp0, 0));                     \
     BranchShort(&binop, eq, temp1, Operand(zero_reg));                  \
-    dbar(0);                                                            \
+    sync();                                                             \
   } while (0)
 
-#define ATOMIC_BINOP_CASE(name, inst32, inst64, opcode)                        \
+#define ATOMIC_BINOP_CASE(name, inst32, inst64)                                \
   void LiftoffAssembler::Atomic##name(                                         \
       Register dst_addr, Register offset_reg, uintptr_t offset_imm,            \
       LiftoffRegister value, LiftoffRegister result, StoreType type,           \
@@ -660,108 +791,70 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
     Register temp3 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();       \
     MemOperand dst_op =                                                        \
         liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm, i64_offset); \
-    Add_d(temp0, dst_op.base(), dst_op.offset());                              \
+    Daddu(temp0, dst_op.rm(), dst_op.offset());                                \
     switch (type.value()) {                                                    \
       case StoreType::kI64Store8:                                              \
-        ASSEMBLE_ATOMIC_BINOP_EXT(Ll_d, Sc_d, 8, inst64, 7);                   \
+        ASSEMBLE_ATOMIC_BINOP_EXT(Lld, Scd, 8, inst64, 7);                     \
         break;                                                                 \
       case StoreType::kI32Store8:                                              \
-        ASSEMBLE_ATOMIC_BINOP_EXT(Ll_w, Sc_w, 8, inst32, 3);                   \
+        ASSEMBLE_ATOMIC_BINOP_EXT(Ll, Sc, 8, inst32, 3);                       \
         break;                                                                 \
       case StoreType::kI64Store16:                                             \
-        ASSEMBLE_ATOMIC_BINOP_EXT(Ll_d, Sc_d, 16, inst64, 7);                  \
+        ASSEMBLE_ATOMIC_BINOP_EXT(Lld, Scd, 16, inst64, 7);                    \
         break;                                                                 \
       case StoreType::kI32Store16:                                             \
-        ASSEMBLE_ATOMIC_BINOP_EXT(Ll_w, Sc_w, 16, inst32, 3);                  \
+        ASSEMBLE_ATOMIC_BINOP_EXT(Ll, Sc, 16, inst32, 3);                      \
         break;                                                                 \
       case StoreType::kI64Store32:                                             \
-        ASSEMBLE_ATOMIC_BINOP_EXT(Ll_d, Sc_d, 32, inst64, 7);                  \
+        ASSEMBLE_ATOMIC_BINOP_EXT(Lld, Scd, 32, inst64, 7);                    \
         break;                                                                 \
       case StoreType::kI32Store:                                               \
-        am##opcode##_db_w(result.gp(), value.gp(), temp0);                     \
+        ASSEMBLE_ATOMIC_BINOP(Ll, Sc, inst32);                                 \
         break;                                                                 \
       case StoreType::kI64Store:                                               \
-        am##opcode##_db_d(result.gp(), value.gp(), temp0);                     \
+        ASSEMBLE_ATOMIC_BINOP(Lld, Scd, inst64);                               \
         break;                                                                 \
       default:                                                                 \
         UNREACHABLE();                                                         \
     }                                                                          \
   }
 
-ATOMIC_BINOP_CASE(Add, Add_w, Add_d, add)
-ATOMIC_BINOP_CASE(And, And, And, and)
-ATOMIC_BINOP_CASE(Or, Or, Or, or)
-ATOMIC_BINOP_CASE(Xor, Xor, Xor, xor)
-
-#define ASSEMBLE_ATOMIC_BINOP(load_linked, store_conditional, bin_instr) \
-  do {                                                                   \
-    Label binop;                                                         \
-    dbar(0);                                                             \
-    bind(&binop);                                                        \
-    load_linked(result.gp(), MemOperand(temp0, 0));                      \
-    bin_instr(temp1, result.gp(), Operand(value.gp()));                  \
-    store_conditional(temp1, MemOperand(temp0, 0));                      \
-    BranchShort(&binop, eq, temp1, Operand(zero_reg));                   \
-    dbar(0);                                                             \
-  } while (0)
-
-void LiftoffAssembler::AtomicSub(Register dst_addr, Register offset_reg,
-                                 uintptr_t offset_imm, LiftoffRegister value,
-                                 LiftoffRegister result, StoreType type,
-                                 bool i64_offset) {
-  LiftoffRegList pinned{dst_addr, offset_reg, value, result};
-  Register temp0 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
-  Register temp1 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
-  Register temp2 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
-  Register temp3 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
-  MemOperand dst_op =
-      liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm, i64_offset);
-  Add_d(temp0, dst_op.base(), dst_op.offset());
-  switch (type.value()) {
-    case StoreType::kI64Store8:
-      ASSEMBLE_ATOMIC_BINOP_EXT(Ll_d, Sc_d, 8, Sub_d, 7);
-      break;
-    case StoreType::kI32Store8:
-      ASSEMBLE_ATOMIC_BINOP_EXT(Ll_w, Sc_w, 8, Sub_w, 3);
-      break;
-    case StoreType::kI64Store16:
-      ASSEMBLE_ATOMIC_BINOP_EXT(Ll_d, Sc_d, 16, Sub_d, 7);
-      break;
-    case StoreType::kI32Store16:
-      ASSEMBLE_ATOMIC_BINOP_EXT(Ll_w, Sc_w, 16, Sub_w, 3);
-      break;
-    case StoreType::kI64Store32:
-      ASSEMBLE_ATOMIC_BINOP_EXT(Ll_d, Sc_d, 32, Sub_d, 7);
-      break;
-    case StoreType::kI32Store:
-      ASSEMBLE_ATOMIC_BINOP(Ll_w, Sc_w, Sub_w);
-      break;
-    case StoreType::kI64Store:
-      ASSEMBLE_ATOMIC_BINOP(Ll_d, Sc_d, Sub_d);
-      break;
-    default:
-      UNREACHABLE();
-  }
-}
+ATOMIC_BINOP_CASE(Add, Addu, Daddu)
+ATOMIC_BINOP_CASE(Sub, Subu, Dsubu)
+ATOMIC_BINOP_CASE(And, And, And)
+ATOMIC_BINOP_CASE(Or, Or, Or)
+ATOMIC_BINOP_CASE(Xor, Xor, Xor)
 #undef ASSEMBLE_ATOMIC_BINOP
 #undef ASSEMBLE_ATOMIC_BINOP_EXT
 #undef ATOMIC_BINOP_CASE
+
+#define ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(load_linked, store_conditional) \
+  do {                                                                   \
+    Label exchange;                                                      \
+    sync();                                                              \
+    bind(&exchange);                                                     \
+    load_linked(result.gp(), MemOperand(temp0, 0));                      \
+    mov(temp1, value.gp());                                              \
+    store_conditional(temp1, MemOperand(temp0, 0));                      \
+    BranchShort(&exchange, eq, temp1, Operand(zero_reg));                \
+    sync();                                                              \
+  } while (0)
 
 #define ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(load_linked, store_conditional, \
                                              size, aligned)                  \
   do {                                                                       \
     Label exchange;                                                          \
     andi(temp1, temp0, aligned);                                             \
-    Sub_d(temp0, temp0, Operand(temp1));                                     \
-    slli_w(temp1, temp1, 3);                                                 \
-    dbar(0);                                                                 \
+    Dsubu(temp0, temp0, Operand(temp1));                                     \
+    sll(temp1, temp1, 3);                                                    \
+    sync();                                                                  \
     bind(&exchange);                                                         \
     load_linked(temp2, MemOperand(temp0, 0));                                \
     ExtractBits(result.gp(), temp2, temp1, size, false);                     \
     InsertBits(temp2, value.gp(), temp1, size);                              \
     store_conditional(temp2, MemOperand(temp0, 0));                          \
     BranchShort(&exchange, eq, temp2, Operand(zero_reg));                    \
-    dbar(0);                                                                 \
+    sync();                                                                  \
   } while (0)
 
 void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
@@ -775,33 +868,34 @@ void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
   Register temp2 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
   MemOperand dst_op =
       liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm, i64_offset);
-  Add_d(temp0, dst_op.base(), dst_op.offset());
+  Daddu(temp0, dst_op.rm(), dst_op.offset());
   switch (type.value()) {
     case StoreType::kI64Store8:
-      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Ll_d, Sc_d, 8, 7);
+      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Lld, Scd, 8, 7);
       break;
     case StoreType::kI32Store8:
-      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Ll_w, Sc_w, 8, 3);
+      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Ll, Sc, 8, 3);
       break;
     case StoreType::kI64Store16:
-      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Ll_d, Sc_d, 16, 7);
+      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Lld, Scd, 16, 7);
       break;
     case StoreType::kI32Store16:
-      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Ll_w, Sc_w, 16, 3);
+      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Ll, Sc, 16, 3);
       break;
     case StoreType::kI64Store32:
-      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Ll_d, Sc_d, 32, 7);
+      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT(Lld, Scd, 32, 7);
       break;
     case StoreType::kI32Store:
-      amswap_db_w(result.gp(), value.gp(), temp0);
+      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(Ll, Sc);
       break;
     case StoreType::kI64Store:
-      amswap_db_d(result.gp(), value.gp(), temp0);
+      ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(Lld, Scd);
       break;
     default:
       UNREACHABLE();
   }
 }
+#undef ASSEMBLE_ATOMIC_EXCHANGE_INTEGER
 #undef ASSEMBLE_ATOMIC_EXCHANGE_INTEGER_EXT
 
 #define ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(load_linked,       \
@@ -809,7 +903,7 @@ void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
   do {                                                              \
     Label compareExchange;                                          \
     Label exit;                                                     \
-    dbar(0);                                                        \
+    sync();                                                         \
     bind(&compareExchange);                                         \
     load_linked(result.gp(), MemOperand(temp0, 0));                 \
     BranchShort(&exit, ne, expected.gp(), Operand(result.gp()));    \
@@ -817,7 +911,7 @@ void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
     store_conditional(temp2, MemOperand(temp0, 0));                 \
     BranchShort(&compareExchange, eq, temp2, Operand(zero_reg));    \
     bind(&exit);                                                    \
-    dbar(0);                                                        \
+    sync();                                                         \
   } while (0)
 
 #define ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(            \
@@ -826,9 +920,9 @@ void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
     Label compareExchange;                                       \
     Label exit;                                                  \
     andi(temp1, temp0, aligned);                                 \
-    Sub_d(temp0, temp0, Operand(temp1));                         \
-    slli_w(temp1, temp1, 3);                                     \
-    dbar(0);                                                     \
+    Dsubu(temp0, temp0, Operand(temp1));                         \
+    sll(temp1, temp1, 3);                                        \
+    sync();                                                      \
     bind(&compareExchange);                                      \
     load_linked(temp2, MemOperand(temp0, 0));                    \
     ExtractBits(result.gp(), temp2, temp1, size, false);         \
@@ -838,7 +932,7 @@ void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
     store_conditional(temp2, MemOperand(temp0, 0));              \
     BranchShort(&compareExchange, eq, temp2, Operand(zero_reg)); \
     bind(&exit);                                                 \
-    dbar(0);                                                     \
+    sync();                                                      \
   } while (0)
 
 void LiftoffAssembler::AtomicCompareExchange(
@@ -851,28 +945,28 @@ void LiftoffAssembler::AtomicCompareExchange(
   Register temp2 = pinned.set(GetUnusedRegister(kGpReg, pinned)).gp();
   MemOperand dst_op =
       liftoff::GetMemOp(this, dst_addr, offset_reg, offset_imm, i64_offset);
-  Add_d(temp0, dst_op.base(), dst_op.offset());
+  Daddu(temp0, dst_op.rm(), dst_op.offset());
   switch (type.value()) {
     case StoreType::kI64Store8:
-      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Ll_d, Sc_d, 8, 7);
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Lld, Scd, 8, 7);
       break;
     case StoreType::kI32Store8:
-      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Ll_w, Sc_w, 8, 3);
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Ll, Sc, 8, 3);
       break;
     case StoreType::kI64Store16:
-      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Ll_d, Sc_d, 16, 7);
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Lld, Scd, 16, 7);
       break;
     case StoreType::kI32Store16:
-      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Ll_w, Sc_w, 16, 3);
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Ll, Sc, 16, 3);
       break;
     case StoreType::kI64Store32:
-      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Ll_d, Sc_d, 32, 7);
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT(Lld, Scd, 32, 7);
       break;
     case StoreType::kI32Store:
-      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Ll_w, Sc_w);
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Ll, Sc);
       break;
     case StoreType::kI64Store:
-      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Ll_d, Sc_d);
+      ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER(Lld, Scd);
       break;
     default:
       UNREACHABLE();
@@ -881,7 +975,7 @@ void LiftoffAssembler::AtomicCompareExchange(
 #undef ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER
 #undef ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_INTEGER_EXT
 
-void LiftoffAssembler::AtomicFence() { dbar(0); }
+void LiftoffAssembler::AtomicFence() { sync(); }
 
 void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
                                            uint32_t caller_slot_idx,
@@ -905,22 +999,21 @@ void LiftoffAssembler::LoadReturnStackSlot(LiftoffRegister dst, int offset,
 void LiftoffAssembler::MoveStackValue(uint32_t dst_offset, uint32_t src_offset,
                                       ValueKind kind) {
   DCHECK_NE(dst_offset, src_offset);
-  UseScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
+  Register scratch = kScratchReg;
 
   switch (kind) {
     case kI32:
     case kF32:
-      Ld_w(scratch, liftoff::GetStackSlot(src_offset));
-      St_w(scratch, liftoff::GetStackSlot(dst_offset));
+      Lw(scratch, liftoff::GetStackSlot(src_offset));
+      Sw(scratch, liftoff::GetStackSlot(dst_offset));
       break;
     case kI64:
     case kRefNull:
     case kRef:
     case kRtt:
     case kF64:
-      Ld_d(scratch, liftoff::GetStackSlot(src_offset));
-      St_d(scratch, liftoff::GetStackSlot(dst_offset));
+      Ld(scratch, liftoff::GetStackSlot(src_offset));
+      Sd(scratch, liftoff::GetStackSlot(dst_offset));
       break;
     case kS128:
     default:
@@ -940,7 +1033,7 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
   if (kind != kS128) {
     MacroAssembler::Move(dst, src);
   } else {
-    UNREACHABLE();
+    MacroAssembler::move_v(dst.toW(), src.toW());
   }
 }
 
@@ -949,22 +1042,22 @@ void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueKind kind) {
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (kind) {
     case kI32:
-      St_w(reg.gp(), dst);
+      Sw(reg.gp(), dst);
       break;
     case kI64:
     case kRef:
     case kRefNull:
     case kRtt:
-      St_d(reg.gp(), dst);
+      Sd(reg.gp(), dst);
       break;
     case kF32:
-      Fst_s(reg.fp(), dst);
+      Swc1(reg.fp(), dst);
       break;
     case kF64:
-      MacroAssembler::Fst_d(reg.fp(), dst);
+      MacroAssembler::Sdc1(reg.fp(), dst);
       break;
     case kS128:
-      UNREACHABLE();
+      MacroAssembler::st_b(reg.fp().toW(), dst);
       break;
     default:
       UNREACHABLE();
@@ -976,19 +1069,15 @@ void LiftoffAssembler::Spill(int offset, WasmValue value) {
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (value.type().kind()) {
     case kI32: {
-      UseScratchRegisterScope temps(this);
-      Register scratch = temps.Acquire();
-      MacroAssembler::li(scratch, Operand(value.to_i32()));
-      St_w(scratch, dst);
+      MacroAssembler::li(kScratchReg, Operand(value.to_i32()));
+      Sw(kScratchReg, dst);
       break;
     }
     case kI64:
     case kRef:
     case kRefNull: {
-      UseScratchRegisterScope temps(this);
-      Register scratch = temps.Acquire();
-      MacroAssembler::li(scratch, value.to_i64());
-      St_d(scratch, dst);
+      MacroAssembler::li(kScratchReg, value.to_i64());
+      Sd(kScratchReg, dst);
       break;
     }
     default:
@@ -1002,23 +1091,21 @@ void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueKind kind) {
   MemOperand src = liftoff::GetStackSlot(offset);
   switch (kind) {
     case kI32:
-      Ld_w(reg.gp(), src);
+      Lw(reg.gp(), src);
       break;
     case kI64:
     case kRef:
     case kRefNull:
-    // TODO(LOONG_dev): LOONG64 Check, MIPS64 dosn't need, ARM64/LOONG64 need?
-    case kRtt:
-      Ld_d(reg.gp(), src);
+      Ld(reg.gp(), src);
       break;
     case kF32:
-      Fld_s(reg.fp(), src);
+      Lwc1(reg.fp(), src);
       break;
     case kF64:
-      MacroAssembler::Fld_d(reg.fp(), src);
+      MacroAssembler::Ldc1(reg.fp(), src);
       break;
     case kS128:
-      UNREACHABLE();
+      MacroAssembler::ld_b(reg.fp().toW(), src);
       break;
     default:
       UNREACHABLE();
@@ -1038,23 +1125,23 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
     // instruction per slot (<= 12 instructions total).
     uint32_t remainder = size;
     for (; remainder >= kStackSlotSize; remainder -= kStackSlotSize) {
-      St_d(zero_reg, liftoff::GetStackSlot(start + remainder));
+      Sd(zero_reg, liftoff::GetStackSlot(start + remainder));
     }
     DCHECK(remainder == 4 || remainder == 0);
     if (remainder) {
-      St_w(zero_reg, liftoff::GetStackSlot(start + remainder));
+      Sw(zero_reg, liftoff::GetStackSlot(start + remainder));
     }
   } else {
     // General case for bigger counts (12 instructions).
     // Use a0 for start address (inclusive), a1 for end address (exclusive).
     Push(a1, a0);
-    Add_d(a0, fp, Operand(-start - size));
-    Add_d(a1, fp, Operand(-start));
+    Daddu(a0, fp, Operand(-start - size));
+    Daddu(a1, fp, Operand(-start));
 
     Label loop;
     bind(&loop);
-    St_d(zero_reg, MemOperand(a0, 0));
-    addi_d(a0, a0, kSystemPointerSize);
+    Sd(zero_reg, MemOperand(a0));
+    daddiu(a0, a0, kSystemPointerSize);
     BranchShort(&loop, ne, a0, Operand(a1));
 
     Pop(a1, a0);
@@ -1063,41 +1150,34 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
 
 void LiftoffAssembler::LoadSpillAddress(Register dst, int offset,
                                         ValueKind /* kind */) {
-  Sub_d(dst, fp, Operand(offset));
+  Dsubu(dst, fp, Operand(offset));
 }
 
 void LiftoffAssembler::emit_i64_clz(LiftoffRegister dst, LiftoffRegister src) {
-  MacroAssembler::Clz_d(dst.gp(), src.gp());
+  MacroAssembler::Dclz(dst.gp(), src.gp());
 }
 
 void LiftoffAssembler::emit_i64_ctz(LiftoffRegister dst, LiftoffRegister src) {
-  MacroAssembler::Ctz_d(dst.gp(), src.gp());
+  MacroAssembler::Dctz(dst.gp(), src.gp());
 }
 
 bool LiftoffAssembler::emit_i64_popcnt(LiftoffRegister dst,
                                        LiftoffRegister src) {
-  MacroAssembler::Popcnt_d(dst.gp(), src.gp());
+  MacroAssembler::Dpopcnt(dst.gp(), src.gp());
   return true;
 }
 
 void LiftoffAssembler::IncrementSmi(LiftoffRegister dst, int offset) {
   UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
-  if (COMPRESS_POINTERS_BOOL) {
-    DCHECK(SmiValuesAre31Bits());
-    Ld_w(scratch, MemOperand(dst.gp(), offset));
-    Add_w(scratch, scratch, Operand(Smi::FromInt(1)));
-    St_w(scratch, MemOperand(dst.gp(), offset));
-  } else {
-    SmiUntag(scratch, MemOperand(dst.gp(), offset));
-    Add_d(scratch, scratch, Operand(1));
-    SmiTag(scratch);
-    St_d(scratch, MemOperand(dst.gp(), offset));
-  }
+  SmiUntag(scratch, MemOperand(dst.gp(), offset));
+  Daddu(scratch, scratch, Operand(1));
+  SmiTag(scratch);
+  Sd(scratch, MemOperand(dst.gp(), offset));
 }
 
 void LiftoffAssembler::emit_i32_mul(Register dst, Register lhs, Register rhs) {
-  MacroAssembler::Mul_w(dst, lhs, rhs);
+  MacroAssembler::Mul(dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i32_divs(Register dst, Register lhs, Register rhs,
@@ -1106,33 +1186,32 @@ void LiftoffAssembler::emit_i32_divs(Register dst, Register lhs, Register rhs,
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
 
   // Check if lhs == kMinInt and rhs == -1, since this case is unrepresentable.
-  rotri_w(kScratchReg, lhs, 31);
-  xori(kScratchReg, kScratchReg, 1);
-  // If lhs == kMinInt, move rhs to kScratchReg.
-  masknez(kScratchReg, rhs, kScratchReg);
-  addi_w(kScratchReg, kScratchReg, 1);
-  MacroAssembler::Branch(trap_div_unrepresentable, eq, kScratchReg,
+  rotr(kScratchReg, lhs, 31);
+  sltiu(kScratchReg2, kScratchReg, 2);
+  movn(kScratchReg2, kScratchReg, kScratchReg2);
+  addu(kScratchReg2, kScratchReg2, rhs);
+  MacroAssembler::Branch(trap_div_unrepresentable, eq, kScratchReg2,
                          Operand(zero_reg));
 
-  MacroAssembler::Div_w(dst, lhs, rhs);
+  MacroAssembler::Div(dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i32_divu(Register dst, Register lhs, Register rhs,
                                      Label* trap_div_by_zero) {
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
-  MacroAssembler::Div_wu(dst, lhs, rhs);
+  MacroAssembler::Divu(dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i32_rems(Register dst, Register lhs, Register rhs,
                                      Label* trap_div_by_zero) {
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
-  MacroAssembler::Mod_w(dst, lhs, rhs);
+  MacroAssembler::Mod(dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i32_remu(Register dst, Register lhs, Register rhs,
                                      Label* trap_div_by_zero) {
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs, Operand(zero_reg));
-  MacroAssembler::Mod_wu(dst, lhs, rhs);
+  MacroAssembler::Modu(dst, lhs, rhs);
 }
 
 #define I32_BINOP(name, instruction)                                 \
@@ -1142,8 +1221,8 @@ void LiftoffAssembler::emit_i32_remu(Register dst, Register lhs, Register rhs,
   }
 
 // clang-format off
-I32_BINOP(add, add_w)
-I32_BINOP(sub, sub_w)
+I32_BINOP(add, addu)
+I32_BINOP(sub, subu)
 I32_BINOP(and, and_)
 I32_BINOP(or, or_)
 I32_BINOP(xor, xor_)
@@ -1158,8 +1237,8 @@ I32_BINOP(xor, xor_)
   }
 
 // clang-format off
-I32_BINOP_I(add, Add_w)
-I32_BINOP_I(sub, Sub_w)
+I32_BINOP_I(add, Addu)
+I32_BINOP_I(sub, Subu)
 I32_BINOP_I(and, And)
 I32_BINOP_I(or, Or)
 I32_BINOP_I(xor, Xor)
@@ -1168,15 +1247,15 @@ I32_BINOP_I(xor, Xor)
 #undef I32_BINOP_I
 
 void LiftoffAssembler::emit_i32_clz(Register dst, Register src) {
-  MacroAssembler::Clz_w(dst, src);
+  MacroAssembler::Clz(dst, src);
 }
 
 void LiftoffAssembler::emit_i32_ctz(Register dst, Register src) {
-  MacroAssembler::Ctz_w(dst, src);
+  MacroAssembler::Ctz(dst, src);
 }
 
 bool LiftoffAssembler::emit_i32_popcnt(Register dst, Register src) {
-  MacroAssembler::Popcnt_w(dst, src);
+  MacroAssembler::Popcnt(dst, src);
   return true;
 }
 
@@ -1185,28 +1264,28 @@ bool LiftoffAssembler::emit_i32_popcnt(Register dst, Register src) {
                                          Register amount) {          \
     instruction(dst, src, amount);                                   \
   }
-#define I32_SHIFTOP_I(name, instruction, instruction1)                  \
-  I32_SHIFTOP(name, instruction)                                        \
+#define I32_SHIFTOP_I(name, instruction)                                \
+  I32_SHIFTOP(name, instruction##v)                                     \
   void LiftoffAssembler::emit_i32_##name##i(Register dst, Register src, \
                                             int amount) {               \
-    instruction1(dst, src, amount & 0x1f);                              \
+    instruction(dst, src, amount & 31);                                 \
   }
 
-I32_SHIFTOP_I(shl, sll_w, slli_w)
-I32_SHIFTOP_I(sar, sra_w, srai_w)
-I32_SHIFTOP_I(shr, srl_w, srli_w)
+I32_SHIFTOP_I(shl, sll)
+I32_SHIFTOP_I(sar, sra)
+I32_SHIFTOP_I(shr, srl)
 
 #undef I32_SHIFTOP
 #undef I32_SHIFTOP_I
 
 void LiftoffAssembler::emit_i64_addi(LiftoffRegister dst, LiftoffRegister lhs,
                                      int64_t imm) {
-  MacroAssembler::Add_d(dst.gp(), lhs.gp(), Operand(imm));
+  MacroAssembler::Daddu(dst.gp(), lhs.gp(), Operand(imm));
 }
 
 void LiftoffAssembler::emit_i64_mul(LiftoffRegister dst, LiftoffRegister lhs,
                                     LiftoffRegister rhs) {
-  MacroAssembler::Mul_d(dst.gp(), lhs.gp(), rhs.gp());
+  MacroAssembler::Dmul(dst.gp(), lhs.gp(), rhs.gp());
 }
 
 bool LiftoffAssembler::emit_i64_divs(LiftoffRegister dst, LiftoffRegister lhs,
@@ -1216,15 +1295,14 @@ bool LiftoffAssembler::emit_i64_divs(LiftoffRegister dst, LiftoffRegister lhs,
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
 
   // Check if lhs == MinInt64 and rhs == -1, since this case is unrepresentable.
-  rotri_d(kScratchReg, lhs.gp(), 63);
-  xori(kScratchReg, kScratchReg, 1);
-  // If lhs == MinInt64, move rhs to kScratchReg.
-  masknez(kScratchReg, rhs.gp(), kScratchReg);
-  addi_d(kScratchReg, kScratchReg, 1);
-  MacroAssembler::Branch(trap_div_unrepresentable, eq, kScratchReg,
+  drotr32(kScratchReg, lhs.gp(), 31);
+  sltiu(kScratchReg2, kScratchReg, 2);
+  movn(kScratchReg2, kScratchReg, kScratchReg2);
+  daddu(kScratchReg2, kScratchReg2, rhs.gp());
+  MacroAssembler::Branch(trap_div_unrepresentable, eq, kScratchReg2,
                          Operand(zero_reg));
 
-  MacroAssembler::Div_d(dst.gp(), lhs.gp(), rhs.gp());
+  MacroAssembler::Ddiv(dst.gp(), lhs.gp(), rhs.gp());
   return true;
 }
 
@@ -1232,7 +1310,7 @@ bool LiftoffAssembler::emit_i64_divu(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs,
                                      Label* trap_div_by_zero) {
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
-  MacroAssembler::Div_du(dst.gp(), lhs.gp(), rhs.gp());
+  MacroAssembler::Ddivu(dst.gp(), lhs.gp(), rhs.gp());
   return true;
 }
 
@@ -1240,7 +1318,7 @@ bool LiftoffAssembler::emit_i64_rems(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs,
                                      Label* trap_div_by_zero) {
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
-  MacroAssembler::Mod_d(dst.gp(), lhs.gp(), rhs.gp());
+  MacroAssembler::Dmod(dst.gp(), lhs.gp(), rhs.gp());
   return true;
 }
 
@@ -1248,7 +1326,7 @@ bool LiftoffAssembler::emit_i64_remu(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs,
                                      Label* trap_div_by_zero) {
   MacroAssembler::Branch(trap_div_by_zero, eq, rhs.gp(), Operand(zero_reg));
-  MacroAssembler::Mod_du(dst.gp(), lhs.gp(), rhs.gp());
+  MacroAssembler::Dmodu(dst.gp(), lhs.gp(), rhs.gp());
   return true;
 }
 
@@ -1259,8 +1337,8 @@ bool LiftoffAssembler::emit_i64_remu(LiftoffRegister dst, LiftoffRegister lhs,
   }
 
 // clang-format off
-I64_BINOP(add, Add_d)
-I64_BINOP(sub, Sub_d)
+I64_BINOP(add, daddu)
+I64_BINOP(sub, dsubu)
 I64_BINOP(and, and_)
 I64_BINOP(or, or_)
 I64_BINOP(xor, xor_)
@@ -1287,22 +1365,26 @@ I64_BINOP_I(xor, Xor)
       LiftoffRegister dst, LiftoffRegister src, Register amount) { \
     instruction(dst.gp(), src.gp(), amount);                       \
   }
-#define I64_SHIFTOP_I(name, instruction, instructioni)                         \
-  I64_SHIFTOP(name, instruction)                                               \
+#define I64_SHIFTOP_I(name, instruction)                                       \
+  I64_SHIFTOP(name, instruction##v)                                            \
   void LiftoffAssembler::emit_i64_##name##i(LiftoffRegister dst,               \
                                             LiftoffRegister src, int amount) { \
-    instructioni(dst.gp(), src.gp(), amount & 63);                             \
+    amount &= 63;                                                              \
+    if (amount < 32)                                                           \
+      instruction(dst.gp(), src.gp(), amount);                                 \
+    else                                                                       \
+      instruction##32(dst.gp(), src.gp(), amount - 32);                        \
   }
 
-I64_SHIFTOP_I(shl, sll_d, slli_d)
-I64_SHIFTOP_I(sar, sra_d, srai_d)
-I64_SHIFTOP_I(shr, srl_d, srli_d)
+I64_SHIFTOP_I(shl, dsll)
+I64_SHIFTOP_I(sar, dsra)
+I64_SHIFTOP_I(shr, dsrl)
 
 #undef I64_SHIFTOP
 #undef I64_SHIFTOP_I
 
 void LiftoffAssembler::emit_u32_to_uintptr(Register dst, Register src) {
-  bstrpick_d(dst, src, 31, 0);
+  Dext(dst, src, 0, 32);
 }
 
 void LiftoffAssembler::emit_f32_neg(DoubleRegister dst, DoubleRegister src) {
@@ -1337,7 +1419,26 @@ void LiftoffAssembler::emit_f32_max(DoubleRegister dst, DoubleRegister lhs,
 
 void LiftoffAssembler::emit_f32_copysign(DoubleRegister dst, DoubleRegister lhs,
                                          DoubleRegister rhs) {
-  fcopysign_s(dst, lhs, rhs);
+  if (CpuFeatures::IsSupported(MIPS_SIMD)) {
+    DoubleRegister scratch = rhs;
+    if (dst == rhs) {
+      scratch = kScratchDoubleReg;
+      Move_d(scratch, rhs);
+    }
+    if (dst != lhs) {
+      Move_d(dst, lhs);
+    }
+    binsli_w(dst.toW(), scratch.toW(), 0);
+  } else {
+    UseScratchRegisterScope temps(this);
+    Register scratch1 = temps.Acquire();
+    Register scratch2 = temps.Acquire();
+    mfc1(scratch1, lhs);
+    mfc1(scratch2, rhs);
+    srl(scratch2, scratch2, 31);
+    Ins(scratch1, scratch2, 31, 1);
+    mtc1(scratch1, dst);
+  }
 }
 
 void LiftoffAssembler::emit_f64_min(DoubleRegister dst, DoubleRegister lhs,
@@ -1364,7 +1465,26 @@ void LiftoffAssembler::emit_f64_max(DoubleRegister dst, DoubleRegister lhs,
 
 void LiftoffAssembler::emit_f64_copysign(DoubleRegister dst, DoubleRegister lhs,
                                          DoubleRegister rhs) {
-  fcopysign_d(dst, lhs, rhs);
+  if (CpuFeatures::IsSupported(MIPS_SIMD)) {
+    DoubleRegister scratch = rhs;
+    if (dst == rhs) {
+      scratch = kScratchDoubleReg;
+      Move_d(scratch, rhs);
+    }
+    if (dst != lhs) {
+      Move_d(dst, lhs);
+    }
+    binsli_d(dst.toW(), scratch.toW(), 0);
+  } else {
+    UseScratchRegisterScope temps(this);
+    Register scratch1 = temps.Acquire();
+    Register scratch2 = temps.Acquire();
+    dmfc1(scratch1, lhs);
+    dmfc1(scratch2, rhs);
+    dsrl32(scratch2, scratch2, 31);
+    Dins(scratch1, scratch2, 63, 1);
+    dmtc1(scratch1, dst);
+  }
 }
 
 #define FP_BINOP(name, instruction)                                          \
@@ -1382,26 +1502,26 @@ void LiftoffAssembler::emit_f64_copysign(DoubleRegister dst, DoubleRegister lhs,
     return true;                                                               \
   }
 
-FP_BINOP(f32_add, fadd_s)
-FP_BINOP(f32_sub, fsub_s)
-FP_BINOP(f32_mul, fmul_s)
-FP_BINOP(f32_div, fdiv_s)
-FP_UNOP(f32_abs, fabs_s)
-FP_UNOP_RETURN_TRUE(f32_ceil, Ceil_s)
-FP_UNOP_RETURN_TRUE(f32_floor, Floor_s)
-FP_UNOP_RETURN_TRUE(f32_trunc, Trunc_s)
-FP_UNOP_RETURN_TRUE(f32_nearest_int, Round_s)
-FP_UNOP(f32_sqrt, fsqrt_s)
-FP_BINOP(f64_add, fadd_d)
-FP_BINOP(f64_sub, fsub_d)
-FP_BINOP(f64_mul, fmul_d)
-FP_BINOP(f64_div, fdiv_d)
-FP_UNOP(f64_abs, fabs_d)
-FP_UNOP_RETURN_TRUE(f64_ceil, Ceil_d)
-FP_UNOP_RETURN_TRUE(f64_floor, Floor_d)
-FP_UNOP_RETURN_TRUE(f64_trunc, Trunc_d)
-FP_UNOP_RETURN_TRUE(f64_nearest_int, Round_d)
-FP_UNOP(f64_sqrt, fsqrt_d)
+FP_BINOP(f32_add, add_s)
+FP_BINOP(f32_sub, sub_s)
+FP_BINOP(f32_mul, mul_s)
+FP_BINOP(f32_div, div_s)
+FP_UNOP(f32_abs, abs_s)
+FP_UNOP_RETURN_TRUE(f32_ceil, Ceil_s_s)
+FP_UNOP_RETURN_TRUE(f32_floor, Floor_s_s)
+FP_UNOP_RETURN_TRUE(f32_trunc, Trunc_s_s)
+FP_UNOP_RETURN_TRUE(f32_nearest_int, Round_s_s)
+FP_UNOP(f32_sqrt, sqrt_s)
+FP_BINOP(f64_add, add_d)
+FP_BINOP(f64_sub, sub_d)
+FP_BINOP(f64_mul, mul_d)
+FP_BINOP(f64_div, div_d)
+FP_UNOP(f64_abs, abs_d)
+FP_UNOP_RETURN_TRUE(f64_ceil, Ceil_d_d)
+FP_UNOP_RETURN_TRUE(f64_floor, Floor_d_d)
+FP_UNOP_RETURN_TRUE(f64_trunc, Trunc_d_d)
+FP_UNOP_RETURN_TRUE(f64_nearest_int, Round_d_d)
+FP_UNOP(f64_sqrt, sqrt_d)
 
 #undef FP_BINOP
 #undef FP_UNOP
@@ -1412,7 +1532,7 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
                                             LiftoffRegister src, Label* trap) {
   switch (opcode) {
     case kExprI32ConvertI64:
-      MacroAssembler::bstrpick_w(dst.gp(), src.gp(), 31, 0);
+      MacroAssembler::Ext(dst.gp(), src.gp(), 0, 32);
       return true;
     case kExprI32SConvertF32: {
       LiftoffRegister rounded = GetUnusedRegister(kFpReg, LiftoffRegList{src});
@@ -1420,19 +1540,19 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
           GetUnusedRegister(kFpReg, LiftoffRegList{src, rounded});
 
       // Real conversion.
-      MacroAssembler::Trunc_s(rounded.fp(), src.fp());
-      ftintrz_w_s(kScratchDoubleReg, rounded.fp());
-      movfr2gr_s(dst.gp(), kScratchDoubleReg);
+      MacroAssembler::Trunc_s_s(rounded.fp(), src.fp());
+      trunc_w_s(kScratchDoubleReg, rounded.fp());
+      mfc1(dst.gp(), kScratchDoubleReg);
       // Avoid INT32_MAX as an overflow indicator and use INT32_MIN instead,
       // because INT32_MIN allows easier out-of-bounds detection.
-      MacroAssembler::Add_w(kScratchReg, dst.gp(), 1);
+      MacroAssembler::Addu(kScratchReg, dst.gp(), 1);
       MacroAssembler::Slt(kScratchReg2, kScratchReg, dst.gp());
       MacroAssembler::Movn(dst.gp(), kScratchReg, kScratchReg2);
 
       // Checking if trap.
-      movgr2fr_w(kScratchDoubleReg, dst.gp());
-      ffint_s_w(converted_back.fp(), kScratchDoubleReg);
-      MacroAssembler::CompareF32(rounded.fp(), converted_back.fp(), CEQ);
+      mtc1(dst.gp(), kScratchDoubleReg);
+      cvt_s_w(converted_back.fp(), kScratchDoubleReg);
+      MacroAssembler::CompareF32(EQ, rounded.fp(), converted_back.fp());
       MacroAssembler::BranchFalseF(trap);
       return true;
     }
@@ -1442,17 +1562,17 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
           GetUnusedRegister(kFpReg, LiftoffRegList{src, rounded});
 
       // Real conversion.
-      MacroAssembler::Trunc_s(rounded.fp(), src.fp());
-      MacroAssembler::Ftintrz_uw_s(dst.gp(), rounded.fp(), kScratchDoubleReg);
+      MacroAssembler::Trunc_s_s(rounded.fp(), src.fp());
+      MacroAssembler::Trunc_uw_s(dst.gp(), rounded.fp(), kScratchDoubleReg);
       // Avoid UINT32_MAX as an overflow indicator and use 0 instead,
       // because 0 allows easier out-of-bounds detection.
-      MacroAssembler::Add_w(kScratchReg, dst.gp(), 1);
+      MacroAssembler::Addu(kScratchReg, dst.gp(), 1);
       MacroAssembler::Movz(dst.gp(), zero_reg, kScratchReg);
 
       // Checking if trap.
-      MacroAssembler::Ffint_d_uw(converted_back.fp(), dst.gp());
-      fcvt_s_d(converted_back.fp(), converted_back.fp());
-      MacroAssembler::CompareF32(rounded.fp(), converted_back.fp(), CEQ);
+      MacroAssembler::Cvt_d_uw(converted_back.fp(), dst.gp());
+      cvt_s_d(converted_back.fp(), converted_back.fp());
+      MacroAssembler::CompareF32(EQ, rounded.fp(), converted_back.fp());
       MacroAssembler::BranchFalseF(trap);
       return true;
     }
@@ -1462,13 +1582,13 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
           GetUnusedRegister(kFpReg, LiftoffRegList{src, rounded});
 
       // Real conversion.
-      MacroAssembler::Trunc_d(rounded.fp(), src.fp());
-      ftintrz_w_d(kScratchDoubleReg, rounded.fp());
-      movfr2gr_s(dst.gp(), kScratchDoubleReg);
+      MacroAssembler::Trunc_d_d(rounded.fp(), src.fp());
+      trunc_w_d(kScratchDoubleReg, rounded.fp());
+      mfc1(dst.gp(), kScratchDoubleReg);
 
       // Checking if trap.
-      ffint_d_w(converted_back.fp(), kScratchDoubleReg);
-      MacroAssembler::CompareF64(rounded.fp(), converted_back.fp(), CEQ);
+      cvt_d_w(converted_back.fp(), kScratchDoubleReg);
+      MacroAssembler::CompareF64(EQ, rounded.fp(), converted_back.fp());
       MacroAssembler::BranchFalseF(trap);
       return true;
     }
@@ -1478,12 +1598,12 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
           GetUnusedRegister(kFpReg, LiftoffRegList{src, rounded});
 
       // Real conversion.
-      MacroAssembler::Trunc_d(rounded.fp(), src.fp());
-      MacroAssembler::Ftintrz_uw_d(dst.gp(), rounded.fp(), kScratchDoubleReg);
+      MacroAssembler::Trunc_d_d(rounded.fp(), src.fp());
+      MacroAssembler::Trunc_uw_d(dst.gp(), rounded.fp(), kScratchDoubleReg);
 
       // Checking if trap.
-      MacroAssembler::Ffint_d_uw(converted_back.fp(), dst.gp());
-      MacroAssembler::CompareF64(rounded.fp(), converted_back.fp(), CEQ);
+      MacroAssembler::Cvt_d_uw(converted_back.fp(), dst.gp());
+      MacroAssembler::CompareF64(EQ, rounded.fp(), converted_back.fp());
       MacroAssembler::BranchFalseF(trap);
       return true;
     }
@@ -1491,10 +1611,10 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
       MacroAssembler::FmoveLow(dst.gp(), src.fp());
       return true;
     case kExprI64SConvertI32:
-      slli_w(dst.gp(), src.gp(), 0);
+      sll(dst.gp(), src.gp(), 0);
       return true;
     case kExprI64UConvertI32:
-      MacroAssembler::bstrpick_d(dst.gp(), src.gp(), 31, 0);
+      MacroAssembler::Dext(dst.gp(), src.gp(), 0, 32);
       return true;
     case kExprI64SConvertF32: {
       LiftoffRegister rounded = GetUnusedRegister(kFpReg, LiftoffRegList{src});
@@ -1502,26 +1622,26 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
           GetUnusedRegister(kFpReg, LiftoffRegList{src, rounded});
 
       // Real conversion.
-      MacroAssembler::Trunc_s(rounded.fp(), src.fp());
-      ftintrz_l_s(kScratchDoubleReg, rounded.fp());
-      movfr2gr_d(dst.gp(), kScratchDoubleReg);
+      MacroAssembler::Trunc_s_s(rounded.fp(), src.fp());
+      trunc_l_s(kScratchDoubleReg, rounded.fp());
+      dmfc1(dst.gp(), kScratchDoubleReg);
       // Avoid INT64_MAX as an overflow indicator and use INT64_MIN instead,
       // because INT64_MIN allows easier out-of-bounds detection.
-      MacroAssembler::Add_d(kScratchReg, dst.gp(), 1);
+      MacroAssembler::Daddu(kScratchReg, dst.gp(), 1);
       MacroAssembler::Slt(kScratchReg2, kScratchReg, dst.gp());
       MacroAssembler::Movn(dst.gp(), kScratchReg, kScratchReg2);
 
       // Checking if trap.
-      movgr2fr_d(kScratchDoubleReg, dst.gp());
-      ffint_s_l(converted_back.fp(), kScratchDoubleReg);
-      MacroAssembler::CompareF32(rounded.fp(), converted_back.fp(), CEQ);
+      dmtc1(dst.gp(), kScratchDoubleReg);
+      cvt_s_l(converted_back.fp(), kScratchDoubleReg);
+      MacroAssembler::CompareF32(EQ, rounded.fp(), converted_back.fp());
       MacroAssembler::BranchFalseF(trap);
       return true;
     }
     case kExprI64UConvertF32: {
       // Real conversion.
-      MacroAssembler::Ftintrz_ul_s(dst.gp(), src.fp(), kScratchDoubleReg,
-                                   kScratchReg);
+      MacroAssembler::Trunc_ul_s(dst.gp(), src.fp(), kScratchDoubleReg,
+                                 kScratchReg);
 
       // Checking if trap.
       MacroAssembler::Branch(trap, eq, kScratchReg, Operand(zero_reg));
@@ -1533,117 +1653,186 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
           GetUnusedRegister(kFpReg, LiftoffRegList{src, rounded});
 
       // Real conversion.
-      MacroAssembler::Trunc_d(rounded.fp(), src.fp());
-      ftintrz_l_d(kScratchDoubleReg, rounded.fp());
-      movfr2gr_d(dst.gp(), kScratchDoubleReg);
+      MacroAssembler::Trunc_d_d(rounded.fp(), src.fp());
+      trunc_l_d(kScratchDoubleReg, rounded.fp());
+      dmfc1(dst.gp(), kScratchDoubleReg);
       // Avoid INT64_MAX as an overflow indicator and use INT64_MIN instead,
       // because INT64_MIN allows easier out-of-bounds detection.
-      MacroAssembler::Add_d(kScratchReg, dst.gp(), 1);
+      MacroAssembler::Daddu(kScratchReg, dst.gp(), 1);
       MacroAssembler::Slt(kScratchReg2, kScratchReg, dst.gp());
       MacroAssembler::Movn(dst.gp(), kScratchReg, kScratchReg2);
 
       // Checking if trap.
-      movgr2fr_d(kScratchDoubleReg, dst.gp());
-      ffint_d_l(converted_back.fp(), kScratchDoubleReg);
-      MacroAssembler::CompareF64(rounded.fp(), converted_back.fp(), CEQ);
+      dmtc1(dst.gp(), kScratchDoubleReg);
+      cvt_d_l(converted_back.fp(), kScratchDoubleReg);
+      MacroAssembler::CompareF64(EQ, rounded.fp(), converted_back.fp());
       MacroAssembler::BranchFalseF(trap);
       return true;
     }
     case kExprI64UConvertF64: {
       // Real conversion.
-      MacroAssembler::Ftintrz_ul_d(dst.gp(), src.fp(), kScratchDoubleReg,
-                                   kScratchReg);
+      MacroAssembler::Trunc_ul_d(dst.gp(), src.fp(), kScratchDoubleReg,
+                                 kScratchReg);
 
       // Checking if trap.
       MacroAssembler::Branch(trap, eq, kScratchReg, Operand(zero_reg));
       return true;
     }
     case kExprI64ReinterpretF64:
-      movfr2gr_d(dst.gp(), src.fp());
+      dmfc1(dst.gp(), src.fp());
       return true;
     case kExprF32SConvertI32: {
       LiftoffRegister scratch = GetUnusedRegister(kFpReg, LiftoffRegList{dst});
-      movgr2fr_w(scratch.fp(), src.gp());
-      ffint_s_w(dst.fp(), scratch.fp());
+      mtc1(src.gp(), scratch.fp());
+      cvt_s_w(dst.fp(), scratch.fp());
       return true;
     }
     case kExprF32UConvertI32:
-      MacroAssembler::Ffint_s_uw(dst.fp(), src.gp());
+      MacroAssembler::Cvt_s_uw(dst.fp(), src.gp());
       return true;
     case kExprF32ConvertF64:
-      fcvt_s_d(dst.fp(), src.fp());
+      cvt_s_d(dst.fp(), src.fp());
       return true;
     case kExprF32ReinterpretI32:
       MacroAssembler::FmoveLow(dst.fp(), src.gp());
       return true;
     case kExprF64SConvertI32: {
       LiftoffRegister scratch = GetUnusedRegister(kFpReg, LiftoffRegList{dst});
-      movgr2fr_w(scratch.fp(), src.gp());
-      ffint_d_w(dst.fp(), scratch.fp());
+      mtc1(src.gp(), scratch.fp());
+      cvt_d_w(dst.fp(), scratch.fp());
       return true;
     }
     case kExprF64UConvertI32:
-      MacroAssembler::Ffint_d_uw(dst.fp(), src.gp());
+      MacroAssembler::Cvt_d_uw(dst.fp(), src.gp());
       return true;
     case kExprF64ConvertF32:
-      fcvt_d_s(dst.fp(), src.fp());
+      cvt_d_s(dst.fp(), src.fp());
       return true;
     case kExprF64ReinterpretI64:
-      movgr2fr_d(dst.fp(), src.gp());
+      dmtc1(src.gp(), dst.fp());
       return true;
-    case kExprI32SConvertSatF32:
-      ftintrz_w_s(kScratchDoubleReg, src.fp());
-      movfr2gr_s(dst.gp(), kScratchDoubleReg);
+    case kExprI32SConvertSatF32: {
+      // Other arches use round to zero here, so we follow.
+      if (CpuFeatures::IsSupported(MIPS_SIMD)) {
+        trunc_w_s(kScratchDoubleReg, src.fp());
+        mfc1(dst.gp(), kScratchDoubleReg);
+      } else {
+        Label done;
+        mov(dst.gp(), zero_reg);
+        CompareIsNanF32(src.fp(), src.fp());
+        BranchTrueShortF(&done);
+        li(dst.gp(), static_cast<int32_t>(std::numeric_limits<int32_t>::min()));
+        MacroAssembler::Move(
+            kScratchDoubleReg,
+            static_cast<float>(std::numeric_limits<int32_t>::min()));
+        CompareF32(OLT, src.fp(), kScratchDoubleReg);
+        BranchTrueShortF(&done);
+        trunc_w_s(kScratchDoubleReg, src.fp());
+        mfc1(dst.gp(), kScratchDoubleReg);
+        bind(&done);
+      }
       return true;
+    }
     case kExprI32UConvertSatF32: {
       Label isnan_or_lessthan_or_equal_zero;
       mov(dst.gp(), zero_reg);
       MacroAssembler::Move(kScratchDoubleReg, static_cast<float>(0.0));
-      CompareF32(src.fp(), kScratchDoubleReg, CULE);
+      CompareF32(ULE, src.fp(), kScratchDoubleReg);
       BranchTrueShortF(&isnan_or_lessthan_or_equal_zero);
-      Ftintrz_uw_s(dst.gp(), src.fp(), kScratchDoubleReg);
+      Trunc_uw_s(dst.gp(), src.fp(), kScratchDoubleReg);
       bind(&isnan_or_lessthan_or_equal_zero);
       return true;
     }
-    case kExprI32SConvertSatF64:
-      ftintrz_w_d(kScratchDoubleReg, src.fp());
-      movfr2gr_s(dst.gp(), kScratchDoubleReg);
+    case kExprI32SConvertSatF64: {
+      if (CpuFeatures::IsSupported(MIPS_SIMD)) {
+        trunc_w_d(kScratchDoubleReg, src.fp());
+        mfc1(dst.gp(), kScratchDoubleReg);
+      } else {
+        Label done;
+        mov(dst.gp(), zero_reg);
+        CompareIsNanF64(src.fp(), src.fp());
+        BranchTrueShortF(&done);
+        li(dst.gp(), static_cast<int32_t>(std::numeric_limits<int32_t>::min()));
+        MacroAssembler::Move(
+            kScratchDoubleReg,
+            static_cast<double>(std::numeric_limits<int32_t>::min()));
+        CompareF64(OLT, src.fp(), kScratchDoubleReg);
+        BranchTrueShortF(&done);
+        trunc_w_d(kScratchDoubleReg, src.fp());
+        mfc1(dst.gp(), kScratchDoubleReg);
+        bind(&done);
+      }
       return true;
+    }
     case kExprI32UConvertSatF64: {
       Label isnan_or_lessthan_or_equal_zero;
       mov(dst.gp(), zero_reg);
       MacroAssembler::Move(kScratchDoubleReg, static_cast<double>(0.0));
-      CompareF64(src.fp(), kScratchDoubleReg, CULE);
+      CompareF64(ULE, src.fp(), kScratchDoubleReg);
       BranchTrueShortF(&isnan_or_lessthan_or_equal_zero);
-      Ftintrz_uw_d(dst.gp(), src.fp(), kScratchDoubleReg);
+      Trunc_uw_d(dst.gp(), src.fp(), kScratchDoubleReg);
       bind(&isnan_or_lessthan_or_equal_zero);
       return true;
     }
-    case kExprI64SConvertSatF32:
-      ftintrz_l_s(kScratchDoubleReg, src.fp());
-      movfr2gr_d(dst.gp(), kScratchDoubleReg);
+    case kExprI64SConvertSatF32: {
+      if (CpuFeatures::IsSupported(MIPS_SIMD)) {
+        trunc_l_s(kScratchDoubleReg, src.fp());
+        dmfc1(dst.gp(), kScratchDoubleReg);
+      } else {
+        Label done;
+        mov(dst.gp(), zero_reg);
+        CompareIsNanF32(src.fp(), src.fp());
+        BranchTrueShortF(&done);
+        li(dst.gp(), static_cast<int64_t>(std::numeric_limits<int64_t>::min()));
+        MacroAssembler::Move(
+            kScratchDoubleReg,
+            static_cast<float>(std::numeric_limits<int64_t>::min()));
+        CompareF32(OLT, src.fp(), kScratchDoubleReg);
+        BranchTrueShortF(&done);
+        trunc_l_s(kScratchDoubleReg, src.fp());
+        dmfc1(dst.gp(), kScratchDoubleReg);
+        bind(&done);
+      }
       return true;
+    }
     case kExprI64UConvertSatF32: {
       Label isnan_or_lessthan_or_equal_zero;
       mov(dst.gp(), zero_reg);
       MacroAssembler::Move(kScratchDoubleReg, static_cast<float>(0.0));
-      CompareF32(src.fp(), kScratchDoubleReg, CULE);
+      CompareF32(ULE, src.fp(), kScratchDoubleReg);
       BranchTrueShortF(&isnan_or_lessthan_or_equal_zero);
-      Ftintrz_ul_s(dst.gp(), src.fp(), kScratchDoubleReg);
+      Trunc_ul_s(dst.gp(), src.fp(), kScratchDoubleReg, no_reg);
       bind(&isnan_or_lessthan_or_equal_zero);
       return true;
     }
-    case kExprI64SConvertSatF64:
-      ftintrz_l_d(kScratchDoubleReg, src.fp());
-      movfr2gr_d(dst.gp(), kScratchDoubleReg);
+    case kExprI64SConvertSatF64: {
+      if (CpuFeatures::IsSupported(MIPS_SIMD)) {
+        trunc_l_d(kScratchDoubleReg, src.fp());
+        dmfc1(dst.gp(), kScratchDoubleReg);
+      } else {
+        Label done;
+        mov(dst.gp(), zero_reg);
+        CompareIsNanF64(src.fp(), src.fp());
+        BranchTrueShortF(&done);
+        li(dst.gp(), static_cast<int64_t>(std::numeric_limits<int64_t>::min()));
+        MacroAssembler::Move(
+            kScratchDoubleReg,
+            static_cast<double>(std::numeric_limits<int64_t>::min()));
+        CompareF64(OLT, src.fp(), kScratchDoubleReg);
+        BranchTrueShortF(&done);
+        trunc_l_d(kScratchDoubleReg, src.fp());
+        dmfc1(dst.gp(), kScratchDoubleReg);
+        bind(&done);
+      }
       return true;
+    }
     case kExprI64UConvertSatF64: {
       Label isnan_or_lessthan_or_equal_zero;
       mov(dst.gp(), zero_reg);
       MacroAssembler::Move(kScratchDoubleReg, static_cast<double>(0.0));
-      CompareF64(src.fp(), kScratchDoubleReg, CULE);
+      CompareF64(ULE, src.fp(), kScratchDoubleReg);
       BranchTrueShortF(&isnan_or_lessthan_or_equal_zero);
-      Ftintrz_ul_d(dst.gp(), src.fp(), kScratchDoubleReg);
+      Trunc_ul_d(dst.gp(), src.fp(), kScratchDoubleReg, no_reg);
       bind(&isnan_or_lessthan_or_equal_zero);
       return true;
     }
@@ -1653,26 +1842,26 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
 }
 
 void LiftoffAssembler::emit_i32_signextend_i8(Register dst, Register src) {
-  ext_w_b(dst, src);
+  seb(dst, src);
 }
 
 void LiftoffAssembler::emit_i32_signextend_i16(Register dst, Register src) {
-  ext_w_h(dst, src);
+  seh(dst, src);
 }
 
 void LiftoffAssembler::emit_i64_signextend_i8(LiftoffRegister dst,
                                               LiftoffRegister src) {
-  ext_w_b(dst.gp(), src.gp());
+  seb(dst.gp(), src.gp());
 }
 
 void LiftoffAssembler::emit_i64_signextend_i16(LiftoffRegister dst,
                                                LiftoffRegister src) {
-  ext_w_h(dst.gp(), src.gp());
+  seh(dst.gp(), src.gp());
 }
 
 void LiftoffAssembler::emit_i64_signextend_i32(LiftoffRegister dst,
                                                LiftoffRegister src) {
-  slli_w(dst.gp(), src.gp(), 0);
+  sll(dst.gp(), src.gp(), 0);
 }
 
 void LiftoffAssembler::emit_jump(Label* label) {
@@ -1688,51 +1877,32 @@ void LiftoffAssembler::emit_cond_jump(Condition cond, Label* label,
                                       Register rhs,
                                       const FreezeCacheState& frozen) {
   if (rhs == no_reg) {
-    if (kind == kI32) {
-      UseScratchRegisterScope temps(this);
-      Register scratch0 = temps.Acquire();
-      slli_w(scratch0, lhs, 0);
-      MacroAssembler::Branch(label, cond, scratch0, Operand(zero_reg));
-    } else {
-      DCHECK(kind == kI64);
-      MacroAssembler::Branch(label, cond, lhs, Operand(zero_reg));
-    }
+    DCHECK(kind == kI32 || kind == kI64);
+    MacroAssembler::Branch(label, cond, lhs, Operand(zero_reg));
   } else {
-    if (kind == kI64) {
-      MacroAssembler::Branch(label, cond, lhs, Operand(rhs));
-    } else {
-      DCHECK((kind == kI32) || (kind == kRtt) || (kind == kRef) ||
-             (kind == kRefNull));
-      MacroAssembler::CompareTaggedAndBranch(label, cond, lhs, Operand(rhs));
-    }
+    DCHECK((kind == kI32 || kind == kI64) ||
+           (is_reference(kind) && (cond == kEqual || cond == kNotEqual)));
+    MacroAssembler::Branch(label, cond, lhs, Operand(rhs));
   }
 }
 
 void LiftoffAssembler::emit_i32_cond_jumpi(Condition cond, Label* label,
                                            Register lhs, int32_t imm,
                                            const FreezeCacheState& frozen) {
-  MacroAssembler::CompareTaggedAndBranch(label, cond, lhs, Operand(imm));
+  MacroAssembler::Branch(label, cond, lhs, Operand(imm));
 }
 
 void LiftoffAssembler::emit_i32_eqz(Register dst, Register src) {
-  slli_w(dst, src, 0);
-  sltui(dst, dst, 1);
+  sltiu(dst, src, 1);
 }
 
 void LiftoffAssembler::emit_i32_set_cond(Condition cond, Register dst,
                                          Register lhs, Register rhs) {
-  UseScratchRegisterScope temps(this);
-  Register scratch0 = temps.Acquire();
-  Register scratch1 = kScratchReg;
-
-  slli_w(scratch0, lhs, 0);
-  slli_w(scratch1, rhs, 0);
-
-  CompareWord(cond, dst, scratch0, Operand(scratch1));
+  CompareWord(cond, dst, lhs, Operand(rhs));
 }
 
 void LiftoffAssembler::emit_i64_eqz(Register dst, LiftoffRegister src) {
-  sltui(dst, src.gp(), 1);
+  sltiu(dst, src.gp(), 1);
 }
 
 void LiftoffAssembler::emit_i64_set_cond(Condition cond, Register dst,
@@ -1748,27 +1918,47 @@ inline FPUCondition ConditionToConditionCmpFPU(Condition condition,
   switch (condition) {
     case kEqual:
       *predicate = true;
-      return CEQ;
+      return EQ;
     case kNotEqual:
       *predicate = false;
-      return CEQ;
+      return EQ;
     case kUnsignedLessThan:
       *predicate = true;
-      return CLT;
+      return OLT;
     case kUnsignedGreaterThanEqual:
       *predicate = false;
-      return CLT;
+      return OLT;
     case kUnsignedLessThanEqual:
       *predicate = true;
-      return CLE;
+      return OLE;
     case kUnsignedGreaterThan:
       *predicate = false;
-      return CLE;
+      return OLE;
     default:
       *predicate = true;
       break;
   }
   UNREACHABLE();
+}
+
+inline void EmitAnyTrue(LiftoffAssembler* assm, LiftoffRegister dst,
+                        LiftoffRegister src) {
+  Label all_false;
+  assm->BranchMSA(&all_false, MSA_BRANCH_V, all_zero, src.fp().toW(),
+                  USE_DELAY_SLOT);
+  assm->li(dst.gp(), 0l);
+  assm->li(dst.gp(), 1);
+  assm->bind(&all_false);
+}
+
+inline void EmitAllTrue(LiftoffAssembler* assm, LiftoffRegister dst,
+                        LiftoffRegister src, MSABranchDF msa_branch_df) {
+  Label all_true;
+  assm->BranchMSA(&all_true, msa_branch_df, all_not_zero, src.fp().toW(),
+                  USE_DELAY_SLOT);
+  assm->li(dst.gp(), 1);
+  assm->li(dst.gp(), 0l);
+  assm->bind(&all_true);
 }
 
 }  // namespace liftoff
@@ -1792,7 +1982,7 @@ void LiftoffAssembler::emit_f32_set_cond(Condition cond, Register dst,
   MacroAssembler::li(dst, 1);
   bool predicate;
   FPUCondition fcond = liftoff::ConditionToConditionCmpFPU(cond, &predicate);
-  MacroAssembler::CompareF32(lhs, rhs, fcond);
+  MacroAssembler::CompareF32(fcond, lhs, rhs);
   if (predicate) {
     MacroAssembler::LoadZeroIfNotFPUCondition(dst);
   } else {
@@ -1821,7 +2011,7 @@ void LiftoffAssembler::emit_f64_set_cond(Condition cond, Register dst,
   MacroAssembler::li(dst, 1);
   bool predicate;
   FPUCondition fcond = liftoff::ConditionToConditionCmpFPU(cond, &predicate);
-  MacroAssembler::CompareF64(lhs, rhs, fcond);
+  MacroAssembler::CompareF64(fcond, lhs, rhs);
   if (predicate) {
     MacroAssembler::LoadZeroIfNotFPUCondition(dst);
   } else {
@@ -1853,7 +2043,66 @@ void LiftoffAssembler::LoadTransform(LiftoffRegister dst, Register src_addr,
                                      LoadType type,
                                      LoadTransformationKind transform,
                                      uint32_t* protected_load_pc) {
-  bailout(kSimd, "load extend and load splat unimplemented");
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.Acquire();
+  MemOperand src_op = liftoff::GetMemOp(this, src_addr, offset_reg, offset_imm);
+  MSARegister dst_msa = dst.fp().toW();
+  *protected_load_pc = pc_offset();
+  MachineType memtype = type.mem_type();
+
+  if (transform == LoadTransformationKind::kExtend) {
+    Ld(scratch, src_op);
+    if (memtype == MachineType::Int8()) {
+      fill_d(dst_msa, scratch);
+      clti_s_b(kSimd128ScratchReg, dst_msa, 0);
+      ilvr_b(dst_msa, kSimd128ScratchReg, dst_msa);
+    } else if (memtype == MachineType::Uint8()) {
+      xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+      fill_d(dst_msa, scratch);
+      ilvr_b(dst_msa, kSimd128RegZero, dst_msa);
+    } else if (memtype == MachineType::Int16()) {
+      fill_d(dst_msa, scratch);
+      clti_s_h(kSimd128ScratchReg, dst_msa, 0);
+      ilvr_h(dst_msa, kSimd128ScratchReg, dst_msa);
+    } else if (memtype == MachineType::Uint16()) {
+      xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+      fill_d(dst_msa, scratch);
+      ilvr_h(dst_msa, kSimd128RegZero, dst_msa);
+    } else if (memtype == MachineType::Int32()) {
+      fill_d(dst_msa, scratch);
+      clti_s_w(kSimd128ScratchReg, dst_msa, 0);
+      ilvr_w(dst_msa, kSimd128ScratchReg, dst_msa);
+    } else if (memtype == MachineType::Uint32()) {
+      xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+      fill_d(dst_msa, scratch);
+      ilvr_w(dst_msa, kSimd128RegZero, dst_msa);
+    }
+  } else if (transform == LoadTransformationKind::kZeroExtend) {
+    xor_v(dst_msa, dst_msa, dst_msa);
+    if (memtype == MachineType::Int32()) {
+      Lwu(scratch, src_op);
+      insert_w(dst_msa, 0, scratch);
+    } else {
+      DCHECK_EQ(MachineType::Int64(), memtype);
+      Ld(scratch, src_op);
+      insert_d(dst_msa, 0, scratch);
+    }
+  } else {
+    DCHECK_EQ(LoadTransformationKind::kSplat, transform);
+    if (memtype == MachineType::Int8()) {
+      Lb(scratch, src_op);
+      fill_b(dst_msa, scratch);
+    } else if (memtype == MachineType::Int16()) {
+      Lh(scratch, src_op);
+      fill_h(dst_msa, scratch);
+    } else if (memtype == MachineType::Int32()) {
+      Lw(scratch, src_op);
+      fill_w(dst_msa, scratch);
+    } else if (memtype == MachineType::Int64()) {
+      Ld(scratch, src_op);
+      fill_d(dst_msa, scratch);
+    }
+  }
 }
 
 void LiftoffAssembler::LoadLane(LiftoffRegister dst, LiftoffRegister src,
@@ -1861,7 +2110,11 @@ void LiftoffAssembler::LoadLane(LiftoffRegister dst, LiftoffRegister src,
                                 uintptr_t offset_imm, LoadType type,
                                 uint8_t laneidx, uint32_t* protected_load_pc,
                                 bool i64_offset) {
-  bailout(kSimd, "loadlane");
+  MemOperand src_op =
+      liftoff::GetMemOp(this, addr, offset_reg, offset_imm, i64_offset);
+  *protected_load_pc = pc_offset();
+  LoadStoreLaneParams load_params(type.mem_type().representation(), laneidx);
+  MacroAssembler::LoadLane(load_params.sz, dst.fp().toW(), laneidx, src_op);
 }
 
 void LiftoffAssembler::StoreLane(Register dst, Register offset,
@@ -1869,7 +2122,11 @@ void LiftoffAssembler::StoreLane(Register dst, Register offset,
                                  StoreType type, uint8_t lane,
                                  uint32_t* protected_store_pc,
                                  bool i64_offset) {
-  bailout(kSimd, "storelane");
+  MemOperand dst_op =
+      liftoff::GetMemOp(this, dst, offset, offset_imm, i64_offset);
+  if (protected_store_pc) *protected_store_pc = pc_offset();
+  LoadStoreLaneParams store_params(type.mem_rep(), lane);
+  MacroAssembler::StoreLane(store_params.sz, src.fp().toW(), lane, dst_op);
 }
 
 void LiftoffAssembler::emit_i8x16_shuffle(LiftoffRegister dst,
@@ -1877,13 +2134,48 @@ void LiftoffAssembler::emit_i8x16_shuffle(LiftoffRegister dst,
                                           LiftoffRegister rhs,
                                           const uint8_t shuffle[16],
                                           bool is_swizzle) {
-  bailout(kSimd, "emit_i8x16_shuffle");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+
+  uint64_t control_hi = 0;
+  uint64_t control_low = 0;
+  for (int i = 7; i >= 0; i--) {
+    control_hi <<= 8;
+    control_hi |= shuffle[i + 8];
+    control_low <<= 8;
+    control_low |= shuffle[i];
+  }
+
+  if (dst_msa == lhs_msa) {
+    move_v(kSimd128ScratchReg, lhs_msa);
+    lhs_msa = kSimd128ScratchReg;
+  } else if (dst_msa == rhs_msa) {
+    move_v(kSimd128ScratchReg, rhs_msa);
+    rhs_msa = kSimd128ScratchReg;
+  }
+
+  li(kScratchReg, control_low);
+  insert_d(dst_msa, 0, kScratchReg);
+  li(kScratchReg, control_hi);
+  insert_d(dst_msa, 1, kScratchReg);
+  vshf_b(dst_msa, rhs_msa, lhs_msa);
 }
 
 void LiftoffAssembler::emit_i8x16_swizzle(LiftoffRegister dst,
                                           LiftoffRegister lhs,
                                           LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_swizzle");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+
+  if (dst == lhs) {
+    move_v(kSimd128ScratchReg, lhs_msa);
+    lhs_msa = kSimd128ScratchReg;
+  }
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  move_v(dst_msa, rhs_msa);
+  vshf_b(dst_msa, kSimd128RegZero, lhs_msa);
 }
 
 void LiftoffAssembler::emit_i8x16_relaxed_swizzle(LiftoffRegister dst,
@@ -1921,71 +2213,75 @@ void LiftoffAssembler::emit_s128_relaxed_laneselect(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_i8x16_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_i8x16_splat");
+  fill_b(dst.fp().toW(), src.gp());
 }
 
 void LiftoffAssembler::emit_i16x8_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_splat");
+  fill_h(dst.fp().toW(), src.gp());
 }
 
 void LiftoffAssembler::emit_i32x4_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_splat");
+  fill_w(dst.fp().toW(), src.gp());
 }
 
 void LiftoffAssembler::emit_i64x2_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_splat");
+  fill_d(dst.fp().toW(), src.gp());
 }
 
 void LiftoffAssembler::emit_f32x4_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_splat");
+  MacroAssembler::FmoveLow(kScratchReg, src.fp());
+  fill_w(dst.fp().toW(), kScratchReg);
 }
 
 void LiftoffAssembler::emit_f64x2_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_splat");
+  MacroAssembler::Move(kScratchReg, src.fp());
+  fill_d(dst.fp().toW(), kScratchReg);
 }
 
-#define SIMD_BINOP(name1, name2)                                         \
+#define SIMD_BINOP(name1, name2, type)                                   \
   void LiftoffAssembler::emit_##name1##_extmul_low_##name2(              \
       LiftoffRegister dst, LiftoffRegister src1, LiftoffRegister src2) { \
-    bailout(kSimd, "emit_" #name1 "_extmul_low_" #name2);                \
+    MacroAssembler::ExtMulLow(type, dst.fp().toW(), src1.fp().toW(),     \
+                              src2.fp().toW());                          \
   }                                                                      \
   void LiftoffAssembler::emit_##name1##_extmul_high_##name2(             \
       LiftoffRegister dst, LiftoffRegister src1, LiftoffRegister src2) { \
-    bailout(kSimd, "emit_" #name1 "_extmul_high_" #name2);               \
+    MacroAssembler::ExtMulHigh(type, dst.fp().toW(), src1.fp().toW(),    \
+                               src2.fp().toW());                         \
   }
 
-SIMD_BINOP(i16x8, i8x16_s)
-SIMD_BINOP(i16x8, i8x16_u)
+SIMD_BINOP(i16x8, i8x16_s, MSAS8)
+SIMD_BINOP(i16x8, i8x16_u, MSAU8)
 
-SIMD_BINOP(i32x4, i16x8_s)
-SIMD_BINOP(i32x4, i16x8_u)
+SIMD_BINOP(i32x4, i16x8_s, MSAS16)
+SIMD_BINOP(i32x4, i16x8_u, MSAU16)
 
-SIMD_BINOP(i64x2, i32x4_s)
-SIMD_BINOP(i64x2, i32x4_u)
+SIMD_BINOP(i64x2, i32x4_s, MSAS32)
+SIMD_BINOP(i64x2, i32x4_u, MSAU32)
 
 #undef SIMD_BINOP
 
-#define SIMD_BINOP(name1, name2)                                 \
-  void LiftoffAssembler::emit_##name1##_extadd_pairwise_##name2( \
-      LiftoffRegister dst, LiftoffRegister src) {                \
-    bailout(kSimd, "emit_" #name1 "_extadd_pairwise_" #name2);   \
+#define SIMD_BINOP(name1, name2, type)                                    \
+  void LiftoffAssembler::emit_##name1##_extadd_pairwise_##name2(          \
+      LiftoffRegister dst, LiftoffRegister src) {                         \
+    MacroAssembler::ExtAddPairwise(type, dst.fp().toW(), src.fp().toW()); \
   }
 
-SIMD_BINOP(i16x8, i8x16_s)
-SIMD_BINOP(i16x8, i8x16_u)
-SIMD_BINOP(i32x4, i16x8_s)
-SIMD_BINOP(i32x4, i16x8_u)
+SIMD_BINOP(i16x8, i8x16_s, MSAS8)
+SIMD_BINOP(i16x8, i8x16_u, MSAU8)
+SIMD_BINOP(i32x4, i16x8_s, MSAS16)
+SIMD_BINOP(i32x4, i16x8_u, MSAU16)
 #undef SIMD_BINOP
 
 void LiftoffAssembler::emit_i16x8_q15mulr_sat_s(LiftoffRegister dst,
                                                 LiftoffRegister src1,
                                                 LiftoffRegister src2) {
-  bailout(kSimd, "emit_i16x8_q15mulr_sat_s");
+  mulr_q_h(dst.fp().toW(), src1.fp().toW(), src2.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_relaxed_q15mulr_s(LiftoffRegister dst,
@@ -2009,1006 +2305,1231 @@ void LiftoffAssembler::emit_i32x4_dot_i8x16_i7x16_add_s(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_i8x16_eq(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_eq");
+  ceq_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_ne(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_ne");
+  ceq_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
+  nor_v(dst.fp().toW(), dst.fp().toW(), dst.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_gt_s");
+  clt_s_b(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_gt_u(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_gt_u");
+  clt_u_b(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_ge_s");
+  cle_s_b(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_ge_u(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_ge_u");
+  cle_u_b(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_eq(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_eq");
+  ceq_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_ne(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_ne");
+  ceq_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
+  nor_v(dst.fp().toW(), dst.fp().toW(), dst.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_gt_s");
+  clt_s_h(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_gt_u(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_gt_u");
+  clt_u_h(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_ge_s");
+  cle_s_h(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_ge_u(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_ge_u");
+  cle_u_h(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_eq(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_eq");
+  ceq_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_ne(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_ne");
+  ceq_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
+  nor_v(dst.fp().toW(), dst.fp().toW(), dst.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_gt_s");
+  clt_s_w(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_gt_u(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_gt_u");
+  clt_u_w(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_ge_s");
+  cle_s_w(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_ge_u(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_ge_u");
+  cle_u_w(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_eq(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_eq");
+  fceq_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_ne(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_ne");
+  fcune_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_lt(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_lt");
+  fclt_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_le(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_le");
+  fcle_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_eq(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_eq");
+  ceq_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_ne(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_ne");
+  ceq_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
+  nor_v(dst.fp().toW(), dst.fp().toW(), dst.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_abs(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_abs");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  add_a_d(dst.fp().toW(), src.fp().toW(), kSimd128RegZero);
 }
 
 void LiftoffAssembler::emit_f64x2_eq(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_eq");
+  fceq_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f64x2_ne(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_ne");
+  fcune_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f64x2_lt(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_lt");
+  fclt_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f64x2_le(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_le");
+  fcle_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_s128_const(LiftoffRegister dst,
                                        const uint8_t imms[16]) {
-  bailout(kSimd, "emit_s128_const");
+  MSARegister dst_msa = dst.fp().toW();
+  uint64_t vals[2];
+  memcpy(vals, imms, sizeof(vals));
+  li(kScratchReg, vals[0]);
+  insert_d(dst_msa, 0, kScratchReg);
+  li(kScratchReg, vals[1]);
+  insert_d(dst_msa, 1, kScratchReg);
 }
 
 void LiftoffAssembler::emit_s128_not(LiftoffRegister dst, LiftoffRegister src) {
-  bailout(kSimd, "emit_s128_not");
+  nor_v(dst.fp().toW(), src.fp().toW(), src.fp().toW());
 }
 
 void LiftoffAssembler::emit_s128_and(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_s128_and");
+  and_v(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_s128_or(LiftoffRegister dst, LiftoffRegister lhs,
                                     LiftoffRegister rhs) {
-  bailout(kSimd, "emit_s128_or");
+  or_v(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_s128_xor(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_s128_xor");
+  xor_v(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_s128_and_not(LiftoffRegister dst,
                                          LiftoffRegister lhs,
                                          LiftoffRegister rhs) {
-  bailout(kSimd, "emit_s128_and_not");
+  nor_v(kSimd128ScratchReg, rhs.fp().toW(), rhs.fp().toW());
+  and_v(dst.fp().toW(), kSimd128ScratchReg, lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_s128_select(LiftoffRegister dst,
                                         LiftoffRegister src1,
                                         LiftoffRegister src2,
                                         LiftoffRegister mask) {
-  bailout(kSimd, "emit_s128_select");
+  if (dst == mask) {
+    bsel_v(dst.fp().toW(), src2.fp().toW(), src1.fp().toW());
+  } else {
+    xor_v(kSimd128ScratchReg, src1.fp().toW(), src2.fp().toW());
+    and_v(kSimd128ScratchReg, kSimd128ScratchReg, mask.fp().toW());
+    xor_v(dst.fp().toW(), kSimd128ScratchReg, src2.fp().toW());
+  }
 }
 
 void LiftoffAssembler::emit_i8x16_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i8x16_neg");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  subv_b(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_v128_anytrue(LiftoffRegister dst,
                                          LiftoffRegister src) {
-  bailout(kSimd, "emit_v128_anytrue");
+  liftoff::EmitAnyTrue(this, dst, src);
 }
 
 void LiftoffAssembler::emit_i8x16_alltrue(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i8x16_alltrue");
+  liftoff::EmitAllTrue(this, dst, src, MSA_BRANCH_B);
 }
 
 void LiftoffAssembler::emit_i8x16_bitmask(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i8x16_bitmask");
+  MSARegister scratch0 = kSimd128RegZero;
+  MSARegister scratch1 = kSimd128ScratchReg;
+  srli_b(scratch0, src.fp().toW(), 7);
+  srli_h(scratch1, scratch0, 7);
+  or_v(scratch0, scratch0, scratch1);
+  srli_w(scratch1, scratch0, 14);
+  or_v(scratch0, scratch0, scratch1);
+  srli_d(scratch1, scratch0, 28);
+  or_v(scratch0, scratch0, scratch1);
+  shf_w(scratch1, scratch0, 0x0E);
+  ilvev_b(scratch0, scratch1, scratch0);
+  copy_u_h(dst.gp(), scratch0, 0);
 }
 
 void LiftoffAssembler::emit_i8x16_shl(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_shl");
+  fill_b(kSimd128ScratchReg, rhs.gp());
+  sll_b(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i8x16_shli(LiftoffRegister dst, LiftoffRegister lhs,
                                        int32_t rhs) {
-  bailout(kSimd, "emit_i8x16_shli");
+  slli_b(dst.fp().toW(), lhs.fp().toW(), rhs & 7);
 }
 
 void LiftoffAssembler::emit_i8x16_shr_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_shr_s");
+  fill_b(kSimd128ScratchReg, rhs.gp());
+  sra_b(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i8x16_shri_s(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i8x16_shri_s");
+  srai_b(dst.fp().toW(), lhs.fp().toW(), rhs & 7);
 }
 
 void LiftoffAssembler::emit_i8x16_shr_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_shr_u");
+  fill_b(kSimd128ScratchReg, rhs.gp());
+  srl_b(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i8x16_shri_u(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i8x16_shri_u");
+  srli_b(dst.fp().toW(), lhs.fp().toW(), rhs & 7);
 }
 
 void LiftoffAssembler::emit_i8x16_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_add");
+  addv_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_add_sat_s(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_add_sat_s");
+  adds_s_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_add_sat_u(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_add_sat_u");
+  adds_u_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_sub(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_sub");
+  subv_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_sub_sat_s(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_sub_sat_s");
+  subs_s_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_sub_sat_u(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_sub_sat_u");
+  subs_u_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_min_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_min_s");
+  min_s_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_min_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_min_u");
+  min_u_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_max_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_max_s");
+  max_s_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_max_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_max_u");
+  max_u_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_popcnt(LiftoffRegister dst,
                                          LiftoffRegister src) {
-  bailout(kSimd, "emit_i8x16_popcnt");
+  pcnt_b(dst.fp().toW(), src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_neg");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  subv_h(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_alltrue(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_alltrue");
+  liftoff::EmitAllTrue(this, dst, src, MSA_BRANCH_H);
 }
 
 void LiftoffAssembler::emit_i16x8_bitmask(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_bitmask");
+  MSARegister scratch0 = kSimd128RegZero;
+  MSARegister scratch1 = kSimd128ScratchReg;
+  srli_h(scratch0, src.fp().toW(), 15);
+  srli_w(scratch1, scratch0, 15);
+  or_v(scratch0, scratch0, scratch1);
+  srli_d(scratch1, scratch0, 30);
+  or_v(scratch0, scratch0, scratch1);
+  shf_w(scratch1, scratch0, 0x0E);
+  slli_d(scratch1, scratch1, 4);
+  or_v(scratch0, scratch0, scratch1);
+  copy_u_b(dst.gp(), scratch0, 0);
 }
 
 void LiftoffAssembler::emit_i16x8_shl(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_shl");
+  fill_h(kSimd128ScratchReg, rhs.gp());
+  sll_h(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i16x8_shli(LiftoffRegister dst, LiftoffRegister lhs,
                                        int32_t rhs) {
-  bailout(kSimd, "emit_i16x8_shli");
+  slli_h(dst.fp().toW(), lhs.fp().toW(), rhs & 15);
 }
 
 void LiftoffAssembler::emit_i16x8_shr_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_shr_s");
+  fill_h(kSimd128ScratchReg, rhs.gp());
+  sra_h(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i16x8_shri_s(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i16x8_shri_s");
+  srai_h(dst.fp().toW(), lhs.fp().toW(), rhs & 15);
 }
 
 void LiftoffAssembler::emit_i16x8_shr_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_shr_u");
+  fill_h(kSimd128ScratchReg, rhs.gp());
+  srl_h(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i16x8_shri_u(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i16x8_shri_u");
+  srli_h(dst.fp().toW(), lhs.fp().toW(), rhs & 15);
 }
 
 void LiftoffAssembler::emit_i16x8_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_add");
+  addv_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_add_sat_s(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_add_sat_s");
+  adds_s_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_add_sat_u(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_add_sat_u");
+  adds_u_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_sub(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_sub");
+  subv_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_sub_sat_s(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_sub_sat_s");
+  subs_s_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_sub_sat_u(LiftoffRegister dst,
                                             LiftoffRegister lhs,
                                             LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_sub_sat_u");
+  subs_u_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_mul(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_mul");
+  mulv_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_min_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_min_s");
+  min_s_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_min_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_min_u");
+  min_u_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_max_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_max_s");
+  max_s_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_max_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_max_u");
+  max_u_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_neg");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  subv_w(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_alltrue(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_alltrue");
+  liftoff::EmitAllTrue(this, dst, src, MSA_BRANCH_W);
 }
 
 void LiftoffAssembler::emit_i32x4_bitmask(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_bitmask");
+  MSARegister scratch0 = kSimd128RegZero;
+  MSARegister scratch1 = kSimd128ScratchReg;
+  srli_w(scratch0, src.fp().toW(), 31);
+  srli_d(scratch1, scratch0, 31);
+  or_v(scratch0, scratch0, scratch1);
+  shf_w(scratch1, scratch0, 0x0E);
+  slli_d(scratch1, scratch1, 2);
+  or_v(scratch0, scratch0, scratch1);
+  copy_u_b(dst.gp(), scratch0, 0);
 }
 
 void LiftoffAssembler::emit_i32x4_shl(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_shl");
+  fill_w(kSimd128ScratchReg, rhs.gp());
+  sll_w(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i32x4_shli(LiftoffRegister dst, LiftoffRegister lhs,
                                        int32_t rhs) {
-  bailout(kSimd, "emit_i32x4_shli");
+  slli_w(dst.fp().toW(), lhs.fp().toW(), rhs & 31);
 }
 
 void LiftoffAssembler::emit_i32x4_shr_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_shr_s");
+  fill_w(kSimd128ScratchReg, rhs.gp());
+  sra_w(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i32x4_shri_s(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i32x4_shri_s");
+  srai_w(dst.fp().toW(), lhs.fp().toW(), rhs & 31);
 }
 
 void LiftoffAssembler::emit_i32x4_shr_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_shr_u");
+  fill_w(kSimd128ScratchReg, rhs.gp());
+  srl_w(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i32x4_shri_u(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i32x4_shri_u");
+  srli_w(dst.fp().toW(), lhs.fp().toW(), rhs & 31);
 }
 
 void LiftoffAssembler::emit_i32x4_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_add");
+  addv_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_sub(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_sub");
+  subv_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_mul(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_mul");
+  mulv_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_min_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_min_s");
+  min_s_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_min_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_min_u");
+  min_u_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_max_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_max_s");
+  max_s_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_max_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_max_u");
+  max_u_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_dot_i16x8_s(LiftoffRegister dst,
                                               LiftoffRegister lhs,
                                               LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i32x4_dot_i16x8_s");
+  dotp_s_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_neg");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  subv_d(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_alltrue(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_alltrue");
+  liftoff::EmitAllTrue(this, dst, src, MSA_BRANCH_D);
 }
 
 void LiftoffAssembler::emit_i64x2_bitmask(LiftoffRegister dst,
                                           LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_bitmask");
+  srli_d(kSimd128RegZero, src.fp().toW(), 63);
+  shf_w(kSimd128ScratchReg, kSimd128RegZero, 0x02);
+  slli_d(kSimd128ScratchReg, kSimd128ScratchReg, 1);
+  or_v(kSimd128RegZero, kSimd128RegZero, kSimd128ScratchReg);
+  copy_u_b(dst.gp(), kSimd128RegZero, 0);
 }
 
 void LiftoffAssembler::emit_i64x2_shl(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_shl");
+  fill_d(kSimd128ScratchReg, rhs.gp());
+  sll_d(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i64x2_shli(LiftoffRegister dst, LiftoffRegister lhs,
                                        int32_t rhs) {
-  bailout(kSimd, "emit_i64x2_shli");
+  slli_d(dst.fp().toW(), lhs.fp().toW(), rhs & 63);
 }
 
 void LiftoffAssembler::emit_i64x2_shr_s(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_shr_s");
+  fill_d(kSimd128ScratchReg, rhs.gp());
+  sra_d(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i64x2_shri_s(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i64x2_shri_s");
+  srai_d(dst.fp().toW(), lhs.fp().toW(), rhs & 63);
 }
 
 void LiftoffAssembler::emit_i64x2_shr_u(LiftoffRegister dst,
                                         LiftoffRegister lhs,
                                         LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_shr_u");
+  fill_d(kSimd128ScratchReg, rhs.gp());
+  srl_d(dst.fp().toW(), lhs.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i64x2_shri_u(LiftoffRegister dst,
                                          LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "emit_i64x2_shri_u");
+  srli_d(dst.fp().toW(), lhs.fp().toW(), rhs & 63);
 }
 
 void LiftoffAssembler::emit_i64x2_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_add");
+  addv_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_sub(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_sub");
+  subv_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_mul(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_mul");
+  mulv_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_gt_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_gt_s");
+  clt_s_d(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i64x2_ge_s");
+  cle_s_d(dst.fp().toW(), rhs.fp().toW(), lhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_abs(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_abs");
+  bclri_w(dst.fp().toW(), src.fp().toW(), 31);
 }
 
 void LiftoffAssembler::emit_f32x4_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_neg");
+  bnegi_w(dst.fp().toW(), src.fp().toW(), 31);
 }
 
 void LiftoffAssembler::emit_f32x4_sqrt(LiftoffRegister dst,
                                        LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_sqrt");
+  fsqrt_w(dst.fp().toW(), src.fp().toW());
 }
 
 bool LiftoffAssembler::emit_f32x4_ceil(LiftoffRegister dst,
                                        LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_ceil");
+  MSARoundW(dst.fp().toW(), src.fp().toW(), kRoundToPlusInf);
   return true;
 }
 
 bool LiftoffAssembler::emit_f32x4_floor(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_floor");
+  MSARoundW(dst.fp().toW(), src.fp().toW(), kRoundToMinusInf);
   return true;
 }
 
 bool LiftoffAssembler::emit_f32x4_trunc(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_trunc");
+  MSARoundW(dst.fp().toW(), src.fp().toW(), kRoundToZero);
   return true;
 }
 
 bool LiftoffAssembler::emit_f32x4_nearest_int(LiftoffRegister dst,
                                               LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_nearest_int");
+  MSARoundW(dst.fp().toW(), src.fp().toW(), kRoundToNearest);
   return true;
 }
 
 void LiftoffAssembler::emit_f32x4_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_add");
+  fadd_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_sub(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_sub");
+  fsub_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_mul(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_mul");
+  fmul_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_div(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_div");
+  fdiv_w(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_min(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_min");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  MSARegister scratch0 = kSimd128RegZero;
+  MSARegister scratch1 = kSimd128ScratchReg;
+  // If inputs are -0.0. and +0.0, then write -0.0 to scratch1.
+  // scratch1 = (lhs == rhs) ?  (lhs | rhs) : (rhs | rhs).
+  fseq_w(scratch0, lhs_msa, rhs_msa);
+  bsel_v(scratch0, rhs_msa, lhs_msa);
+  or_v(scratch1, scratch0, rhs_msa);
+  // scratch0 = isNaN(scratch1) ? scratch1: lhs.
+  fseq_w(scratch0, scratch1, scratch1);
+  bsel_v(scratch0, scratch1, lhs_msa);
+  // dst = (scratch1 <= scratch0) ? scratch1 : scratch0.
+  fsle_w(dst_msa, scratch1, scratch0);
+  bsel_v(dst_msa, scratch0, scratch1);
+  // Canonicalize the result.
+  fmin_w(dst_msa, dst_msa, dst_msa);
 }
 
 void LiftoffAssembler::emit_f32x4_max(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_max");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  MSARegister scratch0 = kSimd128RegZero;
+  MSARegister scratch1 = kSimd128ScratchReg;
+  // If inputs are -0.0. and +0.0, then write +0.0 to scratch1.
+  // scratch1 = (lhs == rhs) ?  (lhs | rhs) : (rhs | rhs).
+  fseq_w(scratch0, lhs_msa, rhs_msa);
+  bsel_v(scratch0, rhs_msa, lhs_msa);
+  and_v(scratch1, scratch0, rhs_msa);
+  // scratch0 = isNaN(scratch1) ? scratch1: lhs.
+  fseq_w(scratch0, scratch1, scratch1);
+  bsel_v(scratch0, scratch1, lhs_msa);
+  // dst = (scratch0 <= scratch1) ? scratch1 : scratch0.
+  fsle_w(dst_msa, scratch0, scratch1);
+  bsel_v(dst_msa, scratch0, scratch1);
+  // Canonicalize the result.
+  fmax_w(dst_msa, dst_msa, dst_msa);
 }
 
 void LiftoffAssembler::emit_f32x4_relaxed_min(LiftoffRegister dst,
                                               LiftoffRegister lhs,
                                               LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_relaxed_min");
+  bailout(kRelaxedSimd, "emit_f32x4_relaxed_min");
 }
 
 void LiftoffAssembler::emit_f32x4_relaxed_max(LiftoffRegister dst,
                                               LiftoffRegister lhs,
                                               LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_relaxed_max");
+  bailout(kRelaxedSimd, "emit_f32x4_relaxed_max");
 }
 
 void LiftoffAssembler::emit_f32x4_pmin(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_pmin");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  // dst = rhs < lhs ? rhs : lhs
+  fclt_w(dst_msa, rhs_msa, lhs_msa);
+  bsel_v(dst_msa, lhs_msa, rhs_msa);
 }
 
 void LiftoffAssembler::emit_f32x4_pmax(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f32x4_pmax");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  // dst = lhs < rhs ? rhs : lhs
+  fclt_w(dst_msa, lhs_msa, rhs_msa);
+  bsel_v(dst_msa, lhs_msa, rhs_msa);
 }
 
 void LiftoffAssembler::emit_f64x2_abs(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_abs");
+  bclri_d(dst.fp().toW(), src.fp().toW(), 63);
 }
 
 void LiftoffAssembler::emit_f64x2_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_neg");
+  bnegi_d(dst.fp().toW(), src.fp().toW(), 63);
 }
 
 void LiftoffAssembler::emit_f64x2_sqrt(LiftoffRegister dst,
                                        LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_sqrt");
+  fsqrt_d(dst.fp().toW(), src.fp().toW());
 }
 
 bool LiftoffAssembler::emit_f64x2_ceil(LiftoffRegister dst,
                                        LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_ceil");
+  MSARoundD(dst.fp().toW(), src.fp().toW(), kRoundToPlusInf);
   return true;
 }
 
 bool LiftoffAssembler::emit_f64x2_floor(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_floor");
+  MSARoundD(dst.fp().toW(), src.fp().toW(), kRoundToMinusInf);
   return true;
 }
 
 bool LiftoffAssembler::emit_f64x2_trunc(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_trunc");
+  MSARoundD(dst.fp().toW(), src.fp().toW(), kRoundToZero);
   return true;
 }
 
 bool LiftoffAssembler::emit_f64x2_nearest_int(LiftoffRegister dst,
                                               LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_nearest_int");
+  MSARoundD(dst.fp().toW(), src.fp().toW(), kRoundToNearest);
   return true;
 }
 
 void LiftoffAssembler::emit_f64x2_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_add");
+  fadd_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f64x2_sub(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_sub");
+  fsub_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f64x2_mul(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_mul");
+  fmul_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f64x2_div(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_div");
+  fdiv_d(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_f64x2_min(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_min");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  MSARegister scratch0 = kSimd128RegZero;
+  MSARegister scratch1 = kSimd128ScratchReg;
+  // If inputs are -0.0. and +0.0, then write -0.0 to scratch1.
+  // scratch1 = (lhs == rhs) ?  (lhs | rhs) : (rhs | rhs).
+  fseq_d(scratch0, lhs_msa, rhs_msa);
+  bsel_v(scratch0, rhs_msa, lhs_msa);
+  or_v(scratch1, scratch0, rhs_msa);
+  // scratch0 = isNaN(scratch1) ? scratch1: lhs.
+  fseq_d(scratch0, scratch1, scratch1);
+  bsel_v(scratch0, scratch1, lhs_msa);
+  // dst = (scratch1 <= scratch0) ? scratch1 : scratch0.
+  fsle_d(dst_msa, scratch1, scratch0);
+  bsel_v(dst_msa, scratch0, scratch1);
+  // Canonicalize the result.
+  fmin_d(dst_msa, dst_msa, dst_msa);
 }
 
 void LiftoffAssembler::emit_f64x2_max(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_max");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  MSARegister scratch0 = kSimd128RegZero;
+  MSARegister scratch1 = kSimd128ScratchReg;
+  // If inputs are -0.0. and +0.0, then write +0.0 to scratch1.
+  // scratch1 = (lhs == rhs) ?  (lhs | rhs) : (rhs | rhs).
+  fseq_d(scratch0, lhs_msa, rhs_msa);
+  bsel_v(scratch0, rhs_msa, lhs_msa);
+  and_v(scratch1, scratch0, rhs_msa);
+  // scratch0 = isNaN(scratch1) ? scratch1: lhs.
+  fseq_d(scratch0, scratch1, scratch1);
+  bsel_v(scratch0, scratch1, lhs_msa);
+  // dst = (scratch0 <= scratch1) ? scratch1 : scratch0.
+  fsle_d(dst_msa, scratch0, scratch1);
+  bsel_v(dst_msa, scratch0, scratch1);
+  // Canonicalize the result.
+  fmax_d(dst_msa, dst_msa, dst_msa);
 }
 
 void LiftoffAssembler::emit_f64x2_pmin(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_pmin");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  // dst = rhs < lhs ? rhs : lhs
+  fclt_d(dst_msa, rhs_msa, lhs_msa);
+  bsel_v(dst_msa, lhs_msa, rhs_msa);
 }
 
 void LiftoffAssembler::emit_f64x2_pmax(LiftoffRegister dst, LiftoffRegister lhs,
                                        LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_pmax");
+  MSARegister dst_msa = dst.fp().toW();
+  MSARegister lhs_msa = lhs.fp().toW();
+  MSARegister rhs_msa = rhs.fp().toW();
+  // dst = lhs < rhs ? rhs : lhs
+  fclt_d(dst_msa, lhs_msa, rhs_msa);
+  bsel_v(dst_msa, lhs_msa, rhs_msa);
 }
 
 void LiftoffAssembler::emit_f64x2_relaxed_min(LiftoffRegister dst,
                                               LiftoffRegister lhs,
                                               LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_relaxed_min");
+  bailout(kRelaxedSimd, "emit_f64x2_relaxed_min");
 }
 
 void LiftoffAssembler::emit_f64x2_relaxed_max(LiftoffRegister dst,
                                               LiftoffRegister lhs,
                                               LiftoffRegister rhs) {
-  bailout(kSimd, "emit_f64x2_relaxed_max");
+  bailout(kRelaxedSimd, "emit_f64x2_relaxed_max");
 }
 
 void LiftoffAssembler::emit_f64x2_convert_low_i32x4_s(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_convert_low_i32x4_s");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvr_w(kSimd128RegZero, kSimd128RegZero, src.fp().toW());
+  slli_d(kSimd128RegZero, kSimd128RegZero, 32);
+  srai_d(kSimd128RegZero, kSimd128RegZero, 32);
+  ffint_s_d(dst.fp().toW(), kSimd128RegZero);
 }
 
 void LiftoffAssembler::emit_f64x2_convert_low_i32x4_u(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_convert_low_i32x4_u");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvr_w(kSimd128RegZero, kSimd128RegZero, src.fp().toW());
+  ffint_u_d(dst.fp().toW(), kSimd128RegZero);
 }
 
 void LiftoffAssembler::emit_f64x2_promote_low_f32x4(LiftoffRegister dst,
                                                     LiftoffRegister src) {
-  bailout(kSimd, "emit_f64x2_promote_low_f32x4");
+  fexupr_d(dst.fp().toW(), src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_sconvert_f32x4(LiftoffRegister dst,
                                                  LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_sconvert_f32x4");
+  ftrunc_s_w(dst.fp().toW(), src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_uconvert_f32x4(LiftoffRegister dst,
                                                  LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_uconvert_f32x4");
+  ftrunc_u_w(dst.fp().toW(), src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_trunc_sat_f64x2_s_zero(LiftoffRegister dst,
                                                          LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_trunc_sat_f64x2_s_zero");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ftrunc_s_d(kSimd128ScratchReg, src.fp().toW());
+  sat_s_d(kSimd128ScratchReg, kSimd128ScratchReg, 31);
+  pckev_w(dst.fp().toW(), kSimd128RegZero, kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i32x4_trunc_sat_f64x2_u_zero(LiftoffRegister dst,
                                                          LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_trunc_sat_f64x2_u_zero");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ftrunc_u_d(kSimd128ScratchReg, src.fp().toW());
+  sat_u_d(kSimd128ScratchReg, kSimd128ScratchReg, 31);
+  pckev_w(dst.fp().toW(), kSimd128RegZero, kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_f32x4_sconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_sconvert_i32x4");
+  ffint_s_w(dst.fp().toW(), src.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_uconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_uconvert_i32x4");
+  ffint_u_w(dst.fp().toW(), src.fp().toW());
 }
 
 void LiftoffAssembler::emit_f32x4_demote_f64x2_zero(LiftoffRegister dst,
                                                     LiftoffRegister src) {
-  bailout(kSimd, "emit_f32x4_demote_f64x2_zero");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  fexdo_w(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_sconvert_i16x8(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_sconvert_i16x8");
+  sat_s_h(kSimd128ScratchReg, lhs.fp().toW(), 7);
+  sat_s_h(dst.fp().toW(), lhs.fp().toW(), 7);
+  pckev_b(dst.fp().toW(), dst.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i8x16_uconvert_i16x8(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_uconvert_i16x8");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  max_s_h(kSimd128ScratchReg, kSimd128RegZero, lhs.fp().toW());
+  sat_u_h(kSimd128ScratchReg, kSimd128ScratchReg, 7);
+  max_s_h(dst.fp().toW(), kSimd128RegZero, rhs.fp().toW());
+  sat_u_h(dst.fp().toW(), dst.fp().toW(), 7);
+  pckev_b(dst.fp().toW(), dst.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i16x8_sconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_sconvert_i32x4");
+  sat_s_w(kSimd128ScratchReg, lhs.fp().toW(), 15);
+  sat_s_w(dst.fp().toW(), lhs.fp().toW(), 15);
+  pckev_h(dst.fp().toW(), dst.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i16x8_uconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_uconvert_i32x4");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  max_s_w(kSimd128ScratchReg, kSimd128RegZero, lhs.fp().toW());
+  sat_u_w(kSimd128ScratchReg, kSimd128ScratchReg, 15);
+  max_s_w(dst.fp().toW(), kSimd128RegZero, rhs.fp().toW());
+  sat_u_w(dst.fp().toW(), dst.fp().toW(), 15);
+  pckev_h(dst.fp().toW(), dst.fp().toW(), kSimd128ScratchReg);
 }
 
 void LiftoffAssembler::emit_i16x8_sconvert_i8x16_low(LiftoffRegister dst,
                                                      LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_sconvert_i8x16_low");
+  ilvr_b(kSimd128ScratchReg, src.fp().toW(), src.fp().toW());
+  slli_h(dst.fp().toW(), kSimd128ScratchReg, 8);
+  srai_h(dst.fp().toW(), dst.fp().toW(), 8);
 }
 
 void LiftoffAssembler::emit_i16x8_sconvert_i8x16_high(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_sconvert_i8x16_high");
+  ilvl_b(kSimd128ScratchReg, src.fp().toW(), src.fp().toW());
+  slli_h(dst.fp().toW(), kSimd128ScratchReg, 8);
+  srai_h(dst.fp().toW(), dst.fp().toW(), 8);
 }
 
 void LiftoffAssembler::emit_i16x8_uconvert_i8x16_low(LiftoffRegister dst,
                                                      LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_uconvert_i8x16_low");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvr_b(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_uconvert_i8x16_high(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_uconvert_i8x16_high");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvl_b(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_sconvert_i16x8_low(LiftoffRegister dst,
                                                      LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_sconvert_i16x8_low");
+  ilvr_h(kSimd128ScratchReg, src.fp().toW(), src.fp().toW());
+  slli_w(dst.fp().toW(), kSimd128ScratchReg, 16);
+  srai_w(dst.fp().toW(), dst.fp().toW(), 16);
 }
 
 void LiftoffAssembler::emit_i32x4_sconvert_i16x8_high(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_sconvert_i16x8_high");
+  ilvl_h(kSimd128ScratchReg, src.fp().toW(), src.fp().toW());
+  slli_w(dst.fp().toW(), kSimd128ScratchReg, 16);
+  srai_w(dst.fp().toW(), dst.fp().toW(), 16);
 }
 
 void LiftoffAssembler::emit_i32x4_uconvert_i16x8_low(LiftoffRegister dst,
                                                      LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_uconvert_i16x8_low");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvr_h(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i32x4_uconvert_i16x8_high(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_uconvert_i16x8_high");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvl_h(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_sconvert_i32x4_low(LiftoffRegister dst,
                                                      LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_sconvert_i32x4_low");
+  ilvr_w(kSimd128ScratchReg, src.fp().toW(), src.fp().toW());
+  slli_d(dst.fp().toW(), kSimd128ScratchReg, 32);
+  srai_d(dst.fp().toW(), dst.fp().toW(), 32);
 }
 
 void LiftoffAssembler::emit_i64x2_sconvert_i32x4_high(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_sconvert_i32x4_high");
+  ilvl_w(kSimd128ScratchReg, src.fp().toW(), src.fp().toW());
+  slli_d(dst.fp().toW(), kSimd128ScratchReg, 32);
+  srai_d(dst.fp().toW(), dst.fp().toW(), 32);
 }
 
 void LiftoffAssembler::emit_i64x2_uconvert_i32x4_low(LiftoffRegister dst,
                                                      LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_uconvert_i32x4_low");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvr_w(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i64x2_uconvert_i32x4_high(LiftoffRegister dst,
                                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i64x2_uconvert_i32x4_high");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  ilvl_w(dst.fp().toW(), kSimd128RegZero, src.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_rounding_average_u(LiftoffRegister dst,
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i8x16_rounding_average_u");
+  aver_u_b(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i16x8_rounding_average_u(LiftoffRegister dst,
                                                      LiftoffRegister lhs,
                                                      LiftoffRegister rhs) {
-  bailout(kSimd, "emit_i16x8_rounding_average_u");
+  aver_u_h(dst.fp().toW(), lhs.fp().toW(), rhs.fp().toW());
 }
 
 void LiftoffAssembler::emit_i8x16_abs(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i8x16_abs");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  asub_s_b(dst.fp().toW(), src.fp().toW(), kSimd128RegZero);
 }
 
 void LiftoffAssembler::emit_i16x8_abs(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i16x8_abs");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  asub_s_h(dst.fp().toW(), src.fp().toW(), kSimd128RegZero);
 }
 
 void LiftoffAssembler::emit_i32x4_abs(LiftoffRegister dst,
                                       LiftoffRegister src) {
-  bailout(kSimd, "emit_i32x4_abs");
+  xor_v(kSimd128RegZero, kSimd128RegZero, kSimd128RegZero);
+  asub_s_w(dst.fp().toW(), src.fp().toW(), kSimd128RegZero);
 }
 
 void LiftoffAssembler::emit_i8x16_extract_lane_s(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i8x16_extract_lane_s");
+  copy_s_b(dst.gp(), lhs.fp().toW(), imm_lane_idx);
 }
 
 void LiftoffAssembler::emit_i8x16_extract_lane_u(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i8x16_extract_lane_u");
+  copy_u_b(dst.gp(), lhs.fp().toW(), imm_lane_idx);
 }
 
 void LiftoffAssembler::emit_i16x8_extract_lane_s(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i16x8_extract_lane_s");
+  copy_s_h(dst.gp(), lhs.fp().toW(), imm_lane_idx);
 }
 
 void LiftoffAssembler::emit_i16x8_extract_lane_u(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i16x8_extract_lane_u");
+  copy_u_h(dst.gp(), lhs.fp().toW(), imm_lane_idx);
 }
 
 void LiftoffAssembler::emit_i32x4_extract_lane(LiftoffRegister dst,
                                                LiftoffRegister lhs,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i32x4_extract_lane");
+  copy_s_w(dst.gp(), lhs.fp().toW(), imm_lane_idx);
 }
 
 void LiftoffAssembler::emit_i64x2_extract_lane(LiftoffRegister dst,
                                                LiftoffRegister lhs,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i64x2_extract_lane");
+  copy_s_d(dst.gp(), lhs.fp().toW(), imm_lane_idx);
 }
 
 void LiftoffAssembler::emit_f32x4_extract_lane(LiftoffRegister dst,
                                                LiftoffRegister lhs,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_f32x4_extract_lane");
+  copy_u_w(kScratchReg, lhs.fp().toW(), imm_lane_idx);
+  MacroAssembler::FmoveLow(dst.fp(), kScratchReg);
 }
 
 void LiftoffAssembler::emit_f64x2_extract_lane(LiftoffRegister dst,
                                                LiftoffRegister lhs,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_f64x2_extract_lane");
+  copy_s_d(kScratchReg, lhs.fp().toW(), imm_lane_idx);
+  MacroAssembler::Move(dst.fp(), kScratchReg);
 }
 
 void LiftoffAssembler::emit_i8x16_replace_lane(LiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i8x16_replace_lane");
+  if (dst != src1) {
+    move_v(dst.fp().toW(), src1.fp().toW());
+  }
+  insert_b(dst.fp().toW(), imm_lane_idx, src2.gp());
 }
 
 void LiftoffAssembler::emit_i16x8_replace_lane(LiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i16x8_replace_lane");
+  if (dst != src1) {
+    move_v(dst.fp().toW(), src1.fp().toW());
+  }
+  insert_h(dst.fp().toW(), imm_lane_idx, src2.gp());
 }
 
 void LiftoffAssembler::emit_i32x4_replace_lane(LiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i32x4_replace_lane");
+  if (dst != src1) {
+    move_v(dst.fp().toW(), src1.fp().toW());
+  }
+  insert_w(dst.fp().toW(), imm_lane_idx, src2.gp());
 }
 
 void LiftoffAssembler::emit_i64x2_replace_lane(LiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_i64x2_replace_lane");
+  if (dst != src1) {
+    move_v(dst.fp().toW(), src1.fp().toW());
+  }
+  insert_d(dst.fp().toW(), imm_lane_idx, src2.gp());
 }
 
 void LiftoffAssembler::emit_f32x4_replace_lane(LiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_f32x4_replace_lane");
+  MacroAssembler::FmoveLow(kScratchReg, src2.fp());
+  if (dst != src1) {
+    move_v(dst.fp().toW(), src1.fp().toW());
+  }
+  insert_w(dst.fp().toW(), imm_lane_idx, kScratchReg);
 }
 
 void LiftoffAssembler::emit_f64x2_replace_lane(LiftoffRegister dst,
                                                LiftoffRegister src1,
                                                LiftoffRegister src2,
                                                uint8_t imm_lane_idx) {
-  bailout(kSimd, "emit_f64x2_replace_lane");
+  MacroAssembler::Move(kScratchReg, src2.fp());
+  if (dst != src1) {
+    move_v(dst.fp().toW(), src1.fp().toW());
+  }
+  insert_d(dst.fp().toW(), imm_lane_idx, kScratchReg);
 }
 
 void LiftoffAssembler::emit_f32x4_qfma(LiftoffRegister dst,
@@ -3040,12 +3561,12 @@ void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
 }
 
 void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
-  MacroAssembler::Ld_d(limit_address, MemOperand(limit_address, 0));
+  MacroAssembler::Uld(limit_address, MemOperand(limit_address));
   MacroAssembler::Branch(ool_code, ule, sp, Operand(limit_address));
 }
 
 void LiftoffAssembler::AssertUnreachable(AbortReason reason) {
-  MacroAssembler::AssertUnreachable(reason);
+  if (v8_flags.debug_code) Abort(reason);
 }
 
 void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
@@ -3053,11 +3574,11 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
   unsigned num_gp_regs = gp_regs.GetNumRegsSet();
   if (num_gp_regs) {
     unsigned offset = num_gp_regs * kSystemPointerSize;
-    addi_d(sp, sp, -offset);
+    daddiu(sp, sp, -offset);
     while (!gp_regs.is_empty()) {
       LiftoffRegister reg = gp_regs.GetFirstRegSet();
       offset -= kSystemPointerSize;
-      St_d(reg.gp(), MemOperand(sp, offset));
+      sd(reg.gp(), MemOperand(sp, offset));
       gp_regs.clear(reg);
     }
     DCHECK_EQ(offset, 0);
@@ -3065,12 +3586,16 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
   LiftoffRegList fp_regs = regs & kFpCacheRegList;
   unsigned num_fp_regs = fp_regs.GetNumRegsSet();
   if (num_fp_regs) {
-    unsigned slot_size = 8;
-    addi_d(sp, sp, -(num_fp_regs * slot_size));
+    unsigned slot_size = IsEnabled(MIPS_SIMD) ? 16 : 8;
+    daddiu(sp, sp, -(num_fp_regs * slot_size));
     unsigned offset = 0;
     while (!fp_regs.is_empty()) {
       LiftoffRegister reg = fp_regs.GetFirstRegSet();
-      MacroAssembler::Fst_d(reg.fp(), MemOperand(sp, offset));
+      if (IsEnabled(MIPS_SIMD)) {
+        MacroAssembler::st_d(reg.fp().toW(), MemOperand(sp, offset));
+      } else {
+        MacroAssembler::Sdc1(reg.fp(), MemOperand(sp, offset));
+      }
       fp_regs.clear(reg);
       offset += slot_size;
     }
@@ -3083,20 +3608,24 @@ void LiftoffAssembler::PopRegisters(LiftoffRegList regs) {
   unsigned fp_offset = 0;
   while (!fp_regs.is_empty()) {
     LiftoffRegister reg = fp_regs.GetFirstRegSet();
-    MacroAssembler::Fld_d(reg.fp(), MemOperand(sp, fp_offset));
+    if (IsEnabled(MIPS_SIMD)) {
+      MacroAssembler::ld_d(reg.fp().toW(), MemOperand(sp, fp_offset));
+    } else {
+      MacroAssembler::Ldc1(reg.fp(), MemOperand(sp, fp_offset));
+    }
     fp_regs.clear(reg);
-    fp_offset += 8;
+    fp_offset += (IsEnabled(MIPS_SIMD) ? 16 : 8);
   }
-  if (fp_offset) addi_d(sp, sp, fp_offset);
+  if (fp_offset) daddiu(sp, sp, fp_offset);
   LiftoffRegList gp_regs = regs & kGpCacheRegList;
   unsigned gp_offset = 0;
   while (!gp_regs.is_empty()) {
     LiftoffRegister reg = gp_regs.GetLastRegSet();
-    Ld_d(reg.gp(), MemOperand(sp, gp_offset));
+    ld(reg.gp(), MemOperand(sp, gp_offset));
     gp_regs.clear(reg);
     gp_offset += kSystemPointerSize;
   }
-  addi_d(sp, sp, gp_offset);
+  daddiu(sp, sp, gp_offset);
 }
 
 void LiftoffAssembler::RecordSpillsInSafepoint(
@@ -3121,15 +3650,14 @@ void LiftoffAssembler::RecordSpillsInSafepoint(
 void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
   DCHECK_LT(num_stack_slots,
             (1 << 16) / kSystemPointerSize);  // 16 bit immediate
-  Drop(static_cast<int>(num_stack_slots));
-  Ret();
+  MacroAssembler::DropAndRet(static_cast<int>(num_stack_slots));
 }
 
 void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
                              const LiftoffRegister* rets, ValueKind return_kind,
                              ValueKind out_argument_kind, int stack_bytes,
                              ExternalReference ext_ref) {
-  addi_d(sp, sp, -stack_bytes);
+  Daddu(sp, sp, -stack_bytes);
 
   int arg_offset = 0;
   for (const VarState& arg : args) {
@@ -3138,43 +3666,42 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
     } else if (arg.is_const()) {
       if (arg.kind() == kI32) {
         if (arg.i32_const() == 0) {
-          St_w(zero_reg, MemOperand(sp, arg_offset));
+          Sw(zero_reg, MemOperand(sp, arg_offset));
         } else {
           UseScratchRegisterScope temps(this);
           Register src = temps.Acquire();
           li(src, arg.i32_const());
-          St_w(src, MemOperand(sp, arg_offset));
+          Sw(src, MemOperand(sp, arg_offset));
         }
       } else {
         if (arg.i32_const() == 0) {
-          St_d(zero_reg, MemOperand(sp, arg_offset));
+          Usd(zero_reg, MemOperand(sp, arg_offset));
         } else {
-          UseScratchRegisterScope temps(this);
-          Register src = temps.Acquire();
+          Register src = kScratchReg;
           li(src, static_cast<int64_t>(arg.i32_const()));
-          St_d(src, MemOperand(sp, arg_offset));
+          Usd(src, MemOperand(sp, arg_offset));
         }
       }
     } else if (value_kind_size(arg.kind()) == 4) {
       // Stack to stack move.
       UseScratchRegisterScope temps(this);
       Register src = temps.Acquire();
-      Ld_w(src, liftoff::GetStackSlot(arg.offset()));
-      St_w(src, MemOperand(sp, arg_offset));
+      Lw(src, liftoff::GetStackSlot(arg.offset()));
+      Sw(src, MemOperand(sp, arg_offset));
     } else {
-      DCHECK_EQ(8, value_kind_size(arg.kind()));
       // Stack to stack move.
+      DCHECK_EQ(8, value_kind_size(arg.kind()));
       UseScratchRegisterScope temps(this);
       Register src = temps.Acquire();
-      Ld_d(src, liftoff::GetStackSlot(arg.offset()));
-      St_d(src, MemOperand(sp, arg_offset));
+      Ld(src, liftoff::GetStackSlot(arg.offset()));
+      Sd(src, MemOperand(sp, arg_offset));
     }
     arg_offset += value_kind_size(arg.kind());
   }
   DCHECK_LE(arg_offset, stack_bytes);
 
   // Pass a pointer to the buffer with the arguments to the C function.
-  // On LoongArch, the first argument is passed in {a0}.
+  // On mips, the first argument is passed in {a0}.
   constexpr Register kFirstArgReg = a0;
   mov(kFirstArgReg, sp);
 
@@ -3186,14 +3713,14 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
   // Move return value to the right register.
   const LiftoffRegister* next_result_reg = rets;
   if (return_kind != kVoid) {
-    constexpr Register kReturnReg = a0;
+    constexpr Register kReturnReg = v0;
 #ifdef USE_SIMULATOR
     // When call to a host function in simulator, if the function return an
     // int32 value, the simulator does not sign-extend it to int64 because
     // in simulator we do not know whether the function returns an int32 or
     // int64. so we need to sign extend it here.
     if (return_kind == kI32) {
-      slli_w(next_result_reg->gp(), kReturnReg, 0);
+      sll(next_result_reg->gp(), kReturnReg, 0);
     } else if (kReturnReg != next_result_reg->gp()) {
       Move(*next_result_reg, LiftoffRegister(kReturnReg), return_kind);
     }
@@ -3210,7 +3737,7 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
     liftoff::Load(this, *next_result_reg, MemOperand(sp, 0), out_argument_kind);
   }
 
-  addi_d(sp, sp, stack_bytes);
+  Daddu(sp, sp, stack_bytes);
 }
 
 void LiftoffAssembler::CallNativeWasmCode(Address addr) {
@@ -3225,7 +3752,7 @@ void LiftoffAssembler::CallIndirect(const ValueKindSig* sig,
                                     compiler::CallDescriptor* call_descriptor,
                                     Register target) {
   if (target == no_reg) {
-    Pop(kScratchReg);
+    pop(kScratchReg);
     Call(kScratchReg);
   } else {
     Call(target);
@@ -3248,12 +3775,12 @@ void LiftoffAssembler::CallBuiltin(Builtin builtin) {
 }
 
 void LiftoffAssembler::AllocateStackSlot(Register addr, uint32_t size) {
-  addi_d(sp, sp, -size);
+  Daddu(sp, sp, -size);
   MacroAssembler::Move(addr, sp);
 }
 
 void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
-  addi_d(sp, sp, size);
+  Daddu(sp, sp, size);
 }
 
 void LiftoffAssembler::MaybeOSR() {}
@@ -3269,9 +3796,9 @@ void LiftoffAssembler::emit_set_if_nan(Register dst, FPURegister src,
     DCHECK_EQ(kind, kF64);
     CompareIsNanF64(src, src);
   }
-  BranchFalseShortF(&not_nan);
+  BranchFalseShortF(&not_nan, USE_DELAY_SLOT);
   li(scratch, 1);
-  St_w(scratch, MemOperand(dst, 0));
+  Sw(dst, MemOperand(dst));
   bind(&not_nan);
 }
 
@@ -3279,7 +3806,18 @@ void LiftoffAssembler::emit_s128_set_if_nan(Register dst, LiftoffRegister src,
                                             Register tmp_gp,
                                             LiftoffRegister tmp_s128,
                                             ValueKind lane_kind) {
-  UNIMPLEMENTED();
+  Label not_nan;
+  if (lane_kind == kF32) {
+    fcun_w(tmp_s128.fp().toW(), src.fp().toW(), src.fp().toW());
+  } else {
+    DCHECK_EQ(lane_kind, kF64);
+    fcun_d(tmp_s128.fp().toW(), src.fp().toW(), src.fp().toW());
+  }
+  BranchMSA(&not_nan, MSA_BRANCH_V, all_zero, tmp_s128.fp().toW(),
+            USE_DELAY_SLOT);
+  li(tmp_gp, 1);
+  Sw(tmp_gp, MemOperand(dst));
+  bind(&not_nan);
 }
 
 void LiftoffStackSlots::Construct(int param_slots) {
@@ -3296,14 +3834,14 @@ void LiftoffStackSlots::Construct(int param_slots) {
       case LiftoffAssembler::VarState::kStack:
         if (src.kind() != kS128) {
           asm_->AllocateStackSpace(stack_decrement - kSystemPointerSize);
-          asm_->Ld_d(kScratchReg, liftoff::GetStackSlot(slot.src_offset_));
-          asm_->Push(kScratchReg);
+          asm_->Ld(kScratchReg, liftoff::GetStackSlot(slot.src_offset_));
+          asm_->push(kScratchReg);
         } else {
           asm_->AllocateStackSpace(stack_decrement - kSimd128Size);
-          asm_->Ld_d(kScratchReg, liftoff::GetStackSlot(slot.src_offset_ - 8));
-          asm_->Push(kScratchReg);
-          asm_->Ld_d(kScratchReg, liftoff::GetStackSlot(slot.src_offset_));
-          asm_->Push(kScratchReg);
+          asm_->Ld(kScratchReg, liftoff::GetStackSlot(slot.src_offset_ - 8));
+          asm_->push(kScratchReg);
+          asm_->Ld(kScratchReg, liftoff::GetStackSlot(slot.src_offset_));
+          asm_->push(kScratchReg);
         }
         break;
       case LiftoffAssembler::VarState::kRegister: {
@@ -3315,7 +3853,7 @@ void LiftoffStackSlots::Construct(int param_slots) {
       case LiftoffAssembler::VarState::kIntConst: {
         asm_->AllocateStackSpace(stack_decrement - kSystemPointerSize);
         asm_->li(kScratchReg, Operand(src.i32_const()));
-        asm_->Push(kScratchReg);
+        asm_->push(kScratchReg);
         break;
       }
     }
@@ -3326,4 +3864,4 @@ void LiftoffStackSlots::Construct(int param_slots) {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_WASM_BASELINE_LOONG64_LIFTOFF_ASSEMBLER_LOONG64_H_
+#endif  // V8_WASM_BASELINE_MIPS64_LIFTOFF_ASSEMBLER_MIPS64_INL_H_
