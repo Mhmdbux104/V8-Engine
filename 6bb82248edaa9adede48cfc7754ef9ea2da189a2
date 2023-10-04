@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "945639f5_f35dd62c",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-04T12:46:59Z",
+      "side": 1,
+      "message": "This is the race here: `node_index_` can only be read while the mutex is locked, otherwise it might be updated concurrently.",
+      "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "836d1c1f_f700f3a2",
         "filename": "src/heap/linear-allocation-area.h",
         "patchSetId": 2
