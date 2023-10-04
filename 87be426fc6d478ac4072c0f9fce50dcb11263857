@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150f7fa9_7a9e93d1",
+        "filename": "test/js-perf-test/JSTests4.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-04T11:51:45Z",
+      "side": 1,
+      "message": "For Android you might need a resources section like this one for all the required files that are not already noted by a higher node here like base.js and run.js",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 55
+      },
+      "revId": "87be426fc6d478ac4072c0f9fce50dcb11263857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
