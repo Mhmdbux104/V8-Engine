@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4631c19_ca80a2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-04T13:49:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "db07e2f548f764b4ea808868463196a36be1487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d572a12_fd5a3780",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-04T13:49:08Z",
+      "side": 1,
+      "message": "Is it not faster/simpler to just store `handle.nodex_index_` in a tmp variable?",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 71
+      },
+      "revId": "db07e2f548f764b4ea808868463196a36be1487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
