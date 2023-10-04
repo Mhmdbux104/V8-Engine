@@ -22,6 +22,30 @@
       },
       "revId": "887dfc1308abdd182ae307d0eb40d0dc60a5d653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3ade54_aafa3482",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-04T13:14:06Z",
+      "side": 1,
+      "message": "Looks like it\u0027s another case where we run out of the entries in the lab table. I have a fix for it on the fly:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4902826",
+      "parentUuid": "7b1e6371_1d9b166f",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "887dfc1308abdd182ae307d0eb40d0dc60a5d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
