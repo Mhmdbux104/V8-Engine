@@ -16,6 +16,46 @@
       "message": "PTAL :)",
       "revId": "f25bfe44390023ec4cabb646fa51c54322591462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cba51c_c5c800e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-04T08:14:22Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "f25bfe44390023ec4cabb646fa51c54322591462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e805b0fe_c618f651",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-04T08:14:22Z",
+      "side": 1,
+      "message": "nit: I think it might be a good idea in the uses of `HasFewerIterationsThan` to pass the template argument explicitly to make sure that this is always what we expect.",
+      "range": {
+        "startLine": 401,
+        "startChar": 15,
+        "endLine": 401,
+        "endChar": 37
+      },
+      "revId": "f25bfe44390023ec4cabb646fa51c54322591462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
