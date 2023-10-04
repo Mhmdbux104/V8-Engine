@@ -56,6 +56,30 @@
       },
       "revId": "db07e2f548f764b4ea808868463196a36be1487a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dafe8f6_09c0ff31",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-04T14:50:05Z",
+      "side": 1,
+      "message": "I\u0027d expect the gened code to be the same, but I agree that it may be easier to reason about. Done.",
+      "parentUuid": "0d572a12_fd5a3780",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 71
+      },
+      "revId": "db07e2f548f764b4ea808868463196a36be1487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
