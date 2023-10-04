@@ -1307,15 +1307,6 @@ std::ostream& operator<<(std::ostream& os, StackCheckOp::CheckOrigin origin) {
   }
 }
 
-std::ostream& operator<<(std::ostream& os, StackCheckOp::CheckKind kind) {
-  switch (kind) {
-    case StackCheckOp::CheckKind::kFunctionHeaderCheck:
-      return os << "function-entry";
-    case StackCheckOp::CheckKind::kLoopCheck:
-      return os << "loop";
-  }
-}
-
 #if V8_ENABLE_WEBASSEMBLY
 
 const RegisterRepresentation& RepresentationFor(wasm::ValueType type) {
@@ -1642,6 +1633,15 @@ bool IsUnlikelySuccessor(const Block* block, const Block* successor,
       TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(NON_TERMINATOR_CASE)
       UNREACHABLE();
 #undef NON_TERMINATOR_CASE
+  }
+}
+
+bool HasFrameStateInput(Opcode op) {
+  switch (op) {
+    case Opcode::kStackCheck:
+      return true;
+    default:
+      return false;
   }
 }
 

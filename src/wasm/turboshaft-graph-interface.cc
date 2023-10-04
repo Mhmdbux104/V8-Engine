@@ -162,7 +162,7 @@ class TurboshaftGraphBuildingInterface {
       }
     }
 
-    StackCheck(StackCheckOp::CheckKind::kFunctionHeaderCheck);
+    StackCheck(compiler::StackCheckKind::kFunctionEntry);
 
     if (v8_flags.trace_wasm) {
       __ SetCurrentOrigin(WasmPositionToOpIndex(decoder->position()));
@@ -228,7 +228,7 @@ class TurboshaftGraphBuildingInterface {
       block->start_merge[i].op = phi;
     }
 
-    StackCheck(StackCheckOp::CheckKind::kLoopCheck);
+    StackCheck(compiler::StackCheckKind::kLoop);
 
     TSBlock* loop_merge = NewBlockWithPhis(decoder, &block->start_merge);
     block->merge_block = loop_merge;
@@ -4263,9 +4263,9 @@ class TurboshaftGraphBuildingInterface {
     CallRuntime(Runtime::kWasmTraceMemory, {info});
   }
 
-  void StackCheck(StackCheckOp::CheckKind kind) {
+  void StackCheck(compiler::StackCheckKind kind) {
     if (V8_UNLIKELY(!v8_flags.wasm_stack_checks)) return;
-    __ StackCheck(StackCheckOp::CheckOrigin::kFromWasm, kind);
+    __ WasmStackCheck(kind);
   }
 
   std::pair<V<WordPtr>, V<HeapObject>> BuildImportedFunctionTargetAndRef(

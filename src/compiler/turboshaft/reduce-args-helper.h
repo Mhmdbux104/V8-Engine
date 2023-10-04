@@ -444,7 +444,7 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const StackCheckOp& op) {
-    return callback_(op.check_origin, op.check_kind);
+    return callback_(op.frame_state(), op.origin, op.kind);
   }
 
 #ifdef V8_ENABLE_WEBASSEMBLY

@@ -879,11 +879,10 @@ class GraphVisitor {
     return assembler().DecodeExternalPointer(MapToNewGraph(op.handle()),
                                              op.tag);
   }
-
   OpIndex AssembleOutputGraphStackCheck(const StackCheckOp& op) {
-    return assembler().ReduceStackCheck(op.check_origin, op.check_kind);
+    return assembler().ReduceStackCheck(MapToNewGraphIfValid(op.frame_state()),
+                                        op.origin, op.kind);
   }
-
   OpIndex AssembleOutputGraphRetain(const RetainOp& op) {
     return assembler().ReduceRetain(MapToNewGraph(op.retained()));
   }

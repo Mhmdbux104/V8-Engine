@@ -1923,9 +1923,13 @@ class AssemblerOpInterface {
     return ReduceIfReachableDecodeExternalPointer(handle, tag);
   }
 
-  OpIndex StackCheck(StackCheckOp::CheckOrigin origin,
-                     StackCheckOp::CheckKind kind) {
-    return ReduceIfReachableStackCheck(origin, kind);
+  OpIndex WasmStackCheck(StackCheckKind kind) {
+    return ReduceIfReachableStackCheck(
+        OpIndex::Invalid(), StackCheckOp::CheckOrigin::kFromWasm, kind);
+  }
+  OpIndex JSStackCheck(OpIndex frame_state, StackCheckKind kind) {
+    return ReduceIfReachableStackCheck(
+        frame_state, StackCheckOp::CheckOrigin::kFromJS, kind);
   }
 
   void Retain(OpIndex value) { ReduceIfReachableRetain(value); }
@@ -1934,7 +1938,7 @@ class AssemblerOpInterface {
     return ReduceIfReachableStackPointerGreaterThan(limit, kind);
   }
 
-  OpIndex StackCheckOffset() {
+  V<Object> StackCheckOffset() {
     return ReduceIfReachableFrameConstant(
         FrameConstantOp::Kind::kStackCheckOffset);
   }
@@ -2250,6 +2254,24 @@ class AssemblerOpInterface {
                                                                {object});
   }
 
+  OpIndex CallRuntimeGeneric(Isolate* isolate, Runtime::FunctionId function,
+                             OpIndex context, base::Vector<OpIndex> args) {
+    return CallRuntimeGeneric(isolate, function, OpIndex::Invalid(), context,
+                              args);
+  }
+  OpIndex CallRuntimeGeneric(Isolate* isolate, Runtime::FunctionId function,
+                             OpIndex frame_state, OpIndex context,
+                             base::Vector<OpIndex> args) {
+    auto tf_descriptor = Linkage::GetRuntimeCallDescriptor(
+        Asm().output_graph().graph_zone(), function,
+        static_cast<int>(args.size()), Operator::kNoProperties,
+        CallDescriptor::kNeedsFrameState);
+    return CallRuntimeImpl<OpIndex>(
+        isolate, function,
+        TSCallDescriptor::Create(tf_descriptor, CanThrow::kYes,
+                                 Asm().output_graph().graph_zone()),
+        frame_state, context, args);
+  }
   template <typename Descriptor>
   std::enable_if_t<Descriptor::kNeedsFrameState, typename Descriptor::result_t>
   CallRuntime(Isolate* isolate, OpIndex frame_state, OpIndex context,
@@ -2278,6 +2300,25 @@ class AssemblerOpInterface {
         args);
   }
 
+  template <typename Ret>
+  Ret CallRuntimeImpl(Isolate* isolate, Runtime::FunctionId function,
+                      const TSCallDescriptor* desc, OpIndex frame_state,
+                      OpIndex context, base::Vector<OpIndex> args) {
+    const int result_size = Runtime::FunctionForId(function)->result_size;
+
+    base::SmallVector<OpIndex, 16> inputs(args);
+    inputs.push_back(ExternalConstant(ExternalReference::Create(function)));
+    inputs.push_back(Word32Constant(static_cast<int>(args.size())));
+    inputs.push_back(context);
+
+    if constexpr (std::is_same_v<Ret, void>) {
+      Call(CEntryStubConstant(isolate, result_size), frame_state,
+           base::VectorOf(inputs), desc);
+    } else {
+      return Call(CEntryStubConstant(isolate, result_size), frame_state,
+                  base::VectorOf(inputs), desc);
+    }
+  }
   template <typename Ret, typename Args>
   Ret CallRuntimeImpl(Isolate* isolate, Runtime::FunctionId function,
                       const TSCallDescriptor* desc, OpIndex frame_state,
@@ -2310,6 +2351,25 @@ class AssemblerOpInterface {
   void CallRuntime_Abort(Isolate* isolate, V<Context> context, V<Smi> reason) {
     CallRuntime<typename RuntimeCallDescriptor::Abort>(isolate, context,
                                                        {reason});
+  }
+  void CallRuntime_StackGuardWithGap(Isolate* isolate, OpIndex frame_state,
+                                     V<Context> context,
+                                     V<Object> stack_check_offset) {
+    CallRuntime<typename RuntimeCallDescriptor::StackGuardWithGap>(
+        isolate, frame_state, context, {stack_check_offset});
+  }
+  void CallRuntime_HandleNoHeapWritesInterrupts(Isolate* isolate,
+                                                OpIndex frame_state,
+                                                V<Context> context,
+                                                V<Object> stack_check_offset) {
+    CallRuntime<typename RuntimeCallDescriptor::HandleNoHeapWritesInterrupts>(
+        isolate, frame_state, context, {stack_check_offset});
+  }
+  void CallRuntime_StackGuard(Isolate* isolate, OpIndex frame_state,
+                              V<Context> context,
+                              V<Object> stack_check_offset) {
+    CallRuntime<typename RuntimeCallDescriptor::StackGuard>(
+        isolate, frame_state, context, {stack_check_offset});
   }
   V<Number> CallRuntime_DateCurrentTime(Isolate* isolate, V<Context> context) {
     return CallRuntime<typename RuntimeCallDescriptor::DateCurrentTime>(

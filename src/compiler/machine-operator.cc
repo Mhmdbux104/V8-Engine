@@ -1709,7 +1709,7 @@ struct MachineOperatorGlobalCache {
   };                                                                  \
   StackPointerGreaterThan##Kind##Operator kStackPointerGreaterThan##Kind;
 
-  STACK_POINTER_GREATER_THAN(JSFunctionEntry)
+  STACK_POINTER_GREATER_THAN(FunctionEntry)
   STACK_POINTER_GREATER_THAN(CodeStubAssembler)
   STACK_POINTER_GREATER_THAN(Wasm)
 #undef STACK_POINTER_GREATER_THAN
@@ -2118,13 +2118,13 @@ const Operator* MachineOperatorBuilder::StoreTrapOnNull(
 const Operator* MachineOperatorBuilder::StackPointerGreaterThan(
     StackCheckKind kind) {
   switch (kind) {
-    case StackCheckKind::kJSFunctionEntry:
-      return &cache_.kStackPointerGreaterThanJSFunctionEntry;
+    case StackCheckKind::kFunctionEntry:
+      return &cache_.kStackPointerGreaterThanFunctionEntry;
     case StackCheckKind::kCodeStubAssembler:
       return &cache_.kStackPointerGreaterThanCodeStubAssembler;
     case StackCheckKind::kWasm:
       return &cache_.kStackPointerGreaterThanWasm;
-    case StackCheckKind::kJSIterationBody:
+    case StackCheckKind::kLoop:
       UNREACHABLE();
   }
   UNREACHABLE();

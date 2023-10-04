@@ -122,7 +122,7 @@ bool CodeGenerator::ShouldApplyOffsetToStackCheck(Instruction* instr,
 
   StackCheckKind kind =
       static_cast<StackCheckKind>(MiscField::decode(instr->opcode()));
-  if (kind != StackCheckKind::kJSFunctionEntry) return false;
+  if (kind != StackCheckKind::kFunctionEntry) return false;
 
   uint32_t stack_check_offset = *offset = GetStackCheckOffset();
   return stack_check_offset > kStackLimitSlackForDeoptimizationInBytes;

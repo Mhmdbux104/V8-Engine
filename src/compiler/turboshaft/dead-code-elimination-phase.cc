@@ -17,12 +17,11 @@ namespace v8::internal::compiler::turboshaft {
 void DeadCodeEliminationPhase::Run(Zone* temp_zone) {
   UnparkedScopeIfNeeded scope(PipelineData::Get().broker(), DEBUG_BOOL);
 
-  turboshaft::OptimizationPhase<turboshaft::DeadCodeEliminationReducer
+  turboshaft::OptimizationPhase<turboshaft::DeadCodeEliminationReducer,
 #if V8_ENABLE_WEBASSEMBLY
-                                ,
-                                turboshaft::WasmJSLoweringReducer
+                                turboshaft::WasmJSLoweringReducer,
 #endif
-                                >::Run(temp_zone);
+                                turboshaft::StackCheckReducer>::Run(temp_zone);
 }
 
 }  // namespace v8::internal::compiler::turboshaft

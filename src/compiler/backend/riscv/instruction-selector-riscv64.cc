@@ -2200,8 +2200,8 @@ void InstructionSelectorT<Adapter>::VisitStackPointerGreaterThan(
   // are only applied to the first stack check. If applying an offset, we must
   // ensure the input and temp registers do not alias, thus kUniqueRegister.
   InstructionOperand temps[] = {g.TempRegister()};
-  const int temp_count = (kind == StackCheckKind::kJSFunctionEntry ? 1 : 0);
-  const auto register_mode = (kind == StackCheckKind::kJSFunctionEntry)
+  const int temp_count = (kind == StackCheckKind::kFunctionEntry ? 1 : 0);
+  const auto register_mode = (kind == StackCheckKind::kFunctionEntry)
                                  ? OperandGenerator::kUniqueRegister
                                  : OperandGenerator::kRegister;
 

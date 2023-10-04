@@ -101,6 +101,32 @@ struct RuntimeCallDescriptor {
         Operator::kNoDeopt | Operator::kNoThrow;
   };
 
+  struct StackGuardWithGap : public Descriptor<StackGuardWithGap> {
+    static constexpr auto kFunction = Runtime::kStackGuardWithGap;
+    using arguments_t = std::tuple<V<Object>>;
+    using result_t = V<Object>;
+
+    static constexpr bool kNeedsFrameState = true;
+    static constexpr Operator::Properties kProperties = Operator::kNoWrite;
+  };
+  struct HandleNoHeapWritesInterrupts
+      : public Descriptor<HandleNoHeapWritesInterrupts> {
+    static constexpr auto kFunction = Runtime::kHandleNoHeapWritesInterrupts;
+    using arguments_t = std::tuple<V<Object>>;
+    using result_t = V<Object>;
+
+    static constexpr bool kNeedsFrameState = true;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+  };
+  struct StackGuard : public Descriptor<StackGuard> {
+    static constexpr auto kFunction = Runtime::kStackGuard;
+    using arguments_t = std::tuple<V<Object>>;
+    using result_t = V<Object>;
+
+    static constexpr bool kNeedsFrameState = true;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+  };
+
 #ifdef V8_INTL_SUPPORT
   struct StringToUpperCaseIntl : public Descriptor<StringToUpperCaseIntl> {
     static constexpr auto kFunction = Runtime::kStringToUpperCaseIntl;

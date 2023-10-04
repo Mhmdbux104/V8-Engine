@@ -200,10 +200,11 @@ class VariableReducer : public Next {
     table_.Set(var, new_index);
   }
   template <typename Rep>
-  void Set(Variable var, V<Rep> value) {
+  void SetVariable(Variable var, V<Rep> value) {
     DCHECK(!is_temporary_);
     if (V8_UNLIKELY(__ generating_unreachable_operations())) return;
-    DCHECK(Rep::allows_representation(RegisterRepresentation(var.data().rep)));
+    DCHECK(
+        V<Rep>::allows_representation(RegisterRepresentation(var.data().rep)));
     table_.Set(var, value);
   }
 
@@ -214,6 +215,17 @@ class VariableReducer : public Next {
   Variable NewVariable(MaybeRegisterRepresentation rep) {
     DCHECK(!is_temporary_);
     return table_.NewKey(VariableData{rep, false}, OpIndex::Invalid());
+  }
+  Variable NewVariable(MaybeRegisterRepresentation rep, OpIndex value) {
+    Variable var = NewVariable(rep);
+    SetVariable(var, value);
+    return var;
+  }
+  template <typename Rep>
+  Variable NewVariable(MaybeRegisterRepresentation rep, V<Rep> value) {
+    Variable var = NewVariable(rep);
+    SetVariable(var, value);
+    return var;
   }
 
   // SealAndSaveVariableSnapshot seals the current snapshot, and stores it in

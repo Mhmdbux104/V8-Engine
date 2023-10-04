@@ -1131,7 +1131,7 @@ void JSGenericLowering::LowerJSStackCheck(Node* node) {
   StackCheckKind stack_check_kind = StackCheckKindOfJSStackCheck(node->op());
 
   Node* check;
-  if (stack_check_kind == StackCheckKind::kJSIterationBody) {
+  if (stack_check_kind == StackCheckKind::kLoop) {
     check = effect = graph()->NewNode(
         machine()->Load(MachineType::Uint8()),
         jsgraph()->ExternalConstant(
@@ -1190,7 +1190,7 @@ void JSGenericLowering::LowerJSStackCheck(Node* node) {
   // pointer prior to the stack check (i.e. the check is `sp - offset >=
   // limit`).
   Runtime::FunctionId builtin = GetBuiltinForStackCheckKind(stack_check_kind);
-  if (stack_check_kind == StackCheckKind::kJSFunctionEntry) {
+  if (stack_check_kind == StackCheckKind::kFunctionEntry) {
     node->InsertInput(zone(), 0,
                       graph()->NewNode(machine()->LoadStackCheckOffset()));
   }

@@ -335,8 +335,7 @@ class LoopUnrollingReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     if (unrolling_ == UnrollingStatus::kUnrolling) {
-      if (call.IsStackCheck(__ input_graph(), broker_,
-                            StackCheckKind::kJSIterationBody)) {
+      if (call.IsStackCheck(__ input_graph(), broker_, StackCheckKind::kLoop)) {
         // When we unroll a loop, we get rid of its stack checks. (note that we
         // don't do this for the 1st folded body of partially unrolled loops so
         // that the loop keeps a stack check).
