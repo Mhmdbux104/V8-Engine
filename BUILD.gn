@@ -417,6 +417,9 @@ declare_args() {
   # Whether custom embedder snapshots may extend (= allocate new objects in)
   # ReadOnlySpace.
   v8_enable_extensible_ro_snapshot = true
+
+  # Enable Node.js-specific extras bindings
+  node_js_enable_extras = false
 }
 
 # Derived defaults.
@@ -1215,6 +1218,9 @@ config("features") {
   }
   if (v8_enable_extensible_ro_snapshot) {
     defines += [ "V8_ENABLE_EXTENSIBLE_RO_SNAPSHOT" ]
+  }
+  if (node_js_enable_extras) {
+    defines += [ "NODE_JS_ENABLE_EXTRAS" ]
   }
 }
 

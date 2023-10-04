@@ -34,6 +34,14 @@ class MicrotaskQueueBuiltinsAssembler : public CodeStubAssembler {
                                            TNode<IntPtrT> start,
                                            TNode<IntPtrT> index);
 
+  TNode<RawPtrT> GetHandleScopeImplementer();
+  TNode<IntPtrT> HsiContextSizeOffset();
+  TNode<IntPtrT> HsiContextSize(TNode<RawPtrT> hsi);
+  TNode<IntPtrT> HsiContextCapacity(TNode<RawPtrT> hsi);
+  TNode<RawPtrT> HsiContextData(TNode<RawPtrT> hsi);
+
+  TNode<Context> GetEnteredOrMicrotaskContext();
+
   void PrepareForContext(TNode<Context> microtask_context, Label* bailout);
   void RunSingleMicrotask(TNode<Context> current_context,
                           TNode<Microtask> microtask);
@@ -381,28 +389,16 @@ void MicrotaskQueueBuiltinsAssembler::EnterMicrotaskContext(
     TNode<Context> native_context) {
   CSA_DCHECK(this, IsNativeContext(native_context));
 
-  auto ref = ExternalReference::handle_scope_implementer_address(isolate());
-  TNode<RawPtrT> hsi = Load<RawPtrT>(ExternalConstant(ref));
-
-  using ContextStack = DetachableVector<Context>;
-  TNode<IntPtrT> capacity_offset =
-      IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
-                     ContextStack::kCapacityOffset);
-  TNode<IntPtrT> size_offset =
-      IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
-                     ContextStack::kSizeOffset);
-
-  TNode<IntPtrT> capacity = Load<IntPtrT>(hsi, capacity_offset);
+  TNode<RawPtrT> hsi = GetHandleScopeImplementer();
+  TNode<IntPtrT> capacity = HsiContextCapacity(hsi);
+  TNode<IntPtrT> size_offset = HsiContextSizeOffset();
   TNode<IntPtrT> size = Load<IntPtrT>(hsi, size_offset);
 
   Label if_append(this), if_grow(this, Label::kDeferred), done(this);
   Branch(WordEqual(size, capacity), &if_grow, &if_append);
   BIND(&if_append);
   {
-    TNode<IntPtrT> data_offset =
-        IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
-                       ContextStack::kDataOffset);
-    TNode<RawPtrT> data = Load<RawPtrT>(hsi, data_offset);
+    TNode<RawPtrT> data = HsiContextData(hsi);
     StoreFullTaggedNoWriteBarrier(data, TimesSystemPointerSize(size),
                                   native_context);
 
@@ -631,6 +627,77 @@ TF_BUILTIN(RunMicrotasks, MicrotaskQueueBuiltinsAssembler) {
     StoreRoot(RootIndex::kCurrentMicrotask, UndefinedConstant());
     Return(UndefinedConstant());
   }
+}
+
+TNode<RawPtrT> MicrotaskQueueBuiltinsAssembler::GetHandleScopeImplementer() {
+  return Load<RawPtrT>(ExternalConstant(
+      ExternalReference::handle_scope_implementer_address(isolate())));
+}
+
+TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::HsiContextSizeOffset() {
+  using ContextStack = DetachableVector<Context>;
+  return IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
+                        ContextStack::kSizeOffset);
+}
+
+TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::HsiContextSize(
+    TNode<RawPtrT> hsi) {
+  return Load<IntPtrT>(hsi, HsiContextSizeOffset());
+}
+
+TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::HsiContextCapacity(
+    TNode<RawPtrT> hsi) {
+  using ContextStack = DetachableVector<Context>;
+  TNode<IntPtrT> offset =
+      IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
+                     ContextStack::kCapacityOffset);
+  return Load<IntPtrT>(hsi, offset);
+}
+
+TNode<RawPtrT> MicrotaskQueueBuiltinsAssembler::HsiContextData(
+    TNode<RawPtrT> hsi) {
+  using ContextStack = DetachableVector<Context>;
+  TNode<IntPtrT> offset =
+      IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
+                     ContextStack::kDataOffset);
+  return Load<RawPtrT>(hsi, offset);
+}
+
+TNode<Context> MicrotaskQueueBuiltinsAssembler::GetEnteredOrMicrotaskContext() {
+  TNode<RawPtrT> hsi = GetHandleScopeImplementer();
+  TNode<IntPtrT> size = HsiContextSize(hsi);
+  TNode<RawPtrT> data = HsiContextData(hsi);
+
+  CSA_DCHECK(this, IntPtrGreaterThan(size, IntPtrConstant(0)));
+
+  TNode<IntPtrT> index_offset =
+      TimesSystemPointerSize(IntPtrSub(size, IntPtrConstant(1)));
+
+  return CAST(LoadFullTagged(data, index_offset));
+}
+
+TF_BUILTIN(GetContinuationPreservedEmbedderData,
+           MicrotaskQueueBuiltinsAssembler) {
+  const TNode<Context> context = GetEnteredOrMicrotaskContext();
+  const TNode<NativeContext> native_context = LoadNativeContext(context);
+
+  const TNode<Object> preserved_embedder_data = LoadContextElement(
+      native_context, Context::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX);
+
+  Return(preserved_embedder_data);
+}
+
+TF_BUILTIN(SetContinuationPreservedEmbedderData,
+           MicrotaskQueueBuiltinsAssembler) {
+  const TNode<Context> context = GetEnteredOrMicrotaskContext();
+  const TNode<NativeContext> native_context = LoadNativeContext(context);
+
+  TNode<Object> value = Parameter<Object>(Descriptor::kArgument);
+  StoreContextElement(native_context,
+                      Context::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX,
+                      value);
+
+  Return(UndefinedConstant());
 }
 
 }  // namespace internal
