@@ -196,7 +196,7 @@ Tagged<FixedArray> ConstructFromLocalHeap(LocalHeap& lheap,
   Tagged<FixedArray> array = FixedArray::cast(object);
   int length = (size - FixedArray::kHeaderSize) / kTaggedSize;
   array->set_length(length);
-  MemsetTagged(array->data_start(),
+  MemsetTagged(array->RawFieldOfFirstElement(),
                ReadOnlyRoots(lheap.heap()).undefined_value(), length);
   return array;
 }
