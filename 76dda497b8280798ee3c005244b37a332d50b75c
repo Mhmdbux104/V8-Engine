@@ -63,6 +63,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868d73f9_7649a906",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-04T07:49:19Z",
+      "side": 1,
+      "message": "The GetExtrasBindingObject won\u0027t have the builtins there either once you implement the compile-time switch (we don\u0027t need to have this for V8 and I\u0027d like to keep it as close to chrome as possible).\n\n\nOption a):\nSorry, just realised that for builtins we\u0027ve alway used `--allow-natives-syntax` and then you can directly call them with the special `%` syntax:\n```\n%SetContinuationPreservedEmbedderData(...)\n```\n\nOption b): \nUse a C++ callback to set the continuation data manually and use `v8::Context::SetContinuationPreservedEmbedderData` and implement the builtin-based test in node only.\n\n\nOption c):\nYou can refer to `v8::internal` in d8.cc (as a semi \"hack\"), so you could potentially re-implement this (probably too much work though)",
+      "parentUuid": "efa57b71_6042656d",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
