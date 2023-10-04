@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd31a5f0_86dce796",
+        "filename": "test/js-perf-test/JSTests6.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-04T06:56:31Z",
+      "side": 1,
+      "message": "Hmm, we also run these tests on the public bots to verify the perf testing works:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/v8_tests/testing.py;l\u003d965?q\u003dv8_tests%2Ftesting.py\n\nIt\u0027s unfortunately hard-coded, since this is a one-off kind-off test. Changing that to 6 tests is not just trivial, since this code affects also bots on older branches.\n\nI could put that on my list, or simply not correctness-test the 6th file for 2 months, and put a reminder.\n\nAn alternative though, could be to use a nesting structure in these files. See in comment below. You can create multiple \"tests\" scopes and put your variants, different names and similar in a nested scope. At least I\u0027d hope that this works.",
+      "parentUuid": "5194ee9a_c4d1c1ae",
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5a3bbef_d717944b",
         "filename": "test/js-perf-test/JSTests6.json",
         "patchSetId": 2
@@ -185,6 +203,30 @@
       "side": 1,
       "message": "Regarding the file name: I followed the pre-existing convention in js-perf-test. I\u0027m happy to rename JSTest6.json to CompilerTest.json or something like that, but I\u0027m wondering if the bots will take it into account if I do this. Does anybody know how this works?",
       "parentUuid": "38676eb8_87a6ef01",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "cefa39fecabfe342b2962e3a108ca8794a71a885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4c8ccd_f7e60df3",
+        "filename": "test/js-perf-test/JSTests6.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-04T06:56:31Z",
+      "side": 1,
+      "message": "So far, all JSTests, e.g. test in these files have this as a root name. But you can just nest it below in a tests: scope and give it a different secondary name.\n\nE.g. I think it works to do:\n\n    \"tests\": [\n      {\n         \"name\": \"Some other name\",\n         \"path\": \".\",\n         \"tests\": [\u003cnesting\u003e]\n      },\n    ]",
+      "parentUuid": "9342e369_83df263e",
       "range": {
         "startLine": 3,
         "startChar": 11,
