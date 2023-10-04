@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3fbc46_5c98eee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-04T13:10:28Z",
+      "side": 1,
+      "message": "Amazing, thanks a lot for the comments!",
+      "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "479f52bf_6b575177",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f036bef_04abbc11",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-04T13:10:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479f52bf_6b575177",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "945639f5_f35dd62c",
@@ -54,6 +95,24 @@
       "writtenOn": "2023-10-04T12:46:59Z",
       "side": 1,
       "message": "This is the race here: `node_index_` can only be read while the mutex is locked, otherwise it might be updated concurrently.",
+      "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be8eb5b_7658d005",
+        "filename": "src/heap/linear-allocation-area.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-04T13:10:28Z",
+      "side": 1,
+      "message": "ah, thanks for catching this!",
+      "parentUuid": "945639f5_f35dd62c",
       "revId": "6bb82248edaa9adede48cfc7754ef9ea2da189a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
