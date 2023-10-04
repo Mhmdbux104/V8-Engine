@@ -123,7 +123,12 @@ void SafepointTable::Print(std::ostream& os) const {
 
 SafepointTableBuilder::Safepoint SafepointTableBuilder::DefineSafepoint(
     Assembler* assembler) {
-  entries_.emplace_back(zone_, assembler->pc_offset_for_safepoint());
+  return DefineSafepoint(assembler, assembler->pc_offset_for_safepoint());
+}
+
+SafepointTableBuilder::Safepoint SafepointTableBuilder::DefineSafepoint(
+    Assembler* assembler, int offset) {
+  entries_.emplace_back(zone_, offset);
   return SafepointTableBuilder::Safepoint(&entries_.back(), this);
 }
 

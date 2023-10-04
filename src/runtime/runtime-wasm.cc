@@ -220,6 +220,31 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   return Smi::FromInt(ret);
 }
 
+RUNTIME_FUNCTION(Runtime_TrapHandlerThrowWasmError) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  HandleScope scope(isolate);
+  std::initializer_list<StackFrame::Type> skipped_frame_types = {
+      StackFrame::EXIT};
+  WasmFrame* frame =
+      FrameFinder<WasmFrame>(isolate, skipped_frame_types).frame();
+  std::vector<FrameSummary> summary;
+  frame->Summarize(&summary);
+  DCHECK(summary.back().IsWasm());
+  int pos = summary.back().AsWasm().SourcePosition();
+
+  wasm::WasmCodeRefScope code_ref_scope;
+  const char& op = frame->wasm_code()->native_module()->wire_bytes().at(pos);
+  MessageTemplate message = MessageTemplate::kWasmTrapMemOutOfBounds;
+  if (op == static_cast<char>(wasm::kGCPrefix) ||
+      op == static_cast<char>(wasm::kExprRefAsNonNull) ||
+      op == static_cast<char>(wasm::kExprCallRef) ||
+      // Calling imported string function with null can trigger a signal.
+      op == static_cast<char>(wasm::kExprCallFunction)) {
+    message = MessageTemplate::kWasmTrapNullDereference;
+  }
+  return ThrowWasmError(isolate, message);
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
