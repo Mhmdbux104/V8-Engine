@@ -124,6 +124,24 @@
       "parentUuid": "9825d561_2f29ef7a",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2898ad35_461c0159",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-04T11:00:28Z",
+      "side": 1,
+      "message": "Yeah something like that (probably an enum). Could you take a look at what API changes that would require?",
+      "parentUuid": "be14b8e2_405011cb",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
