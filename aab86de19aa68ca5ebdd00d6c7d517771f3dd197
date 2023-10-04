@@ -16,6 +16,24 @@
       "message": "What I don\u0027t like in particular is that on handle allocation we need to lock the mutex to allocate the node and then again (to set the back-reference). I\u0027ll try to find a way to merge this in a single call.",
       "revId": "aab86de19aa68ca5ebdd00d6c7d517771f3dd197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d393da_18488c23",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-04T12:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a459643_8af0a114",
+      "revId": "aab86de19aa68ca5ebdd00d6c7d517771f3dd197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
