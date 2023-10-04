@@ -87,6 +87,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1725f49f_6ce4246b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-04T19:15:24Z",
+      "side": 1,
+      "message": "Is there something I need to do to make it available via natives syntax? It says SetContinuationPreservedEmbedderData is not defined when I try to use it. 🤔\n\n```\n\u003d\u003d\u003d mjsunit/continuation-preserved-embedder-data \u003d\u003d\u003d                   \n/Users/stephen.belanger/Code/v8/test/mjsunit/continuation-preserved-embedder-data.js:9: SyntaxError: SetContinuationPreservedEmbedderData is not defined\n%SetContinuationPreservedEmbedderData(foo);\n                                         ^\nSyntaxError: SetContinuationPreservedEmbedderData is not defined\nCommand: out/arm64.debug/d8 --test test/mjsunit/mjsunit.js test/mjsunit/continuation-preserved-embedder-data.js --random-seed\u003d2015493135 --nohard-abort --verify-heap --enable-slow-asserts --testing-d8-test-runner --allow-natives-syntax\n```",
+      "parentUuid": "868d73f9_7649a906",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
