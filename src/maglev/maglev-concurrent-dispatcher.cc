@@ -11,6 +11,7 @@
 #include "src/flags/flags.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/parked-scope.h"
+#include "src/maglev/maglev-code-generator.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-compiler.h"
 #include "src/maglev/maglev-graph-labeller.h"
@@ -145,10 +146,20 @@ CompilationJob::Status MaglevCompilationJob::FinalizeJobImpl(Isolate* isolate) {
     return CompilationJob::FAILED;
   }
   info()->set_code(code);
+  auto maps = CollectRetainedMaps(isolate, code);
   RegisterWeakObjectsInOptimizedCode(
-      isolate, info()->broker()->target_native_context().object(), code);
+      isolate, info()->broker()->target_native_context().object(), code,
+      std::move(maps));
   EndPhaseKind();
   return CompilationJob::SUCCEEDED;
+}
+
+GlobalHandleVector<Map> MaglevCompilationJob::CollectRetainedMaps(
+    Isolate* isolate, Handle<Code> code) {
+  if (v8_flags.maglev_build_code_on_background) {
+    return info()->code_generator()->RetainedMaps(isolate);
+  }
+  return OptimizedCompilationJob::CollectRetainedMaps(isolate, code);
 }
 
 void MaglevCompilationJob::DisposeOnMainThread(Isolate* isolate) {
