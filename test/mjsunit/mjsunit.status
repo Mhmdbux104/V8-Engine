@@ -978,6 +978,7 @@
   'regress/wasm/regress-1264462': [SKIP],
   'regress/wasm/regress-1179025': [SKIP],
   'regress/wasm/regress-13732': [SKIP],
+  'regress/wasm/regress-1487077': [SKIP],
   'wasm/multi-value-simd': [SKIP],
   'wasm/liftoff-simd-params': [SKIP],
   'wasm/exceptions-simd': [SKIP],
