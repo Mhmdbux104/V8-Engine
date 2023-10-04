@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09c5ace_682b07ce",
+        "filename": "src/compiler/turboshaft/stack-check-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-04T08:48:47Z",
+      "side": 1,
+      "message": "As discussed offline, fixed by ignoring operations without uses in RecreateSchedule and InstructionSelector.",
+      "parentUuid": "e4a6120d_1120f4ed",
+      "revId": "01cb3dd12641e05372a0afc1c89008a4f8168285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2da9c001_3fd318b3",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-10-04T07:00:43Z",
       "side": 1,
       "message": "I guess this load has to be behind a #ifdef V8_ENABLE_WEBASSEMBLY",
+      "revId": "01cb3dd12641e05372a0afc1c89008a4f8168285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3006a35e_d091b6d4",
+        "filename": "src/compiler/turboshaft/stack-check-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-04T08:48:47Z",
+      "side": 1,
+      "message": "Indeed. I\u0027ve moved this to a later block, so it\u0027s fine now :)",
+      "parentUuid": "2da9c001_3fd318b3",
       "revId": "01cb3dd12641e05372a0afc1c89008a4f8168285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
