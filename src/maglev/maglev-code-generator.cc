@@ -21,6 +21,7 @@
 #include "src/deoptimizer/frame-translation-builder.h"
 #include "src/execution/frame-constants.h"
 #include "src/flags/flags.h"
+#include "src/handles/global-handles-inl.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-assembler-inl.h"
 #include "src/maglev/maglev-code-gen-state.h"
@@ -1434,6 +1435,11 @@ bool MaglevCodeGenerator::Assemble() {
   if (v8_flags.maglev_build_code_on_background) {
     code_ = local_isolate_->heap()->NewPersistentMaybeHandle(
         BuildCodeObject(local_isolate_));
+    Handle<Code> code;
+    if (code_.ToHandle(&code)) {
+      retained_maps_ = local_isolate_->heap()->NewPersistentHandle(
+          CollectRetainedMaps(code));
+    }
   } else if (v8_flags.maglev_deopt_data_on_background) {
     // Only do this if not --maglev-build-code-on-background, since that will do
     // it itself.
@@ -1453,6 +1459,17 @@ MaybeHandle<Code> MaglevCodeGenerator::Generate(Isolate* isolate) {
   }
 
   return BuildCodeObject(isolate->main_thread_local_isolate());
+}
+
+GlobalHandleVector<Map> MaglevCodeGenerator::RetainedMaps(Isolate* isolate) {
+  DisallowHeapAllocation no_gc;
+  Tagged<FixedArray> retained_maps = *retained_maps_;
+  GlobalHandleVector<Map> maps(isolate->heap());
+  maps.Reserve(retained_maps->length());
+  for (int i = 0; i < retained_maps->length(); i++) {
+    maps.Push(Map::cast(retained_maps->get(i)));
+  }
+  return maps;
 }
 
 bool MaglevCodeGenerator::EmitCode() {
@@ -1627,6 +1644,32 @@ MaybeHandle<Code> MaglevCodeGenerator::BuildCodeObject(
       .set_deoptimization_data(deopt_data)
       .set_osr_offset(code_gen_state_.compilation_info()->toplevel_osr_offset())
       .TryBuild();
+}
+
+Handle<FixedArray> MaglevCodeGenerator::CollectRetainedMaps(Handle<Code> code) {
+  DCHECK(code->is_optimized_code());
+
+  GlobalHandleVector<Map> maps(local_isolate_->heap());
+  {
+    DisallowGarbageCollection no_gc;
+    PtrComprCageBase cage_base(local_isolate_);
+    int const mode_mask = RelocInfo::EmbeddedObjectModeMask();
+    for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
+      DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
+      Tagged<HeapObject> target_object = it.rinfo()->target_object(cage_base);
+      if (code->IsWeakObjectInOptimizedCode(target_object)) {
+        if (IsMap(target_object, cage_base)) {
+          maps.Push(Map::cast(target_object));
+        }
+      }
+    }
+  }
+  Handle<FixedArray> maps_array = local_isolate_->factory()->NewFixedArray(
+      static_cast<int>(maps.size()), AllocationType::kOld);
+  int index = 0;
+  for (auto it = maps.begin(); it != maps.end(); ++it)
+    maps_array->set(index++, it.raw());
+  return maps_array;
 }
 
 Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
