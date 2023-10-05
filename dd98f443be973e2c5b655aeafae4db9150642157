@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "dd98f443be973e2c5b655aeafae4db9150642157",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8055a08b_20f1dca1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6162,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-10-05T15:28:57Z",
+      "side": 1,
+      "message": "`old_array_length \u003d BuildSmiUntag(BuildLoadJSArrya...)`?",
+      "revId": "dd98f443be973e2c5b655aeafae4db9150642157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
