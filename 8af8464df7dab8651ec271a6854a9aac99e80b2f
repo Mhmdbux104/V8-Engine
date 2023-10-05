@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e160bf1_ebe2c6bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T08:57:56Z",
+      "side": 1,
+      "message": "Nice LGTM modulo comments.",
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252450fd_8aa74985",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T08:57:56Z",
+      "side": 1,
+      "message": "So I just checked `DataView`:\nThere are 10 getters and 10 setters.\nSo if we need 3 builtins each, that would sum up to 60 builtins for DataView exception handling.\nI\u0027d be fine with it for now, but we should spend some more time to figure out if we can handle this in a more generic way...",
+      "range": {
+        "startLine": 1107,
+        "startChar": 8,
+        "endLine": 1107,
+        "endChar": 42
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8ffb25_4b9ebb0b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T08:57:56Z",
+      "side": 1,
+      "message": "If we only need it in the cc file, please move it to an anonymous namespace.",
+      "range": {
+        "startLine": 896,
+        "startChar": 13,
+        "endLine": 896,
+        "endChar": 23
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07b5d4de_c88f73e4",
@@ -36,6 +99,76 @@
         "startChar": 7,
         "endLine": 898,
         "endChar": 24
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6295b11f_81123d21",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T08:57:56Z",
+      "side": 1,
+      "message": "Looking at the code, it should be easy to migrate it later on to a lowering, so yeah, it shouldn\u0027t add much extra work if you continued to directly lower and only later on replace it with higher level operations.\nThe other option would be to add high level operations already and lower them without any optimizations in the `WasmLoweringReducer`, similar to what is done with e.g. `extern.internalize`.\nThen, when it\u0027s fully implemented we could explore optimizations using the `WasmGCTypeReducer` to remove unneeded checks.",
+      "parentUuid": "07b5d4de_c88f73e4",
+      "range": {
+        "startLine": 898,
+        "startChar": 7,
+        "endLine": 898,
+        "endChar": 24
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b11c53e_a6a7797a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T08:57:56Z",
+      "side": 1,
+      "message": "Could this be:\n```\nIF_NOT (__ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE)) {\n  switch (op_type) {\n    // ...\n  }\n  __ Unreachable();\n} END_IF\n```\n(Also for the checks below.)",
+      "range": {
+        "startLine": 900,
+        "startChar": 4,
+        "endLine": 918,
+        "endChar": 30
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dc5c68_87fa6e32",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T08:57:56Z",
+      "side": 1,
+      "message": "Let\u0027s add a test with offset 7 (i.e. offset in bounds) and offset 9 (offset without element size already out of bounds) for good measure.",
+      "range": {
+        "startLine": 150,
+        "startChar": 45,
+        "endLine": 150,
+        "endChar": 56
       },
       "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
