@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b6379d_f493b831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-05T06:42:45Z",
+      "side": 1,
+      "message": "Hey, could you take a look, please?",
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b5d4de_c88f73e4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-05T06:42:45Z",
+      "side": 1,
+      "message": "We were wondering whether the `TypeCheckDataView()`, `DataViewRelatedBoundsCheck()` and `DetachedDataViewBufferCheck()` could be turned into Turboshaft `Operations`, i.e. higher level-nodes. This could be useful to avoid multiple checks followed by each other.\n\nAfter chatting with Nico, he said that if it makes sense to introduce these high level `Operations` and keep them in the graph for some phases, this is beneficial (e.g. because the graph is much smaller). However, optimisations that work on the subgraph lowered from these `Operations` need to be delayed until after the lowering. \n\nTherefore, if I add a phase that recognises repeated checks and eliminates them (or they can be GVNed) then it is a good idea, otherwise adding an `Operation` doesn\u0027t change much. I also have to make sure that if I create a phase for optimisations, then it runs before the `MachineLowering` phase.\n\nAlso, I should take care that sometimes some checks cannot be eliminated (e.g. I cannot just reuse the precious detached buffer check, because the buffer might have been detached). If I want to eliminate some of those, I have to write an analysis that detects whether I can eliminate one of the checks.\n\n**Question:** What do you think of me first finishing all the DataView getters/setters and only after that I try to make `Operations` out of these checks, create a phase for them that runs before the MachineLowering phase, and add analysis to eliminate some checks?",
+      "range": {
+        "startLine": 898,
+        "startChar": 7,
+        "endLine": 898,
+        "endChar": 24
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

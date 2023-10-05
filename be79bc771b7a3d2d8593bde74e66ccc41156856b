@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab93fc8_dfad72e6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-05T06:42:45Z",
+      "side": 0,
+      "message": "[ECMAScript to setInt32()](https://tc39.es/ecma262/#sec-dataview.prototype.setint32)",
+      "range": {
+        "startLine": 1094,
+        "startChar": 6,
+        "endLine": 1094,
+        "endChar": 34
+      },
+      "revId": "be79bc771b7a3d2d8593bde74e66ccc41156856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
