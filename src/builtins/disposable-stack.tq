@@ -1,0 +1,16 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-disposecapability-records
+extern class DisposeCapability extends Struct {
+  disposableResourceStack: JSAny;
+}
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-disposableresource-records
+extern class DisposeResource extends Struct {
+  resourceValue: JSReceiver|Undefined;
+  // Currently, the only allowed value for [[Hint]] is sync-dispose.
+  hint: DisposableResourceHint::kSyncDispose;
+  disposeMethod: JSFunction;
+}
