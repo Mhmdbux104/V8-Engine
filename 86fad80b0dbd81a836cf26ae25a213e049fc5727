@@ -16,6 +16,24 @@
       "message": "I\u0027m wondering if this could be done without a new API since we already expose the `GetSandboxAddressSpace()` API.\n\nI believe already now you can do:\n```\nauto space \u003d GetSandboxAddressSpace();\nbool is_in_sandbox \u003d addr \u003e\u003d space-\u003ebase() \u0026\u0026 addr \u003c space-\u003ebase() + space-\u003esize();\n```\n\nI would also be supportive of adding a `contains(Address)` method to the VirtualAddressSpace class to simplify this.",
       "revId": "86fad80b0dbd81a836cf26ae25a213e049fc5727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6593d26c_00cca72b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1255853
+      },
+      "writtenOn": "2023-10-05T00:12:01Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! It works in our case.\n\nI have changed this patch to add VirtualAddressSpace::contains API instead.",
+      "parentUuid": "212e9824_feac7f0b",
+      "revId": "86fad80b0dbd81a836cf26ae25a213e049fc5727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
