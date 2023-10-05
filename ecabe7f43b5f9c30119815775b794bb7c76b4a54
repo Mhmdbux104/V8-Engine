@@ -16,6 +16,74 @@
       "message": "PTAL\nclemensb@, please do an overall review\nmseaborn@ and mark@, please take a look at the changes in trap-handler/*\nmliedtke@, please do a compiler owner review\njgruber@, please do an owner review of simulator-arm64.cc and isolate.cc",
       "revId": "ecabe7f43b5f9c30119815775b794bb7c76b4a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ea76fd_6c8e5043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-05T12:27:08Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "ecabe7f43b5f9c30119815775b794bb7c76b4a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f1e800_2cea9c10",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-05T12:27:08Z",
+      "side": 1,
+      "message": "Please define a named constant for this register somewhere and use it here/in builtins-arm64.cc. Perhaps interface-descriptors would be a natural spot since those define the calling convention for builtins?\n\nAlso, a short comment that points at the documentation for \u0027+1\u0027 would be useful (i.e. the comment in Generate_WasmTrapHandlerLandingPad). Alternatively, define another named constant and use it in relevant spots.",
+      "revId": "ecabe7f43b5f9c30119815775b794bb7c76b4a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc044833_04a809e4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3575,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-05T12:27:08Z",
+      "side": 1,
+      "message": "I\u0027d suggest to put this just after InitializeDefaultEmbeddedBlob since the two are related.",
+      "revId": "ecabe7f43b5f9c30119815775b794bb7c76b4a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fec714f_659ce4e3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-05T12:27:08Z",
+      "side": 1,
+      "message": "\u0027and\u0027",
+      "revId": "ecabe7f43b5f9c30119815775b794bb7c76b4a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
