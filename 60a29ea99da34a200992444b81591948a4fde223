@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e439da_4868a44d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T11:04:11Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.",
+      "revId": "60a29ea99da34a200992444b81591948a4fde223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085c884a_ad70cda6",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-05T11:04:11Z",
+      "side": 1,
+      "message": "We are still missing a lot of things in the `WasmGCTypeReducer` but this is now something that TurboFan didn\u0027t support as it didn\u0027t understand `ref.func`.\nI\u0027ll look into `array.new` and `struct.new` next and then might look into things like phis and loop phis that are more relevant.",
+      "range": {
+        "startLine": 793,
+        "startChar": 6,
+        "endLine": 793,
+        "endChar": 20
+      },
+      "revId": "60a29ea99da34a200992444b81591948a4fde223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
