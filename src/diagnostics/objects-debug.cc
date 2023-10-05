@@ -209,10 +209,6 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
       String::cast(*this)->StringVerify(isolate);
     }
     break;
-    case OBJECT_BOILERPLATE_DESCRIPTION_TYPE:
-      ObjectBoilerplateDescription::cast(*this)
-          ->ObjectBoilerplateDescriptionVerify(isolate);
-      break;
     // FixedArray types
     case CLOSURE_FEEDBACK_CELL_ARRAY_TYPE:
     case HASH_TABLE_TYPE:
@@ -1216,7 +1212,7 @@ void PropertyCell::PropertyCellVerify(Isolate* isolate) {
 }
 
 void TrustedObject::TrustedObjectVerify(Isolate* isolate) {
-#if defined(V8_CODE_POINTER_SANDBOXING)
+#if defined(V8_ENABLE_SANDBOX)
   // TODO(saelo): check here that the object lives in trusted space once we
   // actually allocate them there. If possible, also check (elsewhere in this
   // file) that no other type of object lives in trusted space.
@@ -1225,10 +1221,16 @@ void TrustedObject::TrustedObjectVerify(Isolate* isolate) {
 
 void ExposedTrustedObject::ExposedTrustedObjectVerify(Isolate* isolate) {
   TrustedObjectVerify(isolate);
-#if defined(V8_CODE_POINTER_SANDBOXING)
+#if defined(V8_ENABLE_SANDBOX)
   // Check that the self indirect pointer is consistent, i.e. points back to
   // this object.
-  CHECK_EQ(ReadIndirectPointerField(kSelfIndirectPointerOffset), *this);
+  InstanceType instance_type = map()->instance_type();
+  IndirectPointerTag tag = IndirectPointerTagFromInstanceType(instance_type);
+  // We can't use ReadIndirectPointerField here because the tag is not a
+  // compile-time constant.
+  Tagged<Object> self =
+      RawIndirectPointerField(kSelfIndirectPointerOffset, tag).load(isolate);
+  CHECK_EQ(self, *this);
 #endif
 }
 
@@ -1990,12 +1992,11 @@ void EnumCache::EnumCacheVerify(Isolate* isolate) {
 
 void ObjectBoilerplateDescription::ObjectBoilerplateDescriptionVerify(
     Isolate* isolate) {
-  CHECK(IsObjectBoilerplateDescription(*this));
-  CHECK_GE(this->length(),
-           ObjectBoilerplateDescription::kDescriptionStartIndex);
-  this->FixedArrayVerify(isolate);
-  for (int i = 0; i < length(); ++i) {
-    // No ThinStrings in the boilerplate.
+  CHECK(IsSmi(TaggedField<Object>::load(*this, Shape::kCapacityOffset)));
+  CHECK(
+      IsSmi(TaggedField<Object>::load(*this, Shape::kBackingStoreSizeOffset)));
+  CHECK(IsSmi(TaggedField<Object>::load(*this, Shape::kFlagsOffset)));
+  for (int i = 0; i < capacity(); ++i) {
     CHECK(!IsThinString(get(i), isolate));
   }
 }

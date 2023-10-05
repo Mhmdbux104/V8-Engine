@@ -1107,13 +1107,13 @@ int FixedArrayLenFromSize(int size) {
 }
 
 int GetSpaceRemainingOnCurrentPage(v8::internal::NewSpace* space) {
-  Address top = space->top();
+  const Address top = space->heap()->NewSpaceTop();
   if ((top & kPageAlignmentMask) == 0) {
     // `top` points to the start of a page signifies that there is not room in
     // the current page.
     return 0;
   }
-  return static_cast<int>(Page::FromAddress(space->top())->area_end() - top);
+  return static_cast<int>(Page::FromAddress(top)->area_end() - top);
 }
 
 void FillUpOneNewSpacePage(Isolate* isolate, Heap* heap) {
@@ -1130,7 +1130,7 @@ void FillUpOneNewSpacePage(Isolate* isolate, Heap* heap) {
       space_remaining -= padding->Size();
     } else {
       // Not enough room to create another fixed array. Create a filler.
-      heap->CreateFillerObjectAt(*heap->new_space()->allocation_top_address(),
+      heap->CreateFillerObjectAt(*heap->NewSpaceAllocationTopAddress(),
                                  space_remaining);
       break;
     }

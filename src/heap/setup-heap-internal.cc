@@ -893,16 +893,15 @@ bool Heap::CreateReadOnlyObjects() {
   set_empty_array_list(ArrayList::unchecked_cast(obj));
 
   {
-    // Empty boilerplate needs a field for literal_flags
-    AllocationResult alloc =
-        AllocateRaw(FixedArray::SizeFor(1), AllocationType::kReadOnly);
+    AllocationResult alloc = AllocateRaw(
+        ObjectBoilerplateDescription::SizeFor(0), AllocationType::kReadOnly);
     if (!alloc.To(&obj)) return false;
     obj->set_map_after_allocation(roots.object_boilerplate_description_map(),
                                   SKIP_WRITE_BARRIER);
 
-    FixedArray::cast(obj)->set_length(1);
-    FixedArray::cast(obj)->set(ObjectBoilerplateDescription::kLiteralTypeOffset,
-                               Smi::zero());
+    ObjectBoilerplateDescription::cast(obj)->set_capacity(0);
+    ObjectBoilerplateDescription::cast(obj)->set_backing_store_size(0);
+    ObjectBoilerplateDescription::cast(obj)->set_flags(0);
   }
   set_empty_object_boilerplate_description(
       ObjectBoilerplateDescription::cast(obj));
@@ -1470,12 +1469,20 @@ void Heap::CreateInitialMutableObjects() {
   // Array.fromAsync:
   {
     Handle<SharedFunctionInfo> info = CreateSharedFunctionInfo(
-        isolate_, Builtin::kArrayFromAsyncOnFulfilled, 0);
-    set_array_from_async_on_fulfilled_shared_fun(*info);
+        isolate_, Builtin::kArrayFromAsyncIterableOnFulfilled, 0);
+    set_array_from_async_iterable_on_fulfilled_shared_fun(*info);
 
-    info = CreateSharedFunctionInfo(isolate_,
-                                    Builtin::kArrayFromAsyncOnRejected, 0);
-    set_array_from_async_on_rejected_shared_fun(*info);
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kArrayFromAsyncIterableOnRejected, 0);
+    set_array_from_async_iterable_on_rejected_shared_fun(*info);
+
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kArrayFromAsyncArrayLikeOnFulfilled, 0);
+    set_array_from_async_array_like_on_fulfilled_shared_fun(*info);
+
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kArrayFromAsyncArrayLikeOnRejected, 0);
+    set_array_from_async_array_like_on_rejected_shared_fun(*info);
   }
 }
 

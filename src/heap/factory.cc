@@ -2036,11 +2036,11 @@ Handle<TransitionArray> Factory::NewTransitionArray(int number_of_transitions,
   Handle<TransitionArray> array = Handle<TransitionArray>::cast(
       NewWeakFixedArrayWithMap(read_only_roots().transition_array_map(),
                                capacity, AllocationType::kOld));
-  // Transition arrays are AllocationType::kOld. When black allocation is on we
-  // have to add the transition array to the list of
+  // Transition arrays are AllocationType::kOld. When incremental marking is on
+  // we have to add the transition array to the list of
   // encountered_transition_arrays.
   Heap* heap = isolate()->heap();
-  if (heap->incremental_marking()->black_allocation()) {
+  if (heap->incremental_marking()->IsMajorMarking()) {
     heap->mark_compact_collector()->AddTransitionArray(*array);
   }
   array->WeakFixedArray::Set(TransitionArray::kPrototypeTransitionsIndex,
@@ -2451,13 +2451,15 @@ Handle<JSObject> Factory::NewError(Handle<JSFunction> constructor,
 }
 
 Handle<JSObject> Factory::NewError(Handle<JSFunction> constructor,
-                                   Handle<String> message) {
+                                   Handle<String> message,
+                                   Handle<Object> options) {
   // Construct a new error object. If an exception is thrown, use the exception
   // as the result.
 
   Handle<Object> no_caller;
+  if (options.is_null()) options = undefined_value();
   return ErrorUtils::Construct(isolate(), constructor, constructor, message,
-                               undefined_value(), SKIP_NONE, no_caller,
+                               options, SKIP_NONE, no_caller,
                                ErrorUtils::StackTraceCollection::kEnabled)
       .ToHandleChecked();
 }
