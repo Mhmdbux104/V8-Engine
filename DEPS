@@ -123,7 +123,7 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '29ac73db520575590c3aceb0a6f1f58dda8934f6',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '12dbdb030b0c2f61415b4821ecd2c84dab899d92',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '1a2c61ceab754a60093886547bb8330234beea6e',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'c3c28168c6d351cb63890827eb00e681e3c5de77',
   'buildtools/linux64': {
@@ -322,7 +322,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/abseil-cpp': {
-    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + '0f519c0d9cbc89a51e0e3841cd519acfde70214c',
+    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + 'bf36a1f158fe5a73ed689d631ea7e3745232aac6',
     'condition': 'not build_with_chromium',
   }
 }
