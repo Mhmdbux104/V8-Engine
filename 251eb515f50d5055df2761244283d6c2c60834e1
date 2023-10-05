@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64522a57_5116751e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-05T20:20:08Z",
+      "side": 1,
+      "message": "Could we keep those tests by using SetLandingPad() in the test?  The landing pad is configurable via that route.  (We can use SetLandingPad(0) at the end of the test to reset it.)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "251eb515f50d5055df2761244283d6c2c60834e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e648553_dd30cb66",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-05T20:20:08Z",
+      "side": 1,
+      "message": "We should probably rename this function!  Before it checked whether the address is allowed to produce a fault and mapped the address to a landing pad.  Now it only does the former.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "251eb515f50d5055df2761244283d6c2c60834e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
