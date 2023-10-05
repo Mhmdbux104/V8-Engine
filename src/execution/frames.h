@@ -925,6 +925,9 @@ class StubFrame : public TypedFrame {
 
   Tagged<HeapObject> unchecked_code() const override;
 
+  Tagged<Object> GetParameter(int i) const;
+  int ComputeParametersCount() const;
+
   // Lookup exception handler for current {pc}, returns -1 if none found. Only
   // TurboFan stub frames are supported.
   int LookupExceptionHandlerInTable();

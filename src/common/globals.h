@@ -2193,6 +2193,8 @@ inline std::ostream& operator<<(std::ostream& os,
   }
 }
 
+enum DataViewOp : int32_t { kGetInt32, kSetInt32 };
+
 enum class BlockingBehavior { kBlock, kDontBlock };
 
 enum class ConcurrencyMode : uint8_t { kSynchronous, kConcurrent };
