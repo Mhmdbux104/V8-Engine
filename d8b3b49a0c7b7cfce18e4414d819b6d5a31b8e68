@@ -16,6 +16,91 @@
       "message": "PTAL. This CL looks pretty long, but all it does is moving code around and renaming a class.",
       "revId": "d8b3b49a0c7b7cfce18e4414d819b6d5a31b8e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dd320e_0d842740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T11:38:49Z",
+      "side": 1,
+      "message": "Thanks for the detailed commit message with the high-level explanations!\nOverall LGTM with some clarification questions.\n\n(Side note: It makes me a bit sad that we have to do so much ceremony because of C++ for such a conceptually simple change...)",
+      "revId": "d8b3b49a0c7b7cfce18e4414d819b6d5a31b8e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abb0c7f_829ee73b",
+        "filename": "src/wasm/baseline/parallel-move-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T11:38:49Z",
+      "side": 1,
+      "message": "Is it worth creating a separate file just for a single function/ctor? I tried to search for a V8 style guide for `-inl.h` files/inline functions, but at least the Google Style guide promotes to not use them anymore at all: https://google.github.io/styleguide/cppguide.html#Self_contained_Headers\n\nMy first preference would be to keep it simple, but maybe I\u0027m missing something.",
+      "revId": "d8b3b49a0c7b7cfce18e4414d819b6d5a31b8e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ec7ea9_e8330311",
+        "filename": "src/wasm/baseline/parallel-move.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T11:38:49Z",
+      "side": 1,
+      "message": "Let\u0027s keep an eye on the Liftoff compilation perf bots whether moving these to a separate translation unit has any effect. (not immediately actionable)",
+      "revId": "d8b3b49a0c7b7cfce18e4414d819b6d5a31b8e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e96bff_8ce99c3a",
+        "filename": "src/wasm/baseline/parallel-move.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T11:38:49Z",
+      "side": 1,
+      "message": "(This has nothing to do with moving code around in this CL, but since I stumbled over it, asking here:) Could we add a few lines of high-level documentation to this class? Just to give a first time reader a rough frame of mind and some concepts to hang onto.\nE.g., mention and roughly clarify the difference between `transfer`, `move` and `load` in the context of this class. Let me try a first version:\n\n```\nParallelMove is a utility class that encodes multiple moves from registers to\nregisters (`RegisterMove`), constants to registers (`RegisterLoad` with\n`LoadKind::kConstant`), or stack slots to registers (other `RegisterLoad`s).\nIt can handle cyclic moves, e.g., swaps between registers.\nThe moves are typically prepared/encoded into an instance via the high-level\nentry point `Transfer`, which takes two Wasm value stack configurations\n(`VarState`) as input.\nCode is actually emitted to the underlying `LiftoffAssembler` only at the end via\n`Execute` or implicitly in the destructor.\n```",
+      "revId": "d8b3b49a0c7b7cfce18e4414d819b6d5a31b8e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1633e3aa_2f00e70f",
+        "filename": "src/wasm/baseline/parallel-move.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T11:38:49Z",
+      "side": 1,
+      "message": "(Again, just a question for understanding, not related to this CL in particular:) Why is this `static_cast` from `int64_t` to `int32_t` safe? It seems to be, otherwise the `DCHECK` in the next line would fail, but I don\u0027t see how we can guarantee that `constant` is never larger than `INT32_MAX`? Is that just a contract of `RegisterLoad` (seems so, since the `value` field is an `int32_t`)?",
+      "revId": "d8b3b49a0c7b7cfce18e4414d819b6d5a31b8e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
