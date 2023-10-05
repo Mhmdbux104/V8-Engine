@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b583d9cd_b46e14bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-05T09:34:01Z",
+      "side": 1,
+      "message": "After the previous two CLs this one is really straight-forward.\nMarja, PTAL at the small API extension in FutexEmulation.\nDaniel PTAL at the rest.",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
