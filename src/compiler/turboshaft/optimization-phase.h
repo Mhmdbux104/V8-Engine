@@ -851,7 +851,7 @@ class GraphVisitor {
         MapToNewGraphIfValid(op.value_low()),
         MapToNewGraphIfValid(op.value_high()),
         MapToNewGraphIfValid(op.expected_low()),
-        MapToNewGraphIfValid(op.expected_high()), op.op_kind, op.offset);
+        MapToNewGraphIfValid(op.expected_high()), op.kind, op.offset);
   }
 
   OpIndex AssembleOutputGraphMemoryBarrier(const MemoryBarrierOp& op) {
