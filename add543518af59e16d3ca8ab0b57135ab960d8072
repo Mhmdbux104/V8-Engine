@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7623231c_3c0bf893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-05T07:32:23Z",
+      "side": 1,
+      "message": "Note, this revert fixes a flake that showed up on our bots here:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20TSAN/49505/overview\n\nFixed according to bisect:\nhttps://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_flako/b8768095702222134977/overview",
+      "revId": "add543518af59e16d3ca8ab0b57135ab960d8072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
