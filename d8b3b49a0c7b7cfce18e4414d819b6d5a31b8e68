@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea32749f_2852f8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-05T08:20:52Z",
+      "side": 1,
+      "message": "PTAL. This CL looks pretty long, but all it does is moving code around and renaming a class.",
+      "revId": "d8b3b49a0c7b7cfce18e4414d819b6d5a31b8e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
