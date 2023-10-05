@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dd34ab_5e3591d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-05T11:47:46Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "bd6b8bc7df477f07dd8d8d531180c78330a9d57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc35aeaa_be35f3e3",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-05T11:47:46Z",
+      "side": 1,
+      "message": "FYI: I will make this available to fuzzers in a follow-up.",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 15
+      },
+      "revId": "bd6b8bc7df477f07dd8d8d531180c78330a9d57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
