@@ -16,6 +16,23 @@
       "message": "This is relatively general bitselect optimization: when mask is from a \u0027compare\u0027 operation it can be lowered to a single `blend` instruction. It is found in gcc-loops benchmark, but can go well beyond that. For reference, it covers this style of C/C++ input that clang/emscripten would take and its variations:\n\n```\nfor (int i \u003d 0; i \u003c N; ++i)\n  x[i] \u003d a[i] \u003c b[i] ? c[i] : d[i];\n```\n\nThe variations are patterns when one or more of a[i], b[i], c[i], d[i] is replaced by a constant.\n\nI am not proud of the big switch statement, also the order of checks in the VisitS128Select can be different to do zero checks first.",
       "revId": "5161b1b4fd3d9435b906190d40c2f2496cfedaf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8001b18_9e1e7451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552832
+      },
+      "writtenOn": "2023-10-05T16:19:36Z",
+      "side": 1,
+      "message": "Quick ping, also adding Thibaud per Fanchen\u0027s suggestion",
+      "revId": "5161b1b4fd3d9435b906190d40c2f2496cfedaf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
