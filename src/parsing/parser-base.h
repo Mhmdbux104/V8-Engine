@@ -5239,6 +5239,7 @@ ParserBase<Impl>::ParseStatementListItem() {
   //
   // LexicalDeclaration[In, Yield] :
   //   LetOrConst BindingList[?In, ?Yield] ;
+  //   UsingDeclaration[?In, ?Yield];
 
   switch (peek()) {
     case Token::FUNCTION:
@@ -5254,6 +5255,8 @@ ParserBase<Impl>::ParseStatementListItem() {
         return ParseVariableStatement(kStatementListItem, nullptr);
       }
       break;
+    case Token::USING:
+      // Still do not know what should I return here.
     case Token::ASYNC:
       if (PeekAhead() == Token::FUNCTION &&
           !scanner()->HasLineTerminatorAfterNext()) {

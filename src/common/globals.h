@@ -1694,11 +1694,14 @@ constexpr double kMinSafeInteger = -kMaxSafeInteger;
 constexpr double kMaxUInt32Double = double{kMaxUInt32};
 
 // The order of this enum has to be kept in sync with the predicates below.
+// What predicates?
 enum class VariableMode : uint8_t {
   // User declared variables:
   kLet,  // declared via 'let' declarations (first lexical)
 
   kConst,  // declared via 'const' declarations (last lexical)
+
+  kUsing,  // declared via 'using' declaration for explicit memory management
 
   kVar,  // declared via 'var', and 'function' declarations
 
@@ -1766,6 +1769,8 @@ inline const char* VariableMode2String(VariableMode mode) {
       return "DYNAMIC_LOCAL";
     case VariableMode::kTemporary:
       return "TEMPORARY";
+    case VariableMode::kUsing:
+      return "USING";
   }
   UNREACHABLE();
 }
@@ -1811,6 +1816,10 @@ inline bool IsSerializableVariableMode(VariableMode mode) {
 inline bool IsConstVariableMode(VariableMode mode) {
   return mode == VariableMode::kConst ||
          IsPrivateMethodOrAccessorVariableMode(mode);
+}
+
+inline bool IsUsingVariableMode(VariableMode mode) {
+  return;  // Still don't know what to return here.
 }
 
 inline bool IsLexicalVariableMode(VariableMode mode) {

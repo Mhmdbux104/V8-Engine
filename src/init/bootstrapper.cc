@@ -2813,6 +2813,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                  Context::WASM_RUNTIME_ERROR_FUNCTION_INDEX);
   }
 
+  {  // -- S u p p r e s s e d E r r o r
+  }
+
   // Initialize the embedder data slot.
   // TODO(ishell): microtask queue pointer will be moved from native context
   // to the embedder data array so we don't need an empty embedder data array.
@@ -2910,6 +2913,112 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallConstant(isolate_, math, "SQRT2",
                     factory->NewNumber(std::sqrt(2.0)));
     InstallToStringTag(isolate_, math, "Math");
+  }
+
+  {  // -- D i s p o s a b l e S t a c k
+    Handle<JSFunction> disposable_stack_fun = CreateFunction(
+        isolate_, factory->InternalizeUtf8String("DisposableStack"),
+        JS_DISPOSABLE_STACK_TYPE, JSDisposableStack::kHeaderSize, 0,
+        factory->the_hole_value(), Builtin::kDisposableStackBaseConstructor);
+    typed_array_fun->shared()->set_native(false);
+    typed_array_fun->shared()->set_length(0);
+    InstallSpeciesGetter(isolate_, disposable_stack_fun);
+    native_context()->set_disposable_stack_fun(*disposable_stack_fun);
+
+    // What are values here? like JS_DISPOSABLE_STACK_TYPE
+
+    // SimpleInstallFunction(isolate_, typed_array_fun, "of",
+    //                       Builtin::kTypedArrayOf, 0, false);
+    // SimpleInstallFunction(isolate_, typed_array_fun, "from",
+    //                       Builtin::kTypedArrayFrom, 1, false);
+
+    // // Setup %TypedArrayPrototype%.
+    // Handle<JSObject> prototype(
+    //     JSObject::cast(typed_array_fun->instance_prototype()), isolate());
+    // native_context()->set_typed_array_prototype(*prototype);
+
+    // // Install the "buffer", "byteOffset", "byteLength", "length"
+    // // and @@toStringTag getters on the {prototype}.
+    // SimpleInstallGetter(isolate_, prototype, factory->buffer_string(),
+    //                     Builtin::kTypedArrayPrototypeBuffer, false);
+    // SimpleInstallGetter(isolate_, prototype, factory->byte_length_string(),
+    //                     Builtin::kTypedArrayPrototypeByteLength, true);
+    // SimpleInstallGetter(isolate_, prototype, factory->byte_offset_string(),
+    //                     Builtin::kTypedArrayPrototypeByteOffset, true);
+    // SimpleInstallGetter(isolate_, prototype, factory->length_string(),
+    //                     Builtin::kTypedArrayPrototypeLength, true);
+    // SimpleInstallGetter(isolate_, prototype, factory->to_string_tag_symbol(),
+    //                     Builtin::kTypedArrayPrototypeToStringTag, true);
+
+    // // Install "keys", "values" and "entries" methods on the {prototype}.
+    // InstallFunctionWithBuiltinId(isolate_, prototype, "entries",
+    //                              Builtin::kTypedArrayPrototypeEntries, 0,
+    //                              true);
+
+    // InstallFunctionWithBuiltinId(isolate_, prototype, "keys",
+    //                              Builtin::kTypedArrayPrototypeKeys, 0, true);
+
+    // Handle<JSFunction> values = InstallFunctionWithBuiltinId(
+    //     isolate_, prototype, "values", Builtin::kTypedArrayPrototypeValues,
+    //     0, true);
+    // JSObject::AddProperty(isolate_, prototype, factory->iterator_symbol(),
+    //                       values, DONT_ENUM);
+
+    // // TODO(caitp): alphasort accessors/methods
+    // SimpleInstallFunction(isolate_, prototype, "at",
+    //                       Builtin::kTypedArrayPrototypeAt, 1, true);
+    // SimpleInstallFunction(isolate_, prototype, "copyWithin",
+    //                       Builtin::kTypedArrayPrototypeCopyWithin, 2, false);
+    // SimpleInstallFunction(isolate_, prototype, "every",
+    //                       Builtin::kTypedArrayPrototypeEvery, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "fill",
+    //                       Builtin::kTypedArrayPrototypeFill, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "filter",
+    //                       Builtin::kTypedArrayPrototypeFilter, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "find",
+    //                       Builtin::kTypedArrayPrototypeFind, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "findIndex",
+    //                       Builtin::kTypedArrayPrototypeFindIndex, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "findLast",
+    //                       Builtin::kTypedArrayPrototypeFindLast, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "findLastIndex",
+    //                       Builtin::kTypedArrayPrototypeFindLastIndex, 1,
+    //                       false);
+    // SimpleInstallFunction(isolate_, prototype, "forEach",
+    //                       Builtin::kTypedArrayPrototypeForEach, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "includes",
+    //                       Builtin::kTypedArrayPrototypeIncludes, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "indexOf",
+    //                       Builtin::kTypedArrayPrototypeIndexOf, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "join",
+    //                       Builtin::kTypedArrayPrototypeJoin, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "lastIndexOf",
+    //                       Builtin::kTypedArrayPrototypeLastIndexOf, 1,
+    //                       false);
+    // SimpleInstallFunction(isolate_, prototype, "map",
+    //                       Builtin::kTypedArrayPrototypeMap, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "reverse",
+    //                       Builtin::kTypedArrayPrototypeReverse, 0, false);
+    // SimpleInstallFunction(isolate_, prototype, "reduce",
+    //                       Builtin::kTypedArrayPrototypeReduce, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "reduceRight",
+    //                       Builtin::kTypedArrayPrototypeReduceRight, 1,
+    //                       false);
+    // SimpleInstallFunction(isolate_, prototype, "set",
+    //                       Builtin::kTypedArrayPrototypeSet, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "slice",
+    //                       Builtin::kTypedArrayPrototypeSlice, 2, false);
+    // SimpleInstallFunction(isolate_, prototype, "some",
+    //                       Builtin::kTypedArrayPrototypeSome, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "sort",
+    //                       Builtin::kTypedArrayPrototypeSort, 1, false);
+    // SimpleInstallFunction(isolate_, prototype, "subarray",
+    //                       Builtin::kTypedArrayPrototypeSubArray, 2, false);
+    // SimpleInstallFunction(isolate_, prototype, "toLocaleString",
+    //                       Builtin::kTypedArrayPrototypeToLocaleString, 0,
+    //                       false);
+    // JSObject::AddProperty(isolate_, prototype, factory->toString_string(),
+    //                       array_prototype_to_string_fun, DONT_ENUM);
   }
 
 #ifdef V8_INTL_SUPPORT
