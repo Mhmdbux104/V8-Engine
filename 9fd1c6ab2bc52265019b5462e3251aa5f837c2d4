@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8d57dd_c0ec9339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-05T15:14:50Z",
+      "side": 1,
+      "message": "Still looks good, but don\u0027t have OWNER permissions, let\u0027s wait for Leszek for that",
+      "revId": "9fd1c6ab2bc52265019b5462e3251aa5f837c2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
