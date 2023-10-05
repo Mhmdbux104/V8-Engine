@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e04023_79d297c3",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-05T15:28:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2dd66672_e4693941",
+      "range": {
+        "startLine": 2994,
+        "startChar": 12,
+        "endLine": 2994,
+        "endChar": 33
+      },
+      "revId": "c6ce70d1628f09872e7648b168391057d962c04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1b9137e_f6432f2c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-05T11:04:11Z",
       "side": 1,
       "message": "The implementation was moved from the graph builder and was kept unchanged.",
+      "range": {
+        "startLine": 287,
+        "startChar": 17,
+        "endLine": 287,
+        "endChar": 28
+      },
+      "revId": "c6ce70d1628f09872e7648b168391057d962c04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647afd85_befe7572",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-05T15:28:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e1b9137e_f6432f2c",
       "range": {
         "startLine": 287,
         "startChar": 17,

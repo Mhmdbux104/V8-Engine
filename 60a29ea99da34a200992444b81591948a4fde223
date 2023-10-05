@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "116e0fc9_d82a7d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-05T15:28:48Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "60a29ea99da34a200992444b81591948a4fde223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "085c884a_ad70cda6",
         "filename": "test/mjsunit/wasm/gc-optimizations.js",
         "patchSetId": 2
