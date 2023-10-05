@@ -2813,6 +2813,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                  Context::WASM_RUNTIME_ERROR_FUNCTION_INDEX);
   }
 
+  // -- S u p p r e s s e d E r r o r
+  InstallError(isolate_, global, factory->SuppressedError_string(),
+               Context::SUPPRESSED_ERROR_FUNCTION_INDEX,
+               Builtin::kSuppressedErrorConstructor, 2);
+
   // Initialize the embedder data slot.
   // TODO(ishell): microtask queue pointer will be moved from native context
   // to the embedder data array so we don't need an empty embedder data array.
@@ -2910,6 +2915,48 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallConstant(isolate_, math, "SQRT2",
                     factory->NewNumber(std::sqrt(2.0)));
     InstallToStringTag(isolate_, math, "Math");
+  }
+
+  {  // -- D i s p o s a b l e S t a c k
+    Handle<JSFunction> disposable_stack_fun = CreateFunction(
+        isolate_, factory->InternalizeUtf8String("DisposableStack"),
+        JS_DISPOSABLE_STACK_TYPE, JSDisposableStack::kHeaderSize, 0,
+        factory->the_hole_value(), Builtin::kDisposableStackBaseConstructor);
+    typed_array_fun->shared()->set_native(false);
+    typed_array_fun->shared()->set_length(0);
+    InstallSpeciesGetter(isolate_, disposable_stack_fun);
+    native_context()->set_disposable_stack_fun(*disposable_stack_fun);
+
+    // SimpleInstallFunction(isolate_, typed_array_fun, "of",
+    //                       Builtin::kTypedArrayOf, 0, false);
+
+    // // Setup %DisposableStackPrototype%.
+    // Handle<JSObject> prototype(
+    //     JSObject::cast(typed_array_fun->instance_prototype()), isolate());
+    // native_context()->set_typed_array_prototype(*prototype);
+
+    // // Install the "buffer", "byteOffset", "byteLength", "length"
+    // // and @@toStringTag getters on the {prototype}.
+    // SimpleInstallGetter(isolate_, prototype, factory->buffer_string(),
+    //                     Builtin::kTypedArrayPrototypeBuffer, false);
+
+    // // Install "keys", "values" and "entries" methods on the {prototype}.
+    // InstallFunctionWithBuiltinId(isolate_, prototype, "entries",
+    //                              Builtin::kTypedArrayPrototypeEntries, 0,
+    //                              true);
+
+    // InstallFunctionWithBuiltinId(isolate_, prototype, "keys",
+    //                              Builtin::kTypedArrayPrototypeKeys, 0, true);
+
+    // Handle<JSFunction> values = InstallFunctionWithBuiltinId(
+    //     isolate_, prototype, "values", Builtin::kTypedArrayPrototypeValues,
+    //     0, true);
+    // JSObject::AddProperty(isolate_, prototype, factory->iterator_symbol(),
+    //                       values, DONT_ENUM);
+
+    // // TODO(caitp): alphasort accessors/methods
+    // SimpleInstallFunction(isolate_, prototype, "at",
+    //                       Builtin::kTypedArrayPrototypeAt, 1, true);
   }
 
 #ifdef V8_INTL_SUPPORT
