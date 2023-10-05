@@ -16,6 +16,29 @@
       "message": "PTAL :)",
       "revId": "fdce75ec1468abc32d30233e9d64601308f9e5ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb119e73_0471ac2d",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-05T06:34:58Z",
+      "side": 1,
+      "message": "nit: `b`",
+      "range": {
+        "startLine": 373,
+        "startChar": 53,
+        "endLine": 373,
+        "endChar": 54
+      },
+      "revId": "fdce75ec1468abc32d30233e9d64601308f9e5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
