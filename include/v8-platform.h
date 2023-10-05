@@ -729,6 +729,15 @@ class VirtualAddressSpace {
   size_t size() const { return size_; }
 
   /**
+   * Whether the |address| is inside the address space managed by this instance.
+   *
+   * \returns true if it is inside the address space, false if not.
+   */
+  bool contains(Address address) const {
+    return (address >= base()) && (address < base() + size());
+  }
+
+  /**
    * The maximum page permissions that pages allocated inside this space can
    * obtain.
    *
