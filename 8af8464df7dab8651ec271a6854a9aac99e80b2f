@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "034e51d1_a8df44fe",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-05T17:57:52Z",
+      "side": 1,
+      "message": "I tried a more generic way, compare patchsets 3 and 4. \n\nThe problem is that I don\u0027t know how to access the parameters the builtin was called with in `void StubFrame::Summarize()` frames.cc to pass it to the builtin `NameForStackTrace()`.",
+      "parentUuid": "252450fd_8aa74985",
+      "range": {
+        "startLine": 1107,
+        "startChar": 8,
+        "endLine": 1107,
+        "endChar": 42
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8ffb25_4b9ebb0b",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
