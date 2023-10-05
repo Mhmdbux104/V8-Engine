@@ -18,16 +18,38 @@ class Heap;
 
 HeapAllocator::HeapAllocator(Heap* heap) : heap_(heap) {}
 
-void HeapAllocator::Setup() {
+void HeapAllocator::Setup(LinearAllocationArea& new_allocation_info,
+                          LinearAllocationArea& old_allocation_info) {
   for (int i = FIRST_SPACE; i <= LAST_SPACE; ++i) {
     spaces_[i] = heap_->space(i);
   }
 
+  if (heap_->new_space()) {
+    if (v8_flags.minor_ms) {
+      new_space_allocator_ = heap_->new_space()->CreateMainAllocator(
+          MainAllocator::AllocatorPolicyKind::kPagedNewSpace,
+          CompactionSpaceKind::kNone, MainAllocator::SupportsExtendingLAB::kYes,
+          new_allocation_info);
+    } else {
+      new_space_allocator_ = heap_->new_space()->CreateMainAllocator(
+          MainAllocator::AllocatorPolicyKind::kSemiSpaceNewSpace,
+          CompactionSpaceKind::kNone, MainAllocator::SupportsExtendingLAB::kNo,
+          new_allocation_info);
+    }
+  }
+
   new_space_allocator_ =
       heap_->new_space() ? heap_->new_space()->main_allocator() : nullptr;
-  old_space_allocator_ = heap_->old_space()->main_allocator();
-  trusted_space_allocator_ = heap_->trusted_space()->main_allocator();
-  code_space_allocator_ = heap_->code_space()->main_allocator();
+  old_space_allocator_ = heap_->old_space()->CreateMainAllocator(
+      MainAllocator::AllocatorPolicyKind::kPagedSpace,
+      CompactionSpaceKind::kNone, MainAllocator::SupportsExtendingLAB::kNo,
+      old_allocation_info);
+  trusted_space_allocator_ = heap_->trusted_space()->CreateMainAllocator(
+      MainAllocator::AllocatorPolicyKind::kPagedSpace,
+      CompactionSpaceKind::kNone, MainAllocator::SupportsExtendingLAB::kNo);
+  code_space_allocator_ = heap_->code_space()->CreateMainAllocator(
+      MainAllocator::AllocatorPolicyKind::kPagedSpace,
+      CompactionSpaceKind::kNone, MainAllocator::SupportsExtendingLAB::kNo);
 
   shared_old_allocator_ = heap_->shared_space_allocator_.get();
   shared_lo_space_ = heap_->shared_lo_allocation_space();

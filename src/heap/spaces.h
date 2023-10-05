@@ -279,28 +279,23 @@ class LocalAllocationBuffer {
 
 class V8_EXPORT_PRIVATE SpaceWithLinearArea : public Space {
  public:
-  // Creates this space with a new MainAllocator instance.
-  SpaceWithLinearArea(
-      Heap* heap, AllocationSpace id, std::unique_ptr<FreeList> free_list,
+  // Creates this space and uses the existing `allocator`. It doesn't create a
+  // new MainAllocator instance.
+  SpaceWithLinearArea(Heap* heap, AllocationSpace id,
+                      std::unique_ptr<FreeList> free_list);
+
+  void SetMainAllocator(MainAllocator* allocator);
+
+  MainAllocator* CreateMainAllocator(
       MainAllocator::AllocatorPolicyKind allocator_policy,
       CompactionSpaceKind compaction_space_kind,
       MainAllocator::SupportsExtendingLAB supports_extending_lab);
 
-  // Creates this space with a new MainAllocator instance and passes
-  // `allocation_info` to its constructor.
-  SpaceWithLinearArea(
-      Heap* heap, AllocationSpace id, std::unique_ptr<FreeList> free_list,
+  MainAllocator* CreateMainAllocator(
       MainAllocator::AllocatorPolicyKind allocator_policy,
       CompactionSpaceKind compaction_space_kind,
       MainAllocator::SupportsExtendingLAB supports_extending_lab,
       LinearAllocationArea& allocation_info);
-
-  // Creates this space and uses the existing `allocator`. It doesn't create a
-  // new MainAllocator instance.
-  SpaceWithLinearArea(Heap* heap, AllocationSpace id,
-                      std::unique_ptr<FreeList> free_list,
-                      CompactionSpaceKind compaction_space_kind,
-                      MainAllocator* allocator);
 
   MainAllocator* main_allocator() { return allocator_; }
 
@@ -310,7 +305,7 @@ class V8_EXPORT_PRIVATE SpaceWithLinearArea : public Space {
 
  protected:
   // TODO(chromium:1480975): Move the LAB out of the space.
-  MainAllocator* allocator_;
+  MainAllocator* allocator_ = nullptr;
   base::Optional<MainAllocator> owned_allocator_;
 
   friend class MainAllocator;

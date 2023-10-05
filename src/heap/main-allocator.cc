@@ -373,6 +373,11 @@ int MainAllocator::ObjectAlignment() const {
 
 AllocationSpace MainAllocator::identity() const { return space_->identity(); }
 
+void MainAllocator::AttachToSpace() {
+  DCHECK_EQ(space_->main_allocator(), this);
+  allocator_policy_->AttachToSpace();
+}
+
 // static
 AllocatorPolicy* MainAllocator::CreateAllocatorPolicy(
     MainAllocator::AllocatorPolicyKind policy, SpaceWithLinearArea* space,
@@ -410,6 +415,10 @@ void SemiSpaceNewSpaceAllocatorPolicy::UpdateInlineAllocationLimit() {
   space_->UpdateInlineAllocationLimit();
 }
 
+void SemiSpaceNewSpaceAllocatorPolicy::AttachToSpace() {
+  space_->UpdateLinearAllocationArea();
+}
+
 bool PagedNewSpaceAllocatorPolicy::EnsureAllocation(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin,
     int* out_max_aligned_size) {
@@ -423,6 +432,10 @@ void PagedNewSpaceAllocatorPolicy::FreeLinearAllocationArea() {
 
 void PagedNewSpaceAllocatorPolicy::UpdateInlineAllocationLimit() {
   space_->UpdateInlineAllocationLimit();
+}
+
+void PagedNewSpaceAllocatorPolicy::AttachToSpace() {
+  space_->paged_space()->SetMainAllocator(allocator_);
 }
 
 bool PagedSpaceAllocatorPolicy::EnsureAllocation(int size_in_bytes,

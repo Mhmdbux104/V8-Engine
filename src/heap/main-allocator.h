@@ -38,8 +38,9 @@ class AllocatorPolicy {
                                 int* out_max_aligned_size) = 0;
   virtual void FreeLinearAllocationArea() = 0;
   virtual void UpdateInlineAllocationLimit() = 0;
+  virtual void AttachToSpace() = 0;
 
- private:
+ protected:
   MainAllocator* allocator_;
 };
 
@@ -54,6 +55,7 @@ class SemiSpaceNewSpaceAllocatorPolicy final : public AllocatorPolicy {
                         int* out_max_aligned_size) final;
   void FreeLinearAllocationArea() final;
   void UpdateInlineAllocationLimit() final;
+  void AttachToSpace() final;
 
  private:
   SemiSpaceNewSpace* const space_;
@@ -70,6 +72,7 @@ class PagedNewSpaceAllocatorPolicy final : public AllocatorPolicy {
                         int* out_max_aligned_size) final;
   void FreeLinearAllocationArea() final;
   void UpdateInlineAllocationLimit() final;
+  void AttachToSpace() final;
 
  private:
   PagedNewSpace* const space_;
@@ -86,6 +89,7 @@ class PagedSpaceAllocatorPolicy final : public AllocatorPolicy {
                         int* out_max_aligned_size) final;
   void FreeLinearAllocationArea() final;
   void UpdateInlineAllocationLimit() final;
+  void AttachToSpace() final {}
 
  private:
   PagedSpace* const space_;
@@ -235,6 +239,8 @@ class MainAllocator {
   bool supports_extending_lab() const {
     return supports_extending_lab_ == SupportsExtendingLAB::kYes;
   }
+
+  void AttachToSpace();
 
  private:
   // Allocates an object from the linear allocation area. Assumes that the
