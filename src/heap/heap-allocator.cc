@@ -170,6 +170,15 @@ void HeapAllocator::UnmarkLinearAllocationArea() {
   }
 }
 
+void HeapAllocator::FreeLinearAllocationArea() {
+  if (new_space_allocator_) {
+    new_space_allocator_->FreeLinearAllocationArea();
+  }
+  old_space_allocator_->FreeLinearAllocationArea();
+  trusted_space_allocator_->FreeLinearAllocationArea();
+  code_space_allocator_->FreeLinearAllocationArea();
+}
+
 void HeapAllocator::AddAllocationObserver(
     AllocationObserver* observer, AllocationObserver* new_space_observer) {
   if (new_space_allocator_) {
