@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "36784b7b_05c30216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "typo: functions",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9a2c3bec_145de401",
@@ -14,6 +37,142 @@
       "writtenOn": "2023-10-05T09:33:22Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec460e71_77885604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "Mostly clarification questions, but also one potential correctness issue.",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d26c17_a9a2f30d",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4485,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "If there are 4 `kI64` arguments to pass, wouldn\u0027t this successfully pass the `DCHECK` above but then have an out of bounds access of `kArgRegs` since it increments `next_arg_reg` twice per `arg`?\n\nIf yes, then we should at least add a `CHECK_LT(next_arg_reg, kArgRegs + arraysize(kArgRegs))` in the beginning of the loop body to catch that case. If I understand the arm32 calling convention correctly, proper support for 4 `kI64` args would mean passing the first 2 in `arg_reg_1` to `arg_reg_4` as pairs and the remaining ones on the stack, right?",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ac1405_aaa9fd6e",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4798,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "Is there an easier way of getting a single GP scratch register from the `LiftoffAssembler`? IIUC, we build `arg_regs` just for that (and `usable_regs`, but that\u0027s only an O(1) operation).",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63cba2c7_ea722896",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "Could you add a `DCHECK` before this line to ensure that `arg_offset` doesn\u0027t go out of bounds, i.e., is less than `num_args * kSystemPointerSize`?",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5bb5e2_2a69f6ac",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4832,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "I feel this is going to be a duh moment on my part, but I\u0027ll ask anyway: Why can\u0027t we `mov` into `dst` directly?",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007b1ae9_77c31a30",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "This might be a bit confusing, since `num_args` is not the number of arguments of the function, but the number of slots allocated on the stack to pass the arguments, which might be larger. WDYT about renaming `num_args` to `num_stack_slots` instead?",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fadd338_628e579c",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "Are there any tests for this new kind of C call? Or do we only rely on integration testing for such fundamental things?",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1880b0_6669ad01",
+        "filename": "src/wasm/baseline/loong64/liftoff-assembler-loong64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T17:18:09Z",
+      "side": 1,
+      "message": "Just to double check: The `CallC` variant for `loong64`, `mips64`, `ppc`, `riscv32/64`, and `s390` will be added by external contributors? It will fail to build for those platforms until then, since there is no definition and `CallC` is already used in the platform-independent `EmitBitRotationCCall`, correct?",
       "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
