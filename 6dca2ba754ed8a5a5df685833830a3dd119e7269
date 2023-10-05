@@ -33,6 +33,91 @@
       "message": "futex emulation lgtm",
       "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f35bf8_f5308f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T14:41:59Z",
+      "side": 1,
+      "message": "LGTM with minor questions (Such that I get to know the code better).",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1b4664_c7abdb15",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T14:41:59Z",
+      "side": 1,
+      "message": "None of us three owns this file. (Even though it LGTM.)",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deea453a_dd46b215",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5155,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T14:41:59Z",
+      "side": 1,
+      "message": "Just to double check: This is in bounds because of `enforce_bounds_check`/`CheckBoundsAndAlignment` above, right? And is there a particular reason why not to use `effective_offset` as in the old code/wait case? I.e., would `gasm_-\u003eIntAdd(MemStart(memory-\u003eindex), effective_offset)` work as well?",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded50a9f_566c3555",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T14:41:59Z",
+      "side": 1,
+      "message": "Could you add a comment with the rationale/difference of the overload, something like\n```\nOverload for directly `Wake`ing from WebAssembly (via `atomic.notify`) with a C call.\n```",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbf50d2_af925be4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5194,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-10-05T14:41:59Z",
+      "side": 1,
+      "message": "Not sure I understand this comment: Are you saying the register which holds `num_waiters_to_wake` is afterwards no longer pinned? That doesn\u0027t really make sense though, so I am unsure. Is the exclamation mark because this is unusual or unexpected and the reader should take note? Maybe expand the comment a bit.",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
