@@ -85,81 +85,24 @@ TEST_F(SimulatorTrapHandlerTest, ProbeMemoryFailWhileInWasm) {
 }
 
 TEST_F(SimulatorTrapHandlerTest, ProbeMemoryWithTrapHandled) {
-  constexpr uintptr_t kFakeLandingPad = 19;
+  EmbeddedData embedded_data = EmbeddedData::FromBlob();
+  uintptr_t landing_pad =
+      embedded_data.InstructionStartOf(Builtin::kWasmTrapHandlerLandingPad);
 
   constexpr bool kUseDefaultHandler = true;
   CHECK(v8::V8::EnableWebAssemblyTrapHandler(kUseDefaultHandler));
 
-  ProtectedInstructionData fake_protected_instruction{kFakePc, kFakeLandingPad};
+  ProtectedInstructionData fake_protected_instruction{kFakePc};
   int handler_data_index =
       RegisterHandlerData(0, 128, 1, &fake_protected_instruction);
 
   SetThreadInWasm();
-  EXPECT_EQ(kFakeLandingPad, ProbeMemory(InaccessibleMemoryPtr(), kFakePc));
+  EXPECT_EQ(landing_pad, ProbeMemory(InaccessibleMemoryPtr(), kFakePc));
 
   // Reset everything.
   ResetThreadInWasm();
   ReleaseHandlerData(handler_data_index);
   RemoveTrapHandler();
-}
-
-TEST_F(SimulatorTrapHandlerTest, ProbeMemoryWithLandingPad) {
-  EXPECT_EQ(0u, GetRecoveredTrapCount());
-
-  // Test that the trap handler can recover a memory access violation in
-  // wasm code (we fake the wasm code and the access violation).
-  std::unique_ptr<TestingAssemblerBuffer> buffer = AllocateAssemblerBuffer();
-
-#ifdef V8_TARGET_ARCH_ARM64
-  constexpr Register scratch = x0;
-  MacroAssembler masm(nullptr, AssemblerOptions{}, CodeObjectRequired::kNo,
-                      buffer->CreateView());
-  // Generate an illegal memory access.
-  masm.Mov(scratch, InaccessibleMemoryPtr());
-  uint32_t crash_offset = masm.pc_offset();
-  masm.Str(scratch, MemOperand(scratch, 0));  // load from inaccessible memory.
-  uint32_t recovery_offset = masm.pc_offset();
-  // Return.
-  masm.Ret();
-#elif V8_TARGET_ARCH_LOONG64
-  constexpr Register scratch = a0;
-  MacroAssembler masm(nullptr, AssemblerOptions{}, CodeObjectRequired::kNo,
-                      buffer->CreateView());
-  // Generate an illegal memory access.
-  masm.li(scratch, static_cast<int64_t>(InaccessibleMemoryPtr()));
-  uint32_t crash_offset = masm.pc_offset();
-  masm.St_d(scratch, MemOperand(scratch, 0));  // load from inaccessible memory.
-  uint32_t recovery_offset = masm.pc_offset();
-  // Return.
-  masm.Ret();
-#else
-#error Unsupported platform
-#endif
-
-  CodeDesc desc;
-  masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
-
-  constexpr bool kUseDefaultHandler = true;
-  CHECK(v8::V8::EnableWebAssemblyTrapHandler(kUseDefaultHandler));
-
-  ProtectedInstructionData protected_instruction{crash_offset, recovery_offset};
-  int handler_data_index =
-      RegisterHandlerData(reinterpret_cast<Address>(desc.buffer),
-                          desc.instr_size, 1, &protected_instruction);
-
-  // Now execute the code.
-  buffer->MakeExecutable();
-  GeneratedCode<void> code = GeneratedCode<void>::FromAddress(
-      i_isolate(), reinterpret_cast<Address>(desc.buffer));
-
-  SetThreadInWasm();
-  code.Call();
-  ResetThreadInWasm();
-
-  ReleaseHandlerData(handler_data_index);
-  RemoveTrapHandler();
-
-  EXPECT_EQ(1u, GetRecoveredTrapCount());
 }
 
 }  // namespace trap_handler
