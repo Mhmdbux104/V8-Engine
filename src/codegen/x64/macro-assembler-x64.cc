@@ -910,8 +910,7 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f,
   // smarter.
   Move(rax, num_arguments);
   LoadAddress(rbx, ExternalReference::Create(f));
-  bool switch_to_central =
-      Runtime::SwitchToTheCentralStackForTarget(f->function_id);
+  bool switch_to_central = this->options().is_wasm;
   Handle<Code> code = CodeFactory::CEntry(
       isolate(), f->result_size, ArgvMode::kStack, false, switch_to_central);
   Call(code, RelocInfo::CODE_TARGET);
@@ -928,6 +927,7 @@ void MacroAssembler::TailCallRuntime(Runtime::FunctionId fid) {
   //  -- rax                    : number of  arguments
   // -----------------------------------
   ASM_CODE_COMMENT(this);
+  DCHECK(!this->options().is_wasm);
   const Runtime::Function* function = Runtime::FunctionForId(fid);
   DCHECK_EQ(1, function->result_size);
   if (function->nargs >= 0) {
