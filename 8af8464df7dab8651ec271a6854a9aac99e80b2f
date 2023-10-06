@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cce0740_b301b5db",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-06T10:02:12Z",
+      "side": 1,
+      "message": "Makes sense, thank you!\nThis generalisation is undone for now, will do it later as a follow-up.",
+      "parentUuid": "1218a96c_33fc0541",
+      "range": {
+        "startLine": 1107,
+        "startChar": 8,
+        "endLine": 1107,
+        "endChar": 42
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8ffb25_4b9ebb0b",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
@@ -119,6 +143,30 @@
       "writtenOn": "2023-10-05T08:57:56Z",
       "side": 1,
       "message": "If we only need it in the cc file, please move it to an anonymous namespace.",
+      "range": {
+        "startLine": 896,
+        "startChar": 13,
+        "endLine": 896,
+        "endChar": 23
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f34debd_5fa45e5e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-06T10:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8ffb25_4b9ebb0b",
       "range": {
         "startLine": 896,
         "startChar": 13,
@@ -178,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "589a19ef_3d9d7aa9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-06T10:02:12Z",
+      "side": 1,
+      "message": "Left it as is so far. I will change it to `Operation`s when I added all the cases.",
+      "parentUuid": "6295b11f_81123d21",
+      "range": {
+        "startLine": 898,
+        "startChar": 7,
+        "endLine": 898,
+        "endChar": 24
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b11c53e_a6a7797a",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
@@ -189,6 +261,30 @@
       "writtenOn": "2023-10-05T08:57:56Z",
       "side": 1,
       "message": "Could this be:\n```\nIF_NOT (__ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE)) {\n  switch (op_type) {\n    // ...\n  }\n  __ Unreachable();\n} END_IF\n```\n(Also for the checks below.)",
+      "range": {
+        "startLine": 900,
+        "startChar": 4,
+        "endLine": 918,
+        "endChar": 30
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a7aeb9_9b3b7466",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-06T10:02:12Z",
+      "side": 1,
+      "message": "Cool, thank you!",
+      "parentUuid": "5b11c53e_a6a7797a",
       "range": {
         "startLine": 900,
         "startChar": 4,
@@ -212,6 +308,30 @@
       "writtenOn": "2023-10-05T08:57:56Z",
       "side": 1,
       "message": "Let\u0027s add a test with offset 7 (i.e. offset in bounds) and offset 9 (offset without element size already out of bounds) for good measure.",
+      "range": {
+        "startLine": 150,
+        "startChar": 45,
+        "endLine": 150,
+        "endChar": 56
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f6de66_5c201fb4",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-06T10:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4dc5c68_87fa6e32",
       "range": {
         "startLine": 150,
         "startChar": 45,
