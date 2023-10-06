@@ -172,6 +172,9 @@ extern enum ContextSlot extends intptr constexpr 'Context::Field' {
 
   WRAPPED_FUNCTION_MAP_INDEX: Slot<NativeContext, Map>,
 
+  // TODO: allow duplicate enum values
+  CONST_TRACKING_LET_SIDE_DATA_INDEX: Slot<Context, FixedArray>,
+
   MIN_CONTEXT_SLOTS,
   ...
 }
@@ -191,19 +194,80 @@ macro LoadContextElement(c: Context, i: constexpr int32): Object {
   return c.elements[i];
 }
 
+// FIXME: these macros
+// FIXME: do these need to be transitioning? I guess not?
 @export
-macro StoreContextElement(c: Context, i: intptr, o: Object): void {
+transitioning macro StoreContextElement(
+    c: Context, i: intptr, o: Object): void {
+  // FIXME: flag
+  UpdateConstTrackingLetSideData(c, i, c.elements[i], o);
   c.elements[i] = o;
 }
+// FIXME: make sure loading from the current context gets optimized too
 
 @export
 macro StoreContextElement(c: Context, i: Smi, o: Object): void {
+  // FIXME: update the side data here too
+  Print('StoreContextElement 2');
+  Print(i);
+  Print(o);
+  const oldValue = c.elements[i];
+  Print(oldValue);
+
   c.elements[i] = o;
 }
 
 @export
 macro StoreContextElement(c: Context, i: constexpr int32, o: Object): void {
+  // FIXME: update the side data here too
+  Print('StoreContextElement 3');
+  // Print(i);
+  Print(o);
+  const oldValue = c.elements[i];
+  Print(oldValue);
+
   c.elements[i] = o;
+}
+
+namespace runtime {
+extern transitioning runtime InvalidateDependentCode(Context, Object): JSAny;
+}  // namespace runtime
+
+transitioning macro UpdateConstTrackingLetSideData(
+    c: Context, i: intptr, oldValue: Object, newValue: Object): void {
+  // FIXME: less hacky index computation - what is available here?
+  const index = i - (ContextSlot::MIN_CONTEXT_SLOTS + 1);
+  const sideData: FixedArray = *ContextSlot(
+      c, ContextSlot::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+  Print(sideData);  // FIXME
+
+  // FIXME: do we get load handlers when loading stuff from the same ctxt?
+  // Maybe we should?
+
+  if (oldValue == TheHole) {
+    // Setting the initial value
+    dcheck(sideData.objects[index] == Undefined);
+    sideData.objects[index] = SmiTag(0);  // FIXME: less magic constant
+    return;
+  }
+  if (TaggedEqual(oldValue, newValue)) {
+    return;
+  }
+  // From now on, we know the value is no longer const. If there's a
+  // DependentCode, invalidate it.
+  const data = sideData.objects[index];
+  typeswitch (data) {
+    case (_s: Smi): {
+      // No actions needed; updating will be done below.
+    }
+    case (d: Object): {
+      // FIXME: how to invalidate?
+      const dependentCode = UnsafeCast<DependentCode>(d);
+      Print(dependentCode);
+      runtime::InvalidateDependentCode(c, d);
+    }
+  }
+  sideData.objects[index] = SmiTag(1);  // FIXME: less magic constant
 }
 
 // A dummy used instead of a context constant for runtime calls that don't need

@@ -158,12 +158,28 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
                                  depth);
   }
 
-  if (!access.immutable()) {
+  bool can_embed_as_constant = false;
+  if (v8_flags.let_const_tracking) {
+    OptionalObjectRef maybe_side_data =
+        concrete.TryGetSideData(broker(), static_cast<int>(access.index()));
+    if (maybe_side_data.has_value()) {
+      ObjectRef side_data = maybe_side_data.value();
+      // FIXME: magic number
+      // FIXME: main thread assert, side data is either smi or dependent code
+      if ((side_data.IsSmi() && side_data.AsSmi() == 0) || !side_data.IsSmi()) {
+        can_embed_as_constant = true;
+      }
+    }
+  }
+
+  if (!can_embed_as_constant && !access.immutable()) {
     // We found the requested context object but since the context slot is
     // mutable we can only partially reduce the load.
     return SimplifyJSLoadContext(node, jsgraph()->Constant(concrete, broker()),
                                  depth);
   }
+
+  // FIXME: test: invalidate from a different script. Or via eval!
 
   // This will hold the final value, if we can figure it out.
   OptionalObjectRef maybe_value;
@@ -186,6 +202,8 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
     return SimplifyJSLoadContext(node, jsgraph()->Constant(concrete, broker()),
                                  depth);
   }
+
+  // FIXME: we need a CompilationDependency here!
 
   // Success. The context load can be replaced with the constant.
   Node* constant = jsgraph_->Constant(*maybe_value, broker());
