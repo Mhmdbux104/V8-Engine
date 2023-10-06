@@ -56,6 +56,30 @@
       },
       "revId": "3428e80c3dfa272e4f58ec11295c44931d7f6e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1971f9_b64e600d",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-06T12:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "380d65fc_92949df0",
+      "range": {
+        "startLine": 81,
+        "startChar": 45,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "3428e80c3dfa272e4f58ec11295c44931d7f6e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
