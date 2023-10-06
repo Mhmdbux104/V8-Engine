@@ -16,6 +16,46 @@
       "message": "Ping",
       "revId": "b5ba6e03b4f623532bdb9c2cf13782effe5ecc27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855b6bf8_96854f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-06T07:24:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b5ba6e03b4f623532bdb9c2cf13782effe5ecc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f03a2b4_32a4e10f",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-06T07:24:49Z",
+      "side": 1,
+      "message": "nit: allocation",
+      "range": {
+        "startLine": 46,
+        "startChar": 60,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "b5ba6e03b4f623532bdb9c2cf13782effe5ecc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
