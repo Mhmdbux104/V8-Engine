@@ -1045,7 +1045,10 @@ Node* CodeAssembler::CallRuntimeImpl(
     std::initializer_list<TNode<Object>> args) {
   int result_size = Runtime::FunctionForId(function)->result_size;
   bool switch_to_the_central_stack =
-      Runtime::SwitchToTheCentralStackForTarget(function);
+      state_->kind_ == CodeKind::WASM_FUNCTION ||
+      state_->kind_ == CodeKind::WASM_TO_JS_FUNCTION ||
+      state_->kind_ == CodeKind::JS_TO_WASM_FUNCTION ||
+      wasm::BuiltinLookup::IsWasmBuiltinId(state_->builtin_);
   TNode<Code> centry = HeapConstant(CodeFactory::RuntimeCEntry(
       isolate(), result_size, switch_to_the_central_stack));
   constexpr size_t kMaxNumArgs = 6;
@@ -1080,7 +1083,10 @@ void CodeAssembler::TailCallRuntimeImpl(
     std::initializer_list<TNode<Object>> args) {
   int result_size = Runtime::FunctionForId(function)->result_size;
   bool switch_to_the_central_stack =
-      Runtime::SwitchToTheCentralStackForTarget(function);
+      state_->kind_ == CodeKind::WASM_FUNCTION ||
+      state_->kind_ == CodeKind::WASM_TO_JS_FUNCTION ||
+      state_->kind_ == CodeKind::JS_TO_WASM_FUNCTION ||
+      wasm::BuiltinLookup::IsWasmBuiltinId(state_->builtin_);
   TNode<Code> centry = HeapConstant(CodeFactory::RuntimeCEntry(
       isolate(), result_size, switch_to_the_central_stack));
   constexpr size_t kMaxNumArgs = 6;
