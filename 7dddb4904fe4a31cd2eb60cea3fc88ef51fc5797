@@ -16,6 +16,23 @@
       "message": "I\u0027ve rebased/reworked this CL. PTALA",
       "revId": "7dddb4904fe4a31cd2eb60cea3fc88ef51fc5797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46684f7c_39744ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-06T12:14:23Z",
+      "side": 1,
+      "message": "yay, lgtm",
+      "revId": "7dddb4904fe4a31cd2eb60cea3fc88ef51fc5797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
