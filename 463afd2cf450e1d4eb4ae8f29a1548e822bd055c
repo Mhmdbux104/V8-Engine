@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cec3c1_3d665dd4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "`RegExpMatchInfo::`",
+      "revId": "463afd2cf450e1d4eb4ae8f29a1548e822bd055c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

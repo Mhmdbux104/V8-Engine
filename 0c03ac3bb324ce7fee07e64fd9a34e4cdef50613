@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2363c87_0385f9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "lgtm with nits/comments",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8ff148_8f521067",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "Nit here and below: it\u0027d be nice to be consistent between `RegExpMatchInfoShape::` and `RegExpMatchInfo::Shape::`.\nBike-shedding: I\u0027d personally prefer having definitions of offset constants in the class too, so we could reference them via `RegExpMatchInfo::`.",
+      "range": {
+        "startLine": 184,
+        "startChar": 18,
+        "endLine": 184,
+        "endChar": 38
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08ea610_af5c8ea6",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "Maybe add a TODO to use `T::Allocate` here.",
+      "range": {
+        "startLine": 2291,
+        "startChar": 34,
+        "endLine": 2291,
+        "endChar": 55
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42143fc_ce7bf5cf",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "As long as `static_assert(T::Shape::kElementSize \u003d\u003d kTaggedSize);` the following might be more readable: `result-\u003eRawFieldOfElementAt(old_len)`",
+      "range": {
+        "startLine": 2299,
+        "startChar": 15,
+        "endLine": 2299,
+        "endChar": 67
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e525d686_5605dd2e",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "I wonder if we can get away without adding these accessors to this mostly artificial FixedArrayBase supertype? Probably the only thing that might be needed is an \"is_empty\" predicate because pretty much every further operation requires knowing the actual elements kind of the backing store.",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48ff982_d51a3eca",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "Not all hash tables are backing stores, so maybe it\u0027s worth keeping `FixedArray::kMaxLength` until you migrate this class.",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e499524a_90c77f30",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c457dd_722b2503",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "Shorter version:\n`Handle\u003cName\u003e key(Name::cast(keys-\u003eget(i)), isolate);`",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7180b1_56f82933",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "Ditto (not a backing store case).",
+      "range": {
+        "startLine": 200,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 26
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f37581_22d4ea94",
+        "filename": "src/objects/regexp-match-info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "|last_subject|",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202fb8d1_76e79b27",
+        "filename": "src/objects/regexp-match-info.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T11:00:06Z",
+      "side": 1,
+      "message": "Note that only `last_subject` and `last_input` can be `HeapObjects`. We could save some cycles by avoiding Smi encoding and just storing the values as `word32` (also on 64-bit non-pointer compression configurations).",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
