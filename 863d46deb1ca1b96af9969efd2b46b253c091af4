@@ -16,6 +16,253 @@
       "message": "Matthias, PTAL :)\n\nNico, FYI ;)",
       "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb5ab89_4960cd8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "It took me almost an hour to get through the algorithm, so sorry for the large amount of questions but it isn\u0027t necessarily trivial to understand the combination of the `LoopFinder` with the iteration. 😊",
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56dc54d_cf02e1c2",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "I think the naming is misleading `next_generation` is `the generation of the next block` and not `the next generation`.\nThis could be prevented when using `StackNode next ? stack_.back` and `next.generation` isn\u0027t even longer than `next_generation`. 😊",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 53
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80111a4a_5f87af09",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "`Push the children on the stack that are [...]`",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498b7537_5c0fbc77",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "I am not totally sure I get this:\nLet\u0027s say the `next_block` is a loop header, that means `next_block \u003d\u003d next_header`.\nLet\u0027s assume that the loop block has a branch with one leaving the loop and one leading to the \"loop body\".\nThen for the exit edge target block `loop_finder_.GetLoopHeader(child)` should return a different header than `next_header` while for the loop body it should return `next_header`.\nSo we\u0027d first visit the exit block and then later on the loop body?\nThis is different to the comment in the header stating \n```\nsuccessors that are in the same loop as the current node are visited before nodes\nthat are in outer loops.\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff07b49_1d10e4da",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d165cbb_a1b13654",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "With the proposed change above, this would become `curr_ \u003d next;` which would also be nicer to read. 😊\nCan we move this below the next line though? Referring to `next_block` when `curr_ \u003d\u003d next` is somewhat confusing.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce85469d_aab286bc",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "block",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e634b05_8ee0d8b5",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "`HasBackedge`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51ea79d_60f85c79",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "`proposed by the`? Although is it really proposed? maybe `implemented by the AnalyzerIterator`?",
+      "range": {
+        "startLine": 51,
+        "startChar": 33,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72369a7_8612fae6",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "In general, the algorithm is still DFS, correct? Can we name that somewhere?",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9f9571_0f325bb3",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T15:26:38Z",
+      "side": 1,
+      "message": "Based on the comment I\u0027d assume this should be `k \u003c\u003d n`?",
+      "range": {
+        "startLine": 115,
+        "startChar": 36,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
