@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52239b98_085b3dc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-06T12:22:34Z",
+      "side": 1,
+      "message": "lgtm with a question",
+      "revId": "3f8231c596668c726879b222161ac307bc2a2875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76db3e7_a2b7d5bf",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-06T12:22:34Z",
+      "side": 1,
+      "message": "I guess we would get rid of `HeapObjectLayout` now as well and just inline the fields? Or why is this class different then?",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "3f8231c596668c726879b222161ac307bc2a2875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d24911f_1a89fed0",
+        "filename": "src/objects/oddball-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-06T12:22:34Z",
+      "side": 1,
+      "message": "Just to re-iterate: I realize macro vs explicit is a trade off. I personally like to be able to click through in cs/ but I can easily convinced otherwise :)",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "3f8231c596668c726879b222161ac307bc2a2875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
