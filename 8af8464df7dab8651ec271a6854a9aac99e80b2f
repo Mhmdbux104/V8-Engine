@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04f754cd_2bf45d39",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T14:23:54Z",
+      "side": 1,
+      "message": "Hm, so I guess, it could work if we could explicitly store the argument on the stack in the builtin and have a way to know its stack slot location in the C++ code accessing it. I am not sure if we have something like that, it\u0027s similar to what happens on safe points in JavaScript.\n\nI am not very knowledgeable about that unfortunately.",
+      "parentUuid": "d5479f48_134fe8fc",
+      "range": {
+        "startLine": 1107,
+        "startChar": 8,
+        "endLine": 1107,
+        "endChar": 42
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8ffb25_4b9ebb0b",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
