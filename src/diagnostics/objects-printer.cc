@@ -1943,6 +1943,7 @@ void PropertyCell::PropertyCellPrint(std::ostream& os) {
   PropertyDetails details = property_details(kAcquireLoad);
   details.PrintAsSlowTo(os, true);
   os << "\n - cell_type: " << details.cell_type();
+  os << "\n - dependent code: " << dependent_code();
   os << "\n";
 }
 

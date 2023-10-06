@@ -7159,6 +7159,10 @@ TNode<BoolT> CodeStubAssembler::IsPromiseReactionJobTask(
                    LAST_PROMISE_REACTION_JOB_TASK_TYPE);
 }
 
+/*TNode<BoolT> CodeStubAssembler::IsDependentCode(TNode<HeapObject> object) {
+  return HasInstanceType(object, WEAK_ARRAY_LIST_TYPE);
+}*/
+
 // This complicated check is due to elements oddities. If a smi array is empty
 // after Array.p.shift, it is replaced by the empty array constant. If it is
 // later filled with a double element, we try to grow it but pass in a double
