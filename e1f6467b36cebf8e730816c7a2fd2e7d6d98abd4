@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0b667a_d9290eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T08:35:00Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "e1f6467b36cebf8e730816c7a2fd2e7d6d98abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adc96e4_570d540d",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T08:35:00Z",
+      "side": 1,
+      "message": "Implementation moved from the graph builder.",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 16
+      },
+      "revId": "e1f6467b36cebf8e730816c7a2fd2e7d6d98abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810cabbf_2791e4c8",
+        "filename": "src/compiler/turboshaft/wasm-optimize-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T08:35:00Z",
+      "side": 1,
+      "message": "Addressing this in a follow-up to not mix it.\nI think it shouldn\u0027t produce any issues other than that it might break allocation folding for `array.new`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "e1f6467b36cebf8e730816c7a2fd2e7d6d98abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
