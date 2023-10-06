@@ -850,6 +850,12 @@ UnsafeCast<ArrayList>(implicit context: Context)(o: Object): ArrayList {
   return %RawDownCast<ArrayList>(o);
 }
 
+UnsafeCast<DependentCode>(
+    implicit context: Context)(o: Object): DependentCode {
+  dcheck(Is<WeakArrayList>(o));
+  return %RawDownCast<DependentCode>(o);
+}
+
 macro UnsafeCast<A : type extends WeakHeapObject>(o: A|Object): A {
   dcheck(IsWeakOrCleared(o));
   return %RawDownCast<A>(o);
