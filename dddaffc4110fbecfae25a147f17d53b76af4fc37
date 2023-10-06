@@ -16,6 +16,23 @@
       "message": "Thanks a lot, LGTM",
       "revId": "dddaffc4110fbecfae25a147f17d53b76af4fc37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9f1cb3_a9aaba6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-06T17:17:39Z",
+      "side": 1,
+      "message": "Just FYI: the [bigger CL](https://crrev.com/c/4916664) with all the other getters/setters is coming, (but not ready yet). \nIn this CL, I created another [helper function that does all the required Checks](https://chromium-review.googlesource.com/c/v8/v8/+/4916664/1/src/wasm/turboshaft-graph-interface.cc#1042)",
+      "revId": "dddaffc4110fbecfae25a147f17d53b76af4fc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
