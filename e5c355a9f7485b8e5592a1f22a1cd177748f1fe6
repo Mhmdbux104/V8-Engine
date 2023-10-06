@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2de07f6_018da291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T12:22:04Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "e5c355a9f7485b8e5592a1f22a1cd177748f1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade29321_b53f364f",
+        "filename": "src/objects/objects-body-descriptors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T12:22:04Z",
+      "side": 1,
+      "message": "Should we mark it as inline to be explicit? And same for `IterateMaybeIndirectPointer` above.",
+      "revId": "e5c355a9f7485b8e5592a1f22a1cd177748f1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e85a5b2_783eb154",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T12:22:04Z",
+      "side": 1,
+      "message": "`V8_ENABLE_SANDBOX_BOOL \u0026\u0026`",
+      "revId": "e5c355a9f7485b8e5592a1f22a1cd177748f1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

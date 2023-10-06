@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32a0a990_ae68c1f7",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-06T12:22:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this check be something like `CHECK_EQ(IsTrustedSpace(GetSpace(*this)), IsTrustedObject(*this));`?",
+      "revId": "e1900b2f80cecbbec0eb1f52d5a001c8bd704d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bf0d863_abf0c354",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 9
