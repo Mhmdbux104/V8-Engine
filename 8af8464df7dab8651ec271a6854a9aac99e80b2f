@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1218a96c_33fc0541",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T08:00:01Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t think there\u0027s a super obvious oneliner for that.\nI\u0027d propose to not do that in this CL but try it out as a follow-up.\n\nThis is how the stack should look like for the StubFrame: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frame-constants.h;l\u003d127\n`caller_sp()` should give you a pointer into this and with the right offset you could find the correct argument. \nThere is an example for a different frame type: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames-inl.h;l\u003d215\n\nSo let\u0027s probably just do this in a follow-up CL. We also need to make sure that we don\u0027t access slots that don\u0027t exist (e.g. by only accessing it if the builtin id is the right one or if the builtin was called with at least one argument), so there\u0027s more work to be done to get this working.\nThere\u0027s also a small chance that Jakob disagrees and would prefer saving this one argument in the generated code and have many builtins instead.",
+      "parentUuid": "034e51d1_a8df44fe",
+      "range": {
+        "startLine": 1107,
+        "startChar": 8,
+        "endLine": 1107,
+        "endChar": 42
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f8ffb25_4b9ebb0b",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
