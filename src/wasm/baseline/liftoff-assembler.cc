@@ -687,7 +687,11 @@ int LiftoffAssembler::GetTotalFrameSlotCountForGC() const {
 
 namespace {
 
-AssemblerOptions DefaultLiftoffOptions() { return AssemblerOptions{}; }
+AssemblerOptions DefaultLiftoffOptions() {
+  AssemblerOptions options = AssemblerOptions{};
+  options.is_wasm = true;
+  return options;
+}
 
 }  // namespace
 
