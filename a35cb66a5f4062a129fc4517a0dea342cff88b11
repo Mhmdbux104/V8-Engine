@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8cb8ed1_348a6a75",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T11:57:19Z",
+      "side": 1,
+      "message": "Yes this would duplicate the WasmLoweringReducer code. Might be worth looking at what this represents, binary-size-wise, as well as the cost of this phase for both Wasm Linear and Wasm GC and decide based on that.\nIn general, doing a phase with just a fairly small reducer is a bit sad :/",
+      "parentUuid": "a99bead9_344cddf8",
+      "range": {
+        "startLine": 3808,
+        "startChar": 29,
+        "endLine": 3808,
+        "endChar": 46
+      },
+      "revId": "a35cb66a5f4062a129fc4517a0dea342cff88b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e443393a_ae1be147",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
