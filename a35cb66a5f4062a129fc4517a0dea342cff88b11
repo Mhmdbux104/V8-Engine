@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a99bead9_344cddf8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-06T11:52:21Z",
+      "side": 1,
+      "message": "We\u0027d duplicate the lowering code though, right? Like from a binary size perspective this might be unfortunate? Or are the phase binary costs much larger than a simple reducer?",
+      "parentUuid": "4840ea66_52426a9f",
+      "range": {
+        "startLine": 3808,
+        "startChar": 29,
+        "endLine": 3808,
+        "endChar": 46
+      },
+      "revId": "a35cb66a5f4062a129fc4517a0dea342cff88b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e443393a_ae1be147",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
