@@ -122,6 +122,7 @@
 #include "src/compiler/turboshaft/int64-lowering-phase.h"
 #include "src/compiler/turboshaft/wasm-dead-code-elimination-phase.h"
 #include "src/compiler/turboshaft/wasm-gc-optimize-phase.h"
+#include "src/compiler/turboshaft/wasm-lowering-phase.h"
 #include "src/compiler/turboshaft/wasm-optimize-phase.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/compiler/wasm-escape-analysis.h"
@@ -3803,6 +3804,8 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
     if (v8_flags.wasm_opt) {
       pipeline.Run<turboshaft::WasmGCOptimizePhase>();
     }
+
+    pipeline.Run<turboshaft::WasmLoweringPhase>();
 
     // This is more than an optimization currently: We need it to sort blocks to
     // work around a bug in RecreateSchedulePhase.
