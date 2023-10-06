@@ -225,6 +225,8 @@ class SafepointTableBuilder : public SafepointTableBuilderBase {
 
   // Define a new safepoint for the current position in the body.
   Safepoint DefineSafepoint(Assembler* assembler);
+  // Allow to add an offset to the safepoint to avoid collisions.
+  Safepoint DefineSafepoint(Assembler* assembler, int offset);
 
   // Emit the safepoint table after the body. The number of bits per
   // entry must be enough to hold all the pointer indexes.
