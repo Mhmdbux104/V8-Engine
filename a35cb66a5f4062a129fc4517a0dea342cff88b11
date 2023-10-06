@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea86a19_4f8ecbfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T11:50:00Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "a35cb66a5f4062a129fc4517a0dea342cff88b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b02d5df5_468880e1",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-10-06T11:35:49Z",
       "side": 1,
       "message": "It\u0027s a bit unfortunate to have a separate phase just for the lowering that in linear wasm doesn\u0027t even do that much.\nIt could be merged into the `WasmGCOptimizePhase` if `v8_flags.wasm_opt` was guaranteed to be always true.",
+      "range": {
+        "startLine": 3808,
+        "startChar": 29,
+        "endLine": 3808,
+        "endChar": 46
+      },
+      "revId": "a35cb66a5f4062a129fc4517a0dea342cff88b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4840ea66_52426a9f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T11:50:00Z",
+      "side": 1,
+      "message": "What about:\n```\nif (v8_flags.wasm_opt) {\n  pipeline.Run\u003cturboshaft::WasmGCOptimizePhase\u003e();\n} else {\n  pipeline.Run\u003cturboshaft::WasmLoweringPhase\u003e();\n}\n```\nWith `WasmLoweringReducer` added to the `WasmGCOptimizePhase` stack?",
+      "parentUuid": "b02d5df5_468880e1",
       "range": {
         "startLine": 3808,
         "startChar": 29,
@@ -77,6 +118,30 @@
       "writtenOn": "2023-10-06T11:35:49Z",
       "side": 1,
       "message": "@dmercadier@chromium.org: This seems to fit somewhat what optimize-phase.cc does, do you think the ordering is reasonable?",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "a35cb66a5f4062a129fc4517a0dea342cff88b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8618fc8_0995b5a2",
+        "filename": "src/compiler/turboshaft/wasm-optimize-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T11:50:00Z",
+      "side": 1,
+      "message": "Yep that makes sense. In particular, it\u0027s important that it is before MemoryOptimizationReducer, and nice that it is before LateLoadEliminationReducer (and the other reducers don\u0027t have analysis phases so they don\u0027t matter)",
+      "parentUuid": "aa6f8a4b_bc26a9bf",
       "range": {
         "startLine": 29,
         "startChar": 20,
