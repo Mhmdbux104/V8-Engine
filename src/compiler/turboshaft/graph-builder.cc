@@ -2310,6 +2310,43 @@ OpIndex GraphBuilder::Process(
       }
     }
 
+    case IrOpcode::kWord32AtomicPairLoad:
+      return __ AtomicWord32PairLoad(Map(node->InputAt(0)),
+                                     Map(node->InputAt(1)), 0);
+    case IrOpcode::kWord32AtomicPairAdd:
+      return __ AtomicWord32PairBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(node->InputAt(3)), AtomicRMWOp::BinOp::kAdd, 0);
+    case IrOpcode::kWord32AtomicPairSub:
+      return __ AtomicWord32PairBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(node->InputAt(3)), AtomicRMWOp::BinOp::kSub, 0);
+    case IrOpcode::kWord32AtomicPairAnd:
+      return __ AtomicWord32PairBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(node->InputAt(3)), AtomicRMWOp::BinOp::kAnd, 0);
+    case IrOpcode::kWord32AtomicPairOr:
+      return __ AtomicWord32PairBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(node->InputAt(3)), AtomicRMWOp::BinOp::kOr, 0);
+    case IrOpcode::kWord32AtomicPairXor:
+      return __ AtomicWord32PairBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(node->InputAt(3)), AtomicRMWOp::BinOp::kXor, 0);
+    case IrOpcode::kWord32AtomicPairExchange:
+      return __ AtomicWord32PairBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(node->InputAt(3)), AtomicRMWOp::BinOp::kExchange, 0);
+    case IrOpcode::kWord32AtomicPairStore:
+      return __ AtomicWord32PairStore(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(2)),
+          Map(node->InputAt(3)), 0);
+    case IrOpcode::kWord32AtomicPairCompareExchange:
+      return __ AtomicWord32PairCompareExchange(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), Map(node->InputAt(4)),
+          Map(node->InputAt(5)), Map(node->InputAt(2)), Map(node->InputAt(3)),
+          0);
+
 #ifdef V8_ENABLE_WEBASSEMBLY
 #define SIMD128_BINOP(name)                                              \
   case IrOpcode::k##name:                                                \
