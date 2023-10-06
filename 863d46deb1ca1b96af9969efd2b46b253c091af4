@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a70a31_55693e20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T16:54:59Z",
+      "side": 1,
+      "message": "No worries, your comments / questions make sense! :)\n\nFeel free to suggest improvements to the outline of the algo, or additional comments to help understanding ;)\n\nThe TL;DR is that yesterday I said that just doing a DFS in dominator order would be enough, but in fact it isn\u0027t so simple because of loops where the loop exit is not on the first loop block, and that\u0027s where the LoopFinder comes in.",
+      "parentUuid": "feb5ab89_4960cd8c",
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ae4d09_63fb4d05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T16:54:59Z",
+      "side": 1,
+      "message": "Just a quick reply to your questions; I\u0027ll address the other comments (which don\u0027t require replies) later ;)",
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c56dc54d_cf02e1c2",
@@ -94,6 +129,30 @@
       "writtenOn": "2023-10-06T15:26:38Z",
       "side": 1,
       "message": "I am not totally sure I get this:\nLet\u0027s say the `next_block` is a loop header, that means `next_block \u003d\u003d next_header`.\nLet\u0027s assume that the loop block has a branch with one leaving the loop and one leading to the \"loop body\".\nThen for the exit edge target block `loop_finder_.GetLoopHeader(child)` should return a different header than `next_header` while for the loop body it should return `next_header`.\nSo we\u0027d first visit the exit block and then later on the loop body?\nThis is different to the comment in the header stating \n```\nsuccessors that are in the same loop as the current node are visited before nodes\nthat are in outer loops.\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4574659_2e10c4ad",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T16:54:59Z",
+      "side": 1,
+      "message": "No, because we start by visiting the end of the stack, not the beginning. So we\u0027ll push on the stack this exit block first, which mean that we\u0027ll visit it last.",
+      "parentUuid": "498b7537_5c0fbc77",
       "range": {
         "startLine": 32,
         "startChar": 8,
@@ -232,6 +291,30 @@
       "writtenOn": "2023-10-06T15:26:38Z",
       "side": 1,
       "message": "In general, the algorithm is still DFS, correct? Can we name that somewhere?",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4a9cb6_a73e69a5",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T16:54:59Z",
+      "side": 1,
+      "message": "Yes it\u0027s a DFS on the dominator tree, I\u0027ll add that.",
+      "parentUuid": "d72369a7_8612fae6",
       "range": {
         "startLine": 53,
         "startChar": 48,
