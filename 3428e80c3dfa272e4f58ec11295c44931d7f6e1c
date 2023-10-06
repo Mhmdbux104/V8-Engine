@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "3428e80c3dfa272e4f58ec11295c44931d7f6e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25b0c49_c185ba70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T10:47:53Z",
+      "side": 1,
+      "message": "Very nice :)",
+      "revId": "3428e80c3dfa272e4f58ec11295c44931d7f6e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380d65fc_92949df0",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-06T10:47:53Z",
+      "side": 1,
+      "message": "nit: add curly braces",
+      "range": {
+        "startLine": 81,
+        "startChar": 45,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "3428e80c3dfa272e4f58ec11295c44931d7f6e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
