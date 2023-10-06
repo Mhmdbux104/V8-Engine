@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04ee755_52b279ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-06T09:21:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9aff95186faf2fed51a9f59d631e9bed52c356c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74410fb9_cf77c3b1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-06T09:21:34Z",
+      "side": 1,
+      "message": "Do we have a comment somewhere that the owned allocator is temporary?",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "9aff95186faf2fed51a9f59d631e9bed52c356c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
