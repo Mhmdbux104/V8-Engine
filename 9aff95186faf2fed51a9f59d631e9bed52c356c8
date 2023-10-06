@@ -39,6 +39,30 @@
       },
       "revId": "9aff95186faf2fed51a9f59d631e9bed52c356c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a31881_c0db9352",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-06T09:24:52Z",
+      "side": 1,
+      "message": "We have a comment here that we want to move the LAB out of the space: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/spaces.h;l\u003d324?q\u003dSpaceWithLinearArea\u0026ss\u003dchromium",
+      "parentUuid": "74410fb9_cf77c3b1",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "9aff95186faf2fed51a9f59d631e9bed52c356c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
