@@ -1316,6 +1316,10 @@ std::ostream& operator<<(std::ostream& os, StackCheckOp::CheckKind kind) {
   }
 }
 
+void WasmAllocateArrayOp::PrintOptions(std::ostream& os) const {
+  os << '[' << array_type->element_type() << "]";
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 
 const RegisterRepresentation& RepresentationFor(wasm::ValueType type) {
