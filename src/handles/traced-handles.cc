@@ -1142,12 +1142,18 @@ Tagged<Object> MarkObject(Tagged<Object> obj, TracedNode& node,
 }  // namespace
 
 // static
-Tagged<Object> TracedHandles::Mark(Address* location, MarkMode mark_mode) {
-  // The load synchronizes internal bitfields that are also read atomically
-  // from the concurrent marker. The counterpart is `TracedNode::Publish()`.
+Tagged<Object> TracedHandles::GetObject(Address* location) {
   Tagged<Object> object =
       Tagged<Object>(reinterpret_cast<std::atomic<Address>*>(location)->load(
           std::memory_order_acquire));
+  return object;
+}
+
+// static
+Tagged<Object> TracedHandles::Mark(Address* location, MarkMode mark_mode) {
+  // The load synchronizes internal bitfields that are also read atomically
+  // from the concurrent marker. The counterpart is `TracedNode::Publish()`.
+  Tagged<Object> object = GetObject(location);
   auto* node = TracedNode::FromLocation(location);
   DCHECK(node->is_in_use<AccessMode::ATOMIC>());
   return MarkObject(object, *node, mark_mode);
@@ -1167,6 +1173,14 @@ Tagged<Object> TracedHandles::MarkConservatively(
   // state concurrently to setting the markbit is safe.
   if (!node.is_in_use<AccessMode::ATOMIC>()) return Smi::zero();
   return MarkObject(node.object(), node, mark_mode);
+}
+
+void TracedHandles::VerifyValidInUseNode(Address* location) {
+  TracedNode* node = TracedNode::FromLocation(location);
+  CHECK(node->is_in_use<AccessMode::ATOMIC>());
+  CHECK_NE(kGlobalHandleZapValue, node->raw_object());
+  // This method is called after mark bits have been cleared.
+  CHECK(!TracedNode::FromLocation(location)->markbit<AccessMode::ATOMIC>());
 }
 
 bool TracedHandles::HasYoung() const { return impl_->HasYoung(); }

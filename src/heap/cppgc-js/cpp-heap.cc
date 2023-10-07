@@ -900,7 +900,7 @@ void CppHeap::FinishMarkingAndStartSweeping() {
   buffered_allocated_bytes_ = 0;
   const size_t bytes_allocated_in_prefinalizers = ExecutePreFinalizers();
 #if CPPGC_VERIFY_HEAP
-  UnifiedHeapMarkingVerifier verifier(*this, *collection_type_);
+  UnifiedHeapMarkingVerifier verifier(isolate_, *this, *collection_type_);
   verifier.Run(stack_state_of_prev_gc(),
                stats_collector()->marked_bytes_on_current_cycle() +
                    bytes_allocated_in_prefinalizers);
