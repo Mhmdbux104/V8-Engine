@@ -16,6 +16,23 @@
       "message": "0",
       "revId": "89088010faf47d48bc03cebcf84ef37539f99679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94792a0_29534d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566654
+      },
+      "writtenOn": "2023-10-08T01:35:07Z",
+      "side": 1,
+      "message": "[builtins] increase string limit without ptr-comp\n\nEmbedders building without pointer-compression (e.g. Node.js) should be\nable to use this higher maximum string length limit.\n\nTest: ran all tests locally with \u0026 without pointer compression.\nBug: v8:14130\nChange-Id: I64513613d36d529a076df11e43a5c0e88ac9f296",
+      "revId": "89088010faf47d48bc03cebcf84ef37539f99679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
