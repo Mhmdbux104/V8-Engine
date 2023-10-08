@@ -28,10 +28,14 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   static void Copy(const Address* const* from, Address** to);
   static void Move(Address** from, Address** to);
 
+  static Tagged<Object> GetObject(Address* location);
+
   static Tagged<Object> Mark(Address* location, MarkMode mark_mode);
   static Tagged<Object> MarkConservatively(Address* inner_location,
                                            Address* traced_node_block_base,
                                            MarkMode mark_mode);
+
+  static void VerifyValidInUseNode(Address* location);
 
   explicit TracedHandles(Isolate*);
   ~TracedHandles();
