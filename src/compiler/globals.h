@@ -27,16 +27,16 @@ inline bool CollectFeedbackInGenericLowering() {
 }
 
 enum class StackCheckKind : uint8_t {
-  kJSFunctionEntry = 0,
-  kJSIterationBody,
+  kFunctionEntry = 0,
+  kLoop,
   kCodeStubAssembler,
   kWasm,
 };
 
 inline Runtime::FunctionId GetBuiltinForStackCheckKind(StackCheckKind kind) {
-  if (kind == StackCheckKind::kJSFunctionEntry) {
+  if (kind == StackCheckKind::kFunctionEntry) {
     return Runtime::kStackGuardWithGap;
-  } else if (kind == StackCheckKind::kJSIterationBody) {
+  } else if (kind == StackCheckKind::kLoop) {
     return Runtime::kHandleNoHeapWritesInterrupts;
   } else {
     return Runtime::kStackGuard;
@@ -47,10 +47,10 @@ enum class CanThrow : uint8_t { kNo, kYes };
 
 inline std::ostream& operator<<(std::ostream& os, StackCheckKind kind) {
   switch (kind) {
-    case StackCheckKind::kJSFunctionEntry:
-      return os << "JSFunctionEntry";
-    case StackCheckKind::kJSIterationBody:
-      return os << "JSIterationBody";
+    case StackCheckKind::kFunctionEntry:
+      return os << "FunctionEntry";
+    case StackCheckKind::kLoop:
+      return os << "Loop";
     case StackCheckKind::kCodeStubAssembler:
       return os << "CodeStubAssembler";
     case StackCheckKind::kWasm:

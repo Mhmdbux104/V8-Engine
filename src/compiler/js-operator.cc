@@ -1404,12 +1404,12 @@ const Operator* JSOperatorBuilder::CloneObject(FeedbackSource const& feedback,
 const Operator* JSOperatorBuilder::StackCheck(StackCheckKind kind) {
   Operator::Properties properties;
   switch (kind) {
-    case StackCheckKind::kJSFunctionEntry:
+    case StackCheckKind::kFunctionEntry:
     case StackCheckKind::kCodeStubAssembler:
     case StackCheckKind::kWasm:
       properties = Operator::kNoProperties;
       break;
-    case StackCheckKind::kJSIterationBody:
+    case StackCheckKind::kLoop:
       properties = Operator::kNoWrite;
       break;
   }
