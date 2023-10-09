@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b6a38ea_6e11957c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-09T08:39:42Z",
+      "side": 1,
+      "message": "thanks for catching that. There are too many manual steps that can go wrong here 😞 in the 11.9 variant of this I deleted the Bug: label...",
+      "parentUuid": "3cba7786_e1e9abf6",
+      "revId": "f7541d8a6e7217618e707612e4aa6be921ed32db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b0760479_794709ce",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
