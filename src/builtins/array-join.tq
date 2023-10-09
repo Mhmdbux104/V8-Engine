@@ -653,6 +653,66 @@ transitioning javascript builtin ArrayPrototypeJoin(
     ThrowTypeError(MessageTemplate::kInvalidArrayLength);
   }
 
+  if (len == 1) {
+    const map: Map = o.map;
+    const kind: ElementsKind = map.elements_kind;
+    let loadFn: LoadJoinElementFn;
+
+    try {
+      const array: JSArray = Cast<JSArray>(o) otherwise IfSlowPath;
+      if (array.length != len) goto IfSlowPath;
+      if (!IsPrototypeInitialArrayPrototype(map)) goto IfSlowPath;
+      if (IsNoElementsProtectorCellInvalid()) goto IfSlowPath;
+
+      if (IsElementsKindLessThanOrEqual(kind, ElementsKind::HOLEY_ELEMENTS)) {
+        loadFn = LoadJoinElement<array::FastSmiOrObjectElements>;
+      } else if (IsElementsKindLessThanOrEqual(
+                     kind, ElementsKind::HOLEY_DOUBLE_ELEMENTS)) {
+        loadFn = LoadJoinElement<array::FastDoubleElements>;
+      } else if (kind == ElementsKind::DICTIONARY_ELEMENTS)
+        deferred {
+          const dict: NumberDictionary =
+              UnsafeCast<NumberDictionary>(array.elements);
+          const nofElements: Smi = GetNumberDictionaryNumberOfElements(dict);
+          const sep: String =
+              separator == Undefined ? ',' : ToString_Inline(separator);
+          if (nofElements == 0) {
+            if (sep == kEmptyString) return kEmptyString;
+            try {
+              const nofSeparators: Smi = Cast<Smi>(len - 1) otherwise IfNotSmi;
+              return StringRepeat(context, sep, nofSeparators);
+            } label IfNotSmi {
+              ThrowInvalidStringLength(context);
+            }
+          } else {
+            loadFn = LoadJoinElement<array::DictionaryElements>;
+          }
+        }
+      else {
+        goto IfSlowPath;
+      }
+    } label IfSlowPath {
+      loadFn = LoadJoinElement<array::GenericElementsAccessor>;
+    }
+
+    const element: JSAny = loadFn(context, o, 0);
+    let result: String = kEmptyString;
+    typeswitch (element) {
+      case (str: String): {
+        result = str;
+      }
+      case (num: Number): {
+        result = NumberToString(num);
+      }
+      case (obj: JSAny): {
+        if (!IsNullOrUndefined(obj)) {
+          result = string::ToString_Inline(context, obj);
+        }
+      }
+    }
+    return result;
+  }
+
   return CycleProtectedArrayJoin<JSArray>(
       false, o, len, separator, Undefined, Undefined);
 }
