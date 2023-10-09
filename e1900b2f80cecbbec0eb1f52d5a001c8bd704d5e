@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2e73cc_6c2bec87",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-09T08:38:19Z",
+      "side": 1,
+      "message": "Ah yes, I think I want\n`CHECK_EQ(IsTrustedSpaceObject(*this), IsTrustedObject(*this));`\nBut then I need the exception for `Code` also here (which is probably fine)",
+      "parentUuid": "32a0a990_ae68c1f7",
+      "revId": "e1900b2f80cecbbec0eb1f52d5a001c8bd704d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf0d863_abf0c354",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-04T08:02:51Z",
       "side": 1,
       "message": "Suggestion: verify that all ETO\u0027s reach this branch (and not one of the more specific branches above).",
+      "revId": "e1900b2f80cecbbec0eb1f52d5a001c8bd704d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f72dc1e_ea46469c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-09T08:38:19Z",
+      "side": 1,
+      "message": "In the case of `Code`, we do need to handle it above, but I\u0027ve not made it a standalone `if` with an exception for `Code` so that this can\u0027t happen.",
+      "parentUuid": "8bf0d863_abf0c354",
       "revId": "e1900b2f80cecbbec0eb1f52d5a001c8bd704d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
