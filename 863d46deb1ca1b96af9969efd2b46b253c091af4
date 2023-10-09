@@ -188,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b711dab_092d929c",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T08:14:39Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not sure either. I think that \"that are...\" should be after \"the children\", which means that \"on the stack\" should be before or after this whole block. I asked my sister who agrees, but it could be that French and German have different rules on this, and we thus all tend to apply our native rules to English 😄",
+      "parentUuid": "7ef12601_beda097d",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498b7537_5c0fbc77",
