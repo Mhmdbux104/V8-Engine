@@ -16,6 +16,115 @@
       "message": "We should be ready for review now.",
       "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb308fd_460544fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T07:18:21Z",
+      "side": 1,
+      "message": "Very nice, thanks for adding this OptionalOpIndex! :)",
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3baf1df3_e9ae7541",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T07:18:21Z",
+      "side": 1,
+      "message": "I think that it\u0027s a bit weird that this takes `bin_op` as a `AtomicRMWOp::BinOp` rather than a `AtomicWord32Pair::Kind`. That being said, I\u0027m guessing that the goal was to prevent misusing this method by passing it a `Kind::kLoad`/`Kind::kStore`, and using a restricted type will lead to compile-time error rather than the runtime crashes that DCHECK would produce, so... It\u0027s a bit sad IMO, but maybe still the best solution :)",
+      "range": {
+        "startLine": 1725,
+        "startChar": 2,
+        "endLine": 1730,
+        "endChar": 3
+      },
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce42b53_8ff5a507",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T07:18:21Z",
+      "side": 1,
+      "message": "What do you think about removing `idx` from here and using `0`, `1 + has_index`, `2 + has_index`, etc. instead?",
+      "range": {
+        "startLine": 2752,
+        "startChar": 4,
+        "endLine": 2764,
+        "endChar": 5
+      },
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a0f58a_d8daa3aa",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2771,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T07:18:21Z",
+      "side": 1,
+      "message": "Could you extract this into a `bool HasIndex() const { return input_count \u003d\u003d InputCount(kind, true); }` helper?",
+      "range": {
+        "startLine": 2771,
+        "startChar": 8,
+        "endLine": 2771,
+        "endChar": 45
+      },
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0973cdf_a5498094",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T07:18:21Z",
+      "side": 1,
+      "message": "Same thing here as well, what about using `n + has_index` rather than `idx++`?",
+      "range": {
+        "startLine": 2808,
+        "startChar": 4,
+        "endLine": 2820,
+        "endChar": 5
+      },
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

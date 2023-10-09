@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "1ed5327c4b570ff2f236fcddd5522518329bbcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61081f0a_71109344",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T07:18:21Z",
+      "side": 1,
+      "message": "What about\n```\n#define ATOMIC_WORD32_PAIR_BINOP(kind) \\\ncase IrOpcode::kWord32AtomicPair##kind: \\\n      return __ AtomicWord32PairBinop( \\\n          Map(node-\u003eInputAt(0)), Map(node-\u003eInputAt(1)), Map(node-\u003eInputAt(2)),\\\n          Map(node-\u003eInputAt(3)), AtomicRMWOp::BinOp::k##kind, 0);\nATOMIC_WORD32_PAIR_BINOP(Add)\nATOMIC_WORD32_PAIR_BINOP(Sub)\nATOMIC_WORD32_PAIR_BINOP(And)\nATOMIC_WORD32_PAIR_BINOP(Or)\nATOMIC_WORD32_PAIR_BINOP(Xor)\nATOMIC_WORD32_PAIR_BINOP(Exchange)\n```\n?",
+      "range": {
+        "startLine": 2316,
+        "startChar": 0,
+        "endLine": 2339,
+        "endChar": 67
+      },
+      "revId": "1ed5327c4b570ff2f236fcddd5522518329bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
