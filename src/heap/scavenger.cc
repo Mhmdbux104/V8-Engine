@@ -4,6 +4,7 @@
 
 #include "src/heap/scavenger.h"
 
+#include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
@@ -16,6 +17,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/mark-sweep-utilities.h"
 #include "src/heap/memory-chunk-inl.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
@@ -31,10 +33,64 @@
 #include "src/objects/objects-body-descriptors-inl.h"
 #include "src/objects/slots.h"
 #include "src/objects/transitions-inl.h"
+#include "src/objects/visitors.h"
 #include "src/utils/utils-inl.h"
 
 namespace v8 {
 namespace internal {
+
+// ==================================================================
+// Verifiers
+// ==================================================================
+
+#ifdef VERIFY_HEAP
+namespace {
+
+class ScavengerRootVerifier final : public RootVisitor {
+ public:
+  explicit ScavengerRootVerifier(Heap* heap) : heap_(heap) {}
+
+  void Run() {
+    heap_->IterateRootsIncludingClients(
+        this, base::EnumSet<SkipRoot>{SkipRoot::kWeak});
+  }
+
+ protected:
+  GarbageCollector collector() const final {
+    return GarbageCollector::SCAVENGER;
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final {
+    VisitRootPointersImpl(start, end);
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final {
+    VisitRootPointersImpl(start, end);
+  }
+
+ private:
+  template <typename TSlot>
+  void VisitRootPointersImpl(TSlot start, TSlot end) {
+    PtrComprCageBase cage_base =
+        GetPtrComprCageBaseFromOnHeapAddress(start.address());
+    for (TSlot slot = start; slot < end; ++slot) {
+      typename TSlot::TObject object = slot.load(cage_base);
+      Tagged<HeapObject> heap_object;
+      // Minor MS treats weak references as strong.
+      if (object.GetHeapObject(&heap_object)) {
+        CHECK_IMPLIES(Heap::InYoungGeneration(heap_object),
+                      Heap::InToPage(heap_object));
+      }
+    }
+  }
+
+  Heap* const heap_;
+};
+
+}  // namespace
+#endif  // VERIFY_HEAP
 
 class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
  public:
@@ -505,6 +561,14 @@ void ScavengerCollector::CollectGarbage() {
 
   isolate_->global_handles()->UpdateListOfYoungNodes();
   isolate_->traced_handles()->UpdateListOfYoungNodes();
+
+#ifdef VERIFY_HEAP
+  if (v8_flags.verify_heap) {
+    TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_VERIFY_ROOTS);
+    ScavengerRootVerifier verifier(heap_);
+    verifier.Run();
+  }
+#endif  // VERIFY_HEAP
 
   // Update how much has survived scavenge.
   heap_->IncrementYoungSurvivorsCounter(heap_->SurvivedYoungObjectSize());
