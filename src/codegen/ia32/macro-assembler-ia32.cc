@@ -1927,17 +1927,17 @@ void MacroAssembler::PrepareCallCFunction(int num_arguments, Register scratch) {
 }
 
 void MacroAssembler::CallCFunction(ExternalReference function,
-                                   int num_arguments,
+                                   int num_stack_slots,
                                    SetIsolateDataSlots set_isolate_data_slots) {
   // Trashing eax is ok as it will be the return value.
   Move(eax, Immediate(function));
-  CallCFunction(eax, num_arguments);
+  CallCFunction(eax, num_stack_slots, set_isolate_data_slots);
 }
 
-void MacroAssembler::CallCFunction(Register function, int num_arguments,
+void MacroAssembler::CallCFunction(Register function, int num_stack_slots,
                                    SetIsolateDataSlots set_isolate_data_slots) {
   ASM_CODE_COMMENT(this);
-  DCHECK_LE(num_arguments, kMaxCParameters);
+  DCHECK_LE(num_stack_slots, kMaxCParameters);
   DCHECK(has_frame());
   // Check stack alignment.
   if (v8_flags.debug_code) {
@@ -1988,9 +1988,9 @@ void MacroAssembler::CallCFunction(Register function, int num_arguments,
   }
 
   if (base::OS::ActivationFrameAlignment() != 0) {
-    mov(esp, Operand(esp, num_arguments * kSystemPointerSize));
+    mov(esp, Operand(esp, num_stack_slots * kSystemPointerSize));
   } else {
-    add(esp, Immediate(num_arguments * kSystemPointerSize));
+    add(esp, Immediate(num_stack_slots * kSystemPointerSize));
   }
 }
 

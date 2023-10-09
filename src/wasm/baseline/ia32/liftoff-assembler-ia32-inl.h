@@ -4758,16 +4758,16 @@ void LiftoffAssembler::CallCWithStackBuffer(
 
   constexpr Register kScratch = eax;
   constexpr Register kArgumentBuffer = ecx;
-  constexpr int kNumCCallArgs = 1;
+  constexpr int kNumCCallStackSlots = 1;
   mov(kArgumentBuffer, esp);
-  PrepareCallCFunction(kNumCCallArgs, kScratch);
+  PrepareCallCFunction(kNumCCallStackSlots, kScratch);
 
   // Pass a pointer to the buffer with the arguments to the C function. ia32
   // does not use registers here, so push to the stack.
   mov(Operand(esp, 0), kArgumentBuffer);
 
   // Now call the C function.
-  CallCFunction(ext_ref, kNumCCallArgs);
+  CallCFunction(ext_ref, kNumCCallStackSlots);
 
   // Move return value to the right register.
   const LiftoffRegister* next_result_reg = rets;
@@ -4796,24 +4796,22 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
 
   RegList usable_regs = kLiftoffAssemblerGpCacheRegs - arg_regs.GetGpList();
   Register scratch = usable_regs.first();
-  int num_args = 0;
+  int num_stack_slots = 0;
   // i64 values take two stack slots.
   for (const VarState& arg : args) {
-    num_args += arg.kind() == kI64 ? 2 : 1;
+    num_stack_slots += arg.kind() == kI64 ? 2 : 1;
   }
-  PrepareCallCFunction(num_args, scratch);
+  PrepareCallCFunction(num_stack_slots, scratch);
 
   // Ia32 passes all arguments via the stack. Store them now in the stack space
   // allocated by {PrepareCallCFunction}.
 
   // GetNextOperand returns the operand for the next stack slot on each
   // invocation.
-  auto GetNextOperand = [arg_offset = 0, num_args]() mutable {
-    // Check that we don't exceed the pre-computed {num_args}.
-    DCHECK_GE(num_args * kSystemPointerSize, arg_offset);
-    Operand dst{esp, arg_offset};
-    arg_offset += kSystemPointerSize;
-    return dst;
+  auto GetNextOperand = [arg_offset = 0, num_stack_slots]() mutable {
+    // Check that we don't exceed the pre-computed {num_stack_slots}.
+    DCHECK_GE(num_stack_slots, arg_offset);
+    return Operand{esp, arg_offset++ * kSystemPointerSize};
   };
   for (const VarState& arg : args) {
     Operand dst = GetNextOperand();
@@ -4843,7 +4841,7 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
   }
 
   // Now call the C function.
-  CallCFunction(ext_ref, num_args);
+  CallCFunction(ext_ref, num_stack_slots);
 }
 
 void LiftoffAssembler::CallNativeWasmCode(Address addr) {

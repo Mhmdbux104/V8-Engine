@@ -236,10 +236,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
     kYes,
   };
   void CallCFunction(
-      ExternalReference function, int num_arguments,
+      ExternalReference function, int num_stack_slots,
       SetIsolateDataSlots set_isolate_data_slots = SetIsolateDataSlots::kYes);
   void CallCFunction(
-      Register function, int num_arguments,
+      Register function, int num_stack_slots,
       SetIsolateDataSlots set_isolate_data_slots = SetIsolateDataSlots::kYes);
 
   void ShlPair(Register high, Register low, uint8_t imm8);
