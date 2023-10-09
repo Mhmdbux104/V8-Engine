@@ -1598,6 +1598,10 @@ enum class OrdinaryToPrimitiveHint { kNumber, kString };
 // implemented according to ES6, section 7.1.1.
 enum class ToPrimitiveHint { kDefault, kNumber, kString };
 
+// Valid hints for the abstract operation DisposableResource,
+// https://tc39.es/proposal-explicit-resource-management/#sec-disposableresource-records
+enum class DisposableResourceHint { kSyncDispose, kAsyncDispose };
+
 // Defines specifics about arguments object or rest parameter creation.
 enum class CreateArgumentsType : uint8_t {
   kMappedArguments,
@@ -1694,11 +1698,14 @@ constexpr double kMinSafeInteger = -kMaxSafeInteger;
 constexpr double kMaxUInt32Double = double{kMaxUInt32};
 
 // The order of this enum has to be kept in sync with the predicates below.
+// What predicates?
 enum class VariableMode : uint8_t {
   // User declared variables:
   kLet,  // declared via 'let' declarations (first lexical)
 
   kConst,  // declared via 'const' declarations (last lexical)
+
+  kUsing,  // declared via 'using' declaration for explicit memory management
 
   kVar,  // declared via 'var', and 'function' declarations
 
@@ -1766,6 +1773,8 @@ inline const char* VariableMode2String(VariableMode mode) {
       return "DYNAMIC_LOCAL";
     case VariableMode::kTemporary:
       return "TEMPORARY";
+    case VariableMode::kUsing:
+      return "USING";
   }
   UNREACHABLE();
 }
@@ -1811,6 +1820,10 @@ inline bool IsSerializableVariableMode(VariableMode mode) {
 inline bool IsConstVariableMode(VariableMode mode) {
   return mode == VariableMode::kConst ||
          IsPrivateMethodOrAccessorVariableMode(mode);
+}
+
+inline bool IsUsingVariableMode(VariableMode mode) {
+  return;  // Still don't know what to return here.
 }
 
 inline bool IsLexicalVariableMode(VariableMode mode) {

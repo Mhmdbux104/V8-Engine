@@ -1,0 +1,111 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-disposecapability-records
+extern class DisposeCapability extends Struct {
+  disposableResourceStack: GrowableFixedArray;
+}
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-disposableresource-records
+extern class DisposeResource extends Struct {
+  resourceValue: JSReceiver|Undefined;
+  // Currently, the only allowed value for [[Hint]] is sync-dispose.
+  hint: DisposableResourceHint::kSyncDispose;
+  disposeMethod: JSFunction;
+}
+
+namespace dispose {
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-newdisposecapability
+transitioning builtin NewDisposeCapability(
+    implicit context: Context)(): DisposeCapability {
+  // 1. Let stack be a new empty List.
+  let stack = growable_fixed_array::NewGrowableFixedArray();
+
+  // 2. Return the DisposeCapability Record { [[DisposableResourceStack]]: stack
+  // }.
+  return new DisposeCapability{disposableResourceStack: stack};
+}
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-adddisposableresource
+transitioning builtin AddDisposableResource(
+    implicit context: Context)(...arguments): void {
+  let capability: DisposeCapability = arguments[0];
+  const value: JSAny = arguments[1];
+  const hint: DisposableResourceHint = arguments[2];
+  const method: JSFunction = arguments[3];
+
+  // 1. If method is not present then,
+  if (method == Undefined) {
+    // a. If V is either null or undefined and hint is sync-dispose, then
+    // i. Return unused.
+    if (value == Null | value == Undefined) {
+      if (hint == DisposableResourceHint::kSyncDispose) {
+        return;
+      }
+    }
+    // b. NOTE: When V is either null or undefined and hint is async-dispose, we
+    // record that the resource was evaluated to ensure we will still perform an
+    // Await when resources are later disposed. Currently hint will always be
+    // sync-dispose.
+
+    // c. Let resource be ? CreateDisposableResource(V, hint).
+    const resource = CreateDisposableResource(value, hint);
+  } else {
+    // 2. Else,
+    // a. Assert: V is undefined.
+    dcheck(value == undefined);
+    // b. Let resource be ? CreateDisposableResource(undefined, hint, method).
+    const resource = CreateDisposableResource(undefined, hint, method);
+  }
+  // 3. Append resource to disposeCapability.[[DisposableResourceStack]].
+  capability.stack.push(resource);
+
+  // 4. Return unused.
+  return;
+}
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-createdisposableresource
+transitioning builtin CreateDisposableResource(
+    implicit context: Context)(...arguments): DisposeResource {
+  let value: JSAny = arguments[0];
+  const hint: DisposableResourceHint = arguments[1];
+  let method: JSFunction = arguments[2];
+
+  // 1. If method is not present, then
+  if (method == Undefined) {
+    // a. If V is either null or undefined, then
+    if (value == Null | value == Undefined) {  // seems repeated and unnecessary
+      // i. Set V to undefined.
+      value = Undefined;
+      // ii. Set method to undefined.
+      method = Undefined;
+    } else {
+      // b. Else,
+      // i. If V is not an Object, throw a TypeError exception.
+      value = Cast<JSReceiver>(value)
+          otherwise ThrowTypeError(
+          MessageTemplate::kArgumentIsNonObject,
+          'CreateDisposableResource');  // maybe new message
+      // ii. Set method to ? GetDisposeMethod(V, hint).
+      method = GetDisposeMethod(value, hint);  // should be implemented
+      // iii. If method is undefined, throw a TypeError exception.
+      if (method == Undefined) {
+        ThrowTypeError(MessageTemplate::kNewMessage);  // need new message
+      }
+    }
+  } else {
+    // 2. Else,
+    // a. If IsCallable(method) is false, throw a TypeError exception.
+    method = Cast<Callable>(method)
+        otherwise ThrowCalledNonCallable(kNewString);  // new string
+  }
+
+  // 3. Return the DisposableResource Record { [[ResourceValue]]: V, [[Hint]]:
+  // hint, [[DisposeMethod]]: method }.
+  return new
+  DisposeResource{resourceValue: value, hint: hint, disposeMethod: method};
+}
+
+}

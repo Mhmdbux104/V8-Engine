@@ -423,6 +423,7 @@
   V(_, smallestUnit_string, "smallestUnit")                                   \
   V(_, source_string, "source")                                               \
   V(_, sourceText_string, "sourceText")                                       \
+  V(_, SuppressedError_string, "SuppressedError")                             \
   V(_, stack_string, "stack")                                                 \
   V(_, stackTraceLimit_string, "stackTraceLimit")                             \
   V(_, static_initializer_string, "<static_initializer>")                     \
@@ -538,9 +539,10 @@
 // them to produce an undefined value when a load results in a failed access
 // check. Because this behaviour is not specified properly as of yet, it only
 // applies to a subset of spec-defined Well-Known Symbols.
-#define WELL_KNOWN_SYMBOL_LIST_GENERATOR(V, _)  \
-  V(_, has_instance_symbol, Symbol.hasInstance) \
-  V(_, to_string_tag_symbol, Symbol.toStringTag)
+#define WELL_KNOWN_SYMBOL_LIST_GENERATOR(V, _)   \
+  V(_, has_instance_symbol, Symbol.hasInstance)  \
+  V(_, to_string_tag_symbol, Symbol.toStringTag) \
+  V(_, dispose_symbol, Symbol.dispose)
 
 // Custom list of Names that can cause protector invalidations.
 // These Names have to be allocated consecutively for fast checks,
