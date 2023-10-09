@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e265ab3_43bb6a4f",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "Yea true. In my head it was clearly parsing as \"next_generation\" \u003d \"the generation of the next block\", but as you say, someone seeing the code for the 1st time will probably not think that :D",
+      "parentUuid": "c56dc54d_cf02e1c2",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 53
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80111a4a_5f87af09",
@@ -106,6 +130,30 @@
       "writtenOn": "2023-10-06T15:26:38Z",
       "side": 1,
       "message": "`Push the children on the stack that are [...]`",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a5b47a_7860989d",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "I\u0027m not convinced. The \"that are\" sounds oddly placed to me in your proposed version.",
+      "parentUuid": "80111a4a_5f87af09",
       "range": {
         "startLine": 29,
         "startChar": 5,
@@ -165,6 +213,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ff8bfa1_87e9bfd5",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "I added a comment above this loop which says:\n```\n  // (remember that since we\u0027re doing a DFS with a Last-In-First-Out stack,\n  // pushing them first on the stack means that they will be visited last).\n```",
+      "parentUuid": "a4574659_2e10c4ad",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ff07b49_1d10e4da",
         "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
         "patchSetId": 6
@@ -209,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc561b49_33086baf",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "Actually, I removed `next` altogether and used just `curr_` throughout this function. I think that it\u0027s a bit clearer (also for `next_header` which could be interpreted as the header of the next loop/block or something like that; `curr_header` should be less ambiguous).",
+      "parentUuid": "1d165cbb_a1b13654",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce85469d_aab286bc",
@@ -222,6 +318,30 @@
       "writtenOn": "2023-10-06T15:26:38Z",
       "side": 1,
       "message": "block",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e613bd_9c950c3d",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce85469d_aab286bc",
       "range": {
         "startLine": 50,
         "startChar": 17,
@@ -255,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4529f7b3_b930a4cc",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e634b05_8ee0d8b5",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51ea79d_60f85c79",
@@ -268,6 +412,30 @@
       "writtenOn": "2023-10-06T15:26:38Z",
       "side": 1,
       "message": "`proposed by the`? Although is it really proposed? maybe `implemented by the AnalyzerIterator`?",
+      "range": {
+        "startLine": 51,
+        "startChar": 33,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5eae85e_5d3bb7d9",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51ea79d_60f85c79",
       "range": {
         "startLine": 51,
         "startChar": 33,
@@ -325,6 +493,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84a7069_3c184bde",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4a9cb6_a73e69a5",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9f9571_0f325bb3",
@@ -338,6 +530,30 @@
       "writtenOn": "2023-10-06T15:26:38Z",
       "side": 1,
       "message": "Based on the comment I\u0027d assume this should be `k \u003c\u003d n`?",
+      "range": {
+        "startLine": 115,
+        "startChar": 36,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b55c73a_4ca699d0",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T06:50:18Z",
+      "side": 1,
+      "message": "Indeed. Done.",
+      "parentUuid": "0d9f9571_0f325bb3",
       "range": {
         "startLine": 115,
         "startChar": 36,
