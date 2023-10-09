@@ -164,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef12601_beda097d",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-09T08:03:20Z",
+      "side": 1,
+      "message": "Yeah, not claiming that my English knowledge is good enough to figure this out.\nI think that prepositional objects \"on the stack\" should follow after the direct / indirect object but that might be just my flawed understanding.\nAnyways, nobody is going to grammar-check our comments. 😊",
+      "parentUuid": "b7a5b47a_7860989d",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498b7537_5c0fbc77",
@@ -235,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a2b7ee_466a7a98",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-09T08:03:20Z",
+      "side": 1,
+      "message": "Yeah, totally \"forgot\" / missed that when reading this part of the code. It\u0027s obvious though, thanks for the clarifying comment!",
+      "parentUuid": "1ff8bfa1_87e9bfd5",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ff07b49_1d10e4da",
@@ -248,6 +296,30 @@
       "writtenOn": "2023-10-06T15:26:38Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3796da_658a8e8c",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-09T08:03:20Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "8ff07b49_1d10e4da",
       "range": {
         "startLine": 37,
         "startChar": 5,
@@ -295,6 +367,30 @@
       "side": 1,
       "message": "Actually, I removed `next` altogether and used just `curr_` throughout this function. I think that it\u0027s a bit clearer (also for `next_header` which could be interpreted as the header of the next loop/block or something like that; `curr_header` should be less ambiguous).",
       "parentUuid": "1d165cbb_a1b13654",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75acc049_915dda96",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-09T08:03:20Z",
+      "side": 1,
+      "message": "Awesome, agree.",
+      "parentUuid": "dc561b49_33086baf",
       "range": {
         "startLine": 45,
         "startChar": 2,
