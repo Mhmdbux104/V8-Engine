@@ -16,6 +16,46 @@
       "message": "frinedly ping",
       "revId": "956e63dccbec0362b0c573538398772f45e89a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96fe43b_63324fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T21:50:53Z",
+      "side": 1,
+      "message": "lgtm % question about `PluralRules.p.resolvedOptions()`",
+      "revId": "956e63dccbec0362b0c573538398772f45e89a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266109ab_8318d60d",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T21:50:53Z",
+      "side": 1,
+      "message": "How come these properties are only added in this CL? Are they recently added? I see these in the table in https://tc39.es/ecma402/#sec-intl.pluralrules.prototype.resolvedoptions, so this seems right to me though.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 25
+      },
+      "revId": "956e63dccbec0362b0c573538398772f45e89a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
