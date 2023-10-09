@@ -16,6 +16,103 @@
       "message": "friendly ping",
       "revId": "b3d4380ca37da96cf9d7bde077bbaf8cbc685831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7136cfaa_78afb55a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:27:47Z",
+      "side": 1,
+      "message": "lol so wait, let me see if I get this right. Both `0` and `7` map to `\"sun\"`?",
+      "revId": "b3d4380ca37da96cf9d7bde077bbaf8cbc685831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e938256_713b82ce",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:27:47Z",
+      "side": 1,
+      "message": "Checking my understanding: is this guaranteed by `GetStringOption` throwing for values not within `first_day_of_week_values`?",
+      "revId": "b3d4380ca37da96cf9d7bde077bbaf8cbc685831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d8a123_a52c463a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:27:47Z",
+      "side": 1,
+      "message": "It seems excessive to create a V8 string, convert it to a C string, just so it can be stored in a `unique_ptr\u003cchar[]\u003e`, while the actual string is statically known and no allocation is needed at all.\n\nPlease refactor the code so that no allocation is needed in this case.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "b3d4380ca37da96cf9d7bde077bbaf8cbc685831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef1aef6_5547041d",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:27:47Z",
+      "side": 1,
+      "message": "Please use `std::string`\u0027s overloaded `\u003d\u003d` here for clarity.",
+      "revId": "b3d4380ca37da96cf9d7bde077bbaf8cbc685831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0020fc10_06061787",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:27:47Z",
+      "side": 1,
+      "message": "Please add a `DCHECK` that `i+1` is between `1` and `7`, since AFAICT only guaranteed by `getUnicodeKeywordValue\u003c\u003e(\"fw\", ...)`, which is opaque to V8.",
+      "range": {
+        "startLine": 833,
+        "startChar": 50,
+        "endLine": 833,
+        "endChar": 55
+      },
+      "revId": "b3d4380ca37da96cf9d7bde077bbaf8cbc685831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
