@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75ac064_a01278cd",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-09T08:54:58Z",
+      "side": 1,
+      "message": "I agree and we might want to do that in the end. While changing the optimize phase daily, I still feel tempted to have it separate for easiest debugging and clear turbolizer output. I added a TODO and will reiterate this once the reducer is fully ported.",
+      "parentUuid": "c8cb8ed1_348a6a75",
+      "range": {
+        "startLine": 3808,
+        "startChar": 29,
+        "endLine": 3808,
+        "endChar": 46
+      },
+      "revId": "a35cb66a5f4062a129fc4517a0dea342cff88b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e443393a_ae1be147",
@@ -184,6 +208,30 @@
       "side": 1,
       "message": "Yes please, let\u0027s stay consistent with TF.",
       "parentUuid": "e443393a_ae1be147",
+      "range": {
+        "startLine": 3812,
+        "startChar": 29,
+        "endLine": 3812,
+        "endChar": 46
+      },
+      "revId": "a35cb66a5f4062a129fc4517a0dea342cff88b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43c16f9_2d1b1ec7",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-09T08:54:58Z",
+      "side": 1,
+      "message": "OK, I surrounded this now by the same if. I don\u0027t think we want to add another phase for the `ValueNumberingReducer` if `wasm_opt` is turned off.\nSo I just added another `TODO` here and I guess, we have to revisit the pipeline once we are getting close to having ported the full pipeline.",
+      "parentUuid": "faa5053b_d43ff066",
       "range": {
         "startLine": 3812,
         "startChar": 29,
