@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8345d7_4039df71",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-09T08:24:30Z",
+      "side": 1,
+      "message": "Yeah, in German you could do \"Push the children, that are not in the same loop as Next, on the stack\" but one wouldn\u0027t do this kind of nesting in English... 😄\nAnd similarly in German one can move the relative clause to a later point in time to reduce this nesting as long as it\u0027s clear what it refers to.\nWe clearly need a standardization body for spoken languages, so we can lookup its definition in English-2020 (although we might be using English-2017 for backwards compatibility reasons...)",
+      "parentUuid": "9b711dab_092d929c",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "863d46deb1ca1b96af9969efd2b46b253c091af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498b7537_5c0fbc77",
