@@ -16,6 +16,46 @@
       "message": "Still looks good, but don\u0027t have OWNER permissions, let\u0027s wait for Leszek for that",
       "revId": "9fd1c6ab2bc52265019b5462e3251aa5f837c2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9053231f_88909c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-09T08:40:06Z",
+      "side": 1,
+      "message": "lgtm with comment",
+      "revId": "9fd1c6ab2bc52265019b5462e3251aa5f837c2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154914b2_cdc75a28",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-09T08:40:06Z",
+      "side": 1,
+      "message": "one style nit: use capitalised `Contains` since this is not a trivial getter.",
+      "range": {
+        "startLine": 736,
+        "startChar": 7,
+        "endLine": 736,
+        "endChar": 15
+      },
+      "revId": "9fd1c6ab2bc52265019b5462e3251aa5f837c2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
