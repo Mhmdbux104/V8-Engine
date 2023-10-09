@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef3f84f_a3871378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-09T09:40:39Z",
+      "side": 1,
+      "message": "PTAL :)\n\nI think that this change is correct (ie, marking as Defined an operation that is not actually Defined should be fine), but I\u0027m not 100% sure. Can you think of anything that could go wrong because of this?\nAlternatively, patchset 1 introduces a new \"skipped_\" bitvector which could be used to mark nodes that have been visited but won\u0027t be defined, but I thought that it was maybe a bit overkill.",
+      "revId": "340a1cd12f1845fd5c96d4892e01062c7a60c87a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
