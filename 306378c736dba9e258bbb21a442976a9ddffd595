@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29b358a_be645f54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-09T13:59:55Z",
+      "side": 1,
+      "message": "PTAL. In this CL I pick the CEntry variant based on the caller rather than the target function, as agreed on the other CL.\nThis allowed me to remove the duplicate runtime functions, but I still had to duplicate the builtins and do the change in the memory lowering phase, so that we know which CEntry to use when compiling the builtin.\nWe should be able to make the test more robust once the wasm-to-js switch lands, by dchecking that all runtime functions run on the central stack.",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
