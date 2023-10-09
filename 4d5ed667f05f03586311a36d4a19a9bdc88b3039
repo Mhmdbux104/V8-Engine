@@ -257,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de8cc65_c9f4f46e",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-09T14:26:47Z",
+      "side": 1,
+      "message": "The follow-up: https://crrev.com/c/4922390",
+      "parentUuid": "b3e7ea4c_a096f467",
+      "revId": "4d5ed667f05f03586311a36d4a19a9bdc88b3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fadd338_628e579c",
