@@ -178,6 +178,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6217e0_fd601f3c",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-09T10:01:00Z",
+      "side": 1,
+      "message": "I do not disagree that it would be nice to not need as many trivial builtins, but I also don\u0027t have a plan yet how to accomplish that, so this is fine for now and we can look into a different solution later.",
+      "parentUuid": "04f754cd_2bf45d39",
+      "range": {
+        "startLine": 1107,
+        "startChar": 8,
+        "endLine": 1107,
+        "endChar": 42
+      },
+      "revId": "8af8464df7dab8651ec271a6854a9aac99e80b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f8ffb25_4b9ebb0b",

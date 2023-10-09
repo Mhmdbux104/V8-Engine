@@ -33,6 +33,46 @@
       "message": "Just FYI: the [bigger CL](https://crrev.com/c/4916664) with all the other getters/setters is coming, (but not ready yet). \nIn this CL, I created another [helper function that does all the required Checks](https://chromium-review.googlesource.com/c/v8/v8/+/4916664/1/src/wasm/turboshaft-graph-interface.cc#1042)",
       "revId": "dddaffc4110fbecfae25a147f17d53b76af4fc37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5c12f3_6ae234e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-09T10:01:00Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "dddaffc4110fbecfae25a147f17d53b76af4fc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4001d6e2_52ba009d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-09T10:01:00Z",
+      "side": 1,
+      "message": "nit: I think this comment (and its friend in line 1102) doesn\u0027t add much value, and you can just drop it. (The function name `DataViewRelatedBoundsCheck` is descriptive enough.)",
+      "range": {
+        "startLine": 1129,
+        "startChar": 8,
+        "endLine": 1129,
+        "endChar": 43
+      },
+      "revId": "dddaffc4110fbecfae25a147f17d53b76af4fc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
