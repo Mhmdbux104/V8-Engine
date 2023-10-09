@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cba7786_e1e9abf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-09T08:34:41Z",
+      "side": 1,
+      "message": "Please add `Merged:`, see 4.1 here: https://v8.dev/docs/merge-patch#option-1%3A-using-gerrit",
+      "revId": "f7541d8a6e7217618e707612e4aa6be921ed32db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b0760479_794709ce",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-10-09T07:44:31Z",
       "side": 1,
       "message": "PTAL, now got approval to merge back to 118",
+      "revId": "f7541d8a6e7217618e707612e4aa6be921ed32db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2e7828_eb5c4f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-09T08:34:41Z",
+      "side": 1,
+      "message": "lgtm with a nit",
       "revId": "f7541d8a6e7217618e707612e4aa6be921ed32db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
