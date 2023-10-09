@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc1695c_2abb7f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-09T18:04:07Z",
+      "side": 1,
+      "message": "Hi!\nCould you take a look, please? \nAll the getters and setters will look like the current implementation of `getInt32()` and `setInt32()`.",
+      "revId": "c163e9456d12160b406d88640b9950cb771a1bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
