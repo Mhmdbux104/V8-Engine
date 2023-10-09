@@ -16,6 +16,97 @@
       "message": "We need to cherrypick https://github.com/unicode-org/icu/pull/2646 to address the test breakage on dbg mode",
       "revId": "4939123ff6b75223d28adac9a651c03f714c8ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f973f173_5e3badc3",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:47:07Z",
+      "side": 1,
+      "message": "Existing issue: a more confidence-inspiring comment would be appreciated.",
+      "revId": "4939123ff6b75223d28adac9a651c03f714c8ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a183a96_09a2a4db",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:47:07Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to be a `base::Optional\u003cstd::string\u003e` instead of using the empty string to signal error.",
+      "range": {
+        "startLine": 1625,
+        "startChar": 0,
+        "endLine": 1625,
+        "endChar": 12
+      },
+      "revId": "4939123ff6b75223d28adac9a651c03f714c8ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa7dfc2_3f74ec87",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:47:07Z",
+      "side": 1,
+      "message": "Multiple calls to `Get` could be inefficient if `time_zone` is not already flat. Please flatten it at the top of the function and use `FlatContent`.",
+      "revId": "4939123ff6b75223d28adac9a651c03f714c8ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbcd59e_929bea82",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:47:07Z",
+      "side": 1,
+      "message": "This would be clearer as `\u003d\u003d 3`, since `\u003c 3` is an error case at the top of the function.",
+      "revId": "4939123ff6b75223d28adac9a651c03f714c8ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef8a907_07fd4c18",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-09T22:47:07Z",
+      "side": 1,
+      "message": "`time_zone_string` can never be a null `Handle` AFAICT.",
+      "revId": "4939123ff6b75223d28adac9a651c03f714c8ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
