@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f12a0a7_fcce8422",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-09T13:22:17Z",
+      "side": 1,
+      "message": "use `MaybeHandle` for this pattern, i.e.\n\n```\nHandle\u003cJSGeneratorObject\u003e generator_object;\nif (TryGetAsyncGenerator(isolate, reaction).ToHandle(\u0026generator_object)) {\n    ...\n}\n```",
+      "range": {
+        "startLine": 1013,
+        "startChar": 4,
+        "endLine": 1013,
+        "endChar": 10
+      },
+      "revId": "38507b4afbbac57b3a2e52877ba2b62d1d9bcdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3fe695f_8821bcb5",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -171,6 +194,52 @@
         "startChar": 2,
         "endLine": 630,
         "endChar": 24
+      },
+      "revId": "38507b4afbbac57b3a2e52877ba2b62d1d9bcdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af132c8f_1d0ccc4a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-09T13:22:17Z",
+      "side": 1,
+      "message": "`std::function` will allocate, I assume this is ok?",
+      "range": {
+        "startLine": 939,
+        "startChar": 28,
+        "endLine": 939,
+        "endChar": 36
+      },
+      "revId": "38507b4afbbac57b3a2e52877ba2b62d1d9bcdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f52e8f_29e36b58",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-09T13:22:17Z",
+      "side": 1,
+      "message": "this could be clearer with an `enum { kContinue, kBreak }`",
+      "range": {
+        "startLine": 939,
+        "startChar": 37,
+        "endLine": 939,
+        "endChar": 41
       },
       "revId": "38507b4afbbac57b3a2e52877ba2b62d1d9bcdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
