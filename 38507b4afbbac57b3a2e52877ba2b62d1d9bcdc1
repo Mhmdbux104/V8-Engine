@@ -267,6 +267,30 @@
       },
       "revId": "38507b4afbbac57b3a2e52877ba2b62d1d9bcdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb5c234_67c6b6ba",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2023-10-09T13:39:26Z",
+      "side": 1,
+      "message": "I don\u0027t see why it would be a problem, but it might be more performant to make this a const std::function\u0026",
+      "parentUuid": "af132c8f_1d0ccc4a",
+      "range": {
+        "startLine": 939,
+        "startChar": 28,
+        "endLine": 939,
+        "endChar": 36
+      },
+      "revId": "38507b4afbbac57b3a2e52877ba2b62d1d9bcdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
