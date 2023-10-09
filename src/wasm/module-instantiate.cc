@@ -501,6 +501,59 @@ WellKnownImport CheckForWellKnownImport(Handle<WasmInstanceObject> instance,
       }
       break;
 #endif
+    case Builtin::kDataViewPrototypeGetBigInt64:
+      if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmI64) {
+        return WellKnownImport::kDataViewGetBigInt64;
+      }
+      break;
+    case Builtin::kDataViewPrototypeGetBigUint64:
+      if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmI64) {
+        return WellKnownImport::kDataViewGetBigUint64;
+      }
+      break;
+    case Builtin::kDataViewPrototypeGetFloat32:
+      if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmF32) {
+        return WellKnownImport::kDataViewGetFloat32;
+      }
+      break;
+    case Builtin::kDataViewPrototypeGetFloat64:
+      if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmF64) {
+        return WellKnownImport::kDataViewGetFloat64;
+      }
+      break;
+    case Builtin::kDataViewPrototypeGetInt8:
+      if (sig->parameter_count() == 2 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewGetInt8;
+      }
+      break;
+    case Builtin::kDataViewPrototypeGetInt16:
+      if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewGetInt16;
+      }
+      break;
     case Builtin::kDataViewPrototypeGetInt32:
       if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
           sig->GetParam(0) == wasm::kWasmExternRef &&
@@ -510,7 +563,113 @@ WellKnownImport CheckForWellKnownImport(Handle<WasmInstanceObject> instance,
         return WellKnownImport::kDataViewGetInt32;
       }
       break;
+    case Builtin::kDataViewPrototypeGetUint8:
+      if (sig->parameter_count() == 2 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewGetInt8;
+      }
+      break;
+    case Builtin::kDataViewPrototypeGetUint16:
+      if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewGetInt16;
+      }
+      break;
+    case Builtin::kDataViewPrototypeGetUint32:
+      if (sig->parameter_count() == 3 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetReturn(0) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewGetInt32;
+      }
+      break;
+
+    case Builtin::kDataViewPrototypeSetBigInt64:
+      if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI64 &&
+          sig->GetParam(3) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetBigInt64;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetBigUint64:
+      if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI64 &&
+          sig->GetParam(3) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetBigUint64;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetFloat32:
+      if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmF32 &&
+          sig->GetParam(3) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetFloat32;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetFloat64:
+      if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmF64 &&
+          sig->GetParam(3) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetFloat64;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetInt8:
+      if (sig->parameter_count() == 3 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetInt8;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetInt16:
+      if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetParam(3) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetInt16;
+      }
+      break;
     case Builtin::kDataViewPrototypeSetInt32:
+      if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetParam(3) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetInt32;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetUint8:
+      if (sig->parameter_count() == 3 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetInt8;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetUint16:
+      if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
+          sig->GetParam(0) == wasm::kWasmExternRef &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          sig->GetParam(2) == wasm::kWasmI32 &&
+          sig->GetParam(3) == wasm::kWasmI32) {
+        return WellKnownImport::kDataViewSetInt16;
+      }
+      break;
+    case Builtin::kDataViewPrototypeSetUint32:
       if (sig->parameter_count() == 4 && sig->return_count() == 0 &&
           sig->GetParam(0) == wasm::kWasmExternRef &&
           sig->GetParam(1) == wasm::kWasmI32 &&
