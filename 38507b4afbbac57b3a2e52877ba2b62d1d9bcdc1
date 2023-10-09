@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af535620_c43c65d2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-10-09T13:37:54Z",
+      "side": 1,
+      "message": "Oops, this was initially a `MaybeHandle` but I suggested `Handle` instead since `MaybeHandle` used to indicate a pending exception. Sorry for the back and forth!",
+      "parentUuid": "7f12a0a7_fcce8422",
+      "range": {
+        "startLine": 1013,
+        "startChar": 4,
+        "endLine": 1013,
+        "endChar": 10
+      },
+      "revId": "38507b4afbbac57b3a2e52877ba2b62d1d9bcdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3fe695f_8821bcb5",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
