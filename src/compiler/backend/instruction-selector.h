@@ -544,6 +544,10 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(bool, IsUsed)
   bool IsUsed(node_t node) const;
 
+  // Checks if {node} has been marked as "won't be emitted".
+  DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(bool, IsSkipped)
+  bool IsSkipped(node_t node) const;
+
   // Checks if {node} is currently live.
   DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(bool, IsLive)
   bool IsLive(node_t node) const { return !IsDefined(node) && IsUsed(node); }
@@ -607,6 +611,10 @@ class InstructionSelectorT final : public Adapter {
   // will need to generate code for it.
   DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void, MarkAsUsed)
   void MarkAsUsed(node_t node);
+
+  // Inform the instruction selection that {node} will never be defined.
+  DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void, MarkAsSkipped)
+  void MarkAsSkipped(node_t node);
 
   // Sets the effect level of {node}.
   DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void, SetEffectLevel)
@@ -1135,6 +1143,7 @@ class InstructionSelectorT final : public Adapter {
   InstructionOperandVector continuation_temps_;
   BitVector defined_;
   BitVector used_;
+  BitVector skipped_;
   IntVector effect_level_;
   int current_effect_level_;
   IntVector virtual_registers_;

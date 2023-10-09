@@ -82,6 +82,7 @@ InstructionSelectorT<Adapter>::InstructionSelectorT(
       continuation_temps_(sequence->zone()),
       defined_(static_cast<int>(node_count), zone),
       used_(static_cast<int>(node_count), zone),
+      skipped_(static_cast<int>(node_count), zone),
       effect_level_(node_count, 0, zone),
       virtual_registers_(node_count,
                          InstructionOperand::kInvalidVirtualRegister, zone),
@@ -505,6 +506,18 @@ template <typename Adapter>
 void InstructionSelectorT<Adapter>::MarkAsUsed(node_t node) {
   DCHECK(this->valid(node));
   used_.Add(this->id(node));
+}
+
+template <typename Adapter>
+bool InstructionSelectorT<Adapter>::IsSkipped(node_t node) const {
+  DCHECK(this->valid(node));
+  return skipped_.Contains(this->id(node));
+}
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::MarkAsSkipped(node_t node) {
+  DCHECK(this->valid(node));
+  skipped_.Add(this->id(node));
 }
 
 template <typename Adapter>
@@ -1666,8 +1679,10 @@ void InstructionSelectorT<Adapter>::VisitBlock(block_t block) {
   // matching may cover more than one node at a time.
   for (node_t node : base::Reversed(this->nodes(block))) {
     int current_node_end = current_num_instructions();
-    // Skip nodes that are unused or already defined.
-    if (IsUsed(node) && !IsDefined(node)) {
+    if (!IsUsed(node)) {
+      // Skip nodes that are unused.
+      MarkAsSkipped(node);
+    } else if (!IsDefined(node)) {
       // Generate code for this node "top down", but schedule the code "bottom
       // up".
       VisitNode(node);
@@ -2560,14 +2575,16 @@ void InstructionSelectorT<Adapter>::TryPrepareScheduleFirstProjection(
       // We ignore TupleOp uses, since TupleOp don't lead to emitted machine
       // instructions and are just Turboshaft "meta operations".
       if (!this->Get(use).template Is<turboshaft::TupleOp>() &&
-          !IsDefined(use) && this->block(schedule_, use) == current_block_ &&
+          !IsDefined(use) && !IsSkipped(use) &&
+          this->block(schedule_, use) == current_block_ &&
           !this->Get(use).template Is<turboshaft::PhiOp>()) {
         return;
       }
     }
   } else {
     for (Node* use : result->uses()) {
-      if (!IsDefined(use) && this->block(schedule_, use) == current_block_ &&
+      if (!IsDefined(use) && !IsSkipped(use) &&
+          this->block(schedule_, use) == current_block_ &&
           use->opcode() != IrOpcode::kPhi) {
         // {use} is in the current block but is not defined yet. It's
         // possible that it's not actually used, but the IsUsed(x) predicate
