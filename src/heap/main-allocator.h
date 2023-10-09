@@ -20,7 +20,7 @@ class MainAllocator;
 class SemiSpaceNewSpace;
 class SpaceWithLinearArea;
 class PagedNewSpace;
-class PagedSpace;
+class PagedSpaceBase;
 
 class AllocatorPolicy {
  public:
@@ -39,7 +39,7 @@ class AllocatorPolicy {
   virtual void FreeLinearAllocationArea() = 0;
   virtual void UpdateInlineAllocationLimit() = 0;
 
- private:
+ protected:
   MainAllocator* allocator_;
 };
 
@@ -59,11 +59,24 @@ class SemiSpaceNewSpaceAllocatorPolicy final : public AllocatorPolicy {
   SemiSpaceNewSpace* const space_;
 };
 
+class PagedSpaceAllocatorPolicy final : public AllocatorPolicy {
+ public:
+  PagedSpaceAllocatorPolicy(PagedSpaceBase* space, MainAllocator* allocator)
+      : AllocatorPolicy(allocator), space_(space) {}
+
+  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
+                        AllocationOrigin origin,
+                        int* out_max_aligned_size) final;
+  void FreeLinearAllocationArea() final;
+  void UpdateInlineAllocationLimit() final;
+
+ private:
+  PagedSpaceBase* const space_;
+};
+
 class PagedNewSpaceAllocatorPolicy final : public AllocatorPolicy {
  public:
-  explicit PagedNewSpaceAllocatorPolicy(PagedNewSpace* space,
-                                        MainAllocator* allocator)
-      : AllocatorPolicy(allocator), space_(space) {}
+  PagedNewSpaceAllocatorPolicy(PagedNewSpace* space, MainAllocator* allocator);
 
   bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
                         AllocationOrigin origin,
@@ -73,22 +86,7 @@ class PagedNewSpaceAllocatorPolicy final : public AllocatorPolicy {
 
  private:
   PagedNewSpace* const space_;
-};
-
-class PagedSpaceAllocatorPolicy final : public AllocatorPolicy {
- public:
-  explicit PagedSpaceAllocatorPolicy(PagedSpace* space,
-                                     MainAllocator* allocator)
-      : AllocatorPolicy(allocator), space_(space) {}
-
-  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
-                        AllocationOrigin origin,
-                        int* out_max_aligned_size) final;
-  void FreeLinearAllocationArea() final;
-  void UpdateInlineAllocationLimit() final;
-
- private:
-  PagedSpace* const space_;
+  std::unique_ptr<PagedSpaceAllocatorPolicy> paged_space_allocator_policy_;
 };
 
 class LinearAreaOriginalData {

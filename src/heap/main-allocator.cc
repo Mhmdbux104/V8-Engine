@@ -391,19 +391,62 @@ void SemiSpaceNewSpaceAllocatorPolicy::UpdateInlineAllocationLimit() {
   space_->UpdateInlineAllocationLimit();
 }
 
+PagedNewSpaceAllocatorPolicy::PagedNewSpaceAllocatorPolicy(
+    PagedNewSpace* space, MainAllocator* allocator)
+    : AllocatorPolicy(allocator),
+      space_(space),
+      paged_space_allocator_policy_(
+          new PagedSpaceAllocatorPolicy(space->paged_space(), allocator)) {}
+
 bool PagedNewSpaceAllocatorPolicy::EnsureAllocation(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin,
     int* out_max_aligned_size) {
-  return space_->EnsureAllocation(size_in_bytes, alignment, origin,
-                                  out_max_aligned_size);
+  if (space_->paged_space()->last_lab_page_) {
+    space_->paged_space()->last_lab_page_->DecreaseAllocatedLabSize(
+        allocator_->limit() - allocator_->top());
+    allocator_->ExtendLAB(allocator_->top());
+    // No need to write a filler to the remaining lab because it will either be
+    // reallocated if the lab can be extended or freed otherwise.
+  }
+
+  if (!paged_space_allocator_policy_->EnsureAllocation(
+          size_in_bytes, alignment, origin, out_max_aligned_size)) {
+    if (!space_->paged_space()->AddPageBeyondCapacity(size_in_bytes, origin)) {
+      if (!space_->paged_space()->WaitForSweepingForAllocation(size_in_bytes,
+                                                               origin)) {
+        return false;
+      }
+    }
+  }
+
+  space_->paged_space()->last_lab_page_ =
+      Page::FromAllocationAreaAddress(allocator_->top());
+  DCHECK_NOT_NULL(space_->paged_space()->last_lab_page_);
+  space_->paged_space()->last_lab_page_->IncreaseAllocatedLabSize(
+      allocator_->limit() - allocator_->top());
+
+  return true;
 }
 
 void PagedNewSpaceAllocatorPolicy::FreeLinearAllocationArea() {
-  space_->FreeLinearAllocationArea();
+  if (allocator_->top() == kNullAddress) {
+    DCHECK_EQ(kNullAddress, allocator_->limit());
+    return;
+  }
+  Page::FromAllocationAreaAddress(allocator_->top())
+      ->DecreaseAllocatedLabSize(allocator_->limit() - allocator_->top());
+  paged_space_allocator_policy_->FreeLinearAllocationArea();
 }
 
 void PagedNewSpaceAllocatorPolicy::UpdateInlineAllocationLimit() {
-  space_->UpdateInlineAllocationLimit();
+  Address old_limit = allocator_->limit();
+  paged_space_allocator_policy_->UpdateInlineAllocationLimit();
+  Address new_limit = allocator_->limit();
+  DCHECK_LE(new_limit, old_limit);
+  if (new_limit != old_limit) {
+    Page::FromAllocationAreaAddress(allocator_->top())
+        ->DecreaseAllocatedLabSize(old_limit - new_limit);
+  }
 }
 
 bool PagedSpaceAllocatorPolicy::EnsureAllocation(int size_in_bytes,

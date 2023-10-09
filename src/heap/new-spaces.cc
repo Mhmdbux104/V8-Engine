@@ -950,17 +950,6 @@ void PagedSpaceForNewSpace::FinishShrinking() {
   }
 }
 
-void PagedSpaceForNewSpace::UpdateInlineAllocationLimit() {
-  Address old_limit = allocator_->limit();
-  PagedSpaceBase::UpdateInlineAllocationLimit();
-  Address new_limit = allocator_->limit();
-  DCHECK_LE(new_limit, old_limit);
-  if (new_limit != old_limit) {
-    Page::FromAllocationAreaAddress(allocator_->top())
-        ->DecreaseAllocatedLabSize(old_limit - new_limit);
-  }
-}
-
 size_t PagedSpaceForNewSpace::AddPage(Page* page) {
   current_capacity_ += Page::kPageSize;
   DCHECK_IMPLIES(!should_exceed_target_capacity_,
@@ -985,16 +974,6 @@ void PagedSpaceForNewSpace::ReleasePage(Page* page) {
 bool PagedSpaceForNewSpace::AddFreshPage() {
   if (current_capacity_ >= target_capacity_) return false;
   return AllocatePage();
-}
-
-void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
-  if (allocator_->top() == kNullAddress) {
-    DCHECK_EQ(kNullAddress, allocator_->limit());
-    return;
-  }
-  Page::FromAllocationAreaAddress(allocator_->top())
-      ->DecreaseAllocatedLabSize(allocator_->limit() - allocator_->top());
-  PagedSpaceBase::FreeLinearAllocationArea();
 }
 
 bool PagedSpaceForNewSpace::ShouldReleaseEmptyPage() const {
@@ -1075,35 +1054,6 @@ bool PagedSpaceForNewSpace::IsPromotionCandidate(
          static_cast<size_t>(
              Page::kPageSize *
              v8_flags.minor_ms_page_promotion_max_lab_threshold / 100);
-}
-
-bool PagedSpaceForNewSpace::EnsureAllocation(int size_in_bytes,
-                                             AllocationAlignment alignment,
-                                             AllocationOrigin origin,
-                                             int* out_max_aligned_size) {
-  if (last_lab_page_) {
-    last_lab_page_->DecreaseAllocatedLabSize(allocator_->limit() -
-                                             allocator_->top());
-    allocator_->ExtendLAB(allocator_->top());
-    // No need to write a filler to the remaining lab because it will either be
-    // reallocated if the lab can be extended or freed otherwise.
-  }
-
-  if (!PagedSpaceBase::EnsureAllocation(size_in_bytes, alignment, origin,
-                                        out_max_aligned_size)) {
-    if (!AddPageBeyondCapacity(size_in_bytes, origin)) {
-      if (!WaitForSweepingForAllocation(size_in_bytes, origin)) {
-        return false;
-      }
-    }
-  }
-
-  last_lab_page_ = Page::FromAllocationAreaAddress(allocator_->top());
-  DCHECK_NOT_NULL(last_lab_page_);
-  last_lab_page_->IncreaseAllocatedLabSize(allocator_->limit() -
-                                           allocator_->top());
-
-  return true;
 }
 
 #ifdef VERIFY_HEAP
