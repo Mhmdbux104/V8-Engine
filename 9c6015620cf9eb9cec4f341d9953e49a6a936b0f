@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c5f8d0_c8cf017e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-09T09:34:13Z",
+      "side": 1,
+      "message": "No strong opinion.",
+      "parentUuid": "dce42b53_8ff5a507",
+      "range": {
+        "startLine": 2752,
+        "startChar": 4,
+        "endLine": 2764,
+        "endChar": 5
+      },
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a0f58a_d8daa3aa",
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf35f65_25511fca",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2771,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-09T09:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a0f58a_d8daa3aa",
+      "range": {
+        "startLine": 2771,
+        "startChar": 8,
+        "endLine": 2771,
+        "endChar": 45
+      },
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0973cdf_a5498094",
@@ -117,6 +165,30 @@
       "writtenOn": "2023-10-09T07:18:21Z",
       "side": 1,
       "message": "Same thing here as well, what about using `n + has_index` rather than `idx++`?",
+      "range": {
+        "startLine": 2808,
+        "startChar": 4,
+        "endLine": 2820,
+        "endChar": 5
+      },
+      "revId": "9c6015620cf9eb9cec4f341d9953e49a6a936b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58ddc20_70b2bb55",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-09T09:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0973cdf_a5498094",
       "range": {
         "startLine": 2808,
         "startChar": 4,
