@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14262b99_8d2b95bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-09T15:25:25Z",
+      "side": 1,
+      "message": "PTAL. I am not entirely convinced that this is a good change. You could also argue that an i64 argument is split in two arguments for C calls on ia32. We could then only rename in Liftoff to `num_lowered_arguments` or similar. WDYT?",
+      "revId": "fbcb641c15df43426a370b6bced1bc144884b462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
