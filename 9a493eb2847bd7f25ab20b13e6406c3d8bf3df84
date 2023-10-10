@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6ecb203c_fc52b01d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-10T12:40:31Z",
+      "side": 1,
+      "message": "Ah thanks!",
+      "parentUuid": "d43e61db_a9998ee2",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "9a493eb2847bd7f25ab20b13e6406c3d8bf3df84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2c7d5b74_ba91ae01",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
