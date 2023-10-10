@@ -160,6 +160,24 @@
       "parentUuid": "2898ad35_461c0159",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1444d9e1_4a8189bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-10T08:07:30Z",
+      "side": 1,
+      "message": "That sgtm, including exposing `SerializedCodeSanityCheckResult` (this enum is already expected to stay stable because of our histograms).",
+      "parentUuid": "6f6b01d3_f05afa1c",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
