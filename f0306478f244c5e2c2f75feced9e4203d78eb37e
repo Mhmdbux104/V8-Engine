@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb5672e_4d9c524d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-10T10:38:54Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "f0306478f244c5e2c2f75feced9e4203d78eb37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86538ffc_0b1fac5f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-10T10:38:54Z",
+      "side": 1,
+      "message": "To reduce duplication, I\u0027d pull this out into a helper function:\n```\n  bool IsDataViewGetterSig(const wasm::FunctionSig* sig,\n                           wasm::ValueType return_type) {...}\n```\nAnd similarly for the setters. Only the int8/uint8 versions won\u0027t be able to use them, since they don\u0027t have the `littleEndian` parameter.",
+      "range": {
+        "startLine": 505,
+        "startChar": 10,
+        "endLine": 509,
+        "endChar": 45
+      },
+      "revId": "f0306478f244c5e2c2f75feced9e4203d78eb37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5587c9cc_5ef6c727",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-10T10:38:54Z",
+      "side": 1,
+      "message": "Better to add `UNIMPLEMENTED()` before this `break`. If this path was taken for whatever reason, `builtin_to_call` would be uninitialized, and you\u0027d get a random call below.",
+      "range": {
+        "startLine": 942,
+        "startChar": 10,
+        "endLine": 942,
+        "endChar": 15
+      },
+      "revId": "f0306478f244c5e2c2f75feced9e4203d78eb37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee1818d_a9ef76ad",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-10T10:38:54Z",
+      "side": 1,
+      "message": "nit: please insert an empty line and a `// DataView related imports.` \"headline\" comment before this block. (Following the style of lines 1080/1081 and 1190/1191.)",
+      "range": {
+        "startLine": 1200,
+        "startChar": 6,
+        "endLine": 1200,
+        "endChar": 10
+      },
+      "revId": "f0306478f244c5e2c2f75feced9e4203d78eb37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
