@@ -417,6 +417,9 @@ declare_args() {
   # Whether custom embedder snapshots may extend (= allocate new objects in)
   # ReadOnlySpace.
   v8_enable_extensible_ro_snapshot = true
+
+  # Enable Hole Fuzzing mode, which exits on CHECK failures and other safe crashes
+  v8_enable_hole_fuzzing = false
 }
 
 # Derived defaults.
@@ -1215,6 +1218,9 @@ config("features") {
   }
   if (v8_enable_extensible_ro_snapshot) {
     defines += [ "V8_ENABLE_EXTENSIBLE_RO_SNAPSHOT" ]
+  }
+  if (v8_enable_hole_fuzzing) {
+    defines += [ "V8_ENABLE_HOLE_FUZZING" ]
   }
 }
 
