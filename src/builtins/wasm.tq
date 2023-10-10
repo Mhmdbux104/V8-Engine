@@ -1092,9 +1092,7 @@ builtin ThrowDataViewGetInt32DetachedError(): JSAny {
 }
 
 builtin ThrowDataViewGetInt32OutOfBounds(): JSAny {
-  const context = LoadContextFromFrame();
-  const error = MessageTemplate::kInvalidDataViewAccessorOffset;
-  runtime::WasmThrowRangeError(context, SmiConstant(error));
+  ThrowDataViewOutOfBounds();
 }
 
 builtin ThrowDataViewGetInt32TypeError(value: JSAny): JSAny {
@@ -1112,6 +1110,10 @@ builtin ThrowDataViewSetInt32DetachedError(): JSAny {
 }
 
 builtin ThrowDataViewSetInt32OutOfBounds(): JSAny {
+  ThrowDataViewOutOfBounds();
+}
+
+macro ThrowDataViewOutOfBounds(): never {
   const context = LoadContextFromFrame();
   const error = MessageTemplate::kInvalidDataViewAccessorOffset;
   runtime::WasmThrowRangeError(context, SmiConstant(error));
