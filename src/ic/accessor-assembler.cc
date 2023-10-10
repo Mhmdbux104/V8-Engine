@@ -3954,7 +3954,8 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     BIND(&no_feedback);
     {
       TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
-                      p->receiver(), p->name(), p->value(), p->slot());
+                      p->receiver(), p->name(), p->value(), p->slot(),
+                      p->vector());
     }
 
     BIND(&try_polymorphic_name);
@@ -4272,9 +4273,10 @@ void AccessorAssembler::GenerateLoadIC_NoFeedback() {
   auto context = Parameter<Context>(Descriptor::kContext);
   auto ic_kind = Parameter<Smi>(Descriptor::kICKind);
 
+  Tagged<TaggedIndex> no_slot =
+      TaggedIndex::FromIntptr(FeedbackSlot::Invalid().ToInt());
   LoadICParameters p(context, receiver, name,
-                     TaggedIndexConstant(FeedbackSlot::Invalid().ToInt()),
-                     UndefinedConstant());
+                     TaggedIndexConstant(no_slot.ptr()), UndefinedConstant());
   LoadIC_NoFeedback(&p, ic_kind);
 }
 
