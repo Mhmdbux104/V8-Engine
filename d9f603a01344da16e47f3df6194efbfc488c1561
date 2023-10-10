@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d92d98a_bf2684b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2023-10-10T03:54:35Z",
+      "side": 1,
+      "message": "Sorry for the late reponse. This change is updated based on the previous comments. PTAL, thanks!",
+      "revId": "d9f603a01344da16e47f3df6194efbfc488c1561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
