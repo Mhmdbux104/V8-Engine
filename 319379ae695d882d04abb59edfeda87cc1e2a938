@@ -142,6 +142,24 @@
       "parentUuid": "be14b8e2_405011cb",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6b01d3_f05afa1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-10T05:08:01Z",
+      "side": 1,
+      "message": "After taking a look around I think it may make sense to add a new API to `v8::CachedData` instead, something like `v8::CachedData::IsValid(Isolate* isolate)` that wraps around `SerializedCodeData::SanityCheckWithoutSource()`. It seems fast enough to just wrap the data with a `SerializedCodeData` and just check the headers. This way, when new requirements are added, we can store the information about the requirements in the header and quickly check if it\u0027s valid to use in the current V8 instance (without actually going into the source, so if it fails early, embedder can just pass the appropriate CompilerOptions to regenerate the code cache when the compilation happens).\n\nI wonder though if it is okay to expose SerializedCodeSanityCheckResult? If it\u0027s too detailed, we can just return a bool. Although in my experience this can be useful in debugging why the code cache should be rejected.",
+      "parentUuid": "2898ad35_461c0159",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
