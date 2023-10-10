@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1961b61_b4814d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-10T09:42:54Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: Let\u0027s add this test case as well as it passes through the whole turboshaft pipeline without the fix, so it might be a more interesting test case and might be useful to have it for the permutation fuzzing.",
+      "revId": "6dcca58d4a4aa256278051f2b1255cd9d738be15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
