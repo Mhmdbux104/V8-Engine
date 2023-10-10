@@ -9,6 +9,7 @@
 
 #include "include/v8-fast-api-calls.h"
 #include "src/base/bits.h"
+#include "src/base/bounds.h"
 #include "src/base/small-vector.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/interface-descriptors-inl.h"
@@ -39,6 +40,7 @@
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/string.h"
 #include "src/objects/turbofan-types.h"
+#include "ucnv_ext.h"
 
 namespace v8 {
 namespace internal {
@@ -2131,19 +2133,35 @@ void EffectControlLinearizer::TruncateTaggedPointerToBit(
   auto if_bigint = __ MakeDeferredLabel();
 
   Node* zero = __ Int32Constant(0);
+  Node* one = __ Int32Constant(1);
   Node* fzero = __ Float64Constant(0.0);
 
   // Check if {value} is false.
   __ GotoIf(__ TaggedEqual(value, __ FalseConstant()), done, zero);
 
+  // Check if {value} is true.
+  __ GotoIf(__ TaggedEqual(value, __ TrueConstant()), done, one);
+
   // Check if {value} is the empty string.
   __ GotoIf(__ TaggedEqual(value, __ EmptyStringConstant()), done, zero);
+
+  // Check if {value} is the null value.
+  __ GotoIf(__ TaggedEqual(value, __ NullConstant()), done, zero);
+
+  // Check if {value} is the undefined value.
+  __ GotoIf(__ TaggedEqual(value, __ UndefinedConstant()), done, zero);
 
   // Load the map of {value}.
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
 
+  // Check if {value} is a HeapNumber.
+  __ GotoIf(__ TaggedEqual(value_map, __ HeapNumberMapConstant()),
+            &if_heapnumber);
+
+  // Check if {value} is a BigInt.
+  __ GotoIf(__ TaggedEqual(value_map, __ BigIntMapConstant()), &if_bigint);
+
   // Check if the {value} is undetectable and immediately return false.
-  // This includes undefined and null.
   Node* value_map_bitfield =
       __ LoadField(AccessBuilder::ForMapBitField(), value_map);
   __ GotoIfNot(
@@ -2153,15 +2171,8 @@ void EffectControlLinearizer::TruncateTaggedPointerToBit(
           zero),
       done, zero);
 
-  // Check if {value} is a HeapNumber.
-  __ GotoIf(__ TaggedEqual(value_map, __ HeapNumberMapConstant()),
-            &if_heapnumber);
-
-  // Check if {value} is a BigInt.
-  __ GotoIf(__ TaggedEqual(value_map, __ BigIntMapConstant()), &if_bigint);
-
   // All other values that reach here are true.
-  __ Goto(done, __ Int32Constant(1));
+  __ Goto(done, one);
 
   __ Bind(&if_heapnumber);
   {
@@ -4917,11 +4928,27 @@ Node* EffectControlLinearizer::LowerObjectIsString(Node* node) {
   __ GotoIf(check, &if_smi);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+
+#if V8_STATIC_ROOTS_BOOL
+  constexpr auto string_map_index_range =
+      *InstanceTypeChecker::UniqueMapRangeOfInstanceTypeRange(FIRST_STRING_TYPE,
+                                                              LAST_STRING_TYPE);
+  Tagged_t first_string_map =
+      StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+          string_map_index_range.first)];
+  Tagged_t last_string_map =
+      StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+          string_map_index_range.second)];
+  Node* is_string_map = __ Uint32LessThanOrEqual(
+      __ Int32Sub(value_map, __ Int32Constant(first_string_map)),
+      __ Int32Constant(last_string_map - first_string_map));
+#else
   Node* value_instance_type =
       __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
-  Node* vfalse = __ Uint32LessThan(value_instance_type,
-                                   __ Uint32Constant(FIRST_NONSTRING_TYPE));
-  __ Goto(&done, vfalse);
+  Node* is_string_map = __ Uint32LessThan(
+      value_instance_type, __ Uint32Constant(FIRST_NONSTRING_TYPE));
+#endif
+  __ Goto(&done, is_string_map);
 
   __ Bind(&if_smi);
   __ Goto(&done, __ Int32Constant(0));
