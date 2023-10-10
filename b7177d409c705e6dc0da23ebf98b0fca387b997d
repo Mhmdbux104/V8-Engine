@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67bf835_0cbdc28f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-10T08:12:03Z",
+      "side": 1,
+      "message": "ptal.\nIt didn\u0027t find anything new on the bots, but maybe the fuzzers will.",
+      "revId": "b7177d409c705e6dc0da23ebf98b0fca387b997d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
