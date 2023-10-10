@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ebb722_c7ee6306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-10T07:59:26Z",
+      "side": 1,
+      "message": "PTAL. Not using Owners-Override for this revert. If there\u0027s a better quickfix to it, please take a look.",
+      "revId": "988553a775ed89b2df50740d0bdf9438f3aeccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
