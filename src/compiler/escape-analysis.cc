@@ -576,7 +576,7 @@ Node* LowerCompareMapsWithoutLoad(Node* checked_map,
   Node* false_node = jsgraph->FalseConstant();
   Node* replacement = false_node;
   for (MapRef map : checked_against) {
-    Node* map_node = jsgraph->HeapConstant(map.object());
+    Node* map_node = jsgraph->HeapConstantNoHole(map.object());
     // We cannot create a HeapConstant type here as we are off-thread.
     NodeProperties::SetType(map_node, Type::Internal());
     Node* comparison = jsgraph->graph()->NewNode(

@@ -112,7 +112,7 @@ Node* PropertyAccessBuilder::BuildCheckValue(Node* receiver, Effect* effect,
                                              Handle<HeapObject> value) {
   HeapObjectMatcher m(receiver);
   if (m.Is(value)) return receiver;
-  Node* expected = jsgraph()->HeapConstant(value);
+  Node* expected = jsgraph()->HeapConstantNoHole(value);
   Node* check =
       graph()->NewNode(simplified()->ReferenceEqual(), receiver, expected);
   *effect =

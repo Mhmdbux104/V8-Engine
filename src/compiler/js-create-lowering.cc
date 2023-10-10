@@ -1807,7 +1807,8 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
     // enabled.
     FieldAccess access =
         AccessBuilder::ForJSObjectInObjectProperty(boilerplate_map, index);
-    Node* value = jsgraph()->HeapConstant(factory()->one_pointer_filler_map());
+    Node* value =
+        jsgraph()->HeapConstantNoHole(factory()->one_pointer_filler_map());
     inobject_fields.push_back(std::make_pair(access, value));
   }
 
@@ -1895,7 +1896,11 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteralElements(
         if (!object.has_value()) return {};
         elements_values[i] = effect = *object;
       } else {
-        elements_values[i] = jsgraph()->Constant(*element_value, broker());
+        if (element_value->IsTheHole()) {
+          elements_values[i] = jsgraph()->TheHoleConstant();
+        } else {
+          elements_values[i] = jsgraph()->Constant(*element_value, broker());
+        }
       }
     }
   }

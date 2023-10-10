@@ -202,8 +202,6 @@ TEST(OddballHandle) {
 
   CHECK_EQ(T.UndefinedConstant(),
            T.Constant(T.broker()->undefined_value(), T.broker()));
-  CHECK_EQ(T.TheHoleConstant(),
-           T.Constant(T.broker()->the_hole_value(), T.broker()));
   CHECK_EQ(T.TrueConstant(), T.Constant(T.broker()->true_value(), T.broker()));
   CHECK_EQ(T.FalseConstant(),
            T.Constant(T.broker()->false_value(), T.broker()));
