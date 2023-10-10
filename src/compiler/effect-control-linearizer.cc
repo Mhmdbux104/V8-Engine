@@ -2131,16 +2131,33 @@ void EffectControlLinearizer::TruncateTaggedPointerToBit(
   auto if_bigint = __ MakeDeferredLabel();
 
   Node* zero = __ Int32Constant(0);
+  Node* one = __ Int32Constant(1);
   Node* fzero = __ Float64Constant(0.0);
 
   // Check if {value} is false.
   __ GotoIf(__ TaggedEqual(value, __ FalseConstant()), done, zero);
 
+  // Check if {value} is true.
+  __ GotoIf(__ TaggedEqual(value, __ TrueConstant()), done, one);
+
   // Check if {value} is the empty string.
   __ GotoIf(__ TaggedEqual(value, __ EmptyStringConstant()), done, zero);
 
+  // Check if {value} is the empty string.
+  __ GotoIf(__ TaggedEqual(value, __ NullConstant()), done, zero);
+
+  // Check if {value} is the empty string.
+  __ GotoIf(__ TaggedEqual(value, __ UndefinedConstant()), done, zero);
+
   // Load the map of {value}.
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+
+  // Check if {value} is a HeapNumber.
+  __ GotoIf(__ TaggedEqual(value_map, __ HeapNumberMapConstant()),
+            &if_heapnumber);
+
+  // Check if {value} is a BigInt.
+  __ GotoIf(__ TaggedEqual(value_map, __ BigIntMapConstant()), &if_bigint);
 
   // Check if the {value} is undetectable and immediately return false.
   // This includes undefined and null.
@@ -2153,15 +2170,8 @@ void EffectControlLinearizer::TruncateTaggedPointerToBit(
           zero),
       done, zero);
 
-  // Check if {value} is a HeapNumber.
-  __ GotoIf(__ TaggedEqual(value_map, __ HeapNumberMapConstant()),
-            &if_heapnumber);
-
-  // Check if {value} is a BigInt.
-  __ GotoIf(__ TaggedEqual(value_map, __ BigIntMapConstant()), &if_bigint);
-
   // All other values that reach here are true.
-  __ Goto(done, __ Int32Constant(1));
+  __ Goto(done, one);
 
   __ Bind(&if_heapnumber);
   {
