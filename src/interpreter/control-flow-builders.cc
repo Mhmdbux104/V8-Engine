@@ -209,7 +209,9 @@ void TryFinallyBuilder::EndFinally() {
 }
 
 ConditionalControlFlowBuilder::~ConditionalControlFlowBuilder() {
-  if (!else_labels_.is_bound()) else_labels_.Bind(builder());
+  if (!else_labels_.is_bound()) {
+    else_labels_.Bind(builder());
+  }
   end_labels_.Bind(builder());
 
   DCHECK(end_labels_.empty() || end_labels_.is_bound());

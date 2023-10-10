@@ -35,6 +35,23 @@ class Register;
 
 class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
  public:
+  class V8_NODISCARD KeepTypeHintScope {
+   public:
+    KeepTypeHintScope(BytecodeArrayBuilder* builder)
+        : outer_(builder->keep_type_hint()), builder_(builder) {
+      builder->set_keep_type_hint(this);
+    }
+
+    ~KeepTypeHintScope() { builder_->set_keep_type_hint(outer_); }
+
+    KeepTypeHintScope(const KeepTypeHintScope&) = delete;
+    KeepTypeHintScope& operator=(const KeepTypeHintScope&) = delete;
+
+   private:
+    KeepTypeHintScope* outer_;
+    BytecodeArrayBuilder* builder_;
+  };
+
   BytecodeArrayBuilder(
       Zone* zone, int parameter_count, int locals_count,
       FeedbackVectorSpec* feedback_vector_spec = nullptr,
@@ -579,6 +596,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   }
   Zone* zone() const { return zone_; }
 
+  bool should_keep_type_hint() const { return keep_type_hint() != nullptr; }
+
  private:
   friend class BytecodeRegisterAllocator;
   template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use,
@@ -643,6 +662,12 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
     return &handler_table_builder_;
   }
 
+  void set_keep_type_hint(KeepTypeHintScope* keep_type_hint) {
+    keep_type_hint_ = keep_type_hint;
+  }
+
+  KeepTypeHintScope* keep_type_hint() const { return keep_type_hint_; }
+
   Zone* zone_;
   FeedbackVectorSpec* feedback_vector_spec_;
   bool bytecode_generated_;
@@ -653,6 +678,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeRegisterAllocator register_allocator_;
   BytecodeArrayWriter bytecode_array_writer_;
   BytecodeRegisterOptimizer* register_optimizer_;
+  KeepTypeHintScope* keep_type_hint_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
 };
