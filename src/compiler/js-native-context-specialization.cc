@@ -77,6 +77,7 @@ JSNativeContextSpecialization::JSNativeContextSpecialization(
 Reduction JSNativeContextSpecialization::Reduce(Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kJSAdd:
+    case IrOpcode::kJSStringConcat:
       return ReduceJSAdd(node);
     case IrOpcode::kJSAsyncFunctionEnter:
       return ReduceJSAsyncFunctionEnter(node);
@@ -459,7 +460,8 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
   // native context specialization to be able to leverage the string
   // constant-folding for optimizing property access, but we should
   // nevertheless find a better home for this at some point.
-  DCHECK_EQ(IrOpcode::kJSAdd, node->opcode());
+  DCHECK(IrOpcode::kJSAdd == node->opcode() ||
+         IrOpcode::kJSStringConcat == node->opcode());
 
   Node* const lhs = node->InputAt(0);
   Node* const rhs = node->InputAt(1);

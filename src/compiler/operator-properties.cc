@@ -161,6 +161,7 @@ bool OperatorProperties::HasFrameStateInput(const Operator* op) {
     case IrOpcode::kJSDivide:
     case IrOpcode::kJSModulus:
     case IrOpcode::kJSExponentiate:
+    case IrOpcode::kJSStringConcat:
 
     // Bitwise operations
     case IrOpcode::kJSBitwiseOr:

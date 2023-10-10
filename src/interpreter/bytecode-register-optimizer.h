@@ -126,6 +126,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   bool IsVariableInRegister(Variable* var, Register reg);
 
   TypeHint GetTypeHint(Register reg);
+  TypeHint GetTypeHintForAccumulator();
   void SetTypeHintForAccumulator(TypeHint hint);
   void ResetTypeHintForAccumulator();
   bool IsAccumulatorReset();
