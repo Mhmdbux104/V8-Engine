@@ -348,10 +348,15 @@ void MainAllocator::Verify() const {
   DCHECK_LE(allocation_info().start(), allocation_info().top());
   DCHECK_LE(allocation_info().top(), allocation_info().limit());
 
+  if (top()) {
+    Page* page = Page::FromAllocationAreaAddress(top());
+    DCHECK_EQ(page->owner_identity(), identity());
+  }
+
   // Ensure that original_top_ always >= LAB start. The delta between start_
   // and top_ is still to be processed by allocation observers.
-  DCHECK_GE(linear_area_original_data().get_original_top_acquire(),
-            allocation_info().start());
+  DCHECK_LE(linear_area_original_data().get_original_top_acquire(),
+            allocation_info().top());
 
   // Ensure that limit() is <= original_limit_.
   DCHECK_LE(allocation_info().limit(),
