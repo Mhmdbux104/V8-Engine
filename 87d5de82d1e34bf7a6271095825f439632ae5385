@@ -46,6 +46,30 @@
       },
       "revId": "87d5de82d1e34bf7a6271095825f439632ae5385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc6224c_d25fa2d6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-10T10:48:53Z",
+      "side": 1,
+      "message": "Ah I see.\n\nYes, I agree, I think it is fine to use `HeapConstantMaybeHole` in escape-analysis.cc and then not unpark the thread.",
+      "parentUuid": "f4e909f1_85f2eb1e",
+      "range": {
+        "startLine": 1667,
+        "startChar": 4,
+        "endLine": 1669,
+        "endChar": 0
+      },
+      "revId": "87d5de82d1e34bf7a6271095825f439632ae5385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
