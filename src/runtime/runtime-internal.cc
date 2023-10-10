@@ -822,5 +822,12 @@ RUNTIME_FUNCTION(Runtime_SharedValueBarrierSlow) {
   return *shared_value;
 }
 
+RUNTIME_FUNCTION(Runtime_InvalidateDependentCode) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<HeapObject> value = args.at<HeapObject>(0);
+  return *value;
+}
+
 }  // namespace internal
 }  // namespace v8

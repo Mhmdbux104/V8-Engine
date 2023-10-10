@@ -15,6 +15,7 @@
 namespace v8 {
 namespace internal {
 
+class ConstTrackingLetCell;
 class JSGlobalObject;
 class JSGlobalProxy;
 class MicrotaskQueue;
@@ -397,7 +398,6 @@ enum ContextLookupFlags {
 //
 // The table is a fixed array, its first slot is the current used count and
 // the subsequent slots 1..used contain ScriptContexts.
-
 struct VariableLookupResult;
 class ScriptContextTable : public FixedArray {
  public:
@@ -577,7 +577,10 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
     THROWN_OBJECT_INDEX = MIN_CONTEXT_SLOTS,
 
     // These slots hold values in debug evaluate contexts.
-    WRAPPED_CONTEXT_INDEX = MIN_CONTEXT_EXTENDED_SLOTS
+    WRAPPED_CONTEXT_INDEX = MIN_CONTEXT_EXTENDED_SLOTS,
+
+    // This slot holds the const tracking let side data.
+    CONST_TRACKING_LET_SIDE_DATA_INDEX = EXTENSION_INDEX,
   };
 
   static const int kExtensionSize =
@@ -701,6 +704,9 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   }
 
   inline Tagged<Map> GetInitialJSArrayMap(ElementsKind kind) const;
+
+  Tagged<ConstTrackingLetCell> GetConstTrackingLetCell(size_t index,
+                                                       Isolate* isolate);
 
   static const int kNotFound = -1;
 
