@@ -1474,6 +1474,13 @@ class MachineOptimizationReducer : public Next {
           return __ WordBitwiseAnd(
               x, __ WordConstant(rep.MaxUnsignedValue() << k, rep), rep);
         }
+        // (x << K) << L => x << (K + L)
+        if (matcher.MatchConstantShift(left, &x, Kind::kShiftLeft, rep, &k)) {
+          int32_t new_shift_amount = k + amount;
+          if (base::IsInRange(new_shift_amount, 1, rep.bit_width() - 1)) {
+            return __ ShiftLeft(x, __ Word32Constant(new_shift_amount), rep);
+          }
+        }
       }
       if (kind == any_of(Kind::kShiftRightArithmetic,
                          Kind::kShiftRightArithmeticShiftOutZeros)) {
@@ -1494,6 +1501,32 @@ class MachineOptimizationReducer : public Next {
           // x << (bit_width - 8) >> (bit_width - 8)  =>  x  if x is within Int8
           if (amount <= rep.bit_width() - 16 && IsInt16(x)) {
             return x;
+          }
+        }
+      }
+      if (kind == Kind::kShiftRightArithmetic) {
+        int k;
+        OpIndex x;
+        // (x >> K) >> L => x >> (K + L)
+        if (matcher.MatchConstantShift(left, &x, Kind::kShiftRightArithmetic,
+                                       rep, &k)) {
+          int32_t new_shift_amount = k + amount;
+          if (base::IsInRange(new_shift_amount, 1, rep.bit_width() - 1)) {
+            return __ ShiftRightArithmetic(
+                x, __ Word32Constant(new_shift_amount), rep);
+          }
+        }
+      }
+      if (kind == Kind::kShiftRightLogical) {
+        int k;
+        OpIndex x;
+        // (x >>> K) >>> L => x >>> (K + L)
+        if (matcher.MatchConstantShift(left, &x, Kind::kShiftRightLogical, rep,
+                                       &k)) {
+          int32_t new_shift_amount = k + amount;
+          if (base::IsInRange(new_shift_amount, 1, rep.bit_width() - 1)) {
+            return __ ShiftRightLogical(x, __ Word32Constant(new_shift_amount),
+                                        rep);
           }
         }
       }
