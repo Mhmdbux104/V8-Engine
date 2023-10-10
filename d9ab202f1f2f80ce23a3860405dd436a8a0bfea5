@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f111a63_acbe7c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-10T11:00:26Z",
+      "side": 1,
+      "message": "LGTM % comment ;)",
+      "revId": "d9ab202f1f2f80ce23a3860405dd436a8a0bfea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4dec7bb_17d20d94",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-10T11:00:26Z",
+      "side": 1,
+      "message": "Maybe say `CHECK(object is the hole)` rather than just `CHECK`?",
+      "range": {
+        "startLine": 580,
+        "startChar": 27,
+        "endLine": 580,
+        "endChar": 32
+      },
+      "revId": "d9ab202f1f2f80ce23a3860405dd436a8a0bfea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
