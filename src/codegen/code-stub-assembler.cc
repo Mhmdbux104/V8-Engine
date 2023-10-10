@@ -3302,24 +3302,38 @@ TNode<Code> CodeStubAssembler::LoadJSFunctionCode(TNode<JSFunction> function) {
 
 TNode<Object> CodeStubAssembler::LoadSharedFunctionInfoData(
     TNode<SharedFunctionInfo> sfi) {
-  return LoadObjectField<Object>(sfi, SharedFunctionInfo::kFunctionDataOffset);
-}
+#ifdef V8_ENABLE_SANDBOX
+  // Return the trusted_function_data part if it is non-empty, otherwise the
+  // regular function_data.
+  TNode<Smi> smi_zero = SmiConstant(0);
 
-TNode<BoolT> CodeStubAssembler::SharedFunctionInfoHasBuiltinId(
-    TNode<SharedFunctionInfo> sfi) {
-  TNode<Object> data =
+  TNode<Object> trusted_data = LoadObjectField<Object>(
+      sfi, SharedFunctionInfo::kTrustedFunctionDataOffset);
+  TVARIABLE(Object, var_result, trusted_data);
+  Label done(this, &var_result);
+  Label use_untrusted_data(this);
+  GotoIf(TaggedEqual(trusted_data, smi_zero), &use_untrusted_data);
+  Goto(&done);
+
+  BIND(&use_untrusted_data);
+  var_result =
       LoadObjectField<Object>(sfi, SharedFunctionInfo::kFunctionDataOffset);
-  return TaggedIsSmi(data);
+  Goto(&done);
+
+  BIND(&done);
+  return var_result.value();
+#else
+  return LoadObjectField<Object>(sfi, SharedFunctionInfo::kFunctionDataOffset);
+#endif
 }
 
 TNode<BoolT> CodeStubAssembler::SharedFunctionInfoHasBaselineCode(
     TNode<SharedFunctionInfo> sfi) {
-  // If this routine is ever needed in cases where the SFI can contain a builtin
-  // id, we'd have to introduce a Smi check here as well.
-  CSA_DCHECK(this, BoolNot(SharedFunctionInfoHasBuiltinId(sfi)));
-  TNode<HeapObject> data =
-      LoadObjectField<HeapObject>(sfi, SharedFunctionInfo::kFunctionDataOffset);
-  return InstanceTypeEqual(LoadInstanceType(data), CODE_TYPE);
+  TNode<Object> data =
+      LoadObjectField<Object>(sfi, SharedFunctionInfo::kFunctionDataOffset);
+  return Select<BoolT>(
+      TaggedIsSmi(data), [=] { return Int32FalseConstant(); },
+      [=] { return IsCode(UncheckedCast<HeapObject>(data)); });
 }
 
 TNode<Smi> CodeStubAssembler::LoadSharedFunctionInfoBuiltinId(
@@ -6847,6 +6861,10 @@ TNode<BoolT> CodeStubAssembler::TaggedIsCallable(TNode<Object> object) {
 
 TNode<BoolT> CodeStubAssembler::IsCallable(TNode<HeapObject> object) {
   return IsCallableMap(LoadMap(object));
+}
+
+TNode<BoolT> CodeStubAssembler::IsCode(TNode<HeapObject> object) {
+  return HasInstanceType(object, CODE_TYPE);
 }
 
 TNode<BoolT> CodeStubAssembler::IsConstructorMap(TNode<Map> map) {
