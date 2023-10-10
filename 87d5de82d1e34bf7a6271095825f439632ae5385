@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d402acbe_6c418f7f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-10T08:07:48Z",
+      "side": 1,
+      "message": "This UnparkedScopeIfNeeded needs to also cover the call to ReduceGraph of the EscapeAnalysis to allow us to deref the handles.",
+      "range": {
+        "startLine": 1667,
+        "startChar": 4,
+        "endLine": 1669,
+        "endChar": 0
+      },
+      "revId": "87d5de82d1e34bf7a6271095825f439632ae5385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b144f0_5ccee1cc",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-10T08:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9acdaba3_05237022",
+      "range": {
+        "startLine": 754,
+        "startChar": 6,
+        "endLine": 758,
+        "endChar": 7
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f63dec62_c002415b",
@@ -78,6 +102,30 @@
       "writtenOn": "2023-09-28T12:35:53Z",
       "side": 1,
       "message": "Same thing, having `ConstantMaybeHole` / `ConstantNoHole` / `ConstantHole` would be nicer.",
+      "range": {
+        "startLine": 1898,
+        "startChar": 8,
+        "endLine": 1902,
+        "endChar": 9
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e241d4_1827db4b",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-10T08:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63dec62_c002415b",
       "range": {
         "startLine": 1898,
         "startChar": 8,
@@ -125,6 +173,30 @@
       "side": 1,
       "message": "I think that a slower (but working) alternative would be `CHECK(value.equals(isolate()-\u003eroot_handle(RootIndex::kTheHoleValue))`. You should ask Dominik about this though, since he knows more about it.",
       "parentUuid": "04e63d90_599f13a3",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "b2d443fee62379dd693372065a54479b31aa828b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d5f06d_164012fb",
+        "filename": "src/compiler/js-graph.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-10T08:07:48Z",
+      "side": 1,
+      "message": "Yes, so apparently the CHECK is fine, it is just that the UnparkedScopeIfNeeded in pipeline.cc did not cover the call to reduce of the escape analysis. With the scope covering both reduce calls it now works with regular checks.",
+      "parentUuid": "4ffca7a0_5fffc880",
       "range": {
         "startLine": 102,
         "startChar": 2,
