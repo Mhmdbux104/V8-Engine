@@ -126,9 +126,13 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   bool IsVariableInRegister(Variable* var, Register reg);
 
   TypeHint GetTypeHint(Register reg);
+  void SetTypeHint(Register reg, TypeHint hint);
+  void ResetTypeHint(Register reg);
   void SetTypeHintForAccumulator(TypeHint hint);
   void ResetTypeHintForAccumulator();
   bool IsAccumulatorReset();
+
+  Register GetForInEachRegisterFromAccumulator();
 
   int maxiumum_register_index() const { return max_register_index_; }
 

@@ -95,7 +95,9 @@ namespace internal {
   V(KeyedHasICWithVector)                            \
   V(KeyedLoad)                                       \
   V(KeyedLoadBaseline)                               \
+  V(EnumeratedKeyedLoadBaseline)                     \
   V(KeyedLoadWithVector)                             \
+  V(EnumeratedKeyedLoad)                             \
   V(Load)                                            \
   V(LoadBaseline)                                    \
   V(LoadGlobal)                                      \
@@ -1162,6 +1164,39 @@ class KeyedLoadWithVectorDescriptor
   DECLARE_DESCRIPTOR(KeyedLoadWithVectorDescriptor)
 
   static constexpr inline Register VectorRegister();
+
+  static constexpr auto registers();
+};
+
+class EnumeratedKeyedLoadBaselineDescriptor
+    : public StaticCallInterfaceDescriptor<
+          EnumeratedKeyedLoadBaselineDescriptor> {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kReceiver, kName, kEnumIndex, kSlot, kForInSlot)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),     // kReceiver
+                         MachineType::AnyTagged(),     // kName
+                         MachineType::TaggedSigned(),  // kEnumIndex
+                         MachineType::TaggedSigned(),  // kSlot
+                         MachineType::TaggedSigned())  // kForInSlot
+  DECLARE_DESCRIPTOR(EnumeratedKeyedLoadBaselineDescriptor)
+
+  static constexpr inline Register EnumIndexRegister();
+  static constexpr inline Register ForInSlotRegister();
+
+  static constexpr auto registers();
+};
+
+class EnumeratedKeyedLoadDescriptor
+    : public StaticCallInterfaceDescriptor<EnumeratedKeyedLoadDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kReceiver, kName, kEnumIndex, kSlot, kForInSlot, kVector)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),     // kReceiver
+                         MachineType::AnyTagged(),     // kName
+                         MachineType::TaggedSigned(),  // kEnumIndex
+                         MachineType::TaggedSigned(),  // kSlot
+                         MachineType::TaggedSigned(),  // kForInSlot
+                         MachineType::AnyTagged())     // kVector
+  DECLARE_DESCRIPTOR(EnumeratedKeyedLoadDescriptor)
 
   static constexpr auto registers();
 };

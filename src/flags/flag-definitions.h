@@ -633,6 +633,16 @@ DEFINE_BOOL(maglev_function_context_specialization, true,
 DEFINE_WEAK_IMPLICATION(future, flush_baseline_code)
 #endif
 
+#ifdef ENABLE_ENUMERATED_KEYED_ACCESS_BYTECODE
+DEFINE_BOOL_READONLY(
+    enable_enumerated_keyed_access_bytecode, true,
+    "enable generating GetEnumeratedKeyedProperty bytecode for keyed access")
+#else
+DEFINE_BOOL_READONLY(
+    enable_enumerated_keyed_access_bytecode, false,
+    "enable generating GetEnumeratedKeyedProperty bytecode for keyed access")
+#endif
+
 DEFINE_BOOL_READONLY(dict_property_const_tracking,
                      V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
                      "Use const tracking on dictionary properties")

@@ -11498,6 +11498,65 @@ void CodeStubAssembler::UpdateFeedback(TNode<Smi> feedback,
   BIND(&end);
 }
 
+void CodeStubAssembler::UpdateForInFeedback(
+    TNode<Smi> feedback, TNode<Map> map,
+    TNode<HeapObject> maybe_feedback_vector, TNode<UintPtrT> slot_id,
+    UpdateFeedbackMode mode) {
+  switch (mode) {
+    case UpdateFeedbackMode::kOptionalFeedback:
+      MaybeUpdateForInFeedback(feedback, map, maybe_feedback_vector, slot_id);
+      break;
+    case UpdateFeedbackMode::kGuaranteedFeedback:
+      CSA_DCHECK(this, IsFeedbackVector(maybe_feedback_vector));
+      UpdateForInFeedback(feedback, map, CAST(maybe_feedback_vector), slot_id);
+      break;
+    case UpdateFeedbackMode::kNoFeedback:
+#ifdef V8_JITLESS
+      CSA_DCHECK(this, IsUndefined(maybe_feedback_vector));
+      break;
+#else
+      UNREACHABLE();
+#endif  // !V8_JITLESS
+  }
+}
+
+void CodeStubAssembler::MaybeUpdateForInFeedback(TNode<Smi> feedback,
+                                                 TNode<Map> map,
+                                                 TNode<HeapObject> maybe_vector,
+                                                 TNode<UintPtrT> slot_id) {
+  Label end(this);
+  GotoIf(IsUndefined(maybe_vector), &end);
+  {
+    UpdateForInFeedback(feedback, map, CAST(maybe_vector), slot_id);
+    Goto(&end);
+  }
+  BIND(&end);
+}
+
+void CodeStubAssembler::UpdateForInFeedback(
+    TNode<Smi> feedback, TNode<Map> map, TNode<FeedbackVector> feedback_vector,
+    TNode<UintPtrT> slot_id) {
+  Label update_map(this), end(this);
+
+  TNode<MaybeObject> feedback_element =
+      LoadFeedbackVectorSlot(feedback_vector, slot_id);
+  TNode<Smi> previous_feedback = CAST(feedback_element);
+  TNode<Smi> combined_feedback = SmiOr(previous_feedback, feedback);
+
+  GotoIf(SmiEqual(previous_feedback, combined_feedback), &update_map);
+  {
+    StoreFeedbackVectorSlot(feedback_vector, slot_id, combined_feedback,
+                            SKIP_WRITE_BARRIER);
+    ReportFeedbackUpdate(feedback_vector, slot_id, "UpdateFeedback");
+    Goto(&update_map);
+  }
+
+  BIND(&update_map);
+  StoreFeedbackVectorSlot(feedback_vector,
+                          UintPtrAdd(slot_id, UintPtrConstant(1)),
+                          MakeWeak(map), UPDATE_WRITE_BARRIER);
+}
+
 void CodeStubAssembler::ReportFeedbackUpdate(
     TNode<FeedbackVector> feedback_vector, TNode<UintPtrT> slot_id,
     const char* reason) {
@@ -14688,7 +14747,12 @@ void CodeStubAssembler::ForInPrepare(TNode<HeapObject> enumerator,
         Uint32LessThanOrEqual(enum_length, enum_indices_length),
         static_cast<int>(ForInFeedback::kEnumCacheKeysAndIndices),
         static_cast<int>(ForInFeedback::kEnumCacheKeys));
+#ifdef ENABLE_ENUMERATED_KEYED_ACCESS_BYTECODE
+    UpdateForInFeedback(feedback, map_enumerator, maybe_feedback_vector, slot,
+                        update_feedback_mode);
+#else
     UpdateFeedback(feedback, maybe_feedback_vector, slot, update_feedback_mode);
+#endif
 
     cache_array = enum_keys;
     cache_length = SmiFromUint32(enum_length);

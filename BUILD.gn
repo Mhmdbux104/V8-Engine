@@ -83,6 +83,9 @@ declare_args() {
   # Sets -dENABLE_HUGEPAGE
   v8_enable_hugepage = false
 
+  # Sets -dENABLE_ENUMERATED_KEYED_ACCESS_BYTECODE
+  v8_enable_enumerated_keyed_access_bytecode = false
+
   # Sets -dV8_ENABLE_PRIVATE_MAPPING_FORK_OPTIMIZATION.
   #
   # This flag speeds up the performance of fork/execve on Linux systems for
@@ -1038,6 +1041,9 @@ config("features") {
   }
   if (v8_enable_hugepage) {
     defines += [ "ENABLE_HUGEPAGE" ]
+  }
+  if (v8_enable_enumerated_keyed_access_bytecode) {
+    defines += [ "ENABLE_ENUMERATED_KEYED_ACCESS_BYTECODE" ]
   }
   if (v8_enable_private_mapping_fork_optimization) {
     defines += [ "V8_ENABLE_PRIVATE_MAPPING_FORK_OPTIMIZATION" ]

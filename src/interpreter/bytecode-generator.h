@@ -35,7 +35,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     kBoolean = 1 << 0,
     kInternalizedString = 1 << 1,
     kString = kInternalizedString | (1 << 2),
-    kAny = kBoolean | kString,
+    kForInEachVariable = 1 << 3,
+    kAny = kBoolean | kString | kForInEachVariable,
     kUnknown = 0xFFu
   };
 
@@ -93,6 +94,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class IteratorRecord;
   class MultipleEntryBlockContextScope;
   class LoopScope;
+  class ForInScope;
   class NaryCodeCoverageSlots;
   class OptionalChainNullLabelScope;
   class RegisterAllocationScope;
@@ -549,6 +551,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     current_loop_scope_ = loop_scope;
   }
 
+  inline ForInScope* current_for_in_scope() const {
+    return current_for_in_scope_;
+  }
+  inline void set_current_for_in_scope(ForInScope* for_in_scope) {
+    current_for_in_scope_ = for_in_scope;
+  }
+
   LocalIsolate* local_isolate_;
   Zone* zone_;
   BytecodeArrayBuilder builder_;
@@ -598,6 +607,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   Variable::HoleCheckBitmap hole_check_bitmap_;
 
   LoopScope* current_loop_scope_;
+  ForInScope* current_for_in_scope_;
 
   HandlerTable::CatchPrediction catch_prediction_;
 };

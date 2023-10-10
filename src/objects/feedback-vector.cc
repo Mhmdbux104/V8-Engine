@@ -588,7 +588,6 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
 
   switch (kind()) {
     case FeedbackSlotKind::kCompareOp:
-    case FeedbackSlotKind::kForIn:
     case FeedbackSlotKind::kBinaryOp:
       if (V8_LIKELY(behavior == ClearBehavior::kDefault)) {
         // We don't clear these, either.
@@ -603,6 +602,24 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
       if (!IsCleared()) {
         SetFeedback(Smi::zero(), SKIP_WRITE_BARRIER);
         feedback_updated = true;
+      }
+      break;
+
+    case FeedbackSlotKind::kForIn:
+      if (v8_flags.enable_enumerated_keyed_access_bytecode) {
+        if (!IsCleared()) {
+          SetFeedback(Smi::zero(), SKIP_WRITE_BARRIER, UninitializedSentinel(),
+                      SKIP_WRITE_BARRIER);
+          feedback_updated = true;
+        }
+      } else {
+        if (V8_LIKELY(behavior == ClearBehavior::kDefault)) {
+          // We don't clear these, either.
+        } else if (!IsCleared()) {
+          DCHECK_EQ(behavior, ClearBehavior::kClearAll);
+          SetFeedback(Smi::zero(), SKIP_WRITE_BARRIER);
+          feedback_updated = true;
+        }
       }
       break;
 
