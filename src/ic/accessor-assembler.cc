@@ -460,7 +460,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   TVARIABLE(Float64T, var_double_value);
   Label rebox_double(this, &var_double_value);
 
-  TNode<Int32T> handler_word = SmiToInt32(smi_handler);
+  TNode<Uint32T> handler_word = SmiBitFieldToUint32(smi_handler);
   TNode<Uint32T> handler_kind =
       DecodeWord32<LoadHandler::KindBits>(handler_word);
 
@@ -1233,7 +1233,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   BIND(&if_smi_handler);
   {
     TNode<Object> holder = p->receiver();
-    TNode<Int32T> handler_word = SmiToInt32(CAST(handler));
+    TNode<Uint32T> handler_word = SmiBitFieldToUint32(CAST(handler));
 
     Label if_fast_smi(this), if_proxy(this), if_interceptor(this);
 
@@ -1846,7 +1846,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
         if_accessor(this), if_native_data_property(this), if_slow(this);
 
     CSA_DCHECK(this, TaggedIsSmi(smi_handler));
-    TNode<Int32T> handler_word = SmiToInt32(CAST(smi_handler));
+    TNode<Uint32T> handler_word = SmiBitFieldToUint32(CAST(smi_handler));
 
     TNode<Uint32T> handler_kind =
         DecodeWord32<StoreHandler::KindBits>(handler_word);
@@ -3849,7 +3849,7 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
   // runtime.
   TNode<Object> cell_contents =
       LoadObjectField(property_cell, PropertyCell::kValueOffset);
-  TNode<Int32T> details = LoadAndUntagToWord32ObjectField(
+  TNode<Uint32T> details = LoadAndUntagSmiBitFieldObjectField(
       property_cell, PropertyCell::kPropertyDetailsRawOffset);
   GotoIf(IsSetWord32(details, PropertyDetails::kAttributesReadOnlyMask), miss);
   CSA_DCHECK(this,
