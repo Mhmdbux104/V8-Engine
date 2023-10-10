@@ -56,6 +56,30 @@
       },
       "revId": "956e63dccbec0362b0c573538398772f45e89a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37203cd_b73c7d44",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-10-10T03:22:31Z",
+      "side": 1,
+      "message": "This is part of the NumberFormat v3. This was added to NumberFormat v3 in PR130 early this year, right before the merging into ECMA402. See https://github.com/tc39/proposal-intl-numberformat-v3/pull/130 I somehow missed that till now. According to sffc - https://github.com/tc39/proposal-intl-numberformat-v3/pull/130#issuecomment-1630514669  \n\"This achieved belated consensus at the TC39 meeting on 2023-07-11.\" see https://github.com/tc39/notes/blob/main/meetings/2023-07/july-11.md#asking-consensus-for-httpsgithubcomtc39proposal-intl-numberformat-v3pull130",
+      "parentUuid": "266109ab_8318d60d",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 25
+      },
+      "revId": "956e63dccbec0362b0c573538398772f45e89a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
