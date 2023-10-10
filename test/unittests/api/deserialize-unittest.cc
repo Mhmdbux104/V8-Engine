@@ -313,8 +313,7 @@ class MergeDeserializedCodeTest : public DeserializeTest {
     i::DisallowGarbageCollection no_gc;
     CHECK(toplevel_sfi->is_compiled());
     array->Set(kToplevelSfi, WeakOrSmi(toplevel_sfi));
-    array->Set(kToplevelFunctionData,
-               WeakOrSmi(toplevel_sfi->function_data(kAcquireLoad)));
+    array->Set(kToplevelFunctionData, WeakOrSmi(toplevel_sfi->GetData()));
     array->Set(kToplevelFeedbackMetadata,
                WeakOrSmi(toplevel_sfi->feedback_metadata()));
     i::Tagged<i::Script> script = i::Script::cast(toplevel_sfi->script());
@@ -327,15 +326,13 @@ class MergeDeserializedCodeTest : public DeserializeTest {
     CHECK_EQ(eager->is_compiled(), eager_should_be_compiled);
     array->Set(kEagerSfi, WeakOrSmi(eager));
     if (eager_should_be_compiled) {
-      array->Set(kEagerFunctionData,
-                 WeakOrSmi(eager->function_data(kAcquireLoad)));
+      array->Set(kEagerFunctionData, WeakOrSmi(eager->GetData()));
       array->Set(kEagerFeedbackMetadata, WeakOrSmi(eager->feedback_metadata()));
       i::Tagged<i::SharedFunctionInfo> iife =
           i::SharedFunctionInfo::cast(sfis->Get(2).GetHeapObjectAssumeWeak());
       CHECK(iife->is_compiled());
       array->Set(kIifeSfi, WeakOrSmi(iife));
-      array->Set(kIifeFunctionData,
-                 WeakOrSmi(iife->function_data(kAcquireLoad)));
+      array->Set(kIifeFunctionData, WeakOrSmi(iife->GetData()));
       array->Set(kIifeFeedbackMetadata, WeakOrSmi(iife->feedback_metadata()));
     }
     i::Tagged<i::SharedFunctionInfo> lazy =

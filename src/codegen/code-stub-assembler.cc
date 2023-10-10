@@ -3300,10 +3300,37 @@ TNode<Code> CodeStubAssembler::LoadJSFunctionCode(TNode<JSFunction> function) {
       LoadMaybeIndirectPointerFromObject(function, JSFunction::kCodeOffset));
 }
 
+TNode<Object> CodeStubAssembler::LoadSharedFunctionInfoData(
+    TNode<SharedFunctionInfo> sfi) {
+  return LoadObjectField<Object>(sfi, SharedFunctionInfo::kFunctionDataOffset);
+}
+
+TNode<BoolT> CodeStubAssembler::SharedFunctionInfoHasBuiltinId(
+    TNode<SharedFunctionInfo> sfi) {
+  TNode<Object> data =
+      LoadObjectField<Object>(sfi, SharedFunctionInfo::kFunctionDataOffset);
+  return TaggedIsSmi(data);
+}
+
+TNode<BoolT> CodeStubAssembler::SharedFunctionInfoHasBaselineCode(
+    TNode<SharedFunctionInfo> sfi) {
+  // If this routine is ever needed in cases where the SFI can contain a builtin
+  // id, we'd have to introduce a Smi check here as well.
+  CSA_DCHECK(this, BoolNot(SharedFunctionInfoHasBuiltinId(sfi)));
+  TNode<HeapObject> data =
+      LoadObjectField<HeapObject>(sfi, SharedFunctionInfo::kFunctionDataOffset);
+  return InstanceTypeEqual(LoadInstanceType(data), CODE_TYPE);
+}
+
+TNode<Smi> CodeStubAssembler::LoadSharedFunctionInfoBuiltinId(
+    TNode<SharedFunctionInfo> sfi) {
+  return LoadObjectField<Smi>(sfi, SharedFunctionInfo::kFunctionDataOffset);
+}
+
 TNode<BytecodeArray> CodeStubAssembler::LoadSharedFunctionInfoBytecodeArray(
-    TNode<SharedFunctionInfo> shared) {
-  TNode<HeapObject> function_data = LoadObjectField<HeapObject>(
-      shared, SharedFunctionInfo::kFunctionDataOffset);
+    TNode<SharedFunctionInfo> sfi) {
+  // In this case, the function data can never contain a Smi (builtin id).
+  TNode<HeapObject> function_data = CAST(LoadSharedFunctionInfoData(sfi));
 
   TVARIABLE(HeapObject, var_result, function_data);
 
@@ -15988,8 +16015,7 @@ TNode<Code> CodeStubAssembler::LoadBuiltin(TNode<Smi> builtin_id) {
 TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
     TNode<SharedFunctionInfo> shared_info, TVariable<Uint16T>* data_type_out,
     Label* if_compile_lazy) {
-  TNode<Object> sfi_data =
-      LoadObjectField(shared_info, SharedFunctionInfo::kFunctionDataOffset);
+  TNode<Object> sfi_data = LoadSharedFunctionInfoData(shared_info);
 
   TVARIABLE(Code, sfi_code);
 

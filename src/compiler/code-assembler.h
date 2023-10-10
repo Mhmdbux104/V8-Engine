@@ -1008,6 +1008,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<IntPtrT> WordNot(TNode<IntPtrT> a) {
     return Signed(WordNot(static_cast<TNode<WordT>>(a)));
   }
+  TNode<BoolT> BoolNot(TNode<BoolT> a) {
+    return UncheckedCast<BoolT>(
+        Word32BinaryNot(static_cast<TNode<Word32T>>(a)));
+  }
   TNode<Int32T> Word32BitwiseNot(TNode<Int32T> a) {
     return Signed(Word32BitwiseNot(static_cast<TNode<Word32T>>(a)));
   }
