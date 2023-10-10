@@ -127,6 +127,7 @@ namespace internal {
   V(StoreTransition)                                 \
   V(StoreWithVector)                                 \
   V(StringAtAsString)                                \
+  V(StringConcat_Baseline)                           \
   V(StringSubstring)                                 \
   V(SuspendGeneratorBaseline)                        \
   V(TypeConversion)                                  \
@@ -1767,6 +1768,17 @@ class BinaryOp_BaselineDescriptor
                          MachineType::AnyTagged(),  // kRight
                          MachineType::UintPtr())    // kSlot
   DECLARE_DESCRIPTOR(BinaryOp_BaselineDescriptor)
+
+  static constexpr inline auto registers();
+};
+
+class StringConcat_BaselineDescriptor
+    : public StaticCallInterfaceDescriptor<StringConcat_BaselineDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kLeft, kRight)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kLeft
+                         MachineType::AnyTagged())  // kRight
+  DECLARE_DESCRIPTOR(StringConcat_BaselineDescriptor)
 
   static constexpr inline auto registers();
 };

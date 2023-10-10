@@ -745,6 +745,7 @@ namespace internal {
                                                                                \
   /* Binary ops with feedback collection */                                    \
   TFC(Add_Baseline, BinaryOp_Baseline)                                         \
+  TFC(StringConcat_Baseline, StringConcat_Baseline)                            \
   TFC(AddSmi_Baseline, BinarySmiOp_Baseline)                                   \
   TFC(Subtract_Baseline, BinaryOp_Baseline)                                    \
   TFC(SubtractSmi_Baseline, BinarySmiOp_Baseline)                              \

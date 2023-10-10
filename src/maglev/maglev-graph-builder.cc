@@ -5060,6 +5060,10 @@ void MaglevGraphBuilder::VisitBitwiseNot() {
   VisitUnaryOperation<Operation::kBitwiseNot>();
 }
 
+void MaglevGraphBuilder::VisitStringConcat() {
+  VisitBinaryOperation<Operation::kAdd>();
+}
+
 void MaglevGraphBuilder::VisitToBooleanLogicalNot() {
   SetAccumulator(BuildToBoolean</* flip */ true>(GetRawAccumulator()));
 }

@@ -281,6 +281,17 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
   return var_result.value();
 }
 
+TNode<Object> BinaryOpAssembler::Generate_StringConcatWithFeedback(
+    const LazyNode<Context>& context, TNode<Object> lhs, TNode<Object> rhs,
+    TNode<UintPtrT> slot_id, const LazyNode<HeapObject>& maybe_feedback_vector,
+    UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi) {
+  // TODO(victorgomes): We actually don't need to update the feedback. This only
+  // allow Maglev/TF to treat StringConcat the same as Add.
+  UpdateFeedback(SmiConstant(BinaryOperationFeedback::kString),
+                 maybe_feedback_vector(), slot_id, update_feedback_mode);
+  return CallBuiltin(Builtin::kStringAdd_CheckNone, context(), lhs, rhs);
+}
+
 TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
     const LazyNode<Context>& context, TNode<Object> lhs, TNode<Object> rhs,
     TNode<UintPtrT> slot_id, const LazyNode<HeapObject>& maybe_feedback_vector,

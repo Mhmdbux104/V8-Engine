@@ -67,6 +67,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       .StoreAccumulatorInRegister(reg)
       .LoadLiteral(ast_factory.GetOneByteString("A constant"))
       .StoreAccumulatorInRegister(reg)
+      .LoadLiteral(ast_factory.GetOneByteString(" + another constant"))
+      .StringConcat(reg, 0)
       .LoadUndefined()
       .StoreAccumulatorInRegister(reg)
       .LoadNull()

@@ -1145,6 +1145,13 @@ IGNITION_HANDLER(ShiftRightLogicalSmi, InterpreterBitwiseBinaryOpAssembler) {
   BitwiseBinaryOpWithSmi(Operation::kShiftRightLogical);
 }
 
+// StringConcat <src>
+//
+// StringConcat register <src> to accumulator.
+IGNITION_HANDLER(StringConcat, InterpreterBinaryOpAssembler) {
+  BinaryOpWithFeedback(&BinaryOpAssembler::Generate_StringConcatWithFeedback);
+}
+
 // Negate <feedback_slot>
 //
 // Perform arithmetic negation on the accumulator.

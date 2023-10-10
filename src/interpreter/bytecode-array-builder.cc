@@ -482,6 +482,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperationSmiLiteral(
   return *this;
 }
 
+BytecodeArrayBuilder& BytecodeArrayBuilder::StringConcat(Register reg,
+                                                         int feedback_slot) {
+  OutputStringConcat(reg, feedback_slot);
+  return *this;
+}
+
 BytecodeArrayBuilder& BytecodeArrayBuilder::UnaryOperation(Token::Value op,
                                                            int feedback_slot) {
   switch (op) {
