@@ -9,6 +9,9 @@ struct GrowableFixedArray {
     this.EnsureCapacity();
     this.array.objects[this.length++] = obj;
   }
+  macro Pop(): Object {
+    return this.array.objects[this.length--];
+  }
   macro ResizeFixedArray(newCapacity: intptr): FixedArray {
     dcheck(this.length >= 0);
     dcheck(newCapacity >= 0);

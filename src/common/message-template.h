@@ -103,6 +103,8 @@ namespace internal {
   T(DefineDisallowedFixedLayout,                                               \
     "Cannot define property %, object has fixed layout")                       \
   T(DetachedOperation, "Cannot perform % on a detached ArrayBuffer")           \
+  T(DisposeMethodNonCallable, "Dispose method is not callable.")               \
+  T(DisposeMethodUndefined, "Dispose method is undefined.")                    \
   T(DoNotUse, "Do not use %; %")                                               \
   T(DuplicateTemplateProperty, "Object template has duplicate property '%'")   \
   T(ExtendsValueNotConstructor,                                                \
@@ -168,6 +170,7 @@ namespace internal {
   T(NonObjectPropertyStore, "Cannot set properties of %")                      \
   T(NonObjectPropertyStoreWithProperty,                                        \
     "Cannot set properties of % (setting '%')")                                \
+  T(NonObjectResourceValue, "Resource value is not an object.")                \
   T(NonObjectImportArgument,                                                   \
     "The second argument to import() must be an object")                       \
   T(NonStringImportAssertionValue, "Import assertion value must be a string")  \

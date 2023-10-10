@@ -2813,6 +2813,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                  Context::WASM_RUNTIME_ERROR_FUNCTION_INDEX);
   }
 
+  // -- S u p p r e s s e d E r r o r
+  InstallError(isolate_, global, factory->SuppressedError_string(),
+               Context::SUPPRESSED_ERROR_FUNCTION_INDEX,
+               Builtin::kSuppressedErrorConstructor, 2);
+
   // Initialize the embedder data slot.
   // TODO(ishell): microtask queue pointer will be moved from native context
   // to the embedder data array so we don't need an empty embedder data array.
@@ -2910,6 +2915,15 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallConstant(isolate_, math, "SQRT2",
                     factory->NewNumber(std::sqrt(2.0)));
     InstallToStringTag(isolate_, math, "Math");
+  }
+
+  {  // -- D i s p o s a b l e S t a c k
+    Handle<JSFunction> disposable_stack_fun = CreateFunction(
+        isolate_, factory->InternalizeUtf8String("DisposableStack"),
+        JS_DISPOSABLE_STACK_TYPE, JSDisposableStack::kHeaderSize, 0,
+        factory->the_hole_value(), Builtin::kDisposableStackBaseConstructor);
+    // Maybe follow something like this:
+    // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-typed-array-gen.cc;l=90?q=TypedArrayBaseConstructor&ss=chromium%2Fchromium%2Fsrc
   }
 
 #ifdef V8_INTL_SUPPORT
