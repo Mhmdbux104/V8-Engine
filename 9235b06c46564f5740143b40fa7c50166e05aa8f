@@ -34,6 +34,23 @@
       "parentUuid": "de2c2d74_eb487ade",
       "revId": "9235b06c46564f5740143b40fa7c50166e05aa8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54e9e27_ec850677",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4794,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-10T05:27:25Z",
+      "side": 1,
+      "message": "Thinking about the end picture I think it doesn\u0027t seem necessary to split out SetNamedIC here, because we have:\n\n- KeyStoreIC which is mostly meant for SetKeyed, but got reused for DefineKeyedOwn\n- DefineKeyedOwnIC which lacks its own class\n- StoreIC which is mostly meant for SetNamed but got reused for DefineNamedOwn (and a few others)\n- DefineNamedOwnIC which lacks its own class\n\nNow adding SetNamedIC builtins doesn\u0027t seem to be quite useful, because when the split is finished, StoreIC should be only used for SetNamedIC anyway, so either we have to remove these newly added builtin here or remove StoreIC, and they are mostly duplicates. Then we might as well just split other ICs out of StoreIC and eventually just rename StoreIC to be SetNamedIC, instead of introducing duplicate code in between.",
+      "revId": "9235b06c46564f5740143b40fa7c50166e05aa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
