@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d22bff4_111e3327",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-10T09:49:54Z",
+      "side": 1,
+      "message": "Done. At least this time I linked the right bug id... :/",
+      "parentUuid": "f6503aec_82ca22c6",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "6dcca58d4a4aa256278051f2b1255cd9d738be15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d1961b61_b4814d01",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
