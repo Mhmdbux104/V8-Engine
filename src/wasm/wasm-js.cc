@@ -2228,8 +2228,7 @@ void WebAssemblyFunctionType(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   i::Handle<i::Object> fun = Utils::OpenHandle(*info.This());
   if (i::WasmExportedFunction::IsWasmExportedFunction(*fun)) {
-    auto wasm_exported_function =
-        i::Handle<i::WasmExportedFunction>::cast(fun);
+    auto wasm_exported_function = i::Handle<i::WasmExportedFunction>::cast(fun);
     auto sfi = handle(wasm_exported_function->shared(), i_isolate);
     i::Handle<i::WasmExportedFunctionData> data =
         handle(sfi->wasm_exported_function_data(), i_isolate);
