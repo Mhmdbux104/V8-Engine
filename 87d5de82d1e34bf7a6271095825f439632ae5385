@@ -22,6 +22,30 @@
       },
       "revId": "87d5de82d1e34bf7a6271095825f439632ae5385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e909f1_85f2eb1e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-10T09:52:25Z",
+      "side": 1,
+      "message": "Unparking before EscapeAnalysis is a bit sad, because EscapeAnalysis is one of the most expensive phases of Turbofan (and unparking means blocking the GC). \n\nMy preferred solution would be to allow the_hole in the HeapConstant created in escape-analysis.cc, the reasoning being that is the_hole is in a Map feedback, then something went really wrong before, but even then I\u0027m not sure it would really be exploitable.\n\nIf this is not good from a security perspective, I would suggest to either\n  - unpark the local heap right before the HeapConstantNoHole in escape-analysis.cc\n  - or, do a manual hole check that doesn\u0027t require the UnparkedScope (something like I suggested in the other comment might work) and call HeapConstantMaybeHole (knowing that it cannot actually be the_hole).",
+      "parentUuid": "d402acbe_6c418f7f",
+      "range": {
+        "startLine": 1667,
+        "startChar": 4,
+        "endLine": 1669,
+        "endChar": 0
+      },
+      "revId": "87d5de82d1e34bf7a6271095825f439632ae5385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
