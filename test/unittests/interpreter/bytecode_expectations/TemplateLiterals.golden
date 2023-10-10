@@ -159,14 +159,14 @@ bytecodes: [
                 B(ToString),
                 B(Star2),
                 B(LdaConstant), U8(0),
-                B(Add), R(2), U8(1),
+                B(Add), R(2), U8(0),
                 B(Star2),
                 B(LdaConstant), U8(0),
                 B(Star3),
                 B(Ldar), R(1),
   /*   87 E> */ B(ToString),
-                B(Add), R(3), U8(2),
-  /*   76 E> */ B(Add), R(2), U8(0),
+                B(Add), R(3), U8(1),
+  /*   76 E> */ B(Add), R(2), U8(2),
   /*   91 S> */ B(Return),
 ]
 constant pool: [

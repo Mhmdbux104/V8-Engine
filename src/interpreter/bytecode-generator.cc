@@ -6709,10 +6709,10 @@ void BytecodeGenerator::VisitCompareOperation(CompareOperation* expr) {
 }
 
 void BytecodeGenerator::VisitArithmeticExpression(BinaryOperation* expr) {
-  FeedbackSlot slot = feedback_spec()->AddBinaryOpICSlot();
   Expression* subexpr;
   Tagged<Smi> literal;
   if (expr->IsSmiLiteralOperation(&subexpr, &literal)) {
+    FeedbackSlot slot = feedback_spec()->AddBinaryOpICSlot();
     TypeHint type_hint = VisitForAccumulatorValue(subexpr);
     builder()->SetExpressionPosition(expr);
     builder()->BinaryOperationSmiLiteral(expr->op(), literal,
@@ -6725,13 +6725,24 @@ void BytecodeGenerator::VisitArithmeticExpression(BinaryOperation* expr) {
     Register lhs = register_allocator()->NewRegister();
     builder()->StoreAccumulatorInRegister(lhs);
     TypeHint rhs_type = VisitForAccumulatorValue(expr->right());
-    if (expr->op() == Token::ADD &&
-        (IsStringTypeHint(lhs_type) || IsStringTypeHint(rhs_type))) {
-      execution_result()->SetResultIsString();
-    }
-
     builder()->SetExpressionPosition(expr);
-    builder()->BinaryOperation(expr->op(), lhs, feedback_index(slot));
+    if (expr->op() == Token::ADD) {
+      bool left_is_string = IsStringTypeHint(lhs_type);
+      bool right_is_string = IsStringTypeHint(rhs_type);
+      if (left_is_string || right_is_string) {
+        execution_result()->SetResultIsString();
+      }
+      if (left_is_string && right_is_string) {
+        builder()->StringConcat(lhs);
+      } else {
+        // TODO: Should be just Add.
+        FeedbackSlot slot = feedback_spec()->AddBinaryOpICSlot();
+        builder()->BinaryOperation(expr->op(), lhs, feedback_index(slot));
+      }
+    } else {
+      FeedbackSlot slot = feedback_spec()->AddBinaryOpICSlot();
+      builder()->BinaryOperation(expr->op(), lhs, feedback_index(slot));
+    }
   }
 }
 
@@ -7559,8 +7570,11 @@ BytecodeGenerator::TypeHint BytecodeGenerator::VisitForAccumulatorValue(
   // Record the type hint for the result of current expression in accumulator.
   const TypeHint type_hint = accumulator_scope.type_hint();
   BytecodeRegisterOptimizer* optimizer = builder()->GetRegisterOptimizer();
-  if (optimizer && type_hint != TypeHint::kUnknown) {
-    optimizer->SetTypeHintForAccumulator(type_hint);
+  if (optimizer) {
+    if (type_hint != TypeHint::kUnknown) {
+      optimizer->SetTypeHintForAccumulator(type_hint);
+    }
+    return optimizer->GetTypeHintForAccumulator();
   }
   return type_hint;
 }

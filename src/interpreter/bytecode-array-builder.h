@@ -365,6 +365,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
                                                   Tagged<Smi> literal,
                                                   int feedback_slot);
 
+  BytecodeArrayBuilder& StringConcat(Register reg);
+
   // Unary and Count Operators (value stored in accumulator).
   // Type feedback will be recorded in the |feedback_slot|
   BytecodeArrayBuilder& UnaryOperation(Token::Value op, int feedback_slot);

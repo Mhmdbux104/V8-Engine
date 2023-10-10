@@ -211,6 +211,10 @@ namespace interpreter {
   V(ShiftRightLogicalSmi, ImplicitRegisterUse::kReadWriteAccumulator,          \
     OperandType::kImm, OperandType::kIdx)                                      \
                                                                                \
+  /* Binary operators with known input types */                                \
+  V(StringConcat, ImplicitRegisterUse::kReadWriteAccumulator,                  \
+    OperandType::kReg)                                                         \
+                                                                               \
   /* Unary Operators */                                                        \
   V(Inc, ImplicitRegisterUse::kReadWriteAccumulator, OperandType::kIdx)        \
   V(Dec, ImplicitRegisterUse::kReadWriteAccumulator, OperandType::kIdx)        \

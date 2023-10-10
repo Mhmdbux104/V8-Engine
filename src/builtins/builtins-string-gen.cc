@@ -684,6 +684,13 @@ TF_BUILTIN(SubString, StringBuiltinsAssembler) {
   Return(SubString(string, SmiUntag(from), SmiUntag(to)));
 }
 
+TF_BUILTIN(StringConcat_Baseline, StringBuiltinsAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto lhs = Parameter<String>(Descriptor::kLeft);
+  auto rhs = Parameter<String>(Descriptor::kRight);
+  Return(StringAdd(context, lhs, rhs));
+}
+
 void StringBuiltinsAssembler::GenerateStringRelationalComparison(
     TNode<String> left, TNode<String> right, StringComparison op) {
   TVARIABLE(String, var_left, left);

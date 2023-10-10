@@ -779,7 +779,8 @@ Type JSWasmCallNode::TypeForWasmReturnType(const wasm::ValueType& type) {
   V(GetSuperConstructor, Operator::kNoWrite | Operator::kNoThrow, 1, 1)  \
   V(FindNonDefaultConstructorOrConstruct, Operator::kNoProperties, 2, 2) \
   V(ParseInt, Operator::kNoProperties, 2, 1)                             \
-  V(RegExpTest, Operator::kNoProperties, 2, 1)
+  V(RegExpTest, Operator::kNoProperties, 2, 1)                           \
+  V(StringConcat, Operator::kNoProperties, 2, 1)
 
 struct JSOperatorGlobalCache final {
 #define CACHED_OP(Name, properties, value_input_count, value_output_count) \

@@ -42,6 +42,7 @@ class V8_EXPORT_PRIVATE JSTypedLowering final
   friend class JSBinopReduction;
 
   Reduction ReduceJSAdd(Node* node);
+  Reduction ReduceJSStringConcat(Node* node);
   Reduction ReduceJSBitwiseNot(Node* node);
   Reduction ReduceJSDecrement(Node* node);
   Reduction ReduceJSIncrement(Node* node);

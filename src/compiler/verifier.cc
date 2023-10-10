@@ -660,6 +660,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kJSNegate:
       CheckTypeIs(node, Type::Numeric());
       break;
+    case IrOpcode::kJSStringConcat:
+      CheckTypeIs(node, Type::String());
+      break;
 
     case IrOpcode::kToBoolean:
       CheckTypeIs(node, Type::Boolean());

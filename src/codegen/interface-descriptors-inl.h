@@ -480,6 +480,11 @@ constexpr auto BaselineLeaveFrameDescriptor::registers() {
 }
 
 // static
+constexpr auto StringConcat_BaselineDescriptor::registers() {
+  return BinaryOp_BaselineDescriptor::registers();
+}
+
+// static
 constexpr auto OnStackReplacementDescriptor::registers() {
 #if V8_TARGET_ARCH_MIPS64
   return RegisterArray(kReturnRegister0, kJavaScriptCallArgCountRegister,
