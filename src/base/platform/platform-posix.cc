@@ -694,11 +694,15 @@ void OS::Sleep(TimeDelta interval) {
 
 
 void OS::Abort() {
+#ifdef V8_ENABLE_HOLE_FUZZING
+  exit(-1);
+#else
   if (g_hard_abort) {
     IMMEDIATE_CRASH();
   }
   // Redirect to std abort to signal abnormal program termination.
   abort();
+#endif
 }
 
 

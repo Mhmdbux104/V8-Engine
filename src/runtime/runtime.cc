@@ -226,6 +226,10 @@ bool Runtime::IsAllowListedForFuzzing(FunctionId id) {
     case Runtime::kBaselineOsr:
     case Runtime::kCompileBaseline:
       return ENABLE_SPARKPLUG;
+#ifdef V8_ENABLE_HOLE_FUZZING
+    case Runtime::kLeakHole:
+      return true;
+#endif
     default:
       return false;
   }
