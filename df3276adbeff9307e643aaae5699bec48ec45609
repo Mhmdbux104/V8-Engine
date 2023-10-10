@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a88080d_598e1f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-10T11:50:36Z",
+      "side": 1,
+      "message": "FYI, I didn\u0027t get there yet to minimize the reproducer",
+      "revId": "df3276adbeff9307e643aaae5699bec48ec45609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
