@@ -435,8 +435,7 @@ class CallWithReduceArgsHelper {
 
   OpIndex operator()(const AtomicWord32PairOp& op) {
     return callback_(op.base(), op.index(), op.value_low(), op.value_high(),
-                     op.expected_low(), op.expected_high(), op.op_kind,
-                     op.offset);
+                     op.expected_low(), op.expected_high(), op.kind, op.offset);
   }
 
   OpIndex operator()(const MemoryBarrierOp& op) {
@@ -500,6 +499,14 @@ class CallWithReduceArgsHelper {
     return callback_(op.array(), op.null_check);
   }
 
+  OpIndex operator()(const WasmAllocateArrayOp& op) {
+    return callback_(op.rtt(), op.length(), op.array_type);
+  }
+
+  OpIndex operator()(const WasmRefFuncOp& op) {
+    return callback_(op.instance(), op.function_index);
+  }
+
   OpIndex operator()(const Simd128ConstantOp& op) {
     return callback_(op.value);
   }
@@ -558,11 +565,11 @@ class CallWithReduceArgsHelper {
     return callback_(op.string());
   }
 
-  OpIndex operator()(const ExternExternalizeOp& op) {
+  OpIndex operator()(const ExternConvertAnyOp& op) {
     return callback_(op.object());
   }
 
-  OpIndex operator()(const ExternInternalizeOp& op) {
+  OpIndex operator()(const AnyConvertExternOp& op) {
     return callback_(op.object());
   }
 #endif

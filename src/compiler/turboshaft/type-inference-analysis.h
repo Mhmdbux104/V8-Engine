@@ -310,13 +310,15 @@ class TypeInferenceAnalysis {
         case Opcode::kRttCanon:
         case Opcode::kWasmTypeCheck:
         case Opcode::kWasmTypeCast:
-        case Opcode::kExternInternalize:
-        case Opcode::kExternExternalize:
+        case Opcode::kAnyConvertExtern:
+        case Opcode::kExternConvertAny:
         case Opcode::kStructGet:
         case Opcode::kStructSet:
         case Opcode::kArrayGet:
         case Opcode::kArraySet:
         case Opcode::kArrayLength:
+        case Opcode::kWasmAllocateArray:
+        case Opcode::kWasmRefFunc:
         case Opcode::kSimd128Constant:
         case Opcode::kSimd128Binop:
         case Opcode::kSimd128Unary:

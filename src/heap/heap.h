@@ -122,6 +122,7 @@ class RwxMemoryWriteScope;
 class SafepointScope;
 class Scavenger;
 class ScavengerCollector;
+class SemiSpaceNewSpace;
 class SharedLargeObjectSpace;
 class SharedReadOnlySpace;
 class SharedSpace;
@@ -129,6 +130,7 @@ class Space;
 class StressScavengeObserver;
 class TimedHistogram;
 class TrustedLargeObjectSpace;
+class TrustedRange;
 class TrustedSpace;
 class WeakObjectRetainer;
 
@@ -756,6 +758,7 @@ class Heap final {
 
   NewSpace* new_space() const { return new_space_; }
   inline PagedNewSpace* paged_new_space() const;
+  inline SemiSpaceNewSpace* semi_space_new_space() const;
   OldSpace* old_space() const { return old_space_; }
   CodeSpace* code_space() const { return code_space_; }
   SharedSpace* shared_space() const { return shared_space_; }
@@ -1585,6 +1588,9 @@ class Heap final {
   // Free all LABs in the heap.
   V8_EXPORT_PRIVATE void FreeLinearAllocationAreas();
 
+  // Frees all LABs owned by the main thread.
+  V8_EXPORT_PRIVATE void FreeMainThreadLinearAllocationAreas();
+
   V8_EXPORT_PRIVATE bool CanPromoteYoungAndExpandOldGeneration(
       size_t size) const;
   V8_EXPORT_PRIVATE bool CanExpandOldGeneration(size_t size) const;
@@ -1614,6 +1620,8 @@ class Heap final {
   std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner() const;
 
   bool ShouldUseBackgroundThreads() const;
+
+  HeapAllocator* allocator() { return &heap_allocator_; }
 
  private:
   class AllocationTrackerForDebugging;
@@ -1700,9 +1708,6 @@ class Heap final {
   GarbageCollector SelectGarbageCollector(AllocationSpace space,
                                           GarbageCollectionReason gc_reason,
                                           const char** reason) const;
-
-  // Frees all LABs owned by the main thread.
-  void FreeMainThreadLinearAllocationAreas();
 
   // Free all shared LABs.
   void FreeSharedLinearAllocationAreas();
@@ -1957,8 +1962,6 @@ class Heap final {
   // ===========================================================================
   // Allocation methods. =======================================================
   // ===========================================================================
-
-  HeapAllocator* allocator() { return &heap_allocator_; }
 
   // Allocates a JS Map in the heap.
   V8_WARN_UNUSED_RESULT AllocationResult
@@ -2255,6 +2258,12 @@ class Heap final {
   CodeRange* code_range_ = nullptr;
 #else
   std::unique_ptr<CodeRange> code_range_;
+#endif
+
+  // The process-wide virtual space reserved for trusted objects in the V8 heap.
+  // Only used when the sandbox is enabled.
+#if V8_ENABLE_SANDBOX
+  TrustedRange* trusted_range_ = nullptr;
 #endif
 
   v8::CppHeap* cpp_heap_ = nullptr;  // Owned by the embedder.

@@ -18,16 +18,43 @@ class Heap;
 
 HeapAllocator::HeapAllocator(Heap* heap) : heap_(heap) {}
 
-void HeapAllocator::Setup() {
+void HeapAllocator::Setup(LinearAllocationArea& new_allocation_info,
+                          LinearAllocationArea& old_allocation_info) {
   for (int i = FIRST_SPACE; i <= LAST_SPACE; ++i) {
     spaces_[i] = heap_->space(i);
   }
 
-  new_space_allocator_ =
-      heap_->new_space() ? heap_->new_space()->main_allocator() : nullptr;
-  old_space_allocator_ = heap_->old_space()->main_allocator();
-  trusted_space_allocator_ = heap_->trusted_space()->main_allocator();
-  code_space_allocator_ = heap_->code_space()->main_allocator();
+  if (heap_->new_space()) {
+    if (v8_flags.minor_ms) {
+      new_space_allocator_.emplace(
+          heap_, heap_->new_space(), CompactionSpaceKind::kNone,
+          MainAllocator::SupportsExtendingLAB::kYes, new_allocation_info);
+      heap_->paged_new_space()->set_main_allocator(new_space_allocator());
+      heap_->paged_new_space()->paged_space()->set_main_allocator(
+          new_space_allocator());
+    } else {
+      new_space_allocator_.emplace(
+          heap_, heap_->new_space(), CompactionSpaceKind::kNone,
+          MainAllocator::SupportsExtendingLAB::kNo, new_allocation_info);
+      heap_->semi_space_new_space()->set_main_allocator(new_space_allocator());
+      heap_->semi_space_new_space()->UpdateLinearAllocationArea();
+    }
+  }
+
+  old_space_allocator_.emplace(
+      heap_, heap_->old_space(), CompactionSpaceKind::kNone,
+      MainAllocator::SupportsExtendingLAB::kNo, old_allocation_info);
+  heap_->old_space()->set_main_allocator(old_space_allocator());
+
+  trusted_space_allocator_.emplace(heap_, heap_->trusted_space(),
+                                   CompactionSpaceKind::kNone,
+                                   MainAllocator::SupportsExtendingLAB::kNo);
+  heap_->trusted_space()->set_main_allocator(trusted_space_allocator());
+
+  code_space_allocator_.emplace(heap_, heap_->code_space(),
+                                CompactionSpaceKind::kNone,
+                                MainAllocator::SupportsExtendingLAB::kNo);
+  heap_->code_space()->set_main_allocator(code_space_allocator());
 
   shared_old_allocator_ = heap_->shared_space_allocator_.get();
   shared_lo_space_ = heap_->shared_lo_allocation_space();
@@ -167,6 +194,21 @@ void HeapAllocator::UnmarkLinearAllocationArea() {
     CodePageHeaderModificationScope rwx_write_scope(
         "Marking Code objects requires write access to the Code page header");
     code_space_allocator_->UnmarkLinearAllocationArea();
+  }
+}
+
+void HeapAllocator::FreeLinearAllocationArea() {
+  if (new_space_allocator_) {
+    new_space_allocator_->FreeLinearAllocationArea();
+  }
+  old_space_allocator_->FreeLinearAllocationArea();
+  trusted_space_allocator_->FreeLinearAllocationArea();
+
+  {
+    CodePageHeaderModificationScope rwx_write_scope(
+        "Setting the high water mark requires write access to the Code page "
+        "header");
+    code_space_allocator_->FreeLinearAllocationArea();
   }
 }
 

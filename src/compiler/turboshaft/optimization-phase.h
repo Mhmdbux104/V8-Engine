@@ -302,6 +302,13 @@ class GraphVisitor {
                : OpIndex::Invalid();
   }
 
+  template <bool can_be_invalid = false>
+  OptionalOpIndex MapToNewGraph(OptionalOpIndex old_index,
+                                int predecessor_index = -1) {
+    if (!old_index.has_value()) return OptionalOpIndex::Invalid();
+    return MapToNewGraph<can_be_invalid>(old_index.value(), predecessor_index);
+  }
+
  private:
   template <bool trace_reduction>
   void VisitAllBlocks() {
@@ -841,17 +848,16 @@ class GraphVisitor {
   OpIndex AssembleOutputGraphAtomicRMW(const AtomicRMWOp& op) {
     return assembler().ReduceAtomicRMW(
         MapToNewGraph(op.base()), MapToNewGraph(op.index()),
-        MapToNewGraph(op.value()), MapToNewGraphIfValid(op.expected()),
-        op.bin_op, op.result_rep, op.input_rep, op.memory_access_kind);
+        MapToNewGraph(op.value()), MapToNewGraph(op.expected()), op.bin_op,
+        op.result_rep, op.input_rep, op.memory_access_kind);
   }
 
   OpIndex AssembleOutputGraphAtomicWord32Pair(const AtomicWord32PairOp& op) {
     return assembler().ReduceAtomicWord32Pair(
-        MapToNewGraph(op.base()), MapToNewGraphIfValid(op.index()),
-        MapToNewGraphIfValid(op.value_low()),
-        MapToNewGraphIfValid(op.value_high()),
-        MapToNewGraphIfValid(op.expected_low()),
-        MapToNewGraphIfValid(op.expected_high()), op.op_kind, op.offset);
+        MapToNewGraph(op.base()), MapToNewGraph(op.index()),
+        MapToNewGraph(op.value_low()), MapToNewGraph(op.value_high()),
+        MapToNewGraph(op.expected_low()), MapToNewGraph(op.expected_high()),
+        op.kind, op.offset);
   }
 
   OpIndex AssembleOutputGraphMemoryBarrier(const MemoryBarrierOp& op) {
@@ -860,12 +866,12 @@ class GraphVisitor {
 
   OpIndex AssembleOutputGraphLoad(const LoadOp& op) {
     return assembler().ReduceLoad(
-        MapToNewGraph(op.base()), MapToNewGraphIfValid(op.index()), op.kind,
+        MapToNewGraph(op.base()), MapToNewGraph(op.index()), op.kind,
         op.loaded_rep, op.result_rep, op.offset, op.element_size_log2);
   }
   OpIndex AssembleOutputGraphStore(const StoreOp& op) {
     return assembler().ReduceStore(
-        MapToNewGraph(op.base()), MapToNewGraphIfValid(op.index()),
+        MapToNewGraph(op.base()), MapToNewGraph(op.index()),
         MapToNewGraph(op.value()), op.kind, op.stored_rep, op.write_barrier,
         op.offset, op.element_size_log2, op.maybe_initializing_or_transitioning,
         op.indirect_pointer_tag());
@@ -1196,12 +1202,12 @@ class GraphVisitor {
         MapToNewGraph(op.object()), MapToNewGraphIfValid(op.rtt()), op.config);
   }
 
-  OpIndex AssembleOutputGraphExternInternalize(const ExternInternalizeOp& op) {
-    return assembler().ReduceExternInternalize(MapToNewGraph(op.object()));
+  OpIndex AssembleOutputGraphAnyConvertExtern(const AnyConvertExternOp& op) {
+    return assembler().ReduceAnyConvertExtern(MapToNewGraph(op.object()));
   }
 
-  OpIndex AssembleOutputGraphExternExternalize(const ExternExternalizeOp& op) {
-    return assembler().ReduceExternExternalize(MapToNewGraph(op.object()));
+  OpIndex AssembleOutputGraphExternConvertAny(const ExternConvertAnyOp& op) {
+    return assembler().ReduceExternConvertAny(MapToNewGraph(op.object()));
   }
 
   OpIndex AssembleOutputGraphStructGet(const StructGetOp& op) {
@@ -1231,6 +1237,16 @@ class GraphVisitor {
   OpIndex AssembleOutputGraphArrayLength(const ArrayLengthOp& op) {
     return assembler().ReduceArrayLength(MapToNewGraph(op.array()),
                                          op.null_check);
+  }
+
+  OpIndex AssembleOutputGraphWasmAllocateArray(const WasmAllocateArrayOp& op) {
+    return assembler().ReduceWasmAllocateArray(
+        MapToNewGraph(op.rtt()), MapToNewGraph(op.length()), op.array_type);
+  }
+
+  OpIndex AssembleOutputGraphWasmRefFunc(const WasmRefFuncOp& op) {
+    return assembler().ReduceWasmRefFunc(MapToNewGraph(op.instance()),
+                                         op.function_index);
   }
 
   OpIndex AssembleOutputGraphStringAsWtf16(const StringAsWtf16Op& op) {
