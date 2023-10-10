@@ -1,0 +1,28 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --const-tracking-let
+
+class A {}
+
+function foo() {
+  return new A();
+}
+
+%PrepareFunctionForOptimization(foo);
+foo();
+
+%OptimizeFunctionOnNextCall(foo);
+const o1 = foo();
+//assertTrue(o1 instanceof A);
+
+// Change what A is.
+/*
+let newACalled = false;
+A = function() { newACalled = true; }
+
+const o2 = foo();
+assertFalse(o2 instanceof A);
+asserTrue(newACalled);
+*/

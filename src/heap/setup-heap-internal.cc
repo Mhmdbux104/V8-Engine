@@ -556,6 +556,7 @@ bool Heap::CreateEarlyReadOnlyMaps() {
     }
 
     ALLOCATE_MAP(PROPERTY_CELL_TYPE, PropertyCell::kSize, global_property_cell)
+    ALLOCATE_MAP(CONST_TRACKING_LET_CELL_TYPE, ConstTrackingLetCell::kSize, global_const_tracking_let_cell)
     ALLOCATE_MAP(FILLER_TYPE, kTaggedSize, one_pointer_filler)
     ALLOCATE_MAP(FILLER_TYPE, 2 * kTaggedSize, two_pointer_filler)
 
