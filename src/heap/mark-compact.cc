@@ -2972,8 +2972,6 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
          marking_state_->IsMarked(inferred_name));
   marking_state_->TryMarkAndAccountLiveBytes(uncompiled_data);
 
-  // Use the raw function data setter to avoid validity checks, since we're
-  // performing the unusual task of decompiling.
   shared_info->set_uncompiled_data(uncompiled_data);
   DCHECK(!shared_info->is_compiled());
 }
@@ -2996,8 +2994,12 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
 
     // Now record the slot, which has either been updated to an uncompiled data,
     // Baseline code or BytecodeArray which is still alive.
-    ObjectSlot slot =
-        flushing_candidate->RawField(SharedFunctionInfo::kFunctionDataOffset);
+    ObjectSlot slot = flushing_candidate->RawField(
+        SharedFunctionInfo::kTrustedFunctionDataOffset);
+    if (!IsHeapObject(slot.load(heap_->isolate()))) {
+      slot =
+          flushing_candidate->RawField(SharedFunctionInfo::kFunctionDataOffset);
+    }
     RecordSlot(flushing_candidate, slot, HeapObject::cast(*slot));
   }
 
