@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246b2e64_1241bb43",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-10T13:06:19Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand why this needs to be a compile-time switch. Would not a runtime flag do? As long as it is passed first and doesn\u0027t get removed or invalidated? E.g. similar like the existing --fuzzing flag.",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 29
+      },
+      "revId": "20a24e20ab9560b94af309a7a70bfec903318d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
