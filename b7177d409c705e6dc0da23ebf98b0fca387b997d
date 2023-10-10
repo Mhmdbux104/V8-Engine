@@ -16,6 +16,69 @@
       "message": "ptal.\nIt didn\u0027t find anything new on the bots, but maybe the fuzzers will.",
       "revId": "b7177d409c705e6dc0da23ebf98b0fca387b997d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba18bb7_8195e3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-10T12:56:25Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "b7177d409c705e6dc0da23ebf98b0fca387b997d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30020e63_2982b23b",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-10T12:56:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the second part `CHECK_IMPLIES()` in this function here? Depending on whether the node is in use or not, we should see a zaphandle or not. That\u0027s independent of whether we have a UAF.",
+      "range": {
+        "startLine": 1177,
+        "startChar": 10,
+        "endLine": 1177,
+        "endChar": 53
+      },
+      "revId": "b7177d409c705e6dc0da23ebf98b0fca387b997d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7b9582_d8a81fc7",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-10T12:56:25Z",
+      "side": 1,
+      "message": "Can we put this in the `HeapVerifier`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "b7177d409c705e6dc0da23ebf98b0fca387b997d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
