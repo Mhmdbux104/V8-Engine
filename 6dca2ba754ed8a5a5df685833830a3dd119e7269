@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "289e27eb_57165b12",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-10T16:02:05Z",
+      "side": 1,
+      "message": "Right, adding Darius for this file.",
+      "parentUuid": "0b1b4664_c7abdb15",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deea453a_dd46b215",
@@ -82,6 +100,24 @@
       "writtenOn": "2023-10-05T14:41:59Z",
       "side": 1,
       "message": "Just to double check: This is in bounds because of `enforce_bounds_check`/`CheckBoundsAndAlignment` above, right? And is there a particular reason why not to use `effective_offset` as in the old code/wait case? I.e., would `gasm_-\u003eIntAdd(MemStart(memory-\u003eindex), effective_offset)` work as well?",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b23a134_c4254555",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-10T16:02:05Z",
+      "side": 1,
+      "message": "1) Yes, bounds checks are always executed before, because AtomicNotify has `AtomicOpInfo::kSpecial` which forces explicit bounds checks.\n2) We can also use `effective_offset`. Switched to `MemStart` + `effective_offset` instead of `MemBuffer` + `index` now.",
+      "parentUuid": "deea453a_dd46b215",
       "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef9b81f_78ff492b",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-10T16:02:05Z",
+      "side": 1,
+      "message": "I would say that this new API is actually the more generic one, and the old one is a \"helper\" to avoid computing the raw address at the call site.\nI added a little comment about the two variants now but didn\u0027t make it too specific to avoid the comment getting outdated too soon.",
+      "parentUuid": "ded50a9f_566c3555",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfbf50d2_af925be4",
@@ -116,6 +170,24 @@
       "writtenOn": "2023-10-05T14:41:59Z",
       "side": 1,
       "message": "Not sure I understand this comment: Are you saying the register which holds `num_waiters_to_wake` is afterwards no longer pinned? That doesn\u0027t really make sense though, so I am unsure. Is the exclamation mark because this is unusual or unexpected and the reader should take note? Maybe expand the comment a bit.",
+      "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3761fca2_8c3582cb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5194,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-10T16:02:05Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s a bit unusual to pop a value to a register and not pin it. We do this in multiple places though (in all callers of `BoundsCheckMem`), so I don\u0027t want to add a lengthy comment in this one place.\nI instead added a comment to the `BoundsCheckMem` method now, and fixed the existing outdated comment there.",
+      "parentUuid": "bfbf50d2_af925be4",
       "revId": "6dca2ba754ed8a5a5df685833830a3dd119e7269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
