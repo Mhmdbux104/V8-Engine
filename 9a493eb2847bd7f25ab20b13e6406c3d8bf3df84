@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43e61db_a9998ee2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-10T12:37:53Z",
+      "side": 1,
+      "message": "nit: Bug\n\nso that it creates a link",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "9a493eb2847bd7f25ab20b13e6406c3d8bf3df84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7d5b74_ba91ae01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-10T12:37:53Z",
+      "side": 1,
+      "message": "LGTM on gn file and runtime.cc. I don\u0027t own the rest, but looks ok. I have no idea if all crashes you want to switch off come together in the Abort function. Leaving that to Toon.",
+      "revId": "9a493eb2847bd7f25ab20b13e6406c3d8bf3df84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
