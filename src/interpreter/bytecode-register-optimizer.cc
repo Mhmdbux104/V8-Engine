@@ -160,6 +160,10 @@ TypeHint BytecodeRegisterOptimizer::GetTypeHint(Register reg) {
   return info->type_hint();
 }
 
+TypeHint BytecodeRegisterOptimizer::GetTypeHintForAccumulator() {
+  return accumulator_info_->type_hint();
+}
+
 void BytecodeRegisterOptimizer::SetTypeHintForAccumulator(TypeHint hint) {
   DCHECK(BytecodeGenerator::IsSameOrSubTypeHint(accumulator_info_->type_hint(),
                                                 hint));

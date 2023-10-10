@@ -1365,6 +1365,10 @@ Type Typer::Visitor::JSAddTyper(Type lhs, Type rhs, Typer* t) {
   return BinaryNumberOpTyper(lhs, rhs, t, NumberAdd);
 }
 
+Type Typer::Visitor::JSStringConcatTyper(Type lhs, Type rhs, Typer* t) {
+  return Type::String();
+}
+
 Type Typer::Visitor::JSSubtractTyper(Type lhs, Type rhs, Typer* t) {
   return BinaryNumberOpTyper(lhs, rhs, t, NumberSubtract);
 }

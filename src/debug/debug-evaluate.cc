@@ -481,6 +481,7 @@ bool BytecodeHasNoSideEffect(interpreter::Bytecode bytecode) {
     case Bytecode::kShiftRightSmi:
     case Bytecode::kShiftRightLogical:
     case Bytecode::kShiftRightLogicalSmi:
+    case Bytecode::kStringConcat:
     case Bytecode::kInc:
     case Bytecode::kDec:
     case Bytecode::kLogicalNot:

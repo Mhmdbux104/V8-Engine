@@ -1122,6 +1122,11 @@ void BaselineCompiler::VisitShiftRightLogicalSmi() {
       kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
 }
 
+void BaselineCompiler::VisitStringConcat() {
+  CallBuiltin<Builtin::kStringConcat_Baseline>(RegisterOperand(0),
+                                               kInterpreterAccumulatorRegister);
+}
+
 void BaselineCompiler::VisitInc() {
   CallBuiltin<Builtin::kIncrement_Baseline>(kInterpreterAccumulatorRegister,
                                             Index(0));
