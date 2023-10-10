@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "c2479b92e6202784dc2c77bf333de749051d83f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468444ca_0ff7d536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-10T14:59:42Z",
+      "side": 1,
+      "message": "Nice improvement! LGTM, but I am not too confident in reviewing IC code tbh, so you might want to consider another reviewer if you don\u0027t just require a stamp 😊",
+      "revId": "c2479b92e6202784dc2c77bf333de749051d83f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d274a394_5c63c2c9",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-10T14:59:42Z",
+      "side": 1,
+      "message": "nit: +`KeyedStoreMegamorphic`",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 78
+      },
+      "revId": "c2479b92e6202784dc2c77bf333de749051d83f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
