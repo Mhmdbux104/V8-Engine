@@ -1664,6 +1664,9 @@ struct EscapeAnalysisPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(EscapeAnalysis)
 
   void Run(PipelineData* data, Zone* temp_zone) {
+    // EscapeAnalysis and EscapeAnalysisReducer access the heap.
+    UnparkedScopeIfNeeded scope(data->broker());
+
     EscapeAnalysis escape_analysis(data->jsgraph(),
                                    &data->info()->tick_counter(), temp_zone);
     escape_analysis.ReduceGraph();
@@ -1676,9 +1679,6 @@ struct EscapeAnalysisPhase {
         escape_analysis.analysis_result(), temp_zone);
 
     AddReducer(data, &reducer, &escape_reducer);
-
-    // EscapeAnalysisReducer accesses the heap.
-    UnparkedScopeIfNeeded scope(data->broker());
 
     reducer.ReduceGraph();
     // TODO(turbofan): Turn this into a debug mode check once we have

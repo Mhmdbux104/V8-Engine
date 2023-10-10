@@ -290,8 +290,8 @@ TEST(ReduceJSLoadContext2) {
   // The graph's context chain ends in a constant context (context_object1),
   // which has another outer context (context_object0).
   //
-  //   context2 <-- context1 <-- context0 (= HeapConstant(context_object1))
-  //   context_object1 <~~ context_object0
+  //   context2 <-- context1 <-- context0 (=
+  //   HeapConstantNoHole(context_object1)) context_object1 <~~ context_object0
 
   ContextSpecializationTester t(Nothing<OuterContext>());
 

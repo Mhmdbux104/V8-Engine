@@ -1430,7 +1430,7 @@ Reduction JSNativeContextSpecialization::ReduceMegaDOMPropertyAccess(
         graph()->zone(), callable.descriptor(), stack_arg_count,
         CallDescriptor::kNeedsFrameState, Operator::kNoProperties);
 
-    Node* inputs[8] = {jsgraph()->HeapConstant(callable.code()),
+    Node* inputs[8] = {jsgraph()->HeapConstantNoHole(callable.code()),
                        jsgraph()->Constant(function_template_info, broker()),
                        jsgraph()->Int32Constant(stack_arg_count),
                        lookup_start_object,
@@ -1911,7 +1911,7 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
   // Lazy deopt of the load iterator property
   // TODO(v8:10047): Use TaggedIndexConstant here once deoptimizer supports it.
   Node* call_slot = jsgraph()->SmiConstant(p.callFeedback().slot.ToInt());
-  Node* call_feedback = jsgraph()->HeapConstant(p.callFeedback().vector);
+  Node* call_feedback = jsgraph()->HeapConstantNoHole(p.callFeedback().vector);
   Node* lazy_deopt_parameters[] = {receiver, call_slot, call_feedback};
   Node* lazy_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
       jsgraph(), Builtin::kGetIteratorWithFeedbackLazyDeoptContinuation,
@@ -2795,7 +2795,7 @@ Node* JSNativeContextSpecialization::InlineApiCall(
   Node* function_reference =
       graph()->NewNode(common()->ExternalConstant(ExternalReference::Create(
           &function, ExternalReference::DIRECT_API_CALL)));
-  Node* code = jsgraph()->HeapConstant(call_api_callback.code());
+  Node* code = jsgraph()->HeapConstantNoHole(call_api_callback.code());
 
   // Add CallApiCallbackStub's register argument as well.
   Node* context = jsgraph()->Constant(native_context(), broker());

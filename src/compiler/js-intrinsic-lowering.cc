@@ -103,7 +103,7 @@ JSIntrinsicLowering::ReduceCopyDataPropertiesWithExcludedPropertiesOnStack(
       graph()->zone(), callable.descriptor(), input_count - 1, flags,
       node->op()->properties());
   node->InsertInput(graph()->zone(), 0,
-                    jsgraph()->HeapConstant(callable.code()));
+                    jsgraph()->HeapConstantNoHole(callable.code()));
   node->InsertInput(graph()->zone(), 2,
                     jsgraph()->SmiConstant(input_count - 1));
   NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
@@ -422,7 +422,7 @@ Reduction JSIntrinsicLowering::Change(Node* node, Callable const& callable,
       graph()->zone(), callable.descriptor(), stack_parameter_count, flags,
       node->op()->properties());
   node->InsertInput(graph()->zone(), 0,
-                    jsgraph()->HeapConstant(callable.code()));
+                    jsgraph()->HeapConstantNoHole(callable.code()));
   NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
   return Changed(node);
 }

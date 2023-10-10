@@ -707,7 +707,7 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
     DCHECK_EQ(1, OperatorProperties::GetFrameStateInputCount(node->op()));
     node->RemoveInput(JSAddNode::FeedbackVectorIndex());
     node->InsertInput(graph()->zone(), 0,
-                      jsgraph()->HeapConstant(callable.code()));
+                      jsgraph()->HeapConstantNoHole(callable.code()));
     NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
     return Changed(node);
   }
@@ -1137,17 +1137,18 @@ Reduction JSTypedLowering::ReduceJSToStringInput(Node* input) {
   if (input_type.Is(Type::Boolean())) {
     return Replace(graph()->NewNode(
         common()->Select(MachineRepresentation::kTagged), input,
-        jsgraph()->HeapConstant(factory()->true_string()),
-        jsgraph()->HeapConstant(factory()->false_string())));
+        jsgraph()->HeapConstantNoHole(factory()->true_string()),
+        jsgraph()->HeapConstantNoHole(factory()->false_string())));
   }
   if (input_type.Is(Type::Undefined())) {
-    return Replace(jsgraph()->HeapConstant(factory()->undefined_string()));
+    return Replace(
+        jsgraph()->HeapConstantNoHole(factory()->undefined_string()));
   }
   if (input_type.Is(Type::Null())) {
-    return Replace(jsgraph()->HeapConstant(factory()->null_string()));
+    return Replace(jsgraph()->HeapConstantNoHole(factory()->null_string()));
   }
   if (input_type.Is(Type::NaN())) {
-    return Replace(jsgraph()->HeapConstant(factory()->NaN_string()));
+    return Replace(jsgraph()->HeapConstantNoHole(factory()->NaN_string()));
   }
   if (input_type.Is(Type::Number())) {
     return Replace(graph()->NewNode(simplified()->NumberToString(), input));
@@ -1201,8 +1202,8 @@ Reduction JSTypedLowering::ReduceJSToObject(Node* node) {
         CallDescriptor::kNeedsFrameState, node->op()->properties());
     rfalse = efalse = if_false =
         graph()->NewNode(common()->Call(call_descriptor),
-                         jsgraph()->HeapConstant(callable.code()), receiver,
-                         context, frame_state, efalse, if_false);
+                         jsgraph()->HeapConstantNoHole(callable.code()),
+                         receiver, context, frame_state, efalse, if_false);
   }
 
   // Update potential {IfException} uses of {node} to point to the above
@@ -1658,7 +1659,7 @@ Reduction JSTypedLowering::ReduceJSConstructForwardVarargs(Node* node) {
     // Patch {node} to an indirect call via ConstructFunctionForwardVarargs.
     Callable callable = CodeFactory::ConstructFunctionForwardVarargs(isolate());
     node->InsertInput(graph()->zone(), 0,
-                      jsgraph()->HeapConstant(callable.code()));
+                      jsgraph()->HeapConstantNoHole(callable.code()));
     node->InsertInput(graph()->zone(), 3,
                       jsgraph()->Constant(JSParameterCount(arity)));
     node->InsertInput(graph()->zone(), 4, jsgraph()->Constant(start_index));
@@ -1697,7 +1698,7 @@ Reduction JSTypedLowering::ReduceJSConstruct(Node* node) {
     static_assert(JSConstructNode::NewTargetIndex() == 1);
     node->RemoveInput(n.FeedbackVectorIndex());
     node->InsertInput(graph()->zone(), 0,
-                      jsgraph()->HeapConstant(callable.code()));
+                      jsgraph()->HeapConstantNoHole(callable.code()));
     node->InsertInput(graph()->zone(), 3,
                       jsgraph()->Constant(JSParameterCount(arity)));
     node->InsertInput(graph()->zone(), 4, jsgraph()->UndefinedConstant());
@@ -1727,7 +1728,7 @@ Reduction JSTypedLowering::ReduceJSCallForwardVarargs(Node* node) {
     // Patch {node} to an indirect call via CallFunctionForwardVarargs.
     Callable callable = CodeFactory::CallFunctionForwardVarargs(isolate());
     node->InsertInput(graph()->zone(), 0,
-                      jsgraph()->HeapConstant(callable.code()));
+                      jsgraph()->HeapConstantNoHole(callable.code()));
     node->InsertInput(graph()->zone(), 2,
                       jsgraph()->Constant(JSParameterCount(arity)));
     node->InsertInput(graph()->zone(), 3, jsgraph()->Constant(start_index));
@@ -1851,7 +1852,7 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
       const CallInterfaceDescriptor& descriptor = callable.descriptor();
       auto call_descriptor = Linkage::GetStubCallDescriptor(
           graph()->zone(), descriptor, 1 + arity, flags);
-      Node* stub_code = jsgraph()->HeapConstant(callable.code());
+      Node* stub_code = jsgraph()->HeapConstantNoHole(callable.code());
       node->RemoveInput(n.FeedbackVectorIndex());
       node->InsertInput(graph()->zone(), 0, stub_code);  // Code object.
       node->InsertInput(graph()->zone(), 2, new_target);
@@ -1881,7 +1882,7 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
     // Patch {node} to an indirect call via the CallFunction builtin.
     Callable callable = CodeFactory::CallFunction(isolate(), convert_mode);
     node->InsertInput(graph()->zone(), 0,
-                      jsgraph()->HeapConstant(callable.code()));
+                      jsgraph()->HeapConstantNoHole(callable.code()));
     node->InsertInput(graph()->zone(), 2,
                       jsgraph()->Constant(JSParameterCount(arity)));
     NodeProperties::ChangeOp(
@@ -1979,10 +1980,10 @@ Reduction JSTypedLowering::ReduceJSForInNext(Node* node) {
             graph()->zone(), callable.descriptor(),
             callable.descriptor().GetStackParameterCount(),
             CallDescriptor::kNeedsFrameState);
-        vfalse = efalse = if_false =
-            graph()->NewNode(common()->Call(call_descriptor),
-                             jsgraph()->HeapConstant(callable.code()), key,
-                             receiver, context, frame_state, effect, if_false);
+        vfalse = efalse = if_false = graph()->NewNode(
+            common()->Call(call_descriptor),
+            jsgraph()->HeapConstantNoHole(callable.code()), key, receiver,
+            context, frame_state, effect, if_false);
         NodeProperties::SetType(
             vfalse,
             Type::Union(Type::String(), Type::Undefined(), graph()->zone()));

@@ -1151,7 +1151,7 @@ TNode<String> JSCallReducerAssembler::ReduceStringPrototypeCharAt(
             .ToHandleChecked());
     flat->SeqTwoByteStringSet(0, s.GetChar(broker(), index).value());
     TNode<String> two_byte_elem =
-        TNode<String>::UncheckedCast(jsgraph()->HeapConstant(flat));
+        TNode<String>::UncheckedCast(jsgraph()->HeapConstantNoHole(flat));
     return two_byte_elem;
   }
 }
@@ -3337,7 +3337,7 @@ Reduction JSCallReducer::ReduceReflectGet(Node* node) {
         javascript()->CallRuntime(Runtime::kThrowTypeError, 2),
         jsgraph()->Constant(
             static_cast<int>(MessageTemplate::kCalledOnNonObject)),
-        jsgraph()->HeapConstant(factory()->ReflectGet_string()), context,
+        jsgraph()->HeapConstantNoHole(factory()->ReflectGet_string()), context,
         frame_state, efalse, if_false);
   }
 
@@ -3351,7 +3351,7 @@ Reduction JSCallReducer::ReduceReflectGet(Node* node) {
         graph()->zone(), callable.descriptor(),
         callable.descriptor().GetStackParameterCount(),
         CallDescriptor::kNeedsFrameState, Operator::kNoProperties);
-    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    Node* stub_code = jsgraph()->HeapConstantNoHole(callable.code());
     vtrue = etrue = if_true =
         graph()->NewNode(common()->Call(call_descriptor), stub_code, target,
                          key, context, frame_state, etrue, if_true);
@@ -3408,7 +3408,7 @@ Reduction JSCallReducer::ReduceReflectHas(Node* node) {
         javascript()->CallRuntime(Runtime::kThrowTypeError, 2),
         jsgraph()->Constant(
             static_cast<int>(MessageTemplate::kCalledOnNonObject)),
-        jsgraph()->HeapConstant(factory()->ReflectHas_string()), context,
+        jsgraph()->HeapConstantNoHole(factory()->ReflectHas_string()), context,
         frame_state, efalse, if_false);
   }
 
@@ -4009,7 +4009,7 @@ Reduction JSCallReducer::ReduceCallApiFunction(Node* node,
           argc + 1 /* implicit receiver */, CallDescriptor::kNeedsFrameState);
       node->RemoveInput(n.FeedbackVectorIndex());
       node->InsertInput(graph()->zone(), 0,
-                        jsgraph()->HeapConstant(callable.code()));
+                        jsgraph()->HeapConstantNoHole(callable.code()));
       node->ReplaceInput(1,
                          jsgraph()->Constant(function_template_info, broker()));
       node->InsertInput(graph()->zone(), 2,
@@ -4069,7 +4069,7 @@ Reduction JSCallReducer::ReduceCallApiFunction(Node* node,
 
   node->RemoveInput(n.FeedbackVectorIndex());
   node->InsertInput(graph()->zone(), 0,
-                    jsgraph()->HeapConstant(call_api_callback.code()));
+                    jsgraph()->HeapConstantNoHole(call_api_callback.code()));
   node->ReplaceInput(1, jsgraph()->ExternalConstant(function_reference));
   node->InsertInput(graph()->zone(), 2, jsgraph()->Constant(argc));
   node->InsertInput(
@@ -6300,9 +6300,10 @@ Reduction JSCallReducer::ReduceArrayPrototypeSlice(Node* node) {
 
   // Calls to Builtin::kCloneFastJSArray produce COW arrays
   // if the original array is COW
-  Node* clone = effect = graph()->NewNode(
-      common()->Call(call_descriptor), jsgraph()->HeapConstant(callable.code()),
-      receiver, context, effect, control);
+  Node* clone = effect =
+      graph()->NewNode(common()->Call(call_descriptor),
+                       jsgraph()->HeapConstantNoHole(callable.code()), receiver,
+                       context, effect, control);
 
   ReplaceWithValue(node, clone, effect, control);
   return Replace(clone);
@@ -6970,7 +6971,7 @@ Reduction JSCallReducer::ReduceStringPrototypeLocaleCompare(Node* node) {
     DCHECK_EQ(2, n.ArgumentCount());
   }
   node->InsertInput(graph()->zone(), 0,
-                    jsgraph()->HeapConstant(callable.code()));
+                    jsgraph()->HeapConstantNoHole(callable.code()));
   NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
   return Changed(node);
 #else
@@ -7164,7 +7165,7 @@ Node* JSCallReducer::CreateClosureFromBuiltinSharedFunctionInfo(
       Builtins::CallableFor(isolate(), shared.builtin_id());
   CodeRef code = MakeRef(broker(), *callable.code());
   return graph()->NewNode(javascript()->CreateClosure(shared, code),
-                          jsgraph()->HeapConstant(feedback_cell), context,
+                          jsgraph()->HeapConstantNoHole(feedback_cell), context,
                           effect, control);
 }
 
@@ -7886,8 +7887,8 @@ Reduction JSCallReducer::ReduceCollectionIteratorPrototypeNext(
         CallDescriptor::kNoFlags, Operator::kEliminatable);
     index = effect =
         graph()->NewNode(common()->Call(call_descriptor),
-                         jsgraph()->HeapConstant(callable.code()), table, index,
-                         jsgraph()->NoContextConstant(), effect);
+                         jsgraph()->HeapConstantNoHole(callable.code()), table,
+                         index, jsgraph()->NoContextConstant(), effect);
 
     index = effect = graph()->NewNode(
         common()->TypeGuard(TypeCache::Get()->kFixedArrayLengthType), index,
@@ -7969,7 +7970,7 @@ Reduction JSCallReducer::ReduceCollectionIteratorPrototypeNext(
         efalse0 = graph()->NewNode(
             simplified()->StoreField(
                 AccessBuilder::ForJSCollectionIteratorTable()),
-            receiver, jsgraph()->HeapConstant(empty_collection), efalse0,
+            receiver, jsgraph()->HeapConstantNoHole(empty_collection), efalse0,
             if_false0);
 
         controls[0] = if_false0;
