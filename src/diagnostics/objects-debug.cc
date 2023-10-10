@@ -370,7 +370,7 @@ void Symbol::SymbolVerify(Isolate* isolate) {
 }
 
 void BytecodeArray::BytecodeArrayVerify(Isolate* isolate) {
-  FixedArrayBaseVerify(isolate);
+  ExposedTrustedObjectVerify(isolate);
   {
     auto o = constant_pool();
     Object::VerifyPointer(isolate, o);
@@ -1213,8 +1213,8 @@ void PropertyCell::PropertyCellVerify(Isolate* isolate) {
 void TrustedObject::TrustedObjectVerify(Isolate* isolate) {
 #if defined(V8_ENABLE_SANDBOX)
   // All trusted objects must live in trusted space.
-  // TODO(saelo): Code objects are trusted but do not yet live in trusted space.
-  CHECK(IsCode(*this) || IsTrustedSpaceObject(*this));
+  // TODO(saelo): Some objects are trusted but do not yet live in trusted space.
+  CHECK(IsCode(*this) || IsBytecodeArray(*this) || IsTrustedSpaceObject(*this));
 #endif
 }
 
