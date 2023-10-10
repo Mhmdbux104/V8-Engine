@@ -667,16 +667,32 @@ static void AssertCodeIsBaseline(MacroAssembler* masm, Register code,
 
 // Equivalent of SharedFunctionInfo::GetData
 static void GetSharedFunctionInfoData(MacroAssembler* masm, Register data,
-                                      Register shared_function_info) {
+                                      Register shared_function_info,
+                                      Register scratch) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(!AreAliased(data, scratch));
+  DCHECK(!AreAliased(shared_function_info, scratch));
+  // Use trusted_function_data if non-empy, otherwise the regular function_data.
+  // TODO don't copy+paste the code?
+  Label done;
+  // data and shared_function_info might be aliased, so use a scratch register
+  __ LoadTaggedField(
+      scratch, FieldOperand(shared_function_info,
+                            SharedFunctionInfo::kTrustedFunctionDataOffset));
+
+  __ testl(scratch, scratch);
+  __ j(not_zero, &done, Label::kNear);
+  __ LoadTaggedField(scratch,
+                     FieldOperand(shared_function_info,
+                                  SharedFunctionInfo::kFunctionDataOffset));
+
+  __ bind(&done);
+  __ Move(data, scratch);
+#else
   __ LoadTaggedField(data,
                      FieldOperand(shared_function_info,
                                   SharedFunctionInfo::kFunctionDataOffset));
-}
-static void GetSharedFunctionInfoData(MacroAssembler* masm, Register data,
-                                      TaggedRegister shared_function_info) {
-  __ LoadTaggedField(data,
-                     FieldOperand(shared_function_info,
-                                  SharedFunctionInfo::kFunctionDataOffset));
+#endif  // V8_ENABLE_SANDBOX
 }
 
 #ifdef V8_ENABLE_WEBASSEMBLY
@@ -695,9 +711,7 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   ASM_CODE_COMMENT(masm);
   Label done;
 
-  __ LoadTaggedField(sfi_data,
-                     FieldOperand(shared_function_info,
-                                  SharedFunctionInfo::kFunctionDataOffset));
+  GetSharedFunctionInfoData(masm, sfi_data, shared_function_info, scratch1);
 
   __ LoadMap(scratch1, sfi_data);
 
@@ -1035,7 +1049,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(
 
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.
-  const Register shared_function_info(kScratchRegister);
+  const Register shared_function_info(r11);
   __ LoadTaggedField(
       shared_function_info,
       FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
@@ -1608,11 +1622,11 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   // get the custom trampoline, otherwise grab the entry address of the global
   // trampoline.
   __ movq(rbx, Operand(rbp, StandardFrameConstants::kFunctionOffset));
-  const TaggedRegister shared_function_info(rbx);
+  const Register shared_function_info(rbx);
   __ LoadTaggedField(shared_function_info,
                      FieldOperand(rbx, JSFunction::kSharedFunctionInfoOffset));
 
-  GetSharedFunctionInfoData(masm, rbx, shared_function_info);
+  GetSharedFunctionInfoData(masm, rbx, shared_function_info, kScratchRegister);
   __ IsObjectType(rbx, INTERPRETER_DATA_TYPE, kScratchRegister);
   __ j(not_equal, &builtin_trampoline, Label::kNear);
 
@@ -4750,7 +4764,8 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     ResetSharedFunctionInfoAge(masm, shared_function_info);
   }
 
-  GetSharedFunctionInfoData(masm, code_obj, shared_function_info);
+  GetSharedFunctionInfoData(masm, code_obj, shared_function_info,
+                            kScratchRegister);
 
   // Check if we have baseline code. For OSR entry it is safe to assume we
   // always have baseline code.
