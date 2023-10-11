@@ -16,6 +16,23 @@
       "message": "@junho0924.seo@lge.com, please take a look.",
       "revId": "bfa5d3df14d42a8f79d8e70ae1ce4b38b0ce9dc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301cf592_e7051747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1599922
+      },
+      "writtenOn": "2023-10-11T06:42:17Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org, could you submit this patch to the CQ? Neither me nor @junho0924.seo@lge.com has the privilege.",
+      "revId": "bfa5d3df14d42a8f79d8e70ae1ce4b38b0ce9dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
