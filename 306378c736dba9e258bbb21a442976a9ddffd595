@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb0ecf6f_7057a0a4",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-11T09:42:19Z",
+      "side": 1,
+      "message": "Builtins that are added to wasm-builtin-list.h would fall into the `IsWasmBuiltinId()` case where we set this bool.\nFor builtins that are not in this list (like the allocation builtins in this CL) or for other special cases like the JS wrappers I don\u0027t have a good solution...",
+      "parentUuid": "8bcc2ac6_6c89ebce",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "220048dc_e6103937",
         "filename": "src/compiler/code-assembler.cc",
         "patchSetId": 7
@@ -65,6 +83,24 @@
       "writtenOn": "2023-10-11T06:27:35Z",
       "side": 1,
       "message": "Could you put this inside CodeAssemblerState?\n\nAlternatively, if we could pass AssemblerOptions to CodeAssembler and store them there as a member, we could simply access those. Is that easily possible?",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2f072e_25bc6e5b",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-11T09:42:19Z",
+      "side": 1,
+      "message": "Since we only need this one boolean for now, I stored it directly in the CodeAssemblerState and inherit the value from the AssemblerOptions, which is already a bit nicer.\nWe can consider adding a pointer to AssemblerOptions directly, but AssemblerOptions sometimes only has the lifetime of `CodeAssembler::GenerateCode()`. So storing a pointer to it would lead to a dangling pointer after the call, unless we always manually reset it at the end which also doesn\u0027t sound great.",
+      "parentUuid": "220048dc_e6103937",
       "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2023-10-11T06:27:35Z",
       "side": 1,
       "message": "Would it make sense to call this `is_wasm_or_wasm_builtin` or `is_any_wasm` or such? A clear and consistent name for all these predicates would be good.",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ab5cb9_342d8c3d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-11T09:42:19Z",
+      "side": 1,
+      "message": "Done. There is also some ambiguity with whether \"builtin\" includes the wrappers or not, but `is_wasm_or_wasm_builtin_or_wasm_wrapper` might be a bit verbose... :D",
+      "parentUuid": "fc10c6de_44a136ff",
       "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
