@@ -172,6 +172,8 @@ extern enum ContextSlot extends intptr constexpr 'Context::Field' {
 
   WRAPPED_FUNCTION_MAP_INDEX: Slot<NativeContext, Map>,
 
+  CONST_TRACKING_LET_SIDE_DATA_INDEX: Slot<Context, HeapObject>,
+
   MIN_CONTEXT_SLOTS,
   ...
 }
@@ -193,17 +195,74 @@ macro LoadContextElement(c: Context, i: constexpr int32): Object {
 
 @export
 macro StoreContextElement(c: Context, i: intptr, o: Object): void {
+  UpdateConstTrackingLetSideData(c, i, c.elements[i], o);
   c.elements[i] = o;
 }
+// FIXME: make sure loading from the current context and loading from
+// a different context both get optimized.
 
 @export
 macro StoreContextElement(c: Context, i: Smi, o: Object): void {
+  UpdateConstTrackingLetSideData(c, SmiUntag(i), c.elements[i], o);
   c.elements[i] = o;
 }
 
 @export
 macro StoreContextElement(c: Context, i: constexpr int32, o: Object): void {
+  UpdateConstTrackingLetSideData(c, i, c.elements[i], o);
   c.elements[i] = o;
+}
+
+namespace runtime {
+extern runtime InvalidateDependentCode(Context, Object): JSAny;
+}  // namespace runtime
+
+macro UpdateConstTrackingLetSideData(
+    _c: Context, _i: intptr, _oldValue: Object, _newValue: Object): void {
+  const scriptContext = Cast<ScriptContext>(c) otherwise return;
+
+  const index = i - (ContextSlot::MIN_CONTEXT_SLOTS + 1);
+  const sideData: Object = *ContextSlot(
+      scriptContext, ContextSlot::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+
+  const sideDataFixedArray: FixedArray =
+      Cast<FixedArray>(sideData) otherwise return;
+  if (sideDataFixedArray.length == 0) {
+    // No side data (maybe the const tracking let flag is not on).
+    return;
+  }
+
+  // FIXME: do we get load handlers when loading stuff from the same ctxt?
+  // Maybe we should?
+
+  if (oldValue == TheHole) {
+    // Setting the initial value.
+    dcheck(sideDataFixedArray.objects[index] == Undefined);
+    sideDataFixedArray.objects[index] =
+        SmiTag(0);  // FIXME: less magic constant
+    return;
+  }
+  if (TaggedEqual(oldValue, newValue)) {
+    return;
+  }
+  // From now on, we know the value is no longer const. If there's a
+  // DependentCode, invalidate it.
+  const data = sideDataFixedArray.objects[index];
+  Print(data);
+  typeswitch (data) {
+    case (_s: Smi): {
+      // The value is not constant, but it also was not used as a constant
+      // (there's no code to invalidate). No action needed here; the value will
+      // be updated below.
+    }
+    case (cell: ConstTrackingLetCell): {
+      runtime::InvalidateDependentCode(c, cell);
+    }
+    case (Object): {
+      unreachable;
+    }
+  }
+  sideDataFixedArray.objects[index] = SmiTag(1);  // FIXME: less magic constant
 }
 
 // A dummy used instead of a context constant for runtime calls that don't need
