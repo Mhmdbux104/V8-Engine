@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12dbe8ac_1d175aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Hi Michi, could you ptal at heap/ and eng-stamp ast/, strings/, wasm/?",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f8ff148_8f521067",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-10-06T11:00:06Z",
       "side": 1,
       "message": "Nit here and below: it\u0027d be nice to be consistent between `RegExpMatchInfoShape::` and `RegExpMatchInfo::Shape::`.\nBike-shedding: I\u0027d personally prefer having definitions of offset constants in the class too, so we could reference them via `RegExpMatchInfo::`.",
+      "range": {
+        "startLine": 184,
+        "startChar": 18,
+        "endLine": 184,
+        "endChar": 38
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054e348b_45585dad",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8ff148_8f521067",
       "range": {
         "startLine": 184,
         "startChar": 18,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd335e3_cf9ac153",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08ea610_af5c8ea6",
+      "range": {
+        "startLine": 2291,
+        "startChar": 34,
+        "endLine": 2291,
+        "endChar": 55
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d42143fc_ce7bf5cf",
@@ -77,6 +142,30 @@
       "writtenOn": "2023-10-06T11:00:06Z",
       "side": 1,
       "message": "As long as `static_assert(T::Shape::kElementSize \u003d\u003d kTaggedSize);` the following might be more readable: `result-\u003eRawFieldOfElementAt(old_len)`",
+      "range": {
+        "startLine": 2299,
+        "startChar": 15,
+        "endLine": 2299,
+        "endChar": 67
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb549a0e_ab447724",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d42143fc_ce7bf5cf",
       "range": {
         "startLine": 2299,
         "startChar": 15,
@@ -104,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b52d3e_9073956f",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "These are porting crutches. Subtypes like FixedDoubleArray and ExternalPointerArray still use `length` and it\u0027s convenient to keep it in FixedArrayBase until porting is further along. I\u0027ll add a TODO.",
+      "parentUuid": "e525d686_5605dd2e",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c48ff982_d51a3eca",
@@ -117,6 +224,24 @@
       "writtenOn": "2023-10-06T11:00:06Z",
       "side": 1,
       "message": "Not all hash tables are backing stores, so maybe it\u0027s worth keeping `FixedArray::kMaxLength` until you migrate this class.",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b1e273_df453311",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48ff982_d51a3eca",
       "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85838fb4_79c55f62",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e499524a_90c77f30",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82c457dd_722b2503",
@@ -155,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27f5c63_dca08736",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c457dd_722b2503",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff7180b1_56f82933",
@@ -168,6 +329,30 @@
       "writtenOn": "2023-10-06T11:00:06Z",
       "side": 1,
       "message": "Ditto (not a backing store case).",
+      "range": {
+        "startLine": 200,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 26
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "719d06c2_9e33cd58",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff7180b1_56f82933",
       "range": {
         "startLine": 200,
         "startChar": 12,
@@ -201,6 +386,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d045a569_0ebdc274",
+        "filename": "src/objects/regexp-match-info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92f37581_22d4ea94",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202fb8d1_76e79b27",
@@ -214,6 +423,24 @@
       "writtenOn": "2023-10-06T11:00:06Z",
       "side": 1,
       "message": "Note that only `last_subject` and `last_input` can be `HeapObjects`. We could save some cycles by avoiding Smi encoding and just storing the values as `word32` (also on 64-bit non-pointer compression configurations).",
+      "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e42c7e_62b35c8d",
+        "filename": "src/objects/regexp-match-info.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T07:19:03Z",
+      "side": 1,
+      "message": "Yes perhaps, I\u0027ll add a note. It\u0027s not clear to me how much we\u0027d actually save since related code needs these values as Smis (they are passed around as builtin args).",
+      "parentUuid": "202fb8d1_76e79b27",
       "revId": "0c03ac3bb324ce7fee07e64fd9a34e4cdef50613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
