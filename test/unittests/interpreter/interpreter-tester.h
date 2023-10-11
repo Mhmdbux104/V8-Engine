@@ -166,7 +166,7 @@ class InterpreterTester {
     }
 
     if (!bytecode_.is_null()) {
-      function->shared()->overwrite_bytecode_array_for_testing(
+      function->shared()->overwrite_bytecode_array(
           *bytecode_.ToHandleChecked());
       is_compiled_scope = function->shared()->is_compiled_scope(isolate_);
     }
