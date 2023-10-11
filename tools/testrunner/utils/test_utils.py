@@ -286,5 +286,6 @@ class FakeCommand(BaseCommand):
         f'fake stdout {FakeCommand.counter}',
         f'fake stderr {FakeCommand.counter}',
         -1,  # No pid available.
-        99,
+        start_time=1,
+        end_time=100,
     )
