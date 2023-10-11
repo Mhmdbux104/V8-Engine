@@ -195,21 +195,29 @@ FeedbackSlotKind FeedbackVector::GetKind(FeedbackSlot slot,
 
 // static
 Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
-  Factory* factory = isolate->factory();
-
-  int num_feedback_cells =
-      shared->feedback_metadata()->create_closure_slot_count();
-
-  Handle<ClosureFeedbackCellArray> feedback_cell_array =
-      factory->NewClosureFeedbackCellArray(num_feedback_cells);
-
-  for (int i = 0; i < num_feedback_cells; i++) {
-    Handle<FeedbackCell> cell =
-        factory->NewNoClosuresCell(factory->undefined_value());
-    feedback_cell_array->set(i, *cell);
+    Isolate* isolate, Handle<SharedFunctionInfo> shared,
+    AllocationType allocation) {
+  int capacity = shared->feedback_metadata()->create_closure_slot_count();
+  if (capacity == 0) {
+    return isolate->factory()->empty_closure_feedback_cell_array();
   }
-  return feedback_cell_array;
+
+  // Pre-allocate the cells s.t. we can initialize `result` without further
+  // allocation.
+  Handle<HeapObject> undefined = isolate->factory()->undefined_value();
+  std::vector<Handle<FeedbackCell>> cells;
+  cells.reserve(capacity);
+  for (int i = 0; i < capacity; i++) {
+    cells.push_back(isolate->factory()->NewNoClosuresCell(undefined));
+  }
+
+  base::Optional<DisallowGarbageCollection> no_gc;
+  auto result = Allocate(isolate, capacity, &no_gc, allocation);
+  for (int i = 0; i < capacity; i++) {
+    result->set(i, *cells[i]);
+  }
+
+  return result;
 }
 
 // static

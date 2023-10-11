@@ -177,10 +177,6 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {
     case TRANSITION_ARRAY_TYPE:
       TransitionArray::cast(*this)->TransitionArrayPrint(os);
       break;
-    case CLOSURE_FEEDBACK_CELL_ARRAY_TYPE:
-      ClosureFeedbackCellArray::cast(*this)->ClosureFeedbackCellArrayPrint(os);
-      break;
-
     case FILLER_TYPE:
       os << "filler";
       break;
@@ -1285,7 +1281,14 @@ void FeedbackMetadata::FeedbackMetadataPrint(std::ostream& os) {
 }
 
 void ClosureFeedbackCellArray::ClosureFeedbackCellArrayPrint(std::ostream& os) {
-  PrintFixedArrayWithHeader(os, *this, "ClosureFeedbackCellArray");
+  PrintHeader(os, "ClosureFeedbackCellArray");
+  os << "\n - capacity: " << capacity();
+  os << "\n - elements:";
+  PrintFixedArrayElements<ClosureFeedbackCellArray>(
+      os, *this, capacity(), [](Tagged<ClosureFeedbackCellArray> xs, int i) {
+        return Object::cast(xs->get(i));
+      });
+  os << "\n";
 }
 
 void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {
