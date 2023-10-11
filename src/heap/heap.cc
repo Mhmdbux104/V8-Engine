@@ -32,6 +32,7 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/embedder-state.h"
 #include "src/execution/isolate-utils-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/v8threads.h"
 #include "src/execution/vm-state-inl.h"
@@ -98,6 +99,7 @@
 #include "src/init/v8.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/log.h"
+#include "src/logging/perfetto-jit.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/data-handler.h"
@@ -276,7 +278,11 @@ Heap::Heap()
   RememberUnmappedPage(kNullAddress, false);
 }
 
-Heap::~Heap() = default;
+Heap::~Heap() {
+  if (code_range_) {
+    JitDataSource::TraceCodeRangeDestruction(isolate_, code_region());
+  }
+}
 
 size_t Heap::MaxReserved() const {
   const size_t kMaxNewLargeObjectSpaceSize = max_semi_space_size_;
@@ -5424,6 +5430,8 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
     }
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 
+    JitDataSource::TraceCodeRangeCreation(isolate_,
+                                          code_range_->reservation()->region());
     LOG(isolate_,
         NewEvent("CodeRange",
                  reinterpret_cast<void*>(code_range_->reservation()->address()),

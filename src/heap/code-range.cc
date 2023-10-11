@@ -11,6 +11,7 @@
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
+#include "src/logging/perfetto-jit.h"
 #include "src/utils/allocation.h"
 #if defined(V8_OS_WIN64)
 #include "src/diagnostics/unwinding-info-win64.h"
