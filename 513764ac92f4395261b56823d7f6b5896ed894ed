@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c77e414_a60d7c8b",
+        "filename": "src/baseline/bytecode-offset-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eea11c1c_e0f5a818",
+      "range": {
+        "startLine": 19,
+        "startChar": 35,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "513764ac92f4395261b56823d7f6b5896ed894ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b36698c_9f27121a",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-10-10T08:28:02Z",
       "side": 1,
       "message": "Maybe it\u0027s worth mentioning that on 32-bit archs and on 64-bit archs with pointer compression the pointers to 8-byte size elements are not guaranteed to be aligned.",
+      "revId": "513764ac92f4395261b56823d7f6b5896ed894ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0d6a7c_86834fd2",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b36698c_9f27121a",
       "revId": "513764ac92f4395261b56823d7f6b5896ed894ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
