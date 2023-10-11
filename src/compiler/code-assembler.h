@@ -1662,6 +1662,13 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
 #endif  // DEBUG
   bool InsideBlock();
   void SetInitialDebugInformation(const char* msg, const char* file, int line);
+#if V8_ENABLE_WEBASSEMBLY
+  bool is_wasm_or_wasm_builtin() { return is_wasm_or_wasm_builtin_; }
+  void set_is_wasm_or_wasm_builtin(bool b) { is_wasm_or_wasm_builtin_ = b; }
+#else
+  bool is_wasm_or_wasm_builtin() { return false; }
+  void set_is_wasm_or_wasm_builtin(bool) {}
+#endif
 
  private:
   friend class CodeAssembler;
@@ -1691,6 +1698,11 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   using VariableId = uint32_t;
   VariableId next_variable_id_ = 0;
   JSGraph* jsgraph_;
+#if V8_ENABLE_WEBASSEMBLY
+  // If we need to access other fields inherited from AssemblerOptions, consider
+  // adding a reference to AssemblerOptions directly.
+  bool is_wasm_or_wasm_builtin_ = false;
+#endif
 
   // Only used by CodeStubAssembler builtins.
   std::vector<FileAndLine> macro_call_stack_;

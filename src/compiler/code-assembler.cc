@@ -6,6 +6,7 @@
 
 #include <ostream>
 
+#include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
@@ -171,6 +172,8 @@ Handle<Code> CodeAssembler::GenerateCode(
 
   Handle<Code> code;
   Graph* graph = rasm->ExportForOptimization();
+
+  state->set_is_wasm_or_wasm_builtin(options.is_wasm_or_wasm_builtin);
 
   code = Pipeline::GenerateCodeForCodeStub(
              rasm->isolate(), rasm->call_descriptor(), graph, state->jsgraph_,
@@ -1044,8 +1047,7 @@ Node* CodeAssembler::CallRuntimeImpl(
     Runtime::FunctionId function, TNode<Object> context,
     std::initializer_list<TNode<Object>> args) {
   int result_size = Runtime::FunctionForId(function)->result_size;
-  bool switch_to_the_central_stack =
-      Runtime::SwitchToTheCentralStackForTarget(function);
+  bool switch_to_the_central_stack = state_->is_wasm_or_wasm_builtin();
   TNode<Code> centry = HeapConstant(CodeFactory::RuntimeCEntry(
       isolate(), result_size, switch_to_the_central_stack));
   constexpr size_t kMaxNumArgs = 6;
@@ -1079,8 +1081,7 @@ void CodeAssembler::TailCallRuntimeImpl(
     Runtime::FunctionId function, TNode<Int32T> arity, TNode<Object> context,
     std::initializer_list<TNode<Object>> args) {
   int result_size = Runtime::FunctionForId(function)->result_size;
-  bool switch_to_the_central_stack =
-      Runtime::SwitchToTheCentralStackForTarget(function);
+  bool switch_to_the_central_stack = state_->is_wasm_or_wasm_builtin();
   TNode<Code> centry = HeapConstant(CodeFactory::RuntimeCEntry(
       isolate(), result_size, switch_to_the_central_stack));
   constexpr size_t kMaxNumArgs = 6;
