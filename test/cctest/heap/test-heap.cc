@@ -5553,10 +5553,11 @@ AllocationResult HeapTester::AllocateByteArrayForTest(
 }
 
 bool HeapTester::CodeEnsureLinearAllocationArea(Heap* heap, int size_in_bytes) {
-  MainAllocator* allocator = heap->allocator()->code_space_allocator();
-  return allocator->EnsureAllocationForTesting(
+  bool result = heap->code_space()->EnsureAllocation(
       size_in_bytes, AllocationAlignment::kTaggedAligned,
-      AllocationOrigin::kRuntime);
+      AllocationOrigin::kRuntime, nullptr);
+  heap->code_space()->UpdateInlineAllocationLimit();
+  return result;
 }
 
 HEAP_TEST(Regress587004) {
