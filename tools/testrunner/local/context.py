@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from ..local.android import Driver
 from .command import AndroidCommand, IOSCommand, PosixCommand, WindowsCommand, taskkill_windows
 from .pool import DefaultExecutionPool
-from ..testproc.util import list_processes_linux
+from ..testproc.util import list_processes_linux, list_processes_windows
 
 
 class DefaultOSContext:
@@ -51,6 +51,9 @@ class WindowsContext(DefaultOSContext):
 
   def __init__(self):
     super().__init__(WindowsCommand)
+
+  def list_processes(self):
+    return list_processes_windows()
 
   def terminate_process(self, process):
     taskkill_windows(process, verbose=True, force=False)
