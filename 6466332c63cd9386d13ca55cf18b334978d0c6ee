@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c8bbcf_2a514cb1",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-11T08:07:58Z",
+      "side": 1,
+      "message": "Yes, this should be guarded by the static assert a couple lines further down:\n```\nstatic_assert((1 \u003c\u003c (32 - kIndirectPointerHandleShift)) \u003d\u003d kMaxIndirectPointers,\n              \"kIndirectPointerTableReservationSize and \"\n              \"kIndirectPointerHandleShift don\u0027t match\");\n```\nIt needs a few more static constants (e.g. the entry size) to work, so that\u0027s why it\u0027s not directly here.",
+      "parentUuid": "7b1c35fb_ad6db758",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e2cc06f_895c1ee6",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-11T06:40:20Z",
       "side": 1,
       "message": "Did you remove the `length` verification on purpose? Besides the usual smi check, we could also verify `0 \u003c length \u003c\u003d kMaxLength`.",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0af2abe_68332ce5",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-11T08:07:58Z",
+      "side": 1,
+      "message": "Ah no, I did not, thanks! I\u0027ve added it back and added the additional verification as you suggested",
+      "parentUuid": "7e2cc06f_895c1ee6",
       "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91e3491_c8f87f84",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-11T08:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "348f5353_a582f0d7",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6a40bb9_2edae7d6",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-10-11T06:40:20Z",
       "side": 1,
       "message": "This also still references Code::kSize. Perhaps move it back into the `kCodeIndirectPointerTag` branch, or use something generic like object-\u003eAllocatedSize()?",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef33524_809dd7f1",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-11T08:07:58Z",
+      "side": 1,
+      "message": "Ah yes, good catch, thanks! I\u0027ve now used `-\u003eSize(isolate_)` since `AllocatedSize()` is not available on `HeapObject`, but I think this is the right way to get the size in a generic way?",
+      "parentUuid": "c6a40bb9_2edae7d6",
       "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
