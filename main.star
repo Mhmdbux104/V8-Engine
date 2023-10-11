@@ -40,6 +40,22 @@ lucicfg.config(
     lint_checks = ["none", "+formatting"],
 )
 
+def analisys_bindings():
+    return [
+        luci.binding(
+            roles = "role/analysis.reader",
+            groups = "all",
+        ),
+        luci.binding(
+            roles = "role/analysis.queryUser",
+            groups = "mdb/v8-infra",
+        ),
+        luci.binding(
+            roles = "role/analysis.editor",
+            groups = "mdb/v8-infra",
+        ),
+    ]
+
 luci.project(
     name = "v8",
     buildbucket = "cr-buildbucket.appspot.com",
@@ -104,7 +120,7 @@ luci.project(
                 "chrome-gold@chops-service-accounts.iam.gserviceaccount.com",
             ],
         ),
-    ],
+    ] + analisys_bindings(),
 )
 
 ## Swarming permissions
