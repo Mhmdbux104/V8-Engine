@@ -33,6 +33,24 @@
       "message": "Thanks for solving this, but can we please document when this happens just in case we need to add it in other places too? Intuitively, interface methods should not even be called in unreachable code.",
       "revId": "fe22f86fae6e3dfeb5a1e14e8176cc5da2a3752a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5c6567_5b614e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-11T12:09:24Z",
+      "side": 1,
+      "message": "Well, it happens when Turboshaft knows that it\u0027s unreachable and when the wasm decoder treats it as reachable. One example of this would be the test case where the catch block of an empty try is unreachable because in the turboshaft graph there is no edge leading to it but for the wasm decoder it is not considered unreachable.\n\nWhere would I want to document this? In the CL description, the test case, the if in the graph builder?",
+      "parentUuid": "6f35ff7c_16cad72c",
+      "revId": "fe22f86fae6e3dfeb5a1e14e8176cc5da2a3752a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
