@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ade2774_867eeed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-11T10:02:11Z",
+      "side": 1,
+      "message": "Thank you!\nApart from addressing the comments, I also added a comment to wasm.tq",
+      "revId": "b33c5374ab08f78dc6f0be55bd9729b4d5e97703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

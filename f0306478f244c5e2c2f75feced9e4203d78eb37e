@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af4a455_3f7bc0cf",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-11T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86538ffc_0b1fac5f",
+      "range": {
+        "startLine": 505,
+        "startChar": 10,
+        "endLine": 509,
+        "endChar": 45
+      },
+      "revId": "f0306478f244c5e2c2f75feced9e4203d78eb37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5587c9cc_5ef6c727",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a205eb3_68a73a9b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-11T10:02:11Z",
+      "side": 1,
+      "message": "Done (I had to remove the break).",
+      "parentUuid": "5587c9cc_5ef6c727",
+      "range": {
+        "startLine": 942,
+        "startChar": 10,
+        "endLine": 942,
+        "endChar": 15
+      },
+      "revId": "f0306478f244c5e2c2f75feced9e4203d78eb37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ee1818d_a9ef76ad",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-10T10:38:54Z",
       "side": 1,
       "message": "nit: please insert an empty line and a `// DataView related imports.` \"headline\" comment before this block. (Following the style of lines 1080/1081 and 1190/1191.)",
+      "range": {
+        "startLine": 1200,
+        "startChar": 6,
+        "endLine": 1200,
+        "endChar": 10
+      },
+      "revId": "f0306478f244c5e2c2f75feced9e4203d78eb37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d097836_307ef7f6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-11T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee1818d_a9ef76ad",
       "range": {
         "startLine": 1200,
         "startChar": 6,
