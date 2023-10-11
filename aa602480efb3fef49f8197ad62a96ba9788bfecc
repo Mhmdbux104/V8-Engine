@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97ee9e2_5566d578",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-11T08:50:22Z",
+      "side": 1,
+      "message": "lgtm with a Q",
+      "revId": "aa602480efb3fef49f8197ad62a96ba9788bfecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b19fa44_cfe597bc",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-11T08:50:22Z",
+      "side": 1,
+      "message": "I wonder if we should add `if (DEBUG_BOOL)` to ensure that this optional scope thing is a no-op in release mode.",
+      "revId": "aa602480efb3fef49f8197ad62a96ba9788bfecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
