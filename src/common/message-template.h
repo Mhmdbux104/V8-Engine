@@ -653,6 +653,7 @@ namespace internal {
   T(UnterminatedRegExp, "Invalid regular expression: missing /")               \
   T(UnterminatedTemplate, "Unterminated template literal")                     \
   T(UnterminatedTemplateExpr, "Missing } in template expression")              \
+  T(UsingPattern, "Unexpected pattern after using")                            \
   T(FoundNonCallableHasInstance, "Found non-callable @@hasInstance")           \
   T(InvalidHexEscapeSequence, "Invalid hexadecimal escape sequence")           \
   T(InvalidUnicodeEscapeSequence, "Invalid Unicode escape sequence")           \

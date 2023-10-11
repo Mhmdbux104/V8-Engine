@@ -1703,6 +1703,8 @@ enum class VariableMode : uint8_t {
   // User declared variables:
   kLet,  // declared via 'let' declarations (first lexical)
 
+  kUsing,  // declared via 'using' declaration for explicit memory management
+
   kConst,  // declared via 'const' declarations (last lexical)
 
   kVar,  // declared via 'var', and 'function' declarations
@@ -1771,6 +1773,8 @@ inline const char* VariableMode2String(VariableMode mode) {
       return "DYNAMIC_LOCAL";
     case VariableMode::kTemporary:
       return "TEMPORARY";
+    case VariableMode::kUsing:
+      return "USING";
   }
   UNREACHABLE();
 }
