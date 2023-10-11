@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72aa4d08_57f1c6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:40:20Z",
+      "side": 1,
+      "message": "LGTM with comments, thanks!",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1c35fb_ad6db758",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:40:20Z",
+      "side": 1,
+      "message": "Is this guarded by a static assert somewhere? We could add one just below in the next line.",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2cc06f_895c1ee6",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:40:20Z",
+      "side": 1,
+      "message": "Did you remove the `length` verification on purpose? Besides the usual smi check, we could also verify `0 \u003c length \u003c\u003d kMaxLength`.",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348f5353_a582f0d7",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:40:20Z",
+      "side": 1,
+      "message": "Code::cast",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a40bb9_2edae7d6",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:40:20Z",
+      "side": 1,
+      "message": "This also still references Code::kSize. Perhaps move it back into the `kCodeIndirectPointerTag` branch, or use something generic like object-\u003eAllocatedSize()?",
+      "revId": "6466332c63cd9386d13ca55cf18b334978d0c6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
