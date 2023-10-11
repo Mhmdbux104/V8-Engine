@@ -16,6 +16,74 @@
       "message": "PTAL. In this CL I pick the CEntry variant based on the caller rather than the target function, as agreed on the other CL.\nThis allowed me to remove the duplicate runtime functions, but I still had to duplicate the builtins and do the change in the memory lowering phase, so that we know which CEntry to use when compiling the builtin.\nWe should be able to make the test more robust once the wasm-to-js switch lands, by dchecking that all runtime functions run on the central stack.",
       "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d51f21_48a5b1c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:27:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcc2ac6_6c89ebce",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:27:35Z",
+      "side": 1,
+      "message": "Please add a comment. Especially this should point out that it includes both wasm-generated code plus wasm utility builtins.\n\nHow can we ensure that the predicate here and in similar spots doesn\u0027t go out of date as new wasm builtins are added?",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220048dc_e6103937",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:27:35Z",
+      "side": 1,
+      "message": "Could you put this inside CodeAssemblerState?\n\nAlternatively, if we could pass AssemblerOptions to CodeAssembler and store them there as a member, we could simply access those. Is that easily possible?",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc10c6de_44a136ff",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T06:27:35Z",
+      "side": 1,
+      "message": "Would it make sense to call this `is_wasm_or_wasm_builtin` or `is_any_wasm` or such? A clear and consistent name for all these predicates would be good.",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
