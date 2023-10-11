@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b81d16_964510ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T08:50:59Z",
+      "side": 1,
+      "message": "Dominik ptal at heap/\nAndreas ptal at wasm/",
+      "revId": "7aedd78af0bd8fe152f1702f8bbb7cfd16827f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
