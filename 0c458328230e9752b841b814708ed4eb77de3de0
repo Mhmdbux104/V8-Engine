@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde33652_6dc4d792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-10-11T22:54:27Z",
+      "side": 1,
+      "message": "I have to include the ICU DEPS change to roll a U_ASSERT change which is already in the chrome/src/DEPS",
+      "revId": "0c458328230e9752b841b814708ed4eb77de3de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
