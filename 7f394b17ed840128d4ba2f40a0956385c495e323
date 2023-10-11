@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d314b76a_656c699e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-11T15:31:36Z",
+      "side": 1,
+      "message": "lgtm\n\nThere is also the corresponding blink flag in chromium/src/gin/, do you mind removing those as well?",
+      "revId": "7f394b17ed840128d4ba2f40a0956385c495e323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
