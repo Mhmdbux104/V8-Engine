@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87cdf650_5ce339db",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-11T12:19:51Z",
+      "side": 1,
+      "message": "My bad, my implementation was incorrect, the field was used during IR generation, but was only set later during code generation. In general the idea looks very impractical because of this, the assembler options doesn\u0027t exist yet during IR generation.\nHere is a different attempt (PS 12-15), I centralized the check in a separate function in wasm/stacks.h and reuse it wherever we need it.",
+      "parentUuid": "1d2f072e_25bc6e5b",
+      "revId": "306378c736dba9e258bbb21a442976a9ddffd595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc10c6de_44a136ff",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 7
