@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import os
+import psutil
 import signal
 import subprocess
 import sys
@@ -51,6 +52,16 @@ class WindowsContext(DefaultOSContext):
 
   def __init__(self):
     super().__init__(WindowsCommand)
+
+  def list_processes(self):
+    result = []
+    for p in psutil.process_iter(['cmdline']):
+      if not p.info['cmdline']:
+        continue
+      if not p.info['cmdline'][0].startswith(OUT_DIR):
+        continue
+      result.append((p.pid, ' '.join(p.info['cmdline'])))
+    return result
 
   def terminate_process(self, process):
     taskkill_windows(process, verbose=True, force=False)
