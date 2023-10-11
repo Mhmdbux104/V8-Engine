@@ -21,6 +21,7 @@
 #include "src/codegen/callable.h"
 #include "src/codegen/handler-table.h"
 #include "src/codegen/machine-type.h"
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/source-position.h"
 #include "src/codegen/tnode.h"
 #include "src/heap/heap.h"
@@ -28,6 +29,10 @@
 #include "src/objects/objects.h"
 #include "src/runtime/runtime.h"
 #include "src/zone/zone-containers.h"
+
+#if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/stacks.h"
+#endif
 
 namespace v8 {
 namespace internal {
