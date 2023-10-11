@@ -7,6 +7,8 @@
 #include <fstream>
 
 #include "include/cppgc/platform.h"
+#include "perfetto/tracing/tracing.h"
+#include "protos/perfetto/common/data_source_descriptor.gen.h"
 #include "src/api/api.h"
 #include "src/base/atomicops.h"
 #include "src/base/once.h"
@@ -21,6 +23,7 @@
 #include "src/execution/simulator.h"
 #include "src/init/bootstrapper.h"
 #include "src/libsampler/sampler.h"
+#include "src/logging/perfetto-jit.h"
 #include "src/objects/elements.h"
 #include "src/objects/objects-inl.h"
 #include "src/profiler/heap-profiler.h"
@@ -100,6 +103,14 @@ void V8::InitializePlatform(v8::Platform* platform) {
   platform_ = platform;
   v8::base::SetPrintStackTrace(platform_->GetStackTracePrinter());
   v8::tracing::TracingCategoryObserver::SetUp();
+#if defined(V8_USE_PERFETTO)
+  if (perfetto::Tracing::IsInitialized()) {
+    perfetto::DataSourceDescriptor dsd;
+    dsd.set_name("dev.v8.jitdump");
+    dsd.set_handles_incremental_state_clear(true);
+    v8::internal::JitDataSource::Register(dsd);
+  }
+#endif
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_ETW_STACK_WALKING)
   if (v8_flags.enable_etw_stack_walking) {
     // TODO(sartang@microsoft.com): Move to platform specific diagnostics object
