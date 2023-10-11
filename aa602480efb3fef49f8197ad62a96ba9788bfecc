@@ -33,6 +33,24 @@
       "message": "I wonder if we should add `if (DEBUG_BOOL)` to ensure that this optional scope thing is a no-op in release mode.",
       "revId": "aa602480efb3fef49f8197ad62a96ba9788bfecc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d21ff42_4e448662",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-11T08:59:20Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "4b19fa44_cfe597bc",
+      "revId": "aa602480efb3fef49f8197ad62a96ba9788bfecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
