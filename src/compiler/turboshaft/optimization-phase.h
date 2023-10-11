@@ -735,6 +735,17 @@ class GraphVisitor {
     return assembler().ReduceReturn(MapToNewGraph(op.pop_count()),
                                     base::VectorOf(return_values));
   }
+  OpIndex AssembleOutputGraphJSBinop(const JSBinopOp& op) {
+    return assembler().ReduceJSBinop(
+        MapToNewGraph(op.left()), MapToNewGraph(op.right()),
+        MapToNewGraph(op.frame_state()), op.kind, op.feedback);
+  }
+  OpIndex AssembleOutputGraphSpeculativeNumberBinop(
+      const SpeculativeNumberBinopOp& op) {
+    return assembler().ReduceSpeculativeNumberBinop(
+        MapToNewGraph(op.left()), MapToNewGraph(op.right()), op.kind, op.hint,
+        op.feedback);
+  }
   OpIndex AssembleOutputGraphOverflowCheckedBinop(
       const OverflowCheckedBinopOp& op) {
     return assembler().ReduceOverflowCheckedBinop(
@@ -885,11 +896,13 @@ class GraphVisitor {
     return assembler().DecodeExternalPointer(MapToNewGraph(op.handle()),
                                              op.tag);
   }
-
-  OpIndex AssembleOutputGraphStackCheck(const StackCheckOp& op) {
-    return assembler().ReduceStackCheck(op.check_origin, op.check_kind);
+  OpIndex AssembleOutputGraphCheckpoint(const CheckpointOp& op) {
+    return assembler().ReduceCheckpoint(MapToNewGraph(op.frame_state()));
   }
-
+  OpIndex AssembleOutputGraphStackCheck(const StackCheckOp& op) {
+    return assembler().ReduceStackCheck(MapToNewGraphIfValid(op.frame_state()),
+                                        op.origin, op.kind);
+  }
   OpIndex AssembleOutputGraphRetain(const RetainOp& op) {
     return assembler().ReduceRetain(MapToNewGraph(op.retained()));
   }

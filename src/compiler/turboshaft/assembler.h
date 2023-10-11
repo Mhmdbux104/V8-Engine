@@ -708,6 +708,14 @@ class ReducerBase : public ReducerBaseForwarder<Next> {
         input_phi.rep);
   }
 
+  OpIndex ReduceCheckpoint(OpIndex frame_state) {
+    OpIndex idx = Base::ReduceCheckpoint(frame_state);
+    const CheckpointOp& checkpoint =
+        Asm().matcher().template Cast<CheckpointOp>(idx);
+    Asm().SetCurrentFrameState(checkpoint.frame_state());
+    return idx;
+  }
+
   OpIndex ReducePhi(base::Vector<const OpIndex> inputs,
                     RegisterRepresentation rep) {
     DCHECK(Asm().current_block()->IsMerge() &&
@@ -843,8 +851,39 @@ class ReducerBase : public ReducerBaseForwarder<Next> {
 template <class Assembler>
 class AssemblerOpInterface {
  public:
-// Methods to be used by the reducers to reducer operations with the whole
-// reducer stack.
+  // Methods to be used by the reducers to reducer operations with the whole
+  // reducer stack.
+  V<Object> JSBinop(V<Object> left, V<Object> right, OpIndex frame_state,
+                    JSBinopOp::Kind kind, FeedbackSource const& feedback) {
+    return ReduceIfReachableJSBinop(left, right, frame_state, kind, feedback);
+  }
+#define DECL_JS_BINOP(name)                                                \
+  V<Object> JS##name(V<Object> left, V<Object> right, OpIndex frame_state, \
+                     FeedbackSource const& feedback) {                     \
+    return JSBinop(left, right, frame_state, JSBinopOp::Kind::k##name,     \
+                   feedback);                                              \
+  }
+  JS_BINOP_LIST(DECL_JS_BINOP)
+#undef DECL_JS_BINOP
+
+  V<Object> SpeculativeNumberBinop(
+      V<Object> left, V<Object> right, JSBinopOp::Kind kind,
+      SpeculativeNumberBinopOp::NumberOrBigintOperationHint hint,
+      FeedbackSource const& feedback) {
+    return ReduceIfReachableSpeculativeNumberBinop(left, right, kind, hint,
+                                                   feedback);
+  }
+#define DECL_SPECULATIVE_NUMBER_BINOP(name)                                    \
+  V<Object> SpeculativeNumber##name(                                           \
+      V<Object> left, V<Object> right,                                         \
+      SpeculativeNumberBinopOp::NumberOrBigintOperationHint hint,              \
+      FeedbackSource const& feedback) {                                        \
+    return SpeculativeNumberBinop(                                             \
+        left, right, SpeculativeNumberBinopOp::Kind::k##name, hint, feedback); \
+  }
+  JS_BINOP_LIST(DECL_SPECULATIVE_NUMBER_BINOP)
+#undef DECL_SPECULATIVE_NUMBER_BINOP
+
 #define DECL_MULTI_REP_BINOP(name, operation, rep_type, kind)               \
   OpIndex name(OpIndex left, OpIndex right, rep_type rep) {                 \
     return ReduceIfReachable##operation(left, right,                        \
@@ -1951,9 +1990,17 @@ class AssemblerOpInterface {
     return ReduceIfReachableDecodeExternalPointer(handle, tag);
   }
 
-  OpIndex StackCheck(StackCheckOp::CheckOrigin origin,
-                     StackCheckOp::CheckKind kind) {
-    return ReduceIfReachableStackCheck(origin, kind);
+  void Checkpoint(OpIndex frame_state) {
+    ReduceIfReachableCheckpoint(frame_state);
+  }
+
+  OpIndex WasmStackCheck(StackCheckKind kind) {
+    return ReduceIfReachableStackCheck(
+        OpIndex::Invalid(), StackCheckOp::CheckOrigin::kFromWasm, kind);
+  }
+  OpIndex JSStackCheck(OpIndex frame_state, StackCheckKind kind) {
+    return ReduceIfReachableStackCheck(
+        frame_state, StackCheckOp::CheckOrigin::kFromJS, kind);
   }
 
   void Retain(OpIndex value) { ReduceIfReachableRetain(value); }
@@ -1962,7 +2009,7 @@ class AssemblerOpInterface {
     return ReduceIfReachableStackPointerGreaterThan(limit, kind);
   }
 
-  OpIndex StackCheckOffset() {
+  V<Object> StackCheckOffset() {
     return ReduceIfReachableFrameConstant(
         FrameConstantOp::Kind::kStackCheckOffset);
   }
@@ -2128,6 +2175,23 @@ class AssemblerOpInterface {
     }
   }
 
+#define DECL_BUILTIN_CALL_JS_BINOP(name)                                     \
+  V<Object> CallBuiltin_JS##name(Isolate* isolate, V<Context> context,       \
+                                 V<Tagged> left, V<Tagged> right,            \
+                                 OpIndex frame_state) {                      \
+    return CallBuiltin<typename BuiltinCallDescriptor::JS##name>(            \
+        isolate, frame_state, context, {left, right});                       \
+  }                                                                          \
+  V<Object> CallBuiltin_JS##name##WithFeedback(                              \
+      Isolate* isolate, V<Context> context, V<Tagged> left, V<Tagged> right, \
+      OpIndex frame_state, OpIndex feedback_slot) {                          \
+    return CallBuiltin<                                                      \
+        typename BuiltinCallDescriptor::JS##name##WithFeedback>(             \
+        isolate, frame_state, context, {left, right, feedback_slot});        \
+  }
+  JS_BINOP_LIST(DECL_BUILTIN_CALL_JS_BINOP)
+#undef DECL_BUILTIN_CALL_JS_BINOP
+
   void CallBuiltin_CheckTurbofanType(Isolate* isolate, V<Context> context,
                                      V<Object> object,
                                      V<TurbofanType> allocated_type,
@@ -2278,6 +2342,24 @@ class AssemblerOpInterface {
                                                                {object});
   }
 
+  OpIndex CallRuntimeGeneric(Isolate* isolate, Runtime::FunctionId function,
+                             OpIndex context, base::Vector<OpIndex> args) {
+    return CallRuntimeGeneric(isolate, function, OpIndex::Invalid(), context,
+                              args);
+  }
+  OpIndex CallRuntimeGeneric(Isolate* isolate, Runtime::FunctionId function,
+                             OpIndex frame_state, OpIndex context,
+                             base::Vector<OpIndex> args) {
+    auto tf_descriptor = Linkage::GetRuntimeCallDescriptor(
+        Asm().output_graph().graph_zone(), function,
+        static_cast<int>(args.size()), Operator::kNoProperties,
+        CallDescriptor::kNeedsFrameState);
+    return CallRuntimeImpl<OpIndex>(
+        isolate, function,
+        TSCallDescriptor::Create(tf_descriptor, CanThrow::kYes,
+                                 Asm().output_graph().graph_zone()),
+        frame_state, context, args);
+  }
   template <typename Descriptor>
   std::enable_if_t<Descriptor::kNeedsFrameState, typename Descriptor::result_t>
   CallRuntime(Isolate* isolate, OpIndex frame_state, OpIndex context,
@@ -2306,6 +2388,25 @@ class AssemblerOpInterface {
         args);
   }
 
+  template <typename Ret>
+  Ret CallRuntimeImpl(Isolate* isolate, Runtime::FunctionId function,
+                      const TSCallDescriptor* desc, OpIndex frame_state,
+                      OpIndex context, base::Vector<OpIndex> args) {
+    const int result_size = Runtime::FunctionForId(function)->result_size;
+
+    base::SmallVector<OpIndex, 16> inputs(args);
+    inputs.push_back(ExternalConstant(ExternalReference::Create(function)));
+    inputs.push_back(Word32Constant(static_cast<int>(args.size())));
+    inputs.push_back(context);
+
+    if constexpr (std::is_same_v<Ret, void>) {
+      Call(CEntryStubConstant(isolate, result_size), frame_state,
+           base::VectorOf(inputs), desc);
+    } else {
+      return Call(CEntryStubConstant(isolate, result_size), frame_state,
+                  base::VectorOf(inputs), desc);
+    }
+  }
   template <typename Ret, typename Args>
   Ret CallRuntimeImpl(Isolate* isolate, Runtime::FunctionId function,
                       const TSCallDescriptor* desc, OpIndex frame_state,
@@ -2338,6 +2439,25 @@ class AssemblerOpInterface {
   void CallRuntime_Abort(Isolate* isolate, V<Context> context, V<Smi> reason) {
     CallRuntime<typename RuntimeCallDescriptor::Abort>(isolate, context,
                                                        {reason});
+  }
+  void CallRuntime_StackGuardWithGap(Isolate* isolate, OpIndex frame_state,
+                                     V<Context> context,
+                                     V<Object> stack_check_offset) {
+    CallRuntime<typename RuntimeCallDescriptor::StackGuardWithGap>(
+        isolate, frame_state, context, {stack_check_offset});
+  }
+  void CallRuntime_HandleNoHeapWritesInterrupts(Isolate* isolate,
+                                                OpIndex frame_state,
+                                                V<Context> context,
+                                                V<Object> stack_check_offset) {
+    CallRuntime<typename RuntimeCallDescriptor::HandleNoHeapWritesInterrupts>(
+        isolate, frame_state, context, {stack_check_offset});
+  }
+  void CallRuntime_StackGuard(Isolate* isolate, OpIndex frame_state,
+                              V<Context> context,
+                              V<Object> stack_check_offset) {
+    CallRuntime<typename RuntimeCallDescriptor::StackGuard>(
+        isolate, frame_state, context, {stack_check_offset});
   }
   V<Number> CallRuntime_DateCurrentTime(Isolate* isolate, V<Context> context) {
     return CallRuntime<typename RuntimeCallDescriptor::DateCurrentTime>(
@@ -3338,6 +3458,15 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
     }
   }
 
+  void SetCurrentFrameState(OpIndex frame_state) {
+    DCHECK(Get(frame_state).template Is<FrameStateOp>());
+    current_frame_state_ = frame_state;
+  }
+  OpIndex current_frame_state() const {
+    DCHECK(current_frame_state_.valid());
+    return current_frame_state_;
+  }
+
   void SetCurrentOrigin(OpIndex operation_origin) {
     current_operation_origin_ = operation_origin;
   }
@@ -3599,6 +3728,9 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
   // distinguish between lowerings that voluntarily end with block terminators,
   // and those who forgot a Bind.
   bool conceptually_in_a_block_ = false;
+
+  // The FrameState attached to the latest Checkpoint.
+  OpIndex current_frame_state_ = OpIndex::Invalid();
 
   // TODO(dmercadier,tebbi): remove {current_operation_origin_} and pass instead
   // additional parameters to ReduceXXX methods.

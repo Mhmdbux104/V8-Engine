@@ -44,6 +44,15 @@ class MachineLoweringReducer : public Next {
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE()
 
+  OpIndex REDUCE(Checkpoint)(OpIndex frame_state) {
+    // Checkpoints are used to have frame states for eager deopts, but we don't
+    // introduce eager deopts out of thin air past MachineLoweringReducer.
+    // TODO(dmercadier): consider removing Checkpoints in
+    // SimplifiedLoweringReducer already, since MachineLoweringReducer doesn't
+    // need these Checkpoints to have frame states.
+    return OpIndex::Invalid();
+  }
+
   bool NeedsHeapObjectCheck(ObjectIsOp::InputAssumptions input_assumptions) {
     // TODO(nicohartmann@): Consider type information once we have that.
     switch (input_assumptions) {

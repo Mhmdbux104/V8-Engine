@@ -66,6 +66,15 @@ class CallWithReduceArgsHelper {
     return callback_(op.pop_count(), op.return_values());
   }
 
+  OpIndex operator()(const JSBinopOp& op) {
+    return callback_(op.left(), op.right(), op.frame_state(), op.kind,
+                     op.feedback);
+  }
+
+  OpIndex operator()(const SpeculativeNumberBinopOp& op) {
+    return callback_(op.left(), op.right(), op.kind, op.hint, op.feedback);
+  }
+
   OpIndex operator()(const OverflowCheckedBinopOp& op) {
     return callback_(op.left(), op.right(), op.kind, op.rep);
   }
@@ -442,8 +451,12 @@ class CallWithReduceArgsHelper {
     return callback_(op.memory_order);
   }
 
+  OpIndex operator()(const CheckpointOp& op) {
+    return callback_(op.frame_state());
+  }
+
   OpIndex operator()(const StackCheckOp& op) {
-    return callback_(op.check_origin, op.check_kind);
+    return callback_(op.frame_state(), op.origin, op.kind);
   }
 
 #ifdef V8_ENABLE_WEBASSEMBLY

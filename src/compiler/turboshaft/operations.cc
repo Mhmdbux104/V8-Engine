@@ -744,6 +744,17 @@ void DidntThrowOp::Validate(const Graph& graph) const {
 #endif
 }
 
+std::ostream& operator<<(std::ostream& os, JSBinopOp::Kind kind) {
+  switch (kind) {
+#define PRINT_KIND(name)         \
+  case JSBinopOp::Kind::k##name: \
+    return os << #name ", ";     \
+    break;
+    JS_BINOP_LIST(PRINT_KIND)
+#undef PRINT_KIND
+  }
+}
+
 void WordBinopOp::PrintOptions(std::ostream& os) const {
   os << "[";
   switch (kind) {
@@ -1307,15 +1318,6 @@ std::ostream& operator<<(std::ostream& os, StackCheckOp::CheckOrigin origin) {
   }
 }
 
-std::ostream& operator<<(std::ostream& os, StackCheckOp::CheckKind kind) {
-  switch (kind) {
-    case StackCheckOp::CheckKind::kFunctionHeaderCheck:
-      return os << "function-entry";
-    case StackCheckOp::CheckKind::kLoopCheck:
-      return os << "loop";
-  }
-}
-
 #if V8_ENABLE_WEBASSEMBLY
 
 const RegisterRepresentation& RepresentationFor(wasm::ValueType type) {
@@ -1586,6 +1588,10 @@ void CheckExceptionOp::Validate(const Graph& graph) const {
   DCHECK_EQ(throwing_operation(), graph.PreviousIndex(graph.Index(*this)));
 }
 
+void CheckpointOp::Validate(const Graph& graph) const {
+  DCHECK(graph.Get(frame_state()).Is<FrameStateOp>());
+}
+
 namespace {
 // Ensures basic consistency of representation mapping.
 class InputsRepFactoryCheck : InputsRepFactory {
@@ -1646,6 +1652,15 @@ bool IsUnlikelySuccessor(const Block* block, const Block* successor,
       TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(NON_TERMINATOR_CASE)
       UNREACHABLE();
 #undef NON_TERMINATOR_CASE
+  }
+}
+
+bool HasFrameStateInput(Opcode op) {
+  switch (op) {
+    case Opcode::kStackCheck:
+      return true;
+    default:
+      return false;
   }
 }
 

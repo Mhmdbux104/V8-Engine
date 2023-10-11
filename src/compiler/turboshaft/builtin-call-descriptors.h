@@ -75,6 +75,32 @@ struct BuiltinCallDescriptor {
   static constexpr OpEffects base_effects = OpEffects().CanDependOnChecks();
 
  public:
+#define DEF_JS_BINOP(name)                                                    \
+  struct JS##name : public Descriptor<JS##name> {                             \
+    static constexpr auto kFunction = Builtin::k##name;                       \
+    using arguments_t = std::tuple<V<Tagged>, V<Tagged>>;                     \
+    using result_t = V<Object>;                                               \
+                                                                              \
+    static constexpr bool kNeedsFrameState = true;                            \
+    static constexpr bool kNeedsContext = true;                               \
+    static constexpr Operator::Properties kProperties =                       \
+        Operator::kNoProperties;                                              \
+    static constexpr OpEffects kEffects = base_effects.CanCallAnything();     \
+  };                                                                          \
+  struct JS##name##WithFeedback : public Descriptor<JS##name##WithFeedback> { \
+    static constexpr auto kFunction = Builtin::k##name##_WithFeedback;        \
+    using arguments_t = std::tuple<V<Tagged>, V<Tagged>, V<Tagged>>;          \
+    using result_t = V<Object>;                                               \
+                                                                              \
+    static constexpr bool kNeedsFrameState = true;                            \
+    static constexpr bool kNeedsContext = true;                               \
+    static constexpr Operator::Properties kProperties =                       \
+        Operator::kNoProperties;                                              \
+    static constexpr OpEffects kEffects = base_effects.CanCallAnything();     \
+  };
+  JS_BINOP_LIST(DEF_JS_BINOP)
+#undef DEF_JS_BINOP
+
   struct CheckTurbofanType : public Descriptor<CheckTurbofanType> {
     static constexpr auto kFunction = Builtin::kCheckTurbofanType;
     using arguments_t = std::tuple<V<Object>, V<TurbofanType>, V<Smi>>;

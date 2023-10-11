@@ -30,11 +30,12 @@ class StackCheckReducer : public Next {
     return result;
   }
 
-  OpIndex REDUCE(StackCheck)(StackCheckOp::CheckOrigin origin,
-                             StackCheckOp::CheckKind kind) {
+  OpIndex REDUCE(StackCheck)(OpIndex frame_state,
+                             StackCheckOp::CheckOrigin origin,
+                             StackCheckKind kind) {
 #ifdef V8_ENABLE_WEBASSEMBLY
     if (origin == StackCheckOp::CheckOrigin::kFromWasm) {
-      if (kind == StackCheckOp::CheckKind::kFunctionHeaderCheck) {
+      if (kind == StackCheckKind::kFunctionEntry) {
         // We now load once and for all the address of the "limit" field, so
         // that we don't have to reload it for every stack check.
         DCHECK(!limit_address_.valid());
@@ -72,8 +73,33 @@ class StackCheckReducer : public Next {
       return OpIndex::Invalid();
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
-    // TODO(turboshaft): Implement stack checks for JavaScript.
-    UNIMPLEMENTED();
+
+    DCHECK_EQ(origin, StackCheckOp::CheckOrigin::kFromJS);
+    OpIndex limit = __ LoadOffHeap(
+        __ ExternalConstant(ExternalReference::address_of_jslimit(isolate_)),
+        MemoryRepresentation::PointerSized());
+
+    IF_NOT (LIKELY(__ StackPointerGreaterThan(limit, kind))) {
+      switch (kind) {
+        case StackCheckKind::kFunctionEntry:
+          __ CallRuntime_StackGuardWithGap(isolate_, frame_state,
+                                           __ NoContextConstant(),
+                                           __ StackCheckOffset());
+          break;
+        case StackCheckKind::kLoop:
+          __ CallRuntime_HandleNoHeapWritesInterrupts(isolate_, frame_state,
+                                                      __ NoContextConstant(),
+                                                      __ StackCheckOffset());
+          break;
+        default:
+          __ CallRuntime_StackGuard(isolate_, frame_state,
+                                    __ NoContextConstant(),
+                                    __ StackCheckOffset());
+      }
+    }
+    END_IF
+
+    return OpIndex::Invalid();
   }
 
  private:
@@ -83,6 +109,7 @@ class StackCheckReducer : public Next {
   // We cache the limit_address_ operation, which loads the address of the
   // "limit" field on the instance.
   V<WordPtr> limit_address_ = OpIndex::Invalid();
+  Isolate* isolate_ = PipelineData::Get().isolate();
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"

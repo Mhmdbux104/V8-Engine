@@ -147,6 +147,12 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Switch)                                           \
   V(Deoptimize)
 
+// These operations should be lowering to Simplified or Machine operations
+// before or during SimplifiedLowering.
+#define TURBOSHAFT_JS_OPERATION_LIST(V) \
+  V(JSBinop)                            \
+  V(SpeculativeNumberBinop)
+
 // These operations should be lowered to Machine operations during
 // MachineLoweringPhase.
 #define TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(V) \
@@ -255,13 +261,15 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
 #define TURBOSHAFT_OTHER_OPERATION_LIST(V) \
   V(Allocate)                              \
   V(DecodeExternalPointer)                 \
-  V(StackCheck)
+  V(StackCheck)                            \
+  V(Checkpoint)
 
 #define TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(V) \
   TURBOSHAFT_WASM_OPERATION_LIST(V)                       \
   TURBOSHAFT_SIMD_OPERATION_LIST(V)                       \
   TURBOSHAFT_MACHINE_OPERATION_LIST(V)                    \
   TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(V)                 \
+  TURBOSHAFT_JS_OPERATION_LIST(V)                         \
   TURBOSHAFT_OTHER_OPERATION_LIST(V)
 
 #define TURBOSHAFT_OPERATION_LIST(V)            \
@@ -1235,6 +1243,99 @@ bool ValidOpInputRep(const Graph& graph, OpIndex input,
 bool ValidOpInputRep(const Graph& graph, OpIndex input,
                      RegisterRepresentation expected_rep,
                      base::Optional<size_t> projection_index = {});
+
+#define JS_BINOP_LIST(V) \
+  V(Add)                 \
+  V(Subtract)            \
+  V(Multiply)            \
+  V(Divide)              \
+  V(Modulus)             \
+  V(Exponentiate)        \
+  V(BitwiseOr)           \
+  V(BitwiseXor)          \
+  V(BitwiseAnd)          \
+  V(ShiftLeft)           \
+  V(ShiftRight)          \
+  V(ShiftRightLogical)   \
+  V(Equal)               \
+  V(StrictEqual)         \
+  V(LessThan)            \
+  V(GreaterThan)         \
+  V(LessThanOrEqual)     \
+  V(GreaterThanOrEqual)
+struct JSBinopOp : FixedArityOperationT<3, JSBinopOp> {
+  enum class Kind : uint8_t {
+#define DEF_KIND(name) k##name,
+    JS_BINOP_LIST(DEF_KIND)
+#undef DEF_KIND
+  };
+  Kind kind;
+  FeedbackSource const& feedback;
+
+  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::None()>();
+  }
+
+  V<Object> left() const { return input(0); }
+  V<Object> right() const { return input(1); }
+  OpIndex frame_state() const { return input(2); }
+
+  JSBinopOp(V<Object> left, V<Object> right, OpIndex frame_state, Kind kind,
+            FeedbackSource const& feedback)
+      : Base(left, right, frame_state), kind(kind), feedback(feedback) {}
+
+  void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{kind}; }
+};
+std::ostream& operator<<(std::ostream& os, JSBinopOp::Kind kind);
+
+struct SpeculativeNumberBinopOp
+    : FixedArityOperationT<2, SpeculativeNumberBinopOp> {
+  // TODO(dmercadier): Number arithmetic/bitwise binops and number comparisons
+  // don't have the same hints, so we should probably split this class in two.
+  using Kind = JSBinopOp::Kind;
+  enum class NumberOrBigintOperationHint : uint8_t {
+    kSignedSmall,        // Inputs were Smi, output was in Smi.
+    kSignedSmallInputs,  // Inputs were Smi, output was Number.
+    kNumber,             // Inputs were Number, output was Number.
+    kNumberOrBoolean,    // Inputs were Number or Boolean, output was Number.
+    kNumberOrOddball,    // Inputs were Number or Oddball, output was Number.
+    kBigInt,
+    kBigInt64,
+  };
+  Kind kind;
+  NumberOrBigintOperationHint hint;
+  FeedbackSource const& feedback;
+
+  static constexpr OpEffects effects = OpEffects().CanDeopt().CanReadMemory();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  V<Object> left() const { return input(0); }
+  V<Object> right() const { return input(1); }
+
+  SpeculativeNumberBinopOp(V<Object> left, V<Object> right, Kind kind,
+                           NumberOrBigintOperationHint hint,
+                           FeedbackSource const& feedback)
+      : Base(left, right), kind(kind), hint(hint), feedback(feedback) {}
+
+  void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{kind}; }
+};
 
 struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
   enum class Kind : uint8_t {
@@ -3050,33 +3151,53 @@ struct DecodeExternalPointerOp
   auto options() const { return std::tuple{tag}; }
 };
 
-struct StackCheckOp : FixedArityOperationT<0, StackCheckOp> {
-  enum class CheckOrigin : bool { kFromJS, kFromWasm };
-
-  enum class CheckKind : bool { kFunctionHeaderCheck, kLoopCheck };
-
-  CheckOrigin check_origin;
-  CheckKind check_kind;
-
+struct CheckpointOp : FixedArityOperationT<1, CheckpointOp> {
   static constexpr OpEffects effects = OpEffects().CanCallAnything();
-
-  explicit StackCheckOp(CheckOrigin origin, CheckKind kind)
-      : Base(), check_origin(origin), check_kind(kind) {}
-
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::None()>();
+  }
 
+  OpIndex frame_state() const { return input(0); }
+
+  explicit CheckpointOp(OpIndex frame_state) : Base(frame_state) {}
+
+  void Validate(const Graph& graph) const;
+  auto options() const { return std::tuple{}; }
+};
+
+struct StackCheckOp : OperationT<StackCheckOp> {
+  enum class CheckOrigin : bool { kFromJS, kFromWasm };
+  CheckOrigin origin;
+  StackCheckKind kind;
+
+  // TODO(dmercadier): refine effects depending on StackCheckKind.
+  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     return {};
   }
 
-  void Validate(const Graph& graph) const {}
+  OpIndex frame_state() const { return input(0); }
 
-  auto options() const { return std::tuple{check_origin, check_kind}; }
+  StackCheckOp(OpIndex frame_state, CheckOrigin origin, StackCheckKind kind)
+      : Base(frame_state.valid()), origin(origin), kind(kind) {
+    if (frame_state.valid()) {
+      input(0) = frame_state;
+    }
+  }
+  static StackCheckOp& New(Graph* graph, OpIndex frame_state,
+                           CheckOrigin origin, StackCheckKind kind) {
+    return Base::New(graph, frame_state.valid(), frame_state, origin, kind);
+  }
+
+  void Validate(const Graph&) const {}
+  auto options() const { return std::tuple{kind}; }
 };
 
 std::ostream& operator<<(std::ostream& os, StackCheckOp::CheckOrigin origin);
-std::ostream& operator<<(std::ostream& os, StackCheckOp::CheckKind kind);
 
 // Retain a HeapObject to prevent it from being garbage collected too early.
 struct RetainOp : FixedArityOperationT<1, RetainOp> {
@@ -7462,6 +7583,8 @@ bool IsUnlikelySuccessor(const Block* block, const Block* successor,
 V8_INLINE bool ShouldSkipOperation(const Operation& op) {
   return op.saturated_use_count.IsZero();
 }
+
+bool HasFrameStateInput(Opcode op);
 
 #undef FIELD
 

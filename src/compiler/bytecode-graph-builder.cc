@@ -1345,21 +1345,20 @@ void BytecodeGraphBuilder::BuildFunctionEntryStackCheck() {
   if (!skip_first_stack_check()) {
     DCHECK(exception_handlers_.empty());
     Node* node =
-        NewNode(javascript()->StackCheck(StackCheckKind::kJSFunctionEntry));
+        NewNode(javascript()->StackCheck(StackCheckKind::kFunctionEntry));
     PrepareFrameStateForFunctionEntryStackCheck(node);
   }
 }
 
 void BytecodeGraphBuilder::BuildIterationBodyStackCheck() {
-  Node* node =
-      NewNode(javascript()->StackCheck(StackCheckKind::kJSIterationBody));
+  Node* node = NewNode(javascript()->StackCheck(StackCheckKind::kLoop));
   environment()->RecordAfterState(node, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::BuildOSREntryStackCheck() {
   DCHECK(exception_handlers_.empty());
   Node* node =
-      NewNode(javascript()->StackCheck(StackCheckKind::kJSFunctionEntry));
+      NewNode(javascript()->StackCheck(StackCheckKind::kFunctionEntry));
   PrepareFrameStateForOSREntryStackCheck(node);
 }
 

@@ -301,6 +301,9 @@ class TypeInferenceAnalysis {
         case Opcode::kTransitionElementsKind:
         case Opcode::kFindOrderedHashEntry:
         case Opcode::kComment:
+        case Opcode::kCheckpoint:
+        case Opcode::kJSBinop:
+        case Opcode::kSpeculativeNumberBinop:
 #if V8_ENABLE_WEBASSEMBLY
         // TODO(14108): Implement.
         case Opcode::kGlobalGet:

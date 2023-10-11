@@ -1261,6 +1261,10 @@ DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_loop_unrolling)
 DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_instruction_selection)
 #endif
 
+DEFINE_EXPERIMENTAL_FEATURE(turboshaft_front_end,
+                            "enable Turboshaft's front-end")
+DEFINE_IMPLICATION(turboshaft_front_end, turboshaft)
+
 #ifdef DEBUG
 DEFINE_UINT64(turboshaft_opt_bisect_limit, std::numeric_limits<uint64_t>::max(),
               "stop applying optional optimizations after a specified number "

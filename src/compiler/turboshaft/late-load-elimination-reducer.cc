@@ -190,7 +190,7 @@ void LateLoadEliminationAnalyzer::ProcessCall(OpIndex op_idx,
   // memory, and some even return fresh objects. For such cases, we don't
   // invalidate the state, and record the non-alias if any.
   if (!op.Effects().can_write()) return;
-  if (op.IsStackCheck(graph_, broker_, StackCheckKind::kJSIterationBody)) {
+  if (op.IsStackCheck(graph_, broker_, StackCheckKind::kLoop)) {
     // This is a stack check that cannot write heap memory.
     return;
   }
