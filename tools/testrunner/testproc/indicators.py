@@ -9,6 +9,8 @@ import platform
 import sys
 import time
 
+from pathlib import Path
+
 from . import base
 from . import util
 from .stack_utils import stack_analyzer_util
@@ -428,6 +430,24 @@ class JsonTestProgressIndicator(ProgressIndicator):
 
     with open(self.options.json_test_results, "w") as f:
       json.dump(result, f)
+
+
+class TestScheduleIndicator(ProgressIndicator):
+
+  def __init__(self, context, options, test_count):
+    super(TestScheduleIndicator, self).__init__(
+        context, options, test_count)
+    self._requirement = base.DROP_PASS_STDOUT
+    self.handle = open(self.options.log_test_schedule, 'w')
+
+  def on_test_result(self, test, result):
+    for r in result.as_list:
+      print(f'{test} {test.variant or "default"}: {r.status()} '
+            f'({r.output.start_time}:{r.output.end_time})',
+            file=self.handle)
+
+  def finished(self):
+    self.handle.close()
 
 
 PROGRESS_INDICATORS = {
