@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4591373c_825b8c05",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-11T09:21:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure that `|| IsNull(map-\u003eprototype())` part is relevant here given that the `__proto__` property is not copied regardless of it\u0027s value in the source object.",
+      "range": {
+        "startLine": 3126,
+        "startChar": 8,
+        "endLine": 3126,
+        "endChar": 18
+      },
+      "revId": "d70887d1f13fb0eb6290b82f1d46c2db948a1412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
