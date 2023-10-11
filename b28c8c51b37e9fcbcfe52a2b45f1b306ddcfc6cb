@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "b28c8c51b37e9fcbcfe52a2b45f1b306ddcfc6cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28baab61_5e886347",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-11T13:51:14Z",
+      "side": 1,
+      "message": "make this depend on !jitless maybe?",
+      "range": {
+        "startLine": 406,
+        "startChar": 24,
+        "endLine": 406,
+        "endChar": 28
+      },
+      "revId": "b28c8c51b37e9fcbcfe52a2b45f1b306ddcfc6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
