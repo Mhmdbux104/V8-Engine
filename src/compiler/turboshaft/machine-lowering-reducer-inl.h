@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_H_
-#define V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_H_
+#ifndef V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_INL_H_
+#define V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_INL_H_
 
 #include "src/base/logging.h"
 #include "src/base/v8-fallthrough.h"
@@ -28,6 +28,7 @@
 #include "src/execution/frame-constants.h"
 #include "src/objects/bigint.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/instance-type-inl.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/oddball.h"
 #include "src/runtime/runtime.h"
@@ -346,8 +347,40 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
-      case ObjectIsOp::Kind::kSymbol:
+
+#if V8_STATIC_ROOTS_BOOL
+      case ObjectIsOp::Kind::kString: {
+        Label<Word32> done(this);
+
+        // Check for Smi if necessary.
+        if (NeedsHeapObjectCheck(input_assumptions)) {
+          GOTO_IF(__ IsSmi(input), done, 0);
+        }
+
+        constexpr auto string_map_index_range =
+            *InstanceTypeChecker::UniqueMapRangeOfInstanceTypeRange(
+                FIRST_STRING_TYPE, LAST_STRING_TYPE);
+        Tagged_t first_string_map =
+            StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+                string_map_index_range.first)];
+        Tagged_t last_string_map =
+            StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+                string_map_index_range.second)];
+
+        V<Map> map = __ LoadMapField(input);
+        GOTO(done, __ Uint32LessThanOrEqual(
+                       __ Word32Sub(__ TruncateWordPtrToWord32(
+                                        __ BitcastTaggedToWord(map)),
+                                    __ Word32Constant(first_string_map)),
+                       __ Word32Constant(last_string_map - first_string_map)));
+
+        BIND(done, result);
+        return result;
+      }
+#else
       case ObjectIsOp::Kind::kString:
+#endif
+      case ObjectIsOp::Kind::kSymbol:
       case ObjectIsOp::Kind::kArrayBufferView: {
         Label<Word32> done(this);
 
@@ -365,9 +398,11 @@ class MachineLoweringReducer : public Next {
           case ObjectIsOp::Kind::kSymbol:
             check = __ Word32Equal(instance_type, SYMBOL_TYPE);
             break;
+#if !V8_STATIC_ROOTS_BOOL
           case ObjectIsOp::Kind::kString:
             check = __ Uint32LessThan(instance_type, FIRST_NONSTRING_TYPE);
             break;
+#endif
           case ObjectIsOp::Kind::kArrayBufferView:
             check = __ Uint32LessThan(
                 __ Word32Sub(instance_type, FIRST_JS_ARRAY_BUFFER_VIEW_TYPE),
@@ -1151,10 +1186,29 @@ class MachineLoweringReducer : public Next {
             }
           }
           ELSE {
+#if V8_STATIC_ROOTS_BOOL
+            constexpr auto string_map_index_range =
+                *InstanceTypeChecker::UniqueMapRangeOfInstanceTypeRange(
+                    FIRST_STRING_TYPE, LAST_STRING_TYPE);
+            Tagged_t first_string_map =
+                StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+                    string_map_index_range.first)];
+            Tagged_t last_string_map =
+                StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+                    string_map_index_range.second)];
+
+            V<Word32> is_string_map = __ Uint32LessThanOrEqual(
+                __ Word32Sub(
+                    __ TruncateWordPtrToWord32(__ BitcastTaggedToWord(map)),
+                    __ Word32Constant(first_string_map)),
+                __ Word32Constant(last_string_map - first_string_map));
+#else
             V<Word32> instance_type = __ LoadInstanceTypeField(map);
-            __ DeoptimizeIfNot(
-                __ Uint32LessThan(instance_type, FIRST_NONSTRING_TYPE),
-                frame_state, DeoptimizeReason::kNotAString, feedback);
+            V<Word32> is_string_map =
+                __ Uint32LessThan(instance_type, FIRST_NONSTRING_TYPE);
+#endif
+            __ DeoptimizeIfNot(is_string_map, frame_state,
+                               DeoptimizeReason::kNotAString, feedback);
 
             // TODO(nicohartmann@): We might introduce a Turboshaft way for
             // constructing call descriptors.
@@ -1254,21 +1308,26 @@ class MachineLoweringReducer : public Next {
             __ TaggedEqual(object, __ HeapConstant(factory_->false_value())),
             done, 0);
 
+        // Check if {object} is true.
+        GOTO_IF(__ TaggedEqual(object, __ HeapConstant(factory_->true_value())),
+                done, 1);
+
         // Check if {object} is the empty string.
         GOTO_IF(
             __ TaggedEqual(object, __ HeapConstant(factory_->empty_string())),
             done, 0);
 
+        // Check if {object} is the null value.
+        GOTO_IF(__ TaggedEqual(object, __ HeapConstant(factory_->null_value())),
+                done, 0);
+
+        // Check if {object} is the undefined value.
+        GOTO_IF(__ TaggedEqual(object,
+                               __ HeapConstant(factory_->undefined_value())),
+                done, 0);
+
         // Load the map of {object}.
         V<Map> map = __ LoadMapField(object);
-
-        // Check if the {object} is undetectable and immediately return false.
-        // This includes undefined and null.
-        V<Word32> bitfield =
-            __ template LoadField<Word32>(map, AccessBuilder::ForMapBitField());
-        GOTO_IF(
-            __ Word32BitwiseAnd(bitfield, Map::Bits1::IsUndetectableBit::kMask),
-            done, 0);
 
         // Check if {object} is a HeapNumber.
         IF(UNLIKELY(__ TaggedEqual(
@@ -1290,6 +1349,13 @@ class MachineLoweringReducer : public Next {
                                                    BigInt::LengthBits::kMask)));
         }
         END_IF
+
+        // Check if the {object} is undetectable and immediately return false.
+        V<Word32> bitfield =
+            __ template LoadField<Word32>(map, AccessBuilder::ForMapBitField());
+        GOTO_IF(
+            __ Word32BitwiseAnd(bitfield, Map::Bits1::IsUndetectableBit::kMask),
+            done, 0);
 
         // All other values that reach here are true.
         GOTO(done, 1);
@@ -3144,4 +3210,4 @@ class MachineLoweringReducer : public Next {
 
 }  // namespace v8::internal::compiler::turboshaft
 
-#endif  // V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_H_
+#endif  // V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_INL_H_
