@@ -7,6 +7,7 @@ import heapq
 import logging
 import os
 import platform
+import psutil
 import re
 import signal
 import subprocess
@@ -37,6 +38,23 @@ def list_processes_linux():
       # TODO(https://crbug.com/v8/13101): Remove after investigation.
       logging.exception('Fetching process list failed.')
     return []
+
+
+def list_processes_windows():
+  """Returns list of tuples (pid, command) of processes running in the same out
+  directory as this checkout.
+  """
+  if platform.system() != 'Windows':
+    return []
+
+  result = []
+  for p in psutil.process_iter(['cmdline']):
+    if not p.info['cmdline']:
+      continue
+    if not p.info['cmdline'][0].startswith(OUT_DIR):
+      continue
+    result.append((p.pid, ' '.join(p.info['cmdline'])))
+  return result
 
 
 def kill_processes_linux():
