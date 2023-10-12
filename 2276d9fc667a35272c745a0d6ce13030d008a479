@@ -16,6 +16,24 @@
       "message": "I just realized that it is a little bit tricky to use `TaggedIndexConstant(0)`, because currently Turbofan does not fully support it (it only does a `UncheckCast` without tagging). Now I use `FeedbackSlot::Invalid()` and have to modify some runtime code, please take a look if it worth the complexity.",
       "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54bf81b_0d81fa2a",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-12T09:57:10Z",
+      "side": 1,
+      "message": "Why not ` TaggedIndexConstant(FeedbackSlot::Invalid().ToInt())`? This is what LoadIC_NoFeedback uses.",
+      "parentUuid": "24034913_c503a215",
+      "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
