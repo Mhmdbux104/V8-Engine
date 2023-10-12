@@ -29,24 +29,24 @@ namespace {
 // propery ordering differently). We then use this dummy value instead.
 constexpr int kDummyEnumerationIndex = 0;
 
-inline int EncodeComputedEntry(ClassBoilerplate::ValueKind value_kind,
-                               unsigned key_index) {
-  using Flags = ClassBoilerplate::ComputedEntryFlags;
+inline int EncodeComputedEntry(
+    ClassBoilerplateDescription::ValueKind value_kind, unsigned key_index) {
+  using Flags = ClassBoilerplateDescription::ComputedEntryFlags;
   int flags = Flags::ValueKindBits::encode(value_kind) |
               Flags::KeyIndexBits::encode(key_index);
   return flags;
 }
 
 constexpr AccessorComponent ToAccessorComponent(
-    ClassBoilerplate::ValueKind value_kind) {
-  return value_kind == ClassBoilerplate::kGetter ? ACCESSOR_GETTER
-                                                 : ACCESSOR_SETTER;
+    ClassBoilerplateDescription::ValueKind value_kind) {
+  return value_kind == ClassBoilerplateDescription::kGetter ? ACCESSOR_GETTER
+                                                            : ACCESSOR_SETTER;
 }
 
 template <typename IsolateT>
 void AddToDescriptorArrayTemplate(
     IsolateT* isolate, Handle<DescriptorArray> descriptor_array_template,
-    Handle<Name> name, ClassBoilerplate::ValueKind value_kind,
+    Handle<Name> name, ClassBoilerplateDescription::ValueKind value_kind,
     Handle<Object> value) {
   InternalIndex entry = descriptor_array_template->Search(
       *name, descriptor_array_template->number_of_descriptors());
@@ -55,11 +55,11 @@ void AddToDescriptorArrayTemplate(
   if (entry.is_not_found()) {
     // Entry not found, add new one.
     Descriptor d;
-    if (value_kind == ClassBoilerplate::kData) {
+    if (value_kind == ClassBoilerplateDescription::kData) {
       d = Descriptor::DataConstant(name, value, DONT_ENUM);
     } else {
-      DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+      DCHECK(value_kind == ClassBoilerplateDescription::kGetter ||
+             value_kind == ClassBoilerplateDescription::kSetter);
       Handle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
       pair->set(ToAccessorComponent(value_kind), *value);
       d = Descriptor::AccessorConstant(name, pair, DONT_ENUM);
@@ -69,13 +69,13 @@ void AddToDescriptorArrayTemplate(
   } else {
     // Entry found, update it.
     int sorted_index = descriptor_array_template->GetDetails(entry).pointer();
-    if (value_kind == ClassBoilerplate::kData) {
+    if (value_kind == ClassBoilerplateDescription::kData) {
       Descriptor d = Descriptor::DataConstant(name, value, DONT_ENUM);
       d.SetSortedKeyIndex(sorted_index);
       descriptor_array_template->Set(entry, &d);
     } else {
-      DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+      DCHECK(value_kind == ClassBoilerplateDescription::kGetter ||
+             value_kind == ClassBoilerplateDescription::kSetter);
       Tagged<Object> raw_accessor =
           descriptor_array_template->GetStrongValue(entry);
       Tagged<AccessorPair> pair;
@@ -142,8 +142,9 @@ constexpr int ComputeEnumerationIndex(int value_index) {
   // will not overlap with minimum properties set for both class and prototype
   // objects.
   return value_index +
-         std::max({ClassBoilerplate::kMinimumClassPropertiesCount,
-                   ClassBoilerplate::kMinimumPrototypePropertiesCount});
+         std::max(
+             {ClassBoilerplateDescription::kMinimumClassPropertiesCount,
+              ClassBoilerplateDescription::kMinimumPrototypePropertiesCount});
 }
 
 constexpr int kAccessorNotDefined = -1;
@@ -155,7 +156,7 @@ inline int GetExistingValueIndex(Tagged<Object> value) {
 template <typename IsolateT, typename Dictionary, typename Key>
 void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
                              Key key, int key_index,
-                             ClassBoilerplate::ValueKind value_kind,
+                             ClassBoilerplateDescription::ValueKind value_kind,
                              Tagged<Smi> value) {
   InternalIndex entry = dictionary->FindEntry(isolate, key);
 
@@ -173,10 +174,11 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
             : ComputeEnumerationIndex(key_index);
     Handle<Object> value_handle;
     PropertyDetails details(
-        value_kind != ClassBoilerplate::kData ? PropertyKind::kAccessor
-                                              : PropertyKind::kData,
+        value_kind != ClassBoilerplateDescription::kData
+            ? PropertyKind::kAccessor
+            : PropertyKind::kData,
         DONT_ENUM, PropertyDetails::kConstIfDictConstnessTracking, enum_order);
-    if (value_kind == ClassBoilerplate::kData) {
+    if (value_kind == ClassBoilerplateDescription::kData) {
       value_handle = handle(value, isolate);
     } else {
       Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
@@ -206,7 +208,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
             : ComputeEnumerationIndex(key_index);
 
     Tagged<Object> existing_value = dictionary->ValueAt(entry);
-    if (value_kind == ClassBoilerplate::kData) {
+    if (value_kind == ClassBoilerplateDescription::kData) {
       // Computed value is a normal method.
       if (IsAccessorPair(existing_value)) {
         Tagged<AccessorPair> current_pair = AccessorPair::cast(existing_value);
@@ -272,7 +274,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
           }
         }
       } else {  // if (existing_value.IsAccessorPair()) ends here
-        DCHECK(value_kind == ClassBoilerplate::kData);
+        DCHECK(value_kind == ClassBoilerplateDescription::kData);
 
         DCHECK_IMPLIES(!IsSmi(existing_value), IsAccessorInfo(existing_value));
         DCHECK_IMPLIES(!IsSmi(existing_value),
@@ -306,7 +308,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
           }
         }
       }
-    } else {  // if (value_kind == ClassBoilerplate::kData) ends here
+    } else {  // if (value_kind == ClassBoilerplateDescription::kData) ends here
       AccessorComponent component = ToAccessorComponent(value_kind);
       if (IsAccessorPair(existing_value)) {
         // Update respective component of existing AccessorPair.
@@ -335,7 +337,7 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
 
       } else {
         DCHECK(!IsAccessorPair(existing_value));
-        DCHECK(value_kind != ClassBoilerplate::kData);
+        DCHECK(value_kind != ClassBoilerplateDescription::kData);
 
         if (!IsSmi(existing_value) || Smi::ToInt(existing_value) < key_index) {
           // Overwrite the existing data property because it was defined before
@@ -477,7 +479,7 @@ class ObjectDescriptor {
   }
 
   void AddNamedProperty(IsolateT* isolate, Handle<Name> name,
-                        ClassBoilerplate::ValueKind value_kind,
+                        ClassBoilerplateDescription::ValueKind value_kind,
                         int value_index) {
     Tagged<Smi> value = Smi::FromInt(value_index);
     if (HasDictionaryProperties()) {
@@ -498,14 +500,15 @@ class ObjectDescriptor {
   }
 
   void AddIndexedProperty(IsolateT* isolate, uint32_t element,
-                          ClassBoilerplate::ValueKind value_kind,
+                          ClassBoilerplateDescription::ValueKind value_kind,
                           int value_index) {
     Tagged<Smi> value = Smi::FromInt(value_index);
     AddToDictionaryTemplate(isolate, elements_dictionary_template_, element,
                             value_index, value_kind, value);
   }
 
-  void AddComputed(ClassBoilerplate::ValueKind value_kind, int key_index) {
+  void AddComputed(ClassBoilerplateDescription::ValueKind value_kind,
+                   int key_index) {
     int value_index = key_index + 1;
     UpdateNextEnumerationIndex(value_index);
 
@@ -559,39 +562,47 @@ class ObjectDescriptor {
 };
 
 template <typename IsolateT, typename PropertyDict>
-void ClassBoilerplate::AddToPropertiesTemplate(
+void ClassBoilerplateDescription::AddToPropertiesTemplate(
     IsolateT* isolate, Handle<PropertyDict> dictionary, Handle<Name> name,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Tagged<Smi> value) {
+    int key_index, ClassBoilerplateDescription::ValueKind value_kind,
+    Tagged<Smi> value) {
   AddToDictionaryTemplate(isolate, dictionary, name, key_index, value_kind,
                           value);
 }
-template void ClassBoilerplate::AddToPropertiesTemplate(
+template void ClassBoilerplateDescription::AddToPropertiesTemplate(
     Isolate* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Tagged<Smi> value);
-template void ClassBoilerplate::AddToPropertiesTemplate(
+    int key_index, ClassBoilerplateDescription::ValueKind value_kind,
+    Tagged<Smi> value);
+template void ClassBoilerplateDescription::AddToPropertiesTemplate(
     LocalIsolate* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Tagged<Smi> value);
-template void ClassBoilerplate::AddToPropertiesTemplate(
+    int key_index, ClassBoilerplateDescription::ValueKind value_kind,
+    Tagged<Smi> value);
+template void ClassBoilerplateDescription::AddToPropertiesTemplate(
     Isolate* isolate, Handle<SwissNameDictionary> dictionary, Handle<Name> name,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Tagged<Smi> value);
+    int key_index, ClassBoilerplateDescription::ValueKind value_kind,
+    Tagged<Smi> value);
 
 template <typename IsolateT>
-void ClassBoilerplate::AddToElementsTemplate(
+void ClassBoilerplateDescription::AddToElementsTemplate(
     IsolateT* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Tagged<Smi> value) {
+    int key_index, ClassBoilerplateDescription::ValueKind value_kind,
+    Tagged<Smi> value) {
   AddToDictionaryTemplate(isolate, dictionary, key, key_index, value_kind,
                           value);
 }
-template void ClassBoilerplate::AddToElementsTemplate(
+template void ClassBoilerplateDescription::AddToElementsTemplate(
     Isolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Tagged<Smi> value);
-template void ClassBoilerplate::AddToElementsTemplate(
+    int key_index, ClassBoilerplateDescription::ValueKind value_kind,
+    Tagged<Smi> value);
+template void ClassBoilerplateDescription::AddToElementsTemplate(
     LocalIsolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Tagged<Smi> value);
+    int key_index, ClassBoilerplateDescription::ValueKind value_kind,
+    Tagged<Smi> value);
 
+// static
 template <typename IsolateT>
-Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
-    IsolateT* isolate, ClassLiteral* expr) {
+Handle<ClassBoilerplateDescription> ClassBoilerplateDescription::New(
+    IsolateT* isolate, ClassLiteral* expr, AllocationType allocation) {
   // Create a non-caching handle scope to ensure that the temporary handle used
   // by ObjectDescriptor for passing Smis around does not corrupt handle cache
   // in CanonicalHandleScope.
@@ -657,7 +668,8 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   instance_desc.CreateTemplates(isolate);
   {
     Handle<Object> value(
-        Smi::FromInt(ClassBoilerplate::kConstructorArgumentIndex), isolate);
+        Smi::FromInt(ClassBoilerplateDescription::kConstructorArgumentIndex),
+        isolate);
     instance_desc.AddConstant(isolate, factory->constructor_string(), value,
                               DONT_ENUM);
   }
@@ -665,20 +677,21 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   //
   // Fill in class boilerplate.
   //
-  int dynamic_argument_index = ClassBoilerplate::kFirstDynamicArgumentIndex;
+  int dynamic_argument_index =
+      ClassBoilerplateDescription::kFirstDynamicArgumentIndex;
 
   for (int i = 0; i < expr->public_members()->length(); i++) {
     ClassLiteral::Property* property = expr->public_members()->at(i);
-    ClassBoilerplate::ValueKind value_kind;
+    ClassBoilerplateDescription::ValueKind value_kind;
     switch (property->kind()) {
       case ClassLiteral::Property::METHOD:
-        value_kind = ClassBoilerplate::kData;
+        value_kind = ClassBoilerplateDescription::kData;
         break;
       case ClassLiteral::Property::GETTER:
-        value_kind = ClassBoilerplate::kGetter;
+        value_kind = ClassBoilerplateDescription::kGetter;
         break;
       case ClassLiteral::Property::SETTER:
-        value_kind = ClassBoilerplate::kSetter;
+        value_kind = ClassBoilerplateDescription::kSetter;
         break;
       case ClassLiteral::Property::FIELD:
         DCHECK_IMPLIES(property->is_computed_name(), !property->is_private());
@@ -713,32 +726,28 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   static_desc.Finalize(isolate);
   instance_desc.Finalize(isolate);
 
-  Handle<ClassBoilerplate> class_boilerplate = Handle<ClassBoilerplate>::cast(
-      factory->NewFixedArray(kBoilerplateLength, AllocationType::kOld));
+  auto result = Handle<ClassBoilerplateDescription>::cast(
+      factory->NewStruct(CLASS_BOILERPLATE_DESCRIPTION_TYPE, allocation));
 
-  class_boilerplate->set_arguments_count(dynamic_argument_index);
+  result->set_arguments_count(dynamic_argument_index);
 
-  class_boilerplate->set_static_properties_template(
-      *static_desc.properties_template());
-  class_boilerplate->set_static_elements_template(
-      *static_desc.elements_template());
-  class_boilerplate->set_static_computed_properties(
-      *static_desc.computed_properties());
+  result->set_static_properties_template(*static_desc.properties_template());
+  result->set_static_elements_template(*static_desc.elements_template());
+  result->set_static_computed_properties(*static_desc.computed_properties());
 
-  class_boilerplate->set_instance_properties_template(
+  result->set_instance_properties_template(
       *instance_desc.properties_template());
-  class_boilerplate->set_instance_elements_template(
-      *instance_desc.elements_template());
-  class_boilerplate->set_instance_computed_properties(
+  result->set_instance_elements_template(*instance_desc.elements_template());
+  result->set_instance_computed_properties(
       *instance_desc.computed_properties());
 
-  return scope.CloseAndEscape(class_boilerplate);
+  return scope.CloseAndEscape(result);
 }
 
-template Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
-    Isolate* isolate, ClassLiteral* expr);
-template Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
-    LocalIsolate* isolate, ClassLiteral* expr);
+template Handle<ClassBoilerplateDescription> ClassBoilerplateDescription::New(
+    Isolate* isolate, ClassLiteral* expr, AllocationType allocation);
+template Handle<ClassBoilerplateDescription> ClassBoilerplateDescription::New(
+    LocalIsolate* isolate, ClassLiteral* expr, AllocationType allocation);
 
 void ArrayBoilerplateDescription::BriefPrintDetails(std::ostream& os) {
   os << " " << ElementsKindToString(elements_kind()) << ", "

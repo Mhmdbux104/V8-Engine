@@ -80,32 +80,26 @@ int ObjectBoilerplateDescription::boilerplate_properties_count() const {
 }
 
 //
-// ClassBoilerplate
+// ClassBoilerplateDescription
 //
 
-OBJECT_CONSTRUCTORS_IMPL(ClassBoilerplate, FixedArray)
-CAST_ACCESSOR(ClassBoilerplate)
+OBJECT_CONSTRUCTORS_IMPL(ClassBoilerplateDescription, Struct)
+CAST_ACCESSOR(ClassBoilerplateDescription)
 
-SMI_ACCESSORS(ClassBoilerplate, arguments_count,
-              FixedArray::OffsetOfElementAt(kArgumentsCountIndex))
-
-ACCESSORS(ClassBoilerplate, static_properties_template, Tagged<Object>,
-          FixedArray::OffsetOfElementAt(kClassPropertiesTemplateIndex))
-
-ACCESSORS(ClassBoilerplate, static_elements_template, Tagged<Object>,
-          FixedArray::OffsetOfElementAt(kClassElementsTemplateIndex))
-
-ACCESSORS(ClassBoilerplate, static_computed_properties, Tagged<FixedArray>,
-          FixedArray::OffsetOfElementAt(kClassComputedPropertiesIndex))
-
-ACCESSORS(ClassBoilerplate, instance_properties_template, Tagged<Object>,
-          FixedArray::OffsetOfElementAt(kPrototypePropertiesTemplateIndex))
-
-ACCESSORS(ClassBoilerplate, instance_elements_template, Tagged<Object>,
-          FixedArray::OffsetOfElementAt(kPrototypeElementsTemplateIndex))
-
-ACCESSORS(ClassBoilerplate, instance_computed_properties, Tagged<FixedArray>,
-          FixedArray::OffsetOfElementAt(kPrototypeComputedPropertiesIndex))
+SMI_ACCESSORS(ClassBoilerplateDescription, arguments_count,
+              kArgumentsCountOffset)
+ACCESSORS(ClassBoilerplateDescription, static_properties_template,
+          Tagged<Object>, kStaticPropertiesTemplateOffset)
+ACCESSORS(ClassBoilerplateDescription, static_elements_template, Tagged<Object>,
+          kStaticElementsTemplateOffset)
+ACCESSORS(ClassBoilerplateDescription, static_computed_properties,
+          Tagged<FixedArray>, kStaticComputedPropertiesOffset)
+ACCESSORS(ClassBoilerplateDescription, instance_properties_template,
+          Tagged<Object>, kInstancePropertiesTemplateOffset)
+ACCESSORS(ClassBoilerplateDescription, instance_elements_template,
+          Tagged<Object>, kInstanceElementsTemplateOffset)
+ACCESSORS(ClassBoilerplateDescription, instance_computed_properties,
+          Tagged<FixedArray>, kInstanceComputedPropertiesOffset)
 
 //
 // ArrayBoilerplateDescription
