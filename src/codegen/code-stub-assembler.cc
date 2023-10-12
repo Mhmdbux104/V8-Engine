@@ -1652,7 +1652,9 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(TNode<Object> value,
   // Only null, undefined and document.all have the undetectable bit set,
   // so we can return false immediately when that bit is set. With static roots
   // we've already checked for null and undefined, but we need to check the
-  // undetectable bit for document.all anyway on the common path.
+  // undetectable bit for document.all anyway on the common path and it doesn't
+  // help to check the undetectable object protector in builtins since we can't
+  // deopt.
   GotoIf(IsUndetectableMap(value_map), if_false);
 
   // We still need to handle numbers specially, but all other {value}s
@@ -11800,21 +11802,21 @@ void CodeStubAssembler::StoreElementTypedArrayBigInt(TNode<RawPtrT> elements,
 
   MachineRepresentation rep = WordT::kMachineRepresentation;
 #if defined(V8_TARGET_BIG_ENDIAN)
-    if (!Is64()) {
-      StoreNoWriteBarrier(rep, elements, offset, var_high.value());
-      StoreNoWriteBarrier(rep, elements,
-                          IntPtrAdd(offset, IntPtrConstant(kSystemPointerSize)),
-                          var_low.value());
-    } else {
-      StoreNoWriteBarrier(rep, elements, offset, var_low.value());
-    }
-#else
+  if (!Is64()) {
+    StoreNoWriteBarrier(rep, elements, offset, var_high.value());
+    StoreNoWriteBarrier(rep, elements,
+                        IntPtrAdd(offset, IntPtrConstant(kSystemPointerSize)),
+                        var_low.value());
+  } else {
     StoreNoWriteBarrier(rep, elements, offset, var_low.value());
-    if (!Is64()) {
-      StoreNoWriteBarrier(rep, elements,
-                          IntPtrAdd(offset, IntPtrConstant(kSystemPointerSize)),
-                          var_high.value());
-    }
+  }
+#else
+  StoreNoWriteBarrier(rep, elements, offset, var_low.value());
+  if (!Is64()) {
+    StoreNoWriteBarrier(rep, elements,
+                        IntPtrAdd(offset, IntPtrConstant(kSystemPointerSize)),
+                        var_high.value());
+  }
 #endif
 }
 
@@ -16014,7 +16016,7 @@ TNode<BoolT> CodeStubAssembler::HasAsyncEventDelegate() {
 
 TNode<Uint32T> CodeStubAssembler::PromiseHookFlags() {
   return Load<Uint32T>(ExternalConstant(
-    ExternalReference::promise_hook_flags_address(isolate())));
+      ExternalReference::promise_hook_flags_address(isolate())));
 }
 
 TNode<BoolT> CodeStubAssembler::IsAnyPromiseHookEnabled(TNode<Uint32T> flags) {
@@ -16035,8 +16037,9 @@ TNode<BoolT> CodeStubAssembler::IsContextPromiseHookEnabled(
 }
 #endif
 
-TNode<BoolT> CodeStubAssembler::
-    IsIsolatePromiseHookEnabledOrHasAsyncEventDelegate(TNode<Uint32T> flags) {
+TNode<BoolT>
+CodeStubAssembler::IsIsolatePromiseHookEnabledOrHasAsyncEventDelegate(
+    TNode<Uint32T> flags) {
   uint32_t mask = Isolate::PromiseHookFields::HasIsolatePromiseHook::kMask |
                   Isolate::PromiseHookFields::HasAsyncEventDelegate::kMask;
   return IsSetWord32(flags, mask);
