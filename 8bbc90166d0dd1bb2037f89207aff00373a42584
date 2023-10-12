@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f59009_6c744127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-12T14:32:05Z",
+      "side": 1,
+      "message": "The CSS bot failed because we register secondary stacks for conservative scanning, and because of the switch to the central stack the marker does not match the secondary stack start.\nI think the simplest thing would be to merge this CL with the next one. In the next one all interesting C++ frames are on the central stack, so I already removed the logic for registering secondary stacks, and this would become a non-issue.",
+      "revId": "8bbc90166d0dd1bb2037f89207aff00373a42584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
