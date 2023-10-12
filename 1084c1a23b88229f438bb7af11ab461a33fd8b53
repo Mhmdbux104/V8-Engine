@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a3c3729_f30b9bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T09:30:25Z",
+      "side": 1,
+      "message": "Could you please also take a look at the unresolved comments that I left in `maglev-graph-builder.cc`? If it makes sense, I can submit a separate CL for that.",
+      "parentUuid": "374843ba_0ea38911",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae803ab9_9de6b756",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
