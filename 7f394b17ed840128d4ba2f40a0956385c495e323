@@ -16,6 +16,24 @@
       "message": "lgtm\n\nThere is also the corresponding blink flag in chromium/src/gin/, do you mind removing those as well?",
       "revId": "7f394b17ed840128d4ba2f40a0956385c495e323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad61e8ed_f4611fd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2023-10-12T14:11:17Z",
+      "side": 1,
+      "message": "Sure, uploaded https://chromium-review.googlesource.com/c/chromium/src/+/4935151. Should this CL wait until the other one is ready to land too?",
+      "parentUuid": "d314b76a_656c699e",
+      "revId": "7f394b17ed840128d4ba2f40a0956385c495e323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
