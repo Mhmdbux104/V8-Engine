@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5086b02f_e13ca3c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T13:40:32Z",
+      "side": 1,
+      "message": "@Nico/Igor could you please help to review `src/compiler/code-assembler.cc`? Thank you!",
+      "revId": "ac5d5c8fbfba50b2b2b911e7ade4e47c6c69e99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

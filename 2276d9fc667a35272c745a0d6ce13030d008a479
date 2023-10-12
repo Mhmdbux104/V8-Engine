@@ -70,6 +70,24 @@
       "parentUuid": "a7e648cb_e5cc938a",
       "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9764c0df_b39a5a70",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T13:40:32Z",
+      "side": 1,
+      "message": "It seems that the code doesn\u0027t actually add this node `TaggedIndexConstant` to Turbofan\u0027s graph (it will be added to the graph only if it is used by other nodes in the graph). And given that the check is at runtime, so it works without reporting errors. \n\nI used to refer to the the code at https://chromium-review.googlesource.com/c/v8/v8/+/4933763/4/src/ic/keyed-store-generic.cc#1229. And the TODOs here seems to be solved by the fixed `TaggedIndexConstant`.\n\n@Igor Just now `KeyedStoreIC_Megamorphic` is updated to use the slot and feedback parameter so I rebased the code, but I\u0027m curious whether we need these two parameters because it seems that they are used only when stub cache miss.",
+      "parentUuid": "a69d114a_3f21814b",
+      "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
