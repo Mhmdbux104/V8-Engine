@@ -3603,7 +3603,6 @@ void Assembler::vinserti128(YMMRegister dst, YMMRegister src1, XMMRegister src2,
 void Assembler::vperm2f128(YMMRegister dst, YMMRegister src1, YMMRegister src2,
                            uint8_t imm8) {
   DCHECK(IsEnabled(AVX));
-  DCHECK(is_uint8(imm8));
   EnsureSpace ensure_space(this);
   emit_vex_prefix(dst, src1, src2, kL256, k66, k0F3A, kW0);
   emit(0x06);

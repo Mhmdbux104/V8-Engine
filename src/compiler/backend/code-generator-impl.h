@@ -140,6 +140,15 @@ class InstructionOperandConverter {
   Simd256Register TempSimd256Register(size_t index) {
     return ToSimd256Register(instr_->TempAt(index));
   }
+
+  Simd256Register InputAliasedSimd256Register(size_t index) {
+    return Simd256Register::from_alias(
+        ToSimd128Register(instr_->InputAt(index)));
+  }
+
+  bool IsSimd128Register(size_t index) {
+    return LocationOperand::cast(instr_->InputAt(index))->IsSimd128Register();
+  }
 #endif
 
   // -- Conversions for operands -----------------------------------------------

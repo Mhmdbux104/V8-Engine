@@ -5995,6 +5995,19 @@ void InstructionSelectorT<TurbofanAdapter>::VisitExtractF128(node_t node) {
        g.UseRegister(node->InputAt(0)), g.UseImmediate(lane));
 }
 
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitPermute128(node_t node) {
+  if constexpr (Adapter::IsTurboshaft) {
+    UNIMPLEMENTED();
+  } else {
+    X64OperandGeneratorT<Adapter> g(this);
+    int32_t control = OpParameter<int32_t>(node->op());
+    Emit(kX64Perm2F128, g.DefineAsRegister(node),
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+         g.UseImmediate(control));
+  }
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 namespace {
 
