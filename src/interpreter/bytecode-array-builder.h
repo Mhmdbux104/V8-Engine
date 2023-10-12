@@ -35,6 +35,31 @@ class Register;
 
 class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
  public:
+  class V8_NODISCARD KeepTypeHintScope {
+   public:
+    KeepTypeHintScope(BytecodeArrayBuilder* builder)
+        : keep_type_hint_(false),
+          outer_(builder->keep_type_hint_scope()),
+          builder_(builder) {
+      builder->set_keep_type_hint_scope(this);
+    }
+
+    ~KeepTypeHintScope() { builder_->set_keep_type_hint_scope(outer_); }
+
+    KeepTypeHintScope(const KeepTypeHintScope&) = delete;
+    KeepTypeHintScope& operator=(const KeepTypeHintScope&) = delete;
+
+    void set_keep_type_hint(bool keep_type_hint) {
+      keep_type_hint_ = keep_type_hint;
+    }
+    bool keep_type_hint() const { return keep_type_hint_; }
+
+   private:
+    bool keep_type_hint_;
+    KeepTypeHintScope* outer_;
+    BytecodeArrayBuilder* builder_;
+  };
+
   BytecodeArrayBuilder(
       Zone* zone, int parameter_count, int locals_count,
       FeedbackVectorSpec* feedback_vector_spec = nullptr,
@@ -579,6 +604,11 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   }
   Zone* zone() const { return zone_; }
 
+  bool should_keep_type_hint() const {
+    return keep_type_hint_scope() != nullptr &&
+           keep_type_hint_scope()->keep_type_hint();
+  }
+
  private:
   friend class BytecodeRegisterAllocator;
   template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use,
@@ -643,6 +673,12 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
     return &handler_table_builder_;
   }
 
+  void set_keep_type_hint_scope(KeepTypeHintScope* keep_type_hint) {
+    keep_type_hint_ = keep_type_hint;
+  }
+
+  KeepTypeHintScope* keep_type_hint_scope() const { return keep_type_hint_; }
+
   Zone* zone_;
   FeedbackVectorSpec* feedback_vector_spec_;
   bool bytecode_generated_;
@@ -653,6 +689,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeRegisterAllocator register_allocator_;
   BytecodeArrayWriter bytecode_array_writer_;
   BytecodeRegisterOptimizer* register_optimizer_;
+  KeepTypeHintScope* keep_type_hint_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
 };
