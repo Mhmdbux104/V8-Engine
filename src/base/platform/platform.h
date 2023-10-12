@@ -71,6 +71,8 @@ class HandleHelper;
 
 namespace base {
 
+enum class AbortMode { kSoft, kHard, kDefault };
+
 // ----------------------------------------------------------------------------
 // Fast TLS support
 
@@ -143,7 +145,7 @@ class V8_BASE_EXPORT OS {
   // Initialize the OS class.
   // - hard_abort: If true, OS::Abort() will crash instead of aborting.
   // - gc_fake_mmap: Name of the file for fake gc mmap used in ll_prof.
-  static void Initialize(bool hard_abort, const char* const gc_fake_mmap);
+  static void Initialize(AbortMode abort_mode, const char* const gc_fake_mmap);
 
 #if V8_OS_WIN
   // On Windows, ensure the newer memory API is loaded if available.  This
