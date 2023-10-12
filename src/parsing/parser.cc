@@ -116,6 +116,7 @@ void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
       message = MessageTemplate::kUnexpectedReserved;
       break;
     case Token::LET:
+    case Token::USING:
     case Token::STATIC:
     case Token::YIELD:
     case Token::FUTURE_STRICT_RESERVED_WORD:
@@ -1775,7 +1776,7 @@ Statement* Parser::ParseExportDeclaration() {
     case Token::CONST:
       result = ParseVariableStatement(kStatementListItem, &names);
       break;
-
+    case Token::USING:
     case Token::ASYNC:
       Consume(Token::ASYNC);
       if (peek() == Token::FUNCTION &&

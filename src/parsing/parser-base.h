@@ -919,7 +919,6 @@ class ParserBase {
       }
       return;
     }
-
     ReportUnexpectedToken(Next());
   }
 
@@ -3986,7 +3985,8 @@ void ParserBase<Impl>::ParseVariableDeclarations(
     DeclarationParsingResult* parsing_result,
     ZonePtrList<const AstRawString>* names) {
   // VariableDeclarations ::
-  //   ('var' | 'const' | 'let') (Identifier ('=' AssignmentExpression)?)+[',']
+  //   ('var' | 'const' | 'let' | 'using') (Identifier ('='
+  //   AssignmentExpression)?)+[',']
   //
   // ES6:
   // FIXME(marja, nikolaos): Add an up-to-date comment about ES6 variable
@@ -4011,6 +4011,11 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       Consume(Token::LET);
       DCHECK_NE(var_context, kStatement);
       parsing_result->descriptor.mode = VariableMode::kLet;
+      break;
+    case Token::USING:
+      Consume(Token::USING);
+      DCHECK_NE(var_context, kStatement);
+      parsing_result->descriptor.mode = VariableMode::kUsing;
       break;
     default:
       UNREACHABLE();  // by current callers
@@ -4056,9 +4061,15 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         pattern = impl()->NullExpression();
       }
     } else {
-      name = impl()->NullIdentifier();
-      pattern = ParseBindingPattern();
-      DCHECK(!impl()->IsIdentifier(pattern));
+      if (parsing_result->descriptor.mode == VariableMode::kUsing) {
+        impl()->ReportMessageAt(scanner()->location(),
+                                MessageTemplate::kUsingPattern);
+        return;
+      } else {
+        name = impl()->NullIdentifier();
+        pattern = ParseBindingPattern();
+        DCHECK(!impl()->IsIdentifier(pattern));
+      }
     }
 
     Scanner::Location variable_loc = scanner()->location();
@@ -5237,8 +5248,9 @@ ParserBase<Impl>::ParseStatementListItem() {
   //   FunctionDeclaration[?Yield, ?Default]
   //   GeneratorDeclaration[?Yield, ?Default]
   //
-  // LexicalDeclaration[In, Yield] :
-  //   LetOrConst BindingList[?In, ?Yield] ;
+  // LexicalDeclaration[In, Yield, Await] :
+  //   LetOrConst BindingList[?In, ?Yield, ?Await, +Pattern] ;
+  //   UsingDeclaration[?In, ?Yield, ?Await];
 
   switch (peek()) {
     case Token::FUNCTION:
@@ -5251,6 +5263,12 @@ ParserBase<Impl>::ParseStatementListItem() {
       return ParseVariableStatement(kStatementListItem, nullptr);
     case Token::LET:
       if (IsNextLetKeyword()) {
+        return ParseVariableStatement(kStatementListItem, nullptr);
+      }
+      break;
+    case Token::USING:
+      if (!(scanner()->HasLineTerminatorAfterNext()) &&
+          PeekAhead() != Token::AWAIT) {
         return ParseVariableStatement(kStatementListItem, nullptr);
       }
       break;
