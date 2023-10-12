@@ -70,43 +70,45 @@ inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType(
 // inclusive.
 
 using InstanceTypeRange = std::pair<InstanceType, InstanceType>;
-using RootIndexRange = std::pair<RootIndex, RootIndex>;
-constexpr std::array<std::pair<InstanceTypeRange, RootIndexRange>, 6>
-    kUniqueMapRangeOfInstanceTypeRangeList = {
-        {{{ALLOCATION_SITE_TYPE, ALLOCATION_SITE_TYPE},
-          {RootIndex::kAllocationSiteWithWeakNextMap,
-           RootIndex::kAllocationSiteWithoutWeakNextMap}},
-         {{FIRST_STRING_TYPE, LAST_STRING_TYPE},
-          {RootIndex::kSeqTwoByteStringMap,
-           RootIndex::kSharedSeqOneByteStringMap}},
-         {{FIRST_NAME_TYPE, LAST_NAME_TYPE},
-          {RootIndex::kSymbolMap, RootIndex::kSharedSeqOneByteStringMap}},
-         {{FIRST_SMALL_ORDERED_HASH_TABLE_TYPE,
-           LAST_SMALL_ORDERED_HASH_TABLE_TYPE},
-          {RootIndex::kSmallOrderedHashMapMap,
-           RootIndex::kSmallOrderedNameDictionaryMap}},
-         {{FIRST_ABSTRACT_INTERNAL_CLASS_TYPE,
-           LAST_ABSTRACT_INTERNAL_CLASS_TYPE},
-          {RootIndex::kAbstractInternalClassSubclass1Map,
-           RootIndex::kAbstractInternalClassSubclass2Map}},
-         {{FIRST_TURBOFAN_TYPE_TYPE, LAST_TURBOFAN_TYPE_TYPE},
-          {RootIndex::kTurbofanBitsetTypeMap,
-           RootIndex::kTurbofanOtherNumberConstantTypeMap}}}};
-
-struct kUniqueMapRangeOfStringType {
-  static constexpr RootIndexRange kInternalizedString = {
-      RootIndex::kExternalInternalizedTwoByteStringMap,
-      RootIndex::kInternalizedOneByteStringMap};
-  static constexpr RootIndexRange kExternalString = {
-      RootIndex::kExternalTwoByteStringMap,
-      RootIndex::kUncachedExternalInternalizedOneByteStringMap};
-  static constexpr RootIndexRange kThinString = {
-      RootIndex::kThinTwoByteStringMap, RootIndex::kThinOneByteStringMap};
-};
+using TaggedAddressRange = std::pair<Tagged_t, Tagged_t>;
 
 #if V8_STATIC_ROOTS_BOOL
+constexpr std::array<std::pair<InstanceTypeRange, TaggedAddressRange>, 6>
+    kUniqueMapRangeOfInstanceTypeRangeList = {
+        {{{ALLOCATION_SITE_TYPE, ALLOCATION_SITE_TYPE},
+          {StaticReadOnlyRoot::kAllocationSiteWithWeakNextMap,
+           StaticReadOnlyRoot::kAllocationSiteWithoutWeakNextMap}},
+         {{FIRST_STRING_TYPE, LAST_STRING_TYPE},
+          {StaticReadOnlyRoot::kSeqTwoByteStringMap,
+           StaticReadOnlyRoot::kSharedSeqOneByteStringMap}},
+         {{FIRST_NAME_TYPE, LAST_NAME_TYPE},
+          {StaticReadOnlyRoot::kSeqTwoByteStringMap,
+           StaticReadOnlyRoot::kSymbolMap}},
+         {{FIRST_SMALL_ORDERED_HASH_TABLE_TYPE,
+           LAST_SMALL_ORDERED_HASH_TABLE_TYPE},
+          {StaticReadOnlyRoot::kSmallOrderedHashMapMap,
+           StaticReadOnlyRoot::kSmallOrderedNameDictionaryMap}},
+         {{FIRST_ABSTRACT_INTERNAL_CLASS_TYPE,
+           LAST_ABSTRACT_INTERNAL_CLASS_TYPE},
+          {StaticReadOnlyRoot::kAbstractInternalClassSubclass1Map,
+           StaticReadOnlyRoot::kAbstractInternalClassSubclass2Map}},
+         {{FIRST_TURBOFAN_TYPE_TYPE, LAST_TURBOFAN_TYPE_TYPE},
+          {StaticReadOnlyRoot::kTurbofanBitsetTypeMap,
+           StaticReadOnlyRoot::kTurbofanOtherNumberConstantTypeMap}}}};
 
-inline constexpr base::Optional<RootIndexRange>
+struct kUniqueMapRangeOfStringType {
+  static constexpr TaggedAddressRange kInternalizedString = {
+      StaticReadOnlyRoot::kExternalInternalizedTwoByteStringMap,
+      StaticReadOnlyRoot::kInternalizedOneByteStringMap};
+  static constexpr TaggedAddressRange kExternalString = {
+      StaticReadOnlyRoot::kExternalTwoByteStringMap,
+      StaticReadOnlyRoot::kUncachedExternalInternalizedOneByteStringMap};
+  static constexpr TaggedAddressRange kThinString = {
+      StaticReadOnlyRoot::kThinTwoByteStringMap,
+      StaticReadOnlyRoot::kThinOneByteStringMap};
+};
+
+inline constexpr base::Optional<TaggedAddressRange>
 UniqueMapRangeOfInstanceTypeRange(InstanceType first, InstanceType last) {
   // Doesn't use range based for loop due to LLVM <11 bug re. constexpr
   // functions.
@@ -119,8 +121,8 @@ UniqueMapRangeOfInstanceTypeRange(InstanceType first, InstanceType last) {
   return {};
 }
 
-inline constexpr base::Optional<RootIndexRange> UniqueMapRangeOfInstanceType(
-    InstanceType type) {
+inline constexpr base::Optional<TaggedAddressRange>
+UniqueMapRangeOfInstanceType(InstanceType type) {
   return UniqueMapRangeOfInstanceTypeRange(type, type);
 }
 
@@ -139,13 +141,10 @@ inline bool CheckInstanceMap(RootIndex expected, Tagged<Map> map) {
          StaticReadOnlyRootsPointerTable[static_cast<size_t>(expected)];
 }
 
-inline bool CheckInstanceMapRange(RootIndexRange expected, Tagged<Map> map) {
+inline bool CheckInstanceMapRange(TaggedAddressRange expected,
+                                  Tagged<Map> map) {
   Tagged_t ptr = V8HeapCompressionScheme::CompressObject(map.ptr());
-  Tagged_t first =
-      StaticReadOnlyRootsPointerTable[static_cast<size_t>(expected.first)];
-  Tagged_t last =
-      StaticReadOnlyRootsPointerTable[static_cast<size_t>(expected.second)];
-  return ptr >= first && ptr <= last;
+  return base::IsInRange(ptr, expected.first, expected.second);
 }
 
 #else
@@ -175,7 +174,7 @@ inline bool MayHaveMapCheckFastCase(InstanceType type) { return false; }
             UniqueMapOfInstanceType(forinstancetype)) {      \
       return CheckInstanceMap(*expected, map_object);        \
     }                                                        \
-    if (base::Optional<RootIndexRange> range =               \
+    if (base::Optional<TaggedAddressRange> range =           \
             UniqueMapRangeOfInstanceType(forinstancetype)) { \
       return CheckInstanceMapRange(*range, map_object);      \
     }                                                        \
@@ -237,7 +236,7 @@ struct InstanceRangeChecker<lower_limit, LAST_TYPE> {
 #define INSTANCE_TYPE_CHECKER_RANGE2(type, first_instance_type,      \
                                      last_instance_type)             \
   V8_INLINE bool Is##type(Tagged<Map> map_object) {                  \
-    if (base::Optional<RootIndexRange> range =                       \
+    if (base::Optional<TaggedAddressRange> range =                   \
             UniqueMapRangeOfInstanceTypeRange(first_instance_type,   \
                                               last_instance_type)) { \
       DCHECK(MayHaveMapCheckFastCase(last_instance_type));           \
