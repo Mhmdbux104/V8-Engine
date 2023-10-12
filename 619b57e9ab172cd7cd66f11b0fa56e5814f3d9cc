@@ -22,6 +22,30 @@
       },
       "revId": "619b57e9ab172cd7cd66f11b0fa56e5814f3d9cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7305e620_f01a53f3",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T15:09:42Z",
+      "side": 1,
+      "message": "`machine-graph-verifier` will report this error:\n```\ninput 2 (1769:Int64Constant[-2]) has a kRepWord64 representation (expected: kRepTagged).\n```\n\nIt seems that Turbofan doesn\u0027t generate a `TaggedIndexConstant` node, so I use `jsgraph()-\u003eTaggedIndexConstant(value)` instead. I also have to change `machine-graph-verifier` as well because it does not recognize this node. Does it make sense?",
+      "parentUuid": "6f516952_b82541a7",
+      "range": {
+        "startLine": 260,
+        "startChar": 38,
+        "endLine": 260,
+        "endChar": 58
+      },
+      "revId": "619b57e9ab172cd7cd66f11b0fa56e5814f3d9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
