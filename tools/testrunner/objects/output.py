@@ -34,8 +34,14 @@ from ..local import utils
 
 class Output(object):
 
-  def __init__(self, exit_code=0, timed_out=False, stdout=None, stderr=None,
-               pid=None, start_time=0, end_time=0):
+  def __init__(self,
+               exit_code=0,
+               timed_out=False,
+               stdout=None,
+               stderr=None,
+               pid=None,
+               start_time=0,
+               end_time=0):
     self.exit_code = exit_code
     self.timed_out = timed_out
     self.stdout = stdout

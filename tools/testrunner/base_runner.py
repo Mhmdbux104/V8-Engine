@@ -237,8 +237,9 @@ class BaseTestRunner(object):
                            "color, mono)")
     parser.add_option("--json-test-results",
                       help="Path to a file for storing json results.")
-    parser.add_option("--log-test-schedule",
-                      help="Path to a file for streaming the test schedule to.")
+    parser.add_option(
+        "--log-test-schedule",
+        help="Path to a file for streaming the test schedule to.")
     parser.add_option('--slow-tests-cutoff', type="int", default=100,
                       help='Collect N slowest tests')
     parser.add_option("--exit-after-n-failures", type="int", default=100,

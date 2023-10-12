@@ -217,8 +217,8 @@ class TestRunnerTest(unittest.TestCase):
         code = runner.execute(sys_args)
         json_out = clean_json_output(json_out_path, basedir)
         test_schedule = test_schedule_log(json_out_path)
-        return TestResult(
-            stdout.getvalue(), stderr.getvalue(), code, json_out, test_schedule, self)
+        return TestResult(stdout.getvalue(), stderr.getvalue(), code, json_out,
+                          test_schedule, self)
 
   def get_runner_options(self, baseroot='testroot1'):
     """Returns a list of all flags parsed by the test runner."""
