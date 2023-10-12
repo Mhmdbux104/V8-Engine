@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d250d97_d4ff5794",
+        "filename": "DEPS",
+        "patchSetId": 16
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-10-12T16:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b2b1f43_354dc75b",
+      "revId": "0c458328230e9752b841b814708ed4eb77de3de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db7cc8e_80842d2e",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-11T23:22:05Z",
       "side": 1,
       "message": "Instead of making `CreateTimeZone` take a null `Handle\u003cString\u003e`, which I still think is bad for readability, how about the following:\n\n```\nstd::unique_ptr\u003cicu::TimeZone\u003e tz;\nif (!IsUndefined(...)) {\n  Handle\u003cString\u003e time_zone_string;\n  ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone_string, ToString ...);\n  tz \u003d JSDateTimeFormat::CreateTimeZone(time_zone_string);\n} else {\n  // 19.a. Else / Let timeZone be DefaultTimeZone().\n  tz \u003d icu::TimeZone::createDefault();\n}\n```",
+      "revId": "0c458328230e9752b841b814708ed4eb77de3de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393fa9ed_e7008d36",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-10-12T16:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db7cc8e_80842d2e",
       "revId": "0c458328230e9752b841b814708ed4eb77de3de0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

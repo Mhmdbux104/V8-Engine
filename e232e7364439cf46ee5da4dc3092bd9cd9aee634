@@ -120,6 +120,24 @@
       "message": "Another accidental reformat?",
       "revId": "e232e7364439cf46ee5da4dc3092bd9cd9aee634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39addbf2_d34ce58a",
+        "filename": "test/cctest/test-assembler-riscv32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2023-10-12T16:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec761962_e51dfad0",
+      "revId": "e232e7364439cf46ee5da4dc3092bd9cd9aee634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
