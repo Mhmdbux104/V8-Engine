@@ -22,6 +22,7 @@ class PrimitiveHeapObject;
 class ExternalPointerSlot;
 class IndirectPointerSlot;
 class ExposedTrustedObject;
+class ObjectVisitor;
 
 V8_OBJECT class HeapObjectLayout {
  private:
@@ -396,6 +397,7 @@ constexpr HeapObject Tagged<HeapObject>::ToRawPtr() const {
   V8_INLINE bool Is##Type(HeapObject obj);                                     \
   V8_INLINE bool Is##Type(HeapObject obj, PtrComprCageBase cage_base);
 HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DECL)
+IS_TYPE_FUNCTION_DECL(Function)
 IS_TYPE_FUNCTION_DECL(HashTableBase)
 IS_TYPE_FUNCTION_DECL(SmallOrderedHashTable)
 #undef IS_TYPE_FUNCTION_DECL

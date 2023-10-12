@@ -1894,21 +1894,12 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
                       LAST_FIXED_ARRAY_TYPE)) {
     return FixedArray::unchecked_cast(*this)->AllocatedSize();
   }
-  if (instance_type == OBJECT_BOILERPLATE_DESCRIPTION_TYPE) {
-    return ObjectBoilerplateDescription::unchecked_cast(*this)->AllocatedSize();
+#define CASE(TypeCamelCase, TYPE_UPPER_CASE)                      \
+  if (instance_type == TYPE_UPPER_CASE##_TYPE) {                  \
+    return TypeCamelCase::unchecked_cast(*this)->AllocatedSize(); \
   }
-  if (instance_type == CLOSURE_FEEDBACK_CELL_ARRAY_TYPE) {
-    return ClosureFeedbackCellArray::unchecked_cast(*this)->AllocatedSize();
-  }
-  if (instance_type == REG_EXP_MATCH_INFO_TYPE) {
-    return RegExpMatchInfo::unchecked_cast(*this)->AllocatedSize();
-  }
-  if (instance_type == SCRIPT_CONTEXT_TABLE_TYPE) {
-    return ScriptContextTable::unchecked_cast(*this)->AllocatedSize();
-  }
-  if (instance_type == ARRAY_LIST_TYPE) {
-    return ArrayList::unchecked_cast(*this)->AllocatedSize();
-  }
+  HEAP_OBJECT_LIST2(CASE)
+#undef CASE
   if (instance_type == SLOPPY_ARGUMENTS_ELEMENTS_TYPE) {
     return SloppyArgumentsElements::unchecked_cast(*this)->AllocatedSize();
   }
@@ -1923,10 +1914,6 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     // length synchronized.
     return SeqOneByteString::SizeFor(
         SeqOneByteString::unchecked_cast(*this)->length(kAcquireLoad));
-  }
-  if (instance_type == BYTE_ARRAY_TYPE) {
-    return ByteArray::SizeFor(
-        ByteArray::unchecked_cast(*this)->length(kAcquireLoad));
   }
   if (instance_type == BYTECODE_ARRAY_TYPE) {
     return BytecodeArray::SizeFor(

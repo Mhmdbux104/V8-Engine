@@ -10,83 +10,86 @@
 namespace v8 {
 namespace internal {
 
-class AbstractCode;
-class AccessorPair;
-class AccessCheckInfo;
-class AllocationSite;
-class ByteArray;
-class ExternalPointerArray;
-class Cell;
-class ClosureFeedbackCellArray;
-class ConsString;
-class DependentCode;
-class ElementsAccessor;
-class EnumCache;
-class FixedArrayBase;
-class FixedDoubleArray;
-class FreeSpace;
-class FunctionLiteral;
-class FunctionTemplateInfo;
-class JSAsyncGeneratorObject;
-class JSGlobalProxy;
-class SourceTextModule;
-class JSPromise;
-class JSProxy;
-class JSProxyRevocableResult;
-class KeyAccumulator;
-class LookupIterator;
-class FieldType;
-class Module;
-class SourceTextModuleInfoEntry;
-class HeapNumber;
-class ObjectHashTable;
-class ObjectTemplateInfo;
-class ObjectVisitor;
-class OSROptimizedCodeCache;
-class PreparseData;
-class PropertyArray;
-class PropertyCell;
-class PropertyDescriptor;
-class PrototypeInfo;
-class ReadOnlyRoots;
-class RegExpMatchInfo;
-class RootVisitor;
-class SafepointEntry;
-class ScriptContextTable;
-class SharedFunctionInfo;
-class StringStream;
-class Symbol;
-class SyntheticModule;
-class FeedbackCell;
-class FeedbackMetadata;
-class FeedbackVector;
-class UncompiledData;
-class TemplateInfo;
-class TransitionArray;
-class WasmInstanceObject;
-class WasmMemoryObject;
-template <typename T>
-class ZoneForwardList;
+// HEAP_OBJECT_LIST1 and HEAP_OBJECT_LIST2 are intended to simplify
+// type-related boilerplate. All types in these lists must satisfy the
+// following conditions; they:
+//
+// - are an 'ordinary type' (HEAP_OBJECT_ORDINARY_TYPE_LIST)
+// - define TypeCamelCase::AllocatedSize()
+// - define TypeCamelCase::BodyDescriptor
+// - have an associated visitor id kVisit##TypeCamelCase
+// - have an associated instance type TYPE_UPPER_CASE##_TYPE (HEAP_OBJECT_LIST2)
+//
+// Keep HEAP_OBJECT_LIST1 and HEAP_OBJECT_LIST2 sync'd and alpha-sorted.
+// Also don't forget about LARGE_HEAP_OBJECT_LIST.
+//
+// Note these lists are split into multiple lists for historic/pragmatic
+// reasons since many users pass a macro `V` that expects exactly one argument.
+#define HEAP_OBJECT_LIST1(V)      \
+  V(ArrayList)                    \
+  V(ByteArray)                    \
+  V(ClosureFeedbackCellArray)     \
+  V(FixedArray)                   \
+  V(FixedDoubleArray)             \
+  V(ObjectBoilerplateDescription) \
+  V(RegExpMatchInfo)              \
+  V(ScriptContextTable)
 
-#define OBJECT_TYPE_LIST(V) \
-  V(Primitive)              \
-  V(Number)                 \
-  V(Numeric)
+#define HEAP_OBJECT_LIST2(V)                                      \
+  V(ArrayList, ARRAY_LIST)                                        \
+  V(ByteArray, BYTE_ARRAY)                                        \
+  V(ClosureFeedbackCellArray, CLOSURE_FEEDBACK_CELL_ARRAY)        \
+  V(FixedArray, FIXED_ARRAY)                                      \
+  V(FixedDoubleArray, FIXED_DOUBLE_ARRAY)                         \
+  V(ObjectBoilerplateDescription, OBJECT_BOILERPLATE_DESCRIPTION) \
+  V(RegExpMatchInfo, REG_EXP_MATCH_INFO)                          \
+  V(ScriptContextTable, SCRIPT_CONTEXT_TABLE)
 
+// Types in this list may be allocated in large object spaces.
+#define LARGE_HEAP_OBJECT_LIST(V)      \
+  V(ArrayList)                         \
+  V(BigInt)                            \
+  V(ByteArray)                         \
+  V(BytecodeArray)                     \
+  V(ClosureFeedbackCellArray)          \
+  V(Code)                              \
+  V(Context)                           \
+  V(ExternalPointerArray)              \
+  V(ExternalString)                    \
+  V(FeedbackMetadata)                  \
+  V(FeedbackVector)                    \
+  V(FixedArray)                        \
+  V(FixedDoubleArray)                  \
+  V(FreeSpace)                         \
+  V(InstructionStream)                 \
+  V(ObjectBoilerplateDescription)      \
+  V(PreparseData)                      \
+  V(PropertyArray)                     \
+  V(RegExpMatchInfo)                   \
+  V(ScopeInfo)                         \
+  V(ScriptContextTable)                \
+  V(SeqString)                         \
+  V(SloppyArgumentsElements)           \
+  V(SwissNameDictionary)               \
+  V(ThinString)                        \
+  V(UncompiledDataWithoutPreparseData) \
+  V(WeakArrayList)                     \
+  V(WeakFixedArray)                    \
+  IF_WASM(V, WasmArray)                \
+  IF_WASM(V, WasmStruct)
+
+// TODO(jgruber): Move more types to HEAP_OBJECT_LIST1/HEAP_OBJECT_LIST2.
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)  \
   V(AbstractCode)                               \
   V(AccessCheckNeeded)                          \
   V(AccessorInfo)                               \
   V(AllocationSite)                             \
   V(AlwaysSharedSpaceJSObject)                  \
-  V(ArrayList)                                  \
   V(BigInt)                                     \
   V(BigIntBase)                                 \
   V(BigIntWrapper)                              \
-  V(ObjectBoilerplateDescription)               \
   V(Boolean)                                    \
   V(BooleanWrapper)                             \
-  V(ByteArray)                                  \
   V(ExternalPointerArray)                       \
   V(BytecodeArray)                              \
   V(CallHandlerInfo)                            \
@@ -100,7 +103,6 @@ class ZoneForwardList;
   V(Constructor)                                \
   V(Context)                                    \
   V(CoverageInfo)                               \
-  V(ClosureFeedbackCellArray)                   \
   V(DataHandler)                                \
   V(DeoptimizationData)                         \
   V(DependentCode)                              \
@@ -114,13 +116,10 @@ class ZoneForwardList;
   V(FeedbackMetadata)                           \
   V(FeedbackVector)                             \
   V(Filler)                                     \
-  V(FixedArray)                                 \
   V(FixedArrayBase)                             \
   V(FixedArrayExact)                            \
-  V(FixedDoubleArray)                           \
   V(Foreign)                                    \
   V(FreeSpace)                                  \
-  V(Function)                                   \
   V(GcSafeCode)                                 \
   V(GlobalDictionary)                           \
   V(HandlerTable)                               \
@@ -224,9 +223,7 @@ class ZoneForwardList;
   V(PromiseReactionJobTask)                     \
   V(PropertyArray)                              \
   V(PropertyCell)                               \
-  V(RegExpMatchInfo)                            \
   V(ScopeInfo)                                  \
-  V(ScriptContextTable)                         \
   V(ScriptWrapper)                              \
   V(SeqOneByteString)                           \
   V(SeqString)                                  \
@@ -297,7 +294,8 @@ class ZoneForwardList;
   V(WeakFixedArray)                             \
   V(WeakArrayList)                              \
   V(WeakCell)                                   \
-  TORQUE_DEFINED_CLASS_LIST(V)
+  TORQUE_DEFINED_CLASS_LIST(V)                  \
+  HEAP_OBJECT_LIST1(V)
 
 #ifdef V8_INTL_SUPPORT
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST(V) \
@@ -393,6 +391,17 @@ class ZoneForwardList;
   V(TheHole, the_hole_value, TheHoleValue)                             \
   V(PropertyCellHole, property_cell_hole_value, PropertyCellHoleValue) \
   V(HashTableHole, hash_table_hole_value, HashTableHoleValue)
+
+#define OBJECT_TYPE_LIST(V) \
+  V(Primitive)              \
+  V(Number)                 \
+  V(Numeric)
+
+// These forward-declarations expose heap object types to most of our codebase.
+#define DEF_FWD_DECLARATION(Type) class Type;
+HEAP_OBJECT_ORDINARY_TYPE_LIST(DEF_FWD_DECLARATION)
+HEAP_OBJECT_SPECIALIZED_TYPE_LIST(DEF_FWD_DECLARATION)
+#undef DEF_FWD_DECLARATION
 
 }  // namespace internal
 }  // namespace v8
