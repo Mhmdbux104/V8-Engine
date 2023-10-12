@@ -16,6 +16,52 @@
       "message": "Cool!",
       "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d926804e_7f5c5ec9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-12T10:16:05Z",
+      "side": 1,
+      "message": "For me, this comment and the definition text below contradict each other.\n\nOn the one hand this says that if dchecks are enabled we are going to bail out with a dcheck when this flag is enabled. On the other hand this says that this flag can be used to disable dchecks.",
+      "range": {
+        "startLine": 2364,
+        "startChar": 29,
+        "endLine": 2365,
+        "endChar": 14
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d18ccd9_84adf214",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-12T10:16:05Z",
+      "side": 1,
+      "message": "So, hole fuzzing should not have precedence here? I.e. if we pass now --hole-fuzzing and --hard-abort, the latter overwrites this state.",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 4
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
