@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65773072_f7fb5859",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-12T13:10:45Z",
+      "side": 1,
+      "message": "Should Runtime_LeakHole not simply be neutralized when the --hole-fuzzing flag is not passed?\n\nI\u0027d imagine a world where we can arbitrarily pass --hole-fuzzing and use the %LeakHole builtin. There should not be a negative effect when the builtin is used, but the flag is not passed (e.g. when a minimization removed it or some other situation).\n\nI\u0027d suggest checking the --hole-fuzzing flag in the builtin, and return undefined if the flag is not active.",
+      "parentUuid": "1d2c47cd_bfeff5d4",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d18ccd9_84adf214",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "There is a negative flag implication so we should not be able to pass both flags to v8. In any case, do you have a preference as to what should happen if one could pass both flags to v8?",
       "parentUuid": "2d18ccd9_84adf214",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 4
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fddfb4_65c76fa5",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-12T13:10:45Z",
+      "side": 1,
+      "message": "When fuzzing we pass the --fuzzing flag, which turns of most of the flag contradiction checking. We\u0027d probably just bail out then.\n\nBut reading about the importance of the expected behavior when --hole-fuzzing is on, I\u0027d expect it to have precedence and i.e. having an \"else if\" here.",
+      "parentUuid": "50a92440_8f6eb7f0",
       "range": {
         "startLine": 245,
         "startChar": 2,
