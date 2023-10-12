@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2312850_61f7e714",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3758,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-12T10:01:59Z",
+      "side": 1,
+      "message": "yeah maybe (also separate work)",
+      "parentUuid": "ae803ab9_9de6b756",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a357a14_c5b05cc9",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2023-10-12T07:33:43Z",
       "side": 1,
       "message": "I\u0027m curious whether we can call `Builitn::kKeyedStoreIC_Megamorphic` in this case...",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15983c8_49fc5b35",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-12T10:01:59Z",
+      "side": 1,
+      "message": "not necessarily, this could be another kind of store (e.g. `kStoreInLiteral`)",
+      "parentUuid": "4a357a14_c5b05cc9",
       "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
