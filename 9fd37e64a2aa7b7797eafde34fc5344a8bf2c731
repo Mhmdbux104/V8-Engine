@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4184b11f_faa11cf6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-12T11:48:31Z",
+      "side": 1,
+      "message": "Yes, you\u0027re correct, I will reword this and also remove the DCHECK in src/init/v8.cc as we can make this all work in debug builds as well.",
+      "parentUuid": "d926804e_7f5c5ec9",
+      "range": {
+        "startLine": 2364,
+        "startChar": 29,
+        "endLine": 2365,
+        "endChar": 14
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c8ace54_1b3633f2",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2c47cd_bfeff5d4",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-12T11:48:31Z",
+      "side": 1,
+      "message": "Hm yeah good point, I like this discussion! :) \nSo normally we don\u0027t have access to the flags in all places where we use DCHECKs but with g_abort_mode we can also signal DCHECKs to be just No-ops, which is what we want. This is important because otherwise our fuzzer would not make a lot of progress when we give them the %LeakHole builtin as they would trip a lot of them. And we want to simulate a release build with a leaked hole. So only CHECKs should exit. So I think we can also make this work in debug builds!",
+      "parentUuid": "0c8ace54_1b3633f2",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d18ccd9_84adf214",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-12T10:16:05Z",
       "side": 1,
       "message": "So, hole fuzzing should not have precedence here? I.e. if we pass now --hole-fuzzing and --hard-abort, the latter overwrites this state.",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 4
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a92440_8f6eb7f0",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-12T11:48:31Z",
+      "side": 1,
+      "message": "There is a negative flag implication so we should not be able to pass both flags to v8. In any case, do you have a preference as to what should happen if one could pass both flags to v8?",
+      "parentUuid": "2d18ccd9_84adf214",
       "range": {
         "startLine": 245,
         "startChar": 2,
