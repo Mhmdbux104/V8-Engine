@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c8ace54_1b3633f2",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-12T10:19:09Z",
+      "side": 1,
+      "message": "Also regarding this bail-out: I wonder what is the least invasive method to enable this in as many places as possible. E.g. on several Clusterfuzz fuzzers we have the option to pass flags via trial. It\u0027d be great that when the --hole-fuzzing flag is passed, we just get clean and working hole fuzzing. And usual fuzzing otherwise.\n\nIdeally that\u0027d be independent of any other conditions, like which build type we\u0027re having. If we need to make sure to only pass the flag if the build is a pure release build, we\u0027d need additional logic in clusterfuzz.",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d18ccd9_84adf214",
         "filename": "src/init/v8.cc",
         "patchSetId": 5
