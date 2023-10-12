@@ -260,6 +260,26 @@ inline void MaglevAssembler::SmiToDouble(DoubleRegister result, Register smi) {
   Int32ToDouble(result, smi);
 }
 
+inline void MaglevAssembler::CompareInt32AndBranch(Register r1, int32_t value,
+                                                   Condition cond,
+                                                   BasicBlock* if_true,
+                                                   BasicBlock* if_false,
+                                                   BasicBlock* next_block) {
+  CompareInt32AndBranch(r1, value, cond, if_true->label(), Label::kFar,
+                        if_true == next_block, if_false->label(), Label::kFar,
+                        if_false == next_block);
+}
+
+inline void MaglevAssembler::CompareInt32AndBranch(Register r1, Register r2,
+                                                   Condition cond,
+                                                   BasicBlock* if_true,
+                                                   BasicBlock* if_false,
+                                                   BasicBlock* next_block) {
+  CompareInt32AndBranch(r1, r2, cond, if_true->label(), Label::kFar,
+                        if_true == next_block, if_false->label(), Label::kFar,
+                        if_false == next_block);
+}
+
 inline void MaglevAssembler::Branch(Condition condition, BasicBlock* if_true,
                                     BasicBlock* if_false,
                                     BasicBlock* next_block) {
@@ -752,6 +772,66 @@ inline void MaglevAssembler::SmiSubConstant(Register reg, int value,
                                             Label* fail,
                                             Label::Distance distance) {
   return SmiSubConstant(reg, reg, value, fail, distance);
+}
+
+inline void MaglevAssembler::JumpIfStringMap(Register map, Label* target,
+                                             Label::Distance distance,
+                                             bool invert) {
+#if V8_STATIC_ROOTS_BOOL
+  // All string maps are allocated at the start of the read only heap. Thus,
+  // non-strings must have maps with larger (compressed) addresses.
+  CompareInt32AndJumpIf(map, InstanceTypeChecker::kLastStringMap,
+                        invert ? kUnsignedGreaterThan : kUnsignedLessThanEqual,
+                        target, distance);
+#else
+#if V8_COMPRESS_POINTERS
+  DecompressTagged(map, map);
+#endif
+  static_assert(FIRST_STRING_TYPE == FIRST_TYPE);
+  CompareInstanceType(map, LAST_STRING_TYPE);
+  JumpIf(invert ? kUnsignedGreaterThan : kUnsignedLessThanEqual, target,
+         distance);
+#endif
+}
+
+inline void MaglevAssembler::JumpIfString(Register heap_object, Label* target,
+                                          Label::Distance distance) {
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.GetDefaultScratchRegister();
+  LoadCompressedMap(scratch, heap_object);
+  JumpIfStringMap(scratch, target, distance, false);
+}
+
+inline void MaglevAssembler::JumpIfNotString(Register heap_object,
+                                             Label* target,
+                                             Label::Distance distance) {
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.GetDefaultScratchRegister();
+  LoadCompressedMap(scratch, heap_object);
+  JumpIfStringMap(scratch, target, distance, true);
+}
+
+inline void MaglevAssembler::CheckJSAnyIsStringAndBranch(
+    Register heap_object, Label* if_true, Label::Distance true_distance,
+    bool fallthrough_when_true, Label* if_false, Label::Distance false_distance,
+    bool fallthrough_when_false) {
+#if V8_STATIC_ROOTS_BOOL
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.GetDefaultScratchRegister();
+  // All string maps are allocated at the start of the read only heap. Thus,
+  // non-strings must have maps with larger (compressed) addresses.
+  LoadCompressedMap(scratch, heap_object);
+  CompareInt32AndBranch(scratch, InstanceTypeChecker::kLastStringMap,
+                        kUnsignedLessThanEqual, if_true, true_distance,
+                        fallthrough_when_true, if_false, false_distance,
+                        fallthrough_when_false);
+#else
+  static_assert(FIRST_STRING_TYPE == FIRST_TYPE);
+  CompareObjectTypeAndBranch(heap_object, LAST_STRING_TYPE,
+                             kUnsignedLessThanEqual, if_true, true_distance,
+                             fallthrough_when_true, if_false, false_distance,
+                             fallthrough_when_false);
+#endif
 }
 
 inline void MaglevAssembler::StringLength(Register result, Register string) {
