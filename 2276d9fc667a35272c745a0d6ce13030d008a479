@@ -52,6 +52,24 @@
       "parentUuid": "c54bf81b_0d81fa2a",
       "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69d114a_3f21814b",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-12T11:07:49Z",
+      "side": 1,
+      "message": "Then how does this work? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ic/accessor-assembler.cc;l\u003d4276;drc\u003d87bc3c7dbf7d325e9c57a7abf22ee4390c0f24b6\n\nEither way, if this should be adding a tag then please make it add a tag (e.g. with `TaggedIndex::FromIntPtr(value).ptr()`), rather than hacking around it.",
+      "parentUuid": "a7e648cb_e5cc938a",
+      "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
