@@ -468,6 +468,11 @@ enum class RootIndex : uint16_t {
   kFirstHeapNumberRoot = kNanValue,
   kLastHeapNumberRoot = kSmiMaxValuePlusOne,
 
+  // List the string type maps using a comma expression, to get the last one.
+#define COMMA_KNAME(instance_type, size, name, Name) -0,k##Name##Map
+  kLastStringMapRoot = (0 STRING_TYPE_LIST(COMMA_KNAME)),
+#undef COMMA_KNAME
+
   // Keep this in sync with the first map allocated by
   // Heap::CreateLateReadOnlyJSReceiverMaps.
   kFirstJSReceiverMapRoot = kJSSharedArrayMap,

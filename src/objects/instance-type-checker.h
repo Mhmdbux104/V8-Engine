@@ -61,6 +61,12 @@ constexpr Tagged_t kNonJsReceiverMapLimit =
     StaticReadOnlyRootsPointerTable[static_cast<size_t>(
         RootIndex::kFirstJSReceiverMapRoot)] &
     ~0xFFF;
+// Maps for strings allocated as the first maps in r/o space. If we have a
+// receiver and need to distinguish whether it is a string or not, it suffices
+// to check whether it is less-than-equal to the following value.
+constexpr Tagged_t kStringMapLimit =
+    StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+        RootIndex::kLastStringMapRoot)];
 
 // For performance, the limit is chosen to be encodable as an Arm64
 // constant. See Assembler::IsImmAddSub in assembler-arm64.cc.
