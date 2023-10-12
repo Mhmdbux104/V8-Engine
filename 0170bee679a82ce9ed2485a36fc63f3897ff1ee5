@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55fcb380_4fd1bd10",
+        "filename": "src/objects/literal-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-12T12:25:54Z",
+      "side": 0,
+      "message": "Dead code.",
+      "revId": "0170bee679a82ce9ed2485a36fc63f3897ff1ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bd9cdd_5427cef4",
+        "filename": "src/objects/literal-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-12T12:25:54Z",
+      "side": 0,
+      "message": "Dead code.",
+      "revId": "0170bee679a82ce9ed2485a36fc63f3897ff1ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
