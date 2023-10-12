@@ -16,6 +16,24 @@
       "message": "Oli, PTAL static roots / setup-heap-internal\nDarius, PTAL turboshaft",
       "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a75b6a_70a3bcb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-12T14:57:30Z",
+      "side": 1,
+      "message": "(redness on bots is due to a couple of issues around non-pointer-compression builds, I\u0027ll fix them but they shouldn\u0027t block an initial review)",
+      "parentUuid": "2c4c9875_2fe95fda",
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
