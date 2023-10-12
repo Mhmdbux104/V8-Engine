@@ -4478,7 +4478,6 @@ void BuildGraphFromBytecode(
       tick_counter, observe_node_info);
   builder.CreateGraph();
 }
-
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

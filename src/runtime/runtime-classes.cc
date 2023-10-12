@@ -146,7 +146,7 @@ MaybeHandle<Object> GetMethodAndSetName(Isolate* isolate,
   int int_index = index.value();
 
   // Class constructor and prototype values do not require post processing.
-  if (int_index < ClassBoilerplate::kFirstDynamicArgumentIndex) {
+  if (int_index < ClassBoilerplateDescription::kFirstDynamicArgumentIndex) {
     return args.at<Object>(int_index);
   }
 
@@ -177,7 +177,7 @@ Tagged<Object> GetMethodWithSharedName(Isolate* isolate, RuntimeArguments& args,
   int int_index = Smi::ToInt(index);
 
   // Class constructor and prototype values do not require post processing.
-  if (int_index < ClassBoilerplate::kFirstDynamicArgumentIndex) {
+  if (int_index < ClassBoilerplateDescription::kFirstDynamicArgumentIndex) {
     return args[int_index];
   }
 
@@ -314,7 +314,7 @@ bool AddDescriptorsByTemplate(
     }
     DisallowGarbageCollection no_gc;
     Tagged<Name> name = descriptors_template->GetKey(i);
-    // TODO(v8:5799): consider adding a ClassBoilerplate flag
+    // TODO(v8:5799): consider adding a ClassBoilerplateDescription flag
     // "has_interesting_properties".
     if (name->IsInteresting(isolate)) {
       map->set_may_have_interesting_properties(true);
@@ -413,8 +413,8 @@ bool AddDescriptorsByTemplate(
   Handle<NumberDictionary> elements_dictionary =
       ShallowCopyDictionaryTemplate(isolate, elements_dictionary_template);
 
-  using ValueKind = ClassBoilerplate::ValueKind;
-  using ComputedEntryFlags = ClassBoilerplate::ComputedEntryFlags;
+  using ValueKind = ClassBoilerplateDescription::ValueKind;
+  using ComputedEntryFlags = ClassBoilerplateDescription::ComputedEntryFlags;
 
   // Merge computed properties with properties and elements dictionary
   // templates.
@@ -431,12 +431,12 @@ bool AddDescriptorsByTemplate(
     uint32_t element;
     Handle<Name> name = Handle<Name>::cast(key);
     if (name->AsArrayIndex(&element)) {
-      ClassBoilerplate::AddToElementsTemplate(
+      ClassBoilerplateDescription::AddToElementsTemplate(
           isolate, elements_dictionary, element, key_index, value_kind, value);
 
     } else {
       name = isolate->factory()->InternalizeName(name);
-      ClassBoilerplate::AddToPropertiesTemplate(
+      ClassBoilerplateDescription::AddToPropertiesTemplate(
           isolate, properties_dictionary, name, key_index, value_kind, value);
       if (name->IsInteresting(isolate)) {
         // TODO(pthier): Add flags to swiss dictionaries.
@@ -482,12 +482,11 @@ Handle<JSObject> CreateClassPrototype(Isolate* isolate) {
   return isolate->factory()->NewJSObjectFromMap(map);
 }
 
-bool InitClassPrototype(Isolate* isolate,
-                        Handle<ClassBoilerplate> class_boilerplate,
-                        Handle<JSObject> prototype,
-                        Handle<HeapObject> prototype_parent,
-                        Handle<JSFunction> constructor,
-                        RuntimeArguments& args) {
+bool InitClassPrototype(
+    Isolate* isolate,
+    Handle<ClassBoilerplateDescription> class_boilerplate_description,
+    Handle<JSObject> prototype, Handle<HeapObject> prototype_parent,
+    Handle<JSFunction> constructor, RuntimeArguments& args) {
   Handle<Map> map(prototype->map(), isolate);
   map = Map::CopyDropDescriptors(isolate, map);
   map->set_is_prototype_map(true);
@@ -495,13 +494,14 @@ bool InitClassPrototype(Isolate* isolate,
   constructor->set_prototype_or_initial_map(*prototype, kReleaseStore);
   map->SetConstructor(*constructor);
   Handle<FixedArray> computed_properties(
-      class_boilerplate->instance_computed_properties(), isolate);
+      class_boilerplate_description->instance_computed_properties(), isolate);
   Handle<NumberDictionary> elements_dictionary_template(
-      NumberDictionary::cast(class_boilerplate->instance_elements_template()),
+      NumberDictionary::cast(
+          class_boilerplate_description->instance_elements_template()),
       isolate);
 
   Handle<Object> properties_template(
-      class_boilerplate->instance_properties_template(), isolate);
+      class_boilerplate_description->instance_properties_template(), isolate);
 
   if (IsDescriptorArray(*properties_template)) {
     Handle<DescriptorArray> descriptors_template =
@@ -535,11 +535,11 @@ bool InitClassPrototype(Isolate* isolate,
   }
 }
 
-bool InitClassConstructor(Isolate* isolate,
-                          Handle<ClassBoilerplate> class_boilerplate,
-                          Handle<HeapObject> constructor_parent,
-                          Handle<JSFunction> constructor,
-                          RuntimeArguments& args) {
+bool InitClassConstructor(
+    Isolate* isolate,
+    Handle<ClassBoilerplateDescription> class_boilerplate_description,
+    Handle<HeapObject> constructor_parent, Handle<JSFunction> constructor,
+    RuntimeArguments& args) {
   Handle<Map> map(constructor->map(), isolate);
   map = Map::CopyDropDescriptors(isolate, map);
   DCHECK(map->is_prototype_map());
@@ -553,13 +553,14 @@ bool InitClassConstructor(Isolate* isolate,
   }
 
   Handle<NumberDictionary> elements_dictionary_template(
-      NumberDictionary::cast(class_boilerplate->static_elements_template()),
+      NumberDictionary::cast(
+          class_boilerplate_description->static_elements_template()),
       isolate);
   Handle<FixedArray> computed_properties(
-      class_boilerplate->static_computed_properties(), isolate);
+      class_boilerplate_description->static_computed_properties(), isolate);
 
   Handle<Object> properties_template(
-      class_boilerplate->static_properties_template(), isolate);
+      class_boilerplate_description->static_properties_template(), isolate);
 
   if (IsDescriptorArray(*properties_template)) {
     Handle<DescriptorArray> descriptors_template =
@@ -593,11 +594,11 @@ bool InitClassConstructor(Isolate* isolate,
   }
 }
 
-MaybeHandle<Object> DefineClass(Isolate* isolate,
-                                Handle<ClassBoilerplate> class_boilerplate,
-                                Handle<Object> super_class,
-                                Handle<JSFunction> constructor,
-                                RuntimeArguments& args) {
+MaybeHandle<Object> DefineClass(
+    Isolate* isolate,
+    Handle<ClassBoilerplateDescription> class_boilerplate_description,
+    Handle<Object> super_class, Handle<JSFunction> constructor,
+    RuntimeArguments& args) {
   Handle<Object> prototype_parent;
   Handle<HeapObject> constructor_parent;
 
@@ -624,7 +625,7 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
       }
       // Create new handle to avoid |constructor_parent| corruption because of
       // |super_class| handle value overwriting via storing to
-      // args[ClassBoilerplate::kPrototypeArgumentIndex] below.
+      // args[ClassBoilerplateDescription::kPrototypeArgumentIndex] below.
       constructor_parent = handle(HeapObject::cast(*super_class), isolate);
     } else {
       THROW_NEW_ERROR(isolate,
@@ -635,17 +636,19 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
   }
 
   Handle<JSObject> prototype = CreateClassPrototype(isolate);
-  DCHECK_EQ(*constructor, args[ClassBoilerplate::kConstructorArgumentIndex]);
-  // Temporarily change ClassBoilerplate::kPrototypeArgumentIndex for the
-  // subsequent calls, but use a scope to make sure to change it back before
+  DCHECK_EQ(*constructor,
+            args[ClassBoilerplateDescription::kConstructorArgumentIndex]);
+  // Temporarily change ClassBoilerplateDescription::kPrototypeArgumentIndex for
+  // the subsequent calls, but use a scope to make sure to change it back before
   // returning, to not corrupt the caller's argument frame (in particular, for
   // the interpreter, to not clobber the register frame).
   RuntimeArguments::ChangeValueScope set_prototype_value_scope(
-      isolate, &args, ClassBoilerplate::kPrototypeArgumentIndex, *prototype);
+      isolate, &args, ClassBoilerplateDescription::kPrototypeArgumentIndex,
+      *prototype);
 
-  if (!InitClassConstructor(isolate, class_boilerplate, constructor_parent,
-                            constructor, args) ||
-      !InitClassPrototype(isolate, class_boilerplate, prototype,
+  if (!InitClassConstructor(isolate, class_boilerplate_description,
+                            constructor_parent, constructor, args) ||
+      !InitClassPrototype(isolate, class_boilerplate_description, prototype,
                           Handle<HeapObject>::cast(prototype_parent),
                           constructor, args)) {
     DCHECK(isolate->has_pending_exception());
@@ -670,15 +673,17 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
   HandleScope scope(isolate);
-  DCHECK_LE(ClassBoilerplate::kFirstDynamicArgumentIndex, args.length());
-  Handle<ClassBoilerplate> class_boilerplate = args.at<ClassBoilerplate>(0);
+  DCHECK_LE(ClassBoilerplateDescription::kFirstDynamicArgumentIndex,
+            args.length());
+  Handle<ClassBoilerplateDescription> class_boilerplate_description =
+      args.at<ClassBoilerplateDescription>(0);
   Handle<JSFunction> constructor = args.at<JSFunction>(1);
   Handle<Object> super_class = args.at(2);
-  DCHECK_EQ(class_boilerplate->arguments_count(), args.length());
+  DCHECK_EQ(class_boilerplate_description->arguments_count(), args.length());
 
   RETURN_RESULT_OR_FAILURE(
-      isolate,
-      DefineClass(isolate, class_boilerplate, super_class, constructor, args));
+      isolate, DefineClass(isolate, class_boilerplate_description, super_class,
+                           constructor, args));
 }
 
 namespace {

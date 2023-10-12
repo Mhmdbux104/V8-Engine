@@ -1437,9 +1437,11 @@ void BytecodeGenerator::AllocateDeferredConstants(IsolateT* isolate,
   // Build class literal boilerplates.
   for (std::pair<ClassLiteral*, size_t> literal : class_literals_) {
     ClassLiteral* class_literal = literal.first;
-    Handle<ClassBoilerplate> class_boilerplate =
-        ClassBoilerplate::BuildClassBoilerplate(isolate, class_literal);
-    builder()->SetDeferredConstantPoolEntry(literal.second, class_boilerplate);
+    Handle<ClassBoilerplateDescription> class_boilerplate_description =
+        ClassBoilerplateDescription::New(isolate, class_literal,
+                                         AllocationType::kOld);
+    builder()->SetDeferredConstantPoolEntry(literal.second,
+                                            class_boilerplate_description);
   }
 
   // Build template literals.
@@ -2773,9 +2775,10 @@ void BytecodeGenerator::AddToEagerLiteralsIfEager(FunctionLiteral* literal) {
 }
 
 void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
-  size_t class_boilerplate_entry =
+  size_t class_boilerplate_description_entry =
       builder()->AllocateDeferredConstantPoolEntry();
-  class_literals_.push_back(std::make_pair(expr, class_boilerplate_entry));
+  class_literals_.push_back(
+      std::make_pair(expr, class_boilerplate_description_entry));
 
   VisitDeclarations(expr->scope()->declarations());
   Register class_constructor = register_allocator()->NewRegister();
@@ -2852,11 +2855,12 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     RegisterAllocationScope register_scope(this);
     RegisterList args = register_allocator()->NewGrowableRegisterList();
 
-    Register class_boilerplate = register_allocator()->GrowRegisterList(&args);
+    Register class_boilerplate_description =
+        register_allocator()->GrowRegisterList(&args);
     Register class_constructor_in_args =
         register_allocator()->GrowRegisterList(&args);
     Register super_class = register_allocator()->GrowRegisterList(&args);
-    DCHECK_EQ(ClassBoilerplate::kFirstDynamicArgumentIndex,
+    DCHECK_EQ(ClassBoilerplateDescription::kFirstDynamicArgumentIndex,
               args.register_count());
 
     VisitForAccumulatorValueOrTheHole(expr->extends());
@@ -2866,8 +2870,8 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     builder()
         ->StoreAccumulatorInRegister(class_constructor)
         .MoveRegister(class_constructor, class_constructor_in_args)
-        .LoadConstantPoolEntry(class_boilerplate_entry)
-        .StoreAccumulatorInRegister(class_boilerplate);
+        .LoadConstantPoolEntry(class_boilerplate_description_entry)
+        .StoreAccumulatorInRegister(class_boilerplate_description);
 
     // Create computed names and method values nodes to store into the literal.
     for (int i = 0; i < expr->public_members()->length(); i++) {
