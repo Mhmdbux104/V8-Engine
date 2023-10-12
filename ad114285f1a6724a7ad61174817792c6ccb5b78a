@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b725ca47_5ff939a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-12T07:54:40Z",
+      "side": 1,
+      "message": "Done! PTAL again. Note I\u0027ll rebase this once the predecessor lands.\n\nDominik, again please heap 😊",
+      "revId": "ad114285f1a6724a7ad61174817792c6ccb5b78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882386d7_03cef38f",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-10-11T12:23:07Z",
       "side": 1,
       "message": "I think it\u0027s worth renaming this to `boilerplate_properties_count` in this or in a follow-up CL. Having size/capacity/SizeFor/AllocatedSize becomes really confusing.",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "ad114285f1a6724a7ad61174817792c6ccb5b78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a102fc2c_ada70af9",
+        "filename": "src/objects/literal-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-12T07:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882386d7_03cef38f",
       "range": {
         "startLine": 69,
         "startChar": 13,
