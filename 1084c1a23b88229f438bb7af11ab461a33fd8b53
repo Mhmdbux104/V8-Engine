@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374843ba_0ea38911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T07:33:43Z",
+      "side": 1,
+      "message": "PTAL. Thank you!",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae803ab9_9de6b756",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3758,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T07:33:43Z",
+      "side": 1,
+      "message": "...and add a new builtin for megamorphic named store (which try probe stub cache first and tail call `Runtime::kStoreIC_Miss` if miss).",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a357a14_c5b05cc9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T07:33:43Z",
+      "side": 1,
+      "message": "I\u0027m curious whether we can call `Builitn::kKeyedStoreIC_Megamorphic` in this case...",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
