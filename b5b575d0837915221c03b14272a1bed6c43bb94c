@@ -34,6 +34,52 @@
       "parentUuid": "2c4c9875_2fe95fda",
       "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4841f1d2_233486b5",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-12T15:51:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this. According to the UNLIKELY annotation in the original code, most of the time we shouldn\u0027t have a Smi here, but still we do 2 Smi checks instead of the 1 before.",
+      "range": {
+        "startLine": 1289,
+        "startChar": 10,
+        "endLine": 1290,
+        "endChar": 51
+      },
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ad8f72_7e778090",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-12T15:51:09Z",
+      "side": 1,
+      "message": "Might be worth omitting since this is the default. (kFar is also the default btw)\n(also, a `enum Invert { kYes, kNo }` might be nice instead of a boolean, but this might be overkill)",
+      "range": {
+        "startLine": 2531,
+        "startChar": 57,
+        "endLine": 2531,
+        "endChar": 62
+      },
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
