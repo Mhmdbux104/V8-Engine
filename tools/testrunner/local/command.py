@@ -121,13 +121,13 @@ class BaseCommand(object):
 
     self._result_overrides(process)
     return output.Output(
-      process.returncode,
-      timeout_occured[0],
-      stdout.decode('utf-8', 'replace'),
-      stderr.decode('utf-8', 'replace'),
-      process.pid,
-      start_time,
-      end_time,
+        process.returncode,
+        timeout_occured[0],
+        stdout.decode('utf-8', 'replace'),
+        stderr.decode('utf-8', 'replace'),
+        process.pid,
+        start_time,
+        end_time,
     )
 
   def _start_process(self):
