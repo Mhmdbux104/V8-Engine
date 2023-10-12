@@ -5970,17 +5970,6 @@ void InstructionSelectorT<Adapter>::VisitI32x8UConvertF32x8(node_t node) {
   Emit(kX64I32x8UConvertF32x8, g.DefineSameAsFirst(node),
        g.UseRegister(this->input_at(node, 0)), arraysize(temps), temps);
 }
-#endif
-
-template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitInt32AbsWithOverflow(node_t node) {
-  UNREACHABLE();
-}
-
-template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitInt64AbsWithOverflow(node_t node) {
-  UNREACHABLE();
-}
 
 template <>
 void InstructionSelectorT<TurboshaftAdapter>::VisitExtractF128(node_t node) {
@@ -5993,6 +5982,30 @@ void InstructionSelectorT<TurbofanAdapter>::VisitExtractF128(node_t node) {
   int32_t lane = OpParameter<int32_t>(node->op());
   Emit(kX64ExtractF128, g.DefineAsRegister(node),
        g.UseRegister(node->InputAt(0)), g.UseImmediate(lane));
+}
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitPermute128(node_t node) {
+  if constexpr (Adapter::IsTurboshaft) {
+    UNIMPLEMENTED();
+  } else {
+    X64OperandGeneratorT<Adapter> g(this);
+    int32_t control = OpParameter<int32_t>(node->op());
+    Emit(kX64Perm2F128, g.DefineAsRegister(node),
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+         g.UseImmediate(control));
+  }
+}
+#endif
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitInt32AbsWithOverflow(node_t node) {
+  UNREACHABLE();
+}
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitInt64AbsWithOverflow(node_t node) {
+  UNREACHABLE();
 }
 
 #if V8_ENABLE_WEBASSEMBLY

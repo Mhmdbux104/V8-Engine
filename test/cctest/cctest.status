@@ -1131,6 +1131,9 @@
   'test-run-wasm-simd/S128Load32x2S': [FAIL],
   'test-run-wasm-simd/S128Load32x2U': [FAIL],
   'test-run-wasm-simd/RunWasmTurbofan_ExtractF128': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_SimdLoadIntersectRevec1': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_SimdLoadIntersectRevec2': [FAIL],
+  'test-run-wasm-simd/RunWasmTurbofan_SimdLoadIntersectRevec3': [FAIL],
 }],  # variant == turboshaft
 
 ##############################################################################

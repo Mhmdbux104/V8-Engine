@@ -162,14 +162,12 @@ bool IsSupportedLoad(const Node* node) {
   return false;
 }
 
-#ifdef DEBUG
 bool IsSupportedLoad(const ZoneVector<Node*>& node_group) {
   for (auto node : node_group) {
     if (!IsSupportedLoad(node)) return false;
   }
   return true;
 }
-#endif
 
 int64_t GetConstantValue(const Node* node) {
   int64_t value = -1;
@@ -448,6 +446,37 @@ PackNode* SLPTree::NewPackNode(const ZoneVector<Node*>& node_group) {
   return pnode;
 }
 
+IntersectPackNode* SLPTree::NewIntersectPackNode(
+    const ZoneVector<Node*>& node_group, const std::vector<size_t>& indices) {
+  TRACE("IntersectPackNode %s(#%d:, #%d)\n", node_group[0]->op()->mnemonic(),
+        node_group[0]->id(), node_group[1]->id());
+  IntersectPackNode* intersect_pnode =
+      zone_->New<IntersectPackNode>(zone_, node_group);
+
+  for (auto ind : indices) {
+    intersect_pnode->SetOverlap(ind);
+  }
+
+  for (size_t i = 0; i < node_group.size(); i++) {
+    if (intersect_pnode->IsOverlapped(i)) {
+      TRACE("Add node %s(#%d) to intersect packnode map\n",
+            node_group[i]->op()->mnemonic(), node_group[i]->id());
+      auto it = node_to_intersect_packnodes_.find(node_group[i]);
+      if (it == node_to_intersect_packnodes_.end()) {
+        bool result;
+        std::tie(it, result) = node_to_intersect_packnodes_.emplace(
+            node_group[i], ZoneVector<IntersectPackNode*>(0, zone_));
+        if (!result) return nullptr;
+      }
+      it->second.push_back(intersect_pnode);
+    } else {
+      node_to_packnode_[node_group[i]] = intersect_pnode;
+    }
+  }
+
+  return intersect_pnode;
+}
+
 PackNode* SLPTree::NewPackNodeAndRecurs(const ZoneVector<Node*>& node_group,
                                         int start_index, int count,
                                         unsigned recursion_depth) {
@@ -474,6 +503,14 @@ PackNode* SLPTree::GetPackNode(Node* node) {
   auto I = node_to_packnode_.find(node);
   if (I != node_to_packnode_.end()) {
     return I->second;
+  }
+  return nullptr;
+}
+
+ZoneVector<IntersectPackNode*>* SLPTree::GetIntersectPackNodes(Node* node) {
+  auto I = node_to_intersect_packnodes_.find(node);
+  if (I != node_to_intersect_packnodes_.end()) {
+    return &(I->second);
   }
   return nullptr;
 }
@@ -549,19 +586,21 @@ void SLPTree::TryReduceLoadChain(const ZoneVector<Node*>& loads) {
   }
 }
 
-bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
+bool SLPTree::IsSideEffectFree(const ZoneVector<Node*>& node_group) {
   DCHECK(IsSupportedLoad(node_group));
   DCHECK_EQ(node_group.size(), 2);
-  TRACE("Enter IsSideEffectFreeLoad (%d %s, %d %s)\n", node_group[0]->id(),
+  TRACE("Enter IsSideEffectFree (%d %s, %d %s)\n", node_group[0]->id(),
         node_group[0]->op()->mnemonic(), node_group[1]->id(),
         node_group[1]->op()->mnemonic());
 
-  TryReduceLoadChain(node_group);
-  // We only allows Loads that are connected by effect edges.
-  if (node_group[0] != node_group[1] &&
-      NodeProperties::GetEffectInput(node_group[0]) != node_group[1] &&
-      NodeProperties::GetEffectInput(node_group[1]) != node_group[0])
-    return false;
+  if (IsSupportedLoad(node_group)) {
+    TryReduceLoadChain(node_group);
+    // We only allows Loads that are connected by effect edges.
+    if (node_group[0] != node_group[1] &&
+        NodeProperties::GetEffectInput(node_group[0]) != node_group[1] &&
+        NodeProperties::GetEffectInput(node_group[1]) != node_group[0])
+      return false;
+  }
 
   std::stack<Node*> to_visit;
   std::unordered_set<Node*> visited;
@@ -570,8 +609,9 @@ bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
     Node* load = node_group[i];
     for (int j = 0; j < NodeProperties::FirstControlIndex(load); ++j) {
       Node* input = load->InputAt(j);
-      if (std::find(node_group.begin(), node_group.end(), input) ==
-          node_group.end()) {
+      if (!IsSupportedLoad(load) ||
+          std::find(node_group.begin(), node_group.end(), input) ==
+              node_group.end()) {
         to_visit.push(input);
       }
     }
@@ -583,7 +623,7 @@ bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
   while (!to_visit.empty()) {
     Node* input = to_visit.top();
     to_visit.pop();
-    TRACE("IsSideEffectFreeLoad visit (%d %s)\n", input->id(),
+    TRACE("IsSideEffectFree visit (%d %s)\n", input->id(),
           input->op()->mnemonic());
     if (visited.find(input) == visited.end()) {
       visited.insert(input);
@@ -646,20 +686,47 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
          MaybePackSignExtensionOp(node_group));
 
   // Check if this is a duplicate of another entry.
-  for (Node* node : node_group) {
-    if (PackNode* p = GetPackNode(node)) {
-      if (!p->IsSame(node_group)) {
-        // TODO(jiepan): Gathering due to partial overlap
-        TRACE("Failed due to partial overlap at #%d,%s!\n", node->id(),
-              node->op()->mnemonic());
-        return nullptr;
-      }
-
+  std::vector<size_t> overlap_indices;
+  // For revisited node_group, we only need to match from node0.
+  if (PackNode* p = GetPackNode(node0)) {
+    if (p->IsSame(node_group)) {
+      TRACE("Perfect diamond merge at #%d,%s\n", node0->id(),
+            node0->op()->mnemonic());
       PopStack();
-      TRACE("Perfect diamond merge at #%d,%s\n", node->id(),
-            node->op()->mnemonic());
       return p;
     }
+
+    if (auto intersect_packnodes = GetIntersectPackNodes(node0)) {
+      for (auto intersect_p : *intersect_packnodes) {
+        if (intersect_p->IsSame(node_group)) {
+          TRACE("Perfect diamond merge at intersect pack node #%d,%s, #%d\n",
+                node0->id(), node0->op()->mnemonic(), node1->id());
+          PopStack();
+          return intersect_p;
+        }
+      }
+    }
+    TRACE("Partial overlap at #%d,%s!\n", node0->id(), node0->op()->mnemonic());
+    overlap_indices.push_back(0);
+  }
+
+  for (size_t i = 1; i < node_group.size(); i++) {
+    Node* node = node_group[i];
+    if (GetPackNode(node) || GetIntersectPackNodes(node)) {
+      overlap_indices.push_back(i);
+      TRACE("Partial overlap at #%d,%s!\n", node->id(), node->op()->mnemonic());
+    }
+  }
+
+  if (!overlap_indices.empty()) {
+    if (!IsSideEffectFree(node_group)) {
+      TRACE("Failed due to dependency check\n");
+      return nullptr;
+    }
+    TRACE("Create IntersectPackNode due to partial overlap!\n");
+    IntersectPackNode* p = NewIntersectPackNode(node_group, overlap_indices);
+    PopStack();
+    return p;
   }
 
   if (node0->opcode() == IrOpcode::kS128Zero) {
@@ -707,7 +774,7 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
         return nullptr;
       }
 
-      if (!IsSideEffectFreeLoad(node_group)) {
+      if (!IsSideEffectFree(node_group)) {
         TRACE("Failed due to dependency check\n");
         PopStack();
         return nullptr;
@@ -854,10 +921,11 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
 void SLPTree::DeleteTree() {
   ClearStack();
   node_to_packnode_.clear();
+  node_to_intersect_packnodes_.clear();
 }
 
 void SLPTree::Print(const char* info) {
-  TRACE("%s, Packed node:\n", info);
+  TRACE("%s", info);
   if (!v8_flags.trace_wasm_revectorize) {
     return;
   }
@@ -869,6 +937,7 @@ template <typename FunctionType>
 void SLPTree::ForEach(FunctionType callback) {
   std::unordered_set<PackNode const*> visited;
 
+  TRACE("Packed node:\n");
   for (auto& entry : node_to_packnode_) {
     PackNode const* pnode = entry.second;
     if (!pnode || visited.find(pnode) != visited.end()) {
@@ -877,6 +946,18 @@ void SLPTree::ForEach(FunctionType callback) {
     visited.insert(pnode);
 
     callback(pnode);
+  }
+
+  TRACE("Intersect packed nodes:\n");
+  for (auto& entry : node_to_intersect_packnodes_) {
+    ZoneVector<IntersectPackNode*>& pnodes = entry.second;
+    for (auto* pnode : pnodes) {
+      if (!pnode || visited.find(pnode) != visited.end()) {
+        continue;
+      }
+      visited.insert(pnode);
+      callback(pnode);
+    }
   }
 }
 
@@ -908,9 +989,14 @@ bool Revectorizer::DecideVectorize() {
     if (op == IrOpcode::kLoopExitValue || op == IrOpcode::kExtractF128) {
       return;
     }
-    // Splat nodes will not cause a saving as it simply extends itself.
-    if (!IsSplat(nodes)) {
+    // Splat and Intersect nodes will not induce a saving.
+    if (!IsSplat(nodes) && !pnode->IsIntersectPackNode()) {
       save++;
+    }
+    // The intersect pack needs to permute from the existing pack, which is
+    // expensive comparing to a general pack.
+    if (pnode->IsIntersectPackNode()) {
+      cost++;
     }
 
     for (size_t i = 0; i < nodes.size(); i++) {
@@ -950,7 +1036,8 @@ void Revectorizer::SetEffectInput(PackNode* pnode, int index, Node*& input) {
     Node* node128 = nodes[i];
     PackNode* effect = GetPackNode(node128->InputAt(index));
     if (effect == pnode) continue;
-    if (effect)
+    // The IntersectPackNode will not create an effect output.
+    if (effect && !effect->IsIntersectPackNode())
       pnode->SetOperand(index, effect);
     else
       input = node128->InputAt(index);
@@ -970,6 +1057,13 @@ void Revectorizer::SetMemoryOpInputs(base::SmallVector<Node*, 2>& inputs,
   inputs[effect_index + 1] = node->InputAt(effect_index + 1);
 }
 
+int GetNodeIndex(Node* node, const ZoneVector<Node*>& nodes) {
+  for (int i = 0; i < static_cast<int>(nodes.size()); i++) {
+    if (nodes[i] == node) return i;
+  }
+  return -1;
+}
+
 Node* Revectorizer::VectorizeTree(PackNode* pnode) {
   TRACE("Enter %s with PackNode\n", __func__);
 
@@ -978,6 +1072,33 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
   if (pnode->RevectorizedNode()) {
     TRACE("Diamond merged for #%d:%s\n", node0->id(), node0->op()->mnemonic());
     return pnode->RevectorizedNode();
+  }
+
+  // Permute IntersectPackNode.
+  if (auto* intersect_p = pnode->AsIntersectPackNode()) {
+    base::SmallVector<Node*, 2> inputs({node0, node1});
+    uint8_t lane_mask = 0;
+
+    for (int i = 0; i < static_cast<int>(intersect_p->Nodes().size()); i++) {
+      if (intersect_p->IsOverlapped(i)) {
+        Node* node = intersect_p->Nodes()[i];
+        PackNode* p = GetPackNode(node);
+        int j = GetNodeIndex(node, p->Nodes());
+        DCHECK_GE(j, 0);
+
+        // If p is not revectorized yet, the input will be updated when we
+        // visit the intersected PackNode later.
+        if (Node* src256 = p->RevectorizedNode()) inputs[i] = src256;
+        lane_mask |= j << i;
+      }
+    }
+
+    TRACE("Permute nodes #%d:%s, #%d:%s\n", node0->id(),
+          node0->op()->mnemonic(), node1->id(), node1->op()->mnemonic());
+    Node* new_node = graph()->NewNode(
+        mcgraph_->machine()->Permute128(lane_mask), 2, inputs.begin(), true);
+    pnode->SetRevectorizedNode(new_node);
+    return new_node;
   }
 
   int input_count = node0->InputCount();
@@ -1235,28 +1356,37 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
       Node* input_128 = nullptr;
       for (auto edge : nodes[i]->use_edges()) {
         Node* useNode = edge.from();
-        if (!GetPackNode(useNode)) {
-          if (NodeProperties::IsValueEdge(edge)) {
-            // Extract use
-            TRACE("Replace Value Edge from %d:%s, to %d:%s\n", useNode->id(),
-                  useNode->op()->mnemonic(), edge.to()->id(),
-                  edge.to()->op()->mnemonic());
+        auto use_pnode = GetPackNode(useNode);
+        // Inputs of the non-overlapped nodes in IntersectPackNode are not
+        // traversed. They need to be treated as other non-vectorized nodes.
+        if (use_pnode && !use_pnode->IsIntersectPackNode()) continue;
 
-            if (!input_128) {
-              TRACE("Create ExtractF128(%lu) node from #%d\n", i,
-                    new_node->id());
-              input_128 = graph()->NewNode(
-                  mcgraph()->machine()->ExtractF128(static_cast<int32_t>(i)),
-                  new_node);
-            }
-            edge.UpdateTo(input_128);
-          } else if (NodeProperties::IsEffectEdge(edge)) {
-            TRACE("Replace Effect Edge from %d:%s, to %d:%s\n", useNode->id(),
-                  useNode->op()->mnemonic(), edge.to()->id(),
-                  edge.to()->op()->mnemonic());
-
+        if (NodeProperties::IsValueEdge(edge)) {
+          if (useNode->opcode() == IrOpcode::kPermute128 &&
+              GetIntersectPackNodes(nodes[i])) {
+            // Refill source of permute to the revectorized node.
             edge.UpdateTo(new_node);
+            continue;
           }
+
+          // Extract use
+          TRACE("Replace Value Edge from %d:%s, to %d:%s\n", useNode->id(),
+                useNode->op()->mnemonic(), edge.to()->id(),
+                edge.to()->op()->mnemonic());
+
+          if (!input_128) {
+            TRACE("Create ExtractF128(%lu) node from #%d\n", i, new_node->id());
+            input_128 = graph()->NewNode(
+                mcgraph()->machine()->ExtractF128(static_cast<int32_t>(i)),
+                new_node);
+          }
+          edge.UpdateTo(input_128);
+        } else if (NodeProperties::IsEffectEdge(edge)) {
+          TRACE("Replace Effect Edge from %d:%s, to %d:%s\n", useNode->id(),
+                useNode->op()->mnemonic(), edge.to()->id(),
+                edge.to()->op()->mnemonic());
+
+          edge.UpdateTo(new_node);
         }
       }
       if (nodes[i]->uses().empty()) nodes[i]->Kill();
