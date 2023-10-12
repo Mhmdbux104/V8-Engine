@@ -1185,12 +1185,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Load an indirect pointer field.
   TNode<HeapObject> LoadIndirectPointerFromObject(TNode<HeapObject> object,
-                                                  int offset);
+                                                  int offset,
+                                                  IndirectPointerTag tag);
 
   // Load a field that contains either an indirect pointer (if the sandbox is
   // enabled) or a regular/tagged pointer (otherwise).
   TNode<HeapObject> LoadMaybeIndirectPointerFromObject(TNode<HeapObject> object,
-                                                       int offset);
+                                                       int offset,
+                                                       IndirectPointerTag tag);
 
   // Load the pointer to a Code's entrypoint via an indirect pointer to the
   // Code object.
@@ -1204,10 +1206,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<HeapObject> object, TNode<IntPtrT> offset);
 
 #ifdef V8_ENABLE_SANDBOX
-  // Helper function to load a CodePointerHandle from an object and compute the
-  // offset into the code pointer table from it.
+  // Helper function to compute the offset into the code pointer table from a
+  // code pointer handle.
   TNode<UintPtrT> ComputeCodePointerTableEntryOffset(
-      TNode<HeapObject> object, TNode<IntPtrT> field_offset);
+      TNode<IndirectPointerHandleT> handle);
+
+  // Retrieve the Code object referenced by the given pointer handle.
+  TNode<Code> ResolveCodePointerHandle(TNode<IndirectPointerHandleT> handle);
+  // Retrieve the heap object referenced by the given pointer handle.
+  TNode<HeapObject> ResolveIndirectPointerHandle(
+      TNode<IndirectPointerHandleT> handle, IndirectPointerTag tag);
 #endif
 
   TNode<RawPtrT> LoadForeignForeignAddressPtr(TNode<Foreign> object) {
