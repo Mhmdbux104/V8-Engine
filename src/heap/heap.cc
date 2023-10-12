@@ -3949,6 +3949,10 @@ void Heap::NotifyObjectLayoutChange(
     const Address clear_range_end = object.address() + new_size;
 
     if (incremental_marking()->IsMarking()) {
+      if (!concurrent_marking()->UnsafeTransitionOccurred()) {
+        ConcurrentMarking::PauseScope pause_marking(concurrent_marking());
+        concurrent_marking()->NotifyUnsafeTransitionOccurred();
+      }
       ExclusiveObjectLock::Lock(object);
       DCHECK_EQ(pending_layout_change_object_address, kNullAddress);
       pending_layout_change_object_address = object.address();
