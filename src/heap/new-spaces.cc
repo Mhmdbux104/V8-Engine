@@ -639,8 +639,8 @@ void SemiSpaceNewSpace::ResetParkedAllocationBuffers() {
 
 void SemiSpaceNewSpace::FreeLinearAllocationArea() {
   allocator_->AdvanceAllocationObservers();
-  allocator_->MakeLinearAllocationAreaIterable();
   UpdateInlineAllocationLimit();
+  allocator_->MakeLinearAllocationAreaIterable();
 }
 
 #ifdef VERIFY_HEAP
