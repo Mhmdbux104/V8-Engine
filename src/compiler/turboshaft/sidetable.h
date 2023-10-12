@@ -19,10 +19,14 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+#ifdef DEBUG
+bool OpIndexBelongsToTableGraph(const Graph* graph, OpIndex index);
+#endif
+
 // This sidetable is a conceptually infinite mapping from Turboshaft operation
 // indices to values. It grows automatically and default-initializes the table
 // when accessed out-of-bounds.
-template <class T, class Key = OpIndex>
+template <class T, class Key>
 class GrowingSidetable {
  public:
   static_assert(std::is_same_v<Key, OpIndex> ||
@@ -75,7 +79,7 @@ class GrowingSidetable {
 
 // A fixed-size sidetable mapping from `Key` to `T`.
 // Elements are default-initialized.
-template <class T, class Key = OpIndex>
+template <class T, class Key>
 class FixedSidetable {
  public:
   static_assert(std::is_same_v<Key, OpIndex> ||
@@ -102,6 +106,111 @@ template <typename T>
 using GrowingBlockSidetable = GrowingSidetable<T, BlockIndex>;
 template <typename T>
 using FixedBlockSidetable = FixedSidetable<T, BlockIndex>;
+
+template <class T>
+class GrowingOpIndexSidetable : public GrowingSidetable<T, OpIndex> {
+  using Base = GrowingSidetable<T, OpIndex>;
+
+ public:
+  explicit GrowingOpIndexSidetable(Zone* zone, const Graph* graph)
+      : Base(zone)
+#ifdef DEBUG
+        ,
+        graph_(graph)
+#endif
+  {
+    USE(graph);
+  }
+
+  GrowingOpIndexSidetable(size_t size, const T& initial_value, Zone* zone,
+                          const Graph* graph)
+      : Base(size, initial_value, zone)
+#ifdef DEBUG
+        ,
+        graph_(graph)
+#endif
+  {
+    USE(graph);
+  }
+
+  T& operator[](OpIndex index) {
+    DCHECK(OpIndexBelongsToTableGraph(graph_, index));
+    return Base::operator[](index);
+  }
+
+  const T& operator[](OpIndex index) const {
+    DCHECK(OpIndexBelongsToTableGraph(graph_, index));
+    return Base::operator[](index);
+  }
+
+  void Reset(const Graph* graph) {
+    USE(graph);
+#ifdef DEBUG
+    set_graph(graph);
+#endif
+    Base::Reset();
+  }
+
+#ifdef DEBUG
+  void set_graph(const Graph* graph) { graph_ = graph; }
+#endif
+
+ private:
+#ifdef DEBUG
+  const Graph* graph_;
+#endif
+};
+
+template <class T>
+class FixedOpIndexSidetable : public FixedSidetable<T, OpIndex> {
+  using Base = FixedSidetable<T, OpIndex>;
+
+ public:
+  explicit FixedOpIndexSidetable(size_t size, Zone* zone, const Graph* graph)
+      : Base(size, zone)
+#ifdef DEBUG
+        ,
+        graph_(graph)
+#endif
+  {
+  }
+  FixedOpIndexSidetable(size_t size, const T& default_value, Zone* zone,
+                        const Graph* graph)
+      : Base(size, default_value, zone)
+#ifdef DEBUG
+        ,
+        graph_(graph)
+#endif
+  {
+  }
+
+  T& operator[](OpIndex index) {
+    DCHECK(OpIndexBelongsToTableGraph(graph_, index));
+    return Base::operator[](index);
+  }
+
+  const T& operator[](OpIndex index) const {
+    DCHECK(OpIndexBelongsToTableGraph(graph_, index));
+    return Base::operator[](index);
+  }
+
+  void Reset(const Graph* graph) {
+    USE(graph);
+#ifdef DEBUG
+    set_graph(graph);
+#endif
+    Base::Reset();
+  }
+
+#ifdef DEBUG
+  void set_graph(const Graph* graph) { graph_ = graph; }
+#endif
+
+ private:
+#ifdef DEBUG
+  const Graph* graph_;
+#endif
+};
 
 }  // namespace v8::internal::compiler::turboshaft
 

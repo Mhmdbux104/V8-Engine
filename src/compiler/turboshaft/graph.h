@@ -528,9 +528,9 @@ class Graph {
         all_blocks_(graph_zone),
         block_permutation_(graph_zone),
         graph_zone_(graph_zone),
-        source_positions_(graph_zone),
-        operation_origins_(graph_zone),
-        operation_types_(graph_zone)
+        source_positions_(graph_zone, this),
+        operation_origins_(graph_zone, this),
+        operation_types_(graph_zone, this)
 #ifdef DEBUG
         ,
         block_type_refinement_(graph_zone)
@@ -543,9 +543,9 @@ class Graph {
     operations_.Reset();
     bound_blocks_.clear();
     block_permutation_.clear();
-    source_positions_.Reset();
-    operation_origins_.Reset();
-    operation_types_.Reset();
+    source_positions_.Reset(this);
+    operation_origins_.Reset(this);
+    operation_types_.Reset(this);
     next_block_ = 0;
     dominator_tree_depth_ = 0;
 #ifdef DEBUG
@@ -905,23 +905,26 @@ class Graph {
 
   bool IsValid(OpIndex i) const { return i < next_operation_index(); }
 
-  const GrowingSidetable<SourcePosition>& source_positions() const {
+  const GrowingOpIndexSidetable<SourcePosition>& source_positions() const {
     return source_positions_;
   }
-  GrowingSidetable<SourcePosition>& source_positions() {
+  GrowingOpIndexSidetable<SourcePosition>& source_positions() {
     return source_positions_;
   }
 
-  const GrowingSidetable<OpIndex>& operation_origins() const {
+  const GrowingOpIndexSidetable<OpIndex>& operation_origins() const {
     return operation_origins_;
   }
-  GrowingSidetable<OpIndex>& operation_origins() { return operation_origins_; }
+  GrowingOpIndexSidetable<OpIndex>& operation_origins() {
+    return operation_origins_;
+  }
 
   uint32_t DominatorTreeDepth() const { return dominator_tree_depth_; }
-  const GrowingSidetable<Type>& operation_types() const {
+
+  const GrowingOpIndexSidetable<Type>& operation_types() const {
     return operation_types_;
   }
-  GrowingSidetable<Type>& operation_types() { return operation_types_; }
+  GrowingOpIndexSidetable<Type>& operation_types() { return operation_types_; }
 #ifdef DEBUG
   // Store refined types per block here for --trace-turbo printing.
   // TODO(nicohartmann@): Remove this once we have a proper way to print
@@ -972,6 +975,11 @@ class Graph {
     std::swap(operation_origins_, companion.operation_origins_);
     std::swap(operation_types_, companion.operation_types_);
 #ifdef DEBUG
+    // The OpIndex SideTables are now owned by "this" and not by its companion,
+    // so we update their "graph" field.
+    source_positions_.set_graph(this);
+    operation_origins_.set_graph(this);
+    operation_types_.set_graph(this);
     std::swap(block_type_refinement_, companion.block_type_refinement_);
     // Update generation index.
     DCHECK_EQ(generation_ + 1, companion.generation_);
@@ -1019,10 +1027,10 @@ class Graph {
   ZoneVector<Block*> block_permutation_;
   size_t next_block_ = 0;
   Zone* graph_zone_;
-  GrowingSidetable<SourcePosition> source_positions_;
-  GrowingSidetable<OpIndex> operation_origins_;
+  GrowingOpIndexSidetable<SourcePosition> source_positions_;
+  GrowingOpIndexSidetable<OpIndex> operation_origins_;
   uint32_t dominator_tree_depth_ = 0;
-  GrowingSidetable<Type> operation_types_;
+  GrowingOpIndexSidetable<Type> operation_types_;
 #ifdef DEBUG
   GrowingBlockSidetable<TypeRefinements> block_type_refinement_;
 #endif
