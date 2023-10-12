@@ -94,7 +94,7 @@ enum class StoreToObjectWriteBarrier { kNone, kMap, kFull };
 class AccessCheckNeeded;
 class BigIntBase;
 class BigIntWrapper;
-class ClassBoilerplate;
+class ClassBoilerplateDescription;
 class BooleanWrapper;
 class CompilationCacheTable;
 class Constructor;
