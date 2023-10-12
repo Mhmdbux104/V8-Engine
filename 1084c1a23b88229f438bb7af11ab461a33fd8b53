@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21841553_31f742d5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3758,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T10:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2312850_61f7e714",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a357a14_c5b05cc9",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "not necessarily, this could be another kind of store (e.g. `kStoreInLiteral`)",
       "parentUuid": "4a357a14_c5b05cc9",
+      "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5579a774_8c0e81d2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T10:47:37Z",
+      "side": 1,
+      "message": "Thanks! So that means we can do it only for `AccessMode::kStore`? What I want to do is to make bytecode `SetKeyedProperty` to call `Builtin_KeyedStoreIC_Megamorphic` when the feedback slot is set megamorphic symbol.",
+      "parentUuid": "a15983c8_49fc5b35",
       "revId": "1084c1a23b88229f438bb7af11ab461a33fd8b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -34,6 +34,24 @@
       "parentUuid": "24034913_c503a215",
       "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e648cb_e5cc938a",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-12T10:47:37Z",
+      "side": 1,
+      "message": "Because `TaggedIndexConstant` doesn\u0027t add a tag to the value (https://chromium-review.googlesource.com/c/v8/v8/+/4933763/3/src/compiler/code-assembler.cc#257). Given that `FeedbackSlot::kInvalid` is -1, it will failed the `HAS_SMI_TAG` check.\n\nI think `LoadIC_NoFeedback` works because it doesn\u0027t have this node in its Turbofan IR.",
+      "parentUuid": "c54bf81b_0d81fa2a",
+      "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
