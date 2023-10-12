@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f516952_b82541a7",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-12T13:55:49Z",
+      "side": 1,
+      "message": "This should rather be `TaggedIndex::FromIntptr(value).ptr()`.\nTaggedIndex was supposed to be a 31-bit value shifted left by 1 and properly sign extended to a 64-bit value while representation of Smi values allows the upper 32-bits to be unspecified.\n\nCould you please check if CSA verification is still ok with this (add a `v8_enable_verify_csa \u003d true` gn argument).",
+      "range": {
+        "startLine": 260,
+        "startChar": 38,
+        "endLine": 260,
+        "endChar": 58
+      },
+      "revId": "619b57e9ab172cd7cd66f11b0fa56e5814f3d9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
