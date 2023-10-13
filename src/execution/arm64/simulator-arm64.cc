@@ -81,6 +81,14 @@ bool Simulator::ProbeMemory(uintptr_t address, uintptr_t access_size) {
       trap_handler::ProbeMemory(last_accessed_byte, current_pc);
   if (!landing_pad) return true;
   set_pc(landing_pad);
+  // The trap handler landing pad fakes a call from the current pc to the
+  // kTrapHandlerThrowWasmTrap builtin. The return address is current_pc + 1, as
+  // the return address has to be after the fake call. The return address is
+  // passed to the landing pad in
+  // kWasmTrapHandlerLandingPadReturnAddressRegister. This is typically set in
+  // the trap handler, for the simulator we set it here because it's easier.
+  set_reg(kWasmTrapHandlerLandingPadReturnAddressRegister.code(),
+          current_pc + 1);
   return false;
 #else
   return true;
