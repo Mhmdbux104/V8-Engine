@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6354e1d8_b4de8784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-13T12:09:50Z",
+      "side": 1,
+      "message": "PTAL -- this is basically a reland of crrev.com/c/4887269, except without the debug part (so I didn\u0027t mark it as a reland). I observed the instance type checks not getting inlined in a release build, so I figured this was worthwhile doing even without the debug stuff.",
+      "revId": "5bc7fb342861684ecc336b6d7ad547798a5e791b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
