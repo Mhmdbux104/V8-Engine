@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3424b40c_338a6c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-13T14:36:09Z",
+      "side": 1,
+      "message": "Matthias, PTAL. Heuristics will be further tuned once we also have call_ref inlining.",
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
