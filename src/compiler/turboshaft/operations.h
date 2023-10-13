@@ -3433,7 +3433,13 @@ struct CallOp : OperationT<CallOp> {
   const TSCallDescriptor* descriptor;
   OpEffects callee_effects;
 
-  OpEffects Effects() const { return callee_effects; }
+  OpEffects Effects() const {
+    // TODO(dmercadier): return `callee_effects` instead of `CanCallAnything`.
+    // (This has been temporarily changed, because we suspect that it might
+    // cause stability issues because of invalid callee effects)
+    return OpEffects().CanCallAnything();
+    // return callee_effects;
+  }
 
   // The outputs are produced by the `DidntThrow` operation.
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
