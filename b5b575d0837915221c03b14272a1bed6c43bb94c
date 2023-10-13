@@ -109,6 +109,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "168f763f_856c9abd",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-13T07:16:59Z",
+      "side": 1,
+      "message": "one pitfall here could be if we change the contents of string objects then we won\u0027t fully initialize it. no particular suggestion.",
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57ad8f72_7e778090",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 2
@@ -174,6 +191,23 @@
         "endLine": 2531,
         "endChar": 62
       },
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7427db11_bd945178",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-13T07:16:59Z",
+      "side": 1,
+      "message": "follow up idea: get rid of this and enforce using the string limit in C++ too.",
       "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

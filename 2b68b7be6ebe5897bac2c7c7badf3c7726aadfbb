@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4a61e3_672bdbd0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-13T07:16:59Z",
+      "side": 1,
+      "message": "I think you could assert this by checking that the SROR::kUndefinvedValue \u003d\u003d size_of_ro_page_header",
+      "revId": "2b68b7be6ebe5897bac2c7c7badf3c7726aadfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4557f1_312fc063",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7315,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-13T07:16:59Z",
+      "side": 1,
+      "message": "I am noticing that we have a similar 32 bit comparison in TaggedEqual, but are using pretty different instructions. Might be good to unify so there is one common pattern for the optimizer. Also, it would be nice to bottleneck these MapPtrSmallerThan checks.",
+      "revId": "2b68b7be6ebe5897bac2c7c7badf3c7726aadfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

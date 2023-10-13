@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983900b8_aa724c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-13T07:16:59Z",
+      "side": 1,
+      "message": "I love this. (except now I have to learn a new pattern for recognizing undefined in dumps...) lgtm with comments.",
+      "revId": "c0e13c549e0163e77d9b2cb26fecca8b85daf574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
