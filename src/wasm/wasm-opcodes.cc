@@ -47,6 +47,24 @@ bool IsJSCompatibleSignature(const FunctionSig* sig) {
   return true;
 }
 
+#if DEBUG
+// static
+bool WasmOpcodes::IsMemoryAccessOpcode(WasmOpcode opcode) {
+  switch (opcode) {
+#define MEM_OPCODE(name, ...) case WasmOpcode::kExpr##name:
+    FOREACH_LOAD_MEM_OPCODE(MEM_OPCODE)
+    FOREACH_STORE_MEM_OPCODE(MEM_OPCODE)
+    FOREACH_ATOMIC_OPCODE(MEM_OPCODE)
+    FOREACH_SIMD_MEM_OPCODE(MEM_OPCODE)
+    FOREACH_SIMD_MEM_1_OPERAND_OPCODE(MEM_OPCODE)
+    return true;
+    default: {
+      return false;
+    }
+  }
+}
+#endif  // DEBUG
+
 // Define constexpr arrays.
 constexpr uint8_t LoadType::kLoadSizeLog2[];
 constexpr ValueType LoadType::kValueType[];

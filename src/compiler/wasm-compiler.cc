@@ -8956,7 +8956,6 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
   if (data.node_origins) {
     data.node_origins->AddDecorator();
   }
-
   // Run the compiler pipeline to generate machine code.
   auto call_descriptor = GetWasmCallDescriptor(&zone, data.func_body.sig);
   if (mcgraph->machine()->Is32()) {
