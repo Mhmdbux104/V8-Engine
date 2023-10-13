@@ -1537,6 +1537,9 @@ DEFINE_EXPERIMENTAL_FEATURE(
 DEFINE_BOOL(trace_wasm_revectorize, false, "trace wasm revectorize")
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+DEFINE_BOOL(wasm_memory64_trap_handling, false,
+            "Use trap handling for Wasm memory-64 bounds checks")
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 DEFINE_INT(stress_sampling_allocation_profiler, 0,

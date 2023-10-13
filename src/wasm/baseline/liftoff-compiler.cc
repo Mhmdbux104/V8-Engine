@@ -3002,6 +3002,8 @@ class LiftoffCompiler {
     DCHECK(base::IsInBounds<uintptr_t>(offset, access_size,
                                        memory->max_memory_size));
 
+    wasm::BoundsCheckStrategy bounds_checks = memory->bounds_checks;
+
     // After bounds checking, we know that the index must be ptrsize, hence only
     // look at the lower word on 32-bit systems (the high word is bounds-checked
     // further down).
@@ -3009,14 +3011,43 @@ class LiftoffCompiler {
         kNeedI64RegPair && index.is_gp_pair() ? index.low_gp() : index.gp();
 
     // Without bounds checks (testing only), just return the ptrsize index.
-    if (V8_UNLIKELY(memory->bounds_checks == kNoBoundsChecks)) {
+    if (V8_UNLIKELY(bounds_checks == kNoBoundsChecks)) {
       return index_ptrsize;
     }
 
+    // For wasm64, if offset is beyond the max wasm64 memory size, do explicit
+    // bounds checking.
+    // Could we just jump to the OOB trap?
+    if (memory->is_memory64 &&
+        (!v8_flags.wasm_memory64_trap_handling ||
+         offset >= wasm::kV8MaxWasmMemory64Pages * wasm::kWasmPageSize - 16)) {
+      bounds_checks = wasm::kExplicitBoundsChecks;
+    }
+
     // Early return for trap handler.
-    DCHECK_IMPLIES(memory->is_memory64,
-                   memory->bounds_checks == kExplicitBoundsChecks);
-    if (!force_check && memory->bounds_checks == kTrapHandler) {
+    DCHECK_IMPLIES(memory->is_memory64 && !v8_flags.wasm_memory64_trap_handling,
+                   bounds_checks == kExplicitBoundsChecks);
+    if (!force_check && bounds_checks == kTrapHandler) {
+      if (memory->is_memory64) {
+        // Set {pc} of the OOL code to {0} to avoid generation of protected
+        // instruction information (see {GenerateOutOfLineCode}.
+        Label* trap_label =
+            AddOutOfLineTrap(decoder, Builtin::kThrowWasmTrapMemOutOfBounds, 0);
+
+        pinned.set(index_ptrsize);
+        LiftoffRegister reg = __ GetUnusedRegister(reg_class_for(kI64), pinned);
+        FREEZE_STATE(trapping);
+        __ LoadConstant(reg, WasmValue(wasm::kV8MaxWasmMemory64Pages *
+                                       wasm::kWasmPageSize));
+        __ emit_cond_jump(kUnsignedGreaterThanEqual, trap_label, kIntPtrKind,
+                          index_ptrsize, reg.gp(), trapping);
+        // This would be faster:
+        // static const int kV8MaxWasmMemory64Shift = 34;  // 32 GB.
+        //__ movq(reg.gp(), index_ptrsize);
+        //__ shrq(reg.gp(), Immediate(kV8MaxWasmMemory64Shift));
+        //__ j(not_zero, trap_label);
+      }
+
       // With trap handlers we should not have a register pair as input (we
       // would only return the lower half).
       DCHECK(index.is_gp());
