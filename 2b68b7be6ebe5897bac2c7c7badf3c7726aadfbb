@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc989c1f_51cabb14",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-13T08:59:10Z",
+      "side": 1,
+      "message": "ic, or DCHECK?",
+      "parentUuid": "54a9b98f_f660c8ee",
+      "revId": "2b68b7be6ebe5897bac2c7c7badf3c7726aadfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f4557f1_312fc063",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yes I noticed this too -- in fact I actually originally had this as a reinterpret cast. But, then the graph verifier wasn\u0027t happy. I\u0027ve now \"fixed\" the graph verifier to allow the reinterpret cast.",
       "parentUuid": "8f4557f1_312fc063",
+      "revId": "2b68b7be6ebe5897bac2c7c7badf3c7726aadfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dfab10_9e012eab",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7315,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-13T08:59:10Z",
+      "side": 1,
+      "message": "btw. there are a bunch of similar cases in various places if you grep the diff for truncate",
+      "parentUuid": "ca4bc9a8_5fb960a3",
       "revId": "2b68b7be6ebe5897bac2c7c7badf3c7726aadfbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
