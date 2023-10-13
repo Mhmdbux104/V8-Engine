@@ -16,6 +16,40 @@
       "message": "Igor, PTAL",
       "revId": "b5d49b8b8cb47120256371f0db33e411d595cfc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb142a8_bf527ebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T14:17:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b5d49b8b8cb47120256371f0db33e411d595cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c129b0fb_79e16400",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T14:17:40Z",
+      "side": 1,
+      "message": "Thinking out loud... I wonder if we should \"inline\" these PropertyCell protector objects into the roots table to make checking in builtins one dereference less expensive. The only thing we need is `dependent_code` and a way to represent a \"not yet invalidated\" state which we can encode via some dedicated value.",
+      "revId": "b5d49b8b8cb47120256371f0db33e411d595cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
