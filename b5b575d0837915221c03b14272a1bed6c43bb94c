@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a9dfaa_7a35e171",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-13T07:01:39Z",
+      "side": 1,
+      "message": "Smi probably isn\u0027t likely, but all right, maybe it\u0027s not unlikely either. Let\u0027s remove it then :)",
+      "parentUuid": "ba3b3da9_4afcf6f3",
+      "range": {
+        "startLine": 1289,
+        "startChar": 10,
+        "endLine": 1290,
+        "endChar": 51
+      },
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57ad8f72_7e778090",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "This was actually a bug 😂",
       "parentUuid": "57ad8f72_7e778090",
+      "range": {
+        "startLine": 2531,
+        "startChar": 57,
+        "endLine": 2531,
+        "endChar": 62
+      },
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da1e61f_da7eebbd",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-13T07:01:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "721a56a2_85fa3f6c",
       "range": {
         "startLine": 2531,
         "startChar": 57,
