@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65d2990b_215630f6",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-13T09:24:31Z",
+      "side": 1,
+      "message": "So the current situation is:\n--fuzzing \u003d\u003e disabled LeakHole, it just returns undefined.\n--fuzzing --hole-fuzzing \u003d\u003e enabled LeakHole and DCHECK/CHECK modifications.\n--hole-fuzzing \u003d\u003e DCHECK/CHECK modifications but no LeakHole builtin\n\nI think this is good? We can also add an implication from --hole-fuzzing to enable --fuzzing if we really want to.",
+      "parentUuid": "65773072_f7fb5859",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d18ccd9_84adf214",
         "filename": "src/init/v8.cc",
         "patchSetId": 5
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "When fuzzing we pass the --fuzzing flag, which turns of most of the flag contradiction checking. We\u0027d probably just bail out then.\n\nBut reading about the importance of the expected behavior when --hole-fuzzing is on, I\u0027d expect it to have precedence and i.e. having an \"else if\" here.",
       "parentUuid": "50a92440_8f6eb7f0",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 4
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea838fe6_530c267d",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-13T09:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62fddfb4_65c76fa5",
       "range": {
         "startLine": 245,
         "startChar": 2,
