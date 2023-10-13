@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b87167_bd59d845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T10:36:56Z",
+      "side": 1,
+      "message": "nice! lgtm",
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3574735b_bcd9798c",
@@ -14,6 +31,47 @@
       "writtenOn": "2023-10-13T06:47:20Z",
       "side": 1,
       "message": "Hi @Igor, now that I have your attention, I\u0027m curious why we need to pass `slot` and `vector` to `Runtime::kKeyedStoreIC_Miss`. It seems that it doesn\u0027t try to update the stub cache nor ic in this case (please correct me if I\u0027m wrong).",
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d88d925_d14f16b3",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T10:36:56Z",
+      "side": 1,
+      "message": "Hi Hao!\nYou are right, we could have introduced `KeyedStoreIC_Megamorphic_Miss` - a `KeyedStoreIC_Miss` variant without slot/vector parameters if a C++ code duplication pays off. Currently MEGAMORPHIC state is a terminal one, but IIRC there were ideas to introduce a GENERIC state - a post MEGAMORPHIC state which wouldn\u0027t have an IC updating overhead. For that purpose we\u0027d need to pass slot/vector to the Miss function. IIRC it didn\u0027t pay off.\n\nRegarding updating of a stub cache in `KeyedStoreIC_Miss`, IIUC for named stores we should update it. Let me double-check that\u0027s still the case.",
+      "parentUuid": "3574735b_bcd9798c",
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebeb958b_b19796d8",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T10:36:56Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 1216,
+        "startChar": 10,
+        "endLine": 1216,
+        "endChar": 29
+      },
       "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
