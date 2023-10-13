@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d75db9_5879b090",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-13T08:34:06Z",
+      "side": 1,
+      "message": "I got convinved that it\u0027s not likely (or rather, that in cases where it is likely, it\u0027s also likely to be statically known to be int32), so I reverted this part of the change.",
+      "parentUuid": "52a9dfaa_7a35e171",
+      "range": {
+        "startLine": 1289,
+        "startChar": 10,
+        "endLine": 1290,
+        "endChar": 51
+      },
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "168f763f_856c9abd",
@@ -120,6 +144,24 @@
       "writtenOn": "2023-10-13T07:16:59Z",
       "side": 1,
       "message": "one pitfall here could be if we change the contents of string objects then we won\u0027t fully initialize it. no particular suggestion.",
+      "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88eb26ba_f74b8d19",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-13T08:34:06Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "168f763f_856c9abd",
       "revId": "b5b575d0837915221c03b14272a1bed6c43bb94c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
