@@ -292,9 +292,7 @@ class BranchEliminationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     const Block* destination_origin = __ OriginForBlockStart(destination);
-    if (!destination_origin || !destination_origin->IsMerge()) {
-      goto no_change;
-    }
+    if (!destination_origin) goto no_change;
 
     if (destination_origin->HasExactlyNPredecessors(1)) {
       // This block has a single successor and `destination_origin` has a single
@@ -302,6 +300,8 @@ class BranchEliminationReducer : public Next {
       __ CloneAndInlineBlock(destination_origin);
       return OpIndex::Invalid();
     }
+
+    if (!destination_origin->IsMerge()) goto no_change;
 
     const Operation& last_op =
         destination_origin->LastOperation(__ input_graph());
