@@ -88,6 +88,24 @@
       "parentUuid": "a69d114a_3f21814b",
       "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe368622_97da8b85",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-13T06:47:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9764c0df_b39a5a70",
+      "revId": "2276d9fc667a35272c745a0d6ce13030d008a479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
