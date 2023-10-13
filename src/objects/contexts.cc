@@ -8,6 +8,7 @@
 #include "src/debug/debug.h"
 #include "src/execution/isolate-inl.h"
 #include "src/init/bootstrapper.h"
+#include "src/objects/dependent-code.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/string-set-inl.h"
 
@@ -468,6 +469,27 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
     PrintF("=> no property/slot found\n");
   }
   return Handle<Object>::null();
+}
+
+// FIXME: idea from verwaest: make the value "Hole2" so that we don't
+// accidentally use it. (Actually we might not check it before overwriting
+// it...)
+Tagged<ConstTrackingLetCell> Context::GetConstTrackingLetCell(
+    size_t index, Isolate* isolate) {
+  DCHECK(v8_flags.const_tracking_let);
+  DCHECK(IsScriptContext());
+  int side_data_index =
+      static_cast<int>(index - (Context::MIN_CONTEXT_SLOTS + 1));
+  Tagged<FixedArray> side_data_object =
+      FixedArray::cast(get(CONST_TRACKING_LET_SIDE_DATA_INDEX));
+  Tagged<Object> object = side_data_object->get(side_data_index);
+  if (!IsConstTrackingLetCell(object)) {
+    DCHECK(object.IsSmi());
+    DCHECK_EQ(Smi::cast(object).value(), 0);
+    object = *isolate->factory()->NewConstTrackingLetCell();
+    side_data_object->set(side_data_index, object);
+  }
+  return ConstTrackingLetCell::cast(object);
 }
 
 bool NativeContext::HasTemplateLiteralObject(Tagged<JSArray> array) {

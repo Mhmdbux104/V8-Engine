@@ -961,6 +961,17 @@ OptionalObjectRef ContextRef::get(JSHeapBroker* broker, int index) const {
   return TryMakeRef(broker, object()->get(index));
 }
 
+OptionalObjectRef ContextRef::TryGetSideData(JSHeapBroker* broker,
+                                             int index) const {
+  CHECK_GE(index, Context::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+  OptionalObjectRef maybe_side_data = TryMakeRef(
+      broker, object()->get(Context::CONST_TRACKING_LET_SIDE_DATA_INDEX));
+  if (!maybe_side_data.has_value()) return {};
+  FixedArrayRef side_data_fixed_array = maybe_side_data.value().AsFixedArray();
+  return side_data_fixed_array.TryGet(
+      broker, index - (Context::CONST_TRACKING_LET_SIDE_DATA_INDEX + 1));
+}
+
 void JSHeapBroker::InitializeAndStartSerializing(
     Handle<NativeContext> target_native_context) {
   TraceScope tracer(this, "JSHeapBroker::InitializeAndStartSerializing");
