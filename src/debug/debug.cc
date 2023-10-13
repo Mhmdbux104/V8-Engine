@@ -50,27 +50,30 @@ class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
   TemporaryObjectsTracker(const TemporaryObjectsTracker&) = delete;
   TemporaryObjectsTracker& operator=(const TemporaryObjectsTracker&) = delete;
 
-  void AllocationEvent(Address addr, int) override {
+  void AllocationEvent(Address addr, int size) override {
     if (disabled) return;
-    objects_.insert(addr);
+    DCHECK_EQ(allocations_.find(addr), allocations_.end());
+    allocations_.emplace(addr, size);
   }
 
-  void MoveEvent(Address from, Address to, int) override {
+  void MoveEvent(Address from, Address to, int size) override {
     if (from == to) return;
     base::MutexGuard guard(&mutex_);
-    auto it = objects_.find(from);
-    if (it == objects_.end()) {
+    auto it_from = FindAllocationForAddress(from);
+    auto it_to = FindAllocationForAddress(to);
+    if (it_from == allocations_.end()) {
       // If temporary object was collected we can get MoveEvent which moves
       // existing non temporary object to the address where we had temporary
       // object. So we should mark new address as non temporary.
-      objects_.erase(to);
+      if (it_to != allocations_.end()) RemoveRegion(it_to, to, size);
       return;
     }
-    objects_.erase(it);
-    objects_.insert(to);
+    RemoveRegion(it_from, from, size);
+    DCHECK_EQ(it_to, allocations_.end());
+    allocations_.emplace(to, size);
   }
 
-  bool HasObject(Handle<HeapObject> obj) const {
+  bool HasObject(Handle<HeapObject> obj) {
     if (IsJSObject(*obj) &&
         Handle<JSObject>::cast(obj)->GetEmbedderFieldCount()) {
       // Embedder may store any pointers using embedder fields and implements
@@ -79,13 +82,51 @@ class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
       // with embedder fields as non temporary.
       return false;
     }
-    return objects_.find(obj->address()) != objects_.end();
+    return FindAllocationForAddress(obj->address()) != allocations_.end();
   }
 
   bool disabled = false;
 
  private:
-  std::unordered_set<Address> objects_;
+  std::map<Address, int>::iterator FindAllocationForAddress(Address addr) {
+    if (allocations_.empty()) return allocations_.end();
+    auto it = allocations_.lower_bound(addr);
+    if (it->first == addr) return it;
+    // Check the next smaller address in case this is a folded allocation.
+    if (it == allocations_.begin()) return allocations_.end();
+    it = std::prev(it);
+    DCHECK_LT(it->first, addr);
+    return addr < (it->first + it->second) ? it : allocations_.end();
+  }
+  void RemoveRegion(std::map<Address, int>::iterator it, Address address,
+                    int size) {
+    DCHECK_LE(it->first, address);
+    DCHECK_LE(address + size, it->first + it->second);
+
+    int region_size = it->second;
+    if (address == it->first) {
+      // Object is at the start of the allocated region.
+      allocations_.erase(it);
+      if (region_size > size) {
+        allocations_.emplace(address + size, region_size - size);
+      }
+    } else {
+      // Object is in the middle or end of the allocated region.
+      int region_before_object_size = static_cast<int>(address - it->first);
+      int region_after_object_size =
+          region_size - region_before_object_size - size;
+      it->second = region_before_object_size;
+      if (region_after_object_size > 0) {
+        allocations_.emplace(it->first + region_size - region_after_object_size,
+                             region_after_object_size);
+      }
+    }
+  }
+  // Tracking addresses is not enough, because a single allocation may combine
+  // multiple objects due to allocation folding. Track start address of an
+  // allocation and the size to figure out if a given object is contained in
+  // such an allocation block.
+  std::map<Address, int> allocations_;
   base::Mutex mutex_;
 };
 
