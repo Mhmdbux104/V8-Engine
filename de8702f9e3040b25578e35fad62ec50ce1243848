@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b753e8d1_1f1c4600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T09:29:00Z",
+      "side": 1,
+      "message": "lgtm modulo renaming",
+      "revId": "de8702f9e3040b25578e35fad62ec50ce1243848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba33e4c6_3cf5af59",
         "filename": "src/objects/literal-objects.h",
         "patchSetId": 3
@@ -31,6 +48,24 @@
       "writtenOn": "2023-10-12T12:25:54Z",
       "side": 1,
       "message": "Renamed. I assume the missing \u0027Description\u0027 was not on purpose?",
+      "revId": "de8702f9e3040b25578e35fad62ec50ce1243848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a61423_c4cf2a42",
+        "filename": "src/objects/literal-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T09:29:00Z",
+      "side": 1,
+      "message": "As discussed offline let\u0027s remove \"Description\" from the other boilerplate classes instead.",
+      "parentUuid": "ba33e4c6_3cf5af59",
       "revId": "de8702f9e3040b25578e35fad62ec50ce1243848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
