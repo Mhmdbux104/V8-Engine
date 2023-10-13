@@ -653,6 +653,30 @@ transitioning javascript builtin ArrayPrototypeJoin(
     ThrowTypeError(MessageTemplate::kInvalidArrayLength);
   }
 
+  if (len == 1) {
+    const map: Map = o.map;
+    const kind: ElementsKind = map.elements_kind;
+    if (IsElementsKindLessThanOrEqual(kind, ElementsKind::HOLEY_ELEMENTS)) {
+      const element: JSAny =
+          LoadJoinElement<array::FastSmiOrObjectElements>(context, o, 0);
+      let result: String = kEmptyString;
+      typeswitch (element) {
+        case (str: String): {
+          result = str;
+        }
+        case (num: Number): {
+          result = NumberToString(num);
+        }
+        case (obj: JSAny): {
+          if (!IsNullOrUndefined(obj)) {
+            result = string::ToString_Inline(context, obj);
+          }
+        }
+      }
+      return result;
+    }
+  }
+
   return CycleProtectedArrayJoin<JSArray>(
       false, o, len, separator, Undefined, Undefined);
 }
