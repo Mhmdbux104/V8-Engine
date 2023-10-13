@@ -328,12 +328,21 @@ class BranchEliminationReducer : public Next {
         // input is coming from the current block, then it still makes sense to
         // inline {destination_origin}: the condition will then be known.
         if (destination_origin->Contains(branch->condition())) {
-          const PhiOp* cond = __ input_graph()
-                                  .Get(branch->condition())
-                                  .template TryCast<PhiOp>();
-          if (!cond) goto no_change;
-          __ CloneAndInlineBlock(destination_origin);
-          return OpIndex::Invalid();
+          if (const PhiOp* cond = __ input_graph()
+                                      .Get(branch->condition())
+                                      .template TryCast<PhiOp>()) {
+            __ CloneAndInlineBlock(destination_origin);
+            return OpIndex::Invalid();
+          } else if (DependsOnConstantPhis(branch->condition(),
+                                           destination_origin)) {
+            // If the {cond} only uses constant Phis that come from the current
+            // block, it's probably worth it to clone the block in order to
+            // constant-fold away the Branch.
+            __ CloneAndInlineBlock(destination_origin);
+            return OpIndex::Invalid();
+          } else {
+            goto no_change;
+          }
         }
       }
     } else if ([[maybe_unused]] const ReturnOp* return_op =
@@ -504,6 +513,32 @@ class BranchEliminationReducer : public Next {
         }
       }
     }
+  }
+
+  bool DependsOnConstantPhis(OpIndex idx, const Block* cond_input_block,
+                             int depth = 0) {
+    // We limit the depth of the search to {kMaxDepth} in order to avoid
+    // potentially visiting a lot of nodes.
+    static constexpr int kMaxDepth = 4;
+    if (depth > kMaxDepth) return false;
+    const Operation& op = __ input_graph().Get(idx);
+    if (!cond_input_block->Contains(idx)) {
+      return op.Is<ConstantOp>();
+    }
+    if (op.Is<PhiOp>()) {
+      int curr_block_pred_idx = cond_input_block->GetPredecessorIndex(
+          __ current_block()->OriginForBlockEnd());
+      return DependsOnConstantPhis(op.input(curr_block_pred_idx),
+                                   cond_input_block, depth);
+    }
+
+    for (int i = 0; i < op.input_count; i++) {
+      if (!DependsOnConstantPhis(op.input(i), cond_input_block, depth + 1)) {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   // TODO(dmercadier): use the SnapshotTable to replace {dominator_path_} and
