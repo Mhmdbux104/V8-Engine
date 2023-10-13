@@ -3,7 +3,9 @@
 // found in the LICENSE file.
 
 #include "src/api/api-inl.h"
+#include "src/base/logging.h"
 #include "src/base/strings.h"
+#include "src/common/globals.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "test/cctest/heap/heap-utils.h"
 #include "test/cctest/test-api.h"
@@ -870,4 +872,33 @@ TEST(ArrayBuffer_FixedLength) {
   CHECK_EQ(32, sab->ByteLength());
   CHECK_EQ(32, sab->MaxByteLength());
   CHECK_EQ(sab->MaxByteLength(), sab->GetBackingStore()->MaxByteLength());
+}
+
+THREADED_TEST(ArrayBuffer_DataApiWithEmptyExternal) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope handle_scope(isolate);
+
+  Local<v8::ArrayBuffer> ab = v8::ArrayBuffer::New(isolate, 0);
+  if (V8_ENABLE_SANDBOX_BOOL) {
+    // The AB is seen to be non-empty for some reason. This is maybe related to
+    // v8 bug https://bugs.chromium.org/p/v8/issues/detail?id=13489
+    CHECK_NOT_NULL(ab->Data());
+  } else {
+    CHECK_NULL(ab->Data());
+  }
+  CHECK_NULL(ab->GetBackingStore()->Data());
+  if (V8_ENABLE_SANDBOX_BOOL) {
+    // Repeat test to make sure that accessing the backing store buffer hasn't
+    // changed what sandboxed AB's Data method returns.
+    CHECK_NOT_NULL(ab->Data());
+  }
+
+  void* buffer = CcTest::array_buffer_allocator()->Allocate(1);
+  std::unique_ptr<v8::BackingStore> backing_store =
+      v8::ArrayBuffer::NewBackingStore(buffer, 0,
+                                       v8::BackingStore::EmptyDeleter, nullptr);
+  Local<v8::ArrayBuffer> ab2 =
+      v8::ArrayBuffer::New(isolate, std::move(backing_store));
+  CHECK_EQ(buffer, ab2->Data());
 }
