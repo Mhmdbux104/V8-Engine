@@ -555,6 +555,7 @@ void SemiSpaceNewSpace::UpdateInlineAllocationLimit() {
   if (new_limit < allocator_->limit()) {
     allocator_->allocation_info().SetLimit(new_limit);
 
+    Free(new_limit, allocator_->limit());
     // Add a filler object after the linear allocation area (if there is space
     // left), to ensure that the page will be iterable.
     heap()->CreateFillerObjectAt(
