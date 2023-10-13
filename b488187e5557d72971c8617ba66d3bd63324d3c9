@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c6c6e9_b0456e06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-13T12:45:48Z",
+      "side": 1,
+      "message": "0. IsNullOrUndefined can be done with a single comparison.",
+      "revId": "b488187e5557d72971c8617ba66d3bd63324d3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "28bb461e_6a10974a",
