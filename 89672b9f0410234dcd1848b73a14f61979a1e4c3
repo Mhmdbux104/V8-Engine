@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cb15bf_58620b92",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3626,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb9bc1d_418072c9",
+      "range": {
+        "startLine": 3626,
+        "startChar": 51,
+        "endLine": 3626,
+        "endChar": 62
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "215b3552_aea80b5b",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-09T11:26:29Z",
       "side": 1,
       "message": "This comment is irrelevant here (it belongs in the trap handler). Maybe just say that the trap handler stores a (fake) return address in the `kWasmTrapHandlerLandingPadReturnAddressRegister`.",
+      "range": {
+        "startLine": 3631,
+        "startChar": 14,
+        "endLine": 3634,
+        "endChar": 10
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873add1c_2abfe9d7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3634,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215b3552_aea80b5b",
       "range": {
         "startLine": 3631,
         "startChar": 14,
@@ -100,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3194b23_cac16d56",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3636,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "We could do it, but I\u0027m not sure we should. The code here is platform-specific, so we would have to write the loading code for every platform.\n\nI think as this code is not performance sensitive, it is okay to have the complexity in Torque, and just tail-call to Torque from here.",
+      "parentUuid": "f28ec566_0f249c23",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093e8320_26953dcb",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 16
@@ -111,6 +177,24 @@
       "writtenOn": "2023-10-09T11:26:29Z",
       "side": 1,
       "message": "Same comments as for arm64.",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187d2f9e_1c5676e0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3577,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "093e8320_26953dcb",
       "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +212,24 @@
       "writtenOn": "2023-10-09T11:26:29Z",
       "side": 1,
       "message": "nit: call the parameter `pc_offset` to make clear that this is not an offset added to the otherwise-stored-offset, but it completely replaces it.",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683323d8_441fd8f5",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed19918d_9b420cf2",
       "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98699a3c_413a53eb",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8a4b5ae_dc8b5e4d",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 1
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eef9431_3507f4a8",
@@ -168,6 +294,30 @@
       "writtenOn": "2023-10-09T11:26:29Z",
       "side": 1,
       "message": "It would really be nice if we could solve this the other way around: Storing function-call safepoints on the call instruction itself, and avoiding this offset here. This will make reading the safepoint table a lot less intuitive otherwise.\nDid you check if that would be a viable alternative?",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 21
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1617d0fe_5d04ae0d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "I tried now again to change the safepoints of calls to store the offset of the call and not the offset of the return address, but it seems like the offset of the safepoint of calls is connected with other things, e.g. the offset of deopt info has to match. I was able to fix some problems, but when I saw failing asserts in mjsunit tests I gave up.",
+      "parentUuid": "9eef9431_3507f4a8",
       "range": {
         "startLine": 500,
         "startChar": 0,
@@ -203,6 +353,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "604137c6_635f90b4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3580,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "The landing pad does not have to be a builtin, I made it a builtin to reuse existing infrastructure. All the landing pad has to do is fake a return address and then jump to a builtin that calls the runtime. In principle though we could use inline assembly that lives in the trap handler itself.",
+      "parentUuid": "eae3de9b_17b01965",
+      "range": {
+        "startLine": 3576,
+        "startChar": 0,
+        "endLine": 3580,
+        "endChar": 11
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a490b96_738e4aa0",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 16
@@ -214,6 +388,24 @@
       "writtenOn": "2023-10-09T11:26:29Z",
       "side": 1,
       "message": "nit: initializer lists are usually just passed on the call site and not stored explicitly. This one has a single use, so can\u0027t we just inline it there?",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e51938_46fea636",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a490b96_738e4aa0",
       "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +433,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d5ae17_3d6803d2",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "This is for inlining. Without inlining, `frame.position` is the same, but with inlining, this code here gives you the position of the innermost function, and `frame.position` gives you the position of the outermost function.",
+      "parentUuid": "748b76e4_0d0ad84d",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 53
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607f4d5d_cc8fef58",
@@ -254,6 +470,24 @@
       "writtenOn": "2023-10-09T11:26:29Z",
       "side": 1,
       "message": "It would be nice to somehow check that we are indeed at a memory access instruction here. We can probably construct something via the existing macros in `wasm-opcodes.h`.",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f801d9_e101540a",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607f4d5d_cc8fef58",
       "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +509,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0bdf78_c61e0697",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a802496_77b2425e",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b17d6c_23adaf44",
@@ -288,6 +540,24 @@
       "writtenOn": "2023-10-09T11:26:29Z",
       "side": 1,
       "message": "We should have a small comment here that says why we set that register here. Maybe just link to an existing comment which also explains the `+ 1`.",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6ca471_68fe72fc",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-13T14:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b17d6c_23adaf44",
       "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
