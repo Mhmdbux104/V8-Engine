@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfcf3d67_75f9fcbc",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-13T10:57:21Z",
+      "side": 1,
+      "message": "Ah you\u0027re correct, the first two currently also need --allow-natives-syntax to work like I described them, to actually enable the builtins.\n\nI think I would rather not have the implication as this flag can be useful like this too:\nIf we can find a way to go from TheHole -\u003e memory corruption this flag would allow us to build a minimal sample, e.g. --hole-fuzzing --allow-natives-syntax gives access to all builtins and modifies DCHECKs to be No-ops. If --fuzzing would be implied by --hole-fuzzing some natives would not work and this would be harder. In this sense this flag would actually be useful to more than just fuzzing, so we could:\n1) Keep it like this and just use this flag in conjunction with --fuzzing and --allow-natives-syntax\n2) Rename this flag to e.g. --soft-abort, to reflect the modified DCHECKs / CHECKs and introduce a --hole-fuzzing flag that is specific to fuzzing, i.e. this --hole-fuzzing flag would imply --soft-abort --fuzzing --allow-natives-syntax\n\nWDYT?",
+      "parentUuid": "7f59fe67_17c6e225",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d18ccd9_84adf214",
         "filename": "src/init/v8.cc",
         "patchSetId": 5
