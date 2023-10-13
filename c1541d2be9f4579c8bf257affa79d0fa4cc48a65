@@ -16,6 +16,23 @@
       "message": "I\u0027ve seen some example where this seems beneficial, PTAL :)",
       "revId": "c1541d2be9f4579c8bf257affa79d0fa4cc48a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dbf847_f892be91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-13T11:28:52Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c1541d2be9f4579c8bf257affa79d0fa4cc48a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
