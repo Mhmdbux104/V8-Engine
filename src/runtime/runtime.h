@@ -601,6 +601,7 @@ namespace internal {
   F(SetIteratorProtector, 0, 1)               \
   F(SharedGC, 0, 1)                           \
   F(ShareObject, 1, 1)                        \
+  F(SimulateIncrementalMarking, -1, 1)        \
   F(SimulateNewspaceFull, 0, 1)               \
   F(StringIteratorProtector, 0, 1)            \
   F(SystemBreak, 0, 1)                        \

@@ -23,7 +23,8 @@ BUILTIN(FinalizationRegistryUnregister) {
 
   // 3. If CanBeHeldWeakly(unregisterToken) is false, throw a TypeError
   // exception.
-  if (!Object::CanBeHeldWeakly(*unregister_token)) {
+  if (!Object::CanBeHeldWeakly(*unregister_token,
+                               Object::kDisallowSharedSpaceJSObjects)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kInvalidWeakRefsUnregisterToken,
                               unregister_token));

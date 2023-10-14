@@ -1502,7 +1502,9 @@ void JSIteratorFlatMapHelper::JSIteratorFlatMapHelperVerify(Isolate* isolate) {
 void WeakCell::WeakCellVerify(Isolate* isolate) {
   CHECK(IsWeakCell(*this));
 
-  CHECK(IsUndefined(target(), isolate) || Object::CanBeHeldWeakly(target()));
+  CHECK(
+      IsUndefined(target(), isolate) ||
+      Object::CanBeHeldWeakly(target(), Object::kDisallowSharedSpaceJSObjects));
 
   CHECK(IsWeakCell(prev()) || IsUndefined(prev(), isolate));
   if (IsWeakCell(prev())) {
@@ -1530,7 +1532,9 @@ void WeakCell::WeakCellVerify(Isolate* isolate) {
 void JSWeakRef::JSWeakRefVerify(Isolate* isolate) {
   CHECK(IsJSWeakRef(*this));
   JSObjectVerify(isolate);
-  CHECK(IsUndefined(target(), isolate) || Object::CanBeHeldWeakly(target()));
+  CHECK(
+      IsUndefined(target(), isolate) ||
+      Object::CanBeHeldWeakly(target(), Object::kDisallowSharedSpaceJSObjects));
 }
 
 void JSFinalizationRegistry::JSFinalizationRegistryVerify(Isolate* isolate) {
