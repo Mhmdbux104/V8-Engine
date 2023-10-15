@@ -1287,7 +1287,7 @@ void KeyedStoreGenericAssembler::StoreIC_NoFeedback() {
   BIND(&miss);
   {
     auto runtime = IsDefineNamedOwn() ? Runtime::kDefineNamedOwnIC_Miss
-                                      : Runtime::kStoreIC_Miss;
+                                      : Runtime::kSetNamedIC_Miss;
     TailCallRuntime(runtime, context, value, slot, UndefinedConstant(),
                     receiver_maybe_smi, name);
   }

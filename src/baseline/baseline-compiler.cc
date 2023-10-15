@@ -933,11 +933,7 @@ void BaselineCompiler::VisitStaModuleVariable() {
 }
 
 void BaselineCompiler::VisitSetNamedProperty() {
-  // StoreIC is currently a base class for multiple property store operations
-  // and contains mixed logic for named and keyed, set and define operations,
-  // the paths are controlled by feedback.
-  // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can be
-  // called here.
+  // TODO(v8:12548): rename StoreIC to SetNamedIC when ready.
   CallBuiltin<Builtin::kStoreICBaseline>(
       RegisterOperand(0),               // object
       Constant<Name>(1),                // name

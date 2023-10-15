@@ -455,11 +455,7 @@ void JSGenericLowering::LowerJSSetNamedProperty(Node* node) {
     node->InsertInput(zone(), 1, jsgraph()->Constant(p.name(), broker()));
     node->InsertInput(zone(), 3,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    // StoreIC is currently a base class for multiple property store operations
-    // and contains mixed logic for named and keyed, set and define operations,
-    // the paths are controlled by feedback.
-    // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
-    // be called here.
+    // TODO(v8:12548): rename StoreIC to SetNamedIC when ready.
     ReplaceWithBuiltinCall(node, Builtin::kStoreICTrampoline);
   } else {
     node->InsertInput(zone(), 1, jsgraph()->Constant(p.name(), broker()));
