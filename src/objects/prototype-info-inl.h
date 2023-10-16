@@ -24,26 +24,92 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(PrototypeInfo)
 
-DEF_GETTER(PrototypeInfo, object_create_map, MaybeObject) {
-  return TaggedField<MaybeObject, kObjectCreateMapOffset>::load(cage_base,
-                                                                *this);
+DEF_GETTER(PrototypeInfo, derived_maps, Tagged<HeapObject>) {
+  return TaggedField<HeapObject, kDerivedMapsOffset>::load(cage_base, *this);
 }
-RELEASE_ACQUIRE_WEAK_ACCESSORS(PrototypeInfo, object_create_map,
-                               kObjectCreateMapOffset)
+RELEASE_ACQUIRE_ACCESSORS(PrototypeInfo, derived_maps, Tagged<HeapObject>,
+                          kDerivedMapsOffset)
 
-Tagged<Map> PrototypeInfo::ObjectCreateMap() {
-  return Map::cast(object_create_map().GetHeapObjectAssumeWeak());
+MaybeObject PrototypeInfo::ObjectCreateMap() {
+  // Index 0 is the map for object create
+  auto derived = derived_maps();
+  if (IsUndefined(derived)) {
+    return MaybeObject();
+  }
+  return Tagged<WeakArrayList>::cast(derived)->Get(0);
+}
+
+MaybeObject PrototypeInfo::ObjectCreateMap(AcquireLoadTag tag) {
+  // Index 0 is the map for object create
+  auto derived = derived_maps(tag);
+  if (IsUndefined(derived)) {
+    return MaybeObject();
+  }
+  MaybeObject el = Tagged<WeakArrayList>::cast(derived)->Get(0);
+  DCHECK(el.IsWeak());
+  return el;
 }
 
 // static
 void PrototypeInfo::SetObjectCreateMap(Handle<PrototypeInfo> info,
-                                       Handle<Map> map) {
-  info->set_object_create_map(HeapObjectReference::Weak(*map), kReleaseStore);
+                                       Handle<Map> map, Isolate* isolate) {
+  Tagged<WeakArrayList> derived;
+  if (IsUndefined(info->derived_maps())) {
+    derived = *isolate->factory()->NewWeakArrayList(1);
+    info->set_derived_maps(derived, kReleaseStore);
+    derived->set_length(1);
+  } else {
+    derived = Tagged<WeakArrayList>::cast(info->derived_maps());
+  }
+  derived->Set(0, HeapObjectReference::Weak(*map));
 }
 
-bool PrototypeInfo::HasObjectCreateMap() {
-  MaybeObject cache = object_create_map();
-  return cache->IsWeak();
+MaybeObject PrototypeInfo::GetDerivedMap(Handle<Map> from) {
+  if (IsUndefined(derived_maps())) {
+    return MaybeObject();
+  }
+  auto derived = Tagged<WeakArrayList>::cast(derived_maps());
+  // Index 0 is the map for object create
+  for (int i = 1; i < derived->length(); ++i) {
+    MaybeObject el = derived->Get(i);
+    if (el.IsWeak()) {
+      Tagged<Map> map = Tagged<Map>::cast(el.GetHeapObject());
+      if (map->GetConstructor() == from->GetConstructor() &&
+          map->instance_type() == from->instance_type()) {
+        return el;
+      }
+    }
+  }
+  return MaybeObject();
+}
+
+// static
+void PrototypeInfo::AddDerivedMap(Handle<PrototypeInfo> info, Handle<Map> to,
+                                  Isolate* isolate) {
+  Tagged<WeakArrayList> derived;
+  if (IsUndefined(info->derived_maps())) {
+    derived = *isolate->factory()->NewWeakArrayList(2);
+    // GetConstructMap assumes weak pointers.
+    derived->Set(0, HeapObjectReference::ClearedValue(isolate));
+    derived->set_length(2);
+    info->set_derived_maps(derived, kReleaseStore);
+  } else {
+    derived = Tagged<WeakArrayList>::cast(info->derived_maps());
+  }
+  int i = 1;
+  for (; i < derived->length(); ++i) {
+    MaybeObject el = derived->Get(i);
+    if (el.IsCleared() || el.IsStrong()) {
+      derived->Set(i, HeapObjectReference::Weak(*to));
+      return;
+    }
+  }
+
+  auto bigger =
+      WeakArrayList::EnsureSpace(isolate, handle(derived, isolate), i + 1);
+  bigger->Set(i, HeapObjectReference::Weak(*to));
+  bigger->set_length(i + 1);
+  info->set_derived_maps(*bigger, kReleaseStore);
 }
 
 bool PrototypeInfo::IsPrototypeInfoFast(Tagged<Object> object) {
