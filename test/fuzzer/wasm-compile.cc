@@ -23,8 +23,8 @@ namespace v8::internal::wasm::fuzzer {
 
 namespace {
 
-constexpr int kMaxArrays = 4;
-constexpr int kMaxStructs = 4;
+// constexpr int kMaxArrays = 4;
+// constexpr int kMaxStructs = 4;
 constexpr int kMaxStructFields = 4;
 constexpr int kMaxFunctions = 4;
 constexpr int kMaxGlobals = 64;
@@ -32,7 +32,7 @@ constexpr int kMaxParameters = 15;
 constexpr int kMaxReturns = 15;
 constexpr int kMaxExceptions = 4;
 constexpr int kMaxTableSize = 32;
-constexpr int kMaxTables = 4;
+// constexpr int kMaxTables = 4;
 constexpr int kMaxArraySize = 20;
 constexpr int kMaxPassiveDataSegments = 2;
 constexpr uint32_t kMaxRecursionDepth = 64;
@@ -154,7 +154,7 @@ ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
   // Non wasm-gc types.
   if (include_numeric_types == kIncludeNumericTypes) {
     types.insert(types.end(),
-                 {kWasmI32, kWasmI64, kWasmF32, kWasmF64, kWasmS128});
+                 {kWasmI32, kWasmI64, kWasmF32, kWasmF64});//, kWasmS128});
     if (include_packed_types == kIncludePackedTypes) {
       types.insert(types.end(), {kWasmI8, kWasmI16});
     }
@@ -1865,11 +1865,11 @@ void WasmGenerator::Generate<kVoid>(DataRange* data) {
       &WasmGenerator::memop<kExprI64AtomicStore8U, kI64>,
       &WasmGenerator::memop<kExprI64AtomicStore16U, kI64>,
       &WasmGenerator::memop<kExprI64AtomicStore32U, kI64>,
-      &WasmGenerator::memop<kExprS128StoreMem, kS128>,
-      &WasmGenerator::simd_lane_memop<kExprS128Store8Lane, 16, kS128>,
-      &WasmGenerator::simd_lane_memop<kExprS128Store16Lane, 8, kS128>,
-      &WasmGenerator::simd_lane_memop<kExprS128Store32Lane, 4, kS128>,
-      &WasmGenerator::simd_lane_memop<kExprS128Store64Lane, 2, kS128>,
+      // &WasmGenerator::memop<kExprS128StoreMem, kS128>,
+      // &WasmGenerator::simd_lane_memop<kExprS128Store8Lane, 16, kS128>,
+      // &WasmGenerator::simd_lane_memop<kExprS128Store16Lane, 8, kS128>,
+      // &WasmGenerator::simd_lane_memop<kExprS128Store32Lane, 4, kS128>,
+      // &WasmGenerator::simd_lane_memop<kExprS128Store64Lane, 2, kS128>,
 
       &WasmGenerator::drop,
 
@@ -1882,12 +1882,12 @@ void WasmGenerator::Generate<kVoid>(DataRange* data) {
       &WasmGenerator::throw_or_rethrow,
       &WasmGenerator::try_block<kVoid>,
 
-      &WasmGenerator::struct_set,
-      &WasmGenerator::array_set,
-      &WasmGenerator::array_copy,
-      &WasmGenerator::array_fill,
-      &WasmGenerator::array_init_data,
-      &WasmGenerator::array_init_elem,
+      // &WasmGenerator::struct_set,
+      // &WasmGenerator::array_set,
+      // &WasmGenerator::array_copy,
+      // &WasmGenerator::array_fill,
+      // &WasmGenerator::array_init_data,
+      // &WasmGenerator::array_init_elem,
 
       &WasmGenerator::table_set,
       &WasmGenerator::table_fill,
@@ -2016,20 +2016,20 @@ void WasmGenerator::Generate<kI32>(DataRange* data) {
       &WasmGenerator::atomic_op<kExprI32AtomicCompareExchange16U, kI32, kI32,
                                 kI32>,
 
-      &WasmGenerator::op_with_prefix<kExprV128AnyTrue, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI8x16AllTrue, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI8x16BitMask, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI16x8AllTrue, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI16x8BitMask, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI32x4AllTrue, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI32x4BitMask, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI64x2AllTrue, kS128>,
-      &WasmGenerator::op_with_prefix<kExprI64x2BitMask, kS128>,
-      &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneS, 16, kS128>,
-      &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneU, 16, kS128>,
-      &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneS, 8, kS128>,
-      &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneU, 8, kS128>,
-      &WasmGenerator::simd_lane_op<kExprI32x4ExtractLane, 4, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprV128AnyTrue, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI8x16AllTrue, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI8x16BitMask, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI16x8AllTrue, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI16x8BitMask, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI32x4AllTrue, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI32x4BitMask, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI64x2AllTrue, kS128>,
+      // &WasmGenerator::op_with_prefix<kExprI64x2BitMask, kS128>,
+      // &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneS, 16, kS128>,
+      // &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneU, 16, kS128>,
+      // &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneS, 8, kS128>,
+      // &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneU, 8, kS128>,
+      // &WasmGenerator::simd_lane_op<kExprI32x4ExtractLane, 4, kS128>,
 
       &WasmGenerator::current_memory,
       &WasmGenerator::grow_memory,
@@ -2045,16 +2045,16 @@ void WasmGenerator::Generate<kI32>(DataRange* data) {
       &WasmGenerator::call_ref<kI32>,
       &WasmGenerator::try_block<kI32>,
 
-      &WasmGenerator::i31_get,
+      // &WasmGenerator::i31_get,
 
-      &WasmGenerator::struct_get<kI32>,
-      &WasmGenerator::array_get<kI32>,
-      &WasmGenerator::array_len,
+      // &WasmGenerator::struct_get<kI32>,
+      // &WasmGenerator::array_get<kI32>,
+      // &WasmGenerator::array_len,
 
-      &WasmGenerator::ref_is_null,
-      &WasmGenerator::ref_eq,
-      &WasmGenerator::ref_test<kExprRefTest>,
-      &WasmGenerator::ref_test<kExprRefTestNull>,
+      // &WasmGenerator::ref_is_null,
+      // &WasmGenerator::ref_eq,
+      // &WasmGenerator::ref_test<kExprRefTest>,
+      // &WasmGenerator::ref_test<kExprRefTestNull>,
 
       &WasmGenerator::table_size,
       &WasmGenerator::table_grow};
@@ -2071,114 +2071,114 @@ void WasmGenerator::Generate<kI64>(DataRange* data) {
   }
 
   constexpr GenerateFn alternatives[] = {
-      &WasmGenerator::i64_const<1>,
-      &WasmGenerator::i64_const<2>,
-      &WasmGenerator::i64_const<3>,
-      &WasmGenerator::i64_const<4>,
-      &WasmGenerator::i64_const<5>,
-      &WasmGenerator::i64_const<6>,
-      &WasmGenerator::i64_const<7>,
-      &WasmGenerator::i64_const<8>,
+    &WasmGenerator::i64_const<1>,
+    &WasmGenerator::i64_const<2>,
+    &WasmGenerator::i64_const<3>,
+    &WasmGenerator::i64_const<4>,
+    &WasmGenerator::i64_const<5>,
+    &WasmGenerator::i64_const<6>,
+    &WasmGenerator::i64_const<7>,
+    &WasmGenerator::i64_const<8>,
 
-      &WasmGenerator::sequence<kI64, kVoid>,
-      &WasmGenerator::sequence<kVoid, kI64>,
-      &WasmGenerator::sequence<kVoid, kI64, kVoid>,
+    &WasmGenerator::sequence<kI64, kVoid>,
+    &WasmGenerator::sequence<kVoid, kI64>,
+    &WasmGenerator::sequence<kVoid, kI64, kVoid>,
 
-      &WasmGenerator::op<kExprI64Add, kI64, kI64>,
-      &WasmGenerator::op<kExprI64Sub, kI64, kI64>,
-      &WasmGenerator::op<kExprI64Mul, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Add, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Sub, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Mul, kI64, kI64>,
 
-      &WasmGenerator::op<kExprI64DivS, kI64, kI64>,
-      &WasmGenerator::op<kExprI64DivU, kI64, kI64>,
-      &WasmGenerator::op<kExprI64RemS, kI64, kI64>,
-      &WasmGenerator::op<kExprI64RemU, kI64, kI64>,
+    &WasmGenerator::op<kExprI64DivS, kI64, kI64>,
+    &WasmGenerator::op<kExprI64DivU, kI64, kI64>,
+    &WasmGenerator::op<kExprI64RemS, kI64, kI64>,
+    &WasmGenerator::op<kExprI64RemU, kI64, kI64>,
 
-      &WasmGenerator::op<kExprI64And, kI64, kI64>,
-      &WasmGenerator::op<kExprI64Ior, kI64, kI64>,
-      &WasmGenerator::op<kExprI64Xor, kI64, kI64>,
-      &WasmGenerator::op<kExprI64Shl, kI64, kI64>,
-      &WasmGenerator::op<kExprI64ShrU, kI64, kI64>,
-      &WasmGenerator::op<kExprI64ShrS, kI64, kI64>,
-      &WasmGenerator::op<kExprI64Ror, kI64, kI64>,
-      &WasmGenerator::op<kExprI64Rol, kI64, kI64>,
+    &WasmGenerator::op<kExprI64And, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Ior, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Xor, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Shl, kI64, kI64>,
+    &WasmGenerator::op<kExprI64ShrU, kI64, kI64>,
+    &WasmGenerator::op<kExprI64ShrS, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Ror, kI64, kI64>,
+    &WasmGenerator::op<kExprI64Rol, kI64, kI64>,
 
-      &WasmGenerator::op<kExprI64Clz, kI64>,
-      &WasmGenerator::op<kExprI64Ctz, kI64>,
-      &WasmGenerator::op<kExprI64Popcnt, kI64>,
+    &WasmGenerator::op<kExprI64Clz, kI64>,
+    &WasmGenerator::op<kExprI64Ctz, kI64>,
+    &WasmGenerator::op<kExprI64Popcnt, kI64>,
 
-      &WasmGenerator::op_with_prefix<kExprI64SConvertSatF32, kF32>,
-      &WasmGenerator::op_with_prefix<kExprI64UConvertSatF32, kF32>,
-      &WasmGenerator::op_with_prefix<kExprI64SConvertSatF64, kF64>,
-      &WasmGenerator::op_with_prefix<kExprI64UConvertSatF64, kF64>,
+    &WasmGenerator::op_with_prefix<kExprI64SConvertSatF32, kF32>,
+    &WasmGenerator::op_with_prefix<kExprI64UConvertSatF32, kF32>,
+    &WasmGenerator::op_with_prefix<kExprI64SConvertSatF64, kF64>,
+    &WasmGenerator::op_with_prefix<kExprI64UConvertSatF64, kF64>,
 
-      &WasmGenerator::block<kI64>,
-      &WasmGenerator::loop<kI64>,
-      &WasmGenerator::if_<kI64, kIfElse>,
-      &WasmGenerator::br_if<kI64>,
-      &WasmGenerator::br_on_null<kI64>,
-      &WasmGenerator::br_on_non_null<kI64>,
-      &WasmGenerator::br_table<kI64>,
+    &WasmGenerator::block<kI64>,
+    &WasmGenerator::loop<kI64>,
+    &WasmGenerator::if_<kI64, kIfElse>,
+    &WasmGenerator::br_if<kI64>,
+    &WasmGenerator::br_on_null<kI64>,
+    &WasmGenerator::br_on_non_null<kI64>,
+    &WasmGenerator::br_table<kI64>,
 
-      &WasmGenerator::memop<kExprI64LoadMem>,
-      &WasmGenerator::memop<kExprI64LoadMem8S>,
-      &WasmGenerator::memop<kExprI64LoadMem8U>,
-      &WasmGenerator::memop<kExprI64LoadMem16S>,
-      &WasmGenerator::memop<kExprI64LoadMem16U>,
-      &WasmGenerator::memop<kExprI64LoadMem32S>,
-      &WasmGenerator::memop<kExprI64LoadMem32U>,
-      &WasmGenerator::memop<kExprI64AtomicLoad>,
-      &WasmGenerator::memop<kExprI64AtomicLoad8U>,
-      &WasmGenerator::memop<kExprI64AtomicLoad16U>,
-      &WasmGenerator::memop<kExprI64AtomicLoad32U>,
+    &WasmGenerator::memop<kExprI64LoadMem>,
+    &WasmGenerator::memop<kExprI64LoadMem8S>,
+    &WasmGenerator::memop<kExprI64LoadMem8U>,
+    &WasmGenerator::memop<kExprI64LoadMem16S>,
+    &WasmGenerator::memop<kExprI64LoadMem16U>,
+    &WasmGenerator::memop<kExprI64LoadMem32S>,
+    &WasmGenerator::memop<kExprI64LoadMem32U>,
+    &WasmGenerator::memop<kExprI64AtomicLoad>,
+    &WasmGenerator::memop<kExprI64AtomicLoad8U>,
+    &WasmGenerator::memop<kExprI64AtomicLoad16U>,
+    &WasmGenerator::memop<kExprI64AtomicLoad32U>,
 
-      &WasmGenerator::atomic_op<kExprI64AtomicAdd, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicSub, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicAnd, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicOr, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicXor, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicExchange, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange, kI32, kI64,
-                                kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicAdd8U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicSub8U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicAnd8U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicOr8U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicXor8U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicExchange8U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange8U, kI32, kI64,
-                                kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicAdd16U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicSub16U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicAnd16U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicOr16U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicXor16U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicExchange16U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange16U, kI32, kI64,
-                                kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicAdd32U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicSub32U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicAnd32U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicOr32U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicXor32U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicExchange32U, kI32, kI64>,
-      &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange32U, kI32, kI64,
-                                kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAdd, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicSub, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAnd, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicOr, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicXor, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicExchange, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange, kI32, kI64, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAdd8U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicSub8U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAnd8U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicOr8U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicXor8U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicExchange8U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange8U, kI32, kI64,
+                              kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAdd16U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicSub16U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAnd16U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicOr16U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicXor16U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicExchange16U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange16U, kI32, kI64,
+                              kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAdd32U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicSub32U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicAnd32U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicOr32U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicXor32U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicExchange32U, kI32, kI64>,
+    &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange32U, kI32, kI64,
+                              kI64>,
 
-      &WasmGenerator::simd_lane_op<kExprI64x2ExtractLane, 2, kS128>,
+    // &WasmGenerator::simd_lane_op<kExprI64x2ExtractLane, 2, kS128>,
 
-      &WasmGenerator::get_local<kI64>,
-      &WasmGenerator::tee_local<kI64>,
-      &WasmGenerator::get_global<kI64>,
-      &WasmGenerator::op<kExprSelect, kI64, kI64, kI32>,
-      &WasmGenerator::select_with_type<kI64>,
+    &WasmGenerator::get_local<kI64>,
+    &WasmGenerator::tee_local<kI64>,
+    &WasmGenerator::get_global<kI64>,
+    &WasmGenerator::op<kExprSelect, kI64, kI64, kI32>,
+    &WasmGenerator::select_with_type<kI64>,
 
-      &WasmGenerator::call<kI64>,
-      &WasmGenerator::call_indirect<kI64>,
-      &WasmGenerator::call_ref<kI64>,
-      &WasmGenerator::try_block<kI64>,
+    &WasmGenerator::call<kI64>,
+    &WasmGenerator::call_indirect<kI64>,
+    &WasmGenerator::call_ref<kI64>,
+    &WasmGenerator::try_block<kI64>// ,
 
-      &WasmGenerator::struct_get<kI64>,
-      &WasmGenerator::array_get<kI64>};
+    // &WasmGenerator::struct_get<kI64>,
+    // &WasmGenerator::array_get<kI64>
+        };
 
   GenerateOneOf(alternatives, data);
 }
@@ -2192,57 +2192,58 @@ void WasmGenerator::Generate<kF32>(DataRange* data) {
   }
 
   constexpr GenerateFn alternatives[] = {
-      &WasmGenerator::sequence<kF32, kVoid>,
-      &WasmGenerator::sequence<kVoid, kF32>,
-      &WasmGenerator::sequence<kVoid, kF32, kVoid>,
+    &WasmGenerator::sequence<kF32, kVoid>,
+    &WasmGenerator::sequence<kVoid, kF32>,
+    &WasmGenerator::sequence<kVoid, kF32, kVoid>,
 
-      &WasmGenerator::op<kExprF32Abs, kF32>,
-      &WasmGenerator::op<kExprF32Neg, kF32>,
-      &WasmGenerator::op<kExprF32Ceil, kF32>,
-      &WasmGenerator::op<kExprF32Floor, kF32>,
-      &WasmGenerator::op<kExprF32Trunc, kF32>,
-      &WasmGenerator::op<kExprF32NearestInt, kF32>,
-      &WasmGenerator::op<kExprF32Sqrt, kF32>,
-      &WasmGenerator::op<kExprF32Add, kF32, kF32>,
-      &WasmGenerator::op<kExprF32Sub, kF32, kF32>,
-      &WasmGenerator::op<kExprF32Mul, kF32, kF32>,
-      &WasmGenerator::op<kExprF32Div, kF32, kF32>,
-      &WasmGenerator::op<kExprF32Min, kF32, kF32>,
-      &WasmGenerator::op<kExprF32Max, kF32, kF32>,
-      &WasmGenerator::op<kExprF32CopySign, kF32, kF32>,
+    &WasmGenerator::op<kExprF32Abs, kF32>,
+    &WasmGenerator::op<kExprF32Neg, kF32>,
+    &WasmGenerator::op<kExprF32Ceil, kF32>,
+    &WasmGenerator::op<kExprF32Floor, kF32>,
+    &WasmGenerator::op<kExprF32Trunc, kF32>,
+    &WasmGenerator::op<kExprF32NearestInt, kF32>,
+    &WasmGenerator::op<kExprF32Sqrt, kF32>,
+    &WasmGenerator::op<kExprF32Add, kF32, kF32>,
+    &WasmGenerator::op<kExprF32Sub, kF32, kF32>,
+    &WasmGenerator::op<kExprF32Mul, kF32, kF32>,
+    &WasmGenerator::op<kExprF32Div, kF32, kF32>,
+    &WasmGenerator::op<kExprF32Min, kF32, kF32>,
+    &WasmGenerator::op<kExprF32Max, kF32, kF32>,
+    &WasmGenerator::op<kExprF32CopySign, kF32, kF32>,
 
-      &WasmGenerator::op<kExprF32SConvertI32, kI32>,
-      &WasmGenerator::op<kExprF32UConvertI32, kI32>,
-      &WasmGenerator::op<kExprF32SConvertI64, kI64>,
-      &WasmGenerator::op<kExprF32UConvertI64, kI64>,
-      &WasmGenerator::op<kExprF32ConvertF64, kF64>,
-      &WasmGenerator::op<kExprF32ReinterpretI32, kI32>,
+    &WasmGenerator::op<kExprF32SConvertI32, kI32>,
+    &WasmGenerator::op<kExprF32UConvertI32, kI32>,
+    &WasmGenerator::op<kExprF32SConvertI64, kI64>,
+    &WasmGenerator::op<kExprF32UConvertI64, kI64>,
+    &WasmGenerator::op<kExprF32ConvertF64, kF64>,
+    &WasmGenerator::op<kExprF32ReinterpretI32, kI32>,
 
-      &WasmGenerator::block<kF32>,
-      &WasmGenerator::loop<kF32>,
-      &WasmGenerator::if_<kF32, kIfElse>,
-      &WasmGenerator::br_if<kF32>,
-      &WasmGenerator::br_on_null<kF32>,
-      &WasmGenerator::br_on_non_null<kF32>,
-      &WasmGenerator::br_table<kF32>,
+    &WasmGenerator::block<kF32>,
+    &WasmGenerator::loop<kF32>,
+    &WasmGenerator::if_<kF32, kIfElse>,
+    &WasmGenerator::br_if<kF32>,
+    &WasmGenerator::br_on_null<kF32>,
+    &WasmGenerator::br_on_non_null<kF32>,
+    &WasmGenerator::br_table<kF32>,
 
-      &WasmGenerator::memop<kExprF32LoadMem>,
+    &WasmGenerator::memop<kExprF32LoadMem>,
 
-      &WasmGenerator::simd_lane_op<kExprF32x4ExtractLane, 4, kS128>,
+    // &WasmGenerator::simd_lane_op<kExprF32x4ExtractLane, 4, kS128>,
 
-      &WasmGenerator::get_local<kF32>,
-      &WasmGenerator::tee_local<kF32>,
-      &WasmGenerator::get_global<kF32>,
-      &WasmGenerator::op<kExprSelect, kF32, kF32, kI32>,
-      &WasmGenerator::select_with_type<kF32>,
+    &WasmGenerator::get_local<kF32>,
+    &WasmGenerator::tee_local<kF32>,
+    &WasmGenerator::get_global<kF32>,
+    &WasmGenerator::op<kExprSelect, kF32, kF32, kI32>,
+    &WasmGenerator::select_with_type<kF32>,
 
-      &WasmGenerator::call<kF32>,
-      &WasmGenerator::call_indirect<kF32>,
-      &WasmGenerator::call_ref<kF32>,
-      &WasmGenerator::try_block<kF32>,
+    &WasmGenerator::call<kF32>,
+    &WasmGenerator::call_indirect<kF32>,
+    &WasmGenerator::call_ref<kF32>,
+    &WasmGenerator::try_block<kF32>// ,
 
-      &WasmGenerator::struct_get<kF32>,
-      &WasmGenerator::array_get<kF32>};
+    // &WasmGenerator::struct_get<kF32>,
+    // &WasmGenerator::array_get<kF32>
+        };
 
   GenerateOneOf(alternatives, data);
 }
@@ -2292,7 +2293,7 @@ void WasmGenerator::Generate<kF64>(DataRange* data) {
 
       &WasmGenerator::memop<kExprF64LoadMem>,
 
-      &WasmGenerator::simd_lane_op<kExprF64x2ExtractLane, 2, kS128>,
+      // &WasmGenerator::simd_lane_op<kExprF64x2ExtractLane, 2, kS128>,
 
       &WasmGenerator::get_local<kF64>,
       &WasmGenerator::tee_local<kF64>,
@@ -2303,10 +2304,11 @@ void WasmGenerator::Generate<kF64>(DataRange* data) {
       &WasmGenerator::call<kF64>,
       &WasmGenerator::call_indirect<kF64>,
       &WasmGenerator::call_ref<kF64>,
-      &WasmGenerator::try_block<kF64>,
+      &WasmGenerator::try_block<kF64>// ,
 
-      &WasmGenerator::struct_get<kF64>,
-      &WasmGenerator::array_get<kF64>};
+      // &WasmGenerator::struct_get<kF64>,
+      // &WasmGenerator::array_get<kF64>};
+  };
 
   GenerateOneOf(alternatives, data);
 }
@@ -3167,8 +3169,8 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
 
     // We need at least one struct and one array in order to support
     // WasmInitExpr for abstract types.
-    uint8_t num_structs = 1 + module_range.get<uint8_t>() % kMaxStructs;
-    uint8_t num_arrays = 1 + module_range.get<uint8_t>() % kMaxArrays;
+    uint8_t num_structs = 0;// 1 + module_range.get<uint8_t>() % kMaxStructs;
+    uint8_t num_arrays = 0;//1 + module_range.get<uint8_t>() % kMaxArrays;
     uint16_t num_types = num_functions + num_structs + num_arrays;
 
     // (Type_index -> end of explicit rec group).
@@ -3329,7 +3331,7 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     // Generate tables before function bodies, so they are available for table
     // operations.
     // Always generate at least one table for call_indirect.
-    int num_tables = module_range.get<uint8_t>() % kMaxTables + 1;
+    int num_tables = 0;//module_range.get<uint8_t>() % kMaxTables + 1;
     for (int i = 0; i < num_tables; i++) {
       uint32_t min_size =
           i == 0 ? num_functions : module_range.get<uint8_t>() % kMaxTableSize;

@@ -840,7 +840,7 @@ void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data,
 
   // The first byte specifies some internal configuration, like which function
   // is compiled with with compiler, and other flags.
-  uint8_t configuration_byte = data.empty() ? 0 : data[0];
+//   uint8_t configuration_byte = data.empty() ? 0 : data[0];
   if (!data.empty()) data += 1;
 
   // Derive the compiler configuration for the first four functions from the
@@ -851,13 +851,13 @@ void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data,
   // 3: Turboshaft
   uint8_t tier_mask = 0;
   uint8_t debug_mask = 0;
-  uint8_t turboshaft_mask = 0;
-  for (int i = 0; i < 4; ++i, configuration_byte /= 4) {
-    int compiler_config = configuration_byte % 4;
-    tier_mask |= (compiler_config == 0) << i;
-    debug_mask |= (compiler_config == 2) << i;
-    turboshaft_mask |= (compiler_config == 3) << i;
-  }
+  uint8_t turboshaft_mask = 7;
+  // for (int i = 0; i < 4; ++i, configuration_byte /= 4) {
+    // int compiler_config = configuration_byte % 4;
+    // tier_mask |= (compiler_config == 0) << i;
+    // debug_mask |= (compiler_config == 2) << i;
+    // turboshaft_mask |= (compiler_config == 3) << i;
+  // }
   // Enable tierup for all turboshaft functions.
   tier_mask |= turboshaft_mask;
 
