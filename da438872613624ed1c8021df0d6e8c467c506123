@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "da438872613624ed1c8021df0d6e8c467c506123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7161a9c8_d752d2e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-16T09:57:55Z",
+      "side": 1,
+      "message": "I don\u0027t think you need it (see linked CL). Generally LGTM though (with explicit annotations)",
+      "revId": "da438872613624ed1c8021df0d6e8c467c506123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75aba951_da32b9e3",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-16T09:57:55Z",
+      "side": 1,
+      "message": "`explicit`",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "da438872613624ed1c8021df0d6e8c467c506123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740d60e1_b255fa77",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-16T09:57:55Z",
+      "side": 1,
+      "message": "`explicit` (that we don\u0027t have it for others is technical debt)",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "da438872613624ed1c8021df0d6e8c467c506123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
