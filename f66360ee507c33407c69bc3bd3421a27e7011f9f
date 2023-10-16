@@ -16,6 +16,23 @@
       "message": "Starting to reland some of the reverted changes. Please take a look.\n\n@Patrick: FYI",
       "revId": "f66360ee507c33407c69bc3bd3421a27e7011f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfefdeeb_2b242f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-16T14:32:49Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "f66360ee507c33407c69bc3bd3421a27e7011f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
