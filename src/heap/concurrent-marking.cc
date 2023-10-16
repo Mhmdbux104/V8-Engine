@@ -568,7 +568,11 @@ void ConcurrentMarking::TryScheduleJob(GarbageCollector garbage_collector,
     priority = TaskPriority::kUserBlocking;
   }
 
-  DCHECK_NULL(minor_marking_state_);
+  // Marking state can only be alive if the concurrent marker was previously
+  // stopped.
+  DCHECK_IMPLIES(minor_marking_state_,
+                 garbage_collector_.has_value() &&
+                     (*garbage_collector_ == garbage_collector));
   DCHECK(
       std::all_of(task_state_.begin(), task_state_.end(), [](auto& task_state) {
         return task_state->local_pretenuring_feedback.empty();
@@ -586,7 +590,9 @@ void ConcurrentMarking::TryScheduleJob(GarbageCollector garbage_collector,
     job_handle_ = V8::GetCurrentPlatform()->PostJob(priority, std::move(job));
   } else {
     DCHECK(garbage_collector == GarbageCollector::MINOR_MARK_SWEEPER);
-    minor_marking_state_ = std::make_unique<MinorMarkingState>();
+    if (!minor_marking_state_) {
+      minor_marking_state_ = std::make_unique<MinorMarkingState>();
+    }
     marking_worklists_ =
         heap_->minor_mark_sweep_collector()->marking_worklists();
     auto job = std::make_unique<JobTaskMinor>(this);
