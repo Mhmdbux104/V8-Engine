@@ -16,6 +16,23 @@
       "message": "futex emulation lgtm (afaics it hasn\u0027t changed)",
       "revId": "c72643812eebc308b9d810112e8a4ee970a6ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a50002_805ac905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-16T13:23:17Z",
+      "side": 1,
+      "message": "PTAL (substituting Andreas for Daniel who is OOO today).\nThe fix is a one-liner, see PS2.",
+      "revId": "c72643812eebc308b9d810112e8a4ee970a6ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
