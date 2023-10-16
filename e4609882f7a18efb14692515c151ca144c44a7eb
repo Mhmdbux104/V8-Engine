@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1040cdae_e7c908b4",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-16T08:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebc5756_63a83fa2",
+      "range": {
+        "startLine": 160,
+        "startChar": 26,
+        "endLine": 160,
+        "endChar": 59
+      },
+      "revId": "e4609882f7a18efb14692515c151ca144c44a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaea4d30_0537c35b",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-16T07:26:56Z",
       "side": 1,
       "message": "nit: also do this in a subsequent CL maybe?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 6
+      },
+      "revId": "e4609882f7a18efb14692515c151ca144c44a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6dc11b_98fd303b",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-16T08:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaea4d30_0537c35b",
       "range": {
         "startLine": 185,
         "startChar": 0,

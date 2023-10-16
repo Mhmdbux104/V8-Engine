@@ -22,6 +22,30 @@
       },
       "revId": "032ed4b573021accb90f39ea8782e3c38a70c3fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20243936_36a3c4e2",
+        "filename": "src/compiler/turboshaft/wasm-optimize-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-16T08:24:14Z",
+      "side": 0,
+      "message": "The WasmLoeringReducer is already in its own phase, so the comment is irrelevant by now.",
+      "parentUuid": "f9c804f5_99c57a68",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "032ed4b573021accb90f39ea8782e3c38a70c3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
