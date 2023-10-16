@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ace22f_3e990de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-16T13:55:13Z",
+      "side": 1,
+      "message": "PTAL :)\n\nI have mixed feelings about this optimization. It allows to remove a DeoptimizeIf on the benchmark I\u0027m looking at (crypto-aes-SP), but this doesn\u0027t improve performance in a noticeable way. In general, still, it shouldn\u0027t be too expensive and might allow to generate better code, so why not...",
+      "revId": "f9381c35aa7f6cfcf6ded27f2e6791104f9367d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
