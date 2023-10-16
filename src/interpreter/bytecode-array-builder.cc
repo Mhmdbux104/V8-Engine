@@ -54,7 +54,8 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
       register_allocator_(fixed_register_count()),
       bytecode_array_writer_(zone, &constant_array_builder_,
                              source_position_mode),
-      register_optimizer_(nullptr) {
+      register_optimizer_(nullptr),
+      keep_type_hint_(nullptr) {
   DCHECK_GE(parameter_count_, 0);
   DCHECK_GE(local_register_count_, 0);
 
@@ -1114,8 +1115,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
   // Flush the register optimizer when binding a label to ensure all
   // expected registers are valid when jumping to this label.
   if (register_optimizer_) {
-    register_optimizer_->Flush();
-    register_optimizer_->ResetTypeHintForAccumulator();
+    register_optimizer_->Flush(should_keep_type_hint());
   }
   bytecode_array_writer_.BindLabel(label);
   return *this;
@@ -1126,8 +1126,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(
   // Flush the register optimizer when starting a loop to ensure all expected
   // registers are valid when jumping to the loop header.
   if (register_optimizer_) {
-    register_optimizer_->Flush();
-    register_optimizer_->ResetTypeHintForAccumulator();
+    register_optimizer_->Flush(false);
   }
   bytecode_array_writer_.BindLoopHeader(loop_header);
   return *this;
@@ -1138,8 +1137,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeJumpTable* jump_table,
   // Flush the register optimizer when binding a jump table entry to ensure
   // all expected registers are valid when jumping to this location.
   if (register_optimizer_) {
-    register_optimizer_->Flush();
-    register_optimizer_->ResetTypeHintForAccumulator();
+    register_optimizer_->Flush(false);
   }
   bytecode_array_writer_.BindJumpTableEntry(jump_table, case_value);
   return *this;
@@ -1170,9 +1168,6 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryBegin(int handler_id,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryEnd(int handler_id) {
-  if (register_optimizer_) {
-    register_optimizer_->ResetTypeHintForAccumulator();
-  }
   bytecode_array_writer_.BindTryRegionEnd(handler_table_builder(), handler_id);
   return *this;
 }
@@ -1631,7 +1626,8 @@ bool BytecodeArrayBuilder::RegisterListIsValid(RegisterList reg_list) const {
 template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use>
 void BytecodeArrayBuilder::PrepareToOutputBytecode() {
   if (register_optimizer_) {
-    register_optimizer_->PrepareForBytecode<bytecode, implicit_register_use>();
+    register_optimizer_->PrepareForBytecode<bytecode, implicit_register_use>(
+        should_keep_type_hint());
   }
 }
 
