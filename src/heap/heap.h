@@ -139,6 +139,8 @@ enum class ClearRecordedSlots { kYes, kNo };
 
 enum class InvalidateRecordedSlots { kYes, kNo };
 
+enum class HasExternalPointerSlotsToInvalidate { kYes, kNo };
+
 enum class ClearFreedMemoryMode { kClearFreedMemory, kDontClearFreedMemory };
 
 enum class RetainingPathOption { kDefault, kTrackEphemeronPath };
@@ -1077,7 +1079,10 @@ class Heap final {
   // manually.
   void NotifyObjectLayoutChange(
       Tagged<HeapObject> object, const DisallowGarbageCollection&,
-      InvalidateRecordedSlots invalidate_recorded_slots, int new_size = 0);
+      InvalidateRecordedSlots invalidate_recorded_slots, int new_size = 0,
+      HasExternalPointerSlotsToInvalidate
+          has_external_pointer_slots_to_invalidate =
+              HasExternalPointerSlotsToInvalidate::kNo);
   V8_EXPORT_PRIVATE static void NotifyObjectLayoutChangeDone(
       Tagged<HeapObject> object);
 

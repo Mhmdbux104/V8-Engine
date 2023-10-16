@@ -179,11 +179,15 @@ void InitExternalPointerFieldsDuringExternalization(Tagged<String> string,
                                                     Isolate* isolate) {
   string->InitExternalPointerField<kExternalStringResourceTag>(
       ExternalString::kResourceOffset, isolate, kNullAddress);
+  // isolate->AsIsolate()->heap()->NotifyExternalPointerCreated(string->RawExternalPointerSlot(ExternalString::kResourceOffset,
+  // kExternalStringResourceTag);
   bool is_uncached = (new_map->instance_type() & kUncachedExternalStringMask) ==
                      kUncachedExternalStringTag;
   if (!is_uncached) {
     string->InitExternalPointerField<kExternalStringResourceDataTag>(
         ExternalString::kResourceDataOffset, isolate, kNullAddress);
+    // isolate->AsIsolate()->heap()->NotifyExternalPointerCreated(string->RawExternalPointerSlot(ExternalString::kResourceDataOffset,
+    // kExternalStringResourceDataTag);
   }
 }
 
@@ -224,7 +228,8 @@ void String::MakeThin(IsolateT* isolate, Tagged<String> internalized) {
     // ExternalString -> ThinString transitions can only happen on the
     // main-thread.
     isolate->AsIsolate()->heap()->NotifyObjectLayoutChange(
-        *this, no_gc, InvalidateRecordedSlots::kYes, ThinString::kSize);
+        *this, no_gc, InvalidateRecordedSlots::kYes, ThinString::kSize,
+        HasExternalPointerSlotsToInvalidate::kYes);
     MigrateExternalString(isolate->AsIsolate(), *this, internalized);
   }
 
