@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d168f9ae_bb1500a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-16T12:51:10Z",
+      "side": 1,
+      "message": "Nice Fix! Overall LGTM, just some comments.",
+      "revId": "3522444e3f06351535d4f0b8fa1f4d2ea475860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f594d6_ce7ab353",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-16T12:51:10Z",
+      "side": 1,
+      "message": "I would only execute this whole block if `has_external_pointer_slots_to_invalidate \u003d\u003d kYes` to avoid unnecessary overhead.",
+      "range": {
+        "startLine": 4008,
+        "startChar": 4,
+        "endLine": 4008,
+        "endChar": 5
+      },
+      "revId": "3522444e3f06351535d4f0b8fa1f4d2ea475860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bab1dc4_3e1aa661",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-16T12:51:10Z",
+      "side": 1,
+      "message": "nit: I would move this argument right after `invalidate_recorded_slots` and remove the default. By enforcing to explicitly pass the argument it is less likely that it\u0027s forgotten.",
+      "range": {
+        "startLine": 1083,
+        "startChar": 6,
+        "endLine": 1083,
+        "endChar": 41
+      },
+      "revId": "3522444e3f06351535d4f0b8fa1f4d2ea475860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632a354b_2441334a",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-16T12:51:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `!\u003d`?",
+      "range": {
+        "startLine": 364,
+        "startChar": 34,
+        "endLine": 364,
+        "endChar": 36
+      },
+      "revId": "3522444e3f06351535d4f0b8fa1f4d2ea475860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
