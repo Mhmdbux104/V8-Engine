@@ -258,6 +258,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a64ec40_dd1d7862",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-16T13:30:13Z",
+      "side": 1,
+      "message": "Ack, got it. The code in the allow-list should be ok. But note, that this allow-list is only active when --fuzzing is passed. It\u0027s not used when running and testing normally. So LeakHole would still be active in a normal mjsunit test with --allow-natives-syntax. So it could be added to a normal test as well (if that makes any sense).",
+      "parentUuid": "68932230_e3ec2364",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d18ccd9_84adf214",
         "filename": "src/init/v8.cc",
         "patchSetId": 5

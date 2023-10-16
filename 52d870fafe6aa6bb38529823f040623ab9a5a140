@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe0c946_7797d2dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-16T13:30:13Z",
+      "side": 1,
+      "message": "LGTM from my end. Still need code owners.",
+      "revId": "52d870fafe6aa6bb38529823f040623ab9a5a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c32394a_ab296215",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-16T13:30:13Z",
+      "side": 1,
+      "message": "I was a bit worried about this existing negative implication. Seeing the code as it is right now it\u0027s ok though. But what might be confusing is that \"not hard abort\" doesn\u0027t mean \"soft abort\". In particular this negative implication means that without hole fuzzing we just get the default abort mode. Which is good. If someone ever changes that by mistake, e.g. make this neg implication cause soft abort, we\u0027d miss dchecks in fuzzing.",
+      "range": {
+        "startLine": 2066,
+        "startChar": 0,
+        "endLine": 2066,
+        "endChar": 43
+      },
+      "revId": "52d870fafe6aa6bb38529823f040623ab9a5a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
