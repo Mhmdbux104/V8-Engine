@@ -33,6 +33,138 @@
       "message": "Jakob, PTAL instead as Matthias is OOO.",
       "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d302ec1a_aca4d202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-16T17:02:02Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96332fb2_983129b4",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-16T17:02:02Z",
+      "side": 1,
+      "message": "It\u0027s fine for now, but once we refactor this data structure to accommodate polymorphic inlining, we could also eliminate the duplication: there isn\u0027t really a reason to store the Zone and the WasmModule on every tree node. We could distinguish two classes `InliningTree` and `TreeNode`, and store common data only once on the former.\n\nA related opportunity: each `ZoneVector\u003c...\u003e* function_calls_` (if it actually gets allocated) stores yet another copy of the Zone pointer. Since these vectors never grow, they could be allocated with `zone-\u003eNewArray\u003c...\u003e`. (That\u0027s also for later; the first order of business is to make inlining work; we can fine-tune the implementation details later.)",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e5fc81_73df7f92",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-16T17:02:02Z",
+      "side": 1,
+      "message": "Would it make sense to move this to the top of `FullyExpand` (around line 110) to avoid repeated lock acquisitions?",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ddb6eb_21e0bfda",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-16T17:02:02Z",
+      "side": 1,
+      "message": "nit: `InliningTree*`, please.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ca1efc_4365de6d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-16T17:02:02Z",
+      "side": 1,
+      "message": "nit: please include lines 224 through 246 in this `#if` block to make it clearer that all of that only happens in debug mode.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 9
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd6f84b_ead008c7",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5639,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-16T17:02:02Z",
+      "side": 1,
+      "message": "nit: why not `//`?",
+      "range": {
+        "startLine": 5639,
+        "startChar": 2,
+        "endLine": 5639,
+        "endChar": 4
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
