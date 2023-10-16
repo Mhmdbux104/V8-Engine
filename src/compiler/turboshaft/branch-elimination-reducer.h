@@ -292,16 +292,21 @@ class BranchEliminationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     const Block* destination_origin = __ OriginForBlockStart(destination);
-    if (!destination_origin || !destination_origin->IsMerge()) {
-      goto no_change;
-    }
+    if (!destination_origin) goto no_change;
 
-    if (destination_origin->HasExactlyNPredecessors(1)) {
+    if (destination_origin->HasExactlyNPredecessors(1) &&
+        !destination_origin->HasBackedge(__ input_graph())) {
       // This block has a single successor and `destination_origin` has a single
       // predecessor. We can merge these blocks (optimization 5).
+      // Note that we don't do this for backedge blocks since it wouldn't bring
+      // much: a backedge blocks always end with a Goto (so there is no Branch
+      // to eliminate; inlining this block might remove a few Phis but it's not
+      // clear that this is worth the duplication).
       __ CloneAndInlineBlock(destination_origin);
       return OpIndex::Invalid();
     }
+
+    if (!destination_origin->IsMerge()) goto no_change;
 
     const Operation& last_op =
         destination_origin->LastOperation(__ input_graph());
