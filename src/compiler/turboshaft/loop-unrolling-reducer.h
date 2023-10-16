@@ -182,6 +182,10 @@ class LoopUnrollingReducer : public Next {
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE()
 
+#if defined(__clang__)
+  static_assert(reducer_list_contains<ReducerList, VariableReducer>::value);
+#endif
+
   OpIndex REDUCE_INPUT_GRAPH(Goto)(OpIndex ig_idx, const GotoOp& gto) {
     // Note that the "ShouldSkipOptimizationStep" are placed in the parts of
     // this Reduce method triggering the unrolling rather than at the begining.
