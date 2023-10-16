@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "e4609882f7a18efb14692515c151ca144c44a7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ca72a7_9aebbdce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-16T07:26:56Z",
+      "side": 1,
+      "message": "LGTM % comments :)",
+      "revId": "e4609882f7a18efb14692515c151ca144c44a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebc5756_63a83fa2",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-16T07:26:56Z",
+      "side": 1,
+      "message": "nit: maybe do this in a subsequent CL? (also this is currently causing compile error because the use of this variable hasn\u0027t been updated)",
+      "range": {
+        "startLine": 160,
+        "startChar": 26,
+        "endLine": 160,
+        "endChar": 59
+      },
+      "revId": "e4609882f7a18efb14692515c151ca144c44a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaea4d30_0537c35b",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-16T07:26:56Z",
+      "side": 1,
+      "message": "nit: also do this in a subsequent CL maybe?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 6
+      },
+      "revId": "e4609882f7a18efb14692515c151ca144c44a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
