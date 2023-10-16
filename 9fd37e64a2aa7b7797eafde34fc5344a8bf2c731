@@ -210,6 +210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40ed30ea_0f95a121",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-16T11:33:07Z",
+      "side": 1,
+      "message": "I think they both work for me. My main focus is/was that we can pass an arbitrary subset of flags on the fuzzers without running into false positives. And once a fuzzer finds a case it should be possible to remove an arbitrary number of flags without running into a false positive. The --fuzzing flag is excepted from all this and is never removed by the Clusterfuzz minimization (don\u0027t know about fuzzilli).\n\nTo my other question above: The disabling the LeakHole builtin if --hole-fuzzing is not passed is not implemented yet, right?",
+      "parentUuid": "cfcf3d67_75f9fcbc",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d18ccd9_84adf214",
         "filename": "src/init/v8.cc",
         "patchSetId": 5
