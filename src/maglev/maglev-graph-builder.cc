@@ -258,6 +258,29 @@ class V8_NODISCARD MaglevGraphBuilder::CallSpeculationScope {
   MaglevGraphBuilder* builder_;
 };
 
+class V8_NODISCARD MaglevGraphBuilder::PushCallSpeculationScope {
+ public:
+  PushCallSpeculationScope(MaglevGraphBuilder* builder,
+                       compiler::FeedbackSource feedback_source)
+      : builder_(builder) {
+    if (feedback_source.IsValid()) {
+      DCHECK_EQ(
+          FeedbackNexus(feedback_source.vector, feedback_source.slot).kind(),
+          FeedbackSlotKind::kCall);
+    }
+    saved_ = builder_->current_speculation_feedback_;
+    builder_->current_speculation_feedback_ = feedback_source;
+  }
+  ~PushCallSpeculationScope() {
+    builder_->current_speculation_feedback_ = saved_;
+  }
+
+ private:
+  compiler::FeedbackSource saved_;
+  MaglevGraphBuilder* builder_;
+};
+
+
 class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
  public:
   DeoptFrameScope(MaglevGraphBuilder* builder, Builtin continuation,
@@ -6571,7 +6594,7 @@ ReduceResult MaglevGraphBuilder::TryReduceBuiltin(
     // TODO(leszeks): Some builtins might be inlinable without speculation.
     return ReduceResult::Fail();
   }
-  CallSpeculationScope speculate(this, feedback_source);
+  PushCallSpeculationScope speculate(this, feedback_source);
   if (!shared.HasBuiltinId()) {
     return ReduceResult::Fail();
   }
