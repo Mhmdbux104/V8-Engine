@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a063d6_33188871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-16T14:20:16Z",
+      "side": 1,
+      "message": "Starting to reland some of the reverted changes. Please take a look.\n\n@Patrick: FYI",
+      "revId": "f66360ee507c33407c69bc3bd3421a27e7011f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
