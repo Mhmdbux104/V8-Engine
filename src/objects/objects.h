@@ -116,6 +116,10 @@ enum class EnforceDefineSemantics { kSet, kDefine };
 // TODO(mythria): Move this to a better place.
 ShouldThrow GetShouldThrow(Isolate* isolate, Maybe<ShouldThrow> should_throw);
 
+// Whether to allow shared space JS objects when trying to make a weak
+// reference.
+enum class SharedSpaceJSObjectsAllowance { kDisallow, kAllow };
+
 // Object is the abstract superclass for all classes in the
 // object hierarchy.
 // Object does not use any virtual functions to avoid the
@@ -498,7 +502,10 @@ class Object : public AllStatic {
   // Whether this Object can be held weakly, i.e. whether it can be used as a
   // key in WeakMap, as a key in WeakSet, as the target of a WeakRef, or as a
   // target or unregister token of a FinalizationRegistry.
-  static inline bool CanBeHeldWeakly(Tagged<Object> obj);
+  //
+  // TODO(v8:12547): Allow shared-space JS objects in all weak containers.
+  static inline bool CanBeHeldWeakly(Tagged<Object> obj,
+                                     SharedSpaceJSObjectsAllowance allowance);
 
  private:
   friend class CompressedObjectSlot;
