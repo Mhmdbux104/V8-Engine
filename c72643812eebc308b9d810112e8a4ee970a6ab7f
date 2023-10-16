@@ -33,6 +33,23 @@
       "message": "PTAL (substituting Andreas for Daniel who is OOO today).\nThe fix is a one-liner, see PS2.",
       "revId": "c72643812eebc308b9d810112e8a4ee970a6ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95031bec_3363f564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-16T13:31:15Z",
+      "side": 1,
+      "message": "src/compiler LGTM :)",
+      "revId": "c72643812eebc308b9d810112e8a4ee970a6ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
