@@ -33,6 +33,46 @@
       "message": "+Michael for src/heap",
       "revId": "be95b9ff95cf579491d296b8483aeb8e2296bef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96faf673_64637f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-16T13:56:11Z",
+      "side": 1,
+      "message": "Thanks, LGTM!",
+      "revId": "be95b9ff95cf579491d296b8483aeb8e2296bef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adab6f75_b0008a02",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4017,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-10-16T13:56:11Z",
+      "side": 1,
+      "message": "Did you mean `DCHECK_GT`? at least that\u0027s how it was expressed before.",
+      "range": {
+        "startLine": 4017,
+        "startChar": 4,
+        "endLine": 4017,
+        "endChar": 13
+      },
+      "revId": "be95b9ff95cf579491d296b8483aeb8e2296bef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
