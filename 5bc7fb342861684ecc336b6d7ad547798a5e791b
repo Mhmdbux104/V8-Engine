@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6091ff6a_e03c71c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-16T07:15:28Z",
+      "side": 1,
+      "message": "I didn\u0027t measure the effect of every instance of V8_INLINE -- mostly I went through some of the recent wrappers we\u0027d added, and annotated the ones that looked like they\u0027re likely to end up as one or two instructions if inlined (and so smaller than a call sequence). The instance type stuff I found when looking at disassembly with perf annotate.",
+      "parentUuid": "64d0fed3_652de5f4",
+      "revId": "5bc7fb342861684ecc336b6d7ad547798a5e791b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b330547_ce4960d8",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-16T06:43:22Z",
       "side": 1,
       "message": "this contradicts the commit message which claims that it\u0027s not applied in debug builds",
+      "revId": "5bc7fb342861684ecc336b6d7ad547798a5e791b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2b1417_8a2956f7",
+        "filename": "include/v8config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-16T07:15:28Z",
+      "side": 1,
+      "message": "oops, I thought I had reverted this. Done.",
+      "parentUuid": "3b330547_ce4960d8",
       "revId": "5bc7fb342861684ecc336b6d7ad547798a5e791b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
