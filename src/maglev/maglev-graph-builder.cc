@@ -6571,7 +6571,10 @@ ReduceResult MaglevGraphBuilder::TryReduceBuiltin(
     // TODO(leszeks): Some builtins might be inlinable without speculation.
     return ReduceResult::Fail();
   }
-  CallSpeculationScope speculate(this, feedback_source);
+  std::unique_ptr<CallSpeculationScope> speculate;
+  if (feedback_source.IsValid()) {
+    speculate.reset(new CallSpeculationScope(this, feedback_source));
+  }
   if (!shared.HasBuiltinId()) {
     return ReduceResult::Fail();
   }
