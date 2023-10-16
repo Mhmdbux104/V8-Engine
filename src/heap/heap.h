@@ -139,6 +139,8 @@ enum class ClearRecordedSlots { kYes, kNo };
 
 enum class InvalidateRecordedSlots { kYes, kNo };
 
+enum class HasExternalPointerSlotsToInvalidate { kYes, kNo };
+
 enum class ClearFreedMemoryMode { kClearFreedMemory, kDontClearFreedMemory };
 
 enum class RetainingPathOption { kDefault, kTrackEphemeronPath };
@@ -1077,9 +1079,17 @@ class Heap final {
   // manually.
   void NotifyObjectLayoutChange(
       Tagged<HeapObject> object, const DisallowGarbageCollection&,
-      InvalidateRecordedSlots invalidate_recorded_slots, int new_size = 0);
+      InvalidateRecordedSlots invalidate_recorded_slots, int new_size = 0,
+      HasExternalPointerSlotsToInvalidate
+          has_external_pointer_slots_to_invalidate =
+              HasExternalPointerSlotsToInvalidate::kNo);
   V8_EXPORT_PRIVATE static void NotifyObjectLayoutChangeDone(
       Tagged<HeapObject> object);
+
+  // When an object containing external pointers changes its layout, the GC
+  // must additionally be informed of the external pointer fields that were
+  // invalidated.
+  void NotifyExternalPointerFieldInvalidated(ExternalPointerSlot slot);
 
   // The runtime uses this function to inform the GC of object size changes. The
   // GC will fill this area with a filler object and might clear recorded slots
