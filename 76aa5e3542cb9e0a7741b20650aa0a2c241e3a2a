@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d25763e_d41ec00c",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-16T17:51:02Z",
+      "side": 1,
+      "message": "Omer, I guess we can reinit the state unconditionally, since we are guaranteed that the number of active markers is null? Alternatively, we can dcheck it here.",
+      "revId": "76aa5e3542cb9e0a7741b20650aa0a2c241e3a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
