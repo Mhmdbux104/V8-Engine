@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c82d542_0afe0ae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-16T06:50:07Z",
+      "side": 1,
+      "message": "@Nico Could you please help to give +1 to `src/compiler/code-assembler.cc` and `src/compiler/machine-graph-verifier.cc`? Thank you!",
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3574735b_bcd9798c",
@@ -55,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f24daa15_81d54c7b",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-16T06:50:07Z",
+      "side": 1,
+      "message": "Thank you for the explanation!\n\nCan we use `Runtime_SetKeyedProperty` here (that is, let it go to `slow` label)? If not, maybe we can pass `UndefinedConstant` as `vector`? This at least save the code at caller site and might benefit register allocation.\nI think about it because I\u0027m trying to make Maglev code to call `KeyedStoreIC_Megamorphic` when the set-key\u0027s feedback is megamorphic, we might be able to save more code there.",
+      "parentUuid": "5d88d925_d14f16b3",
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebeb958b_b19796d8",
         "filename": "src/ic/keyed-store-generic.cc",
         "patchSetId": 8
@@ -66,6 +101,30 @@
       "writtenOn": "2023-10-13T10:36:56Z",
       "side": 1,
       "message": "Nice!",
+      "range": {
+        "startLine": 1216,
+        "startChar": 10,
+        "endLine": 1216,
+        "endChar": 29
+      },
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a42969_96868c6c",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-16T06:50:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ebeb958b_b19796d8",
       "range": {
         "startLine": 1216,
         "startChar": 10,
