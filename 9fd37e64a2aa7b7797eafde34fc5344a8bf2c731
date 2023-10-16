@@ -234,6 +234,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68932230_e3ec2364",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-16T11:51:20Z",
+      "side": 1,
+      "message": "So in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime.cc;l\u003d195;drc\u003dba401aa9c13aefad97074d0ad229588e07119ed6 we only allow the LeakHole builtin if --hole-fuzzing is passed, so when --fuzzing is turned on it will disable builtins except those that are allowlisted in this list. But for %LeakHole to work you will also need --hole-fuzzing.\n\nSo\n --fuzzing \u0026\u0026 --hole-fuzzing \u003d\u003e LeakHole is enabled, DCHECKs/CHECKs modified\n --fuzzing \u003d\u003e LeakHole disabled\n --hole-fuzzing \u003d\u003e No LeakHole but DCHECKs/CHECKs modified, this might be a problem if we actually want DCHECKs to be on, this should only be used if you do hole fuzzing or you want to test a hole -\u003e memory corruption primitive.\n\nI don\u0027t think we would have false positives, we would rather miss DCHECK failures if we have --hole-fuzzing enabled but no way to leak the hole, as this would just turn off DCHECKs and turn CHECKs into exits. So --hole-fuzzing will only reduce the detection rate in this case, I\u0027d be more worried about missing things if enabled.",
+      "parentUuid": "40ed30ea_0f95a121",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "9fd37e64a2aa7b7797eafde34fc5344a8bf2c731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d18ccd9_84adf214",
         "filename": "src/init/v8.cc",
         "patchSetId": 5
