@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b820ae97_7550fc34",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-16T12:59:35Z",
+      "side": 1,
+      "message": "`Runtime_SetKeyedProperty` is not going to create an IC handler and update megamorphic stub cache which is the main reason of calling the Miss function.\nPassing `UndefinedConstant` will be treated by the IC system as a `NO_FEEDBACK` state which might skew the IC logic (the implications require careful checking).",
+      "parentUuid": "f24daa15_81d54c7b",
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebeb958b_b19796d8",
         "filename": "src/ic/keyed-store-generic.cc",
         "patchSetId": 8
