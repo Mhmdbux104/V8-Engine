@@ -44,7 +44,11 @@ void MarkCompactCollector::RecordSlot(Tagged<HeapObject> object,
                                       Tagged<HeapObject> target) {
   MemoryChunk* source_page = MemoryChunk::FromHeapObject(object);
   if (!source_page->ShouldSkipEvacuationSlotRecording()) {
-    RecordSlot(source_page, slot, target);
+    if (source_page->InClientHeapDuringSharedMarking()) {
+      RecordInterHeapSlot(source_page, slot, target);
+    } else {
+      RecordSlot(source_page, slot, target);
+    }
   }
 }
 
@@ -55,11 +59,12 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
   BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(target);
   if (target_page->IsEvacuationCandidate()) {
     if (target_page->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
+      DCHECK(!IsInterHeapSlot(source_page, target_page));
       RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(source_page,
                                                              slot.address());
     } else if (V8_LIKELY(!target_page->InWritableSharedSpace()) ||
-               source_page->heap()->isolate()->is_shared_space_isolate()) {
-      DCHECK_EQ(source_page->heap(), target_page->heap());
+               !source_page->InClientHeap()) {
+      DCHECK(!IsInterHeapSlot(source_page, target_page));
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(source_page,
                                                             slot.address());
     } else {
@@ -70,6 +75,29 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
       DCHECK(target_page->InWritableSharedSpace());
     }
   }
+}
+
+// static
+void MarkCompactCollector::RecordInterHeapSlot(MemoryChunk* source_page,
+                                               HeapObjectSlot slot,
+                                               Tagged<HeapObject> target) {
+  BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(target);
+  if (target_page->IsEvacuationCandidate() &&
+      target_page->InWritableSharedSpace()) {
+    DCHECK(IsInterHeapSlot(source_page, target_page));
+    RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(source_page,
+                                                             slot.address());
+  }
+}
+
+// static
+bool MarkCompactCollector::IsInterHeapSlot(BasicMemoryChunk* source,
+                                           BasicMemoryChunk* target) {
+  if (target->InWritableSharedSpace()) {
+    return source->heap() != target->heap();
+  }
+  DCHECK_IMPLIES(target->IsWritable(), source->heap() == target->heap());
+  return false;
 }
 
 void MarkCompactCollector::AddTransitionArray(Tagged<TransitionArray> array) {

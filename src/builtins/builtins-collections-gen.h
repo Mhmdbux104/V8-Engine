@@ -27,8 +27,10 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
 
   virtual ~BaseCollectionsAssembler() = default;
 
-  void GotoIfCannotBeHeldWeakly(const TNode<Object> obj,
-                                Label* if_cannot_be_held_weakly);
+  void GotoIfCannotBeHeldWeakly(
+      const TNode<Object> obj,
+      SharedSpaceJSObjectsAllowance allow_shared_space_js_objects,
+      Label* if_cannot_be_held_weakly);
 
  protected:
   enum Variant { kMap, kSet, kWeakMap, kWeakSet };
