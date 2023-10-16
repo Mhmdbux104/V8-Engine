@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cc73cb_76be9ef1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6597,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-16T13:47:29Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right place here. If we have a current_speculation_feedback_ at this point, it should be valid. It should be the indirect caller of TryReduceBuiltin which clears the current speculation feedback (like the call to ReduceCall in ReduceForEach)",
+      "range": {
+        "startLine": 6597,
+        "startChar": 2,
+        "endLine": 6597,
+        "endChar": 26
+      },
+      "revId": "c8addb5e91e57b15e100bb60d43e5aa1b38982c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
