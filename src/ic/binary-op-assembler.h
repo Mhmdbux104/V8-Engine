@@ -26,6 +26,20 @@ class BinaryOpAssembler : public CodeStubAssembler {
       TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
       UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
 
+#ifdef V8_IGNITION_NAN_BOXING
+  TNode<NanBoxedObject> Generate_NanBoxedSubtractWithFeedback(
+      const LazyNode<Context>& context, TNode<NanBoxedObject> left,
+      TNode<NanBoxedObject> right, TNode<UintPtrT> slot,
+      const LazyNode<HeapObject>& maybe_feedback_vector,
+      UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
+
+  TNode<NanBoxedObject> Generate_NanBoxedMultiplyWithFeedback(
+      const LazyNode<Context>& context, TNode<NanBoxedObject> left,
+      TNode<NanBoxedObject> right, TNode<UintPtrT> slot,
+      const LazyNode<HeapObject>& maybe_feedback_vector,
+      UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
+#endif  // V8_IGNITION_NAN_BOXING
+
   TNode<Object> Generate_SubtractWithFeedback(
       const LazyNode<Context>& context, TNode<Object> left, TNode<Object> right,
       TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
@@ -147,6 +161,19 @@ class BinaryOpAssembler : public CodeStubAssembler {
       std::function<TNode<Object>(TNode<Smi>, TNode<Smi>, TVariable<Smi>*)>;
   using FloatOperation =
       std::function<TNode<Float64T>(TNode<Float64T>, TNode<Float64T>)>;
+
+#ifdef V8_IGNITION_NAN_BOXING
+  using NanBoxedSmiOperation = std::function<TNode<NanBoxedObject>(
+      TNode<Smi>, TNode<Smi>, TVariable<Smi>*)>;
+
+  TNode<NanBoxedObject> Generate_NanBoxedBinaryOperationWithFeedback(
+      const LazyNode<Context>& context, TNode<Object> left,
+      TNode<NanBoxedObject> right, TNode<UintPtrT> slot,
+      const LazyNode<HeapObject>& maybe_feedback_vector,
+      const NanBoxedSmiOperation& smiOperation,
+      const FloatOperation& floatOperation, Operation op,
+      UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
+#endif  // V8_IGNITION_NAN_BOXING
 
   TNode<Object> Generate_BinaryOperationWithFeedback(
       const LazyNode<Context>& context, TNode<Object> left, TNode<Object> right,

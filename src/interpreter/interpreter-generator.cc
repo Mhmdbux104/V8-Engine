@@ -863,6 +863,33 @@ class InterpreterBinaryOpAssembler : public InterpreterAssembler {
       TNode<UintPtrT> slot, const LazyNode<HeapObject>& maybe_feedback_vector,
       UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi);
 
+#ifdef V8_IGNITION_NAN_BOXING
+  using BinaryOpGeneratorNanBoxed = TNode<NanBoxedObject> (
+      BinaryOpAssembler::*)(const LazyNode<Context>& context,
+                            TNode<Object> left, TNode<NanBoxedObject> right,
+                            TNode<UintPtrT> slot,
+                            const LazyNode<HeapObject>& maybe_feedback_vector,
+                            UpdateFeedbackMode update_feedback_mode,
+                            bool rhs_known_smi);
+
+  void BinaryOp(BinaryOpGeneratorNanBoxed generator) {
+    TNode<NanBoxedObject> lhs = LoadRegisterAtOperandIndex(0);
+    TNode<NanBoxedObject> rhs = GetNanBoxedAccumulator();
+    TNode<Context> context = GetContext();
+    TNode<UintPtrT> slot_index = BytecodeOperandIdx(1);
+    TNode<HeapObject> maybe_feedback_vector =
+        LoadFeedbackVectorOrUndefinedIfJitless();
+    static constexpr UpdateFeedbackMode mode = DefaultUpdateFeedbackMode();
+
+    BinaryOpAssembler binop_asm(state());
+    TNode<NanBoxedObject> result = (binop_asm.*generator)(
+        [=] { return context; }, lhs, rhs, slot_index,
+        [=] { return maybe_feedback_vector; }, mode, false);
+    SetAccumulator(result);
+    Dispatch();
+  }
+#endif  // V8_IGNITION_NAN_BOXING
+
   void BinaryOpWithFeedback(BinaryOpGenerator generator) {
     TNode<Object> lhs = LoadRegisterAtOperandIndex(0);
     TNode<Object> rhs = GetAccumulator();
@@ -909,14 +936,22 @@ IGNITION_HANDLER(Add, InterpreterBinaryOpAssembler) {
 //
 // Subtract register <src> from accumulator.
 IGNITION_HANDLER(Sub, InterpreterBinaryOpAssembler) {
+#ifdef V8_IGNITION_NAN_BOXING
+  BinaryOp(&BinaryOpAssembler::Generate_NanBoxedSubtractWithFeedback);
+#else
   BinaryOpWithFeedback(&BinaryOpAssembler::Generate_SubtractWithFeedback);
+#endif  // V8_IGNITION_NAN_BOXING
 }
 
 // Mul <src>
 //
 // Multiply accumulator by register <src>.
 IGNITION_HANDLER(Mul, InterpreterBinaryOpAssembler) {
+#ifdef V8_IGNITION_NAN_BOXING
+  BinaryOp(&BinaryOpAssembler::Generate_NanBoxedMultiplyWithFeedback);
+#else
   BinaryOpWithFeedback(&BinaryOpAssembler::Generate_MultiplyWithFeedback);
+#endif  // V8_IGNITION_NAN_BOXING
 }
 
 // Div <src>
@@ -2731,7 +2766,18 @@ IGNITION_HANDLER(Abort, InterpreterAssembler) {
 // Return the value in the accumulator.
 IGNITION_HANDLER(Return, InterpreterAssembler) {
   UpdateInterruptBudgetOnReturn();
+#ifdef V8_IGNITION_NAN_BOXING
+  TNode<NanBoxedObject> value = GetNanBoxedAccumulator();
+  TVARIABLE(Object, result, NanUnbox(value));
+  Label done(this);
+  GotoIf(IsNanBoxedObject(value), &done);
+  result = AllocateHeapNumberWithValue(NanUnboxFloat64(value));
+  Goto(&done);
+  BIND(&done);
+  TNode<Object> accumulator = result.value();
+#else
   TNode<Object> accumulator = GetAccumulator();
+#endif  // V8_IGNITION_NAN_BOXING
   Return(accumulator);
 }
 

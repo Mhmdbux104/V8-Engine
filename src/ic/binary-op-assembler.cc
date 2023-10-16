@@ -644,6 +644,439 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
   return var_result.value();
 }
 
+#ifdef V8_IGNITION_NAN_BOXING
+
+TNode<NanBoxedObject>
+BinaryOpAssembler::Generate_NanBoxedBinaryOperationWithFeedback(
+    const LazyNode<Context>& context, TNode<Object> lhs,
+    TNode<NanBoxedObject> rhs, TNode<UintPtrT> slot_id,
+    const LazyNode<HeapObject>& maybe_feedback_vector,
+    const NanBoxedSmiOperation& smiOperation,
+    const FloatOperation& floatOperation, Operation op,
+    UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi) {
+  Label do_float_operation(this), end(this), call_stub(this),
+      check_rhsisoddball(this, Label::kDeferred), call_with_any_feedback(this),
+      if_lhsisnotnumber(this, Label::kDeferred),
+      if_both_bigint(this, Label::kDeferred), if_both_bigint64(this);
+  TVARIABLE(Float64T, var_float_lhs);
+  TVARIABLE(Float64T, var_float_rhs);
+  TVARIABLE(Smi, var_type_feedback);
+  TVARIABLE(NanBoxedObject, var_result);
+
+  Label if_lhsissmi(this);
+  // If rhs is known to be an Smi (in the SubSmi, MulSmi, DivSmi, ModSmi
+  // bytecode handlers) we want to fast path Smi operation. For the normal
+  // operation, we want to fast path both Smi and Number operations, so this
+  // path should not be marked as Deferred.
+  Label if_lhsisnotsmi(this,
+                       rhs_known_smi ? Label::kDeferred : Label::kNonDeferred);
+  Branch(TaggedIsNotSmi(lhs), &if_lhsisnotsmi, &if_lhsissmi);
+
+  // Check if the {lhs} is a Smi or a HeapObject.
+  BIND(&if_lhsissmi);
+  {
+    Comment("lhs is Smi");
+    TNode<Smi> lhs_smi = CAST(lhs);
+    if (!rhs_known_smi) {
+      // Check if the {rhs} is also a Smi.
+      Label if_rhsissmi(this), if_rhsisnotsmi(this);
+      Branch(NanBoxedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
+
+      BIND(&if_rhsisnotsmi);
+      {
+        // Check if {rhs} is a HeapNumber.
+        TNode<HeapObject> rhs_heap_object = CAST(NanUnbox(rhs));
+        GotoIfNot(IsHeapNumber(rhs_heap_object), &check_rhsisoddball);
+
+        // Perform a floating point operation.
+        var_float_lhs = SmiToFloat64(lhs_smi);
+        var_float_rhs = LoadHeapNumberValue(rhs_heap_object);
+        Goto(&do_float_operation);
+      }
+
+      BIND(&if_rhsissmi);
+    }
+
+    {
+      Comment("perform smi operation");
+      var_result =
+          smiOperation(lhs_smi, CAST(NanUnbox(rhs)), &var_type_feedback);
+      UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+                     slot_id, update_feedback_mode);
+      Goto(&end);
+    }
+  }
+
+  BIND(&if_lhsisnotsmi);
+  {
+    Comment("lhs is not Smi");
+    // Check if the {lhs} is a HeapNumber.
+    TNode<HeapObject> lhs_heap_object = CAST(lhs);
+    GotoIfNot(IsHeapNumber(lhs_heap_object), &if_lhsisnotnumber);
+
+    if (!rhs_known_smi) {
+      // Check if the {rhs} is a Smi.
+      Label if_rhsissmi(this), if_rhsisnotsmi(this);
+      Branch(NanBoxedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
+
+      BIND(&if_rhsisnotsmi);
+      {
+        // Check if the {rhs} is a HeapNumber.
+        TNode<HeapObject> rhs_heap_object = CAST(NanUnbox(rhs));
+        GotoIfNot(IsHeapNumber(rhs_heap_object), &check_rhsisoddball);
+
+        // Perform a floating point operation.
+        var_float_lhs = LoadHeapNumberValue(lhs_heap_object);
+        var_float_rhs = LoadHeapNumberValue(rhs_heap_object);
+        Goto(&do_float_operation);
+      }
+
+      BIND(&if_rhsissmi);
+    }
+
+    {
+      // Perform floating point operation.
+      var_float_lhs = LoadHeapNumberValue(lhs_heap_object);
+      var_float_rhs = SmiToFloat64(CAST(NanUnbox(rhs)));
+      Goto(&do_float_operation);
+    }
+  }
+
+  BIND(&do_float_operation);
+  {
+    var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
+    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
+                   update_feedback_mode);
+    TNode<Float64T> lhs_value = var_float_lhs.value();
+    TNode<Float64T> rhs_value = var_float_rhs.value();
+    TNode<Float64T> value = floatOperation(lhs_value, rhs_value);
+    // var_result = AllocateHeapNumberWithValue(value);
+    var_result = NanBox(value);
+    Goto(&end);
+  }
+
+  BIND(&if_lhsisnotnumber);
+  {
+    // No checks on rhs are done yet. We just know lhs is not a number or Smi.
+    Label if_left_bigint(this), if_left_oddball(this);
+    TNode<Uint16T> lhs_instance_type = LoadInstanceType(CAST(lhs));
+    GotoIf(IsBigIntInstanceType(lhs_instance_type), &if_left_bigint);
+    TNode<BoolT> lhs_is_oddball =
+        InstanceTypeEqual(lhs_instance_type, ODDBALL_TYPE);
+    Branch(lhs_is_oddball, &if_left_oddball, &call_with_any_feedback);
+
+    BIND(&if_left_oddball);
+    {
+      Label if_rhsissmi(this), if_rhsisnotsmi(this);
+      Branch(NanBoxedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
+
+      BIND(&if_rhsissmi);
+      {
+        var_type_feedback =
+            SmiConstant(BinaryOperationFeedback::kNumberOrOddball);
+        Goto(&call_stub);
+      }
+
+      BIND(&if_rhsisnotsmi);
+      {
+        // Check if {rhs} is a HeapNumber.
+        GotoIfNot(IsHeapNumber(CAST(NanUnbox(rhs))), &check_rhsisoddball);
+
+        var_type_feedback =
+            SmiConstant(BinaryOperationFeedback::kNumberOrOddball);
+        Goto(&call_stub);
+      }
+    }
+
+    BIND(&if_left_bigint);
+    {
+      GotoIf(NanBoxedIsSmi(rhs), &call_with_any_feedback);
+      GotoIfNot(IsBigInt(CAST(NanUnbox(rhs))), &call_with_any_feedback);
+      if (IsBigInt64OpSupported(this, op)) {
+        GotoIfLargeBigInt(CAST(lhs), &if_both_bigint);
+        GotoIfLargeBigInt(CAST(NanUnbox(rhs)), &if_both_bigint);
+        Goto(&if_both_bigint64);
+      } else {
+        Goto(&if_both_bigint);
+      }
+    }
+  }
+
+  BIND(&check_rhsisoddball);
+  {
+    // Check if rhs is an oddball. At this point we know lhs is either a
+    // Smi or number or oddball and rhs is not a number or Smi.
+    TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(NanUnbox(rhs)));
+    TNode<BoolT> rhs_is_oddball =
+        InstanceTypeEqual(rhs_instance_type, ODDBALL_TYPE);
+    GotoIfNot(rhs_is_oddball, &call_with_any_feedback);
+
+    var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumberOrOddball);
+    Goto(&call_stub);
+  }
+
+  if (IsBigInt64OpSupported(this, op)) {
+    BIND(&if_both_bigint64);
+    var_type_feedback = SmiConstant(BinaryOperationFeedback::kBigInt64);
+    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
+                   update_feedback_mode);
+
+    TVARIABLE(UintPtrT, lhs_raw);
+    TVARIABLE(UintPtrT, rhs_raw);
+    BigIntToRawBytes(CAST(lhs), &lhs_raw, &lhs_raw);
+    BigIntToRawBytes(CAST(NanUnbox(rhs)), &rhs_raw, &rhs_raw);
+
+    switch (op) {
+      case Operation::kSubtract: {
+        var_result = NanBox(BigIntFromInt64(TryIntPtrSub(
+            UncheckedCast<IntPtrT>(lhs_raw.value()),
+            UncheckedCast<IntPtrT>(rhs_raw.value()), &if_both_bigint)));
+        Goto(&end);
+        break;
+      }
+      case Operation::kMultiply: {
+        var_result = NanBox(BigIntFromInt64(TryIntPtrMul(
+            UncheckedCast<IntPtrT>(lhs_raw.value()),
+            UncheckedCast<IntPtrT>(rhs_raw.value()), &if_both_bigint)));
+        Goto(&end);
+        break;
+      }
+      case Operation::kDivide: {
+        // No need to check overflow because INT_MIN is excluded
+        // from the range of small BigInts.
+        Label if_div_zero(this);
+        var_result = NanBox(BigIntFromInt64(TryIntPtrDiv(
+            UncheckedCast<IntPtrT>(lhs_raw.value()),
+            UncheckedCast<IntPtrT>(rhs_raw.value()), &if_div_zero)));
+        Goto(&end);
+
+        BIND(&if_div_zero);
+        {
+          // Update feedback to prevent deopt loop.
+          UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                         maybe_feedback_vector(), slot_id,
+                         update_feedback_mode);
+          ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
+        }
+        break;
+      }
+      case Operation::kModulus: {
+        Label if_div_zero(this);
+        var_result = NanBox(BigIntFromInt64(TryIntPtrMod(
+            UncheckedCast<IntPtrT>(lhs_raw.value()),
+            UncheckedCast<IntPtrT>(rhs_raw.value()), &if_div_zero)));
+        Goto(&end);
+
+        BIND(&if_div_zero);
+        {
+          // Update feedback to prevent deopt loop.
+          UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                         maybe_feedback_vector(), slot_id,
+                         update_feedback_mode);
+          ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
+        }
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  BIND(&if_both_bigint);
+  {
+    var_type_feedback = SmiConstant(BinaryOperationFeedback::kBigInt);
+    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
+                   update_feedback_mode);
+    switch (op) {
+      case Operation::kSubtract: {
+        var_result = NanBox(
+            CallBuiltin(Builtin::kBigIntSubtractNoThrow, context(), lhs, rhs));
+
+        // Check for sentinel that signals BigIntTooBig exception.
+        GotoIfNot(NanBoxedIsSmi(var_result.value()), &end);
+
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
+        break;
+      }
+      case Operation::kMultiply: {
+        Label termination_requested(this, Label::kDeferred);
+        var_result = NanBox(
+            CallBuiltin(Builtin::kBigIntMultiplyNoThrow, context(), lhs, rhs));
+
+        GotoIfNot(NanBoxedIsSmi(var_result.value()), &end);
+
+        // Check for sentinel that signals TerminationRequested exception.
+        GotoIf(TaggedEqual(NanUnbox(var_result.value()), SmiConstant(1)),
+               &termination_requested);
+
+        // Handles BigIntTooBig exception.
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntTooBig);
+
+        BIND(&termination_requested);
+        TerminateExecution(context());
+        break;
+      }
+      case Operation::kDivide: {
+        Label termination_requested(this, Label::kDeferred);
+        var_result = NanBox(
+            CallBuiltin(Builtin::kBigIntDivideNoThrow, context(), lhs, rhs));
+
+        GotoIfNot(NanBoxedIsSmi(var_result.value()), &end);
+
+        // Check for sentinel that signals TerminationRequested exception.
+        GotoIf(TaggedEqual(NanUnbox(var_result.value()), SmiConstant(1)),
+               &termination_requested);
+
+        // Handles BigIntDivZero exception.
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
+
+        BIND(&termination_requested);
+        TerminateExecution(context());
+        break;
+      }
+      case Operation::kModulus: {
+        Label termination_requested(this, Label::kDeferred);
+        var_result = NanBox(
+            CallBuiltin(Builtin::kBigIntModulusNoThrow, context(), lhs, rhs));
+
+        GotoIfNot(NanBoxedIsSmi(var_result.value()), &end);
+
+        // Check for sentinel that signals TerminationRequested exception.
+        GotoIf(TaggedEqual(NanUnbox(var_result.value()), SmiConstant(1)),
+               &termination_requested);
+
+        // Handles BigIntDivZero exception.
+        // Update feedback to prevent deopt loop.
+        UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny),
+                       maybe_feedback_vector(), slot_id, update_feedback_mode);
+        ThrowRangeError(context(), MessageTemplate::kBigIntDivZero);
+
+        BIND(&termination_requested);
+        TerminateExecution(context());
+        break;
+      }
+      case Operation::kExponentiate: {
+        // TODO(panq): replace the runtime with builtin once it is implemented.
+        var_result = NanBox(CallRuntime(Runtime::kBigIntBinaryOp, context(),
+                                        lhs, NanUnbox(rhs), SmiConstant(op)));
+        Goto(&end);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  BIND(&call_with_any_feedback);
+  {
+    var_type_feedback = SmiConstant(BinaryOperationFeedback::kAny);
+    Goto(&call_stub);
+  }
+
+  BIND(&call_stub);
+  {
+    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
+                   update_feedback_mode);
+    TNode<Object> result;
+    switch (op) {
+      case Operation::kSubtract:
+        result = CallBuiltin(Builtin::kSubtract, context(), lhs, rhs);
+        break;
+      case Operation::kMultiply:
+        result = CallBuiltin(Builtin::kMultiply, context(), lhs, rhs);
+        break;
+      case Operation::kDivide:
+        result = CallBuiltin(Builtin::kDivide, context(), lhs, rhs);
+        break;
+      case Operation::kModulus:
+        result = CallBuiltin(Builtin::kModulus, context(), lhs, rhs);
+        break;
+      case Operation::kExponentiate:
+        result = CallBuiltin(Builtin::kExponentiate, context(), lhs, rhs);
+        break;
+      default:
+        UNREACHABLE();
+    }
+    var_result = NanBox(result);
+    Goto(&end);
+  }
+
+  BIND(&end);
+  return var_result.value();
+}
+
+TNode<NanBoxedObject> BinaryOpAssembler::Generate_NanBoxedSubtractWithFeedback(
+    const LazyNode<Context>& context, TNode<Object> lhs,
+    TNode<NanBoxedObject> rhs, TNode<UintPtrT> slot_id,
+    const LazyNode<HeapObject>& maybe_feedback_vector,
+    UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi) {
+  auto smiFunction = [=](TNode<Smi> lhs, TNode<Smi> rhs,
+                         TVariable<Smi>* var_type_feedback) {
+    Label end(this);
+    // TODO(victorgomes): Use a better type.
+    // TVARIABLE(Number, var_result);
+    TVARIABLE(NanBoxedObject, var_result);
+    // If rhs is known to be an Smi (for SubSmi) we want to fast path Smi
+    // operation. For the normal Sub operation, we want to fast path both
+    // Smi and Number operations, so this path should not be marked as Deferred.
+    Label if_overflow(this,
+                      rhs_known_smi ? Label::kDeferred : Label::kNonDeferred);
+    var_result = NanBox(TrySmiSub(lhs, rhs, &if_overflow));
+    *var_type_feedback = SmiConstant(BinaryOperationFeedback::kSignedSmall);
+    Goto(&end);
+
+    BIND(&if_overflow);
+    {
+      *var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
+      TNode<Float64T> value = Float64Sub(SmiToFloat64(lhs), SmiToFloat64(rhs));
+      var_result = NanBox(value);
+      // var_result = AllocateHeapNumberWithValue(value);
+      Goto(&end);
+    }
+
+    BIND(&end);
+    return var_result.value();
+  };
+  auto floatFunction = [=](TNode<Float64T> lhs, TNode<Float64T> rhs) {
+    return Float64Sub(lhs, rhs);
+  };
+  return Generate_NanBoxedBinaryOperationWithFeedback(
+      context, lhs, rhs, slot_id, maybe_feedback_vector, smiFunction,
+      floatFunction, Operation::kSubtract, update_feedback_mode, rhs_known_smi);
+}
+
+TNode<NanBoxedObject> BinaryOpAssembler::Generate_NanBoxedMultiplyWithFeedback(
+    const LazyNode<Context>& context, TNode<Object> lhs,
+    TNode<NanBoxedObject> rhs, TNode<UintPtrT> slot_id,
+    const LazyNode<HeapObject>& maybe_feedback_vector,
+    UpdateFeedbackMode update_feedback_mode, bool rhs_known_smi) {
+  auto smiFunction = [=](TNode<Smi> lhs, TNode<Smi> rhs,
+                         TVariable<Smi>* var_type_feedback) {
+    TNode<Number> result = SmiMul(lhs, rhs);
+    *var_type_feedback = SelectSmiConstant(
+        TaggedIsSmi(result), BinaryOperationFeedback::kSignedSmall,
+        BinaryOperationFeedback::kNumber);
+    return NanBox(result);
+  };
+  auto floatFunction = [=](TNode<Float64T> lhs, TNode<Float64T> rhs) {
+    return Float64Mul(lhs, rhs);
+  };
+  return Generate_NanBoxedBinaryOperationWithFeedback(
+      context, lhs, rhs, slot_id, maybe_feedback_vector, smiFunction,
+      floatFunction, Operation::kMultiply, update_feedback_mode, rhs_known_smi);
+}
+
+#endif  // V8_IGNITION_NAN_BOXING
+
 TNode<Object> BinaryOpAssembler::Generate_SubtractWithFeedback(
     const LazyNode<Context>& context, TNode<Object> lhs, TNode<Object> rhs,
     TNode<UintPtrT> slot_id, const LazyNode<HeapObject>& maybe_feedback_vector,

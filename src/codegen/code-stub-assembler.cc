@@ -3796,6 +3796,56 @@ TNode<Object> CodeStubAssembler::CloneIfMutablePrimitive(TNode<Object> object) {
   return result.value();
 }
 
+#ifdef V8_IGNITION_NAN_BOXING
+TNode<NanBoxedObject> CodeStubAssembler::NanBox(TNode<Object> value) {
+  return UncheckedCast<NanBoxedObject>(Unsigned(BitcastTaggedToWord(value)));
+}
+
+TNode<NanBoxedObject> CodeStubAssembler::NanBox(TNode<Float64T> value) {
+  return UncheckedCast<NanBoxedObject>(
+      UintPtrAdd(Unsigned(BitcastFloat64ToInt64(value)),
+                 UintPtrConstant(kDoubleEncodeOffset)));
+}
+
+TNode<Object> CodeStubAssembler::NanUnbox(TNode<NanBoxedObject> value) {
+  return BitcastWordToTagged(value);
+}
+
+TNode<Float64T> CodeStubAssembler::NanUnboxFloat64(
+    TNode<NanBoxedObject> value) {
+  return BitcastInt64ToFloat64(
+      Signed(UintPtrSub(value, UintPtrConstant(kDoubleEncodeOffset))));
+}
+
+TNode<BoolT> CodeStubAssembler::IsNanBoxedObject(TNode<NanBoxedObject> value) {
+  return WordEqual(WordShr(UncheckedCast<UintPtrT>(value), UintPtrConstant(48)),
+                   IntPtrConstant(0));
+}
+
+TNode<BoolT> CodeStubAssembler::IsNanBoxedFloat64(TNode<NanBoxedObject> value) {
+  return WordNotEqual(
+      WordShr(UncheckedCast<UintPtrT>(value), UintPtrConstant(48)),
+      IntPtrConstant(0));
+}
+
+TNode<BoolT> CodeStubAssembler::NanBoxedIsSmi(TNode<NanBoxedObject> value) {
+  // TODO(victorgomes): This can be simplified by doing an and with
+  // FFFF'0000'0000'0001
+  TVARIABLE(BoolT, result, BoolConstant(false));
+  Label done(this);
+  GotoIfNot(IsNanBoxedObject(value), &done);
+  result = Word32Equal(
+      Word32And(TruncateIntPtrToInt32(
+                    BitcastTaggedToWordForTagAndSmiBits(NanUnbox(value))),
+                Int32Constant(kSmiTagMask)),
+      Int32Constant(0));
+  Goto(&done);
+  BIND(&done);
+  return result.value();
+}
+
+#endif  // V8_IGNITION_NAN_BOXING
+
 TNode<BigInt> CodeStubAssembler::AllocateBigInt(TNode<IntPtrT> length) {
   TNode<BigInt> result = AllocateRawBigInt(length);
   StoreBigIntBitfield(result,

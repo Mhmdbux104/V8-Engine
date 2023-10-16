@@ -75,6 +75,10 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Accumulator.
   TNode<Object> GetAccumulator();
   void SetAccumulator(TNode<Object> value);
+#ifdef V8_IGNITION_NAN_BOXING
+  TNode<NanBoxedObject> GetNanBoxedAccumulator();
+  void SetAccumulator(TNode<NanBoxedObject> value);
+#endif  // V8_IGNITION_NAN_BOXING
   void ClobberAccumulator(TNode<Object> clobber_value);
 
   // Context.
@@ -455,7 +459,11 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   CodeStubAssembler::TVariable<BytecodeArray> bytecode_array_;
   CodeStubAssembler::TVariable<IntPtrT> bytecode_offset_;
   CodeStubAssembler::TVariable<ExternalReference> dispatch_table_;
+#ifdef V8_IGNITION_NAN_BOXING
+  CodeStubAssembler::TVariable<NanBoxedObject> accumulator_;
+#else
   CodeStubAssembler::TVariable<Object> accumulator_;
+#endif  // V8_IGNITION_NAN_BOXING
   ImplicitRegisterUse implicit_register_use_;
   bool made_call_;
   bool reloaded_frame_ptr_;

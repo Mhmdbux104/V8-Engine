@@ -37,9 +37,14 @@ InterpreterAssembler::InterpreterAssembler(CodeAssemblerState* state,
       TVARIABLE_CONSTRUCTOR(dispatch_table_,
                             UncheckedParameter<ExternalReference>(
                                 InterpreterDispatchDescriptor::kDispatchTable)),
-      TVARIABLE_CONSTRUCTOR(
-          accumulator_,
-          Parameter<Object>(InterpreterDispatchDescriptor::kAccumulator)),
+      TVARIABLE_CONSTRUCTOR(accumulator_,
+#ifdef V8_IGNITION_NAN_BOXING
+                            UncheckedParameter<NanBoxedObject>(
+                                InterpreterDispatchDescriptor::kAccumulator)),
+#else
+                            Parameter<Object>(
+                                InterpreterDispatchDescriptor::kAccumulator)),
+#endif  // V8_IGNITION_NAN_BOXING
       implicit_register_use_(ImplicitRegisterUse::kNone),
       made_call_(false),
       reloaded_frame_ptr_(false),
@@ -148,8 +153,21 @@ TNode<ExternalReference> InterpreterAssembler::DispatchTablePointer() {
 }
 
 TNode<Object> InterpreterAssembler::GetAccumulatorUnchecked() {
+#ifdef V8_IGNITION_NAN_BOXING
+  return NanUnbox(accumulator_.value());
+#else
+  return accumulator_.value();
+#endif  // V8_IGNITION_NAN_BOXING
+}
+
+#ifdef V8_IGNITION_NAN_BOXING
+TNode<NanBoxedObject> InterpreterAssembler::GetNanBoxedAccumulator() {
+  DCHECK(Bytecodes::ReadsAccumulator(bytecode_));
+  implicit_register_use_ =
+      implicit_register_use_ | ImplicitRegisterUse::kReadAccumulator;
   return accumulator_.value();
 }
+#endif  // V8_IGNITION_NAN_BOXING
 
 TNode<Object> InterpreterAssembler::GetAccumulator() {
   DCHECK(Bytecodes::ReadsAccumulator(bytecode_));
@@ -162,14 +180,31 @@ void InterpreterAssembler::SetAccumulator(TNode<Object> value) {
   DCHECK(Bytecodes::WritesAccumulator(bytecode_));
   implicit_register_use_ =
       implicit_register_use_ | ImplicitRegisterUse::kWriteAccumulator;
+#ifdef V8_IGNITION_NAN_BOXING
+  accumulator_ = NanBox(value);
+#else
+  accumulator_ = value;
+#endif  // V8_IGNITION_NAN_BOXING
+}
+
+#ifdef V8_IGNITION_NAN_BOXING
+void InterpreterAssembler::SetAccumulator(TNode<NanBoxedObject> value) {
+  DCHECK(Bytecodes::WritesAccumulator(bytecode_));
+  implicit_register_use_ =
+      implicit_register_use_ | ImplicitRegisterUse::kWriteAccumulator;
   accumulator_ = value;
 }
+#endif  // V8_IGNITION_NAN_BOXING
 
 void InterpreterAssembler::ClobberAccumulator(TNode<Object> clobber_value) {
   DCHECK(Bytecodes::ClobbersAccumulator(bytecode_));
   implicit_register_use_ =
       implicit_register_use_ | ImplicitRegisterUse::kClobberAccumulator;
+#ifdef V8_IGNITION_NAN_BOXING
+  accumulator_ = NanBox(clobber_value);
+#else
   accumulator_ = clobber_value;
+#endif  // V8_IGNITION_NAN_BOXING
 }
 
 TNode<Context> InterpreterAssembler::GetContext() {

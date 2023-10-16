@@ -2073,6 +2073,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return AllocateHeapNumberWithValue(Float64Constant(value));
   }
 
+#ifdef V8_IGNITION_NAN_BOXING
+  TNode<NanBoxedObject> NanBox(TNode<Object> value);
+  TNode<NanBoxedObject> NanBox(TNode<Float64T> value);
+  TNode<Object> NanUnbox(TNode<NanBoxedObject> value);
+  TNode<Float64T> NanUnboxFloat64(TNode<NanBoxedObject> value);
+  TNode<BoolT> IsNanBoxedObject(TNode<NanBoxedObject> value);
+  TNode<BoolT> IsNanBoxedFloat64(TNode<NanBoxedObject> value);
+  TNode<BoolT> NanBoxedIsSmi(TNode<NanBoxedObject> value);
+#endif  // V8_IGNITION_NAN_BOXING
+
   // Allocate a BigInt with {length} digits. Sets the sign bit to {false}.
   // Does not initialize the digits.
   TNode<BigInt> AllocateBigInt(TNode<IntPtrT> length);

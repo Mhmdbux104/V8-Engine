@@ -92,6 +92,10 @@ struct IndirectPointerHandleT : Uint32T {
   static constexpr MachineType kMachineType = MachineType::Uint32();
 };
 
+#ifdef V8_IGNITION_NAN_BOXING
+struct NanBoxedObject : UintPtrT {};
+#endif  // V8_IGNITION_NAN_BOXING
+
 #ifdef V8_ENABLE_SANDBOX
 struct ExternalPointerT : Uint32T {
   static constexpr MachineType kMachineType = MachineType::Uint32();
