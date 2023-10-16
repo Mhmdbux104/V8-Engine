@@ -292,16 +292,21 @@ class BranchEliminationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     const Block* destination_origin = __ OriginForBlockStart(destination);
-    if (!destination_origin || !destination_origin->IsMerge()) {
-      goto no_change;
-    }
+    if (!destination_origin) goto no_change;
 
-    if (destination_origin->HasExactlyNPredecessors(1)) {
+    if (destination_origin->HasExactlyNPredecessors(1) &&
+        !destination_origin->JumpsToLoop(__ input_graph()) &&
+        __ current_block()->IsMerge()) {
       // This block has a single successor and `destination_origin` has a single
       // predecessor. We can merge these blocks (optimization 5).
+      // Note that we don't do this for blocks that jump to a loop (forward or
+      // backedge) since it wouldn't bring much and might require introducing
+      // new split-edge blocks.
       __ CloneAndInlineBlock(destination_origin);
       return OpIndex::Invalid();
     }
+
+    if (!destination_origin->IsMerge()) goto no_change;
 
     const Operation& last_op =
         destination_origin->LastOperation(__ input_graph());
@@ -325,15 +330,22 @@ class BranchEliminationReducer : public Next {
         // Optimization 2bis:
         // {condition} hasn't been visited yet, and thus it doesn't have a
         // mapping to the new graph. However, if it's the result of a Phi whose
-        // input is coming from the current block, then it still makes sense to
-        // inline {destination_origin}: the condition will then be known.
+        // input is coming from the current block and is a constant, then it
+        // still makes sense to inline {destination_origin}: the condition will
+        // then be known.
         if (destination_origin->Contains(branch->condition())) {
           const PhiOp* cond = __ input_graph()
                                   .Get(branch->condition())
                                   .template TryCast<PhiOp>();
           if (!cond) goto no_change;
-          __ CloneAndInlineBlock(destination_origin);
-          return OpIndex::Invalid();
+          int current_input_index = destination_origin->GetPredecessorIndex(
+              __ current_block()->OriginForBlockEnd());
+          OpIndex current_phi_input =
+              __ MapToNewGraph(cond->input(current_input_index));
+          if (__ matcher().template Is<ConstantOp>(current_phi_input)) {
+            __ CloneAndInlineBlock(destination_origin);
+            return OpIndex::Invalid();
+          }
         }
       }
     } else if ([[maybe_unused]] const ReturnOp* return_op =

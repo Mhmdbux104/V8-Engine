@@ -437,6 +437,13 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   }
 #endif
 
+  bool JumpsToLoop(const Graph& graph) const {
+    if (const GotoOp* gto = LastOperation(graph).TryCast<GotoOp>()) {
+      return gto->destination->IsLoop();
+    }
+    return false;
+  }
+
   // Computes the dominators of the this block, assuming that the dominators of
   // its predecessors are already computed. Returns the depth of the current
   // block in the dominator tree.
