@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422b6338_76e84516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T15:59:28Z",
+      "side": 1,
+      "message": "PTAL, Jakob as main reviewer, Marja for src/parsing.\n\nSee https://crrev.com/c/4946854 for an example how errors can then be fixed one by one (maybe in a cleanup Friday?).",
+      "revId": "7483711d75fe23ca17b5fa9b70654071e6d11f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
