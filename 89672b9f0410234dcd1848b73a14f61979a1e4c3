@@ -164,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bab484_6f5e291e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3636,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T11:50:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3194b23_cac16d56",
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093e8320_26953dcb",
@@ -377,6 +395,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3a95db9_bd8550c8",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3580,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T11:50:17Z",
+      "side": 1,
+      "message": "Ack, let\u0027s document this in a TODO here. It would solve the TODO you added, right?",
+      "parentUuid": "604137c6_635f90b4",
+      "range": {
+        "startLine": 3576,
+        "startChar": 0,
+        "endLine": 3580,
+        "endChar": 11
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a490b96_738e4aa0",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 16
@@ -447,6 +489,30 @@
       "side": 1,
       "message": "This is for inlining. Without inlining, `frame.position` is the same, but with inlining, this code here gives you the position of the innermost function, and `frame.position` gives you the position of the outermost function.",
       "parentUuid": "748b76e4_0d0ad84d",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 53
+      },
+      "revId": "89672b9f0410234dcd1848b73a14f61979a1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5d5295_5701fdf4",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T11:50:17Z",
+      "side": 1,
+      "message": "Uh, so the direct accessors on `WasmFrame` do not make much sense any more after inlining. Can you leave a TODO to remove them?",
+      "parentUuid": "b0d5ae17_3d6803d2",
       "range": {
         "startLine": 228,
         "startChar": 0,
