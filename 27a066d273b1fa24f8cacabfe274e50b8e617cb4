@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81f0c12_6a5642f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "Thanks for uploading, this looks great. Leaving some comments, but I will have to think more about the best code sequence and how to avoid two OOL snippets per memory access.",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa95d92_7e42b23e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3619,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "I think that\u0027s already handled by `CheckStaticallyOutOfBounds` in `function-body-decoder-impl.h`.\nNote that `memory-\u003emax_memory_size` is capped to `kV8MaxWasmMemory{32,64}Pages` times page size in `UpdateComputedInformation` (in `wasm-module.h`).\n\nIt\u0027s also checked again in the DCHECK above, and you could add another DCHECK that `memory-\u003emax_memory_size` is within the expected limit if you like.",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc65fdb6_6fe0e5d1",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "nit: `memory64` is usually written as one word.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 40,
+        "endLine": 1541,
+        "endChar": 49
+      },
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c09a347_0ab8298a",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "Let\u0027s explicitly spell out the number, and then have static assertions that the constants match.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99365af0_bf516aca",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "Is this missing a `\u0026\u0026 is_wasm_memory64`?",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046aef50_28e6aa3e",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "Accidental change?",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5897a3_a0dcd522",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3020,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "Again, this should be handled already.",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f888bd_6321c467",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "nit: missing closing parenthesis (oops, also in the code where you copied this from...).",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7e4d91_4ec916e7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T16:24:27Z",
+      "side": 1,
+      "message": "Instead of this explicit jump, we could also turn this into a memory access which is guaranteed to be caught by the trap handler (in the range 16..32GB), by manipulating `index_ptrsize`. Or we emit any other code here which generates a trap if the index is \u003e\u003d16GB.\nWe should try to avoid generating a second OOL code for the same memory instruction. Note that https://crrev.com/c/4660460 will remove individual OOL code per memory access anyway, which might make this change even simpler.",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
