@@ -16,6 +16,24 @@
       "message": "Maybe something about when this happens, e.g. \"but it is also ok to initialize it multiple times with the same region. This appears to happen for example on macOS. On the other hand, initializing multiple times with a different region is forbidden as ... so we print an error and terminate the process in that case\"",
       "revId": "4e11eebe707d528e6ce10594f88ca823c97533ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e779b8_cf595eb6",
+        "filename": "src/d8/cov.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1551847
+      },
+      "writtenOn": "2023-10-17T11:54:49Z",
+      "side": 1,
+      "message": "Good idea! Are you ok with the new comment?",
+      "parentUuid": "d5a8942f_98d38776",
+      "revId": "4e11eebe707d528e6ce10594f88ca823c97533ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
