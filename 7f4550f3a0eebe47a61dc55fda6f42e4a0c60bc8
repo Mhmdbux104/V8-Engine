@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e785cc32_961e2502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-17T08:24:15Z",
+      "side": 1,
+      "message": "Please let me know when you\u0027ve addressed the presubmit error.",
+      "revId": "7f4550f3a0eebe47a61dc55fda6f42e4a0c60bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
