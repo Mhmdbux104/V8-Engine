@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa966b3_a6fd8d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-10-17T12:15:55Z",
+      "side": 1,
+      "message": "WrappedIterator moved, PTAL.",
+      "revId": "349ce125ce95dc5e1e3e4bcae70045483acf60d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
