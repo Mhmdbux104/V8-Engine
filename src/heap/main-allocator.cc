@@ -289,6 +289,7 @@ bool MainAllocator::EnsureAllocation(int size_in_bytes,
 }
 
 void MainAllocator::FreeLinearAllocationArea() {
+  if (!IsLabValid()) return;
   BasicMemoryChunk::UpdateHighWaterMark(top());
   allocator_policy_->FreeLinearAllocationArea();
 }
@@ -383,11 +384,46 @@ AllocatorPolicy::AllocatorPolicy(MainAllocator* allocator)
 
 bool SemiSpaceNewSpaceAllocatorPolicy::EnsureAllocation(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
-  return space_->EnsureAllocation(size_in_bytes, alignment, origin);
+  FreeLinearAllocationArea();
+
+  base::Optional<std::pair<Address, Address>> allocation_result =
+      space_->Allocate(size_in_bytes, alignment);
+  if (!allocation_result) return false;
+
+  Address start = allocation_result->first;
+  Address end = allocation_result->second;
+
+  int filler_size = Heap::GetFillToAlign(start, alignment);
+  int aligned_size_in_bytes = size_in_bytes + filler_size;
+  DCHECK_LE(start + aligned_size_in_bytes, end);
+
+  Address limit = allocator_->ComputeLimit(start, end, aligned_size_in_bytes);
+  DCHECK_LE(limit, end);
+
+  if (limit != end) {
+    space_->Free(limit, end);
+    heap()->CreateFillerObjectAt(limit, static_cast<int>(end - limit));
+  }
+
+  allocator_->ResetLab(start, limit, limit);
+
+  space_->to_space().AddRangeToActiveSystemPages(allocator_->top(),
+                                                 allocator_->limit());
+  return true;
 }
 
 void SemiSpaceNewSpaceAllocatorPolicy::FreeLinearAllocationArea() {
-  space_->FreeLinearAllocationArea();
+  if (!allocator_->IsLabValid()) return;
+
+  Address current_top = allocator_->top();
+  Address current_limit = allocator_->limit();
+
+  allocator_->AdvanceAllocationObservers();
+  allocator_->ResetLab(kNullAddress, kNullAddress, kNullAddress);
+
+  space_->Free(current_top, current_limit);
+  heap()->CreateFillerObjectAt(current_top,
+                               static_cast<int>(current_limit - current_top));
 }
 
 PagedNewSpaceAllocatorPolicy::PagedNewSpaceAllocatorPolicy(
