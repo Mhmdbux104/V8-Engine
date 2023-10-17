@@ -169,9 +169,9 @@ void StartupSerializer::SerializeStrongReferences(
 SerializedHandleChecker::SerializedHandleChecker(
     Isolate* isolate, std::vector<Tagged<Context>>* contexts)
     : isolate_(isolate) {
-  AddToSet(FixedArray::cast(isolate->heap()->serialized_objects()));
+  AddToSet(isolate->heap()->serialized_objects());
   for (auto const& context : *contexts) {
-    AddToSet(FixedArray::cast(context->serialized_objects()));
+    AddToSet(context->serialized_objects());
   }
 }
 
@@ -196,7 +196,7 @@ void StartupSerializer::CheckNoDirtyFinalizationRegistries() {
       isolate->heap()->dirty_js_finalization_registries_list_tail(), isolate));
 }
 
-void SerializedHandleChecker::AddToSet(Tagged<FixedArray> serialized) {
+void SerializedHandleChecker::AddToSet(Tagged<ArrayList> serialized) {
   int length = serialized->length();
   for (int i = 0; i < length; i++) serialized_.insert(serialized->get(i));
 }

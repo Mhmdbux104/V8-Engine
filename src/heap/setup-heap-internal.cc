@@ -1376,7 +1376,7 @@ void Heap::CreateInitialMutableObjects() {
   set_number_string_not_regexp_like_protector(*factory->NewProtector());
   set_typed_array_species_protector(*factory->NewProtector());
 
-  set_serialized_objects(roots.empty_fixed_array());
+  set_serialized_objects(roots.empty_array_list());
   set_serialized_global_proxy_sizes(roots.empty_fixed_array());
 
   // Evaluate the hash values which will then be cached in the strings.

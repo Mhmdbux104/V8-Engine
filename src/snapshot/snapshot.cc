@@ -915,13 +915,7 @@ size_t SnapshotCreatorImpl::AddData(Handle<NativeContext> context,
   DCHECK(!created());
   HandleScope scope(isolate_);
   Handle<Object> obj(Tagged<Object>(object), isolate_);
-  Handle<ArrayList> list;
-  if (!IsArrayList(context->serialized_objects())) {
-    list = ArrayList::New(isolate_, 1);
-  } else {
-    list = Handle<ArrayList>(ArrayList::cast(context->serialized_objects()),
-                             isolate_);
-  }
+  Handle<ArrayList> list(context->serialized_objects(), isolate_);
   size_t index = static_cast<size_t>(list->length());
   list = ArrayList::Add(isolate_, list, obj);
   context->set_serialized_objects(*list);
@@ -933,13 +927,7 @@ size_t SnapshotCreatorImpl::AddData(Address object) {
   DCHECK(!created());
   HandleScope scope(isolate_);
   Handle<Object> obj(Tagged<Object>(object), isolate_);
-  Handle<ArrayList> list;
-  if (!IsArrayList(isolate_->heap()->serialized_objects())) {
-    list = ArrayList::New(isolate_, 1);
-  } else {
-    list = Handle<ArrayList>(
-        ArrayList::cast(isolate_->heap()->serialized_objects()), isolate_);
-  }
+  Handle<ArrayList> list(isolate_->heap()->serialized_objects(), isolate_);
   size_t index = static_cast<size_t>(list->length());
   list = ArrayList::Add(isolate_, list, obj);
   isolate_->heap()->SetSerializedObjects(*list);
@@ -949,34 +937,6 @@ size_t SnapshotCreatorImpl::AddData(Address object) {
 Handle<NativeContext> SnapshotCreatorImpl::context_at(size_t i) const {
   return Handle<NativeContext>(contexts_[i].handle_location);
 }
-
-namespace {
-
-void ConvertSerializedObjectsToFixedArray(Isolate* isolate) {
-  if (!IsArrayList(isolate->heap()->serialized_objects())) {
-    isolate->heap()->SetSerializedObjects(
-        ReadOnlyRoots(isolate).empty_fixed_array());
-  } else {
-    Handle<ArrayList> list(
-        ArrayList::cast(isolate->heap()->serialized_objects()), isolate);
-    Handle<FixedArray> elements = ArrayList::ToFixedArray(isolate, list);
-    isolate->heap()->SetSerializedObjects(*elements);
-  }
-}
-
-void ConvertSerializedObjectsToFixedArray(Isolate* isolate,
-                                          Handle<NativeContext> context) {
-  if (!IsArrayList(context->serialized_objects())) {
-    context->set_serialized_objects(ReadOnlyRoots(isolate).empty_fixed_array());
-  } else {
-    Handle<ArrayList> list(ArrayList::cast(context->serialized_objects()),
-                           isolate);
-    Handle<FixedArray> elements = ArrayList::ToFixedArray(isolate, list);
-    context->set_serialized_objects(*elements);
-  }
-}
-
-}  // anonymous namespace
 
 // static
 StartupData SnapshotCreatorImpl::CreateBlob(
@@ -992,14 +952,6 @@ StartupData SnapshotCreatorImpl::CreateBlob(
   // serialization.
   {
     HandleScope scope(isolate_);
-
-    // Convert list of context-independent data to FixedArray.
-    ConvertSerializedObjectsToFixedArray(isolate_);
-
-    // Convert lists of context-dependent data to FixedArray.
-    for (size_t i = 0; i < num_contexts; i++) {
-      ConvertSerializedObjectsToFixedArray(isolate_, context_at(i));
-    }
 
     // We need to store the global proxy size upfront in case we need the
     // bootstrapper to create a global proxy before we deserialize the context.

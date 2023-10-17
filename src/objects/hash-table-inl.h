@@ -21,8 +21,8 @@ namespace internal {
 
 OBJECT_CONSTRUCTORS_IMPL(HashTableBase, FixedArray)
 
-template <typename Derived, typename Shape>
-HashTable<Derived, Shape>::HashTable(Address ptr) : HashTableBase(ptr) {
+template <typename Derived, typename S>
+HashTable<Derived, S>::HashTable(Address ptr) : HashTableBase(ptr) {
   SLOW_DCHECK(IsHashTable(*this));
 }
 
@@ -146,8 +146,8 @@ void HashTableBase::SetNumberOfDeletedElements(int nod) {
 }
 
 // static
-template <typename Derived, typename Shape>
-Handle<Map> HashTable<Derived, Shape>::GetMap(ReadOnlyRoots roots) {
+template <typename Derived, typename S>
+Handle<Map> HashTable<Derived, S>::GetMap(ReadOnlyRoots roots) {
   return roots.hash_table_map_handle();
 }
 
@@ -166,24 +166,24 @@ Handle<Map> EphemeronHashTable::GetMap(ReadOnlyRoots roots) {
   return roots.ephemeron_hash_table_map_handle();
 }
 
-template <typename Derived, typename Shape>
+template <typename Derived, typename S>
 template <typename IsolateT>
-InternalIndex HashTable<Derived, Shape>::FindEntry(IsolateT* isolate, Key key) {
+InternalIndex HashTable<Derived, S>::FindEntry(IsolateT* isolate, Key key) {
   ReadOnlyRoots roots(isolate);
-  return FindEntry(isolate, roots, key, Shape::Hash(roots, key));
+  return FindEntry(isolate, roots, key, S::Hash(roots, key));
 }
 
 // Find entry for key otherwise return kNotFound.
-template <typename Derived, typename Shape>
-InternalIndex HashTable<Derived, Shape>::FindEntry(PtrComprCageBase cage_base,
-                                                   ReadOnlyRoots roots, Key key,
-                                                   int32_t hash) {
+template <typename Derived, typename S>
+InternalIndex HashTable<Derived, S>::FindEntry(PtrComprCageBase cage_base,
+                                               ReadOnlyRoots roots, Key key,
+                                               int32_t hash) {
   DisallowGarbageCollection no_gc;
   uint32_t capacity = Capacity();
   uint32_t count = 1;
   Tagged<Object> undefined = roots.undefined_value();
   Tagged<Object> the_hole = roots.the_hole_value();
-  DCHECK_EQ(Shape::Hash(roots, key), static_cast<uint32_t>(hash));
+  DCHECK_EQ(S::Hash(roots, key), static_cast<uint32_t>(hash));
   // EnsureCapacity will guarantee the hash table is never full.
   for (InternalIndex entry = FirstProbe(hash, capacity);;
        entry = NextProbe(entry, count++, capacity)) {
@@ -191,93 +191,91 @@ InternalIndex HashTable<Derived, Shape>::FindEntry(PtrComprCageBase cage_base,
     // Empty entry. Uses raw unchecked accessors because it is called by the
     // string table during bootstrapping.
     if (element == undefined) return InternalIndex::NotFound();
-    if (Shape::kMatchNeedsHoleCheck && element == the_hole) continue;
-    if (Shape::IsMatch(key, element)) return entry;
+    if (S::kMatchNeedsHoleCheck && element == the_hole) continue;
+    if (S::IsMatch(key, element)) return entry;
   }
 }
 
-template <typename Derived, typename Shape>
+template <typename Derived, typename S>
 template <typename IsolateT>
-InternalIndex HashTable<Derived, Shape>::FindInsertionEntry(IsolateT* isolate,
-                                                            uint32_t hash) {
+InternalIndex HashTable<Derived, S>::FindInsertionEntry(IsolateT* isolate,
+                                                        uint32_t hash) {
   return FindInsertionEntry(isolate, ReadOnlyRoots(isolate), hash);
 }
 
 // static
-template <typename Derived, typename Shape>
-bool HashTable<Derived, Shape>::IsKey(ReadOnlyRoots roots, Tagged<Object> k) {
+template <typename Derived, typename S>
+bool HashTable<Derived, S>::IsKey(ReadOnlyRoots roots, Tagged<Object> k) {
   // TODO(leszeks): Dictionaries that don't delete could skip the hole check.
   return k != roots.unchecked_undefined_value() &&
          k != roots.unchecked_the_hole_value();
 }
 
-template <typename Derived, typename Shape>
-bool HashTable<Derived, Shape>::ToKey(ReadOnlyRoots roots, InternalIndex entry,
-                                      Tagged<Object>* out_k) {
+template <typename Derived, typename S>
+bool HashTable<Derived, S>::ToKey(ReadOnlyRoots roots, InternalIndex entry,
+                                  Tagged<Object>* out_k) {
   Tagged<Object> k = KeyAt(entry);
   if (!IsKey(roots, k)) return false;
-  *out_k = Shape::Unwrap(k);
+  *out_k = S::Unwrap(k);
   return true;
 }
 
-template <typename Derived, typename Shape>
-bool HashTable<Derived, Shape>::ToKey(PtrComprCageBase cage_base,
-                                      InternalIndex entry,
-                                      Tagged<Object>* out_k) {
+template <typename Derived, typename S>
+bool HashTable<Derived, S>::ToKey(PtrComprCageBase cage_base,
+                                  InternalIndex entry, Tagged<Object>* out_k) {
   Tagged<Object> k = KeyAt(cage_base, entry);
   if (!IsKey(GetReadOnlyRoots(cage_base), k)) return false;
-  *out_k = Shape::Unwrap(k);
+  *out_k = S::Unwrap(k);
   return true;
 }
 
-template <typename Derived, typename Shape>
-Tagged<Object> HashTable<Derived, Shape>::KeyAt(InternalIndex entry) {
+template <typename Derived, typename S>
+Tagged<Object> HashTable<Derived, S>::KeyAt(InternalIndex entry) {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return KeyAt(cage_base, entry);
 }
 
-template <typename Derived, typename Shape>
-Tagged<Object> HashTable<Derived, Shape>::KeyAt(PtrComprCageBase cage_base,
-                                                InternalIndex entry) {
+template <typename Derived, typename S>
+Tagged<Object> HashTable<Derived, S>::KeyAt(PtrComprCageBase cage_base,
+                                            InternalIndex entry) {
   return get(EntryToIndex(entry) + kEntryKeyIndex);
 }
 
-template <typename Derived, typename Shape>
-Tagged<Object> HashTable<Derived, Shape>::KeyAt(InternalIndex entry,
-                                                RelaxedLoadTag tag) {
+template <typename Derived, typename S>
+Tagged<Object> HashTable<Derived, S>::KeyAt(InternalIndex entry,
+                                            RelaxedLoadTag tag) {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return KeyAt(cage_base, entry, tag);
 }
 
-template <typename Derived, typename Shape>
-Tagged<Object> HashTable<Derived, Shape>::KeyAt(PtrComprCageBase cage_base,
-                                                InternalIndex entry,
-                                                RelaxedLoadTag tag) {
+template <typename Derived, typename S>
+Tagged<Object> HashTable<Derived, S>::KeyAt(PtrComprCageBase cage_base,
+                                            InternalIndex entry,
+                                            RelaxedLoadTag tag) {
   return get(EntryToIndex(entry) + kEntryKeyIndex, tag);
 }
 
-template <typename Derived, typename Shape>
-void HashTable<Derived, Shape>::SetKeyAt(InternalIndex entry,
-                                         Tagged<Object> value,
-                                         WriteBarrierMode mode) {
+template <typename Derived, typename S>
+void HashTable<Derived, S>::SetKeyAt(InternalIndex entry, Tagged<Object> value,
+                                     WriteBarrierMode mode) {
   set_key(EntryToIndex(entry), value, mode);
 }
 
-template <typename Derived, typename Shape>
-void HashTable<Derived, Shape>::set_key(int index, Tagged<Object> value) {
+template <typename Derived, typename S>
+void HashTable<Derived, S>::set_key(int index, Tagged<Object> value) {
   DCHECK(!IsEphemeronHashTable(*this));
   FixedArray::set(index, value);
 }
 
-template <typename Derived, typename Shape>
-void HashTable<Derived, Shape>::set_key(int index, Tagged<Object> value,
-                                        WriteBarrierMode mode) {
+template <typename Derived, typename S>
+void HashTable<Derived, S>::set_key(int index, Tagged<Object> value,
+                                    WriteBarrierMode mode) {
   DCHECK(!IsEphemeronHashTable(*this));
   FixedArray::set(index, value, mode);
 }
 
-template <typename Derived, typename Shape>
-void HashTable<Derived, Shape>::SetCapacity(int capacity) {
+template <typename Derived, typename S>
+void HashTable<Derived, S>::SetCapacity(int capacity) {
   // To scale a computed hash code to fit within the hash table, we
   // use bit-wise AND with a mask, so the capacity must be positive
   // and non-zero.

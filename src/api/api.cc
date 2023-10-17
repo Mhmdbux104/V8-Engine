@@ -7249,32 +7249,36 @@ metrics::LongTaskStats metrics::LongTaskStats::Get(v8::Isolate* v8_isolate) {
 }
 
 namespace {
-i::Address* GetSerializedDataFromFixedArray(i::Isolate* i_isolate,
-                                            i::Tagged<i::FixedArray> list,
-                                            size_t index) {
-  if (index < static_cast<size_t>(list->length())) {
-    int int_index = static_cast<int>(index);
-    i::Tagged<i::Object> object = list->get(int_index);
-    if (!IsTheHole(object, i_isolate)) {
-      list->set_the_hole(i_isolate, int_index);
-      // Shrink the list so that the last element is not the hole (unless it's
-      // the first element, because we don't want to end up with a non-canonical
-      // empty FixedArray).
-      int last = list->length() - 1;
-      while (last >= 0 && list->is_the_hole(i_isolate, last)) last--;
-      if (last != -1) list->Shrink(i_isolate, last + 1);
-      return i::Handle<i::Object>(object, i_isolate).location();
-    }
-  }
-  return nullptr;
+
+i::Address* GetSerializedDataFromArrayList(i::Isolate* i_isolate,
+                                           i::Tagged<i::ArrayList> list,
+                                           size_t index) {
+  if (index >= static_cast<size_t>(list->length())) return nullptr;
+
+  int int_index = static_cast<int>(index);
+  i::Tagged<i::Object> object = list->get(int_index);
+  if (IsTheHole(object, i_isolate)) return nullptr;
+
+  auto the_hole = i::ReadOnlyRoots(i_isolate).the_hole_value();
+  list->set(int_index, the_hole, i::SKIP_WRITE_BARRIER);
+
+  // Shrink the list so that the last element is not the hole (unless it's
+  // the first element, because we don't want to end up with a non-canonical
+  // empty ArrayList).
+  int last = list->length() - 1;
+  while (last >= 0 && IsTheHole(list->get(last), i_isolate)) last--;
+  if (last != -1) list->RightTrim(i_isolate, last + 1);
+
+  return i::handle(object, i_isolate).location();
 }
+
 }  // anonymous namespace
 
 i::Address* Context::GetDataFromSnapshotOnce(size_t index) {
   auto context = Utils::OpenHandle(this);
   i::Isolate* i_isolate = context->GetIsolate();
-  auto list = i::FixedArray::cast(context->serialized_objects());
-  return GetSerializedDataFromFixedArray(i_isolate, list, index);
+  auto list = context->serialized_objects();
+  return GetSerializedDataFromArrayList(i_isolate, list, index);
 }
 
 MaybeLocal<v8::Object> ObjectTemplate::NewInstance(Local<Context> context) {
@@ -8332,7 +8336,7 @@ i::Handle<i::JSArray> MapAsArray(i::Isolate* i_isolate,
   }
   DCHECK_GE(max_length, result_index);
   if (result_index == 0) return factory->NewJSArray(0);
-  result->Shrink(i_isolate, result_index);
+  result->RightTrim(i_isolate, result_index);
   return factory->NewJSArrayWithElements(result, i::PACKED_ELEMENTS,
                                          result_index);
 }
@@ -8438,7 +8442,7 @@ i::Handle<i::JSArray> SetAsArray(i::Isolate* i_isolate,
   }
   DCHECK_GE(max_length, result_index);
   if (result_index == 0) return factory->NewJSArray(0);
-  result->Shrink(i_isolate, result_index);
+  result->RightTrim(i_isolate, result_index);
   return factory->NewJSArrayWithElements(result, i::PACKED_ELEMENTS,
                                          result_index);
 }
@@ -9761,8 +9765,8 @@ Isolate::SafeForTerminationScope::~SafeForTerminationScope() {
 
 i::Address* Isolate::GetDataFromSnapshotOnce(size_t index) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
-  auto list = i::FixedArray::cast(i_isolate->heap()->serialized_objects());
-  return GetSerializedDataFromFixedArray(i_isolate, list, index);
+  auto list = i_isolate->heap()->serialized_objects();
+  return GetSerializedDataFromArrayList(i_isolate, list, index);
 }
 
 void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
