@@ -16,6 +16,23 @@
       "message": "PTAL again - updated.",
       "revId": "6669cee001cb14abb812319be3b9e10efdb17301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49634f25_f5f5692d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-17T09:35:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6669cee001cb14abb812319be3b9e10efdb17301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
