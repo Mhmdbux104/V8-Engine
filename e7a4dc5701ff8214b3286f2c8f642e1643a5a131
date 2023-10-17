@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c656c61_36de05be",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-17T08:45:14Z",
+      "side": 1,
+      "message": "I will leave comments to improve these, but I do not know how important it is since the inlining tree is limited to 60 nodes.",
+      "parentUuid": "96332fb2_983129b4",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e5fc81_73df7f92",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-10-16T17:02:02Z",
       "side": 1,
       "message": "Would it make sense to move this to the top of `FullyExpand` (around line 110) to avoid repeated lock acquisitions?",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b279c378_2f4c5311",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-17T08:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59e5fc81_73df7f92",
       "range": {
         "startLine": 77,
         "startChar": 40,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3088aa_495c21e5",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-17T08:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ddb6eb_21e0bfda",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ca1efc_4365de6d",
@@ -144,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8780926c_7b45d542",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-17T08:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ca1efc_4365de6d",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 9
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fd6f84b_ead008c7",
@@ -157,6 +253,30 @@
       "writtenOn": "2023-10-16T17:02:02Z",
       "side": 1,
       "message": "nit: why not `//`?",
+      "range": {
+        "startLine": 5639,
+        "startChar": 2,
+        "endLine": 5639,
+        "endChar": 4
+      },
+      "revId": "e7a4dc5701ff8214b3286f2c8f642e1643a5a131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9442820_b814f9f6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5639,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-17T08:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd6f84b_ead008c7",
       "range": {
         "startLine": 5639,
         "startChar": 2,
