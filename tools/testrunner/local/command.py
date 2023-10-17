@@ -15,8 +15,9 @@ import threading
 import time
 
 from ..local.android import (Driver, CommandFailedException, TimeoutException)
-from ..objects import output
 from ..local.pool import AbortException
+from ..objects import output
+from .process_utils import NO_STATS, PROCESS_LOGGER
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
 
@@ -72,7 +73,8 @@ def handle_sigterm(process, abort_fun, enabled):
 
 class BaseCommand(object):
   def __init__(self, shell, args=None, cmd_prefix=None, timeout=60, env=None,
-               verbose=False, test_case=None, handle_sigterm=False):
+               verbose=False, test_case=None, handle_sigterm=False,
+               log_process_stats=False):
     """Initialize the command.
 
     Args:
@@ -86,6 +88,8 @@ class BaseCommand(object):
       handle_sigterm: Flag indicating if SIGTERM will be used to terminate the
           underlying process. Should not be used from the main thread, e.g. when
           using a command to list tests.
+      log_process_stats: Indicate if we want to probe for process statistics like
+          memory consumption (slightly slower).
     """
     assert(timeout > 0)
 
@@ -96,6 +100,7 @@ class BaseCommand(object):
     self.env = env or {}
     self.verbose = verbose
     self.handle_sigterm = handle_sigterm
+    self.log_process_stats = log_process_stats
 
   def _result_overrides(self, returncode):
     pass
@@ -107,6 +112,18 @@ class BaseCommand(object):
     except:
       logging.exception(f'Error executing: {self}\n')
       raise
+
+  @contextmanager
+  def log_stats(self, process):
+    if self.log_process_stats:
+      with self._log_stats_impl(process) as stats:
+        yield stats
+    else:
+      yield NO_STATS
+
+  @contextmanager
+  def _log_stats_impl(self, process):
+    yield NO_STATS
 
   def execute(self):
     if self.verbose:
@@ -123,7 +140,8 @@ class BaseCommand(object):
 
       start_time = time.time()
       with self.log_errors():
-        stdout, stderr = process.communicate()
+        with self.log_stats(process) as stats:
+          stdout, stderr = process.communicate()
       end_time = time.time()
 
       timer.cancel()
@@ -137,6 +155,7 @@ class BaseCommand(object):
       process.pid,
       start_time,
       end_time,
+      stats=stats,
     )
 
   def _start_process(self):
@@ -195,7 +214,14 @@ class BaseCommand(object):
     return list(map(str, self.cmd_prefix + [self.shell])) + self.args
 
 
-class PosixCommand(BaseCommand):
+class DesktopCommand(BaseCommand):
+  @contextmanager
+  def _log_stats_impl(self, process):
+    with PROCESS_LOGGER.log_stats(process) as stats:
+      yield stats
+
+
+class PosixCommand(DesktopCommand):
   # TODO(machenbach): Use base process start without shell once
   # https://crbug.com/v8/8889 is resolved.
   def _start_process(self):
@@ -301,7 +327,7 @@ class IOSCommand(BaseCommand):
     return list(map(str, self.cmd_prefix + [self.shell]))
 
 
-class WindowsCommand(BaseCommand):
+class WindowsCommand(DesktopCommand):
   def _start_process(self, **kwargs):
     # Try to change the error mode to avoid dialogs on fatal errors. Don't
     # touch any existing error mode flags by merging the existing error mode.
