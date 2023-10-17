@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90ce07b_eca20b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-17T07:22:15Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "76aa5e3542cb9e0a7741b20650aa0a2c241e3a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02401065_aa67d52f",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-10-16T20:48:11Z",
       "side": 1,
       "message": "Let\u0027s also check that `garbage_collector` is MinorMS. We should never be switching half way through between minor and major marking.",
+      "range": {
+        "startLine": 575,
+        "startChar": 45,
+        "endLine": 575,
+        "endChar": 62
+      },
+      "revId": "76aa5e3542cb9e0a7741b20650aa0a2c241e3a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2ff14e_c71e28db",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-17T07:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02401065_aa67d52f",
       "range": {
         "startLine": 575,
         "startChar": 45,
@@ -72,6 +113,24 @@
       "side": 1,
       "message": "Let\u0027s reinit and keep things simple.",
       "parentUuid": "1d25763e_d41ec00c",
+      "revId": "76aa5e3542cb9e0a7741b20650aa0a2c241e3a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d034803_211daa8a",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-17T07:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "302e46b8_733833ca",
       "revId": "76aa5e3542cb9e0a7741b20650aa0a2c241e3a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
