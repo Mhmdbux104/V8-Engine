@@ -50,6 +50,24 @@
       "message": "As discussed offline, I\u0027d prefer the WrappedIterator not to be exposed into the public namespace, but rather into `v8::internal::` I\u0027m not sure it\u0027s worth moving into `v8-internal.h` though. Michael, wdyt?",
       "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd09ba9a_3ff9b93e",
+        "filename": "include/v8-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-10-17T08:51:32Z",
+      "side": 1,
+      "message": "I agree with moving the class to namespace `v8::internal::`.\n\nWe have a few helper classes and methods in this namespace outside of `v8-internal.h`, so we may not want to overload that file. But I\u0027m happy to move it there, if you prefer it.",
+      "parentUuid": "3a7d9e3a_9a116d37",
+      "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
