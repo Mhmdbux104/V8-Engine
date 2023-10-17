@@ -66,7 +66,7 @@ class SerializedHandleChecker : public RootVisitor {
   bool CheckGlobalAndEternalHandles();
 
  private:
-  void AddToSet(Tagged<FixedArray> serialized);
+  void AddToSet(Tagged<ArrayList> serialized);
 
   Isolate* isolate_;
   std::unordered_set<Tagged<Object>, Object::Hasher> serialized_;

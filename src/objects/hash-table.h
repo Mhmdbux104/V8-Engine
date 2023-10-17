@@ -126,12 +126,13 @@ class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
   OBJECT_CONSTRUCTORS(HashTableBase, FixedArray);
 };
 
-template <typename Derived, typename Shape>
+template <typename Derived, typename ShapeT>
 class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
     : public HashTableBase {
  public:
-  using ShapeT = Shape;
-  using Key = typename Shape::Key;
+  using TodoShapeT =
+      ShapeT;  // TODO(jgruber): Merge with TaggedArrayBase shape.
+  using Key = typename TodoShapeT::Key;
 
   // Returns a new HashTable object.
   template <typename IsolateT>
@@ -174,8 +175,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   inline void SetKeyAt(InternalIndex entry, Tagged<Object> value,
                        WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
-  static const int kElementsStartIndex = kPrefixStartIndex + Shape::kPrefixSize;
-  static const int kEntrySize = Shape::kEntrySize;
+  static const int kElementsStartIndex =
+      kPrefixStartIndex + TodoShapeT::kPrefixSize;
+  static const int kEntrySize = TodoShapeT::kEntrySize;
   static_assert(kEntrySize > 0);
   static const int kEntryKeyIndex = 0;
   static const int kElementsStartOffset =

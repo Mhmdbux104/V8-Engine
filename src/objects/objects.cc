@@ -5102,9 +5102,9 @@ Handle<Derived> HashTable<Derived, Shape>::NewInternal(
   return table;
 }
 
-template <typename Derived, typename Shape>
-void HashTable<Derived, Shape>::Rehash(PtrComprCageBase cage_base,
-                                       Tagged<Derived> new_table) {
+template <typename Derived, typename S>
+void HashTable<Derived, S>::Rehash(PtrComprCageBase cage_base,
+                                   Tagged<Derived> new_table) {
   DisallowGarbageCollection no_gc;
   WriteBarrierMode mode = new_table->GetWriteBarrierMode(no_gc);
 
@@ -5121,11 +5121,11 @@ void HashTable<Derived, Shape>::Rehash(PtrComprCageBase cage_base,
     uint32_t from_index = EntryToIndex(i);
     Tagged<Object> k = this->get(from_index);
     if (!IsKey(roots, k)) continue;
-    uint32_t hash = Shape::HashForObject(roots, k);
+    uint32_t hash = S::HashForObject(roots, k);
     uint32_t insertion_index =
         EntryToIndex(new_table->FindInsertionEntry(cage_base, roots, hash));
     new_table->set_key(insertion_index, get(from_index), mode);
-    for (int j = 1; j < Shape::kEntrySize; j++) {
+    for (int j = 1; j < S::kEntrySize; j++) {
       new_table->set(insertion_index + j, get(from_index + j), mode);
     }
   }
@@ -5133,12 +5133,11 @@ void HashTable<Derived, Shape>::Rehash(PtrComprCageBase cage_base,
   new_table->SetNumberOfDeletedElements(0);
 }
 
-template <typename Derived, typename Shape>
-InternalIndex HashTable<Derived, Shape>::EntryForProbe(ReadOnlyRoots roots,
-                                                       Tagged<Object> k,
-                                                       int probe,
-                                                       InternalIndex expected) {
-  uint32_t hash = Shape::HashForObject(roots, k);
+template <typename Derived, typename S>
+InternalIndex HashTable<Derived, S>::EntryForProbe(ReadOnlyRoots roots,
+                                                   Tagged<Object> k, int probe,
+                                                   InternalIndex expected) {
+  uint32_t hash = S::HashForObject(roots, k);
   uint32_t capacity = this->Capacity();
   InternalIndex entry = FirstProbe(hash, capacity);
   for (int i = 1; i < probe; i++) {
@@ -5148,28 +5147,28 @@ InternalIndex HashTable<Derived, Shape>::EntryForProbe(ReadOnlyRoots roots,
   return entry;
 }
 
-template <typename Derived, typename Shape>
-void HashTable<Derived, Shape>::Swap(InternalIndex entry1, InternalIndex entry2,
-                                     WriteBarrierMode mode) {
+template <typename Derived, typename S>
+void HashTable<Derived, S>::Swap(InternalIndex entry1, InternalIndex entry2,
+                                 WriteBarrierMode mode) {
   int index1 = EntryToIndex(entry1);
   int index2 = EntryToIndex(entry2);
-  Tagged<Object> temp[Shape::kEntrySize];
+  Tagged<Object> temp[S::kEntrySize];
   Derived* self = static_cast<Derived*>(this);
-  for (int j = 0; j < Shape::kEntrySize; j++) {
+  for (int j = 0; j < S::kEntrySize; j++) {
     temp[j] = get(index1 + j);
   }
   self->set_key(index1, get(index2), mode);
-  for (int j = 1; j < Shape::kEntrySize; j++) {
+  for (int j = 1; j < S::kEntrySize; j++) {
     set(index1 + j, get(index2 + j), mode);
   }
   self->set_key(index2, temp[0], mode);
-  for (int j = 1; j < Shape::kEntrySize; j++) {
+  for (int j = 1; j < S::kEntrySize; j++) {
     set(index2 + j, temp[j], mode);
   }
 }
 
-template <typename Derived, typename Shape>
-void HashTable<Derived, Shape>::Rehash(PtrComprCageBase cage_base) {
+template <typename Derived, typename S>
+void HashTable<Derived, S>::Rehash(PtrComprCageBase cage_base) {
   DisallowGarbageCollection no_gc;
   WriteBarrierMode mode = GetWriteBarrierMode(no_gc);
   ReadOnlyRoots roots = EarlyGetReadOnlyRoots();
@@ -5219,9 +5218,9 @@ void HashTable<Derived, Shape>::Rehash(PtrComprCageBase cage_base) {
   SetNumberOfDeletedElements(0);
 }
 
-template <typename Derived, typename Shape>
+template <typename Derived, typename S>
 template <typename IsolateT>
-Handle<Derived> HashTable<Derived, Shape>::EnsureCapacity(
+Handle<Derived> HashTable<Derived, S>::EnsureCapacity(
     IsolateT* isolate, Handle<Derived> table, int n,
     AllocationType allocation) {
   if (table->HasSufficientCapacityToAdd(n)) return table;
@@ -5240,8 +5239,8 @@ Handle<Derived> HashTable<Derived, Shape>::EnsureCapacity(
   return new_table;
 }
 
-template <typename Derived, typename Shape>
-bool HashTable<Derived, Shape>::HasSufficientCapacityToAdd(
+template <typename Derived, typename S>
+bool HashTable<Derived, S>::HasSufficientCapacityToAdd(
     int number_of_additional_elements) {
   return HasSufficientCapacityToAdd(Capacity(), NumberOfElements(),
                                     NumberOfDeletedElements(),
@@ -5249,8 +5248,8 @@ bool HashTable<Derived, Shape>::HasSufficientCapacityToAdd(
 }
 
 // static
-template <typename Derived, typename Shape>
-bool HashTable<Derived, Shape>::HasSufficientCapacityToAdd(
+template <typename Derived, typename S>
+bool HashTable<Derived, S>::HasSufficientCapacityToAdd(
     int capacity, int number_of_elements, int number_of_deleted_elements,
     int number_of_additional_elements) {
   int nof = number_of_elements + number_of_additional_elements;
@@ -5266,9 +5265,9 @@ bool HashTable<Derived, Shape>::HasSufficientCapacityToAdd(
 }
 
 // static
-template <typename Derived, typename Shape>
-int HashTable<Derived, Shape>::ComputeCapacityWithShrink(
-    int current_capacity, int at_least_room_for) {
+template <typename Derived, typename S>
+int HashTable<Derived, S>::ComputeCapacityWithShrink(int current_capacity,
+                                                     int at_least_room_for) {
   // Shrink to fit the number of elements if only a quarter of the
   // capacity is filled with elements.
   if (at_least_room_for > (current_capacity / 4)) return current_capacity;
@@ -5281,10 +5280,10 @@ int HashTable<Derived, Shape>::ComputeCapacityWithShrink(
 }
 
 // static
-template <typename Derived, typename Shape>
-Handle<Derived> HashTable<Derived, Shape>::Shrink(Isolate* isolate,
-                                                  Handle<Derived> table,
-                                                  int additional_capacity) {
+template <typename Derived, typename S>
+Handle<Derived> HashTable<Derived, S>::Shrink(Isolate* isolate,
+                                              Handle<Derived> table,
+                                              int additional_capacity) {
   int new_capacity = ComputeCapacityWithShrink(
       table->Capacity(), table->NumberOfElements() + additional_capacity);
   if (new_capacity == table->Capacity()) return table;
@@ -5301,8 +5300,8 @@ Handle<Derived> HashTable<Derived, Shape>::Shrink(Isolate* isolate,
   return new_table;
 }
 
-template <typename Derived, typename Shape>
-InternalIndex HashTable<Derived, Shape>::FindInsertionEntry(
+template <typename Derived, typename S>
+InternalIndex HashTable<Derived, S>::FindInsertionEntry(
     PtrComprCageBase cage_base, ReadOnlyRoots roots, uint32_t hash) {
   uint32_t capacity = Capacity();
   uint32_t count = 1;
@@ -5325,7 +5324,7 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
   DisallowGarbageCollection no_gc;
   PtrComprCageBase cage_base{isolate};
   ReadOnlyRoots roots(isolate);
-  const int32_t hash = ShapeT::Hash(roots, name);
+  const int32_t hash = TodoShapeT::Hash(roots, name);
   const uint32_t capacity = Capacity();
   uint32_t count = 1;
   Tagged<Object> undefined = roots.undefined_value();
@@ -5336,8 +5335,8 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
     Tagged<Object> element = KeyAt(cage_base, entry, kRelaxedLoad);
     if (isolate->heap()->IsPendingAllocation(element)) return {};
     if (element == undefined) return {};
-    if (ShapeT::kMatchNeedsHoleCheck && element == the_hole) continue;
-    if (!ShapeT::IsMatch(name, element)) continue;
+    if (TodoShapeT::kMatchNeedsHoleCheck && element == the_hole) continue;
+    if (!TodoShapeT::IsMatch(name, element)) continue;
     CHECK(IsPropertyCell(element, cage_base));
     return PropertyCell::cast(element);
   }
@@ -5351,7 +5350,7 @@ Handle<StringSet> StringSet::Add(Isolate* isolate, Handle<StringSet> stringset,
                                  Handle<String> name) {
   if (!stringset->Has(isolate, name)) {
     stringset = EnsureCapacity(isolate, stringset);
-    uint32_t hash = ShapeT::Hash(ReadOnlyRoots(isolate), *name);
+    uint32_t hash = TodoShapeT::Hash(ReadOnlyRoots(isolate), *name);
     InternalIndex entry = stringset->FindInsertionEntry(isolate, hash);
     stringset->set(EntryToIndex(entry), *name);
     stringset->ElementAdded();
@@ -5370,7 +5369,7 @@ Handle<RegisteredSymbolTable> RegisteredSymbolTable::Add(
   SLOW_DCHECK(table->FindEntry(isolate, key).is_not_found());
 
   table = EnsureCapacity(isolate, table);
-  uint32_t hash = ShapeT::Hash(ReadOnlyRoots(isolate), key);
+  uint32_t hash = TodoShapeT::Hash(ReadOnlyRoots(isolate), key);
   InternalIndex entry = table->FindInsertionEntry(isolate, hash);
   table->set(EntryToIndex(entry), *key);
   table->set(EntryToValueIndex(entry), *symbol);
@@ -5673,7 +5672,7 @@ Handle<FixedArray> BaseNameDictionary<Derived, Shape>::IterationIndices(
     AtomicSlot start(array->RawFieldOfFirstElement());
     std::sort(start, start + array_size, cmp);
   }
-  return FixedArray::ShrinkOrEmpty(isolate, array, array_size);
+  return FixedArray::RightTrimOrEmpty(isolate, array, array_size);
 }
 
 // Backwards lookup (slow).

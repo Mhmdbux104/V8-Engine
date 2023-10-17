@@ -479,6 +479,10 @@ class Heap final {
                                              int elements_to_trim);
   void RightTrimWeakFixedArray(Tagged<WeakFixedArray> obj,
                                int elements_to_trim);
+  template <typename Array>
+  V8_EXPORT_PRIVATE void RightTrimTaggedArray(Tagged<Array> object,
+                                              int new_capacity,
+                                              int old_capacity);
 
   // Converts the given boolean condition to JavaScript boolean value.
   inline Tagged<Boolean> ToBoolean(bool condition);
@@ -640,7 +644,7 @@ class Heap final {
   inline int NextDebuggingId();
   inline int GetNextTemplateSerialNumber();
 
-  void SetSerializedObjects(Tagged<HeapObject> objects);
+  void SetSerializedObjects(Tagged<ArrayList> objects);
   void SetSerializedGlobalProxySizes(Tagged<FixedArray> sizes);
 
   void SetBasicBlockProfilingData(Handle<ArrayList> list);

@@ -1280,7 +1280,7 @@ Handle<NativeContext> Factory::NewNativeContext() {
   context->set_errors_thrown(Smi::zero());
   context->set_is_wasm_js_installed(Smi::zero());
   context->set_math_random_index(Smi::zero());
-  context->set_serialized_objects(*empty_fixed_array());
+  context->set_serialized_objects(*empty_array_list());
   context->init_microtask_queue(isolate(), nullptr);
   context->set_retained_maps(*empty_weak_array_list());
   return handle(context, isolate());
