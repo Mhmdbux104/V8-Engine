@@ -451,6 +451,7 @@ class TestCase(object):
         verbose=self.test_config.verbose,
         test_case=self,
         handle_sigterm=True,
+        log_process_stats=True,
     )
 
   def _parse_source_flags(self, source=None):
