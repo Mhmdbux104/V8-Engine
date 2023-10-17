@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2a5275_9e17bada",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T14:39:22Z",
+      "side": 1,
+      "message": "Please use `Bug: v8:14381`, or directly `Fixed: v8:14381` (which will mark the issue as fixed when the CL lands).",
+      "revId": "8239681ad87e4eaf6c3356138676ca0aec5dfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68e4c89_eb75220f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-17T14:39:22Z",
+      "side": 1,
+      "message": "Thanks, LGTM from my side. Once comment on the CL description.\n\n+Richard and Michael from https://crrev.com/c/4843148.",
+      "revId": "8239681ad87e4eaf6c3356138676ca0aec5dfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
