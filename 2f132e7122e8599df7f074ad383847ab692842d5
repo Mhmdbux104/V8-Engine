@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef450ea_12d77e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-10-17T07:45:01Z",
+      "side": 1,
+      "message": "This was responsible for the UBsan failure in https://crrev.com/c/4877014.",
+      "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
