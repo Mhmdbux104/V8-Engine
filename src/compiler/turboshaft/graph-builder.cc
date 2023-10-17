@@ -148,7 +148,14 @@ struct GraphBuilder {
     ProcessStateValues(builder, frame_state.parameters());
     ProcessDeoptInput(builder, frame_state.context(), MachineType::AnyTagged());
     ProcessStateValues(builder, frame_state.locals());
-    ProcessStateValues(builder, frame_state.stack());
+    Node* stack = frame_state.stack();
+    if (stack->opcode() == IrOpcode::kHeapConstant &&
+        HeapConstantOf(stack->op())->map() ==
+            ReadOnlyRoots(isolate->heap()).optimized_out_map()) {
+      // Nothing to do in this case.
+    } else {
+      ProcessStateValues(builder, frame_state.stack());
+    }
   }
 
   Block::Kind BlockKind(BasicBlock* block) {
@@ -2162,6 +2169,13 @@ OpIndex GraphBuilder::Process(
 
     case IrOpcode::kTypeGuard:
       return Map(node->InputAt(0));
+
+    case IrOpcode::kJSStackCheck: {
+      StackCheckKind check_kind = OpParameter<StackCheckKind>(node->op());
+      DCHECK_EQ(check_kind, StackCheckKind::kJSFunctionEntry);
+      return __ StackCheck(StackCheckOp::CheckOrigin::kFromJS,
+                           StackCheckOp::CheckKind::kFunctionHeaderCheck);
+    }
 
     default:
       std::cerr << "unsupported node type: " << *node->op() << "\n";
