@@ -124,6 +124,7 @@ namespace internal {
   V(StoreGlobal)                                     \
   V(StoreGlobalBaseline)                             \
   V(StoreGlobalWithVector)                           \
+  V(StoreCurrentContextSlotBaseline)                             \
   V(StoreTransition)                                 \
   V(StoreWithVector)                                 \
   V(StringAtAsString)                                \
@@ -1055,6 +1056,17 @@ class StoreGlobalWithVectorDescriptor
                          MachineType::TaggedSigned(),  // kSlot
                          MachineType::AnyTagged())     // kVector
   DECLARE_DESCRIPTOR(StoreGlobalWithVectorDescriptor)
+
+  static constexpr auto registers();
+};
+
+class StoreCurrentContextSlotBaselineDescriptor
+    : public StaticCallInterfaceDescriptor<StoreCurrentContextSlotBaselineDescriptor> {
+ public:
+  DEFINE_PARAMETERS(kValue, kSlot)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),     // kValue
+                         MachineType::TaggedSigned())  // kSlot
+  DECLARE_DESCRIPTOR(StoreCurrentContextSlotBaselineDescriptor)
 
   static constexpr auto registers();
 };

@@ -3413,8 +3413,9 @@ void AccessorAssembler::ScriptContextTableLookup(
     TNode<IntPtrT> context_local_index =
         IndexOfLocalName(scope_info, name, &loop);
 
-    TNode<IntPtrT> var_index = IntPtrAdd(
-        IntPtrConstant(Context::MIN_CONTEXT_SLOTS), context_local_index);
+    TNode<IntPtrT> var_index =
+        IntPtrAdd(IntPtrConstant(Context::MIN_CONTEXT_EXTENDED_SLOTS),
+                  context_local_index);
     TNode<Object> result = LoadContextElement(script_context, var_index);
     GotoIf(IsTheHole(result), found_hole);
     Return(result);
@@ -4629,6 +4630,23 @@ void AccessorAssembler::GenerateStoreIC() {
   StoreICParameters p(context, receiver, name, value, flags, slot, vector,
                       StoreICMode::kDefault);
   StoreIC(&p);
+}
+
+void AccessorAssembler::GenerateStoreCurrentContextSlotBaseline() {
+  using Descriptor = StoreCurrentContextSlotBaselineDescriptor;
+
+  auto value = Parameter<Object>(Descriptor::kValue);
+  //auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<Context> context = LoadContextFromBaseline();
+
+  Print(context);
+  Print(value);
+
+  // FIXME: this would make this compile but of course does the wrong thing.
+  //StoreICParameters p(context, value, value, value, base::nullopt, slot, vector,
+  //                    StoreICMode::kDefault);
+  //StoreIC(&p);
+
 }
 
 void AccessorAssembler::GenerateStoreICTrampoline() {
