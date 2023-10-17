@@ -34,6 +34,24 @@
       "parentUuid": "d5a8942f_98d38776",
       "revId": "4e11eebe707d528e6ce10594f88ca823c97533ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9895f97_43009e1f",
+        "filename": "src/d8/cov.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-17T11:55:26Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "11e779b8_cf595eb6",
+      "revId": "4e11eebe707d528e6ce10594f88ca823c97533ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
