@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59e636b_66efca96",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-10-17T15:12:33Z",
+      "side": 1,
+      "message": "This is just pointing into the middle of some instruction now?\n\nI think you had a comment somewhere else that explained why this is. Worth spelling it out in more detail here and in the Windows file.",
+      "range": {
+        "startLine": 182,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 74
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6368aba2_ab801232",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-10-17T15:12:33Z",
+      "side": 1,
+      "message": "Is there win-arm64 support in here?",
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
