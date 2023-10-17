@@ -68,6 +68,24 @@
       "parentUuid": "3a7d9e3a_9a116d37",
       "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d36e4a_b4bffc77",
+        "filename": "include/v8-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-17T10:34:04Z",
+      "side": 1,
+      "message": "The file would only contain the internal namespace, right? I would move this to `v8-internal.h` for that reason.",
+      "parentUuid": "bd09ba9a_3ff9b93e",
+      "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
