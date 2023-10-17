@@ -1124,32 +1124,51 @@ TEST_F(BytecodeGeneratorTest, CompareTypeOf) {
 
 TEST_F(BytecodeGeneratorTest, VariableWithHint) {
   printer().set_wrap(false);
-  printer().set_test_function_name("test");
+  printer().set_test_function_name("foo");
 
   std::string snippets[] = {
-      "var test;\n"
-      "(function () {\n"
-      "    function foo() {\n"
-      "        let a = typeof('str'); if (a === 'string') {}\n"
-      "        let b = typeof('str'); if (b === 1) {}\n"
-      "        let c = typeof('str'); c = 1; if (c === 'string') {}\n"
-      "        let d = typeof('str');\n"
-      "        if (d === 'string' || d === 'number') {}\n"
-      "        let e = 'hello world';\n"
-      "        if (e == 'string' || e == 'number') {}\n"
-      "        let f = 'hi';\n"
-      "        for (let i = 0; i < 2; ++i) {\n"
-      "            if (f === 'hi') {}\n"
-      "        }\n"
-      "        let g = true;\n"
-      "        if (g === 's') {}\n"
-      "        let j = true;\n"
-      "        let k = j || 's';\n"
-      "        if (k === 's') {}\n"
-      "    }\n"
-      "    foo();\n"
-      "    test = foo;\n"
-      "})();\n",
+      "function foo() {\n"
+      "  let a = typeof('str'); if (a === 'string') {}\n"
+      "  let b = typeof('str'); if (b === 1) {}\n"
+      "  let c = typeof('str'); c = 1; if (c === 'string') {}\n"
+      "  let g = true; if (g === 's') {}\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let d = typeof('str');\n"
+      "  if (d === 'string' || d === 'number') {}\n"
+      "  let e = 'hello world';\n"
+      "  if (e == 'string' || e == 'number' || e === 'hello') {}\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let f = 'hi';\n"
+      "  for (let i = 0; i < 2; ++i) {\n"
+      "    if (f === 'hi') {}\n"
+      "  }\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let j = true;\n"
+      "  let k = j || 's';\n"
+      "  if (k === 's') {}\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let a = 'string'; let b = 1;\n"
+      "  if (b > 0) {\n"
+      "    if (a == 'string') {}\n"
+      "    a = a + 'true';\n"
+      "  } else {\n"
+      "    a = true;\n"
+      "  }\n"
+      "  if (a == 'string') {}\n"
+      "};\n"
+      "foo();\n",
   };
 
   CHECK(CompareTexts(BuildActual(printer(), snippets),

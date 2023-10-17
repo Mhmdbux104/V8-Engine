@@ -17,11 +17,11 @@ BytecodeLabel* BytecodeLabels::New() {
   return &labels_.back();
 }
 
-void BytecodeLabels::Bind(BytecodeArrayBuilder* builder) {
+void BytecodeLabels::Bind(BytecodeArrayBuilder* builder, bool keep_type_hint) {
   DCHECK(!is_bound_);
   is_bound_ = true;
   for (auto& label : labels_) {
-    builder->Bind(&label);
+    builder->Bind(&label, keep_type_hint);
   }
 }
 
