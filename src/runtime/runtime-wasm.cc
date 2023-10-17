@@ -811,6 +811,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableCopy) {
 
 RUNTIME_FUNCTION(Runtime_WasmTableGrow) {
   ClearThreadInWasmScope flag_scope(isolate);
+  DCHECK(isolate->IsOnCentralStack(GetCurrentStackPosition()));
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Tagged<WasmInstanceObject> instance = WasmInstanceObject::cast(args[0]);
