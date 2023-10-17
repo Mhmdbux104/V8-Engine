@@ -789,11 +789,11 @@ function makeWtf16TestDataSegment(strings) {
   }
 
   assertThrows(() => instance.exports.encode(null, 0, 0),
-               WebAssembly.RuntimeError, "illegal cast");
+               WebAssembly.RuntimeError, "dereferencing a null pointer");
   assertThrows(() => instance.exports.encode_null_array(),
                WebAssembly.RuntimeError, "dereferencing a null pointer");
   assertThrows(() => instance.exports.encode_null_string(),
-               WebAssembly.RuntimeError, "illegal cast");
+               WebAssembly.RuntimeError, "dereferencing a null pointer");
 
   for (let str of interestingStrings) {
     let message = "array element access out of bounds";
