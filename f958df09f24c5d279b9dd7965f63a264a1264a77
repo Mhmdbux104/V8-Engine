@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab25c1f_6aabff06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-17T18:07:46Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f958df09f24c5d279b9dd7965f63a264a1264a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bc4ce4_76fa2149",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-17T18:07:46Z",
+      "side": 1,
+      "message": "wow, that is a shockingly long list :(",
+      "range": {
+        "startLine": 457,
+        "startChar": 35,
+        "endLine": 457,
+        "endChar": 68
+      },
+      "revId": "f958df09f24c5d279b9dd7965f63a264a1264a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
