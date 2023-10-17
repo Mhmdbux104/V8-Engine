@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1f9c12f_c787598b",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 1,
+      "message": "Is this assuming that the memory access is not a 1-byte instruction?  That should be a safe assumption, but it might be worth making it explicit if it is being made.",
+      "range": {
+        "startLine": 459,
+        "startChar": 38,
+        "endLine": 460,
+        "endChar": 21
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2433fa_4557964e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3583,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 1,
+      "message": "Language nit: I would suggest either \"I\u0027m not sure\" or \"It\u0027s not clear\".",
+      "range": {
+        "startLine": 3583,
+        "startChar": 22,
+        "endLine": 3583,
+        "endChar": 35
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb65b3f_f2778477",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 1,
+      "message": "How about \"fault_addr_reg\" instead, to be more descriptive?  (\"crash_reg\" doesn\u0027t indicate that this is an address, and \"crash\" is not really appropriate at this point when this was a fault that occurs during correct operation.)",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 19
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b59e636b_66efca96",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 21
@@ -26,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9512753_aab964ac",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 1,
+      "message": "I was also wondering about the logic behind this.\n\nI assume this is related to stack unwinding and safe points?\n\nIs there a reason that this address needs to be different from the address of the instruction that faulted?\n\nOn further reading, I see there is some explanation in a comment in src/compiler/backend/x64/code-generator-x64.cc, duplicated in src/compiler/backend/arm64/code-generator-arm64.cc.\n\nIt\u0027s difficult to find all the places that use this use this adding-of-1 because it\u0027s not easy to search for.\n\nI would suggest defining a named constant for this, e.g. kFaultHandlerFaultAddrOffset \u003d 1, with a comment explaining its purpose.  It could be defined in src/trap-handler/.",
+      "parentUuid": "b59e636b_66efca96",
+      "range": {
+        "startLine": 182,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 74
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6368aba2_ab801232",
         "filename": "src/trap-handler/handler-inside-win.cc",
         "patchSetId": 21
@@ -37,6 +130,58 @@
       "writtenOn": "2023-10-17T15:12:33Z",
       "side": 1,
       "message": "Is there win-arm64 support in here?",
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bd660a_9ce6ba09",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 1,
+      "message": "I don\u0027t think so.  On Windows, the trap handler only supports ARM64 via the simulator on x64.  (src/trap-handler/trap-handler.h indicates which configurations are supported.)",
+      "parentUuid": "6368aba2_ab801232",
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570f4cd0_a3a67f65",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 1,
+      "message": "Could add a comment, e.g. \"Set the address that the trap handler should continue execution from when it gets a fault at a recognised address.\"",
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9814bbc6_1945ccd4",
+        "filename": "test/unittests/wasm/trap-handler-native-unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 1,
+      "message": "Could you extend the unit tests to cover the new behaviour whereby the fault address (plus 1) is stored in a register?\n\nThat could be done having the test code write the register value to some variable, and then asserting that the variable was set as expected.",
       "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

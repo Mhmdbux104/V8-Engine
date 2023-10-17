@@ -34,6 +34,40 @@
       "parentUuid": "38688030_31737448",
       "revId": "9942ca3a0c41ec826ec7c29d8599510e1a3f6393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a838f51_299259bf",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 0,
+      "message": "It wouldn\u0027t hurt to keep this check.\n\nWe could either do TH_DCHECK(gLandingPad !\u003d 0), or just return false if gLandingPad is zero.  Same for the Windows version.",
+      "revId": "9942ca3a0c41ec826ec7c29d8599510e1a3f6393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a5befe_dd0917db",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-10-17T22:09:54Z",
+      "side": 0,
+      "message": "Nit: unwanted whitespace change?",
+      "revId": "9942ca3a0c41ec826ec7c29d8599510e1a3f6393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
