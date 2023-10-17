@@ -892,17 +892,49 @@ Handle<Map> Map::GetObjectCreateMap(Isolate* isolate,
     Handle<PrototypeInfo> info =
         Map::GetOrCreatePrototypeInfo(js_prototype, isolate);
     // TODO(verwaest): Use inobject slack tracking for this map.
-    if (info->HasObjectCreateMap()) {
-      map = handle(info->ObjectCreateMap(), isolate);
+    MaybeObject maybe_map = info->ObjectCreateMap();
+    if (maybe_map.IsWeak()) {
+      map = handle(Tagged<Map>::cast(maybe_map->GetHeapObject()), isolate);
     } else {
       map = Map::CopyInitialMap(isolate, map);
       Map::SetPrototype(isolate, map, prototype);
-      PrototypeInfo::SetObjectCreateMap(info, map);
+      PrototypeInfo::SetObjectCreateMap(info, map, isolate);
     }
     return map;
   }
 
   return Map::TransitionToPrototype(isolate, map, prototype);
+}
+
+Handle<Map> Map::GetDerivedMap(Isolate* isolate, Handle<JSReceiver> prototype) {
+  auto CreateDerivedMap = [&]() {
+    Handle<Map> map = Map::CopyInitialMap(isolate, handle(*this, isolate));
+    map->set_new_target_is_base(false);
+    if (map->prototype() != *prototype)
+      Map::SetPrototype(isolate, map, prototype);
+    return map;
+  };
+
+  if (IsJSObjectThatCanBeTrackedAsPrototype(*prototype)) {
+    Handle<JSObject> js_prototype = Handle<JSObject>::cast(prototype);
+    if (!js_prototype->map()->is_prototype_map()) {
+      JSObject::OptimizeAsPrototype(js_prototype);
+    }
+    Handle<PrototypeInfo> info =
+        Map::GetOrCreatePrototypeInfo(js_prototype, isolate);
+    // TODO(verwaest): Use inobject slack tracking for this map.
+    MaybeObject maybe_map = info->GetDerivedMap(handle(*this, isolate));
+    Handle<Map> map;
+    if (maybe_map.IsWeak()) {
+      map = handle(Tagged<Map>::cast(maybe_map->GetHeapObject()), isolate);
+    } else {
+      map = CreateDerivedMap();
+      PrototypeInfo::AddDerivedMap(info, map, isolate);
+    }
+    return map;
+  }
+
+  return CreateDerivedMap();
 }
 
 static bool ContainsMap(MapHandles const& maps, Tagged<Map> map) {
