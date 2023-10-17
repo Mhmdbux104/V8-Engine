@@ -16,6 +16,75 @@
       "message": "PTAL Nico :)",
       "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc759cea_6779b907",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-17T07:57:52Z",
+      "side": 1,
+      "message": "I don\u0027t like the `set_graph` (in particular that it is easy to forget when moving). What about disabling movement and have an explicit `MoveTo(SideTable\u0026, Graph*)` to do that?",
+      "range": {
+        "startLine": 980,
+        "startChar": 4,
+        "endLine": 982,
+        "endChar": 37
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f583ef64_ecb2e605",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-17T07:57:52Z",
+      "side": 1,
+      "message": "Is an additional (sub-)class necessary? Didn\u0027t specializing the respective members on `OpIndex` type not work?\n\nI don\u0027t like the fact that you can easily just use `GrowingSidetable\u003cT, OpIndex\u003e` and miss the safety checks without noticing. If we cannot put the checks into the `OpIndex` specialization, we should consider making the constructor of `GrowingSidetable` protected so that you can only ever create the respective subclasses (Block sidetables need to be an empty class on top then instead of an alias).",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce9a658_8df4ab7b",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-17T07:57:52Z",
+      "side": 1,
+      "message": "If we keep the `set_graph`-approach (which I don\u0027t prefer, see other comment), then I think we should `#ifdef DEBUG` it\u0027s implementation, not the entire function. Since the `Graph*` argument is always present in the other functions of the interface (constructors, `Reset`, ...) it is unexpected that the `set_graph` isn\u0027t.",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 16
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
