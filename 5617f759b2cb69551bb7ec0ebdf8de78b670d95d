@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ebe326_0e448d6b",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-17T01:43:39Z",
+      "side": 1,
+      "message": "Acknowledged. Thank you!",
+      "parentUuid": "b820ae97_7550fc34",
+      "revId": "5617f759b2cb69551bb7ec0ebdf8de78b670d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebeb958b_b19796d8",
