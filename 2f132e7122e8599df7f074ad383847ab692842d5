@@ -16,6 +16,40 @@
       "message": "This was responsible for the UBsan failure in https://crrev.com/c/4877014.",
       "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d56db12_484ee942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-17T08:34:51Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7d9e3a_9a116d37",
+        "filename": "include/v8-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-17T08:34:51Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027d prefer the WrappedIterator not to be exposed into the public namespace, but rather into `v8::internal::` I\u0027m not sure it\u0027s worth moving into `v8-internal.h` though. Michael, wdyt?",
+      "revId": "2f132e7122e8599df7f074ad383847ab692842d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
