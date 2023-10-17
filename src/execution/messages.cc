@@ -455,7 +455,6 @@ MaybeHandle<String> MessageFormatter::TryFormat(
 
   // TODO(clemensb): Get this list empty.
   static constexpr MessageTemplate kTemplatesWithMismatchedArguments[] = {
-      MessageTemplate::kBadSortComparisonFunction,
       MessageTemplate::kConstAssign,
       MessageTemplate::kConstructorNotReceiver,
       MessageTemplate::kDataCloneErrorOutOfMemory,
