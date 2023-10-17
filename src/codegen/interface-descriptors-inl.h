@@ -424,6 +424,12 @@ constexpr auto StoreGlobalBaselineDescriptor::registers() {
 }
 
 // static
+constexpr auto StoreCurrentContextSlotBaselineDescriptor::registers() {
+  return RegisterArray(StoreDescriptor::ValueRegister(),
+                       StoreDescriptor::SlotRegister());
+}
+
+// static
 constexpr auto DefineKeyedOwnDescriptor::registers() {
   return RegisterArray(StoreDescriptor::ReceiverRegister(),
                        StoreDescriptor::NameRegister(),

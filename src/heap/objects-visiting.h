@@ -33,6 +33,7 @@ namespace internal {
   V(InstructionStream)                  \
   V(ClosureFeedbackCellArray)           \
   V(Code)                               \
+  V(ConstTrackingLetCell)               \
   V(CoverageInfo)                       \
   V(DataHandler)                        \
   V(EmbedderDataArray)                  \

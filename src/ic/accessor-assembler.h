@@ -49,6 +49,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateStoreGlobalIC();
   void GenerateStoreGlobalICTrampoline();
   void GenerateStoreGlobalICBaseline();
+  void GenerateStoreCurrentContextSlotBaseline();
   void GenerateCloneObjectIC();
   void GenerateCloneObjectICBaseline();
   void GenerateCloneObjectIC_Slow();

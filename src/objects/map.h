@@ -47,6 +47,7 @@ enum InstanceType : uint16_t;
   V(ClosureFeedbackCellArray)           \
   V(InstructionStream)                  \
   V(Code)                               \
+  V(ConstTrackingLetCell)               \
   V(DataHandler)                        \
   V(EmbedderDataArray)                  \
   V(EphemeronHashTable)                 \
