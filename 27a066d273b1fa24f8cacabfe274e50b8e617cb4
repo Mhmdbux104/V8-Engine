@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8187fd4_b9dc2bef",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3619,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa95d92_7e42b23e",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc65fdb6_6fe0e5d1",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-10-17T16:24:27Z",
       "side": 1,
       "message": "nit: `memory64` is usually written as one word.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 40,
+        "endLine": 1541,
+        "endChar": 49
+      },
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8439a47a_df2d53f9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc65fdb6_6fe0e5d1",
       "range": {
         "startLine": 1541,
         "startChar": 40,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39e1b10_afe48d6f",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c09a347_0ab8298a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99365af0_bf516aca",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-10-17T16:24:27Z",
       "side": 1,
       "message": "Is this missing a `\u0026\u0026 is_wasm_memory64`?",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a6d7dd_d53cedf4",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99365af0_bf516aca",
       "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3896b2de_c4226c8b",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Yes, accidental change, sorry.",
+      "parentUuid": "046aef50_28e6aa3e",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd5897a3_a0dcd522",
@@ -128,6 +230,24 @@
       "writtenOn": "2023-10-17T16:24:27Z",
       "side": 1,
       "message": "Again, this should be handled already.",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6dd5d1_69bff731",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3020,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5897a3_a0dcd522",
       "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "514c52d0_ce452159",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63f888bd_6321c467",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc7e4d91_4ec916e7",
@@ -162,6 +300,24 @@
       "writtenOn": "2023-10-17T16:24:27Z",
       "side": 1,
       "message": "Instead of this explicit jump, we could also turn this into a memory access which is guaranteed to be caught by the trap handler (in the range 16..32GB), by manipulating `index_ptrsize`. Or we emit any other code here which generates a trap if the index is \u003e\u003d16GB.\nWe should try to avoid generating a second OOL code for the same memory instruction. Note that https://crrev.com/c/4660460 will remove individual OOL code per memory access anyway, which might make this change even simpler.",
+      "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157ad51c_936c995f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7e4d91_4ec916e7",
       "revId": "27a066d273b1fa24f8cacabfe274e50b8e617cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958eae92_b576c4fc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-18T17:54:51Z",
+      "side": 1,
+      "message": "Following Andreas\u0027 idea, we can set the size of the guard region equal to twice the maximum memory size. We already statically check that offset \u003c max_memory_size and here we should just do a dynamic check that index \u003c max_memory_size.\n\nA couple open issues:\n- The code with `cmovq` avoids a branch. This builds on x64 but I am not sure how to write code with the Liftoff assembler that produces the same instructions.\n- We need to be careful about partially out-of-bounds loads and stores.",
+      "range": {
+        "startLine": 3029,
+        "startChar": 33,
+        "endLine": 3029,
+        "endChar": 60
+      },
+      "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
