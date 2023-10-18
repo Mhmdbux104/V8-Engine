@@ -305,9 +305,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
     Register stack_limit = eax;
     push(stack_limit);
     mov(stack_limit,
-        FieldOperand(kWasmInstanceRegister,
-                     WasmInstanceObject::kRealStackLimitAddressOffset));
-    mov(stack_limit, Operand(stack_limit, 0));
+        Operand(kRootRegister, IsolateData::real_stack_limit_offset()));
     add(stack_limit, Immediate(frame_size));
     cmp(esp, stack_limit);
     pop(stack_limit);
@@ -4652,8 +4650,8 @@ void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
             liftoff::kScratchDoubleReg);
 }
 
-void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
-  cmp(esp, Operand(limit_address, 0));
+void LiftoffAssembler::StackCheck(Label* ool_code) {
+  cmp(esp, Operand(kRootRegister, IsolateData::stack_limit_offset()));
   j(below_equal, ool_code);
 }
 
