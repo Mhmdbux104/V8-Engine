@@ -89,7 +89,7 @@ class V8_EXPORT_PRIVATE BytecodeLabels {
 
   BytecodeLabel* New();
 
-  void Bind(BytecodeArrayBuilder* builder);
+  void Bind(BytecodeArrayBuilder* builder, bool keep_type_hint = false);
 
   bool is_bound() const {
     DCHECK_IMPLIES(
