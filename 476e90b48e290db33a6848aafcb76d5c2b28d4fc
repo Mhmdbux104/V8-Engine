@@ -16,6 +16,24 @@
       "message": "“cmpare” should be “compare”.",
       "revId": "476e90b48e290db33a6848aafcb76d5c2b28d4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a74e214_2f295a37",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-10-18T01:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdca0d63_54196b0d",
+      "revId": "476e90b48e290db33a6848aafcb76d5c2b28d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
