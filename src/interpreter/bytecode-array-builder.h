@@ -421,17 +421,21 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& MarkTryEnd(int handler_id);
 
   // Flow Control.
-  BytecodeArrayBuilder& Bind(BytecodeLabel* label);
-  BytecodeArrayBuilder& Bind(BytecodeLoopHeader* label);
-  BytecodeArrayBuilder& Bind(BytecodeJumpTable* jump_table, int case_value);
+  BytecodeArrayBuilder& Bind(BytecodeLabel* label, bool keep_type_hint = false);
+  BytecodeArrayBuilder& Bind(BytecodeLoopHeader* label,
+                             bool keep_type_hint = false);
+  BytecodeArrayBuilder& Bind(BytecodeJumpTable* jump_table, int case_value,
+                             bool keep_type_hint = false);
 
-  BytecodeArrayBuilder& Jump(BytecodeLabel* label);
+  BytecodeArrayBuilder& Jump(BytecodeLabel* label, bool keep_type_hint = false);
   BytecodeArrayBuilder& JumpLoop(BytecodeLoopHeader* loop_header,
                                  int loop_depth, int position,
                                  int feedback_slot);
 
-  BytecodeArrayBuilder& JumpIfTrue(ToBooleanMode mode, BytecodeLabel* label);
-  BytecodeArrayBuilder& JumpIfFalse(ToBooleanMode mode, BytecodeLabel* label);
+  BytecodeArrayBuilder& JumpIfTrue(ToBooleanMode mode, BytecodeLabel* label,
+                                   bool keep_type_hint = false);
+  BytecodeArrayBuilder& JumpIfFalse(ToBooleanMode mode, BytecodeLabel* label,
+                                    bool keep_type_hint = false);
   BytecodeArrayBuilder& JumpIfJSReceiver(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfNull(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfNotNull(BytecodeLabel* label);
@@ -646,6 +650,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   Zone* zone_;
   FeedbackVectorSpec* feedback_vector_spec_;
   bool bytecode_generated_;
+  bool jump_keep_type_hint_;
   ConstantArrayBuilder constant_array_builder_;
   HandlerTableBuilder handler_table_builder_;
   int parameter_count_;
