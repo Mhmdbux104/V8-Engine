@@ -88,6 +88,7 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   V(PlainPrimitiveToNumberBuiltinConstant, Code) \
   V(EmptyFixedArrayConstant, FixedArray)         \
   V(EmptyStringConstant, String)                 \
+  V(ObjectToStringConstant, String)              \
   V(FixedArrayMapConstant, Map)                  \
   V(PropertyArrayMapConstant, Map)               \
   V(FixedDoubleArrayMapConstant, Map)            \
