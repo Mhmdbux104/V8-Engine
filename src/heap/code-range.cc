@@ -4,6 +4,8 @@
 
 #include "src/heap/code-range.h"
 
+#include <unistd.h>
+
 #include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/once.h"
@@ -450,6 +452,14 @@ namespace {
 
 CodeRange* process_wide_code_range_ = nullptr;
 
+#define VM_SEAL_NONE 0x00000000
+#define VM_SEAL_MSEAL 0x00000001
+#define VM_SEAL_MPROTECT 0x00000002
+#define VM_SEAL_MUNMAP 0x00000004
+#define VM_SEAL_MREMAP 0x00000008
+#define VM_SEAL_MMAP 0x00000010
+#define SYS_mseal 453
+
 V8_DECLARE_ONCE(init_code_range_once);
 void InitProcessWideCodeRange(v8::PageAllocator* page_allocator,
                               size_t requested_size) {
@@ -458,6 +468,9 @@ void InitProcessWideCodeRange(v8::PageAllocator* page_allocator,
     V8::FatalProcessOutOfMemory(
         nullptr, "Failed to reserve virtual memory for CodeRange");
   }
+  CHECK_EQ(syscall(SYS_mseal, code_range->base(), code_range->size(),
+                   VM_SEAL_MUNMAP, VM_SEAL_MMAP, VM_SEAL_MREMAP),
+           0);
   process_wide_code_range_ = code_range;
 #ifdef V8_EXTERNAL_CODE_SPACE
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
