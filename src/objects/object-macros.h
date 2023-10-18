@@ -523,6 +523,55 @@
   EXTERNAL_POINTER_ACCESSORS_MAYBE_READ_ONLY_HOST(holder, name, type, offset, \
                                                   tag)
 
+#define DECL_INDIRECT_POINTER_ACCESSORS(name, type)                       \
+  inline Tagged<type> name(const Isolate* isolate, AcquireLoadTag) const; \
+  inline void set_##name(Tagged<type> value, ReleaseStoreTag,             \
+                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);   \
+  inline bool has_##name(AcquireLoadTag) const;                           \
+  inline void clear_##name(ReleaseStoreTag);
+
+#ifdef V8_ENABLE_SANDBOX
+#define INDIRECT_POINTER_ACCESSORS(holder, name, type, offset, tag)        \
+  inline Tagged<type> holder::name(const Isolate* isolate, AcquireLoadTag) \
+      const {                                                              \
+    DCHECK(has_##name(kAcquireLoad));                                      \
+    return type::cast(ReadIndirectPointerField<tag>(offset, isolate));     \
+  }                                                                        \
+  inline void holder::set_##name(Tagged<type> value, ReleaseStoreTag,      \
+                                 WriteBarrierMode mode) {                  \
+    WriteIndirectPointerField<tag>(offset, value);                         \
+    CONDITIONAL_INDIRECT_POINTER_WRITE_BARRIER(*this, offset, tag, value,  \
+                                               mode);                      \
+  }                                                                        \
+  inline bool holder::has_##name(AcquireLoadTag) const {                   \
+    return ACQUIRE_READ_UINT32_FIELD(*this, offset) !=                     \
+           kNullIndirectPointerHandle;                                     \
+  }                                                                        \
+  inline void holder::clear_##name(ReleaseStoreTag) {                      \
+    RELEASE_WRITE_UINT32_FIELD(*this, offset, kNullIndirectPointerHandle); \
+  }
+#else
+#define INDIRECT_POINTER_ACCESSORS(holder, name, type, offset, tag)        \
+  inline Tagged<type> holder::name(const Isolate* isolate, AcquireLoadTag) \
+      const {                                                              \
+    DCHECK(has_##name(kAcquireLoad));                                      \
+    return TaggedField<type, offset>::Acquire_Load(isolate, *this);        \
+  }                                                                        \
+  inline void holder::set_##name(Tagged<type> value, ReleaseStoreTag,      \
+                                 WriteBarrierMode mode) {                  \
+    TaggedField<type, offset>::Release_Store(*this, value);                \
+    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                 \
+  }                                                                        \
+  inline bool holder::has_##name(AcquireLoadTag) const {                   \
+    PtrComprCageBase cage_base = GetPtrComprCageBase(*this);               \
+    return !IsSmi(                                                         \
+        TaggedField<Object, offset>::Acquire_Load(cage_base, *this));      \
+  }                                                                        \
+  inline void holder::clear_##name(ReleaseStoreTag) {                      \
+    TaggedField<Smi, offset>::Release_Store(*this, Smi::zero());           \
+  }
+#endif
+
 #define BIT_FIELD_ACCESSORS2(holder, get_field, set_field, name, BitField) \
   typename BitField::FieldType holder::name() const {                      \
     return BitField::decode(get_field());                                  \
