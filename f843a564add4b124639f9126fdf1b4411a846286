@@ -18,6 +18,98 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e28b7b_9cfdcc05",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-18T14:56:42Z",
+      "side": 1,
+      "message": "I do not get the need for 2 equal implementations here.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa50a053_fa32bf06",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-18T14:56:42Z",
+      "side": 1,
+      "message": "I would expect you control the behaviour here with a normal logger or an empty one. Feels like you could lift this implementation in Base and get rid of this class.",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85d49a0_9613ab05",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-18T14:56:42Z",
+      "side": 1,
+      "message": "Nit: You can just pass here. No need to raise yet another error. My understanding of the a null implementation is that it is supposed to remain mute, as opposed to being handled.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be8dd78_b573a87f",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-18T14:56:42Z",
+      "side": 1,
+      "message": "\u0027situations\u0027 ?",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e9dd8cfe_70bf8358",
@@ -36,6 +128,29 @@
         "startChar": 13,
         "endLine": 57,
         "endChar": 53
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98881b0a_4046f213",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-18T14:56:42Z",
+      "side": 1,
+      "message": "I do not fully parse why you need both a null stats and a null logger implementation. You should be able to do with just the null logger, no? And you can decide in the BaseCommand what logger to use, not here. You probably do not need guard against spurious updates on the stats since you would not even start the timer when returning above at line #85. So line #84 could be just `yield ProcessStats()`. \n\nAs a nit one empty one null sound inconsistent to me.",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 37
       },
       "revId": "f843a564add4b124639f9126fdf1b4411a846286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
