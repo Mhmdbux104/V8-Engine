@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a8958a_2e742ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2023-10-18T12:55:04Z",
+      "side": 1,
+      "message": "Cool! :)",
+      "revId": "ff73fe41ef43871376f28fa5253a0b2d6d038cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "237fb179_e1cda0a2",
@@ -87,6 +104,29 @@
         "startChar": 48,
         "endLine": 1792,
         "endChar": 55
+      },
+      "revId": "ff73fe41ef43871376f28fa5253a0b2d6d038cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad96814_63a05d21",
+        "filename": "src/compiler/js-graph.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2023-10-18T12:55:04Z",
+      "side": 1,
+      "message": "Since we are expanding the meaning of these HoleTypes maybe we should rename them to something like MarkerType or SentinelType and then we could also switch to HeapConstantNoMarker, HeapConstantMaybeMarker, etc.\nBut that is something for another CL at some point :)",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 20
       },
       "revId": "ff73fe41ef43871376f28fa5253a0b2d6d038cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
