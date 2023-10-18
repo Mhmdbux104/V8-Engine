@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2da01a9_a8538533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-18T11:42:41Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9dd8cfe_70bf8358",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-18T11:42:41Z",
+      "side": 1,
+      "message": "One initial run before the first wait, as many tests are just too fast otherwise...",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fb51ae_ea8aff66",
+        "filename": "tools/testrunner/testproc/indicators.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-18T11:42:41Z",
+      "side": 1,
+      "message": "I\u0027ll not make this an option prematurely yet as with slowest tests.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
