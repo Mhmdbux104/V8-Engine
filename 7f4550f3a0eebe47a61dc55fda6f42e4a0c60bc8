@@ -16,6 +16,24 @@
       "message": "Please let me know when you\u0027ve addressed the presubmit error.",
       "revId": "7f4550f3a0eebe47a61dc55fda6f42e4a0c60bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b2795e_81771a95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592237
+      },
+      "writtenOn": "2023-10-18T02:52:49Z",
+      "side": 1,
+      "message": "I think it should be addressed now (I\u0027ve added myself to `AUTHORS` as per https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/contributing.md#first_time-contributors), but I\u0027m not sure how to rerun the presubmits.\n\nClicking on the `CHOOSE TRYJOB` in the UI and selecting `v8_presubmit` gives me error like:\n\n```\nFailed to create builds. Please try again. See console logs, too.\n```\n\nFrom the Chrome devtools logs I see that a `POST` request to https://cr-buildbucket.appspot.com/prpc/buildbucket.v2.Builds/Batch fails with an error like:\n\n```\n{\"responses\":[{\"error\":{\"code\":7,\"message\":\"\\\"user:nady.christopher@gmail.com\\\" does not have permission \\\"buildbucket.builds.add\\\" in bucket \\\"v8/try\\\"\"}}]}\n```",
+      "parentUuid": "e785cc32_961e2502",
+      "revId": "7f4550f3a0eebe47a61dc55fda6f42e4a0c60bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
