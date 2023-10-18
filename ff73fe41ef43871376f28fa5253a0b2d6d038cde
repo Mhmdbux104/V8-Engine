@@ -16,6 +16,23 @@
       "message": "Nico, PTAL compiler",
       "revId": "ff73fe41ef43871376f28fa5253a0b2d6d038cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f423504_b2ba2478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-18T12:11:11Z",
+      "side": 1,
+      "message": "Samuel, PTAL from a security POV",
+      "revId": "ff73fe41ef43871376f28fa5253a0b2d6d038cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
