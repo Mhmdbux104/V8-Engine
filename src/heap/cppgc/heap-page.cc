@@ -198,7 +198,7 @@ void NormalPage::Destroy(NormalPage* page) {
   page->~NormalPage();
   PageBackend* backend = page->heap().page_backend();
   page->heap().stats_collector()->NotifyFreedMemory(kPageSize);
-  backend->FreeNormalPageMemory(space.index(), reinterpret_cast<Address>(page));
+  backend->FreeNormalPageMemory(reinterpret_cast<Address>(page));
 }
 
 NormalPage::NormalPage(HeapBase& heap, BaseSpace& space)
