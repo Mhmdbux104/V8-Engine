@@ -361,9 +361,11 @@ transitioning macro ArrayJoinImpl<T: type>(
         }
         case (obj: JSAny): {
           if (IsNullOrUndefined(obj)) continue;
-          const str = string::ToString_Inline(context, obj);
-          if (str == kEmptyString) continue;
+          // const str = string::ToString_Inline(context, obj);
+          const str = kObjectToString;
+          // if (str == kEmptyString) continue;
           next = str;
+          // Print(next);
         }
       }
     }
