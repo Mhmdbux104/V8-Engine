@@ -149,12 +149,30 @@ void DecompressionAnalyzer::ProcessOperation(const Operation& op) {
       }
       break;
     }
-    case Opcode::kLoad:
     case Opcode::kConstant:
       if (!NeedsDecompression(op)) {
         candidates.push_back(graph.Index(op));
       }
-      V8_FALLTHROUGH;
+      break;
+    case Opcode::kLoad: {
+      if (!NeedsDecompression(op)) {
+        candidates.push_back(graph.Index(op));
+      }
+      const LoadOp& load = op.Cast<LoadOp>();
+      const Operation& base = graph.Get(load.base());
+      if (DECOMPRESS_POINTER_BY_ADDRESSING_MODE && !load.index().valid() &&
+          base.saturated_use_count.IsOne() &&
+          (base.Is<PhiOp>() || base.Is<LoadOp>())) {
+        // On x64, if the Index is invalid, we can rely on complex addressing
+        // mode to decompress the base, and can thus keep it compressed.
+      } else {
+        MarkAsNeedsDecompression(load.base());
+        if (load.index().valid()) {
+          MarkAsNeedsDecompression(load.index().value());
+        }
+      }
+      break;
+    }
     default:
       for (OpIndex input : op.inputs()) {
         MarkAsNeedsDecompression(input);
