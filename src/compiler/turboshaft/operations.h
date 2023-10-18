@@ -7436,6 +7436,10 @@ V8_INLINE bool ShouldSkipOperation(const Operation& op) {
   return op.saturated_use_count.IsZero();
 }
 
+// Returns true if {user} is the only operation using {value}.
+bool IsOnlyUser(const Operation& value, const Operation& user,
+                const Graph& graph);
+
 #undef FIELD
 
 }  // namespace v8::internal::compiler::turboshaft

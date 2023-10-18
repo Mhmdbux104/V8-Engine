@@ -1649,4 +1649,14 @@ bool IsUnlikelySuccessor(const Block* block, const Block* successor,
   }
 }
 
+bool IsOnlyUser(const Operation& value, const Operation& user,
+                const Graph& graph) {
+  DCHECK_GE(std::count(user.inputs().begin(), user.inputs().end(),
+                       graph.Index(value)),
+            1);
+  if (value.saturated_use_count.IsOne()) return true;
+  return std::count(user.inputs().begin(), user.inputs().end(),
+                    graph.Index(value)) == value.saturated_use_count.Get();
+}
+
 }  // namespace v8::internal::compiler::turboshaft
