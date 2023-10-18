@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdca0d63_54196b0d",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-10-18T01:53:05Z",
+      "side": 1,
+      "message": "“cmpare” should be “compare”.",
+      "revId": "476e90b48e290db33a6848aafcb76d5c2b28d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
