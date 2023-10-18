@@ -16,6 +16,161 @@
       "message": "PTAL.",
       "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e4814d_940a1ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-18T13:00:58Z",
+      "side": 1,
+      "message": "Nice! LGTM with nits.",
+      "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d667e0_d3bea41a",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-18T13:00:58Z",
+      "side": 1,
+      "message": "nit: just `case` for brevity?",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07c50a9_a0249700",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-18T13:00:58Z",
+      "side": 1,
+      "message": "Idea for future research: would it be useful to propagate the relative call count into that tree, and let it influence the weighting of next-level candidates?\nSuppose f1() contains a call that in 90% of cases went to g1() and in 10% of cases to g2(). Any calls inside g1() should be given higher inlining priority than those in g2(). Maybe that\u0027s already (at least partially) happening because if g1() was called more frequently, then it also had more opportunity to collect high call counts for its outgoing calls. But maybe g2() was also called from some unrelated caller, which would skew the decisions.\nMaybe add a comment to record the idea? Roughly:\n```\n  // TODO(jkummerow): Experiment with propagating relative call counts into\n  // the nested InliningTree, and weighting scores there accordingly.\n```\n(You can also use your username as contact info.)",
+      "range": {
+        "startLine": 100,
+        "startChar": 59,
+        "endLine": 100,
+        "endChar": 79
+      },
+      "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c232c011_39bd3adb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-18T13:00:58Z",
+      "side": 1,
+      "message": "This could also be a `base::SmallVector\u003c..., 2\u003e`. (One might even argue that stack-allocating only the first element is enough, also in line 1421, because the vast majority of functions has 0 or 1 return values, but the difference is probably too small to matter.)",
+      "range": {
+        "startLine": 1392,
+        "startChar": 6,
+        "endLine": 1392,
+        "endChar": 17
+      },
+      "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b50330_ec8fc8df",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-18T13:00:58Z",
+      "side": 1,
+      "message": "nit: please pull this out as `size_t return_count`, and reuse it in lines 1421, 1424, 1434, 1436, 1442.",
+      "range": {
+        "startLine": 1393,
+        "startChar": 10,
+        "endLine": 1393,
+        "endChar": 29
+      },
+      "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1034b5_102c2a85",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-18T13:00:58Z",
+      "side": 1,
+      "message": "nit: to reduce verbosity, maybe pull this out as `size_t num_cases`, and reuse it in lines 1403 and 1430?",
+      "range": {
+        "startLine": 1396,
+        "startChar": 15,
+        "endLine": 1396,
+        "endChar": 75
+      },
+      "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc84479a_06711efe",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-18T13:00:58Z",
+      "side": 1,
+      "message": "Please avoid shadowing the `i` from line 1402.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 20,
+        "endLine": 1424,
+        "endChar": 21
+      },
+      "revId": "a09cfc611230bd48dc0823be4fb2c11c6efeff20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
