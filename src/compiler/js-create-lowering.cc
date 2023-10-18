@@ -1795,7 +1795,7 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
       DCHECK_IMPLIES(property_details.representation().IsSmi() &&
                          !boilerplate_value.IsSmi(),
                      boilerplate_value.equals(uninitialized_oddball));
-      value = jsgraph()->ConstantNoHole(boilerplate_value, broker());
+      value = jsgraph()->ConstantMaybeHole(boilerplate_value, broker());
     }
     inobject_fields.push_back(std::make_pair(access, value));
   }
