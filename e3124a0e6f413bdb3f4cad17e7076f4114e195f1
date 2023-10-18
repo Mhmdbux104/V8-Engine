@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df42a162_67b6637c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-18T08:41:45Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad761f75_fa452476",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-10-18T08:41:45Z",
+      "side": 1,
+      "message": "on this one I am not sure. arguably that could be as bad as creating unrooted maps, so maybe we should add `!IsSlackTrackingInProgress` to the `if`...?",
+      "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
