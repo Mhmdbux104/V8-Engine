@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5563e37_cb0e61b7",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-18T12:10:38Z",
+      "side": 1,
+      "message": "As discussed offline: Let\u0027s make the pool size configurable so that a 0-sized pool should still make pages unavailable immediately.",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 44
+      },
+      "revId": "d3d026db57c048407cc48bc08b61d4e6861b43d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
