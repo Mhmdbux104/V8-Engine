@@ -33,6 +33,23 @@
       "message": "Hey Leszek, could you PTAL at src/ic and src/interpreter? :)",
       "revId": "cd33b2140cb695da918642e82e3485a03e3e2f20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c248caa_34a40176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-18T08:21:53Z",
+      "side": 1,
+      "message": "stamp",
+      "revId": "cd33b2140cb695da918642e82e3485a03e3e2f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
