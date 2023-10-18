@@ -567,9 +567,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
     UseScratchRegisterScope temps(this);
     Register stack_limit = temps.Acquire();
     ldr(stack_limit,
-        FieldMemOperand(kWasmInstanceRegister,
-                        WasmInstanceObject::kRealStackLimitAddressOffset));
-    ldr(stack_limit, MemOperand(stack_limit));
+        MemOperand(kRootRegister, IsolateData::real_stack_limit_offset()));
     add(stack_limit, stack_limit, Operand(frame_size));
     cmp(sp, stack_limit);
     b(cs /* higher or same */, &continuation);
@@ -4329,8 +4327,11 @@ void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
   vsub(dst.high_fp(), src3.high_fp(), scratch.high());
 }
 
-void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
-  ldr(limit_address, MemOperand(limit_address));
+void LiftoffAssembler::StackCheck(Label* ool_code) {
+  UseScratchRegisterScope temps(this);
+  Register limit_address = temps.Acquire();
+  ldr(limit_address,
+      MemOperand(kRootRegister, IsolateData::stack_limit_offset()));
   cmp(sp, limit_address);
   b(ool_code, ls);
 }
