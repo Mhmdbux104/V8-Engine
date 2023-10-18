@@ -107,12 +107,20 @@ class Debug::TemporaryObjectsTracker : public HeapObjectAllocationTracker {
   AllocationRegion GetAllocationRegion(Address addr) {
     if (allocations_.empty()) return allocations_.end();
     auto it = allocations_.lower_bound(addr);
-    if (it->first == addr) return it;
-    // Check the next smaller address in case this is a folded allocation.
-    if (it == allocations_.begin()) return allocations_.end();
-    it = std::prev(it);
-    DCHECK_LT(it->first, addr);
-    return addr < (it->first + it->second) ? it : allocations_.end();
+    // {it} points to the first region with an address >= addr, if any.
+    if (it == allocations_.begin()) {
+      if (it->first == addr) return it;
+      return allocations_.end();
+    } else if (it != allocations_.end() && it->first == addr) {
+      // {addr} is the start of the allocation region at {it}.
+      return it;
+    } else {
+      // There is no region that starts at {addr}, so {it} found the next one
+      // after {addr}. We look at the one before that to find {addr}.
+      it = std::prev(it);
+      DCHECK_LT(it->first, addr);
+      return addr < (it->first + it->second) ? it : allocations_.end();
+    }
   }
   void RemoveFromAllocationRegion(AllocationRegion region, Address address,
                                   int size) {
