@@ -8,6 +8,7 @@
 #include "src/common/globals.h"
 #include "src/diagnostics/disasm.h"
 #include "src/diagnostics/disassembler.h"
+#include "src/execution/frames-inl.h"
 #include "src/execution/isolate-utils-inl.h"
 #include "src/heap/heap-inl.h"                // For InOldSpace.
 #include "src/heap/heap-write-barrier-inl.h"  // For GetIsolateFromWritableObj.
@@ -3535,6 +3536,14 @@ V8_EXPORT_PRIVATE extern void _v8_internal_Print_Object(void* object) {
 }
 
 V8_DONT_STRIP_SYMBOL
+V8_EXPORT_PRIVATE extern std::string _v8_internal_Print_Object_To_String(
+    void* object) {
+  std::stringstream strm;
+  i::Print(GetObjectFromRaw(object), strm);
+  return strm.str();
+}
+
+V8_DONT_STRIP_SYMBOL
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_LoadHandler(void* object) {
 #ifdef OBJECT_PRINT
   i::StdoutStream os;
@@ -3624,6 +3633,42 @@ V8_DONT_STRIP_SYMBOL
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_StackTrace() {
   i::Isolate* isolate = i::Isolate::Current();
   isolate->PrintStack(stdout);
+}
+
+namespace debugview {
+// This class is easy to navigate in a GUI debugger and not intended for
+// use elsewhere.
+// TODO: Add a string for a summary description, maybe another string for
+// the detailed dump produced by StackFrame::Print.
+struct StackTraceDebugDetails {
+  i::StackFrame::Type type;
+  std::vector<i::Tagged<i::SharedFunctionInfo>> functions;
+  std::vector<i::Tagged<i::Object>> expressions;
+};
+}  // namespace debugview
+
+V8_DONT_STRIP_SYMBOL
+V8_EXPORT_PRIVATE extern std::vector<debugview::StackTraceDebugDetails>
+_v8_internal_Expand_StackTrace(i::Isolate* isolate) {
+  std::vector<debugview::StackTraceDebugDetails> stack;
+
+  for (i::StackFrameIterator it(isolate); !it.done(); it.Advance()) {
+    i::CommonFrame* frame = i::CommonFrame::cast(it.frame());
+    debugview::StackTraceDebugDetails details;
+    details.type = frame->type();
+
+    if (frame->is_java_script()) {
+      i::JavaScriptFrame::cast(frame)->GetFunctions(&details.functions);
+    }
+
+    int exprcount = frame->ComputeExpressionsCount();
+    for (int i = 0; i < exprcount; i++) {
+      details.expressions.push_back(frame->GetExpression(i));
+    }
+
+    stack.push_back(std::move(details));
+  }
+  return stack;
 }
 
 V8_DONT_STRIP_SYMBOL
