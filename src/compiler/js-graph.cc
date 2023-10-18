@@ -143,6 +143,9 @@ DEFINE_GETTER(EmptyFixedArrayConstant, FixedArray,
 DEFINE_GETTER(EmptyStringConstant, String,
               HeapConstant(factory()->empty_string()))
 
+DEFINE_GETTER(ObjectToStringConstant, String,
+              HeapConstant(factory()->object_to_string()))
+
 DEFINE_GETTER(FixedArrayMapConstant, Map,
               HeapConstant(factory()->fixed_array_map()))
 
