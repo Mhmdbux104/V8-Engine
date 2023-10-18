@@ -16,6 +16,24 @@
       "message": "Looks like this is missing an `#include \u003cvector\u003e`, which causes build problems on some systems: https://groups.google.com/g/v8-dev",
       "revId": "f7e8104e5634d4adc7642ee1f0423a03f64fa1ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badd19ff_e77128d5",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-18T08:59:58Z",
+      "side": 1,
+      "message": "Sorry, this is the concrete post: https://groups.google.com/g/v8-dev/c/RsUTOWRu3dk/m/0R2XDxfBBgAJ",
+      "parentUuid": "20e8e410_7ee0dbef",
+      "revId": "f7e8104e5634d4adc7642ee1f0423a03f64fa1ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
