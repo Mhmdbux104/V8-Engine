@@ -67,6 +67,29 @@
       "message": "Nice!",
       "revId": "ff73fe41ef43871376f28fa5253a0b2d6d038cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237fb179_e1cda0a2",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-10-18T12:32:28Z",
+      "side": 1,
+      "message": "nit: here and above should be s/Oddball/Hole/ now",
+      "range": {
+        "startLine": 1792,
+        "startChar": 48,
+        "endLine": 1792,
+        "endChar": 55
+      },
+      "revId": "ff73fe41ef43871376f28fa5253a0b2d6d038cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
