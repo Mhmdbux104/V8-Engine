@@ -1046,4 +1046,17 @@ TEST_F(DeclsTest, Regress3941_Reads) {
   }
 }
 
+TEST_F(DeclsTest, TestUsing) {
+  HandleScope scope(isolate());
+
+  {
+    SimpleContext context;
+    context.Check("using await x = 1;", EXPECT_ERROR);
+    context.Check("using \n x = 1;", EXPECT_EXCEPTION);
+    context.Check("using {x} = {x:5};", EXPECT_ERROR);
+    context.Check("for(using x in [1, 2, 3]){\n console.log(x);}",
+                  EXPECT_ERROR);
+  }
+}
+
 }  // namespace v8
