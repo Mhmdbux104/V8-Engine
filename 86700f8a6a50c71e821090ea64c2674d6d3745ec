@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37c596f_9cfe7c79",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4018,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-19T21:52:44Z",
+      "side": 1,
+      "message": "Add DCHECKs that the next token is not `await` and there\u0027s no new line terminator.",
+      "revId": "86700f8a6a50c71e821090ea64c2674d6d3745ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a44dc3_7ba578dc",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4068,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-19T21:52:44Z",
+      "side": 1,
+      "message": "Don\u0027t think this should be throwing, since the following is legal JS today and should continue to work:\n\n```\nvar using \u003d [];\nusing[0];\n```",
+      "revId": "86700f8a6a50c71e821090ea64c2674d6d3745ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
