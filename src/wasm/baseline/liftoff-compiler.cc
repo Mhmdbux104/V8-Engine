@@ -1274,6 +1274,13 @@ class LiftoffCompiler {
     PushControl(block);
   }
 
+  void TryTable(FullDecoder* decoder, Control* block) { UNIMPLEMENTED(); }
+
+  void CatchCase(FullDecoder* decoder, Control* block,
+                 const CatchCase& catch_case, base::Vector<Value> values) {
+    UNIMPLEMENTED();
+  }
+
   // Load the property in {kReturnRegister0}.
   LiftoffRegister GetExceptionProperty(const VarState& exception,
                                        RootIndex root_index) {
