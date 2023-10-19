@@ -2419,6 +2419,7 @@ void MaglevGraphBuilder::VisitStaContextSlot() {
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
   BuildStoreContextSlot(context, depth, slot_index, GetRawAccumulator());
 }
+// FIXME: does this need updating?
 void MaglevGraphBuilder::VisitStaCurrentContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
