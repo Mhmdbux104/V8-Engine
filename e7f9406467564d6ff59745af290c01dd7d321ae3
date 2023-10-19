@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2118c7_28fb4727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-19T11:31:31Z",
+      "side": 1,
+      "message": "Hi Deepti, PTAL.\nAs mentioned in the crbug, I think the spec might be too strict in this case. Given that this only affects out-of-range values, it\u0027s unfortunate that we have to fall back to the saturating conversion for the relaxed instruction. Please let me know if you think we can make the spec more permissive before we land this fix.",
+      "revId": "e7f9406467564d6ff59745af290c01dd7d321ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
