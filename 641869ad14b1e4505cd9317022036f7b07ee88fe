@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0176802e_d233ca8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-19T09:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00feaa60_ca69a593",
+      "revId": "641869ad14b1e4505cd9317022036f7b07ee88fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb746927_ad3753c4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-19T06:33:11Z",
       "side": 1,
       "message": "I think it\u0027d simplify the code to use upper_bound, which returns the first region s.t. region.address \u003e addr. Then it\u0027d be\n\n```\n it \u003d allocations_.upper_bound(addr);\n if (it \u003d\u003d allocations_.begin()) {\n  // Not found.\n  return allocations_.end();\n }\n it \u003d std::prev(it);\n if (it-\u003efirst \u003c\u003d addr \u0026\u0026 addr \u003c it-\u003efirst + it-\u003esecond) {\n   // Found.\n }\n // Not found.\n```\n\nWdyt?",
+      "revId": "641869ad14b1e4505cd9317022036f7b07ee88fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc45399_f1961f4a",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-19T09:48:01Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "b09fa65f_013fb366",
       "revId": "641869ad14b1e4505cd9317022036f7b07ee88fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
