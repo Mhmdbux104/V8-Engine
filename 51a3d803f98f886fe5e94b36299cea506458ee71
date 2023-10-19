@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3303b1_93b3e271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-19T09:43:21Z",
+      "side": 1,
+      "message": "This is a change I had lying around still. It probably does not measurably improve anything, but I think it\u0027s a nice optimization anyway, so uploading it now.",
+      "revId": "51a3d803f98f886fe5e94b36299cea506458ee71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
