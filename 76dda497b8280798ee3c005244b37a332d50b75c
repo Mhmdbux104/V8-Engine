@@ -159,6 +159,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16cd9853_55f51c0a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-19T11:22:41Z",
+      "side": 1,
+      "message": "Yes, I\u0027m aware I need the `--allow-natives-syntax` flag,  but even _with_ the flag, it\u0027s a syntax error if that builtin function does not exist. Would it work to rather than omitting the functions entirely just make them do nothing when the build flag is not used?",
+      "parentUuid": "8fdf381a_5ed960ba",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
