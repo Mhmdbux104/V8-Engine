@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4afe184_52f323d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578537
+      },
+      "writtenOn": "2023-10-19T22:27:44Z",
+      "side": 1,
+      "message": "This is a port of JSPI stack switching from x64/arm 64 code. Please see builtins-x64.cc and builtins-arm64.cc for comparison.\nBiggest issue with ia32 is the lack of registers compared to 64 bit architectures.",
+      "revId": "bab6615d9b2780f33df03d34224d219bea5b407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
