@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8edbe793_dda448ed",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T10:21:10Z",
+      "side": 1,
+      "message": "Simplified as discussed.",
+      "parentUuid": "07e9c6ea_15723ba1",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa50a053_fa32bf06",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "This controls also that the two subclasses of desktop have it on, while the other subclasses of base have it off. If I lift it to base, how do I control it? With another flag? The implicit choice in PROCESS_LOGGER is just based on the availability of psutil, which e.g. on the Android host is certainly available, but won\u0027t have an effect on the device.",
       "parentUuid": "fa50a053_fa32bf06",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642e8d8b_70b5fe54",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T10:21:10Z",
+      "side": 1,
+      "message": "Simplified as discussed.",
+      "parentUuid": "168b464f_b99e34ac",
       "range": {
         "startLine": 220,
         "startChar": 9,
@@ -266,6 +314,30 @@
       "side": 1,
       "message": "Four reasons:\n1) There are some more empty defaults besides the one in line 85. E.g. the default for the Output class and in command.py.\n2) Defensive programming. It certainly works with ProcessStats() assuming the rest of the program is correct. But I think the small extra complexity for a null object is worth to reduce the reasoning about that. It\u0027s also possible that someone introduces an error in the future that is easier caught with a more defensive structure.\n3) Probably a micro optimization. When the feature is off the python object graph just points to one singleton object, instead of several thousand new empty ones that just get garbage collected.\n4) Documentary reasons. The intend of NO_STATS is clear, while ProcessStats() is ambiguous. A reader of the latter code could without more context always wonder if it\u0027s supposed to stay empty?\n\nI don\u0027t understand your last sentence. Should I rename EmptyProcessLogger -\u003e NullProcessLogger? I could do that.",
       "parentUuid": "98881b0a_4046f213",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 37
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9bc589_5f4f598f",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T10:21:10Z",
+      "side": 1,
+      "message": "As discussed elsewhere, removed the NO_STATS and class.",
+      "parentUuid": "a170a24f_0085d9cf",
       "range": {
         "startLine": 114,
         "startChar": 19,
