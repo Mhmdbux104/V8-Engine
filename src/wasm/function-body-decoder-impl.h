@@ -314,6 +314,14 @@ std::pair<ValueType, uint32_t> read_value_type(Decoder* decoder,
     case kExternRefCode:
     case kFuncRefCode:
       return {ValueType::RefNull(HeapType::from_code(code)), 1};
+    case kExnRefCode:
+      if (!VALIDATE(enabled.has_exnref())) {
+        DecodeError<ValidationTag>(decoder, pc,
+                                   "invalid value type 'exnref', enable with"
+                                   "--experimental-wasm-exception-handling");
+        return {kWasmBottom, 0};
+      }
+      return {kWasmExnRef, 1};
     case kStringRefCode:
     case kStringViewWtf8Code:
     case kStringViewWtf16Code:
