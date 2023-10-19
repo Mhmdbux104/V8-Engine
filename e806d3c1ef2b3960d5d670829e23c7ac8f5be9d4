@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9826cab6_19719fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605568
+      },
+      "writtenOn": "2023-10-19T05:55:28Z",
+      "side": 1,
+      "message": "👋 If I understand correctly, https://chromium-review.googlesource.com/c/v8/v8/+/4951919 is blocked because it depends on https://chromium-review.googlesource.com/c/v8/v8/+/4951918, which is blocked because I\u0027m not in the AUTHORS list as of that commit. \n\nThis CL combines the two. I think the right move is to abandon the others, but I\u0027ll keep them open for now in case I\u0027m mistaken. Thanks!",
+      "revId": "e806d3c1ef2b3960d5d670829e23c7ac8f5be9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
