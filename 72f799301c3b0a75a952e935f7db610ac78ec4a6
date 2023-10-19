@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9fedd9_604de619",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-19T15:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca67cad_bfd9cadd",
+      "range": {
+        "startLine": 157,
+        "startChar": 34,
+        "endLine": 157,
+        "endChar": 53
+      },
+      "revId": "72f799301c3b0a75a952e935f7db610ac78ec4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b48392fc_b47df2b0",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-19T06:35:27Z",
       "side": 1,
       "message": "I don\u0027t think that StackChecks should be lowered this early in JS. The later the better, so during DeadCodeElimination at the end of the pipeline would be good imo.",
+      "range": {
+        "startLine": 15,
+        "startChar": 44,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "72f799301c3b0a75a952e935f7db610ac78ec4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7d1e18_aa471177",
+        "filename": "src/compiler/turboshaft/simplified-lowering-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-19T15:19:43Z",
+      "side": 1,
+      "message": "Ah yeah good point. Didn\u0027t think much about that.",
+      "parentUuid": "b48392fc_b47df2b0",
       "range": {
         "startLine": 15,
         "startChar": 44,
