@@ -116,6 +116,9 @@ HeapType::Representation NullSentinelImpl(HeapType type,
     case HeapType::kExtern:
     case HeapType::kNoExtern:
       return HeapType::kNoExtern;
+    case HeapType::kExn:
+    case HeapType::kNoExn:
+      return HeapType::kNoExn;
     case HeapType::kFunc:
     case HeapType::kNoFunc:
       return HeapType::kNoFunc;
@@ -212,6 +215,8 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
       return super_heap == HeapType::kAny;
     case HeapType::kExtern:
       return super_heap == HeapType::kExtern;
+    case HeapType::kExn:
+      return super_heap == HeapType::kExn;
     case HeapType::kI31:
     case HeapType::kStruct:
     case HeapType::kArray:
@@ -238,6 +243,8 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
     case HeapType::kNoExtern:
       return super_heap == HeapType::kNoExtern ||
              super_heap == HeapType::kExtern;
+    case HeapType::kNoExn:
+      return super_heap == HeapType::kExn || super_heap == HeapType::kNoExn;
     case HeapType::kNoFunc:
       // nofunc is a subtype of every funcref type under wasm-gc.
       if (super_heap.is_index()) {

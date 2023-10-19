@@ -2546,6 +2546,8 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
       *error_message = "null is not allowed for (ref any)";
       return {};
     }
+    case HeapType::kExn:
+      return value;
     case HeapType::kStruct: {
       if (IsWasmStruct(*value)) {
         return value;

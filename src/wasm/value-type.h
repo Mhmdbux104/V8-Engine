@@ -66,6 +66,7 @@ class HeapType {
     kArray,                   // shorthand: g
     kAny,                     //
     kExtern,                  // shorthand: a.
+    kExn,                     //
     kString,                  // shorthand: w.
     kStringViewWtf8,          // shorthand: x.
     kStringViewWtf16,         // shorthand: y.
@@ -73,6 +74,7 @@ class HeapType {
     kNone,                    //
     kNoFunc,                  //
     kNoExtern,                //
+    kNoExn,                   //
     // This value is used to represent failures in the parsing of heap types and
     // does not correspond to a wasm heap type. It has to be last in this list.
     kBottom
@@ -90,6 +92,8 @@ class HeapType {
         return HeapType(kAny);
       case ValueTypeCode::kExternRefCode:
         return HeapType(kExtern);
+      case ValueTypeCode::kExnRefCode:
+        return HeapType(kExn);
       case ValueTypeCode::kStructRefCode:
         return HeapType(kStruct);
       case ValueTypeCode::kArrayRefCode:
@@ -211,6 +215,8 @@ class HeapType {
         return mask | kExternRefCode;
       case kAny:
         return mask | kAnyRefCode;
+      case kExn:
+        return mask | kExnRefCode;
       case kString:
         return mask | kStringRefCode;
       case kStringViewWtf8:
@@ -565,6 +571,8 @@ class ValueType {
             return kExternRefCode;
           case HeapType::kAny:
             return kAnyRefCode;
+          case HeapType::kExn:
+            return kExnRefCode;
           case HeapType::kI31:
             return kI31RefCode;
           case HeapType::kStruct:
@@ -726,6 +734,7 @@ constexpr ValueType kWasmBottom = ValueType::Primitive(kBottom);
 constexpr ValueType kWasmFuncRef = ValueType::RefNull(HeapType::kFunc);
 constexpr ValueType kWasmAnyRef = ValueType::RefNull(HeapType::kAny);
 constexpr ValueType kWasmExternRef = ValueType::RefNull(HeapType::kExtern);
+constexpr ValueType kWasmExnRef = ValueType::RefNull(HeapType::kExn);
 constexpr ValueType kWasmEqRef = ValueType::RefNull(HeapType::kEq);
 constexpr ValueType kWasmI31Ref = ValueType::RefNull(HeapType::kI31);
 constexpr ValueType kWasmStructRef = ValueType::RefNull(HeapType::kStruct);
