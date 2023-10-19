@@ -57,6 +57,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     return hint1 == (hint1 | hint2);
   }
 
+  static TypeHint CombineTypeHints(TypeHint hint1, TypeHint hint2) {
+    return static_cast<TypeHint>(hint1 | hint2);
+  }
+
   static bool IsStringTypeHint(TypeHint hint) {
     return IsSameOrSubTypeHint(TypeHint::kString, hint);
   }
@@ -99,6 +103,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class TestResultScope;
   class TopLevelDeclarationsBuilder;
   class ValueResultScope;
+  class TypeHintSavePoint;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
@@ -388,7 +393,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitLogicalTestSubExpression(Token::Value token, Expression* expr,
                                      BytecodeLabels* then_labels,
                                      BytecodeLabels* else_labels,
-                                     int coverage_slot);
+                                     int coverage_slot,
+                                     bool keep_type_hint = false);
 
   // Helpers for binary and nary logical op value expressions.
   bool VisitLogicalOrSubExpression(Expression* expr, BytecodeLabels* end_labels,
@@ -419,7 +425,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildIncrementBlockCoverageCounterIfEnabled(int coverage_array_slot);
 
   void BuildTest(ToBooleanMode mode, BytecodeLabels* then_labels,
-                 BytecodeLabels* else_labels, TestFallthrough fallthrough);
+                 BytecodeLabels* else_labels, TestFallthrough fallthrough,
+                 bool keep_type_hint = false);
 
   template <typename TryBodyFunc, typename CatchBodyFunc>
   void BuildTryCatch(TryBodyFunc try_body_func, CatchBodyFunc catch_body_func,
@@ -448,7 +455,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitAndPushIntoRegisterList(Expression* expr, RegisterList* reg_list);
   void VisitForEffect(Expression* expr);
   void VisitForTest(Expression* expr, BytecodeLabels* then_labels,
-                    BytecodeLabels* else_labels, TestFallthrough fallthrough);
+                    BytecodeLabels* else_labels, TestFallthrough fallthrough,
+                    bool keep_type_hint = false);
   void VisitForNullishTest(Expression* expr, BytecodeLabels* then_labels,
                            BytecodeLabels* test_next_labels,
                            BytecodeLabels* else_labels);
