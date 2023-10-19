@@ -105,6 +105,13 @@ class IsolateData final {
   ISOLATE_DATA_FIELDS(V)
 #undef V
 
+  static constexpr int stack_limit_offset() {
+    return stack_guard_offset() + StackGuard::jslimit_offset();
+  }
+  static constexpr int real_stack_limit_offset() {
+    return stack_guard_offset() + StackGuard::real_jslimit_offset();
+  }
+
   static constexpr int root_slot_offset(RootIndex root_index) {
     return roots_table_offset() + RootsTable::offset_of(root_index);
   }

@@ -256,9 +256,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   Label continuation;
   if (frame_size < v8_flags.stack_size * 1024) {
     movq(kScratchRegister,
-         FieldOperand(kWasmInstanceRegister,
-                      WasmInstanceObject::kRealStackLimitAddressOffset));
-    movq(kScratchRegister, Operand(kScratchRegister, 0));
+         StackLimitAsOperand(StackLimitKind::kRealStackLimit));
     addq(kScratchRegister, Immediate(frame_size));
     cmpq(rsp, kScratchRegister);
     j(above_equal, &continuation, Label::kNear);

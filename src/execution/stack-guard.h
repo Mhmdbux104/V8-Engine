@@ -122,6 +122,15 @@ class V8_EXPORT_PRIVATE V8_NODISCARD StackGuard final {
         &thread_local_.interrupt_requested_[static_cast<int>(level)]);
   }
 
+  static constexpr int jslimit_offset() {
+    return offsetof(StackGuard, thread_local_) +
+           offsetof(ThreadLocal, jslimit_);
+  }
+  static constexpr int real_jslimit_offset() {
+    return offsetof(StackGuard, thread_local_) +
+           offsetof(ThreadLocal, real_jslimit_);
+  }
+
   // If the stack guard is triggered, but it is not an actual
   // stack overflow, then handle the interruption accordingly.
   // Only interrupts that match the given `InterruptLevel` will be handled,
