@@ -3566,7 +3566,7 @@ void MacroAssembler::LoadIndirectPointerField(Register destination,
     CHECK(root_array_available_);
     Mov(table,
         ExternalReference::indirect_pointer_table_base_address(isolate()));
-    Mov(destination, Operand(destination, LSR, kIndirectPointerHandleShift));
+    Mov(destination, Operand(destination, LSR, kTrustedPointerHandleShift));
     Ldr(destination, MemOperand(table, destination, LSL,
                                 kIndirectPointerTableEntrySizeLog2));
   }

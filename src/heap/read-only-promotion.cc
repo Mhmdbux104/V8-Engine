@@ -384,8 +384,8 @@ class ReadOnlyPromotionImpl final : public AllStatic {
     }
     void VisitIndirectPointer(Tagged<HeapObject> host, IndirectPointerSlot slot,
                               IndirectPointerMode mode) final {}
-    void VisitIndirectPointerTableEntry(Tagged<HeapObject> host,
-                                        IndirectPointerSlot slot) final {
+    void VisitTrustedPointerTableEntry(Tagged<HeapObject> host,
+                                       IndirectPointerSlot slot) final {
 #ifdef V8_ENABLE_SANDBOX
       // When an object owning an indirect pointer table entry is relocated, it
       // needs to update the entry to point to its new location.

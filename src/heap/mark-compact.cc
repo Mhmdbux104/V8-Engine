@@ -1303,8 +1303,8 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
                                    IndirectPointerSlot slot,
                                    IndirectPointerMode mode) final {}
 
-  inline void VisitIndirectPointerTableEntry(Tagged<HeapObject> host,
-                                             IndirectPointerSlot slot) final {
+  inline void VisitTrustedPointerTableEntry(Tagged<HeapObject> host,
+                                            IndirectPointerSlot slot) final {
 #ifdef V8_ENABLE_SANDBOX
     // When an object owning an indirect pointer table entry is relocated, it
     // needs to update the entry to point to its new location.
@@ -1322,7 +1322,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
       DCHECK(IsCode(host));
       GetProcessWideCodePointerTable()->SetCodeObject(handle, host.ptr());
     } else {
-      IndirectPointerTable& table = heap_->isolate()->indirect_pointer_table();
+      TrustedPointerTable& table = heap_->isolate()->trusted_pointer_table();
       table.Set(handle, host.ptr());
     }
 #else
