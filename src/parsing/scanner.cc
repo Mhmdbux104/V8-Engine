@@ -193,6 +193,7 @@ Token::Value Scanner::PeekAhead() {
   Scan();
   next_next_ = next_;
   next_ = temp;
+  printf("%hhu\n", next_next().token);
   return next_next().token;
 }
 
