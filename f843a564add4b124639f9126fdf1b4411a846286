@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07e9c6ea_15723ba1",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T06:50:42Z",
+      "side": 1,
+      "message": "The null implementation is used to switch off the feature. It is not overwritten. The impl below is meant to be overwritten in subclasses that support it. But some don\u0027t.\n\nIs there a way of only heaving _log_stats_impl from this class and using this above? I.e. statically using the version from this class even if it\u0027s overwritten?",
+      "parentUuid": "f0e28b7b_9cfdcc05",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa50a053_fa32bf06",
         "filename": "tools/testrunner/local/command.py",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-18T14:56:42Z",
       "side": 1,
       "message": "I would expect you control the behaviour here with a normal logger or an empty one. Feels like you could lift this implementation in Base and get rid of this class.",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168b464f_b99e34ac",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T06:50:42Z",
+      "side": 1,
+      "message": "This controls also that the two subclasses of desktop have it on, while the other subclasses of base have it off. If I lift it to base, how do I control it? With another flag? The implicit choice in PROCESS_LOGGER is just based on the availability of psutil, which e.g. on the Android host is certainly available, but won\u0027t have an effect on the device.",
+      "parentUuid": "fa50a053_fa32bf06",
       "range": {
         "startLine": 220,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be60d9a9_a4fd285e",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T06:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85d49a0_9613ab05",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0be8dd78_b573a87f",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-10-18T14:56:42Z",
       "side": 1,
       "message": "\u0027situations\u0027 ?",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e325af_dc183496",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T06:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0be8dd78_b573a87f",
       "range": {
         "startLine": 46,
         "startChar": 20,
@@ -146,6 +242,30 @@
       "writtenOn": "2023-10-18T14:56:42Z",
       "side": 1,
       "message": "I do not fully parse why you need both a null stats and a null logger implementation. You should be able to do with just the null logger, no? And you can decide in the BaseCommand what logger to use, not here. You probably do not need guard against spurious updates on the stats since you would not even start the timer when returning above at line #85. So line #84 could be just `yield ProcessStats()`. \n\nAs a nit one empty one null sound inconsistent to me.",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 37
+      },
+      "revId": "f843a564add4b124639f9126fdf1b4411a846286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a170a24f_0085d9cf",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-19T06:50:42Z",
+      "side": 1,
+      "message": "Four reasons:\n1) There are some more empty defaults besides the one in line 85. E.g. the default for the Output class and in command.py.\n2) Defensive programming. It certainly works with ProcessStats() assuming the rest of the program is correct. But I think the small extra complexity for a null object is worth to reduce the reasoning about that. It\u0027s also possible that someone introduces an error in the future that is easier caught with a more defensive structure.\n3) Probably a micro optimization. When the feature is off the python object graph just points to one singleton object, instead of several thousand new empty ones that just get garbage collected.\n4) Documentary reasons. The intend of NO_STATS is clear, while ProcessStats() is ambiguous. A reader of the latter code could without more context always wonder if it\u0027s supposed to stay empty?\n\nI don\u0027t understand your last sentence. Should I rename EmptyProcessLogger -\u003e NullProcessLogger? I could do that.",
+      "parentUuid": "98881b0a_4046f213",
       "range": {
         "startLine": 114,
         "startChar": 19,
