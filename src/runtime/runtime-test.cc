@@ -874,10 +874,9 @@ RUNTIME_FUNCTION(Runtime_NeverOptimizeFunction) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(args.length(), 1);
+namespace {
 
+int OptimizationStatusFromFlags(Isolate* isolate) {
   int status = 0;
   if (v8_flags.lite_mode || v8_flags.jitless || !V8_ENABLE_TURBOFAN_BOOL) {
     // These modes cannot optimize. Unit tests should handle these the same
@@ -897,6 +896,31 @@ RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
     status |= static_cast<int>(
         OptimizationStatus::kOptimizeOnNextCallOptimizesToMaglev);
   }
+  return status;
+}
+
+int OptimizationStatusForFrame(JavaScriptFrame* frame) {
+  int status = 0;
+  status |= static_cast<int>(OptimizationStatus::kIsExecuting);
+  if (frame->is_turbofan()) {
+    status |= static_cast<int>(OptimizationStatus::kTopmostFrameIsTurboFanned);
+  } else if (frame->is_interpreted()) {
+    status |= static_cast<int>(OptimizationStatus::kTopmostFrameIsInterpreted);
+  } else if (frame->is_baseline()) {
+    status |= static_cast<int>(OptimizationStatus::kTopmostFrameIsBaseline);
+  } else if (frame->is_maglev()) {
+    status |= static_cast<int>(OptimizationStatus::kTopmostFrameIsMaglev);
+  }
+  return status;
+}
+
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 1);
+
+  int status = OptimizationStatusFromFlags(isolate);
 
   Handle<Object> function_object = args.at(0);
   if (IsUndefined(*function_object)) return Smi::FromInt(status);
@@ -958,19 +982,20 @@ RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
     it.Advance();
   }
   if (frame != nullptr) {
-    status |= static_cast<int>(OptimizationStatus::kIsExecuting);
-    if (frame->is_turbofan()) {
-      status |=
-          static_cast<int>(OptimizationStatus::kTopmostFrameIsTurboFanned);
-    } else if (frame->is_interpreted()) {
-      status |=
-          static_cast<int>(OptimizationStatus::kTopmostFrameIsInterpreted);
-    } else if (frame->is_baseline()) {
-      status |= static_cast<int>(OptimizationStatus::kTopmostFrameIsBaseline);
-    } else if (frame->is_maglev()) {
-      status |= static_cast<int>(OptimizationStatus::kTopmostFrameIsMaglev);
-    }
+    status |= OptimizationStatusForFrame(frame);
   }
+
+  return Smi::FromInt(status);
+}
+
+RUNTIME_FUNCTION(Runtime_GetCurrentFrameOptimizationStatus) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 0);
+
+  int status = OptimizationStatusFromFlags(isolate);
+
+  JavaScriptStackFrameIterator it(isolate);
+  status |= OptimizationStatusForFrame(it.frame());
 
   return Smi::FromInt(status);
 }
