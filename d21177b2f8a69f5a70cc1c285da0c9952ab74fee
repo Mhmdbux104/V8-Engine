@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "259c3af6_fc1bcaca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-19T09:59:56Z",
+      "side": 1,
+      "message": "PTAL at the one fix I already prepared as an example; I won\u0027t upload any more fixes for now but leave this for the next cleanup Friday.",
+      "revId": "d21177b2f8a69f5a70cc1c285da0c9952ab74fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
