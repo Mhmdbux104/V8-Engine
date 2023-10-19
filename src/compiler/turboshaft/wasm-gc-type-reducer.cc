@@ -89,6 +89,9 @@ void WasmGCTypeAnalyzer::ProcessOperations(const Block& block) {
       case Opcode::kWasmAllocateArray:
         ProcessAllocateArray(op.Cast<WasmAllocateArrayOp>());
         break;
+      case Opcode::kWasmAllocateStruct:
+        ProcessAllocateStruct(op.Cast<WasmAllocateStructOp>());
+        break;
       case Opcode::kBranch:
         // Handling branch conditions implying special values is handled on the
         // beginning of the successor block.
@@ -168,6 +171,14 @@ void WasmGCTypeAnalyzer::ProcessAllocateArray(
   uint32_t type_index =
       graph_.Get(allocate_array.rtt()).Cast<RttCanonOp>().type_index;
   RefineTypeKnowledge(graph_.Index(allocate_array),
+                      wasm::ValueType::Ref(type_index));
+}
+
+void WasmGCTypeAnalyzer::ProcessAllocateStruct(
+    const WasmAllocateStructOp& allocate_struct) {
+  uint32_t type_index =
+      graph_.Get(allocate_struct.rtt()).Cast<RttCanonOp>().type_index;
+  RefineTypeKnowledge(graph_.Index(allocate_struct),
                       wasm::ValueType::Ref(type_index));
 }
 
