@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6c1aac_e6f982f0",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-10-19T14:59:28Z",
+      "side": 1,
+      "message": "Please add a comment that `derived` is a `weak_array_list of maps` where the first is the Object.create map. Maybe call it `derived_maps`? Maybe add a dcheck that it\u0027s a `weak_array_list`; or use a typeswitch like below?",
+      "revId": "e8c688b37022f311cfc0f634b2bf5b0565536022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1fb608_7d455e64",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-10-19T14:59:28Z",
+      "side": 1,
+      "message": "What about `DCHECK(IsJSProxy())` above? Or even `CHECK(IsJSProxy())`?",
+      "revId": "e8c688b37022f311cfc0f634b2bf5b0565536022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

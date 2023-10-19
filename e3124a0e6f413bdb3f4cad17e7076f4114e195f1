@@ -33,6 +33,24 @@
       "message": "on this one I am not sure. arguably that could be as bad as creating unrooted maps, so maybe we should add `!IsSlackTrackingInProgress` to the `if`...?",
       "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b16e5b_12548eeb",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-10-19T14:59:28Z",
+      "side": 1,
+      "message": "What about counting this as an allocation for the root map? That will walk the tree once we have enough instances...",
+      "parentUuid": "ad761f75_fa452476",
+      "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
