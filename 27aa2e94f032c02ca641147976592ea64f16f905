@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "27aa2e94f032c02ca641147976592ea64f16f905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603a0214_f7e04bd5",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-19T10:39:06Z",
+      "side": 1,
+      "message": "Do you need this? Should we ever need to reuse this timer, sure; but in that case this is not really a process utils. Otherwise you can express your intent in a more direct manner with:\n--@ line #75 --\u003e\n```\n    def update_stats_while_process_is_alive(stats, process_handle, interval):\n      try:\n        while True:\n          time.sleep(self.probing_interval_sec)\n          stats.update(process_handle.memory_info())\n      except:\n        return\n    \n    timer \u003d Thread(target\u003dupdate_stats_while_process_is_alive)\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "27aa2e94f032c02ca641147976592ea64f16f905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9331f6_afcb2479",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-19T10:39:06Z",
+      "side": 1,
+      "message": "Are sure you want to yield while still potentially updating?",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "27aa2e94f032c02ca641147976592ea64f16f905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2d4ca4_51419738",
+        "filename": "tools/testrunner/local/process_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-19T10:39:06Z",
+      "side": 1,
+      "message": "I think only at this point you have the final stats. This is the point where you should yieild, no?",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "27aa2e94f032c02ca641147976592ea64f16f905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
