@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c5608d_4c855c8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-10-19T13:04:38Z",
+      "side": 1,
+      "message": "lgtm, but you could pass the size into the BlockPoolsScope which will CheckVeneerPool. Fun bug.",
+      "revId": "70921e7242b3ff847de23be56b0c00fca1fe8c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
