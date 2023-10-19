@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bc91c8b_5f6a9b45",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-19T09:46:23Z",
+      "side": 1,
+      "message": "I\u0027ve added a `SwapData(Sidetable\u0026 other)` method that should be used instead of std::swap.",
+      "parentUuid": "bc759cea_6779b907",
+      "range": {
+        "startLine": 980,
+        "startChar": 4,
+        "endLine": 982,
+        "endChar": 37
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f583ef64_ecb2e605",
         "filename": "src/compiler/turboshaft/sidetable.h",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8289ede4_085e65ef",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-19T09:46:23Z",
+      "side": 1,
+      "message": "I don\u0027t really have specific members and methods or not depending on template arguments, I prefer subclassing.\n\nI\u0027ve made the GrowingSidetable/FixedSidetable constructors protected, to make sure that the Block/OpIndex versions are the only usable ones.",
+      "parentUuid": "f583ef64_ecb2e605",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ce9a658_8df4ab7b",
         "filename": "src/compiler/turboshaft/sidetable.h",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-17T07:57:52Z",
       "side": 1,
       "message": "If we keep the `set_graph`-approach (which I don\u0027t prefer, see other comment), then I think we should `#ifdef DEBUG` it\u0027s implementation, not the entire function. Since the `Graph*` argument is always present in the other functions of the interface (constructors, `Reset`, ...) it is unexpected that the `set_graph` isn\u0027t.",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 16
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d493c1bd_621f5199",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-19T09:46:23Z",
+      "side": 1,
+      "message": "I removed `set_graph` as suggested.",
+      "parentUuid": "6ce9a658_8df4ab7b",
       "range": {
         "startLine": 155,
         "startChar": 7,
