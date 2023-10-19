@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b63df1_aaf2c6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-19T10:27:26Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\nI think after this change and once I implemented handling of loop phis we should have feature parity with turbofan for typed optimization.",
+      "revId": "ac986ca49c0d778a0088f31e805149dd722ac5fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81cd1ac_e398e1b0",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-19T10:27:26Z",
+      "side": 1,
+      "message": "Implementation moved from the graph builder.",
+      "range": {
+        "startLine": 315,
+        "startChar": 10,
+        "endLine": 315,
+        "endChar": 16
+      },
+      "revId": "ac986ca49c0d778a0088f31e805149dd722ac5fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9998ab0a_feaa79aa",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-19T10:27:26Z",
+      "side": 1,
+      "message": "Moved from the inline header as it is otherwise not callable in turboshaft reducers as they are header files.",
+      "range": {
+        "startLine": 1057,
+        "startChar": 16,
+        "endLine": 1057,
+        "endChar": 20
+      },
+      "revId": "ac986ca49c0d778a0088f31e805149dd722ac5fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
