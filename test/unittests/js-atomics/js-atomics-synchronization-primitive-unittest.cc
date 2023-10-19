@@ -38,7 +38,7 @@ class LockingThread final : public ParkingThread {
     sema_execute_start_->ParkedWait(isolate->main_thread_local_isolate());
 
     HandleScope scope(isolate);
-    JSAtomicsMutex::Lock(isolate, mutex_);
+    JSAtomicsMutex::Lock(isolate, mutex_, base::nullopt);
     EXPECT_TRUE(mutex_->IsHeld());
     EXPECT_TRUE(mutex_->IsCurrentThreadOwner());
     base::OS::Sleep(base::TimeDelta::FromMilliseconds(1));
@@ -110,7 +110,7 @@ class WaitOnConditionThread final : public ParkingThread {
     sema_ready_->Signal();
 
     HandleScope scope(isolate);
-    JSAtomicsMutex::Lock(isolate, mutex_);
+    JSAtomicsMutex::Lock(isolate, mutex_, base::nullopt);
     while (keep_waiting) {
       (*waiting_threads_count_)++;
       EXPECT_TRUE(JSAtomicsCondition::WaitFor(isolate, condition_, mutex_,
@@ -160,7 +160,7 @@ TEST_F(JSAtomicsConditionTest, NotifyAll) {
 
   // Wait until all threads are waiting on the condition.
   for (;;) {
-    JSAtomicsMutex::LockGuard lock_guard(i_main_isolate, mutex);
+    JSAtomicsMutex::LockGuard lock_guard(i_main_isolate, mutex, base::nullopt);
     uint32_t count = waiting_threads_count;
     if (count == kThreads) break;
   }
