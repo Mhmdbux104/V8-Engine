@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ecdb17_f4d00f17",
+        "filename": "src/heap/cppgc/page-memory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-19T07:17:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we add the `pmr` to the `pool_` even in the case we evict a PMR?",
+      "revId": "7852e497ea976faa4a6afd21ac6e71d350f7452b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e3a718_282c6996",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-19T07:17:21Z",
+      "side": 1,
+      "message": "Let\u0027s add comments on saying when a PMR is present where.\n\n- `page_memory_region_tree_`: Only when used.\n- `page_pool_`: Only when unused.\n- `normal_page_memory_regions_`: Always",
+      "revId": "7852e497ea976faa4a6afd21ac6e71d350f7452b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
