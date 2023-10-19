@@ -16,6 +16,46 @@
       "message": "This is a change I had lying around still. It probably does not measurably improve anything, but I think it\u0027s a nice optimization anyway, so uploading it now.",
       "revId": "51a3d803f98f886fe5e94b36299cea506458ee71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b11e131_3dd46f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-10-19T10:15:55Z",
+      "side": 1,
+      "message": "lgtm, yup, those are nice cleanups / optimizations, thanks!",
+      "revId": "51a3d803f98f886fe5e94b36299cea506458ee71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192ebab4_e48dd852",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-10-19T10:15:55Z",
+      "side": 1,
+      "message": "This is nullptr here, right? Could as well write nullptr?",
+      "range": {
+        "startLine": 258,
+        "startChar": 27,
+        "endLine": 258,
+        "endChar": 38
+      },
+      "revId": "51a3d803f98f886fe5e94b36299cea506458ee71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
