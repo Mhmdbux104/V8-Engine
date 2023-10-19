@@ -183,6 +183,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c05906_7f43f477",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-19T16:19:26Z",
+      "side": 1,
+      "message": "Sorry I missed it, in which case is the builtin not available?\nIf I see it correctly the builtin is exposed currently by default?",
+      "parentUuid": "16cd9853_55f51c0a",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
