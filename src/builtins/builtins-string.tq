@@ -32,6 +32,8 @@ transitioning macro ToStringImpl(context: Context, o: JSAny): String {
         ThrowTypeError(MessageTemplate::kSymbolToString);
       }
       case (JSAny): {
+        // Print("return obj string");
+        // return kObjectString;
         return runtime::ToString(context, result);
       }
     }
@@ -44,7 +46,46 @@ transitioning builtin ToString(context: Context, o: JSAny): String {
 }
 
 transitioning macro ToString_Inline(context: Context, o: JSAny): String {
-  return ToStringImpl(context, o);
+  try {
+    const result: JSAny = o;
+    while (true) {
+      typeswitch (result) {
+        case (oddball: Oddball): {
+          return oddball.to_string;
+        }
+        case (JSArray): {
+          return ToStringImpl(context, o);
+        }
+        case (receiver: JSReceiver): {
+          // result =
+          // conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
+          const tostringstr: String = 'toString';
+          const trap: Callable = GetInterestingMethod(receiver, tostringstr)
+              otherwise IfNonInterestingMethod;
+          const oo: JSAny = Call(context, trap, result);
+          /*Print("callable func:");
+          Print(trap);
+          Print("================");
+          Print("return value:");
+          Print(oo);*/
+          return Cast<String>(oo) otherwise SlowPath;
+          // otherwise return kObjectToStrin
+        }
+        case (Symbol): {
+          ThrowTypeError(MessageTemplate::kSymbolToString);
+        }
+        case (JSAny): {
+          return runtime::ToString(context, result);
+        }
+      }
+    }
+  } label IfNonInterestingMethod {
+    // Print("no interesting method!");
+    return kObjectToString;
+  } label SlowPath {
+    return ToStringImpl(context, o);
+  }
+  unreachable;
 }
 
 extern macro StringBuiltinsAssembler::SubString(String, uintptr, uintptr):

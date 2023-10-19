@@ -225,6 +225,7 @@ int main(int argc, char** argv) {
 
   // Make mksnapshot runs predictable to create reproducible snapshots.
   i::v8_flags.predictable = true;
+  i::v8_flags.is_in_mksnapshot = true;
 
   // Print the usage if an error occurs when parsing the command line
   // flags or if the help flag is set.

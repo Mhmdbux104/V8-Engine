@@ -1479,6 +1479,7 @@ void AccessorAssembler::HandleStoreICTransitionMapHandlerCase(
 void AccessorAssembler::UpdateMayHaveInterestingProperty(
     TNode<PropertyDictionary> dict, TNode<Name> name) {
   Comment("UpdateMayHaveInterestingProperty");
+  PrintF("UpdateMayHaveInterestingProperty!\n");
   Label done(this);
 
   if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {

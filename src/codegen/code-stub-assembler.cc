@@ -10945,6 +10945,10 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
     Label interesting_properties(this);
     TNode<HeapObject> holder = (*var_holder).value();
     TNode<Map> holder_map = (*var_holder_map).value();
+    /*Print("loop holder is:\n");
+    Print(holder);
+    Print("loop holder_map is:\n");
+    Print(holder_map);*/
     GotoIf(IsNull(holder), if_not_found);
     TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
     GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
@@ -10955,6 +10959,10 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
     Goto(&loop);
     BIND(&interesting_properties);
     {
+      /*Print("interesting property found, holder is:\n");
+      Print(holder);
+      Print("interesting property found, holder_map is:\n");
+      Print(holder_map);*/
       // Check flags for dictionary objects.
       GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
              &lookup);

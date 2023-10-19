@@ -246,9 +246,15 @@ bool Name::TryGetHash(uint32_t* hash) const {
 bool Name::IsInteresting(Isolate* isolate) {
   // TODO(ishell): consider using ReadOnlyRoots::IsNameForProtector() trick for
   // these strings and interesting symbols.
+  if (v8_flags.is_in_mksnapshot) {
+    return (IsSymbol(*this) && Symbol::cast(*this)->is_interesting_symbol()) ||
+           *this == *isolate->factory()->toJSON_string() ||
+           *this == *isolate->factory()->get_string();
+  }
   return (IsSymbol(*this) && Symbol::cast(*this)->is_interesting_symbol()) ||
          *this == *isolate->factory()->toJSON_string() ||
-         *this == *isolate->factory()->get_string();
+         *this == *isolate->factory()->get_string() ||
+         *this == *isolate->factory()->toString_string();
 }
 
 DEF_GETTER(Name, IsPrivate, bool) {
