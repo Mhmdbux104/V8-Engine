@@ -292,7 +292,15 @@ class SlotDescriptor {
     return SlotDescriptor(tag);
   }
 
-  static SlotDescriptor ForMaybeIndirectPointerSlot(IndirectPointerTag tag) {
+  static SlotDescriptor ForCodePointerSlot() {
+#ifdef V8_ENABLE_SANDBOX
+    return ForIndirectPointerSlot(kCodeIndirectPointerTag);
+#else
+    return ForDirectPointerSlot();
+#endif
+  }
+
+  static SlotDescriptor ForTrustedPointer(IndirectPointerTag tag) {
 #ifdef V8_ENABLE_SANDBOX
     return ForIndirectPointerSlot(tag);
 #else
