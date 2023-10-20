@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9d07b6_2b448074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-20T16:13:30Z",
+      "side": 1,
+      "message": "Hi Manos, PTAL.\nFor reference, this is based on the semantics proposed here:\nhttps://github.com/WebAssembly/exception-handling/issues/282",
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
