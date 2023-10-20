@@ -546,27 +546,6 @@ void SemiSpaceNewSpace::ResetCurrentSpace() {
   ResetAllocationTopToCurrentPageStart();
 }
 
-void SemiSpaceNewSpace::UpdateInlineAllocationLimit() {
-  Address new_limit =
-      allocator_->ComputeLimit(allocator_->top(), allocator_->limit(), 0);
-  DCHECK_LE(allocator_->top(), new_limit);
-  DCHECK_LE(new_limit, allocator_->limit());
-
-  if (new_limit < allocator_->limit()) {
-    Free(new_limit, allocator_->limit());
-    // Add a filler object after the linear allocation area (if there is space
-    // left), to ensure that the page will be iterable.
-    heap()->CreateFillerObjectAt(
-        new_limit, static_cast<int>(allocator_->limit() - new_limit));
-
-    allocator_->allocation_info().SetLimit(new_limit);
-  }
-
-#if DEBUG
-  allocator_->Verify();
-#endif  // DEBUG
-}
-
 bool SemiSpaceNewSpace::AddFreshPage() {
   DCHECK_EQ(allocation_top(), to_space_.page_high());
 
@@ -717,11 +696,6 @@ bool SemiSpaceNewSpace::ContainsSlow(Address a) const {
 
 size_t SemiSpaceNewSpace::Size() const {
   size_t top = allocation_top();
-
-  if (allocator_ && allocator_->IsLabValid()) {
-    DCHECK_LE(allocator_->top(), top);
-    top = allocator_->top();
-  }
 
   DCHECK_GE(top, to_space_.page_low());
   return (to_space_.current_capacity() - Page::kPageSize) / Page::kPageSize *
@@ -1038,6 +1012,11 @@ bool PagedSpaceForNewSpace::IsPromotionCandidate(
              v8_flags.minor_ms_page_promotion_max_lab_threshold / 100);
 }
 
+size_t PagedSpaceForNewSpace::AllocatedSinceLastGC() const {
+  DCHECK(!allocator_->IsLabValid());
+  return Size() - size_at_last_gc_;
+}
+
 #ifdef VERIFY_HEAP
 void PagedSpaceForNewSpace::Verify(Isolate* isolate,
                                    SpaceVerificationVisitor* visitor) const {
@@ -1048,7 +1027,8 @@ void PagedSpaceForNewSpace::Verify(Isolate* isolate,
   auto sum_allocated_labs = [](size_t sum, const Page* page) {
     return sum + page->AllocatedLabSize();
   };
-  CHECK_EQ(AllocatedSinceLastGC() + allocator_->limit() - allocator_->top(),
+  CHECK(!allocator_->IsLabValid());
+  CHECK_EQ(AllocatedSinceLastGC(),
            std::accumulate(begin(), end(), 0, sum_allocated_labs));
 }
 #endif  // VERIFY_HEAP

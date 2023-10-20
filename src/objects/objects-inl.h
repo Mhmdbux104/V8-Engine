@@ -77,10 +77,6 @@ bool IsTaggedIndex(Tagged<Object> obj) {
          TaggedIndex::IsValid(Tagged<TaggedIndex>(obj.ptr()).value());
 }
 
-DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsClassBoilerplate) {
-  return IsFixedArrayExact(obj, cage_base);
-}
-
 // static
 bool Object::InSharedHeap(Tagged<Object> obj) {
   return IsHeapObject(obj) && HeapObject::cast(obj).InAnySharedSpace();
@@ -120,6 +116,8 @@ IS_TYPE_FUNCTION_DEF(SmallOrderedHashTable)
 bool IsAnyHole(Tagged<Object> obj, PtrComprCageBase cage_base) {
   return IsHole(obj, cage_base);
 }
+
+bool IsAnyHole(Tagged<Object> obj) { return IsHole(obj); }
 
 #define IS_TYPE_FUNCTION_DEF(Type, Value, _)                             \
   bool Is##Type(Tagged<Object> obj, Isolate* isolate) {                  \
@@ -278,10 +276,6 @@ bool IsJSObjectThatCanBeTrackedAsPrototype(Tagged<HeapObject> obj) {
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsUniqueName) {
   return IsInternalizedString(obj, cage_base) || IsSymbol(obj, cage_base);
-}
-
-DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsFunction) {
-  return IsJSFunctionOrBoundFunctionOrWrappedFunction(obj);
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsCallable) {

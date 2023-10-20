@@ -37,6 +37,7 @@
 #include "src/heap/cppgc/marking-visitor.h"
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/object-allocator.h"
+#include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/platform.h"
 #include "src/heap/cppgc/prefinalizer-handler.h"
 #include "src/heap/cppgc/raw-heap.h"
@@ -822,6 +823,7 @@ void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
             *collection_type_));
   }
   marker.EnterAtomicPause(stack_state);
+  page_backend()->ReconfigurePagePoolCapacity();
   compactor_.CancelIfShouldNotCompact(MarkingType::kAtomic, stack_state);
 }
 

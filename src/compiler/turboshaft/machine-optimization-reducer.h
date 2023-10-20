@@ -1713,13 +1713,15 @@ class MachineOptimizationReducer : public Next {
           // Only few loads should be loading the map from a ConstantOp
           // HeapObject, so unparking the JSHeapBroker here rather than before
           // the optimization pass itself it probably more efficient.
-          UnparkedScopeIfNeeded scope(broker);
-          AllowHandleDereference allow_handle_dereference;
+          if (broker != nullptr) {
+            UnparkedScopeIfNeeded scope(broker);
+            AllowHandleDereference allow_handle_dereference;
 
-          OptionalMapRef map = TryMakeRef(broker, base.handle()->map());
-          if (map.has_value() && map->is_stable() && !map->is_deprecated()) {
-            broker->dependencies()->DependOnStableMap(*map);
-            return __ HeapConstant(map->object());
+            OptionalMapRef map = TryMakeRef(broker, base.handle()->map());
+            if (map.has_value() && map->is_stable() && !map->is_deprecated()) {
+              broker->dependencies()->DependOnStableMap(*map);
+              return __ HeapConstant(map->object());
+            }
           }
         }
         // TODO(dmercadier): consider constant-folding other accesses, in
@@ -1742,7 +1744,8 @@ class MachineOptimizationReducer : public Next {
                        uint8_t element_scale) {
     if (!maybe_constant.Is<ConstantOp>()) return false;
     const ConstantOp& constant = maybe_constant.Cast<ConstantOp>();
-    if (constant.rep != WordRepresentation::PointerSized()) {
+    if (constant.rep != WordRepresentation::PointerSized() ||
+        !constant.IsIntegral()) {
       // This can only happen in unreachable code. Ideally, we identify this
       // situation and use `__ Unreachable()`. However, this is difficult to
       // do from within this helper, so we just don't perform the reduction.
@@ -2085,6 +2088,8 @@ class MachineOptimizationReducer : public Next {
 
   base::Optional<OpIndex> ReduceBranchCondition(OpIndex condition,
                                                 bool* negated) {
+    // TODO(dmercadier): consider generalizing this function both Word32 and
+    // Word64.
     bool reduced = false;
     while (true) {
       condition = TryRemoveWord32ToWord64Conversion(condition);
@@ -2121,6 +2126,24 @@ class MachineOptimizationReducer : public Next {
           continue;
         }
       }
+      // (x >> k1) & k2   =>   x & (k2 << k1)
+      {
+        OpIndex shift, k2_index, x;
+        int k1_int;
+        uint32_t k1, k2;
+        if (matcher.MatchBitwiseAnd(condition, &shift, &k2_index,
+                                    WordRepresentation::Word32()) &&
+            matcher.MatchConstantRightShift(
+                shift, &x, WordRepresentation::Word32(), &k1_int) &&
+            matcher.MatchIntegralWord32Constant(k2_index, &k2)) {
+          k1 = static_cast<uint32_t>(k1_int);
+          if (k1 <= base::bits::CountLeadingZeros(k2) &&
+              (static_cast<uint64_t>(k2) << k1 <=
+               std::numeric_limits<uint32_t>::max())) {
+            return __ Word32BitwiseAnd(x, k2 << k1);
+          }
+        }
+      }
       // Select(x, true, false) => x
       if (const SelectOp* select = matcher.TryCast<SelectOp>(condition)) {
         auto left_val = MatchBoolConstant(select->vtrue());
@@ -2136,6 +2159,7 @@ class MachineOptimizationReducer : public Next {
           }
           condition = select->cond();
           reduced = true;
+          continue;
         }
       }
       break;
