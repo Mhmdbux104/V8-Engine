@@ -382,11 +382,11 @@ bool Heap::CreateEarlyReadOnlyMapsAndObjects() {
   Tagged<Type> name = Type::unchecked_cast(obj);                           \
   set_##name(name)
 
-    ALLOCATE_AND_SET_ROOT(Undefined, undefined_value, Undefined::kSize);
-    ALLOCATE_AND_SET_ROOT(Null, null_value, Null::kSize);
+    ALLOCATE_AND_SET_ROOT(Undefined, undefined_value, sizeof(Undefined));
+    ALLOCATE_AND_SET_ROOT(Null, null_value, sizeof(Null));
     ALLOCATE_AND_SET_ROOT(SeqOneByteString, empty_string, String::kHeaderSize);
-    ALLOCATE_AND_SET_ROOT(False, false_value, False::kSize);
-    ALLOCATE_AND_SET_ROOT(True, true_value, True::kSize);
+    ALLOCATE_AND_SET_ROOT(False, false_value, sizeof(False));
+    ALLOCATE_AND_SET_ROOT(True, true_value, sizeof(True));
 
     for (const StringTypeInit& entry : kStringTypeTable) {
       {
@@ -409,9 +409,9 @@ bool Heap::CreateEarlyReadOnlyMapsAndObjects() {
     // Then, initialise the initial maps.
     InitializePartialMap(meta_map, meta_map, MAP_TYPE, Map::kSize);
     InitializePartialMap(undefined_map, meta_map, ODDBALL_TYPE,
-                         Undefined::kSize);
-    InitializePartialMap(null_map, meta_map, ODDBALL_TYPE, Null::kSize);
-    InitializePartialMap(boolean_map, meta_map, ODDBALL_TYPE, Boolean::kSize);
+                         sizeof(Undefined));
+    InitializePartialMap(null_map, meta_map, ODDBALL_TYPE, sizeof(Null));
+    InitializePartialMap(boolean_map, meta_map, ODDBALL_TYPE, sizeof(Boolean));
     boolean_map->SetConstructorFunctionIndex(Context::BOOLEAN_FUNCTION_INDEX);
 
     for (const StringTypeInit& entry : kStringTypeTable) {
@@ -604,14 +604,14 @@ bool Heap::CreateEarlyReadOnlyMapsAndObjects() {
     ALLOCATE_MAP(FOREIGN_TYPE, Foreign::kSize, foreign)
     ALLOCATE_MAP(MEGA_DOM_HANDLER_TYPE, MegaDomHandler::kSize, mega_dom_handler)
 
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, uninitialized);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, arguments_marker);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, exception);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, termination_exception);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, optimized_out);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, stale_register);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, self_reference_marker);
-    ALLOCATE_MAP(ODDBALL_TYPE, Oddball::kSize, basic_block_counters_marker);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), uninitialized);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), arguments_marker);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), exception);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), termination_exception);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), optimized_out);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), stale_register);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), self_reference_marker);
+    ALLOCATE_MAP(ODDBALL_TYPE, sizeof(Oddball), basic_block_counters_marker);
 
     ALLOCATE_VARSIZE_MAP(FIXED_DOUBLE_ARRAY_TYPE, fixed_double_array)
     roots.fixed_double_array_map()->set_elements_kind(HOLEY_DOUBLE_ELEMENTS);
