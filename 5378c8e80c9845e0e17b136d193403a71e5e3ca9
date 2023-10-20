@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3555e00b_b7c323c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-20T15:44:08Z",
+      "side": 1,
+      "message": "Hi Francis,\nI haven\u0027t reviewed the CL yet, but please note that you are not running the stack-switching tests on ia32 on the bots right now.\nTo enable them you need to edit the test expectations at test/mjsunit/mjsunit.status. Currently the relevant line is l.1912, where you would add `... and arch !\u003d ia32`.",
+      "revId": "5378c8e80c9845e0e17b136d193403a71e5e3ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
