@@ -22,6 +22,30 @@
       },
       "revId": "79c1593a7b48ca435b1e6df01d42fded3433096c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750ebd31_0ccdb5c0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-20T12:52:10Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "ee76b3c3_ae252b13",
+      "range": {
+        "startLine": 323,
+        "startChar": 30,
+        "endLine": 323,
+        "endChar": 62
+      },
+      "revId": "79c1593a7b48ca435b1e6df01d42fded3433096c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
