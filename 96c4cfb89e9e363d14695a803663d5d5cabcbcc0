@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537c2062_404d4b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:15:45Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "96c4cfb89e9e363d14695a803663d5d5cabcbcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663af7d6_e1879edb",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:15:45Z",
+      "side": 1,
+      "message": "nit: `sidetable_impl` (or I have often used `detail` namespace for this)?",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "96c4cfb89e9e363d14695a803663d5d5cabcbcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

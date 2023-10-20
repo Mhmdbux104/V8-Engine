@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "389ccaaa_9f2f470c",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:15:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4bc91c8b_5f6a9b45",
+      "range": {
+        "startLine": 980,
+        "startChar": 4,
+        "endLine": 982,
+        "endChar": 37
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f583ef64_ecb2e605",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I don\u0027t really have specific members and methods or not depending on template arguments, I prefer subclassing.\n\nI\u0027ve made the GrowingSidetable/FixedSidetable constructors protected, to make sure that the Block/OpIndex versions are the only usable ones.",
       "parentUuid": "f583ef64_ecb2e605",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "88c7cf9a4d7d189d0fbf137cfc596cea1d3a73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6141a5_74744aea",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:15:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8289ede4_085e65ef",
       "range": {
         "startLine": 111,
         "startChar": 6,
