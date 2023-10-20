@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e441b5_f1d203ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-20T10:40:35Z",
+      "side": 1,
+      "message": "PTAL again.\n\nI changed the setters from using the macro to calling a `store` with a write barrier on the TaggedMember itself, and I added support for torque asserts",
+      "revId": "a9fdf52fb68255214b3062c3b81365279a83ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
