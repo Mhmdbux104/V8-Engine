@@ -4,35 +4,73 @@
 
 #include "src/compiler/turboshaft/wasm-gc-type-reducer.h"
 
+#include "src/compiler/turboshaft/analyzer-iterator.h"
+#include "src/compiler/turboshaft/loop-finder.h"
+
 namespace v8::internal::compiler::turboshaft {
 
 void WasmGCTypeAnalyzer::Run() {
-  for (uint32_t block_index = 0; block_index < graph_.block_count();
-       block_index++) {
-    const Block& block = graph_.Get(BlockIndex{block_index});
+  LoopFinder loop_finder(phase_zone_, &graph_);
+  AnalyzerIterator iterator(phase_zone_, graph_, loop_finder);
+  while (iterator.HasNext()) {
+    const Block& block = *iterator.Next();
     StartNewSnapshotFor(block);
     ProcessOperations(block);
+
     // Finish snapshot.
-    block_to_snapshot_[block.index()] = MaybeSnapshot(types_table_.Seal());
+    Snapshot snapshot = types_table_.Seal();
+    block_to_snapshot_[block.index()] = MaybeSnapshot(snapshot);
+
+    // Consider re-processing for loops.
+    if (const GotoOp* last = block.LastOperation(graph_).TryCast<GotoOp>()) {
+      if (last->destination->IsLoop() &&
+          last->destination->LastPredecessor() == &block) {
+        const Block& loop_header = *last->destination;
+        // Create a merged snapshot state for the forward- and backedge.
+        StartNewSnapshotFor(loop_header);
+        // Revisit the loop header and compare the new snapshot with the
+        // existing one.
+        ProcessOperations(loop_header);
+        Snapshot old_snapshot = block_to_snapshot_[loop_header.index()].value();
+        Snapshot snapshot = types_table_.Seal();
+        bool needs_revisit =
+            CreateMergeSnapshot(base::VectorOf({old_snapshot, snapshot}));
+        types_table_.Seal();  // Discard the snapshot.
+
+        if (needs_revisit) {
+          block_to_snapshot_[loop_header.index()] = MaybeSnapshot(snapshot);
+          // This will push the loop header to the iterator stack, so the loop
+          // header will be visited in the next iteration.
+          // TODO(mliedtke): Instead of pushing the loop header we should push
+          // its successors as we just re-processed the loop header above!
+          iterator.MarkLoopForRevisitSkipHeader();
+        }
+      }
+    }
   }
 }
 
-void WasmGCTypeAnalyzer::StartNewSnapshotFor(const Block& block) {
-  is_in_loop_header_ = false;
+// TODO(mliedtke): Make void again if we don't need the return any more.
+bool WasmGCTypeAnalyzer::StartNewSnapshotFor(const Block& block) {
+  is_first_loop_header_evaluation_ = false;
   // Start new snapshot based on predecessor information.
   if (block.HasPredecessors() == 0) {
     // The first block just starts with an empty snapshot.
     DCHECK_EQ(block.index().id(), 0);
     types_table_.StartNewSnapshot();
   } else if (block.IsLoop()) {
-    is_in_loop_header_ = true;
-    // TODO(mliedtke): Once we want to propagate type information on LoopPhis,
-    // we will need to revisit loops to also evaluate the backedge.
-    Snapshot forward_edge_snap =
-        block_to_snapshot_
-            [block.LastPredecessor()->NeighboringPredecessor()->index()]
-                .value();
-    types_table_.StartNewSnapshot(forward_edge_snap);
+    MaybeSnapshot back_edge_snap =
+        block_to_snapshot_[block.LastPredecessor()->index()];
+    if (back_edge_snap.has_value()) {
+      return CreateMergeSnapshot(block);
+    } else {
+      is_first_loop_header_evaluation_ = true;  // TODO(mliedtke): rename
+      Snapshot forward_edge_snap =
+          block_to_snapshot_
+              [block.LastPredecessor()->NeighboringPredecessor()->index()]
+                  .value();
+      types_table_.StartNewSnapshot(forward_edge_snap);
+    }
   } else if (block.IsBranchTarget()) {
     DCHECK_EQ(block.PredecessorCount(), 1);
     types_table_.StartNewSnapshot(
@@ -46,6 +84,7 @@ void WasmGCTypeAnalyzer::StartNewSnapshotFor(const Block& block) {
     DCHECK_EQ(block.kind(), Block::Kind::kMerge);
     CreateMergeSnapshot(block);
   }
+  return false;
 }
 
 void WasmGCTypeAnalyzer::ProcessOperations(const Block& block) {
@@ -114,8 +153,9 @@ void WasmGCTypeAnalyzer::ProcessTypeCast(const WasmTypeCastOp& type_cast) {
 }
 
 void WasmGCTypeAnalyzer::ProcessTypeCheck(const WasmTypeCheckOp& type_check) {
-  input_type_map_[graph_.Index(type_check)] =
-      types_table_.Get(type_check.object());
+  wasm::ValueType type = types_table_.Get(type_check.object());
+  // std::cerr << "check type = " << type << '\n';
+  input_type_map_[graph_.Index(type_check)] = type;
 }
 
 void WasmGCTypeAnalyzer::ProcessAssertNotNull(
@@ -187,8 +227,11 @@ void WasmGCTypeAnalyzer::ProcessPhi(const PhiOp& phi) {
   // If any of the inputs is the default value ValueType(), there isn't any type
   // knowledge inferrable.
   DCHECK_GT(phi.input_count, 0);
-  if (is_in_loop_header_) {
-    // TODO(mliedtke): Loop phis require a revisitation of the loop.
+  if (is_first_loop_header_evaluation_) {
+    // We don't know anything about the backedge yet, so we only use the
+    // forward edge. We will revisit the loop header again once the block with
+    // the back edge is evaluated.
+    RefineTypeKnowledge(graph_.Index(phi), types_table_.Get((phi.input(0))));
     return;
   }
   wasm::ValueType union_type =
@@ -201,6 +244,8 @@ void WasmGCTypeAnalyzer::ProcessPhi(const PhiOp& phi) {
     union_type = wasm::Union(union_type, input_type, module_, module_).type;
   }
   RefineTypeKnowledge(graph_.Index(phi), union_type);
+  // std::cerr << "phi " << graph_.Index(phi) << " type = " << union_type <<
+  // '\n';
 }
 
 void WasmGCTypeAnalyzer::ProcessBranchOnTarget(const BranchOp& branch,
@@ -236,8 +281,7 @@ void WasmGCTypeAnalyzer::ProcessNull(const NullOp& null) {
   RefineTypeKnowledge(graph_.Index(null), null_type);
 }
 
-void WasmGCTypeAnalyzer::CreateMergeSnapshot(const Block& block) {
-  DCHECK(!block_to_snapshot_[block.index()].has_value());
+bool WasmGCTypeAnalyzer::CreateMergeSnapshot(const Block& block) {
   base::SmallVector<Snapshot, 8> snapshots;
   NeighboringPredecessorIterable iterable = block.PredecessorsIterable();
   std::transform(iterable.begin(), iterable.end(),
@@ -248,20 +292,44 @@ void WasmGCTypeAnalyzer::CreateMergeSnapshot(const Block& block) {
   // order of predecessors. (This is used to map phi inputs to their
   // corresponding predecessor.)
   std::reverse(snapshots.begin(), snapshots.end());
+  return CreateMergeSnapshot(base::VectorOf(snapshots));
+}
+
+bool WasmGCTypeAnalyzer::CreateMergeSnapshot(
+    base::Vector<const Snapshot> predecessors) {
+  // TODO(mliedtke): update comment!
+  // For loops it's relevant if the first edge (the forward edge) contains the
+  // same information as the merged state.
+  // On the first iteration this will check if the backedge changes the assumed
+  // state on the first loop visit. If this is the case, a revisit of the loop
+  // is needed. Afterwards the merged state will be stored in the forward edge.
+  // So once the backedge is reached again, a new merge is created and compared
+  // against the forward edge (which stored the previous merged state).
+  // At this point in time there may not be any changes any more.
+  bool types_are_equivalent = true;
   types_table_.StartNewSnapshot(
-      base::VectorOf(snapshots),
-      [this](TypeSnapshotTable::Key,
-             base::Vector<const wasm::ValueType> predecessors) {
+      predecessors, [this, &types_are_equivalent](
+                        TypeSnapshotTable::Key,
+                        base::Vector<const wasm::ValueType> predecessors) {
         DCHECK_GT(predecessors.size(), 1);
-        wasm::ValueType res = predecessors[0];
-        if (res == wasm::ValueType()) return wasm::ValueType();
+        wasm::ValueType first = predecessors[0];
+
+        wasm::ValueType res = first;
+        // std::cerr << "merge(" << first;
         for (auto iter = predecessors.begin() + 1; iter != predecessors.end();
              ++iter) {
-          if (*iter == wasm::ValueType()) return wasm::ValueType();
-          res = wasm::Union(res, *iter, module_, module_).type;
+          types_are_equivalent &= first == *iter;
+          // std::cerr << ", " << *iter;
+          if (res == wasm::ValueType() || *iter == wasm::ValueType()) {
+            res = wasm::ValueType();
+          } else {
+            res = wasm::Union(res, *iter, module_, module_).type;
+          }
         }
+        // std::cerr << ") -> " << res << '\n';
         return res;
       });
+  return !types_are_equivalent;
 }
 
 wasm::ValueType WasmGCTypeAnalyzer::RefineTypeKnowledge(
@@ -271,6 +339,8 @@ wasm::ValueType WasmGCTypeAnalyzer::RefineTypeKnowledge(
       previous_value == wasm::ValueType()
           ? new_type
           : wasm::Intersection(previous_value, new_type, module_, module_).type;
+  // std::cerr << "refine(" << previous_value << ", " << new_type << ") -> " <<
+  // intersection_type << "\n";
   types_table_.Set(object, intersection_type);
   return previous_value;
 }

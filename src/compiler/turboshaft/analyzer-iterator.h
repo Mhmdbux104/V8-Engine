@@ -92,6 +92,7 @@ class AnalyzerIterator {
   }
   Block* Next();
   void MarkLoopForRevisit();
+  void MarkLoopForRevisitSkipHeader();
 
  private:
   struct StackNode {
