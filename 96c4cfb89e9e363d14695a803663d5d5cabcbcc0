@@ -39,6 +39,30 @@
       },
       "revId": "96c4cfb89e9e363d14695a803663d5d5cabcbcc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f82e15f_62cbe277",
+        "filename": "src/compiler/turboshaft/sidetable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-20T14:34:30Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ve used `detail` as you, more uniform this way :)",
+      "parentUuid": "663af7d6_e1879edb",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "96c4cfb89e9e363d14695a803663d5d5cabcbcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
