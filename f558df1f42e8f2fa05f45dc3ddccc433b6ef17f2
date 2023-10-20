@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a35742_0888bfa2",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:10:20Z",
+      "side": 0,
+      "message": "this fallthrough is gone now for `kConstant`. Is this intended?",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "f558df1f42e8f2fa05f45dc3ddccc433b6ef17f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

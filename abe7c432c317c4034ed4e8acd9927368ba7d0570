@@ -16,6 +16,69 @@
       "message": "PTAL! :)",
       "revId": "abe7c432c317c4034ed4e8acd9927368ba7d0570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d32e019_ba26f661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:10:20Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "abe7c432c317c4034ed4e8acd9927368ba7d0570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463fb36d_0f67943b",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:10:20Z",
+      "side": 1,
+      "message": "nit: Please just `return` the result here (and in the branch below) instead of assinging it to the `loaded_rep`.",
+      "range": {
+        "startLine": 716,
+        "startChar": 10,
+        "endLine": 716,
+        "endChar": 21
+      },
+      "revId": "abe7c432c317c4034ed4e8acd9927368ba7d0570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec1df79_6f8fe863",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-20T14:10:20Z",
+      "side": 1,
+      "message": "nit: Does it make more sense to rename this to `needs_decompress` or `keep_compress`or something?",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 24
+      },
+      "revId": "abe7c432c317c4034ed4e8acd9927368ba7d0570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
