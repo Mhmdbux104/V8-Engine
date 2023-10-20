@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee76b3c3_ae252b13",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-20T11:05:34Z",
+      "side": 0,
+      "message": "I intentionally removed this scope name. I don\u0027t think the incremental prefix provides us with more info and it is also not used by any metrics code.",
+      "range": {
+        "startLine": 323,
+        "startChar": 30,
+        "endLine": 323,
+        "endChar": 62
+      },
+      "revId": "79c1593a7b48ca435b1e6df01d42fded3433096c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
