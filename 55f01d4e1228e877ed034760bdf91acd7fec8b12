@@ -16,6 +16,23 @@
       "message": "With this CL and the conversion of vectors of locals, one has a pretty good chance of running chrome with direct locals enabled, without crashing.",
       "revId": "55f01d4e1228e877ed034760bdf91acd7fec8b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be70c0d_dd4f6cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-20T13:44:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "55f01d4e1228e877ed034760bdf91acd7fec8b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
