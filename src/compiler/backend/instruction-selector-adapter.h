@@ -642,14 +642,21 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
       op_ = &graph->Get(node_).Cast<turboshaft::ConstantOp>();
     }
 
-    bool is_int32() const { return op_->kind == Kind::kWord32; }
+    bool is_int32() const {
+      return op_->kind == Kind::kWord32 || op_->kind == Kind::kSmi;
+    }
     bool is_relocatable_int32() const {
       // We don't have this in turboshaft currently.
       return false;
     }
     int32_t int32_value() const {
       DCHECK(is_int32() || is_relocatable_int32());
-      return op_->word32();
+      if (op_->kind == Kind::kWord32) {
+        return op_->word32();
+      } else {
+        DCHECK_EQ(op_->kind, Kind::kSmi);
+        return static_cast<int32_t>(op_->smi().ptr());
+      }
     }
     bool is_int64() const { return op_->kind == Kind::kWord64; }
     bool is_relocatable_int64() const {
