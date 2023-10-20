@@ -22,6 +22,30 @@
       },
       "revId": "f558df1f42e8f2fa05f45dc3ddccc433b6ef17f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f896b755_800d091d",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-20T14:27:38Z",
+      "side": 0,
+      "message": "Yes, Constant doesn\u0027t have inputs, so the fallthrough wasn\u0027t needed in the first place.",
+      "parentUuid": "31a35742_0888bfa2",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "f558df1f42e8f2fa05f45dc3ddccc433b6ef17f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
