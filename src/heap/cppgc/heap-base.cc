@@ -150,12 +150,15 @@ size_t HeapBase::ObjectPayloadSize() const {
 // static
 std::unique_ptr<PageBackend> HeapBase::InitializePageBackend(
     PageAllocator& allocator) {
+  // The default static pool size of 2MB.
+  static constexpr size_t kDefaultPoolSize = 16;
 #if defined(CPPGC_CAGED_HEAP)
   auto& caged_heap = CagedHeap::Instance();
   return std::make_unique<PageBackend>(caged_heap.page_allocator(),
-                                       caged_heap.page_allocator());
+                                       caged_heap.page_allocator(),
+                                       kDefaultPoolSize);
 #else   // !CPPGC_CAGED_HEAP
-  return std::make_unique<PageBackend>(allocator, allocator);
+  return std::make_unique<PageBackend>(allocator, allocator, kDefaultPoolSize);
 #endif  // !CPPGC_CAGED_HEAP
 }
 
