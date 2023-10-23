@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf2328b_e0dbef46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-23T10:29:07Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@dmercadier@chromium.org: Could you take a look at the CL (non-time-critical, non-blocking) from a turboshaft perspective? It would also be interesting to discuss if it was possible in the future to define some constraints (the reduction in the snapshot merging and some other bits) and then get the analysis iteration provided by a common implementation (mainly the loop revisitation).",
+      "revId": "b08662f637ec9096fb80135a875bfd2fb7740be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

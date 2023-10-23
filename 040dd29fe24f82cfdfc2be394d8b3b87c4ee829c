@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d939464_86b3b91c",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-23T10:29:07Z",
+      "side": 1,
+      "message": "This is somewhat missing an appropriate abstraction as it\u0027s really tightly coupled to the caller. It wouldn\u0027t be an issue to revisit the loop header again but it would be wasting cpu cycles (and potentially compile time).",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "040dd29fe24f82cfdfc2be394d8b3b87c4ee829c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
