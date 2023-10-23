@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "0035d170d47519ffd5fdff19ff248bc85b04533f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b55a74_aceea021",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-23T08:41:38Z",
+      "side": 1,
+      "message": "tiny nit: `tmp` is not a proper name for a zone, maybe we can call it `zone`?",
+      "range": {
+        "startLine": 851,
+        "startChar": 7,
+        "endLine": 851,
+        "endChar": 10
+      },
+      "revId": "0035d170d47519ffd5fdff19ff248bc85b04533f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a30c613_d59e83d0",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-23T08:41:38Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1163,
+        "startChar": 7,
+        "endLine": 1163,
+        "endChar": 10
+      },
+      "revId": "0035d170d47519ffd5fdff19ff248bc85b04533f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
