@@ -2354,6 +2354,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
                           "isPrototypeOf",
                           Builtin::kObjectPrototypeIsPrototypeOf, 1, true);
+
+    isolate_->initial_object_prototype()
+        ->map()
+        ->set_may_have_interesting_properties(false);
+
     SimpleInstallFunction(
         isolate_, isolate_->initial_object_prototype(), "propertyIsEnumerable",
         Builtin::kObjectPrototypePropertyIsEnumerable, 1, false);

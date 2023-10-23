@@ -12,29 +12,120 @@ extern transitioning runtime ToString(Context, JSAny): String;
 
 @export
 transitioning macro ToStringImpl(context: Context, o: JSAny): String {
-  let result: JSAny = o;
-  while (true) {
-    typeswitch (result) {
-      case (num: Number): {
-        return NumberToString(num);
-      }
-      case (str: String): {
-        return str;
-      }
-      case (oddball: Oddball): {
-        return oddball.to_string;
-      }
-      case (receiver: JSReceiver): {
-        result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
-        continue;
-      }
-      case (Symbol): {
-        ThrowTypeError(MessageTemplate::kSymbolToString);
-      }
-      case (JSAny): {
-        return runtime::ToString(context, result);
+  try {
+    // Print("enter ToStringImpl!");
+    // Print(o);
+    let result: JSAny = o;
+    while (true) {
+      // Print("loop");
+      // Print(result);
+      typeswitch (result) {
+        case (num: Number): {
+          // Print(num);
+          return NumberToString(num);
+        }
+        case (str: String): {
+          // Print(str);
+          return str;
+        }
+        case (oddball: Oddball): {
+          // Print(oddball.to_string);
+          return oddball.to_string;
+        }
+        case (array: JSArray): {
+          // Print(array);
+          const receiver: JSReceiver =
+              Cast<JSReceiver>(array) otherwise SlowPath;
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
+          continue;
+        }
+        case (pw: JSPrimitiveWrapper): {
+          // Print("JSPrimitiveWrapper");
+          // Print(pw);
+          //  For case:
+          /*
+          String.prototype.toLocaleString = function() {
+            if(this.length == 1){
+              console.log("len == 1: ", this);
+              return this;
+            }
+            console.log("len != 1 start:");
+            let res = Array.prototype.toLocaleString.call(this);
+            console.log("len != 1: ", res);
+            return res;
+            //return (this.length == 1) ? this :
+          Array.prototype.toLocaleString.call(this);
+          }
+          console.log("12".toLocaleString());
+          */
+          const receiver: JSReceiver = Cast<JSReceiver>(pw) otherwise SlowPath;
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
+          continue;
+        }
+        case (error: JSError): {
+          // Print("error");
+          // Print(error);
+          /*out/opt.release/d8 --test test/mjsunit/mjsunit.js
+           * test/mjsunit/error-tostring.js --random-seed=898248773
+           * --nohard-abort --testing-d8-test-runner*/
+          /*
+          e = new Error();
+          e.name = [ e ];
+          console.log(e.toString());*/
+          const receiver: JSReceiver =
+              Cast<JSReceiver>(error) otherwise SlowPath;
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
+          continue;
+        }
+        case (regexp: JSRegExp): {
+          /*
+          //out/opt.release/inspector-test test/inspector/protocol-test.js
+          test/inspector/runtime/evaluate-repl-mode-side-effecting-array-join.js
+          a=[/a/];
+          console.log(a.toString());
+          */
+          const receiver: JSReceiver =
+              Cast<JSReceiver>(regexp) otherwise SlowPath;
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
+          continue;
+        }
+        case (object: JSObject): {
+          // Print("JsObject");
+          // Print(object);
+          /*const tostringorprimitive: Callable = GetInterestingMethod(object,
+          kToStringString) otherwise IfNonInterestingMethod;
+          Print("tostringorprimitive");
+          Print(tostringorprimitive);*/
+          HasInterestingProperty(context, object, kToStringString)
+              otherwise IfNonInterestingMethod;
+          // Print("HasInterestingProperty");
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(object);
+          continue;
+        }
+        case (receiver: JSReceiver): {
+          // Print("It's receiver!");
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
+          continue;
+        }
+        case (Symbol): {
+          // Print("Symbol");
+          // Print(sym);
+          ThrowTypeError(MessageTemplate::kSymbolToString);
+        }
+        case (JSAny): {
+          // Print("JSAny");
+          // Print(any);
+          return runtime::ToString(context, result);
+        }
       }
     }
+  } label IfNonInterestingMethod {
+    // Print("no interesting method!");
+    // Print(o);
+    return kObjectToString;
+  } label SlowPath {
+    // Print("slow path!");
+    return runtime::ToString(context, o);
   }
   unreachable;
 }

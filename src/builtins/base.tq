@@ -543,6 +543,7 @@ type NumberOrUndefined = Number|Undefined;
 
 extern macro DefaultStringConstant(): String;
 extern macro EmptyStringConstant(): EmptyString;
+extern macro ObjectToStringConstant(): String;
 extern macro ErrorsStringConstant(): String;
 extern macro FalseConstant(): False;
 extern macro GetStringConstant(): String;
@@ -578,6 +579,10 @@ const Undefined: Undefined = UndefinedConstant();
 const True: True = TrueConstant();
 const False: False = FalseConstant();
 const kEmptyString: EmptyString = EmptyStringConstant();
+const kObjectToString: String = ObjectToStringConstant();
+const kToPrimitiveSymbol: PublicSymbol = ToPrimitiveSymbolConstant();
+const kToStringString: String = ToStringStringConstant();
+
 const kLengthString: String = LengthStringConstant();
 const kMessageString: String = MessageStringConstant();
 const kNextString: String = NextStringConstant();
@@ -716,6 +721,8 @@ extern transitioning macro GetProperty(
     implicit context: Context)(JSAny, JSAny): JSAny;
 extern macro IsInterestingProperty(Name): bool;
 extern macro GetInterestingProperty(Context, JSReceiver, Name): JSAny
+    labels NotFound;
+extern macro HasInterestingProperty(Context, JSReceiver, Name): Boolean
     labels NotFound;
 extern transitioning builtin SetProperty(
     implicit context: Context)(JSAny, JSAny, JSAny): JSAny;
