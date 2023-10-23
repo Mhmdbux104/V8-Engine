@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1557cb7a_99332d7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-23T16:41:41Z",
+      "side": 1,
+      "message": "This is what I get:\n\n```\u003d\u003d\u003d mjsunit/continuation-preserved-embedder-data \u003d\u003d\u003d                   \n/Users/stephen.belanger/Code/v8/test/mjsunit/continuation-preserved-embedder-data.js:9: SyntaxError: SetContinuationPreservedEmbedderData is not defined\n%SetContinuationPreservedEmbedderData(foo);\n                                         ^\nSyntaxError: SetContinuationPreservedEmbedderData is not defined```",
+      "revId": "65cf0f5b86484a5ee12fc3f041a53caddbccefb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -279,6 +279,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3398c48_74009352",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-23T16:41:41Z",
+      "side": 1,
+      "message": "This is what I get:\n\n```\u003d\u003d\u003d mjsunit/continuation-preserved-embedder-data \u003d\u003d\u003d                   \n/Users/stephen.belanger/Code/v8/test/mjsunit/continuation-preserved-embedder-data.js:9: SyntaxError: SetContinuationPreservedEmbedderData is not defined\n%SetContinuationPreservedEmbedderData(foo);\n                                         ^\nSyntaxError: SetContinuationPreservedEmbedderData is not defined```",
+      "parentUuid": "a81cbb87_c6f5dade",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
