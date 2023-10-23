@@ -939,6 +939,12 @@ class ParserBase {
     return false;
   }
 
+  void CheckEscapedInContextualKeyword(Token::Value token) {
+    if (V8_UNLIKELY(scanner()->literal_contains_escapes())) {
+      impl()->ReportUnexpectedToken(Token::ESCAPED_KEYWORD);
+    }
+  }
+
   void ExpectContextualKeyword(const AstRawString* name,
                                const char* fullname = nullptr, int pos = -1) {
     Expect(Token::IDENTIFIER);
@@ -960,17 +966,14 @@ class ParserBase {
     if (Check(Token::IN)) {
       *visit_mode = ForEachStatement::ENUMERATE;
       return true;
-    } else if (CheckContextualKeyword(ast_value_factory()->of_string())) {
+    } else if (Check(Token::OF)) {
       *visit_mode = ForEachStatement::ITERATE;
       return true;
     }
     return false;
   }
 
-  bool PeekInOrOf() {
-    return peek() == Token::IN ||
-           PeekContextualKeyword(ast_value_factory()->of_string());
-  }
+  bool PeekInOrOf() { return peek() == Token::IN || peek() == Token::OF; }
 
   // Checks whether an octal literal was last seen between beg_pos and end_pos.
   // Only called for strict mode strings.
@@ -4517,6 +4520,7 @@ bool ParserBase<Impl>::IsNextLetKeyword() {
     case Token::AWAIT:
     case Token::GET:
     case Token::SET:
+    case Token::OF:
     case Token::ASYNC:
       return true;
     case Token::FUTURE_STRICT_RESERVED_WORD:
@@ -6215,6 +6219,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
 
   ExpressionT enumerable = impl()->NullExpression();
   if (for_info->mode == ForEachStatement::ITERATE) {
+    CheckEscapedInContextualKeyword(Token::OF);
     AcceptINScope scope(this, true);
     enumerable = ParseAssignmentExpression();
   } else {
@@ -6475,7 +6480,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
     }
   }
 
-  ExpectContextualKeyword(ast_value_factory()->of_string());
+  Expect(Token::OF);
+  CheckEscapedInContextualKeyword(Token::OF);
 
   const bool kAllowIn = true;
   ExpressionT iterable = impl()->NullExpression();
