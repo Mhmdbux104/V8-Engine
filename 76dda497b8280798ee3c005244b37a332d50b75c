@@ -231,6 +231,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c01902_5c3d3d64",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-23T11:43:32Z",
+      "side": 1,
+      "message": "Sorry, I think I don\u0027t fully understand the problem, the `GetContinuationPreservedEmbedderData` is always available, so the test should never fail in v8?\nSo you\u0027re talking about node here?\n\nIf we disabled the embedder-data in general, the builtin can just return undefined (or throw), that\u0027s fine.",
+      "parentUuid": "f63d5d4f_fe51f937",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
