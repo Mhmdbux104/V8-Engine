@@ -6,11 +6,17 @@
 Tools for tracking process statistics like memory consumption.
 """
 
+import re
+
+from collections import namedtuple
 from contextlib import contextmanager
 from threading import Thread, Event
 
 
-PROBING_INTERVAL_SEC = 0.2
+PROBING_INTERVAL_SEC = 0.1
+
+
+MemoryInfo = namedtuple('MemoryInfo', 'rss, vms')
 
 
 class ProcessStats:
@@ -56,7 +62,8 @@ class PSUtilProcessLogger(EmptyProcessLogger):
   @contextmanager
   def log_stats(self, process):
     try:
-      process_handle = psutil.Process(process.pid)
+      #process_handle = psutil.Process(process.pid)
+      pass
     except psutil.NoSuchProcess:
       # Fetching process stats has an expected race condition with the
       # running process, which might just have ended already.
@@ -68,10 +75,29 @@ class PSUtilProcessLogger(EmptyProcessLogger):
     def run_logger():
       try:
         while True:
-          stats.update(process_handle.memory_info())
+          with open(f'/proc/{process.pid}/status') as f:
+            content = f.read()
+            # print(content)
+            match = re.search(r'VmPeak:\s+(\d+)\s+kB', content)
+            if match:
+              vms = int(match.group(1)) * 1024
+            else:
+              print("******************* Critical")
+              break
+            match = re.search(r'VmHWM:\s+(\d+)\s+kB', content)
+            if match:
+              rss = int(match.group(1)) * 1024
+            else:
+              print("******************* Critical")
+              break
+          
+          stats.update(MemoryInfo(rss, vms))
+          #stats.update(process_handle.memory_info())
           if finished.wait(self.probing_interval_sec):
             break
       except psutil.NoSuchProcess:
+        pass
+      except FileNotFoundError:
         pass
 
     logger = Thread(target=run_logger)
