@@ -16,6 +16,161 @@
       "message": "Hi Manos, PTAL.\nFor reference, this is based on the semantics proposed here:\nhttps://github.com/WebAssembly/exception-handling/issues/282",
       "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b569f9_7e9eae82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-23T07:25:41Z",
+      "side": 1,
+      "message": "Nice, thanks! I have some comments.",
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14aef25_08d6a888",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-23T07:25:41Z",
+      "side": 1,
+      "message": "Please do a similar change in constant-expression-interface.cc, in `DefaultValueForType`.",
+      "range": {
+        "startLine": 39,
+        "startChar": 71,
+        "endLine": 40,
+        "endChar": 72
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968ab020_9431bf56",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-23T07:25:41Z",
+      "side": 1,
+      "message": "Should we not also decode kNoExnRefCode?",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 21
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e80054_4ac02aff",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-23T07:25:41Z",
+      "side": 1,
+      "message": "Are we missing kNoExn here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dce12c_18c044e4",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-23T07:25:41Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3846079_524a683e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-23T07:25:41Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 578,
+        "startChar": 10,
+        "endLine": 579,
+        "endChar": 31
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e6b9aa_603a751b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-23T07:25:41Z",
+      "side": 1,
+      "message": "I think this should mirror what kExtern is doing.",
+      "range": {
+        "startLine": 2549,
+        "startChar": 4,
+        "endLine": 2550,
+        "endChar": 19
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
