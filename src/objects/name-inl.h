@@ -248,7 +248,17 @@ bool Name::IsInteresting(Isolate* isolate) {
   // these strings and interesting symbols.
   return (IsSymbol(*this) && Symbol::cast(*this)->is_interesting_symbol()) ||
          *this == *isolate->factory()->toJSON_string() ||
-         *this == *isolate->factory()->get_string();
+         *this == *isolate->factory()->get_string() ||
+         *this == *isolate->factory()->toString_string() ||
+         /*out/opt.release/d8 --test test/mjsunit/mjsunit.js
+          test/mjsunit/harmony/harmony-string-pad-end.js
+          --random-seed=1476649198 --nohard-abort --testing-d8-test-runner var
+          padEnd = String.prototype.padEnd; console.log(padEnd.call({
+            __proto__: null,
+            valueOf() { return 123; }
+          }));
+          */
+         *this == *isolate->factory()->valueOf_string();
 }
 
 DEF_GETTER(Name, IsPrivate, bool) {

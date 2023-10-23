@@ -3482,6 +3482,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                        TVariable<Map>* var_holder_map,
                                        TNode<Name> name, Label* if_not_found);
 
+  TNode<Boolean> HasInterestingProperty(TNode<Context> context,
+                                        TNode<JSReceiver> receiver,
+                                        TNode<Name> name, Label* if_not_found);
+  TNode<Boolean> HasInterestingProperty(TNode<Context> context,
+                                        TNode<Object> receiver,
+                                        TVariable<HeapObject>* var_holder,
+                                        TVariable<Map>* var_holder_map,
+                                        TNode<Name> name, Label* if_not_found);
+
   TNode<Object> SetPropertyStrict(TNode<Context> context,
                                   TNode<Object> receiver, TNode<Object> key,
                                   TNode<Object> value) {
