@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc54731f_76f0e127",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-23T05:27:35Z",
+      "side": 1,
+      "message": "... but wrapper tier up never happens for imports.",
+      "range": {
+        "startLine": 422,
+        "startChar": 57,
+        "endLine": 423,
+        "endChar": 32
+      },
+      "revId": "3b06e24d813fee39f9e8a340a4ef28de4ca8ef82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
