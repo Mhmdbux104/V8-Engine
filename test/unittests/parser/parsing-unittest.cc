@@ -517,6 +517,7 @@ bool TokenIsAnyIdentifier(Token::Value token) {
     case Token::IDENTIFIER:
     case Token::GET:
     case Token::SET:
+    case Token::OF:
     case Token::ASYNC:
     case Token::AWAIT:
     case Token::YIELD:
