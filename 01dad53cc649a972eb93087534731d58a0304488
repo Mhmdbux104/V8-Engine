@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8695509e_5e676992",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-23T22:43:11Z",
+      "side": 1,
+      "message": "Do you mind using the following format for the commit message?\n\n```\n[test262] Roll test262\n\nhttps://chromium.googlesource.com/external/github.com/tc39/test262/+log/{current_commit_sha}..{new_commit_sha}\n\nBug: v8:7834\n```",
+      "revId": "01dad53cc649a972eb93087534731d58a0304488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9998fa6e_5bce8987",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-10-23T21:07:29Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "01dad53cc649a972eb93087534731d58a0304488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622bfb0e_7fa32153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-23T22:43:11Z",
+      "side": 1,
+      "message": "Contents lgtm, but would prefer that we keep using the existing test262 roll commit message format.",
       "revId": "01dad53cc649a972eb93087534731d58a0304488",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
