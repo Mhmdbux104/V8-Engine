@@ -86,12 +86,7 @@
                                                                                \
   /* Inlining of small wasm GC functions into JavaScript */                    \
   /* V8 side owner: mliedtke */                                                \
-  V(js_inlining, "inline small wasm functions into JS", false)                 \
-                                                                               \
-  /* Multi-memory Proposal. */                                                 \
-  /* https://github.com/WebAssembly/multi-memory */                            \
-  /* V8 side owner: clemensb */                                                \
-  V(multi_memory, "multi-memory", false)
+  V(js_inlining, "inline small wasm functions into JS", false)
 
 // #############################################################################
 // Shipped features (enabled by default). Remove the feature flag once they hit
@@ -134,7 +129,14 @@
   /* V8 side owner: jkummerow */                                               \
   /* Staged in v11.7. */                                                       \
   /* Shipped in v11.9. */                                                      \
-  V(gc, "garbage collection", true)
+  V(gc, "garbage collection", true)                                            \
+                                                                               \
+  /* Multi-memory Proposal. */                                                 \
+  /* https://github.com/WebAssembly/multi-memory */                            \
+  /* V8 side owner: clemensb */                                                \
+  /* Staged in v11.7. */                                                       \
+  /* Shipped in v12.0. */                                                      \
+  V(multi_memory, "multi-memory", true)
 
 // Combination of all available wasm feature flags.
 #define FOREACH_WASM_FEATURE_FLAG(V)        \
