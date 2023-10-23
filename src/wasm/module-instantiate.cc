@@ -111,6 +111,11 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
                               *isolate->factory()->empty_descriptor_array(), 0);
   map->set_is_extensible(false);
   WasmStruct::EncodeInstanceSizeInMap(real_instance_size, *map);
+  // out/opt.release/d8 --test test/mjsunit/mjsunit.js
+  // test/mjsunit/wasm/gc-js-interop-objects.js --random-seed=1016169650
+  // --nohard-abort --testing-d8-test-runner --experimental-wasm-gc
+  // --allow-natives-syntax --turbofan --no-always-turbofan
+  map->set_may_have_interesting_properties(true);
   return map;
 }
 
@@ -135,6 +140,11 @@ Handle<Map> CreateArrayMap(Isolate* isolate, const WasmModule* module,
   map->set_is_extensible(false);
   WasmArray::EncodeElementSizeInMap(type->element_type().value_kind_size(),
                                     *map);
+  // out/opt.release/d8 --test test/mjsunit/mjsunit.js
+  // test/mjsunit/wasm/gc-js-interop-objects.js --random-seed=1016169650
+  // --nohard-abort --testing-d8-test-runner --experimental-wasm-gc
+  // --allow-natives-syntax --turbofan --no-always-turbofan
+  map->set_may_have_interesting_properties(true);
   return map;
 }
 
