@@ -255,6 +255,30 @@
       },
       "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81cbb87_c6f5dade",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-23T15:25:10Z",
+      "side": 1,
+      "message": "No, I\u0027m talking about V8. The builtins are not available when the build flag is not present, so code using it becomes a syntax error. So should it just replace the bodies of the builtins when the flag is not set instead of omitting them entirely?",
+      "parentUuid": "f9c01902_5c3d3d64",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3796,
+        "endChar": 31
+      },
+      "revId": "76dda497b8280798ee3c005244b37a332d50b75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
