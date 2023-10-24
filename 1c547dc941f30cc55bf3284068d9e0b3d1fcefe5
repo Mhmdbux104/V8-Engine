@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78cf0d3_d93b8717",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-24T14:29:28Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 168,
+        "startChar": 28,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "1c547dc941f30cc55bf3284068d9e0b3d1fcefe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75be1bc6_9dc32ed7",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-24T14:29:28Z",
+      "side": 1,
+      "message": "I think this means that recursive groups of size 1 will not be canonicalized with types outside of a recursive group. You should probably check if `group_size \u003d\u003d 1` and call `AddRecursiveSingletonGroup` if that is the case.\nMaybe we should add a test for this if we don\u0027t have it.",
+      "range": {
+        "startLine": 685,
+        "startChar": 8,
+        "endLine": 685,
+        "endChar": 64
+      },
+      "revId": "1c547dc941f30cc55bf3284068d9e0b3d1fcefe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
