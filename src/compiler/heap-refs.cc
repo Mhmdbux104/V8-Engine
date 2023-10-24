@@ -871,7 +871,7 @@ class FixedArrayBaseData : public HeapObjectData {
   FixedArrayBaseData(JSHeapBroker* broker, ObjectData** storage,
                      Handle<FixedArrayBase> object, ObjectDataKind kind)
       : HeapObjectData(broker, storage, object, kind),
-        length_(object->length(kAcquireLoad)) {}
+        length_(object->length(kRelaxedLoad)) {}
 
   int length() const { return length_; }
 
@@ -1394,7 +1394,7 @@ OptionalObjectRef FixedArrayRef::TryGet(JSHeapBroker* broker, int i) const {
     DisallowGarbageCollection no_gc;
     CHECK_GE(i, 0);
     value = broker->CanonicalPersistentHandle(object()->get(i, kAcquireLoad));
-    if (i >= object()->length(kAcquireLoad)) {
+    if (i >= object()->length(kRelaxedLoad)) {
       // Right-trimming happened.
       CHECK_LT(i, length());
       return {};
