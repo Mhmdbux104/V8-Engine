@@ -96,11 +96,13 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
   code->set_unwinding_info_offset(options.unwinding_info_offset);
 
   if (options.kind == CodeKind::BASELINE) {
+    code->clear_deoptimization_data();
     code->set_bytecode_or_interpreter_data(
         *options.bytecode_or_deoptimization_data);
     code->set_bytecode_offset_table(
         *options.bytecode_offsets_or_source_position_table);
   } else {
+    code->clear_interpreter_data();
     code->set_deoptimization_data(
         FixedArray::cast(*options.bytecode_or_deoptimization_data));
     code->set_source_position_table(

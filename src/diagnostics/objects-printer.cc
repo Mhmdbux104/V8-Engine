@@ -2014,8 +2014,8 @@ void Code::CodePrint(std::ostream& os, const char* name, Address current_pc) {
   if (is_builtin()) {
     os << "\n - builtin_id: " << Builtins::name(builtin_id());
   }
-  os << "\n - deoptimization_data_or_interpreter_data: "
-     << Brief(raw_deoptimization_data_or_interpreter_data());
+  os << "\n - interpreter_data: " << Brief(raw_interpreter_data());
+  os << "\n - deoptimization_data: " << Brief(raw_deoptimization_data());
   os << "\n - position_table: " << Brief(raw_position_table());
   os << "\n - instruction_stream: " << Brief(raw_instruction_stream());
   os << "\n - instruction_start: "
