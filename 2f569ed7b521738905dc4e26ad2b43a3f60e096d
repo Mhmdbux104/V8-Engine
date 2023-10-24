@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35740b7_69aadc9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-24T09:54:19Z",
+      "side": 1,
+      "message": "I assume this should be usable in differential fuzzing as well, without creating false positives. So, LGTM as is.",
+      "revId": "2f569ed7b521738905dc4e26ad2b43a3f60e096d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
