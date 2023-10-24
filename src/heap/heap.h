@@ -459,10 +459,6 @@ class Heap final {
   // slots since the sweeper can run concurrently.
   void CreateFillerObjectAtSweeper(Address addr, int size);
 
-  template <typename T>
-  void CreateFillerForArray(Tagged<T> object, int elements_to_trim,
-                            int bytes_to_trim);
-
   bool CanMoveObjectStart(Tagged<HeapObject> object);
 
   bool IsImmovable(Tagged<HeapObject> object);
@@ -475,14 +471,9 @@ class Heap final {
       Tagged<FixedArrayBase> obj, int elements_to_trim);
 
   // Trim the given array from the right.
-  V8_EXPORT_PRIVATE void RightTrimFixedArray(Tagged<FixedArrayBase> obj,
-                                             int elements_to_trim);
-  void RightTrimWeakFixedArray(Tagged<WeakFixedArray> obj,
-                               int elements_to_trim);
   template <typename Array>
-  V8_EXPORT_PRIVATE void RightTrimTaggedArray(Tagged<Array> object,
-                                              int new_capacity,
-                                              int old_capacity);
+  V8_EXPORT_PRIVATE void RightTrimArray(Tagged<Array> object, int new_capacity,
+                                        int old_capacity);
 
   // Converts the given boolean condition to JavaScript boolean value.
   inline Tagged<Boolean> ToBoolean(bool condition);
