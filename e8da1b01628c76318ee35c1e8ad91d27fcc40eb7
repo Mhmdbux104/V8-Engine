@@ -16,6 +16,46 @@
       "message": "Darius is on vacation, can you please take a look?",
       "revId": "e8da1b01628c76318ee35c1e8ad91d27fcc40eb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b17344_edb5ade7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-24T09:56:38Z",
+      "side": 1,
+      "message": "Nit: I think it would be nice to have the original CL as patchset 1, e.g. by using the \"reland\" gerrit button or by uploading the original CL as a new CL.\nOtherwise it\u0027s hard to see what is part of the fixes and what is part of the original CL.",
+      "revId": "e8da1b01628c76318ee35c1e8ad91d27fcc40eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9158153_b4623762",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-24T09:56:38Z",
+      "side": 1,
+      "message": "Nit: I think it would be nice to make this available in webassembly disabled builds.\nThen we wouldn\u0027t need to `#ifdef` here. So we could change the pipelinedata definition to sth. like:\n\n```\n#if V8_ENABLE_WEBASSEMBLY\n  // TODO(14108): Consider splitting wasm members into its own WasmPipelineData\n  // if we need many of them.\n  const wasm::FunctionSig* wasm_sig_ \u003d nullptr;\n  const wasm::WasmModule* wasm_module_ \u003d nullptr;\n  bool is_wasm_ \u003d false;\n#else\n  static constexpr bool is_wasm_ \u003d false;\n#endif\n```\nand move the `is_wasm()` function out of the `#ifdef`.",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "e8da1b01628c76318ee35c1e8ad91d27fcc40eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
