@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72558e6_7f418af4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-24T20:34:57Z",
+      "side": 1,
+      "message": "Nit: adds the `of` contextual keyword to tokens",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "42eba35c_ce50d5b8",
@@ -14,6 +31,57 @@
       "writtenOn": "2023-10-24T00:00:29Z",
       "side": 1,
       "message": "Toon and Shu, this Cl is ready for review. Thanks!",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b547e3_e5768edc",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-24T20:34:57Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this method. See comment below.",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3623f2a5_266efaf1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-24T20:34:57Z",
+      "side": 1,
+      "message": "It would be a simpler change to add a `CheckContextualKeyword(Token::Value token)` overload that checks the next token is the expected one, and `!scanner()-\u003enext_literal_contains_escapes()`, instead of changing this to a `Check` and adding a `CheckEscapedInContextualKeyword` call later, since those two checks are now far apart in source text and it\u0027s harder to tell what\u0027s going on.\n\nThen all the `CheckContextualKeyword` calls can be straightforwardly converted to take `Token::OF` instead of `of_string()`.",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a064f1b_10e2be4b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6222,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-24T20:34:57Z",
+      "side": 1,
+      "message": "I found this confusing, nor am I 100% sure it\u0027s correct. I think we don\u0027t need this call with the above suggestion.",
       "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
