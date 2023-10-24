@@ -22,6 +22,47 @@
       },
       "revId": "b19b6fc8109ba9b27fc1df308d38e4c02a7e5efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5705ea0_b6f1862b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-24T17:15:23Z",
+      "side": 1,
+      "message": "Works for me...",
+      "parentUuid": "697657a3_27e13471",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "b19b6fc8109ba9b27fc1df308d38e4c02a7e5efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fbda7b_506b640a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-24T17:15:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b19b6fc8109ba9b27fc1df308d38e4c02a7e5efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
