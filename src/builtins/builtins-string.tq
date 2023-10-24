@@ -12,29 +12,39 @@ extern transitioning runtime ToString(Context, JSAny): String;
 
 @export
 transitioning macro ToStringImpl(context: Context, o: JSAny): String {
-  let result: JSAny = o;
-  while (true) {
-    typeswitch (result) {
-      case (num: Number): {
-        return NumberToString(num);
-      }
-      case (str: String): {
-        return str;
-      }
-      case (oddball: Oddball): {
-        return oddball.to_string;
-      }
-      case (receiver: JSReceiver): {
-        result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
-        continue;
-      }
-      case (Symbol): {
-        ThrowTypeError(MessageTemplate::kSymbolToString);
-      }
-      case (JSAny): {
-        return runtime::ToString(context, result);
+  try {
+    let result: JSAny = o;
+    while (true) {
+      typeswitch (result) {
+        case (num: Number): {
+          return NumberToString(num);
+        }
+        case (str: String): {
+          return str;
+        }
+        case (oddball: Oddball): {
+          return oddball.to_string;
+        }
+        case (object: JSObject): {
+          HasInterestingProperty(context, object, kToStringString)
+              otherwise IfNonInterestingMethod;
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(object);
+          continue;
+        }
+        case (receiver: JSReceiver): {
+          result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
+          continue;
+        }
+        case (Symbol): {
+          ThrowTypeError(MessageTemplate::kSymbolToString);
+        }
+        case (JSAny): {
+          return runtime::ToString(context, result);
+        }
       }
     }
+  } label IfNonInterestingMethod {
+    return kObjectToString;
   }
   unreachable;
 }
