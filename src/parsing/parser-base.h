@@ -939,6 +939,29 @@ class ParserBase {
     return false;
   }
 
+  bool CheckContextualKeyword(Token::Value token) {
+    Token::Value next = scanner()->peek();
+    if (next == token) {
+      Consume(next);
+      if (V8_UNLIKELY(scanner()->literal_contains_escapes())) {
+        impl()->ReportUnexpectedToken(Token::ESCAPED_KEYWORD);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  void ExpectContextualKeyword(Token::Value token) {
+    DCHECK(base::IsInRange(token, Token::IDENTIFIER, Token::ASYNC));
+    Token::Value next = Next();
+    if (V8_UNLIKELY(next != token)) {
+      ReportUnexpectedToken(next);
+    }
+    if (V8_UNLIKELY(scanner()->literal_contains_escapes())) {
+      impl()->ReportUnexpectedToken(Token::ESCAPED_KEYWORD);
+    }
+  }
+
   void ExpectContextualKeyword(const AstRawString* name,
                                const char* fullname = nullptr, int pos = -1) {
     Expect(Token::IDENTIFIER);
@@ -960,17 +983,14 @@ class ParserBase {
     if (Check(Token::IN)) {
       *visit_mode = ForEachStatement::ENUMERATE;
       return true;
-    } else if (CheckContextualKeyword(ast_value_factory()->of_string())) {
+    } else if (CheckContextualKeyword(Token::OF)) {
       *visit_mode = ForEachStatement::ITERATE;
       return true;
     }
     return false;
   }
 
-  bool PeekInOrOf() {
-    return peek() == Token::IN ||
-           PeekContextualKeyword(ast_value_factory()->of_string());
-  }
+  bool PeekInOrOf() { return peek() == Token::IN || peek() == Token::OF; }
 
   // Checks whether an octal literal was last seen between beg_pos and end_pos.
   // Only called for strict mode strings.
@@ -4517,6 +4537,7 @@ bool ParserBase<Impl>::IsNextLetKeyword() {
     case Token::AWAIT:
     case Token::GET:
     case Token::SET:
+    case Token::OF:
     case Token::ASYNC:
       return true;
     case Token::FUTURE_STRICT_RESERVED_WORD:
@@ -6475,7 +6496,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
     }
   }
 
-  ExpectContextualKeyword(ast_value_factory()->of_string());
+  ExpectContextualKeyword(Token::OF);
 
   const bool kAllowIn = true;
   ExpressionT iterable = impl()->NullExpression();
