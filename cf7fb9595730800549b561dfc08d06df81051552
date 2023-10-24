@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5918e7_8d51fcb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-24T08:43:26Z",
+      "side": 1,
+      "message": "Agreed on your comments. I\u0027d say to land this as-is (both comment and acquire semantics are consistent with other similar spots) and update those separately.",
+      "revId": "cf7fb9595730800549b561dfc08d06df81051552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d389b06_f6b71cb1",
