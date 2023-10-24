@@ -3556,29 +3556,6 @@ Tagged<FixedArrayBase> Heap::LeftTrimFixedArray(Tagged<FixedArrayBase> object,
   return new_object;
 }
 
-void Heap::RightTrimFixedArray(Tagged<FixedArrayBase> object,
-                               int elements_to_trim) {
-  const int len = object->length();
-  DCHECK_LE(elements_to_trim, len);
-  DCHECK_GE(elements_to_trim, 0);
-
-  int bytes_to_trim;
-  if (IsByteArray(object)) {
-    int new_size = ByteArray::SizeFor(len - elements_to_trim);
-    bytes_to_trim = ByteArray::SizeFor(len) - new_size;
-    DCHECK_GE(bytes_to_trim, 0);
-  } else if (IsFixedArray(object)) {
-    CHECK_NE(elements_to_trim, len);
-    bytes_to_trim = elements_to_trim * kTaggedSize;
-  } else {
-    DCHECK(IsFixedDoubleArray(object));
-    CHECK_NE(elements_to_trim, len);
-    bytes_to_trim = elements_to_trim * kDoubleSize;
-  }
-
-  CreateFillerForArray<FixedArrayBase>(object, elements_to_trim, bytes_to_trim);
-}
-
 void Heap::RightTrimWeakFixedArray(Tagged<WeakFixedArray> object,
                                    int elements_to_trim) {
   // This function is safe to use only at the end of the mark compact
@@ -3590,14 +3567,14 @@ void Heap::RightTrimWeakFixedArray(Tagged<WeakFixedArray> object,
 }
 
 template <typename Array>
-void Heap::RightTrimTaggedArray(Tagged<Array> object, int new_capacity,
-                                int old_capacity) {
+void Heap::RightTrimArray(Tagged<Array> object, int new_capacity,
+                          int old_capacity) {
   DCHECK_EQ(old_capacity, object->capacity());
   DCHECK_LT(new_capacity, old_capacity);
   DCHECK_GE(new_capacity, 0);
 
-  static_assert(Array::Shape::kElementSize == kTaggedSize);
-  const int bytes_to_trim = (old_capacity - new_capacity) * kTaggedSize;
+  const int bytes_to_trim =
+      (old_capacity - new_capacity) * Array::Shape::kElementSize;
 
   // TODO(jgruber): This is copied from CreateFillerForArray. Remove that
   // function once all arraylike types have been ported to TaggedArray.
@@ -3647,12 +3624,14 @@ void Heap::RightTrimTaggedArray(Tagged<Array> object, int new_capacity,
   }
 }
 
-template void Heap::RightTrimTaggedArray<FixedArray>(Tagged<FixedArray> object,
-                                                     int new_capacity,
-                                                     int old_capacity);
-template void Heap::RightTrimTaggedArray<ArrayList>(Tagged<ArrayList> object,
-                                                    int new_capacity,
-                                                    int old_capacity);
+#define SPECIALIZE_RIGHT_TRIM_ARRAY(T)                                      \
+  template void Heap::RightTrimArray<T>(Tagged<T> object, int new_capacity, \
+                                        int old_capacity);
+SPECIALIZE_RIGHT_TRIM_ARRAY(FixedArray)
+SPECIALIZE_RIGHT_TRIM_ARRAY(FixedDoubleArray)
+SPECIALIZE_RIGHT_TRIM_ARRAY(ByteArray)
+SPECIALIZE_RIGHT_TRIM_ARRAY(ArrayList)
+#undef SPECIALIZE_RIGHT_TRIM_ARRAY
 
 template <typename T>
 void Heap::CreateFillerForArray(Tagged<T> object, int elements_to_trim,

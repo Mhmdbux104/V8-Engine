@@ -442,7 +442,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> NormalizeSmiIndex(TNode<Smi> smi_index);
 
   TNode<Smi> TaggedToSmi(TNode<Object> value, Label* fail) {
-    GotoIf(TaggedIsNotSmi(value), fail);
+    GotoIf(TaggedIsNotSmi(TNode<MaybeObject>::UncheckedCast(value)), fail);
     return UncheckedCast<Smi>(value);
   }
 
