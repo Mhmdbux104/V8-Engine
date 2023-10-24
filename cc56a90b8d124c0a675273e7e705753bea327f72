@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f98a5d8_85ab9a9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-24T09:55:31Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "cc56a90b8d124c0a675273e7e705753bea327f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7401420_b982f015",
+        "filename": "src/wasm/wasm-builtin-list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-24T09:55:31Z",
+      "side": 1,
+      "message": "This is what\u0027s making the non-intl bots red. You can look at the definition of `IF_TSAN` in `macros.h` and add a similar `IF_INTL`, and then use that here.",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "cc56a90b8d124c0a675273e7e705753bea327f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
