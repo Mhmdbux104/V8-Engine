@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "ef668afde79bb39e4fe369812a90365469296e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7162b8e_ab9e44f1",
+        "filename": "test/mjsunit/get-current-frame-optimization-status-02.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-24T12:05:40Z",
+      "side": 1,
+      "message": "there would be, if we had `%GetCurrentFrameFunction()`",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "ef668afde79bb39e4fe369812a90365469296e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
