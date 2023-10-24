@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c13ad2c_96038dd6",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4018,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-24T20:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c37c596f_9cfe7c79",
+      "revId": "86700f8a6a50c71e821090ea64c2674d6d3745ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a44dc3_7ba578dc",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-19T21:52:44Z",
       "side": 1,
       "message": "Don\u0027t think this should be throwing, since the following is legal JS today and should continue to work:\n\n```\nvar using \u003d [];\nusing[0];\n```",
+      "revId": "86700f8a6a50c71e821090ea64c2674d6d3745ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e89b92_82245106",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4068,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-24T20:10:06Z",
+      "side": 1,
+      "message": "I added an extra check for the bracket before parsing `using` token.",
+      "parentUuid": "b8a44dc3_7ba578dc",
       "revId": "86700f8a6a50c71e821090ea64c2674d6d3745ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
