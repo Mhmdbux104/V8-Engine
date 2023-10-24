@@ -16,6 +16,23 @@
       "message": "@Marja: PTAL at src/d8/d8-test.cc\n\nThanks",
       "revId": "f7859fc9d03e67f00b43707b832d757d1b2270e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d503dc_28293fe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-10-24T11:53:33Z",
+      "side": 1,
+      "message": "d8 lgtm",
+      "revId": "f7859fc9d03e67f00b43707b832d757d1b2270e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
