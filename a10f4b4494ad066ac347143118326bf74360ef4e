@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a10f4b4494ad066ac347143118326bf74360ef4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62bf709_1b0ed5db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-24T14:09:49Z",
+      "side": 1,
+      "message": "Not sure about this. Won\u0027t it leak memory when we copy parameters and maintain the old copy in the zone?",
+      "revId": "a10f4b4494ad066ac347143118326bf74360ef4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
