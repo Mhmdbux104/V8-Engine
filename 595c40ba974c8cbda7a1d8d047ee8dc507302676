@@ -16,6 +16,23 @@
       "message": "This is the change that made the most difference. PTAL. I am still looking into smaller things like optimizing hash values, but that should not conflict with your work (I guess?).",
       "revId": "595c40ba974c8cbda7a1d8d047ee8dc507302676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5991776e_c0b0c806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-24T15:13:03Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "595c40ba974c8cbda7a1d8d047ee8dc507302676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

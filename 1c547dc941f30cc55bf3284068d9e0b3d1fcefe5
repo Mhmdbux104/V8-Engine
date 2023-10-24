@@ -93,6 +93,30 @@
       },
       "revId": "1c547dc941f30cc55bf3284068d9e0b3d1fcefe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216cc422_21f5785d",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-24T15:13:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b2fd1f5_bbb1e77f",
+      "range": {
+        "startLine": 685,
+        "startChar": 8,
+        "endLine": 685,
+        "endChar": 64
+      },
+      "revId": "1c547dc941f30cc55bf3284068d9e0b3d1fcefe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
