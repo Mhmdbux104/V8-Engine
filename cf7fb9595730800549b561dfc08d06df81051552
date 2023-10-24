@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3723331d_cf098e4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-24T08:25:41Z",
+      "side": 1,
+      "message": "Thanks for looking into this! LGTM",
+      "revId": "cf7fb9595730800549b561dfc08d06df81051552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d389b06_f6b71cb1",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-24T08:25:41Z",
+      "side": 1,
+      "message": "Nit: Left-trimming is now disabled during incremental marking. We should only need it because of right-trimming.",
+      "revId": "cf7fb9595730800549b561dfc08d06df81051552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ea5b90_65e32c22",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-24T08:25:41Z",
+      "side": 1,
+      "message": "I believe we could make this a relaxed load as well and drop the comment above. But if you ask me, we should land this CL as is (and you can assign me the TODO above) to fix the TSAN warnings for now and address this later.",
+      "revId": "cf7fb9595730800549b561dfc08d06df81051552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
