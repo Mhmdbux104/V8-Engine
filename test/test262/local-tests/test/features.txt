@@ -257,3 +257,6 @@ __setter__
 
 IsHTMLDDA
 host-gc-required
+
+## V8 Features
+set-methods
