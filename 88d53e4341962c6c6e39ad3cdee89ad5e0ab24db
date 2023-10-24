@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!\n\nIn Speedometer2.1, 94% of the calls to `Builtin_KeyedStoreIC` will eventually goes to `Builtin_KeyedStoreIC_Megamorphic`. This CL can avoid some checks and function calls. Pinpoint also report a little benefit to React-Redux-TodoMVC\nhttps://pinpoint-dot-chromeperf.appspot.com/job/157a7bf4760000",
       "revId": "88d53e4341962c6c6e39ad3cdee89ad5e0ab24db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addde9cb_02b0b343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-10-24T05:32:11Z",
+      "side": 1,
+      "message": "FYI.",
+      "revId": "88d53e4341962c6c6e39ad3cdee89ad5e0ab24db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
