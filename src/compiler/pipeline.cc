@@ -122,7 +122,6 @@
 #include "src/compiler/int64-lowering.h"
 #include "src/compiler/turboshaft/int64-lowering-phase.h"
 #include "src/compiler/turboshaft/wasm-dead-code-elimination-phase.h"
-#include "src/compiler/turboshaft/wasm-gc-optimize-phase.h"
 #include "src/compiler/turboshaft/wasm-lowering-phase.h"
 #include "src/compiler/turboshaft/wasm-optimize-phase.h"
 #include "src/compiler/wasm-compiler.h"
@@ -3782,15 +3781,6 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
       pipeline.Run<turboshaft::LoopUnrollingPhase>();
     }
 
-    // TODO(mliedtke): This phase could potentially be skipped for non-wasm-gc
-    // functions.
-    if (v8_flags.wasm_opt) {
-      pipeline.Run<turboshaft::WasmGCOptimizePhase>();
-    }
-
-    // TODO(mliedtke): This phase could be merged with the WasmGCOptimizePhase
-    // if wasm_opt is enabled to improve compile time. Consider potential code
-    // size increase.
     pipeline.Run<turboshaft::WasmLoweringPhase>();
 
     // TODO(14108): Do we need value numbering if wasm_opt is turned off?
