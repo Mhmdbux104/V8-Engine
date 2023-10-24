@@ -16,6 +16,23 @@
       "message": "Thanks, could you take another look, please?",
       "revId": "3b3ec853c828e5525ad77926b18b0c0c6eb4a2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7739c965_1d4d6a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-24T14:00:31Z",
+      "side": 1,
+      "message": "LGTM. You also need src/base/OWNERS approval.",
+      "revId": "3b3ec853c828e5525ad77926b18b0c0c6eb4a2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
