@@ -80,6 +80,30 @@
       },
       "revId": "05d4acb3af2c90835b27aafe9f61a98b09248245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d51903_b87b6624",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-24T17:09:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "154403eb_cac5c13e",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 34
+      },
+      "revId": "05d4acb3af2c90835b27aafe9f61a98b09248245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
