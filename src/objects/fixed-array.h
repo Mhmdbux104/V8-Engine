@@ -39,20 +39,20 @@ class TaggedArrayBase : public HeapObject {
   using Shape = ShapeT;
 
   inline int capacity() const;
-  inline int capacity(AcquireLoadTag) const;
+  inline int capacity(RelaxedLoadTag) const;
   inline void set_capacity(int value);
-  inline void set_capacity(int value, ReleaseStoreTag);
+  inline void set_capacity(int value, RelaxedStoreTag);
 
   // For most arraylike objects, length equals capacity. Provide these
   // convenience accessors:
   template <typename = std::enable_if<Shape::kLengthEqualsCapacity>>
   inline int length() const;
   template <typename = std::enable_if<Shape::kLengthEqualsCapacity>>
-  inline int length(AcquireLoadTag tag) const;
+  inline int length(RelaxedLoadTag tag) const;
   template <typename = std::enable_if<Shape::kLengthEqualsCapacity>>
   inline void set_length(int value);
   template <typename = std::enable_if<Shape::kLengthEqualsCapacity>>
-  inline void set_length(int value, ReleaseStoreTag tag);
+  inline void set_length(int value, RelaxedStoreTag tag);
 
   inline Tagged<ElementT> get(int index) const;
   inline Tagged<ElementT> get(int index, RelaxedLoadTag) const;
@@ -238,9 +238,9 @@ class FixedArrayBase : public HeapObject {
   // TODO(jgruber): Remove these `length` accessors once all subclasses have
   // been ported to use TaggedArrayBase or similar.
   inline int length() const;
-  inline int length(AcquireLoadTag tag) const;
+  inline int length(RelaxedLoadTag tag) const;
   inline void set_length(int value);
-  inline void set_length(int value, ReleaseStoreTag tag);
+  inline void set_length(int value, RelaxedStoreTag tag);
   static constexpr int kLengthOffset = HeapObject::kHeaderSize;
   static constexpr int kHeaderSize = kLengthOffset + kTaggedSize;
   static constexpr int kMaxLength = FixedArray::kMaxCapacity;
@@ -271,9 +271,9 @@ class PrimitiveArrayBase : public HeapObject {
   using Shape = ShapeT;
 
   inline int length() const;
-  inline int length(AcquireLoadTag) const;
+  inline int length(RelaxedLoadTag) const;
   inline void set_length(int value);
-  inline void set_length(int value, ReleaseStoreTag);
+  inline void set_length(int value, RelaxedStoreTag);
 
   inline ElementT get(int index) const;
   inline void set(int index, ElementT value);
@@ -391,7 +391,7 @@ class WeakFixedArray
   // Forward declare the non-atomic (set_)length defined in torque.
   using TorqueGeneratedWeakFixedArray::length;
   using TorqueGeneratedWeakFixedArray::set_length;
-  DECL_RELEASE_ACQUIRE_INT_ACCESSORS(length)
+  DECL_RELAXED_INT_ACCESSORS(length)
 
   // Gives access to raw memory which stores the array's data.
   inline MaybeObjectSlot data_start();
