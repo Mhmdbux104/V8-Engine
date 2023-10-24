@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42eba35c_ce50d5b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-24T00:00:29Z",
+      "side": 1,
+      "message": "Toon and Shu, this Cl is ready for review. Thanks!",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
