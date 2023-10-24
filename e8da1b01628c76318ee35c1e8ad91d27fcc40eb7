@@ -56,6 +56,30 @@
       },
       "revId": "e8da1b01628c76318ee35c1e8ad91d27fcc40eb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9a4a45_63845456",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-24T10:29:36Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "e9158153_b4623762",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "e8da1b01628c76318ee35c1e8ad91d27fcc40eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
