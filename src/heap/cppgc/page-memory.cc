@@ -36,21 +36,19 @@ V8_WARN_UNUSED_RESULT bool TryUnprotect(PageAllocator& allocator,
                                   PageAllocator::Permission::kReadWrite);
 }
 
-V8_WARN_UNUSED_RESULT bool TryProtect(PageAllocator& allocator,
+V8_WARN_UNUSED_RESULT bool TryDiscard(PageAllocator& allocator,
                                       const PageMemory& page_memory) {
   if (SupportsCommittingGuardPages(allocator)) {
     // Swap the same region, providing the OS with a chance for fast lookup and
     // change.
-    return allocator.SetPermissions(page_memory.writeable_region().base(),
-                                    page_memory.writeable_region().size(),
-                                    PageAllocator::Permission::kNoAccess);
+    return allocator.DiscardSystemPages(page_memory.writeable_region().base(),
+                                        page_memory.writeable_region().size());
   }
   // See Unprotect().
   CHECK_EQ(0u,
            page_memory.overall_region().size() % allocator.CommitPageSize());
-  return allocator.SetPermissions(page_memory.overall_region().base(),
-                                  page_memory.overall_region().size(),
-                                  PageAllocator::Permission::kNoAccess);
+  return allocator.DiscardSystemPages(page_memory.overall_region().base(),
+                                      page_memory.overall_region().size());
 }
 
 v8::base::Optional<MemoryRegion> ReserveMemoryRegion(PageAllocator& allocator,
@@ -148,7 +146,7 @@ void NormalPageMemoryPool::Add(PageMemoryRegion* pmr) {
     primary_pool_.push_back(pmr);
   } else {
     // Otherwise, add to the backup pool.
-    CHECK(TryProtect(page_allocator_, pmr->GetPageMemory()));
+    CHECK(TryDiscard(page_allocator_, pmr->GetPageMemory()));
     backup_pool_.push_back(pmr);
   }
 }
@@ -172,7 +170,6 @@ PageMemoryRegion* NormalPageMemoryPool::Take() {
     auto* result = backup_pool_.back();
     DCHECK_NOT_NULL(result);
     backup_pool_.pop_back();
-    CHECK(TryUnprotect(page_allocator_, result->GetPageMemory()));
     return result;
   }
   return nullptr;
@@ -184,7 +181,6 @@ void NormalPageMemoryPool::RefillPrimaryPoolFromBackupPool() {
     auto* pmr = backup_pool_.back();
     DCHECK_NOT_NULL(pmr);
     backup_pool_.pop_back();
-    CHECK(TryUnprotect(page_allocator_, pmr->GetPageMemory()));
 #if DEBUG
     CheckMemoryIsZero(pmr->GetPageMemory().writeable_region().base(),
                       pmr->GetPageMemory().writeable_region().size());
@@ -212,7 +208,7 @@ void NormalPageMemoryPool::ReconfigureCapacityAndRefillThePool(
     auto* pmr = primary_pool_.back();
     DCHECK_NOT_NULL(pmr);
     primary_pool_.pop_back();
-    CHECK(TryProtect(page_allocator_, pmr->GetPageMemory()));
+    CHECK(TryDiscard(page_allocator_, pmr->GetPageMemory()));
     backup_pool_.push_back(pmr);
   }
 }
