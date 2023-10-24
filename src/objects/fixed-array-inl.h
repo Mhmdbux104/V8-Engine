@@ -34,8 +34,8 @@ int TaggedArrayBase<D, S>::capacity() const {
 }
 
 template <class D, class S>
-int TaggedArrayBase<D, S>::capacity(AcquireLoadTag tag) const {
-  return Smi::ToInt(TaggedField<Smi, D::kCapacityOffset>::Acquire_Load(*this));
+int TaggedArrayBase<D, S>::capacity(RelaxedLoadTag tag) const {
+  return Smi::ToInt(TaggedField<Smi, D::kCapacityOffset>::Relaxed_Load(*this));
 }
 
 template <class D, class S>
@@ -44,8 +44,8 @@ void TaggedArrayBase<D, S>::set_capacity(int value) {
 }
 
 template <class D, class S>
-void TaggedArrayBase<D, S>::set_capacity(int value, ReleaseStoreTag tag) {
-  TaggedField<Smi, D::kCapacityOffset>::Release_Store(*this,
+void TaggedArrayBase<D, S>::set_capacity(int value, RelaxedStoreTag tag) {
+  TaggedField<Smi, D::kCapacityOffset>::Relaxed_Store(*this,
                                                       Smi::FromInt(value));
 }
 
@@ -57,7 +57,7 @@ int TaggedArrayBase<D, S>::length() const {
 
 template <class D, class S>
 template <typename>
-int TaggedArrayBase<D, S>::length(AcquireLoadTag tag) const {
+int TaggedArrayBase<D, S>::length(RelaxedLoadTag tag) const {
   return capacity(tag);
 }
 
@@ -69,7 +69,7 @@ void TaggedArrayBase<D, S>::set_length(int value) {
 
 template <class D, class S>
 template <typename>
-void TaggedArrayBase<D, S>::set_length(int value, ReleaseStoreTag tag) {
+void TaggedArrayBase<D, S>::set_length(int value, RelaxedStoreTag tag) {
   set_capacity(value, tag);
 }
 
@@ -252,12 +252,10 @@ void TaggedArrayBase<D, S>::RightTrim(Isolate* isolate, int new_capacity) {
                                         old_capacity);
 }
 
-// Due to left- and right-trimming, concurrent visitors need to read the
-// capacity with acquire semantics.
-// TODO(ulan): Acquire should not be needed anymore.
+// Due to right-trimming, concurrent visitors must read the length atomically.
 template <class D, class S>
 int TaggedArrayBase<D, S>::AllocatedSize() const {
-  return SizeFor(capacity(kAcquireLoad));
+  return SizeFor(capacity(kRelaxedLoad));
 }
 
 template <class D, class S>
@@ -336,9 +334,9 @@ int FixedArrayBase::length() const {
       TaggedField<Smi, TaggedArrayShape::kCapacityOffset>::load(*this));
 }
 
-int FixedArrayBase::length(AcquireLoadTag tag) const {
+int FixedArrayBase::length(RelaxedLoadTag tag) const {
   return Smi::ToInt(
-      TaggedField<Smi, TaggedArrayShape::kCapacityOffset>::Acquire_Load(*this));
+      TaggedField<Smi, TaggedArrayShape::kCapacityOffset>::Relaxed_Load(*this));
 }
 
 void FixedArrayBase::set_length(int value) {
@@ -346,8 +344,8 @@ void FixedArrayBase::set_length(int value) {
       *this, Smi::FromInt(value));
 }
 
-void FixedArrayBase::set_length(int value, ReleaseStoreTag tag) {
-  TaggedField<Smi, TaggedArrayShape::kCapacityOffset>::Release_Store(
+void FixedArrayBase::set_length(int value, RelaxedStoreTag tag) {
+  TaggedField<Smi, TaggedArrayShape::kCapacityOffset>::Relaxed_Store(
       *this, Smi::FromInt(value));
 }
 
@@ -379,7 +377,7 @@ OBJECT_CONSTRUCTORS_IMPL(ArrayList, ArrayList::Super)
 
 NEVER_READ_ONLY_SPACE_IMPL(WeakArrayList)
 
-RELEASE_ACQUIRE_SMI_ACCESSORS(WeakFixedArray, length, kLengthOffset)
+RELAXED_SMI_ACCESSORS(WeakFixedArray, length, kLengthOffset)
 
 bool FixedArray::is_the_hole(Isolate* isolate, int index) {
   return IsTheHole(get(index), isolate);
@@ -422,11 +420,9 @@ Handle<FixedArray> FixedArray::Resize(Isolate* isolate, Handle<FixedArray> xs,
   return ys;
 }
 
-// Due to left- and right-trimming, concurrent visitors need to read the length
-// with acquire semantics.
-// TODO(ulan): Acquire should not be needed anymore.
+// Due to right-trimming, concurrent visitors must read the length atomically.
 inline int WeakFixedArray::AllocatedSize() const {
-  return SizeFor(length(kAcquireLoad));
+  return SizeFor(length(kRelaxedLoad));
 }
 inline int WeakArrayList::AllocatedSize() const { return SizeFor(capacity()); }
 
@@ -548,8 +544,8 @@ int PrimitiveArrayBase<D, S>::length() const {
 }
 
 template <class D, class S>
-int PrimitiveArrayBase<D, S>::length(AcquireLoadTag tag) const {
-  return Smi::ToInt(TaggedField<Smi, D::kLengthOffset>::Acquire_Load(*this));
+int PrimitiveArrayBase<D, S>::length(RelaxedLoadTag tag) const {
+  return Smi::ToInt(TaggedField<Smi, D::kLengthOffset>::Relaxed_Load(*this));
 }
 
 template <class D, class S>
@@ -558,8 +554,8 @@ void PrimitiveArrayBase<D, S>::set_length(int value) {
 }
 
 template <class D, class S>
-void PrimitiveArrayBase<D, S>::set_length(int value, ReleaseStoreTag tag) {
-  TaggedField<Smi, D::kLengthOffset>::Release_Store(*this, Smi::FromInt(value));
+void PrimitiveArrayBase<D, S>::set_length(int value, RelaxedStoreTag tag) {
+  TaggedField<Smi, D::kLengthOffset>::Relaxed_Store(*this, Smi::FromInt(value));
 }
 
 template <class D, class S>
@@ -579,12 +575,10 @@ void PrimitiveArrayBase<D, S>::set(int index, typename S::ElementT value) {
   WriteField<typename S::ElementT>(OffsetOfElementAt(index), value);
 }
 
-// Due to left- and right-trimming, concurrent visitors need to read the length
-// with acquire semantics.
-// TODO(ulan): Acquire should not be needed anymore.
+// Due to right-trimming, concurrent visitors must read the length atomically.
 template <class D, class S>
 int PrimitiveArrayBase<D, S>::AllocatedSize() const {
-  return SizeFor(length(kAcquireLoad));
+  return SizeFor(length(kRelaxedLoad));
 }
 
 template <class D, class S>

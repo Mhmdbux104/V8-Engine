@@ -3639,9 +3639,8 @@ void Heap::RightTrimTaggedArray(Tagged<Array> object, int new_capacity,
   }
 
   // Initialize header of the trimmed array. We are storing the new capacity
-  // using release store after creating a filler for the left-over space to
-  // avoid races with the sweeper thread.
-  object->set_capacity(new_capacity, kReleaseStore);
+  // using a relaxed store to avoid races with the sweeper thread.
+  object->set_capacity(new_capacity, kRelaxedStore);
 
   // Notify the heap object allocation tracker of change in object layout. The
   // array may not be moved during GC, and size has to be adjusted nevertheless.
@@ -3706,9 +3705,8 @@ void Heap::CreateFillerForArray(Tagged<T> object, int elements_to_trim,
   }
 
   // Initialize header of the trimmed array. We are storing the new length
-  // using release store after creating a filler for the left-over space to
-  // avoid races with the sweeper thread.
-  object->set_length(object->length() - elements_to_trim, kReleaseStore);
+  // using a relaxed store to avoid races with the sweeper thread.
+  object->set_length(object->length() - elements_to_trim, kRelaxedStore);
 
   // Notify the heap object allocation tracker of change in object layout. The
   // array may not be moved during GC, and size has to be adjusted nevertheless.
