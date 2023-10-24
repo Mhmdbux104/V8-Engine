@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697657a3_27e13471",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-24T14:42:48Z",
+      "side": 1,
+      "message": "I thought this should be the same as https://chromium-review.googlesource.com/c/v8/v8/+/4640005 but it doesn\u0027t seem to be the case any more. I am pretty sure it used to work exactly like that (without `/c/v8/v8/xxx`) but right now it returns 404...",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "b19b6fc8109ba9b27fc1df308d38e4c02a7e5efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
