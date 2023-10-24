@@ -33,6 +33,24 @@
       "message": "Not sure about this. Won\u0027t it leak memory when we copy parameters and maintain the old copy in the zone?",
       "revId": "a10f4b4494ad066ac347143118326bf74360ef4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1e4e38_8f101c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-24T14:23:12Z",
+      "side": 1,
+      "message": "Ah, right, I assumed that this is a temporary zone that only lives during decoding, but it\u0027s actually the signature zone stored in the module.\nI put the parameters in a SmallVector now, which still avoids dynamic allocations for the majority of cases, and we can still decode the return types into the final destination directly.\n\nPTAL.",
+      "parentUuid": "a62bf709_1b0ed5db",
+      "revId": "a10f4b4494ad066ac347143118326bf74360ef4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
