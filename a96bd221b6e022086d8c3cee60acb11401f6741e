@@ -16,6 +16,69 @@
       "message": "PTAL! :)\n(no rush though)",
       "revId": "a96bd221b6e022086d8c3cee60acb11401f6741e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b12d850_28b9521e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-25T07:46:13Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "a96bd221b6e022086d8c3cee60acb11401f6741e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3831186_deb21dce",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-25T07:46:13Z",
+      "side": 1,
+      "message": "nit: Could change this to `V\u003cSmi\u003e` while we are at it.",
+      "range": {
+        "startLine": 1383,
+        "startChar": 4,
+        "endLine": 1383,
+        "endChar": 10
+      },
+      "revId": "a96bd221b6e022086d8c3cee60acb11401f6741e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675910e4_4c1f547c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-10-25T07:46:13Z",
+      "side": 1,
+      "message": "nit: I\u0027m slightly concerned that putting tagged values into `IsIntegral` might lead to problems or confusion...",
+      "range": {
+        "startLine": 2340,
+        "startChar": 7,
+        "endLine": 2340,
+        "endChar": 17
+      },
+      "revId": "a96bd221b6e022086d8c3cee60acb11401f6741e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
