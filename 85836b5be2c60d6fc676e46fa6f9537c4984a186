@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8389f7e_12da506b",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-25T15:13:07Z",
+      "side": 1,
+      "message": "This is not needed if the `WasmGCTypeReducer` is run. However, at least right now we have the `v8_flags.wasm_opt` to turn it off (and didn\u0027t decide yet whether to remove it).",
+      "revId": "85836b5be2c60d6fc676e46fa6f9537c4984a186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50a5a2d_6cac9179",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-25T15:13:07Z",
+      "side": 1,
+      "message": "DoubleToString should mean that we have to check the return type here (and 12 lines below), right?",
+      "range": {
+        "startLine": 1443,
+        "startChar": 12,
+        "endLine": 1443,
+        "endChar": 19
+      },
+      "revId": "85836b5be2c60d6fc676e46fa6f9537c4984a186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
