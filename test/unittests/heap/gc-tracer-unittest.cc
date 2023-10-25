@@ -572,13 +572,13 @@ TEST_F(GCTracerTest, RecordMarkCompactHistograms) {
       base::TimeDelta::FromMilliseconds(7);
   tracer->RecordGCPhasesHistograms(
       GCTracer::RecordGCPhasesInfo::Mode::Finalize);
-  EXPECT_EQ(1, GcHistogram::Get("V8.GCFinalizeMC.Clear")->Total());
-  EXPECT_EQ(2, GcHistogram::Get("V8.GCFinalizeMC.Epilogue")->Total());
-  EXPECT_EQ(3, GcHistogram::Get("V8.GCFinalizeMC.Evacuate")->Total());
-  EXPECT_EQ(4, GcHistogram::Get("V8.GCFinalizeMC.Finish")->Total());
-  EXPECT_EQ(5, GcHistogram::Get("V8.GCFinalizeMC.Mark")->Total());
-  EXPECT_EQ(6, GcHistogram::Get("V8.GCFinalizeMC.Prologue")->Total());
-  EXPECT_EQ(7, GcHistogram::Get("V8.GCFinalizeMC.Sweep")->Total());
+  EXPECT_EQ(1, GcHistogram::Get("V8.GC_FinalizeMC.Clear")->Total());
+  EXPECT_EQ(2, GcHistogram::Get("V8.GC_FinalizeMC.Epilogue")->Total());
+  EXPECT_EQ(3, GcHistogram::Get("V8.GC_FinalizeMC.Evacuate")->Total());
+  EXPECT_EQ(4, GcHistogram::Get("V8.GC_FinalizeMC.Finish")->Total());
+  EXPECT_EQ(5, GcHistogram::Get("V8.GC_FinalizeMC.Mark")->Total());
+  EXPECT_EQ(6, GcHistogram::Get("V8.GC_FinalizeMC.Prologue")->Total());
+  EXPECT_EQ(7, GcHistogram::Get("V8.GC_FinalizeMC.Sweep")->Total());
   GcHistogram::CleanUp();
 }
 
@@ -594,8 +594,8 @@ TEST_F(GCTracerTest, RecordScavengerHistograms) {
       base::TimeDelta::FromMilliseconds(2);
   tracer->RecordGCPhasesHistograms(
       GCTracer::RecordGCPhasesInfo::Mode::Scavenger);
-  EXPECT_EQ(1, GcHistogram::Get("V8.GCScavenger.ScavengeRoots")->Total());
-  EXPECT_EQ(2, GcHistogram::Get("V8.GCScavenger.ScavengeMain")->Total());
+  EXPECT_EQ(1, GcHistogram::Get("V8.GC_Scavenger.ScavengeRoots")->Total());
+  EXPECT_EQ(2, GcHistogram::Get("V8.GC_Scavenger.ScavengeMain")->Total());
   GcHistogram::CleanUp();
 }
 
