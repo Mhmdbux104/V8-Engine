@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b5ad39_52298340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-25T13:04:16Z",
+      "side": 1,
+      "message": "ptal.\n\nI can\u0027t reproduce the runtime call stats regression locally so I can\u0027t be certain that this fixes everything. We\u0027ll need to land it and check the graphs.",
+      "revId": "a3b39bf1dcf134b8af48b8fa07b0d13b99ff5678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
