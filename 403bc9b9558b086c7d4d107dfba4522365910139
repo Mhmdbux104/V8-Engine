@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7091bd_ed93a9d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-25T06:57:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "403bc9b9558b086c7d4d107dfba4522365910139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44766878_aaec433b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3112,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-25T06:57:06Z",
+      "side": 1,
+      "message": "Should we do the same for the wasm pipeline?",
+      "range": {
+        "startLine": 3112,
+        "startChar": 12,
+        "endLine": 3112,
+        "endChar": 30
+      },
+      "revId": "403bc9b9558b086c7d4d107dfba4522365910139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
