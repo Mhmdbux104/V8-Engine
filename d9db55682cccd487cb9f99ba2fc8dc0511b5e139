@@ -16,6 +16,24 @@
       "message": "This error checking doesn\u0027t seem right to me, I would\u0027ve expected the following to match what the current `CheckContextualKeyword` does.\n\n```\nif (next \u003d\u003d token \u0026\u0026 !scanner()-\u003enext_literal_contains_escapes()) {\n  Consume(next);\n  return true;\n}\nreturn false;\n```",
       "revId": "d9db55682cccd487cb9f99ba2fc8dc0511b5e139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72472d9_419d6114",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-25T17:36:10Z",
+      "side": 1,
+      "message": "I think it does. In current `CheckContextualKeyword`, `PeekContextualKeyword` is called which checks the string value of the token and escape characters. In the new `CheckContextualKeyword` I used `peek()` and checked for escape characters. Does that make sense? If no, I would overload `PeekContextualKeyword` as well to get the token instead of string value.",
+      "parentUuid": "2c39c877_8d746a40",
+      "revId": "d9db55682cccd487cb9f99ba2fc8dc0511b5e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
