@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb52bac_7973ad1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-25T10:54:44Z",
+      "side": 1,
+      "message": "Thanks for the review!\n+Philip for src/debug",
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14aef25_08d6a888",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff50039_724e3b64",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-25T10:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f14aef25_08d6a888",
+      "range": {
+        "startLine": 39,
+        "startChar": 71,
+        "endLine": 40,
+        "endChar": 72
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "968ab020_9431bf56",
@@ -71,6 +112,30 @@
       "writtenOn": "2023-10-23T07:25:41Z",
       "side": 1,
       "message": "Should we not also decode kNoExnRefCode?",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 21
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e0b382e_153d0017",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-25T10:54:44Z",
+      "side": 1,
+      "message": "The reason I didn\u0027t add this yet is simply that the code for it hasn\u0027t been chosen yet. noexn ref is only mentioned briefly here:\nhttps://github.com/WebAssembly/exception-handling/issues/282\n\nWould it be ok if I add this later? (Same below). I could also easily add it with some placeholder value if you think that would be better.",
+      "parentUuid": "968ab020_9431bf56",
       "range": {
         "startLine": 324,
         "startChar": 4,
@@ -163,6 +228,30 @@
       "writtenOn": "2023-10-23T07:25:41Z",
       "side": 1,
       "message": "I think this should mirror what kExtern is doing.",
+      "range": {
+        "startLine": 2549,
+        "startChar": 4,
+        "endLine": 2550,
+        "endChar": 19
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1294ed41_66582623",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-25T10:54:44Z",
+      "side": 1,
+      "message": "Done.\nActually the spec does not say anything about the JS API yet, so we could also leave this as `UNIMPLEMENTED()` for now, but that sounds like a reasonable guess and we can always change it later.",
+      "parentUuid": "32e6b9aa_603a751b",
       "range": {
         "startLine": 2549,
         "startChar": 4,
