@@ -146,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d693b0_eeb0186f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-25T12:14:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e0b382e_153d0017",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 21
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24e80054_4ac02aff",
@@ -159,6 +183,30 @@
       "writtenOn": "2023-10-23T07:25:41Z",
       "side": 1,
       "message": "Are we missing kNoExn here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dec1cc6_1a3866ee",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-25T12:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e80054_4ac02aff",
       "range": {
         "startLine": 95,
         "startChar": 5,
@@ -192,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ff567e_86017b71",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-25T12:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14dce12c_18c044e4",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3846079_524a683e",
@@ -205,6 +277,30 @@
       "writtenOn": "2023-10-23T07:25:41Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 578,
+        "startChar": 10,
+        "endLine": 579,
+        "endChar": 31
+      },
+      "revId": "3ab1d291299e2b8290a806f74b17c8e04faf2eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d54c0bf_d18db84e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-25T12:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3846079_524a683e",
       "range": {
         "startLine": 578,
         "startChar": 10,
