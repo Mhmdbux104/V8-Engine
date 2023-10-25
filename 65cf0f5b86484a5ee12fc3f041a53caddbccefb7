@@ -39,6 +39,30 @@
       },
       "revId": "65cf0f5b86484a5ee12fc3f041a53caddbccefb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf57a7b1_cf2dc920",
+        "filename": "test/mjsunit/continuation-preserved-embedder-data.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-25T17:19:41Z",
+      "side": 1,
+      "message": "If I\u0027m understanding correctly, `InterpreterIntrinsics` enables exposing builtins as intrinsics. Would it be better to take that route, or should I just go C++? And by C++ you mean custom d8 functions for that and not the extras binding thing I was doing before?",
+      "parentUuid": "ddf15b25_6bfe1528",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "65cf0f5b86484a5ee12fc3f041a53caddbccefb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
