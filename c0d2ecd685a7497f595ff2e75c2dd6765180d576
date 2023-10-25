@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6eab01_fb89750e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-25T14:50:02Z",
+      "side": 1,
+      "message": "PTAL.\nFor reference, the new EH proposal can be found here:\nhttps://github.com/WebAssembly/exception-handling/tree/exnref-1b",
+      "revId": "c0d2ecd685a7497f595ff2e75c2dd6765180d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
