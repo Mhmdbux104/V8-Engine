@@ -10115,7 +10115,7 @@ void Isolate::LowMemoryNotification() {
   {
     i::NestedTimedHistogramScope idle_notification_scope(
         i_isolate->counters()->gc_low_memory_notification());
-    TRACE_EVENT0("v8", "V8.GCLowMemoryNotification");
+    TRACE_EVENT0("v8", "V8.GC_LowMemoryNotification");
 #ifdef DEBUG
     // This method might be called on a thread that's not bound to any Isolate
     // and thus pointer compression schemes might have cage base value unset.

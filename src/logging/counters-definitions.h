@@ -15,21 +15,22 @@ namespace internal {
 #define HISTOGRAM_RANGE_LIST(HR)                                               \
   HR(code_cache_reject_reason, V8.CodeCacheRejectReason, 1, 9, 9)              \
   HR(errors_thrown_per_context, V8.ErrorsThrownPerContext, 0, 200, 20)         \
-  HR(incremental_marking_reason, V8.GCIncrementalMarkingReason, 0,             \
+  HR(incremental_marking_reason, V8.GC_IncrementalMarkingReason, 0,            \
      kGarbageCollectionReasonMaxValue, kGarbageCollectionReasonMaxValue + 1)   \
-  HR(incremental_marking_sum, V8.GCIncrementalMarkingSum, 0, 10000, 101)       \
-  HR(mark_compact_reason, V8.GCMarkCompactReason, 0,                           \
+  HR(incremental_marking_sum, V8.GC_IncrementalMarkingSum, 0, 10000, 101)      \
+  HR(mark_compact_reason, V8.GC_MarkCompactReason, 0,                          \
      kGarbageCollectionReasonMaxValue, kGarbageCollectionReasonMaxValue + 1)   \
-  HR(gc_finalize_clear, V8.GCFinalizeMC.Clear, 0, 10000, 101)                  \
-  HR(gc_finalize_epilogue, V8.GCFinalizeMC.Epilogue, 0, 10000, 101)            \
-  HR(gc_finalize_evacuate, V8.GCFinalizeMC.Evacuate, 0, 10000, 101)            \
-  HR(gc_finalize_finish, V8.GCFinalizeMC.Finish, 0, 10000, 101)                \
-  HR(gc_finalize_mark, V8.GCFinalizeMC.Mark, 0, 10000, 101)                    \
-  HR(gc_finalize_prologue, V8.GCFinalizeMC.Prologue, 0, 10000, 101)            \
-  HR(gc_finalize_sweep, V8.GCFinalizeMC.Sweep, 0, 10000, 101)                  \
-  HR(gc_scavenger_scavenge_main, V8.GCScavenger.ScavengeMain, 0, 10000, 101)   \
-  HR(gc_scavenger_scavenge_roots, V8.GCScavenger.ScavengeRoots, 0, 10000, 101) \
-  HR(gc_marking_sum, V8.GCMarkingSum, 0, 10000, 101)                           \
+  HR(gc_finalize_clear, V8.GC_FinalizeMC.Clear, 0, 10000, 101)                 \
+  HR(gc_finalize_epilogue, V8.GC_FinalizeMC.Epilogue, 0, 10000, 101)           \
+  HR(gc_finalize_evacuate, V8.GC_FinalizeMC.Evacuate, 0, 10000, 101)           \
+  HR(gc_finalize_finish, V8.GC_FinalizeMC.Finish, 0, 10000, 101)               \
+  HR(gc_finalize_mark, V8.GC_FinalizeMC.Mark, 0, 10000, 101)                   \
+  HR(gc_finalize_prologue, V8.GC_FinalizeMC.Prologue, 0, 10000, 101)           \
+  HR(gc_finalize_sweep, V8.GC_FinalizeMC.Sweep, 0, 10000, 101)                 \
+  HR(gc_scavenger_scavenge_main, V8.GC_Scavenger.ScavengeMain, 0, 10000, 101)  \
+  HR(gc_scavenger_scavenge_roots, V8.GC_Scavenger.ScavengeRoots, 0, 10000,     \
+     101)                                                                      \
+  HR(gc_marking_sum, V8.GC_MarkingSum, 0, 10000, 101)                          \
   /* Asm/Wasm. */                                                              \
   HR(wasm_functions_per_asm_module, V8.WasmFunctionsPerModule.asm, 1, 1000000, \
      51)                                                                       \
@@ -116,13 +117,13 @@ namespace internal {
 // HT(name, caption, max, unit)
 #define NESTED_TIMED_HISTOGRAM_LIST(HT)                                       \
   /* Garbage collection timers. */                                            \
-  HT(gc_idle_notification, V8.GCIdleNotification, 10000, MILLISECOND)         \
-  HT(gc_incremental_marking, V8.GCIncrementalMarking, 10000, MILLISECOND)     \
-  HT(gc_incremental_marking_start, V8.GCIncrementalMarkingStart, 10000,       \
+  HT(gc_idle_notification, V8.GC_IdleNotification, 10000, MILLISECOND)        \
+  HT(gc_incremental_marking, V8.GC_IncrementalMarking, 10000, MILLISECOND)    \
+  HT(gc_incremental_marking_start, V8.GC_IncrementalMarkingStart, 10000,      \
      MILLISECOND)                                                             \
-  HT(gc_minor_incremental_marking_start, V8.GCMinorIncrementalMarkingStart,   \
+  HT(gc_minor_incremental_marking_start, V8.GC_MinorIncrementalMarkingStart,  \
      10000, MILLISECOND)                                                      \
-  HT(gc_low_memory_notification, V8.GCLowMemoryNotification, 10000,           \
+  HT(gc_low_memory_notification, V8.GC_LowMemoryNotification, 10000,          \
      MILLISECOND)                                                             \
   /* Compilation times. */                                                    \
   HT(collect_source_positions, V8.CollectSourcePositions, 1000000,            \
@@ -346,45 +347,46 @@ namespace internal {
   HM(heap_sample_code_space_committed, V8.MemoryHeapSampleCodeSpaceCommitted) \
   HM(heap_sample_maximum_committed, V8.MemoryHeapSampleMaximumCommitted)
 
-#define STATS_COUNTER_LIST(SC)                                                 \
-  /* Global handle count. */                                                   \
-  SC(global_handles, V8.GlobalHandles)                                         \
-  SC(alive_after_last_gc, V8.AliveAfterLastGC)                                 \
-  SC(compilation_cache_hits, V8.CompilationCacheHits)                          \
-  SC(compilation_cache_misses, V8.CompilationCacheMisses)                      \
-  /* Number of times the cache contained a reusable Script but not */          \
-  /* the root SharedFunctionInfo. */                                           \
-  SC(compilation_cache_partial_hits, V8.CompilationCachePartialHits)           \
-  SC(objs_since_last_young, V8.ObjsSinceLastYoung)                             \
-  SC(objs_since_last_full, V8.ObjsSinceLastFull)                               \
-  SC(gc_compactor_caused_by_request, V8.GCCompactorCausedByRequest)            \
-  SC(gc_compactor_caused_by_promoted_data, V8.GCCompactorCausedByPromotedData) \
-  SC(gc_compactor_caused_by_oldspace_exhaustion,                               \
-     V8.GCCompactorCausedByOldspaceExhaustion)                                 \
-  SC(enum_cache_hits, V8.EnumCacheHits)                                        \
-  SC(enum_cache_misses, V8.EnumCacheMisses)                                    \
-  SC(maps_created, V8.MapsCreated)                                             \
-  SC(megamorphic_stub_cache_updates, V8.MegamorphicStubCacheUpdates)           \
-  SC(regexp_entry_runtime, V8.RegExpEntryRuntime)                              \
-  SC(stack_interrupts, V8.StackInterrupts)                                     \
-  SC(new_space_bytes_available, V8.MemoryNewSpaceBytesAvailable)               \
-  SC(new_space_bytes_committed, V8.MemoryNewSpaceBytesCommitted)               \
-  SC(new_space_bytes_used, V8.MemoryNewSpaceBytesUsed)                         \
-  SC(old_space_bytes_available, V8.MemoryOldSpaceBytesAvailable)               \
-  SC(old_space_bytes_committed, V8.MemoryOldSpaceBytesCommitted)               \
-  SC(old_space_bytes_used, V8.MemoryOldSpaceBytesUsed)                         \
-  SC(code_space_bytes_available, V8.MemoryCodeSpaceBytesAvailable)             \
-  SC(code_space_bytes_committed, V8.MemoryCodeSpaceBytesCommitted)             \
-  SC(code_space_bytes_used, V8.MemoryCodeSpaceBytesUsed)                       \
-  SC(map_space_bytes_available, V8.MemoryMapSpaceBytesAvailable)               \
-  SC(map_space_bytes_committed, V8.MemoryMapSpaceBytesCommitted)               \
-  SC(map_space_bytes_used, V8.MemoryMapSpaceBytesUsed)                         \
-  SC(lo_space_bytes_available, V8.MemoryLoSpaceBytesAvailable)                 \
-  SC(lo_space_bytes_committed, V8.MemoryLoSpaceBytesCommitted)                 \
-  SC(lo_space_bytes_used, V8.MemoryLoSpaceBytesUsed)                           \
-  SC(wasm_generated_code_size, V8.WasmGeneratedCodeBytes)                      \
-  SC(wasm_reloc_size, V8.WasmRelocBytes)                                       \
-  SC(wasm_lazily_compiled_functions, V8.WasmLazilyCompiledFunctions)           \
+#define STATS_COUNTER_LIST(SC)                                        \
+  /* Global handle count. */                                          \
+  SC(global_handles, V8.GlobalHandles)                                \
+  SC(alive_after_last_gc, V8.AliveAfterLastGC)                        \
+  SC(compilation_cache_hits, V8.CompilationCacheHits)                 \
+  SC(compilation_cache_misses, V8.CompilationCacheMisses)             \
+  /* Number of times the cache contained a reusable Script but not */ \
+  /* the root SharedFunctionInfo. */                                  \
+  SC(compilation_cache_partial_hits, V8.CompilationCachePartialHits)  \
+  SC(objs_since_last_young, V8.ObjsSinceLastYoung)                    \
+  SC(objs_since_last_full, V8.ObjsSinceLastFull)                      \
+  SC(gc_compactor_caused_by_request, V8.GC_CompactorCausedByRequest)  \
+  SC(gc_compactor_caused_by_promoted_data,                            \
+     V8.GC_CompactorCausedByPromotedData)                             \
+  SC(gc_compactor_caused_by_oldspace_exhaustion,                      \
+     V8.GC_CompactorCausedByOldspaceExhaustion)                       \
+  SC(enum_cache_hits, V8.EnumCacheHits)                               \
+  SC(enum_cache_misses, V8.EnumCacheMisses)                           \
+  SC(maps_created, V8.MapsCreated)                                    \
+  SC(megamorphic_stub_cache_updates, V8.MegamorphicStubCacheUpdates)  \
+  SC(regexp_entry_runtime, V8.RegExpEntryRuntime)                     \
+  SC(stack_interrupts, V8.StackInterrupts)                            \
+  SC(new_space_bytes_available, V8.MemoryNewSpaceBytesAvailable)      \
+  SC(new_space_bytes_committed, V8.MemoryNewSpaceBytesCommitted)      \
+  SC(new_space_bytes_used, V8.MemoryNewSpaceBytesUsed)                \
+  SC(old_space_bytes_available, V8.MemoryOldSpaceBytesAvailable)      \
+  SC(old_space_bytes_committed, V8.MemoryOldSpaceBytesCommitted)      \
+  SC(old_space_bytes_used, V8.MemoryOldSpaceBytesUsed)                \
+  SC(code_space_bytes_available, V8.MemoryCodeSpaceBytesAvailable)    \
+  SC(code_space_bytes_committed, V8.MemoryCodeSpaceBytesCommitted)    \
+  SC(code_space_bytes_used, V8.MemoryCodeSpaceBytesUsed)              \
+  SC(map_space_bytes_available, V8.MemoryMapSpaceBytesAvailable)      \
+  SC(map_space_bytes_committed, V8.MemoryMapSpaceBytesCommitted)      \
+  SC(map_space_bytes_used, V8.MemoryMapSpaceBytesUsed)                \
+  SC(lo_space_bytes_available, V8.MemoryLoSpaceBytesAvailable)        \
+  SC(lo_space_bytes_committed, V8.MemoryLoSpaceBytesCommitted)        \
+  SC(lo_space_bytes_used, V8.MemoryLoSpaceBytesUsed)                  \
+  SC(wasm_generated_code_size, V8.WasmGeneratedCodeBytes)             \
+  SC(wasm_reloc_size, V8.WasmRelocBytes)                              \
+  SC(wasm_lazily_compiled_functions, V8.WasmLazilyCompiledFunctions)  \
   SC(wasm_compiled_export_wrapper, V8.WasmCompiledExportWrappers)
 
 // List of counters that can be incremented from generated code. We need them in

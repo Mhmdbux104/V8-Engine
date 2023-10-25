@@ -306,7 +306,7 @@ Tagged<Object> StackGuard::HandleInterrupts(InterruptLevel level) {
   }
 
   if (TestAndClear(&interrupt_flags, GC_REQUEST)) {
-    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GCHandleGCRequest");
+    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GC_HandleGCRequest");
     isolate_->heap()->HandleGCRequest();
   }
 
@@ -338,7 +338,7 @@ Tagged<Object> StackGuard::HandleInterrupts(InterruptLevel level) {
 
   if (TestAndClear(&interrupt_flags, DEOPT_MARKED_ALLOCATION_SITES)) {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
-                 "V8.GCDeoptMarkedAllocationSites");
+                 "V8.GC_DeoptMarkedAllocationSites");
     isolate_->heap()->DeoptMarkedAllocationSites();
   }
 
