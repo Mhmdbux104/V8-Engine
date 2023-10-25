@@ -897,7 +897,8 @@ class WasmLoweringReducer : public Next {
 
   OpIndex Null(wasm::ValueType type) {
     OpIndex roots = __ LoadRootRegister();
-    RootIndex index = wasm::IsSubtypeOf(type, wasm::kWasmExternRef, module_)
+    RootIndex index = wasm::IsSubtypeOf(type, wasm::kWasmExternRef, module_) ||
+                              type == wasm::kWasmExnRef
                           ? RootIndex::kNullValue
                           : RootIndex::kWasmNull;
     return __ Load(roots, LoadOp::Kind::RawAligned().Immutable(),
