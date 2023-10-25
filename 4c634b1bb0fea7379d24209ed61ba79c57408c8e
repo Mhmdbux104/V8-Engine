@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37cf7dd0_a9de55f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-25T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e676b895_b6732c4a",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "4c634b1bb0fea7379d24209ed61ba79c57408c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3a7b263_ef44a1ad",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-25T14:35:58Z",
       "side": 1,
       "message": "These are also used by catapult: https://source.chromium.org/chromium/chromium/src/+/main:third_party/catapult/tracing/tracing/metrics/v8/utils.html;l\u003d40?q\u003dGCFinalizeMCReduceMemory\u0026ss\u003dchromium\n\nI think all these names are older than RCS so they may be present in more areas.",
+      "range": {
+        "startLine": 143,
+        "startChar": 30,
+        "endLine": 143,
+        "endChar": 42
+      },
+      "revId": "4c634b1bb0fea7379d24209ed61ba79c57408c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be85196_6186c7f6",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-25T18:54:42Z",
+      "side": 1,
+      "message": "Good point. I looked into it and there aren\u0027t too many files that contain these names. I think we can and should rename these scopes, but I\u0027ll do that later in a separate CL.",
+      "parentUuid": "b3a7b263_ef44a1ad",
       "range": {
         "startLine": 143,
         "startChar": 30,
