@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6918254_f1c9869f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2023-10-25T09:51:10Z",
+      "side": 1,
+      "message": "I haven\u0027t given this a try yet, hopefully I\u0027ll get to it today. But I think we should definitely emit a trace event when the trace is started and stopped (Perfetto track event). An async perfetto event would be best here. That would also help us find these events in the trace and help with correlations. WDYT?",
+      "revId": "ebd3ab6ed95a7d869ea8b8d072c726be2ce83438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
