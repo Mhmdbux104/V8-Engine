@@ -534,7 +534,7 @@ void ScavengerCollector::IterateStackAndScavenge(
         scavenger->bytes_copied() + scavenger->bytes_promoted();
   }
   TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
-               "V8.GCScavengerStackScanning", "survived_bytes_before",
+               "V8.GC_ScavengerStackScanning", "survived_bytes_before",
                survived_bytes_before, "survived_bytes_after",
                survived_bytes_after);
   if (v8_flags.trace_gc_verbose && !v8_flags.trace_gc_ignore_scavenger) {

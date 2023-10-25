@@ -1091,6 +1091,11 @@ void Sweeper::EnsurePageIsSwept(Page* page) {
   AllocationSpace space = page->owner_identity();
 
   if (IsValidSweepingSpace(space)) {
+    auto scope_id = GetTracingScope(space, true);
+    TRACE_GC_EPOCH_WITH_FLOW(
+        heap_->tracer(), scope_id, ThreadKind::kMain,
+        GetTraceIdForFlowEvent(scope_id),
+        TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
     if (TryRemoveSweepingPageSafe(space, page)) {
       // Page was successfully removed and can now be swept.
       main_thread_local_sweeper_.ParallelSweepPage(

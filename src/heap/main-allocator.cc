@@ -285,6 +285,8 @@ void MainAllocator::MaybeFreeUnusedLab(LinearAllocationArea lab) {
 bool MainAllocator::EnsureAllocation(int size_in_bytes,
                                      AllocationAlignment alignment,
                                      AllocationOrigin origin) {
+  RCS_SCOPE(heap()->isolate(),
+            RuntimeCallCounterId::kGC_Custom_SlowAllocateRaw);
   return allocator_policy_->EnsureAllocation(size_in_bytes, alignment, origin);
 }
 
@@ -514,8 +516,6 @@ bool PagedSpaceAllocatorPolicy::RefillLabMain(int size_in_bytes,
     return RawRefillLabMain(size_in_bytes, origin);
   } else {
     VMState<GC> state(heap()->isolate());
-    RCS_SCOPE(heap()->isolate(),
-              RuntimeCallCounterId::kGC_Custom_SlowAllocateRaw);
     return RawRefillLabMain(size_in_bytes, origin);
   }
 }
