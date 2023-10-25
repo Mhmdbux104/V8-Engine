@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
-// Flags: --harmony-struct --allow-natives-syntax
+// Flags: --harmony-struct
 
 "use strict";
 
@@ -42,4 +42,47 @@ if (this.Worker) {
   worker2.terminate();
 })();
 
+(function TestTimeout() {
+  let worker1Script = `onmessage = function(msg) {
+        let mutex = msg.mutex;
+        let box = msg.box;
+        Atomics.Mutex.lock(mutex, function() {
+          postMessage("lock aquired");
+          while(!box.timedOut) {
+          }
+        });
+        postMessage("done");
+      };
+      postMessage("started");`;
+  let worker2Script = `onmessage = function(msg) {
+         let mutex = msg.mutex;
+         let box = msg.box;
+         let timedOut = Atomics.Mutex.lock(mutex, function() {
+          return false;
+         } , 1);
+         // when the lock times out, the return value is an empty object.
+         box.timedOut = !!timedOut;
+         postMessage("done");
+        };
+        postMessage("started");`;
+  let worker1 = new Worker(worker1Script, {type: 'string'});
+  let worker2 = new Worker(worker2Script, {type: 'string'});
+
+  assertEquals('started', worker2.getMessage());
+  assertEquals('started', worker1.getMessage());
+
+  let Box = new SharedStructType(['timedOut']);
+  let box = new Box();
+  box.timedOut = false;
+  let mutex = new Atomics.Mutex();
+  let msg = {mutex, box};
+  worker1.postMessage(msg);
+  assertEquals('lock aquired', worker1.getMessage());
+  worker2.postMessage(msg);
+  assertEquals('done', worker2.getMessage());
+  assertEquals('done', worker1.getMessage());
+
+  worker1.terminate();
+  worker2.terminate();
+})();
 }
