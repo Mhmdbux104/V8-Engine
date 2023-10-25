@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f7f3a7_5b37945c",
+        "filename": "src/trap-handler/trap-handler-internal.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2023-10-25T16:59:20Z",
+      "side": 1,
+      "message": "Now unused?",
+      "revId": "f6da5255f64f1077a3235a1869ac3bd0ac78303b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
