@@ -97,10 +97,10 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(
     type_priority_timer_ = nullptr;
     if (!v8_flags.minor_ms) {
       mode_ = Mode::Scavenger;
-      trace_event_name_ = "V8.GCScavenger";
+      trace_event_name_ = "V8.GC_Scavenger";
     } else {
       mode_ = Mode::None;
-      trace_event_name_ = "V8.GCMinorMS";
+      trace_event_name_ = "V8.GC_MinorMS";
     }
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
@@ -122,25 +122,25 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(
                 ? counters->gc_finalize_incremental_memory_reducing_background()
                 : counters
                       ->gc_finalize_incremental_memory_reducing_foreground();
-        trace_event_name_ = "V8.GCFinalizeMCReduceMemory";
+        trace_event_name_ = "V8.GC_FinalizeMCReduceMemory";
       } else if (reason == GarbageCollectionReason::kMeasureMemory) {
         type_timer_ = counters->gc_finalize_incremental_memory_measure();
         type_priority_timer_ =
             in_background
                 ? counters->gc_finalize_incremental_memory_measure_background()
                 : counters->gc_finalize_incremental_memory_measure_foreground();
-        trace_event_name_ = "V8.GCFinalizeMCMeasureMemory";
+        trace_event_name_ = "V8.GC_FinalizeMCMeasureMemory";
       } else {
         type_timer_ = counters->gc_finalize_incremental_regular();
         type_priority_timer_ =
             in_background
                 ? counters->gc_finalize_incremental_regular_background()
                 : counters->gc_finalize_incremental_regular_foreground();
-        trace_event_name_ = "V8.GCFinalizeMC";
+        trace_event_name_ = "V8.GC_FinalizeMC";
         mode_ = Mode::Finalize;
       }
     } else {
-      trace_event_name_ = "V8.GCCompactor";
+      trace_event_name_ = "V8.GC_Compactor";
       if (heap->ShouldReduceMemory()) {
         type_timer_ = counters->gc_finalize_non_incremental_memory_reducing();
         type_priority_timer_ =
@@ -773,7 +773,6 @@ void GCTracer::PrintNVP() const {
           "heap.external.prologue=%.2f "
           "heap.external.epilogue=%.2f "
           "heap.external_weak_global_handles=%.2f "
-          "fast_promote=%.2f "
           "complete.sweep_array_buffers=%.2f "
           "scavenge=%.2f "
           "scavenge.free_remembered_set=%.2f "
@@ -815,7 +814,6 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::HEAP_EXTERNAL_PROLOGUE),
           current_scope(Scope::HEAP_EXTERNAL_EPILOGUE),
           current_scope(Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES),
-          current_scope(Scope::SCAVENGER_FAST_PROMOTE),
           current_scope(Scope::SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS),
           current_scope(Scope::SCAVENGER_SCAVENGE),
           current_scope(Scope::SCAVENGER_FREE_REMEMBERED_SET),
@@ -1418,11 +1416,11 @@ void GCTracer::RecordGCSumCounters() {
 
   // Emit trace event counters.
   TRACE_EVENT_INSTANT2(
-      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GCMarkCompactorSummary",
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GC_MarkCompactorSummary",
       TRACE_EVENT_SCOPE_THREAD, "duration", overall_duration.InMillisecondsF(),
       "background_duration", background_duration.InMillisecondsF());
   TRACE_EVENT_INSTANT2(
-      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GCMarkCompactorMarkingSummary",
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GC_MarkCompactorMarkingSummary",
       TRACE_EVENT_SCOPE_THREAD, "duration", marking_duration.InMillisecondsF(),
       "background_duration", marking_background_duration.InMillisecondsF());
 }
