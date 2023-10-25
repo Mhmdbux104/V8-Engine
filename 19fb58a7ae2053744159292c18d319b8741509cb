@@ -33,6 +33,23 @@
       "message": "ping",
       "revId": "19fb58a7ae2053744159292c18d319b8741509cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5c60ac_1f6c0bfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-25T13:42:17Z",
+      "side": 1,
+      "message": "Sorry! Thanks, LGTM",
+      "revId": "19fb58a7ae2053744159292c18d319b8741509cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
