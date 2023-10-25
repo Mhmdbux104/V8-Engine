@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe3ba89_36e88e5e",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 1,
+      "message": "I fixed the comment now. In builtin-x64.cc and builtin-arm64.cc I added a precise comment that describes the constraints.",
+      "parentUuid": "b1f9c12f_c787598b",
+      "range": {
+        "startLine": 459,
+        "startChar": 38,
+        "endLine": 460,
+        "endChar": 21
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e2433fa_4557964e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c56b05_65a99901",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3583,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2433fa_4557964e",
+      "range": {
+        "startLine": 3583,
+        "startChar": 22,
+        "endLine": 3583,
+        "endChar": 35
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eb65b3f_f2778477",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-17T22:09:54Z",
       "side": 1,
       "message": "How about \"fault_addr_reg\" instead, to be more descriptive?  (\"crash_reg\" doesn\u0027t indicate that this is an address, and \"crash\" is not really appropriate at this point when this was a fault that occurs during correct operation.)",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 19
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c96bd57_f2a5ec1c",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb65b3f_f2778477",
       "range": {
         "startLine": 176,
         "startChar": 10,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "153f1403_f472ff25",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 1,
+      "message": "I pulled this increment out of the trap handler now and put it into the landing pad. There I added a lengthy comment which explains why the +1 is needed.",
+      "parentUuid": "a9512753_aab964ac",
+      "range": {
+        "startLine": 182,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 74
+      },
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6368aba2_ab801232",
@@ -169,6 +265,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4cb737_1bfe165f",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e1bd660a_9ce6ba09",
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "570f4cd0_a3a67f65",
@@ -186,6 +300,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ae05e4_82cfab09",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "570f4cd0_a3a67f65",
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9814bbc6_1945ccd4",
@@ -199,6 +331,24 @@
       "writtenOn": "2023-10-17T22:09:54Z",
       "side": 1,
       "message": "Could you extend the unit tests to cover the new behaviour whereby the fault address (plus 1) is stored in a register?\n\nThat could be done having the test code write the register value to some variable, and then asserting that the variable was set as expected.",
+      "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315b4446_3eba8e51",
+        "filename": "test/unittests/wasm/trap-handler-native-unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 1,
+      "message": "I pulled this behavior now out of the trap handler and into the landing pad itself.\n\nInitially I put the (plus 1) into the trap handler so that it does not have to be done in generated code, but conceptionally it does not fit there, and as I saw in the reviews it caused confusion.",
+      "parentUuid": "9814bbc6_1945ccd4",
       "revId": "569c4769cabf0dab34bc5e80975f79b9cc53e1dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

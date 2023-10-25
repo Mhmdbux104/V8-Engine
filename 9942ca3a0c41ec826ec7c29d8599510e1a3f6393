@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e33ef6_eaad7fe8",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4a838f51_299259bf",
+      "revId": "9942ca3a0c41ec826ec7c29d8599510e1a3f6393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6a5befe_dd0917db",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-10-17T22:09:54Z",
       "side": 0,
       "message": "Nit: unwanted whitespace change?",
+      "revId": "9942ca3a0c41ec826ec7c29d8599510e1a3f6393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9606379_c87e0e09",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-25T12:21:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d6a5befe_dd0917db",
       "revId": "9942ca3a0c41ec826ec7c29d8599510e1a3f6393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
