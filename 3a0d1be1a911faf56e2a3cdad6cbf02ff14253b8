@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991aae41_7d04f4fc",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-25T22:56:38Z",
+      "side": 1,
+      "message": "Nit: WDYT about putting `kUsing` below `kConst` and change the last lexical to consider `kUsing` instead? Feels weird to have it in between given that it\u0027s the new feature, but this is purely cosmetic.",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4f8c74_5cd05b85",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 4024,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-25T22:56:38Z",
+      "side": 1,
+      "message": "Should you also `DCHECK` the next token doesn\u0027t start a pattern?",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e1dfc0_c6afa496",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-25T22:56:38Z",
+      "side": 1,
+      "message": "I think this should be \n\n```\n} else if (mode !\u003d VariableMode::kUsing) {\n  ...\n  ParseBindingPattern();\n  ...\n}\n```\n\ninstead of always reporting an error when parsing a `using`, since it\u0027s the case that the `using` production doesn\u0027t apply with a pattern, not that it always errors.",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d708210f_4d2dd7d7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5261,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-25T22:56:38Z",
+      "side": 1,
+      "message": "Please spell out +Pattern or ~Pattern for all productions here.",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e286e0_131545a7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 6092,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-10-25T22:56:38Z",
+      "side": 1,
+      "message": "I *think* this is right but I\u0027m not 100%. Could you write a comment explaining the lookahead here?",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
