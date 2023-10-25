@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa72cc46_53c577e9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-25T15:56:00Z",
+      "side": 1,
+      "message": "Do we actually want to do anything here given that views don\u0027t participate in the type hierarchies? I assume we could eliminate redundant null checks when using nullable stringview locals?",
+      "range": {
+        "startLine": 1416,
+        "startChar": 16,
+        "endLine": 1416,
+        "endChar": 21
+      },
+      "revId": "67a1fa97ef4657dcb608b98fab8fdeb4eda6af8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9273385b_a468845b",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
