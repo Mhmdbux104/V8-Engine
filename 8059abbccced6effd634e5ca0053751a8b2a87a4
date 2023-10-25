@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5340ddc_1a6601c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Could you elaborate more what parts affected by CL for someone without context and add V8 bug id?",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84371c23_048a8bbe",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "These two moves could be combined in one with\n`void Move(Operand dst, const Immediate\u0026 src);`.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4791ee9_aaf376ad",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "I see the same code in other platforms too, but I don\u0027t understand why we compare with `WasmSuspenderObject::kActive` status here and don\u0027t trap only if it is active and then set `WasmSuspenderObject::kActive` one more time.\n@thibaudm@chromium.org am I missing something?",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e47d53e_b283ce23",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3350,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "The comment is not correct on ia32. `movq` is used on x64, but `mov` is 4 byte wide on ia32.\nBecause of that `JSToWasmWrapperFrameConstants::kWrapperBufferRefReturnCount` is not transferred below.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85aa13e4_f9241713",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3365,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Same here: `JSToWasmWrapperFrameConstants::kWrapperBufferSigRepresentationArray` is 8 bytes wide, but only 4 are copied.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae94dfc_24dd7232",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Why `ecx` is used here? is it picked arbitrary?\nI would use named variables for it like and peek it from InterfaceDescriptor\n```\n  static const Builtin_RejectPromise_InterfaceDescriptor desc;\n  Register promise \u003d desc.GetRegisterParameter(0);\n  Register reason \u003d desc.GetRegisterParameter(1);\n  Register debug_event \u003d desc.GetRegisterParameter(2);\n  __ mov(reason, kReturnRegister0);\n```\nAlso, we rely on the fact `promise` as param is placed in `kReturnRegister0`. I would add a static_check to make it more future proof.\n`static_assert(promise \u003d\u003d kReturnRegister0);`",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06da00f3_61e9ae18",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Same here\n```\nRegister debug_event \u003d desc.GetRegisterParameter(2);\n__ LoadRoot(debug_event, RootIndex::kTrueValue);\n```",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c502c440_4d9f7547",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Lets move it to the own function as it done on x64 and arm64 for consistency.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01d7564_8dadf7de",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Same comment about register choice is applicable here.\n\n```\n  static const Builtin_FulfillPromise_InterfaceDescriptor desc;\n  static_assert(kReturnRegister0 \u003d\u003d desc.GetRegisterParameter(0));\n\n  Register promise \u003d desc.GetRegisterParameter(0);\n  Register return_value \u003d desc.GetRegisterParameter(1);\n```",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789f0644_5bbfc090",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Let\u0027s combine these 2 moves\n`void Move(Operand dst, const Immediate\u0026 src);`",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57daf0e0_8c609fcc",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3982,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15719bef_d8919c11",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-10-25T17:12:31Z",
+      "side": 1,
+      "message": "nit: inconsistent formatting. please add spaces.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
