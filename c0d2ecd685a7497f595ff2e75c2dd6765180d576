@@ -16,6 +16,24 @@
       "message": "PTAL.\nFor reference, the new EH proposal can be found here:\nhttps://github.com/WebAssembly/exception-handling/tree/exnref-1b",
       "revId": "c0d2ecd685a7497f595ff2e75c2dd6765180d576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f852cc88_f4767446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-25T15:13:54Z",
+      "side": 1,
+      "message": "Just uploaded a small cleanup.\nAlso, a lot of this code is not really covered by the current tests. This will be fixed in the next CL where I add the TS backend and port the existing EH tests to the new format.",
+      "parentUuid": "bd6eab01_fb89750e",
+      "revId": "c0d2ecd685a7497f595ff2e75c2dd6765180d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
