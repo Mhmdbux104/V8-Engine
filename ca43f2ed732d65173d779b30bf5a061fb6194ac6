@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cc3ba969_be1c624d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-25T00:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e72558e6_7f418af4",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "42eba35c_ce50d5b8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ea75b1_c6ddee7b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-25T00:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b547e3_e5768edc",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3623f2a5_266efaf1",
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4fc57c0_950b0353",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-25T00:13:07Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. That makes sense. When I started working on this CL, I assumed we wanted to not have any method specific to `ContextualKeywords` eventually and handle the contextual keyword tokens similar to other tokens. Obviously I had to check escaped characters separately, so it did not work out the way I assumed.\nFollowing your suggestion, now we have overloads of `CheckContextualKeyword` and `ExpectContextualKeyword`. When we add all the contextual keywords to tokens, I will remove the original versions of them and keep the newly added overloads.",
+      "parentUuid": "3623f2a5_266efaf1",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a064f1b_10e2be4b",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-10-24T20:34:57Z",
       "side": 1,
       "message": "I found this confusing, nor am I 100% sure it\u0027s correct. I think we don\u0027t need this call with the above suggestion.",
+      "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1620c1aa_7582c0d1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6222,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-25T00:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a064f1b_10e2be4b",
       "revId": "ca43f2ed732d65173d779b30bf5a061fb6194ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
