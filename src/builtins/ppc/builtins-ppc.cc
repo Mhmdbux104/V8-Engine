@@ -451,9 +451,8 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
 
   // Load deoptimization data from the code object.
   // <deopt_data> = <code>[#deoptimization_data_offset]
-  __ LoadTaggedField(
-      r4, FieldMemOperand(r3, Code::kDeoptimizationDataOrInterpreterDataOffset),
-      r0);
+  __ LoadTaggedField(r4, FieldMemOperand(r3, Code::kDeoptimizationDataOffset),
+                     r0);
 
   {
     ConstantPoolUnavailableScope constant_pool_unavailable(masm);

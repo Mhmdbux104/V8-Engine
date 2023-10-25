@@ -137,6 +137,12 @@ class Code : public ExposedTrustedObject {
   // [constant_pool offset]: Offset of the constant pool.
   DECL_PRIMITIVE_ACCESSORS(constant_pool_offset, int)
 
+  // Only one of deoptimization_data and interpreter_data will be in use and the
+  // other should be cleared through one of these methods, which will set the
+  // field content to Smi::zero().
+  inline void clear_deoptimization_data();
+  inline void clear_interpreter_data();
+
   // Unchecked accessors to be used during GC.
   inline Tagged<FixedArray> unchecked_deoptimization_data() const;
 
@@ -316,7 +322,10 @@ class Code : public ExposedTrustedObject {
 #define CODE_DATA_FIELDS(V)                                                   \
   /* Strong pointer fields. */                                                \
   V(kStartOfStrongFieldsOffset, 0)                                            \
-  V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
+  /* TODO(saelo): re-merge this field with deoptimization data once Code, */  \
+  /* BytecodeArrays, and DeoptimizationData are all in Trusted Space */       \
+  V(kInterpreterDataOffset, kTaggedSize)                                      \
+  V(kDeoptimizationDataOffset, kTaggedSize)                                   \
   V(kPositionTableOffset, kTaggedSize)                                        \
   V(kEndOfStrongFieldsWithMainCageBaseOffset, 0)                              \
   /* The InstructionStream field is special: it uses code_cage_base. */       \
@@ -390,9 +399,10 @@ class Code : public ExposedTrustedObject {
  private:
   inline void set_instruction_start(Isolate* isolate, Address value);
 
-  // TODO(jgruber): These field names are incomplete, we've squashed in more
-  // overloaded contents in the meantime. Update the field names.
-  Tagged<HeapObject> raw_deoptimization_data_or_interpreter_data() const;
+  // These fields may contain a Smi if they are not used.
+  Tagged<Object> raw_deoptimization_data() const;
+  Tagged<Object> raw_interpreter_data() const;
+
   Tagged<ByteArray> raw_position_table() const;
 
   enum BytecodeToPCPosition {
