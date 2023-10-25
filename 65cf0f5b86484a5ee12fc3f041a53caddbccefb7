@@ -16,6 +16,29 @@
       "message": "This is what I get:\n\n```\u003d\u003d\u003d mjsunit/continuation-preserved-embedder-data \u003d\u003d\u003d                   \n/Users/stephen.belanger/Code/v8/test/mjsunit/continuation-preserved-embedder-data.js:9: SyntaxError: SetContinuationPreservedEmbedderData is not defined\n%SetContinuationPreservedEmbedderData(foo);\n                                         ^\nSyntaxError: SetContinuationPreservedEmbedderData is not defined```",
       "revId": "65cf0f5b86484a5ee12fc3f041a53caddbccefb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf15b25_6bfe1528",
+        "filename": "test/mjsunit/continuation-preserved-embedder-data.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-10-25T16:39:27Z",
+      "side": 1,
+      "message": "argh, sorry, this syntax only works for C++ runtime functions, not for builtins (I haven\u0027t set this up in a long time).\n\nI guess setting the custom embedder data via C++ should be should enough to get proper coverage of the internals.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "65cf0f5b86484a5ee12fc3f041a53caddbccefb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
