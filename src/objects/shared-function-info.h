@@ -176,9 +176,10 @@ class UncompiledDataWithPreparseDataAndJob
 };
 
 class InterpreterData
-    : public TorqueGeneratedInterpreterData<InterpreterData, Struct> {
+    : public TorqueGeneratedInterpreterData<InterpreterData,
+                                            ExposedTrustedObject> {
  public:
-  using BodyDescriptor = StructBodyDescriptor;
+  class BodyDescriptor;
 
  private:
   TQ_OBJECT_CONSTRUCTORS(InterpreterData)
