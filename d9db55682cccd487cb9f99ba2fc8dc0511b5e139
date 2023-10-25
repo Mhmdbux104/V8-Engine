@@ -34,6 +34,24 @@
       "parentUuid": "2c39c877_8d746a40",
       "revId": "d9db55682cccd487cb9f99ba2fc8dc0511b5e139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d713e2_851f880f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-25T20:28:41Z",
+      "side": 1,
+      "message": "Thanks for the clarification in our in-person discussion Shu. I created an overload of `PeekContextualKeyword` to keep the existing behavior unchanged. Thanks for catching this inconsistency.",
+      "parentUuid": "c72472d9_419d6114",
+      "revId": "d9db55682cccd487cb9f99ba2fc8dc0511b5e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
