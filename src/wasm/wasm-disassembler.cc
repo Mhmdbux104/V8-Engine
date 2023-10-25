@@ -5,6 +5,7 @@
 #include "src/wasm/wasm-disassembler.h"
 
 #include "src/debug/debug-interface.h"
+#include "src/flags/flags.h"
 #include "src/numbers/conversions.h"
 #include "src/wasm/module-decoder-impl.h"
 #include "src/wasm/names-provider.h"
@@ -384,6 +385,40 @@ class ImmediatesPrinter {
     const uint8_t* pc = imm.table;
     for (uint32_t i = 0; i <= imm.table_count; i++) {
       auto [target, length] = owner_->read_u32v<ValidationTag>(pc);
+      PrintDepthAsLabel(target);
+      pc += length;
+    }
+  }
+
+  const char* CatchKindToString(CatchKind kind) {
+    switch (kind) {
+      case kCatch:
+        return "catch";
+      case kCatchRef:
+        return "catch_ref";
+      case kCatchAll:
+        return "catch_all";
+      case kCatchAllRef:
+        return "catch_all_ref";
+      default:
+        return "<invalid>";
+    }
+  }
+
+  void TryTable(TryTableImmediate& imm) {
+    const uint8_t* pc = imm.table;
+    for (uint32_t i = 0; i <= imm.table_count; i++) {
+      uint8_t kind = owner_->read_u8<ValidationTag>(pc);
+      pc += 1;
+      out_ << CatchKindToString(static_cast<CatchKind>(kind)) << " ";
+      if (kind == kCatch || kind == kCatchRef) {
+        auto [tag, length] = owner_->read_u32v<ValidationTag>(pc);
+        out_ << " ";
+        names()->PrintTagName(out_, tag);
+        pc += length;
+      }
+      auto [target, length] = owner_->read_u32v<ValidationTag>(pc);
+      out_ << " ";
       PrintDepthAsLabel(target);
       pc += length;
     }
