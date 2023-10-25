@@ -33,6 +33,24 @@
       "message": "`Token::IDENTIFIER + 1` I guess?",
       "revId": "1e434eb4e4eb4f7d563d11334c9fe973c00a3060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68c3d92_a9b867fd",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-25T17:11:00Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right. Thanks for catching this.",
+      "parentUuid": "fa37c42c_2fe6f5f0",
+      "revId": "1e434eb4e4eb4f7d563d11334c9fe973c00a3060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
