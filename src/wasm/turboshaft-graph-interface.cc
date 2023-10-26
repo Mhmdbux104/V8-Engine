@@ -5950,7 +5950,9 @@ class TurboshaftGraphBuildingInterface {
         return false;
       }
     } else {
-      return size < no_liftoff_inlining_budget_;
+      return v8_flags.experimental_wasm_inlining &&
+             size < no_liftoff_inlining_budget_ &&
+             inlining_positions_->size() < InliningTree::kMaxInlinedCount;
     }
   }
 
