@@ -1456,7 +1456,9 @@ RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
   if (IsTrue(arg, isolate)) {
     isolate->set_force_slow_path(true);
   } else {
-    DCHECK(IsFalse(arg, isolate));
+    if (!v8_flags.fuzzing) {
+      DCHECK(IsFalse(arg, isolate));
+    }
     isolate->set_force_slow_path(false);
   }
   return ReadOnlyRoots(isolate).undefined_value();
