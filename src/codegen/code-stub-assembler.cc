@@ -3807,6 +3807,85 @@ TNode<HeapNumber> CodeStubAssembler::AllocateHeapNumberWithValue(
   return result;
 }
 
+TNode<EncodedFloat64> CodeStubAssembler::EncodeFloat64(TNode<Float64T> value) {
+  return IntPtrAdd(BitcastFloat64ToInt64(value),
+                   IntPtrConstant(kFloat64EncodeOffset));
+}
+
+TNode<Float64T> CodeStubAssembler::DecodeFloat64(TNode<EncodedFloat64> value) {
+  return BitcastInt64ToFloat64(
+      IntPtrSub(value, IntPtrConstant(kFloat64EncodeOffset)));
+}
+
+TNode<NanBoxed> CodeStubAssembler::NanBox(TNode<Object> value) {
+  return BitcastTaggedToWord(value);
+}
+
+TNode<NanBoxed> CodeStubAssembler::NanBox(TNode<Float64T> value) {
+  return EncodeFloat64(value);
+}
+
+TNode<Object> CodeStubAssembler::NanUnboxObject(TNode<NanBoxed> value) {
+  CSA_DCHECK(this, NanBoxedIsObject(value));
+  return BitcastWordToTagged(value);
+}
+
+TNode<Float64T> CodeStubAssembler::NanUnboxFloat64(TNode<NanBoxed> value) {
+  CSA_DCHECK(this, NanBoxedIsFloat64(value));
+  return DecodeFloat64(value);
+}
+
+TNode<BoolT> CodeStubAssembler::NanBoxedIsObject(TNode<NanBoxed> value) {
+  TVARIABLE(BoolT, result, BoolConstant(true));
+  Label done(this);
+  TNode<WordT> tag = WordShr(value, IntPtrConstant(48));
+  GotoIf(WordEqual(tag, IntPtrConstant(0)), &done);
+  {
+    // TODO(victorgomes): deferred code? or enfornce smis to have top part
+    // zeroed. A negative smi may have the tag as FFFF
+    result = WordEqual(tag, IntPtrConstant(0xFFFF));
+    Goto(&done);
+  }
+  BIND(&done);
+  return result.value();
+}
+
+TNode<BoolT> CodeStubAssembler::NanBoxedIsFloat64(TNode<NanBoxed> value) {
+  TVARIABLE(BoolT, result, BoolConstant(false));
+  Label done(this);
+  TNode<WordT> tag = WordShr(value, IntPtrConstant(48));
+  GotoIf(WordEqual(tag, IntPtrConstant(0)), &done);
+  {
+    // TODO(victorgomes): deferred code? or enfornce smis to have top part
+    // zeroed. A negative smi may have the tag as FFFF
+    result = WordNotEqual(tag, IntPtrConstant(0xFFFF));
+    Goto(&done);
+  }
+  BIND(&done);
+  return result.value();
+}
+
+TNode<Object> CodeStubAssembler::GetTaggedObjectFromNanBox(
+    TNode<NanBoxed> value) {
+  TVARIABLE(Object, result);
+  Label is_float(this), done(this);
+  GotoIf(NanBoxedIsFloat64(value), &is_float);
+  {
+    result = NanUnboxObject(value);
+    Goto(&done);
+  }
+  // TODO(victorgomes): Add this in a deferred code?
+  BIND(&is_float);
+  {
+    TNode<Float64T> number = NanUnboxFloat64(value);
+    // TODO(victorgomes): Should I check is smi-able here?
+    result = AllocateHeapNumberWithValue(number);
+    Goto(&done);
+  }
+  BIND(&done);
+  return result.value();
+}
+
 TNode<Object> CodeStubAssembler::CloneIfMutablePrimitive(TNode<Object> object) {
   TVARIABLE(Object, result, object);
   Label done(this);
