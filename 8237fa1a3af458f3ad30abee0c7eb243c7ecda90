@@ -33,6 +33,24 @@
       "message": "Can we document the right trimming example here that requires us to have the acquire load for the sweeping case? \n\nLeft trimming is turned of during concurrent marking and for pages that are still being swept concurrently so that should not be a reason anymore.",
       "revId": "8237fa1a3af458f3ad30abee0c7eb243c7ecda90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2770c68f_8c7c1f41",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T09:56:10Z",
+      "side": 1,
+      "message": "Sure, done (Heap::RightTrimArray already refers to the changed name in crrev.com/c/4971831/11/src/heap/heap.h). Okay like this?",
+      "parentUuid": "5ae2c43f_058848e8",
+      "revId": "8237fa1a3af458f3ad30abee0c7eb243c7ecda90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
