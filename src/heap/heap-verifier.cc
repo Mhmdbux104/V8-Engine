@@ -297,6 +297,72 @@ class HeapVerification final : public SpaceVerificationVisitor {
   base::Optional<const BasicMemoryChunk*> current_chunk_;
 };
 
+namespace {
+
+class BuiltinCodeRefVerifier : public ObjectVisitor {
+ public:
+  explicit BuiltinCodeRefVerifier(Isolate* isolate) : isolate_(isolate) {}
+
+  bool found_nonwhitelisted_itype() const {
+    return found_nonwhitelisted_itype_;
+  }
+
+  void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
+                     MaybeObjectSlot end) final {
+    for (MaybeObjectSlot slot = start; slot < end; slot++) {
+      MaybeObject maybe_object = slot.load(isolate_);
+      Tagged<HeapObject> heap_object;
+      if (!maybe_object.GetHeapObject(&heap_object)) continue;
+      if (!IsCode(heap_object)) continue;
+      Tagged<Code> code = Code::cast(heap_object);
+      if (!code->is_builtin()) continue;
+      VerifyCodeHost(host, code);
+    }
+  }
+  void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
+                     ObjectSlot end) final {
+    VisitPointers(host, MaybeObjectSlot(start), MaybeObjectSlot(end));
+  }
+  void VisitInstructionStreamPointer(Tagged<Code> host,
+                                     InstructionStreamSlot slot) final {}
+  void VisitMapPointer(Tagged<HeapObject> host) final {}
+
+ private:
+  void VerifyCodeHost(Tagged<HeapObject> host, Tagged<Code> code) {
+    bool is_whitelisted_itype = false;
+    InstanceType itype = host->map(isolate_)->instance_type();
+    switch (itype) {
+      case CALL_SITE_INFO_TYPE:
+      case FEEDBACK_VECTOR_TYPE:
+      case FIXED_ARRAY_TYPE:
+      case INSTRUCTION_STREAM_TYPE:
+      case INTERPRETER_DATA_TYPE:
+      case JS_FUNCTION_TYPE:
+      case STORE_HANDLER_TYPE:
+      case WASM_CAPI_FUNCTION_DATA_TYPE:
+      case WASM_EXPORTED_FUNCTION_DATA_TYPE:
+      case WASM_INTERNAL_FUNCTION_TYPE:
+      case WEAK_FIXED_ARRAY_TYPE:
+        is_whitelisted_itype = true;
+        break;
+      default:
+        break;
+    }
+    if (!is_whitelisted_itype) {
+      found_nonwhitelisted_itype_ = true;
+      std::cout << "Found non-whitelisted builtin code host instance type "
+                << itype << " builtin " << Builtins::name(code->builtin_id())
+                << "\n";
+      std::cout << "case " << itype << ":\n";
+    }
+  }
+
+  Isolate* const isolate_;
+  bool found_nonwhitelisted_itype_ = false;
+};
+
+}  // namespace
+
 void HeapVerification::Verify() {
   CHECK(heap()->HasBeenSetUp());
   AllowGarbageCollection allow_gc;
@@ -354,6 +420,13 @@ void HeapVerification::Verify() {
 #if DEBUG
   heap()->VerifyCommittedPhysicalMemory();
 #endif  // DEBUG
+
+  BuiltinCodeRefVerifier v(isolate());
+  HeapObjectIterator it(heap(), safepoint_scope);
+  for (Tagged<HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
+    o->Iterate(isolate(), &v);
+  }
+  CHECK(!v.found_nonwhitelisted_itype());
 }
 
 void HeapVerification::VerifySpace(BaseSpace* space) {
