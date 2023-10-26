@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b7f9747_adac9de9",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-26T08:31:32Z",
+      "side": 1,
+      "message": "Are you concerned about the Optional or about having it on new space allocation slow paths?\nWe can avoid the optional by having a branch like we used to have in RefillLabMain (line 551 below).",
+      "parentUuid": "0a65bff2_8996fcee",
+      "range": {
+        "startLine": 288,
+        "startChar": 8,
+        "endLine": 288,
+        "endChar": 16
+      },
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5d2df9_bfcc8ad7",
         "filename": "src/heap/main-allocator.cc",
         "patchSetId": 9
@@ -54,6 +78,24 @@
       "writtenOn": "2023-10-26T08:18:00Z",
       "side": 1,
       "message": "nit: I\u0027d prefer braces to make this a little more readable here.",
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b8f1e1_416889cc",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-26T08:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5d2df9_bfcc8ad7",
       "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d374854_ca0c20f5",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-26T08:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfe6149_89ba849e",
+      "range": {
+        "startLine": 1093,
+        "startChar": 2,
+        "endLine": 1093,
+        "endChar": 4
+      },
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ac2d46_c03e219f",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-10-26T08:18:00Z",
       "side": 1,
       "message": "nit: No scope needed.",
+      "range": {
+        "startLine": 1107,
+        "startChar": 4,
+        "endLine": 1107,
+        "endChar": 5
+      },
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdd3975_8e06b7d7",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-26T08:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ac2d46_c03e219f",
       "range": {
         "startLine": 1107,
         "startChar": 4,
