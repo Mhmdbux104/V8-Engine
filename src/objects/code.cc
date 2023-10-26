@@ -24,8 +24,16 @@ Tagged<Object> Code::raw_deoptimization_data() const {
   return TaggedField<Object, kDeoptimizationDataOffset>::load(*this);
 }
 
-Tagged<Object> Code::raw_interpreter_data() const {
-  return TaggedField<Object, kInterpreterDataOffset>::load(*this);
+Tagged<Object> Code::raw_interpreter_data(const Isolate* isolate) const {
+  // TODO(saelo): here we might see two different object types
+  // (BYTECODE_ARRAY_TYPE and INTERPRETER_DATA_TYPE), so we need to support
+  // that with the indirect pointer tags once we use them for type checking.
+  if (has_bytecode_or_interpreter_data(kAcquireLoad)) {
+    return ReadTrustedPointerField<kBytecodeArrayIndirectPointerTag>(
+        kInterpreterDataOffset, isolate);
+  } else {
+    return Smi::zero();
+  }
 }
 
 Tagged<ByteArray> Code::raw_position_table() const {

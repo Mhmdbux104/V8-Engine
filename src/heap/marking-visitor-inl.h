@@ -281,8 +281,16 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitSharedFunctionInfo(
     Tagged<Code> baseline_code =
         Code::cast(shared_info->function_data(kAcquireLoad));
     // Visit the bytecode hanging off baseline code.
+#ifdef V8_ENABLE_SANDBOX
+    VisitIndirectPointer(
+        baseline_code,
+        baseline_code->RawIndirectPointerField(
+            Code::kInterpreterDataOffset, kBytecodeArrayIndirectPointerTag),
+        IndirectPointerMode::kStrong);
+#else
     VisitPointer(baseline_code,
                  baseline_code->RawField(Code::kInterpreterDataOffset));
+#endif
     local_weak_objects_->code_flushing_candidates_local.Push(shared_info);
   } else {
     // In other cases, record as a flushing candidate since we have old
@@ -312,7 +320,8 @@ bool MarkingVisitorBase<ConcreteVisitor>::HasBytecodeArrayForFlushing(
     // If baseline code flushing isn't enabled and we have baseline data on SFI
     // we cannot flush baseline / bytecode.
     if (!IsBaselineCodeFlushingEnabled(code_flush_mode_)) return false;
-    data = baseline_code->bytecode_or_interpreter_data();
+    data = baseline_code->bytecode_or_interpreter_data(heap_->isolate(),
+                                                       kAcquireLoad);
   } else if (!IsByteCodeFlushingEnabled(code_flush_mode_)) {
     // If bytecode flushing isn't enabled and there is no baseline code there is
     // nothing to flush.

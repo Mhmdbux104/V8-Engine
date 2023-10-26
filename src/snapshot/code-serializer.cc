@@ -269,7 +269,7 @@ void CreateInterpreterDataForDeserializedCode(
 
     if (sfi->HasBaselineCode()) {
       sfi->baseline_code(kAcquireLoad)
-          ->set_bytecode_or_interpreter_data(*interpreter_data);
+          ->set_bytecode_or_interpreter_data(*interpreter_data, kReleaseStore);
     } else {
       sfi->set_interpreter_data(*interpreter_data);
     }

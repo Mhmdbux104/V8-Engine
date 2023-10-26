@@ -629,7 +629,8 @@ DEF_GETTER(SharedFunctionInfo, GetActiveBytecodeArray, Tagged<BytecodeArray>) {
   Tagged<Object> data = function_data(kAcquireLoad);
   if (IsCode(data)) {
     Tagged<Code> baseline_code = Code::cast(data);
-    data = baseline_code->bytecode_or_interpreter_data(cage_base);
+    data = baseline_code->bytecode_or_interpreter_data(
+        GetIsolateForSandbox(*this), kAcquireLoad);
   }
   if (IsBytecodeArray(data)) {
     return BytecodeArray::cast(data);
@@ -670,7 +671,8 @@ DEF_GETTER(SharedFunctionInfo, HasInterpreterData, bool) {
   if (IsCode(data, cage_base)) {
     Tagged<Code> baseline_code = Code::cast(data);
     DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-    data = baseline_code->bytecode_or_interpreter_data(cage_base);
+    data = baseline_code->bytecode_or_interpreter_data(
+        GetIsolateForSandbox(*this), kAcquireLoad);
   }
   return IsInterpreterData(data, cage_base);
 }
@@ -681,7 +683,8 @@ DEF_GETTER(SharedFunctionInfo, interpreter_data, Tagged<InterpreterData>) {
   if (IsCode(data, cage_base)) {
     Tagged<Code> baseline_code = Code::cast(data);
     DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-    data = baseline_code->bytecode_or_interpreter_data(cage_base);
+    data = baseline_code->bytecode_or_interpreter_data(
+        GetIsolateForSandbox(*this), kAcquireLoad);
   }
   return InterpreterData::cast(data);
 }
@@ -714,9 +717,10 @@ void SharedFunctionInfo::set_baseline_code(Tagged<Code> baseline_code,
   set_function_data(baseline_code, tag, mode);
 }
 
-void SharedFunctionInfo::FlushBaselineCode() {
+void SharedFunctionInfo::FlushBaselineCode(const Isolate* isolate) {
   DCHECK(HasBaselineCode());
-  set_function_data(baseline_code(kAcquireLoad)->bytecode_or_interpreter_data(),
+  set_function_data(baseline_code(kAcquireLoad)
+                        ->bytecode_or_interpreter_data(isolate, kAcquireLoad),
                     kReleaseStore);
 }
 

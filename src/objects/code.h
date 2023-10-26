@@ -123,7 +123,8 @@ class Code : public ExposedTrustedObject {
   DECL_ACCESSORS(deoptimization_data, Tagged<FixedArray>)
   // [bytecode_or_interpreter_data]: BytecodeArray or InterpreterData for
   // baseline code.
-  DECL_ACCESSORS(bytecode_or_interpreter_data, Tagged<HeapObject>)
+  DECL_TRUSTED_POINTER_ACCESSORS(bytecode_or_interpreter_data,
+                                 ExposedTrustedObject)
   // [source_position_table]: ByteArray for the source positions table for
   // non-baseline code.
   DECL_ACCESSORS(source_position_table, Tagged<ByteArray>)
@@ -401,7 +402,7 @@ class Code : public ExposedTrustedObject {
 
   // These fields may contain a Smi if they are not used.
   Tagged<Object> raw_deoptimization_data() const;
-  Tagged<Object> raw_interpreter_data() const;
+  Tagged<Object> raw_interpreter_data(const Isolate* isolate) const;
 
   Tagged<ByteArray> raw_position_table() const;
 

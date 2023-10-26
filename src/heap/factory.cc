@@ -2502,7 +2502,7 @@ Handle<Code> Factory::NewCodeObjectForEmbeddedBuiltin(Handle<Code> code,
   DCHECK_EQ(code->osr_offset(), BytecodeOffset::None());
   DCHECK_EQ(code->raw_deoptimization_data(),
             read_only_roots().empty_fixed_array());
-  DCHECK_EQ(code->raw_interpreter_data(), Smi::zero());
+  DCHECK_EQ(code->raw_interpreter_data(isolate()), Smi::zero());
   //  .. because we don't explicitly initialize these flags:
   DCHECK(!code->marked_for_deoptimization());
   DCHECK(!code->can_have_weak_objects());
