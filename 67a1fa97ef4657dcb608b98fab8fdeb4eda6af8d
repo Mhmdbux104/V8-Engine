@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54133cf7_b63bed55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T10:34:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "67a1fa97ef4657dcb608b98fab8fdeb4eda6af8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa72cc46_53c577e9",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1be49876_39fd7d76",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T10:34:41Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s unclear. I think it\u0027s fine to just drop the TODO for now; or turn it into \n```\n// TODO(12868): Consider annotating {view}\u0027s type when the typing story\n//              for string views has been settled.\n```\nif you prefer.",
+      "parentUuid": "fa72cc46_53c577e9",
+      "range": {
+        "startLine": 1416,
+        "startChar": 16,
+        "endLine": 1416,
+        "endChar": 21
+      },
+      "revId": "67a1fa97ef4657dcb608b98fab8fdeb4eda6af8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9273385b_a468845b",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
@@ -54,6 +95,30 @@
       "writtenOn": "2023-10-25T15:13:07Z",
       "side": 1,
       "message": "Note: In patchset 3 I removed the explicit types to use the decoder types directly. This is slightly less nice to read but less error-prone.",
+      "range": {
+        "startLine": 2802,
+        "startChar": 49,
+        "endLine": 2802,
+        "endChar": 61
+      },
+      "revId": "67a1fa97ef4657dcb608b98fab8fdeb4eda6af8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e51acd_66c9466d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T10:34:41Z",
+      "side": 1,
+      "message": "Acknowledged. (I have a feeling we\u0027ll add custom types back when we encounter a case where that leads to better codegen...)",
+      "parentUuid": "9273385b_a468845b",
       "range": {
         "startLine": 2802,
         "startChar": 49,

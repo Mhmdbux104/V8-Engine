@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8aa9e36_09b88261",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T10:34:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8389f7e_12da506b",
+      "revId": "85836b5be2c60d6fc676e46fa6f9537c4984a186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e50a5a2d_6cac9179",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-25T15:13:07Z",
       "side": 1,
       "message": "DoubleToString should mean that we have to check the return type here (and 12 lines below), right?",
+      "range": {
+        "startLine": 1443,
+        "startChar": 12,
+        "endLine": 1443,
+        "endChar": 19
+      },
+      "revId": "85836b5be2c60d6fc676e46fa6f9537c4984a186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b95749c_184e29be",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T10:34:41Z",
+      "side": 1,
+      "message": "Right, good catch.",
+      "parentUuid": "e50a5a2d_6cac9179",
       "range": {
         "startLine": 1443,
         "startChar": 12,
