@@ -48,6 +48,8 @@ let kImports = {
     setUint8Import: Function.prototype.call.bind(DataView.prototype.setUint8),
     setUint16Import: Function.prototype.call.bind(DataView.prototype.setUint16),
     setUint32Import: Function.prototype.call.bind(DataView.prototype.setUint32),
+    byteLengthImport: Function.prototype.call.bind(
+        Object.getOwnPropertyDescriptor(DataView.prototype, 'byteLength').get)
   },
 };
 
@@ -113,6 +115,8 @@ function MakeInstance() {
       builder.addImport('DataView', 'setUint16Import', kSig_v_riii);
   let kDataViewSetUint32 =
       builder.addImport('DataView', 'setUint32Import', kSig_v_riii);
+  let kDataViewByteLength =
+      builder.addImport('DataView', 'byteLengthImport', kSig_i_r);
 
   builder.addFunction('getBigInt64', kSig_l_rii)
       .exportFunc()
@@ -184,6 +188,10 @@ function MakeInstance() {
   builder.addFunction('setUint32', kSig_v_riii)
       .exportFunc()
       .addBody(ExportedDataViewSetterBody(kDataViewSetUint32));
+  builder.addFunction('byteLength', kSig_i_r).exportFunc().addBody([
+    kExprLocalGet, 0,
+    kExprCallFunction, kDataViewByteLength,
+  ]);
   return builder.instantiate(kImports);
 }
 
@@ -219,8 +227,15 @@ function CheckStackTrace(thrower, reference, topmost_wasm_func) {
 function CheckDataViewErrorMessages(dataview_op, array, set_to_value) {
   let dataview = new DataView(array.buffer);
 
-  // Incompatible receiver.
-  let params = ['test_string', 0];
+  // Incompatible receiver (undefined).
+  let params = [1, 0];
+  if (set_to_value != undefined) params.push(set_to_value);
+  CheckStackTrace(
+      () => instance.exports[dataview_op](...params),
+      () => DataView.prototype[dataview_op].call(...params), dataview_op);
+
+  // Incompatible receiver (string).
+  params = ['test_string', 0];
   if (set_to_value != undefined) params.push(set_to_value);
   CheckStackTrace(
       () => instance.exports[dataview_op](...params),
@@ -541,4 +556,27 @@ let instance = MakeInstance();
   assertEquals(0x78563412, array[1]);
 
   CheckDataViewErrorMessages('setUint32', array, 100);
+})();
+
+(function TestByteLength() {
+  print(arguments.callee.name);
+  let array = new Int32Array(2);
+  let dataview = new DataView(array.buffer);
+
+  assertEquals(8, instance.exports.byteLength(dataview));
+  let dataview2 = new DataView(array.buffer, 4, 4);
+  assertEquals(4, dataview2.byteLength);
+
+  CheckStackTrace(
+      () => instance.exports.byteLength('test_string'),
+      () => Object.getOwnPropertyDescriptor(DataView.prototype, 'byteLength')
+                .get.call('test_string'),
+      'byteLength');
+
+  %ArrayBufferDetach(array.buffer);
+  CheckStackTrace(
+      () => instance.exports.byteLength(dataview),
+      () => Object.getOwnPropertyDescriptor(DataView.prototype, 'byteLength')
+                .get.call(dataview),
+      'byteLength');
 })();
