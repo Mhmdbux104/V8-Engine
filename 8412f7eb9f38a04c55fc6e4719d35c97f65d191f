@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6f7bf2_37c2109e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-26T08:18:00Z",
+      "side": 1,
+      "message": "lgtm with a few comments that we could clean up here.",
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a65bff2_8996fcee",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-26T08:18:00Z",
+      "side": 1,
+      "message": "I have no good intuition if this isn\u0027t too slow. Let\u0027s try.",
+      "range": {
+        "startLine": 288,
+        "startChar": 8,
+        "endLine": 288,
+        "endChar": 16
+      },
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5d2df9_bfcc8ad7",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-26T08:18:00Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer braces to make this a little more readable here.",
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dfe6149_89ba849e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-26T08:18:00Z",
+      "side": 1,
+      "message": "nit (unrelated to CL): Should we create an early bailout here?\n\n```\nif (!IsValidSweepingSpace(space)) {\n  DCHECK();\n  CECK(page-\u003eSweepingDone());\n  return;\n}\n\n// sweeping\nCHECK(page-\u003eSweepingDone());\n```",
+      "range": {
+        "startLine": 1093,
+        "startChar": 2,
+        "endLine": 1093,
+        "endChar": 4
+      },
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ac2d46_c03e219f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-26T08:18:00Z",
+      "side": 1,
+      "message": "nit: No scope needed.",
+      "range": {
+        "startLine": 1107,
+        "startChar": 4,
+        "endLine": 1107,
+        "endChar": 5
+      },
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
