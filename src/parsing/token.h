@@ -185,6 +185,7 @@ namespace internal {
   K(YIELD, "yield", 0)                                                        \
   K(LET, "let", 0)                                                            \
   K(STATIC, "static", 0)                                                      \
+  K(USING, "using", 0)                                                        \
   /* Future reserved words (ECMA-262, section 7.6.1.2). */                    \
   T(FUTURE_STRICT_RESERVED_WORD, nullptr, 0)                                  \
   T(ESCAPED_STRICT_RESERVED_WORD, nullptr, 0)                                 \

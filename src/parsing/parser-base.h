@@ -15,6 +15,7 @@
 #include "src/ast/scopes.h"
 #include "src/base/flags.h"
 #include "src/base/hashmap.h"
+#include "src/base/logging.h"
 #include "src/base/pointer-with-payload.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/bailout-reason.h"
@@ -4007,7 +4008,8 @@ void ParserBase<Impl>::ParseVariableDeclarations(
     DeclarationParsingResult* parsing_result,
     ZonePtrList<const AstRawString>* names) {
   // VariableDeclarations ::
-  //   ('var' | 'const' | 'let') (Identifier ('=' AssignmentExpression)?)+[',']
+  //   ('var' | 'const' | 'let' | 'using') (Identifier ('='
+  //   AssignmentExpression)?)+[',']
   //
   // ES6:
   // FIXME(marja, nikolaos): Add an up-to-date comment about ES6 variable
@@ -4032,6 +4034,13 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       Consume(Token::LET);
       DCHECK_NE(var_context, kStatement);
       parsing_result->descriptor.mode = VariableMode::kLet;
+      break;
+    case Token::USING:
+      Consume(Token::USING);
+      DCHECK_NE(var_context, kStatement);
+      DCHECK(peek() != Token::AWAIT);
+      DCHECK(!scanner()->HasLineTerminatorBeforeNext());
+      parsing_result->descriptor.mode = VariableMode::kUsing;
       break;
     default:
       UNREACHABLE();  // by current callers
@@ -4077,9 +4086,15 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         pattern = impl()->NullExpression();
       }
     } else {
-      name = impl()->NullIdentifier();
-      pattern = ParseBindingPattern();
-      DCHECK(!impl()->IsIdentifier(pattern));
+      if (parsing_result->descriptor.mode == VariableMode::kUsing) {
+        impl()->ReportMessageAt(scanner()->location(),
+                                MessageTemplate::kUsingPattern);
+        return;
+      } else {
+        name = impl()->NullIdentifier();
+        pattern = ParseBindingPattern();
+        DCHECK(!impl()->IsIdentifier(pattern));
+      }
     }
 
     Scanner::Location variable_loc = scanner()->location();
@@ -5259,8 +5274,9 @@ ParserBase<Impl>::ParseStatementListItem() {
   //   FunctionDeclaration[?Yield, ?Default]
   //   GeneratorDeclaration[?Yield, ?Default]
   //
-  // LexicalDeclaration[In, Yield] :
-  //   LetOrConst BindingList[?In, ?Yield] ;
+  // LexicalDeclaration[In, Yield, Await] :
+  //   LetOrConst BindingList[?In, ?Yield, ?Await, +Pattern] ;
+  //   UsingDeclaration[?In, ?Yield, ?Await];
 
   switch (peek()) {
     case Token::FUNCTION:
@@ -5273,6 +5289,12 @@ ParserBase<Impl>::ParseStatementListItem() {
       return ParseVariableStatement(kStatementListItem, nullptr);
     case Token::LET:
       if (IsNextLetKeyword()) {
+        return ParseVariableStatement(kStatementListItem, nullptr);
+      }
+      break;
+    case Token::USING:
+      if (!(scanner()->HasLineTerminatorAfterNext()) &&
+          PeekAhead() != Token::AWAIT && PeekAhead() != Token::LBRACK) {
         return ParseVariableStatement(kStatementListItem, nullptr);
       }
       break;
@@ -6083,7 +6105,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   Expect(Token::LPAREN);
 
   bool starts_with_let = peek() == Token::LET;
-  if (peek() == Token::CONST || (starts_with_let && IsNextLetKeyword())) {
+  bool starts_with_using = (peek() == Token::USING) &&
+                           (PeekAhead() != Token::OF) &&
+                           (PeekAhead() != Token::IN);
+  if (peek() == Token::CONST || (starts_with_let && IsNextLetKeyword()) ||
+      starts_with_using) {
     // The initializer contains lexical declarations,
     // so create an in-between scope.
     BlockState for_state(zone(), &scope_);
@@ -6105,11 +6131,16 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     }
     DCHECK(IsLexicalVariableMode(for_info.parsing_result.descriptor.mode));
     for_info.position = position();
-
     if (CheckInOrOf(&for_info.mode)) {
       scope()->set_is_hidden();
-      return ParseForEachStatementWithDeclarations(
-          stmt_pos, &for_info, labels, own_labels, inner_block_scope);
+      if (!starts_with_using ||
+          (starts_with_using && for_info.mode == ForEachStatement::ITERATE)) {
+        return ParseForEachStatementWithDeclarations(
+            stmt_pos, &for_info, labels, own_labels, inner_block_scope);
+      } else {
+        impl()->ReportMessageAt(scanner()->location(),
+                                MessageTemplate::kInvalidUsingInForInLoop);
+      }
     }
 
     Expect(Token::SEMICOLON);
@@ -6139,7 +6170,6 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
                               &for_info.bound_names);
     DCHECK_EQ(for_info.parsing_result.descriptor.mode, VariableMode::kVar);
     for_info.position = scanner()->location().beg_pos;
-
     if (CheckInOrOf(&for_info.mode)) {
       return ParseForEachStatementWithDeclarations(stmt_pos, &for_info, labels,
                                                    own_labels, scope());

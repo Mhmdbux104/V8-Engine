@@ -507,6 +507,7 @@ namespace internal {
   T(InvalidPrivateSetterAccess, "'%' was defined without a setter")            \
   T(InvalidUnusedPrivateStaticMethodAccessedByDebugger,                        \
     "Unused static private method '%' cannot be accessed at debug time")       \
+  T(InvalidUsingInForInLoop, "Invalid 'using' in for-in loop")                 \
   T(JsonParseUnexpectedEOS, "Unexpected end of JSON input")                    \
   T(JsonParseUnexpectedTokenNumber,                                            \
     "Unexpected number in JSON at position % (line % column %)")               \
@@ -650,6 +651,7 @@ namespace internal {
   T(UnterminatedRegExp, "Invalid regular expression: missing /")               \
   T(UnterminatedTemplate, "Unterminated template literal")                     \
   T(UnterminatedTemplateExpr, "Missing } in template expression")              \
+  T(UsingPattern, "Unexpected pattern after using keyword")                    \
   T(FoundNonCallableHasInstance, "Found non-callable @@hasInstance")           \
   T(InvalidHexEscapeSequence, "Invalid hexadecimal escape sequence")           \
   T(InvalidUnicodeEscapeSequence, "Invalid Unicode escape sequence")           \

@@ -49,7 +49,7 @@ struct PerfectKeywordHashTableEntry {
   Token::Value value;
 };
 enum {
-  TOTAL_KEYWORDS = 50,
+  TOTAL_KEYWORDS = 51,
   MIN_WORD_LENGTH = 2,
   MAX_WORD_LENGTH = 10,
   MIN_HASH_VALUE = 2,
@@ -67,7 +67,6 @@ class PerfectKeywordHash {
 };
 
 inline unsigned int PerfectKeywordHash::Hash(const char* str, int len) {
-  DCHECK_LT(str[1], 128);
   DCHECK_LT(str[0], 128);
   static const unsigned char asso_values[128] = {
       54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54,
@@ -87,13 +86,36 @@ static const unsigned char kPerfectKeywordLengthTable[64] = {
     8, 5, 4, 5, 7, 3, 5,  4, 6, 8, 7,  5, 9, 3, 4, 6, 6, 5, 3, 4, 4, 5,
     4, 6, 6, 5, 0, 3, 10, 5, 0, 5, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-static const struct PerfectKeywordHashTableEntry kPerfectKeywordHashTable[64] =
+static const struct PerfectKeywordHashTableEntry kPerfectKeywordHashTable[128] =
     {{"", Token::IDENTIFIER},
      {"", Token::IDENTIFIER},
-     {"in", Token::IN},
+     {"", Token::IDENTIFIER},
+     {"let", Token::LET},
+     {"for", Token::FOR},
+     {"false", Token::FALSE_LITERAL},
+     {"return", Token::RETURN},
+     {"var", Token::VAR},
+     {"package", Token::FUTURE_STRICT_RESERVED_WORD},
+     {"void", Token::VOID},
+     {"typeof", Token::TYPEOF},
+     {"public", Token::FUTURE_STRICT_RESERVED_WORD},
+     {"function", Token::FUNCTION},
+     {"set", Token::SET},
+     {"", Token::IDENTIFIER},
+     {"break", Token::BREAK},
+     {"try", Token::TRY},
+     {"true", Token::TRUE_LITERAL},
+     {"private", Token::FUTURE_STRICT_RESERVED_WORD},
+     {"super", Token::SUPER},
+     {"protected", Token::FUTURE_STRICT_RESERVED_WORD},
+     {"this", Token::THIS},
+     {"throw", Token::THROW},
      {"new", Token::NEW},
      {"enum", Token::ENUM},
+     {"switch", Token::SWITCH},
      {"do", Token::DO},
+     {"finally", Token::FINALLY},
+     {"null", Token::NULL_LITERAL},
      {"delete", Token::DELETE},
      {"default", Token::DEFAULT},
      {"debugger", Token::DEBUGGER},
@@ -155,7 +177,7 @@ static const struct PerfectKeywordHashTableEntry kPerfectKeywordHashTable[64] =
 
 inline Token::Value PerfectKeywordHash::GetToken(const char* str, int len) {
   if (base::IsInRange(len, MIN_WORD_LENGTH, MAX_WORD_LENGTH)) {
-    unsigned int key = Hash(str, len) & 0x3f;
+    unsigned int key = Hash(str, len) & 0x7f;
 
     DCHECK_LT(key, arraysize(kPerfectKeywordLengthTable));
     DCHECK_LT(key, arraysize(kPerfectKeywordHashTable));
