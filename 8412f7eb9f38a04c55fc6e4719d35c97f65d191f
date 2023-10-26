@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811cf67e_69909016",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-10-26T09:05:32Z",
+      "side": 1,
+      "message": "We already have a scope in MinorMS new space allocations because there was a scope in the PagedSpace implementation. Problem is that that scope only encompassed part of the slow path (e.g. some sweeping stuff was left out). For MinorMS, I don\u0027t think we\u0027re introducing an additional scope that didn\u0027t exist before.",
+      "parentUuid": "52fee596_2e0cbf4f",
+      "range": {
+        "startLine": 288,
+        "startChar": 8,
+        "endLine": 288,
+        "endChar": 16
+      },
+      "revId": "8412f7eb9f38a04c55fc6e4719d35c97f65d191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c5d2df9_bfcc8ad7",
