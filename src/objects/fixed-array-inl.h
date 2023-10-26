@@ -254,7 +254,6 @@ void TaggedArrayBase<D, S>::RightTrim(Isolate* isolate, int new_capacity) {
 
 // Due to left- and right-trimming, concurrent visitors need to read the
 // capacity with acquire semantics.
-// TODO(ulan): Acquire should not be needed anymore.
 template <class D, class S>
 int TaggedArrayBase<D, S>::AllocatedSize() const {
   return SizeFor(capacity(kAcquireLoad));
@@ -424,7 +423,6 @@ Handle<FixedArray> FixedArray::Resize(Isolate* isolate, Handle<FixedArray> xs,
 
 // Due to left- and right-trimming, concurrent visitors need to read the length
 // with acquire semantics.
-// TODO(ulan): Acquire should not be needed anymore.
 inline int WeakFixedArray::AllocatedSize() const {
   return SizeFor(length(kAcquireLoad));
 }
@@ -581,7 +579,6 @@ void PrimitiveArrayBase<D, S>::set(int index, typename S::ElementT value) {
 
 // Due to left- and right-trimming, concurrent visitors need to read the length
 // with acquire semantics.
-// TODO(ulan): Acquire should not be needed anymore.
 template <class D, class S>
 int PrimitiveArrayBase<D, S>::AllocatedSize() const {
   return SizeFor(length(kAcquireLoad));
