@@ -33,6 +33,63 @@
       "message": "Igor ptal instead since you reviewed the rest of the chain",
       "revId": "3c8fc890ac08b657e793bfd7be4118471d61eeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b60e98c_992950f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-26T10:43:23Z",
+      "side": 1,
+      "message": "lgtm modulo nit re my personal preference towards using `length` for capacity\u003d\u003dlength cases.",
+      "revId": "3c8fc890ac08b657e793bfd7be4118471d61eeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d416679f_ac52dd8f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-26T10:43:23Z",
+      "side": 1,
+      "message": "Nit: it would be nice if we could still use `kLengthOffset` as with `FixedArray::kLengthOffset`.",
+      "range": {
+        "startLine": 2118,
+        "startChar": 53,
+        "endLine": 2118,
+        "endChar": 68
+      },
+      "revId": "3c8fc890ac08b657e793bfd7be4118471d61eeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200abaf2_5579a269",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-26T10:43:23Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer using FixedArray::length() instead of capacity().",
+      "revId": "3c8fc890ac08b657e793bfd7be4118471d61eeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
