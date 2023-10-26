@@ -16,6 +16,108 @@
       "message": "Jakob, can you help review this? Or find someone who is more suitable?",
       "revId": "f4629b7572e87633bdf627bf976204463ece478f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4d1911_44b6e42f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T06:12:57Z",
+      "side": 1,
+      "message": "High-level comment: object-printers are in no way guaranteed to match actual object layout. I quite often encounter outdated printers. Just something to keep in mind since you\u0027re now exposing it - it will happen that this debugger visualization is itself misleading. \n\nSomeone else should review lldb_visualizers.py. Infra folks? Someone with lldb knowledge?",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc15be82_c293bdbc",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3538,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T06:12:57Z",
+      "side": 1,
+      "message": "Please add a comment explaining where this is used.",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c61faa7_d345031f",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T06:12:57Z",
+      "side": 1,
+      "message": "Do you need a named namespace? If not, let\u0027s use the more common anonymous ns pattern.",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c5811d_549dc14d",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T06:12:57Z",
+      "side": 1,
+      "message": "TODO(name/bug)",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0b28f4_0d8e0b63",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3644,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T06:12:57Z",
+      "side": 1,
+      "message": "nit: I know all surrounding code does the same, but please remove the unneeded and noisy `i::`. We are already inside the `v8::internal` ns afaict.",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab3fb64_35e2abff",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T06:12:57Z",
+      "side": 1,
+      "message": "Let\u0027s add a `DisallowGarbageCollection no_gc` here to protect the unhandlified refs.",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
