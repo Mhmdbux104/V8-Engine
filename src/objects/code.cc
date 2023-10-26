@@ -20,13 +20,16 @@
 namespace v8 {
 namespace internal {
 
-Tagged<ByteArray> Code::raw_position_table() const {
-  return TaggedField<ByteArray, kPositionTableOffset>::load(*this);
+Tagged<Object> Code::raw_deoptimization_data() const {
+  return TaggedField<Object, kDeoptimizationDataOffset>::load(*this);
 }
 
-Tagged<HeapObject> Code::raw_deoptimization_data_or_interpreter_data() const {
-  return TaggedField<HeapObject,
-                     kDeoptimizationDataOrInterpreterDataOffset>::load(*this);
+Tagged<Object> Code::raw_interpreter_data() const {
+  return TaggedField<Object, kInterpreterDataOffset>::load(*this);
+}
+
+Tagged<ByteArray> Code::raw_position_table() const {
+  return TaggedField<ByteArray, kPositionTableOffset>::load(*this);
 }
 
 void Code::ClearEmbeddedObjects(Heap* heap) {

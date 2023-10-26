@@ -1684,7 +1684,7 @@ void V8HeapExplorer::ExtractCodeReferences(HeapEntry* entry,
     TagObject(code->bytecode_or_interpreter_data(), "(interpreter data)");
     SetInternalReference(entry, "interpreter_data",
                          code->bytecode_or_interpreter_data(),
-                         Code::kDeoptimizationDataOrInterpreterDataOffset);
+                         Code::kInterpreterDataOffset);
     TagObject(code->bytecode_offset_table(), "(bytecode offset table)",
               HeapEntry::kCode);
     SetInternalReference(entry, "bytecode_offset_table",
@@ -1695,7 +1695,7 @@ void V8HeapExplorer::ExtractCodeReferences(HeapEntry* entry,
         DeoptimizationData::cast(code->deoptimization_data());
     TagObject(deoptimization_data, "(code deopt data)", HeapEntry::kCode);
     SetInternalReference(entry, "deoptimization_data", deoptimization_data,
-                         Code::kDeoptimizationDataOrInterpreterDataOffset);
+                         Code::kDeoptimizationDataOffset);
     if (deoptimization_data->length() > 0) {
       TagObject(deoptimization_data->FrameTranslation(), "(code deopt data)",
                 HeapEntry::kCode);

@@ -95,13 +95,11 @@ INT_ACCESSORS(Code, handler_table_offset, kHandlerTableOffsetOffset)
 INT_ACCESSORS(Code, code_comments_offset, kCodeCommentsOffsetOffset)
 INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
 ACCESSORS_CHECKED2(Code, deoptimization_data, Tagged<FixedArray>,
-                   kDeoptimizationDataOrInterpreterDataOffset,
-                   kind() != CodeKind::BASELINE,
+                   kDeoptimizationDataOffset, kind() != CodeKind::BASELINE,
                    kind() != CodeKind::BASELINE &&
                        !ObjectInYoungGeneration(value))
 ACCESSORS_CHECKED2(Code, bytecode_or_interpreter_data, Tagged<HeapObject>,
-                   kDeoptimizationDataOrInterpreterDataOffset,
-                   kind() == CodeKind::BASELINE,
+                   kInterpreterDataOffset, kind() == CodeKind::BASELINE,
                    kind() == CodeKind::BASELINE &&
                        !ObjectInYoungGeneration(value))
 ACCESSORS_CHECKED2(Code, source_position_table, Tagged<ByteArray>,
@@ -112,6 +110,13 @@ ACCESSORS_CHECKED2(Code, bytecode_offset_table, Tagged<ByteArray>,
                    kPositionTableOffset, kind() == CodeKind::BASELINE,
                    kind() == CodeKind::BASELINE &&
                        !ObjectInYoungGeneration(value))
+
+inline void Code::clear_deoptimization_data() {
+  TaggedField<Smi, kDeoptimizationDataOffset>::store(*this, Smi::zero());
+}
+inline void Code::clear_interpreter_data() {
+  TaggedField<Smi, kInterpreterDataOffset>::store(*this, Smi::zero());
+}
 
 Tagged<ByteArray> Code::SourcePositionTable(
     Isolate* isolate, Tagged<SharedFunctionInfo> sfi) const {
@@ -206,8 +211,7 @@ bool Code::has_constant_pool() const { return constant_pool_size() > 0; }
 
 Tagged<FixedArray> Code::unchecked_deoptimization_data() const {
   return FixedArray::unchecked_cast(
-      TaggedField<HeapObject, kDeoptimizationDataOrInterpreterDataOffset>::load(
-          *this));
+      TaggedField<HeapObject, kDeoptimizationDataOffset>::load(*this));
 }
 
 uint8_t* Code::relocation_start() const {
