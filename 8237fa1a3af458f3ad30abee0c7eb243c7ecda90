@@ -51,6 +51,24 @@
       "parentUuid": "5ae2c43f_058848e8",
       "revId": "8237fa1a3af458f3ad30abee0c7eb243c7ecda90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8032f8d3_9c0aa321",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-26T10:10:41Z",
+      "side": 1,
+      "message": "Yip, thanks!",
+      "parentUuid": "2770c68f_8c7c1f41",
+      "revId": "8237fa1a3af458f3ad30abee0c7eb243c7ecda90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
