@@ -2092,7 +2092,7 @@ class WasmDecoder : public Decoder {
         return 1 + iterator.length();
       }
       case kExprTryTable: {
-        TryTableImmediate imm(decoder, pc + 1, validate);
+        TryTableImmediate imm(decoder, pc + 2, validate);
         (ios.TryTable(imm), ...);
         TryTableIterator<ValidationTag> iterator(decoder, imm);
         return 1 + iterator.length();
@@ -3240,6 +3240,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       try_block->catch_cases[i] = catch_case;
       ++i;
     }
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(TryTable, try_block);
     return 2 + try_table_iterator.length();
   }
 
@@ -3253,6 +3254,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                         value.type.name().c_str());
       return 0;
     }
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(ThrowRef, &value);
     EndControl();
     return 1;
   }
@@ -3410,6 +3412,32 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       }
       if (c->is_try_table()) {
         current_catch_ = c->previous_catch;
+        FallThrough();
+        for (CatchCase& catch_case : c->catch_cases) {
+          uint32_t stack_size = stack_.size();
+          size_t push_count = 0;
+          if (catch_case.kind == kCatch || catch_case.kind == kCatchRef) {
+            const WasmTagSig* sig = catch_case.maybe_tag.tag_imm.tag->sig;
+            stack_.EnsureMoreCapacity(static_cast<int>(sig->parameter_count()),
+                                      this->zone_);
+            for (ValueType type : sig->parameters()) Push(type);
+            push_count = sig->parameter_count();
+          }
+          if (catch_case.kind == kCatchRef || catch_case.kind == kCatchAllRef) {
+            stack_.EnsureMoreCapacity(1, this->zone_);
+            Push(kWasmExnRef);
+            push_count += 1;
+          }
+          base::Vector<Value> values(
+              stack_.begin() + stack_.size() - push_count, push_count);
+          // Already typed checked on block entry.
+          CALL_INTERFACE_IF_OK_AND_PARENT_REACHABLE(CatchCase, c, catch_case,
+                                                    values);
+          stack_.shrink_to(stack_size);
+        }
+        EndControl();
+        PopControl();
+        return 1;
       }
     }
 
