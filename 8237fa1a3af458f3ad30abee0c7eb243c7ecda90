@@ -16,6 +16,23 @@
       "message": "PTAL again - a few of the initial driveby changes still make sense imo.",
       "revId": "8237fa1a3af458f3ad30abee0c7eb243c7ecda90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae2c43f_058848e8",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-26T07:35:27Z",
+      "side": 1,
+      "message": "Can we document the right trimming example here that requires us to have the acquire load for the sweeping case? \n\nLeft trimming is turned of during concurrent marking and for pages that are still being swept concurrently so that should not be a reason anymore.",
+      "revId": "8237fa1a3af458f3ad30abee0c7eb243c7ecda90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
