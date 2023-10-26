@@ -493,37 +493,52 @@ void MacroAssembler::LoadExternalPointerField(
 #endif  // V8_ENABLE_SANDBOX
 }
 
+#ifdef V8_ENABLE_SANDBOX
+void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
+                                                 Register handle,
+                                                 IndirectPointerTag tag) {
+  DCHECK_NE(tag, kCodeIndirectPointerTag);
+  DCHECK(!AreAliased(handle, destination));
+  CHECK(root_array_available_);
+  Register table = destination;
+  LoadAddress(table,
+              ExternalReference::trusted_pointer_table_base_address(isolate()));
+  shrl(handle, Immediate(kTrustedPointerHandleShift));
+  static_assert(kTrustedPointerTableEntrySize == 8);
+  movq(destination, Operand(table, handle, times_8, 0));
+  // The LSB is used as marking bit by the code pointer table, so here we have
+  // to set it using a bitwise OR as it may or may not be set.
+  orq(destination, Immediate(kHeapObjectTag));
+}
+#endif  // V8_ENABLE_SANDBOX
+
 void MacroAssembler::LoadIndirectPointerField(Register destination,
                                               Operand field_operand,
                                               IndirectPointerTag tag,
                                               Register scratch) {
 #ifdef V8_ENABLE_SANDBOX
   DCHECK(!AreAliased(destination, scratch));
-  DCHECK(!field_operand.AddressUsesRegister(scratch));
 
-  // Move the IndirectPointerHandle into destination
-  movl(destination, field_operand);
+  // Move the IndirectPointerHandle into the scratch register
+  Register handle = scratch;
+  movl(handle, field_operand);
 
   if (tag == kCodeIndirectPointerTag) {
-    LoadAddress(scratch, ExternalReference::code_pointer_table_address());
-    shrl(destination, Immediate(kCodePointerHandleShift));
+    // TODO: ResolveCodePointerHandle?
+    Register table = destination;
+    LoadAddress(table, ExternalReference::code_pointer_table_address());
+    shrl(handle, Immediate(kCodePointerHandleShift));
     // The code pointer table entry size is 16 bytes, so we have to do an
     // explicit shift first (times_16 doesn't exist).
-    shll(destination, Immediate(kCodePointerTableEntrySizeLog2));
-    movq(destination, Operand(scratch, destination, times_1,
+    shll(handle, Immediate(kCodePointerTableEntrySizeLog2));
+    movq(destination, Operand(table, handle, times_1,
                               kCodePointerTableEntryCodeObjectOffset));
+    // The LSB is used as marking bit by the code pointer table, so here we have
+    // to set it using a bitwise OR as it may or may not be set.
+    orq(destination, Immediate(kHeapObjectTag));
   } else {
-    CHECK(root_array_available_);
-    LoadAddress(scratch, ExternalReference::trusted_pointer_table_base_address(
-                             isolate()));
-    shrl(destination, Immediate(kTrustedPointerHandleShift));
-    static_assert(kTrustedPointerTableEntrySize == 8);
-    movq(destination, Operand(scratch, destination, times_8, 0));
+    return ResolveTrustedPointerHandle(destination, handle, tag);
   }
-
-  // The LSB is used as marking bit by the code pointer table, so here we have
-  // to set it using a bitwise OR as it may or may not be set.
-  orq(destination, Immediate(kHeapObjectTag));
 #else
   UNREACHABLE();
 #endif  // V8_ENABLE_SANDBOX
