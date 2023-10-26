@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcf92ac_2e65f189",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T14:08:28Z",
+      "side": 1,
+      "message": "`FUTURE_STRICT_RESERVED_WORD` (s/RESTRICT/STRICT/, s/WORK/WORD/)",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "e647a55afb79d9f30aa236e233260820fea69880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1eb2f4ce_6ea9bb8f",
@@ -32,6 +55,23 @@
       "side": 1,
       "message": "Oh, +Jakob for src/execution ownership.",
       "parentUuid": "1eb2f4ce_6ea9bb8f",
+      "revId": "e647a55afb79d9f30aa236e233260820fea69880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e008629_aa5df301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T14:08:28Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
       "revId": "e647a55afb79d9f30aa236e233260820fea69880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
