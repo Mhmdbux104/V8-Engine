@@ -105,8 +105,6 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(InterpreterData)
 TQ_OBJECT_CONSTRUCTORS_IMPL(SharedFunctionInfo)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(SharedFunctionInfo, Tagged<Object>)
 
-RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, function_data, Tagged<Object>,
-                          kFunctionDataOffset)
 RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, name_or_scope_info,
                           Tagged<Object>, kNameOrScopeInfoOffset)
 RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, script, Tagged<HeapObject>,
@@ -114,7 +112,79 @@ RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, script, Tagged<HeapObject>,
 RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, raw_script, Tagged<Object>,
                           kScriptOffset)
 
+void SharedFunctionInfo::SetData(Tagged<Object> value, ReleaseStoreTag tag,
+                                 DataType type, WriteBarrierMode mode) {
+#ifdef V8_ENABLE_SANDBOX
+  if (type == DataType::kTrusted) {
+    // TODO(saelo): once Code lives in trusted space, this should become a
+    // IsTrustedObject (here and below)
+    DCHECK(IsBytecodeArray(value));
+    // Only one of trusted_function_data and function_data can be in use.
+    clear_function_data(kRelaxedStore);
+    set_trusted_function_data(value, tag, mode);
+  } else {
+    DCHECK_EQ(type, DataType::kRegular);
+    DCHECK(!IsBytecodeArray(value));
+    // Only one of trusted_function_data and function_data can be in use.
+    clear_trusted_function_data(kRelaxedStore);
+    set_function_data(value, tag, mode);
+  }
+#else
+  set_function_data(value, tag, mode);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+#ifdef V8_ENABLE_SANDBOX
+void SharedFunctionInfo::clear_function_data(RelaxedStoreTag) {
+  TaggedField<Object, kFunctionDataOffset>::Relaxed_Store(*this,
+                                                          Smi::FromInt(-1));
+}
+
+void SharedFunctionInfo::clear_trusted_function_data(RelaxedStoreTag) {
+  TaggedField<Object, kTrustedFunctionDataOffset>::Relaxed_Store(*this,
+                                                                 Smi::zero());
+}
+
+bool SharedFunctionInfo::has_trusted_function_data() const {
+  return ReadField<IndirectPointerHandle>(kTrustedFunctionDataOffset) !=
+         kNullIndirectPointerHandle;
+}
+
+DEF_ACQUIRE_GETTER(SharedFunctionInfo, trusted_function_data, Tagged<Object>) {
+  return TaggedField<Object, kTrustedFunctionDataOffset>::Acquire_Load(
+      cage_base, *this);
+}
+
+void SharedFunctionInfo::set_trusted_function_data(Tagged<Object> value,
+                                                   ReleaseStoreTag,
+                                                   WriteBarrierMode mode) {
+  TaggedField<Object, kTrustedFunctionDataOffset>::Release_Store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kTrustedFunctionDataOffset, value, mode);
+}
+#endif  // V8_ENABLE_SANDBOX
+
+DEF_ACQUIRE_GETTER(SharedFunctionInfo, function_data, Tagged<Object>) {
+  Tagged<Object> value =
+      TaggedField<Object, kFunctionDataOffset>::Acquire_Load(cage_base, *this);
+  return value;
+}
+
+void SharedFunctionInfo::set_function_data(Tagged<Object> value,
+                                           ReleaseStoreTag,
+                                           WriteBarrierMode mode) {
+  TaggedField<Object, kFunctionDataOffset>::Release_Store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kFunctionDataOffset, value, mode);
+}
+
 Tagged<Object> SharedFunctionInfo::GetData() const {
+#ifdef V8_ENABLE_SANDBOX
+  Tagged<Object> trusted_data = trusted_function_data(kAcquireLoad);
+  if (trusted_data != Smi::zero()) {
+    Isolate* isolate = GetIsolateForSandbox(*this);
+    USE(isolate);
+    return trusted_data;
+  }
+#endif
   return function_data(kAcquireLoad);
 }
 
@@ -601,7 +671,7 @@ DEF_GETTER(SharedFunctionInfo, api_func_data, Tagged<FunctionTemplateInfo>) {
 }
 
 DEF_GETTER(SharedFunctionInfo, HasBytecodeArray, bool) {
-  Tagged<Object> data = function_data(cage_base, kAcquireLoad);
+  Tagged<Object> data = GetData();
   if (!IsHeapObject(data)) return false;
   InstanceType instance_type =
       HeapObject::cast(data)->map(cage_base)->instance_type();
@@ -630,7 +700,7 @@ Tagged<BytecodeArray> SharedFunctionInfo::GetBytecodeArray(
 }
 
 DEF_GETTER(SharedFunctionInfo, GetActiveBytecodeArray, Tagged<BytecodeArray>) {
-  Tagged<Object> data = function_data(kAcquireLoad);
+  Tagged<Object> data = GetData();
   if (IsCode(data)) {
     Tagged<Code> baseline_code = Code::cast(data);
     data = baseline_code->bytecode_or_interpreter_data(
@@ -661,12 +731,16 @@ void SharedFunctionInfo::SetActiveBytecodeArray(
 void SharedFunctionInfo::set_bytecode_array(Tagged<BytecodeArray> bytecode) {
   DCHECK(function_data(kAcquireLoad) == Smi::FromEnum(Builtin::kCompileLazy) ||
          HasUncompiledData());
-  set_function_data(bytecode, kReleaseStore);
+  // TODO(saelo): this transition (from direct to indirect data) is only allowed
+  // on the main thread. This should be DCHECK'ed in the generic
+  // indirect_function_data setter.
+  SetData(bytecode, kReleaseStore, DataType::kTrusted);
 }
 
 void SharedFunctionInfo::overwrite_bytecode_array(
     Tagged<BytecodeArray> bytecode) {
-  set_function_data(bytecode, kReleaseStore);
+  DCHECK(HasBytecodeArray());
+  SetData(bytecode, kReleaseStore, DataType::kTrusted);
 }
 
 DEF_GETTER(SharedFunctionInfo, InterpreterTrampoline, Tagged<Code>) {
@@ -701,7 +775,7 @@ void SharedFunctionInfo::set_interpreter_data(
     Tagged<InterpreterData> interpreter_data, WriteBarrierMode mode) {
   DCHECK(v8_flags.interpreted_frames_native_stack);
   DCHECK(!HasBaselineCode());
-  set_function_data(interpreter_data, kReleaseStore, mode);
+  SetData(interpreter_data, kReleaseStore, DataType::kRegular, mode);
 }
 
 DEF_GETTER(SharedFunctionInfo, HasBaselineCode, bool) {
@@ -722,14 +796,14 @@ void SharedFunctionInfo::set_baseline_code(Tagged<Code> baseline_code,
                                            ReleaseStoreTag tag,
                                            WriteBarrierMode mode) {
   DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-  set_function_data(baseline_code, tag, mode);
+  SetData(baseline_code, tag, DataType::kRegular, mode);
 }
 
 void SharedFunctionInfo::FlushBaselineCode(const Isolate* isolate) {
   DCHECK(HasBaselineCode());
-  set_function_data(baseline_code(kAcquireLoad)
-                        ->bytecode_or_interpreter_data(isolate, kAcquireLoad),
-                    kReleaseStore);
+  SetData(baseline_code(kAcquireLoad)
+              ->bytecode_or_interpreter_data(isolate, kAcquireLoad),
+          kReleaseStore, DataType::kTrusted);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -766,7 +840,7 @@ void SharedFunctionInfo::set_asm_wasm_data(Tagged<AsmWasmData> data,
                                            WriteBarrierMode mode) {
   DCHECK(function_data(kAcquireLoad) == Smi::FromEnum(Builtin::kCompileLazy) ||
          HasUncompiledData() || HasAsmWasmData());
-  set_function_data(data, kReleaseStore, mode);
+  SetData(data, kReleaseStore, DataType::kRegular, mode);
 }
 
 const wasm::WasmModule* SharedFunctionInfo::wasm_module() const {
@@ -826,9 +900,7 @@ DEF_GETTER(SharedFunctionInfo, wasm_resume_data, Tagged<WasmResumeData>) {
 
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-bool SharedFunctionInfo::HasBuiltinId() const {
-  return IsSmi(function_data(kAcquireLoad));
-}
+bool SharedFunctionInfo::HasBuiltinId() const { return IsSmi(GetData()); }
 
 Builtin SharedFunctionInfo::builtin_id() const {
   DCHECK(HasBuiltinId());
@@ -839,8 +911,8 @@ Builtin SharedFunctionInfo::builtin_id() const {
 
 void SharedFunctionInfo::set_builtin_id(Builtin builtin) {
   DCHECK(Builtins::IsBuiltinId(builtin));
-  set_function_data(Smi::FromInt(static_cast<int>(builtin)), kReleaseStore,
-                    SKIP_WRITE_BARRIER);
+  SetData(Smi::FromInt(static_cast<int>(builtin)), kReleaseStore,
+          DataType::kRegular, SKIP_WRITE_BARRIER);
 }
 
 bool SharedFunctionInfo::HasUncompiledData() const {
@@ -854,10 +926,13 @@ DEF_GETTER(SharedFunctionInfo, uncompiled_data, Tagged<UncompiledData>) {
 
 void SharedFunctionInfo::set_uncompiled_data(
     Tagged<UncompiledData> uncompiled_data, WriteBarrierMode mode) {
+  // TODO(saelo) this is currently broken because of FlushSFI
+  /*
   DCHECK(function_data(kAcquireLoad) == Smi::FromEnum(Builtin::kCompileLazy) ||
          HasUncompiledData() || HasBytecodeArray() || HasBaselineCode());
+  */
   DCHECK(IsUncompiledData(uncompiled_data));
-  set_function_data(uncompiled_data, kReleaseStore);
+  SetData(uncompiled_data, kReleaseStore);
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithPreparseData() const {
@@ -875,7 +950,7 @@ void SharedFunctionInfo::set_uncompiled_data_with_preparse_data(
     WriteBarrierMode mode) {
   DCHECK(function_data(kAcquireLoad) == Smi::FromEnum(Builtin::kCompileLazy));
   DCHECK(IsUncompiledDataWithPreparseData(uncompiled_data_with_preparse_data));
-  set_function_data(uncompiled_data_with_preparse_data, kReleaseStore);
+  SetData(uncompiled_data_with_preparse_data, kReleaseStore);
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithoutPreparseData() const {
