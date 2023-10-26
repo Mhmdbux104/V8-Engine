@@ -775,6 +775,10 @@ class ClassType final : public AggregateType {
   base::Optional<int> OwnInstanceType() const;
   base::Optional<std::pair<int, int>> InstanceTypeRange() const;
 
+  bool IsDataOnly() const {
+    return ShouldGenerateBodyDescriptor() && HasNoPointerSlotsExceptMap();
+  }
+
  private:
   friend class TypeOracle;
   friend class TypeVisitor;

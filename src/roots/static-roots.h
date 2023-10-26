@@ -74,29 +74,29 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kTheHoleValue = 0x6c1;
   static constexpr Tagged_t kEmptyEnumCache = 0x6cd;
   static constexpr Tagged_t kEmptyDescriptorArray = 0x6d9;
-  static constexpr Tagged_t kScopeInfoMap = 0x6e9;
-  static constexpr Tagged_t kModuleInfoMap = 0x711;
-  static constexpr Tagged_t kClosureFeedbackCellArrayMap = 0x739;
-  static constexpr Tagged_t kFeedbackVectorMap = 0x761;
+  static constexpr Tagged_t kOnePointerFillerMap = 0x6e9;
+  static constexpr Tagged_t kTwoPointerFillerMap = 0x711;
+  static constexpr Tagged_t kForeignMap = 0x739;
+  static constexpr Tagged_t kFeedbackMetadataArrayMap = 0x761;
   static constexpr Tagged_t kHeapNumberMap = 0x789;
   static constexpr Tagged_t kBigIntMap = 0x7b1;
-  static constexpr Tagged_t kForeignMap = 0x7d9;
-  static constexpr Tagged_t kMegaDomHandlerMap = 0x801;
-  static constexpr Tagged_t kFixedDoubleArrayMap = 0x829;
-  static constexpr Tagged_t kFeedbackMetadataArrayMap = 0x851;
-  static constexpr Tagged_t kByteArrayMap = 0x879;
-  static constexpr Tagged_t kBytecodeArrayMap = 0x8a1;
-  static constexpr Tagged_t kFreeSpaceMap = 0x8c9;
-  static constexpr Tagged_t kPropertyArrayMap = 0x8f1;
-  static constexpr Tagged_t kSmallOrderedHashMapMap = 0x919;
-  static constexpr Tagged_t kSmallOrderedHashSetMap = 0x941;
-  static constexpr Tagged_t kSmallOrderedNameDictionaryMap = 0x969;
-  static constexpr Tagged_t kInstructionStreamMap = 0x991;
-  static constexpr Tagged_t kCellMap = 0x9b9;
-  static constexpr Tagged_t kInvalidPrototypeValidityCell = 0x9e1;
-  static constexpr Tagged_t kGlobalPropertyCellMap = 0x9e9;
-  static constexpr Tagged_t kOnePointerFillerMap = 0xa11;
-  static constexpr Tagged_t kTwoPointerFillerMap = 0xa39;
+  static constexpr Tagged_t kScopeInfoMap = 0x7d9;
+  static constexpr Tagged_t kModuleInfoMap = 0x801;
+  static constexpr Tagged_t kClosureFeedbackCellArrayMap = 0x829;
+  static constexpr Tagged_t kFeedbackVectorMap = 0x851;
+  static constexpr Tagged_t kMegaDomHandlerMap = 0x879;
+  static constexpr Tagged_t kFixedDoubleArrayMap = 0x8a1;
+  static constexpr Tagged_t kByteArrayMap = 0x8c9;
+  static constexpr Tagged_t kBytecodeArrayMap = 0x8f1;
+  static constexpr Tagged_t kFreeSpaceMap = 0x919;
+  static constexpr Tagged_t kPropertyArrayMap = 0x941;
+  static constexpr Tagged_t kSmallOrderedHashMapMap = 0x969;
+  static constexpr Tagged_t kSmallOrderedHashSetMap = 0x991;
+  static constexpr Tagged_t kSmallOrderedNameDictionaryMap = 0x9b9;
+  static constexpr Tagged_t kInstructionStreamMap = 0x9e1;
+  static constexpr Tagged_t kCellMap = 0xa09;
+  static constexpr Tagged_t kInvalidPrototypeValidityCell = 0xa31;
+  static constexpr Tagged_t kGlobalPropertyCellMap = 0xa39;
   static constexpr Tagged_t kNoClosuresCellMap = 0xa61;
   static constexpr Tagged_t kOneClosureCellMap = 0xa89;
   static constexpr Tagged_t kManyClosuresCellMap = 0xab1;
@@ -193,10 +193,10 @@ struct StaticReadOnlyRoot {
       0x164d;
   static constexpr Tagged_t kUncompiledDataWithPreparseDataAndJobMap = 0x1675;
   static constexpr Tagged_t kOnHeapBasicBlockProfilerDataMap = 0x169d;
-  static constexpr Tagged_t kTurbofanBitsetTypeMap = 0x16c5;
-  static constexpr Tagged_t kTurbofanUnionTypeMap = 0x16ed;
-  static constexpr Tagged_t kTurbofanRangeTypeMap = 0x1715;
-  static constexpr Tagged_t kTurbofanHeapConstantTypeMap = 0x173d;
+  static constexpr Tagged_t kTurbofanUnionTypeMap = 0x16c5;
+  static constexpr Tagged_t kTurbofanHeapConstantTypeMap = 0x16ed;
+  static constexpr Tagged_t kTurbofanBitsetTypeMap = 0x1715;
+  static constexpr Tagged_t kTurbofanRangeTypeMap = 0x173d;
   static constexpr Tagged_t kTurbofanOtherNumberConstantTypeMap = 0x1765;
   static constexpr Tagged_t kTurboshaftWord32TypeMap = 0x178d;
   static constexpr Tagged_t kTurboshaftWord32RangeTypeMap = 0x17b5;
@@ -204,45 +204,45 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kTurboshaftWord64RangeTypeMap = 0x1805;
   static constexpr Tagged_t kTurboshaftFloat64TypeMap = 0x182d;
   static constexpr Tagged_t kTurboshaftFloat64RangeTypeMap = 0x1855;
-  static constexpr Tagged_t kInternalClassMap = 0x187d;
-  static constexpr Tagged_t kSmiPairMap = 0x18a5;
-  static constexpr Tagged_t kSmiBoxMap = 0x18cd;
-  static constexpr Tagged_t kExportedSubClassBaseMap = 0x18f5;
-  static constexpr Tagged_t kExportedSubClassMap = 0x191d;
-  static constexpr Tagged_t kAbstractInternalClassSubclass1Map = 0x1945;
-  static constexpr Tagged_t kAbstractInternalClassSubclass2Map = 0x196d;
+  static constexpr Tagged_t kSortStateMap = 0x187d;
+  static constexpr Tagged_t kWasmStringViewIterMap = 0x18a5;
+  static constexpr Tagged_t kInternalClassMap = 0x18cd;
+  static constexpr Tagged_t kSmiPairMap = 0x18f5;
+  static constexpr Tagged_t kSmiBoxMap = 0x191d;
+  static constexpr Tagged_t kExportedSubClassBaseMap = 0x1945;
+  static constexpr Tagged_t kExportedSubClassMap = 0x196d;
   static constexpr Tagged_t kExportedSubClass2Map = 0x1995;
-  static constexpr Tagged_t kSortStateMap = 0x19bd;
-  static constexpr Tagged_t kWasmStringViewIterMap = 0x19e5;
-  static constexpr Tagged_t kSloppyArgumentsElementsMap = 0x1a0d;
-  static constexpr Tagged_t kStrongDescriptorArrayMap = 0x1a35;
+  static constexpr Tagged_t kAbstractInternalClassSubclass1Map = 0x19bd;
+  static constexpr Tagged_t kAbstractInternalClassSubclass2Map = 0x19e5;
+  static constexpr Tagged_t kWasmNullMap = 0x1a0d;
+  static constexpr Tagged_t kCoverageInfoMap = 0x1a35;
   static constexpr Tagged_t kTurboshaftWord32SetTypeMap = 0x1a5d;
   static constexpr Tagged_t kTurboshaftWord64SetTypeMap = 0x1a85;
   static constexpr Tagged_t kTurboshaftFloat64SetTypeMap = 0x1aad;
-  static constexpr Tagged_t kInternalClassWithStructElementsMap = 0x1ad5;
-  static constexpr Tagged_t kOrderedHashMapMap = 0x1afd;
-  static constexpr Tagged_t kOrderedHashSetMap = 0x1b25;
-  static constexpr Tagged_t kSimpleNumberDictionaryMap = 0x1b4d;
-  static constexpr Tagged_t kNameToIndexHashTableMap = 0x1b75;
-  static constexpr Tagged_t kEmbedderDataArrayMap = 0x1b9d;
-  static constexpr Tagged_t kEphemeronHashTableMap = 0x1bc5;
-  static constexpr Tagged_t kScriptContextTableMap = 0x1bed;
-  static constexpr Tagged_t kObjectBoilerplateDescriptionMap = 0x1c15;
-  static constexpr Tagged_t kCoverageInfoMap = 0x1c3d;
-  static constexpr Tagged_t kRegExpMatchInfoMap = 0x1c65;
-  static constexpr Tagged_t kSideEffectCallHandlerInfoMap = 0x1c8d;
-  static constexpr Tagged_t kSideEffectFreeCallHandlerInfoMap = 0x1cb5;
-  static constexpr Tagged_t kSourceTextModuleMap = 0x1cdd;
-  static constexpr Tagged_t kSyntheticModuleMap = 0x1d05;
-  static constexpr Tagged_t kWasmApiFunctionRefMap = 0x1d2d;
-  static constexpr Tagged_t kWasmCapiFunctionDataMap = 0x1d55;
-  static constexpr Tagged_t kWasmExportedFunctionDataMap = 0x1d7d;
-  static constexpr Tagged_t kWasmInternalFunctionMap = 0x1da5;
-  static constexpr Tagged_t kWasmJSFunctionDataMap = 0x1dcd;
-  static constexpr Tagged_t kWasmResumeDataMap = 0x1df5;
-  static constexpr Tagged_t kWasmTypeInfoMap = 0x1e1d;
-  static constexpr Tagged_t kWasmContinuationObjectMap = 0x1e45;
-  static constexpr Tagged_t kWasmNullMap = 0x1e6d;
+  static constexpr Tagged_t kSloppyArgumentsElementsMap = 0x1ad5;
+  static constexpr Tagged_t kStrongDescriptorArrayMap = 0x1afd;
+  static constexpr Tagged_t kInternalClassWithStructElementsMap = 0x1b25;
+  static constexpr Tagged_t kOrderedHashMapMap = 0x1b4d;
+  static constexpr Tagged_t kOrderedHashSetMap = 0x1b75;
+  static constexpr Tagged_t kSimpleNumberDictionaryMap = 0x1b9d;
+  static constexpr Tagged_t kNameToIndexHashTableMap = 0x1bc5;
+  static constexpr Tagged_t kEmbedderDataArrayMap = 0x1bed;
+  static constexpr Tagged_t kEphemeronHashTableMap = 0x1c15;
+  static constexpr Tagged_t kScriptContextTableMap = 0x1c3d;
+  static constexpr Tagged_t kObjectBoilerplateDescriptionMap = 0x1c65;
+  static constexpr Tagged_t kRegExpMatchInfoMap = 0x1c8d;
+  static constexpr Tagged_t kSideEffectCallHandlerInfoMap = 0x1cb5;
+  static constexpr Tagged_t kSideEffectFreeCallHandlerInfoMap = 0x1cdd;
+  static constexpr Tagged_t kSourceTextModuleMap = 0x1d05;
+  static constexpr Tagged_t kSyntheticModuleMap = 0x1d2d;
+  static constexpr Tagged_t kWasmApiFunctionRefMap = 0x1d55;
+  static constexpr Tagged_t kWasmCapiFunctionDataMap = 0x1d7d;
+  static constexpr Tagged_t kWasmExportedFunctionDataMap = 0x1da5;
+  static constexpr Tagged_t kWasmInternalFunctionMap = 0x1dcd;
+  static constexpr Tagged_t kWasmJSFunctionDataMap = 0x1df5;
+  static constexpr Tagged_t kWasmResumeDataMap = 0x1e1d;
+  static constexpr Tagged_t kWasmTypeInfoMap = 0x1e45;
+  static constexpr Tagged_t kWasmContinuationObjectMap = 0x1e6d;
   static constexpr Tagged_t kWeakCellMap = 0x1e95;
   static constexpr Tagged_t kExternalPointerArrayMap = 0x1ebd;
   static constexpr Tagged_t kNoOpInterceptorInfo = 0x1ee5;
@@ -1479,10 +1479,10 @@ static constexpr std::array<Tagged_t, 746> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kUncompiledDataWithoutPreparseDataWithJobMap,
     StaticReadOnlyRoot::kUncompiledDataWithPreparseDataAndJobMap,
     StaticReadOnlyRoot::kOnHeapBasicBlockProfilerDataMap,
-    StaticReadOnlyRoot::kTurbofanBitsetTypeMap,
     StaticReadOnlyRoot::kTurbofanUnionTypeMap,
-    StaticReadOnlyRoot::kTurbofanRangeTypeMap,
     StaticReadOnlyRoot::kTurbofanHeapConstantTypeMap,
+    StaticReadOnlyRoot::kTurbofanBitsetTypeMap,
+    StaticReadOnlyRoot::kTurbofanRangeTypeMap,
     StaticReadOnlyRoot::kTurbofanOtherNumberConstantTypeMap,
     StaticReadOnlyRoot::kTurboshaftWord32TypeMap,
     StaticReadOnlyRoot::kTurboshaftWord32RangeTypeMap,
@@ -1493,17 +1493,17 @@ static constexpr std::array<Tagged_t, 746> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kTurboshaftFloat64TypeMap,
     StaticReadOnlyRoot::kTurboshaftFloat64RangeTypeMap,
     StaticReadOnlyRoot::kTurboshaftFloat64SetTypeMap,
+    StaticReadOnlyRoot::kSortStateMap,
+    StaticReadOnlyRoot::kWasmStringViewIterMap,
     StaticReadOnlyRoot::kInternalClassMap,
     StaticReadOnlyRoot::kSmiPairMap,
     StaticReadOnlyRoot::kSmiBoxMap,
     StaticReadOnlyRoot::kExportedSubClassBaseMap,
     StaticReadOnlyRoot::kExportedSubClassMap,
+    StaticReadOnlyRoot::kExportedSubClass2Map,
     StaticReadOnlyRoot::kAbstractInternalClassSubclass1Map,
     StaticReadOnlyRoot::kAbstractInternalClassSubclass2Map,
     StaticReadOnlyRoot::kInternalClassWithStructElementsMap,
-    StaticReadOnlyRoot::kExportedSubClass2Map,
-    StaticReadOnlyRoot::kSortStateMap,
-    StaticReadOnlyRoot::kWasmStringViewIterMap,
     StaticReadOnlyRoot::kAllocationSiteWithWeakNextMap,
     StaticReadOnlyRoot::kAllocationSiteWithoutWeakNextMap,
     StaticReadOnlyRoot::kconstructor_string,

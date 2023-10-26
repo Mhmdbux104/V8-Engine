@@ -57,26 +57,26 @@ bitfield struct TurbofanTypeHighBits extends uint32 {
 }
 
 @export
-class TurbofanBitsetType extends TurbofanType {
-  bitset_low: TurbofanTypeLowBits;
-  bitset_high: TurbofanTypeHighBits;
-}
-
-@export
 class TurbofanUnionType extends TurbofanType {
   type1: TurbofanType;
   type2: TurbofanType;
 }
 
 @export
-class TurbofanRangeType extends TurbofanType {
-  min: float64;
-  max: float64;
+class TurbofanHeapConstantType extends TurbofanType {
+  constant: HeapObject;
 }
 
 @export
-class TurbofanHeapConstantType extends TurbofanType {
-  constant: HeapObject;
+class TurbofanBitsetType extends TurbofanType {
+  bitset_low: TurbofanTypeLowBits;
+  bitset_high: TurbofanTypeHighBits;
+}
+
+@export
+class TurbofanRangeType extends TurbofanType {
+  min: float64;
+  max: float64;
 }
 
 @export

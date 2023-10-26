@@ -451,6 +451,7 @@ void ImplementationVisitor::GenerateInstanceTypes(
     std::stringstream torque_defined_class_list;
     std::stringstream torque_defined_varsize_instance_type_list;
     std::stringstream torque_defined_fixed_instance_type_list;
+    std::stringstream torque_defined_data_only_varsize_instance_type_list;
     std::stringstream torque_defined_map_csa_list;
     std::stringstream torque_defined_map_root_list;
 
@@ -471,9 +472,13 @@ void ImplementationVisitor::GenerateInstanceTypes(
         torque_defined_map_root_list << "  V(Map, " << lower_case_name
                                      << "_map, " << upper_case_name
                                      << "Map) \\\n";
+
         std::stringstream& list =
-            type->HasStaticSize() ? torque_defined_fixed_instance_type_list
-                                  : torque_defined_varsize_instance_type_list;
+            type->HasStaticSize()
+                ? torque_defined_fixed_instance_type_list
+                : (type->IsDataOnly()
+                       ? torque_defined_data_only_varsize_instance_type_list
+                       : torque_defined_varsize_instance_type_list);
         list << "  V(" << instance_type_name << ", " << upper_case_name << ", "
              << lower_case_name << ") \\\n";
       }
@@ -485,6 +490,10 @@ void ImplementationVisitor::GenerateInstanceTypes(
     header << "\n";
     header << "#define TORQUE_DEFINED_VARSIZE_INSTANCE_TYPE_LIST(V) \\\n";
     header << torque_defined_varsize_instance_type_list.str();
+    header << "\n";
+    header << "#define TORQUE_DEFINED_DATA_ONLY_VARSIZE_INSTANCE_TYPE_LIST(V) "
+              "\\\n";
+    header << torque_defined_data_only_varsize_instance_type_list.str();
     header << "\n";
     header << "#define TORQUE_DEFINED_FIXED_INSTANCE_TYPE_LIST(V) \\\n";
     header << torque_defined_fixed_instance_type_list.str();

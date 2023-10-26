@@ -13,6 +13,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "src/roots/static-roots.h"
 
 namespace v8 {
 namespace internal {
@@ -101,7 +102,7 @@ constexpr std::array<std::pair<InstanceTypeRange, TaggedAddressRange>, 6>
           {StaticReadOnlyRoot::kAbstractInternalClassSubclass1Map,
            StaticReadOnlyRoot::kAbstractInternalClassSubclass2Map}},
          {{FIRST_TURBOFAN_TYPE_TYPE, LAST_TURBOFAN_TYPE_TYPE},
-          {StaticReadOnlyRoot::kTurbofanBitsetTypeMap,
+          {StaticReadOnlyRoot::kTurbofanUnionTypeMap,
            StaticReadOnlyRoot::kTurbofanOtherNumberConstantTypeMap}}}};
 
 struct kUniqueMapRangeOfStringType {
@@ -114,6 +115,17 @@ struct kUniqueMapRangeOfStringType {
   static constexpr TaggedAddressRange kThinString = {
       StaticReadOnlyRoot::kThinTwoByteStringMap,
       StaticReadOnlyRoot::kThinOneByteStringMap};
+};
+
+struct kUniqueMapRangeOfUntransitionableDataOnlyType {
+  static constexpr TaggedAddressRange kOftenUsedTypes = {
+      StaticReadOnlyRoot::kOnePointerFillerMap, StaticReadOnlyRoot::kBigIntMap};
+  static constexpr TaggedAddressRange kOtherTypes1 = {
+      StaticReadOnlyRoot::kTurbofanBitsetTypeMap,
+      StaticReadOnlyRoot::kTurboshaftFloat64RangeTypeMap};
+  static constexpr TaggedAddressRange kOtherTypes2 = {
+      StaticReadOnlyRoot::kAbstractInternalClassSubclass1Map,
+      StaticReadOnlyRoot::kTurboshaftFloat64SetTypeMap};
 };
 
 inline constexpr base::Optional<TaggedAddressRange>
@@ -330,6 +342,39 @@ V8_INLINE bool IsThinString(Tagged<Map> map_object) {
                                map_object);
 #else
   return IsThinString(map_object->instance_type());
+#endif
+}
+
+#if V8_STATIC_ROOTS_BOOL
+V8_INLINE bool IsUntransitionableDataOnlyType(Tagged_t map_address) {
+  return base::IsInRange(
+             map_address,
+             kUniqueMapRangeOfUntransitionableDataOnlyType::kOftenUsedTypes
+                 .first,
+             kUniqueMapRangeOfUntransitionableDataOnlyType::kOftenUsedTypes
+                 .second) ||
+         base::IsInRange(
+             map_address,
+             kUniqueMapRangeOfUntransitionableDataOnlyType::kOtherTypes1.first,
+             kUniqueMapRangeOfUntransitionableDataOnlyType::kOtherTypes1
+                 .second) ||
+         base::IsInRange(
+             map_address,
+             kUniqueMapRangeOfUntransitionableDataOnlyType::kOtherTypes2.first,
+             kUniqueMapRangeOfUntransitionableDataOnlyType::kOtherTypes2
+                 .second);
+}
+#endif  // V8_STATIC_ROOTS_BOOL
+
+V8_INLINE bool IsUntransitionableDataOnlyType(Tagged<Map> map_object) {
+#if V8_STATIC_ROOTS_BOOL
+  Tagged_t map_address =
+      V8HeapCompressionScheme::CompressObject(map_object.ptr());
+  return IsUntransitionableDataOnlyType(map_address);
+#else
+  return (Map::ObjectFieldsFrom(map_object->visitor_id()) ==
+          ObjectFields::kDataOnly) &&
+         !IsString(map_object);
 #endif
 }
 

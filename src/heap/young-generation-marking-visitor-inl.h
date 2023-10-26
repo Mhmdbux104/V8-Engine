@@ -13,6 +13,9 @@
 #include "src/heap/objects-visiting.h"
 #include "src/heap/pretenuring-handler-inl.h"
 #include "src/heap/young-generation-marking-visitor.h"
+#include "src/objects/instance-type-inl.h"
+#include "src/objects/map.h"
+#include "src/roots/static-roots.h"
 
 namespace v8 {
 namespace internal {
@@ -178,8 +181,8 @@ template <typename YoungGenerationMarkingVisitor<
           typename TSlot>
 V8_INLINE bool YoungGenerationMarkingVisitor<marking_mode>::VisitObjectViaSlot(
     TSlot slot) {
-  typename TSlot::TObject target =
-      slot.Relaxed_Load(ObjectVisitorWithCageBases::cage_base());
+  const PtrComprCageBase cage_base = ObjectVisitorWithCageBases::cage_base();
+  typename TSlot::TObject target = slot.Relaxed_Load(cage_base);
 #ifdef V8_ENABLE_DIRECT_LOCAL
   if (target.ptr() == kTaggedNullAddress) return false;
 #endif
@@ -205,6 +208,25 @@ V8_INLINE bool YoungGenerationMarkingVisitor<marking_mode>::VisitObjectViaSlot(
 #endif  // V8_MINORMS_STRING_SHORTCUTTING
 
   if (!TryMark(heap_object)) return true;
+
+#if V8_STATIC_ROOTS_BOOL
+  Tagged_t map_address =
+      AsAtomicTagged::Relaxed_Load(heap_object->map_slot().location());
+  if (InstanceTypeChecker::IsUntransitionableDataOnlyType(map_address)) {
+    Tagged<Map> map = heap_object->map(cage_base);
+    DCHECK_NE(map->visitor_id(), VisitorId::kVisitSeqOneByteString);
+    DCHECK_NE(map->visitor_id(), VisitorId::kVisitSeqTwoByteString);
+    DCHECK_EQ(Map::ObjectFieldsFrom(map->visitor_id()),
+              ObjectFields::kDataOnly);
+    // Data-only objects don't require any body descriptor visitation at all and
+    // are always visited directly.
+    const int visited_size = heap_object->SizeFromMap(map);
+    IncrementLiveBytesCached(
+        MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
+        ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+    return true;
+  }
+#endif  // V8_STATIC_ROOTS_BOOL
 
   // Maps won't change in the atomic pause, so the map can be read without
   // atomics.

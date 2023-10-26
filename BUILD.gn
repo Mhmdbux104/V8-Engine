@@ -2050,7 +2050,6 @@ torque_files = [
   "src/objects/torque-defined-classes.tq",
   "src/objects/turbofan-types.tq",
   "src/objects/turboshaft-types.tq",
-  "test/torque/test-torque.tq",
   "third_party/v8/builtins/array-sort.tq",
 ]
 
@@ -2083,6 +2082,8 @@ if (v8_enable_webassembly) {
     "src/wasm/wasm-objects.tq",
   ]
 }
+
+torque_files += [ "test/torque/test-torque.tq" ]
 
 # Template for running torque
 # When building with v8_verify_torque_generation_invariance=true we need

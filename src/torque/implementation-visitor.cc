@@ -3878,8 +3878,7 @@ void ImplementationVisitor::GenerateVisitorLists(
 
     header << "#define TORQUE_DATA_ONLY_VISITOR_ID_LIST(V)\\\n";
     for (const ClassType* type : TypeOracle::GetClasses()) {
-      if (type->ShouldGenerateBodyDescriptor() &&
-          type->HasNoPointerSlotsExceptMap()) {
+      if (type->IsDataOnly()) {
         header << "V(" << type->name() << ")\\\n";
       }
     }

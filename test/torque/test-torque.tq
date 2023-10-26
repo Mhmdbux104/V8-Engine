@@ -1168,6 +1168,12 @@ macro TestBitFieldMultipleFlags(a: bool, b: int32, c: bool): void {
 }
 
 @export
+class ExportedSubClassBase extends HeapObject {
+  a: HeapObject;
+  b: HeapObject;
+}
+
+@export
 class ExportedSubClass extends ExportedSubClassBase {
   c_field: int32;
   d_field: int32;
@@ -1175,9 +1181,10 @@ class ExportedSubClass extends ExportedSubClassBase {
 }
 
 @export
-class ExportedSubClassBase extends HeapObject {
-  a: HeapObject;
-  b: HeapObject;
+class ExportedSubClass2 extends ExportedSubClassBase {
+  x_field: int32;
+  y_field: int32;
+  z_field: Smi;
 }
 
 @abstract
@@ -1207,13 +1214,6 @@ class InternalClassWithStructElements extends HeapObject {
 macro TestFullyGeneratedClassFromCpp(): ExportedSubClass {
   return new
   ExportedSubClass{a: Null, b: Null, c_field: 7, d_field: 8, e_field: 9};
-}
-
-@export
-class ExportedSubClass2 extends ExportedSubClassBase {
-  x_field: int32;
-  y_field: int32;
-  z_field: Smi;
 }
 
 @export

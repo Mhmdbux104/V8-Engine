@@ -87,6 +87,7 @@
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/managed-inl.h"
+#include "src/objects/map.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/property-descriptor.h"
@@ -4463,6 +4464,10 @@ void Isolate::VerifyStaticRoots() {
                InstanceTypeChecker::IsInternalizedString(map->instance_type()));
       CHECK_EQ(InstanceTypeChecker::IsThinString(map),
                InstanceTypeChecker::IsThinString(map->instance_type()));
+      CHECK(!InstanceTypeChecker::IsUntransitionableDataOnlyType(map));
+    } else if (Map::ObjectFieldsFrom(map->visitor_id()) ==
+               ObjectFields::kDataOnly) {
+      CHECK(InstanceTypeChecker::IsUntransitionableDataOnlyType(map));
     }
   }
 
