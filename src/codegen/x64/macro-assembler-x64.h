@@ -721,6 +721,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
                                 IsolateRootLocation isolateRootLocation =
                                     IsolateRootLocation::kInRootRegister);
 
+  // Retrieve the heap object referenced by the given trusted pointer handle.
+  void ResolveTrustedPointerHandle(Register destination, Register handle,
+                                   IndirectPointerTag tag);
+
   // Load an indirect pointer field.
   // Only available when the sandbox is enabled.
   void LoadIndirectPointerField(Register destination, Operand field_operand,

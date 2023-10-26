@@ -1220,8 +1220,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                                        TNode<IntPtrT> offset);
 
 #ifdef V8_ENABLE_SANDBOX
-  // Helper function to load a CodePointerHandle from an object and compute the
-  // offset into the code pointer table from it.
+  // Helper function to compute the offset into the code pointer table from a
+  // code pointer handle.
   TNode<UintPtrT> ComputeCodePointerTableEntryOffset(
       TNode<IndirectPointerHandleT> handle);
 

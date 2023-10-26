@@ -1123,6 +1123,8 @@ void Serializer::ObjectSerializer::VisitIndirectPointer(
     Tagged<HeapObject> host, IndirectPointerSlot slot,
     IndirectPointerMode mode) {
 #ifdef V8_ENABLE_SANDBOX
+  // TODO
+  if (slot.Relaxed_LoadHandle() == kNullIndirectPointerHandle) return;
 
   // If necessary, output any raw data preceeding this slot.
   OutputRawData(slot.address());

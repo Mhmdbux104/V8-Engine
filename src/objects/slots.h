@@ -423,14 +423,16 @@ class IndirectPointerSlot
   IndirectPointerTag tag() const { return kIndirectPointerNullTag; }
 #endif
 
+  // Retrieve the object referenced by the given handle. TODO why is this
+  // exposed
+  inline Tagged<Object> ResolveHandle(IndirectPointerHandle handle,
+                                      const Isolate* isolate) const;
+
  private:
 #ifdef V8_ENABLE_SANDBOX
   // The tag associated with this slot.
   IndirectPointerTag tag_;
 #endif  // V8_ENABLE_SANDBOX
-
-  inline Tagged<Object> ResolveHandle(IndirectPointerHandle handle,
-                                      const Isolate* isolate) const;
 };
 
 }  // namespace internal

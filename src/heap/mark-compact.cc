@@ -3000,18 +3000,12 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
 
     // Now record the slot, which has either been updated to an uncompiled data,
     // Baseline code or BytecodeArray which is still alive.
-#ifdef V8_ENABLE_SANDBOX
-    ObjectSlot slot = flushing_candidate->RawField(
-        SharedFunctionInfo::kTrustedFunctionDataOffset);
-    if (!IsHeapObject(slot.load(heap_->isolate()))) {
-      slot =
-          flushing_candidate->RawField(SharedFunctionInfo::kFunctionDataOffset);
-    }
-#else
+    // TODO or is empty
     ObjectSlot slot =
         flushing_candidate->RawField(SharedFunctionInfo::kFunctionDataOffset);
-#endif  // V8_ENABLE_SANDBOX
-    RecordSlot(flushing_candidate, slot, HeapObject::cast(*slot));
+    if (IsHeapObject(slot.load(heap_->isolate()))) {
+      RecordSlot(flushing_candidate, slot, HeapObject::cast(*slot));
+    }
   }
 
   if (v8_flags.trace_flush_code) {
