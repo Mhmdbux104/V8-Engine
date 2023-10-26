@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e14082_b4096c52",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-26T11:38:38Z",
+      "side": 1,
+      "message": "nit: I\u0027m fine with the comment. Note though that we have a bunch of similar situations in these runtime functions including a lot of CrashUnlessFuzzing, which did\u0027t get documented in detail. So I\u0027d be fine with this going uncommented. Not really an owner to decide.",
+      "range": {
+        "startLine": 1459,
+        "startChar": 0,
+        "endLine": 1461,
+        "endChar": 36
+      },
+      "revId": "1758ff5df927a91f0f98e0dc40373c701b8d5b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
