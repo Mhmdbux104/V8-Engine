@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47025699_b974322e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-26T12:27:25Z",
+      "side": 1,
+      "message": "Another step towards out-of-sandbox BytecodeArrays, ptal!",
+      "revId": "a751f4941b9847dc03095fe12711407f25e324be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
