@@ -98,10 +98,12 @@ ACCESSORS_CHECKED2(Code, deoptimization_data, Tagged<FixedArray>,
                    kDeoptimizationDataOffset, kind() != CodeKind::BASELINE,
                    kind() != CodeKind::BASELINE &&
                        !ObjectInYoungGeneration(value))
-ACCESSORS_CHECKED2(Code, bytecode_or_interpreter_data, Tagged<HeapObject>,
-                   kInterpreterDataOffset, kind() == CodeKind::BASELINE,
-                   kind() == CodeKind::BASELINE &&
-                       !ObjectInYoungGeneration(value))
+TRUSTED_POINTER_ACCESSORS_CHECKED(Code, bytecode_or_interpreter_data,
+                                  ExposedTrustedObject, kInterpreterDataOffset,
+                                  kBytecodeArrayIndirectPointerTag,
+                                  kind() == CodeKind::BASELINE,
+                                  kind() == CodeKind::BASELINE &&
+                                      !ObjectInYoungGeneration(value))
 ACCESSORS_CHECKED2(Code, source_position_table, Tagged<ByteArray>,
                    kPositionTableOffset, kind() != CodeKind::BASELINE,
                    kind() != CodeKind::BASELINE &&
@@ -113,9 +115,6 @@ ACCESSORS_CHECKED2(Code, bytecode_offset_table, Tagged<ByteArray>,
 
 inline void Code::clear_deoptimization_data() {
   TaggedField<Smi, kDeoptimizationDataOffset>::store(*this, Smi::zero());
-}
-inline void Code::clear_interpreter_data() {
-  TaggedField<Smi, kInterpreterDataOffset>::store(*this, Smi::zero());
 }
 
 Tagged<ByteArray> Code::SourcePositionTable(

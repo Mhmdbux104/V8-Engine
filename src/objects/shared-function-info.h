@@ -344,7 +344,7 @@ class SharedFunctionInfo
   DECL_ACCESSORS(interpreter_data, Tagged<InterpreterData>)
   DECL_GETTER(HasBaselineCode, bool)
   DECL_RELEASE_ACQUIRE_ACCESSORS(baseline_code, Tagged<Code>)
-  inline void FlushBaselineCode();
+  inline void FlushBaselineCode(const Isolate* isolate);
   DECL_GETTER(GetActiveBytecodeArray, Tagged<BytecodeArray>)
   inline void SetActiveBytecodeArray(Tagged<BytecodeArray> bytecode);
 

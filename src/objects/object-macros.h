@@ -548,6 +548,30 @@
     ClearTrustedPointerField(offset);                                      \
   }
 
+#define TRUSTED_POINTER_ACCESSORS_CHECKED(holder, name, type, offset, tag, \
+                                          get_condition, set_condition)    \
+  inline Tagged<type> holder::name(const Isolate* isolate, AcquireLoadTag) \
+      const {                                                              \
+    DCHECK(has_##name(kAcquireLoad));                                      \
+    Tagged<type> value =                                                   \
+        type::cast(ReadTrustedPointerField<tag>(offset, isolate));         \
+    DCHECK(get_condition);                                                 \
+    return value;                                                          \
+  }                                                                        \
+  inline void holder::set_##name(Tagged<type> value, ReleaseStoreTag,      \
+                                 WriteBarrierMode mode) {                  \
+    DCHECK(set_condition);                                                 \
+    WriteTrustedPointerField<tag>(offset, value);                          \
+    CONDITIONAL_TRUSTED_POINTER_WRITE_BARRIER(*this, offset, tag, value,   \
+                                              mode);                       \
+  }                                                                        \
+  inline bool holder::has_##name(AcquireLoadTag) const {                   \
+    return !IsTrustedPointerFieldCleared(offset);                          \
+  }                                                                        \
+  inline void holder::clear_##name(ReleaseStoreTag) {                      \
+    ClearTrustedPointerField(offset);                                      \
+  }
+
 #define BIT_FIELD_ACCESSORS2(holder, get_field, set_field, name, BitField) \
   typename BitField::FieldType holder::name() const {                      \
     return BitField::decode(get_field());                                  \
