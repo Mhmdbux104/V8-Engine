@@ -2103,6 +2103,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return AllocateHeapNumberWithValue(Float64Constant(value));
   }
 
+  TNode<EncodedFloat64> EncodeFloat64(TNode<Float64T> value);
+  TNode<Float64T> DecodeFloat64(TNode<EncodedFloat64> value);
+
+  TNode<NanBoxed> NanBox(TNode<Object> value);
+  TNode<NanBoxed> NanBox(TNode<Float64T> value);
+
+  TNode<Object> NanUnboxObject(TNode<NanBoxed> value);
+  TNode<Float64T> NanUnboxFloat64(TNode<NanBoxed> value);
+
+  TNode<BoolT> NanBoxedIsObject(TNode<NanBoxed> value);
+  TNode<BoolT> NanBoxedIsFloat64(TNode<NanBoxed> value);
+
+  // This will allocate a HeapNumber if necessary.
+  TNode<Object> GetTaggedObjectFromNanBox(TNode<NanBoxed> value);
+
   // Allocate a BigInt with {length} digits. Sets the sign bit to {false}.
   // Does not initialize the digits.
   TNode<BigInt> AllocateBigInt(TNode<IntPtrT> length);
