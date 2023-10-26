@@ -566,6 +566,20 @@ class PreparseData::BodyDescriptor final : public BodyDescriptorBase {
   }
 };
 
+class InterpreterData::BodyDescriptor final : public BodyDescriptorBase {
+ public:
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
+                                 int object_size, ObjectVisitor* v) {
+    IteratePointers(obj, kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
+                    v);
+  }
+
+  static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> raw_object) {
+    return kSize;
+  }
+};
+
 class SharedFunctionInfo::BodyDescriptor final : public BodyDescriptorBase {
  public:
   template <typename ObjectVisitor>
@@ -1267,6 +1281,8 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
       return CALL_APPLY(Code);
     case PREPARSE_DATA_TYPE:
       return CALL_APPLY(PreparseData);
+    case INTERPRETER_DATA_TYPE:
+      return CALL_APPLY(InterpreterData);
     case SHARED_FUNCTION_INFO_TYPE:
       return CALL_APPLY(SharedFunctionInfo);
     case HEAP_NUMBER_TYPE:

@@ -293,6 +293,7 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   V(_, PreparseDataMap, preparse_data_map, PreparseData)                       \
   V(_, PropertyArrayMap, property_array_map, PropertyArray)                    \
   V(_, PrototypeInfoMap, prototype_info_map, PrototypeInfo)                    \
+  V(_, InterpreterDataMap, interpreter_data_map, InterpreterData)              \
   V(_, SharedFunctionInfoMap, shared_function_info_map, SharedFunctionInfo)    \
   V(_, SmallOrderedHashSetMap, small_ordered_hash_set_map,                     \
     SmallOrderedHashSet)                                                       \
