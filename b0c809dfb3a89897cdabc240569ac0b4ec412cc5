@@ -102,6 +102,52 @@
       },
       "revId": "b0c809dfb3a89897cdabc240569ac0b4ec412cc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16369de_29eef5c5",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T18:34:29Z",
+      "side": 1,
+      "message": "We\u0027re loading a `WordPtr` here (which is correct), but we want to return an `i32` (per the recognized function\u0027s signature). So we\u0027ll need a WordPtr-to-Int32 conversion. Which confronts us with the question: what do we do if the value is larger than an `i32` can represent? We may have to return an `f64` here after all... ugh.",
+      "range": {
+        "startLine": 1640,
+        "startChar": 17,
+        "endLine": 1640,
+        "endChar": 38
+      },
+      "revId": "b0c809dfb3a89897cdabc240569ac0b4ec412cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5770c8_b6c2cc29",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-26T18:34:29Z",
+      "side": 1,
+      "message": "well, actually, it\u0027s a Number, not `undefined`, right?",
+      "range": {
+        "startLine": 230,
+        "startChar": 28,
+        "endLine": 230,
+        "endChar": 37
+      },
+      "revId": "b0c809dfb3a89897cdabc240569ac0b4ec412cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
