@@ -20,6 +20,58 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e96c7f2_8a1cecb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "Also please add a [wasm] hashtag at the beginning of the title.",
+      "parentUuid": "d5340ddc_1a6601c5",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cb4509_31394435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "I haven\u0027t quite finished the review yet, here are a few comments already.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3a1433_48c54753",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "I might have missed it, but I don\u0027t see why we need to preserve edx.\nMy suggestion would be to pass it as a scratch reg to `FillJumpBuffer` at the call sites, and use it as such without the push/pop here. I left additional comments below at the use sites.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84371c23_048a8bbe",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 6
@@ -54,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea3e9703_94a623ce",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "Good catch, the move below looks unnecessary.",
+      "parentUuid": "d4791ee9_aaf376ad",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e47d53e_b283ce23",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 6
@@ -65,6 +135,24 @@
       "writtenOn": "2023-10-25T17:12:31Z",
       "side": 1,
       "message": "The comment is not correct on ia32. `movq` is used on x64, but `mov` is 4 byte wide on ia32.\nBecause of that `JSToWasmWrapperFrameConstants::kWrapperBufferRefReturnCount` is not transferred below.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d155c3e_5a4ade12",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3350,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "It\u0027s surprising that no tests caught this.",
+      "parentUuid": "4e47d53e_b283ce23",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +210,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f917298_bb469fbb",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "edx seems free here, you could pass it down to SaveState and then FillJumpBuffer as a scratch reg.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51577e0b_2e461def",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3458,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "We can remove the whole GC scan slot logic afaict, also on x64. It looks like we don\u0027t spill anything in this frame since the torque refactoring, we always write \"0\" in this slot. Maybe Ilya can confirm.",
+      "range": {
+        "startLine": 3455,
+        "startChar": 0,
+        "endLine": 3458,
+        "endChar": 0
+      },
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c502c440_4d9f7547",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 6
@@ -156,6 +284,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c3f17b2_cd2b7235",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "edx also looks free here, we shouldn\u0027t need to push/pop it in `FillJumpBuffer`.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b22762c_dc74e358",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3806,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "`active_continuation` is reloaded l.3834 so we also don\u0027t need to preserve `edx` here afaict.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "789f0644_5bbfc090",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 6
@@ -184,6 +346,23 @@
       "writtenOn": "2023-10-25T17:12:31Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762c53c9_46b83dc6",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T16:10:04Z",
+      "side": 1,
+      "message": "This looks unused",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
