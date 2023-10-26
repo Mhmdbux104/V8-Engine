@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3843f93a_a7da3870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T05:58:31Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "f6da5255f64f1077a3235a1869ac3bd0ac78303b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ff3f54_b366d2af",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-26T05:58:31Z",
+      "side": 1,
+      "message": "nit: I agree with a previous commenter that a named constant would be great to tie the relevant spots for this `+1` together. I assume it\u0027s 1. here, 2. the add in builtins-foo, 3. ??. Fine in a followup though just to get this landed.",
+      "revId": "f6da5255f64f1077a3235a1869ac3bd0ac78303b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f7f3a7_5b37945c",
