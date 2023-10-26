@@ -1149,7 +1149,7 @@ void Serializer::ObjectSerializer::VisitTrustedPointerTableEntry(
 #ifdef V8_ENABLE_SANDBOX
   // These slots will be recreated during deserialization. We zero them out in
   // the snapshot so that (a) the snapshot is deterministic and (b) the field
-  // will contain the kIndirectPointerNullHandle prior to the post-processing
+  // will contain the kNullIndirectPointerHandle prior to the post-processing
   // step during deserialization. This is important as a GC marker can see the
   // object before post-processing, and would then see an invalid handle.
 
