@@ -8003,6 +8003,31 @@ Local<v8::Array> v8::Array::New(Isolate* v8_isolate, Local<Value>* elements,
       factory->NewJSArrayWithElements(result, i::PACKED_ELEMENTS, len));
 }
 
+// static
+MaybeLocal<v8::Array> v8::Array::New(
+    Isolate* v8_isolate, size_t length,
+    std::function<MaybeLocal<v8::Value>(size_t)> callback) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  i::Factory* factory = i_isolate->factory();
+  API_RCS_SCOPE(i_isolate, Array, New);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  const int len = static_cast<int>(length);
+
+  HandleScope handle_scope(v8_isolate);
+  v8::Local<v8::Value> value;
+  i::Handle<i::FixedArray> result = factory->NewFixedArray(len);
+  for (int i = 0; i < len; i++) {
+    MaybeLocal<v8::Value> maybe_value = callback(i);
+    if (!maybe_value.ToLocal(&value)) {
+      return {};
+    }
+    result->set(i, *Utils::OpenDirectHandle(*value));
+  }
+
+  return Utils::ToLocal(
+      factory->NewJSArrayWithElements(result, i::PACKED_ELEMENTS, len));
+}
+
 namespace internal {
 
 uint32_t GetLength(Tagged<JSArray> array) {

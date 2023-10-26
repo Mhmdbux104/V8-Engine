@@ -8,6 +8,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <functional>
+
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-object.h"        // NOLINT(build/include_directory)
 #include "v8config.h"         // NOLINT(build/include_directory)
@@ -42,6 +44,10 @@ class V8_EXPORT Array : public Object {
 #endif
     return static_cast<Array*>(value);
   }
+
+  static MaybeLocal<Array> New(
+      Isolate* isolate, size_t length,
+      std::function<MaybeLocal<v8::Value>(size_t)> callback);
 
   enum class CallbackResult {
     kException,
