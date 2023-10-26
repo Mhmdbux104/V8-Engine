@@ -33,6 +33,24 @@
       "message": "I\u0027m kind of confused by this hunk -- is this just switching the order of the two entries?",
       "revId": "d93f1fabebef6e819ee88c5dbbfbc4b11bd52b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1291b122_74915066",
+        "filename": "test/test262/tools/v8configs.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-26T21:27:37Z",
+      "side": 1,
+      "message": "Yes, order becomes important when we expect to pick the features.txt file from staging folder rather than from its parent. Its parent is not visible when calculating the patch.",
+      "parentUuid": "6709db63_dce06d87",
+      "revId": "d93f1fabebef6e819ee88c5dbbfbc4b11bd52b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
