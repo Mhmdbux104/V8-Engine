@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "203586b0_7d2da28b",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T10:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "220fcf7e_1aadd617",
+      "range": {
+        "startLine": 901,
+        "startChar": 30,
+        "endLine": 901,
+        "endChar": 55
+      },
+      "revId": "28d6966ae916aad6b582a2e7bb5115ad3008cd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9055f250_25602f67",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177b3f75_c024c161",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2215,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T10:55:49Z",
+      "side": 1,
+      "message": "Done, I think the comment makes more sense where we bind the block so I added it there.",
+      "parentUuid": "9055f250_25602f67",
+      "range": {
+        "startLine": 2215,
+        "startChar": 4,
+        "endLine": 2215,
+        "endChar": 40
+      },
+      "revId": "28d6966ae916aad6b582a2e7bb5115ad3008cd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22ff2a37_65c548ab",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-26T09:36:26Z",
       "side": 1,
       "message": "nit: This belongs in the private section.",
+      "range": {
+        "startLine": 2242,
+        "startChar": 2,
+        "endLine": 2247,
+        "endChar": 3
+      },
+      "revId": "28d6966ae916aad6b582a2e7bb5115ad3008cd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e61a6ce_473415e2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-26T10:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ff2a37_65c548ab",
       "range": {
         "startLine": 2242,
         "startChar": 2,
