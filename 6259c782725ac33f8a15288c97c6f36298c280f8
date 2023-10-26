@@ -39,6 +39,30 @@
       },
       "revId": "6259c782725ac33f8a15288c97c6f36298c280f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfaaf1cf_53833cd4",
+        "filename": "test/mjsunit/get-current-frame-optimization-status-01.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-10-26T13:32:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49feb5ab_cab5a6f8",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "6259c782725ac33f8a15288c97c6f36298c280f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
