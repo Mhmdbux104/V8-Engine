@@ -16,6 +16,24 @@
       "message": "Is this the same as the \"Outdated proposal tests\" category below, i.e. tests that have been update in the main repo but the proposals have not been rebased yet?\n\nIf so, should we merge the two sections and extend the comment a bit to say why they currently fail?",
       "revId": "5a9775bc34b844773d76032175ddb6f76ec57944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6791213b_46636b1f",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-27T13:40:32Z",
+      "side": 1,
+      "message": "Typically when I update the spec tests I don\u0027t investigate directly why the spec tests fail. It is unclear how long this would take, and it should not block updating the spec tests. We don\u0027t have a satisfying process to triage the failing spec tests. I typically ping proposal owners when tests are failing, but it\u0027s up to them to do something about the disabled test.",
+      "parentUuid": "c357f0f1_5867e708",
+      "revId": "5a9775bc34b844773d76032175ddb6f76ec57944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
