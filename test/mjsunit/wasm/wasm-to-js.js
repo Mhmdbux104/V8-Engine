@@ -6,9 +6,9 @@
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 
-const debug = false;
+const debug = true;
 // Use consecutive values as parameters for easier debugging.
-const easyValues = false;
+const easyValues = true;
 
 // This test tests the wasm-to-js wrapper with random signatures and random
 // values. The test creates a WebAssembly function with the random signature.
@@ -167,7 +167,7 @@ function GenerateValueArray(params) {
   for (let param of params) {
     if (easyValues) {
       switch (param) {
-        case kWasmI32:
+      case kWasmI32:
         case kWasmF32:
         case kWasmF64:
           result.push(nextValue++);
@@ -272,7 +272,7 @@ RunTest(
       kWasmF32, kWasmF64, kWasmF64, kWasmF32, kWasmI32, kWasmI64, kWasmF32,
       kWasmF64, kWasmF64, kWasmF64, kWasmF32, kWasmF32
     ],
-    [kWasmI64, kWasmI64, kWasmI32, kWasmF32]);
+    [kWasmI64, kWasmI64, kWasmI32, kWasmF64]);
 
 for (let i = 0; i < (debug ? 200 : 2); ++i) {
   GenerateAndRunTest();

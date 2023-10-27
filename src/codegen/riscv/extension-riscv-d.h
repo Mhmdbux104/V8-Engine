@@ -58,7 +58,12 @@ class AssemblerRISCVD : public AssemblerRiscvBase {
   void fmv_d_x(FPURegister rd, Register rs1);
 #endif
 
-  void fmv_d(FPURegister rd, FPURegister rs) { fsgnj_d(rd, rs, rs); }
+  void fmv_d(FPURegister rd, FPURegister rs) {
+    if (rd == ft1 && rs == fa0) {
+      std::cout << "fmv.d ft1, fa0" << std::endl;
+    }
+    fsgnj_d(rd, rs, rs);
+  }
   void fabs_d(FPURegister rd, FPURegister rs) { fsgnjx_d(rd, rs, rs); }
   void fneg_d(FPURegister rd, FPURegister rs) { fsgnjn_d(rd, rs, rs); }
 };
