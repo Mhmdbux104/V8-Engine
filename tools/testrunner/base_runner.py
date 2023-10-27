@@ -489,10 +489,22 @@ class BaseTestRunner(object):
       os.environ['TSAN_OPTIONS'] = " ".join([
         symbolizer_option,
         'suppressions=%s' % suppressions_file,
-        'exit_code=0',
+        'atexit_sleep_ms=200',
+        'flush_memory_ms=2000',
+        'handle_abort=1',
+        'handle_segv=1',
+        'handle_sigbus=1',
+        'handle_sigfpe=1',
+        'handle_sigill=1',
+        'history_size=3',
+        'print_summary=1',
+        'print_suppressions=0',
+        'report_signal_unsafe=0',
         'report_thread_leaks=0',
-        'history_size=7',
-        'report_destroy_locked=0',
+        'stack_trace_format=DEFAULT',
+        'symbolize=1',
+        'symbolize_inline_frames=false',
+        'use_sigaltstack=1',
       ])
 
   def _get_external_symbolizer_option(self):
