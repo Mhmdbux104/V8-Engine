@@ -33,6 +33,24 @@
       "message": "If we\u0027re already refactoring here, should we consider switching to absl::hash? I recall Tobias mentioning that our hashing was anyway quite inefficient (both in performance and hash quality)",
       "revId": "69643aea9fa00d4b64f6fbad78f24d96fac83d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4869bc38_5a67d08c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T13:48:43Z",
+      "side": 1,
+      "message": "Hm, unclear if this is a path we want to take. We would give up a bit of control then. One reason to do this refactoring now is that I wanted to do the optimization mentioned in the AddRange implementation. Does absl have such an optimization?\n\nI can play around with absl next week to see how that works.",
+      "parentUuid": "f38c5c8d_5f511e1e",
+      "revId": "69643aea9fa00d4b64f6fbad78f24d96fac83d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
