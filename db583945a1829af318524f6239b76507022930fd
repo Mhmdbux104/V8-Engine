@@ -16,6 +16,216 @@
       "message": "Gentle ping",
       "revId": "db583945a1829af318524f6239b76507022930fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22856927_e9d40abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "Sorry for the delay. Left some comments, mostly minor stuff. LGTM already.",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fa3fbb_ce193a5a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "nit: const?",
+      "range": {
+        "startLine": 774,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 0
+      },
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3701fecd_3ac51706",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "Does this even need any initialization, or can we skip the `{0}`?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d224313a_a17f6e43",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "if `pc_` also works without `this-\u003e`, can you drop this everywhere in this class?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d0bdcc_b5f78272",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "There seems to be a specific sequence in which you need to call these methods. Can you document this somewhere?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912944d7_4fa349bc",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "After calling this method, you cannot call anything else any more, right? Please document this, or reset the `pc_` at the end of this method.",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c1a87c_42aa591d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "nit: This method can be const.",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b278cfc7_7f57e0da",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "Looks like this field can also be const.",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68bf0f89_93390405",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "This field is pretty large (4 pointers), and it\u0027s not needed for most control types. As it never needs to grow, it can probably just be a `CatchCase*` which is zone-allocated to the right size when constructing this control. Or do you also need the size later? In that case, you can just introduce a little struct with everything you need (similar to the `ElseState` in Liftoff) and put a pointer to the zone-allocated struct here.",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadb0336_9fd245ec",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "This should be wrapped in the `VALIDATE` macro. And WDYT about putting this inside the iterator?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "976d0a01_9e33d425",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "What do you need this for?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a65ffc3_bf4674cb",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T15:10:46Z",
+      "side": 1,
+      "message": "We have a version of `ExpectFailure` which also checks the message. That makes the test both stronger and more readable. Can we use it here as well?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
