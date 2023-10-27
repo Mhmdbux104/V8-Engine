@@ -16,6 +16,23 @@
       "message": "I discussed this change briefly with Clemens and we believe it should work: the `WasmCode` is no longer used from `CallSiteInfo` and also isn\u0027t needed to keep anything alive, so we should be able to just remove that reference.",
       "revId": "34933e51f4af17002b1037bf5dc674ee2db9d07c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5102c0b3_e84e5feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T13:35:37Z",
+      "side": 1,
+      "message": "LGTM from my side, but no owner.",
+      "revId": "34933e51f4af17002b1037bf5dc674ee2db9d07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
