@@ -8003,6 +8003,35 @@ Local<v8::Array> v8::Array::New(Isolate* v8_isolate, Local<Value>* elements,
       factory->NewJSArrayWithElements(result, i::PACKED_ELEMENTS, len));
 }
 
+// static
+MaybeLocal<v8::Array> v8::Array::New(
+    Isolate* v8_isolate, size_t length,
+    std::function<MaybeLocal<v8::Value>(size_t)> callback) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  API_RCS_SCOPE(i_isolate, Array, New);
+  // The embedder should be handling exceptions in their callback, see below.
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+
+  i::Factory* factory = i_isolate->factory();
+  const int len = static_cast<int>(length);
+
+  InternalEscapableScope handle_scope(i_isolate);
+  i::Handle<i::FixedArray> result = factory->NewFixedArray(len);
+  v8::Local<v8::Value> value;
+  for (int i = 0; i < len; i++) {
+    MaybeLocal<v8::Value> maybe_value = callback(i);
+    // The callback should always deal with any pending exception in case it
+    // needs to call back into V8.
+    DCHECK(!i_isolate->has_pending_exception());
+    if (!maybe_value.ToLocal(&value)) {
+      return {};
+    }
+    result->set(i, *Utils::OpenDirectHandle(*value));
+  }
+  return handle_scope.Escape(Utils::ToLocal(
+      factory->NewJSArrayWithElements(result, i::PACKED_ELEMENTS, len)));
+}
+
 namespace internal {
 
 uint32_t GetLength(Tagged<JSArray> array) {
