@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1257fa_cfe9a940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-27T10:28:53Z",
+      "side": 1,
+      "message": "PTAL, PS1 is the original CL, PS5 contains the fix.",
+      "revId": "fb53bb9cc2e38deb008c8f93e53a5bb7619dffab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
