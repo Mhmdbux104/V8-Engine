@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1caefbdb_ba20969e",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-27T17:00:08Z",
+      "side": 1,
+      "message": "Yes, I compare the error type and also the stack trace with the error messages in `imported-dataview.js`.",
+      "parentUuid": "216e3186_4731ab87",
+      "range": {
+        "startLine": 368,
+        "startChar": 14,
+        "endLine": 368,
+        "endChar": 44
+      },
+      "revId": "b0c809dfb3a89897cdabc240569ac0b4ec412cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b99810d_9fead963",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-26T17:13:45Z",
       "side": 1,
       "message": "Nit: resizable",
+      "range": {
+        "startLine": 1561,
+        "startChar": 57,
+        "endLine": 1561,
+        "endChar": 67
+      },
+      "revId": "b0c809dfb3a89897cdabc240569ac0b4ec412cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba54ebe_fc1c9a60",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-27T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b99810d_9fead963",
       "range": {
         "startLine": 1561,
         "startChar": 57,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1cb47ba_43761a74",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-27T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16369de_29eef5c5",
+      "range": {
+        "startLine": 1640,
+        "startChar": 17,
+        "endLine": 1640,
+        "endChar": 38
+      },
+      "revId": "b0c809dfb3a89897cdabc240569ac0b4ec412cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b5770c8_b6c2cc29",
@@ -140,6 +212,30 @@
       "writtenOn": "2023-10-26T18:34:29Z",
       "side": 1,
       "message": "well, actually, it\u0027s a Number, not `undefined`, right?",
+      "range": {
+        "startLine": 230,
+        "startChar": 28,
+        "endLine": 230,
+        "endChar": 37
+      },
+      "revId": "b0c809dfb3a89897cdabc240569ac0b4ec412cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1ac6a0_d5237624",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-10-27T17:00:08Z",
+      "side": 1,
+      "message": "It was changed in the separate CL",
+      "parentUuid": "4b5770c8_b6c2cc29",
       "range": {
         "startLine": 230,
         "startChar": 28,
