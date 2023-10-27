@@ -16,6 +16,24 @@
       "message": "Thanks for the review!",
       "revId": "4b6b32b5642f0f94a2dc9be40ed651d036705bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2947b2cf_e4aef346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:25:02Z",
+      "side": 1,
+      "message": "I forgot two small comments, will upload the fix shortly.",
+      "parentUuid": "237f1d85_40714ce7",
+      "revId": "4b6b32b5642f0f94a2dc9be40ed651d036705bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
