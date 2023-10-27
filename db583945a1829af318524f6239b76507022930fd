@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc25fa81_8bdeb753",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fa3fbb_ce193a5a",
+      "range": {
+        "startLine": 774,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 0
+      },
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3701fecd_3ac51706",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-10-27T15:10:46Z",
       "side": 1,
       "message": "Does this even need any initialization, or can we skip the `{0}`?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1865617_2f4ea86e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "I am getting a \"Call to implicitly-deleted default constructor\" error without it.",
+      "parentUuid": "3701fecd_3ac51706",
       "revId": "db583945a1829af318524f6239b76507022930fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1603a0_d73f97a4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d224313a_a17f6e43",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d0bdcc_b5f78272",
@@ -105,6 +165,24 @@
       "writtenOn": "2023-10-27T15:10:46Z",
       "side": 1,
       "message": "There seems to be a specific sequence in which you need to call these methods. Can you document this somewhere?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286ea823_7c08c9df",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "My bad, this is from an earlier draft where the spec was slightly different, this was dead code already. Removed.",
+      "parentUuid": "05d0bdcc_b5f78272",
       "revId": "db583945a1829af318524f6239b76507022930fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e710284c_d02b75cb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "Done (also in BranchTableIterator where this was copied from).",
+      "parentUuid": "912944d7_4fa349bc",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c1a87c_42aa591d",
@@ -139,6 +235,24 @@
       "writtenOn": "2023-10-27T15:10:46Z",
       "side": 1,
       "message": "nit: This method can be const.",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02a55f1_2f476987",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c1a87c_42aa591d",
       "revId": "db583945a1829af318524f6239b76507022930fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +274,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4810c12_1c556d70",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b278cfc7_7f57e0da",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68bf0f89_93390405",
@@ -177,6 +309,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4165221e_6a9906a9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68bf0f89_93390405",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eadb0336_9fd245ec",
@@ -190,6 +340,24 @@
       "writtenOn": "2023-10-27T15:10:46Z",
       "side": 1,
       "message": "This should be wrapped in the `VALIDATE` macro. And WDYT about putting this inside the iterator?",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1073263d_ea9a01e0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T16:18:49Z",
+      "side": 1,
+      "message": "What do you mean by \"this\" exactly, just this one check?\nI would prefer if the iterator is responsible either for all validation or none. Also we would still need to check if something failed here to interrupt execution, and some way to signal that from the class, so overall this doesn\u0027t feel simpler to me.",
+      "parentUuid": "eadb0336_9fd245ec",
       "revId": "db583945a1829af318524f6239b76507022930fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
