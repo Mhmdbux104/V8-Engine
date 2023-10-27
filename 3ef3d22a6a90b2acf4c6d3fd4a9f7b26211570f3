@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e57d42_c3e0d8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T12:17:28Z",
+      "side": 1,
+      "message": "LGTM with a few more comments.\nI see that you uploaded a patchset to address the previous comments but did not reply to the comments, in case you missed it",
+      "revId": "3ef3d22a6a90b2acf4c6d3fd4a9f7b26211570f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bda4adc_f4a21650",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T12:17:28Z",
+      "side": 1,
+      "message": "This comment is obsolote, a trap is fine here, it is not possible for the user to attempt resuming an active suspender.",
+      "range": {
+        "startLine": 3824,
+        "startChar": 12,
+        "endLine": 3824,
+        "endChar": 51
+      },
+      "revId": "3ef3d22a6a90b2acf4c6d3fd4a9f7b26211570f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2aaaec5_35299c37",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T12:17:28Z",
+      "side": 1,
+      "message": "Let\u0027s set `active_continuation \u003d no_reg` just above this line to document and check that edx is really free. You will have to reassign it below l.3867.",
+      "revId": "3ef3d22a6a90b2acf4c6d3fd4a9f7b26211570f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

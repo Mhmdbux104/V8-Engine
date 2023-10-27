@@ -352,6 +352,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d3fc1cf_26e030c9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4031,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T12:17:28Z",
+      "side": 1,
+      "message": "Why do we need to preserve esi and ecx? (side-note, maybe rename the first slot to kEsiSlot for consistency, or even better rename the slots to something more meaningful like \"kContextSlot\" etc.).\nAfaict ecx is used before the stack switch l.4043, and then it is overwritten l.4070, and esi is first used as a scratch reg l.4103, so it should be ok to clobber them for the stack switch.\nIf there is a good reason and I missed it, please consider adding some comments.",
+      "range": {
+        "startLine": 4030,
+        "startChar": 0,
+        "endLine": 4031,
+        "endChar": 47
+      },
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "762c53c9_46b83dc6",
         "filename": "src/codegen/ia32/macro-assembler-ia32.h",
         "patchSetId": 6
