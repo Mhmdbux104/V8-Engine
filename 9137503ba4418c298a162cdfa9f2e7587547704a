@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a0d91b_2ed9e7f5",
+        "filename": "src/compiler/turboshaft/wasm-gc-optimize-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a2d8ac8_5cdfc92b",
+      "range": {
+        "startLine": 16,
+        "startChar": 39,
+        "endLine": 16,
+        "endChar": 65
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59edcefb_398dbdcb",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-27T10:09:47Z",
       "side": 1,
       "message": "Nit: These constants are implementation details of the load elimination, so ideally they\u0027d be encapsulated in some way and not globals in the turboshaft namespace.",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9175e214_654a6c19",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59edcefb_398dbdcb",
       "range": {
         "startLine": 31,
         "startChar": 21,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b01fbe_9fcded47",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "083223e0_cb53996e",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87652e80_76e8e24e",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-10-27T10:09:47Z",
       "side": 1,
       "message": "If this is exactly the same class, we should probably just define it as an alias, so that `DoublyThreadedList\u003cKey, BaseListTraits\u003e` and `DoublyThreadedList\u003cKey, OffsetListTraits\u003e` don\u0027t duplicate the template instantiations.",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4654334c_c39b8f8f",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "They\u0027re different: `prev()` uses `prev_same_offset` and `prev_same_base`, respectively.",
+      "parentUuid": "87652e80_76e8e24e",
       "range": {
         "startLine": 84,
         "startChar": 7,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf9b6f7_26ecdd22",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "Fair enough. Rephrased.",
+      "parentUuid": "3b3b60fe_0c656315",
+      "range": {
+        "startLine": 579,
+        "startChar": 11,
+        "endLine": 579,
+        "endChar": 64
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d927691_e1e3ceb9",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-10-27T10:09:47Z",
       "side": 1,
       "message": "Nit: Even if fitting into one line I\u0027m not enthusiastic about statement + expression inside an if. (Same for all the locations above but it\u0027s a matter of taste.)",
+      "range": {
+        "startLine": 639,
+        "startChar": 6,
+        "endLine": 639,
+        "endChar": 43
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6c14bc_35e2ed60",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "I\u0027ve inherited this style from LateLoadElimination. Happy to change it.",
+      "parentUuid": "9d927691_e1e3ceb9",
       "range": {
         "startLine": 639,
         "startChar": 6,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2e3df0_41517971",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a7e17d1_3643349e",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 658,
+        "endChar": 65
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d72cd857_f5afb475",
@@ -209,6 +377,30 @@
       "writtenOn": "2023-10-27T10:09:47Z",
       "side": 1,
       "message": "Incompatible reps for array length should never happen I guess?",
+      "range": {
+        "startLine": 682,
+        "startChar": 8,
+        "endLine": 683,
+        "endChar": 29
+      },
+      "revId": "9137503ba4418c298a162cdfa9f2e7587547704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb78f0d_4ba7ea59",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T11:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d72cd857_f5afb475",
       "range": {
         "startLine": 682,
         "startChar": 8,
