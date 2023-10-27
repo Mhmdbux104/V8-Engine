@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c357f0f1_5867e708",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-27T13:35:14Z",
+      "side": 1,
+      "message": "Is this the same as the \"Outdated proposal tests\" category below, i.e. tests that have been update in the main repo but the proposals have not been rebased yet?\n\nIf so, should we merge the two sections and extend the comment a bit to say why they currently fail?",
+      "revId": "5a9775bc34b844773d76032175ddb6f76ec57944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
