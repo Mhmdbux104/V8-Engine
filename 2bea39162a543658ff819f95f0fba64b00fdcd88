@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f37762c_181491e7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-27T11:30:37Z",
+      "side": 0,
+      "message": "These checks were checking the wrong array.",
+      "range": {
+        "startLine": 5173,
+        "startChar": 14,
+        "endLine": 5173,
+        "endChar": 17
+      },
+      "revId": "2bea39162a543658ff819f95f0fba64b00fdcd88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
