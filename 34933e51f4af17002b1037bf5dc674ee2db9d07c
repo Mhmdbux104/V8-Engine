@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b20bf0_453b77ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-27T13:40:02Z",
+      "side": 1,
+      "message": "Nit: allocate",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "34933e51f4af17002b1037bf5dc674ee2db9d07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8e05b1e7_4dcd1993",
@@ -31,6 +54,23 @@
       "writtenOn": "2023-10-27T13:35:37Z",
       "side": 1,
       "message": "LGTM from my side, but no owner.",
+      "revId": "34933e51f4af17002b1037bf5dc674ee2db9d07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30032853_25e42a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-27T13:40:02Z",
+      "side": 1,
+      "message": "lgtm with a nit",
       "revId": "34933e51f4af17002b1037bf5dc674ee2db9d07c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
