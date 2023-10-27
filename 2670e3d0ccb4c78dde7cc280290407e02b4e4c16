@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ec6d95_ad2649f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-10-27T18:55:20Z",
+      "side": 1,
+      "message": "Hi Oliver,\n\nDoes `StaticRootsPredictableSnapshot` need to be skipped on platforms without static-roots support?\n\nIt fails intermittently on x64 with no static-roots,pcc64,s390x and seems to have gotten more rapid after https://crrev.com/c/4952095.\n\nI\u0027ve added more details in this ticket:\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d14408",
+      "revId": "2670e3d0ccb4c78dde7cc280290407e02b4e4c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
