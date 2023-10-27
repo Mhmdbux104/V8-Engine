@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "e2388369e7c6f4605ef3d77122d21c44b571c54d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115cb140_3905947f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-27T06:53:26Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one minor comment.",
+      "revId": "e2388369e7c6f4605ef3d77122d21c44b571c54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14d9b49_974f1abf",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5953,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-27T06:53:26Z",
+      "side": 1,
+      "message": "Please add a comment explaining why we use the flag value here when `should_inline` is already guarded by `inlining_enabled`.",
+      "range": {
+        "startLine": 5953,
+        "startChar": 13,
+        "endLine": 5953,
+        "endChar": 48
+      },
+      "revId": "e2388369e7c6f4605ef3d77122d21c44b571c54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
