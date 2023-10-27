@@ -56,6 +56,30 @@
       },
       "revId": "e2388369e7c6f4605ef3d77122d21c44b571c54d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee10a609_4513246c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5953,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-27T13:43:49Z",
+      "side": 1,
+      "message": "Done. (In short, because of `|| is_wasm_gc` in `inlining_enabled()`.)",
+      "parentUuid": "a14d9b49_974f1abf",
+      "range": {
+        "startLine": 5953,
+        "startChar": 13,
+        "endLine": 5953,
+        "endChar": 48
+      },
+      "revId": "e2388369e7c6f4605ef3d77122d21c44b571c54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
