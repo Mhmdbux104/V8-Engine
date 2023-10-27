@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "401a0f7d_e6ddc953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T12:19:08Z",
+      "side": 1,
+      "message": "sorry, accidentally cut my own comment.\nI wanted to say: in case you missed it you have to click \"reply\" and \"send\" to publish draft comments.",
+      "parentUuid": "06e57d42_c3e0d8e4",
+      "revId": "3ef3d22a6a90b2acf4c6d3fd4a9f7b26211570f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bda4adc_f4a21650",
