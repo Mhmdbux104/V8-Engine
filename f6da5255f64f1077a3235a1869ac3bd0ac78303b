@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc7c395_eeb22115",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-27T05:36:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f7ff3f54_b366d2af",
+      "revId": "f6da5255f64f1077a3235a1869ac3bd0ac78303b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f7f3a7_5b37945c",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-25T16:59:20Z",
       "side": 1,
       "message": "Now unused?",
+      "revId": "f6da5255f64f1077a3235a1869ac3bd0ac78303b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99161fa_b374e282",
+        "filename": "src/trap-handler/trap-handler-internal.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-10-27T05:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f7f3a7_5b37945c",
       "revId": "f6da5255f64f1077a3235a1869ac3bd0ac78303b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
