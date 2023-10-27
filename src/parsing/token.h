@@ -193,6 +193,7 @@ namespace internal {
   K(ENUM, "enum", 0)                                                          \
   K(CLASS, "class", 0)                                                        \
   K(CONST, "const", 0)                                                        \
+  K(USING, "using", 0)                                                        \
   K(EXPORT, "export", 0)                                                      \
   K(EXTENDS, "extends", 0)                                                    \
   K(IMPORT, "import", 0)                                                      \

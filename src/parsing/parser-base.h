@@ -2102,6 +2102,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseExpression() {
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseAssignmentExpression() {
+  printf("Location 7\n");
   ExpressionParsingScope expression_scope(impl());
   ExpressionT result = ParseAssignmentExpressionCoverGrammar();
   expression_scope.ValidateExpression();
@@ -2126,27 +2127,31 @@ ParserBase<Impl>::ParseExpressionCoverGrammar() {
     }
 
     int expr_pos = peek_position();
+    printf("Location 35\n");
     expression = ParseAssignmentExpressionCoverGrammar();
-
+    printf("Location 36\n");
     ClassifyArrowParameter(&accumulation_scope, expr_pos, expression);
     list.Add(expression);
-
+    printf("Location 37\n");
     variable_index =
         expression_scope()->SetInitializers(variable_index, peek_position());
-
+    printf("Location 38\n");
     if (!Check(Token::COMMA)) break;
-
+    printf("Location 39\n");
     if (peek() == Token::RPAREN && PeekAhead() == Token::ARROW) {
       // a trailing comma is allowed at the end of an arrow parameter list
+      printf("Location 40\n");
       break;
     }
-
+    printf("Location 41\n");
     // Pass on the 'set_next_function_is_likely_called' flag if we have
     // several function literals separated by comma.
     if (peek() == Token::FUNCTION &&
         function_state_->previous_function_was_likely_called()) {
+      printf("Location 42\n");
       function_state_->set_next_function_is_likely_called();
     }
+    printf("Location 43\n");
   }
 
   // Return the single element if the list is empty. We need to do this because
@@ -2897,6 +2902,7 @@ void ParserBase<Impl>::ParseArguments(
     int expr_pos = peek_position();
 
     AcceptINScope scope(this, true);
+    printf("Location 37\n");
     ExpressionT argument = ParseAssignmentExpressionCoverGrammar();
 
     if (V8_UNLIKELY(maybe_arrow == kMaybeArrowHead)) {
@@ -2945,22 +2951,23 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
   //   ArrowFunction
   //   YieldExpression
   //   LeftHandSideExpression AssignmentOperator AssignmentExpression
+  printf("Location 8\n");
   int lhs_beg_pos = peek_position();
 
   if (peek() == Token::YIELD && is_generator()) {
     return ParseYieldExpression();
   }
-
+  printf("Location 14\n");
   FuncNameInferrerState fni_state(&fni_);
 
   DCHECK_IMPLIES(!has_error(), next_arrow_function_info_.HasInitialState());
-
+  printf("Location 15\n");
   ExpressionT expression = ParseConditionalExpression();
-
+  printf("Location 16\n");
   Token::Value op = peek();
 
   if (!Token::IsArrowOrAssignmentOp(op)) return expression;
-
+  printf("Location 17\n");
   // Arrow functions.
   if (V8_UNLIKELY(op == Token::ARROW)) {
     Scanner::Location loc(lhs_beg_pos, end_position());
@@ -2990,6 +2997,7 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
   }
 
   if (V8_LIKELY(impl()->IsAssignableIdentifier(expression))) {
+    printf("Location 9\n");
     if (expression->is_parenthesized()) {
       expression_scope()->RecordDeclarationError(
           Scanner::Location(lhs_beg_pos, end_position()),
@@ -2997,12 +3005,14 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
     }
     expression_scope()->MarkIdentifierAsAssigned();
   } else if (expression->IsProperty()) {
+    printf("Location 10\n");
     expression_scope()->RecordDeclarationError(
         Scanner::Location(lhs_beg_pos, end_position()),
         MessageTemplate::kInvalidPropertyBindingPattern);
     expression_scope()->ValidateAsExpression();
   } else if (expression->IsPattern() && op == Token::ASSIGN) {
     // Destructuring assignmment.
+    printf("Location 11\n");
     if (expression->is_parenthesized()) {
       Scanner::Location loc(lhs_beg_pos, end_position());
       if (expression_scope()->IsCertainlyDeclaration()) {
@@ -3030,7 +3040,7 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
 
   Consume(op);
   int op_position = position();
-
+  printf("Location 12\n");
   ExpressionT right = ParseAssignmentExpression();
 
   // Anonymous function name inference applies to =, ||=, &&=, and ??=.
@@ -3063,7 +3073,7 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
         Scanner::Location(lhs_beg_pos, end_position()),
         MessageTemplate::kInvalidDestructuringTarget);
   }
-
+  printf("Location 13\n");
   return factory()->NewAssignment(op, expression, right, op_position);
 }
 
@@ -3139,6 +3149,7 @@ ParserBase<Impl>::ParseConditionalExpression() {
   //   LogicalExpression
   //   LogicalExpression '?' AssignmentExpression ':' AssignmentExpression
   //
+  printf("Location 30\n");
   int pos = peek_position();
   ExpressionT expression = ParseLogicalExpression();
   return peek() == Token::CONDITIONAL
@@ -3200,6 +3211,7 @@ ParserBase<Impl>::ParseCoalesceExpression(ExpressionT expression) {
                                      right_range);
     }
   }
+  printf("Location 32\n");
   return expression;
 }
 
@@ -4007,12 +4019,13 @@ void ParserBase<Impl>::ParseVariableDeclarations(
     DeclarationParsingResult* parsing_result,
     ZonePtrList<const AstRawString>* names) {
   // VariableDeclarations ::
-  //   ('var' | 'const' | 'let') (Identifier ('=' AssignmentExpression)?)+[',']
+  //   ('var' | 'const' | 'let' | 'using') (Identifier ('='
+  //   AssignmentExpression)?)+[',']
   //
   // ES6:
   // FIXME(marja, nikolaos): Add an up-to-date comment about ES6 variable
   // declaration syntax.
-
+  printf("Location 1\n");
   DCHECK_NOT_NULL(parsing_result);
   parsing_result->descriptor.kind = NORMAL_VARIABLE;
   parsing_result->descriptor.declaration_pos = peek_position();
@@ -4020,6 +4033,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
 
   switch (peek()) {
     case Token::VAR:
+      printf("Location 2\n");
       parsing_result->descriptor.mode = VariableMode::kVar;
       Consume(Token::VAR);
       break;
@@ -4032,6 +4046,13 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       Consume(Token::LET);
       DCHECK_NE(var_context, kStatement);
       parsing_result->descriptor.mode = VariableMode::kLet;
+      break;
+    case Token::USING:
+      Consume(Token::USING);
+      DCHECK_NE(var_context, kStatement);
+      DCHECK(peek() != Token::AWAIT);
+      DCHECK(!scanner()->HasLineTerminatorBeforeNext());
+      parsing_result->descriptor.mode = VariableMode::kUsing;
       break;
     default:
       UNREACHABLE();  // by current callers
@@ -4058,6 +4079,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
     // Check for an identifier first, so that we can elide the pattern in cases
     // where there is no initializer (and so no proxy needs to be created).
     if (V8_LIKELY(Token::IsAnyIdentifier(peek()))) {
+      printf("Location 3\n");
       name = ParseAndClassifyIdentifier(Next());
       if (V8_UNLIKELY(is_strict(language_mode()) &&
                       impl()->IsEvalOrArguments(name))) {
@@ -4076,17 +4098,20 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         impl()->DeclareIdentifier(name, decl_pos);
         pattern = impl()->NullExpression();
       }
-    } else {
+    } else if (parsing_result->descriptor.mode != VariableMode::kUsing) {
+      printf("Location 4\n");
       name = impl()->NullIdentifier();
       pattern = ParseBindingPattern();
       DCHECK(!impl()->IsIdentifier(pattern));
     }
-
+    printf("Location 5\n");
     Scanner::Location variable_loc = scanner()->location();
-
+    printf("Location 18\n");
     ExpressionT value = impl()->NullExpression();
     int value_beg_pos = kNoSourcePosition;
+    printf("Loction 22\n");
     if (Check(Token::ASSIGN)) {
+      printf("Location 6\n");
       DCHECK(!impl()->IsNull(pattern));
       {
         value_beg_pos = peek_position();
@@ -4110,6 +4135,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
 
       impl()->SetFunctionNameFromIdentifierRef(value, pattern);
     } else {
+      printf("Location 24\n");
 #ifdef DEBUG
       // We can fall through into here on error paths, so don't DCHECK those.
       if (!has_error()) {
@@ -4132,9 +4158,11 @@ void ParserBase<Impl>::ParseVariableDeclarations(
 #endif
 
       if (var_context != kForStatement || !PeekInOrOf()) {
+        printf("Location 23\n");
         // ES6 'const' and binding patterns require initializers.
         if (parsing_result->descriptor.mode == VariableMode::kConst ||
             impl()->IsNull(name)) {
+          printf("Location 25\n");
           impl()->ReportMessageAt(
               Scanner::Location(decl_pos, end_position()),
               MessageTemplate::kDeclarationMissingInitializer,
@@ -4147,7 +4175,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         }
       }
     }
-
+    printf("Location 19\n");
     int initializer_position = end_position();
     auto declaration_end = target_scope->declarations()->end();
     for (; declaration_it != declaration_end; ++declaration_it) {
@@ -4539,6 +4567,7 @@ bool ParserBase<Impl>::IsNextLetKeyword() {
     case Token::GET:
     case Token::SET:
     case Token::OF:
+    case Token::USING:
     case Token::ASYNC:
       return true;
     case Token::FUTURE_STRICT_RESERVED_WORD:
@@ -5259,8 +5288,9 @@ ParserBase<Impl>::ParseStatementListItem() {
   //   FunctionDeclaration[?Yield, ?Default]
   //   GeneratorDeclaration[?Yield, ?Default]
   //
-  // LexicalDeclaration[In, Yield] :
-  //   LetOrConst BindingList[?In, ?Yield] ;
+  // LexicalDeclaration[In, Yield, Await] :
+  //   LetOrConst BindingList[?In, ?Yield, ?Await, +Pattern] ;
+  //   UsingDeclaration[?In, ?Yield, ?Await];
 
   switch (peek()) {
     case Token::FUNCTION:
@@ -5273,6 +5303,12 @@ ParserBase<Impl>::ParseStatementListItem() {
       return ParseVariableStatement(kStatementListItem, nullptr);
     case Token::LET:
       if (IsNextLetKeyword()) {
+        return ParseVariableStatement(kStatementListItem, nullptr);
+      }
+      break;
+    case Token::USING:
+      if (!(scanner()->HasLineTerminatorAfterNext()) &&
+          PeekAhead() != Token::AWAIT && PeekAhead() != Token::LBRACK) {
         return ParseVariableStatement(kStatementListItem, nullptr);
       }
       break;
@@ -5313,7 +5349,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
 
   // {own_labels} is always a subset of {labels}.
   DCHECK_IMPLIES(labels == nullptr, own_labels == nullptr);
-
+  printf("Location 70\n");
   // Note: Since labels can only be used by 'break' and 'continue'
   // statements, which themselves are only valid within blocks,
   // iterations or 'switch' statements (i.e., BreakableStatements),
@@ -5379,6 +5415,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
     case Token::DEBUGGER:
       return ParseDebuggerStatement();
     case Token::VAR:
+      printf("Location 61\n");
       return ParseVariableStatement(kStatement, nullptr);
     case Token::ASYNC:
       if (!impl()->HasCheckedSyntax() &&
@@ -5391,6 +5428,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
       }
       V8_FALLTHROUGH;
     default:
+      printf("Location 60\n");
       return ParseExpressionOrLabelledStatement(labels, own_labels,
                                                 allow_function);
   }
@@ -5512,7 +5550,7 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
   //
   // ExpressionStatement[Yield] :
   //   [lookahead notin {{, function, class, let [}] Expression[In, ?Yield] ;
-
+  printf("Location 50\n");
   int pos = peek_position();
 
   switch (peek()) {
@@ -5539,7 +5577,7 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
     default:
       break;
   }
-
+  printf("Location 51\n");
   bool starts_with_identifier = peek_any_identifier();
 
   ExpressionT expr;
@@ -6083,7 +6121,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   Expect(Token::LPAREN);
 
   bool starts_with_let = peek() == Token::LET;
-  if (peek() == Token::CONST || (starts_with_let && IsNextLetKeyword())) {
+  bool starts_with_using = (peek() == Token::USING) &&
+                           (PeekAhead() != Token::OF) &&
+                           (PeekAhead() != Token::IN);
+  if (peek() == Token::CONST || (starts_with_let && IsNextLetKeyword()) ||
+      starts_with_using) {
     // The initializer contains lexical declarations,
     // so create an in-between scope.
     BlockState for_state(zone(), &scope_);
@@ -6105,11 +6147,16 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     }
     DCHECK(IsLexicalVariableMode(for_info.parsing_result.descriptor.mode));
     for_info.position = position();
-
     if (CheckInOrOf(&for_info.mode)) {
       scope()->set_is_hidden();
-      return ParseForEachStatementWithDeclarations(
-          stmt_pos, &for_info, labels, own_labels, inner_block_scope);
+      if (!starts_with_using ||
+          (starts_with_using && for_info.mode == ForEachStatement::ITERATE)) {
+        return ParseForEachStatementWithDeclarations(
+            stmt_pos, &for_info, labels, own_labels, inner_block_scope);
+      } else {
+        impl()->ReportMessageAt(scanner()->location(),
+                                MessageTemplate::kInvalidUsingInForInLoop);
+      }
     }
 
     Expect(Token::SEMICOLON);
@@ -6139,7 +6186,6 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
                               &for_info.bound_names);
     DCHECK_EQ(for_info.parsing_result.descriptor.mode, VariableMode::kVar);
     for_info.position = scanner()->location().beg_pos;
-
     if (CheckInOrOf(&for_info.mode)) {
       return ParseForEachStatementWithDeclarations(stmt_pos, &for_info, labels,
                                                    own_labels, scope());
