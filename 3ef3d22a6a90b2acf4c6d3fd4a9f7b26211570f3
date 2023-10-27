@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1310b148_43c45684",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0bda4adc_f4a21650",
+      "range": {
+        "startLine": 3824,
+        "startChar": 12,
+        "endLine": 3824,
+        "endChar": 51
+      },
+      "revId": "3ef3d22a6a90b2acf4c6d3fd4a9f7b26211570f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2aaaec5_35299c37",
@@ -72,6 +96,24 @@
       "writtenOn": "2023-10-27T12:17:28Z",
       "side": 1,
       "message": "Let\u0027s set `active_continuation \u003d no_reg` just above this line to document and check that edx is really free. You will have to reassign it below l.3867.",
+      "revId": "3ef3d22a6a90b2acf4c6d3fd4a9f7b26211570f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d163f7_cb69b0ef",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f2aaaec5_35299c37",
       "revId": "3ef3d22a6a90b2acf4c6d3fd4a9f7b26211570f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

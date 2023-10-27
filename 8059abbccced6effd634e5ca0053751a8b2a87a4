@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2d30762f_af494229",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e96c7f2_8a1cecb3",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a4cb4509_31394435",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cba6196_a99695e0",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc3a1433_48c54753",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84371c23_048a8bbe",
@@ -83,6 +119,24 @@
       "writtenOn": "2023-10-25T17:12:31Z",
       "side": 1,
       "message": "These two moves could be combined in one with\n`void Move(Operand dst, const Immediate\u0026 src);`.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f89d874_71003701",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Good idea: it means we don\u0027t need esi here.\nNote that that kind of move is implemented with a push and pop, which (in principle) doubles the number of memory accesses.\nHowever, on some Intel chips, (don\u0027t know about 32 bit ones), push/pop sequences are as fast as register accesses.",
+      "parentUuid": "84371c23_048a8bbe",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +171,24 @@
       "writtenOn": "2023-10-26T16:10:04Z",
       "side": 1,
       "message": "Good catch, the move below looks unnecessary.",
+      "parentUuid": "d4791ee9_aaf376ad",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68465f3f_f89a0fa2",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "If I recall correctly, this is a check to see that we are setting the state from inactive (at least not active).",
       "parentUuid": "d4791ee9_aaf376ad",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -157,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9f5c31_d6ec62ee",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3350,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Agreed. I have edited the comment and added more explicit code",
+      "parentUuid": "7d155c3e_5a4ade12",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85aa13e4_f9241713",
@@ -170,6 +260,24 @@
       "writtenOn": "2023-10-25T17:12:31Z",
       "side": 1,
       "message": "Same here: `JSToWasmWrapperFrameConstants::kWrapperBufferSigRepresentationArray` is 8 bytes wide, but only 4 are copied.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49e78df_112c53cd",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3365,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "85aa13e4_f9241713",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f71e12_cc2b2ab3",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Overall,  agree with this.\n\nHowever, I don\u0027t understand the last comment. The promise is being extracted from the active suspender",
+      "parentUuid": "dae94dfc_24dd7232",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06da00f3_61e9ae18",
@@ -208,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a7a332_860f424a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "06da00f3_61e9ae18",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f917298_bb469fbb",
@@ -221,6 +365,24 @@
       "writtenOn": "2023-10-26T16:10:04Z",
       "side": 1,
       "message": "edx seems free here, you could pass it down to SaveState and then FillJumpBuffer as a scratch reg.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b97f4bd_491d44d7",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f917298_bb469fbb",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +410,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f65a40_8fab6c5c",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3458,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51577e0b_2e461def",
+      "range": {
+        "startLine": 3455,
+        "startChar": 0,
+        "endLine": 3458,
+        "endChar": 0
+      },
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c502c440_4d9f7547",
@@ -261,6 +447,24 @@
       "writtenOn": "2023-10-25T17:12:31Z",
       "side": 1,
       "message": "Lets move it to the own function as it done on x64 and arm64 for consistency.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae24590_1aa949c5",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c502c440_4d9f7547",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -282,6 +486,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51ba70d_f511e586",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d01d7564_8dadf7de",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c3f17b2_cd2b7235",
@@ -295,6 +517,24 @@
       "writtenOn": "2023-10-26T16:10:04Z",
       "side": 1,
       "message": "edx also looks free here, we shouldn\u0027t need to push/pop it in `FillJumpBuffer`.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06db84ab_6e33712b",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c3f17b2_cd2b7235",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -316,6 +556,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5df28c_2fb3a7b2",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3806,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b22762c_dc74e358",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "789f0644_5bbfc090",
@@ -333,6 +591,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deefaefd_2daacae8",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "789f0644_5bbfc090",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57daf0e0_8c609fcc",
@@ -346,6 +622,24 @@
       "writtenOn": "2023-10-25T17:12:31Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99875f30_e3235e67",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3982,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57daf0e0_8c609fcc",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -373,6 +667,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9e8638_3cb85493",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4031,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "You are correct. Preserving ecx \u0026 esi turns out to be unnecessary.",
+      "parentUuid": "6d3fc1cf_26e030c9",
+      "range": {
+        "startLine": 4030,
+        "startChar": 0,
+        "endLine": 4031,
+        "endChar": 47
+      },
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762c53c9_46b83dc6",
@@ -390,6 +708,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba079f1_ad6492e5",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "762c53c9_46b83dc6",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15719bef_d8919c11",
@@ -403,6 +739,24 @@
       "writtenOn": "2023-10-25T17:12:31Z",
       "side": 1,
       "message": "nit: inconsistent formatting. please add spaces.",
+      "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa24f341_cf517673",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-27T17:14:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15719bef_d8919c11",
       "revId": "8059abbccced6effd634e5ca0053751a8b2a87a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
