@@ -16,6 +16,23 @@
       "message": "Responding to various comments.",
       "revId": "8d8a9f9fc8233d2300e4f587e80b41e74c25820c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4644f6d9_b20bed67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-27T18:05:13Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "8d8a9f9fc8233d2300e4f587e80b41e74c25820c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
