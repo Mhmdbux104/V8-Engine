@@ -111,6 +111,8 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
                               *isolate->factory()->empty_descriptor_array(), 0);
   map->set_is_extensible(false);
   WasmStruct::EncodeInstanceSizeInMap(real_instance_size, *map);
+  // WASM_STRUCT didn't have same behavior with initial prototype in toString.
+  map->set_may_have_interesting_properties(true);
   return map;
 }
 
@@ -135,6 +137,8 @@ Handle<Map> CreateArrayMap(Isolate* isolate, const WasmModule* module,
   map->set_is_extensible(false);
   WasmArray::EncodeElementSizeInMap(type->element_type().value_kind_size(),
                                     *map);
+  // WASM_ARRAY didn't have same behavior with initial prototype in toString.
+  map->set_may_have_interesting_properties(true);
   return map;
 }
 

@@ -24,6 +24,10 @@ transitioning macro ToStringImpl(context: Context, o: JSAny): String {
       case (oddball: Oddball): {
         return oddball.to_string;
       }
+      case (object: JSObject): {
+        result = conversion::NonPrimitiveToPrimitive_String_Inline(object);
+        continue;
+      }
       case (receiver: JSReceiver): {
         result = conversion::NonPrimitiveToPrimitive_String_Inline(receiver);
         continue;
