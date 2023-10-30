@@ -50,6 +50,24 @@
       "message": "Could you also port recent changes from https://chromium-review.googlesource.com/c/v8/v8/+/4958339",
       "revId": "8d8a9f9fc8233d2300e4f587e80b41e74c25820c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c31a33e_34259828",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3417,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-30T16:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8cf420_614bf53d",
+      "revId": "8d8a9f9fc8233d2300e4f587e80b41e74c25820c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
