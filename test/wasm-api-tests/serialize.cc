@@ -68,6 +68,13 @@ TEST_F(WasmCapiTest, Serialize) {
   EXPECT_TRUE(g_callback_called);
 }
 
+TEST_F(WasmCapiTest, VecMakeStringTest) {
+  std::string binary_data = std::string("\0asm", 4);
+  vec<byte_t> v = vec<byte_t>::make(binary_data);
+
+  EXPECT_EQ(binary_data, std::string(v.get(), v.size()));
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

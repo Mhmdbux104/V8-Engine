@@ -134,8 +134,8 @@ public:
   }
 
   static auto make(std::string s) -> vec<char> {
-    auto v = vec(s.length() + 1);
-    if (v) std::strcpy(v.get(), s.data());
+    auto v = vec(s.length());
+    if (v) s.copy(v.get(), s.length());
     return v;
   }
 
