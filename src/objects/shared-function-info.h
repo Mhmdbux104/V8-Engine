@@ -454,7 +454,11 @@ class SharedFunctionInfo
   DECL_BOOLEAN_ACCESSORS(is_sparkplug_compiling)
   DECL_BOOLEAN_ACCESSORS(maglev_compilation_failed)
 
-  DECL_BOOLEAN_ACCESSORS(sparkplug_compiled)
+  ProfileTieringState profile_tiering_state();
+  void set_profile_tiering_state(ProfileTieringState state);
+
+  ProfileTieringResult profile_tiering_result();
+  void set_profile_tiering_result(ProfileTieringResult result);
 
   // Is this function a top-level function (scripts, evals).
   DECL_BOOLEAN_ACCESSORS(is_toplevel)

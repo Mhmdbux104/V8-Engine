@@ -338,6 +338,9 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
   Handle<JSFunction> function = deoptimizer->function();
+  function->shared()->set_profile_tiering_state(ProfileTieringState::kGuide);
+  function->shared()->set_profile_tiering_result(
+      ProfileTieringResult::kEarlySparkplug);
   // For OSR the optimized code isn't installed on the function, so get the
   // code object from deoptimizer.
   Handle<Code> optimized_code = deoptimizer->compiled_code();

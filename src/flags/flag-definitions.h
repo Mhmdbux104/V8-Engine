@@ -1265,6 +1265,11 @@ DEFINE_BOOL(turboshaft_trace_typing, false,
             "print typing steps of turboshaft type inference")
 #endif  // DEBUG
 
+DEFINE_INT(invocation_count_for_early_optimization, 5,
+           "invocation count threshold for early optimization")
+DEFINE_INT(interrupt_budget_for_early_optimization, 20,
+           "interrupt budget threshold for early optimization")
+
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
