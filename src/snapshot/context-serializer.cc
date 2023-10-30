@@ -178,7 +178,8 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
         if (closure->shared()->HasBaselineCode()) {
           closure->shared()->FlushBaselineCode();
         }
-        closure->set_code(closure->shared()->GetCode(isolate()), kReleaseStore);
+        closure->set_code_raw(closure->shared()->GetCode(isolate()),
+                              kReleaseStore);
       }
     }
   }

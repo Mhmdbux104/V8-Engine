@@ -78,10 +78,16 @@ Tagged<Code> JSFunction::code() const {
   return JSFunction::code(cage_base);
 }
 Tagged<Code> JSFunction::code(PtrComprCageBase cage_base) const {
-  return Code::cast(raw_code());
+  auto target = Code::cast(raw_code());
+#if V8_ENABLE_LEAPTIERING_BOOL
+  if (target->kind() == CodeKind::JMP_TABLE_ENTRY) {
+    return target->GetDispatchCellTarget(GetIsolate());
+  }
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  return target;
 }
 
-void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
+void JSFunction::set_code_raw(Tagged<Code> value, WriteBarrierMode mode) {
 #ifdef V8_ENABLE_SANDBOX
   RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Relaxed_Store(value);
@@ -93,12 +99,33 @@ void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
 #endif  // V8_ENABLE_SANDBOX
 }
 
-Tagged<Code> JSFunction::code(AcquireLoadTag tag) const {
-  return Code::cast(raw_code(tag));
+void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
+#if V8_ENABLE_LEAPTIERING_BOOL
+  DCHECK_EQ(value->kind(), CodeKind::JMP_TABLE_ENTRY);
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  set_code_raw(value, mode);
 }
 
-void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag,
+Tagged<Code> JSFunction::code(AcquireLoadTag tag) const {
+  auto target = Code::cast(raw_code(tag));
+#if V8_ENABLE_LEAPTIERING_BOOL
+  if (target->kind() == CodeKind::JMP_TABLE_ENTRY) {
+    return target->GetDispatchCellTarget(GetIsolate(), tag);
+  }
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  return target;
+}
+
+void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag tag,
                           WriteBarrierMode mode) {
+#if V8_ENABLE_LEAPTIERING_BOOL
+  DCHECK_EQ(value->kind(), CodeKind::JMP_TABLE_ENTRY);
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  set_code_raw(value, tag, mode);
+}
+
+void JSFunction::set_code_raw(Tagged<Code> value, ReleaseStoreTag,
+                              WriteBarrierMode mode) {
 #ifdef V8_ENABLE_SANDBOX
   RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Release_Store(value);
@@ -311,7 +338,7 @@ void JSFunction::ResetIfCodeFlushed(
   if (kBytecodeCanFlush && NeedsResetDueToFlushedBytecode()) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    set_code(*BUILTIN_CODE(GetIsolate(), CompileLazy));
+    UpdateCode(GetIsolate(), *BUILTIN_CODE(GetIsolate(), CompileLazy));
     raw_feedback_cell()->reset_feedback_vector(gc_notify_updated_slot);
     return;
   }
@@ -319,7 +346,8 @@ void JSFunction::ResetIfCodeFlushed(
   DCHECK_IMPLIES(NeedsResetDueToFlushedBaselineCode(), kBaselineCodeCanFlush);
   if (kBaselineCodeCanFlush && NeedsResetDueToFlushedBaselineCode()) {
     // Flush baseline code from the closure if required
-    set_code(*BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
+    UpdateCode(GetIsolate(),
+               *BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
   }
 }
 

@@ -212,20 +212,34 @@ void CodeGenerator::AssembleCode() {
 
   masm()->CodeEntry();
 
-  // Check that {kJavaScriptCallCodeStartRegister} has been set correctly.
-  if (v8_flags.debug_code && info->called_with_code_start_register()) {
-    masm()->RecordComment("-- Prologue: check code start register --");
-    AssembleCodeStartRegisterCheck();
+  if (V8_ENABLE_LEAPTIERING_BOOL && info->code_kind() == CodeKind::TURBOFAN) {
+    if (DEBUG_BOOL) {
+      masm()->ComputeCodeStartAddress(kJavaScriptCallCodeStartRegister);
+      int offset =
+          InstructionStream::kCodeOffset - InstructionStream::kHeaderSize;
+      masm()->LoadTaggedField(
+          rbx, Operand(kJavaScriptCallCodeStartRegister, offset));
+      masm()->TestCodeIsMarkedForDeoptimization(rbx);
+      masm()->Assert(zero, AbortReason::kOperandIsNotAMap);
+    }
+  } else {
+    // Check that {kJavaScriptCallCodeStartRegister} has been set correctly.
+    if (v8_flags.debug_code && info->called_with_code_start_register()) {
+      masm()->RecordComment("-- Prologue: check code start register --");
+      AssembleCodeStartRegisterCheck();
+    }
   }
 
   offsets_info_.deopt_check = masm()->pc_offset();
   // We want to bailout only from JS functions, which are the only ones
   // that are optimized.
+#ifndef V8_ENABLE_LEAPTIERING
   if (info->IsOptimizing()) {
     DCHECK(linkage()->GetIncomingDescriptor()->IsJSFunctionCall());
     masm()->RecordComment("-- Prologue: check for deoptimization --");
     BailoutIfDeoptimized();
   }
+#endif
 
   // Define deoptimization literals for all inlined functions.
   DCHECK_EQ(0u, deoptimization_literals_.size());
@@ -935,6 +949,7 @@ Handle<DeoptimizationData> CodeGenerator::GenerateDeoptimizationData() {
   } else {
     data->SetSharedFunctionInfo(Smi::zero());
   }
+  data->SetDispatchCell(info->closure()->raw_code());
 
   Handle<DeoptimizationLiteralArray> literals =
       isolate()->factory()->NewDeoptimizationLiteralArray(

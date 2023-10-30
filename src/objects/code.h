@@ -108,7 +108,7 @@ class Code : public ExposedTrustedObject {
   void FlushICache() const;
 
   DECL_PRIMITIVE_ACCESSORS(can_have_weak_objects, bool)
-  DECL_PRIMITIVE_ACCESSORS(marked_for_deoptimization, bool)
+  DECL_PRIMITIVE_GETTER(marked_for_deoptimization, bool)
 
   DECL_PRIMITIVE_ACCESSORS(metadata_size, int)
   // [handler_table_offset]: The offset where the exception handler table
@@ -225,6 +225,15 @@ class Code : public ExposedTrustedObject {
   // object graph, but is incomplete. Take it as a lower bound for the memory
   // associated with this Code object.
   inline int SizeIncludingMetadata() const;
+
+#ifdef V8_ENABLE_LEAPTIERING
+  static void PatchJSFunctionDispatchCellTarget(Tagged<JSFunction> function,
+                                                Tagged<Code> target);
+  static void PatchDispatchCellTarget(Tagged<Code> cell, Tagged<Code> target);
+  Tagged<Code> GetDispatchCellTarget(Isolate* isolate) const;
+  Tagged<Code> GetDispatchCellTarget(Isolate* isolate,
+                                     AcquireLoadTag tag) const;
+#endif  // V8_ENABLE_LEAPTIERING
 
   // The following functions include support for short builtin calls:
   //
@@ -387,6 +396,8 @@ class Code : public ExposedTrustedObject {
 
  private:
   inline void set_instruction_start(Isolate* isolate, Address value);
+
+  DECL_PRIMITIVE_SETTER(marked_for_deoptimization, bool)
 
   // TODO(jgruber): These field names are incomplete, we've squashed in more
   // overloaded contents in the meantime. Update the field names.
