@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "567466af_015780a2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-30T10:53:54Z",
+      "side": 1,
+      "message": "Ah, too bad. It might work to put a ` \u003d 0` on the declaration of the `empty` field in `CatchCase::MaybeTagIndex`, but not worth much effort.",
+      "parentUuid": "d1865617_2f4ea86e",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d224313a_a17f6e43",
@@ -362,6 +380,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c09ad7_40a2f01b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-30T10:53:54Z",
+      "side": 1,
+      "message": "Ack, wrapping this condition inside `VALIDATE` was the minimal fix I meant. Moving all checks to the iterator was just a proposal, so leaving this as is LGTM.",
+      "parentUuid": "1073263d_ea9a01e0",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "976d0a01_9e33d425",
@@ -428,6 +464,24 @@
       "side": 1,
       "message": "Done, and the error message was in fact incorrect :)",
       "parentUuid": "6a65ffc3_bf4674cb",
+      "revId": "db583945a1829af318524f6239b76507022930fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6dff18_10f6879b",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-30T10:53:54Z",
+      "side": 1,
+      "message": "Ha, great :)",
+      "parentUuid": "a30c9500_48c90cc2",
       "revId": "db583945a1829af318524f6239b76507022930fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
