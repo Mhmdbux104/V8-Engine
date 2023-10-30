@@ -468,6 +468,8 @@ extern enum MessageTemplate {
   kGeneratorRunning,
   kFirstArgumentAsyncIteratorSymbolNonCallable,
   kIteratorResultNotAnObject,
+  kUsingPattern,
+  kInvalidUsingInForInLoop,
   ...
 }
 
