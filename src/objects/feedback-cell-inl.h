@@ -24,6 +24,76 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(FeedbackCell)
 
 RELEASE_ACQUIRE_ACCESSORS(FeedbackCell, value, Tagged<HeapObject>, kValueOffset)
 
+#ifdef V8_ENABLE_LEAPTIERING
+
+void FeedbackCell::set_dispatch_cell(Tagged<Code> value,
+                                     WriteBarrierMode mode) {
+  DCHECK_EQ(value->kind(), CodeKind::JMP_TABLE_ENTRY);
+#ifdef V8_ENABLE_SANDBOX
+  RawIndirectPointerField(kDispatchCellOffset, kCodeIndirectPointerTag)
+      .Release_Store(value);
+  CONDITIONAL_INDIRECT_POINTER_WRITE_BARRIER(
+      *this, kDispatchCellOffset, kCodeIndirectPointerTag, value, mode);
+#else
+  TaggedField<Code, kDispatchCellOffset>::Release_Store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kDispatchCellOffset, value, mode);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+void FeedbackCell::set_dispatch_cell(Tagged<Code> value, ReleaseStoreTag,
+                                     WriteBarrierMode mode) {
+  DCHECK_EQ(value->kind(), CodeKind::JMP_TABLE_ENTRY);
+#ifdef V8_ENABLE_SANDBOX
+  RawIndirectPointerField(kDispatchCellOffset, kCodeIndirectPointerTag)
+      .Release_Store(value);
+  CONDITIONAL_INDIRECT_POINTER_WRITE_BARRIER(
+      *this, kDispatchCellOffset, kCodeIndirectPointerTag, value, mode);
+#else
+  TaggedField<Code, kDispatchCellOffset>::Release_Store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kDispatchCellOffset, value, mode);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+Tagged<Code> FeedbackCell::dispatch_cell() const {
+#ifdef V8_ENABLE_SANDBOX
+  return Tagged<Code>::cast(
+      RawIndirectPointerField(kDispatchCellOffset, kCodeIndirectPointerTag)
+          .Relaxed_Load(nullptr));
+#else
+  return RELAXED_READ_FIELD(*this, kDispatchCellOffset);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+Tagged<Code> FeedbackCell::dispatch_cell(AcquireLoadTag tag) const {
+#ifdef V8_ENABLE_SANDBOX
+  return Tagged<Code>::cast(
+      RawIndirectPointerField(kDispatchCellOffset, kCodeIndirectPointerTag)
+          .Acquire_Load(nullptr));
+#else
+  return ACQUIRE_READ_FIELD(*this, kDispatchCellOffset);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+bool FeedbackCell::has_dispatch_cell() const {
+#ifdef V8_ENABLE_SANDBOX
+  return RawIndirectPointerField(kDispatchCellOffset, kCodeIndirectPointerTag)
+             .Relaxed_LoadHandle() != kIndirectPointerNullTag;
+#else
+  return TaggedField<Code, kDispatchCellOffset>::load_tagged() == Smi::zero();
+#endif  // V8_ENABLE_SANDBOX
+}
+
+void FeedbackCell::clear_dispatch_cell() {
+#ifdef V8_ENABLE_SANDBOX
+  RawIndirectPointerField(kDispatchCellOffset, kCodeIndirectPointerTag)
+      .Relaxed_StoreHandle(kIndirectPointerNullTag);
+#else
+  TaggedField<Code, kDispatchCellOffset>::Relaxed_Store(*this, Smi::zero());
+#endif  // V8_ENABLE_SANDBOX
+}
+
+#endif  // V8_ENABLE_LEAPTIERING
+
 void FeedbackCell::clear_padding() {
   if (FeedbackCell::kAlignedSize == FeedbackCell::kUnalignedSize) return;
   DCHECK_GE(FeedbackCell::kAlignedSize, FeedbackCell::kUnalignedSize);

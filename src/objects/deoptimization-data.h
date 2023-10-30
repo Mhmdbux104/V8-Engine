@@ -133,7 +133,12 @@ class DeoptimizationData : public FixedArray {
   static const int kDeoptExitStartIndex = 8;
   static const int kEagerDeoptCountIndex = 9;
   static const int kLazyDeoptCountIndex = 10;
+#ifdef V8_ENABLE_LEAPTIERING
+  static const int kDispatchCellIndex = 11;
+  static const int kFirstDeoptEntryIndex = 12;
+#else
   static const int kFirstDeoptEntryIndex = 11;
+#endif
 
   // Offsets of deopt entry elements relative to the start of the entry.
   static const int kBytecodeOffsetRawOffset = 0;
@@ -159,6 +164,9 @@ class DeoptimizationData : public FixedArray {
   DECL_ELEMENT_ACCESSORS(OsrPcOffset, Tagged<Smi>)
   DECL_ELEMENT_ACCESSORS(OptimizationId, Tagged<Smi>)
   DECL_ELEMENT_ACCESSORS(SharedFunctionInfo, Tagged<Object>)
+#ifdef V8_ENABLE_LEAPTIERING
+  DECL_ELEMENT_ACCESSORS(DispatchCell, Tagged<Object>)
+#endif
   DECL_ELEMENT_ACCESSORS(InliningPositions, Tagged<PodArray<InliningPosition>>)
   DECL_ELEMENT_ACCESSORS(DeoptExitStart, Tagged<Smi>)
   DECL_ELEMENT_ACCESSORS(EagerDeoptCount, Tagged<Smi>)

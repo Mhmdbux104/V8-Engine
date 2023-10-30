@@ -316,6 +316,7 @@ uintptr_t Code::GetBaselinePCForNextExecutedBytecode(
 
 inline bool Code::checks_tiering_state() const {
   bool checks_state = (builtin_id() == Builtin::kCompileLazy ||
+                       builtin_id() == Builtin::kLeapTierUp ||
                        builtin_id() == Builtin::kInterpreterEntryTrampoline ||
                        CodeKindCanTierUp(kind()));
   return checks_state ||
@@ -380,6 +381,9 @@ void Code::set_marked_for_deoptimization(bool flag) {
                            GetIsolateFromWritableObject(*this)));
   int32_t previous = flags(kRelaxedLoad);
   int32_t updated = MarkedForDeoptimizationField::update(previous, flag);
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK_NE(kind(), CodeKind::JMP_TABLE_ENTRY);
+#endif
   set_flags(updated, kRelaxedStore);
 }
 
@@ -707,6 +711,8 @@ inline bool Code::is_baseline_trampoline_builtin() const {
 inline bool Code::is_baseline_leave_frame_builtin() const {
   return builtin_id() == Builtin::kBaselineLeaveFrame;
 }
+
+DEFINE_DEOPT_ELEMENT_ACCESSORS(DispatchCell, Tagged<Object>)
 
 }  // namespace internal
 }  // namespace v8

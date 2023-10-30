@@ -155,6 +155,15 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitCodeTarget(
 }
 
 template <typename ConcreteVisitor>
+void MarkingVisitorBase<ConcreteVisitor>::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  if (heap_->IsInBuiltinRange(rinfo->target_address())) {
+    return;
+  }
+  VisitCodeTarget(host, rinfo);
+}
+
+template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
     Tagged<HeapObject> host, ExternalPointerSlot slot) {
 #ifdef V8_ENABLE_SANDBOX
@@ -385,6 +394,8 @@ bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushBaselineCode(
       ACQUIRE_READ_FIELD(js_function, JSFunction::kSharedFunctionInfoOffset);
   if (!IsSharedFunctionInfo(maybe_shared)) return false;
 
+  // TODO(olivf): this does not work!!! Loads jump table....
+  //
   // See crbug.com/v8/11972 for more details on acquire / release semantics for
   // code field. We don't use release stores when copying code pointers from
   // SFI / FV to JSFunction but it is safe in practice.

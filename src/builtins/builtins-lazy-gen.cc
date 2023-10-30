@@ -29,6 +29,7 @@ void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
   GenerateTailCallToJSCode(code, function);
 }
 
+#ifndef V8_ENABLE_LEAPTIERING
 void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     TNode<JSFunction> function, TNode<FeedbackVector> feedback_vector) {
   Label fallthrough(this), may_have_optimized_code(this),
@@ -90,6 +91,7 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
   // kNone.
   BIND(&fallthrough);
 }
+#endif
 
 void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   // First lookup code, maybe we don't need to compile!
@@ -111,10 +113,21 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
 
   CSA_DCHECK(this, TaggedNotEqual(sfi_code, HeapConstant(BUILTIN_CODE(
                                                 isolate(), CompileLazy))));
+
+  Label maybe_use_sfi_code(this);
+
+#ifdef V8_ENABLE_LEAPTIERING
+  CallCFunction(
+      ExternalConstant(ExternalReference::
+                           address_of_patch_js_function_dispatch_cell_target()),
+      {}, std::make_pair(MachineType::AnyTagged(), function),
+      std::make_pair(MachineType::AnyTagged(), sfi_code));
+  Goto(&maybe_use_sfi_code);
+#else
+
   StoreMaybeIndirectPointerField(function, JSFunction::kCodeOffset,
                                  kCodeIndirectPointerTag, sfi_code);
 
-  Label maybe_use_sfi_code(this);
   // If there is no feedback, don't check for optimized code.
   GotoIf(HasInstanceType(feedback_cell_value, CLOSURE_FEEDBACK_CELL_ARRAY_TYPE),
          &maybe_use_sfi_code);
@@ -125,6 +138,7 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   // Is there a tiering state or optimized code in the feedback vector?
   MaybeTailCallOptimizedCodeSlot(function, CAST(feedback_cell_value));
   Goto(&maybe_use_sfi_code);
+#endif
 
   // At this point we have a candidate InstructionStream object. It's *not* a
   // cached optimized InstructionStream object (we'd have tail-called it above).
@@ -168,9 +182,11 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   auto function = Parameter<JSFunction>(Descriptor::kTarget);
 
   TNode<Code> code = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
+#ifndef V8_ENABLE_LEAPTIERING
   // Set the code slot inside the JSFunction to CompileLazy.
   StoreMaybeIndirectPointerField(function, JSFunction::kCodeOffset,
                                  kCodeIndirectPointerTag, code);
+#endif
   GenerateTailCallToJSCode(code, function);
 }
 

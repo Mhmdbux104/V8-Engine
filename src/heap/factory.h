@@ -459,8 +459,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       AllocationType allocation = AllocationType::kOld);
   Handle<PropertyCell> NewProtector();
 
-  Handle<FeedbackCell> NewNoClosuresCell(Handle<HeapObject> value);
-  Handle<FeedbackCell> NewOneClosureCell(Handle<HeapObject> value);
+  Handle<FeedbackCell> NewNoClosuresCell(Handle<HeapObject> value,
+                                         Handle<Code> dispatch_cell);
+  Handle<FeedbackCell> NewOneClosureCell(Handle<HeapObject> value,
+                                         Handle<Code> dispatch_cell);
   Handle<FeedbackCell> NewManyClosuresCell(Handle<HeapObject> value);
 
   Handle<TransitionArray> NewTransitionArray(int number_of_transitions,
@@ -954,7 +956,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     void PrepareMap();
     void PrepareFeedbackCell();
 
-    V8_WARN_UNUSED_RESULT Handle<JSFunction> BuildRaw(Handle<Code> code);
+    V8_WARN_UNUSED_RESULT Handle<JSFunction> BuildRaw(Handle<Code> code,
+                                                      Handle<Code> trampoline);
 
     Isolate* const isolate_;
     Handle<SharedFunctionInfo> sfi_;

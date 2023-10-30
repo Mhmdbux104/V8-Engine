@@ -5,6 +5,7 @@
 #include "src/objects/feedback-vector.h"
 
 #include "src/base/optional.h"
+#include "src/codegen/compiler.h"
 #include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/code-tracer.h"
@@ -207,7 +208,11 @@ Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
   std::vector<Handle<FeedbackCell>> cells;
   cells.reserve(length);
   for (int i = 0; i < length; i++) {
-    cells.push_back(isolate->factory()->NewNoClosuresCell(undefined));
+    cells.push_back(isolate->factory()->NewNoClosuresCell(
+        undefined,
+        Compiler::CreateTieredDispatchCell(
+            isolate, handle(isolate->builtins()->code(Builtin::kCompileLazy),
+                            isolate))));
   }
 
   base::Optional<DisallowGarbageCollection> no_gc;
@@ -320,7 +325,9 @@ Handle<FeedbackVector> FeedbackVector::NewForTesting(
   Handle<ClosureFeedbackCellArray> closure_feedback_cell_array =
       ClosureFeedbackCellArray::New(isolate, shared);
   Handle<FeedbackCell> parent_cell = isolate->factory()->NewNoClosuresCell(
-      isolate->factory()->undefined_value());
+      isolate->factory()->undefined_value(),
+      Compiler::CreateTieredDispatchCell(isolate,
+                                         BUILTIN_CODE(isolate, CompileLazy)));
 
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope(isolate));
   return FeedbackVector::New(isolate, shared, closure_feedback_cell_array,

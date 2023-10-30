@@ -252,9 +252,15 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
-  TNode<Code> lazy_builtin = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
+
+#ifdef V8_ENABLE_LEAPTIERING
+  TNode<Code> target_code = CAST(LoadMaybeIndirectPointerFromObject(
+      feedback_cell, FeedbackCell::kDispatchCellOffset));
+#else
+  TNode<Code> target_code = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
+#endif
   StoreMaybeIndirectPointerField(result, JSFunction::kCodeOffset,
-                                 kCodeIndirectPointerTag, lazy_builtin);
+                                 kCodeIndirectPointerTag, target_code);
   Return(result);
 }
 
