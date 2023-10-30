@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4213b7_f388973c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-10-30T14:43:56Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "0b5fc44aa708f3eaa028bfa6f7beacd21129370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ab77475_16909620",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-10-30T08:08:26Z",
       "side": 1,
       "message": "alternatively, we could make them nullptr by default?",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 34
+      },
+      "revId": "0b5fc44aa708f3eaa028bfa6f7beacd21129370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b05501_b43ce6e5",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-10-30T14:43:56Z",
+      "side": 1,
+      "message": "I\u0027m happy to implement that if you prefer, but I like \"*\" as a default better.\n\n* When you see the \"*\" default in `d8 --help` output, you have a pretty clear indication that the flag will be interpreted as a string with wildcards. Otherwise, the user is left to guess: is this a regular expression? Are only exact matches allowed?\n* When somebody adds a new filter flag, how would they know to use nullptr as default rather than \"*\"? Both options will act the same, but one will be faster than the other.",
+      "parentUuid": "0ab77475_16909620",
       "range": {
         "startLine": 321,
         "startChar": 5,
