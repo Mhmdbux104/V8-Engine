@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb4469b_ca909daf",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-30T19:31:34Z",
+      "side": 1,
+      "message": "I think Blink has established the PassKey pattern via base::PassKey [1] that even mentions the GCed example.\n\nI guess one argument for `PassKey` over `Access` is that `PassKey` gates access to `T` whereas `Access` is more permissive. Should we templatize to make this new approach surperior? \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/types/pass_key.h;l\u003d10;drc\u003d719c18366c0226fa751f38693b00f822d1b7ea9b;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 22
+      },
+      "revId": "485b7733ad69417ebe9bf7e3bd1e3b8bb66cf080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
