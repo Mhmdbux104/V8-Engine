@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f74868_5a1b7b4a",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-30T08:55:23Z",
+      "side": 1,
+      "message": "forgot to default return `start` here",
+      "range": {
+        "startLine": 2864,
+        "startChar": 6,
+        "endLine": 2864,
+        "endChar": 28
+      },
+      "revId": "af2883e0c964caa26e65a5cae55d3266036989ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
