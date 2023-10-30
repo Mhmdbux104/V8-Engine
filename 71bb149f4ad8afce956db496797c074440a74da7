@@ -16,6 +16,46 @@
       "message": "Updated the CL to implement a `v8::ScriptCompiler::CachedData::SanityCheck` method instead. Can you take a look again? Thanks!",
       "revId": "71bb149f4ad8afce956db496797c074440a74da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6b0d8e_b7b29d3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-30T11:19:52Z",
+      "side": 1,
+      "message": "Marja, PTAL since I\u0027ll be out",
+      "revId": "71bb149f4ad8afce956db496797c074440a74da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6ebac2_9a213998",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-30T11:19:52Z",
+      "side": 1,
+      "message": "I think we could just use that enum directly, maybe re-typedef it here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 42
+      },
+      "revId": "71bb149f4ad8afce956db496797c074440a74da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
