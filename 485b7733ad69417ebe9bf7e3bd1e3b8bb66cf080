@@ -46,6 +46,30 @@
       },
       "revId": "485b7733ad69417ebe9bf7e3bd1e3b8bb66cf080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a420d5c_a7888fef",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-30T22:02:13Z",
+      "side": 1,
+      "message": "Can you reach out to p-a-d@ with an PSA that ppl should use this instead of PassKey and also update the docs of `base/types/pass_key.h` to not mentioned GCed?",
+      "parentUuid": "d2a85c86_78c0cc83",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 22
+      },
+      "revId": "485b7733ad69417ebe9bf7e3bd1e3b8bb66cf080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
