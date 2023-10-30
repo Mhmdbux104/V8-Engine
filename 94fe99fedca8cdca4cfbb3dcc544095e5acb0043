@@ -52,6 +52,24 @@
       "parentUuid": "1fcba95e_c45d6543",
       "revId": "94fe99fedca8cdca4cfbb3dcc544095e5acb0043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4252852d_fc722c94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531717
+      },
+      "writtenOn": "2023-10-30T18:53:16Z",
+      "side": 1,
+      "message": "Since all of the failing tests are tentative, my initial suspicion is that they were indeed written based on Chromium\u0027s behavior (since AFAIK no other browser is looking at task attribution-related heuristics for soft navigation at the moment). But I don\u0027t yet understand the full picture.",
+      "parentUuid": "e9648b6d_55520571",
+      "revId": "94fe99fedca8cdca4cfbb3dcc544095e5acb0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
