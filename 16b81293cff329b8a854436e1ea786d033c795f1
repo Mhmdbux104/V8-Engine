@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05bcc84_97a44512",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-30T20:16:05Z",
+      "side": 1,
+      "message": "@pthier@chromium.org: Any bug to track here?",
+      "revId": "16b81293cff329b8a854436e1ea786d033c795f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
