@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c150cc_744f974a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8025,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2023-10-30T07:42:24Z",
+      "side": 1,
+      "message": "It\u0027s possible that [the use case in Blink](https://chromium-review.googlesource.com/c/chromium/src/+/4983815) throws an exception in case of a type conversion failure, e.g. TypeError. Is it forbidden?",
+      "revId": "41b81819804b3193c4ded23b58f4125831e68c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
