@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25c2d82_5e557da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-30T12:59:35Z",
+      "side": 1,
+      "message": "Fixed the tests with s/DCHECK/CHECK/ and used typedefs for the enums.\n\n+Marja because https://chromium-review.googlesource.com/c/v8/v8/+/4905290/comments/5c6b0d8e_b7b29d3e",
+      "revId": "36a8a60b49f763eeac4e3ff023cdfb0ea95453e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
