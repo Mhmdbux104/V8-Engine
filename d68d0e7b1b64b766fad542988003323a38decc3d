@@ -22,6 +22,30 @@
       },
       "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e1f415_de0fc250",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-30T13:55:18Z",
+      "side": 1,
+      "message": "Now that Andreas\u0027 CL has landed (https://crrev.com/c/4983668), this should get simpler. At least we don\u0027t need to worry any more about generating a second landing pad here. We just need to make sure that we trap.\n\nI would recomment introducing a new platform-specific `LiftoffAssembler` method for this. Each platform would then implement it in the most efficient way for that platform. It could be named `trap_on_oob_mem64` or similar. It would either receive the `memory` pointer, or the maximum memory size.",
+      "parentUuid": "958eae92_b576c4fc",
+      "range": {
+        "startLine": 3029,
+        "startChar": 33,
+        "endLine": 3029,
+        "endChar": 60
+      },
+      "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
