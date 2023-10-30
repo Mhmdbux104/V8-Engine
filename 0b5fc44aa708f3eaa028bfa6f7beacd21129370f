@@ -33,6 +33,29 @@
       "message": "Nice find.",
       "revId": "0b5fc44aa708f3eaa028bfa6f7beacd21129370f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab77475_16909620",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-30T08:08:26Z",
+      "side": 1,
+      "message": "alternatively, we could make them nullptr by default?",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 34
+      },
+      "revId": "0b5fc44aa708f3eaa028bfa6f7beacd21129370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
