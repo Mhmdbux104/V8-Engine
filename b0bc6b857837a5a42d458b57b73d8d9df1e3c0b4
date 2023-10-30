@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c30b83_04c188df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519610
+      },
+      "writtenOn": "2023-10-30T11:13:52Z",
+      "side": 1,
+      "message": "Please review. If approved, please trigger build/merge as I do not have write access. Thank you!",
+      "revId": "b0bc6b857837a5a42d458b57b73d8d9df1e3c0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
