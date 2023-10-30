@@ -22,6 +22,30 @@
       },
       "revId": "485b7733ad69417ebe9bf7e3bd1e3b8bb66cf080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a85c86_78c0cc83",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-10-30T21:30:31Z",
+      "side": 1,
+      "message": "Hm, we can, but I\u0027m not sure what we want to protect against. Since we have control over `Access` (it\u0027s just an opaque thing for the user), I don\u0027t see a problem with it being more permissive.\n\nI initially wanted to use the pass-key when converting `NonInterpolableValue` classes, but I found it somewhat less user-friendly.\n\nSome bonus point: with `Access` we can also have `Trace` private in the future (similar to what Boost.Serialization does with the `serialize` method).",
+      "parentUuid": "bbb4469b_ca909daf",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 22
+      },
+      "revId": "485b7733ad69417ebe9bf7e3bd1e3b8bb66cf080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
