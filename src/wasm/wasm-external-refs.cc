@@ -608,7 +608,11 @@ void array_fill_wrapper(Address raw_array, uint32_t index, uint32_t length,
   switch (type.kind()) {
     case kI64:
     case kF64: {
-      *reinterpret_cast<int64_t*>(initial_element_address) = initial_value;
+      // Array elements are only aligned to 4 bytes, therefore
+      // `initial_element_address` may be misaligned as a 64-bit pointer.
+      // We therefore use memcpy here.
+      std::memcpy(initial_element_address, &initial_value,
+                  sizeof(initial_value));
       break;
     }
     case kI32:
@@ -636,7 +640,9 @@ void array_fill_wrapper(Address raw_array, uint32_t index, uint32_t length,
         int32_t* base = reinterpret_cast<int32_t*>(initial_element_address);
         base[0] = base[1] = static_cast<int32_t>(initial_value);
       } else {
-        *reinterpret_cast<int64_t*>(initial_element_address) = initial_value;
+        // We use memcpy; see above.
+        std::memcpy(initial_element_address, &initial_value,
+                    sizeof(initial_value));
       }
       break;
     case kS128:
