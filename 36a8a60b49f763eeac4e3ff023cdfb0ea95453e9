@@ -16,6 +16,46 @@
       "message": "Fixed the tests with s/DCHECK/CHECK/ and used typedefs for the enums.\n\n+Marja because https://chromium-review.googlesource.com/c/v8/v8/+/4905290/comments/5c6b0d8e_b7b29d3e",
       "revId": "36a8a60b49f763eeac4e3ff023cdfb0ea95453e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8d461e_2710be58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-10-30T13:04:44Z",
+      "side": 1,
+      "message": "naming comment:",
+      "revId": "36a8a60b49f763eeac4e3ff023cdfb0ea95453e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9642ecb6_cdfcd339",
+        "filename": "include/v8-script.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-10-30T13:04:44Z",
+      "side": 1,
+      "message": "I\u0027d suggest we use another term here (see e.g., https://gist.github.com/seanmhanson/fe370c2d8bd2b3228680e38899baf5cc ).\n\nA synonym would be \"soundness\".\n\nBut we\u0027re not actually checking the soundness of the code cache, we\u0027re checking whether the code cache is compatible with the Isolate we\u0027re trying to run it with, right?\n\nSo how about CompatibilityCheck or something along those lines?",
+      "range": {
+        "startLine": 398,
+        "startChar": 9,
+        "endLine": 398,
+        "endChar": 15
+      },
+      "revId": "36a8a60b49f763eeac4e3ff023cdfb0ea95453e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
