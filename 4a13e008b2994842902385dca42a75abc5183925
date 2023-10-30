@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4737cc_6d345787",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-30T18:30:00Z",
+      "side": 1,
+      "message": "Please wrap the comment to 72 chars.",
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a9b24d86_16781a50",
@@ -14,6 +31,103 @@
       "writtenOn": "2023-10-30T16:47:02Z",
       "side": 1,
       "message": "Added reordering change",
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d01b7a_fea31969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-30T18:30:00Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0f05d9_4a239925",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-30T18:30:00Z",
+      "side": 1,
+      "message": "Also `xmm0`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 74,
+        "endLine": 216,
+        "endChar": 76
+      },
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a70466_9921b49a",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-30T18:30:00Z",
+      "side": 1,
+      "message": "This could be simplified as in x64:\n```\n  intptr_t offset \u003d kind \u003d\u003d StackLimitKind::kRealStackLimit\n                        ? IsolateData::real_jslimit_offset()\n                        : IsolateData::jslimit_offset();\n```",
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5d2148_cd271bf2",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-30T18:30:00Z",
+      "side": 1,
+      "message": "While you are here: this could be just a `StackLimitAsOperand(kind)`.",
+      "range": {
+        "startLine": 1376,
+        "startChar": 12,
+        "endLine": 1376,
+        "endChar": 42
+      },
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbc8c74_b3fa438a",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-30T18:30:00Z",
+      "side": 1,
+      "message": "This DCHECK can be removed from here.",
       "revId": "4a13e008b2994842902385dca42a75abc5183925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
