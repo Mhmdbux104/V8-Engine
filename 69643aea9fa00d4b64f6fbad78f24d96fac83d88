@@ -69,6 +69,24 @@
       "parentUuid": "4869bc38_5a67d08c",
       "revId": "69643aea9fa00d4b64f6fbad78f24d96fac83d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87211f0_f73d36b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-30T11:04:11Z",
+      "side": 1,
+      "message": "Thanks, I thought the same but didn\u0027t want to push :) \nI won\u0027t have time to look into absl this week, but will try to find the time eventually.\nLanding this as an incremental improvement then.",
+      "parentUuid": "42dfde94_baf741e1",
+      "revId": "69643aea9fa00d4b64f6fbad78f24d96fac83d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
