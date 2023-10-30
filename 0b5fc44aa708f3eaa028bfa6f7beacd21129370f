@@ -97,6 +97,30 @@
       },
       "revId": "0b5fc44aa708f3eaa028bfa6f7beacd21129370f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d44834e_f51bcc71",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-10-30T14:51:23Z",
+      "side": 1,
+      "message": "reasonable arguments -- it would be very slightly faster maybe since you wouldn\u0027t need to deref `raw_filter`, but unlikely to be worth the complexity.",
+      "parentUuid": "60b05501_b43ce6e5",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 34
+      },
+      "revId": "0b5fc44aa708f3eaa028bfa6f7beacd21129370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
