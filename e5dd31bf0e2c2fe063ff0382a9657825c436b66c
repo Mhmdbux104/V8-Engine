@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5d2b19_afd24873",
+        "filename": "src/objects/free-space.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-30T11:59:33Z",
+      "side": 1,
+      "message": "What\u0027s the reason for renaming SMI to INT here? I am asking because the FreeSpace\u0027s length is a Smi which is even important for correctness for concurrent marking. I remember I\u0027ve looked at this definition a few times already to verify this.",
+      "revId": "e5dd31bf0e2c2fe063ff0382a9657825c436b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
