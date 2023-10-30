@@ -245,5 +245,27 @@ TEST_F(CppgcAllocationTest, AlignToDoubleWordFromAligned) {
   }
 }
 
+namespace {
+class GCedWithPrivateCtor : public GarbageCollected<GCedWithPrivateCtor> {
+ public:
+  static GCedWithPrivateCtor* Create(cppgc::AllocationHandle& ah, int i) {
+    return MakeGarbageCollected<GCedWithPrivateCtor>(ah, i);
+  }
+
+  void Trace(Visitor* v) const {}
+
+ private:
+  friend cppgc::Access;
+
+  explicit GCedWithPrivateCtor(int i) : i_(i) { USE(i_); }
+  int i_ = 0;
+};
+}  // namespace
+
+TEST_F(CppgcAllocationTest, GCedWithPrivateCtor) {
+  // Test that a garbage-collected class with private ctor compiles.
+  GCedWithPrivateCtor::Create(GetAllocationHandle(), 8);
+}
+
 }  // namespace internal
 }  // namespace cppgc

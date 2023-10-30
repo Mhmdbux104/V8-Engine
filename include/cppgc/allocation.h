@@ -137,6 +137,27 @@ class V8_EXPORT MakeGarbageCollectedTraitInternal {
 
 }  // namespace internal
 
+template <typename>
+class MakeGarbageCollectedTrait;
+
+/**
+ * Accessor class that in-place constructs an object. Friend it if a
+ * garbage-collected class has a private constructor.
+ */
+class Access {
+  template <typename>
+  friend class MakeGarbageCollectedTrait;
+
+  Access() = delete;
+  Access(const Access&) = delete;
+  Access& operator=(const Access&) = delete;
+
+  template <typename T, typename... Args>
+  V8_INLINE static T* Construct(void* place, Args&&... args) {
+    return ::new (place) T(std::forward<Args>(args)...);
+  }
+};
+
 /**
  * Base trait that provides utilities for advancers users that have custom
  * allocation needs (e.g., overriding size). It's expected that users override
@@ -239,7 +260,7 @@ class MakeGarbageCollectedTrait : public MakeGarbageCollectedTraitBase<T> {
   static T* Call(AllocationHandle& handle, Args&&... args) {
     void* memory =
         MakeGarbageCollectedTraitBase<T>::Allocate(handle, sizeof(T));
-    T* object = ::new (memory) T(std::forward<Args>(args)...);
+    T* object = Access::Construct<T>(memory, std::forward<Args>(args)...);
     MakeGarbageCollectedTraitBase<T>::MarkObjectAsFullyConstructed(object);
     return object;
   }
@@ -249,7 +270,7 @@ class MakeGarbageCollectedTrait : public MakeGarbageCollectedTraitBase<T> {
                  Args&&... args) {
     void* memory = MakeGarbageCollectedTraitBase<T>::Allocate(
         handle, sizeof(T) + additional_bytes.value);
-    T* object = ::new (memory) T(std::forward<Args>(args)...);
+    T* object = Access::Construct<T>(memory, std::forward<Args>(args)...);
     MakeGarbageCollectedTraitBase<T>::MarkObjectAsFullyConstructed(object);
     return object;
   }
