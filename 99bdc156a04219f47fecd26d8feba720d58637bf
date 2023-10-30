@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54efb620_e5ad86b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2023-10-30T14:09:32Z",
+      "side": 1,
+      "message": "I have no right to vote, but LGTM. Thanks for the fix.",
+      "revId": "99bdc156a04219f47fecd26d8feba720d58637bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
