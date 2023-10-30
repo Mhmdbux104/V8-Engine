@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a5740f_f58725b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-30T12:05:17Z",
+      "side": 1,
+      "message": "While this patch in itself looks good, as you can tell from the path `third_party/...`, the file `wasm.hh` is imported from https://github.com/WebAssembly/wasm-c-api. We last updated this copy in 2019 though, and it looks like upstream has since fixed the same issue in a slightly different way: https://github.com/WebAssembly/wasm-c-api/blob/main/include/wasm.hh#L148\n\nSo procedurally, the right approach would be to update V8\u0027s copy of the upstream repository. That would be great to do in general, but is currently unstaffed in the V8 team.\nI don\u0027t think we should let V8\u0027s copy of `wasm.hh` diverge from upstream by applying our own patches to it.",
+      "revId": "df40c88d0f1fcdb732666a4b6c766795092ef31d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
