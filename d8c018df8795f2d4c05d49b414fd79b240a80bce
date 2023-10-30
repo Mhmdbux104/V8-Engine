@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6cf2c8_298c1ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-10-30T09:20:01Z",
+      "side": 1,
+      "message": "rubber-stamp LGTM (checked non-riscv files only)",
+      "revId": "d8c018df8795f2d4c05d49b414fd79b240a80bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
