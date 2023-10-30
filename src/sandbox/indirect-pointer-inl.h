@@ -47,7 +47,22 @@ V8_INLINE Tagged<Object> ReadIndirectPointerField(Address field_address,
   IndirectPointerHandle handle = base::AsAtomic32::Relaxed_Load(location);
   DCHECK_NE(handle, kNullIndirectPointerHandle);
 
-  if constexpr (tag == kCodeIndirectPointerTag) {
+  if constexpr (tag == kUnknownIndirectPointerTag) {
+    // In this case we need to check if the handle is a code pointer handle and
+    // select the appropriate table based on that.
+    if (handle & kCodePointerHandleMarker) {
+      // TODO ResolveCodePointerHandle?
+      CodePointerTable* table = GetProcessWideCodePointerTable();
+      return Tagged<Object>(table->GetCodeObject(handle));
+    } else {
+      // TODO(saelo): once we have type tagging for entries in the table, we
+      // could ASSUME that the top bits of the tag match the instance type,
+      // which might allow the compiler to optimize subsequent instance type
+      // checks.
+      const TrustedPointerTable& table = isolate->trusted_pointer_table();
+      return Tagged<Object>(table.Get(handle));
+    }
+  } else if constexpr (tag == kCodeIndirectPointerTag) {
     // These are special as they use the code pointer table, not the indirect
     // pointer table.
     // Here we assume that the load from the table cannot be reordered before
@@ -56,10 +71,10 @@ V8_INLINE Tagged<Object> ReadIndirectPointerField(Address field_address,
     // we should use memory_order_consume here.
     CodePointerTable* table = GetProcessWideCodePointerTable();
     return Tagged<Object>(table->GetCodeObject(handle));
+  } else {
+    const TrustedPointerTable& table = isolate->trusted_pointer_table();
+    return Tagged<Object>(table.Get(handle));
   }
-
-  const TrustedPointerTable& table = isolate->trusted_pointer_table();
-  return Tagged<Object>(table.Get(handle));
 #else
   UNREACHABLE();
 #endif
