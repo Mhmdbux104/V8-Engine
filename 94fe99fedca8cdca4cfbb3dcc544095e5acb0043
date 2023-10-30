@@ -34,6 +34,24 @@
       "parentUuid": "9b2333ee_85d5f968",
       "revId": "94fe99fedca8cdca4cfbb3dcc544095e5acb0043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9648b6d_55520571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2023-10-30T18:49:17Z",
+      "side": 1,
+      "message": "Ah, okay. Is thenable support problematic for task attribution then? As far as I\u0027m concerned, not propagating context through thenables seems like a bug to me. But perhaps task attribution doesn\u0027t _want_ to do that for some reason? Or perhaps it\u0027s just tested in a way that _expects_ it to not work currently even though it might actually _benefit_ from it flowing through it?\n\nIn any case, I\u0027m good with putting thenables support behind another flag, if that needs to happen. If you\u0027re able to have a look at what it\u0027s doing and see if it makes sense, I\u0027m happy to make changes to ensure it makes sense there. Just need to know what to do next. 🤔",
+      "parentUuid": "1fcba95e_c45d6543",
+      "revId": "94fe99fedca8cdca4cfbb3dcc544095e5acb0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
