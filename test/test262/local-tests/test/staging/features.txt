@@ -11,6 +11,10 @@
 #
 # https://github.com/tc39/process-document
 
+# Hashbang Grammar
+# https://github.com/tc39/proposal-hashbang
+hashbang
+
 # Intl.Locale Info
 # https://github.com/tc39/proposal-intl-locale-info
 Intl.Locale-info
@@ -55,7 +59,11 @@ Temporal
 # https://github.com/tc39/proposal-realms
 ShadowRealm
 
-# Array.groupBy & Map.groupBy
+# Array.prototype.findLast & Array.prototype.findLastIndex
+# https://github.com/tc39/proposal-array-find-from-last
+array-find-from-last
+
+# Array.prototype.group & Array.prototype.groupToMap
 # https://github.com/tc39/proposal-array-grouping
 array-grouping
 
@@ -75,6 +83,15 @@ decorators
 # https://github.com/tc39/proposal-duplicate-named-capturing-groups
 regexp-duplicate-named-groups
 
+# Symbols as WeakMap keys
+# https://github.com/tc39/proposal-symbols-as-weakmap-keys
+symbols-as-weakmap-keys
+
+# Array.prototype.toReversed, Array.prototype.toSorted, Array.prototype.toSpliced,
+# Array.prototype.with and the equivalent TypedArray methods.
+# https://github.com/tc39/proposal-change-array-by-copy/
+change-array-by-copy
+
 # https://tc39.es/proposal-array-from-async/
 Array.fromAsync
 
@@ -87,14 +104,6 @@ String.prototype.toWellFormed
 # https://github.com/tc39/proposal-json-parse-with-source
 json-parse-with-source
 
-# Iterator Helpers
-# https://github.com/tc39/proposal-iterator-helpers
-iterator-helpers
-
-# Promise.withResolvers
-# https://github.com/tc39/proposal-promise-with-resolvers
-promise-with-resolvers
-
 ## Standard language features
 #
 # Language features that have been included in a published version of the
@@ -106,7 +115,6 @@ AggregateError
 align-detached-buffer-semantics-with-web-reality  # https://github.com/tc39/ecma262/pull/2164
 arbitrary-module-namespace-names  # https://github.com/tc39/ecma262/pull/2154
 ArrayBuffer
-array-find-from-last
 Array.prototype.at
 Array.prototype.flat
 Array.prototype.flatMap
@@ -118,7 +126,6 @@ async-functions
 Atomics
 BigInt
 caller
-change-array-by-copy
 class
 class-fields-private
 class-fields-private-in
@@ -155,7 +162,6 @@ Float32Array
 Float64Array
 generators
 globalThis
-hashbang
 import.meta
 Int8Array
 Int16Array
@@ -216,7 +222,6 @@ String.prototype.trimEnd
 String.prototype.trimStart
 super
 Symbol
-symbols-as-weakmap-keys
 Symbol.asyncIterator
 Symbol.hasInstance
 Symbol.isConcatSpreadable
