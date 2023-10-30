@@ -178,6 +178,24 @@
       "parentUuid": "6f6b01d3_f05afa1c",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb9c45a_f9e9828e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-10-30T13:10:18Z",
+      "side": 1,
+      "message": "Catching up with this long discussion thread...\n\nLet me know if I understood correctly what you agreed:\n\n- To add a bool / enum for expressing \"we need to include CPU features in the computation\"\n- When we add something CPU dependent into the snapshot, that V8 version will then also set the flag\n\n-\u003e Where\u0027s that flag now? I don\u0027t see it. Or did I misunderstood what you agreed?",
+      "parentUuid": "1444d9e1_4a8189bc",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
