@@ -34,6 +34,24 @@
       "parentUuid": "67c150cc_744f974a",
       "revId": "41b81819804b3193c4ded23b58f4125831e68c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab35887_984016f3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8025,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-30T11:57:30Z",
+      "side": 1,
+      "message": "I fixed the exception case and added a test.",
+      "parentUuid": "43193b14_8e579d78",
+      "revId": "41b81819804b3193c4ded23b58f4125831e68c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
