@@ -196,6 +196,24 @@
       "parentUuid": "1444d9e1_4a8189bc",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae1826a_22953846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-10-30T18:17:05Z",
+      "side": 1,
+      "message": "The goal is to allow embedder to do a quick check about whether the cached data can be loaded (before even trying to find the matching source and passing them to the compilation APIs).\n\nPreviously the API intended for this purpose was ScriptCompiler::CachedDataVersionTag(), which considers CPU features even though the code cache does not depend on CPU for now, so the embedder may unnecessarily think cache compiled on one CPU would be rejected when loaded on a slightly different CPU even though the cache itself does not depend on CPU features and can be loaded just fine.\n\nThis new API allows embedders to get a more detailed explanation about why the code cache cannot be accepted in this quick check, which are already exposed in histograms. So if a cache depends on CPU features in the future, the embedders can do an early check with this and get something like ScriptCompiler::CompatibilityCheckResult::kMismatchedCpuFeatures. But if the cache can be loaded just fine on a different CPU, it can return kSuccess and can still be used. The CompatibilityCheckResult here is also a bit more accurate (e.g. it checks the headers and magic numbers and matching read-only heap layouts) than the CachedDataVersionTag() API.",
+      "parentUuid": "abb9c45a_f9e9828e",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
