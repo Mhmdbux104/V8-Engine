@@ -3425,6 +3425,12 @@ void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
 
 #undef EMIT_QFMOP
 
+void LiftoffAssembler::set_trap_on_oob_mem64(Register index,
+                                             Register max_memory_size) {
+  Cmp(index, max_memory_size);
+  Csel(index.W(), max_memory_size.W(), index.W(), ge);
+}
+
 void LiftoffAssembler::StackCheck(Label* ool_code) {
   UseScratchRegisterScope temps(this);
   Register limit_address = temps.AcquireX();
