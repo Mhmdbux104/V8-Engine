@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647ef403_daee536e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-31T08:38:48Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ba6d844efbfbebff841336d6605fe5dbc34c1bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6faf556a_bc36cf7d",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-10-31T07:51:24Z",
       "side": 1,
       "message": "Could we use unique_ptr here as well? I am asking because above we also use shared_ptr for array buffers.",
+      "revId": "ba6d844efbfbebff841336d6605fe5dbc34c1bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6438ff1d_549e43ac",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-31T08:38:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we can because we pass around the params as `const CreateParams\u0026`, so we can never clear the ref. Our params don\u0027t work with move-only types and I didn\u0027t want to change all callsites.\n\nI will keep this as is as CppHeap generally requires unique ownership which we indicate through all APIs with unique_ptr.",
+      "parentUuid": "6faf556a_bc36cf7d",
       "revId": "ba6d844efbfbebff841336d6605fe5dbc34c1bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
