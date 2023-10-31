@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8295fb8f_0434be1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-31T15:50:04Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ff51f6778527883309a1579023de072294dcb62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7cc63b_083bfc19",
+        "filename": "tools/testrunner/testproc/resultdb_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-31T15:50:04Z",
+      "side": 1,
+      "message": "Not sure how useful this test is. By default we run python tests on Linux. And on Linux, utf-8 was used by default already.\n\nI used the test to confirm that this repros when I manually set the encoding to cp1252, which was useful...",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "ff51f6778527883309a1579023de072294dcb62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
