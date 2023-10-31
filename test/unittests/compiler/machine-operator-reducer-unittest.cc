@@ -1368,9 +1368,9 @@ TEST_F(MachineOperatorReducerTest, Word64ShlWithWord64SarShiftOutZeros) {
 TEST_F(MachineOperatorReducerTest,
        Word32EqualWithShiftedMaskedValueAndConstant) {
   // ((x >> K1) & K2) == K3 => (x & (K2 << K1)) == (K3 << K1)
-  Node* const p0 = Parameter(0);
   TRACED_FOREACH(uint32_t, mask, kUint32Values) {
     TRACED_FOREACH(uint32_t, rhs, kUint32Values) {
+      Node* const p0 = Parameter(0);
       TRACED_FORRANGE(uint32_t, shift_bits, 1, 31) {
         Node* node = graph()->NewNode(
             machine()->Word32Equal(),
@@ -1396,6 +1396,8 @@ TEST_F(MachineOperatorReducerTest,
           ASSERT_FALSE(r.Changed());
         }
       }
+      // This test uses too much memory if we don't periodically reset.
+      zone()->Reset();
     }
   }
 }
@@ -1421,9 +1423,9 @@ TEST_F(MachineOperatorReducerTest, Word32EqualWithAddAndConstant) {
 TEST_F(MachineOperatorReducerTest,
        Word64EqualWithShiftedMaskedValueAndConstant) {
   // ((x >> K1) & K2) == K3 => (x & (K2 << K1)) == (K3 << K1)
-  Node* const p0 = Parameter(0);
   TRACED_FOREACH(uint64_t, mask, kUint64Values) {
     TRACED_FOREACH(uint64_t, rhs, kUint64Values) {
+      Node* const p0 = Parameter(0);
       TRACED_FORRANGE(uint64_t, shift_bits, 1, 63) {
         Node* node = graph()->NewNode(
             machine()->Word64Equal(),
@@ -1449,6 +1451,8 @@ TEST_F(MachineOperatorReducerTest,
           ASSERT_FALSE(r.Changed());
         }
       }
+      // This test uses too much memory if we don't periodically reset.
+      zone()->Reset();
     }
   }
 }
