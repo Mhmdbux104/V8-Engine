@@ -16,6 +16,40 @@
       "message": "lgtm",
       "revId": "ba6d844efbfbebff841336d6605fe5dbc34c1bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd42ee44_9d836a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-31T07:51:24Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "ba6d844efbfbebff841336d6605fe5dbc34c1bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faf556a_bc36cf7d",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-31T07:51:24Z",
+      "side": 1,
+      "message": "Could we use unique_ptr here as well? I am asking because above we also use shared_ptr for array buffers.",
+      "revId": "ba6d844efbfbebff841336d6605fe5dbc34c1bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
