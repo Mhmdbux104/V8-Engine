@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac1455b_00025e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-31T15:48:20Z",
+      "side": 1,
+      "message": "Thanks for the reviews \u0026 remarks",
+      "revId": "9d8d2e98d1aff3f0932b7325726e694cae6ffc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

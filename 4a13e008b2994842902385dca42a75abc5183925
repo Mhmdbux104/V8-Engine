@@ -187,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e86227_dda84222",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-31T15:48:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9bbf086d_3d33efa4",
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e5d2148_cd271bf2",
@@ -248,6 +266,30 @@
       "side": 1,
       "message": "Yes, exactly! As in x64.",
       "parentUuid": "307d1ca4_21455cec",
+      "range": {
+        "startLine": 1376,
+        "startChar": 12,
+        "endLine": 1376,
+        "endChar": 42
+      },
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352396c3_f258a07b",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2023-10-31T15:48:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "050cf1ea_ff3c26ba",
       "range": {
         "startLine": 1376,
         "startChar": 12,
