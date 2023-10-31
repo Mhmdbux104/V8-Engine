@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166978ef_9ef5c7ef",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-31T13:02:18Z",
+      "side": 1,
+      "message": "I believe this can no longer happen because we now won\u0027t allocate anything before the entry is initialized.",
+      "revId": "aaf8aeada69ceee13159ba7dbcea170b847668ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
