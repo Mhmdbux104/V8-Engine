@@ -171,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bbf086d_3d33efa4",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-31T10:20:37Z",
+      "side": 1,
+      "message": "a) yes and actually ia32 seems to have this version already: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/ia32/macro-assembler-ia32.cc;l\u003d1346?q\u003dMacroAssembler::CompareStackLimit\u0026ss\u003dchromium\nb) I think that the base revision is outdated, these new fields were added recently in this CL: https://chromium-review.googlesource.com/c/v8/v8/+/4952153",
+      "parentUuid": "a5e262f5_390dbf8f",
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e5d2148_cd271bf2",
         "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
         "patchSetId": 12
@@ -206,6 +224,30 @@
       "side": 1,
       "message": "If I understand you correctly, the entire function can be replaced with:\n\nvoid MacroAssembler::CompareStackLimit(Register with, StackLimitKind kind) {\n  cmp(with, StackLimitAsOperand(kind));\n}\n\nIs this correct?",
       "parentUuid": "2e5d2148_cd271bf2",
+      "range": {
+        "startLine": 1376,
+        "startChar": 12,
+        "endLine": 1376,
+        "endChar": 42
+      },
+      "revId": "4a13e008b2994842902385dca42a75abc5183925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050cf1ea_ff3c26ba",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-31T10:20:37Z",
+      "side": 1,
+      "message": "Yes, exactly! As in x64.",
+      "parentUuid": "307d1ca4_21455cec",
       "range": {
         "startLine": 1376,
         "startChar": 12,
