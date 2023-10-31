@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0e28b1_24c0b64e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-10-31T18:25:09Z",
+      "side": 1,
+      "message": "Clemens, can you PTAL at PS 3-7? This is related to your comment from the decoding CL. The rest has already been reviewed by Manos.\nI replaced the `CatchCase*` field with a `base::Vector\u003cCatchCase\u003e` because I need the length now, but I also don\u0027t need a full ZoneVector since the size doesn\u0027t change. So this is only two pointers and I thought it wasn\u0027t worth moving it to its own struct.",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
