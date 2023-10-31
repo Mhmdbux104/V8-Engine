@@ -33,6 +33,24 @@
       "message": "trusted?",
       "revId": "937eec930fced66d43557708318b69f077459ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ece4b95_05989be4",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-31T12:07:00Z",
+      "side": 1,
+      "message": "Ah yes, thanks!",
+      "parentUuid": "75830453_4355cee1",
+      "revId": "937eec930fced66d43557708318b69f077459ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
