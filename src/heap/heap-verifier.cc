@@ -297,6 +297,169 @@ class HeapVerification final : public SpaceVerificationVisitor {
   base::Optional<const BasicMemoryChunk*> current_chunk_;
 };
 
+namespace {
+
+// Compressed slots in trusted objects may only contain pointers within one
+// cage base, i.e. either always the main cage base or always the trusted cage
+// base.
+// One potentially problematic case are Code objs. Builtin Code objs are in RO
+// space (= main cage base), while other Code objs will be in trusted space (=
+// trusted cage base). This class verifies we won't run into problems.
+class BuiltinCodeRefVerifier : public ObjectVisitor {
+ public:
+  explicit BuiltinCodeRefVerifier(Isolate* isolate) : isolate_(isolate) {}
+
+  bool found_nonwhitelisted_itype() const {
+    return found_nonwhitelisted_itype_;
+  }
+
+  struct MysteryInfo {
+    Builtin builtin_id_;
+    Address host_addr_;
+    int host_slot_offset_;
+  };
+
+  void VerifyMysteryObjects() {
+    for (const MysteryInfo& p : mystery_objs_) {
+      if (XIsDeoptimizationData(p)) {
+        continue;
+      } else {
+        printf("builtin %s slot %d\n", Builtins::name(p.builtin_id_),
+               p.host_slot_offset_);
+        Address addr = p.host_addr_;
+        printf("o\n");
+        Tagged<Object> o{addr};
+        Print(o);
+        printf("host\n");
+        Tagged<Object> host{refs_reverse_[addr]};
+        Print(host);
+        printf("host host\n");
+        Tagged<Object> hosthost{refs_reverse_[host.ptr()]};
+        Print(hosthost);
+        CHECK(false);
+      }
+    }
+  }
+
+  bool XIsLiteralArray(const MysteryInfo& info) const {
+    if (!refs_reverse_.count(info.host_addr_)) return false;
+    Address p = refs_reverse_.at(info.host_addr_);
+    if (!IsWeakFixedArray(Tagged<Object>{p})) return false;
+
+    if (!refs_reverse_.count(p)) return false;
+    Address pp = refs_reverse_.at(p);
+    if (!IsDeoptimizationData(Tagged<Object>{pp})) return false;
+
+    return false;
+  }
+
+  bool XIsDeoptimizationData(const MysteryInfo& info) const {
+    if (!refs_reverse_.count(info.host_addr_)) return false;
+    Address p = refs_reverse_.at(info.host_addr_);
+    if (!IsFixedArray(Tagged<Object>{p})) return false;
+
+    if (!refs_reverse_.count(p)) return false;
+    Address pp = refs_reverse_.at(p);
+    if (!IsCode(Tagged<Object>{pp})) return false;
+
+    Tagged<Code> qq = Code::cast(Tagged<Object>{pp});
+    Tagged<FixedArray> q = qq->deoptimization_data();
+    return q->get(2) == Tagged<Object>{info.host_addr_};
+  }
+
+  void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
+                     MaybeObjectSlot end) final {
+    for (MaybeObjectSlot slot = start; slot < end; slot++) {
+      MaybeObject maybe_object = slot.load(isolate_);
+      Tagged<HeapObject> heap_object;
+      if (!maybe_object.GetHeapObject(&heap_object)) continue;
+      refs_[host.ptr()] = heap_object.ptr();
+      refs_reverse_[heap_object.ptr()] = host.ptr();
+      if (!IsCode(heap_object)) continue;
+      Tagged<Code> code = Code::cast(heap_object);
+      if (!code->is_builtin()) continue;
+      VerifyCodeHost(host, code,
+                     static_cast<int>(slot.address() - host.address()));
+    }
+  }
+  void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
+                     ObjectSlot end) final {
+    VisitPointers(host, MaybeObjectSlot(start), MaybeObjectSlot(end));
+  }
+  void VisitInstructionStreamPointer(Tagged<Code> host,
+                                     InstructionStreamSlot slot) final {}
+  void VisitMapPointer(Tagged<HeapObject> host) final {}
+
+ private:
+  void VerifyCodeHost(Tagged<HeapObject> host, Tagged<Code> code,
+                      int slot_offset) {
+    bool is_whitelisted_itype = false;
+    auto itype = host->map(isolate_)->instance_type();
+    auto builtin_id = code->builtin_id();
+    switch (itype) {
+      case CALL_SITE_INFO_TYPE:
+      case FEEDBACK_VECTOR_TYPE:
+      case FIXED_ARRAY_TYPE:
+      case INSTRUCTION_STREAM_TYPE:
+      case INTERPRETER_DATA_TYPE:
+      case JS_FUNCTION_TYPE:
+      case BIGINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case BIGUINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case FLOAT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case FLOAT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case INT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case INT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case INT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case UINT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case UINT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case UINT8_CLAMPED_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case UINT8_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      case JS_ARRAY_CONSTRUCTOR_TYPE:
+      case JS_PROMISE_CONSTRUCTOR_TYPE:
+      case JS_REG_EXP_CONSTRUCTOR_TYPE:
+      case JS_CLASS_CONSTRUCTOR_TYPE:
+      case STORE_HANDLER_TYPE:
+#ifdef V8_ENABLE_WEBASSEMBLY
+      case WASM_CAPI_FUNCTION_DATA_TYPE:
+      case WASM_EXPORTED_FUNCTION_DATA_TYPE:
+      case WASM_INTERNAL_FUNCTION_TYPE:
+#endif
+      case WEAK_FIXED_ARRAY_TYPE:
+        is_whitelisted_itype = true;
+        break;
+      default:
+        break;
+    }
+    // JSRegExp::data:
+    CHECK_IMPLIES(itype == FIXED_ARRAY_TYPE,
+                  builtin_id == Builtin::kRegExpInterpreterTrampoline ||
+                      builtin_id == Builtin::kRegExpExperimentalTrampoline);
+    if (itype == WEAK_FIXED_ARRAY_TYPE) {
+      std::string name = Builtins::name(builtin_id);
+      if (name.find("IC") != std::string::npos) {
+        // Map-handler pairs for feedback vectors:
+      } else {
+        mystery_objs_.emplace_back(
+            MysteryInfo{builtin_id, host.ptr(), slot_offset});
+      }
+    }
+    if (!is_whitelisted_itype) {
+      found_nonwhitelisted_itype_ = true;
+      std::cout << "Found non-whitelisted builtin code host instance type "
+                << itype << " builtin " << Builtins::name(builtin_id) << "\n";
+      std::cout << "case " << itype << ":\n";
+    }
+  }
+
+  Isolate* const isolate_;
+  bool found_nonwhitelisted_itype_ = false;
+  std::unordered_map<Address, Address> refs_;
+  std::unordered_map<Address, Address> refs_reverse_;
+  std::vector<MysteryInfo> mystery_objs_;
+};
+
+}  // namespace
+
 void HeapVerification::Verify() {
   CHECK(heap()->HasBeenSetUp());
   AllowGarbageCollection allow_gc;
@@ -354,6 +517,14 @@ void HeapVerification::Verify() {
 #if DEBUG
   heap()->VerifyCommittedPhysicalMemory();
 #endif  // DEBUG
+
+  BuiltinCodeRefVerifier v(isolate());
+  HeapObjectIterator it(heap(), safepoint_scope);
+  for (Tagged<HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
+    o->Iterate(isolate(), &v);
+  }
+  CHECK(!v.found_nonwhitelisted_itype());
+  v.VerifyMysteryObjects();
 }
 
 void HeapVerification::VerifySpace(BaseSpace* space) {
