@@ -28,3 +28,15 @@ v8_builder(
     in_list = "tools",
     notifies = ["branch monitor", "infra"],
 )
+
+v8_builder(
+    defaults_ci,
+    name = "Test262 exporter",
+    bucket = "ci",
+    dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
+    service_account = V8_CI_ACCOUNT,
+    executable = "recipe:v8/test262_export",
+    schedule = "* * * * * 1970",
+    in_list = "tools",
+    notifies = ["test262 impex", "infra"],
+)
