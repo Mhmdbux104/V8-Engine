@@ -52,6 +52,24 @@
       "parentUuid": "6bac4fd7_330cedca",
       "revId": "e5dd31bf0e2c2fe063ff0382a9657825c436b66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216ab6a2_3796932c",
+        "filename": "src/objects/free-space.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-10-31T07:39:39Z",
+      "side": 1,
+      "message": "Ah okay, at least it\u0027s consistent then. Thanks!",
+      "parentUuid": "c53627a0_da5364cf",
+      "revId": "e5dd31bf0e2c2fe063ff0382a9657825c436b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
