@@ -279,6 +279,7 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
   // A heap verifier might see the wrapper before we can set the reference to
   // the BytecodeArray, so clear the wrapper first.
   wrapper->clear_bytecode();
+  wrapper->clear_padding();
 
   int size = BytecodeArray::SizeFor(length);
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(

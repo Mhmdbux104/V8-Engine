@@ -2542,6 +2542,7 @@ Handle<BytecodeArray> Factory::CopyBytecodeArray(Handle<BytecodeArray> source) {
   // A heap verifier might see the wrapper before we can set the reference to
   // the BytecodeArray, so clear the wrapper first.
   wrapper->clear_bytecode();
+  wrapper->clear_padding();
 
   int size = BytecodeArray::SizeFor(source->length());
   Tagged<BytecodeArray> copy = BytecodeArray::cast(AllocateRawWithImmortalMap(
