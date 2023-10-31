@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b43a50_5cfb508c",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-31T09:24:45Z",
+      "side": 1,
+      "message": "This is fine for now on the exporter. We do not modify V8 repo with this builder.",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "1272f29c4474a1432bf8ee5b3740c9f155d49a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66c56fb_33069b71",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-10-31T09:24:45Z",
+      "side": 1,
+      "message": "Basically never triggered. We do this manually for now.",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "1272f29c4474a1432bf8ee5b3740c9f155d49a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
