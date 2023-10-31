@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c68a429_586c645f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-31T11:58:54Z",
+      "side": 1,
+      "message": "lgtm modulo AppendWasmFrame() changes",
+      "revId": "c8342feeda06d6504c687f8952eaa00115f375f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efbb852_452b0af9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-10-31T11:58:54Z",
+      "side": 1,
+      "message": "Not fully sure about implications of this change. Please show this to Wasm folks.",
+      "revId": "c8342feeda06d6504c687f8952eaa00115f375f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
