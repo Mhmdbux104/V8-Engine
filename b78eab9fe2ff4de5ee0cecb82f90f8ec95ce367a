@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4974b0_463d6ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-10-31T09:59:11Z",
+      "side": 1,
+      "message": "@victorgomes@chromium.org: PTAL at the fuchsia failure. I am not familiar with how to investigate these issues. Happy to help though if there is anything I can do on it.",
+      "revId": "b78eab9fe2ff4de5ee0cecb82f90f8ec95ce367a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
