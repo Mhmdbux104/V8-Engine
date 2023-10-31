@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fb5d5b_a70f4295",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-31T11:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2599ea05_2021a590",
+      "range": {
+        "startLine": 594,
+        "startChar": 26,
+        "endLine": 594,
+        "endChar": 53
+      },
+      "revId": "1eb15a907b77dbb475403b2ebc93370932afc775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfe2864a_73c5f664",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-30T15:02:11Z",
       "side": 1,
       "message": "nit: even better would be `base::WriteUnalignedValue`, which is the standard bottleneck we typically use for this purpose.",
+      "range": {
+        "startLine": 614,
+        "startChar": 6,
+        "endLine": 614,
+        "endChar": 17
+      },
+      "revId": "1eb15a907b77dbb475403b2ebc93370932afc775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53234b9c_29148410",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-10-31T11:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfe2864a_73c5f664",
       "range": {
         "startLine": 614,
         "startChar": 6,
