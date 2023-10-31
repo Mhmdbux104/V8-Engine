@@ -22,6 +22,30 @@
       },
       "revId": "040dd29fe24f82cfdfc2be394d8b3b87c4ee829c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ddf3e96_f707c754",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-10-31T13:02:50Z",
+      "side": 1,
+      "message": "Yea I think that\u0027s fine. I wouldn\u0027t be surprised if other analysis need this as well. And if we find ourselves adding more special cases for loop revisit, then we can think about have some better abstractions, but for now MarkLoopForRevisitSkipHeader sounds reasonable :)",
+      "parentUuid": "7d939464_86b3b91c",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "040dd29fe24f82cfdfc2be394d8b3b87c4ee829c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
