@@ -46,6 +46,7 @@ def define_all_recipes():
         "v8/verify_flakes",
         "v8/spike",
         "v8/test_tools",
+        "v8/test262_export",
     ]
     for recipe in build_recipes:
         build_recipe(name = "recipe:" + recipe)
