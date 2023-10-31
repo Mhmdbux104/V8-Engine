@@ -46,6 +46,30 @@
       },
       "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cd72ff_0cf684e3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-10-31T16:42:26Z",
+      "side": 1,
+      "message": "I rebased the changes and added `set_trap_on_oob_mem64` to `LiftoffAssembler`.\nThe idea is to implement it with something like a `cmov`, in order to avoid branch prediction: if (index \u003e\u003d max_memory_size) { index \u003d max_memory_size; } will cause a OOB access caught by the trap handler.\n```\n  cmpq(index, max_memory_size);\n  cmovq(above_equal, index, max_memory_size);\n```\nfor arm64:\n```\n  Cmp(index, max_memory_size);\n  Csel(index.W(), max_memory_size.W(), index.W(), ge);\n```\nshould be equivalent.\n\nWill this work with partially out-of-bounds accesses?\nShould be\n`max_memory_size \u003d 64KB` \u003d\u003e `total guard pages \u003d 128KB`,\n`offset \u003d 65535`, `index \u003d 65535`, `access_size \u003d 8` we would try to access [131070, 131078) while we have allocated 131072 bytes, and if the page that follows the guard pages in memory turned out to be readable/writeable we would not trap. So,this needs to be fixed I think, a way could be by doing explicit bounds checks if `offset \u003e (max_memory_size - access_size)`.",
+      "parentUuid": "b5e1f415_de0fc250",
+      "range": {
+        "startLine": 3029,
+        "startChar": 33,
+        "endLine": 3029,
+        "endChar": 60
+      },
+      "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
