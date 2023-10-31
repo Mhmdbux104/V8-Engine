@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74fbb45_6c9ef209",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-31T22:49:34Z",
+      "side": 1,
+      "message": "Sounds reasonable to do that. Done.",
+      "parentUuid": "991aae41_7d04f4fc",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4f8c74_5cd05b85",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-25T22:56:38Z",
       "side": 1,
       "message": "Should you also `DCHECK` the next token doesn\u0027t start a pattern?",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7daba5f9_32419bde",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 4024,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-31T22:49:34Z",
+      "side": 1,
+      "message": "Yes, I have added that.",
+      "parentUuid": "2d4f8c74_5cd05b85",
       "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61386920_80586a0a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-31T22:49:34Z",
+      "side": 1,
+      "message": "Thanks for the clarification. Done.",
+      "parentUuid": "20e1dfc0_c6afa496",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d708210f_4d2dd7d7",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c504ff48_d4d90ad7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5261,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-31T22:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d708210f_4d2dd7d7",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e286e0_131545a7",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-10-25T22:56:38Z",
       "side": 1,
       "message": "I *think* this is right but I\u0027m not 100%. Could you write a comment explaining the lookahead here?",
+      "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3fd670_23ce2f41",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 6092,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-10-31T22:49:34Z",
+      "side": 1,
+      "message": "Let me know if the comments are unclear.",
+      "parentUuid": "53e286e0_131545a7",
       "revId": "3a0d1be1a911faf56e2a3cdad6cbf02ff14253b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
