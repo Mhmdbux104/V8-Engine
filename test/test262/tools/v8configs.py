@@ -33,7 +33,7 @@ class Test262GitHub(GitHubRepo):
     super(Test262GitHub, self).__init__(
         gh_org=config.github.org,
         gh_repo_name=config.github.repo,
-        export_pr_label=config.export.pr_label,
+        export_pr_label=config.exporter.pr_label,
         provisional_pr_label=PROVISIONAL_PR_LABEL,
         host=host,
         user=user,
@@ -69,21 +69,33 @@ class V8Test262Config(ProjectConfig):
     self.gerrit_branch = self.config.gerrit.branch
     self.github_factory = github_factory(self.config)
     self.local_repo_factory = local_repo_factory(self.config)
+    self.files_to_copy = self.config.importer.files_to_copy
+    self.paths_to_sync = self.config.importer.paths_to_sync
+    self._project_root = None
 
   @property
   def project_root(self):
     return absolute_chromium_dir(self.filesystem) + '/v8'
+    if not self._project_root:
+      from blinkpy.common.system.executive import Executive
+      self._project_root = Executive().run_command(
+          ['git', 'rev-parse', '--show-toplevel']).strip()
+    return self._project_root
 
   @property
   def test_root(self):
     return self.project_root + '/' + self.relative_tests_path
 
   @property
+  def import_destination_path(self):
+    return self.test_root
+
+  @property
   def pr_updated_comment_template(self):
-    return self.config.export.pr_updated_comment
+    return self.config.exporter.pr_updated_comment
 
   def inflight_cl_comment_template(self):
-    return self.config.export.inflight_cl_comment
+    return self.config.exporter.inflight_cl_comment
 
 
 def config_from_file(config_file):
@@ -95,11 +107,13 @@ def local_repo_factory(config):
       name=config.github.name,
       gh_org=config.github.org,
       gh_repo_name=config.github.repo,
-      gh_ssh_url_template= 'https://{}@github.com/%s/%s.git' % (config.github.org, config.github.repo),
+      gh_ssh_url_template='https://{}@github.com/%s/%s.git' %
+      (config.github.org, config.github.repo),
       mirror_url=None,
       default_committer_email=config.export.committer_email,
       default_committer_name=config.export.committer_name,
-      patch_path_renames = [(r.source, r.destination) for r in config.github.patch_path_renames],
+      patch_path_renames=[(r.source, r.destination)
+                          for r in config.github.patch_path_renames],
       host=host,
       gh_token=gh_token,
       main_branch=config.github.main_branch,
