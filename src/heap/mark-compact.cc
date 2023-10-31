@@ -1320,11 +1320,6 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     // out if there's a better place for this logic.
     IndirectPointerHandle handle = slot.Relaxed_LoadHandle();
 
-    // We can see an uninitialized slot here, for example if GC is triggered
-    // during snapshot deserialization. In this case, there is nothing to do
-    // since the slot will be initialized later with the correct pointer.
-    if (handle == kNullIndirectPointerHandle) return;
-
     if (slot.tag() == kCodeIndirectPointerTag) {
       DCHECK(IsCode(host));
       GetProcessWideCodePointerTable()->SetCodeObject(handle, host.ptr());
