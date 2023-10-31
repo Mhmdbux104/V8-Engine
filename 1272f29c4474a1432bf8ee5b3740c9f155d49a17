@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b2efa2f_f0dcdf3e",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-10-31T09:38:19Z",
+      "side": 1,
+      "message": "But we do modify github? Did you outline in the design doc where and how this builder is supposed to run eventually? Is this supposed to be final or is this going to change?\n\nI didn\u0027t expect anything else but running this in the highly privileged pool. E.g. it could run side-by-side with the PGO builder.",
+      "parentUuid": "26b43a50_5cfb508c",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "1272f29c4474a1432bf8ee5b3740c9f155d49a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d66c56fb_33069b71",
         "filename": "builders/tools.star",
         "patchSetId": 1
