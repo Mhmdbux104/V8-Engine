@@ -5075,14 +5075,15 @@ void CallKnownApiFunction::GenerateCallApiCallbackOptimizedInline(
   static_assert((kApiStackSpace - 1) * kSystemPointerSize == FCA::kSize);
   const int exit_frame_params_size = 0;
 
-  Label done;
-  // Make it look like as if the code starting from EnterExitFrame was called
-  // by an instruction right before the |done| label. Depending on the current
-  // architecture it will either push the "return address" between
-  // FunctonCallbackInfo and ExitFrame or set the link register to the
-  // "return address". This is necessary for lazy deopting of current code.
-  const int kMaybePCOnTheStack = __ PushOrSetReturnAddressTo(&done);
-  DCHECK(kMaybePCOnTheStack == 0 || kMaybePCOnTheStack == 1);
+  Label done, call_api_callback_builtin_inline;
+  __ Call(&call_api_callback_builtin_inline);
+  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+  __ jmp(&done);
+
+  //
+  // Generate a CallApiCallback builtin inline.
+  //
+  __ bind(&call_api_callback_builtin_inline);
 
   FrameScope frame_scope(masm, StackFrame::MANUAL);
   __ EmitEnterExitFrame(kApiStackSpace, StackFrame::EXIT, api_function_address,
@@ -5115,8 +5116,7 @@ void CallKnownApiFunction::GenerateCallApiCallbackOptimizedInline(
 
   MemOperand return_value_operand = ExitFrameCallerStackSlotOperand(
       FCA::kReturnValueIndex + exit_frame_params_size);
-  const int kStackUnwindSpace =
-      FCA::kArgsLengthWithReceiver + num_args() + kMaybePCOnTheStack;
+  const int kStackUnwindSpace = FCA::kArgsLengthWithReceiver + num_args();
 
   const bool with_profiling = false;
   ExternalReference no_thunk_ref;
@@ -5124,11 +5124,10 @@ void CallKnownApiFunction::GenerateCallApiCallbackOptimizedInline(
 
   CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
                            no_thunk_ref, no_thunk_arg, kStackUnwindSpace,
-                           nullptr, return_value_operand, &done);
+                           nullptr, return_value_operand);
+  __ RecordComment("end of inlined CallApiCallbackOptimized builtin");
 
   __ bind(&done);
-  __ RecordComment("end of inlined CallApiCallbackOptimized builtin");
-  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
 int CallBuiltin::MaxCallStackArgs() const {
