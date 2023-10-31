@@ -146,7 +146,6 @@
   'BackingStoreTest.RacyGrowWasmMemoryInPlace': [SKIP],
 
   # Tests that need to run sequentially (e.g. due to memory consumption).
-  'MachineOperatorReducerTest.Word32EqualWithShiftedMaskedValueAndConstant': [PASS, HEAVY],
   'SequentialUnmapperTest.UnmapOnTeardown': [PASS, HEAVY],
 
   # https://crbug.com/v8/12997
