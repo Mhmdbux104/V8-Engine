@@ -34,6 +34,24 @@
       "parentUuid": "2a5d2b19_afd24873",
       "revId": "e5dd31bf0e2c2fe063ff0382a9657825c436b66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53627a0_da5364cf",
+        "filename": "src/objects/free-space.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-10-31T07:12:00Z",
+      "side": 1,
+      "message": "\u003e What\u0027s the reason for renaming SMI to INT here?\n\nThat\u0027s V8\u0027s current naming convention for int accessors with underlying smi fields. See:\n\nDECL_INT_ACCESSORS\nSMI_ACCESSORS\n\nDECL_RELEASE_ACQUIRE_INT_ACCESSORS\nRELEASE_ACQUIRE_SMI_ACCESSORS\n\nOnly RELAXED didn\u0027t follow this scheme, until this CL.",
+      "parentUuid": "6bac4fd7_330cedca",
+      "revId": "e5dd31bf0e2c2fe063ff0382a9657825c436b66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
