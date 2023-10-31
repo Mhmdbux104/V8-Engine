@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddde4ac_37a58188",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-10-31T11:25:42Z",
+      "side": 1,
+      "message": "This can increment `cursor_` past `end_`, right? I think this loop needs a bounds check, either on every iteration, e.g. by using `CurrentCharacter()` instead of raw `*cursor_`, or as an approximation a single `(end_ - cursor_) \u003e\u003d kMaxSmiLength` check before entering the loop.\n(Does the measured speed benefit perhaps come from skipping this required bounds check?)\n\nOr how about this, replacing `j` with the bounds check:\n```\n  const Char* stop \u003d cursor_ + kMaxSmiLength;\n  if (stop \u003e end_) stop \u003d end_;\n  while (cursor_ \u003c stop \u0026\u0026 IsDecimalDigit(*cursor_)) {\n    i \u003d (i * 10) + ((*cursor_) - \u00270\u0027);\n    cursor_++;\n  }\n```\nand then in line 1390, replace `j` with `cursor_ - smi_start`.",
+      "range": {
+        "startLine": 1381,
+        "startChar": 26,
+        "endLine": 1381,
+        "endChar": 35
+      },
+      "revId": "7e8f2298c88a5e1aff205977a3eafde2265381c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
