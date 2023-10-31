@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "c0f8d99a0d3aafb92b1fcded730e73afe7bcfbf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a905b2_9f9a4fcb",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-31T11:31:44Z",
+      "side": 1,
+      "message": "nit: inline in the `set_weak()` call below",
+      "range": {
+        "startLine": 893,
+        "startChar": 22,
+        "endLine": 893,
+        "endChar": 28
+      },
+      "revId": "c0f8d99a0d3aafb92b1fcded730e73afe7bcfbf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

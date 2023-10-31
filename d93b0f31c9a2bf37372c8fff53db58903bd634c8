@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60fdb538_c92b26ec",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-10-31T11:31:44Z",
+      "side": 0,
+      "message": "Uh, that was subtle and hard to read.",
+      "range": {
+        "startLine": 892,
+        "startChar": 7,
+        "endLine": 892,
+        "endChar": 15
+      },
+      "revId": "d93b0f31c9a2bf37372c8fff53db58903bd634c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
