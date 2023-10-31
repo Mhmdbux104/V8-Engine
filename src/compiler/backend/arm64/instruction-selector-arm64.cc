@@ -41,7 +41,7 @@ class Arm64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
   explicit Arm64OperandGeneratorT(InstructionSelectorT<Adapter>* selector)
       : super(selector) {}
 
-  InstructionOperand UseOperand(Node* node, ImmediateMode mode) {
+  InstructionOperand UseOperand(node_t node, ImmediateMode mode) {
     if (CanBeImmediate(node, mode)) {
       return UseImmediate(node);
     }
@@ -81,6 +81,18 @@ class Arm64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
     return OpParameter<int64_t>(node->op());
   }
 
+  bool IsIntegerConstant(typename Adapter::ConstantView constant) {
+    return constant.is_int32() || constant.is_int64();
+  }
+
+  int64_t GetIntegerConstantValue(typename Adapter::ConstantView constant) {
+    if (constant.is_int32()) {
+      return constant.int32_value();
+    }
+    DCHECK(constant.is_int64());
+    return constant.int64_value();
+  }
+
   bool IsFloatConstant(Node* node) {
     return (node->opcode() == IrOpcode::kFloat32Constant) ||
            (node->opcode() == IrOpcode::kFloat64Constant);
@@ -94,8 +106,10 @@ class Arm64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
     return OpParameter<double>(node->op());
   }
 
-  bool CanBeImmediate(Node* node, ImmediateMode mode) {
-    if (node->opcode() == IrOpcode::kCompressedHeapConstant) {
+  bool CanBeImmediate(node_t node, ImmediateMode mode) {
+    if (!this->is_constant(node)) return false;
+    auto constant = this->constant_view(node);
+    if (constant.is_compressed_heap_object()) {
       if (!COMPRESS_POINTERS_BOOL) return false;
       // For builtin code we need static roots
       if (selector()->isolate()->bootstrapper() && !V8_STATIC_ROOTS_BOOL) {
@@ -103,9 +117,8 @@ class Arm64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
       }
       const RootsTable& roots_table = selector()->isolate()->roots_table();
       RootIndex root_index;
-      CompressedHeapObjectMatcher m(node);
-      if (m.HasResolvedValue() &&
-          roots_table.IsRootHandle(m.ResolvedValue(), &root_index)) {
+      Handle<HeapObject> value = constant.heap_object_value();
+      if (roots_table.IsRootHandle(value, &root_index)) {
         if (!RootsTable::IsReadOnly(root_index)) return false;
         return CanBeImmediate(MacroAssemblerBase::ReadOnlyRootPtr(
                                   root_index, selector()->isolate()),
@@ -114,8 +127,8 @@ class Arm64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
       return false;
     }
 
-    return IsIntegerConstant(node) &&
-           CanBeImmediate(GetIntegerConstantValue(node), mode);
+    return IsIntegerConstant(constant) &&
+           CanBeImmediate(GetIntegerConstantValue(constant), mode);
   }
 
   bool CanBeImmediate(int64_t value, ImmediateMode mode) {
@@ -151,11 +164,14 @@ class Arm64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
     return false;
   }
 
-  bool CanBeLoadStoreShiftImmediate(Node* node, MachineRepresentation rep) {
+  bool CanBeLoadStoreShiftImmediate(typename Adapter::node_t node,
+                                    MachineRepresentation rep) {
     // TODO(arm64): Load and Store on 128 bit Q registers is not supported yet.
     DCHECK_GT(MachineRepresentation::kSimd128, rep);
-    return IsIntegerConstant(node) &&
-           (GetIntegerConstantValue(node) == ElementSizeLog2Of(rep));
+    if (!selector()->is_constant(node)) return false;
+    auto constant = selector()->constant_view(node);
+    return IsIntegerConstant(constant) &&
+           (GetIntegerConstantValue(constant) == ElementSizeLog2Of(rep));
   }
 
  private:
@@ -451,26 +467,58 @@ bool TryMatchAnyExtend(Arm64OperandGeneratorT<Adapter>* g,
 template <typename Adapter>
 bool TryMatchLoadStoreShift(Arm64OperandGeneratorT<Adapter>* g,
                             InstructionSelectorT<Adapter>* selector,
-                            MachineRepresentation rep, Node* node, Node* index,
+                            MachineRepresentation rep,
+                            typename Adapter::node_t node,
+                            typename Adapter::node_t index,
                             InstructionOperand* index_op,
                             InstructionOperand* shift_immediate_op) {
   if (!selector->CanCover(node, index)) return false;
   if (index->InputCount() != 2) return false;
-  Node* left = index->InputAt(0);
-  Node* right = index->InputAt(1);
   switch (index->opcode()) {
     case IrOpcode::kWord32Shl:
-    case IrOpcode::kWord64Shl:
+    case IrOpcode::kWord64Shl: {
+      Node* left = index->InputAt(0);
+      Node* right = index->InputAt(1);
       if (!g->CanBeLoadStoreShiftImmediate(right, rep)) {
         return false;
       }
       *index_op = g->UseRegister(left);
       *shift_immediate_op = g->UseImmediate(right);
       return true;
+    }
     default:
       return false;
   }
 }
+
+// TODO(mliedtke): Unused, see EmitLoad which is commented out.
+#if 0
+template <>
+bool TryMatchLoadStoreShift(Arm64OperandGeneratorT<TurboshaftAdapter>* g,
+                            InstructionSelectorT<TurboshaftAdapter>* selector,
+                            MachineRepresentation rep, turboshaft::OpIndex node,
+                            turboshaft::OpIndex index,
+                            InstructionOperand* index_op,
+                            InstructionOperand* shift_immediate_op) {
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  if (!selector->CanCover(node, index)) return false;
+
+  const ShiftOp* shift = selector->Get(index).TryCast<ShiftOp>();
+  if (shift == nullptr) return false;
+
+  switch (shift->kind) {
+    case ShiftOp::Kind::kShiftLeft:
+      if (!g->CanBeLoadStoreShiftImmediate(shift->right(), rep)) {
+        return false;
+      }
+      *index_op = g->UseRegister(shift->left());
+      *shift_immediate_op = g->UseImmediate(shift->right());
+      return true;
+    default:
+      return false;
+  }
+}
+#endif
 
 // Bitfields describing binary operator properties:
 // CanCommuteField is true if we can switch the two operands, potentially
@@ -539,9 +587,9 @@ uint8_t GetBinopProperties(InstructionCode opcode) {
 
 // Shared routine for multiple binary operations.
 template <typename Adapter, typename Matcher>
-void VisitBinop(InstructionSelectorT<Adapter>* selector, Node* node,
-                InstructionCode opcode, ImmediateMode operand_mode,
-                FlagsContinuationT<Adapter>* cont) {
+void VisitBinop(InstructionSelectorT<Adapter>* selector,
+                typename Adapter::node_t node, InstructionCode opcode,
+                ImmediateMode operand_mode, FlagsContinuationT<Adapter>* cont) {
   Arm64OperandGeneratorT<Adapter> g(selector);
   InstructionOperand inputs[5];
   size_t input_count = 0;
@@ -618,8 +666,9 @@ void VisitBinop(InstructionSelectorT<Adapter>* selector, Node* node,
 
 // Shared routine for multiple binary operations.
 template <typename Adapter, typename Matcher>
-void VisitBinop(InstructionSelectorT<Adapter>* selector, Node* node,
-                ArchOpcode opcode, ImmediateMode operand_mode) {
+void VisitBinop(InstructionSelectorT<Adapter>* selector,
+                typename Adapter::node_t node, ArchOpcode opcode,
+                ImmediateMode operand_mode) {
   FlagsContinuationT<Adapter> cont;
   VisitBinop<Adapter, Matcher>(selector, node, opcode, operand_mode, &cont);
 }
@@ -685,9 +734,10 @@ void InstructionSelectorT<Adapter>::VisitAbortCSADcheck(node_t node) {
 }
 
 template <typename Adapter>
-void EmitLoad(InstructionSelectorT<Adapter>* selector, Node* node,
-              InstructionCode opcode, ImmediateMode immediate_mode,
-              MachineRepresentation rep, Node* output = nullptr) {
+void EmitLoad(InstructionSelectorT<Adapter>* selector,
+              typename Adapter::node_t node, InstructionCode opcode,
+              ImmediateMode immediate_mode, MachineRepresentation rep,
+              typename Adapter::node_t output = typename Adapter::node_t{}) {
   Arm64OperandGeneratorT<Adapter> g(selector);
   Node* base = node->InputAt(0);
   Node* index = node->InputAt(1);
@@ -742,6 +792,79 @@ void EmitLoad(InstructionSelectorT<Adapter>* selector, Node* node,
   }
 
   selector->Emit(opcode, arraysize(outputs), outputs, input_count, inputs);
+}
+
+template <>
+void EmitLoad(InstructionSelectorT<TurboshaftAdapter>* selector,
+              typename TurboshaftAdapter::node_t node, InstructionCode opcode,
+              ImmediateMode immediate_mode, MachineRepresentation rep,
+              typename TurboshaftAdapter::node_t output) {
+  // TODO(mliedtke): How to handle index and offset vs. turbofan?
+  UNIMPLEMENTED();
+#if 0
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  Arm64OperandGeneratorT<TurboshaftAdapter> g(selector);
+  const LoadOp& load = selector->Get(node).Cast<LoadOp>();
+  OpIndex base = load.base();
+  OptionalOpIndex index = load.index();
+  InstructionOperand inputs[3];
+  size_t input_count = 0;
+  InstructionOperand outputs[1];
+
+  // If output is valid, use that as the output register. This
+  // is used when we merge a conversion into the load.
+  outputs[0] = g.DefineAsRegister(output.valid() ? output : node);
+
+  ExternalReference reference;
+  if (selector->MatchExternalConstant(base, &reference) &&
+      index.valid() && selector->is_constant(index.value())) {
+    auto constant_index = selector->constant_view(index.value());
+    if (g.IsIntegerConstant(constant_index) &&
+        selector->CanAddressRelativeToRootsRegister(reference)) {
+      ptrdiff_t const delta =
+          g.GetIntegerConstantValue(constant_index) +
+          MacroAssemblerBase::RootRegisterOffsetForExternalReference(
+              selector->isolate(), reference);
+      input_count = 1;
+      // Check that the delta is a 32-bit integer due to the limitations of
+      // immediate operands.
+      if (is_int32(delta)) {
+        inputs[0] = g.UseImmediate(static_cast<int32_t>(delta));
+        opcode |= AddressingModeField::encode(kMode_Root);
+        selector->Emit(opcode, arraysize(outputs), outputs, input_count,
+                       inputs);
+        return;
+      }
+    }
+  }
+
+  if (base.valid() &&
+      selector->Get(base).Is<turboshaft::LoadRootRegisterOp>()) {
+    input_count = 1;
+    inputs[0] = g.UseImmediate(index);
+    opcode |= AddressingModeField::encode(kMode_Root);
+    selector->Emit(opcode, arraysize(outputs), outputs, input_count, inputs);
+    return;
+  }
+
+  inputs[0] = g.UseRegister(base);
+
+  if (g.CanBeImmediate(index, immediate_mode)) {
+    input_count = 2;
+    inputs[1] = g.UseImmediate(index);
+    opcode |= AddressingModeField::encode(kMode_MRI);
+  } else if (TryMatchLoadStoreShift(&g, selector, rep, node, index, &inputs[1],
+                                    &inputs[2])) {
+    input_count = 3;
+    opcode |= AddressingModeField::encode(kMode_Operand2_R_LSL_I);
+  } else {
+    input_count = 2;
+    inputs[1] = g.UseRegister(index);
+    opcode |= AddressingModeField::encode(kMode_MRR);
+  }
+
+  selector->Emit(opcode, arraysize(outputs), outputs, input_count, inputs);
+#endif
 }
 
 namespace {
@@ -903,12 +1026,10 @@ void InstructionSelectorT<TurbofanAdapter>::VisitLoadTransform(Node* node) {
 
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
-  if constexpr (Adapter::IsTurboshaft) {
-    UNIMPLEMENTED();
-  } else {
     InstructionCode opcode = kArchNop;
     ImmediateMode immediate_mode = kNoImmediate;
-    LoadRepresentation load_rep = LoadRepresentationOf(node->op());
+    auto load = this->load_view(node);
+    LoadRepresentation load_rep = load.loaded_rep();
     MachineRepresentation rep = load_rep.representation();
     switch (rep) {
       case MachineRepresentation::kFloat32:
@@ -978,14 +1099,16 @@ void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
     case MachineRepresentation::kNone:
       UNREACHABLE();
     }
-  if (node->opcode() == IrOpcode::kProtectedLoad) {
-    opcode |= AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
-  } else if (node->opcode() == IrOpcode::kLoadTrapOnNull) {
-    opcode |= AccessModeField::encode(kMemoryAccessProtectedNullDereference);
-  }
-
+    bool traps_on_null;
+    if (load.is_protected(&traps_on_null)) {
+      if (traps_on_null) {
+        opcode |=
+            AccessModeField::encode(kMemoryAccessProtectedNullDereference);
+      } else {
+        opcode |= AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
+      }
+    }
   EmitLoad(this, node, opcode, immediate_mode, rep);
-  }
 }
 
 template <typename Adapter>
@@ -2047,46 +2170,56 @@ namespace {
 
 template <typename Adapter>
 void EmitInt32MulWithOverflow(InstructionSelectorT<Adapter>* selector,
-                              Node* node, FlagsContinuationT<Adapter>* cont) {
-  Arm64OperandGeneratorT<Adapter> g(selector);
-  Int32BinopMatcher m(node);
-  InstructionOperand result = g.DefineAsRegister(node);
-  InstructionOperand left = g.UseRegister(m.left().node());
-
-  if (m.right().HasResolvedValue() &&
-      base::bits::IsPowerOfTwo(m.right().ResolvedValue())) {
-    // Sign extend the bottom 32 bits and shift left.
-    int32_t shift = base::bits::WhichPowerOfTwo(m.right().ResolvedValue());
-    selector->Emit(kArm64Sbfiz, result, left, g.TempImmediate(shift),
-                   g.TempImmediate(32));
+                              typename Adapter::node_t node,
+                              FlagsContinuationT<Adapter>* cont) {
+  if constexpr (Adapter::IsTurboshaft) {
+    UNIMPLEMENTED();
   } else {
-    InstructionOperand right = g.UseRegister(m.right().node());
-    selector->Emit(kArm64Smull, result, left, right);
-  }
+    Arm64OperandGeneratorT<Adapter> g(selector);
+    Int32BinopMatcher m(node);
+    InstructionOperand result = g.DefineAsRegister(node);
+    InstructionOperand left = g.UseRegister(m.left().node());
 
-  InstructionCode opcode =
-      kArm64Cmp | AddressingModeField::encode(kMode_Operand2_R_SXTW);
-  selector->EmitWithContinuation(opcode, result, result, cont);
+    if (m.right().HasResolvedValue() &&
+        base::bits::IsPowerOfTwo(m.right().ResolvedValue())) {
+      // Sign extend the bottom 32 bits and shift left.
+      int32_t shift = base::bits::WhichPowerOfTwo(m.right().ResolvedValue());
+      selector->Emit(kArm64Sbfiz, result, left, g.TempImmediate(shift),
+                     g.TempImmediate(32));
+    } else {
+      InstructionOperand right = g.UseRegister(m.right().node());
+      selector->Emit(kArm64Smull, result, left, right);
+    }
+
+    InstructionCode opcode =
+        kArm64Cmp | AddressingModeField::encode(kMode_Operand2_R_SXTW);
+    selector->EmitWithContinuation(opcode, result, result, cont);
+  }
 }
 
 template <typename Adapter>
 void EmitInt64MulWithOverflow(InstructionSelectorT<Adapter>* selector,
-                              Node* node, FlagsContinuationT<Adapter>* cont) {
-  Arm64OperandGeneratorT<Adapter> g(selector);
-  Int64BinopMatcher m(node);
-  InstructionOperand result = g.DefineAsRegister(node);
-  InstructionOperand left = g.UseRegister(m.left().node());
-  InstructionOperand high = g.TempRegister();
+                              typename Adapter::node_t node,
+                              FlagsContinuationT<Adapter>* cont) {
+  if constexpr (Adapter::IsTurboshaft) {
+    UNIMPLEMENTED();
+  } else {
+    Arm64OperandGeneratorT<Adapter> g(selector);
+    Int64BinopMatcher m(node);
+    InstructionOperand result = g.DefineAsRegister(node);
+    InstructionOperand left = g.UseRegister(m.left().node());
+    InstructionOperand high = g.TempRegister();
 
-  InstructionOperand right = g.UseRegister(m.right().node());
-  selector->Emit(kArm64Mul, result, left, right);
-  selector->Emit(kArm64Smulh, high, left, right);
+    InstructionOperand right = g.UseRegister(m.right().node());
+    selector->Emit(kArm64Mul, result, left, right);
+    selector->Emit(kArm64Smulh, high, left, right);
 
-  // Test whether {high} is a sign-extension of {result}.
-  InstructionCode opcode =
-      kArm64Cmp | AddressingModeField::encode(kMode_Operand2_R_ASR_I);
-  selector->EmitWithContinuation(opcode, high, result, g.TempImmediate(63),
-                                 cont);
+    // Test whether {high} is a sign-extension of {result}.
+    InstructionCode opcode =
+        kArm64Cmp | AddressingModeField::encode(kMode_Operand2_R_ASR_I);
+    selector->EmitWithContinuation(opcode, high, result, g.TempImmediate(63),
+                                   cont);
+  }
 }
 
 }  // namespace
@@ -2272,6 +2405,19 @@ void VisitExtAddPairwise(InstructionSelectorT<TurbofanAdapter>* selector,
   VisitRR(selector, code, node);
 }
 }  // namespace
+
+template <>
+Node* InstructionSelectorT<TurbofanAdapter>::FindProjection(
+    Node* node, size_t projection_index) {
+  return NodeProperties::FindProjection(node, projection_index);
+}
+
+template <>
+TurboshaftAdapter::node_t
+InstructionSelectorT<TurboshaftAdapter>::FindProjection(
+    node_t node, size_t projection_index) {
+  UNIMPLEMENTED();
+}
 
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitI32x4ExtAddPairwiseI16x8S(
@@ -2710,9 +2856,7 @@ template <typename Adapter>
 void InstructionSelectorT<Adapter>::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     node_t node) {
-  if constexpr (Adapter::IsTurboshaft) {
-    UNIMPLEMENTED();
-  } else {
+  {
     Arm64OperandGeneratorT<Adapter> g(this);
 
     // `arguments` includes alignment "holes". This means that slots bigger than
@@ -2739,7 +2883,7 @@ void InstructionSelectorT<Adapter>::EmitPrepareArguments(
       PushParameter input0 = (*arguments)[slot];
       // Skip holes in the param array. These represent both extra slots for
       // multi-slot values and padding slots for alignment.
-      if (input0.node == nullptr) {
+      if (!this->valid(input0.node)) {
         slot--;
         continue;
       }
@@ -2747,7 +2891,7 @@ void InstructionSelectorT<Adapter>::EmitPrepareArguments(
           slot > 0 ? (*arguments)[slot - 1] : PushParameter();
       // Emit a poke-pair if consecutive parameters have the same type.
       // TODO(arm): Support consecutive Simd128 parameters.
-      if (input1.node != nullptr &&
+      if (this->valid(input1.node) &&
           input0.location.GetType() == input1.location.GetType()) {
         Emit(kArm64PokePair, g.NoOutput(), g.UseRegister(input0.node),
              g.UseRegister(input1.node), g.TempImmediate(slot));
@@ -2970,9 +3114,10 @@ struct CbzOrTbzMatchTrait<64> {
 // Try to emit TBZ, TBNZ, CBZ or CBNZ for certain comparisons of {node}
 // against {value}, depending on the condition.
 template <typename Adapter, int N>
-bool TryEmitCbzOrTbz(InstructionSelectorT<Adapter>* selector, Node* node,
+bool TryEmitCbzOrTbz(InstructionSelectorT<Adapter>* selector,
+                     typename Adapter::node_t node,
                      typename CbzOrTbzMatchTrait<N>::IntegralType value,
-                     Node* user, FlagsCondition cond,
+                     typename Adapter::node_t user, FlagsCondition cond,
                      FlagsContinuationT<Adapter>* cont) {
   // Only handle branches and deoptimisations.
   if (!cont->IsBranch() && !cont->IsDeoptimize()) return false;
@@ -2997,7 +3142,7 @@ bool TryEmitCbzOrTbz(InstructionSelectorT<Adapter>* selector, Node* node,
           // essentially check the sign bit of a 64-bit floating point value.
           InstructionOperand temp = g.TempRegister();
           selector->Emit(kArm64U64MoveFloat64, temp,
-                         g.UseRegister(node->InputAt(0)));
+                         g.UseRegister(selector->input_at(node, 0)));
           selector->EmitWithContinuation(kArm64TestAndBranch, temp,
                                          g.TempImmediate(kDSignBit), cont);
           return true;
@@ -3047,13 +3192,14 @@ bool TryEmitCbzOrTbz(InstructionSelectorT<Adapter>* selector, Node* node,
 
 // Shared routine for multiple word compare operations.
 template <typename Adapter>
-void VisitWordCompare(InstructionSelectorT<Adapter>* selector, Node* node,
-                      InstructionCode opcode, FlagsContinuationT<Adapter>* cont,
+void VisitWordCompare(InstructionSelectorT<Adapter>* selector,
+                      typename Adapter::node_t node, InstructionCode opcode,
+                      FlagsContinuationT<Adapter>* cont,
                       ImmediateMode immediate_mode) {
   Arm64OperandGeneratorT<Adapter> g(selector);
-
-  Node* left = node->InputAt(0);
-  Node* right = node->InputAt(1);
+  DCHECK_EQ(selector->value_input_count(node), 2);
+  auto left = selector->input_at(node, 0);
+  auto right = selector->input_at(node, 1);
 
   // If one of the two inputs is an immediate, make sure it's on the right.
   if (!g.CanBeImmediate(right, immediate_mode) &&
@@ -3062,11 +3208,14 @@ void VisitWordCompare(InstructionSelectorT<Adapter>* selector, Node* node,
     std::swap(left, right);
   }
 
-  if (opcode == kArm64Cmp) {
-    Int64Matcher m(right);
-    if (m.HasResolvedValue()) {
-      if (TryEmitCbzOrTbz<Adapter, 64>(selector, left, m.ResolvedValue(), node,
-                                       cont->condition(), cont)) {
+  if (opcode == kArm64Cmp && selector->is_constant(right)) {
+    auto constant = selector->constant_view(right);
+    if (g.IsIntegerConstant(constant)) {
+      if constexpr (Adapter::IsTurboshaft) {
+        UNIMPLEMENTED();
+      } else if (TryEmitCbzOrTbz<Adapter, 64>(
+                     selector, left, g.GetIntegerConstantValue(constant), node,
+                     cont->condition(), cont)) {
         return;
       }
     }
@@ -3201,6 +3350,49 @@ struct TestAndBranchMatcher {
       matches_ = false;
     }
   }
+};
+
+struct TestAndBranchMatcherTurboshaft {
+  TestAndBranchMatcherTurboshaft(const turboshaft::Graph& graph,
+                                 const turboshaft::WordBinopOp& binop)
+      : graph_(graph), binop_(binop) {
+    Initialize();
+  }
+
+  bool Matches() const { return matches_; }
+
+  unsigned bit() const {
+    DCHECK(Matches());
+    return bit_;
+  }
+
+ private:
+  void Initialize() {
+    using namespace turboshaft;  // NOLINT(build/namespaces)
+    if (binop_.kind != WordBinopOp::Kind::kBitwiseAnd) return;
+    // TODO(mliedtke): Use a constant view instead?
+    const ConstantOp* constant =
+        graph_.Get(binop_.right()).TryCast<ConstantOp>();
+    if (constant == nullptr) return;
+    uint64_t value;
+    if (binop_.rep == WordRepresentation::Word32()) {
+      // It is safe to zero-extend here as we only care about the ctz for non
+      // zero values.
+      value = constant->word32();
+    } else if (binop_.rep == WordRepresentation::Word64()) {
+      value = constant->word64();
+    } else
+      return;
+    if (!base::bits::IsPowerOfTwo(value)) return;
+    // All preconditions for TBZ/TBNZ matched.
+    matches_ = true;
+    bit_ = base::bits::CountTrailingZeros(value);
+  }
+
+  const turboshaft::Graph& graph_;
+  const turboshaft::WordBinopOp& binop_;
+  bool matches_ = false;
+  unsigned bit_ = 0;
 };
 
 // Shared routine for multiple float32 compare operations.
@@ -3494,13 +3686,11 @@ void VisitAtomicBinop(InstructionSelectorT<Adapter>* selector, Node* node,
 
 }  // namespace
 
-template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitWordCompareZero(
-    node_t user, node_t value, FlagsContinuation* cont) {
-  if constexpr (Adapter::IsTurboshaft) {
-    UNIMPLEMENTED();
-  } else {
-    Arm64OperandGeneratorT<Adapter> g(this);
+template <>
+void InstructionSelectorT<TurbofanAdapter>::VisitWordCompareZero(
+    Node* user, Node* value, FlagsContinuation* cont) {
+  {
+    Arm64OperandGeneratorT<TurbofanAdapter> g(this);
     // Try to combine with comparisons against 0 by simply inverting the branch.
     while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
       Int32BinopMatcher m(value);
@@ -3524,9 +3714,10 @@ void InstructionSelectorT<Adapter>::VisitWordCompareZero(
           if (left->opcode() == IrOpcode::kWord64And) {
             // Attempt to merge the Word64Equal(Word64And(x, y), 0) comparison
             // into a tbz/tbnz instruction.
-            TestAndBranchMatcher<Adapter, Uint64BinopMatcher> tbm(left, cont);
+            TestAndBranchMatcher<TurbofanAdapter, Uint64BinopMatcher> tbm(left,
+                                                                          cont);
             if (tbm.Matches()) {
-              Arm64OperandGeneratorT<Adapter> gen(this);
+              Arm64OperandGeneratorT<TurbofanAdapter> gen(this);
               cont->OverwriteAndNegateIfEqual(kEqual);
               this->EmitWithContinuation(kArm64TestAndBranch,
                                          gen.UseRegister(tbm.input()),
@@ -3538,9 +3729,10 @@ void InstructionSelectorT<Adapter>::VisitWordCompareZero(
         break;
       }
       case IrOpcode::kWord32And: {
-        TestAndBranchMatcher<Adapter, Uint32BinopMatcher> tbm(value, cont);
+        TestAndBranchMatcher<TurbofanAdapter, Uint32BinopMatcher> tbm(value,
+                                                                      cont);
         if (tbm.Matches()) {
-          Arm64OperandGeneratorT<Adapter> gen(this);
+          Arm64OperandGeneratorT<TurbofanAdapter> gen(this);
           this->EmitWithContinuation(kArm64TestAndBranch32,
                                      gen.UseRegister(tbm.input()),
                                      gen.TempImmediate(tbm.bit()), cont);
@@ -3549,9 +3741,10 @@ void InstructionSelectorT<Adapter>::VisitWordCompareZero(
         break;
       }
       case IrOpcode::kWord64And: {
-        TestAndBranchMatcher<Adapter, Uint64BinopMatcher> tbm(value, cont);
+        TestAndBranchMatcher<TurbofanAdapter, Uint64BinopMatcher> tbm(value,
+                                                                      cont);
         if (tbm.Matches()) {
-          Arm64OperandGeneratorT<Adapter> gen(this);
+          Arm64OperandGeneratorT<TurbofanAdapter> gen(this);
           this->EmitWithContinuation(kArm64TestAndBranch,
                                      gen.UseRegister(tbm.input()),
                                      gen.TempImmediate(tbm.bit()), cont);
@@ -3638,11 +3831,11 @@ void InstructionSelectorT<Adapter>::VisitWordCompareZero(
               switch (node->opcode()) {
                 case IrOpcode::kInt32AddWithOverflow:
                   cont->OverwriteAndNegateIfEqual(kOverflow);
-                  return VisitBinop<Adapter, Int32BinopMatcher>(
+                  return VisitBinop<TurbofanAdapter, Int32BinopMatcher>(
                       this, node, kArm64Add32, kArithmeticImm, cont);
                 case IrOpcode::kInt32SubWithOverflow:
                   cont->OverwriteAndNegateIfEqual(kOverflow);
-                  return VisitBinop<Adapter, Int32BinopMatcher>(
+                  return VisitBinop<TurbofanAdapter, Int32BinopMatcher>(
                       this, node, kArm64Sub32, kArithmeticImm, cont);
                 case IrOpcode::kInt32MulWithOverflow:
                   // ARM64 doesn't set the overflow flag for multiplication, so
@@ -3654,11 +3847,11 @@ void InstructionSelectorT<Adapter>::VisitWordCompareZero(
                   return EmitInt32MulWithOverflow(this, node, cont);
                 case IrOpcode::kInt64AddWithOverflow:
                   cont->OverwriteAndNegateIfEqual(kOverflow);
-                  return VisitBinop<Adapter, Int64BinopMatcher>(
+                  return VisitBinop<TurbofanAdapter, Int64BinopMatcher>(
                       this, node, kArm64Add, kArithmeticImm, cont);
                 case IrOpcode::kInt64SubWithOverflow:
                   cont->OverwriteAndNegateIfEqual(kOverflow);
-                  return VisitBinop<Adapter, Int64BinopMatcher>(
+                  return VisitBinop<TurbofanAdapter, Int64BinopMatcher>(
                       this, node, kArm64Sub, kArithmeticImm, cont);
                 case IrOpcode::kInt64MulWithOverflow:
                   // ARM64 doesn't set the overflow flag for multiplication, so
@@ -3703,6 +3896,221 @@ void InstructionSelectorT<Adapter>::VisitWordCompareZero(
       VisitCompare(this, cont->Encode(kArm64Tst32), g.UseRegister(value),
                    g.UseRegister(value), cont);
     }
+  }
+}
+
+template <>
+void InstructionSelectorT<TurboshaftAdapter>::VisitWordCompareZero(
+    node_t user, node_t value, FlagsContinuation* cont) {
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  Arm64OperandGeneratorT<TurboshaftAdapter> g(this);
+  // Try to combine with comparisons against 0 by simply inverting the branch.
+  const EqualOp* equal = this->TryCast<EqualOp>(value);
+  while (equal != nullptr && CanCover(user, value)) {
+    const ConstantOp* right_constant =
+        this->TryCast<ConstantOp>(equal->right());
+    if (right_constant == nullptr) break;
+    if (right_constant->kind != ConstantOp::Kind::kWord32) break;
+    if (right_constant->word32() != 0) break;
+
+    user = value;
+    value = equal->left();
+    cont->Negate();
+    equal = this->TryCast<EqualOp>(value);
+  }
+
+  // Try to match bit checks to create TBZ/TBNZ instructions.
+  // Unlike the switch below, CanCover check is not needed here.
+  // If there are several uses of the given operation, we will generate a TBZ
+  // instruction for each. This is useful even if there are other uses of the
+  // arithmetic result, because it moves dependencies further back.
+  const Operation& value_op = this->Get(value);
+
+  if (cont->IsBranch()) {
+    if (const EqualOp* equal = value_op.TryCast<EqualOp>()) {
+      if (equal->rep == RegisterRepresentation::Word64()) {
+        if (this->MatchIntegralZero(equal->right())) {
+          const WordBinopOp* left_binop =
+              this->Get(equal->left()).TryCast<WordBinopOp>();
+          if (left_binop) {
+            TestAndBranchMatcherTurboshaft matcher(*turboshaft_graph(),
+                                                   *left_binop);
+            if (matcher.Matches()) {
+              // If the mask has only one bit set, we can use tbz/tbnz.
+              DCHECK((cont->condition() == kEqual) ||
+                     (cont->condition() == kNotEqual));
+              Arm64OperandGeneratorT<TurboshaftAdapter> gen(this);
+              cont->OverwriteAndNegateIfEqual(kEqual);
+              this->EmitWithContinuation(
+                  kArm64TestAndBranch, gen.UseRegister(left_binop->left()),
+                  gen.TempImmediate(matcher.bit()), cont);
+              return;
+            }
+          }
+        }
+      }
+    }
+
+    if (const WordBinopOp* value_binop = value_op.TryCast<WordBinopOp>()) {
+      TestAndBranchMatcherTurboshaft matcher(*turboshaft_graph(), *value_binop);
+      if (matcher.Matches()) {
+        // If the mask has only one bit set, we can use tbz/tbnz.
+        DCHECK((cont->condition() == kEqual) ||
+               (cont->condition() == kNotEqual));
+        InstructionCode opcode =
+            value_binop->rep == RegisterRepresentation::Word32()
+                ? kArm64TestAndBranch32
+                : kArm64TestAndBranch;
+        Arm64OperandGeneratorT<TurboshaftAdapter> gen(this);
+        this->EmitWithContinuation(opcode, gen.UseRegister(value_binop->left()),
+                                   gen.TempImmediate(matcher.bit()), cont);
+        return;
+      }
+    }
+  }
+
+  if (CanCover(user, value)) {
+    if (const EqualOp* equal = value_op.TryCast<EqualOp>()) {
+      switch (equal->rep.value()) {
+        case RegisterRepresentation::Word32():
+          cont->OverwriteAndNegateIfEqual(kEqual);
+          return VisitWord32Compare(this, value, cont);
+
+        case RegisterRepresentation::Word64(): {
+          cont->OverwriteAndNegateIfEqual(kEqual);
+
+          const Operation& left_op = this->Get(equal->left());
+          if (MatchIntegralZero(equal->right()) &&
+              left_op.Is<Opmask::kWord64BitwiseAnd>() &&
+              CanCover(value, equal->left())) {
+            return VisitWordCompare(this, equal->left(), kArm64Tst, cont,
+                                    kLogical64Imm);
+          }
+          return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
+        }
+
+        case RegisterRepresentation::Float32():
+          cont->OverwriteAndNegateIfEqual(kEqual);
+          return VisitFloat32Compare(this, value, cont);
+
+        case RegisterRepresentation::Float64():
+          cont->OverwriteAndNegateIfEqual(kEqual);
+          return VisitFloat64Compare(this, value, cont);
+
+        default:
+          break;
+      }
+    } else if (const ComparisonOp* comparison =
+                   value_op.TryCast<ComparisonOp>()) {
+      switch (comparison->rep.value()) {
+        case RegisterRepresentation::Word32():
+          cont->OverwriteAndNegateIfEqual(
+              GetComparisonFlagCondition(*comparison));
+          return VisitWord32Compare(this, value, cont);
+
+        case RegisterRepresentation::Word64():
+          cont->OverwriteAndNegateIfEqual(
+              GetComparisonFlagCondition(*comparison));
+          return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
+
+        case RegisterRepresentation::Float32():
+          if (comparison->kind == ComparisonOp::Kind::kSignedLessThan) {
+            cont->OverwriteAndNegateIfEqual(kFloatLessThan);
+            return VisitFloat32Compare(this, value, cont);
+          } else {
+            CHECK_EQ(comparison->kind,
+                     ComparisonOp::Kind::kSignedLessThanOrEqual);
+            cont->OverwriteAndNegateIfEqual(kFloatLessThanOrEqual);
+            return VisitFloat32Compare(this, value, cont);
+          }
+
+        case RegisterRepresentation::Float64():
+          if (comparison->kind == ComparisonOp::Kind::kSignedLessThan) {
+            cont->OverwriteAndNegateIfEqual(kFloatLessThan);
+            return VisitFloat64Compare(this, value, cont);
+          } else {
+            CHECK_EQ(comparison->kind,
+                     ComparisonOp::Kind::kSignedLessThanOrEqual);
+            cont->OverwriteAndNegateIfEqual(kFloatLessThanOrEqual);
+            return VisitFloat64Compare(this, value, cont);
+          }
+
+        default:
+          break;
+      }
+    } else if (const ProjectionOp* projection =
+                   value_op.TryCast<ProjectionOp>()) {
+      // Check if this is the overflow output projection of an
+      // <Operation>WithOverflow node.
+      if (projection->index == 1u) {
+        // We cannot combine the <Operation>WithOverflow with this branch
+        // unless the 0th projection (the use of the actual value of the
+        // <Operation> is either nullptr, which means there's no use of the
+        // actual value, or was already defined, which means it is scheduled
+        // *AFTER* this branch).
+        OpIndex node = projection->input();
+        OpIndex result = FindProjection(node, 0);
+        if (!result.valid() || IsDefined(result)) {
+          if (const OverflowCheckedBinopOp* binop =
+                  this->TryCast<OverflowCheckedBinopOp>(node)) {
+            const bool is64 = binop->rep == WordRepresentation::Word64();
+            switch (binop->kind) {
+              case OverflowCheckedBinopOp::Kind::kSignedAdd:
+                cont->OverwriteAndNegateIfEqual(kOverflow);
+                UNIMPLEMENTED();
+                // return VisitBinop(this, node, is64 ? kArm64Add : kArm64Add32,
+                // kArithmeticImm, cont);
+              case OverflowCheckedBinopOp::Kind::kSignedSub:
+                cont->OverwriteAndNegateIfEqual(kOverflow);
+                UNIMPLEMENTED();
+                // return VisitBinop(this, node, is64 ? kArm64Sub : kArm64Sub32,
+                // kArithmeticImm, cont);
+              case OverflowCheckedBinopOp::Kind::kSignedMul:
+                if (is64) {
+                  // ARM64 doesn't set the overflow flag for multiplication, so
+                  // we need to test on kNotEqual. Here is the code sequence
+                  // used:
+                  //   mul result, left, right
+                  //   smulh high, left, right
+                  //   cmp high, result, asr 63
+                  cont->OverwriteAndNegateIfEqual(kNotEqual);
+                  return EmitInt64MulWithOverflow(this, node, cont);
+                } else {
+                  // ARM64 doesn't set the overflow flag for multiplication, so
+                  // we need to test on kNotEqual. Here is the code sequence
+                  // used:
+                  //   smull result, left, right
+                  //   cmp result.X(), Operand(result, SXTW)
+                  cont->OverwriteAndNegateIfEqual(kNotEqual);
+                  return EmitInt32MulWithOverflow(this, node, cont);
+                }
+            }
+          }
+        }
+      }
+    } else if (value_op.Is<Opmask::kWord32Add>()) {
+      return VisitWordCompare(this, value, kArm64Cmn32, cont, kArithmeticImm);
+    } else if (value_op.Is<Opmask::kWord32Sub>()) {
+      return VisitWord32Compare(this, value, cont);
+    } else if (value_op.Is<Opmask::kWord32BitwiseAnd>()) {
+      return VisitWordCompare(this, value, kArm64Tst32, cont, kLogical32Imm);
+    } else if (value_op.Is<Opmask::kWord64BitwiseAnd>()) {
+      return VisitWordCompare(this, value, kArm64Tst, cont, kLogical64Imm);
+    } else if (value_op.Is<StackPointerGreaterThanOp>()) {
+      cont->OverwriteAndNegateIfEqual(kStackPointerGreaterThanCondition);
+      return VisitStackPointerGreaterThan(value, cont);
+    }
+  }
+
+  // Branch could not be combined with a compare, compare against 0 and
+  // branch.
+  if (cont->IsBranch()) {
+    Emit(cont->Encode(kArm64CompareAndBranch32), g.NoOutput(),
+         g.UseRegister(value), g.Label(cont->true_block()),
+         g.Label(cont->false_block()));
+  } else {
+    VisitCompare(this, cont->Encode(kArm64Tst32), g.UseRegister(value),
+                 g.UseRegister(value), cont);
   }
 }
 
@@ -5538,19 +5946,6 @@ template <typename Adapter>
 void InstructionSelectorT<Adapter>::AddOutputToSelectContinuation(
     OperandGenerator* g, int first_input_index, node_t node) {
   continuation_outputs_.push_back(g->DefineAsRegister(node));
-}
-
-template <>
-Node* InstructionSelectorT<TurbofanAdapter>::FindProjection(
-    Node* node, size_t projection_index) {
-  return NodeProperties::FindProjection(node, projection_index);
-}
-
-template <>
-TurboshaftAdapter::node_t
-InstructionSelectorT<TurboshaftAdapter>::FindProjection(
-    node_t node, size_t projection_index) {
-  UNIMPLEMENTED();
 }
 
 // static
