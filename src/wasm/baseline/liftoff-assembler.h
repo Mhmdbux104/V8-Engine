@@ -1488,6 +1488,8 @@ class LiftoffAssembler : public MacroAssembler {
   inline void emit_f64x2_qfms(LiftoffRegister dst, LiftoffRegister src1,
                               LiftoffRegister src2, LiftoffRegister src3);
 
+  inline void set_trap_on_oob_mem64(Register index, Register max_mem_size);
+
   inline void StackCheck(Label* ool_code);
 
   inline void AssertUnreachable(AbortReason reason);

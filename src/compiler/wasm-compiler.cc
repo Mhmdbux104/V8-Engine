@@ -3584,6 +3584,8 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
     EnforceBoundsCheck enforce_check) {
   DCHECK_LE(1, access_size);
 
+  wasm::BoundsCheckStrategy bounds_checks = memory->bounds_checks;
+
   // The function body decoder already validated that the access is not
   // statically OOB.
   DCHECK(base::IsInBounds<uintptr_t>(offset, access_size,
@@ -3595,8 +3597,8 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
   } else if (kSystemPointerSize == kInt32Size) {
     // In memory64 mode on 32-bit systems, the upper 32 bits need to be zero to
     // succeed the bounds check.
-    DCHECK_NE(wasm::kTrapHandler, memory->bounds_checks);
-    if (memory->bounds_checks == wasm::kExplicitBoundsChecks) {
+    DCHECK_NE(wasm::kTrapHandler, bounds_checks);
+    if (bounds_checks == wasm::kExplicitBoundsChecks) {
       Node* high_word = gasm_->TruncateInt64ToInt32(
           gasm_->Word64Shr(index, Int32Constant(32)));
       TrapIfTrue(wasm::kTrapMemOutOfBounds, high_word, position);
@@ -3607,8 +3609,11 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
 
   // If no bounds checks should be performed (for testing), just return the
   // converted index and assume it to be in-bounds.
-  if (memory->bounds_checks == wasm::kNoBoundsChecks)
+  if (bounds_checks == wasm::kNoBoundsChecks)
     return {index, BoundsCheckResult::kInBounds};
+
+  // We already checked that offset is below the max memory size.
+  DCHECK_LT(offset, memory->max_memory_size);
 
   // The accessed memory is [index + offset, index + end_offset].
   // Check that the last read byte (at {index + end_offset}) is in bounds.
@@ -3629,8 +3634,13 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
     return {index, BoundsCheckResult::kInBounds};
   }
 
-  if (memory->bounds_checks == wasm::kTrapHandler &&
+  if (bounds_checks == wasm::kTrapHandler &&
       enforce_check == EnforceBoundsCheck::kCanOmitBoundsCheck) {
+    if (memory->is_memory64) {
+      Node* max_index = mcgraph_->UintPtrConstant(memory->max_memory_size);
+      Node* cond = gasm_->UintLessThan(index, max_index);
+      TrapIfFalse(wasm::kTrapMemOutOfBounds, cond, position);
+    }
     return {index, BoundsCheckResult::kTrapHandler};
   }
 

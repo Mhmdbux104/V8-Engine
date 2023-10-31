@@ -4169,6 +4169,12 @@ void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
   F64x2Qfms(dst.fp(), src1.fp(), src2.fp(), src3.fp(), kScratchDoubleReg);
 }
 
+void LiftoffAssembler::set_trap_on_oob_mem64(Register index,
+                                             Register max_memory_size) {
+  cmpq(index, max_memory_size);
+  cmovq(above_equal, index, max_memory_size);
+}
+
 void LiftoffAssembler::StackCheck(Label* ool_code) {
   cmpq(rsp, StackLimitAsOperand(StackLimitKind::kInterruptStackLimit));
   j(below_equal, ool_code);
