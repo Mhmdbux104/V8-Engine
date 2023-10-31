@@ -334,7 +334,7 @@ void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
 OptimizationDecision TieringManager::ShouldOptimize(
     Tagged<FeedbackVector> feedback_vector, CodeKind current_code_kind) {
   Tagged<SharedFunctionInfo> shared = feedback_vector->shared_function_info();
-  if (TiersUpToMaglev(current_code_kind) &&
+  if (!shared->turbofan_compiled() && TiersUpToMaglev(current_code_kind) &&
       shared->PassesFilter(v8_flags.maglev_filter) &&
       !shared->maglev_compilation_failed()) {
     return OptimizationDecision::Maglev();

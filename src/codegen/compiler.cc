@@ -1062,6 +1062,7 @@ class OptimizedCodeCache : public AllStatic {
 bool PrepareJobWithHandleScope(OptimizedCompilationJob* job, Isolate* isolate,
                                OptimizedCompilationInfo* compilation_info,
                                ConcurrencyMode mode) {
+  compilation_info->shared_info()->set_turbofan_compiled(true);
   CompilationHandleScope compilation(isolate, compilation_info);
   CompilerTracer::TracePrepareJob(isolate, compilation_info, mode);
   compilation_info->ReopenAndCanonicalizeHandlesInNewScope(isolate);
