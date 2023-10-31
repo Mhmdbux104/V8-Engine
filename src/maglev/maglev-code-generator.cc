@@ -1670,7 +1670,7 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
   int lazy_deopt_count = static_cast<int>(code_gen_state_.lazy_deopts().size());
   int deopt_count = lazy_deopt_count + eager_deopt_count;
   if (deopt_count == 0 && !graph_->is_osr()) {
-    return DeoptimizationData::Empty(local_isolate);
+    return local_isolate->factory()->empty_deoptimization_data();
   }
   Handle<DeoptimizationData> data =
       DeoptimizationData::New(local_isolate, deopt_count, AllocationType::kOld);

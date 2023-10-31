@@ -254,6 +254,8 @@ template <>
 struct ref_traits<WeakArrayList> : public ref_traits<HeapObject> {};
 template <>
 struct ref_traits<RegisteredSymbolTable> : public ref_traits<HeapObject> {};
+template <>
+struct ref_traits<DeoptimizationData> : public ref_traits<HeapObject> {};
 #if V8_ENABLE_WEBASSEMBLY
 template <>
 struct ref_traits<WasmNull> : public ref_traits<HeapObject> {};

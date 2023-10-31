@@ -846,20 +846,6 @@ static_assert(sizeof(unsigned) == sizeof(uint32_t),
 #define EXPORT_DECL_STATIC_VERIFIER(Name)
 #endif
 
-#define DEFINE_DEOPT_ELEMENT_ACCESSORS(name, type) \
-  type DeoptimizationData::name() const {          \
-    return type::cast(get(k##name##Index));        \
-  }                                                \
-  void DeoptimizationData::Set##name(type value) { set(k##name##Index, value); }
-
-#define DEFINE_DEOPT_ENTRY_ACCESSORS(name, type)                \
-  type DeoptimizationData::name(int i) const {                  \
-    return type::cast(get(IndexForEntry(i) + k##name##Offset)); \
-  }                                                             \
-  void DeoptimizationData::Set##name(int i, type value) {       \
-    set(IndexForEntry(i) + k##name##Offset, value);             \
-  }
-
 #define TQ_OBJECT_CONSTRUCTORS(Type)                             \
   OBJECT_CONSTRUCTORS(Type, TorqueGenerated##Type<Type, Super>); \
   friend class TorqueGenerated##Type<Type, Super>;

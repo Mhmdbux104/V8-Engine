@@ -1,0 +1,20 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+@cppObjectDefinition
+extern class DeoptimizationData extends HeapObject {
+  const capacity: Smi;
+  frame_translation: ByteArray;
+  inlined_function_count: Smi;
+  literal_array: WeakFixedArray;
+  osr_bytecode_offset: Smi;
+  osr_pc_offset: Smi;
+  optimization_id: Smi;
+  shared_function_info: SharedFunctionInfo;
+  inlining_positions: HeapObject;
+  deopt_exit_start: Smi;
+  eager_deopt_count: Smi;
+  lazy_deopt_count: Smi;
+  objects[capacity]: Object;
+}

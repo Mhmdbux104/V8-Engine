@@ -2843,9 +2843,7 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
 
   // Load the OSR entrypoint offset from the deoptimization data.
   __ SmiUntagField(
-      rbx,
-      FieldOperand(deopt_data, FixedArray::OffsetOfElementAt(
-                                   DeoptimizationData::kOsrPcOffsetIndex)));
+      rbx, FieldOperand(deopt_data, DeoptimizationData::kOsrPcOffsetOffset));
 
   __ LoadCodeInstructionStart(rax, rax);
 

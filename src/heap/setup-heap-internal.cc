@@ -657,6 +657,7 @@ bool Heap::CreateEarlyReadOnlyMapsAndObjects() {
     ALLOCATE_VARSIZE_MAP(REGISTERED_SYMBOL_TABLE_TYPE, registered_symbol_table)
 
     ALLOCATE_VARSIZE_MAP(ARRAY_LIST_TYPE, array_list)
+    ALLOCATE_VARSIZE_MAP(DEOPTIMIZATION_DATA_TYPE, deoptimization_data)
 
     ALLOCATE_MAP(ACCESSOR_INFO_TYPE, AccessorInfo::kSize, accessor_info)
 
@@ -954,6 +955,16 @@ bool Heap::CreateReadOnlyObjects() {
     ArrayList::unchecked_cast(obj)->set_length(0);
   }
   set_empty_array_list(ArrayList::unchecked_cast(obj));
+
+  {
+    AllocationResult alloc =
+        AllocateRaw(DeoptimizationData::SizeFor(0), AllocationType::kReadOnly);
+    if (!alloc.To(&obj)) return false;
+    obj->set_map_after_allocation(roots.deoptimization_data_map(),
+                                  SKIP_WRITE_BARRIER);
+    DeoptimizationData::unchecked_cast(obj)->set_capacity(0);
+  }
+  set_empty_deoptimization_data(DeoptimizationData::unchecked_cast(obj));
 
   {
     AllocationResult alloc = AllocateRaw(

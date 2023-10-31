@@ -38,6 +38,7 @@ namespace internal {
   APPLY(V, ArrayList, ARRAY_LIST)                                        \
   APPLY(V, ByteArray, BYTE_ARRAY)                                        \
   APPLY(V, ClosureFeedbackCellArray, CLOSURE_FEEDBACK_CELL_ARRAY)        \
+  APPLY(V, DeoptimizationData, DEOPTIMIZATION_DATA)                      \
   APPLY(V, FixedArray, FIXED_ARRAY)                                      \
   APPLY(V, FixedDoubleArray, FIXED_DOUBLE_ARRAY)                         \
   APPLY(V, ObjectBoilerplateDescription, OBJECT_BOILERPLATE_DESCRIPTION) \
@@ -117,7 +118,6 @@ namespace internal {
   V(Context)                                    \
   V(CoverageInfo)                               \
   V(DataHandler)                                \
-  V(DeoptimizationData)                         \
   V(DependentCode)                              \
   V(DescriptorArray)                            \
   V(EmbedderDataArray)                          \

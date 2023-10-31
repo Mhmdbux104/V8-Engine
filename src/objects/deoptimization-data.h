@@ -117,28 +117,50 @@ class DeoptimizationFrameTranslation::Iterator {
   int ops_since_previous_index_was_updated_ = 0;
 };
 
-// DeoptimizationData is a fixed array used to hold the deoptimization data for
-// optimized code.  It also contains information about functions that were
-// inlined.  If N different functions were inlined then the first N elements of
+class DeoptimizationDataShape final : public AllStatic {
+ public:
+  static constexpr int kElementSize = kTaggedSize;
+  using ElementT = Object;
+  static constexpr RootIndex kMapRootIndex = RootIndex::kFixedArrayMap;
+  static constexpr bool kLengthEqualsCapacity = true;
+
+#define FIELD_LIST(V)                                                   \
+  V(kCapacityOffset, kTaggedSize)                                       \
+  V(kFrameTranslationOffset, kTaggedSize)                               \
+  V(kInlinedFunctionCountOffset, kTaggedSize)                           \
+  V(kLiteralArrayOffset, kTaggedSize)                                   \
+  V(kOsrBytecodeOffsetOffset, kTaggedSize)                              \
+  V(kOsrPcOffsetOffset, kTaggedSize)                                    \
+  V(kOptimizationIdOffset, kTaggedSize)                                 \
+  V(kSharedFunctionInfoOffset, kTaggedSize)                             \
+  V(kInliningPositionsOffset, kTaggedSize)                              \
+  V(kDeoptExitStartOffset, kTaggedSize)                                 \
+  V(kEagerDeoptCountOffset, kTaggedSize)                                \
+  V(kLazyDeoptCountOffset, kTaggedSize)                                 \
+  V(kUnalignedHeaderSize, OBJECT_POINTER_PADDING(kUnalignedHeaderSize)) \
+  V(kHeaderSize, 0)
+  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, FIELD_LIST)
+#undef FIELD_LIST
+};
+
+// DeoptimizationData is an arraylike used to hold the deoptimization data for
+// optimized code. It also contains information about functions that were
+// inlined. If N different functions were inlined then the first N elements of
 // the literal array will contain these functions.
 //
 // It can be empty.
-class DeoptimizationData : public FixedArray {
- public:
-  // Layout description.  Indices in the array.
-  static const int kFrameTranslationIndex = 0;
-  static const int kInlinedFunctionCountIndex = 1;
-  static const int kLiteralArrayIndex = 2;
-  static const int kOsrBytecodeOffsetIndex = 3;
-  static const int kOsrPcOffsetIndex = 4;
-  static const int kOptimizationIdIndex = 5;
-  static const int kSharedFunctionInfoIndex = 6;
-  static const int kInliningPositionsIndex = 7;
-  static const int kDeoptExitStartIndex = 8;
-  static const int kEagerDeoptCountIndex = 9;
-  static const int kLazyDeoptCountIndex = 10;
-  static const int kFirstDeoptEntryIndex = 11;
+class DeoptimizationData
+    : public TaggedArrayBase<DeoptimizationData, DeoptimizationDataShape> {
+  using Super = TaggedArrayBase<DeoptimizationData, DeoptimizationDataShape>;
+  OBJECT_CONSTRUCTORS(DeoptimizationData, Super);
 
+ public:
+  template <class IsolateT>
+  static inline Handle<DeoptimizationData> New(
+      IsolateT* isolate, int deopt_entry_count,
+      AllocationType allocation = AllocationType::kYoung);
+
+ public:
   // Offsets of deopt entry elements relative to the start of the entry.
   static const int kBytecodeOffsetRawOffset = 0;
   static const int kTranslationIndexOffset = 1;
@@ -184,8 +206,8 @@ class DeoptimizationData : public FixedArray {
 
 #undef DECL_ENTRY_ACCESSORS
 
-  // In case the innermost frame is a builtin continuation stub, then this field
-  // actually contains the builtin id. See uses of
+  // In case the innermost frame is a builtin continuation stub, then this
+  // field actually contains the builtin id. See uses of
   // `Builtins::GetBuiltinFromBytecodeOffset`.
   // TODO(olivf): Add some validation that callers do not misinterpret the
   // result.
@@ -195,25 +217,20 @@ class DeoptimizationData : public FixedArray {
 
   inline int DeoptCount() const;
 
-  static const int kNotInlinedIndex = -1;
+  static constexpr int kNotInlinedIndex = -1;
 
   // Returns the inlined function at the given position in LiteralArray, or the
   // outer function if index == kNotInlinedIndex.
   Tagged<class SharedFunctionInfo> GetInlinedFunction(int index);
 
-  // Allocates a DeoptimizationData.
-  static Handle<DeoptimizationData> New(Isolate* isolate, int deopt_entry_count,
-                                        AllocationType allocation);
-  static Handle<DeoptimizationData> New(LocalIsolate* isolate,
-                                        int deopt_entry_count,
-                                        AllocationType allocation);
-
-  // Return an empty DeoptimizationData.
-  V8_EXPORT_PRIVATE static Handle<DeoptimizationData> Empty(Isolate* isolate);
-  V8_EXPORT_PRIVATE static Handle<DeoptimizationData> Empty(
-      LocalIsolate* isolate);
-
   DECL_CAST(DeoptimizationData)
+  DECL_PRINTER(DeoptimizationData)
+  DECL_VERIFIER(DeoptimizationData)
+
+  class BodyDescriptor;
+
+  static constexpr int kLengthOffset = Shape::kCapacityOffset;
+  static constexpr int kOsrPcOffsetOffset = Shape::kOsrPcOffsetOffset;
 
 #ifdef DEBUG
   void Verify(Handle<BytecodeArray> bytecode) const;
@@ -223,13 +240,11 @@ class DeoptimizationData : public FixedArray {
 #endif
 
  private:
-  static int IndexForEntry(int i) {
-    return kFirstDeoptEntryIndex + (i * kDeoptEntrySize);
+  static constexpr int IndexForEntry(int i) { return i * kDeoptEntrySize; }
+
+  static constexpr int LengthFor(int entry_count) {
+    return IndexForEntry(entry_count);
   }
-
-  static int LengthFor(int entry_count) { return IndexForEntry(entry_count); }
-
-  OBJECT_CONSTRUCTORS(DeoptimizationData, FixedArray);
 };
 
 }  // namespace internal

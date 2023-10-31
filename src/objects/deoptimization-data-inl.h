@@ -15,11 +15,59 @@
 namespace v8 {
 namespace internal {
 
-OBJECT_CONSTRUCTORS_IMPL(DeoptimizationData, FixedArray)
+OBJECT_CONSTRUCTORS_IMPL(DeoptimizationData, DeoptimizationData::Super)
 
 CAST_ACCESSOR(DeoptimizationData)
 CAST_ACCESSOR(DeoptimizationLiteralArray)
 CAST_ACCESSOR(DeoptimizationFrameTranslation)
+
+// static
+template <class IsolateT>
+Handle<DeoptimizationData> DeoptimizationData::New(IsolateT* isolate,
+                                                   int deopt_entry_count,
+                                                   AllocationType allocation) {
+  // TODO: Distinguish between the 'empty' marker which is used for the case:
+  //   if (deopt_count == 0 && !info->is_osr())
+  // and a DeoptData with capacity == 0 (but which may still hold other relevant
+  // infos).
+  const int capacity = LengthFor(deopt_entry_count);
+  CHECK_LE(capacity, kMaxCapacity);
+
+  if (V8_UNLIKELY(capacity == 0)) {
+    return isolate->factory()->empty_deoptimization_data();
+  }
+
+  base::Optional<DisallowGarbageCollection> no_gc;
+  Handle<DeoptimizationData> result = Handle<DeoptimizationData>::cast(
+      Allocate(isolate, capacity, &no_gc, allocation));
+  ReadOnlyRoots roots{isolate};
+  // Initialize all extra slots (besides capacity) to Smi::zero().
+  const int extra_header_slots =
+      (Shape::kHeaderSize - Shape::kCapacityOffset) / kTaggedSize - 1;
+  MemsetTagged(result->RawField(kCapacityOffset + kTaggedSize), Smi::zero(),
+               extra_header_slots);
+  MemsetTagged(result->RawFieldOfFirstElement(), roots.undefined_value(),
+               capacity);
+  return result;
+}
+
+#define DEFINE_DEOPT_ELEMENT_ACCESSORS(name, type)                  \
+  type DeoptimizationData::name() const {                           \
+    return TaggedField<type, Shape::k##name##Offset>::load(*this);  \
+  }                                                                 \
+  void DeoptimizationData::Set##name(type value) {                  \
+    TaggedField<type, Shape::k##name##Offset>::store(*this, value); \
+    CONDITIONAL_WRITE_BARRIER(*this, Shape::k##name##Offset, value, \
+                              UPDATE_WRITE_BARRIER);                \
+  }
+
+#define DEFINE_DEOPT_ENTRY_ACCESSORS(name, type)                \
+  type DeoptimizationData::name(int i) const {                  \
+    return type::cast(get(IndexForEntry(i) + k##name##Offset)); \
+  }                                                             \
+  void DeoptimizationData::Set##name(int i, type value) {       \
+    set(IndexForEntry(i) + k##name##Offset, value);             \
+  }
 
 DEFINE_DEOPT_ELEMENT_ACCESSORS(FrameTranslation,
                                Tagged<DeoptimizationFrameTranslation>)
@@ -28,6 +76,7 @@ DEFINE_DEOPT_ELEMENT_ACCESSORS(LiteralArray, Tagged<DeoptimizationLiteralArray>)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OsrBytecodeOffset, Tagged<Smi>)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OsrPcOffset, Tagged<Smi>)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OptimizationId, Tagged<Smi>)
+DEFINE_DEOPT_ELEMENT_ACCESSORS(SharedFunctionInfo, Tagged<Object>)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(InliningPositions,
                                Tagged<PodArray<InliningPosition>>)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(DeoptExitStart, Tagged<Smi>)
@@ -41,6 +90,9 @@ DEFINE_DEOPT_ENTRY_ACCESSORS(Pc, Tagged<Smi>)
 DEFINE_DEOPT_ENTRY_ACCESSORS(NodeId, Tagged<Smi>)
 #endif  // DEBUG
 
+#undef DEFINE_DEOPT_ELEMENT_ACCESSORS
+#undef DEFINE_DEOPT_ENTRY_ACCESSORS
+
 BytecodeOffset DeoptimizationData::GetBytecodeOffsetOrBuiltinContinuationId(
     int i) const {
   return BytecodeOffset(BytecodeOffsetRaw(i).value());
@@ -51,7 +103,8 @@ void DeoptimizationData::SetBytecodeOffset(int i, BytecodeOffset value) {
 }
 
 int DeoptimizationData::DeoptCount() const {
-  return (length() - kFirstDeoptEntryIndex) / kDeoptEntrySize;
+  DCHECK(IsAligned(length(), kDeoptEntrySize));
+  return length() / kDeoptEntrySize;
 }
 
 inline DeoptimizationLiteralArray::DeoptimizationLiteralArray(Address ptr)
