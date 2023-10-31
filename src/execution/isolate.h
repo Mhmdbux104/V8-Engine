@@ -1312,7 +1312,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   THREAD_LOCAL_TOP_ADDRESS(Address, thread_in_wasm_flag_address)
 
-  THREAD_LOCAL_TOP_ADDRESS(bool, is_on_central_stack_flag)
+  THREAD_LOCAL_TOP_ADDRESS(int32_t, is_on_central_stack_flag)
 
   MaterializedObjectStore* materialized_object_store() const {
     return materialized_object_store_;
@@ -2100,11 +2100,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   ::heap::base::Stack& stack() { return stack_; }
 
+  bool IsOnCentralStack(Address addr);
 #ifdef V8_ENABLE_WEBASSEMBLY
   wasm::StackMemory*& wasm_stacks() { return wasm_stacks_; }
   // Update the thread local's Stack object so that it is aware of the new stack
   // start and the inactive stacks.
-  void RecordStackSwitchForScanning();
+  void UpdateCentralStackInfo();
 
   void SyncStackLimit();
 #endif
