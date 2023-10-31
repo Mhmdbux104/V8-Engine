@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91875bf1_afa9d5a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-31T08:38:37Z",
+      "side": 1,
+      "message": "I think the issue is that `exit` will run destructors, which will then attempt to tear down the V8 heap while other worker threads are still executing. Not sure it\u0027s worth explaining this in detail here though.",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "1803fd5755da33b016ee91b266d1d6af400d0f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264ffa64_f8fbb105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-10-31T08:38:37Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "1803fd5755da33b016ee91b266d1d6af400d0f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
