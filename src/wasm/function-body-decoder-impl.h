@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/base/vector.h"
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
@@ -1055,7 +1056,7 @@ struct ControlBase : public PcForErrors<ValidationTag::full_validation> {
   Reachability reachability = kReachable;
 
   // For try-table.
-  CatchCase* catch_cases = nullptr;
+  base::Vector<CatchCase> catch_cases;
 
   uint32_t stack_depth = 0;  // Stack height at the beginning of the construct.
   uint32_t init_stack_depth = 0;  // Height of "locals initialization" stack
@@ -2092,7 +2093,7 @@ class WasmDecoder : public Decoder {
         return 1 + iterator.length();
       }
       case kExprTryTable: {
-        TryTableImmediate imm(decoder, pc + 1, validate);
+        TryTableImmediate imm(decoder, pc + 2, validate);
         (ios.TryTable(imm), ...);
         TryTableIterator<ValidationTag> iterator(decoder, imm);
         return 1 + iterator.length();
@@ -3204,8 +3205,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     }
     if (!this->Validate(this->pc_ + 2, try_table_imm)) return 0;
     TryTableIterator<ValidationTag> try_table_iterator(this, try_table_imm);
-    try_block->catch_cases = this->zone_->template AllocateArray<CatchCase>(
-        try_table_imm.table_count);
+    try_block->catch_cases =
+        base::VectorOf(this->zone_->template AllocateArray<CatchCase>(
+                           try_table_imm.table_count),
+                       try_table_imm.table_count);
     int i = 0;
     while (try_table_iterator.has_next()) {
       CatchCase catch_case = try_table_iterator.next();
@@ -3240,6 +3243,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       try_block->catch_cases[i] = catch_case;
       ++i;
     }
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(TryTable, try_block);
     return 2 + try_table_iterator.length();
   }
 
@@ -3253,6 +3257,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                         value.type.name().c_str());
       return 0;
     }
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(ThrowRef, &value);
     EndControl();
     return 1;
   }
@@ -3410,6 +3415,32 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       }
       if (c->is_try_table()) {
         current_catch_ = c->previous_catch;
+        FallThrough();
+        for (CatchCase& catch_case : c->catch_cases) {
+          uint32_t stack_size = stack_.size();
+          size_t push_count = 0;
+          if (catch_case.kind == kCatch || catch_case.kind == kCatchRef) {
+            const WasmTagSig* sig = catch_case.maybe_tag.tag_imm.tag->sig;
+            stack_.EnsureMoreCapacity(static_cast<int>(sig->parameter_count()),
+                                      this->zone_);
+            for (ValueType type : sig->parameters()) Push(type);
+            push_count = sig->parameter_count();
+          }
+          if (catch_case.kind == kCatchRef || catch_case.kind == kCatchAllRef) {
+            stack_.EnsureMoreCapacity(1, this->zone_);
+            Push(kWasmExnRef);
+            push_count += 1;
+          }
+          base::Vector<Value> values(
+              stack_.begin() + stack_.size() - push_count, push_count);
+          // Already typed checked on block entry.
+          CALL_INTERFACE_IF_OK_AND_PARENT_REACHABLE(CatchCase, c, catch_case,
+                                                    values);
+          stack_.shrink_to(stack_size);
+        }
+        EndControl();
+        PopControl();
+        return 1;
       }
     }
 
