@@ -258,7 +258,8 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
             Builtins::IsIsolateIndependent(target_code->builtin_id()));
         if (!target_code->is_builtin()) continue;
         Tagged<Code> new_target = builtins->code(target_code->builtin_id());
-        rinfo->set_target_address(istream, new_target->instruction_start(),
+        rinfo->set_target_address(isolate, istream,
+                                  new_target->instruction_start(),
                                   UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
       } else {
         DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));

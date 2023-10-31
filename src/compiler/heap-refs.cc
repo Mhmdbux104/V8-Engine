@@ -1674,6 +1674,12 @@ SharedFunctionInfo::Inlineability SharedFunctionInfoRef::GetInlineability(
              : object()->GetInlineability(broker->local_isolate());
 }
 
+ObjectRef FeedbackCellRef::dispatch_cell(JSHeapBroker* broker) const {
+  DCHECK(data_->should_access_heap());
+  return MakeRefAssumeMemoryFence(broker,
+                                  object()->dispatch_cell(kAcquireLoad));
+}
+
 ObjectRef FeedbackCellRef::value(JSHeapBroker* broker) const {
   DCHECK(data_->should_access_heap());
   return MakeRefAssumeMemoryFence(broker, object()->value(kAcquireLoad));

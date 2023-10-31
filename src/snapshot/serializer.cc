@@ -1018,6 +1018,11 @@ void Serializer::ObjectSerializer::VisitOffHeapTarget(
   UNREACHABLE();
 }
 
+void Serializer::ObjectSerializer::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  UNREACHABLE();
+}
+
 void Serializer::ObjectSerializer::VisitCodeTarget(
     Tagged<InstructionStream> host, RelocInfo* rinfo) {
   UNREACHABLE();

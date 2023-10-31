@@ -1046,6 +1046,17 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(IsFeedbackCell(raw_feedback_cell(isolate)));
   Object::VerifyPointer(isolate, code(isolate));
   CHECK(IsCode(code(isolate)));
+#ifdef V8_ENABLE_LEAPTIERING
+  auto c = Tagged<Code>::cast(raw_code());
+  if (raw_feedback_cell()->map(isolate) ==
+      ReadOnlyRoots(isolate).many_closures_cell_map()) {
+    if (!c->is_builtin() && c->kind() != CodeKind::JS_TO_WASM_FUNCTION) {
+      CHECK_EQ(c->kind(), CodeKind::JMP_TABLE_ENTRY);
+    }
+  } else {
+    CHECK_EQ(c->kind(), CodeKind::JMP_TABLE_ENTRY);
+  }
+#endif
   CHECK(map(isolate)->is_callable());
   Handle<JSFunction> function(*this, isolate);
   LookupIterator it(isolate, function, isolate->factory()->prototype_string(),

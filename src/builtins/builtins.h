@@ -6,6 +6,7 @@
 #define V8_BUILTINS_BUILTINS_H_
 
 #include "src/base/flags.h"
+#include "src/base/optional.h"
 #include "src/builtins/builtins-definitions.h"
 #include "src/common/globals.h"
 

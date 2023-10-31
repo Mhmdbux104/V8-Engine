@@ -157,6 +157,13 @@ class FullMarkingVerifier : public MarkingVerifierBase {
     VerifyHeapObjectImpl(target);
   }
 
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
+    if (!heap_->IsInBuiltinRange(rinfo->target_address())) {
+      return VisitCodeTarget(host, rinfo);
+    }
+  }
+
   void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                             RelocInfo* rinfo) override {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
@@ -984,6 +991,13 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
     MarkObject(host, target);
   }
 
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
+    if (!collector_->heap()->IsInBuiltinRange(rinfo->target_address())) {
+      return VisitCodeTarget(host, rinfo);
+    }
+  }
+
   void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                             RelocInfo* rinfo) override {
     MarkObject(host, rinfo->target_object(cage_base()));
@@ -1044,6 +1058,11 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
       DCHECK_NE(host->map_slot(), ObjectSlot(p));
       VisitPointer(host, p);
     }
+  }
+
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
+    UNREACHABLE();
   }
 
   void VisitCodeTarget(Tagged<InstructionStream> host,
@@ -1166,6 +1185,10 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
                          RelocInfo* rinfo) override {
       UNREACHABLE();
     }
+    void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                  RelocInfo* rinfo) override {
+      UNREACHABLE();
+    }
     void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                               RelocInfo* rinfo) override {
       UNREACHABLE();
@@ -1273,6 +1296,15 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     // sets are anyways guaranteed to be empty after a full GC.
     VisitPointer(host, key);
     VisitPointer(host, value);
+  }
+
+  inline void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                       RelocInfo* rinfo) override {
+    DCHECK(RelocInfo::IsCodeOrBuiltinTarget(rinfo->rmode()));
+    if (heap_->IsInBuiltinRange(rinfo->target_address())) {
+      return;
+    }
+    VisitCodeTarget(host, rinfo);
   }
 
   inline void VisitCodeTarget(Tagged<InstructionStream> host,
@@ -3128,6 +3160,7 @@ void MarkCompactCollector::ProcessFlushedBaselineCandidates() {
     };
     flushed_js_function->ResetIfCodeFlushed(gc_notify_updated_slot);
 
+    // TODO(olivf): does not work in leaptiering
 #ifndef V8_ENABLE_SANDBOX
     // Record the code slot that has been updated either to CompileLazy,
     // InterpreterEntryTrampoline or baseline code.
@@ -3515,6 +3548,7 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
   if (rinfo->IsInConstantPool()) {
     addr = rinfo->constant_pool_entry_address();
 
+    DCHECK(!RelocInfo::IsCodeOrBuiltinTarget(rmode));
     if (RelocInfo::IsCodeTargetMode(rmode)) {
       slot_type = SlotType::kConstPoolCodeEntry;
     } else if (RelocInfo::IsCompressedEmbeddedObject(rmode)) {
@@ -3526,7 +3560,9 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
   } else {
     addr = rinfo->pc();
 
-    if (RelocInfo::IsCodeTargetMode(rmode)) {
+    if (RelocInfo::IsCodeOrBuiltinTarget(rmode)) {
+      slot_type = SlotType::kCodeOrBuiltinEntry;
+    } else if (RelocInfo::IsCodeTargetMode(rmode)) {
       slot_type = SlotType::kCodeEntry;
     } else if (RelocInfo::IsFullEmbeddedObject(rmode)) {
       slot_type = SlotType::kEmbeddedObjectFull;
@@ -3792,6 +3828,12 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
 
   void VisitCodeTarget(Tagged<InstructionStream> host,
                        RelocInfo* rinfo) override {
+    // This visitor nevers visits code objects.
+    UNREACHABLE();
+  }
+
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
     // This visitor nevers visits code objects.
     UNREACHABLE();
   }

@@ -926,7 +926,6 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   CreateClosureParameters const& p = n.Parameters();
   SharedFunctionInfoRef shared = p.shared_info();
   FeedbackCellRef feedback_cell = n.GetFeedbackCellRefChecked(broker());
-  HeapObjectRef code = p.code();
   Effect effect = n.effect();
   Control control = n.control();
   Node* context = n.context();
@@ -970,7 +969,13 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   a.Store(AccessBuilder::ForJSFunctionSharedFunctionInfo(), shared);
   a.Store(AccessBuilder::ForJSFunctionContext(), context);
   a.Store(AccessBuilder::ForJSFunctionFeedbackCell(), feedback_cell);
+#ifdef V8_ENABLE_LEAPTIERING
+  a.Store(AccessBuilder::ForJSFunctionCode(),
+          feedback_cell.dispatch_cell(broker_));
+#else
+  HeapObjectRef code = p.code();
   a.Store(AccessBuilder::ForJSFunctionCode(), code);
+#endif
   static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   if (function_map.has_prototype_slot()) {
     a.Store(AccessBuilder::ForJSFunctionPrototypeOrInitialMap(),
