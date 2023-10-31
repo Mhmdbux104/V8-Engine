@@ -88,6 +88,24 @@
       "parentUuid": "4252852d_fc722c94",
       "revId": "94fe99fedca8cdca4cfbb3dcc544095e5acb0043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16dc044_7c38de01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531717
+      },
+      "writtenOn": "2023-10-31T09:31:02Z",
+      "side": 1,
+      "message": "I can reproduce the test breakage in my machine. I still don\u0027t know why it breaks, since neither the tests themselves nor the soft navigation test infrastructure seems to be using thenables. I\u0027ll keep looking into it, but this patch could land behind a flag to unblock Node.js in the meantime.",
+      "parentUuid": "e307bfa1_45a7633b",
+      "revId": "94fe99fedca8cdca4cfbb3dcc544095e5acb0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
