@@ -234,6 +234,17 @@
 namespace v8 {
 
 class Isolate;
+class CFunctionInfo;
+
+namespace internal {
+namespace compiler {
+namespace fast_api_call {
+
+bool CanOptimizeFastSignature(const CFunctionInfo* c_signature);
+
+}  // namespace fast_api_call
+}  // namespace compiler
+}  // namespace internal
 
 class CTypeInfo {
  public:
@@ -422,6 +433,15 @@ class V8_EXPORT CFunctionInfo {
     // The options arg is always the last one.
     return arg_count_ > 0 && arg_info_[arg_count_ - 1].GetType() ==
                                  CTypeInfo::kCallbackOptionsType;
+  }
+
+  enum class CanOptimize { kNo, kMaybe };
+
+  CanOptimize CanOptimize() {
+    if (internal::compiler::fast_api_call::CanOptimizeFastSignature(this)) {
+      return CanOptimize::kMaybe;
+    }
+    return CanOptimize::kNo;
   }
 
  private:
