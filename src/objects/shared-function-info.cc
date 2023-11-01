@@ -764,6 +764,23 @@ void SharedFunctionInfo::UpdateFromFunctionLiteralForLiveEdit(
                            lit->start_position());
 }
 
+ProfileTieringState SharedFunctionInfo::profile_tiering_state() {
+  return ProfileTieringStateBits::decode(flags2());
+}
+
+void SharedFunctionInfo::set_profile_tiering_state(ProfileTieringState state) {
+  set_flags2(ProfileTieringStateBits::update(flags2(), state));
+}
+
+ProfileTieringResult SharedFunctionInfo::profile_tiering_result() {
+  return ProfileTieringResultBits::decode(flags2());
+}
+
+void SharedFunctionInfo::set_profile_tiering_result(
+    ProfileTieringResult result) {
+  set_flags2(ProfileTieringResultBits::update(flags2(), result));
+}
+
 // static
 void SharedFunctionInfo::EnsureBytecodeArrayAvailable(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_info,

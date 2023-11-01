@@ -162,7 +162,8 @@ bool FirstTimeTierUpToSparkplug(Isolate* isolate, Tagged<JSFunction> function) {
          // events; see JSFunction::InitializeFeedbackCell()).
          (function->ActiveTierIsIgnition() &&
           CanCompileWithBaseline(isolate, function->shared()) &&
-          !function->shared()->sparkplug_compiled());
+          function->shared()->profile_tiering_result() <
+              ProfileTieringResult::kEarlySparkplug);
 }
 
 bool TiersUpToMaglev(CodeKind code_kind) {
@@ -175,7 +176,8 @@ bool TiersUpToMaglev(base::Optional<CodeKind> code_kind) {
   return code_kind.has_value() && TiersUpToMaglev(code_kind.value());
 }
 
-int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
+int InterruptBudgetFor(Tagged<JSFunction> function,
+                       base::Optional<CodeKind> code_kind,
                        TieringState tiering_state, int bytecode_length) {
   if (IsRequestTurbofan(tiering_state) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN)) {
@@ -186,6 +188,13 @@ int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
   // if this helper is called from Maglev code or below.
   if (maglev::IsMaglevOsrEnabled() && IsRequestMaglev(tiering_state)) {
     return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
+  }
+  Tagged<SharedFunctionInfo> shared = function->shared();
+  if (shared->profile_tiering_result() >= ProfileTieringResult::kEarlyMaglev &&
+      shared->profile_tiering_state() == ProfileTieringState::kGuide &&
+      IsNone(function->tiering_state())) {
+    return v8_flags.interrupt_budget_for_early_optimization * bytecode_length *
+           4;
   }
   return TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone
              ? v8_flags.invocation_count_for_maglev * bytecode_length
@@ -207,6 +216,7 @@ int TieringManager::InterruptBudgetFor(
   }
 
   DCHECK(function->has_feedback_vector());
+  function->feedback_vector()->set_interrupt_budget_reset_by_ic_change(false);
   if (bytecode_length > v8_flags.max_optimized_bytecode_size) {
     // Decrease times of interrupt budget underflow, the reason of not setting
     // to INT_MAX is the interrupt budget may overflow when doing add
@@ -214,6 +224,7 @@ int TieringManager::InterruptBudgetFor(
     return INT_MAX / 2;
   }
   return ::i::InterruptBudgetFor(
+      function,
       override_active_tier ? override_active_tier : function->GetActiveTier(),
       function->tiering_state(), bytecode_length);
 }
@@ -370,11 +381,41 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
     int bytecodes = std::min(bytecode_length, (kMaxInt >> 1) / invocations);
     int new_budget = invocations * bytecodes;
     int current_budget = cell->interrupt_budget();
+    // We record how many interrupt budgets were consumed before the last IC
+    // change in profile state.
+    if (vector->shared_function_info()->profile_tiering_state() !=
+        ProfileTieringState::kGuide) {
+      if (vector->interrupt_budget_reset_by_ic_change()) {
+        // We add the consumed interrupt budget before the last two IC changes.
+        vector->set_interrupt_budget_before_stable(
+            std::min(0xFFFF, vector->interrupt_budget_before_stable() +
+                                 (new_budget - current_budget)));
+      } else if (maglev::IsMaglevEnabled()) {
+        if (!IsNone(vector->tiering_state()) ||
+            vector->maybe_has_maglev_code() ||
+            vector->maybe_has_maglev_osr_code() ||
+            vector->invocation_count() >
+                v8_flags.invocation_count_for_early_optimization) {
+          // We set max value for not early tiering up, if IC changes after
+          // tiering up to magelv.
+          vector->set_interrupt_budget_before_stable(UINT16_MAX);
+        } else {
+          vector->set_interrupt_budget_before_stable(std::min(
+              0xFFFF, v8_flags.invocation_count_for_maglev * bytecodes -
+                          current_budget));
+        }
+      } else {
+        vector->set_interrupt_budget_before_stable(std::min(
+            0xFFFF, v8_flags.invocation_count_for_turbofan * bytecodes -
+                        current_budget));
+      }
+    }
     if (new_budget > current_budget) {
       if (v8_flags.trace_opt_verbose) {
         PrintF("[delaying optimization of %s, IC changed]\n",
                shared->DebugNameCStr().get());
       }
+      vector->set_interrupt_budget_reset_by_ic_change(true);
       cell->set_interrupt_budget(new_budget);
     }
   }
@@ -406,7 +447,11 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function,
     if (compile_sparkplug) {
       // Mark the function as compiled with sparkplug before the feedback vector
       // is created to initialize the interrupt budget for the next tier.
-      function->shared()->set_sparkplug_compiled(true);
+      if (function->shared()->profile_tiering_result() <
+          ProfileTieringResult::kEarlySparkplug) {
+        function->shared()->set_profile_tiering_result(
+            ProfileTieringResult::kEarlySparkplug);
+      }
     }
     JSFunction::CreateAndAttachFeedbackVector(isolate_, function,
                                               &is_compiled_scope);
@@ -450,7 +495,11 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function,
     // been set by JSFunction::CreateAndAttachFeedbackVector, so no need to
     // set it again.
     if (had_feedback_vector) {
-      function->shared()->set_sparkplug_compiled(true);
+      if (function->shared()->profile_tiering_result() <
+          ProfileTieringResult::kEarlySparkplug) {
+        function->shared()->set_profile_tiering_result(
+            ProfileTieringResult::kEarlySparkplug);
+      }
       function->SetInterruptBudget(isolate_);
     }
     return;

@@ -536,8 +536,20 @@ CompilationJob::Status TurbofanCompilationJob::AbortOptimization(
 void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
                                                     Isolate* isolate) const {
   DCHECK(compilation_info()->IsOptimizing());
+  Handle<JSFunction> function = compilation_info()->closure();
+  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
+  if (shared->profile_tiering_state() == ProfileTieringState::kProfile) {
+    int bytecode_length = shared->GetBytecodeArray(isolate)->length();
+    int interrupt_budget_before_stable =
+        function->feedback_vector()->interrupt_budget_before_stable();
+    if (compilation_info()->inlined_functions().size() < 32 &&
+        interrupt_budget_before_stable != UINT16_MAX &&
+        interrupt_budget_before_stable / bytecode_length <
+            v8_flags.interrupt_budget_for_early_optimization) {
+      shared->set_profile_tiering_result(ProfileTieringResult::kEarlyTurbofan);
+    }
+  }
   if (v8_flags.trace_opt || v8_flags.trace_opt_stats) {
-    Handle<JSFunction> function = compilation_info()->closure();
     double ms_creategraph = time_taken_to_prepare_.InMillisecondsF();
     double ms_optimize = time_taken_to_execute_.InMillisecondsF();
     double ms_codegen = time_taken_to_finalize_.InMillisecondsF();
@@ -552,7 +564,7 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
 
       compilation_time += (ms_creategraph + ms_optimize + ms_codegen);
       compiled_functions++;
-      code_size += function->shared()->SourceSize();
+      code_size += shared->SourceSize();
       PrintF(
           "[turbofan] Compiled: %d functions with %d byte source size in "
           "%fms.\n",
@@ -4099,6 +4111,20 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     RecordMaglevFunctionCompilation(isolate, function,
                                     Handle<AbstractCode>::cast(code));
     job->RecordCompilationStats(isolate);
+    if (shared->profile_tiering_state() == ProfileTieringState::kProfile) {
+      int bytecode_length = shared->GetBytecodeArray(isolate)->length();
+      int interrupt_budget_before_stable =
+          function->feedback_vector()->interrupt_budget_before_stable();
+      if (interrupt_budget_before_stable != UINT16_MAX &&
+          interrupt_budget_before_stable / bytecode_length <
+              v8_flags.interrupt_budget_for_early_optimization) {
+        shared->set_profile_tiering_result(ProfileTieringResult::kEarlyMaglev);
+      }
+    } else if (shared->profile_tiering_result() ==
+               ProfileTieringResult::kEarlyTurbofan) {
+      function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
+                                    ConcurrencyMode::kConcurrent);
+    }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
