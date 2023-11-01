@@ -5682,6 +5682,10 @@ void Genesis::InitializeGlobal_harmony_array_from_async() {
                         Builtin::kArrayFromAsync, 1, false);
 }
 
+void Genesis::InitializeGlobal_js_explicit_resource_management() {
+  if (!v8_flags.js_explicit_resource_management) return;
+}
+
 void Genesis::InitializeGlobal_regexp_linear_flag() {
   if (!v8_flags.enable_experimental_regexp_engine) return;
 
