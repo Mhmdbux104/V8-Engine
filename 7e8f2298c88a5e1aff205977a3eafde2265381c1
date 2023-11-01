@@ -46,6 +46,30 @@
       },
       "revId": "7e8f2298c88a5e1aff205977a3eafde2265381c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5adc57d_365bb309",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-01T10:23:08Z",
+      "side": 1,
+      "message": "Replacing ``j`` with ``cursor_ - smi_start`` is good idea, it introduces more benefit.",
+      "parentUuid": "e2ca8a3f_6c614cb4",
+      "range": {
+        "startLine": 1381,
+        "startChar": 26,
+        "endLine": 1381,
+        "endChar": 35
+      },
+      "revId": "7e8f2298c88a5e1aff205977a3eafde2265381c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
