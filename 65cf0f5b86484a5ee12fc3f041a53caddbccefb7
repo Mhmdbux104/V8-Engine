@@ -63,6 +63,30 @@
       },
       "revId": "65cf0f5b86484a5ee12fc3f041a53caddbccefb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25108eeb_d47fe76e",
+        "filename": "test/mjsunit/continuation-preserved-embedder-data.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-01T16:30:49Z",
+      "side": 1,
+      "message": "`--allow-natives-syntax` only exposes runtime functions via the `%...` syntax.\nThere is currently no other way to directly call \"hidden\" builtins.\n\nC++ SGTM, and yes, everything should be added in d8 (in general, I usually don\u0027t have reservation against adding debugging/testing helper to d8 as opposed to exposing them to chrome).",
+      "parentUuid": "cf57a7b1_cf2dc920",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "65cf0f5b86484a5ee12fc3f041a53caddbccefb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
