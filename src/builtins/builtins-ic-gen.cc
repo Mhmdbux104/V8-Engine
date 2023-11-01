@@ -19,6 +19,10 @@ void Builtins::Generate_LoadIC_Megamorphic(
   AccessorAssembler assembler(state);
   assembler.GenerateLoadIC_Megamorphic();
 }
+void Builtins::Generate_LoadIC_Dictionary(compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadIC_Dictionary();
+}
 void Builtins::Generate_LoadIC_Noninlined(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadIC_Noninlined();

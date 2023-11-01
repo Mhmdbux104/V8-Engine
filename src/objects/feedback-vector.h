@@ -863,6 +863,8 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   CompareOperationHint GetCompareOperationFeedback() const;
   ForInHint GetForInFeedback() const;
 
+  ICHandlerHint GetICHandlerFeedback(FeedbackSlotKind kind) const;
+
   // For KeyedLoad ICs.
   KeyedAccessLoadMode GetKeyedAccessLoadMode() const;
 

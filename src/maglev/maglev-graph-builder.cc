@@ -4561,6 +4561,7 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
       broker()->GetFeedbackForPropertyAccess(feedback_source,
                                              compiler::AccessMode::kLoad, name);
 
+  ICHandlerHint hint = ICHandlerHint::kNone;
   switch (processed_feedback.kind()) {
     case compiler::ProcessedFeedback::kInsufficient:
       RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
@@ -4570,10 +4571,15 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
       ReduceResult result = TryReuseKnownPropertyLoad(object, name);
       PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
 
-      result = TryBuildNamedAccess(
-          object, object, processed_feedback.AsNamedAccess(), feedback_source,
-          compiler::AccessMode::kLoad);
-      PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+      auto named_access_feedback = processed_feedback.AsNamedAccess();
+      if (named_access_feedback.IsLoadNormal()) {
+        hint = ICHandlerHint::kLoadNormal;
+      } else {
+        result =
+            TryBuildNamedAccess(object, object, named_access_feedback,
+                                feedback_source, compiler::AccessMode::kLoad);
+        PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+      }
       break;
     }
     default:
@@ -4582,8 +4588,8 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
 
   // Create a generic load in the fallthrough.
   ValueNode* context = GetContext();
-  SetAccumulator(
-      AddNewNode<LoadNamedGeneric>({context, object}, name, feedback_source));
+  SetAccumulator(AddNewNode<LoadNamedGeneric>({context, object}, name,
+                                              feedback_source, hint));
 }
 
 ValueNode* MaglevGraphBuilder::GetConstant(compiler::ObjectRef ref) {

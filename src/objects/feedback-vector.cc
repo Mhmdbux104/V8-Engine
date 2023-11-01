@@ -1361,6 +1361,15 @@ ForInHint FeedbackNexus::GetForInFeedback() const {
   return ForInHintFromFeedback(static_cast<ForInFeedback>(feedback));
 }
 
+ICHandlerHint FeedbackNexus::GetICHandlerFeedback(FeedbackSlotKind kind) const {
+  if (IsLoadICKind(kind) && ic_state() == InlineCacheState::MONOMORPHIC) {
+    if (IC::IsLoadNormalHandler(GetFeedbackExtra())) {
+      return ICHandlerHint::kLoadNormal;
+    }
+  }
+  return ICHandlerHint::kNone;
+}
+
 MaybeHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kInstanceOf);
   MaybeObject feedback = GetFeedback();
