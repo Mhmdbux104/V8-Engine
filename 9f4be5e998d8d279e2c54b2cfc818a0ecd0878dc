@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ce9c4c_960b7ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "Thanks for the promising patch. Here is a first round of comments. A couple of architectural changes I think are needed. For instance I would not include this tiering information in the on-disk cache for the danger of it getting stale.\n\nI also thought some more about your idea of skipping maglev and I think we should have an additional state `kEarlyTurbofanSkipMaglev` that should only be set if the turbofan compilation is really fast (say \u003c 1ms).\n\nRe. the \u003c32 callees limit, I think this is the wrong approach. Instead I would try to transitively check all inlinees if their feedback vectors are stable.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf19b620_491e895d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "Thanks for the promising patch. Here is a first round of comments. A couple of architectural changes I think are needed. For instance I would not include this tiering information in the on-disk cache for the danger of it getting stale.\n\nI also thought some more about your idea of skipping maglev and I think we should have an additional state `kEarlyTurbofanSkipMaglev` that should only be set if the turbofan compilation is really fast (say \u003c 1ms).\n\nRe. the \u003c32 callees limit, I think this is the wrong approach. Instead I would try to transitively check all inlinees if their feedback vectors are stable.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f03ab2_f9d4d252",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a good idea. Instead we should check transitively if all inlined functions are stable.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d006d585_bafb6a33",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "I think this should be a transitive condition. we should check the stabilization criterion on all the functions that have been inlined in this compilation job.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454f4870_94a16bf1",
+        "filename": "src/common/globals.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "I think (a) sparkplug should not be in here and (b) this could be simplified by unifying ProfileTieringState and ProfileTieringResult:\n\n```\nCachedTieringDecision: {\n kPending,\n kEarlyMaglev,\n kEarlyTurbofan,\n kNormal\n}\n```\n\nWith the following state machine:\n```\nkPending  ---[maglev compile \u0026\u0026 ic was stable early]--\u003e  kEarlyMaglev  ---[turbofan compile \u0026\u0026 ic was stable early] ---\u003e kEearlyTurbofan\n      |                                                   |                                                                 |\n      |                                       [ic change or deop]                                                   [ic change or deopt]\n      |                                                   |                                                                 |\n       `---[ic was not stable early]---\u003e kNormal \u003c--------+-----------------------------------------------------------------/\n```",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70452762_6f919cb3",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "where is this 4 coming from?\n\nAlso this should handle early maglev and early turbofan, right.\n\nAnd imho we should have interrupt_budget_for_early_maglev_optimization and interrupt_budget_for_turbofan_optimization",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37aaa884_23142458",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "nit: sfi is already loaded above..",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2d49d7_23f8111a",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "please move the saturating counter logic into the setter.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c715818_82707f1a",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "move to set_interrupt_budget_before_stable_unknown()",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e33ed4d_28ccf826",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "What was the reasoning for removing the relaxed store here?",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b4466a_bb040e7f",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "I don\u0027t think we should persist the tiering state to the disk cache, because we have now way of updating it. So we should always start with the learning phase if we deserialize...\n\nInstead we should make sure that in the CodeSerializer (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/code-serializer.cc;l\u003d110;drc\u003d9fc872d7a2507b4685051bd6a0d93349f668e6f8;bpv\u003d0;bpt\u003d1) we remove the tiering state before serializing to disk.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bb4f44_2cdb59c0",
+        "filename": "src/objects/script.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-01T08:29:24Z",
+      "side": 1,
+      "message": "this is not needed if we don\u0027t serialize the new bits to disk at all.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
