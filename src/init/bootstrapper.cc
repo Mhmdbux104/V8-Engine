@@ -3481,6 +3481,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                  Context::WASM_RUNTIME_ERROR_FUNCTION_INDEX);
   }
 
+  // -- S u p p r e s s e d E r r o r
+  InstallError(isolate_, global, factory->SuppressedError_string(),
+               Context::SUPPRESSED_ERROR_FUNCTION_INDEX,
+               Builtin::kSuppressedErrorConstructor, 2);
+
   // Initialize the embedder data slot.
   // TODO(ishell): microtask queue pointer will be moved from native context
   // to the embedder data array so we don't need an empty embedder data array.
