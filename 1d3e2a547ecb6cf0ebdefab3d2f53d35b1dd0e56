@@ -16,6 +16,23 @@
       "message": "i thought this might be helpful after seeing https://github.com/nodejs/node/pull/50492",
       "revId": "1d3e2a547ecb6cf0ebdefab3d2f53d35b1dd0e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3153e9b8_511f8c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-01T16:18:08Z",
+      "side": 1,
+      "message": "cool! Could you also add a minimal test to test-api.cc to make sure we don\u0027t regress this feature?",
+      "revId": "1d3e2a547ecb6cf0ebdefab3d2f53d35b1dd0e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
