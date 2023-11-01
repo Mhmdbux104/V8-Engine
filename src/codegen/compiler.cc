@@ -1062,6 +1062,7 @@ class OptimizedCodeCache : public AllStatic {
 bool PrepareJobWithHandleScope(OptimizedCompilationJob* job, Isolate* isolate,
                                OptimizedCompilationInfo* compilation_info,
                                ConcurrencyMode mode) {
+  compilation_info->shared_info()->set_turbofan_compiled(true);
   CompilationHandleScope compilation(isolate, compilation_info);
   CompilerTracer::TracePrepareJob(isolate, compilation_info, mode);
   compilation_info->ReopenAndCanonicalizeHandlesInNewScope(isolate);
@@ -4099,6 +4100,11 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     RecordMaglevFunctionCompilation(isolate, function,
                                     Handle<AbstractCode>::cast(code));
     job->RecordCompilationStats(isolate);
+    if (function->shared()->turbofan_compiled() &&
+        !function->ActiveTierIsTurbofan()) {
+      function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
+                                    ConcurrencyMode::kConcurrent);
+    }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
