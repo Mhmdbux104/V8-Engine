@@ -232,9 +232,10 @@ class TurboshaftGraphBuildingInterface {
               decoder->module_->functions[func_index_].code.length());
         } else {
           set_no_liftoff_inlining_budget(std::max(
-              100,
+              static_cast<int>(v8_flags.wasm_inlining_min_budget),
               static_cast<int>(
-                  2 * decoder->module_->functions[func_index_].code.length())));
+                  v8_flags.wasm_inlining_factor *
+                  decoder->module_->functions[func_index_].code.length())));
         }
       } else {
 #if DEBUG
@@ -1679,6 +1680,10 @@ class TurboshaftGraphBuildingInterface {
       if (inlining_enabled(decoder) &&
           should_inline(feedback_slot_,
                         decoder->module_->functions[imm.index].code.length())) {
+        if (v8_flags.trace_wasm_inlining) {
+          PrintF("Inlining direct call to function %d at offset %d", imm.index,
+                 decoder->position());
+        }
         InlineWasmCall(decoder, imm.index, imm.sig, 0, args, returns);
       } else {
         V<WordPtr> callee =
@@ -1749,6 +1754,10 @@ class TurboshaftGraphBuildingInterface {
 
         __ Bind(inline_block);
         base::SmallVector<Value, 2> direct_returns(return_count);
+        if (v8_flags.trace_wasm_inlining) {
+          PrintF("Speculatively inlining function %d for call_ref at offset %d",
+                 inlined_index, decoder->position());
+        }
         InlineWasmCall(decoder, inlined_index, sig, static_cast<uint32_t>(i),
                        args, direct_returns.data());
         for (size_t ret = 0; ret < direct_returns.size(); ret++) {
