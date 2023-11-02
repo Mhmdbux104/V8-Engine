@@ -16,6 +16,120 @@
       "message": "Clemens, can you PTAL at PS 3-7? This is related to your comment from the decoding CL. The rest has already been reviewed by Manos.\nI replaced the `CatchCase*` field with a `base::Vector\u003cCatchCase\u003e` because I need the length now, but I also don\u0027t need a full ZoneVector since the size doesn\u0027t change. So this is only two pointers and I thought it wasn\u0027t worth moving it to its own struct.",
       "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4965284a_e6056074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-02T09:37:49Z",
+      "side": 1,
+      "message": "LGTM, especially given that the implementation is not compete yet anyway. Left a few comments that should be easy to fix, and one question.",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01110081_e0d94a4a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-02T09:37:49Z",
+      "side": 1,
+      "message": "Please move this down to the other includes.",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ba3a59_df2b7d78",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-02T09:37:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we decode the block type properly (using `BlockTypeImmediate`) and use `pc + 1 + block_type_immediate.length()`?",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39cd7584_9c511994",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3201,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-02T09:37:49Z",
+      "side": 1,
+      "message": "Same here (missed it in the last review): This should be `this-\u003epc_ + 1 + block_imm.length`.",
+      "range": {
+        "startLine": 3201,
+        "startChar": 42,
+        "endLine": 3201,
+        "endChar": 55
+      },
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94418e0d_641d2377",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-02T09:37:49Z",
+      "side": 1,
+      "message": "nit: There is also an `AllocateVector` method which makes this easier.",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23225fac_8fc768ad",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3435,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-02T09:37:49Z",
+      "side": 1,
+      "message": "These values are \"empty\" (they just store the type), right? Why do we push them, only to pop them (via `shrink_to`) afterwards again?\nIs this only so the interfaces have some space with to store operations / nodes? Liftoff probably won\u0027t use this. I wonder if this is worth revisiting (later?).",
+      "range": {
+        "startLine": 3434,
+        "startChar": 0,
+        "endLine": 3435,
+        "endChar": 71
+      },
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
