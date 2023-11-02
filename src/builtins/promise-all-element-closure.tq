@@ -112,7 +112,8 @@ transitioning macro PromiseAllResolveElementClosure<F: type>(
   const newCapacity = index + 1;
   if (newCapacity > values.length_intptr) deferred {
       // This happens only when the promises are resolved during iteration.
-      values = ExtractFixedArray(values, 0, values.length_intptr, newCapacity);
+      values = ExtractFixedArray(
+          values, 0, values.length_intptr, newCapacity, PromiseHole);
       *ContextSlot(
           context,
           PromiseAllResolveElementContextSlots::
@@ -121,7 +122,7 @@ transitioning macro PromiseAllResolveElementClosure<F: type>(
 
   // Check whether a reject or resolve closure was already called for this
   // promise.
-  if (values.objects[index] != TheHole) {
+  if (values.objects[index] != PromiseHole) {
     return Undefined;
   }
 
@@ -129,6 +130,9 @@ transitioning macro PromiseAllResolveElementClosure<F: type>(
   // Promise.allSettled is called.
   const nativeContext = LoadNativeContext(context);
   const updatedValue = wrapResultFunctor.Call(nativeContext, value);
+
+  // Make sure that we never see the PromiseHole here as a result.
+  check(updatedValue != PromiseHole);
 
   values.objects[index] = updatedValue;
 
