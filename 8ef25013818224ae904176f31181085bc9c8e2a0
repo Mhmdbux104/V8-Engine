@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97bf32d_4eed4135",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5076,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-11-02T08:13:36Z",
+      "side": 1,
+      "message": "Mmh so you inlined the actual stub, but the call itself is still an indirect call through a register? The original point of inlining was that we\u0027d do a direct call to a known target instead of call through a register to avoid unnecessary indirect branch prediction... \n\nBasically https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d4012;drc\u003dc177416839ec7a3fe2fe6e91a7e8e519248f96bd;bpv\u003d1;bpt\u003d1 should be `__ call(compile_time_known_target_address);`",
+      "revId": "8ef25013818224ae904176f31181085bc9c8e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f368e4_656eb156",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5094,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-11-02T08:13:36Z",
+      "side": 1,
+      "message": "If there\u0027s no performance diff between generating this code here and generating it in a deferred block, you could avoid this jmp if the called code is deferred.\n\nAdditionally perhaps we could turn this entire thing into a stub that\u0027s custom-generated for the known call-target instead of inlining a copy for every call.",
+      "revId": "8ef25013818224ae904176f31181085bc9c8e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
