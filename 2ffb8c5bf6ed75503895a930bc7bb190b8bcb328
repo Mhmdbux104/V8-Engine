@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e05715_5943a077",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-02T12:55:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a876e6ce_6a22c08a",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "2ffb8c5bf6ed75503895a930bc7bb190b8bcb328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2987edeb_9fbef42c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-02T11:27:09Z",
       "side": 1,
       "message": "This was just moved from below as a use (not part of this CL) may not appear prior to the template specialization.",
+      "range": {
+        "startLine": 2308,
+        "startChar": 0,
+        "endLine": 2308,
+        "endChar": 1
+      },
+      "revId": "2ffb8c5bf6ed75503895a930bc7bb190b8bcb328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93040da4_3c93f505",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-02T12:55:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2987edeb_9fbef42c",
       "range": {
         "startLine": 2308,
         "startChar": 0,

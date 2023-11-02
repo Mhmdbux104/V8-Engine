@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cea88ae_7522f256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-02T12:55:12Z",
+      "side": 1,
+      "message": "Just a few minor things",
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0788102e_3c3d27e6",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-02T12:55:12Z",
+      "side": 1,
+      "message": "nit: is this necessary?",
+      "range": {
+        "startLine": 167,
+        "startChar": 36,
+        "endLine": 167,
+        "endChar": 54
+      },
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6dbb77_d0014947",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-02T12:55:12Z",
+      "side": 1,
+      "message": "I guess this is currently not instantiated with the `TurboshaftAdapter` because otherwise this wouldn\u0027t compile, right?",
+      "range": {
+        "startLine": 480,
+        "startChar": 6,
+        "endLine": 480,
+        "endChar": 36
+      },
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1ba3c6_42be82cb",
+        "filename": "src/compiler/backend/frame-elider.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-02T12:55:12Z",
+      "side": 1,
+      "message": "I think you should also add this code to the above case",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e670f1_159d2b5f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-02T12:55:12Z",
+      "side": 1,
+      "message": "Happy to see some more uses of this amazing feature!",
+      "range": {
+        "startLine": 1352,
+        "startChar": 0,
+        "endLine": 1352,
+        "endChar": 16
+      },
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
