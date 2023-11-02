@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a5a30d_94e596c4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-02T10:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01110081_e0d94a4a",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ba3a59_df2b7d78",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-11-02T09:37:49Z",
       "side": 1,
       "message": "Shouldn\u0027t we decode the block type properly (using `BlockTypeImmediate`) and use `pc + 1 + block_type_immediate.length()`?",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acf3f3c_e947436b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-02T10:41:35Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "79ba3a59_df2b7d78",
       "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5772ff6_7993d3ca",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3201,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-02T10:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39cd7584_9c511994",
+      "range": {
+        "startLine": 3201,
+        "startChar": 42,
+        "endLine": 3201,
+        "endChar": 55
+      },
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94418e0d_641d2377",
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22605c0_3d3c3862",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-02T10:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94418e0d_641d2377",
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23225fac_8fc768ad",
@@ -122,6 +200,30 @@
       "writtenOn": "2023-11-02T09:37:49Z",
       "side": 1,
       "message": "These values are \"empty\" (they just store the type), right? Why do we push them, only to pop them (via `shrink_to`) afterwards again?\nIs this only so the interfaces have some space with to store operations / nodes? Liftoff probably won\u0027t use this. I wonder if this is worth revisiting (later?).",
+      "range": {
+        "startLine": 3434,
+        "startChar": 0,
+        "endLine": 3435,
+        "endChar": 71
+      },
+      "revId": "8fe6f45d9fa20512c11c836a14cb6b10ef22e7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb3a020_497e38c1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3435,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-02T10:41:35Z",
+      "side": 1,
+      "message": "The turboshaft interface fills them with the unpacked values and uses BrOrRet to branch to the catch block, and BrOrRet expects the values to be on the stack. I think this makes the implementation a bit simpler but we can certainly revisit that later when we have the liftoff backend.",
+      "parentUuid": "23225fac_8fc768ad",
       "range": {
         "startLine": 3434,
         "startChar": 0,
