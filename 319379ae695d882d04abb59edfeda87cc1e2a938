@@ -214,6 +214,24 @@
       "parentUuid": "abb9c45a_f9e9828e",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f58df2_7e5b5a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-11-02T08:40:38Z",
+      "side": 1,
+      "message": "Thanks for the explanation!\n\nDid you agree anything about whether you\u0027ll add a IncompatibleCPU enum value right from the start or only later?\n\nLooks like in this CL you don\u0027t include the CPU features in the snapshot header. I wonder if managing the snapshot compatibility will be difficult? Maybe not? There we could also decide to do it now (\u003d in a follow-up CL) or do it in the future. Maybe better to not add unneeded code until it\u0027s really needed, so it\u0027s OK to skip it for now I think.\n\n-\u003e Unless you agreed something else, should be fine to leave the enum value and including the cpu features in the snapshot header out of this CL.",
+      "parentUuid": "5ae1826a_22953846",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

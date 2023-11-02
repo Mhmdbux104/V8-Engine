@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98d00a8_d3475fd2",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-11-02T08:40:38Z",
+      "side": 0,
+      "message": "You could copy this comment over",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "937cf0084d3b986247caa8ffb7862d7c53155795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
