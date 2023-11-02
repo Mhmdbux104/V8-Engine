@@ -34,6 +34,22 @@ class UseMap {
   ZoneVector<ZoneVector<OpIndex>> saturated_uses_;
 };
 
+// VariableUseMap should be used when uses could be added/removed because of
+// in-place modifications of the graph.
+class VariableUseMap {
+ public:
+  VariableUseMap(Graph& graph, Zone* zone);
+  base::Vector<const OpIndex> uses(OpIndex index) const;
+
+  void Remove(OpIndex index);
+
+  void ShareUses(OpIndex from, OpIndex to);
+
+ private:
+  Graph& graph_;
+  GrowingOpIndexSidetable<ZoneVector<OpIndex>*> uses_;
+};
+
 }  // namespace v8::internal::compiler::turboshaft
 
 #endif  // V8_COMPILER_TURBOSHAFT_USE_MAP_H_

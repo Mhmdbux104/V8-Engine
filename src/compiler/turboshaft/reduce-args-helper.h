@@ -9,16 +9,30 @@
 
 namespace v8::internal::compiler::turboshaft {
 
-template <class Callback>
+struct IdentOpIndexMapper {
+  OpIndex operator()(OpIndex idx) { return idx; }
+  OptionalOpIndex operator()(OptionalOpIndex idx) { return idx; }
+  base::Vector<const OpIndex> operator()(base::Vector<const OpIndex> vec) {
+    return vec;
+  }
+};
+
+template <class Callback, class OpIndexMapper>
 class CallWithReduceArgsHelper {
  public:
-  explicit CallWithReduceArgsHelper(Callback callback)
-      : callback_(std::move(callback)) {
+  explicit CallWithReduceArgsHelper(Callback callback,
+                                    OpIndexMapper op_index_mapper)
+      : callback_(std::move(callback)),
+        op_index_mapper_(std::move(op_index_mapper)) {
 #define TEST(op) \
   static_assert( \
       std::is_same_v<decltype((*this)(std::declval<op##Op>())), OpIndex>);
     TURBOSHAFT_OPERATION_LIST(TEST)
 #undef TEST
+  }
+
+  OpIndex operator()(const SubgraphOp& op) {
+    return callback_(op.subgraph_start);
   }
 
   OpIndex operator()(const GotoOp& op) { return callback_(op.destination); }
@@ -28,140 +42,143 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const SwitchOp& op) {
-    return callback_(op.input(), op.cases, op.default_case, op.default_hint);
+    return callback_(Map(op.input()), op.cases, op.default_case,
+                     op.default_hint);
   }
 
-  OpIndex operator()(const PhiOp& op) { return callback_(op.inputs(), op.rep); }
+  OpIndex operator()(const PhiOp& op) {
+    return callback_(Map(op.inputs()), op.rep);
+  }
 
   OpIndex operator()(const PendingLoopPhiOp& op) {
-    return callback_(op.first(), op.rep);
+    return callback_(Map(op.first()), op.rep);
   }
 
   OpIndex operator()(const FrameStateOp& op) {
-    return callback_(op.inputs(), op.inlined, op.data);
+    return callback_(Map(op.inputs()), op.inlined, op.data);
   }
 
   OpIndex operator()(const CallOp& op) {
-    return callback_(op.callee(), op.frame_state(), op.arguments(),
-                     op.descriptor, op.Effects());
+    return callback_(Map(op.callee()), Map(op.frame_state()),
+                     Map(op.arguments()), op.descriptor, op.Effects());
   }
 
   OpIndex operator()(const CheckExceptionOp& op) {
-    return callback_(op.throwing_operation(), op.didnt_throw_block,
+    return callback_(Map(op.throwing_operation()), op.didnt_throw_block,
                      op.catch_block);
   }
 
   OpIndex operator()(const CatchBlockBeginOp& op) { return callback_(); }
 
   OpIndex operator()(const DidntThrowOp& op) {
-    return callback_(op.throwing_operation(), op.has_catch_block,
+    return callback_(Map(op.throwing_operation()), op.has_catch_block,
                      op.results_rep);
   }
 
   OpIndex operator()(const TailCallOp& op) {
-    return callback_(op.callee(), op.arguments(), op.descriptor);
+    return callback_(Map(op.callee()), Map(op.arguments()), op.descriptor);
   }
 
   OpIndex operator()(const ReturnOp& op) {
-    return callback_(op.pop_count(), op.return_values());
+    return callback_(Map(op.pop_count()), Map(op.return_values()));
   }
 
   OpIndex operator()(const OverflowCheckedBinopOp& op) {
-    return callback_(op.left(), op.right(), op.kind, op.rep);
+    return callback_(Map(op.left()), Map(op.right()), op.kind, op.rep);
   }
 
   OpIndex operator()(const WordUnaryOp& op) {
-    return callback_(op.input(), op.kind, op.rep);
+    return callback_(Map(op.input()), op.kind, op.rep);
   }
 
   OpIndex operator()(const FloatUnaryOp& op) {
-    return callback_(op.input(), op.kind, op.rep);
+    return callback_(Map(op.input()), op.kind, op.rep);
   }
 
   OpIndex operator()(const ShiftOp& op) {
-    return callback_(op.left(), op.right(), op.kind, op.rep);
+    return callback_(Map(op.left()), Map(op.right()), op.kind, op.rep);
   }
 
   OpIndex operator()(const EqualOp& op) {
-    return callback_(op.left(), op.right(), op.rep);
+    return callback_(Map(op.left()), Map(op.right()), op.rep);
   }
 
   OpIndex operator()(const ComparisonOp& op) {
-    return callback_(op.left(), op.right(), op.kind, op.rep);
+    return callback_(Map(op.left()), Map(op.right()), op.kind, op.rep);
   }
 
   OpIndex operator()(const ChangeOp& op) {
-    return callback_(op.input(), op.kind, op.assumption, op.from, op.to);
+    return callback_(Map(op.input()), op.kind, op.assumption, op.from, op.to);
   }
 
   OpIndex operator()(const ChangeOrDeoptOp& op) {
-    return callback_(op.input(), op.frame_state(), op.kind, op.minus_zero_mode,
-                     op.feedback);
-  }
-
-  OpIndex operator()(const TryChangeOp& op) {
-    return callback_(op.input(), op.kind, op.from, op.to);
-  }
-
-  OpIndex operator()(const BitcastWord32PairToFloat64Op& op) {
-    return callback_(op.high_word32(), op.low_word32());
-  }
-
-  OpIndex operator()(const TaggedBitcastOp& op) {
-    return callback_(op.input(), op.from, op.to);
-  }
-
-  OpIndex operator()(const ObjectIsOp& op) {
-    return callback_(op.input(), op.kind, op.input_assumptions);
-  }
-
-  OpIndex operator()(const FloatIsOp& op) {
-    return callback_(op.input(), op.kind, op.input_rep);
-  }
-
-  OpIndex operator()(const ObjectIsNumericValueOp& op) {
-    return callback_(op.input(), op.kind, op.input_rep);
-  }
-
-  OpIndex operator()(const ConvertOp& op) {
-    return callback_(op.input(), op.from, op.to);
-  }
-
-  OpIndex operator()(const ConvertUntaggedToJSPrimitiveOp& op) {
-    return callback_(op.input(), op.kind, op.input_rep, op.input_interpretation,
-                     op.minus_zero_mode);
-  }
-
-  OpIndex operator()(const ConvertUntaggedToJSPrimitiveOrDeoptOp& op) {
-    return callback_(op.input(), op.frame_state(), op.kind, op.input_rep,
-                     op.input_interpretation, op.feedback);
-  }
-
-  OpIndex operator()(const ConvertJSPrimitiveToUntaggedOp& op) {
-    return callback_(op.input(), op.kind, op.input_assumptions);
-  }
-
-  OpIndex operator()(const ConvertJSPrimitiveToUntaggedOrDeoptOp& op) {
-    return callback_(op.input(), op.frame_state(), op.from_kind, op.to_kind,
+    return callback_(Map(op.input()), Map(op.frame_state()), op.kind,
                      op.minus_zero_mode, op.feedback);
   }
 
+  OpIndex operator()(const TryChangeOp& op) {
+    return callback_(Map(op.input()), op.kind, op.from, op.to);
+  }
+
+  OpIndex operator()(const BitcastWord32PairToFloat64Op& op) {
+    return callback_(Map(op.high_word32()), Map(op.low_word32()));
+  }
+
+  OpIndex operator()(const TaggedBitcastOp& op) {
+    return callback_(Map(op.input()), op.from, op.to);
+  }
+
+  OpIndex operator()(const ObjectIsOp& op) {
+    return callback_(Map(op.input()), op.kind, op.input_assumptions);
+  }
+
+  OpIndex operator()(const FloatIsOp& op) {
+    return callback_(Map(op.input()), op.kind, op.input_rep);
+  }
+
+  OpIndex operator()(const ObjectIsNumericValueOp& op) {
+    return callback_(Map(op.input()), op.kind, op.input_rep);
+  }
+
+  OpIndex operator()(const ConvertOp& op) {
+    return callback_(Map(op.input()), op.from, op.to);
+  }
+
+  OpIndex operator()(const ConvertUntaggedToJSPrimitiveOp& op) {
+    return callback_(Map(op.input()), op.kind, op.input_rep,
+                     op.input_interpretation, op.minus_zero_mode);
+  }
+
+  OpIndex operator()(const ConvertUntaggedToJSPrimitiveOrDeoptOp& op) {
+    return callback_(Map(op.input()), Map(op.frame_state()), op.kind,
+                     op.input_rep, op.input_interpretation, op.feedback);
+  }
+
+  OpIndex operator()(const ConvertJSPrimitiveToUntaggedOp& op) {
+    return callback_(Map(op.input()), op.kind, op.input_assumptions);
+  }
+
+  OpIndex operator()(const ConvertJSPrimitiveToUntaggedOrDeoptOp& op) {
+    return callback_(Map(op.input()), Map(op.frame_state()), op.from_kind,
+                     op.to_kind, op.minus_zero_mode, op.feedback);
+  }
+
   OpIndex operator()(const TruncateJSPrimitiveToUntaggedOp& op) {
-    return callback_(op.input(), op.kind, op.input_assumptions);
+    return callback_(Map(op.input()), op.kind, op.input_assumptions);
   }
 
   OpIndex operator()(const TruncateJSPrimitiveToUntaggedOrDeoptOp& op) {
-    return callback_(op.input(), op.frame_state(), op.kind,
+    return callback_(Map(op.input()), Map(op.frame_state()), op.kind,
                      op.input_requirement, op.feedback);
   }
 
   OpIndex operator()(const ConvertJSPrimitiveToObjectOp& op) {
-    return callback_(op.value(), op.global_proxy(), op.mode);
+    return callback_(Map(op.value()), Map(op.global_proxy()), op.mode);
   }
 
   OpIndex operator()(const SelectOp& op) {
-    return callback_(op.cond(), op.vtrue(), op.vfalse(), op.rep, op.hint,
-                     op.implem);
+    return callback_(Map(op.cond()), Map(op.vtrue()), Map(op.vfalse()), op.rep,
+                     op.hint, op.implem);
   }
 
   OpIndex operator()(const ConstantOp& op) {
@@ -169,26 +186,28 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const LoadOp& op) {
-    return callback_(op.base(), op.index(), op.kind, op.loaded_rep,
+    return callback_(Map(op.base()), Map(op.index()), op.kind, op.loaded_rep,
                      op.result_rep, op.offset, op.element_size_log2);
   }
 
   OpIndex operator()(const StoreOp& op) {
-    return callback_(op.base(), op.index(), op.value(), op.kind, op.stored_rep,
-                     op.write_barrier, op.offset, op.element_size_log2,
-                     op.maybe_initializing_or_transitioning,
-                     op.indirect_pointer_tag());
+    return callback_(
+        Map(op.base()), Map(op.index()), Map(op.value()), op.kind,
+        op.stored_rep, op.write_barrier, op.offset, op.element_size_log2,
+        op.maybe_initializing_or_transitioning, op.indirect_pointer_tag());
   }
 
   OpIndex operator()(const AllocateOp& op) {
-    return callback_(op.size(), op.type);
+    return callback_(Map(op.size()), op.type);
   }
 
   OpIndex operator()(const DecodeExternalPointerOp& op) {
     return callback_(op.handle(), op.tag);
   }
 
-  OpIndex operator()(const RetainOp& op) { return callback_(op.retained()); }
+  OpIndex operator()(const RetainOp& op) {
+    return callback_(Map(op.retained()));
+  }
 
   OpIndex operator()(const ParameterOp& op) {
     return callback_(op.parameter_index, op.rep, op.debug_name);
@@ -197,7 +216,7 @@ class CallWithReduceArgsHelper {
   OpIndex operator()(const OsrValueOp& op) { return callback_(op.index); }
 
   OpIndex operator()(const StackPointerGreaterThanOp& op) {
-    return callback_(op.stack_limit(), op.kind);
+    return callback_(Map(op.stack_limit()), op.kind);
   }
 
   OpIndex operator()(const StackSlotOp& op) {
@@ -207,118 +226,120 @@ class CallWithReduceArgsHelper {
   OpIndex operator()(const FrameConstantOp& op) { return callback_(op.kind); }
 
   OpIndex operator()(const DeoptimizeOp& op) {
-    return callback_(op.frame_state(), op.parameters);
+    return callback_(Map(op.frame_state()), op.parameters);
   }
 
   OpIndex operator()(const DeoptimizeIfOp& op) {
-    return callback_(op.condition(), op.frame_state(), op.negated,
+    return callback_(Map(op.condition()), Map(op.frame_state()), op.negated,
                      op.parameters);
   }
 
 #if V8_ENABLE_WEBASSEMBLY
   OpIndex operator()(const TrapIfOp& op) {
-    return callback_(op.condition(), op.frame_state(), op.negated, op.trap_id);
+    return callback_(Map(op.condition()), Map(op.frame_state()), op.negated,
+                     op.trap_id);
   }
 #endif
 
   OpIndex operator()(const ProjectionOp& op) {
-    return callback_(op.input(), op.index, op.rep);
+    return callback_(Map(op.input()), op.index, op.rep);
   }
 
   OpIndex operator()(const WordBinopOp& op) {
-    return callback_(op.left(), op.right(), op.kind, op.rep);
+    return callback_(Map(op.left()), Map(op.right()), op.kind, op.rep);
   }
 
   OpIndex operator()(const FloatBinopOp& op) {
-    return callback_(op.left(), op.right(), op.kind, op.rep);
+    return callback_(Map(op.left()), Map(op.right()), op.kind, op.rep);
   }
 
   OpIndex operator()(const UnreachableOp& op) { return callback_(); }
 
   OpIndex operator()(const StaticAssertOp& op) {
-    return callback_(op.condition(), op.source);
+    return callback_(Map(op.condition()), op.source);
   }
 
   OpIndex operator()(const CheckTurboshaftTypeOfOp& op) {
-    return callback_(op.input(), op.rep, op.type, op.successful);
+    return callback_(Map(op.input()), op.rep, op.type, op.successful);
   }
 
   OpIndex operator()(const NewConsStringOp& op) {
-    return callback_(op.length(), op.first(), op.second());
+    return callback_(Map(op.length()), Map(op.first()), Map(op.second()));
   }
 
   OpIndex operator()(const NewArrayOp& op) {
-    return callback_(op.length(), op.kind, op.allocation_type);
+    return callback_(Map(op.length()), op.kind, op.allocation_type);
   }
 
   OpIndex operator()(const DoubleArrayMinMaxOp& op) {
-    return callback_(op.array(), op.kind);
+    return callback_(Map(op.array()), op.kind);
   }
 
   OpIndex operator()(const LoadFieldByIndexOp& op) {
-    return callback_(op.object(), op.index());
+    return callback_(Map(op.object()), Map(op.index()));
   }
 
   OpIndex operator()(const DebugBreakOp& op) { return callback_(); }
 
   OpIndex operator()(const DebugPrintOp& op) {
-    return callback_(op.input(), op.rep);
+    return callback_(Map(op.input()), op.rep);
   }
 
   OpIndex operator()(const BigIntBinopOp& op) {
-    return callback_(op.left(), op.right(), op.frame_state(), op.kind);
+    return callback_(Map(op.left()), Map(op.right()), Map(op.frame_state()),
+                     op.kind);
   }
 
   OpIndex operator()(const BigIntEqualOp& op) {
-    return callback_(op.left(), op.right());
+    return callback_(Map(op.left()), Map(op.right()));
   }
 
   OpIndex operator()(const BigIntComparisonOp& op) {
-    return callback_(op.left(), op.right(), op.kind);
+    return callback_(Map(op.left()), Map(op.right()), op.kind);
   }
 
   OpIndex operator()(const BigIntUnaryOp& op) {
-    return callback_(op.input(), op.kind);
+    return callback_(Map(op.input()), op.kind);
   }
 
   OpIndex operator()(const LoadRootRegisterOp& op) { return callback_(); }
 
   OpIndex operator()(const StringAtOp& op) {
-    return callback_(op.string(), op.position(), op.kind);
+    return callback_(Map(op.string()), Map(op.position()), op.kind);
   }
 
 #ifdef V8_INTL_SUPPORT
   OpIndex operator()(const StringToCaseIntlOp& op) {
-    return callback_(op.string(), op.kind);
+    return callback_(Map(op.string()), op.kind);
   }
 #endif
 
   OpIndex operator()(const StringLengthOp& op) {
-    return callback_(op.string());
+    return callback_(Map(op.string()));
   }
 
   OpIndex operator()(const StringIndexOfOp& op) {
-    return callback_(op.string(), op.search(), op.position());
+    return callback_(Map(op.string()), Map(op.search()), Map(op.position()));
   }
 
   OpIndex operator()(const StringFromCodePointAtOp& op) {
-    return callback_(op.string(), op.index());
+    return callback_(Map(op.string()), Map(op.index()));
   }
 
   OpIndex operator()(const StringSubstringOp& op) {
-    return callback_(op.string(), op.start(), op.end());
+    return callback_(Map(op.string()), Map(op.start()), Map(op.end()));
   }
 
   OpIndex operator()(const StringConcatOp& op) {
-    return callback_(op.left(), op.right());
+    return callback_(Map(op.left()), Map(op.right()));
   }
 
   OpIndex operator()(const StringEqualOp& op) {
-    return callback_(op.left(), op.right());
+    return callback_(Map(op.left()), Map(op.right()));
   }
 
   OpIndex operator()(const StringComparisonOp& op) {
-    return callback_(op.left(), op.right(), op.kind);
+    return callback_(Map(op.left()), Map(op.right()), op.kind);
   }
 
   OpIndex operator()(const ArgumentsLengthOp& op) {
@@ -326,115 +347,122 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const NewArgumentsElementsOp& op) {
-    return callback_(op.arguments_count(), op.type, op.formal_parameter_count);
+    return callback_(Map(op.arguments_count()), op.type,
+                     op.formal_parameter_count);
   }
 
   OpIndex operator()(const LoadTypedElementOp& op) {
-    return callback_(op.buffer(), op.base(), op.external(), op.index(),
-                     op.array_type);
+    return callback_(Map(op.buffer()), Map(op.base()), Map(op.external()),
+                     Map(op.index()), op.array_type);
   }
 
   OpIndex operator()(const LoadDataViewElementOp& op) {
-    return callback_(op.object(), op.storage(), op.index(),
-                     op.is_little_endian(), op.element_type);
+    return callback_(Map(op.object()), Map(op.storage()), Map(op.index()),
+                     Map(op.is_little_endian()), op.element_type);
   }
 
   OpIndex operator()(const LoadStackArgumentOp& op) {
-    return callback_(op.base(), op.index());
+    return callback_(Map(op.base()), Map(op.index()));
   }
 
   OpIndex operator()(const StoreTypedElementOp& op) {
-    return callback_(op.buffer(), op.base(), op.external(), op.index(),
-                     op.value(), op.array_type);
+    return callback_(Map(op.buffer()), Map(op.base()), Map(op.external()),
+                     Map(op.index()), Map(op.value()), op.array_type);
   }
 
   OpIndex operator()(const StoreDataViewElementOp& op) {
-    return callback_(op.object(), op.storage(), op.index(), op.value(),
-                     op.is_little_endian(), op.element_type);
+    return callback_(Map(op.object()), Map(op.storage()), Map(op.index()),
+                     Map(op.value()), Map(op.is_little_endian()),
+                     op.element_type);
   }
 
   OpIndex operator()(const TransitionAndStoreArrayElementOp& op) {
-    return callback_(op.array(), op.index(), op.value(), op.kind, op.fast_map,
-                     op.double_map);
+    return callback_(Map(op.array()), Map(op.index()), Map(op.value()), op.kind,
+                     op.fast_map, op.double_map);
   }
 
   OpIndex operator()(const CompareMapsOp& op) {
-    return callback_(op.heap_object(), op.maps);
+    return callback_(Map(op.heap_object()), op.maps);
   }
 
   OpIndex operator()(const CheckMapsOp& op) {
-    return callback_(op.heap_object(), op.frame_state(), op.maps, op.flags,
-                     op.feedback);
+    return callback_(Map(op.heap_object()), Map(op.frame_state()), op.maps,
+                     op.flags, op.feedback);
   }
 
   OpIndex operator()(const AssumeMapOp& op) {
-    return callback_(op.heap_object(), op.maps);
+    return callback_(Map(op.heap_object()), op.maps);
   }
 
   OpIndex operator()(const CheckedClosureOp& op) {
-    return callback_(op.input(), op.frame_state(), op.feedback_cell);
+    return callback_(Map(op.input()), Map(op.frame_state()), op.feedback_cell);
   }
 
   OpIndex operator()(const CheckEqualsInternalizedStringOp& op) {
-    return callback_(op.expected(), op.value(), op.frame_state());
+    return callback_(Map(op.expected()), Map(op.value()),
+                     Map(op.frame_state()));
   }
 
-  OpIndex operator()(const LoadMessageOp& op) { return callback_(op.offset()); }
+  OpIndex operator()(const LoadMessageOp& op) {
+    return callback_(Map(op.offset()));
+  }
 
   OpIndex operator()(const StoreMessageOp& op) {
-    return callback_(op.offset(), op.object());
+    return callback_(Map(op.offset()), Map(op.object()));
   }
 
   OpIndex operator()(const SameValueOp& op) {
-    return callback_(op.left(), op.right(), op.mode);
+    return callback_(Map(op.left()), Map(op.right()), op.mode);
   }
 
   OpIndex operator()(const Float64SameValueOp& op) {
-    return callback_(op.left(), op.right());
+    return callback_(Map(op.left()), Map(op.right()));
   }
 
   OpIndex operator()(const FastApiCallOp& op) {
-    return callback_(op.data_argument(), op.arguments(), op.parameters);
+    return callback_(Map(op.data_argument()), Map(op.arguments()),
+                     op.parameters);
   }
 
   OpIndex operator()(const RuntimeAbortOp& op) { return callback_(op.reason); }
 
   OpIndex operator()(const EnsureWritableFastElementsOp& op) {
-    return callback_(op.object(), op.elements());
+    return callback_(Map(op.object()), Map(op.elements()));
   }
 
   OpIndex operator()(const MaybeGrowFastElementsOp& op) {
-    return callback_(op.object(), op.elements(), op.index(),
-                     op.elements_length(), op.frame_state(), op.mode,
+    return callback_(Map(op.object()), Map(op.elements()), Map(op.index()),
+                     Map(op.elements_length()), Map(op.frame_state()), op.mode,
                      op.feedback);
   }
 
   OpIndex operator()(const TransitionElementsKindOp& op) {
-    return callback_(op.object(), op.transition);
+    return callback_(Map(op.object()), op.transition);
   }
 
   OpIndex operator()(const FindOrderedHashEntryOp& op) {
-    return callback_(op.data_structure(), op.key(), op.kind);
+    return callback_(Map(op.data_structure()), Map(op.key()), op.kind);
   }
 
   OpIndex operator()(const Word32PairBinopOp& op) {
-    return callback_(op.left_low(), op.left_high(), op.right_low(),
-                     op.right_high(), op.kind);
+    return callback_(Map(op.left_low()), Map(op.left_high()),
+                     Map(op.right_low()), Map(op.right_high()), op.kind);
   }
 
   OpIndex operator()(const TupleOp& tuple) {
-    return callback_(const_cast<TupleOp&>(tuple).inputs());
+    return callback_(Map(const_cast<TupleOp&>(tuple).inputs()));
   }
 
   OpIndex operator()(const AtomicRMWOp& op) {
-    return callback_(op.base(), op.index(), op.value(), op.expected(),
-                     op.bin_op, op.result_rep, op.input_rep,
+    return callback_(Map(op.base()), Map(op.index()), Map(op.value()),
+                     Map(op.expected()), op.bin_op, op.result_rep, op.input_rep,
                      op.memory_access_kind);
   }
 
   OpIndex operator()(const AtomicWord32PairOp& op) {
-    return callback_(op.base(), op.index(), op.value_low(), op.value_high(),
-                     op.expected_low(), op.expected_high(), op.kind, op.offset);
+    return callback_(Map(op.base()), Map(op.index()), Map(op.value_low()),
+                     Map(op.value_high()), Map(op.expected_low()),
+                     Map(op.expected_high()), op.kind, op.offset);
   }
 
   OpIndex operator()(const MemoryBarrierOp& op) {
@@ -447,67 +475,69 @@ class CallWithReduceArgsHelper {
 
 #ifdef V8_ENABLE_WEBASSEMBLY
   OpIndex operator()(const GlobalGetOp& op) {
-    return callback_(op.instance(), op.global);
+    return callback_(Map(op.instance()), op.global);
   }
 
   OpIndex operator()(const GlobalSetOp& op) {
-    return callback_(op.instance(), op.value(), op.global);
+    return callback_(Map(op.instance()), Map(op.value()), op.global);
   }
 
   OpIndex operator()(const NullOp& op) { return callback_(op.type); }
 
   OpIndex operator()(const IsNullOp& op) {
-    return callback_(op.object(), op.type);
+    return callback_(Map(op.object()), op.type);
   }
 
   OpIndex operator()(const AssertNotNullOp& op) {
-    return callback_(op.object(), op.type, op.trap_id);
+    return callback_(Map(op.object()), op.type, op.trap_id);
   }
 
   OpIndex operator()(const RttCanonOp& op) {
-    return callback_(op.instance(), op.type_index);
+    return callback_(Map(op.instance()), op.type_index);
   }
 
   OpIndex operator()(const WasmTypeCheckOp& op) {
-    return callback_(op.object(), op.rtt(), op.config);
+    return callback_(Map(op.object()), Map(op.rtt()), op.config);
   }
 
   OpIndex operator()(const WasmTypeCastOp& op) {
-    return callback_(op.object(), op.rtt(), op.config);
+    return callback_(Map(op.object()), Map(op.rtt()), op.config);
   }
 
   OpIndex operator()(const StructGetOp& op) {
-    return callback_(op.object(), op.type, op.type_index, op.field_index,
+    return callback_(Map(op.object()), op.type, op.type_index, op.field_index,
                      op.is_signed, op.null_check);
   }
 
   OpIndex operator()(const StructSetOp& op) {
-    return callback_(op.object(), op.value(), op.type, op.type_index,
+    return callback_(Map(op.object()), Map(op.value()), op.type, op.type_index,
                      op.field_index, op.null_check);
   }
 
   OpIndex operator()(const ArrayGetOp& op) {
-    return callback_(op.array(), op.index(), op.element_type, op.is_signed);
+    return callback_(Map(op.array()), Map(op.index()), op.element_type,
+                     op.is_signed);
   }
 
   OpIndex operator()(const ArraySetOp& op) {
-    return callback_(op.array(), op.index(), op.value(), op.element_type);
+    return callback_(Map(op.array()), Map(op.index()), Map(op.value()),
+                     op.element_type);
   }
 
   OpIndex operator()(const ArrayLengthOp& op) {
-    return callback_(op.array(), op.null_check);
+    return callback_(Map(op.array()), op.null_check);
   }
 
   OpIndex operator()(const WasmAllocateArrayOp& op) {
-    return callback_(op.rtt(), op.length(), op.array_type);
+    return callback_(Map(op.rtt()), Map(op.length()), op.array_type);
   }
 
   OpIndex operator()(const WasmAllocateStructOp& op) {
-    return callback_(op.rtt(), op.struct_type);
+    return callback_(Map(op.rtt()), op.struct_type);
   }
 
   OpIndex operator()(const WasmRefFuncOp& op) {
-    return callback_(op.instance(), op.function_index);
+    return callback_(Map(op.instance()), op.function_index);
   }
 
   OpIndex operator()(const Simd128ConstantOp& op) {
@@ -515,82 +545,91 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const Simd128BinopOp& op) {
-    return callback_(op.left(), op.right(), op.kind);
+    return callback_(Map(op.left()), Map(op.right()), op.kind);
   }
 
   OpIndex operator()(const Simd128UnaryOp& op) {
-    return callback_(op.input(), op.kind);
+    return callback_(Map(op.input()), op.kind);
   }
 
   OpIndex operator()(const Simd128ShiftOp& op) {
-    return callback_(op.input(), op.shift(), op.kind);
+    return callback_(Map(op.input()), Map(op.shift()), op.kind);
   }
 
   OpIndex operator()(const Simd128TestOp& op) {
-    return callback_(op.input(), op.kind);
+    return callback_(Map(op.input()), op.kind);
   }
 
   OpIndex operator()(const Simd128SplatOp& op) {
-    return callback_(op.input(), op.kind);
+    return callback_(Map(op.input()), op.kind);
   }
 
   OpIndex operator()(const Simd128TernaryOp& op) {
-    return callback_(op.first(), op.second(), op.third(), op.kind);
+    return callback_(Map(op.first()), Map(op.second()), Map(op.third()),
+                     op.kind);
   }
 
   OpIndex operator()(const Simd128ExtractLaneOp& op) {
-    return callback_(op.input(), op.kind, op.lane);
+    return callback_(Map(op.input()), op.kind, op.lane);
   }
 
   OpIndex operator()(const Simd128ReplaceLaneOp& op) {
-    return callback_(op.into(), op.new_lane(), op.kind, op.lane);
+    return callback_(Map(op.into()), Map(op.new_lane()), op.kind, op.lane);
   }
 
   OpIndex operator()(const Simd128LaneMemoryOp& op) {
-    return callback_(op.base(), op.index(), op.value(), op.mode, op.kind,
-                     op.lane_kind, op.lane, op.offset);
+    return callback_(Map(op.base()), Map(op.index()), Map(op.value()), op.mode,
+                     op.kind, op.lane_kind, op.lane, op.offset);
   }
 
   OpIndex operator()(const Simd128LoadTransformOp& op) {
-    return callback_(op.base(), op.index(), op.load_kind, op.transform_kind,
-                     op.offset);
+    return callback_(Map(op.base()), Map(op.index()), op.load_kind,
+                     op.transform_kind, op.offset);
   }
 
   OpIndex operator()(const Simd128ShuffleOp& op) {
-    return callback_(op.left(), op.right(), op.shuffle);
+    return callback_(Map(op.left()), Map(op.right()), op.shuffle);
   }
 
   OpIndex operator()(const StringAsWtf16Op& op) {
-    return callback_(op.string());
+    return callback_(Map(op.string()));
   }
 
   OpIndex operator()(const StringPrepareForGetCodeUnitOp& op) {
-    return callback_(op.string());
+    return callback_(Map(op.string()));
   }
 
   OpIndex operator()(const ExternConvertAnyOp& op) {
-    return callback_(op.object());
+    return callback_(Map(op.object()));
   }
 
   OpIndex operator()(const AnyConvertExternOp& op) {
-    return callback_(op.object());
+    return callback_(Map(op.object()));
   }
 
   OpIndex operator()(const WasmTypeAnnotationOp& op) {
-    return callback_(op.value(), op.type);
+    return callback_(Map(op.value()), op.type);
   }
 #endif
 
  private:
+  OpIndex Map(OpIndex idx) { return op_index_mapper_(idx); }
+  OptionalOpIndex Map(OptionalOpIndex idx) { return op_index_mapper_(idx); }
+  base::Vector<const OpIndex> Map(base::Vector<const OpIndex> vec) {
+    return op_index_mapper_(vec);
+  }
   Callback callback_;
+  OpIndexMapper op_index_mapper_;
 };
 
 // Construct a callable that takes the Operation as an argument and calls the
 // provided callback with the REDUCE(Op) signature.. This can be used to
 // "unpack" an Operation and pass its values back inta a Reduce function.
-template <class Callback>
-auto CallWithReduceArgs(Callback callback) {
-  return CallWithReduceArgsHelper<Callback>(callback);
+template <class Callback, class OpIndexMapper = IdentOpIndexMapper>
+auto CallWithReduceArgs(Callback callback,
+                        OpIndexMapper op_index_mapper = IdentOpIndexMapper{}) {
+  return CallWithReduceArgsHelper<Callback, OpIndexMapper>(
+      callback, op_index_mapper);
 }
 
 }  // namespace v8::internal::compiler::turboshaft

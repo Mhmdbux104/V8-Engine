@@ -1640,6 +1640,7 @@ bool IsUnlikelySuccessor(const Block* block, const Block* successor,
       DCHECK_NE(it, swtch.cases.end());
       return it->hint == BranchHint::kFalse;
     }
+    case Opcode::kSubgraph:
     case Opcode::kDeoptimize:
     case Opcode::kTailCall:
     case Opcode::kUnreachable:
@@ -1659,6 +1660,16 @@ bool Operation::IsOnlyUserOf(const Operation& value, const Graph& graph) const {
   if (value.saturated_use_count.IsOne()) return true;
   return std::count(inputs().begin(), inputs().end(), graph.Index(value)) ==
          value.saturated_use_count.Get();
+}
+
+size_t HashValue(const Operation& op) {
+  switch (op.opcode) {
+#define CASE(Name)      \
+  case Opcode::k##Name: \
+    return op.Cast<Name##Op>().hash_value();
+    TURBOSHAFT_OPERATION_LIST(CASE)
+#undef CASE
+  }
 }
 
 }  // namespace v8::internal::compiler::turboshaft

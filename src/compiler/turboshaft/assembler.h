@@ -28,12 +28,14 @@
 #include "src/compiler/turboshaft/operation-matcher.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/optimization-phase.h"
+#include "src/compiler/turboshaft/reduce-args-helper.h"
 #include "src/compiler/turboshaft/reducer-traits.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/turboshaft/runtime-call-descriptors.h"
 #include "src/compiler/turboshaft/sidetable.h"
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/compiler/turboshaft/uniform-reducer-adapter.h"
+#include "src/compiler/turboshaft/use-map.h"
 #include "src/compiler/turboshaft/utils.h"
 #include "src/logging/runtime-call-stats.h"
 #include "src/objects/heap-number.h"
@@ -555,7 +557,8 @@ class ScopedVariable : Variable {
  public:
   explicit ScopedVariable(Assembler& assembler)
       : Variable(assembler.NewVariable(
-            static_cast<const RegisterRepresentation&>(V<T>::rep))),
+            static_cast<const RegisterRepresentation&>(V<T>::rep),
+            IsScopedVar::kYes)),
         assembler_(assembler) {}
   ScopedVariable(Assembler& assembler, V<T> initial_value)
       : ScopedVariable(assembler) {
@@ -3192,12 +3195,81 @@ class AssemblerOpInterface {
     Asm().Goto(info.end_block);
   }
 
+  struct RevisitOpIndexMapper {
+    explicit RevisitOpIndexMapper(Assembler& assembler)
+        : asm_(assembler), new_vec(assembler.phase_zone()) {}
+
+    OpIndex operator()(OpIndex idx) { return Asm().MapForRevisit(idx); }
+    OptionalOpIndex operator()(OptionalOpIndex idx) { return idx; }
+    base::Vector<const OpIndex> operator()(base::Vector<const OpIndex> vec) {
+      ZoneVector<OpIndex> new_vec(Asm().phase_zone());
+      for (OpIndex old_idx : vec) {
+        new_vec.push_back((*this)(old_idx));
+      }
+      return base::VectorOf(new_vec);
+    }
+
+   private:
+    Assembler& asm_;
+    Assembler& Asm() { return asm_; }
+    ZoneVector<OpIndex> new_vec;
+  };
+
+#define INPLACE_REDUCE_OP(Name)                                               \
+  void ReduceInPlace##Name(OpIndex index, bool trigger_revisit = true) {      \
+    DCHECK(Asm().is_inplace());                                               \
+    Asm().StartInPlaceReduction(index);                                       \
+    Name##Op& op = Asm().output_graph().Get(index).template Cast<Name##Op>(); \
+    /* TODO: is it always fine to skip such operations? */                    \
+    if constexpr (Opcode::k##Name == Opcode::kCatchBlockBegin ||              \
+                  Opcode::k##Name == Opcode::kCheckException ||               \
+                  Opcode::k##Name == Opcode::kDidntThrow ||                   \
+                  MayThrow(Opcode::k##Name)) {                                \
+      /* These operations should never be visited directly, but should always \
+       * be implicitely emitted when generating throwing operations. */       \
+      UNREACHABLE();                                                          \
+    } else {                                                                  \
+      Asm().RemoveFromUses(index, op);                                        \
+      uint64_t init_hash = op.hash_value();                                   \
+      OpIndex result = CallWithReduceArgs(                                    \
+          [&](auto... args) { return Asm().Reduce##Name(args...); },          \
+          RevisitOpIndexMapper(Asm()))(op);                                   \
+      uint64_t result_hash = HashValue(Asm().output_graph().Get(result));     \
+      if (init_hash != result_hash) {                                         \
+        Asm().MarkUsesForRevisit(index);                                      \
+      }                                                                       \
+      Asm().FinishInPlaceReduction(result);                                   \
+      if (trigger_revisit) Asm().RevisitUses();                               \
+    }                                                                         \
+  }
+  TURBOSHAFT_OPERATION_LIST(INPLACE_REDUCE_OP)
+#undef INPLACE_REDUCE_OP
+
+  // void TestInPlace(OpIndex index) {
+  //   DCHECK(Asm().is_inplace());
+  //   ConvertJSPrimitiveToUntaggedOrDeoptOp& op =
+  //       Asm()
+  //           .output_graph()
+  //           .Get(index)
+  //           .template Cast<ConvertJSPrimitiveToUntaggedOrDeoptOp>();
+  //   Asm().RemoveFromUses(index, op);
+  //   uint64_t init_hash = op.hash_value();
+  //   OpIndex result = CallWithReduceArgs([&](auto... args) {
+  //     return Asm().ReduceConvertJSPrimitiveToUntaggedOrDeopt(args...);
+  //   }, RevisitOpIndexMapper(Asm()))(op);
+  //   uint64_t result_hash = HashValue(Asm().output_graph().Get(result));
+  //   if (init_hash != result_hash) {
+  //     Asm().RevisitUses(index, true);
+  //   }
+  // }
+
  private:
 #ifdef DEBUG
 #define REDUCE_OP(Op)                                                    \
   template <class... Args>                                               \
   V8_INLINE OpIndex ReduceIfReachable##Op(Args... args) {                \
     if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {        \
+      std::cout << "Generating unreach ops\n";                           \
       DCHECK(Asm().conceptually_in_a_block());                           \
       return OpIndex::Invalid();                                         \
     }                                                                    \
@@ -3310,11 +3382,36 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
   class CatchScope;
 
   explicit Assembler(Graph& input_graph, Graph& output_graph, Zone* phase_zone,
-                     compiler::NodeOriginTable* origins)
+                     compiler::NodeOriginTable* origins, bool inplace = false)
       : GraphVisitor<Assembler>(input_graph, output_graph, phase_zone, origins),
         Stack(),
+        inplace_(inplace),
+        revisit_stack_(phase_zone),
+        revisit_map_(phase_zone, &input_graph),
+        revisit_inputs_vec_(phase_zone),
         matcher_(output_graph) {
     SupportedOperations::Initialize();
+    if (inplace) {
+      use_map_.emplace(input_graph, phase_zone);
+      output_graph.StartInPlaceModification();
+    } else {
+      output_graph.Reset();
+    }
+  }
+
+  ~Assembler() {
+    if (inplace_ && !finished_) {
+      Finish();
+    }
+  }
+
+  // When modifying the graph in-place, recomputing the dominator tree at the
+  // end is necessary. This is done automatically by Assembler's destructor, but
+  // can also be manually triggered with the `Finish` method.
+  void Finish() {
+    DCHECK(!finished_);
+    this->output_graph().EndInPlaceModification();
+    finished_ = true;
   }
 
   using Stack::Asm;
@@ -3374,6 +3471,98 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
     return this->output_graph().Get(op_idx);
   }
 
+  bool is_inplace() const { return inplace_; }
+
+  void StartInPlaceReduction(OpIndex index) {
+    inplace_input_idx_ = index;
+    has_inplace_emitted_ = false;
+    has_inplace_subgraph_ = false;
+    current_block_ =
+        &this->output_graph().Get(this->output_graph().BlockIndexOf(index));
+    inplace_second_part_block_ = nullptr;
+#ifdef DEBUG
+    set_conceptually_in_a_block(true);
+#endif
+  }
+  void FinishInPlaceReduction(OpIndex new_index) {
+    if (new_index != inplace_input_idx_) {
+      UpdateRevisitMapping(inplace_input_idx_, new_index);
+    }
+    if (inplace_second_part_block_ != nullptr) {
+      DCHECK_EQ(inplace_second_part_block_->PredecessorCount(), 0);
+      this->Goto(inplace_second_part_block_);
+    }
+    this->SealAndDiscardVariableSnapshot();
+    // We share the uses of {inplace_input_idx_} and {new_index}, so that users
+    // can have access to {new_index} uses by looking at the inputs of
+    // {inplace_input_idx_} rather than requiring all of their inputs to go
+    // through MapForRevisit before being able to look at their inputs' uses.
+    use_map_->ShareUses(inplace_input_idx_, new_index);
+    current_block_ = nullptr;
+#ifdef DEBUG
+    inplace_input_idx_ = OpIndex::Invalid();
+    has_inplace_emitted_ = false;
+    has_inplace_subgraph_ = false;
+    inplace_second_part_block_ = nullptr;
+    set_conceptually_in_a_block(false);
+#endif
+  }
+
+  // TODO(dmercadier): try to extract all of the revisit stuff into a separate
+  // class.
+  void RemoveFromUses(OpIndex index) {
+    RemoveFromUses(index, this->output_graph().Get(index));
+  }
+  void RemoveFromUses(OpIndex index, const Operation& op) {
+    DCHECK(use_map_.has_value());
+    use_map_.value().Remove(index);
+    for (OpIndex input : op.inputs()) {
+      this->output_graph().Get(input).saturated_use_count.Decr();
+    }
+  }
+
+  void MarkUsesForRevisit(OpIndex old_index) {
+    DCHECK(is_inplace());
+    DCHECK(use_map_.has_value());
+    for (OpIndex use : use_map_.value().uses(old_index)) {
+      revisit_stack_.insert(use);
+    }
+  }
+
+  void RevisitUses() {
+    while (!revisit_stack_.empty()) {
+      OpIndex curr_idx = *revisit_stack_.begin();
+      revisit_stack_.erase(revisit_stack_.begin());
+      RevisitOp(curr_idx);
+    }
+  }
+
+  void RevisitOp(OpIndex index) {
+    DCHECK(is_inplace());
+    Operation& curr = this->output_graph().Get(index);
+    switch (curr.opcode) {
+#define CASE(Name)                                              \
+  case Opcode::k##Name:                                         \
+    this->ReduceInPlace##Name(index, /*trigger_revisit*/ false); \
+    return;
+      TURBOSHAFT_OPERATION_LIST(CASE)
+#undef CASE
+    }
+  }
+
+  void UpdateRevisitMapping(OpIndex old_index, OpIndex new_index) {
+    revisit_map_[old_index] = new_index;
+  }
+  OpIndex MapForRevisit(OpIndex index) {
+    while (revisit_map_[index].valid()) {
+      index = revisit_map_[index];
+    }
+    return index;
+  }
+  OptionalOpIndex MapForRevisit(OptionalOpIndex old_index) {
+    if (!old_index.has_value()) return OpIndex::Invalid();
+    return MapForRevisit(old_index.value());
+  }
   // ReduceProjection eliminates projections to tuples and returns instead the
   // corresponding tuple input. We do this at the top of the stack to avoid
   // passing this Projection around needlessly. This is in particular important
@@ -3394,16 +3583,74 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
     static_assert((std::is_base_of<Operation, Op>::value));
     static_assert(!(std::is_same<Op, Operation>::value));
     DCHECK_NOT_NULL(current_block_);
+    DCHECK(!finished_);
+    if (inplace_) {
+      std::cout << "Lowering " << inplace_input_idx_ << "\n  ";
+    }
+    if (inplace_ && !has_inplace_subgraph_) {
+      // We are modifying the graph in-place and we are emitting the 1st
+      // operation of the replacement. We'll try to reuse the old slot, and if
+      // we can't, then we'll emit a SubgraphOp.
+      if (!has_inplace_emitted_) {
+        size_t size = Operation::StorageSlotCount(
+            Op::opcode, (0 + ... + detail::input_count(args)));
+        size_t old_size = this->output_graph().OpSlotSize(inplace_input_idx_);
+        if (size <= old_size) {
+          Op& op = this->output_graph().template AddAt<Op>(inplace_input_idx_,
+                                                           args...);
+          std::cout << "Just emitted [1]: " << op << "\n";
+          has_inplace_emitted_ = true;
+          if (op.IsBlockTerminator()) FinalizeBlock();
+          return inplace_input_idx_;
+        }
+      }
+      // If we reach this point, we need to create a new subgraph for the
+      // lowering.
+      Block* origin_block = current_block_;
+      Block* subgraph_start = NewBlock();
+      // {subgraph_start} always has a single predecessor, which means that edge
+      // splitting is not necessary. We thus use Block::AddPredecessor rather
+      // than Assembler::AddPredecessor.
+      subgraph_start->AddPredecessor(current_block());
+      current_block_ = nullptr;
+      Bind(subgraph_start);
+      if (has_inplace_emitted_) {
+        RemoveFromUses(inplace_input_idx_);
+        OpIndex new_inplace_input_idx =
+            this->output_graph().CopyInstructionToEnd(inplace_input_idx_);
+        UpdateRevisitMapping(inplace_input_idx_, new_inplace_input_idx);
+      }
+      this->output_graph().template AddAt<SubgraphOp>(inplace_input_idx_,
+                                                      subgraph_start);
+      SplitBlock(origin_block, inplace_input_idx_);
+      has_inplace_subgraph_ = true;
+      if (has_inplace_emitted_) {
+        // We've just moved {inplace_input_idx_}, which might have been used as
+        // an input to the operation we're currently trying to emit. We thus
+        // need to update the {args...} to use the new OpIndex instead.
+        return Emit<Op>(MapForRevisit(args) ...);
+      }
+      // else, we can just fallthrough, since the recursive call would have the
+      // same {args...} as the current call.
+    }
     OpIndex result = this->output_graph().next_operation_index();
     Op& op = this->output_graph().template Add<Op>(args...);
+    std::cout << "Just emitted [2]: " << op << "\n";
     this->output_graph().operation_origins()[result] =
         current_operation_origin_;
 #ifdef DEBUG
+    // TODO: we now have {op_to_block_} in Graph (and non-debug), so we could
+    // maybe get rid of this.
     op_to_block_[result] = current_block_;
     DCHECK(ValidInputs(result));
 #endif  // DEBUG
     if (op.IsBlockTerminator()) FinalizeBlock();
     return result;
+  }
+
+  void SplitBlock(Block* block, OpIndex new_last_idx) {
+    inplace_second_part_block_ =
+        this->output_graph().SplitBlock(block, new_last_idx);
   }
 
   // Adds {source} to the predecessors of {destination}.
@@ -3468,6 +3715,22 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
     set_conceptually_in_a_block(false);
 #endif
   }
+
+  base::Vector<const OpIndex> MapForRevisit(
+      base::Vector<const OpIndex> indices) {
+    revisit_inputs_vec_.clear();
+    for (OpIndex idx : indices) {
+      revisit_inputs_vec_.push_back(MapForRevisit(idx));
+    }
+    return base::VectorOf(revisit_inputs_vec_);
+  }
+  // Defining overload for MapForRevisit so that it can be called on template
+  // pack arguments of Emit(args...).
+  template <typename T>
+  T MapForRevisit(T t) {
+    return t;
+  }
+  // void size_t MapForRevisit() { }
 
   // Insert a new Block between {source} and {destination}, in order to maintain
   // the split-edge form.
@@ -3613,6 +3876,38 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
   // and those who forgot a Bind.
   bool conceptually_in_a_block_ = false;
 
+  // {inplace_} should be true if we're modifying the input graph in-place and
+  // false otherwise.
+  bool inplace_ = false;
+  // The OpIndex that we are currently replacing in-place.
+  OpIndex inplace_input_idx_ = OpIndex::Invalid();
+  // {has_inplace_emitted_} is set to true once we've generate the first
+  // instruction of an inplace lowering.
+  bool has_inplace_emitted_ = false;
+  // {has_inplace_subgraph_} is set to true once we've generated the first block
+  // of the subgraph for a SubgraphOp.
+  bool has_inplace_subgraph_ = false;
+  // When in-place modification needs to split the current block,
+  // {inplace_second_part_block_} is used to store the 2nd part of the current
+  // block.
+  Block* inplace_second_part_block_;
+  // TODO(dmercadier): consider replacing this unordered_set by a ZoneSet, using
+  // OpIndex and BlockIndex in the comparator (although this order might get
+  // suboptimal once we start having SubgraphOp subgraphs)
+  ZoneUnorderedSet<OpIndex> revisit_stack_;
+  base::Optional<VariableUseMap> use_map_;
+  // Map from old OpIndex to new OpIndex for in-place revisit.
+  GrowingOpIndexSidetable<OpIndex> revisit_map_;
+  // {revisit_inputs_vec_} is used when mapping old OpIndex to new OpIndex as a
+  // temporary variable, but is an instance variable in order to save memory. It
+  // should only be used by internal (private) methods of Assembler.
+  ZoneVector<OpIndex> revisit_inputs_vec_;
+
+  // {finished_} can be set to true once the once the Assembler shouldn't emit
+  // instructions anymore. This is used for in-place modifications, where the
+  // dominator tree needs to be recomputed once all modifications are done.
+  bool finished_ = false;
+
   // TODO(dmercadier,tebbi): remove {current_operation_origin_} and pass instead
   // additional parameters to ReduceXXX methods.
   OpIndex current_operation_origin_ = OpIndex::Invalid();
@@ -3621,7 +3916,12 @@ class Assembler : public GraphVisitor<Assembler<Reducers>>,
   GrowingOpIndexSidetable<Block*> op_to_block_{this->phase_zone(),
                                                &this->output_graph()};
 
+  // Checks that {op_idx}'s inputs dominate {op_idx}.
   bool ValidInputs(OpIndex op_idx) {
+    if (is_inplace()) {
+      // When modifying the graph in-place, we break the dominator tree.
+      return true;
+    }
     const Operation& op = this->output_graph().Get(op_idx);
     if (auto* phi = op.TryCast<PhiOp>()) {
       auto pred_blocks = current_block_->Predecessors();

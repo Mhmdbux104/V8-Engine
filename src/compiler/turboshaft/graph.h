@@ -180,6 +180,8 @@ class OperationBuffer {
 
   void Reset() { end_ = begin_; }
 
+  uint16_t OpSlotSize(OpIndex idx) const { return operation_sizes_[idx.id()]; }
+
  private:
   Zone* zone_;
   OperationStorageSlot* begin_;
@@ -473,13 +475,18 @@ class Block : public RandomAccessStackDominatorNode<Block> {
 #endif
   }
 
+  bool is_from_inplace_split() const {
+    return is_from_inplace_split_;
+  }
+
  private:
   // AddPredecessor should never be called directly except from Assembler's
   // AddPredecessor and SplitEdge methods, which takes care of maintaining
   // split-edge form.
   void AddPredecessor(Block* predecessor) {
-    DCHECK(!IsBound() ||
-           (Predecessors().size() == 1 && kind_ == Kind::kLoopHeader));
+    DCHECK_IMPLIES(!is_from_inplace_split_,
+                   !IsBound() || (Predecessors().size() == 1 &&
+                                  kind_ == Kind::kLoopHeader));
     DCHECK_EQ(predecessor->neighboring_predecessor_, nullptr);
     predecessor->neighboring_predecessor_ = last_predecessor_;
     last_predecessor_ = predecessor;
@@ -501,6 +508,10 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   // output graph and algorithms cannot rely on this field being properly reset
   // after previous uses.
   uint32_t custom_data_ = 0;
+  // Blocks that result from splitting a block for in-place editting are a bit
+  // special in that they are already bound when their predecessor is added,
+  // despite not beeing loops headers.
+  bool is_from_inplace_split_ = false;
 #ifdef DEBUG
   CustomDataKind custom_data_kind_for_debug_check_ = CustomDataKind::kUnset;
   size_t graph_generation_ = 0;
@@ -526,6 +537,7 @@ class Graph {
       : operations_(graph_zone, initial_capacity),
         bound_blocks_(graph_zone),
         all_blocks_(graph_zone),
+        op_to_block_(graph_zone, this),
         block_permutation_(graph_zone),
         graph_zone_(graph_zone),
         source_positions_(graph_zone, this),
@@ -542,6 +554,7 @@ class Graph {
   void Reset() {
     operations_.Reset();
     bound_blocks_.clear();
+    op_to_block_.Reset();
     block_permutation_.clear();
     source_positions_.Reset();
     operation_origins_.Reset();
@@ -573,6 +586,7 @@ class Graph {
     DCHECK_LT(OpcodeIndex(ptr->opcode), kNumberOfOpcodes);
     return *ptr;
   }
+  uint16_t OpSlotSize(OpIndex idx) const { return operations_.OpSlotSize(idx); }
 
   void MarkAsUnused(OpIndex i) { Get(i).saturated_use_count.SetToZero(); }
 
@@ -612,6 +626,16 @@ class Graph {
     return (*it)->index();
   }
 
+  void SetBlockOf(BlockIndex block, OpIndex op) {
+    op_to_block_[op] = block;
+  }
+  BlockIndex BlockIndexOf(OpIndex op) {
+    return op_to_block_[op];
+  }
+  BlockIndex BlockIndexOf(const Operation& op) {
+    return op_to_block_[Index(op)];
+  }
+
   OpIndex NextIndex(const OpIndex idx) const {
     OpIndex next = operations_.Next(idx);
 #ifdef DEBUG
@@ -634,6 +658,35 @@ class Graph {
   void RemoveLast() {
     DecrementInputUses(*AllOperations().rbegin());
     operations_.RemoveLast();
+  }
+
+  OpIndex CopyInstructionToEnd(OpIndex idx_to_copy) {
+    uint16_t slot_count = OpSlotSize(idx_to_copy);
+    OperationStorageSlot* src = operations_.Get(idx_to_copy);
+    OperationStorageSlot* dst = Allocate(slot_count);
+    std::memcpy(dst, src, slot_count * sizeof(OperationStorageSlot));
+    Operation* op = std::launder(reinterpret_cast<Operation*>(dst));
+    IncrementInputUses(*op);
+    return Index(*op);
+  }
+
+  template <class Op, class... Args>
+  V8_INLINE Op& AddAt(OpIndex idx_to_overwrite, Args... args) {
+    // TODO(dmercadier): try to go through Operation::New rather than using
+    // placement-new (because it has better checking), and share the use-count
+    // logic with the regular Add method.
+    OperationStorageSlot* slot = operations_.Get(idx_to_overwrite);
+    Op* op = new (slot) Op(std::move(args)...);
+    IncrementInputUses(*op);
+    if (op->IsRequiredWhenUnused()) {
+      // Once the graph is built, an operation with a `saturated_use_count` of 0
+      // is guaranteed to be unused and can be removed. Thus, to avoid removing
+      // operations that never have uses (such as Goto or Branch), we set the
+      // `saturated_use_count` of Operations that are `IsRequiredWhenUnused()`
+      // to 1.
+      op->saturated_use_count.SetToOne();
+    }
+    return *op;
   }
 
   template <class Op, class... Args>
@@ -706,6 +759,22 @@ class Graph {
     return result;
   }
 
+  Block* SplitBlock(Block* start_block, OpIndex new_last_idx) {
+    DCHECK(Get(new_last_idx).IsBlockTerminator());
+    OpIndex end = start_block->end();
+    start_block->end_ = new_last_idx;
+    Block* end_block = NewBlock();
+    end_block->begin_ = NextIndex(new_last_idx);
+    end_block->index_ = next_block_index();
+    end_block->end_ = end;
+    end_block->is_from_inplace_split_ = true;
+    bound_blocks_.push_back(end_block);
+     for (const Operation& op : operations(*end_block)) {
+      SetBlockOf(end_block->index(), Index(op));
+    }
+    return end_block;
+  }
+
   V8_INLINE bool Add(Block* block) {
     DCHECK_EQ(block->graph_generation_, generation_);
     if (!bound_blocks_.empty() && !block->HasPredecessors()) return false;
@@ -715,8 +784,10 @@ class Graph {
     DCHECK_EQ(block->index_, BlockIndex::Invalid());
     block->index_ = next_block_index();
     bound_blocks_.push_back(block);
-    uint32_t depth = block->ComputeDominator();
-    dominator_tree_depth_ = std::max<uint32_t>(dominator_tree_depth_, depth);
+    if (!is_being_modified_inplace_) {
+      uint32_t depth = block->ComputeDominator();
+      dominator_tree_depth_ = std::max<uint32_t>(dominator_tree_depth_, depth);
+    }
 
     return true;
   }
@@ -724,6 +795,10 @@ class Graph {
   void Finalize(Block* block) {
     DCHECK(!block->end_.valid());
     block->end_ = next_operation_index();
+    // Upading mapping from Operations to Blocks for the Operations in {block}.
+    for (const Operation& op : operations(*block)) {
+      SetBlockOf(block->index(), Index(op));
+    }
   }
 
   void TurnLoopIntoMerge(Block* loop) {
@@ -919,7 +994,10 @@ class Graph {
     return operation_origins_;
   }
 
-  uint32_t DominatorTreeDepth() const { return dominator_tree_depth_; }
+  uint32_t DominatorTreeDepth() const {
+    DCHECK(!is_being_modified_inplace_);
+    return dominator_tree_depth_;
+  }
 
   const GrowingOpIndexSidetable<Type>& operation_types() const {
     return operation_types_;
@@ -971,6 +1049,7 @@ class Graph {
     std::swap(block_permutation_, companion.block_permutation_);
     std::swap(next_block_, companion.next_block_);
     std::swap(graph_zone_, companion.graph_zone_);
+    op_to_block_.SwapData(companion.op_to_block_);
     source_positions_.SwapData(companion.source_positions_);
     operation_origins_.SwapData(companion.operation_origins_);
     operation_types_.SwapData(companion.operation_types_);
@@ -990,6 +1069,15 @@ class Graph {
     return idx.generation_mod2() == generation_mod2();
   }
 #endif  // DEBUG
+
+  void StartInPlaceModification() { is_being_modified_inplace_ = true; }
+
+  void EndInPlaceModification() {
+    DCHECK(is_being_modified_inplace_);
+    is_being_modified_inplace_ = false;
+    // TODO: recompute dominator tree.
+    PrintF("Dominator tree needs to be recomputed\n");
+  }
 
  private:
   bool InputsValid(const Operation& op) const {
@@ -1016,6 +1104,7 @@ class Graph {
   OperationBuffer operations_;
   ZoneVector<Block*> bound_blocks_;
   ZoneVector<Block*> all_blocks_;
+  GrowingOpIndexSidetable<BlockIndex> op_to_block_;
   // When `ReorderBlocks` is called, `block_permutation_` contains the original
   // order of blocks in order to provide a proper OpIndex->Block mapping for
   // `BlockOf`. In non-reordered graphs, this vector is empty.
@@ -1026,6 +1115,7 @@ class Graph {
   GrowingOpIndexSidetable<OpIndex> operation_origins_;
   uint32_t dominator_tree_depth_ = 0;
   GrowingOpIndexSidetable<Type> operation_types_;
+  bool is_being_modified_inplace_ = false;
 #ifdef DEBUG
   GrowingBlockSidetable<TypeRefinements> block_type_refinement_;
 #endif
