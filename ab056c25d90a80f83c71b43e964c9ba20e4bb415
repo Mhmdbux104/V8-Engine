@@ -33,6 +33,40 @@
       "message": "+Michael for src/heap",
       "revId": "ab056c25d90a80f83c71b43e964c9ba20e4bb415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77506e9_bca53a9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-11-02T14:09:41Z",
+      "side": 1,
+      "message": "+ on snapshot",
+      "revId": "ab056c25d90a80f83c71b43e964c9ba20e4bb415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a801d81_f7acbe42",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-11-02T14:09:41Z",
+      "side": 1,
+      "message": "I think it would be nicer to hide this branch inside of `init_self_indirect_pointer`...",
+      "revId": "ab056c25d90a80f83c71b43e964c9ba20e4bb415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
