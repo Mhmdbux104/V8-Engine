@@ -646,7 +646,8 @@ void JSFunction::InitializeFeedbackCell(
       // profile and more precise code coverage.
       v8_flags.log_function_events ||
       !isolate->is_best_effort_code_coverage() ||
-      function->shared()->sparkplug_compiled();
+      function->shared()->sparkplug_compiled() ||
+      function->shared()->turbofan_compiled();
 
   if (needs_feedback_vector) {
     CreateAndAttachFeedbackVector(isolate, function, is_compiled_scope);
@@ -669,6 +670,12 @@ void JSFunction::InitializeFeedbackCell(
     }
   }
 #endif  // V8_ENABLE_SPARKPLUG
+  if (function->shared()->turbofan_compiled() &&
+      !function->ActiveTierIsMaglev() && !function->ActiveTierIsTurbofan() &&
+      function->feedback_vector()->length() == 0) {
+    function->MarkForOptimization(isolate, CodeKind::MAGLEV,
+                                  ConcurrencyMode::kConcurrent);
+  }
 }
 
 namespace {
