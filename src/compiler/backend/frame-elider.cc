@@ -57,6 +57,11 @@ void FrameElider::MarkDeConstruction() {
       // Special case: The start block needs a frame.
       if (block->predecessors().empty()) {
         block->mark_must_construct_frame();
+        if (block->SuccessorCount() == 0) {
+          // We only have a single block, so the block also needs to be marked
+          // to deconstruct the frame.
+          block->mark_must_deconstruct_frame();
+        }
       }
       // Find "frame -> no frame" transitions, inserting frame
       // deconstructions.
