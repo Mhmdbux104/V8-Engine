@@ -16,6 +16,24 @@
       "message": "I believe this can no longer happen because we now won\u0027t allocate anything before the entry is initialized.",
       "revId": "aaf8aeada69ceee13159ba7dbcea170b847668ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2052b656_6e3f7eb5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-02T12:36:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "166978ef_9ef5c7ef",
+      "revId": "aaf8aeada69ceee13159ba7dbcea170b847668ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "These changes are just a side-effect from when I initially tried to initialize the \"self\" pointer up here. But that doesn\u0027t work because then it gets overwritten afterwards. So the correct way (IMO) is to have a special opcode for them.\nLet me know if you don\u0027t like this change and I\u0027ll revert it.",
       "revId": "d4da9ebd493a1541fd48b1e0c55108dfe4b6f4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e25593_562abaa1",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-02T12:36:59Z",
+      "side": 1,
+      "message": "This change is a no-op nowadays but please revert it to keep the CL clean for the future.",
+      "parentUuid": "8d54e363_3e95f68d",
+      "revId": "d4da9ebd493a1541fd48b1e0c55108dfe4b6f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
