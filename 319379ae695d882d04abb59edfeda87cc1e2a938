@@ -232,6 +232,24 @@
       "parentUuid": "5ae1826a_22953846",
       "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a27ddf7_4d668874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-02T13:12:09Z",
+      "side": 1,
+      "message": "I think our agreement was that we should leave some room for incompatible CPU features, so that it does not hinder CPU-dependent code cache in the future. It may be a bit premature to settle down on the exact enum values because the actual reason may be a bit more granular, so it may be better done when some code cache actually becomes CPU-dependent (I think when that happens the check routine would also need to be updated to check for specific features, so it might be better to update the enum values then).",
+      "parentUuid": "a3f58df2_7e5b5a00",
+      "revId": "319379ae695d882d04abb59edfeda87cc1e2a938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
