@@ -16,6 +16,23 @@
       "message": "Could you please review this re-land patch?\nThe reason for revert (https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20debug/46032/overview) is caused by the deserialized script may be set host defined options in d8 environment, the related code: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/d8/d8.cc;drc\u003dbf7d91ade4908529a6c7ebd18c650b9e8b19647b;l\u003d958",
       "revId": "3e01accc6f8beb7a69c24f569a6fb0ddf7b7890a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999eb44b_2e7a5435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-02T14:52:12Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "revId": "3e01accc6f8beb7a69c24f569a6fb0ddf7b7890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
