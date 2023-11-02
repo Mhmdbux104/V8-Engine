@@ -272,10 +272,9 @@ DEFINE_BOOL(js_shipping, true, "enable all shipped JavaScript features")
 #endif
 
 // Features that are complete (but still behind the --harmony flag).
-#define HARMONY_STAGED_BASE(V)                               \
-  V(harmony_set_methods, "harmony Set Methods")              \
-  V(harmony_iterator_helpers, "JavaScript iterator helpers") \
-  V(harmony_array_from_async, "harmony Array.fromAsync")
+#define HARMONY_STAGED_BASE(V)                  \
+  V(harmony_set_methods, "harmony Set Methods") \
+  V(harmony_iterator_helpers, "JavaScript iterator helpers")
 
 #define JAVASCRIPT_STAGED_FEATURES_BASE(V)
 
@@ -300,8 +299,9 @@ DEFINE_WEAK_IMPLICATION(harmony_rab_gsab_transfer, harmony_rab_gsab)
   V(harmony_rab_gsab_transfer, "harmony ArrayBuffer.transfer")         \
   V(harmony_array_grouping, "harmony array grouping")
 
-#define JAVASCRIPT_SHIPPING_FEATURES_BASE(V) \
-  V(js_promise_withresolvers, "Promise.withResolvers")
+#define JAVASCRIPT_SHIPPING_FEATURES_BASE(V)           \
+  V(js_promise_withresolvers, "Promise.withResolvers") \
+  V(harmony_array_from_async, "harmony Array.fromAsync")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_SHIPPING(V) HARMONY_SHIPPING_BASE(V)
