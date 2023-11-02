@@ -22,6 +22,30 @@
       },
       "revId": "c5990afc1608bac4f0713f33cb5fe8dac7be4578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809d8e38_1b6a5943",
+        "filename": "src/inspector/v8-console-message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-02T15:32:41Z",
+      "side": 1,
+      "message": "As I see it, a span is a view of an array-like container. It\u0027s more general than a vector and should be preferred, if we need access to the elements but not access to the container itself.\n\nIn one of the use cases (line 120 of v8-console.cc) an `std::array` is passed; there\u0027s no need to create a `LocalVector` there.\n\nIf it\u0027s the conversion that you\u0027re concerned with, i.e. having `{v.begin(), v.end()}` instead of just `v` when passing a `LocalVector` as a `MemorySpan`, that\u0027s a fair argument. I think it would be reasonable to have implicit conversions from vectors to spans, just as `std::span` has them.\n\nThe pdfium folks also mentioned this (among other things) and I will raise it as a question in the V8 chat. IIRC, Michael wanted the interface as minimal as possible, that\u0027s why it\u0027s not there already.",
+      "parentUuid": "78de005f_6c7e6a19",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "c5990afc1608bac4f0713f33cb5fe8dac7be4578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
