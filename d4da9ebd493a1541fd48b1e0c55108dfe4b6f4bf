@@ -34,6 +34,24 @@
       "parentUuid": "8d54e363_3e95f68d",
       "revId": "d4da9ebd493a1541fd48b1e0c55108dfe4b6f4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf14a37_d3203165",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-02T13:42:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e25593_562abaa1",
+      "revId": "d4da9ebd493a1541fd48b1e0c55108dfe4b6f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "Please align `\\`.",
       "revId": "456b53274926f89bda730f005d283291e8044d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffece2c5_5658e9e2",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-02T13:42:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5363dd6a_7b553f84",
+      "revId": "456b53274926f89bda730f005d283291e8044d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
