@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "278359fb_3d225c45",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-02T14:30:13Z",
+      "side": 1,
+      "message": "Oh, good catch, but it is needed in several other cases.",
+      "parentUuid": "0788102e_3c3d27e6",
+      "range": {
+        "startLine": 167,
+        "startChar": 36,
+        "endLine": 167,
+        "endChar": 54
+      },
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6dbb77_d0014947",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f687c2_8507bc0e",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-02T14:30:13Z",
+      "side": 1,
+      "message": "Yeah It isn\u0027t yet. The Turboshaft version was a separate one but there I moved it into the shl specific case and I just aligned it here.",
+      "parentUuid": "9e6dbb77_d0014947",
+      "range": {
+        "startLine": 480,
+        "startChar": 6,
+        "endLine": 480,
+        "endChar": 36
+      },
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab1ba3c6_42be82cb",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-11-02T12:55:12Z",
       "side": 1,
       "message": "I think you should also add this code to the above case",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "2976db6d56a0687c6474d23631e63a89f458d2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315175d7_123a43ee",
+        "filename": "src/compiler/backend/frame-elider.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-02T14:30:13Z",
+      "side": 1,
+      "message": "Done. Unfortunately I don\u0027t think I can cover it by a test case yet as throwing will require more work to pass instruction selection.",
+      "parentUuid": "ab1ba3c6_42be82cb",
       "range": {
         "startLine": 71,
         "startChar": 10,
