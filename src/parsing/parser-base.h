@@ -4007,7 +4007,8 @@ void ParserBase<Impl>::ParseVariableDeclarations(
     DeclarationParsingResult* parsing_result,
     ZonePtrList<const AstRawString>* names) {
   // VariableDeclarations ::
-  //   ('var' | 'const' | 'let') (Identifier ('=' AssignmentExpression)?)+[',']
+  //   ('var' | 'const' | 'let' | 'using') (Identifier ('='
+  //   AssignmentExpression)?)+[',']
   //
   // ES6:
   // FIXME(marja, nikolaos): Add an up-to-date comment about ES6 variable
@@ -4032,6 +4033,15 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       Consume(Token::LET);
       DCHECK_NE(var_context, kStatement);
       parsing_result->descriptor.mode = VariableMode::kLet;
+      break;
+    case Token::USING:
+      Consume(Token::USING);
+      DCHECK_NE(var_context, kStatement);
+      DCHECK(v8_flags.js_explicit_resource_management);
+      DCHECK(peek() != Token::AWAIT);
+      DCHECK(!scanner()->HasLineTerminatorBeforeNext());
+      DCHECK(PeekAhead() != Token::LBRACK && PeekAhead() != Token::LBRACE);
+      parsing_result->descriptor.mode = VariableMode::kUsing;
       break;
     default:
       UNREACHABLE();  // by current callers
@@ -4076,7 +4086,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         impl()->DeclareIdentifier(name, decl_pos);
         pattern = impl()->NullExpression();
       }
-    } else {
+    } else if (parsing_result->descriptor.mode != VariableMode::kUsing) {
       name = impl()->NullIdentifier();
       pattern = ParseBindingPattern();
       DCHECK(!impl()->IsIdentifier(pattern));
@@ -4539,6 +4549,7 @@ bool ParserBase<Impl>::IsNextLetKeyword() {
     case Token::GET:
     case Token::SET:
     case Token::OF:
+    case Token::USING:
     case Token::ASYNC:
       return true;
     case Token::FUTURE_STRICT_RESERVED_WORD:
@@ -5259,8 +5270,9 @@ ParserBase<Impl>::ParseStatementListItem() {
   //   FunctionDeclaration[?Yield, ?Default]
   //   GeneratorDeclaration[?Yield, ?Default]
   //
-  // LexicalDeclaration[In, Yield] :
-  //   LetOrConst BindingList[?In, ?Yield] ;
+  // LexicalDeclaration[In, Yield, Await] :
+  //   LetOrConst BindingList[?In, ?Yield, ?Await, +Pattern] ;
+  //   UsingDeclaration[?In, ?Yield, ?Await, ~Pattern];
 
   switch (peek()) {
     case Token::FUNCTION:
@@ -5273,6 +5285,14 @@ ParserBase<Impl>::ParseStatementListItem() {
       return ParseVariableStatement(kStatementListItem, nullptr);
     case Token::LET:
       if (IsNextLetKeyword()) {
+        return ParseVariableStatement(kStatementListItem, nullptr);
+      }
+      break;
+    case Token::USING:
+      if (!v8_flags.js_explicit_resource_management) break;
+      if (!(scanner()->HasLineTerminatorAfterNext()) &&
+          PeekAhead() != Token::AWAIT && PeekAhead() != Token::LBRACK &&
+          PeekAhead() != Token::LBRACE) {
         return ParseVariableStatement(kStatementListItem, nullptr);
       }
       break;
@@ -6083,7 +6103,24 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   Expect(Token::LPAREN);
 
   bool starts_with_let = peek() == Token::LET;
-  if (peek() == Token::CONST || (starts_with_let && IsNextLetKeyword())) {
+
+  // If the token after `using` is `of` or `in`, `using` is an identifier
+  // and not a declaration token.
+  // `of`: for ( [lookahead ≠ using of] ForDeclaration[?Yield, ?Await, +Using]
+  //       of AssignmentExpression[+In, ?Yield, ?Await] )
+  // `in`: for ( ForDeclaration[?Yield, ?Await, ~Using] in
+  //       Expression[+In, ?Yield, ?Await] )
+  // If the token after `using` is `{` or `[`, it
+  // shows a pattern after `using` which is not applicable.
+  // `{` or `[`: using [no LineTerminator here] [lookahead ≠ await]
+  // ForBinding[?Yield, ?Await, ~Pattern]
+  bool starts_with_using =
+      (peek() == Token::USING) &&
+      (PeekAhead() != Token::LBRACK && PeekAhead() != Token::LBRACE) &&
+      (PeekAhead() != Token::OF) && (PeekAhead() != Token::IN) &&
+      v8_flags.js_explicit_resource_management;
+  if (peek() == Token::CONST || (starts_with_let && IsNextLetKeyword()) ||
+      starts_with_using) {
     // The initializer contains lexical declarations,
     // so create an in-between scope.
     BlockState for_state(zone(), &scope_);
@@ -6108,6 +6145,10 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
 
     if (CheckInOrOf(&for_info.mode)) {
       scope()->set_is_hidden();
+      if (starts_with_using && for_info.mode == ForEachStatement::ENUMERATE) {
+        impl()->ReportMessageAt(scanner()->location(),
+                                MessageTemplate::kInvalidUsingInForInLoop);
+      }
       return ParseForEachStatementWithDeclarations(
           stmt_pos, &for_info, labels, own_labels, inner_block_scope);
     }
