@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2998ff81_f7ef904e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-03T15:56:31Z",
+      "side": 1,
+      "message": "PTAL! We were dereferencing a nullptr previously, but the code would be optimized out. Except when inlining is disabled, I guess :)",
+      "revId": "5481b0d61d837104569b49650379f0e9e538105b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
