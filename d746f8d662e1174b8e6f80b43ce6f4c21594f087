@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54ee0f9_97fd6f88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-03T16:25:55Z",
+      "side": 1,
+      "message": "Daniel, we\u0027re planning to introduce the `cppgc::Access` class to simplify Oilpan usage for classes with private ctors and (possibly for future) allow the users to have private `Visit` methods. What\u0027s your opinion on this (versus PassKey)?",
+      "revId": "d746f8d662e1174b8e6f80b43ce6f4c21594f087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
