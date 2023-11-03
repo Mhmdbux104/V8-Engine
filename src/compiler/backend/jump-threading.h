@@ -24,7 +24,8 @@ class V8_EXPORT_PRIVATE JumpThreading {
   // May also negate some branches.
   static void ApplyForwarding(Zone* local_zone,
                               ZoneVector<RpoNumber> const& forwarding,
-                              InstructionSequence* code);
+                              InstructionSequence* code,
+                              bool has_dummy_end_block);
 };
 
 }  // namespace compiler

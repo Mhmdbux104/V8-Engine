@@ -2630,11 +2630,13 @@ struct FrameElisionPhase {
 struct JumpThreadingPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(JumpThreading)
 
-  void Run(PipelineData* data, Zone* temp_zone, bool frame_at_start) {
+  void Run(PipelineData* data, Zone* temp_zone, bool frame_at_start,
+           bool has_dummy_end_block) {
     ZoneVector<RpoNumber> result(temp_zone);
     if (JumpThreading::ComputeForwarding(temp_zone, &result, data->sequence(),
                                          frame_at_start)) {
-      JumpThreading::ApplyForwarding(temp_zone, result, data->sequence());
+      JumpThreading::ApplyForwarding(temp_zone, result, data->sequence(),
+                                     has_dummy_end_block);
     }
   }
 };
@@ -4256,7 +4258,7 @@ bool PipelineImpl::AllocateRegisters(CallDescriptor* call_descriptor,
       data_->sequence()->instruction_blocks().front()->must_construct_frame();
   // Optimimize jumps.
   if (v8_flags.turbo_jt) {
-    Run<JumpThreadingPhase>(generate_frame_at_start);
+    Run<JumpThreadingPhase>(generate_frame_at_start, has_dummy_end_block);
   }
 
   data->EndPhaseKind();

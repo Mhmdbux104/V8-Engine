@@ -254,16 +254,38 @@ bool JumpThreading::ComputeForwarding(Zone* local_zone,
 
 void JumpThreading::ApplyForwarding(Zone* local_zone,
                                     ZoneVector<RpoNumber> const& result,
-                                    InstructionSequence* code) {
+                                    InstructionSequence* code,
+                                    bool has_dummy_end_block) {
   if (!v8_flags.turbo_jt) return;
 
   // Skip empty blocks except for the first block.
   int ao = 0;
+  InstructionBlock* prev_block = nullptr;
   for (auto const block : code->ao_blocks()) {
     RpoNumber block_rpo = block->rpo_number();
     int block_num = block_rpo.ToInt();
     RpoNumber result_rpo = result[block_num];
     bool skip = block_rpo != RpoNumber::FromInt(0) && result_rpo != block_rpo;
+
+    if (skip && prev_block) {
+      // A previous implementation incorrectly treated the dummy end block and
+      // several other instructions as possible fallthrough, and avoided
+      // skipping blocks immediately after those points. To avoid an unlucky
+      // performance regression in builtins, we have reintroduced that behavior.
+      if (has_dummy_end_block && prev_block->successors().empty()) {
+        skip = false;
+      } else if (prev_block->code_start() < prev_block->code_end()) {
+        Instruction* prev_instruction =
+            code->InstructionAt(prev_block->code_end() - 1);
+        if (prev_instruction->arch_opcode() == kArchThrowTerminator ||
+            prev_instruction->arch_opcode() == kArchTailCallCodeObject ||
+            prev_instruction->arch_opcode() == kArchTailCallAddress ||
+            prev_instruction->arch_opcode() == kArchTableSwitch ||
+            prev_instruction->arch_opcode() == kArchBinarySearchSwitch) {
+          skip = false;
+        }
+      }
+    }
 
     if (result_rpo != block_rpo) {
       // We need the handler information to be propagated, so that branch
@@ -304,6 +326,8 @@ void JumpThreading::ApplyForwarding(Zone* local_zone,
     // even if there are skipped blocks in-between.
     block->set_ao_number(RpoNumber::FromInt(ao));
     if (!skip) ao++;
+
+    prev_block = block;
   }
 
   // Patch RPO immediates.
