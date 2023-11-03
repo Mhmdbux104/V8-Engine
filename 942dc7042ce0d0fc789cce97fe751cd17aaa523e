@@ -16,6 +16,24 @@
       "message": "I think it would be easier to leave sparkplug untouched for now and add a state only for maglev/turbofan. See also the comment on ProfileTieringState",
       "revId": "942dc7042ce0d0fc789cce97fe751cd17aaa523e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d2b8c4_e203f803",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "712fef6f_e028896a",
+      "revId": "942dc7042ce0d0fc789cce97fe751cd17aaa523e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

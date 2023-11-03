@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "530d333c_e4f264e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Thanks for your review！\nI removed this tiering information before serializing into on-disk cache.\n``kEarlyTurbofanSkipMaglev`` is a good idea. According to my test, unconditional skip maglev is faster than unconditional not skip maglev. About the condition of skip maglev, compilation time may be not accurate, I think how many bytecode to be optimized and how fast host machine is need to be considered.\nI\u0027m interesting at how to check whether inlinees\u0027 feedback vector are stable.",
+      "parentUuid": "e4ce9c4c_960b7ed0",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f03ab2_f9d4d252",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-01T08:29:24Z",
       "side": 1,
       "message": "I don\u0027t think this is a good idea. Instead we should check transitively if all inlined functions are stable.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dd729a_15eb5011",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Could you please share how to check whether inlined functions are stable?\nCall frequency is used to decide inline order, early optimization (less budget) may reduce accuracy of call frequency, the accuracy miss may change inline order, with the total inlined bytecode size threshold v8_flags.max_inlined_bytecode_size_cumulative (920), the real hot callees may not be inlined because the real less hot callees are inlined first. Not intervening functions which inline too many callees can reduce the cost that real hot callees are not inlined.",
+      "parentUuid": "a5f03ab2_f9d4d252",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ef86a8_800a1d2b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Could you please share more about how to check \"stabilization criterion\"?\nAccording to my understanding, the current inline implementation doesn\u0027t check stabilization criterion.",
+      "parentUuid": "d006d585_bafb6a33",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "454f4870_94a16bf1",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-11-01T08:29:24Z",
       "side": 1,
       "message": "I think (a) sparkplug should not be in here and (b) this could be simplified by unifying ProfileTieringState and ProfileTieringResult:\n\n```\nCachedTieringDecision: {\n kPending,\n kEarlyMaglev,\n kEarlyTurbofan,\n kNormal\n}\n```\n\nWith the following state machine:\n```\nkPending  ---[maglev compile \u0026\u0026 ic was stable early]--\u003e  kEarlyMaglev  ---[turbofan compile \u0026\u0026 ic was stable early] ---\u003e kEearlyTurbofan\n      |                                                   |                                                                 |\n      |                                       [ic change or deop]                                                   [ic change or deopt]\n      |                                                   |                                                                 |\n       `---[ic was not stable early]---\u003e kNormal \u003c--------+-----------------------------------------------------------------/\n```",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bf08fb_e5b783ad",
+        "filename": "src/common/globals.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Good design, I followed.\nA little difference, condition of kEarlyMaglev -\u003e kEarlyTurbofan is [turbofan compile], no \"\u0026\u0026 ic was stable early\". The maglev compiled code will be deoptimized if ic changes.",
+      "parentUuid": "454f4870_94a16bf1",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "086027a2_eb19238f",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Interrupt budget is updated when executing branch bytecode, the current budget when ic change is the budget when executing the last branch bytecode, so more budget is needed.\nThe purpose of 4 times budget is also for the case that guided phase is a little different with profile phase.\nNo, this should only handle early maglev.",
+      "parentUuid": "70452762_6f919cb3",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37aaa884_23142458",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-11-01T08:29:24Z",
       "side": 1,
       "message": "nit: sfi is already loaded above..",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cf648a_f7578e5a",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37aaa884_23142458",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "068a48b0_9f79253d",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "The consumed budget is reset if current budget is less than v8_flags.minimum_invocations_after_ic_update * bytecode_length, the setter (is executed after here) can not accumulate the consumed budget which is reset.\nI have a related question in design doc.\n\n```\nIs it possible to change the default value of v8_flags.invocation_count_for_maglev (400) and v8_flags.minimum_invocations_after_ic_update (500)?\nIf changes to v8_flags.invocation_count_for_maglev \u003e v8_flags.minimum_invocations_after_ic_update, the modification of feedback vector is not needed and the condition of early maglev|turbofan can be greatly simplified to\n\nNo feedback change when interrupt budget \u003c ((v8_flags.invocation_count_for_maglev - v8_flags.invocation_count_for_early_optimization) * bytecode_array_size).\n```",
+      "parentUuid": "8f2d49d7_23f8111a",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c715818_82707f1a",
@@ -150,6 +276,24 @@
       "writtenOn": "2023-11-01T08:29:24Z",
       "side": 1,
       "message": "move to set_interrupt_budget_before_stable_unknown()",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc794f5f_36ceaaa5",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Changed to set CachedTieringDecision::kNormal.",
+      "parentUuid": "5c715818_82707f1a",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce192548_4c08af31",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Sorry, it\u0027s redundant modification.",
+      "parentUuid": "6e33ed4d_28ccf826",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1b4466a_bb040e7f",
@@ -188,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd785b0_1a53a33c",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1b4466a_bb040e7f",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3bb4f44_2cdb59c0",
@@ -201,6 +381,24 @@
       "writtenOn": "2023-11-01T08:29:24Z",
       "side": 1,
       "message": "this is not needed if we don\u0027t serialize the new bits to disk at all.",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e37693b_18d7f638",
+        "filename": "src/objects/script.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-03T08:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3bb4f44_2cdb59c0",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
