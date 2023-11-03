@@ -61,19 +61,27 @@ BUILTIN(AtomicsMutexLock) {
                                   method_name)));
   }
 
-  Handle<Object> result;
+  Handle<Object> callback_result;
+  Handle<Object> success;
   {
     JSAtomicsMutex::LockGuard lock_guard(isolate, js_mutex, timeout);
-    if (lock_guard.locked()) {
+    if (V8_LIKELY(lock_guard.locked())) {
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, result,
+          isolate, callback_result,
           Execution::Call(isolate, run_under_lock,
                           isolate->factory()->undefined_value(), 0, nullptr));
+      success = isolate->factory()->true_value();
     } else {
-      result = isolate->factory()->NewJSObject(isolate->object_function());
+      callback_result = isolate->factory()->undefined_value();
+      success = isolate->factory()->false_value();
     }
   }
-
+  Handle<JSObject> result =
+      isolate->factory()->NewJSObject(isolate->object_function());
+  JSObject::AddProperty(isolate, result, "value", callback_result,
+                        PropertyAttributes::NONE);
+  JSObject::AddProperty(isolate, result, "success", success,
+                        PropertyAttributes::NONE);
   return *result;
 }
 
@@ -96,17 +104,29 @@ BUILTIN(AtomicsMutexTryLock) {
         isolate, NewTypeError(MessageTemplate::kNotCallable, run_under_lock));
   }
 
-  JSAtomicsMutex::TryLockGuard try_lock_guard(isolate, js_mutex);
-  if (try_lock_guard.locked()) {
-    Handle<Object> result;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result,
-        Execution::Call(isolate, run_under_lock,
-                        isolate->factory()->undefined_value(), 0, nullptr));
-    return ReadOnlyRoots(isolate).true_value();
+  Handle<Object> callback_result;
+  Handle<Object> success;
+  {
+    JSAtomicsMutex::TryLockGuard try_lock_guard(isolate, js_mutex);
+    if (try_lock_guard.locked()) {
+      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+          isolate, callback_result,
+          Execution::Call(isolate, run_under_lock,
+                          isolate->factory()->undefined_value(), 0, nullptr));
+      success = isolate->factory()->true_value();
+    } else {
+      callback_result = isolate->factory()->undefined_value();
+      success = isolate->factory()->false_value();
+    }
   }
 
-  return ReadOnlyRoots(isolate).false_value();
+  Handle<JSObject> result =
+      isolate->factory()->NewJSObject(isolate->object_function());
+  JSObject::AddProperty(isolate, result, "value", callback_result,
+                        PropertyAttributes::NONE);
+  JSObject::AddProperty(isolate, result, "success", success,
+                        PropertyAttributes::NONE);
+  return *result;
 }
 
 BUILTIN(AtomicsConditionConstructor) {
