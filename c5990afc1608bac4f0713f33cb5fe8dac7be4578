@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40f07847_43bd8c8e",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-03T19:47:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "4b308e69_78a117a0",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 18
+      },
+      "revId": "c5990afc1608bac4f0713f33cb5fe8dac7be4578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78de005f_6c7e6a19",
         "filename": "src/inspector/v8-console-message.h",
         "patchSetId": 1
@@ -108,6 +132,54 @@
       "side": 1,
       "message": "Ok. I suppose my real concern was to make sure the MemorySpan doesn\u0027t change while we\u0027re using it here. The LocalVector is untouched so it\u0027s not reallocating backing stores (meaning we know it\u0027s still using the same MemorySpan). Also, the MemorySpan itself will keep the backing store from moving during a GC once CSS is enabled since it\u0027s on stack, right?\nIn that case, I assume this is safe.",
       "parentUuid": "809d8e38_1b6a5943",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "c5990afc1608bac4f0713f33cb5fe8dac7be4578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f614a22b_4e75401b",
+        "filename": "src/inspector/v8-console-message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-03T19:47:13Z",
+      "side": 1,
+      "message": "I can add `const` if you insist, but I think there\u0027s no need. Changing a span is not possible. There\u0027s no method of `v8::MemorySpan` that cannot be applied to a `const` object. Here we\u0027re also not changing the elements, which is shown by the `const` in the span\u0027s type parameter.",
+      "parentUuid": "2ee91b6b_3cc86aef",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "c5990afc1608bac4f0713f33cb5fe8dac7be4578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51049e9b_b612a0b5",
+        "filename": "src/inspector/v8-console-message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-03T19:47:13Z",
+      "side": 1,
+      "message": "The span contains just a pointer to the backing store and the length.\nIt cannot change the vector in any way and there are no methods changing the span itself (i.e., the pointer or the length).\n\nThe backing store of a `LocalVector` (in DL builds) is allocated with `StrongRootAllocatorBase::allocate_impl` (using `base::Malloc`) and deallocated with `StrongRootAllocatorBase::deallocate_impl` (using `base::Free`), when the lifetime of the `LocalVector` ends. There\u0027s nothing in a `MemorySpan` that keeps the `LocalVector` or its backing store alive, just as it happens with `std::span` in the STL. The backing store cannot be moved during a GC because it\u0027s not GC-managed anyway.\n\nI believe that all this is safe under CSS (or otherwise), under the constraints that:\n1. spans must not survive the actual vectors, and\n2. calling methods that may relocate or shrink a vector\u0027s backing store (e.g., `push_back`) invalidates all existing spans for this vector.\n\nThese requirements are the same as in the STL for `std::span`.",
+      "parentUuid": "35e19215_198cea41",
       "range": {
         "startLine": 54,
         "startChar": 10,
