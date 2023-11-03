@@ -1282,15 +1282,48 @@ class TurboshaftGraphBuildingInterface {
 
     // Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
     GOTO_IF_NOT(__ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE),
-                type_error_label);
+                rab_gsab_label);
     DataViewRelatedBoundsCheck(decoder, offset, __ IntPtrConstant(0), op_type);
     DetachedDataViewBufferCheck(decoder, dataview, op_type);
     V<WordPtr> byte_length = __ LoadField<WordPtr>(
         dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
     GOTO(done_label, byte_length);
 
+    // Resizable ArrayBuffer or growable SharedArrayBuffer.
     BIND(rab_gsab_label);
-    GOTO(type_error_label);
+    GOTO_IF_NOT(
+        __ HasInstanceType(dataview, InstanceType::JS_RAB_GSAB_DATA_VIEW_TYPE),
+        type_error_label);
+    DataViewRelatedBoundsCheck(decoder, offset, __ IntPtrConstant(0), op_type);
+    DetachedDataViewBufferCheck(decoder, dataview, op_type);
+
+    // DataView out of bounds check.
+    V<WordPtr> buffer_byte_length = __ LoadField<WordPtr>(
+        dataview, AccessBuilder::ForJSArrayBufferByteLength());
+    V<WordPtr> byte_offset = __ LoadField<WordPtr>(
+        dataview, AccessBuilder::ForJSArrayBufferViewByteOffset());
+
+    //  0-length DataViews are not considered out-of-bounds.
+    IF_NOT (__ WordPtrEqual(buffer_byte_length, 0)) {
+      V<Word32> bit_field = __ LoadField<Word32>(
+          dataview, AccessBuilder::ForJSArrayBufferBitField());
+      V<Word32> is_length_tracking = __ Word32BitwiseAnd(
+          bit_field, JSArrayBufferView::IsLengthTrackingBit::kMask);
+      V<WordPtr> byte_offset_end;
+      IF (is_length_tracking) {
+        byte_offset_end = byte_offset;
+      }
+      ELSE {
+        byte_offset_end = __ WordPtrAdd(byte_offset, buffer_byte_length);
+      }
+      END_IF
+      DataViewRelatedBoundsCheck(decoder, buffer_byte_length, byte_offset,
+                                 op_type);
+      DataViewRelatedBoundsCheck(decoder, buffer_byte_length, byte_offset_end,
+                                 op_type);
+    }
+    END_IF
+    GOTO(done_label, __ WordPtrSub(buffer_byte_length, byte_offset));
 
     BIND(type_error_label);
     ThrowDataViewTypeError(decoder, dataview, op_type);
@@ -1298,6 +1331,7 @@ class TurboshaftGraphBuildingInterface {
     BIND(done_label, view_length);
     V<WordPtr> viewlength_minus_size =
         __ WordPtrSub(view_length, GetTypeSize(op_type));
+    // viewlength_minus_size = __ IntPtrConstant(0);
     DataViewRelatedBoundsCheck(decoder, viewlength_minus_size, offset, op_type);
     return __ LoadField<WordPtr>(
         dataview, compiler::AccessBuilder::ForJSDataViewDataPointer());
@@ -1659,7 +1693,7 @@ class TurboshaftGraphBuildingInterface {
         // Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
         GOTO_IF_NOT(
             __ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE),
-            type_error_label);
+            rab_gsab_label);
         IF (UNLIKELY(IsDetached(dataview))) {
           CallBuiltinThroughJumptable(
               decoder, Builtin::kThrowDataViewByteLengthDetachedError, {});
@@ -1670,8 +1704,11 @@ class TurboshaftGraphBuildingInterface {
             dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
         GOTO(done_label, byte_length);
 
+        // Resizable ArrayBuffer or growable SharedArrayBuffer.
         BIND(rab_gsab_label);
-        GOTO(type_error_label);
+        GOTO_IF_NOT(__ HasInstanceType(
+                        dataview, InstanceType::JS_RAB_GSAB_DATA_VIEW_TYPE),
+                    type_error_label);
 
         BIND(type_error_label);
         CallBuiltinThroughJumptable(
