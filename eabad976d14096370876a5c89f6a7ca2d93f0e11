@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e8bfac_8c13ee17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T15:03:31Z",
+      "side": 1,
+      "message": "for the foreground renderer",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "eabad976d14096370876a5c89f6a7ca2d93f0e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668deed3_f001746c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T15:03:31Z",
+      "side": 1,
+      "message": "I\u0027d remove the second sentence. Let\u0027s land this and see. We can always follow up with a discarding apporach as needed.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "eabad976d14096370876a5c89f6a7ca2d93f0e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dba94b99_b7f60618",
@@ -14,6 +60,29 @@
       "writtenOn": "2023-11-03T14:53:05Z",
       "side": 1,
       "message": "ptal. The new pool is unbounded and only discards pages on memory-reducing GCs.",
+      "revId": "eabad976d14096370876a5c89f6a7ca2d93f0e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba79f8cc_159be839",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T15:03:31Z",
+      "side": 1,
+      "message": "Not for now: Maybe we need to make this global and bind it to the reservation somehow because workers and main thread share the same reservation.",
+      "range": {
+        "startLine": 117,
+        "startChar": 24,
+        "endLine": 117,
+        "endChar": 44
+      },
       "revId": "eabad976d14096370876a5c89f6a7ca2d93f0e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
