@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad0338e_c8a506a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:23:00Z",
+      "side": 1,
+      "message": "Parsing lgtm, just a few nits.",
+      "revId": "497dc226aab904462bd08f1053205c7a55cd5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcfa11c_49663739",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:23:00Z",
+      "side": 1,
+      "message": "This is leftover from a previous PS.",
+      "revId": "497dc226aab904462bd08f1053205c7a55cd5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334232c7_ddf711cb",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:23:00Z",
+      "side": 1,
+      "message": "Leftover.",
+      "revId": "497dc226aab904462bd08f1053205c7a55cd5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c959650c_d23b0969",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 6107,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:23:00Z",
+      "side": 1,
+      "message": "Nit: `{` or `[`.",
+      "range": {
+        "startLine": 6107,
+        "startChar": 64,
+        "endLine": 6107,
+        "endChar": 67
+      },
+      "revId": "497dc226aab904462bd08f1053205c7a55cd5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdd0751_6ec6c2bf",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 6108,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:23:00Z",
+      "side": 1,
+      "message": "Is there a grammar snippet to paste here that shows the restrictions?",
+      "revId": "497dc226aab904462bd08f1053205c7a55cd5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4c56a1_e458ea6b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 6147,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:23:00Z",
+      "side": 1,
+      "message": "I think this is easier to read as\n\n```\nif (starts_with_using \u0026\u0026 for_info.mode \u003d\u003d ENUMERATE) {\n  ReportMessageAt(...);\n  return impl()-\u003eNullStatement();\n}\nreturn ParseForEachStatementWithDeclarations(...);\n```",
+      "range": {
+        "startLine": 6140,
+        "startChar": 0,
+        "endLine": 6147,
+        "endChar": 7
+      },
+      "revId": "497dc226aab904462bd08f1053205c7a55cd5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
