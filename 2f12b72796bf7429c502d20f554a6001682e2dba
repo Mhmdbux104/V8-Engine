@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b7f27d_19be6ad8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T08:14:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2f12b72796bf7429c502d20f554a6001682e2dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d63cc9e_d5b3af01",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T08:14:25Z",
+      "side": 1,
+      "message": "Would a `Factory::NewByteCodeWrapper()` make sense here?",
+      "range": {
+        "startLine": 2538,
+        "startChar": 1,
+        "endLine": 2544,
+        "endChar": 28
+      },
+      "revId": "2f12b72796bf7429c502d20f554a6001682e2dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
