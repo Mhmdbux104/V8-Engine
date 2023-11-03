@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0476b2_8acd229e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:08:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "37b9ad6b82cb05892b6d20d19448fedd7971d317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54653029_7ce16665",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:08:34Z",
+      "side": 1,
+      "message": "Weird line break. I\u0027d also remove the initial \"javascript\".",
+      "revId": "37b9ad6b82cb05892b6d20d19448fedd7971d317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbe1ef6_8f04898d",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5694,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-03T00:08:34Z",
+      "side": 1,
+      "message": "`SuppressedError` has a `length` of 3, because it has 3 non-optional parameters. This is doubly confusing because `message` is actually treated like it\u0027s an optional argument by explicitly comparing against `undefined`... but from `length`\u0027s perspective it\u0027s required.\n\n(If you cribbed this line from the one for `AggregateError`, `AggregateError` has a `length` of 2 because it only has 2 required arguments. The options bag is optional because of the [].)",
+      "range": {
+        "startLine": 5694,
+        "startChar": 53,
+        "endLine": 5694,
+        "endChar": 54
+      },
+      "revId": "37b9ad6b82cb05892b6d20d19448fedd7971d317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
