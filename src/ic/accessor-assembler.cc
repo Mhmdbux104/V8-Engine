@@ -244,6 +244,7 @@ void AccessorAssembler::HandleLoadICHandlerCase(
   BIND(&call_code_handler);
   {
     TNode<Code> code_handler = CAST(handler);
+    Comment("native_data_property_load");
     exit_point->ReturnCallStub(LoadWithVectorDescriptor{}, code_handler,
                                p->context(), p->lookup_start_object(),
                                p->name(), p->slot(), p->vector());
@@ -980,6 +981,7 @@ TNode<Object> AccessorAssembler::HandleProtoHandler(
   //
   // Check prototype validity cell.
   //
+  Comment("HandleProtoHandler");
   {
     TNode<Object> maybe_validity_cell =
         LoadObjectField(handler, ICHandler::kValidityCellOffset);
@@ -1045,7 +1047,7 @@ TNode<Object> AccessorAssembler::HandleProtoHandler(
         CSA_DCHECK(this,
                    Word32BinaryNot(HasInstanceType(
                        CAST(p->lookup_start_object()), JS_GLOBAL_OBJECT_TYPE)));
-
+        Comment("if_lookup_on_lookup_start_object");
         TNode<PropertyDictionary> properties =
             CAST(LoadSlowProperties(CAST(p->lookup_start_object())));
         TVARIABLE(IntPtrT, var_name_index);
@@ -1054,6 +1056,7 @@ TNode<Object> AccessorAssembler::HandleProtoHandler(
             properties, CAST(p->name()), &found, &var_name_index, &done);
         BIND(&found);
         {
+          Comment("if_lookup_on_lookup_start_object found");
           if (on_found_on_lookup_start_object) {
             on_found_on_lookup_start_object(properties, var_name_index.value());
           } else {
@@ -1099,6 +1102,7 @@ void AccessorAssembler::HandleLoadICProtoHandler(
 
   Label load_from_cached_holder(this), is_smi(this), done(this);
 
+  Comment("first check");
   GotoIf(TaggedIsSmi(maybe_holder_or_constant), &is_smi);
   Branch(TaggedEqual(maybe_holder_or_constant, NullConstant()), &done,
          &load_from_cached_holder);
@@ -4229,6 +4233,47 @@ void AccessorAssembler::GenerateLoadIC_Megamorphic() {
   BIND(&miss);
   direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name,
                                 slot, vector);
+}
+
+void AccessorAssembler::GenerateLoadIC_Dictionary() {
+  using Descriptor = LoadWithVectorDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  ExitPoint direct_exit(this);
+  Label miss(this, Label::kDeferred);
+  GotoIf(TaggedIsSmi(receiver), &miss);
+  GotoIfNot(IsDictionaryMap(LoadMap(CAST(receiver))), &miss);
+
+  {
+    TNode<PropertyDictionary> properties =
+        CAST(LoadSlowProperties(CAST(receiver)));
+    TVARIABLE(IntPtrT, var_name_index);
+    Label found(this, &var_name_index);
+    NameDictionaryLookup<PropertyDictionary>(properties, CAST(name), &found,
+                                             &var_name_index, &miss);
+
+    BIND(&found);
+    {
+      TVARIABLE(Uint32T, var_details);
+      TVARIABLE(Object, var_value);
+      LoadPropertyFromDictionary<PropertyDictionary>(
+          properties, var_name_index.value(), &var_details, &var_value);
+      TNode<Object> value = CallGetterIfAccessor(
+          var_value.value(), CAST(receiver), var_details.value(), context,
+          receiver, name, &miss);
+      direct_exit.Return(value);
+    }
+  }
+
+  BIND(&miss);
+  direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, context, receiver, name,
+                                slot, vector);
+  // GenerateLoadIC();
 }
 
 void AccessorAssembler::GenerateLoadIC_Noninlined() {

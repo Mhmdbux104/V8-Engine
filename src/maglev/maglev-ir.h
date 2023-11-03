@@ -6419,8 +6419,9 @@ class LoadNamedGeneric : public FixedInputValueNodeT<2, LoadNamedGeneric> {
 
  public:
   explicit LoadNamedGeneric(uint64_t bitfield, compiler::NameRef name,
-                            const compiler::FeedbackSource& feedback)
-      : Base(bitfield), name_(name), feedback_(feedback) {}
+                            const compiler::FeedbackSource& feedback,
+                            ICHandlerHint hint = ICHandlerHint::kNone)
+      : Base(bitfield), name_(name), feedback_(feedback), hint_(hint) {}
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties = OpProperties::JSCall();
@@ -6443,6 +6444,7 @@ class LoadNamedGeneric : public FixedInputValueNodeT<2, LoadNamedGeneric> {
  private:
   const compiler::NameRef name_;
   const compiler::FeedbackSource feedback_;
+  const ICHandlerHint hint_;
 };
 
 class LoadNamedFromSuperGeneric
