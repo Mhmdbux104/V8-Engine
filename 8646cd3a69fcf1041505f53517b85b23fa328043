@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "8646cd3a69fcf1041505f53517b85b23fa328043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f9a6e9_c9f7ddd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-03T15:04:37Z",
+      "side": 1,
+      "message": "Looks good. But I wonder if you could avoid splitting the lists and chaining them later by a using simple sort on a new test property.",
+      "revId": "8646cd3a69fcf1041505f53517b85b23fa328043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
