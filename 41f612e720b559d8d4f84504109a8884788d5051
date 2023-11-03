@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ef7d66_3d5b2346",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2616,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-03T15:04:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a47dca_157c1ac4",
+      "range": {
+        "startLine": 2616,
+        "startChar": 26,
+        "endLine": 2616,
+        "endChar": 40
+      },
+      "revId": "41f612e720b559d8d4f84504109a8884788d5051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e733fa9_6ec3c8bf",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-03T12:56:03Z",
       "side": 1,
       "message": "As discussed offline, this would fail with the right test case.",
+      "range": {
+        "startLine": 2618,
+        "startChar": 6,
+        "endLine": 2618,
+        "endChar": 15
+      },
+      "revId": "41f612e720b559d8d4f84504109a8884788d5051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87bbbf3_67f1077a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-03T15:04:25Z",
+      "side": 1,
+      "message": "Ack, added the test case. This needs a fresh +1.",
+      "parentUuid": "2e733fa9_6ec3c8bf",
       "range": {
         "startLine": 2618,
         "startChar": 6,
