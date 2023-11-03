@@ -58,6 +58,9 @@
       'V8 Win32 PGO instrumentation - builder' : 'builtins_profiling_x86',
       'V8 Win64 PGO instrumentation - builder' : 'builtins_profiling_x64',
 
+      # Test262 Import-export
+      'Infra Expriments' : 'release_x86',
+
       # Linux.
       'V8 Linux - builder': 'release_x86_gcmole',
       'V8 Linux - debug builder': 'debug_x86',
