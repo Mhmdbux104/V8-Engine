@@ -63,11 +63,17 @@ class TestSuiteTest(unittest.TestCase):
     self.assertTrue(is_generator(tests))
     self.assertEqual(tests.test_count_estimate, 2)
 
-    slow_tests, fast_tests = list(tests.slow_tests), list(tests.fast_tests)
+    heavy_tests = list(tests.heavy_tests)
+    slow_tests = list(tests.slow_tests)
+    remaining_tests = list(tests.remaining_tests)
+
     # Verify that the components of the TestSuite are loaded.
-    self.assertTrue(len(slow_tests) == len(fast_tests) == 1)
+    self.assertTrue(
+        len(heavy_tests) == len(slow_tests) == len(remaining_tests) == 1)
+    self.assertTrue(all(test.is_heavy for test in heavy_tests))
     self.assertTrue(all(test.is_slow for test in slow_tests))
-    self.assertFalse(any(test.is_slow for test in fast_tests))
+    self.assertFalse(any(test.is_heavy for test in remaining_tests))
+    self.assertFalse(any(test.is_slow for test in remaining_tests))
     self.assertIsNotNone(self.suite.statusfile)
 
   def testMergingTestGenerators(self):
@@ -78,12 +84,13 @@ class TestSuiteTest(unittest.TestCase):
     tests.merge(more_tests)
     self.assertEqual(tests.test_count_estimate, 4)
 
-    # Check the tests are sorted by speed
-    test_speeds = []
-    for test in tests:
-      test_speeds.append(test.is_slow)
+    # Check the tests are sorted by memory and speed.
+    tests = list(tests)
+    heavy_tests = [test.is_heavy for test in tests]
+    slow_tests = [test.is_slow for test in tests]
 
-    self.assertEqual(test_speeds, [True, True, False, False])
+    self.assertEqual(heavy_tests, [True, True, False, False, False, False])
+    self.assertEqual(slow_tests, [False, False, True, True, False, False])
 
 
 if __name__ == '__main__':
