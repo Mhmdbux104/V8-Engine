@@ -16,6 +16,23 @@
       "message": "leszeks is out so we\u0027d need another owner reviews. verwaest@, you\u0027re the only owner of src/snapshot, ptal",
       "revId": "f635a00d55985fa2474643e3c8377da5ccb350b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6a8ff0_5564792a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-11-03T13:05:02Z",
+      "side": 1,
+      "message": "moving leszeks to cc so that the tool will tell us if any of the other files are un-owned",
+      "revId": "f635a00d55985fa2474643e3c8377da5ccb350b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
