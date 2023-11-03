@@ -760,42 +760,6 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
       }
     }
 
-    Handle<Object> value = property.value;
-
-    PropertyDetails details =
-        target->instance_descriptors(isolate_)->GetDetails(descriptor_index);
-    Representation expected_representation = details.representation();
-
-    if (!Object::FitsRepresentation(*value, expected_representation)) {
-      Representation representation =
-          Object::OptimalRepresentation(*value, isolate());
-      representation = representation.generalize(expected_representation);
-      if (!expected_representation.CanBeInPlaceChangedTo(representation)) {
-        map = ParentOfDescriptorOwner(isolate_, map, target, descriptor);
-        break;
-      }
-      Handle<FieldType> value_type =
-          Object::OptimalType(*value, isolate(), representation);
-      MapUpdater::GeneralizeField(isolate(), target, descriptor_index,
-                                  details.constness(), representation,
-                                  value_type);
-    } else if (expected_representation.IsHeapObject() &&
-               !FieldType::NowContains(
-                   target->instance_descriptors(isolate())->GetFieldType(
-                       descriptor_index),
-                   value)) {
-      Handle<FieldType> value_type =
-          Object::OptimalType(*value, isolate(), expected_representation);
-      MapUpdater::GeneralizeField(isolate(), target, descriptor_index,
-                                  details.constness(), expected_representation,
-                                  value_type);
-    } else if (expected_representation.IsDouble() && IsSmi(*value)) {
-      new_mutable_double++;
-    }
-
-    DCHECK(FieldType::NowContains(
-        target->instance_descriptors(isolate())->GetFieldType(descriptor_index),
-        value));
     map = target;
     descriptor++;
   }
