@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515c0a2d_e0a0e5d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-11-03T13:04:37Z",
+      "side": 1,
+      "message": "leszeks is out so we\u0027d need another owner reviews. verwaest@, you\u0027re the only owner of src/snapshot, ptal",
+      "revId": "f635a00d55985fa2474643e3c8377da5ccb350b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
