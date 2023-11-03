@@ -16,6 +16,24 @@
       "message": "Daniel, we\u0027re planning to introduce the `cppgc::Access` class to simplify Oilpan usage for classes with private ctors and (possibly for future) allow the users to have private `Visit` methods. What\u0027s your opinion on this (versus PassKey)?",
       "revId": "d746f8d662e1174b8e6f80b43ce6f4c21594f087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20ba04a_d0bfd5ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2023-11-03T17:36:34Z",
+      "side": 1,
+      "message": "I don\u0027t think I quite understand the benefit to having private `Visit()` methods.\n\nAside from that though I think this has a significant difference from `base::PassKey`. The intent with `base::PassKey` was to ensure random things can\u0027t call the constructor directly and go through a factory `Create()` method (e.g. to ensure class invariants are preserved). But friending cppgc::Access presumably means anyone can call `MakeGarbageCollected` and use a private ctor right? In that respect, it sounds like it would be akin to friending make_unique, which is explicitly discouraged in https://abseil.io/tips/134.\n\nPerhaps I\u0027m missing something though.",
+      "parentUuid": "c54ee0f9_97fd6f88",
+      "revId": "d746f8d662e1174b8e6f80b43ce6f4c21594f087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
