@@ -7,13 +7,18 @@
 let mutex = new Atomics.Mutex;
 let locked_count = 0;
 
-assertEquals(42, Atomics.Mutex.lock(mutex, () => {
-  locked_count++; return 42;
-}));
+let lockResult = Atomics.Mutex.lock(mutex, () => {
+  locked_count++;
+  return 42;
+});
+assertEquals(true, lockResult.success);
+assertEquals(42, lockResult.value);
 assertEquals(locked_count, 1);
 
-// tryLock returns true when successful.
-assertTrue(Atomics.Mutex.tryLock(mutex, () => { locked_count++; }));
+lockResult = Atomics.Mutex.tryLock(mutex, () => {
+  locked_count++;
+});
+assertEquals(true, lockResult.success);
 assertEquals(locked_count, 2);
 
 // Recursively locking throws.
@@ -25,10 +30,14 @@ Atomics.Mutex.lock(mutex, () => {
 });
 assertEquals(locked_count, 3);
 
-// Recursive tryLock'ing returns false.
+// Recursive tryLocking returns returns false success value.
 Atomics.Mutex.lock(mutex, () => {
   locked_count++;
-  assertFalse(Atomics.Mutex.tryLock(mutex, () => { throw "unreachable"; }));
+  lockResult = Atomics.Mutex.tryLock(mutex, () => {
+    throw 'unreachable';
+  });
+  assertEquals(false, lockResult.success);
+  assertEquals(undefined, lockResult.value);
 });
 assertEquals(locked_count, 4);
 

@@ -60,11 +60,10 @@ if (this.Worker) {
          let mutex = msg.mutex;
          let box = msg.box;
          let cv = msg.cv;
-         let timedOut = Atomics.Mutex.lock(mutex, function() {
+         let result = Atomics.Mutex.lock(mutex, function() {
           return false;
          } , 1);
-         // when the lock times out, the return value is an empty object.
-         box.timedOut = !!timedOut;
+         box.timedOut = !result.status;
          Atomics.Condition.notify(cv);
          postMessage("done");
         };

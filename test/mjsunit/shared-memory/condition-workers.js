@@ -7,37 +7,35 @@
 "use strict";
 
 if (this.Worker) {
-
-(function TestWait() {
-  let workerScript =
-      `onmessage = function(msg) {
+  (function TestWait() {
+    let workerScript = `onmessage = function(msg) {
          let mutex = msg.mutex;
          let cv = msg.cv;
          let res = Atomics.Mutex.lock(mutex, function() {
            return Atomics.Condition.wait(cv, mutex);
          });
-         postMessage(res);
+         postMessage(res.value);
        };`;
 
-  let mutex = new Atomics.Mutex;
-  let cv = new Atomics.Condition;
-  let msg = {mutex, cv};
+    let mutex = new Atomics.Mutex;
+    let cv = new Atomics.Condition;
+    let msg = {mutex, cv};
 
-  let worker1 = new Worker(workerScript, { type: 'string' });
-  let worker2 = new Worker(workerScript, { type: 'string' });
-  worker1.postMessage(msg);
-  worker2.postMessage(msg);
+    let worker1 = new Worker(workerScript, {type: 'string'});
+    let worker2 = new Worker(workerScript, {type: 'string'});
+    worker1.postMessage(msg);
+    worker2.postMessage(msg);
 
-  // Spin until both workers are waiting.
-  while (%AtomicsConditionNumWaitersForTesting(cv) != 2) {}
+    // Spin until both workers are waiting.
+    while (%AtomicsConditionNumWaitersForTesting(cv) != 2) {
+    }
 
-  assertEquals(2, Atomics.Condition.notify(cv, 2));
+    assertEquals(2, Atomics.Condition.notify(cv, 2));
 
-  assertEquals(true, worker1.getMessage());
-  assertEquals(true, worker2.getMessage());
+    assertEquals(true, worker1.getMessage());
+    assertEquals(true, worker2.getMessage());
 
-  worker1.terminate();
-  worker2.terminate();
-})();
-
+    worker1.terminate();
+    worker2.terminate();
+  })();
 }
