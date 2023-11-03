@@ -24,6 +24,7 @@
 #include "src/heap/cppgc/memory.h"
 #include "src/heap/cppgc/object-poisoner.h"
 #include "src/heap/cppgc/object-start-bitmap.h"
+#include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/task-handle.h"
@@ -986,6 +987,9 @@ class Sweeper::SweeperImpl final {
     DCHECK(notify_done_pending_);
     notify_done_pending_ = false;
     stats_collector_->NotifySweepingCompleted(config_.sweeping_type);
+    if (config_.free_memory_handling ==
+        FreeMemoryHandling::kDiscardWherePossible)
+      heap_.heap()->page_backend()->FlushPagePool();
   }
 
   void NotifyDoneIfNeeded() {
