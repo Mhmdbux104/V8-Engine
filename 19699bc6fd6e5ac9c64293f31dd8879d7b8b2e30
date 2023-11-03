@@ -87,6 +87,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d546bb55_6e785d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T16:23:45Z",
+      "side": 1,
+      "message": "Dominik, I remember we discussed this offline. Did we find a better way to handle this case?",
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a496132e_86b1bf4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T16:23:45Z",
+      "side": 1,
+      "message": "Sorry for the delay. I am not really happy with the code around `quit()` here. We could also keep track of the cache and just remove its callback when going through this path which would make it explicit that the cache in the json stringifier is the problematic part. I don\u0027t think it\u0027s really a better trade off though. \n\nLet\u0027s give @dinfuehr@chromium.org a chance to chime in who has been also working in this area.",
+      "parentUuid": "cd906cb1_7cc1dfc5",
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d74737_d2be8671",
@@ -153,6 +188,29 @@
         "startChar": 7,
         "endLine": 3885,
         "endChar": 22
+      },
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c31d27_18201979",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-03T16:23:45Z",
+      "side": 1,
+      "message": "`DCHECK_IMPLIES()`",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 4
       },
       "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
