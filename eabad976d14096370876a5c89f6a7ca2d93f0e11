@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba94b99_b7f60618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-03T14:53:05Z",
+      "side": 1,
+      "message": "ptal. The new pool is unbounded and only discards pages on memory-reducing GCs.",
+      "revId": "eabad976d14096370876a5c89f6a7ca2d93f0e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
