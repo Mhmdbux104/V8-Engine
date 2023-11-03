@@ -130,6 +130,24 @@ constexpr DoubleRegister kFpReturnRegisters[] = {};
 
 #endif
 
+#if V8_TARGET_ARCH_PPC64
+// On these platforms a Floating point value is always represented in Double
+// Precision format In a FP register.
+constexpr bool IsFpAlwaysDouble = true;
+#else
+constexpr bool IsFpAlwaysDouble = false;
+#endif
+#if V8_TARGET_BIG_ENDIAN
+constexpr bool IsBigEndian = true;
+#else
+constexpr bool IsBigEndian = false;
+#endif
+#if V8_TARGET_ARCH_S390_LE_SIM
+constexpr bool IsBigEndianOnSim = true;
+#else
+constexpr bool IsBigEndianOnSim = false;
+#endif
+
 // The parameter index where the instance parameter should be placed in wasm
 // call descriptors. This is used by the Int64Lowering::LowerNode method.
 constexpr int kWasmInstanceParameterIndex = 0;
