@@ -58,9 +58,12 @@ struct FrameStateOp;
 
 // This belongs to `VariableReducer` in `variable-reducer.h`. It is defined here
 // because of cyclic header dependencies.
+enum class IsLoopInvariant : uint8_t { kYes, kNo };
+enum class IsScopedVar : uint8_t { kYes, kNo };
 struct VariableData {
   MaybeRegisterRepresentation rep;
-  bool loop_invariant;
+  IsLoopInvariant loop_invariant;
+  IsScopedVar scoped;
   IntrusiveSetIndex active_loop_variables_index = {};
 };
 using Variable = SnapshotTable<OpIndex, VariableData>::Key;
@@ -147,7 +150,8 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Return)                                           \
   V(Branch)                                           \
   V(Switch)                                           \
-  V(Deoptimize)
+  V(Deoptimize)                                       \
+  V(Subgraph)
 
 // These operations should be lowered to Machine operations during
 // MachineLoweringPhase.
@@ -690,6 +694,7 @@ struct OpEffects {
   // throwing operations, because the absence of read effects guarantees
   // deterministic behavior.
   bool repetition_is_eliminatable() const {
+    // TODO: add CanReadImmutableMemory
     return IsSubsetOf(OpEffects()
                           .CanDependOnChecks()
                           .CanChangeControlFlow()
@@ -784,7 +789,9 @@ struct alignas(OpIndex) Operation {
   // The inputs are stored adjacent in memory, right behind the `Operation`
   // object.
   base::Vector<const OpIndex> inputs() const;
+  base::Vector<OpIndex> inputs();
   V8_INLINE OpIndex input(size_t i) const { return inputs()[i]; }
+  void set_input(size_t i, OpIndex idx) { inputs()[i] = idx; }
 
   static size_t StorageSlotCount(Opcode opcode, size_t input_count);
   size_t StorageSlotCount() const {
@@ -1245,6 +1252,29 @@ bool ValidOpInputRep(const Graph& graph, OpIndex input,
 bool ValidOpInputRep(const Graph& graph, OpIndex input,
                      RegisterRepresentation expected_rep,
                      base::Optional<size_t> projection_index = {});
+
+struct SubgraphOp : FixedArityOperationT<0, SubgraphOp> {
+  Block* subgraph_start;
+
+  // TODO(dmercadier): The effects of SubgraphOp should be retrieved from the
+  // effects of the initial operations (which we should save at the begining of
+  // the subgraph). We conservatively set the effecs fo CanCallAnything here,
+  // but we should probably have special function to get effects of operations
+  // (or, alternatively, we could add a special Effect field on Block and put
+  // the effects on {subgraph_start}).
+  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  explicit SubgraphOp(Block* subgraph_start)
+      : Base(), subgraph_start(subgraph_start) {}
+  void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{subgraph_start}; }
+};
 
 struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
   enum class Kind : uint8_t {
@@ -3826,6 +3856,8 @@ inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
       result.push_back(casted.default_case);
       return result;
     }
+    case Opcode::kSubgraph:
+      UNIMPLEMENTED();
 #define NON_TERMINATOR_CASE(op) case Opcode::k##op:
       TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(NON_TERMINATOR_CASE)
       UNREACHABLE();
@@ -7422,6 +7454,13 @@ inline base::Vector<const OpIndex> Operation::inputs() const {
       kOperationSizeTable[OpcodeIndex(opcode)]);
   return {ptr, input_count};
 }
+inline base::Vector<OpIndex> Operation::inputs() {
+  // This is actually undefined behavior, since we use the `this` pointer to
+  // access an adjacent object.
+  OpIndex* ptr = reinterpret_cast<OpIndex*>(
+      reinterpret_cast<char*>(this) + kOperationSizeTable[OpcodeIndex(opcode)]);
+  return {ptr, input_count};
+}
 
 inline OpEffects Operation::Effects() const {
   if (auto prop = kOperationEffectsTable[OpcodeIndex(opcode)]) {
@@ -7528,6 +7567,22 @@ Op* CreateOperation(base::SmallVector<OperationStorageSlot, 32>& storage,
   storage.resize_no_init(size);
   return new (storage.data()) Op(args...);
 }
+
+// TODO(dmercadier): should this be a method in {op} instead?
+size_t HashValue(const Operation& op);
+
+inline bool operator==(const Operation& a, const Operation& b) {
+  if (a.opcode != b.opcode) return false;
+  switch (a.opcode) {
+#define CASE(Name)      \
+  case Opcode::k##Name: \
+    return a.Cast<Name##Op>() == b.Cast<Name##Op>();
+    TURBOSHAFT_OPERATION_LIST(CASE)
+#undef CASE
+  }
+}
+
+//bool HaveSameOptions(const Operation& op1, const Operation& op2);
 
 #undef FIELD
 

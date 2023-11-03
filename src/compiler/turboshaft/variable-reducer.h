@@ -73,7 +73,7 @@ class VariableReducer : public Next {
 
     void OnNewKey(Variable var, OpIndex value) { DCHECK(!value.valid()); }
     void OnValueChange(Variable var, OpIndex old_value, OpIndex new_value) {
-      if (var.data().loop_invariant) {
+      if (var.data().loop_invariant == IsLoopInvariant::kYes) {
         return;
       }
       if (old_value.valid() && !new_value.valid()) {
@@ -103,7 +103,16 @@ class VariableReducer : public Next {
     for (const Block* pred : new_block->PredecessorsIterable()) {
       base::Optional<Snapshot> pred_snapshot =
           block_to_snapshot_mapping_[pred->index()];
-      DCHECK(pred_snapshot.has_value());
+      if (!pred_snapshot.has_value()) {
+        // When reducing a graph in-place, it's possible that we don't have
+        // predecessor snapshots (because predecessors where not processed). In
+        // such cases, we just open a new empty snapshot (anyways, only
+        // ScopedVariables are allowed when reducing in-place).
+        DCHECK(__ is_inplace());
+        table_.StartNewSnapshot();
+        current_block_ = new_block;
+        return;
+      }
       predecessors_.push_back(pred_snapshot.value());
     }
     std::reverse(predecessors_.begin(), predecessors_.end());
@@ -156,7 +165,7 @@ class VariableReducer : public Next {
 
   OpIndex REDUCE(Goto)(Block* destination) {
     OpIndex result = Next::ReduceGoto(destination);
-    if (!destination->IsBound()) {
+    if (!destination->IsBound() || destination->is_from_inplace_split()) {
       return result;
     }
     DCHECK(destination->IsLoop());
@@ -168,7 +177,7 @@ class VariableReducer : public Next {
     block_to_snapshot_mapping_[current_block_->index()] = backedge_snapshot;
     auto fix_loop_phis =
         [&](Variable var, base::Vector<const OpIndex> predecessors) -> OpIndex {
-      if (var.data().loop_invariant) {
+      if (var.data().loop_invariant == IsLoopInvariant::kYes) {
         return predecessors[0];
       }
       const OpIndex backedge_value = predecessors[1];
@@ -215,11 +224,18 @@ class VariableReducer : public Next {
 
   Variable NewLoopInvariantVariable(MaybeRegisterRepresentation rep) {
     DCHECK(!is_temporary_);
-    return table_.NewKey(VariableData{rep, true}, OpIndex::Invalid());
+    DCHECK(!__ is_inplace());
+    return table_.NewKey(
+        VariableData{rep, IsLoopInvariant::kYes, IsScopedVar::kNo},
+        OpIndex::Invalid());
   }
-  Variable NewVariable(MaybeRegisterRepresentation rep) {
+  Variable NewVariable(MaybeRegisterRepresentation rep,
+                       IsScopedVar scoped = IsScopedVar::kNo) {
     DCHECK(!is_temporary_);
-    return table_.NewKey(VariableData{rep, false}, OpIndex::Invalid());
+    DCHECK_IMPLIES(__ is_inplace(), scoped == IsScopedVar::kYes);
+    return table_.NewKey(
+        VariableData{rep, IsLoopInvariant::kNo, scoped},
+        OpIndex::Invalid());
   }
 
   // SealAndSaveVariableSnapshot seals the current snapshot, and stores it in
@@ -233,6 +249,16 @@ class VariableReducer : public Next {
     DCHECK_NOT_NULL(current_block_);
     block_to_snapshot_mapping_[current_block_->index()] = table_.Seal();
     current_block_ = nullptr;
+  }
+
+  //
+  void SealAndDiscardVariableSnapshot() {
+    DCHECK(__ is_inplace());
+    DCHECK_EQ(table_.IsSealed(), current_block_ == nullptr);
+    if (!table_.IsSealed()) {
+      table_.Seal();
+      current_block_ = nullptr;
+    }
   }
 
  private:

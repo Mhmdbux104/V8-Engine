@@ -11,6 +11,21 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+void Graph::GenerateDominatorTree(bool needs_reset) {
+  if (needs_reset) {
+    for (Block* block : bound_blocks_) {
+      block->ResetDominators();
+    }
+  }
+  std::cout << *this << "\n";
+
+  // TODO: this is wrong. We should instead iterate the blocks with some kind of
+  // BFS.
+  for (Block* block : bound_blocks_) {
+    block->ComputeDominator();
+  }
+}
+
 // PrintDominatorTree prints the dominator tree in a format that looks like:
 //
 //    0
