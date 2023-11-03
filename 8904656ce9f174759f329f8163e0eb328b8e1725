@@ -16,6 +16,24 @@
       "message": "Hello Thibaud, would you please review this change? Thanks!",
       "revId": "8904656ce9f174759f329f8163e0eb328b8e1725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5268d3_6dc7d6cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-03T12:29:09Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "parentUuid": "843ba77d_9b05ea9c",
+      "revId": "8904656ce9f174759f329f8163e0eb328b8e1725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
