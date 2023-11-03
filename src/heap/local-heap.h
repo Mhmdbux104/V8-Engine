@@ -185,6 +185,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
   TrustedPointerTable::Space* trusted_pointer_space() {
     return heap_->trusted_pointer_space();
   }
+  CodePointerTable::Space* code_pointer_space() {
+    return heap_->code_pointer_space();
+  }
 #endif
 
   // Adds a callback that is invoked with the given |data| after each GC.
