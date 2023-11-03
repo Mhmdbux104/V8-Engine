@@ -87,12 +87,46 @@ transitioning macro WasmToJSWrapper(ref: WasmApiFunctionRef): WasmToJSResult {
     const paramType = paramIt.NextNotEmpty();
     if (paramType == kWasmI32Type) {
       const slot = locationAllocator.GetGPSlot();
-      const val = *RefCast<int32>(slot);
-      outParams.objects[nextIndex++] = Convert<Number>(val);
+      if (IsBigEndian) {
+        // LiftoffStackSlots::Construct is writing a i32 or i64 value as a 64
+        // bit value to the stack. no bias is used. Wasm builtin pushed 64 bits
+        // so read 64 bits and truncate. in eaither case we read a 64bit value.
+        const val = TruncateInt64ToInt32(*RefCast<int64>(slot));
+        outParams.objects[nextIndex++] = Convert<Number>(val);
+      } else {
+        const val = *RefCast<int32>(slot);
+        outParams.objects[nextIndex++] = Convert<Number>(val);
+      }
     } else if (paramType == kWasmF32Type) {
       const slot = locationAllocator.GetFP32Slot();
-      const val = *RefCast<float32>(slot);
-      outParams.objects[nextIndex++] = Convert<Number>(val);
+
+      if (IsFpAlwaysDouble) {
+        let val: float32;
+        if (locationAllocator.GetRemainingFPRegs() >= 0) {
+          // read a 64 bit register value pushed by Builtins_WasmToJsWrapperAsm
+          // It should be in float32 format, but Builtin pushed it by stfd (not
+          // stf) so convert it
+          val = TruncateFloat64ToFloat32(*RefCast<float64>(slot));
+        } else {
+          // read a 32 bit float value correctly pushed by stfs by wasm function
+          val = *RefCast<float32>(slot);
+        }
+        // float32 value gets converted to int32, shifts left 32 bits and gets
+        // stored as an 64-bit smi.
+        outParams.objects[nextIndex++] = Convert<Number>(val);
+      } else if (IsBigEndianOnSim) {
+        if (locationAllocator.GetRemainingFPRegs() >= 0) {
+          const val = BitcastInt32ToFloat32(
+              TruncateInt64ToInt32(*RefCast<int64>(slot) >> 32));
+          outParams.objects[nextIndex++] = Convert<Number>(val);
+        } else {
+          const val = *RefCast<float32>(slot);
+          outParams.objects[nextIndex++] = Convert<Number>(val);
+        }
+      } else {
+        const val = *RefCast<float32>(slot);
+        outParams.objects[nextIndex++] = Convert<Number>(val);
+      }
     } else if (paramType == kWasmI64Type) {
       if constexpr (Is64()) {
         const slot = locationAllocator.GetGPSlot();
@@ -191,7 +225,39 @@ transitioning macro WasmToJSWrapper(ref: WasmApiFunctionRef): WasmToJSResult {
       }
     } else if (retType == kWasmF32Type) {
       let toRef = locationAllocator.GetFP32Slot();
-      *toRef = Convert<intptr>(Bitcast<uint32>(WasmTaggedToFloat32(retVal)));
+      if (IsFpAlwaysDouble) {
+        if (locationAllocator.GetRemainingFPRegs() >= 0) {
+          // retVal is a double immediate (aka 5.0 dp)
+          // GetFP32Slot sets a 64 bit slot. The returned value will be read by
+          // Js down the road by `lfd` (movsd in x64) so we also need to push a
+          // DP value 64 bit value
+          *RefCast<float64>(toRef) = ChangeTaggedToFloat64(retVal);
+        } else {
+          // retVal is a double immediate (aka 5.0 dp)
+          // GetFP32Sloti >  GetStackSlot here sets a 64 bit slot. The returned
+          // value will be read by Js down the road by `lfs` (vmovss on x64) so
+          // we also need to push a FP value, convert it to f32 by
+          // WasmTaggedToFloat32 32 bit value
+          *RefCast<float32>(toRef) = WasmTaggedToFloat32(retVal);
+        }
+      } else if (IsBigEndian) {
+        // Wether `GetRemainingFPRegs() >=0` or we use
+        // `Liftoff::LoadReturnStackSlot` (which does not have a bias in
+        // lifotff) we have to shift manually.
+        *toRef = Convert<intptr>(Bitcast<uint32>(WasmTaggedToFloat32(retVal)))
+            << 32;
+      } else if (IsBigEndianOnSim) {
+        if (locationAllocator.GetRemainingFPRegs() >= 0) {
+          *toRef = Convert<intptr>(Bitcast<uint32>(WasmTaggedToFloat32(retVal)))
+              << 32;
+        } else {
+          *toRef =
+              Convert<intptr>(Bitcast<uint32>(WasmTaggedToFloat32(retVal)));
+        }
+      } else {
+        *toRef = Convert<intptr>(Bitcast<uint32>(WasmTaggedToFloat32(retVal)));
+      }
+
     } else if (retType == kWasmF64Type) {
       let toRef = locationAllocator.GetFP64Slot();
       *RefCast<float64>(toRef) = ChangeTaggedToFloat64(retVal);
