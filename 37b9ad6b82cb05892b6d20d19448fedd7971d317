@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3355d974_f0fe5c9c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-11-03T17:29:30Z",
+      "side": 1,
+      "message": "Done. Since our harmony flags have \"harmony\" in their descriptions, I added \"javascript\" for this one.",
+      "parentUuid": "54653029_7ce16665",
+      "revId": "37b9ad6b82cb05892b6d20d19448fedd7971d317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dbe1ef6_8f04898d",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-03T00:08:34Z",
       "side": 1,
       "message": "`SuppressedError` has a `length` of 3, because it has 3 non-optional parameters. This is doubly confusing because `message` is actually treated like it\u0027s an optional argument by explicitly comparing against `undefined`... but from `length`\u0027s perspective it\u0027s required.\n\n(If you cribbed this line from the one for `AggregateError`, `AggregateError` has a `length` of 2 because it only has 2 required arguments. The options bag is optional because of the [].)",
+      "range": {
+        "startLine": 5694,
+        "startChar": 53,
+        "endLine": 5694,
+        "endChar": 54
+      },
+      "revId": "37b9ad6b82cb05892b6d20d19448fedd7971d317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce02be7d_e7156164",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5694,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-11-03T17:29:30Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I missed the fact that 3 parameters are required. Thanks for catching this.",
+      "parentUuid": "2dbe1ef6_8f04898d",
       "range": {
         "startLine": 5694,
         "startChar": 53,
