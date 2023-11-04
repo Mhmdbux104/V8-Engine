@@ -629,7 +629,8 @@ DEF_GETTER(SharedFunctionInfo, GetActiveBytecodeArray, Tagged<BytecodeArray>) {
   Tagged<Object> data = function_data(kAcquireLoad);
   if (IsCode(data)) {
     Tagged<Code> baseline_code = Code::cast(data);
-    data = baseline_code->bytecode_or_interpreter_data(cage_base);
+    data = baseline_code->bytecode_or_interpreter_data(
+        GetIsolateForSandbox(*this));
   }
   if (IsBytecodeArray(data)) {
     return BytecodeArray::cast(data);
@@ -670,7 +671,8 @@ DEF_GETTER(SharedFunctionInfo, HasInterpreterData, bool) {
   if (IsCode(data, cage_base)) {
     Tagged<Code> baseline_code = Code::cast(data);
     DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-    data = baseline_code->bytecode_or_interpreter_data(cage_base);
+    data = baseline_code->bytecode_or_interpreter_data(
+        GetIsolateForSandbox(*this));
   }
   return IsInterpreterData(data, cage_base);
 }
@@ -681,7 +683,8 @@ DEF_GETTER(SharedFunctionInfo, interpreter_data, Tagged<InterpreterData>) {
   if (IsCode(data, cage_base)) {
     Tagged<Code> baseline_code = Code::cast(data);
     DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-    data = baseline_code->bytecode_or_interpreter_data(cage_base);
+    data = baseline_code->bytecode_or_interpreter_data(
+        GetIsolateForSandbox(*this));
   }
   return InterpreterData::cast(data);
 }
@@ -716,8 +719,10 @@ void SharedFunctionInfo::set_baseline_code(Tagged<Code> baseline_code,
 
 void SharedFunctionInfo::FlushBaselineCode() {
   DCHECK(HasBaselineCode());
-  set_function_data(baseline_code(kAcquireLoad)->bytecode_or_interpreter_data(),
-                    kReleaseStore);
+  set_function_data(
+      baseline_code(kAcquireLoad)
+          ->bytecode_or_interpreter_data(GetIsolateForSandbox(*this)),
+      kReleaseStore);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
