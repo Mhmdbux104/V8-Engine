@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66cb731_282431c5",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-04T23:52:01Z",
+      "side": 1,
+      "message": "I think maybe we can be clearer about what means \"ready\", maybe \"when the we clear other ICs out of the generic StoreIC\"",
+      "revId": "f1a2b8d7d6d619577f8af62f80b0e439d0f6dca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df96f3d_bc788ca2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-04T23:52:01Z",
+      "side": 1,
+      "message": "```suggestion\n  // For DefineKeyedOwnIC, we can\u0027t simply do CreateDataProperty below\n```",
+      "revId": "f1a2b8d7d6d619577f8af62f80b0e439d0f6dca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e6d5f2_4f5d962c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-04T23:52:01Z",
+      "side": 1,
+      "message": "```suggestion\n  // IsDefineKeyedOwnIC() can be true when this method is reused by KeyedStoreIC.\n```\n\nMaybe another TODO could be, instead of invoking `StoreIC::Store()` from `KeyedStoreIC::Store()`, invoke `SetNamedIC` and `DefineNamedOwnIC` accordingly there with the right StoreOrigin when the key is a name, then we no longer need to clobber the `StoreIC::Store()` code paths for reuse from `KeyedStoreIC`.",
+      "revId": "f1a2b8d7d6d619577f8af62f80b0e439d0f6dca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05da219e_ad415336",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2616,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-04T23:52:01Z",
+      "side": 1,
+      "message": "I think this can be moved out of the branch.",
+      "revId": "f1a2b8d7d6d619577f8af62f80b0e439d0f6dca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400d704a_af645b11",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-04T23:52:01Z",
+      "side": 1,
+      "message": "You can remove the \"We can also skip this...\" because DefineNamedOwnIC shouldn\u0027t be used for private names.",
+      "revId": "f1a2b8d7d6d619577f8af62f80b0e439d0f6dca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
