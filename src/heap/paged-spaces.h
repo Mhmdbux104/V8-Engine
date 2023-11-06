@@ -174,29 +174,14 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   RawAllocateBackground(LocalHeap* local_heap, size_t min_size_in_bytes,
                         size_t max_size_in_bytes, AllocationOrigin origin);
 
-  size_t Free(Address start, size_t size_in_bytes, SpaceAccountingMode mode) {
-    if (size_in_bytes == 0) return 0;
-    heap()->CreateFillerObjectAtBackground(start,
-                                           static_cast<int>(size_in_bytes));
-    if (mode == SpaceAccountingMode::kSpaceAccounted) {
-      return AccountedFree(start, size_in_bytes);
-    } else {
-      return UnaccountedFree(start, size_in_bytes);
-    }
-  }
+  inline size_t Free(Address start, size_t size_in_bytes,
+                     SpaceAccountingMode mode);
 
   // Give a block of memory to the space's free list.  It might be added to
   // the free list or accounted as waste.
   // If add_to_freelist is false then just accounting stats are updated and
   // no attempt to add area to free list is made.
-  size_t AccountedFree(Address start, size_t size_in_bytes) {
-    size_t wasted = free_list_->Free(start, size_in_bytes, kLinkCategory);
-    Page* page = Page::FromAddress(start);
-    accounting_stats_.DecreaseAllocatedBytes(size_in_bytes, page);
-    free_list()->increase_wasted_bytes(wasted);
-    DCHECK_GE(size_in_bytes, wasted);
-    return size_in_bytes - wasted;
-  }
+  inline size_t AccountedFree(Address start, size_t size_in_bytes);
 
   size_t UnaccountedFree(Address start, size_t size_in_bytes) {
     size_t wasted = free_list_->Free(start, size_in_bytes, kDoNotLinkCategory);
@@ -476,7 +461,7 @@ class OldSpace final : public PagedSpace {
                    CompactionSpaceKind::kNone) {}
 
   static bool IsAtPageStart(Address addr) {
-    return static_cast<intptr_t>(addr & kPageAlignmentMask) ==
+    return static_cast<intptr_t>(addr & kPageAlignmentMask2) ==
            MemoryChunkLayout::ObjectStartOffsetInDataPage();
   }
 
@@ -513,7 +498,7 @@ class SharedSpace final : public PagedSpace {
                    FreeList::CreateFreeList(), CompactionSpaceKind::kNone) {}
 
   static bool IsAtPageStart(Address addr) {
-    return static_cast<intptr_t>(addr & kPageAlignmentMask) ==
+    return static_cast<intptr_t>(addr & kPageAlignmentMask2) ==
            MemoryChunkLayout::ObjectStartOffsetInDataPage();
   }
 
@@ -539,7 +524,7 @@ class TrustedSpace final : public PagedSpace {
                    FreeList::CreateFreeList(), CompactionSpaceKind::kNone) {}
 
   static bool IsAtPageStart(Address addr) {
-    return static_cast<intptr_t>(addr & kPageAlignmentMask) ==
+    return static_cast<intptr_t>(addr & kPageAlignmentMask2) ==
            MemoryChunkLayout::ObjectStartOffsetInDataPage();
   }
 

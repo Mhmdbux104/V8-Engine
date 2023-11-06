@@ -127,7 +127,7 @@ class BasicMemoryChunk {
 
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
-  static constexpr intptr_t kAlignmentMask = kAlignment - 1;
+  static constexpr intptr_t kAlignmentMask2 = kAlignment - 1;
 
   static constexpr intptr_t kSizeOffset = MemoryChunkLayout::kSizeOffset;
   static constexpr intptr_t kFlagsOffset = MemoryChunkLayout::kFlagsOffset;
@@ -140,41 +140,33 @@ class BasicMemoryChunk {
   static constexpr size_t kHeaderSize =
       MemoryChunkLayout::kBasicMemoryChunkHeaderSize;
 
-  static constexpr Address BaseAddress(Address a) {
-    return a & ~kAlignmentMask;
-  }
+  static constexpr size_t kHeaderPageSizeBits = 14;
+  static constexpr size_t kHeaderPageSize = 1ul << kHeaderPageSizeBits;
+
+  static inline Address HeaderAddress(Address chunk);
+  // static Address HeaderAddress(Address chunk, size_t page_size) {
+  //   auto aux_data = PtrComprAuxData(chunk);
+  //   DCHECK_EQ(aux_data.second & BasicMemoryChunk::kAlignmentMask, 0);
+  //   size_t aux_index = aux_data.second / BasicMemoryChunk::kAlignment;
+  //   return aux_data.first + page_size * aux_index;
+  // }
+
+  static inline Address BaseAddress(Address a);
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
-  static BasicMemoryChunk* FromAddress(Address a) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(a));
-  }
+  static inline BasicMemoryChunk* FromAddress(Address a);
 
   // Only works if the object is in the first kPageSize of the MemoryChunk.
-  static BasicMemoryChunk* FromHeapObject(Tagged<HeapObject> o) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(o.ptr()));
-  }
+  static inline BasicMemoryChunk* FromHeapObject(Tagged<HeapObject> o);
 
-  static inline void UpdateHighWaterMark(Address mark) {
-    if (mark == kNullAddress) return;
-    // Need to subtract one from the mark because when a chunk is full the
-    // top points to the next address after the chunk, which effectively belongs
-    // to another chunk. See the comment to Page::FromAllocationAreaAddress.
-    BasicMemoryChunk* chunk = BasicMemoryChunk::FromAddress(mark - 1);
-    intptr_t new_mark = static_cast<intptr_t>(mark - chunk->address());
-    intptr_t old_mark = chunk->high_water_mark_.load(std::memory_order_relaxed);
-    while ((new_mark > old_mark) &&
-           !chunk->high_water_mark_.compare_exchange_weak(
-               old_mark, new_mark, std::memory_order_acq_rel)) {
-    }
-  }
+  static inline void UpdateHighWaterMark(Address mark);
 
   BasicMemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
                    Address area_start, Address area_end,
                    VirtualMemory reservation);
 
-  Address address() const { return reinterpret_cast<Address>(this); }
+  Address address() const { return RoundDown(area_start_, 1 << kPageSizeBits); }
+  Address real_address() const { return reinterpret_cast<Address>(this); }
 
   // Returns the offset of a given address to this page.
   inline size_t Offset(Address a) const {
