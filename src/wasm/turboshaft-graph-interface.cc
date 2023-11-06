@@ -89,6 +89,7 @@ enum class DataViewOp {
 #define V(Name) kGet##Name, kSet##Name,
   DATAVIEW_OP_LIST(V)
 #undef V
+      kByteLength
 };
 
 ExternalArrayType GetExternalArrayType(DataViewOp op_type) {
@@ -99,6 +100,8 @@ ExternalArrayType GetExternalArrayType(DataViewOp op_type) {
     return kExternal##Name##Array;
     DATAVIEW_OP_LIST(V)
 #undef V
+    case DataViewOp::kByteLength:
+      return kExternalUint16Array;
   }
 }
 
@@ -1280,17 +1283,59 @@ class TurboshaftGraphBuildingInterface {
 
     GOTO_IF(__ IsSmi(dataview), type_error_label);
 
-    // Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
+    // Case 1: Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
     GOTO_IF_NOT(__ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE),
-                type_error_label);
+                rab_gsab_label);
     DataViewRelatedBoundsCheck(decoder, offset, __ IntPtrConstant(0), op_type);
     DetachedDataViewBufferCheck(decoder, dataview, op_type);
-    V<WordPtr> byte_length = __ LoadField<WordPtr>(
+    V<WordPtr> view_byte_length = __ LoadField<WordPtr>(
         dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
-    GOTO(done_label, byte_length);
+    GOTO(done_label, view_byte_length);
 
+    // Case 2: Resizable ArrayBuffer (rab) or growable SharedArrayBuffer (gsab).
     BIND(rab_gsab_label);
-    GOTO(type_error_label);
+    GOTO_IF_NOT(
+        __ HasInstanceType(dataview, InstanceType::JS_RAB_GSAB_DATA_VIEW_TYPE),
+        type_error_label);
+    DataViewRelatedBoundsCheck(decoder, offset, __ IntPtrConstant(0), op_type);
+    DetachedDataViewBufferCheck(decoder, dataview, op_type);
+
+    // DataViews on a rab or gsab can go out of bounds.
+    V<Object> buffer = __ LoadField<Object>(
+        dataview, compiler::AccessBuilder::ForJSArrayBufferViewBuffer());
+    V<WordPtr> buffer_byte_length = __ LoadField<WordPtr>(
+        buffer, AccessBuilder::ForJSArrayBufferByteLength());
+    V<WordPtr> view_byte_offset = __ LoadField<WordPtr>(
+        dataview, AccessBuilder::ForJSArrayBufferViewByteOffset());
+
+    V<Word32> bit_field = __ LoadField<Word32>(
+        dataview, AccessBuilder::ForJSArrayBufferViewBitField());
+    V<Word32> length_tracking = __ Word32BitwiseAnd(
+        bit_field, JSArrayBufferView::IsLengthTrackingBit::kMask);
+
+    IF (length_tracking) {
+      V<WordPtr> length = __ WordPtrSub(buffer_byte_length, view_byte_offset);
+
+      IF_NOT (__ WordPtrEqual(length, 0)) {
+        DataViewRelatedBoundsCheck(decoder, buffer_byte_length,
+                                   view_byte_offset, op_type);
+      }
+      END_IF
+      GOTO(done_label, length);
+    }
+    ELSE {
+      V<WordPtr> length = __ LoadField<WordPtr>(
+          dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
+      IF_NOT (__ WordPtrEqual(length, 0)) {
+        DataViewRelatedBoundsCheck(decoder, buffer_byte_length,
+                                   __ WordPtrAdd(view_byte_offset, length),
+                                   op_type);
+      }
+      END_IF
+      GOTO(done_label, length);
+    }
+    END_IF
+    __ Unreachable();
 
     BIND(type_error_label);
     ThrowDataViewTypeError(decoder, dataview, op_type);
@@ -1659,7 +1704,7 @@ class TurboshaftGraphBuildingInterface {
         // Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
         GOTO_IF_NOT(
             __ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE),
-            type_error_label);
+            rab_gsab_label);
         IF (UNLIKELY(IsDetached(dataview))) {
           CallBuiltinThroughJumptable(
               decoder, Builtin::kThrowDataViewByteLengthDetachedError, {});
@@ -1670,8 +1715,11 @@ class TurboshaftGraphBuildingInterface {
             dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
         GOTO(done_label, byte_length);
 
+        // Resizable ArrayBuffer or growable SharedArrayBuffer.
         BIND(rab_gsab_label);
-        GOTO(type_error_label);
+        GOTO_IF_NOT(__ HasInstanceType(
+                        dataview, InstanceType::JS_RAB_GSAB_DATA_VIEW_TYPE),
+                    type_error_label);
 
         BIND(type_error_label);
         CallBuiltinThroughJumptable(
