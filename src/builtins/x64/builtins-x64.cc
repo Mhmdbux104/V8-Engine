@@ -673,21 +673,25 @@ static void GetSharedFunctionInfoData(MacroAssembler* masm, Register data,
   DCHECK(!AreAliased(data, scratch));
   DCHECK(!AreAliased(shared_function_info, scratch));
   // Use trusted_function_data if non-empy, otherwise the regular function_data.
-  // TODO don't copy+paste the code?
-  Label done;
+  Label use_untrusted_data, done;
   // data and shared_function_info might be aliased, so use a scratch register
-  __ LoadTaggedField(
-      scratch, FieldOperand(shared_function_info,
-                            SharedFunctionInfo::kTrustedFunctionDataOffset));
+  // was: scratch
+  __ movl(scratch,
+          FieldOperand(shared_function_info,
+                       SharedFunctionInfo::kTrustedFunctionDataOffset));
 
   __ testl(scratch, scratch);
-  __ j(not_zero, &done, Label::kNear);
-  __ LoadTaggedField(scratch,
+  __ j(zero, &use_untrusted_data, Label::kNear);
+  __ ResolveTrustedPointerHandle(data, scratch,
+                                 kBytecodeArrayIndirectPointerTag);
+  __ jmp(&done);
+
+  __ bind(&use_untrusted_data);
+  __ LoadTaggedField(data,
                      FieldOperand(shared_function_info,
                                   SharedFunctionInfo::kFunctionDataOffset));
 
   __ bind(&done);
-  __ Move(data, scratch);
 #else
   __ LoadTaggedField(data,
                      FieldOperand(shared_function_info,

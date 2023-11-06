@@ -120,14 +120,14 @@ void SharedFunctionInfo::SetData(Tagged<Object> value, ReleaseStoreTag tag,
                                  DataType type, WriteBarrierMode mode) {
 #ifdef V8_ENABLE_SANDBOX
   if (type == DataType::kTrusted) {
-    // TODO(saelo): once Code lives in trusted space, this should become a
-    // IsTrustedObject (here and below)
-    DCHECK(IsBytecodeArray(value));
+    DCHECK(IsExposedTrustedObject(value));
     // Only one of trusted_function_data and function_data can be in use.
     clear_function_data(kRelaxedStore);
-    set_trusted_function_data(value, tag, mode);
+    set_trusted_function_data(ExposedTrustedObject::cast(value), tag, mode);
   } else {
     DCHECK_EQ(type, DataType::kRegular);
+    // TODO(saelo): turn this into a !IsExposedTrustedObject once Code is
+    // referenced via an indirect pointer.
     DCHECK(!IsBytecodeArray(value));
     // Only one of trusted_function_data and function_data can be in use.
     clear_trusted_function_data(kRelaxedStore);
@@ -154,16 +154,37 @@ bool SharedFunctionInfo::has_trusted_function_data() const {
          kNullIndirectPointerHandle;
 }
 
-DEF_ACQUIRE_GETTER(SharedFunctionInfo, trusted_function_data, Tagged<Object>) {
-  return TaggedField<Object, kTrustedFunctionDataOffset>::Acquire_Load(
-      cage_base, *this);
+Tagged<ExposedTrustedObject> SharedFunctionInfo::trusted_function_data(
+    const Isolate* isolate, AcquireLoadTag) {
+  Tagged<Object> trusted_data =
+      ReadIndirectPointerField<kBytecodeArrayIndirectPointerTag>(
+          kTrustedFunctionDataOffset, isolate);
+  DCHECK(!IsSmi(trusted_data));
+  return ExposedTrustedObject::cast(trusted_data);
 }
 
-void SharedFunctionInfo::set_trusted_function_data(Tagged<Object> value,
-                                                   ReleaseStoreTag,
-                                                   WriteBarrierMode mode) {
-  TaggedField<Object, kTrustedFunctionDataOffset>::Release_Store(*this, value);
-  CONDITIONAL_WRITE_BARRIER(*this, kTrustedFunctionDataOffset, value, mode);
+void SharedFunctionInfo::set_trusted_function_data(
+    Tagged<ExposedTrustedObject> value, ReleaseStoreTag,
+    WriteBarrierMode mode) {
+  WriteIndirectPointerField<kBytecodeArrayIndirectPointerTag>(
+      kTrustedFunctionDataOffset, value);
+  CONDITIONAL_INDIRECT_POINTER_WRITE_BARRIER(*this, kTrustedFunctionDataOffset,
+                                             kBytecodeArrayIndirectPointerTag,
+                                             value, mode);
+}
+
+IndirectPointerHandle SharedFunctionInfo::trusted_function_data_handle(
+    AcquireLoadTag) {
+  return RawIndirectPointerField(kTrustedFunctionDataOffset,
+                                 kBytecodeArrayIndirectPointerTag)
+      .Acquire_LoadHandle();
+}
+
+void SharedFunctionInfo::set_trusted_function_data_handle(
+    IndirectPointerHandle handle, ReleaseStoreTag) {
+  RawIndirectPointerField(kTrustedFunctionDataOffset,
+                          kBytecodeArrayIndirectPointerTag)
+      .Release_StoreHandle(handle);
 }
 #endif  // V8_ENABLE_SANDBOX
 
@@ -180,13 +201,17 @@ void SharedFunctionInfo::set_function_data(Tagged<Object> value,
   CONDITIONAL_WRITE_BARRIER(*this, kFunctionDataOffset, value, mode);
 }
 
-Tagged<Object> SharedFunctionInfo::GetData() const {
+Tagged<Object> SharedFunctionInfo::GetData(const Isolate* isolate) const {
 #ifdef V8_ENABLE_SANDBOX
-  Tagged<Object> trusted_data = trusted_function_data(kAcquireLoad);
-  if (trusted_data != Smi::zero()) {
-    Isolate* isolate = GetIsolateForSandbox(*this);
-    USE(isolate);
-    return trusted_data;
+  auto trusted_data_slot = RawIndirectPointerField(
+      kTrustedFunctionDataOffset, kBytecodeArrayIndirectPointerTag);
+  IndirectPointerHandle trusted_data_handle =
+      trusted_data_slot.Acquire_LoadHandle();
+  if (trusted_data_handle != kNullIndirectPointerHandle) {
+    if (!isolate) {
+      isolate = GetIsolateForSandbox(*this);
+    }
+    return trusted_data_slot.ResolveHandle(trusted_data_handle, isolate);
   }
 #endif
   return function_data(kAcquireLoad);
