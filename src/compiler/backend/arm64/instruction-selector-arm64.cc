@@ -537,6 +537,35 @@ bool TryMatchLoadStoreShift(Arm64OperandGeneratorT<Adapter>* g,
   }
 }
 
+// TODO(mliedtke): Unused, see EmitLoad which is commented out.
+#if 0
+template <>
+bool TryMatchLoadStoreShift(Arm64OperandGeneratorT<TurboshaftAdapter>* g,
+                            InstructionSelectorT<TurboshaftAdapter>* selector,
+                            MachineRepresentation rep, turboshaft::OpIndex node,
+                            turboshaft::OpIndex index,
+                            InstructionOperand* index_op,
+                            InstructionOperand* shift_immediate_op) {
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  if (!selector->CanCover(node, index)) return false;
+
+  const ShiftOp* shift = selector->Get(index).TryCast<ShiftOp>();
+  if (shift == nullptr) return false;
+
+  switch (shift->kind) {
+    case ShiftOp::Kind::kShiftLeft:
+      if (!g->CanBeLoadStoreShiftImmediate(shift->right(), rep)) {
+        return false;
+      }
+      *index_op = g->UseRegister(shift->left());
+      *shift_immediate_op = g->UseImmediate(shift->right());
+      return true;
+    default:
+      return false;
+  }
+}
+#endif
+
 // Bitfields describing binary operator properties:
 // CanCommuteField is true if we can switch the two operands, potentially
 // requiring commuting the flags continuation condition.
@@ -1019,6 +1048,79 @@ void EmitLoad(InstructionSelectorT<Adapter>* selector,
   selector->Emit(opcode, arraysize(outputs), outputs, input_count, inputs);
 }
 
+template <>
+void EmitLoad(InstructionSelectorT<TurboshaftAdapter>* selector,
+              typename TurboshaftAdapter::node_t node, InstructionCode opcode,
+              ImmediateMode immediate_mode, MachineRepresentation rep,
+              typename TurboshaftAdapter::node_t output) {
+  // TODO(mliedtke): How to handle index and offset vs. turbofan?
+  UNIMPLEMENTED();
+#if 0
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  Arm64OperandGeneratorT<TurboshaftAdapter> g(selector);
+  const LoadOp& load = selector->Get(node).Cast<LoadOp>();
+  OpIndex base = load.base();
+  OptionalOpIndex index = load.index();
+  InstructionOperand inputs[3];
+  size_t input_count = 0;
+  InstructionOperand outputs[1];
+
+  // If output is valid, use that as the output register. This
+  // is used when we merge a conversion into the load.
+  outputs[0] = g.DefineAsRegister(output.valid() ? output : node);
+
+  ExternalReference reference;
+  if (selector->MatchExternalConstant(base, &reference) &&
+      index.valid() && selector->is_constant(index.value())) {
+    auto constant_index = selector->constant_view(index.value());
+    if (g.IsIntegerConstant(constant_index) &&
+        selector->CanAddressRelativeToRootsRegister(reference)) {
+      ptrdiff_t const delta =
+          g.GetIntegerConstantValue(constant_index) +
+          MacroAssemblerBase::RootRegisterOffsetForExternalReference(
+              selector->isolate(), reference);
+      input_count = 1;
+      // Check that the delta is a 32-bit integer due to the limitations of
+      // immediate operands.
+      if (is_int32(delta)) {
+        inputs[0] = g.UseImmediate(static_cast<int32_t>(delta));
+        opcode |= AddressingModeField::encode(kMode_Root);
+        selector->Emit(opcode, arraysize(outputs), outputs, input_count,
+                       inputs);
+        return;
+      }
+    }
+  }
+
+  if (base.valid() &&
+      selector->Get(base).Is<turboshaft::LoadRootRegisterOp>()) {
+    input_count = 1;
+    inputs[0] = g.UseImmediate(index);
+    opcode |= AddressingModeField::encode(kMode_Root);
+    selector->Emit(opcode, arraysize(outputs), outputs, input_count, inputs);
+    return;
+  }
+
+  inputs[0] = g.UseRegister(base);
+
+  if (g.CanBeImmediate(index, immediate_mode)) {
+    input_count = 2;
+    inputs[1] = g.UseImmediate(index);
+    opcode |= AddressingModeField::encode(kMode_MRI);
+  } else if (TryMatchLoadStoreShift(&g, selector, rep, node, index, &inputs[1],
+                                    &inputs[2])) {
+    input_count = 3;
+    opcode |= AddressingModeField::encode(kMode_Operand2_R_LSL_I);
+  } else {
+    input_count = 2;
+    inputs[1] = g.UseRegister(index);
+    opcode |= AddressingModeField::encode(kMode_MRR);
+  }
+
+  selector->Emit(opcode, arraysize(outputs), outputs, input_count, inputs);
+#endif
+}
+
 namespace {
 // Manually add base and index into a register to get the actual address.
 // This should be used prior to instructions that only support
@@ -1178,12 +1280,10 @@ void InstructionSelectorT<TurbofanAdapter>::VisitLoadTransform(Node* node) {
 
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
-  if constexpr (Adapter::IsTurboshaft) {
-    UNIMPLEMENTED();
-  } else {
     InstructionCode opcode = kArchNop;
     ImmediateMode immediate_mode = kNoImmediate;
-    LoadRepresentation load_rep = LoadRepresentationOf(node->op());
+    auto load = this->load_view(node);
+    LoadRepresentation load_rep = load.loaded_rep();
     MachineRepresentation rep = load_rep.representation();
     switch (rep) {
       case MachineRepresentation::kFloat32:
@@ -1253,14 +1353,16 @@ void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
     case MachineRepresentation::kNone:
       UNREACHABLE();
     }
-  if (node->opcode() == IrOpcode::kProtectedLoad) {
-    opcode |= AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
-  } else if (node->opcode() == IrOpcode::kLoadTrapOnNull) {
-    opcode |= AccessModeField::encode(kMemoryAccessProtectedNullDereference);
-  }
-
+    bool traps_on_null;
+    if (load.is_protected(&traps_on_null)) {
+      if (traps_on_null) {
+        opcode |=
+            AccessModeField::encode(kMemoryAccessProtectedNullDereference);
+      } else {
+        opcode |= AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
+      }
+    }
   EmitLoad(this, node, opcode, immediate_mode, rep);
-  }
 }
 
 template <typename Adapter>
@@ -3095,9 +3197,7 @@ template <typename Adapter>
 void InstructionSelectorT<Adapter>::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     node_t node) {
-  if constexpr (Adapter::IsTurboshaft) {
-    UNIMPLEMENTED();
-  } else {
+  {
     Arm64OperandGeneratorT<Adapter> g(this);
 
     // `arguments` includes alignment "holes". This means that slots bigger than
@@ -3124,7 +3224,7 @@ void InstructionSelectorT<Adapter>::EmitPrepareArguments(
       PushParameter input0 = (*arguments)[slot];
       // Skip holes in the param array. These represent both extra slots for
       // multi-slot values and padding slots for alignment.
-      if (input0.node == nullptr) {
+      if (!this->valid(input0.node)) {
         slot--;
         continue;
       }
@@ -3132,7 +3232,7 @@ void InstructionSelectorT<Adapter>::EmitPrepareArguments(
           slot > 0 ? (*arguments)[slot - 1] : PushParameter();
       // Emit a poke-pair if consecutive parameters have the same type.
       // TODO(arm): Support consecutive Simd128 parameters.
-      if (input1.node != nullptr &&
+      if (this->valid(input1.node) &&
           input0.location.GetType() == input1.location.GetType()) {
         Emit(kArm64PokePair, g.NoOutput(), g.UseRegister(input0.node),
              g.UseRegister(input1.node), g.TempImmediate(slot));
