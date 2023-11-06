@@ -50,6 +50,24 @@
       "message": "You could try to simplify this. 😊",
       "revId": "9fa9436d52203d882c4eb277ffab2f36ae54d320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261917ad_696adbab",
+        "filename": "test/mjsunit/regress/wasm/regress-1497018.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T09:50:38Z",
+      "side": 1,
+      "message": "I could, but I will not do anything in a backmerge.",
+      "parentUuid": "ba87329f_6abaa742",
+      "revId": "9fa9436d52203d882c4eb277ffab2f36ae54d320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
