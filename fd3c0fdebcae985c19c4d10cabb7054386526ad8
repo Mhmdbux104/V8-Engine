@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8785de8_9788bbd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-06T11:23:36Z",
+      "side": 1,
+      "message": "lgtm, lets run a final pinpoint as well please",
+      "revId": "fd3c0fdebcae985c19c4d10cabb7054386526ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03f25dd_66cd6633",
+        "filename": "src/base/sanitizer/asan.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-06T11:23:36Z",
+      "side": 1,
+      "message": "super nit: Use the same style for the branch/bailout as the ctor (essentially, pick one of the two)",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "fd3c0fdebcae985c19c4d10cabb7054386526ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d271ad53_b93713f0",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-06T11:23:36Z",
+      "side": 1,
+      "message": "backend? The backend then decides what happens. (discard where possible)",
+      "range": {
+        "startLine": 287,
+        "startChar": 52,
+        "endLine": 287,
+        "endChar": 54
+      },
+      "revId": "fd3c0fdebcae985c19c4d10cabb7054386526ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7a3b7a_ded1b076",
+        "filename": "src/heap/cppgc/page-memory.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-06T11:23:36Z",
+      "side": 1,
+      "message": "Unrelate to the CL: did you figure out where 0-init is missing from the other code so taht this becomes necessary?",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "fd3c0fdebcae985c19c4d10cabb7054386526ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7396bf35_8c1ca8db",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-06T11:23:36Z",
+      "side": 1,
+      "message": "Can you confirm: We don\u0027t need a flush call because a GC would sweep empty pages as well and hit this path with a `kDiscardWherePossible` policy, right?",
+      "range": {
+        "startLine": 618,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 14
+      },
+      "revId": "fd3c0fdebcae985c19c4d10cabb7054386526ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
