@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "08804d8530db54243ca1398ed94ced8aad72db6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8904bcbc_47d4dcce",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4768,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T16:36:12Z",
+      "side": 1,
+      "message": "Nit: in the code the variables are called `rhs` and `lhs`, it may be good to call them the same in the comment.",
+      "range": {
+        "startLine": 4768,
+        "startChar": 20,
+        "endLine": 4768,
+        "endChar": 25
+      },
+      "revId": "08804d8530db54243ca1398ed94ced8aad72db6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
