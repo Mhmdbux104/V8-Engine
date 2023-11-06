@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e0fcc6_0dcb184e",
+        "filename": "test/test262/tools/v8_importer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-11-06T12:43:54Z",
+      "side": 1,
+      "message": "Avoid printing timestamp so the recipe will not need to scrap it.",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 11
+      },
+      "revId": "ac2c35df698156c6ff31cf1142ed9e4a706743a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
