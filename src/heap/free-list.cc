@@ -429,6 +429,80 @@ Tagged<FreeSpace> FreeListManyCachedOrigin::Allocate(size_t size_in_bytes,
 }
 
 // ------------------------------------------------
+// FreeListManyCachedFastPathForNewSpace implementation
+
+FreeSpace FreeListManyCachedFastPathForNewSpace::Allocate(
+    size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) {
+  if (last_page_used_ != nullptr) {
+    DCHECK_GE(kMaxBlockSize, size_in_bytes);
+    FreeSpace node;
+    DCHECK(node.is_null());
+
+    // Fast path part 1: searching the last categories
+    FreeListCategoryType first_category =
+        SelectFastAllocationFreeListCategoryType(size_in_bytes);
+    FreeListCategoryType type = first_category;
+    for (type = next_nonempty_category[type]; type <= last_category_;
+         type = next_nonempty_category[type + 1]) {
+      FreeListCategory* category = last_page_used_->free_list_category(type);
+      if (!category->is_empty()) {
+        node = category->PickNodeFromList(size_in_bytes, node_size);
+        if (!node.is_null()) break;
+      }
+    }
+
+    // Searching the last category
+    if (node.is_null()) {
+      // Searching each element of the last category.
+      type = last_category_;
+      FreeListCategory* category = last_page_used_->free_list_category(type);
+      if (!category->is_empty()) {
+        node = category->SearchForNodeInList(size_in_bytes, node_size);
+      }
+    }
+
+    // Finally, search the most precise category
+    if (node.is_null()) {
+      type = SelectFreeListCategoryType(size_in_bytes);
+      for (type = next_nonempty_category[type]; type < first_category;
+           type = next_nonempty_category[type + 1]) {
+        FreeListCategory* category = last_page_used_->free_list_category(type);
+        if (!category->is_empty()) {
+          node = category->PickNodeFromList(size_in_bytes, node_size);
+          if (!node.is_null()) break;
+        }
+      }
+    }
+
+    if (!node.is_null()) {
+      DecreaseAvailableBytes(*node_size);
+      VerifyAvailable();
+      FreeListCategory* category = last_page_used_->free_list_category(type);
+      if (category->is_empty()) {
+        RemoveCategory(category);
+      }
+      if (categories_[type] == nullptr) UpdateCacheAfterRemoval(type);
+      DCHECK_EQ(last_page_used_, Page::FromHeapObject(node));
+      last_page_used_->IncreaseAllocatedBytes(*node_size);
+
+#ifdef DEBUG
+      CheckCacheIntegrity();
+#endif
+
+      VerifyAvailable();
+      return node;
+    }
+  }
+
+  FreeSpace node = FreeListManyCachedFastPathBase::Allocate(size_in_bytes,
+                                                            node_size, origin);
+  DCHECK_IMPLIES(last_page_used_,
+                 last_page_used_ != Page::FromHeapObject(node));
+  last_page_used_ = Page::FromHeapObject(node);
+  return node;
+}
+
+// ------------------------------------------------
 // Generic FreeList methods (non alloc/free related)
 
 void FreeList::Reset() {
