@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cd3249_acb1e609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-11-06T19:47:38Z",
+      "side": 1,
+      "message": "Thank you Shu-yu for doing the port on ppc and s390, just a minor fix was needed here.",
+      "revId": "b964adbd53bbdda409ba805f87c0511754eb579c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
