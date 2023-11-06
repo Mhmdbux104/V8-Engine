@@ -16,6 +16,184 @@
       "message": "Thanks in advanc",
       "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34df04f9_b8f0f600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "LGTM % comments :)",
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1a8f28_6a9d348f",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "It\u0027s a bit sad that this isn\u0027t shared with Turbofan. I\u0027m guessing that it\u0027s because of the Matcher. We could maybe specialize only the matching functions, but maybe it\u0027s more work than it\u0027s worth, given that the plan is to get rid of the Turbofan version soonish anyways.",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5e23b3_97c23d40",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "Can you add a blank line before this line so that it\u0027s clearer what the comment above refers to?",
+      "range": {
+        "startLine": 867,
+        "startChar": 1,
+        "endLine": 867,
+        "endChar": 2
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8dc06be_81e80dba",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "It could be nice to share some code between these 2 functions. If I\u0027m not mistaken, you could just take Opmask::kWord32Mul/kWord64Mul as template argument and kArm64Madd32/kArm64Madd as regular (or template) argument and everything else looks like it\u0027s the same in both functions.",
+      "range": {
+        "startLine": 838,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb631f5_829852f2",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "Could you add a comment before explaning what this function is trying to match/emit?",
+      "range": {
+        "startLine": 873,
+        "startChar": 5,
+        "endLine": 873,
+        "endChar": 31
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8299c920_f3326576",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "Can we share some code here as well?",
+      "range": {
+        "startLine": 873,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df241f66_ccab2cae",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "nit: `sub_rhs`",
+      "range": {
+        "startLine": 2298,
+        "startChar": 57,
+        "endLine": 2298,
+        "endChar": 68
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766cd89d_cbb8c3d9",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-06T12:34:31Z",
+      "side": 1,
+      "message": "Same thing, it would be nice to share this with the Int32 case.",
+      "range": {
+        "startLine": 2331,
+        "startChar": 0,
+        "endLine": 2349,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
