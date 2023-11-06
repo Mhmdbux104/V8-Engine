@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b97baf_aab2c353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-11-06T01:44:30Z",
+      "side": 1,
+      "message": "Hi Andreas, as discussed under https://crrev.com/c/4757150 `WasmToJsWrapperAsm requires platform specific changes applied to Torque. The main culprit here is pushing and popping different data types. Please let me know what you think about the approach taken in this CL, thank you.",
+      "revId": "e48c831abe6f42b50fe0921ad3f73d3eaa3436b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
