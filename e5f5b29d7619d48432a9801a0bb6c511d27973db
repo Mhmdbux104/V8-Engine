@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c55fe4_77463fba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-06T16:30:08Z",
+      "side": 1,
+      "message": "LGTM with nits. (I don\u0027t feel strongly about pulling the `rab_gsab` labels out of this CL, so if that\u0027s any trouble and your next CL follows soon, feel free to leave them in.)",
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d769d2cb_866119c8",
@@ -60,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10a6329a_92b05383",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-06T16:30:08Z",
+      "side": 1,
+      "message": "It seems that `GOTO_IF{,_NOT}` supports `{UN,}LIKELY` annotations, so let\u0027s use them here and in lines 1284, 1657, 1660.",
+      "range": {
+        "startLine": 1281,
+        "startChar": 4,
+        "endLine": 1281,
+        "endChar": 11
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abab9bc5_b23d8b0c",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 3
@@ -76,6 +116,29 @@
         "startChar": 9,
         "endLine": 1292,
         "endChar": 23
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd84c69_2cd62836",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-06T16:30:08Z",
+      "side": 1,
+      "message": "I think these two lines (along with 1278) belong in your next CL.",
+      "range": {
+        "startLine": 1292,
+        "startChar": 4,
+        "endLine": 1293,
+        "endChar": 27
       },
       "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -122,6 +185,29 @@
         "startChar": 8,
         "endLine": 1659,
         "endChar": 71
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d05087_7789e9f6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-06T16:30:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1673,
+        "startChar": 8,
+        "endLine": 1675,
+        "endChar": 0
       },
       "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
