@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8891d3d_b52f1d6f",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-06T12:15:12Z",
+      "side": 0,
+      "message": "This bug is fixed, so lets not reference it any longer just like with all other slow tests.",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "d3dcda44163535c58931c3037cdf3b085969b75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

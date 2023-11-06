@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185e33bb_c473df0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-06T12:15:12Z",
+      "side": 1,
+      "message": "PTAL. This time I also looked at experimental and externally supported bots to find some more outliers.",
+      "revId": "6c3f1dc033f20a0cb3915be6f7be54302832c7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
