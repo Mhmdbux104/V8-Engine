@@ -1,0 +1,27 @@
+import("//build/config/sanitizers/sanitizers.gni")
+import("//testing/test.gni")
+
+if (fuzztest_supported) {
+  test("my_fuzztests") {
+    sources = [ "my_fuzzer.cc" ]
+
+    enable_fuzztest = true
+
+    deps = [
+      "//third_party/fuzztest:fuzztest_gtest_main",
+    ]
+
+    #cflags = ["-O0"]
+    #configs -= ["//build/config/compiler:default_optimization"]
+    configs += ["//build/config/compiler:no_optimize"]
+  }
+}
+
+
+group("v8_fuzztests") {
+  testonly = true
+  deps = []
+  if (fuzztest_supported) {
+    deps += [ ":my_fuzztests" ]
+  }
+}
