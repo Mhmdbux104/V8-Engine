@@ -89,6 +89,7 @@ enum class DataViewOp {
 #define V(Name) kGet##Name, kSet##Name,
   DATAVIEW_OP_LIST(V)
 #undef V
+      kByteLength
 };
 
 ExternalArrayType GetExternalArrayType(DataViewOp op_type) {
@@ -99,6 +100,8 @@ ExternalArrayType GetExternalArrayType(DataViewOp op_type) {
     return kExternal##Name##Array;
     DATAVIEW_OP_LIST(V)
 #undef V
+    case DataViewOp::kByteLength:
+      UNREACHABLE();
   }
 }
 
@@ -1100,6 +1103,9 @@ class TurboshaftGraphBuildingInterface {
       case DataViewOp::kSetUint32:
         builtin_to_call = Builtin::kThrowDataViewSetUint32TypeError;
         break;
+      case DataViewOp::kByteLength:
+        builtin_to_call = Builtin::kThrowDataViewByteLengthTypeError;
+        break;
       default:
         UNREACHABLE();
     }
@@ -1240,6 +1246,9 @@ class TurboshaftGraphBuildingInterface {
       case DataViewOp::kSetUint32:
         builtin_to_call = Builtin::kThrowDataViewSetUint32DetachedError;
         break;
+      case DataViewOp::kByteLength:
+        builtin_to_call = Builtin::kThrowDataViewByteLengthDetachedError;
+        break;
       default:
         UNREACHABLE();
     }
@@ -1247,10 +1256,18 @@ class TurboshaftGraphBuildingInterface {
     __ Unreachable();
   }
 
-  void DataViewRelatedBoundsCheck(FullDecoder* decoder, V<WordPtr> left,
-                                  V<WordPtr> right, DataViewOp op_type) {
+  void DataViewRangeCheck(FullDecoder* decoder, V<WordPtr> left,
+                          V<WordPtr> right, DataViewOp op_type) {
     IF (UNLIKELY(__ IntPtrLessThan(left, right))) {
       ThrowDataViewOutOfBoundsError(decoder, op_type);
+    }
+    END_IF
+  }
+
+  void DataViewBoundsCheck(FullDecoder* decoder, V<WordPtr> left,
+                           V<WordPtr> right, DataViewOp op_type) {
+    IF (UNLIKELY(__ IntPtrLessThan(left, right))) {
+      ThrowDataViewDetachedError(decoder, op_type);
     }
     END_IF
   }
@@ -1264,7 +1281,7 @@ class TurboshaftGraphBuildingInterface {
     return __ Word32BitwiseAnd(bit_field, JSArrayBuffer::WasDetachedBit::kMask);
   }
 
-  void DetachedDataViewBufferCheck(FullDecoder* decoder, V<Tagged> dataview,
+  void DataViewDetachedBufferCheck(FullDecoder* decoder, V<Tagged> dataview,
                                    DataViewOp op_type) {
     IF (UNLIKELY(IsDetached(dataview))) {
       ThrowDataViewDetachedError(decoder, op_type);
@@ -1272,33 +1289,91 @@ class TurboshaftGraphBuildingInterface {
     END_IF
   }
 
-  V<WordPtr> GetDataViewDataPtr(FullDecoder* decoder, V<Tagged> dataview,
-                                V<WordPtr> offset, DataViewOp op_type) {
+  V<WordPtr> GetDataViewLength(FullDecoder* decoder, V<Tagged> dataview,
+                               DataViewOp op_type) {
+    DCHECK_EQ(op_type, DataViewOp::kByteLength);
+    return GetDataViewLength(decoder, dataview, __ IntPtrConstant(0), op_type);
+  }
+
+  V<WordPtr> GetDataViewLength(FullDecoder* decoder, V<Tagged> dataview,
+                               V<WordPtr> offset, DataViewOp op_type) {
     Label<WordPtr> done_label(&asm_);
     Label<> rab_gsab_label(&asm_);
     Label<> type_error_label(&asm_);
 
     GOTO_IF(__ IsSmi(dataview), type_error_label);
 
-    // Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
+    // Case 1: Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
     GOTO_IF_NOT(__ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE),
-                type_error_label);
-    DataViewRelatedBoundsCheck(decoder, offset, __ IntPtrConstant(0), op_type);
-    DetachedDataViewBufferCheck(decoder, dataview, op_type);
-    V<WordPtr> byte_length = __ LoadField<WordPtr>(
+                rab_gsab_label);
+    if (op_type != DataViewOp::kByteLength) {
+      DataViewRangeCheck(decoder, offset, __ IntPtrConstant(0), op_type);
+    }
+    DataViewDetachedBufferCheck(decoder, dataview, op_type);
+    V<WordPtr> view_byte_length = __ LoadField<WordPtr>(
         dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
-    GOTO(done_label, byte_length);
+    GOTO(done_label, view_byte_length);
 
+    // Case 2: Resizable ArrayBuffer (rab) or growable SharedArrayBuffer (gsab).
     BIND(rab_gsab_label);
-    GOTO(type_error_label);
+    GOTO_IF_NOT(
+        __ HasInstanceType(dataview, InstanceType::JS_RAB_GSAB_DATA_VIEW_TYPE),
+        type_error_label);
+    if (op_type != DataViewOp::kByteLength) {
+      DataViewRangeCheck(decoder, offset, __ IntPtrConstant(0), op_type);
+    }
+    DataViewDetachedBufferCheck(decoder, dataview, op_type);
+
+    // DataViews on a rab or gsab can go out of bounds.
+    V<Object> buffer = __ LoadField<Object>(
+        dataview, compiler::AccessBuilder::ForJSArrayBufferViewBuffer());
+    V<WordPtr> buffer_byte_length = __ LoadField<WordPtr>(
+        buffer, AccessBuilder::ForJSArrayBufferByteLength());
+    V<WordPtr> view_byte_offset = __ LoadField<WordPtr>(
+        dataview, AccessBuilder::ForJSArrayBufferViewByteOffset());
+
+    V<Word32> bit_field = __ LoadField<Word32>(
+        dataview, AccessBuilder::ForJSArrayBufferViewBitField());
+    V<Word32> length_tracking = __ Word32BitwiseAnd(
+        bit_field, JSArrayBufferView::IsLengthTrackingBit::kMask);
+
+    IF (length_tracking) {
+      V<WordPtr> length = __ WordPtrSub(buffer_byte_length, view_byte_offset);
+
+      IF_NOT (__ WordPtrEqual(length, 0)) {
+        DataViewBoundsCheck(decoder, buffer_byte_length, view_byte_offset,
+                            op_type);
+      }
+      END_IF
+      GOTO(done_label, length);
+    }
+    ELSE {
+      V<WordPtr> length = __ LoadField<WordPtr>(
+          dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
+      IF_NOT (__ WordPtrEqual(length, 0)) {
+        DataViewBoundsCheck(decoder, buffer_byte_length,
+                            __ WordPtrAdd(view_byte_offset, length), op_type);
+      }
+      END_IF
+      GOTO(done_label, length);
+    }
+    END_IF
+    __ Unreachable();
 
     BIND(type_error_label);
     ThrowDataViewTypeError(decoder, dataview, op_type);
 
     BIND(done_label, view_length);
+    return view_length;
+  }
+
+  V<WordPtr> GetDataViewDataPtr(FullDecoder* decoder, V<Tagged> dataview,
+                                V<WordPtr> offset, DataViewOp op_type) {
+    V<WordPtr> view_length =
+        GetDataViewLength(decoder, dataview, offset, op_type);
     V<WordPtr> viewlength_minus_size =
         __ WordPtrSub(view_length, GetTypeSize(op_type));
-    DataViewRelatedBoundsCheck(decoder, viewlength_minus_size, offset, op_type);
+    DataViewRangeCheck(decoder, viewlength_minus_size, offset, op_type);
     return __ LoadField<WordPtr>(
         dataview, compiler::AccessBuilder::ForJSDataViewDataPointer());
   }
@@ -1654,31 +1729,8 @@ class TurboshaftGraphBuildingInterface {
         Label<> rab_gsab_label(&asm_);
         Label<> type_error_label(&asm_);
 
-        GOTO_IF(__ IsSmi(dataview), type_error_label);
-
-        // Non-resizable ArrayBuffer or non-growable SharedArrayBuffer.
-        GOTO_IF_NOT(
-            __ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE),
-            type_error_label);
-        IF (UNLIKELY(IsDetached(dataview))) {
-          CallBuiltinThroughJumptable(
-              decoder, Builtin::kThrowDataViewByteLengthDetachedError, {});
-          __ Unreachable();
-        }
-        END_IF
-        V<WordPtr> byte_length = __ LoadField<WordPtr>(
-            dataview, AccessBuilder::ForJSArrayBufferViewByteLength());
-        GOTO(done_label, byte_length);
-
-        BIND(rab_gsab_label);
-        GOTO(type_error_label);
-
-        BIND(type_error_label);
-        CallBuiltinThroughJumptable(
-            decoder, Builtin::kThrowDataViewByteLengthTypeError, {dataview});
-        __ Unreachable();
-
-        BIND(done_label, view_length);
+        V<WordPtr> view_length =
+            GetDataViewLength(decoder, dataview, DataViewOp::kByteLength);
         if constexpr (Is64()) {
           result = __ ChangeInt64ToFloat64(__ ChangeIntPtrToInt64(view_length));
         } else {
