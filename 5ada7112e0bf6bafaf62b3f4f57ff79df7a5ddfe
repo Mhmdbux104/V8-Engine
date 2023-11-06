@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73287fa1_38530641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-06T14:39:41Z",
+      "side": 1,
+      "message": "Hi, some context about this proposal: when working on https://chromium-review.googlesource.com/c/v8/v8/+/4962094 I ran into a flake in the Node.js integration test, which was using `gc()` and using what\u0027s essentially `v8::HeapStatistics::used_heap_size()` to measure the memory used before and after allocation + GC to detect leaks. That, in hindsight, wasn\u0027t a reliable test in nature, for example by supporting compilation cache of CompileFunction(), a forced GC could actually lead to increase of memory usage due to not aging code (https://bugs.chromium.org/p/v8/issues/detail?id\u003d12198#c4).\n\nSo far, there are a few different ways in Node.js that people devised to detect memroy leaks in JS tests:\n\n1. Do something like the test mentioned before: measure heap usage, allocate and gc(), measure again, and see if the total heap usage goes down.\n2. Set the old space size to a small value (e.g. 16), and allocate a bunch of target objects, then see if GC is able to purge them to avoid OOM\n3. If that object is a native wrapper and we can track its destruction in the weak callback, count the destruction in the weak callback, pass that information to JS land so that the JS test can check destruction by gc() and then querying the count.\n4. Use FinalizationRegistry to register a JS land finalizer, allocate until the finalizer gets called.\n\nIn practice though all of them have caused flakes in the Node.js CI, especially when we count on emphemeron GC and allocate too fast (to make the test run fast) in the test case - it can still end up in OOM even if there actually no leak, which is verifiable using a heap snapshot. That also leads to a hack in Node.js and Jest to use the heap snapshot as a last resort to push the GC to call the leak-detecting finalizers.\n\nAs far as I know, queryObjects() in the console API is more or less invented for a similar use case. This combines a heap-profiler-induced GC (which is what the hack uses heap snapshots for) and a more reliable counting mechanism. This may still not be perfect but still looks somewhat more reliable than all the ideas mentioned above. So I\u0027d like to see if V8/DevTools is open to expose this to embedders. We can also make the API more restrictive (e.g. accepts prototypes and return counts directly) if there are concerns about exposing too much.",
+      "revId": "5ada7112e0bf6bafaf62b3f4f57ff79df7a5ddfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

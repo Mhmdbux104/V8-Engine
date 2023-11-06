@@ -16,6 +16,24 @@
       "message": "Nice! Perhaps it could include a test to demonstrate the leak-finding use case which could also serve as an example of how to use it for that purpose?",
       "revId": "a5aa5f39846935f9106b60e7660b59e7d8af4caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f09250_38cc93e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-06T14:39:41Z",
+      "side": 1,
+      "message": "The idea is to use https://github.com/nodejs/node/pull/50572 for that, because I don\u0027t know if the V8 API would actually look like the current way it is, and we may want to confirm first if something like this is good to be exposed to the embedders",
+      "parentUuid": "1e79605e_51d10e6e",
+      "revId": "a5aa5f39846935f9106b60e7660b59e7d8af4caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
