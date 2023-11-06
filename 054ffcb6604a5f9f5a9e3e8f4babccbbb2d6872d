@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85abeed_92c5c921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-06T09:20:31Z",
+      "side": 1,
+      "message": "PTAL! The alternative would be this CL chain here: https://chromium-review.googlesource.com/c/v8/v8/+/4971839 but I think this here is simpler and doesn\u0027t increase the in-memory footprint of Code (and both solutions should be temporary)",
+      "revId": "054ffcb6604a5f9f5a9e3e8f4babccbbb2d6872d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
