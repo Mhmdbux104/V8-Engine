@@ -161,7 +161,9 @@ class ElementAccessFeedback : public ProcessedFeedback {
 class NamedAccessFeedback : public ProcessedFeedback {
  public:
   NamedAccessFeedback(NameRef name, ZoneVector<MapRef> const& maps,
-                      FeedbackSlotKind slot_kind);
+                      FeedbackSlotKind slot_kind, ICHandlerHint hint);
+
+  bool IsLoadNormal() const { return hint_ == ICHandlerHint::kLoadNormal; }
 
   NameRef name() const { return name_; }
   ZoneVector<MapRef> const& maps() const { return maps_; }
@@ -169,6 +171,7 @@ class NamedAccessFeedback : public ProcessedFeedback {
  private:
   NameRef const name_;
   ZoneVector<MapRef> const maps_;
+  ICHandlerHint const hint_;
 };
 
 class MegaDOMPropertyAccessFeedback : public ProcessedFeedback {

@@ -73,6 +73,9 @@ enum StringAddFlags {
 
 std::ostream& operator<<(std::ostream& os, const StringAddFlags& flags);
 
+// Type hints for inline cache handler.
+enum class ICHandlerHint : uint8_t { kNone, kLoadNormal };
+
 }  // namespace internal
 }  // namespace v8
 

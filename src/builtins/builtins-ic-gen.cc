@@ -19,6 +19,10 @@ void Builtins::Generate_LoadIC_Megamorphic(
   AccessorAssembler assembler(state);
   assembler.GenerateLoadIC_Megamorphic();
 }
+void Builtins::Generate_LoadIC_Dictionary(compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadIC_Dictionary();
+}
 void Builtins::Generate_LoadIC_Noninlined(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadIC_Noninlined();
@@ -30,6 +34,11 @@ void Builtins::Generate_LoadIC_NoFeedback(compiler::CodeAssemblerState* state) {
 void Builtins::Generate_LoadICTrampoline(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadICTrampoline();
+}
+void Builtins::Generate_LoadICTrampoline_Dictionary(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadICTrampoline_Dictionary();
 }
 void Builtins::Generate_LoadICBaseline(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);

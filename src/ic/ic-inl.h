@@ -35,6 +35,14 @@ bool IC::IsHandler(MaybeObject object) {
           (IsDataHandler(heap_object) || IsCode(heap_object)));
 }
 
+bool IC::IsLoadNormalHandler(MaybeObject object) {
+  if (IsSmi(object)) {
+    return LoadHandler::KindBits::decode(object.ToSmi().value()) ==
+           LoadHandler::Kind::kNormal;
+  }
+  return false;
+}
+
 bool IC::vector_needs_update() {
   if (state() == InlineCacheState::NO_FEEDBACK) return false;
   return (!vector_set_ && (state() != InlineCacheState::MEGAMORPHIC ||

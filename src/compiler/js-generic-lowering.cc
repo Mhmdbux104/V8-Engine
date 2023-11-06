@@ -253,6 +253,33 @@ bool ShouldUseMegamorphicAccessBuiltin(FeedbackSource const& source,
   UNREACHABLE();
 }
 
+bool ShouldUseDictionaryAccessBuiltin(FeedbackSource const& source,
+                                      OptionalNameRef name, AccessMode mode,
+                                      JSHeapBroker* broker) {
+  ProcessedFeedback const& feedback =
+      broker->GetFeedbackForPropertyAccess(source, mode, name);
+  if (feedback.kind() == ProcessedFeedback::kNamedAccess) {
+    return feedback.AsNamedAccess().IsLoadNormal();
+  }
+  return false;
+}
+
+// bool GetPropertyAccessBuiltin(FeedbackSource const& source,
+//                                        OptionalNameRef name, AccessMode mode,
+//                                        JSHeapBroker* broker) {
+//   ProcessedFeedback const& feedback =
+//       broker->GetFeedbackForPropertyAccess(source, mode, name);
+
+//   if (feedback.kind() == ProcessedFeedback::kElementAccess) {
+//     return feedback.AsElementAccess().transition_groups().empty();
+//   } else if (feedback.kind() == ProcessedFeedback::kNamedAccess) {
+//     return feedback.AsNamedAccess().maps().empty();
+//   } else if (feedback.kind() == ProcessedFeedback::kInsufficient) {
+//     return false;
+//   }
+//   UNREACHABLE();
+// }
+
 }  // namespace
 
 void JSGenericLowering::LowerJSHasProperty(Node* node) {
@@ -310,20 +337,37 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
     node->InsertInput(zone(), 1, jsgraph()->ConstantNoHole(p.name(), broker()));
     node->InsertInput(zone(), 2,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(
-        node, ShouldUseMegamorphicAccessBuiltin(p.feedback(), p.name(),
-                                                AccessMode::kLoad, broker())
-                  ? Builtin::kLoadICTrampoline_Megamorphic
-                  : Builtin::kLoadICTrampoline);
+    // ReplaceWithBuiltinCall(
+    //     node, ShouldUseMegamorphicAccessBuiltin(p.feedback(), p.name(),
+    //                                             AccessMode::kLoad, broker())
+    //               ? Builtin::kLoadICTrampoline_Megamorphic
+    //               : Builtin::kLoadICTrampoline);
+    Builtin builtin;
+    if (ShouldUseMegamorphicAccessBuiltin(p.feedback(), p.name(),
+                                          AccessMode::kLoad, broker())) {
+      builtin = Builtin::kLoadICTrampoline_Megamorphic;
+    } else if (ShouldUseDictionaryAccessBuiltin(p.feedback(), p.name(),
+                                                AccessMode::kLoad, broker())) {
+      builtin = Builtin::kLoadICTrampoline_Dictionary;
+    } else {
+      builtin = Builtin::kLoadICTrampoline;
+    }
+    ReplaceWithBuiltinCall(node, builtin);
   } else {
     node->InsertInput(zone(), 1, jsgraph()->ConstantNoHole(p.name(), broker()));
     node->InsertInput(zone(), 2,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(
-        node, ShouldUseMegamorphicAccessBuiltin(p.feedback(), p.name(),
-                                                AccessMode::kLoad, broker())
-                  ? Builtin::kLoadIC_Megamorphic
-                  : Builtin::kLoadIC);
+    Builtin builtin;
+    if (ShouldUseMegamorphicAccessBuiltin(p.feedback(), p.name(),
+                                          AccessMode::kLoad, broker())) {
+      builtin = Builtin::kLoadIC_Megamorphic;
+    } else if (ShouldUseDictionaryAccessBuiltin(p.feedback(), p.name(),
+                                                AccessMode::kLoad, broker())) {
+      builtin = Builtin::kLoadIC_Dictionary;
+    } else {
+      builtin = Builtin::kLoadIC;
+    }
+    ReplaceWithBuiltinCall(node, builtin);
   }
 }
 
