@@ -36,6 +36,15 @@ void AlwaysSharedSpaceJSObject::PrepareMapNoEnumerableProperties(
 }
 
 // static
+void AlwaysSharedSpaceJSObject::PrepareMapNoEnumerableProperties(
+    Isolate* isolate, Tagged<Map> map, Tagged<DescriptorArray> descriptors) {
+  PrepareMapCommon(map);
+  map->InitializeDescriptors(isolate, *descriptors);
+  DCHECK_EQ(0, map->NumberOfEnumerableProperties());
+  map->SetEnumLength(0);
+}
+
+// static
 void AlwaysSharedSpaceJSObject::PrepareMapWithEnumerableProperties(
     Isolate* isolate, Handle<Map> map, Handle<DescriptorArray> descriptors,
     int enum_length) {
