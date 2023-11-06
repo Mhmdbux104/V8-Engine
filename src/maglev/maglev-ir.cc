@@ -1236,6 +1236,25 @@ void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
   __ SmiTagInt32AndJumpIfFail(reg, fail);
 }
 
+void CheckedSmiSizedInt32::SetValueLocationConstraints() {
+  UseAndClobberRegister(input());
+  DefineSameAsFirst(this);
+}
+void CheckedSmiSizedInt32::GenerateCode(MaglevAssembler* masm,
+                                        const ProcessingState& state) {
+  Register reg = ToRegister(input());
+  // None of the mutated input registers should be a register input into the
+  // eager deopt info.
+  DCHECK_REGLIST_EMPTY(RegList{reg} &
+                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
+  if (!SmiValuesAre32Bits()) {
+    __ CompareInt32AndJumpIf(
+        reg, static_cast<uint32_t>(1L << kSmiValueSize),
+        kUnsignedGreaterThanEqual,
+        __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi));
+  }
+}
+
 void CheckedSmiTagUint32::SetValueLocationConstraints() {
   UseRegister(input());
   DefineSameAsFirst(this);

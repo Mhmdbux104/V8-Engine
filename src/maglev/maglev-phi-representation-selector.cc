@@ -498,7 +498,32 @@ void MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
   }
 
   if (from_repr == to_repr) {
-    old_untagging->OverwriteWith<Identity>();
+    if (!old_untagging->properties().is_required_when_unused()) {
+      old_untagging->OverwriteWith<Identity>();
+      return;
+    }
+#define PAIR(op, rep) \
+  static_cast<int>(op) + (static_cast<int>(rep) << sizeof(Opcode))
+    switch (PAIR(old_untagging->opcode(), from_repr)) {
+      case PAIR(Opcode::kCheckedSmiUntag, ValueRepresentation::kInt32):
+        // We might rely on this smi check to catch overflows and therefore
+        // cannot remove it safely.
+        old_untagging->OverwriteWith<CheckedSmiSizedInt32>();
+        break;
+      case PAIR(Opcode::kCheckedTruncateNumberOrOddballToInt32,
+                ValueRepresentation::kInt32):
+      case PAIR(Opcode::kCheckedNumberOrOddballToFloat64,
+                ValueRepresentation::kFloat64):
+      case PAIR(Opcode::kCheckedNumberOrOddballToFloat64,
+                ValueRepresentation::kHoleyFloat64):
+      case PAIR(Opcode::kCheckedObjectToIndex, ValueRepresentation::kInt32):
+        // These checked conversion cannot fail given numerical inputs.
+        old_untagging->OverwriteWith<Identity>();
+        return;
+      default:
+        UNREACHABLE();
+    }
+#undef PAIR
     return;
   }
 
