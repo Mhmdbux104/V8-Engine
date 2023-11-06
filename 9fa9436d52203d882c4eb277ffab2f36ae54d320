@@ -68,6 +68,24 @@
       "parentUuid": "ba87329f_6abaa742",
       "revId": "9fa9436d52203d882c4eb277ffab2f36ae54d320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f4209a_57e18629",
+        "filename": "test/mjsunit/regress/wasm/regress-1497018.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T09:52:45Z",
+      "side": 1,
+      "message": "Oh, I missed that it\u0027s a backmerge. Makes sense!",
+      "parentUuid": "261917ad_696adbab",
+      "revId": "9fa9436d52203d882c4eb277ffab2f36ae54d320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
