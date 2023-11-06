@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8e0c15_29d215bd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-06T08:11:40Z",
+      "side": 0,
+      "message": "IIUC we no longer need this entire block here since we only get here if the BytecodeArray is anyway dead (see e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d3083;drc\u003dc177416839ec7a3fe2fe6e91a7e8e519248f96bd). But please double-check :)",
+      "revId": "db8b3ade7e7dff9f994929b128647c03d571172b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
