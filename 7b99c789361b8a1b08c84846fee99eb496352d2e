@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c331ba48_227e2a42",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-06T10:56:57Z",
+      "side": 0,
+      "message": "Note: the spec has been fleshed out and merged into the main branch now so I removed this link to the original issue.",
+      "revId": "7b99c789361b8a1b08c84846fee99eb496352d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
