@@ -56,6 +56,30 @@
       },
       "revId": "6c3f1dc033f20a0cb3915be6f7be54302832c7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9e1bca_bb3c5e8a",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-06T12:57:34Z",
+      "side": 1,
+      "message": "We actually sometimes file separate bugs for the biggest offenders and throw them at developers at e.g. Cleanup Fridays.\n\nToday, it should be best practice to check in only small and fast reproducer test cases if possible. But it\u0027s hard to change what was done in the past. E.g. if I now go and change this old regression test somehow, will it still provide the same value? (given that it provides any value at all, which I doubt for many tests, which we probably could just delete).",
+      "parentUuid": "39e81119_cbaa8ae0",
+      "range": {
+        "startLine": 1326,
+        "startChar": 11,
+        "endLine": 1326,
+        "endChar": 24
+      },
+      "revId": "6c3f1dc033f20a0cb3915be6f7be54302832c7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
