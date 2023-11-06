@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb1a625_4f2401d4",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-06T13:49:21Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "d69e8951_63f9d9ba",
+      "revId": "b68c3aa5a347f975fca240b151e69d761d7d71cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc0b6ae2_2066e551",
