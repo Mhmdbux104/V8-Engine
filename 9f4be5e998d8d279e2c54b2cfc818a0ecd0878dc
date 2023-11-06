@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4d8564_563461b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-06T17:17:59Z",
+      "side": 1,
+      "message": "I do think just the compilation time is the thing we care about. Basically the situation we want to avoid is being stuck on slow code while having to wait for turbofan to compile. Like say turbofan compiles for 10ms. In that time we can maybe compile with maglev for 1ms and then save say 2ms execution time. So it is beneficial. But if turbofan compiles for say 1ms, then there is no way we can have a maglev compile pay for its own compilation.",
+      "parentUuid": "530d333c_e4f264e3",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f03ab2_f9d4d252",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Could you please share more about how to check \"stabilization criterion\"?\nAccording to my understanding, the current inline implementation doesn\u0027t check stabilization criterion.",
       "parentUuid": "d006d585_bafb6a33",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09734c9_574c8158",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-06T17:17:59Z",
+      "side": 1,
+      "message": "basically I would suggest to iterate over all inlined functions and check that every `inlinee_function-\u003efeedback_vector()-\u003einterrupt_budget_before_stable()` is below the limit we want.",
+      "parentUuid": "85ef86a8_800a1d2b",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
