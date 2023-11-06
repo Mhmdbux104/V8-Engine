@@ -16,6 +16,138 @@
       "message": "Hey, could you take a look please?\nBefore extending the dataview operations for resizable/growable arrays, I reformatted the code a bit as a preparation step. The code behaves the same as before except: I added branch hints and the forgotten Smi check for bytelength.",
       "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0329ffdb_fb14977e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T16:24:04Z",
+      "side": 1,
+      "message": "LGTM with comments / suggestions.",
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d769d2cb_866119c8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T16:24:04Z",
+      "side": 1,
+      "message": "As we anyways have this huge diff now:\nShould we refactor these huge switch cases to something like:\n```\n#define GET(Name) \\\n  case DataViewOp::kGet##Name: \\\n    builtin_to_call \u003d Builtin::kThrowDataViewGet##Name##OutOfBounds; \\\n    break;\n#define SET(Name) \\\n  case DataViewOp::kSet##Name: \\\n    builtin_to_call \u003d Builtin::kThrowDataViewSet##Name##OutOfBounds; \\\n    break;\nDATAVIEW_OP_LIST(GET);\nDATAVIEW_OP_LIST(SET);\n#undef GET\n#undef SET\n```",
+      "range": {
+        "startLine": 1110,
+        "startChar": 7,
+        "endLine": 1110,
+        "endChar": 36
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abab9bc5_b23d8b0c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T16:24:04Z",
+      "side": 1,
+      "message": "We don\u0027t seem to have any predecessor for this, so this is a bit confusing. Maybe just remove the label until we use it in the corresponding CL. If this has the risk of merge conflicts on an in-progress rab/gsab CL, please just ignore this comment.",
+      "range": {
+        "startLine": 1292,
+        "startChar": 9,
+        "endLine": 1292,
+        "endChar": 23
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736da49a_1446d53d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T16:24:04Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 1654,
+        "startChar": 16,
+        "endLine": 1654,
+        "endChar": 30
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa997a2c_cf4b547c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T16:24:04Z",
+      "side": 1,
+      "message": "This comment causes more confusions than it helps, could you clarify it?\nAt this point in time we don\u0027t know if it is a non-resizable array buffer and the condition for the goto checks for `JS_DATA_VIEW_TYPE`, so the naming is also quite different there.\n\nIf `JS_DATA_VIEW_TYPE` implies \"Non-resizable ArrayBuffer or non-growable SharedArrayBuffer\", then maybe that is what the comment should express.",
+      "range": {
+        "startLine": 1659,
+        "startChar": 8,
+        "endLine": 1659,
+        "endChar": 71
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1380d6_149b3941",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T16:24:04Z",
+      "side": 1,
+      "message": "Can we add the `byte` here as well? It\u0027s always confusing when `length` might be size in elements or size in bytes. 😊",
+      "range": {
+        "startLine": 1681,
+        "startChar": 25,
+        "endLine": 1681,
+        "endChar": 36
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
