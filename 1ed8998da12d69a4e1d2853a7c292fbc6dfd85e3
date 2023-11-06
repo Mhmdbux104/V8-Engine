@@ -24,6 +24,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f421dabf_56a80bf2",
+        "filename": "src/base/sanitizer/asan.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-06T10:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1d638f_f590b5d0",
+      "range": {
+        "startLine": 40,
+        "startChar": 48,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "1ed8998da12d69a4e1d2853a7c292fbc6dfd85e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9245c4d0_c2ccd0b0",
+        "filename": "src/base/sanitizer/asan.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-06T10:44:44Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "ff1d638f_f590b5d0",
+      "range": {
+        "startLine": 40,
+        "startChar": 48,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "1ed8998da12d69a4e1d2853a7c292fbc6dfd85e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5703a3c8_16c316d0",
@@ -37,6 +85,30 @@
       "writtenOn": "2023-11-03T15:03:31Z",
       "side": 1,
       "message": "I guess we could pass on that bit on freeing a page so that we are more eagerly returning memory in the reducing configuration?",
+      "range": {
+        "startLine": 991,
+        "startChar": 28,
+        "endLine": 991,
+        "endChar": 49
+      },
+      "revId": "1ed8998da12d69a4e1d2853a7c292fbc6dfd85e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f06b8cb_4c4bbbfb",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-06T10:44:44Z",
+      "side": 1,
+      "message": "Good point. Fixed it by moving `FreeMemoryHandling` up.",
+      "parentUuid": "5703a3c8_16c316d0",
       "range": {
         "startLine": 991,
         "startChar": 28,
