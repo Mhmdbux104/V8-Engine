@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9281217b_55778e21",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-06T19:10:39Z",
+      "side": 1,
+      "message": "This can still read out of bounds.\n\nConsider e.g. this test case:\n\n```\nlet sum \u003d 0;\nfor (let outer \u003d 0; outer \u003c 100; outer++) {\n  for (let inner \u003d 1000; inner \u003c\u003d 9999; inner++) {\n    let s \u003d inner.toString();\n    try {\n      sum +\u003d JSON.parse(s);\n    } catch(e) {\n      console.log(s);\n      console.log(e);\n    }\n  }\n}\n```\nThis \"only\" throws an exception sometimes; I believe with the right memory layout it could also segfault. Either way, it\u0027s a bug.\n\nSee my previous comment for a possible fast and simple fix.",
+      "range": {
+        "startLine": 1381,
+        "startChar": 25,
+        "endLine": 1381,
+        "endChar": 33
+      },
+      "revId": "845dda91c056f4ed1fa57ee824edeb03cdfa2952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
