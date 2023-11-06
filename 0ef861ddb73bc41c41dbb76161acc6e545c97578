@@ -33,6 +33,23 @@
       "message": "+Marja for src/d8",
       "revId": "0ef861ddb73bc41c41dbb76161acc6e545c97578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c665bc77_dafba7e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-11-06T13:54:44Z",
+      "side": 1,
+      "message": "d8 rubberstamp lgtm",
+      "revId": "0ef861ddb73bc41c41dbb76161acc6e545c97578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
