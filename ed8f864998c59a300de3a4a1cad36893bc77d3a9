@@ -16,6 +16,23 @@
       "message": "Hi Samuel,\n\nThis seems to be left out from https://crrev.com/c/5006389, it\u0027s causing a test crash on all gcc builds:\n```\ntest/mjsunit/regress/regress-crbug-1209152.js\n...\n...\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n [0x55b2e5b684ea]\n [0x55b2e5b693d7]\n [0x7f39d76f9520]\n [0x55b2e4baf56e]\n [0x55b2e5889436]\n```",
       "revId": "ed8f864998c59a300de3a4a1cad36893bc77d3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51569b1c_4eea0579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-06T20:02:28Z",
+      "side": 1,
+      "message": "LGTM, thanks, landing.",
+      "revId": "ed8f864998c59a300de3a4a1cad36893bc77d3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
