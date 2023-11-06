@@ -70,6 +70,30 @@
       },
       "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4321c708_33470705",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-06T13:23:03Z",
+      "side": 1,
+      "message": "Not sure if I follow. If we set `index` to `max_memory_size`, and we know that `offset` is within `[0, max_memory_size - access_size)`, we will read `access_size` many bytes starting somewhere in `[max_memory_size, 2*max_memory_size - access_size)`. At least one accessed bytes will be in the protected region, right?\nIIUC on Intel we are guaranteed that this traps before any observable effect (in the case of a store) is applied. On arm64 we don\u0027t have that guarantee. That\u0027s why arm64 executes explicit bounds checks on stores.\nDoesn\u0027t this correctly handle all cases then?",
+      "parentUuid": "19cd72ff_0cf684e3",
+      "range": {
+        "startLine": 3029,
+        "startChar": 33,
+        "endLine": 3029,
+        "endChar": 60
+      },
+      "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

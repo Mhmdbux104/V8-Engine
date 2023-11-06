@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cbad70_6e206f14",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-06T13:23:03Z",
+      "side": 1,
+      "message": "This also still generates an explicit bounds check and OOL code.",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125aac2c_39da93df",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-06T13:23:03Z",
+      "side": 1,
+      "message": "I would propose to move this into the platform-specific code (i.e. pass the memory size as a constant there instead of via a register). This will allow to use existing scratch registers per platform (avoiding the `GetUnusedRegister` above), or maybe we don\u0027t need to materialize the constant at all in a register.\nWhat if we use a sequence like\n\n    movq kScratchRegister, index\n    shr kScratchRegister, 34  // \u003c-- depending on max_memory_size\n    cmovne kScratchRegister, \u003cmemory_operand_to_unaccessible_memory\u003e\n\nCould that be even faster, because we don\u0027t create a data dependency from the cmov to the subsequent load?\nWe would only need to figure out how to efficiently get a memory operand that generates a trap when trying to access it. We could check if there is already something addressable from the root register. If not, we just add a field that always contains `nullptr`.",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff93bfd1_4edd06d1",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-06T13:23:03Z",
+      "side": 1,
+      "message": "Looks like this file was included accidentally. The code now lives in `liftoff-assembler-x64-inl.h`.",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ebfc3f_f2c5190b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4813,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-06T13:23:03Z",
+      "side": 1,
+      "message": "This will still emit an explicit bounds check and OOL code to then generate the trap.",
+      "range": {
+        "startLine": 4809,
+        "startChar": 0,
+        "endLine": 4813,
+        "endChar": 7
+      },
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d088357_9496a63f",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-06T13:23:03Z",
+      "side": 1,
+      "message": "This check shouldn\u0027t be needed; the flag will be read-only on 32-bit platforms.",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 60
+      },
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f4b727_dfd0de67",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-06T13:23:03Z",
+      "side": 1,
+      "message": "You could add a `CHECK(kSystemPointerSize \u003d\u003d 8);` or `if constexpr (kSystemPointerSize \u003d\u003d 4) UNREACHABLE();` here.",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
