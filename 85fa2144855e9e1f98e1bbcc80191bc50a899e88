@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bcd464_2638c401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-06T10:28:13Z",
+      "side": 1,
+      "message": "+Michael for trivial changes in heap/ and code-serializer.cc",
+      "revId": "85fa2144855e9e1f98e1bbcc80191bc50a899e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
