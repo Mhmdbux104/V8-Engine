@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364aa85f_89937199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-06T21:47:05Z",
+      "side": 1,
+      "message": "ptal.\n\nThis has been useful for experimentation over the last few days, so I think it makes sense to upstream it.",
+      "revId": "5c552f6d5cb13b35d87f8e76aac47128cc8ffbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
