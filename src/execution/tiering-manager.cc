@@ -259,6 +259,11 @@ void TieringManager::RequestOsrAtNextOpportunity(Tagged<JSFunction> function) {
   TryRequestOsrAtNextOpportunity(isolate_, function);
 }
 
+void TieringManager::IncrementOsrUrgency(Tagged<JSFunction> function) {
+  DisallowGarbageCollection no_gc;
+  TryIncrementOsrUrgency(isolate_, function);
+}
+
 void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
                                         CodeKind current_code_kind) {
   const TieringState tiering_state =

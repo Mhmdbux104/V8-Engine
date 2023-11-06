@@ -35,6 +35,8 @@ class TieringManager {
   // After this request, the next JumpLoop will perform OSR.
   void RequestOsrAtNextOpportunity(Tagged<JSFunction> function);
 
+  void IncrementOsrUrgency(Tagged<JSFunction> function);
+
   // For use when a JSFunction is available.
   static int InterruptBudgetFor(
       Isolate* isolate, Tagged<JSFunction> function,

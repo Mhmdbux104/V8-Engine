@@ -914,6 +914,9 @@ void Deoptimizer::DoComputeOutputFrames() {
     function_->reset_tiering_state();
     function_->SetInterruptBudget(isolate_, CodeKind::INTERPRETED_FUNCTION);
   }
+  if (IsJSFunction(function_) && osr_early_exit) {
+    function_->GetIsolate()->tiering_manager()->IncrementOsrUrgency(function_);
+  }
 
   // Print some helpful diagnostic information.
   if (verbose_tracing_enabled()) {
