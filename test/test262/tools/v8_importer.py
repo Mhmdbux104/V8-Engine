@@ -261,7 +261,7 @@ class V8TestImporter(TestImporter):
         f'# Removed {removed}' for removed in removed_lines
     ]
     new_failing_tests_lines = ['[ALWAYS, {\n'] + added_lines + [
-        '}],', f'# End import test262@{test262_revision[:8]}', '####\n'
+        '}],\n', f'# End import test262@{test262_revision[:8]}\n', '####\n'
     ]
     return (status_lines_before_eof + import_header_lines +
             deleted_mentions_comment_lines + new_failing_tests_lines +
