@@ -415,6 +415,11 @@ class StatsCounter;
     "TypedArrayAndRabGsabTypedArrayElementsKindShifts")                        \
   V(typed_array_and_rab_gsab_typed_array_elements_kind_sizes,                  \
     "TypedArrayAndRabGsabTypedArrayElementsKindSizes")                         \
+  V(compression_cage_base, "V8HeapCompressionScheme::base_")                   \
+  V(compression_cage_base_high32, "V8HeapCompressionScheme::base_32")          \
+  V(compression_cage_aux, "V8HeapCompressionScheme::aux_")                     \
+  V(code_cage_base_high32, "ExternalCodeCompressionScheme::real_base_")        \
+  V(code_cage_aux, "ExternalCodeCompressionScheme::aux_")                      \
   EXTERNAL_REFERENCE_LIST_INTL(V)                                              \
   EXTERNAL_REFERENCE_LIST_SANDBOX(V)
 #ifdef V8_INTL_SUPPORT

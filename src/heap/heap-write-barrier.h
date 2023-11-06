@@ -55,6 +55,11 @@ void GenerationalBarrierForCode(Tagged<InstructionStream> host,
 
 inline bool IsReadOnlyHeapObject(Tagged<HeapObject> object);
 
+inline bool ObjectInYoungGeneration(Tagged<Object> object);
+inline bool IsCodeSpaceObject(Tagged<HeapObject> object);
+inline WriteBarrierMode GetWriteBarrierModeForObject(
+    Tagged<HeapObject> object, const DisallowGarbageCollection* promise);
+
 class V8_EXPORT_PRIVATE WriteBarrier {
  public:
   static inline void Marking(Tagged<HeapObject> host, ObjectSlot,
@@ -125,6 +130,44 @@ class V8_EXPORT_PRIVATE WriteBarrier {
 
   friend class Heap;
 };
+
+namespace heap_internals {
+
+struct MemoryChunk {
+  static constexpr uintptr_t kFlagsOffset = kSizetSize;
+  static constexpr uintptr_t kHeapOffset = kSizetSize + kUIntptrSize;
+  static constexpr uintptr_t kInWritableSharedSpaceBit = uintptr_t{1} << 0;
+  static constexpr uintptr_t kFromPageBit = uintptr_t{1} << 3;
+  static constexpr uintptr_t kToPageBit = uintptr_t{1} << 4;
+  static constexpr uintptr_t kMarkingBit = uintptr_t{1} << 5;
+  static constexpr uintptr_t kReadOnlySpaceBit = uintptr_t{1} << 6;
+  static constexpr uintptr_t kIsExecutableBit = uintptr_t{1} << 19;
+  static constexpr uintptr_t kIsTrustedBit = uintptr_t{1} << 20;
+
+  V8_INLINE static heap_internals::MemoryChunk* FromHeapObject(
+      Tagged<HeapObject> object);
+
+  V8_INLINE bool IsMarking() const;
+
+  V8_INLINE bool InWritableSharedSpace() const;
+
+  V8_INLINE bool InYoungGeneration() const;
+
+  // Checks whether chunk is either in young gen or shared heap.
+  V8_INLINE bool IsYoungOrSharedChunk() const;
+
+  V8_INLINE uintptr_t GetFlags() const;
+
+  V8_INLINE Heap* GetHeap();
+
+  V8_INLINE bool InReadOnlySpace() const;
+
+  V8_INLINE bool InCodeSpace() const;
+
+  V8_INLINE bool InTrustedSpace() const;
+};
+
+}  // namespace heap_internals
 
 }  // namespace internal
 }  // namespace v8

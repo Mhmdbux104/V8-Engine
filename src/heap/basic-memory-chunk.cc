@@ -6,6 +6,7 @@
 
 #include <cstdlib>
 
+#include "src/common/ptr-compr-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/marking-inl.h"
@@ -63,13 +64,21 @@ BasicMemoryChunk::BasicMemoryChunk(Heap* heap, BaseSpace* space,
       area_start_(area_start),
       area_end_(area_end),
       allocated_bytes_(area_end - area_start),
-      high_water_mark_(area_start - reinterpret_cast<Address>(this)),
+      high_water_mark_(area_start & kPageAlignmentMask2),
       owner_(space),
       reservation_(std::move(reservation)) {}
 
 bool BasicMemoryChunk::InOldSpace() const {
   return owner()->identity() == OLD_SPACE;
 }
+
+// static
+// Address BasicMemoryChunk::HeaderAddress(Address chunk) {
+//   auto aux_data = PtrComprAuxData(chunk);
+//   DCHECK_EQ(aux_data.second & BasicMemoryChunk::kAlignmentMask2, 0);
+//   size_t aux_index = aux_data.second / BasicMemoryChunk::kAlignment;
+//   return aux_data.first + kHeaderPageSize * aux_index;
+// }
 
 bool BasicMemoryChunk::InLargeObjectSpace() const {
   return owner()->identity() == LO_SPACE;

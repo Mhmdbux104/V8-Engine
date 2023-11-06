@@ -111,7 +111,7 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
   static constexpr size_t kSize = kCellsCount * kBytesPerCell;
 
   V8_INLINE static constexpr MarkBitIndex AddressToIndex(Address address) {
-    return (address & kPageAlignmentMask) >> kTaggedSizeLog2;
+    return (address & kPageAlignmentMask2) >> kTaggedSizeLog2;
   }
 
   V8_INLINE static constexpr MarkBitIndex LimitAddressToIndex(Address address);

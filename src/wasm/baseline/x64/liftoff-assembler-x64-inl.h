@@ -432,13 +432,14 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   // {CallRecordWriteStubSaveRegisters} just emits a near call). Hence we can
   // use it as scratch register here.
   Label exit;
-  CheckPageFlag(dst_addr, kScratchRegister,
+  // TODO can't use kScratchRegister here
+  Register scratch = GetUnusedRegister(kGpReg, pinned).gp();
+  CheckPageFlag(dst_addr, scratch,
                 MemoryChunk::kPointersFromHereAreInterestingMask, zero, &exit,
                 Label::kNear);
   JumpIfSmi(src, &exit, Label::kNear);
-  CheckPageFlag(src, kScratchRegister,
-                MemoryChunk::kPointersToHereAreInterestingMask, zero, &exit,
-                Label::kNear);
+  CheckPageFlag(src, scratch, MemoryChunk::kPointersToHereAreInterestingMask,
+                zero, &exit, Label::kNear);
   leaq(kScratchRegister, dst_op);
 
   CallRecordWriteStubSaveRegisters(dst_addr, kScratchRegister,

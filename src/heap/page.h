@@ -35,14 +35,9 @@ class Page : public MemoryChunk {
   // Returns the page containing a given address. The address ranges
   // from [page_addr .. page_addr + kPageSize]. This only works if the object
   // is in fact in a page.
-  static Page* FromAddress(Address addr) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<Page*>(addr & ~kPageAlignmentMask);
-  }
-  static Page* FromHeapObject(Tagged<HeapObject> o) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<Page*>(o.ptr() & ~kAlignmentMask);
-  }
+  static inline Page* FromAddress(Address addr);
+
+  static inline Page* FromHeapObject(Tagged<HeapObject> o);
 
   static Page* cast(BasicMemoryChunk* chunk) {
     return cast(MemoryChunk::cast(chunk));
@@ -57,19 +52,14 @@ class Page : public MemoryChunk {
   // potentially point righter after the page. To be also safe for tagged values
   // we subtract a hole word. The valid address ranges from
   // [page_addr + area_start_ .. page_addr + kPageSize + kTaggedSize].
-  static Page* FromAllocationAreaAddress(Address address) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return Page::FromAddress(address - kTaggedSize);
-  }
+  static inline Page* FromAllocationAreaAddress(Address address);
 
   // Checks if address1 and address2 are on the same new space page.
-  static bool OnSamePage(Address address1, Address address2) {
-    return Page::FromAddress(address1) == Page::FromAddress(address2);
-  }
+  static inline bool OnSamePage(Address address1, Address address2);
 
   // Checks whether an address is page aligned.
   static bool IsAlignedToPageSize(Address addr) {
-    return (addr & kPageAlignmentMask) == 0;
+    return (addr & kPageAlignmentMask2) == 0;
   }
 
   static Page* ConvertNewToOld(Page* old_page);

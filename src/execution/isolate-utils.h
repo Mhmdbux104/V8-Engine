@@ -27,6 +27,8 @@ V8_INLINE Isolate* GetIsolateFromWritableObject(Tagged<HeapObject> object);
 V8_INLINE bool GetIsolateFromHeapObject(Tagged<HeapObject> object,
                                         Isolate** isolate);
 
+V8_INLINE static Isolate* GetIsolateForSandbox(Tagged<HeapObject> object);
+
 }  // namespace internal
 }  // namespace v8
 

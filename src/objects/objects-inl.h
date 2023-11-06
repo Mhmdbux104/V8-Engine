@@ -1509,7 +1509,7 @@ Relocatable::~Relocatable() {
 // offset of the address in respective MemoryChunk.
 static inline uint32_t ObjectAddressForHashing(Address object) {
   uint32_t value = static_cast<uint32_t>(object);
-  return value & kPageAlignmentMask;
+  return value & kPageAlignmentMask2;
 }
 
 static inline Handle<Object> MakeEntryPair(Isolate* isolate, size_t index,
