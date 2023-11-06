@@ -6,6 +6,7 @@ use_relative_paths = True
 
 gclient_gn_args_file = 'build/config/gclient_args.gni'
 gclient_gn_args = [
+  'generate_location_tags',
 ]
 
 vars = {
@@ -59,6 +60,8 @@ vars = {
 
   # Fetch configuration files required for the 'use_remoteexec' gn arg
   'download_remoteexec_cfg': False,
+
+  'generate_location_tags': False,
 
   # RBE instance to use for running remote builds
   'rbe_instance': Str('projects/rbe-chrome-untrusted/instances/default_instance'),
@@ -117,6 +120,14 @@ vars = {
   # the commit queue can handle CLs rolling android_sdk_tools-lint_version
   # and whatever else without interference from each other.
   'android_sdk_cmdline-tools_version': 'Sy00LuyBIUJdRGYKwg0zjWH8eAIUvgnnNiPkI8etaZYC',
+  # Three lines of non-changing comments so that
+  # the commit queue can handle CLs rolling fuzztest
+  # and whatever else without interference from each other.
+  'fuzztest_revision': 'b2220493586a1b96ff043cf27aaa6c24f0da8fb3',
+  # Three lines of non-changing comments so that
+  # the commit queue can handle CLs rolling libFuzzer
+  # and whatever else without interference from each other.
+  'libfuzzer_revision': '758bd21f103a501b362b1ca46fa8fcb692eaa303',
 }
 
 deps = {
@@ -256,6 +267,8 @@ deps = {
       'condition': 'checkout_fuchsia_no_hooks',
       'dep_type': 'cipd',
   },
+  'third_party/fuzztest/src':
+    Var('chromium_url') + '/external/github.com/google/fuzztest.git' + '@' + Var('fuzztest_revision'),
   'third_party/google_benchmark/src': {
     'url': Var('chromium_url') + '/external/github.com/google/benchmark.git' + '@' + 'b177433f3ee2513b1075140c723d73ab8901790f',
   },
@@ -275,6 +288,8 @@ deps = {
     Var('chromium_url') + '/chromium/src/third_party/jinja2.git' + '@' + '515dd10de9bf63040045902a4a310d2ba25213a0',
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
+  'third_party/libFuzzer/src':
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git' + '@' +  Var('libfuzzer_revision'),
   'third_party/libc++/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'a429c26ae25c26a569ff12390d5f9be70c5e286b',
   'third_party/libc++abi/src':
