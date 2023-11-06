@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7baa08cc_e57fab84",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T14:13:01Z",
+      "side": 1,
+      "message": "Yes, but it isn\u0027t only the matcher. In turboshaft we need the register representation then as an extra argument. So that\u0027s 2 differences where the callers need to provide some dummies when calling from the other adapter and then inside of this functions we\u0027ll need multiple `if constexpr (Adapter::IsTurboshaft)` branches each of them decreasing the readability of the code.\n\nIn some cases code can be made more generic by using things like `selector-\u003einput_at(0)` and similar concepts but in many cases this would be `op.left()` in Turboshaft and then it\u0027s questionable if the more generic version is always better as I doubt anybody will ever \"refactor\" those generic calls then to use the much more readable turboshaft expressions when Turbofan is removed.\n\nSo for large complex functions that need multiple snippets of non-shared code and also differ in their arguments, I\u0027m in favor of duplicating.\n\nIf you disagree, however, I can provide a new patchset and we can look at it and decide which variant would be preferable. 😊",
+      "parentUuid": "2f1a8f28_6a9d348f",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b5e23b3_97c23d40",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-06T12:34:31Z",
       "side": 1,
       "message": "Can you add a blank line before this line so that it\u0027s clearer what the comment above refers to?",
+      "range": {
+        "startLine": 867,
+        "startChar": 1,
+        "endLine": 867,
+        "endChar": 2
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e1edb1_77557d04",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T14:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5e23b3_97c23d40",
       "range": {
         "startLine": 867,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22336e8f_c300571d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T14:13:01Z",
+      "side": 1,
+      "message": "This is already twice the amount of shared code vs. Turbofan. 😮\nBut you\u0027re right, let\u0027s merge these two as well.",
+      "parentUuid": "f8dc06be_81e80dba",
+      "range": {
+        "startLine": 838,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddb631f5_829852f2",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-11-06T12:34:31Z",
       "side": 1,
       "message": "Could you add a comment before explaning what this function is trying to match/emit?",
+      "range": {
+        "startLine": 873,
+        "startChar": 5,
+        "endLine": 873,
+        "endChar": 31
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2210c1e5_57e4d3d0",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T14:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddb631f5_829852f2",
       "range": {
         "startLine": 873,
         "startChar": 5,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f54ecf_2295c9fa",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T14:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8299c920_f3326576",
+      "range": {
+        "startLine": 873,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df241f66_ccab2cae",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "339e84f2_90dcc4f5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T14:13:01Z",
+      "side": 1,
+      "message": "`CanCover` requires a `node_t` aka `OpIndex`. Even the implementation seems to use the index directly as we use it to figure out which block\u0027s begin + end span over the given `OpIndex`.",
+      "parentUuid": "df241f66_ccab2cae",
+      "range": {
+        "startLine": 2298,
+        "startChar": 57,
+        "endLine": 2298,
+        "endChar": 68
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766cd89d_cbb8c3d9",
@@ -186,6 +330,30 @@
       "writtenOn": "2023-11-06T12:34:31Z",
       "side": 1,
       "message": "Same thing, it would be nice to share this with the Int32 case.",
+      "range": {
+        "startLine": 2331,
+        "startChar": 0,
+        "endLine": 2349,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b725fed8_fde672ef",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T14:13:01Z",
+      "side": 1,
+      "message": "Done for the Msub part. (I can\u0027t really share the whole visit as that has different names and is already specialized vs. Turbofan.)\n\nWhile this doesn\u0027t really save lines of code I can see the advantage of sharing it.\nHowever, it is quite easy to do a mistake there. Using the wrong `Opmask` leads to just not matching, using the wrong bitness opcode probably leads to working fine for 32 bit values and only failing on large values. So I\u0027m happy to do it in this instance as I have test cases for all these special cases but for most other code it won\u0027t be easy to write specific unit tests that reach a specific branch in the instruction selection as turboshaft already modifies the graph in some cases quite heavily. So I might be less enthusiastic on other CLs to refactor the turboshaft code and making it \"more different\" to Turbofan. 😊",
+      "parentUuid": "766cd89d_cbb8c3d9",
       "range": {
         "startLine": 2331,
         "startChar": 0,
