@@ -433,6 +433,11 @@ class IndirectPointerSlot
                                       const Isolate* isolate) const;
 };
 
+// Sets |counter| number of kTaggedSize-sized values starting at |start| slot.
+template <typename T>
+inline void MemsetTagged(SlotBase<T, Tagged_t> start, Tagged<Object> value,
+                         size_t counter);
+
 }  // namespace internal
 }  // namespace v8
 

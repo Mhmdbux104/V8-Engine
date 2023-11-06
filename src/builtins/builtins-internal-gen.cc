@@ -165,7 +165,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
       int shift = MarkingBitmap::kBitsPerCellLog2 + kTaggedSizeLog2 -
                   MarkingBitmap::kBytesPerCellLog2;
       r0 = WordShr(object, IntPtrConstant(shift));
-      r0 = WordAnd(r0, IntPtrConstant((kPageAlignmentMask >> shift) &
+      r0 = WordAnd(r0, IntPtrConstant((kPageAlignmentMask2 >> shift) &
                                       ~(MarkingBitmap::kBytesPerCell - 1)));
       *cell = IntPtrAdd(bitmap, Signed(r0));
     }
@@ -189,7 +189,8 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
     // Load address of SlotSet
     TNode<IntPtrT> slot_set = LoadSlotSet(page, &slow_path);
-    TNode<IntPtrT> slot_offset = IntPtrSub(slot, page);
+    TNode<IntPtrT> page_start = PageStart(page);
+    TNode<IntPtrT> slot_offset = IntPtrSub(slot, page_start);
 
     // Load bucket
     TNode<IntPtrT> bucket = LoadBucket(slot_set, slot_offset, &slow_path);
@@ -210,6 +211,13 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     }
 
     BIND(&next);
+  }
+
+  TNode<IntPtrT> PageStart(TNode<IntPtrT> page) {
+    TNode<IntPtrT> area_start = UncheckedCast<IntPtrT>(
+        Load(MachineType::Pointer(), page,
+             IntPtrConstant(MemoryChunk::kAreaStartOffset)));
+    return WordAnd(area_start, IntPtrConstant(~kPageAlignmentMask2));
   }
 
   TNode<IntPtrT> LoadSlotSet(TNode<IntPtrT> page, Label* slow_path) {

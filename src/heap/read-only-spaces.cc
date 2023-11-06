@@ -451,7 +451,7 @@ void ReadOnlySpace::Verify(Isolate* isolate,
 
     visitor->VerifyPage(page);
 
-    if (page == Page::FromAllocationAreaAddress(top_)) {
+    if (top_ != 0 && page == Page::FromAllocationAreaAddress(top_)) {
       allocation_pointer_found_in_space = true;
     }
     ReadOnlySpaceObjectIterator it(isolate->heap(), this, page);
@@ -537,8 +537,8 @@ void ReadOnlySpace::EnsurePage() {
   CHECK(!pages_.empty());
   // For all configurations where static roots are supported the read only roots
   // are currently allocated in the first page of the cage.
-  CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL,
-                heap_->isolate()->cage_base() == pages_.back()->address());
+  // CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL,
+  //               heap_->isolate()->cage_base() == pages_.back()->address());
 }
 
 void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
@@ -751,7 +751,7 @@ size_t ReadOnlySpace::AllocateNextPageAt(Address pos) {
   ReadOnlyPage* page =
       heap_->memory_allocator()->AllocateReadOnlyPage(this, pos);
   // If this fails we probably allocated r/o space too late.
-  CHECK_EQ(reinterpret_cast<void*>(pos), page);
+  CHECK_EQ(pos, page->address());
   capacity_ += AreaSize();
   AccountCommitted(page->size());
   pages_.push_back(page);

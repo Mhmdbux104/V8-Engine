@@ -360,6 +360,7 @@ class VirtualMemoryCage {
 
   Address base() const { return base_; }
   size_t size() const { return size_; }
+  Address aux_data() const { return aux_data_; }
 
   base::AddressRegion region() const {
     return base::AddressRegion{base_, size_};
@@ -406,8 +407,10 @@ class VirtualMemoryCage {
  protected:
   Address base_ = kNullAddress;
   size_t size_ = 0;
+  Address aux_data_ = kNullAddress;
   std::unique_ptr<base::BoundedPageAllocator> page_allocator_;
   VirtualMemory reservation_;
+  VirtualMemory aux_reservation_;
 };
 
 }  // namespace internal

@@ -1095,6 +1095,31 @@ ExternalReference::typed_array_and_rab_gsab_typed_array_elements_kind_sizes() {
   return ExternalReference(reinterpret_cast<Address>(ptr));
 }
 
+ExternalReference ExternalReference::compression_cage_base() {
+  void* ptr = &V8HeapCompressionScheme::base_;
+  return ExternalReference(reinterpret_cast<Address>(ptr));
+}
+
+ExternalReference ExternalReference::compression_cage_base_high32() {
+  void* ptr = &V8HeapCompressionScheme::base_;
+  return ExternalReference(reinterpret_cast<Address>(ptr) + 4);
+}
+
+ExternalReference ExternalReference::compression_cage_aux() {
+  void* ptr = &V8HeapCompressionScheme::aux_;
+  return ExternalReference(reinterpret_cast<Address>(ptr));
+}
+
+ExternalReference ExternalReference::code_cage_base_high32() {
+  void* ptr = &ExternalCodeCompressionScheme::real_base_;
+  return ExternalReference(reinterpret_cast<Address>(ptr) + 4);
+}
+
+ExternalReference ExternalReference::code_cage_aux() {
+  void* ptr = &ExternalCodeCompressionScheme::aux_;
+  return ExternalReference(reinterpret_cast<Address>(ptr));
+}
+
 namespace {
 
 void StringWriteToFlatOneByte(Address source, uint8_t* sink, int32_t start,

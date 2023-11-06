@@ -26,9 +26,10 @@ uintptr_t EnsureDecompressed(uintptr_t address,
 #ifdef V8_COMPRESS_POINTERS
   Address base =
       V8HeapCompressionScheme::GetPtrComprCageBaseAddress(any_uncompressed_ptr);
-  if (base != V8HeapCompressionScheme::base()) {
-    V8HeapCompressionScheme::InitBase(base);
-  }
+  CHECK_EQ(base, V8HeapCompressionScheme::base());
+  // if (base != V8HeapCompressionScheme::base()) {
+  //   V8HeapCompressionScheme::InitBase(base);
+  // }
 #endif  // V8_COMPRESS_POINTERS
   // TODO(v8:11880): ExternalCodeCompressionScheme might be needed here for
   // decompressing Code pointers from external code space.

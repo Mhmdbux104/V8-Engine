@@ -3876,17 +3876,45 @@ void MacroAssembler::CallCFunction(Register function, int num_arguments,
   movq(rsp, Operand(rsp, argument_slots_on_stack * kSystemPointerSize));
 }
 
+void MacroAssembler::LoadPageHeader(Register destination, Register object) {
+  DCHECK_NE(kScratchRegister, object);
+  DCHECK_NE(kScratchRegister, destination);
+
+  if (destination != object) {
+    movq(destination, object);
+  } else {
+    pushq(object);
+  }
+
+  shrq(destination, Immediate(32));
+  cmpl(destination, ExternalReferenceAsOperand(
+                        ExternalReference::compression_cage_base_high32()));
+
+  cmovq(equal, destination,
+        ExternalReferenceAsOperand(ExternalReference::compression_cage_aux()));
+  cmovq(not_equal, destination,
+        ExternalReferenceAsOperand(ExternalReference::code_cage_aux()));
+
+  if (destination != object) {
+    movl(kScratchRegister, object);
+  } else {
+    popq(kScratchRegister);
+  }
+  shrl(kScratchRegister, Immediate(kPageSizeBits));
+  shll(kScratchRegister, Immediate(BasicMemoryChunk::kHeaderPageSizeBits));
+
+  leaq(destination,
+       Operand(destination, kScratchRegister, ScaleFactor::times_1, 0));
+}
+
 void MacroAssembler::CheckPageFlag(Register object, Register scratch, int mask,
                                    Condition cc, Label* condition_met,
                                    Label::Distance condition_met_distance) {
   ASM_CODE_COMMENT(this);
   DCHECK(cc == zero || cc == not_zero);
-  if (scratch == object) {
-    andq(scratch, Immediate(~kPageAlignmentMask));
-  } else {
-    movq(scratch, Immediate(~kPageAlignmentMask));
-    andq(scratch, object);
-  }
+  DCHECK_NE(object, kScratchRegister);
+  DCHECK_NE(scratch, kScratchRegister);
+  LoadPageHeader(scratch, object);
   if (mask < (1 << kBitsPerByte)) {
     testb(Operand(scratch, BasicMemoryChunk::kFlagsOffset),
           Immediate(static_cast<uint8_t>(mask)));

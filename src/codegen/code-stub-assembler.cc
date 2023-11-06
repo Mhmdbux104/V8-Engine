@@ -12690,10 +12690,46 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   Comment("] TrapAllocationMemento");
 }
 
+// TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
+//   Label l(this);
+//   GotoIf(WordEqual(IntPtrConstant(1), IntPtrConstant(2)), &l);
+//   BIND(&l);
+//   return IntPtrConstant(0x1234);
+// }
+
+#if 1
 TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
   DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-  return WordAnd(address, IntPtrConstant(~kPageAlignmentMask));
+
+  TNode<IntPtrT> cage_base =
+      WordAnd(address, IntPtrConstant(kPtrComprCageBaseMask));
+  TVARIABLE(ExternalReference, page_array_address,
+            ExternalConstant(ExternalReference::compression_cage_aux()));
+  TNode<IntPtrT> compression_cage_base = Load<IntPtrT>(
+      ExternalConstant(ExternalReference::compression_cage_base()));
+
+  Label page_array_loaded(this, {&page_array_address});
+  GotoIf(WordEqual(compression_cage_base, cage_base), &page_array_loaded);
+
+  page_array_address = ExternalConstant(ExternalReference::code_cage_aux());
+  Goto(&page_array_loaded);
+
+  BIND(&page_array_loaded);
+
+  TNode<IntPtrT> page_array = Load<IntPtrT>(page_array_address.value());
+  TNode<IntPtrT> page_offset = WordAnd(
+      address, IntPtrConstant(~kPageAlignmentMask2 & ~kPtrComprCageBaseMask));
+
+  // TNode<IntPtrT> page_index = WordShr(page_offset, kPageSizeBits);
+  // // 4 pages for the header
+  // TNode<IntPtrT> offset = WordShl(page_index, 14);
+
+  TNode<IntPtrT> offset = WordShr(
+      page_offset, kPageSizeBits - BasicMemoryChunk::kHeaderPageSizeBits);
+
+  return IntPtrAdd(page_array, offset);
 }
+#endif
 
 TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
     TNode<FeedbackVector> feedback_vector, TNode<UintPtrT> slot) {

@@ -13,6 +13,7 @@
 #include "src/heap/cppgc-js/cpp-heap.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/marking-barrier.h"
+#include "src/heap/memory-chunk-inl.h"
 #include "src/objects/code.h"
 #include "src/objects/compressed-slots-inl.h"
 #include "src/objects/fixed-array.h"
@@ -45,63 +46,58 @@ inline bool IsTrustedSpaceObject(Tagged<HeapObject> object);
 // internals are only intended to shortcut write barrier checks.
 namespace heap_internals {
 
-struct MemoryChunk {
-  static constexpr uintptr_t kFlagsOffset = kSizetSize;
-  static constexpr uintptr_t kHeapOffset = kSizetSize + kUIntptrSize;
-  static constexpr uintptr_t kInWritableSharedSpaceBit = uintptr_t{1} << 0;
-  static constexpr uintptr_t kFromPageBit = uintptr_t{1} << 3;
-  static constexpr uintptr_t kToPageBit = uintptr_t{1} << 4;
-  static constexpr uintptr_t kMarkingBit = uintptr_t{1} << 5;
-  static constexpr uintptr_t kReadOnlySpaceBit = uintptr_t{1} << 6;
-  static constexpr uintptr_t kIsExecutableBit = uintptr_t{1} << 19;
-  static constexpr uintptr_t kIsTrustedBit = uintptr_t{1} << 20;
+V8_INLINE heap_internals::MemoryChunk* MemoryChunk::FromHeapObject(
+    Tagged<HeapObject> object) {
+  DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
+  return reinterpret_cast<MemoryChunk*>(
+      BasicMemoryChunk::HeaderAddress(object.ptr() & ~kPageAlignmentMask2));
+}
 
-  V8_INLINE static heap_internals::MemoryChunk* FromHeapObject(
-      Tagged<HeapObject> object) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<MemoryChunk*>(object.ptr() & ~kPageAlignmentMask);
-  }
+V8_INLINE bool MemoryChunk::IsMarking() const {
+  return GetFlags() & kMarkingBit;
+}
 
-  V8_INLINE bool IsMarking() const { return GetFlags() & kMarkingBit; }
+V8_INLINE bool MemoryChunk::InWritableSharedSpace() const {
+  return GetFlags() & kInWritableSharedSpaceBit;
+}
 
-  V8_INLINE bool InWritableSharedSpace() const {
-    return GetFlags() & kInWritableSharedSpaceBit;
-  }
+V8_INLINE bool MemoryChunk::InYoungGeneration() const {
+  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
+  constexpr uintptr_t kYoungGenerationMask = kFromPageBit | kToPageBit;
+  return GetFlags() & kYoungGenerationMask;
+}
 
-  V8_INLINE bool InYoungGeneration() const {
-    if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
-    constexpr uintptr_t kYoungGenerationMask = kFromPageBit | kToPageBit;
-    return GetFlags() & kYoungGenerationMask;
-  }
+// Checks whether chunk is either in young gen or shared heap.
+V8_INLINE bool MemoryChunk::IsYoungOrSharedChunk() const {
+  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
+  constexpr uintptr_t kYoungOrSharedChunkMask =
+      kFromPageBit | kToPageBit | kInWritableSharedSpaceBit;
+  return GetFlags() & kYoungOrSharedChunkMask;
+}
 
-  // Checks whether chunk is either in young gen or shared heap.
-  V8_INLINE bool IsYoungOrSharedChunk() const {
-    if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
-    constexpr uintptr_t kYoungOrSharedChunkMask =
-        kFromPageBit | kToPageBit | kInWritableSharedSpaceBit;
-    return GetFlags() & kYoungOrSharedChunkMask;
-  }
+V8_INLINE uintptr_t MemoryChunk::GetFlags() const {
+  return *reinterpret_cast<const uintptr_t*>(reinterpret_cast<Address>(this) +
+                                             kFlagsOffset);
+}
 
-  V8_INLINE uintptr_t GetFlags() const {
-    return *reinterpret_cast<const uintptr_t*>(reinterpret_cast<Address>(this) +
-                                               kFlagsOffset);
-  }
+V8_INLINE Heap* MemoryChunk::GetHeap() {
+  Heap* heap =
+      *reinterpret_cast<Heap**>(reinterpret_cast<Address>(this) + kHeapOffset);
+  DCHECK_NOT_NULL(heap);
+  return heap;
+}
 
-  V8_INLINE Heap* GetHeap() {
-    Heap* heap = *reinterpret_cast<Heap**>(reinterpret_cast<Address>(this) +
-                                           kHeapOffset);
-    DCHECK_NOT_NULL(heap);
-    return heap;
-  }
+V8_INLINE bool MemoryChunk::InReadOnlySpace() const {
+  return GetFlags() & kReadOnlySpaceBit;
+}
 
-  V8_INLINE bool InReadOnlySpace() const {
-    return GetFlags() & kReadOnlySpaceBit;
-  }
+V8_INLINE bool MemoryChunk::InCodeSpace() const {
+  return GetFlags() & kIsExecutableBit;
+}
 
-  V8_INLINE bool InCodeSpace() const { return GetFlags() & kIsExecutableBit; }
-
-  V8_INLINE bool InTrustedSpace() const { return GetFlags() & kIsTrustedBit; }
-};
+V8_INLINE bool MemoryChunk::InTrustedSpace() const {
+  return GetFlags() & kIsTrustedBit;
+}
 
 inline void CombinedWriteBarrierInternal(Tagged<HeapObject> host,
                                          HeapObjectSlot slot,

@@ -8,6 +8,7 @@
 #include "src/common/globals.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/page-inl.h"
 #include "src/heap/paged-spaces.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/objects-inl.h"
@@ -82,6 +83,27 @@ bool PagedSpaceBase::Contains(Address addr) const {
 bool PagedSpaceBase::Contains(Tagged<Object> o) const {
   if (!IsHeapObject(o)) return false;
   return Page::FromAddress(o.ptr())->owner() == this;
+}
+
+size_t PagedSpaceBase::AccountedFree(Address start, size_t size_in_bytes) {
+  size_t wasted = free_list_->Free(start, size_in_bytes, kLinkCategory);
+  Page* page = Page::FromAddress(start);
+  accounting_stats_.DecreaseAllocatedBytes(size_in_bytes, page);
+  free_list()->increase_wasted_bytes(wasted);
+  DCHECK_GE(size_in_bytes, wasted);
+  return size_in_bytes - wasted;
+}
+
+size_t PagedSpaceBase::Free(Address start, size_t size_in_bytes,
+                            SpaceAccountingMode mode) {
+  if (size_in_bytes == 0) return 0;
+  heap()->CreateFillerObjectAtBackground(start,
+                                         static_cast<int>(size_in_bytes));
+  if (mode == SpaceAccountingMode::kSpaceAccounted) {
+    return AccountedFree(start, size_in_bytes);
+  } else {
+    return UnaccountedFree(start, size_in_bytes);
+  }
 }
 
 }  // namespace internal

@@ -149,7 +149,8 @@ inline void MarkingBitmap::ClearRange(MarkBitIndex start_index,
 
 // static
 MarkingBitmap* MarkingBitmap::FromAddress(Address address) {
-  Address page_address = address & ~kPageAlignmentMask;
+  Address page_address =
+      BasicMemoryChunk::HeaderAddress(address & ~kPageAlignmentMask2);
   return Cast(page_address + MemoryChunkLayout::kMarkingBitmapOffset);
 }
 

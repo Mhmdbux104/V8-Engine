@@ -4670,7 +4670,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
         code_cage->base());
     if (COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL) {
       // .. now that it's available, initialize the thread-local base.
-      ExternalCodeCompressionScheme::InitBase(code_cage_base_);
+      ExternalCodeCompressionScheme::Init(code_cage->base(), code_cage->size(),
+                                          code_cage->aux_data());
     }
     CHECK_EQ(ExternalCodeCompressionScheme::base(), code_cage_base_);
 
