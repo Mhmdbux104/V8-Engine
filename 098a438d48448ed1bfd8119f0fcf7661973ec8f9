@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17c57d9_1fc82bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-06T10:18:31Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "098a438d48448ed1bfd8119f0fcf7661973ec8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f78fcc_8fe8ae65",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-06T10:18:31Z",
+      "side": 1,
+      "message": "How about `TNode\u003cHeapObject\u003e bytecode_array \u003d CAST(...)` to make it more robust?",
+      "range": {
+        "startLine": 3413,
+        "startChar": 2,
+        "endLine": 3413,
+        "endChar": 37
+      },
+      "revId": "098a438d48448ed1bfd8119f0fcf7661973ec8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
