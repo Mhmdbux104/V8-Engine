@@ -204,6 +204,30 @@
       },
       "revId": "fd3c0fdebcae985c19c4d10cabb7054386526ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334e562e_9e479fb6",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-06T16:56:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "da45bf87_d173daae",
+      "range": {
+        "startLine": 618,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 14
+      },
+      "revId": "fd3c0fdebcae985c19c4d10cabb7054386526ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
