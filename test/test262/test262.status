@@ -918,7 +918,6 @@
 
   'intl402/Temporal/Calendar/prototype/dateFromFields/one-of-era-erayear-undefined': [FAIL],
   'intl402/Temporal/Calendar/prototype/dateUntil/until-across-lunisolar-leap-months': [FAIL],
-  'intl402/Temporal/Calendar/prototype/monthDayFromFields/one-of-era-erayear-undefined': [FAIL],
   'intl402/Temporal/Calendar/prototype/yearMonthFromFields/one-of-era-erayear-undefined': [FAIL],
 
   'built-ins/Temporal/Calendar/prototype/dateAdd/order-of-operations': [FAIL],
@@ -1905,7 +1904,6 @@
   'staging/Temporal/ZonedDateTime/old/property-bags': [FAIL],
 
   'built-ins/Temporal/Calendar/prototype/fields/argument-throws-invalid-keys': [FAIL],
-  'built-ins/Temporal/Calendar/prototype/monthDayFromFields/reference-year-1972': [FAIL],
   'built-ins/Temporal/Duration/compare/calendar-fields-iterable': [FAIL],
   'built-ins/Temporal/Duration/compare/relativeto-propertybag-timezone-string-datetime': [FAIL],
   'built-ins/Temporal/Duration/prototype/add/calendar-fields-iterable': [FAIL],
@@ -2459,5 +2457,14 @@
 # end import test262@6396ebde0316639292530460d1ef961fd9bbe0d4
 ####
 
+
+##### Import test262@c1281dba# https://chromium.googlesource.com/external/github.com/tc39/test262/+log/6396ebde..c1281dba
+# Removed   'intl402/Temporal/Calendar/prototype/monthDayFromFields/one-of-era-erayear-undefined': [FAIL],
+# Removed   'built-ins/Temporal/Calendar/prototype/monthDayFromFields/reference-year-1972': [FAIL],
+[ALWAYS, {
+  'intl402/Temporal/ZonedDateTime/prototype/toLocaleString/options-timeZoneName-affects-instance-time-zone': [SKIP],
+}],
+# End import test262@c1281dba
+####
 
 ]
