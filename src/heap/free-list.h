@@ -13,6 +13,7 @@
 #include "src/objects/map.h"
 #include "src/utils/utils.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
+#include "v8-internal.h"
 
 namespace v8 {
 namespace internal {
@@ -432,7 +433,10 @@ class V8_EXPORT_PRIVATE FreeListManyCachedFastPathBase
   explicit FreeListManyCachedFastPathBase(SmallBlocksMode small_blocks_mode)
       : small_blocks_mode_(small_blocks_mode) {
     if (small_blocks_mode_ == SmallBlocksMode::kProhibit) {
-      min_block_size_ = kFastPathStart;
+      min_block_size_ =
+          (v8_flags.minor_ms && (v8_flags.minor_ms_min_lab_size_kb > 0))
+              ? (v8_flags.minor_ms_min_lab_size_kb * KB)
+              : kFastPathStart;
     }
   }
 
