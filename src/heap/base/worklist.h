@@ -28,6 +28,15 @@ class V8_EXPORT_PRIVATE SegmentBase {
   bool IsFull() const { return index_ == capacity_; }
   void Clear() { index_ = 0; }
 
+  // How far to peek ahead in the worklist when prefetching data for the marking
+  // visitor. The optimal value for this distance depends on lots of factors
+  // including the speed of the machine's memory and the size of its caches.
+  // Luckily, precision doesn't seem to matter much. On a Surface Laptop 4,
+  // performance is the same at values of 2, 3, 4, 6, and 9. We've chosen a
+  // medium number in the hopes that it will benefit a variety of hardware.
+  static constexpr uint16_t kPeekDistance = 4;
+  bool HasEnoughForPeek() const { return index_ > (kPeekDistance - 1); }
+
  protected:
   const uint16_t capacity_;
   uint16_t index_ = 0;
@@ -234,6 +243,8 @@ class Worklist<EntryType, MinSegmentSize>::Segment final
   V8_INLINE void Push(EntryType entry);
   V8_INLINE void Pop(EntryType* entry);
 
+  V8_INLINE void PeekAheadSeveral(EntryType* entry);
+
   template <typename Callback>
   void Update(Callback callback);
   template <typename Callback>
@@ -273,6 +284,13 @@ template <typename EntryType, uint16_t MinSegmentSize>
 void Worklist<EntryType, MinSegmentSize>::Segment::Pop(EntryType* e) {
   DCHECK(!IsEmpty());
   *e = entry(--index_);
+}
+
+template <typename EntryType, uint16_t MinSegmentSize>
+void Worklist<EntryType, MinSegmentSize>::Segment::PeekAheadSeveral(
+    EntryType* e) {
+  DCHECK(HasEnoughForPeek());
+  *e = entry(index_ - kPeekDistance);
 }
 
 template <typename EntryType, uint16_t MinSegmentSize>
@@ -316,6 +334,9 @@ class Worklist<EntryType, MinSegmentSize>::Local final {
 
   V8_INLINE void Push(EntryType entry);
   V8_INLINE bool Pop(EntryType* entry);
+
+  // Tries to peek at an upcoming item if it's easy to do so.
+  V8_INLINE bool MaybePeekAheadSeveral(EntryType* entry);
 
   bool IsLocalAndGlobalEmpty() const;
   bool IsLocalEmpty() const;
@@ -402,6 +423,16 @@ bool Worklist<EntryType, MinSegmentSize>::Local::Pop(EntryType* entry) {
     }
   }
   pop_segment()->Pop(entry);
+  return true;
+}
+
+template <typename EntryType, uint16_t MinSegmentSize>
+bool Worklist<EntryType, MinSegmentSize>::Local::MaybePeekAheadSeveral(
+    EntryType* entry) {
+  if (!pop_segment_->HasEnoughForPeek()) {
+    return false;
+  }
+  pop_segment()->PeekAheadSeveral(entry);
   return true;
 }
 
