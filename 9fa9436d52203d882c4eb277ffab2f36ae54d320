@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "9fa9436d52203d882c4eb277ffab2f36ae54d320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a512e0_d0315db9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T09:42:25Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9fa9436d52203d882c4eb277ffab2f36ae54d320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba87329f_6abaa742",
+        "filename": "test/mjsunit/regress/wasm/regress-1497018.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-06T09:42:25Z",
+      "side": 1,
+      "message": "You could try to simplify this. 😊",
+      "revId": "9fa9436d52203d882c4eb277ffab2f36ae54d320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
