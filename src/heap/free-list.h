@@ -482,11 +482,19 @@ class FreeListManyCachedFastPath : public FreeListManyCachedFastPathBase {
       : FreeListManyCachedFastPathBase(SmallBlocksMode::kAllow) {}
 };
 
-class FreeListManyCachedFastPathForNewSpace
+class FreeListManyCachedFastPathForNewSpace final
     : public FreeListManyCachedFastPathBase {
  public:
   FreeListManyCachedFastPathForNewSpace()
       : FreeListManyCachedFastPathBase(SmallBlocksMode::kProhibit) {}
+
+  V8_WARN_UNUSED_RESULT Tagged<FreeSpace> Allocate(
+      size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) final;
+
+  void ResetLastPageUsed() { last_page_used_ = nullptr; }
+
+ private:
+  Page* last_page_used_ = nullptr;
 };
 
 // Uses FreeListManyCached if in the GC; FreeListManyCachedFastPath otherwise.
