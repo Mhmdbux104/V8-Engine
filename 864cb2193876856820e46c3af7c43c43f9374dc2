@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2535b1c3_d6908a04",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "According to the style guide constants should start with `k`, e.g. `kIsFpAlwaysDouble`.",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883e02e3_bff1181b",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "if constexpr(IsBigEndian)",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 8
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17e7869_1d55bf43",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "if constexpr(IsFPAlwaysDouble)",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82da992_8440d743",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad7b633_e273e4a8",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "if constexpr (IsFpAlwaysDouble)",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 8
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9f3284_e422f7f2",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "I think it would be nice to extract the additions here into a helper macro, so that the code is\n```\nif constexpr (IsFpAlwaysDouble || IsBigEndian || Is BigEndianOnSim) {\n  HandleDouble(...);\n} else {\n...\n}\n```\n\nThe whole if-cascade is already hard to read, it would be nice to handle these special cases somewhere else. Note that this would not have negative impact on runtime performance, with the `if constexpr` it would ad most impact V8 compile time slightly.\n\nSame thing above.",
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a407f3c9_7da94f98",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 221,
+        "startChar": 13,
+        "endLine": 221,
+        "endChar": 15
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f42226_a0c32491",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 224,
+        "startChar": 13,
+        "endLine": 224,
+        "endChar": 15
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9449f0b8_596ff46e",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "where",
+      "range": {
+        "startLine": 134,
+        "startChar": 13,
+        "endLine": 134,
+        "endChar": 17
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5392ea19_446347b6",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "in",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9556b1_a78d1b20",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-06T10:29:15Z",
+      "side": 1,
+      "message": "According to the style guide constants should start with `k`, e.g. `kIsFpAlwaysDouble`. Same for the other constants.",
+      "range": {
+        "startLine": 136,
+        "startChar": 15,
+        "endLine": 136,
+        "endChar": 31
+      },
+      "revId": "864cb2193876856820e46c3af7c43c43f9374dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
