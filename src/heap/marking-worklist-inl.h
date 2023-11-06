@@ -29,7 +29,26 @@ void MarkingWorklists::Local::Push(Tagged<HeapObject> object) {
 }
 
 bool MarkingWorklists::Local::Pop(Tagged<HeapObject>* object) {
-  if (active_->Pop(object)) return true;
+  if (active_->Pop(object)) {
+#if V8_HAS_BUILTIN_PREFETCH
+    // We'll probably fetch upcoming objects soon, so start warming up the
+    // cache. The parameters for __builtin_prefetch are:
+    // 1. The address
+    // 2. 0 to prepare for a read, or 1 to prepare for a write
+    // 3. A "locality" value from zero to three. The wording from GCC's
+    //    documentation is very generic, but on x64, the value 2 corresponds to
+    //    the instruction PREFETCHT1, which loads into levels 2 and 3 of the
+    //    processor cache. The Intel Optimization Manual recommends this kind of
+    //    prefetch unless you're really sure you need to prefetch to L1 also,
+    //    and we measured no difference with using PREFETCHT0 instead, so we'll
+    //    follow their advice.
+    Tagged<HeapObject> next;
+    if (active_->MaybePeekAheadSeveral(&next)) {
+      __builtin_prefetch(reinterpret_cast<const void*>(next.address()), 0, 2);
+    }
+#endif  // V8_HAS_BUILTIN_PREFETCH
+    return true;
+  }
   if (!is_per_context_mode_) return false;
   // The active worklist is empty. Find any other non-empty worklist and
   // switch the active worklist to it.
