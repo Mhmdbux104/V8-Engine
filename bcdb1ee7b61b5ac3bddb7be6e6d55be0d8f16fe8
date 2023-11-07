@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491571e4_121db14d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-07T13:35:34Z",
+      "side": 1,
+      "message": "@Thibaud: Could you take a look at `src/compiler/*` as the register allocator expert?\n@Clemens: Could you take a look at the remaining files, in particular `test/*` and `tools/*`, since blame showed you added most of these tests and fuzzer configs?\n\nWhile the number of changed lines is large, it is mostly removals and one rename (see commit message). Thanks to both of you! 😊\n\nI will remove the gin feature, flag, and field-trial config on the Chromium side in https://crrev.com/c/5009401. That Chromium CL must land before this CL on the V8 side, right?",
+      "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29948c5a_23d5ca10",
+        "filename": "test/mjsunit/regress/wasm/regress-1264462.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-07T13:35:34Z",
+      "side": 1,
+      "message": "@Clemens, Thibaud: I am unsure about this. It might still serve as a regression test even without `--turbo-force-mid-tier-regalloc`, but at least historically that flag was required to repro.",
+      "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
