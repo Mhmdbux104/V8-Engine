@@ -150,6 +150,11 @@ class FullMarkingVerifier : public MarkingVerifierBase {
     VerifyPointersImpl(start, end);
   }
 
+  void VerifyRootPointers(OffHeapObjectSlot start,
+                          OffHeapObjectSlot end) override {
+    VerifyPointersImpl(start, end);
+  }
+
   void VisitCodeTarget(Tagged<InstructionStream> host,
                        RelocInfo* rinfo) override {
     Tagged<InstructionStream> target =
@@ -884,13 +889,21 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
   void VisitRootPointer(Root root, const char* description,
                         FullObjectSlot p) final {
     DCHECK(!MapWord::IsPacked(p.Relaxed_Load().ptr()));
-    MarkObjectByPointer(root, p);
+    MarkObjectByPointer(root, *p);
   }
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final {
     for (FullObjectSlot p = start; p < end; ++p) {
-      MarkObjectByPointer(root, p);
+      MarkObjectByPointer(root, *p);
+    }
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final {
+    PtrComprCageBase cage_base = collector_->heap()->isolate();
+    for (OffHeapObjectSlot p = start; p < end; ++p) {
+      MarkObjectByPointer(root, p.load(cage_base));
     }
   }
 
@@ -917,8 +930,7 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
   }
 
  private:
-  V8_INLINE void MarkObjectByPointer(Root root, FullObjectSlot p) {
-    Tagged<Object> object = *p;
+  V8_INLINE void MarkObjectByPointer(Root root, Tagged<Object> object) {
 #ifdef V8_ENABLE_DIRECT_LOCAL
     if (object.ptr() == kTaggedNullAddress) return;
 #endif
@@ -1136,6 +1148,12 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
         }
       }
     }
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
   }
 
  private:

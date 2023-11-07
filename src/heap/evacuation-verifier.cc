@@ -51,6 +51,12 @@ void EvacuationVerifier::VisitRootPointers(Root root, const char* description,
   VerifyPointersImpl(start, end);
 }
 
+void EvacuationVerifier::VisitRootPointers(Root root, const char* description,
+                                           OffHeapObjectSlot start,
+                                           OffHeapObjectSlot end) {
+  VerifyPointersImpl(start, end);
+}
+
 void EvacuationVerifier::VisitMapPointer(Tagged<HeapObject> object) {
   VerifyHeapObjectImpl(object->map(cage_base()));
 }

@@ -219,22 +219,29 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
       : heap_(heap), incremental_marking_(heap->incremental_marking()) {}
 
   void VisitRootPointer(Root root, const char* description,
-                        FullObjectSlot p) override {
+                        FullObjectSlot p) final {
     DCHECK(!MapWord::IsPacked((*p).ptr()));
-    MarkObjectByPointer(root, p);
+    MarkObjectByPointer(root, *p);
   }
 
   void VisitRootPointers(Root root, const char* description,
-                         FullObjectSlot start, FullObjectSlot end) override {
+                         FullObjectSlot start, FullObjectSlot end) final {
     for (FullObjectSlot p = start; p < end; ++p) {
       DCHECK(!MapWord::IsPacked((*p).ptr()));
-      MarkObjectByPointer(root, p);
+      MarkObjectByPointer(root, *p);
+    }
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final {
+    PtrComprCageBase cage_base = heap_->isolate();
+    for (OffHeapObjectSlot p = start; p < end; ++p) {
+      MarkObjectByPointer(root, p.load(cage_base));
     }
   }
 
  private:
-  void MarkObjectByPointer(Root root, FullObjectSlot p) {
-    Tagged<Object> object = *p;
+  void MarkObjectByPointer(Root root, Tagged<Object> object) {
 #ifdef V8_ENABLE_DIRECT_LOCAL
     if (object.ptr() == kTaggedNullAddress) return;
 #endif

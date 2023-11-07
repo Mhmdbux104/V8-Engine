@@ -89,6 +89,12 @@ class YoungWrapperCollector : public RootVisitor {
     }
   }
 
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
+
   YoungWrappers get_wrappers() { return std::move(all_young_wrappers_); }
 
  private:

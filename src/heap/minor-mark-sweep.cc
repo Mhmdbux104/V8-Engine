@@ -116,6 +116,10 @@ class YoungGenerationMarkingVerifier : public MarkingVerifierBase {
   void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) override {
     VerifyPointersImpl(start, end);
   }
+  void VerifyRootPointers(OffHeapObjectSlot start,
+                          OffHeapObjectSlot end) override {
+    VerifyPointersImpl(start, end);
+  }
 
  private:
   V8_INLINE void VerifyHeapObjectImpl(Tagged<HeapObject> heap_object) {

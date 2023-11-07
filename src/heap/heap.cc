@@ -3109,6 +3109,12 @@ void Heap::VisitExternalResources(v8::ExternalResourceVisitor* visitor) {
       }
     }
 
+    void VisitRootPointers(Root root, const char* description,
+                           OffHeapObjectSlot start,
+                           OffHeapObjectSlot end) final {
+      UNREACHABLE();
+    }
+
    private:
     Isolate* isolate_;
     v8::ExternalResourceVisitor* visitor_;
@@ -4602,6 +4608,12 @@ class ClearStaleLeftTrimmedHandlesVisitor : public RootVisitor {
     }
   }
 
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
+
   // The pointer compression cage base value used for decompression of all
   // tagged values except references to InstructionStream objects.
   PtrComprCageBase cage_base() const {
@@ -4783,6 +4795,14 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
     if (isolate_->is_shared_space_isolate() || !isolate_->has_shared_space()) {
       SerializerDeserializer::IterateSharedHeapObjectCache(isolate_, v);
       v->Synchronize(VisitorSynchronization::kSharedHeapObjectCache);
+    }
+
+    // TODO(v8:12547): The shared struct type registry is a strong root (and
+    // leaks forever), while it should be weak.
+    if (!options.contains(SkipRoot::kOldGeneration) &&
+        isolate_->is_shared_space_isolate() &&
+        isolate_->shared_struct_type_registry()) {
+      isolate_->shared_struct_type_registry()->IterateElements(isolate_, v);
     }
   }
 
@@ -6181,6 +6201,11 @@ class PrintHandleVisitor : public RootVisitor {
       PrintF("  handle %p to %p\n", p.ToVoidPtr(),
              reinterpret_cast<void*>((*p).ptr()));
   }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
 };
 
 void Heap::PrintHandles() {
@@ -6200,6 +6225,11 @@ class CheckHandleCountVisitor : public RootVisitor {
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
     handle_count_ += end - start;
+  }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
   }
 
  private:

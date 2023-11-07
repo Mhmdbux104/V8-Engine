@@ -35,6 +35,8 @@ class MarkingVerifierBase : public ObjectVisitorWithCageBases,
   virtual void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) = 0;
   virtual void VerifyCodePointer(InstructionStreamSlot slot) = 0;
   virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
+  virtual void VerifyRootPointers(OffHeapObjectSlot start,
+                                  OffHeapObjectSlot end) = 0;
 
   virtual bool IsMarked(Tagged<HeapObject> object) = 0;
 
@@ -55,6 +57,11 @@ class MarkingVerifierBase : public ObjectVisitorWithCageBases,
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
+    VerifyRootPointers(start, end);
+  }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
     VerifyRootPointers(start, end);
   }
 
@@ -78,6 +85,8 @@ class ExternalStringTableCleanerVisitor final : public RootVisitor {
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final;
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final;
 
  private:
   Heap* heap_;

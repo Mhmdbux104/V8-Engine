@@ -17,31 +17,32 @@ namespace internal {
 
 class Code;
 
-#define ROOT_ID_LIST(V)                                 \
-  V(kBootstrapper, "(Bootstrapper)")                    \
-  V(kBuiltins, "(Builtins)")                            \
-  V(kClientHeap, "(Client heap)")                       \
-  V(kCodeFlusher, "(Code flusher)")                     \
-  V(kCompilationCache, "(Compilation cache)")           \
-  V(kDebug, "(Debugger)")                               \
-  V(kExtensions, "(Extensions)")                        \
-  V(kEternalHandles, "(Eternal handles)")               \
-  V(kExternalStringsTable, "(External strings)")        \
-  V(kGlobalHandles, "(Global handles)")                 \
-  V(kHandleScope, "(Handle scope)")                     \
-  V(kMicroTasks, "(Micro tasks)")                       \
-  V(kReadOnlyRootList, "(Read-only roots)")             \
-  V(kRelocatable, "(Relocatable)")                      \
-  V(kRetainMaps, "(Retain maps)")                       \
-  V(kSharedHeapObjectCache, "(Shareable object cache)") \
-  V(kSmiRootList, "(Smi roots)")                        \
-  V(kStackRoots, "(Stack roots)")                       \
-  V(kStartupObjectCache, "(Startup object cache)")      \
-  V(kStringTable, "(Internalized strings)")             \
-  V(kStrongRootList, "(Strong root list)")              \
-  V(kStrongRoots, "(Strong roots)")                     \
-  V(kThreadManager, "(Thread manager)")                 \
-  V(kTracedHandles, "(Traced handles)")                 \
+#define ROOT_ID_LIST(V)                                        \
+  V(kBootstrapper, "(Bootstrapper)")                           \
+  V(kBuiltins, "(Builtins)")                                   \
+  V(kClientHeap, "(Client heap)")                              \
+  V(kCodeFlusher, "(Code flusher)")                            \
+  V(kCompilationCache, "(Compilation cache)")                  \
+  V(kDebug, "(Debugger)")                                      \
+  V(kExtensions, "(Extensions)")                               \
+  V(kEternalHandles, "(Eternal handles)")                      \
+  V(kExternalStringsTable, "(External strings)")               \
+  V(kGlobalHandles, "(Global handles)")                        \
+  V(kHandleScope, "(Handle scope)")                            \
+  V(kMicroTasks, "(Micro tasks)")                              \
+  V(kReadOnlyRootList, "(Read-only roots)")                    \
+  V(kRelocatable, "(Relocatable)")                             \
+  V(kRetainMaps, "(Retain maps)")                              \
+  V(kSharedHeapObjectCache, "(Shareable object cache)")        \
+  V(kSharedStructTypeRegistry, "(SharedStruct type registry)") \
+  V(kSmiRootList, "(Smi roots)")                               \
+  V(kStackRoots, "(Stack roots)")                              \
+  V(kStartupObjectCache, "(Startup object cache)")             \
+  V(kStringTable, "(Internalized strings)")                    \
+  V(kStrongRootList, "(Strong root list)")                     \
+  V(kStrongRoots, "(Strong roots)")                            \
+  V(kThreadManager, "(Thread manager)")                        \
+  V(kTracedHandles, "(Traced handles)")                        \
   V(kWriteBarrier, "(Write barrier)")
 
 class VisitorSynchronization : public AllStatic {
@@ -79,15 +80,7 @@ class RootVisitor {
   // [start, end). Any or all of the values may be modified on return.
   virtual void VisitRootPointers(Root root, const char* description,
                                  OffHeapObjectSlot start,
-                                 OffHeapObjectSlot end) {
-    // This should be implemented for any visitor that visits the string table.
-    // If we ever add new off-heap data-structures that we want to walk as roots
-    // using this function, we should make it generic, by
-    //
-    //   1) Making this function pure virtual, and
-    //   2) Implementing it for all visitors.
-    UNREACHABLE();
-  }
+                                 OffHeapObjectSlot end) = 0;
 
   // Visits a running Code object and potentially its associated
   // InstructionStream from the execution stack.
