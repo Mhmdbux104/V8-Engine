@@ -48,7 +48,7 @@ namespace internal {
 //
 //  // Returns whether the lookup key {key} matches the key element {obj}.
 //  template <typename IsolateT, typename Key>
-//  static bool KeyIsMatch(IsolateT* isolate, Key* key, Tagged<Object> obj);
+//  static bool KeyIsMatch(IsolateT* isolate, Key key, Tagged<Object> obj);
 //
 //  // Load the key object at entry {index}, decompressing it if needed.
 //  Tagged<Object> GetKey(PtrComprCageBase, InternalIndex index);
@@ -73,12 +73,6 @@ class OffHeapHashTableBase {
 
   static bool IsKey(Tagged<Object> k) {
     return k != empty_element() && k != deleted_element();
-  }
-
-  static size_t sizeOfElements(int capacity) {
-    // Subtract 1 from capacity, as the member elements_ already supplies the
-    // storage for the first element.
-    return (capacity - 1) * sizeof(Tagged_t) * Derived::kEntrySize;
   }
 
   int capacity() const { return capacity_; }
@@ -123,22 +117,35 @@ class OffHeapHashTableBase {
     number_of_deleted_elements_ += count;
   }
 
+  size_t GetMemoryUsageExcludingSizeOfThis() const {
+    return (capacity() - 1) * sizeof(Tagged_t) * Derived::kEntrySize;
+  }
+
   template <typename IsolateT, typename FindKey>
-  inline InternalIndex FindEntry(IsolateT* isolate, FindKey* key,
+  inline InternalIndex FindEntry(IsolateT* isolate, FindKey key,
                                  uint32_t hash) const;
 
   inline InternalIndex FindInsertionEntry(PtrComprCageBase cage_base,
                                           uint32_t hash) const;
 
   template <typename IsolateT, typename FindKey>
-  inline InternalIndex FindEntryOrInsertionEntry(IsolateT* isolate,
-                                                 FindKey* key,
+  inline InternalIndex FindEntryOrInsertionEntry(IsolateT* isolate, FindKey key,
                                                  uint32_t hash) const;
 
   inline bool ShouldResizeToAdd(int number_of_additional_elements,
                                 int* new_capacity);
 
+  inline void RehashInto(PtrComprCageBase cage_base, Derived* new_table);
+
   inline void IterateElements(Root root, RootVisitor* visitor);
+
+  // Returns memory to hold a Derived, which may be inline inside Container. The
+  // offset of the elements_ field relative to Container must be passed for
+  // static layout checks.
+  template <typename Container, size_t OffsetOfElementsInContainer>
+  static inline void* Allocate(int capacity);
+
+  static inline void Free(void* container);
 
  protected:
   explicit OffHeapHashTableBase(int capacity);
@@ -164,8 +171,6 @@ class OffHeapHashTableBase {
   static inline int ComputeCapacity(int at_least_space_for);
   static inline int ComputeCapacityWithShrink(int current_capacity,
                                               int at_least_space_for);
-
-  inline void RehashInto(PtrComprCageBase cage_base, Derived* new_table);
 
   int number_of_elements_;
   int number_of_deleted_elements_;

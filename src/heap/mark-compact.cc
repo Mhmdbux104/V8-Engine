@@ -1845,6 +1845,13 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor) {
                                       SkipRoot::kReadOnlyBuiltins});
           ProcessTopOptimizedFrame(&client_custom_root_body_visitor, client);
         });
+
+    // TODO(v8:12547) The shared struct type registry is strong (and leaks
+    // forever), while it should be weak.
+    if (isolate->shared_struct_type_registry()) {
+      isolate->shared_struct_type_registry()->IterateElements(isolate,
+                                                              root_visitor);
+    }
   }
 }
 

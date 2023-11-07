@@ -116,28 +116,17 @@ class StringTable::Data {
 
 void* StringTable::Data::operator new(size_t size, int capacity) {
   // Make sure the size given is the size of the Data structure.
-  DCHECK_EQ(size, sizeof(StringTable::Data));
-  // Make sure that the elements_ array is at the end of Data, with no padding,
-  // so that subsequent elements can be accessed as offsets from elements_.
-  static_assert(offsetof(StringTable::Data, table_.elements_) ==
-                sizeof(StringTable::Data) - sizeof(Tagged_t));
-  // Make sure that elements_ is aligned when StringTable::Data is aligned.
-  static_assert((alignof(StringTable::Data) +
-                 offsetof(StringTable::Data, table_.elements_)) %
-                    kTaggedSize ==
-                0);
-
-  // Subtract 1 from capacity, as the member elements_ already supplies the
-  // storage for the first element.
-  return AlignedAllocWithRetry(
-      size + OffHeapStringHashSet::sizeOfElements(capacity),
-      alignof(StringTable::Data));
+  DCHECK_EQ(size, sizeof(Data));
+  return OffHeapStringHashSet::Allocate<Data, offsetof(Data, table_.elements_)>(
+      capacity);
 }
 
-void StringTable::Data::operator delete(void* table) { AlignedFree(table); }
+void StringTable::Data::operator delete(void* table) {
+  OffHeapStringHashSet::Free(table);
+}
 
 size_t StringTable::Data::GetCurrentMemoryUsage() const {
-  size_t usage = sizeof(*this) + (table_.capacity() - 1) * sizeof(Tagged_t);
+  size_t usage = sizeof(*this) + table_.GetMemoryUsageExcludingSizeOfThis();
   if (previous_data_) {
     usage += previous_data_->GetCurrentMemoryUsage();
   }

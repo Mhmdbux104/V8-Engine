@@ -47,6 +47,13 @@ class JSSharedStruct
     : public TorqueGeneratedJSSharedStruct<JSSharedStruct,
                                            AlwaysSharedSpaceJSObject> {
  public:
+  static Handle<Map> CreateInstanceMap(
+      Isolate* isolate, const std::vector<Handle<Name>>& field_names,
+      const std::set<uint32_t>& element_names);
+
+  static MaybeHandle<NumberDictionary> GetElementsTemplate(
+      Isolate* isolate, Handle<Map> instance_map);
+
   static bool IsElementsTemplateDescriptor(Isolate* isolate,
                                            Tagged<Map> instance_map,
                                            InternalIndex i);
@@ -58,6 +65,30 @@ class JSSharedStruct
   class BodyDescriptor;
 
   TQ_OBJECT_CONSTRUCTORS(JSSharedStruct)
+};
+
+// TODO(v8:12547): The registry is currently add-only.
+class SharedStructTypeRegistry final {
+ public:
+  explicit SharedStructTypeRegistry();
+  ~SharedStructTypeRegistry();
+
+  MaybeHandle<Map> Register(Isolate* isolate, Handle<String> key,
+                            const std::vector<Handle<Name>>& field_names,
+                            const std::set<uint32_t>& element_names);
+
+  // TODO(syg): need to iterate in GC
+  void IterateElements(Isolate* isolate, RootVisitor* visitor);
+
+ private:
+  class Data;
+
+  void EnsureCapacity(PtrComprCageBase cage_base, int additional_elements);
+
+  std::unique_ptr<Data> data_;
+
+  // Protects all access to the registry.
+  base::Mutex data_mutex_;
 };
 
 }  // namespace internal

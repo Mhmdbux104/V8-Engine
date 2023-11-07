@@ -123,7 +123,7 @@ void OffHeapHashTableBase<Derived>::IterateElements(Root root,
 template <typename Derived>
 template <typename IsolateT, typename FindKey>
 InternalIndex OffHeapHashTableBase<Derived>::FindEntry(IsolateT* isolate,
-                                                       FindKey* key,
+                                                       FindKey key,
                                                        uint32_t hash) const {
   const Derived* derived_this = static_cast<const Derived*>(this);
   uint32_t count = 1;
@@ -157,7 +157,7 @@ InternalIndex OffHeapHashTableBase<Derived>::FindInsertionEntry(
 template <typename Derived>
 template <typename IsolateT, typename FindKey>
 InternalIndex OffHeapHashTableBase<Derived>::FindEntryOrInsertionEntry(
-    IsolateT* isolate, FindKey* key, uint32_t hash) const {
+    IsolateT* isolate, FindKey key, uint32_t hash) const {
   // The derived class must guarantee the hash table is never full.
   DCHECK(HasSufficientCapacityToAdd(1));
   const Derived* derived_this = static_cast<const Derived*>(this);
@@ -183,6 +183,32 @@ InternalIndex OffHeapHashTableBase<Derived>::FindEntryOrInsertionEntry(
 
     if (Derived::KeyIsMatch(isolate, key, element)) return entry;
   }
+}
+
+// static
+template <typename Derived>
+template <typename Container, size_t OffsetOfElementsInContainer>
+void* OffHeapHashTableBase<Derived>::Allocate(int capacity) {
+  // Make sure that the elements_ array is at the end of Container, with no
+  // padding,
+  // so that subsequent elements can be accessed as offsets from elements_.
+  static_assert(OffsetOfElementsInContainer ==
+                sizeof(Container) - sizeof(Tagged_t));
+  // Make sure that elements_ is aligned when Container is aligned.
+  static_assert(OffsetOfElementsInContainer % kTaggedSize == 0);
+
+  // Subtract 1 from capacity, as the member elements_ already supplies the
+  // storage for the first element.
+  return AlignedAllocWithRetry(
+      sizeof(Container) + (capacity * sizeof(Tagged_t) * Derived::kEntrySize) -
+          sizeof(Tagged_t),
+      std::max(alignof(Container), alignof(void*)));
+}
+
+// static
+template <typename Derived>
+void OffHeapHashTableBase<Derived>::Free(void* table) {
+  AlignedFree(table);
 }
 
 }  // namespace internal
