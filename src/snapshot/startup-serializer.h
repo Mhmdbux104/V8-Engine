@@ -63,6 +63,11 @@ class SerializedHandleChecker : public RootVisitor {
                           std::vector<Tagged<Context>>* contexts);
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override;
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
   bool CheckGlobalAndEternalHandles();
 
  private:

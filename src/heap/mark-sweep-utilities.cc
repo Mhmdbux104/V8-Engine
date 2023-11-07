@@ -119,6 +119,14 @@ void ExternalStringTableCleanerVisitor<mode>::VisitRootPointers(
   }
 }
 
+template <ExternalStringTableCleaningMode mode>
+void ExternalStringTableCleanerVisitor<mode>::VisitRootPointers(
+    Root root, const char* description, OffHeapObjectSlot start,
+    OffHeapObjectSlot end) {
+  // The external string table is never off-heap.
+  UNREACHABLE();
+}
+
 StringForwardingTableCleanerBase::StringForwardingTableCleanerBase(Heap* heap)
     : isolate_(heap->isolate()),
       marking_state_(heap->non_atomic_marking_state()) {}

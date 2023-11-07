@@ -149,6 +149,11 @@ class Deserializer : public SerializerDeserializer {
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override;
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
 
   void Synchronize(VisitorSynchronization::SyncTag tag) override;
 

@@ -57,6 +57,11 @@ class MarkingVerifierBase : public ObjectVisitorWithCageBases,
                          FullObjectSlot start, FullObjectSlot end) override {
     VerifyRootPointers(start, end);
   }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
 
   void VisitMapPointer(Tagged<HeapObject> object) override;
 
@@ -78,6 +83,8 @@ class ExternalStringTableCleanerVisitor final : public RootVisitor {
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final;
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final;
 
  private:
   Heap* heap_;
