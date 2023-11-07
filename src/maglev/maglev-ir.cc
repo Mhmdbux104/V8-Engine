@@ -1236,6 +1236,20 @@ void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
   __ SmiTagInt32AndJumpIfFail(reg, fail);
 }
 
+void CheckedSmiSizedInt32::SetValueLocationConstraints() {
+  UseAndClobberRegister(input());
+  DefineSameAsFirst(this);
+}
+void CheckedSmiSizedInt32::GenerateCode(MaglevAssembler* masm,
+                                        const ProcessingState& state) {
+  // We shouldn't be emitting this node for 32-bit Smis.
+  DCHECK(!SmiValuesAre32Bits());
+
+  Register reg = ToRegister(input());
+  Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi);
+  __ CheckInt32IsSmi(reg, fail);
+}
+
 void CheckedSmiTagUint32::SetValueLocationConstraints() {
   UseRegister(input());
   DefineSameAsFirst(this);
