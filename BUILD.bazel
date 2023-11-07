@@ -1447,6 +1447,8 @@ filegroup(
         "src/execution/v8threads.h",
         "src/execution/vm-state.h",
         "src/execution/vm-state-inl.h",
+        "src/extensions/cpu-trace-extension.cc",
+        "src/extensions/cpu-trace-extension.h",
         "src/extensions/cputracemark-extension.cc",
         "src/extensions/cputracemark-extension.h",
         "src/extensions/externalize-string-extension.cc",
