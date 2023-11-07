@@ -584,7 +584,10 @@ void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
         FullObjectSlot(reinterpret_cast<Address>(&(block->message_obj_))));
   }
 
-  // Iterate over pointers on native execution stack.
+  // v->VisitRootPointer(Root::kStackRoots, nullptr,
+  // isolate_data()->continuation_preserved_embedder_data());
+
+  //  Iterate over pointers on native execution stack.
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmCodeRefScope wasm_code_ref_scope;
   if (v8_flags.experimental_wasm_stack_switching) {

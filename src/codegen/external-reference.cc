@@ -1441,6 +1441,13 @@ ExternalReference ExternalReference::api_callback_thunk_argument_address(
       isolate->isolate_data()->api_callback_thunk_argument_address());
 }
 
+ExternalReference ExternalReference::continuation_preserved_embedder_data(
+    Isolate* isolate) {
+  // XXX - can't return a HeapObject as an external reference
+  return ExternalReference();
+  // isolate->isolate_data()->continuation_preserved_embedder_data());
+}
+
 ExternalReference ExternalReference::stack_is_iterable_address(
     Isolate* isolate) {
   return ExternalReference(
