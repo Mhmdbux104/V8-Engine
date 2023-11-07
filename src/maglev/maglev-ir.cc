@@ -2955,6 +2955,52 @@ void CheckInt32Condition::GenerateCode(MaglevAssembler* masm,
                            NegateCondition(ToCondition(condition())), fail);
 }
 
+void CheckConstTrackingLetCell::SetValueLocationConstraints() {
+  UseRegister(context_input());
+  set_temporaries_needed(3);
+}
+
+void CheckConstTrackingLetCell::GenerateCode(MaglevAssembler* masm,
+                                             const ProcessingState& state) {
+  __ RecordComment("CheckConstTrackingLetCell");
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Label done;
+
+  Register context = ToRegister(context_input());
+  Register map = temps.Acquire();
+  Register side_data = temps.Acquire();
+  Register side_data_slot = temps.Acquire();
+
+  // If we're not storing to a ScriptContext, no checks are needed.
+  __ LoadMap(map, context);
+  __ CompareInstanceType(map, SCRIPT_CONTEXT_TYPE);
+  __ JumpIf(kNotEqual, &done, Label::kNear);
+
+  // TODO(v8:13567): If we're storing the same value, jump to done. To check
+  // that, we need to know the representation of the value.
+
+  // Load the const tracking let side data.
+  __ LoadTaggedField(side_data, context,
+                     FixedArray::OffsetOfElementAt(
+                         Context::CONST_TRACKING_LET_SIDE_DATA_INDEX));
+  __ LoadTaggedField(
+      side_data_slot, side_data,
+      FixedArray::OffsetOfElementAt(index_ - (Context::MIN_CONTEXT_SLOTS + 1)));
+
+  // If the field is already Smi(1), the value is not a constant, so storing a
+  // different value is fine. But if it's anything else (including the hole,
+  // which means no value was stored yet), deopt this code. The lower tier code
+  // will update the side data and invalidate DependentCode if needed.
+
+  // FIXME: less magic
+  __ CompareTaggedAndJumpIf(side_data_slot, Smi::FromInt(1), kEqual, &done,
+                            Label::kNear);
+
+  __ EmitEagerDeopt(this, DeoptimizeReason::kWrongValue);
+
+  __ bind(&done);
+}
+
 void CheckString::SetValueLocationConstraints() {
   UseRegister(receiver_input());
 }
@@ -6294,6 +6340,11 @@ void CheckMapsWithMigration::PrintParams(
 void CheckInt32Condition::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << condition() << ", " << reason() << ")";
+}
+
+void CheckConstTrackingLetCell::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << index_ << ")";
 }
 
 void CheckedNumberOrOddballToFloat64::PrintParams(
