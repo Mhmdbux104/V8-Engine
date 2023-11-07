@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ed8c5a_161e518e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-07T10:22:05Z",
+      "side": 1,
+      "message": "Thanks! I know as a mid-tier, maglev can avoid being stunk on slow unoptimized code while having to wait for turbofan to compile.\nConsidering the different compilation times on different machines, I think the compilation time ratio between maglev and turbofan can be used to judge stuck or not, what do you think?\nThe solution of getting compilation time ration between maglev and turbofan I can think of is recording maglev compilation time to Code object, after turbofan compilation finish, compare turbofan compilation time and recorded maglev compilation time. What do you think?",
+      "parentUuid": "9d4d8564_563461b6",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f03ab2_f9d4d252",
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "basically I would suggest to iterate over all inlined functions and check that every `inlinee_function-\u003efeedback_vector()-\u003einterrupt_budget_before_stable()` is below the limit we want.",
       "parentUuid": "85ef86a8_800a1d2b",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85267500_ac59789a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-07T10:22:05Z",
+      "side": 1,
+      "message": "Please let me further confirm the details.\nDo you mean after a function is compiled, if any ``inlinee_function-\u003efeedback_vector()-\u003einterrupt_budget_before_stable()`` is below the limit we want, set its cached_tiering_decision to CachedTieringDecision::kNormal?",
+      "parentUuid": "e09734c9_574c8158",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
