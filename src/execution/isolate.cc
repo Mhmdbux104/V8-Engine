@@ -584,7 +584,12 @@ void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
         FullObjectSlot(reinterpret_cast<Address>(&(block->message_obj_))));
   }
 
-  // Iterate over pointers on native execution stack.
+  v->VisitRootPointer(
+      Root::kStackRoots, nullptr,
+      FullObjectSlot(reinterpret_cast<Address>(
+          &(isolate_data()->continuation_preserved_embedder_data_))));
+
+  //  Iterate over pointers on native execution stack.
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmCodeRefScope wasm_code_ref_scope;
   if (v8_flags.experimental_wasm_stack_switching) {
@@ -3725,6 +3730,9 @@ void Isolate::CheckIsolateLayout() {
                OFFSET_OF(Isolate, isolate_data_.api_callback_thunk_argument_)),
            Internals::kIsolateApiCallbackThunkArgumentOffset);
 
+  fprintf(stderr, "roots_table %d\n",
+          static_cast<int>(OFFSET_OF(Isolate, isolate_data_.roots_table_)));
+  fprintf(stderr, "kIsolaateRootsOffset %d\n", Internals::kIsolateRootsOffset);
   CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, isolate_data_.roots_table_)),
            Internals::kIsolateRootsOffset);
 
