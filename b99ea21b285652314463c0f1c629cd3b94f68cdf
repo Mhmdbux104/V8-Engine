@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505259f8_603ccb9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-07T23:45:45Z",
+      "side": 1,
+      "message": "Camillo, PTAL as main reviewer.\n\nDominik, PTAL for `heap/`. This CL adds a new off-heap hash table for the shared struct registry. This is a strong root, which meant I had to implement the `RootVisitor::OffHeapObjectSlot` virtual in a lot of places, thus all the `heap/` changes.",
+      "revId": "b99ea21b285652314463c0f1c629cd3b94f68cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
