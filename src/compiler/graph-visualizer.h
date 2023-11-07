@@ -12,10 +12,11 @@
 #include <memory>
 #include <vector>
 
-#include "src/objects/code.h"
 #include "src/base/optional.h"
 #include "src/common/globals.h"
+#include "src/compiler/backend/register-allocator.h"
 #include "src/handles/handles.h"
+#include "src/objects/code.h"
 
 namespace v8 {
 namespace internal {
