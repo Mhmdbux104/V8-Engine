@@ -87,6 +87,24 @@
       "parentUuid": "b424449f_7eec1603",
       "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d542c0af_6fa7091d",
+        "filename": "test/mjsunit/regress/wasm/regress-1264462.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-07T14:19:13Z",
+      "side": 1,
+      "message": "Ack, makes sense. If in doubt, let\u0027s keep it.",
+      "parentUuid": "43f89365_8193f049",
+      "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

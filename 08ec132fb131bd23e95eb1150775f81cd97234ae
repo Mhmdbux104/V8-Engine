@@ -33,6 +33,23 @@
       "message": "LGTM on tests and configs.",
       "revId": "08ec132fb131bd23e95eb1150775f81cd97234ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4d9a06_ccfe17dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-07T14:19:13Z",
+      "side": 1,
+      "message": "Woohoo, finally! LGTM.",
+      "revId": "08ec132fb131bd23e95eb1150775f81cd97234ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
