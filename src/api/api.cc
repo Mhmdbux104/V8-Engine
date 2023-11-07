@@ -9825,6 +9825,23 @@ i::Address* Isolate::GetDataFromSnapshotOnce(size_t index) {
   return GetSerializedDataFromFixedArray(i_isolate, list, index);
 }
 
+Local<Value> Isolate::GetContinuationPreservedEmbedderData() {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
+  return ToApiHandle<Object>(
+      i::direct_handle(
+          i_isolate->isolate_data()->continuation_preserved_embedder_data(),
+          i_isolate),
+      i_isolate);
+}
+
+void Isolate::SetContinuationPreservedEmbedderData(Local<Value> data) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
+  if (data.IsEmpty())
+    data = v8::Undefined(reinterpret_cast<v8::Isolate*>(this));
+  i_isolate->isolate_data()->set_continuation_preserved_embedder_data(
+      *Utils::OpenDirectHandle(*data));
+}
+
 void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
   i::Heap* heap = i_isolate->heap();

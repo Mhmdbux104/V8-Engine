@@ -1798,6 +1798,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<Object> GetImportMetaObject(TNode<Context> context);
 
+  TNode<Object> LoadContinuationPreservedEmbedderData();
+
   void GotoIfContextElementEqual(TNode<Object> value,
                                  TNode<NativeContext> native_context,
                                  int slot_index, Label* if_equal) {
