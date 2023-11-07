@@ -58,6 +58,8 @@ class SemiSpaceNewSpaceAllocatorPolicy final : public AllocatorPolicy {
   void FreeLinearAllocationArea() final;
 
  private:
+  void FreeLinearAllocationAreaUnsynchronized();
+
   SemiSpaceNewSpace* const space_;
 };
 
@@ -321,6 +323,7 @@ class MainAllocator {
 
   friend class AllocatorPolicy;
   friend class PagedSpaceAllocatorPolicy;
+  friend class SemiSpaceNewSpaceAllocatorPolicy;
 };
 
 }  // namespace internal
