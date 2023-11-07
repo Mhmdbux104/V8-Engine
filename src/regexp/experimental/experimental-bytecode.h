@@ -102,11 +102,17 @@ struct RegExpInstruction {
     SET_REGISTER_TO_CP,
     BEGIN_LOOP,
     END_LOOP,
+    WRITE_LOOKBEHIND_TABLE,
+    READ_LOOKBEHIND_TABLE,
   };
 
   struct Uc16Range {
     base::uc16 min;  // Inclusive.
     base::uc16 max;  // Inclusive.
+  };
+  struct ReadLookbehindTablePayload {
+    int32_t lookbehind_index : 31;
+    bool is_positive : 1;
   };
 
   static RegExpInstruction ConsumeRange(base::uc16 min, base::uc16 max) {
@@ -179,6 +185,21 @@ struct RegExpInstruction {
     return result;
   }
 
+  static RegExpInstruction WriteLookTable(int32_t index) {
+    RegExpInstruction result;
+    result.opcode = WRITE_LOOKBEHIND_TABLE;
+    result.payload.looktable_index = index;
+    return result;
+  }
+
+  static RegExpInstruction ReadLookTable(int32_t index, bool is_positive) {
+    RegExpInstruction result;
+    result.opcode = READ_LOOKBEHIND_TABLE;
+    result.payload.read_lookbehind = {.lookbehind_index = index,
+                                      .is_positive = is_positive};
+    return result;
+  }
+
   Opcode opcode;
   union {
     // Payload of CONSUME_RANGE:
@@ -189,6 +210,10 @@ struct RegExpInstruction {
     int32_t register_index;
     // Payload of ASSERTION:
     RegExpAssertion::Type assertion_type;
+    // Payload of WRITE_LOOKBEHIND_TABLE:
+    int32_t looktable_index;
+    // Payload of READ_LOOKBEHIND_TABLE:
+    ReadLookbehindTablePayload read_lookbehind;
   } payload;
   static_assert(sizeof(payload) == 4);
 };
