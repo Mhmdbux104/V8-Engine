@@ -76,16 +76,14 @@ macro NewPromiseFulfillReactionJobTask(
     handler: Callable|Undefined,
     promiseOrCapability: JSPromise|PromiseCapability|
     Undefined): PromiseFulfillReactionJobTask {
-  const nativeContext = LoadNativeContext(handlerContext);
+  const continuationData = LoadContinuationPreservedEmbedderData();
   return new PromiseFulfillReactionJobTask{
     map: PromiseFulfillReactionJobTaskMapConstant(),
     argument,
     context: handlerContext,
     handler,
     promise_or_capability: promiseOrCapability,
-    continuation_preserved_embedder_data:
-        *ContextSlot(
-        nativeContext, ContextSlot::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX)
+    continuation_preserved_embedder_data: continuationData
   };
 }
 
@@ -94,16 +92,14 @@ macro NewPromiseRejectReactionJobTask(
     handler: Callable|Undefined,
     promiseOrCapability: JSPromise|PromiseCapability|
     Undefined): PromiseRejectReactionJobTask {
-  const nativeContext = LoadNativeContext(handlerContext);
+  const continuationData = LoadContinuationPreservedEmbedderData();
   return new PromiseRejectReactionJobTask{
     map: PromiseRejectReactionJobTaskMapConstant(),
     argument,
     context: handlerContext,
     handler,
     promise_or_capability: promiseOrCapability,
-    continuation_preserved_embedder_data:
-        *ContextSlot(
-        nativeContext, ContextSlot::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX)
+    continuation_preserved_embedder_data: continuationData
   };
 }
 
@@ -275,21 +271,19 @@ transitioning macro NewJSPromise(
 }
 
 macro NewPromiseReaction(
-    implicit context: Context)(handlerContext: Context,
+    implicit context: Context)(_handlerContext: Context,
     next: Zero|PromiseReaction,
     promiseOrCapability: JSPromise|PromiseCapability|Undefined,
     fulfillHandler: Callable|Undefined,
     rejectHandler: Callable|Undefined): PromiseReaction {
-  const nativeContext = LoadNativeContext(handlerContext);
+  const continuationData = LoadContinuationPreservedEmbedderData();
   return new PromiseReaction{
     map: PromiseReactionMapConstant(),
     next: next,
     reject_handler: rejectHandler,
     fulfill_handler: fulfillHandler,
     promise_or_capability: promiseOrCapability,
-    continuation_preserved_embedder_data:
-        *ContextSlot(
-        nativeContext, ContextSlot::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX)
+    continuation_preserved_embedder_data: continuationData
   };
 }
 

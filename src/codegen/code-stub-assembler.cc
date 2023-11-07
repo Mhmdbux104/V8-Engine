@@ -3214,6 +3214,12 @@ TNode<NativeContext> CodeStubAssembler::LoadNativeContext(
       map, Map::kConstructorOrBackPointerOrNativeContextOffset));
 }
 
+TNode<Object> CodeStubAssembler::LoadContinuationPreservedEmbedderData() {
+  TNode<ExternalReference> continuation_data = ExternalConstant(
+      ExternalReference::continuation_preserved_embedder_data(isolate()));
+  return UncheckedCast<HeapObject>(LoadFullTagged(continuation_data));
+}
+
 TNode<Context> CodeStubAssembler::LoadModuleContext(TNode<Context> context) {
   TNode<NativeContext> native_context = LoadNativeContext(context);
   TNode<Map> module_map = CAST(
