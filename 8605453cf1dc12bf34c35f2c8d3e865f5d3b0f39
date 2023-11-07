@@ -16,6 +16,24 @@
       "message": "It might be better to update\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/BUILD.gn;l\u003d63;drc\u003dab30afd14661123c29ccccc3bcb960e8d6624aa8\nand use that from v8_internal_headers as it is used from\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/BUILD.gn;l\u003d97;drc\u003dab30afd14661123c29ccccc3bcb960e8d6624aa8\nwhich has v8-inspector-protocol.h in sources too.",
       "revId": "8605453cf1dc12bf34c35f2c8d3e865f5d3b0f39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b31e3bc_5dee1c95",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-07T08:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25b64359_77204163",
+      "revId": "8605453cf1dc12bf34c35f2c8d3e865f5d3b0f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
