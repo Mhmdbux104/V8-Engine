@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "187b2dec_8f938a2c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:02:45Z",
+      "side": 1,
+      "message": "Please update this name.",
+      "range": {
+        "startLine": 3218,
+        "startChar": 27,
+        "endLine": 3218,
+        "endChar": 42
+      },
+      "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fb6902_c0196f18",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:02:45Z",
+      "side": 1,
+      "message": "`ExternalReference(isolate-\u003econtinuation_preserved_embedder_data_address());`\nwhere `Isolate::continuation_preserved_embedder_data_address()` should return address of your field in the IsolateData.\nSee https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.h;l\u003d2024?q\u003dexternal_pointer_table_address\u0026ss\u003dchromium",
+      "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "753145ff_4ab39ec7",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
