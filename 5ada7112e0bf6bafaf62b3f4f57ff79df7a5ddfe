@@ -33,6 +33,23 @@
       "message": "cool! no objections from my side (module a minimal api unittest)",
       "revId": "5ada7112e0bf6bafaf62b3f4f57ff79df7a5ddfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e172a820_10614750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2023-11-07T11:57:33Z",
+      "side": 1,
+      "message": "Simon, please take a look at this.",
+      "revId": "5ada7112e0bf6bafaf62b3f4f57ff79df7a5ddfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
