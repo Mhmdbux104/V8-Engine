@@ -395,10 +395,30 @@ static void AssertCodeIsBaseline(MacroAssembler* masm, Register code,
 
 // Equivalent of SharedFunctionInfo::GetData
 static void GetSharedFunctionInfoData(MacroAssembler* masm, Register data,
-                                      Register shared_function_info) {
+                                      Register shared_function_info,
+                                      Register scratch) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(!AreAliased(data, scratch));
+  DCHECK(!AreAliased(shared_function_info, scratch));
+  // Use trusted_function_data if non-empy, otherwise the regular function_data.
+  Label done;
+  // data and shared_function_info might be aliased, so use a scratch register
+  __ LoadTaggedField(
+      scratch, FieldMemOperand(shared_function_info,
+                               SharedFunctionInfo::kTrustedFunctionDataOffset));
+
+  __ Cbnz(scratch.W(), &done);
+  __ LoadTaggedField(scratch,
+                     FieldMemOperand(shared_function_info,
+                                     SharedFunctionInfo::kFunctionDataOffset));
+
+  __ bind(&done);
+  __ Move(data, scratch);
+#else
   __ LoadTaggedField(data,
                      FieldMemOperand(shared_function_info,
                                      SharedFunctionInfo::kFunctionDataOffset));
+#endif  // V8_ENABLE_SANDBOX
 }
 
 #ifdef V8_ENABLE_WEBASSEMBLY
@@ -421,7 +441,7 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   Label done;
 
   Register data = bytecode;
-  GetSharedFunctionInfoData(masm, data, shared_function_info);
+  GetSharedFunctionInfoData(masm, data, shared_function_info, scratch1);
   __ LoadMap(scratch1, data);
 
 #ifndef V8_JITLESS
@@ -1972,7 +1992,12 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ Ldr(x1, MemOperand(fp, StandardFrameConstants::kFunctionOffset));
   __ LoadTaggedField(
       x1, FieldMemOperand(x1, JSFunction::kSharedFunctionInfoOffset));
-  GetSharedFunctionInfoData(masm, x1, x1);
+  {
+    // TODO is this needed?
+    UseScratchRegisterScope temps(masm);
+    temps.Exclude(x17);
+    GetSharedFunctionInfoData(masm, x1, x1, x17);
+  }
   __ IsObjectType(x1, kInterpreterDispatchTableRegister,
                   kInterpreterDispatchTableRegister, INTERPRETER_DATA_TYPE);
   __ B(ne, &builtin_trampoline);
@@ -5366,7 +5391,7 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     ResetSharedFunctionInfoAge(masm, code_obj);
   }
 
-  GetSharedFunctionInfoData(masm, code_obj, code_obj);
+  GetSharedFunctionInfoData(masm, code_obj, code_obj, x3);
 
   // Check if we have baseline code. For OSR entry it is safe to assume we
   // always have baseline code.
