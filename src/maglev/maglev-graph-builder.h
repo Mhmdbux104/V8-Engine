@@ -1763,6 +1763,8 @@ class MaglevGraphBuilder {
   // that doesn't match the ref.
   ReduceResult BuildCheckValue(ValueNode* node, compiler::ObjectRef ref);
   ReduceResult BuildCheckValue(ValueNode* node, compiler::HeapObjectRef ref);
+  void BuildCheckConstTrackingLetCell(ValueNode* context, ValueNode* value,
+                                      int index);
 
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);
   void BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset);

@@ -2955,6 +2955,50 @@ void CheckInt32Condition::GenerateCode(MaglevAssembler* masm,
                            NegateCondition(ToCondition(condition())), fail);
 }
 
+void CheckConstTrackingLetCell::SetValueLocationConstraints() {
+  UseRegister(context_input());
+  UseRegister(value_input());
+}
+
+void CheckConstTrackingLetCell::GenerateCode(MaglevAssembler* masm,
+                                             const ProcessingState& state) {
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+
+  Label done;
+
+  Register context = ToRegister(context_input());
+  Register scratch = temps.GetDefaultScratchRegister();
+
+  // If we're not storing to a ScriptContext, no checks are needed.
+  __ LoadMap(scratch, context);
+  __ CompareInstanceType(scratch, SCRIPT_CONTEXT_TYPE);
+  __ JumpIf(kNotEqual, &done, Label::kNear);
+
+  // If we're storing the same value, that's also fine.
+  Register value = ToRegister(value_input());
+  __ LoadTaggedField(scratch, context, index_);
+  __ CmpTagged(value, scratch);
+  __ JumpIf(kEqual, &done, Label::kNear);
+
+  // Load the const tracking let side data.
+  __ LoadTaggedField(scratch, context,
+                     Context::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+  __ LoadTaggedField(scratch, scratch,
+                     index_ - (Context::MIN_CONTEXT_SLOTS + 1));
+
+  // If the field is already Smi(1), the value is not a constant, so storing a
+  // different value is fine. But if it's anything else, deopt this code. The
+  // lower tier code will update the side data and invalidate DependentCode if
+  // needed.
+
+  // FIXME: less magic
+  __ CompareSmiAndJumpIf(scratch, Smi::FromInt(1), kEqual, &done, Label::kNear);
+
+  __ EmitEagerDeopt(this, DeoptimizeReason::kWrongValue);
+
+  __ bind(&done);
+}
+
 void CheckString::SetValueLocationConstraints() {
   UseRegister(receiver_input());
 }
@@ -6294,6 +6338,11 @@ void CheckMapsWithMigration::PrintParams(
 void CheckInt32Condition::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << condition() << ", " << reason() << ")";
+}
+
+void CheckConstTrackingLetCell::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << index_ << ")";
 }
 
 void CheckedNumberOrOddballToFloat64::PrintParams(

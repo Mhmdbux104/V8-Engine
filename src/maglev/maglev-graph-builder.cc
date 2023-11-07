@@ -2277,6 +2277,7 @@ void MaglevGraphBuilder::VisitLdaConstant() {
 bool MaglevGraphBuilder::TrySpecializeLoadContextSlotToFunctionContext(
     ValueNode** context, size_t* depth, int slot_index,
     ContextSlotMutability slot_mutability) {
+  // FIXME: does this need to be changed?
   DCHECK(compilation_unit_->info()->specialize_to_function_context());
 
   size_t new_depth = *depth;
@@ -2404,6 +2405,9 @@ void MaglevGraphBuilder::BuildStoreContextSlot(ValueNode* context, size_t depth,
         kImmutable);
   }
 
+  if (v8_flags.const_tracking_let) {
+    BuildCheckConstTrackingLetCell(context, value, slot_index);
+  }
   StoreAndCacheContextSlot(context, Context::OffsetOfElementAt(slot_index),
                            value);
 }
@@ -2437,6 +2441,7 @@ void MaglevGraphBuilder::VisitStaContextSlot() {
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
   BuildStoreContextSlot(context, depth, slot_index, GetRawAccumulator());
 }
+
 void MaglevGraphBuilder::VisitStaCurrentContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
@@ -2544,6 +2549,7 @@ ReduceResult MaglevGraphBuilder::TryBuildScriptContextStore(
   }
   auto script_context = GetConstant(global_access_feedback.script_context());
   int offset = Context::OffsetOfElementAt(global_access_feedback.slot_index());
+  // FIXME: change here; add REPL maglev test
   StoreAndCacheContextSlot(script_context, offset, GetRawAccumulator());
   return ReduceResult::Done();
 }
@@ -2701,6 +2707,8 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyCellLoad(
 ReduceResult MaglevGraphBuilder::TryBuildGlobalStore(
     const compiler::GlobalAccessFeedback& global_access_feedback) {
   if (global_access_feedback.IsScriptContextSlot()) {
+    // FIXME: need to change this too, maybe the maglevved thing
+    // is a repl
     return TryBuildScriptContextStore(global_access_feedback);
   } else if (global_access_feedback.IsPropertyCell()) {
     return TryBuildPropertyCellStore(global_access_feedback);
@@ -6968,6 +6976,12 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
   }
   SetKnownValue(node, ref);
   return ReduceResult::Done();
+}
+
+void MaglevGraphBuilder::BuildCheckConstTrackingLetCell(ValueNode* context,
+                                                        ValueNode* value,
+                                                        int index) {
+  AddNewNode<CheckConstTrackingLetCell>({context, value}, index);
 }
 
 ReduceResult MaglevGraphBuilder::ReduceCallForConstant(

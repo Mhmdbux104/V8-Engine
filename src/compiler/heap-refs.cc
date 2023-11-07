@@ -961,6 +961,23 @@ OptionalObjectRef ContextRef::get(JSHeapBroker* broker, int index) const {
   return TryMakeRef(broker, object()->get(index));
 }
 
+OptionalObjectRef ContextRef::TryGetSideData(JSHeapBroker* broker,
+                                             int index) const {
+  CHECK_GE(index, Context::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+  if (!object()->IsScriptContext()) {
+    return {};
+  }
+  OptionalObjectRef maybe_side_data =
+      get(broker, Context::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+  if (!maybe_side_data.has_value()) return {};
+  // The FixedArray itsel will stay constant, but its contents may change while
+  // we compile in the background.
+  // FIXME: this should be the min context slot thing.
+  FixedArrayRef side_data_fixed_array = maybe_side_data.value().AsFixedArray();
+  return side_data_fixed_array.TryGet(
+      broker, index - (Context::CONST_TRACKING_LET_SIDE_DATA_INDEX + 1));
+}
+
 void JSHeapBroker::InitializeAndStartSerializing(
     Handle<NativeContext> target_native_context) {
   TraceScope tracer(this, "JSHeapBroker::InitializeAndStartSerializing");

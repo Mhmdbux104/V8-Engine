@@ -647,6 +647,7 @@ constexpr static bool BuiltinMayDeopt(Builtin id) {
     case Builtin::kBaselineOutOfLinePrologue:
     case Builtin::kIncBlockCounter:
     case Builtin::kToObject:
+    case Builtin::kStoreCurrentContextSlotBaseline:
     // This one explicitly skips the construct if the debugger is enabled.
     case Builtin::kFindNonDefaultConstructorOrConstruct:
       return false;
@@ -791,7 +792,10 @@ void BaselineCompiler::VisitLdaImmutableCurrentContextSlot() {
   VisitLdaCurrentContextSlot();
 }
 
+// FIXME: consider not having side data but storing the ConstTrackingLetCell in
+// the Context directly, the same way PropertyCell is stored.
 void BaselineCompiler::VisitStaContextSlot() {
+  // FIXME: here too?
   Register value = WriteBarrierDescriptor::ValueRegister();
   Register context = WriteBarrierDescriptor::ObjectRegister();
   DCHECK(!AreAliased(value, context, kInterpreterAccumulatorRegister));
@@ -803,13 +807,10 @@ void BaselineCompiler::VisitStaContextSlot() {
 }
 
 void BaselineCompiler::VisitStaCurrentContextSlot() {
-  Register value = WriteBarrierDescriptor::ValueRegister();
-  Register context = WriteBarrierDescriptor::ObjectRegister();
-  DCHECK(!AreAliased(value, context, kInterpreterAccumulatorRegister));
-  __ Move(value, kInterpreterAccumulatorRegister);
-  __ LoadContext(context);
-  __ StoreTaggedFieldWithWriteBarrier(
-      context, Context::OffsetOfElementAt(Index(0)), value);
+  SaveAccumulatorScope accumulator_scope(this, &basm_);
+  CallBuiltin<Builtin::kStoreCurrentContextSlotBaseline>(
+      kInterpreterAccumulatorRegister,  // value
+      IndexAsTagged(0));                // slot
 }
 
 void BaselineCompiler::VisitLdaLookupSlot() {

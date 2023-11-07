@@ -5318,7 +5318,8 @@ void ImplementationVisitor::GenerateEnumVerifiers(
     NamespaceScope cc_namespaces(cc_contents, {"v8", "internal", ""});
 
     cc_contents << "class EnumVerifier {\n";
-    for (const auto& desc : GlobalContext::Get().ast()->EnumDescriptions()) {
+    // FIXME: allow multiple enums? Is this needed?
+    /*for (const auto& desc : GlobalContext::Get().ast()->EnumDescriptions()) {
       cc_contents << "  // " << desc.name << " (" << desc.pos << ")\n";
       cc_contents << "  void VerifyEnum_" << desc.name << "("
                   << desc.constexpr_generates
@@ -5329,7 +5330,7 @@ void ImplementationVisitor::GenerateEnumVerifiers(
       }
       if (desc.is_open) cc_contents << "      default: break;\n";
       cc_contents << "    }\n  }\n\n";
-    }
+    }*/
     cc_contents << "};\n";
   }
 
