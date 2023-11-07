@@ -87,7 +87,7 @@ class GraphVisitor {
         blocks_needing_variables_(phase_zone),
         old_opindex_to_variables(input_graph.op_id_count(), phase_zone,
                                  &input_graph) {
-    output_graph_.Reset();
+    //output_graph_.Reset();
   }
 
   // `trace_reduction` is a template parameter to avoid paying for tracing at
@@ -439,6 +439,7 @@ class GraphVisitor {
         assembler().output_graph().next_operation_index();
     USE(first_output_index);
     const Operation& op = input_graph().Get(index);
+    DCHECK_IMPLIES(op.IsBlockTerminator(), !op.saturated_use_count.IsZero());
     if constexpr (trace_reduction) TraceReductionStart(index);
     if (!ShouldSkipOptimizationStep() && ShouldSkipOperation(op)) {
       if constexpr (trace_reduction) TraceOperationSkipped();
@@ -528,6 +529,10 @@ class GraphVisitor {
   // These functions take an operation from the old graph and use the assembler
   // to emit a corresponding operation in the new graph, translating inputs and
   // blocks accordingly.
+  OpIndex AssembleOutputGraphSubgraph(const SubgraphOp& op) {
+    CloneAndInlineBlock(op.subgraph_start);
+    return OpIndex::Invalid();
+  }
   V8_INLINE OpIndex AssembleOutputGraphGoto(const GotoOp& op) {
     Block* destination = MapToNewGraph(op.destination);
     if (op.is_backedge) {

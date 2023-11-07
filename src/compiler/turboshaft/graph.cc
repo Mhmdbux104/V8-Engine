@@ -11,6 +11,49 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+void Graph::GenerateDominatorTree(bool needs_reset) {
+  if (needs_reset) {
+    for (Block* block : bound_blocks_) {
+      block->ResetDominators();
+      DCHECK(block->IsBound());
+      DCHECK(block->IsComplete());
+    }
+  }
+  std::cout << *this << "\n";
+
+  // {is_ready} returns true if {block}'s dominator can be computed, ie, if the
+  // dominators of all of its predecessors have been computed.
+  auto is_ready = [](Block* block) {
+    if (block->PredecessorCount() == 1) {
+      // {is_ready} is only called on blocks that have at least one predecessor
+      // ready. So, if it has a single predecessor, we don't bother checking if
+      // it's ready or not: it should be.
+      DCHECK(block->LastPredecessor()->HasDominatorComputed());
+      return true;
+    }
+    for (Block* pred : block->PredecessorsIterable()) {
+      if (!pred->HasDominatorComputed()) return false;
+    }
+    return true;
+  };
+
+  base::SmallVector<Block*, 32> stack;
+  stack.push_back(&StartBlock());
+  while (!stack.empty()) {
+    Block* curr = stack.back();
+    stack.pop_back();
+    DCHECK(is_ready(curr));
+    curr->ComputeDominator();
+    DCHECK(curr->HasDominatorComputed());
+
+    for (Block* next : SuccessorBlocks(*curr, *this)) {
+      if (is_ready(next)) {
+        stack.push_back(next);
+      }
+    }
+  }
+}
+
 // PrintDominatorTree prints the dominator tree in a format that looks like:
 //
 //    0
