@@ -167,6 +167,40 @@ class V8_NODISCARD WaiterQueueNode final {
     return nullptr;
   }
 
+  // TODO(lpardosixtos): Refactor with A RAII style class fot the waiter queue
+  // critical section.
+  template <typename T, typename DequeueAction>
+  static WaiterQueueNode* DequeueExplicit(
+      Isolate* requester, std::atomic<typename T::StateT>* state,
+      const DequeueAction& action_under_lock) {
+    using StateT = typename T::StateT;
+    // First acquire the queue lock, which is itself a spinlock.
+    // There are no waiters.
+    if (T::IsEmptyWaiterQueue(state)) return nullptr;
+
+    auto waiter_queue_guard = T::GetWaiterQueueGuard(state, T::kQueueMask);
+
+    // Get the waiter queue head.
+    WaiterQueueNode* waiter_head = WaiterQueueNode::DestructivelyDecodeHead<T>(
+        requester, waiter_queue_guard.state());
+
+    // There's no waiter to wake up, release the queue lock by setting it to the
+    // empty state.
+    if (!waiter_head) {
+      waiter_queue_guard.SetNewState(T::kEmptyState);
+      return nullptr;
+    }
+
+    WaiterQueueNode* dequeued_node = action_under_lock(&waiter_head);
+
+    // Release the queue lock and install the new waiter queue head by creating
+    // a new state.
+    StateT new_state = WaiterQueueNode::EncodeHead<T>(requester, waiter_head);
+    waiter_queue_guard.SetNewState(new_state);
+
+    return dequeued_node;
+  }
+
   static WaiterQueueNode* Dequeue(WaiterQueueNode** head) {
     return DequeueMatching(head, [](WaiterQueueNode* node) { return true; });
   }
@@ -301,9 +335,76 @@ class V8_NODISCARD WaiterQueueNode final {
   base::ConditionVariable wait_cond_var_;
 };
 
+// A helper class to provide RAII-style protections for waiter queue locks.
+// The constructor checks that the waiter queue lock is held, and the destructor
+// sets a new state, which must release the waiter queue lock.
+// Any changed to the WaiterQueue bits of the state must be done through this
+// class.
+template <typename T>
+class V8_NODISCARD WaiterQueueGuard final {
+ public:
+  using StateT = typename T::StateT;
+  // We use mask to avoid changing the lock bit in the JSAtomicsMutex case.
+  // We initialize `new_state_` with T::kIsWaiterQueueLockedBit so the DCHECK
+  // in the destructor fails if a new state is not set by the caller.
+  WaiterQueueGuard(std::atomic<StateT>* state_ptr, StateT state, StateT mask)
+      : state_ptr_(state_ptr),
+        state_(state),
+        new_state_(T::kIsWaiterQueueLockedBit),
+        mask_(mask) {
+    DCHECK(state_ptr->load(std::memory_order_relaxed) &
+           T::kIsWaiterQueueLockedBit);
+  }
+  WaiterQueueGuard(const WaiterQueueGuard&) = delete;
+  WaiterQueueGuard& operator=(const WaiterQueueGuard&) = delete;
+  ~WaiterQueueGuard() {
+    DCHECK_EQ(state_ptr_->load(), state_ | T::kIsWaiterQueueLockedBit);
+    DCHECK_EQ(new_state_ & T::kIsWaiterQueueLockedBit, 0);
+    state_ptr_->store(new_state_, std::memory_order_release);
+  }
+  void SetNewState(StateT new_state) {
+    new_state_ = (mask_ & new_state) | (~mask_ & state_);
+  }
+  StateT state() const { return state_; }
+
+ private:
+  std::atomic<StateT>* state_ptr_;
+  StateT state_;
+  StateT new_state_;
+  StateT mask_;
+};
+
 }  // namespace detail
 
+using detail::WaiterQueueGuard;
 using detail::WaiterQueueNode;
+
+WaiterQueueGuard<JSAtomicsMutex> JSAtomicsMutex::GetWaiterQueueGuard(
+    std::atomic<StateT>* state, StateT mask) {
+  StateT current_state = state->load(std::memory_order_relaxed);
+  while (!TryLockWaiterQueueExplicit(state, current_state)) {
+    YIELD_PROCESSOR;
+  }
+  return WaiterQueueGuard<JSAtomicsMutex>(state, current_state, mask);
+}
+
+std::unique_ptr<WaiterQueueGuard<JSAtomicsMutex>>
+JSAtomicsMutex::GetWaiterQueueGuardOrLockJSMutex(std::atomic<StateT>* state,
+                                                 StateT mask) {
+  StateT current_state = state->load(std::memory_order_relaxed);
+  for (;;) {
+    if ((current_state & kIsLockedBit) &&
+        TryLockWaiterQueueExplicit(state, current_state)) {
+      break;
+    }
+    // Also check for the lock having been released by another thread during
+    // attempts to acquire the queue lock.
+    if (TryLockExplicit(state, current_state)) return nullptr;
+    YIELD_PROCESSOR;
+  }
+  return std::make_unique<WaiterQueueGuard<JSAtomicsMutex>>(
+      state, current_state, mask);
+}
 
 // static
 bool JSAtomicsMutex::TryLockExplicit(std::atomic<StateT>* state,
@@ -318,8 +419,6 @@ bool JSAtomicsMutex::TryLockExplicit(std::atomic<StateT>* state,
 // static
 bool JSAtomicsMutex::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
                                                 StateT& expected) {
-  // The queue lock can only be acquired on a locked mutex.
-  DCHECK(expected & kIsLockedBit);
   // Try to acquire the queue lock.
   expected &= ~kIsWaiterQueueLockedBit;
   return state->compare_exchange_weak(
@@ -328,9 +427,10 @@ bool JSAtomicsMutex::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
 }
 
 // static
-void JSAtomicsMutex::LockSlowPath(Isolate* requester,
+bool JSAtomicsMutex::LockSlowPath(Isolate* requester,
                                   Handle<JSAtomicsMutex> mutex,
-                                  std::atomic<StateT>* state) {
+                                  std::atomic<StateT>* state,
+                                  base::Optional<base::TimeDelta> timeout) {
   for (;;) {
     // Spin for a little bit to try to acquire the lock, so as to be fast under
     // microcontention.
@@ -343,7 +443,7 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
     int backoff = 1;
     StateT current_state = state->load(std::memory_order_relaxed);
     do {
-      if (TryLockExplicit(state, current_state)) return;
+      if (TryLockExplicit(state, current_state)) return true;
 
       for (int yields = 0; yields < backoff; yields++) {
         YIELD_PROCESSOR;
@@ -362,44 +462,54 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
 
     {
       // Try to acquire the queue lock, which is itself a spinlock.
-      current_state = state->load(std::memory_order_relaxed);
-      for (;;) {
-        if ((current_state & kIsLockedBit) &&
-            TryLockWaiterQueueExplicit(state, current_state)) {
-          break;
-        }
-        // Also check for the lock having been released by another thread during
-        // attempts to acquire the queue lock.
-        if (TryLockExplicit(state, current_state)) return;
-        YIELD_PROCESSOR;
+      auto waiter_queue_guard =
+          GetWaiterQueueGuardOrLockJSMutex(state, kQueueMask | kIsLockedBit);
+      if (!waiter_queue_guard) {
+        return true;
       }
-
       // With the queue lock held, enqueue the requester onto the waiter queue.
       this_waiter.should_wait = true;
       WaiterQueueNode* waiter_head =
           WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsMutex>(
-              requester, current_state);
+              requester, waiter_queue_guard->state());
       WaiterQueueNode::Enqueue(&waiter_head, &this_waiter);
 
       // Release the queue lock and install the new waiter queue head by
       // creating a new state.
-      DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
       StateT new_state =
           WaiterQueueNode::EncodeHead<JSAtomicsMutex>(requester, waiter_head);
       // The lock is held, just not by us, so don't set the current thread id as
       // the owner.
-      DCHECK(current_state & kIsLockedBit);
+      DCHECK(waiter_queue_guard->state() & kIsLockedBit);
       DCHECK(!mutex->IsCurrentThreadOwner());
       new_state |= kIsLockedBit;
-      state->store(new_state, std::memory_order_release);
+      waiter_queue_guard->SetNewState(new_state);
     }
 
+    bool rv;
     // Wait for another thread to release the lock and wake us up.
-    this_waiter.Wait();
-
-    // Reload the state pointer after wake up in case of shared GC while
-    // blocked.
-    state = mutex->AtomicStatePtr();
+    if (timeout) {
+      rv = this_waiter.WaitFor(*timeout);
+      // Reload the state pointer after wake up in case of shared GC while
+      // blocked.
+      state = mutex->AtomicStatePtr();
+      if (!rv) {
+        // If timed out, remove ourself from the waiter list, which is usually
+        // done by the thread performing the notifying.
+        WaiterQueueNode::DequeueExplicit<JSAtomicsMutex>(
+            requester, state, [&](WaiterQueueNode** waiter_head) {
+              return WaiterQueueNode::DequeueMatching(
+                  waiter_head,
+                  [&](WaiterQueueNode* node) { return node == &this_waiter; });
+            });
+        return false;
+      }
+    } else {
+      this_waiter.Wait();
+      // Reload the state pointer after wake up in case of shared GC while
+      // blocked.
+      state = mutex->AtomicStatePtr();
+    }
 
     // After wake up we try to acquire the lock again by spinning, as the
     // contention at the point of going to sleep should not be correlated with
@@ -413,28 +523,39 @@ void JSAtomicsMutex::UnlockSlowPath(Isolate* requester,
   DCHECK_EQ(ThreadId::Invalid().ToInteger(),
             AtomicOwnerThreadIdPtr()->load(std::memory_order_relaxed));
 
-  // To wake a sleeping thread, first acquire the queue lock, which is itself
-  // a spinlock.
+  WaiterQueueNode* old_head;
+  {
+    // To wake a sleeping thread, first acquire the queue lock, which is itself
+    // a spinlock.
+    auto waiter_queue_guard =
+        GetWaiterQueueGuard(state, kQueueMask | kIsLockedBit);
+
+    // Get the waiter queue head, which is guaranteed to be non-null because the
+    // unlock fast path uses a strong CAS which does not allow spurious
+    // failure. This is unlike the lock fast path, which uses a weak CAS.
+    WaiterQueueNode* waiter_head =
+        WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsMutex>(
+            requester, waiter_queue_guard.state());
+    old_head = WaiterQueueNode::Dequeue(&waiter_head);
+
+    // Release both the lock and the queue lock and also install the new waiter
+    // queue head by creating a new state.
+    StateT new_state =
+        WaiterQueueNode::EncodeHead<JSAtomicsMutex>(requester, waiter_head);
+    waiter_queue_guard.SetNewState(new_state);
+  }
+
+  old_head->Notify();
+}
+
+// static
+WaiterQueueGuard<JSAtomicsCondition> JSAtomicsCondition::GetWaiterQueueGuard(
+    std::atomic<StateT>* state, StateT mask) {
   StateT current_state = state->load(std::memory_order_relaxed);
   while (!TryLockWaiterQueueExplicit(state, current_state)) {
     YIELD_PROCESSOR;
   }
-
-  // Get the waiter queue head, which is guaranteed to be non-null because the
-  // unlock fast path uses a strong CAS which does not allow spurious
-  // failure. This is unlike the lock fast path, which uses a weak CAS.
-  WaiterQueueNode* waiter_head =
-      WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsMutex>(requester,
-                                                               current_state);
-  WaiterQueueNode* old_head = WaiterQueueNode::Dequeue(&waiter_head);
-
-  // Release both the lock and the queue lock and also install the new waiter
-  // queue head by creating a new state.
-  StateT new_state =
-      WaiterQueueNode::EncodeHead<JSAtomicsMutex>(requester, waiter_head);
-  state->store(new_state, std::memory_order_release);
-
-  old_head->Notify();
+  return WaiterQueueGuard<JSAtomicsCondition>(state, current_state, mask);
 }
 
 // static
@@ -464,24 +585,20 @@ bool JSAtomicsCondition::WaitFor(Isolate* requester,
     std::atomic<StateT>* state = cv->AtomicStatePtr();
 
     // Try to acquire the queue lock, which is itself a spinlock.
-    StateT current_state = state->load(std::memory_order_relaxed);
-    while (!TryLockWaiterQueueExplicit(state, current_state)) {
-      YIELD_PROCESSOR;
-    }
+    auto waiter_queue_guard = GetWaiterQueueGuard(state, kQueueMask);
 
     // With the queue lock held, enqueue the requester onto the waiter queue.
     this_waiter.should_wait = true;
     WaiterQueueNode* waiter_head =
         WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsCondition>(
-            requester, current_state);
+            requester, waiter_queue_guard.state());
     WaiterQueueNode::Enqueue(&waiter_head, &this_waiter);
 
     // Release the queue lock and install the new waiter queue head by creating
     // a new state.
-    DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
     StateT new_state =
         WaiterQueueNode::EncodeHead<JSAtomicsCondition>(requester, waiter_head);
-    state->store(new_state, std::memory_order_release);
+    waiter_queue_guard.SetNewState(new_state);
   }
 
   // Release the mutex and wait for another thread to wake us up, reacquiring
@@ -494,55 +611,19 @@ bool JSAtomicsCondition::WaitFor(Isolate* requester,
       // If timed out, remove ourself from the waiter list, which is usually
       // done by the thread performing the notifying.
       std::atomic<StateT>* state = cv->AtomicStatePtr();
-      DequeueExplicit(requester, state, [&](WaiterQueueNode** waiter_head) {
-        return WaiterQueueNode::DequeueMatching(
-            waiter_head,
-            [&](WaiterQueueNode* node) { return node == &this_waiter; });
-      });
+      WaiterQueueNode::DequeueExplicit<JSAtomicsCondition>(
+          requester, state, [&](WaiterQueueNode** waiter_head) {
+            return WaiterQueueNode::DequeueMatching(
+                waiter_head,
+                [&](WaiterQueueNode* node) { return node == &this_waiter; });
+          });
     }
   } else {
     this_waiter.Wait();
     rv = true;
   }
-  JSAtomicsMutex::Lock(requester, mutex);
+  JSAtomicsMutex::Lock(requester, mutex, base::nullopt);
   return rv;
-}
-
-// static
-WaiterQueueNode* JSAtomicsCondition::DequeueExplicit(
-    Isolate* requester, std::atomic<StateT>* state,
-    const DequeueAction& action_under_lock) {
-  // First acquire the queue lock, which is itself a spinlock.
-  StateT current_state = state->load(std::memory_order_relaxed);
-  // There are no waiters.
-  if (current_state == kEmptyState) return nullptr;
-  while (!TryLockWaiterQueueExplicit(state, current_state)) {
-    YIELD_PROCESSOR;
-  }
-
-  // Get the waiter queue head.
-  WaiterQueueNode* waiter_head =
-      WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsCondition>(
-          requester, current_state);
-
-  // There's no waiter to wake up, release the queue lock by setting it to the
-  // empty state.
-  if (waiter_head == nullptr) {
-    DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
-    state->store(kEmptyState, std::memory_order_release);
-    return nullptr;
-  }
-
-  WaiterQueueNode* old_head = action_under_lock(&waiter_head);
-
-  // Release the queue lock and install the new waiter queue head by creating a
-  // new state.
-  DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
-  StateT new_state =
-      WaiterQueueNode::EncodeHead<JSAtomicsCondition>(requester, waiter_head);
-  state->store(new_state, std::memory_order_release);
-
-  return old_head;
 }
 
 uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
@@ -550,17 +631,18 @@ uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
 
   // Dequeue count waiters.
   WaiterQueueNode* old_head =
-      DequeueExplicit(requester, state, [=](WaiterQueueNode** waiter_head) {
-        if (count == 1) {
-          return WaiterQueueNode::Dequeue(waiter_head);
-        }
-        if (count == kAllWaiters) {
-          WaiterQueueNode* rv = *waiter_head;
-          *waiter_head = nullptr;
-          return rv;
-        }
-        return WaiterQueueNode::Split(waiter_head, count);
-      });
+      WaiterQueueNode::DequeueExplicit<JSAtomicsCondition>(
+          requester, state, [=](WaiterQueueNode** waiter_head) {
+            if (count == 1) {
+              return WaiterQueueNode::Dequeue(waiter_head);
+            }
+            if (count == kAllWaiters) {
+              WaiterQueueNode* rv = *waiter_head;
+              *waiter_head = nullptr;
+              return rv;
+            }
+            return WaiterQueueNode::Split(waiter_head, count);
+          });
 
   // No waiters.
   if (old_head == nullptr) return 0;
@@ -576,30 +658,26 @@ uint32_t JSAtomicsCondition::Notify(Isolate* requester, uint32_t count) {
 Tagged<Object> JSAtomicsCondition::NumWaitersForTesting(Isolate* isolate) {
   DisallowGarbageCollection no_gc;
   std::atomic<StateT>* state = AtomicStatePtr();
-  StateT current_state = state->load(std::memory_order_relaxed);
-
   // There are no waiters.
-  if (current_state == kEmptyState) return Smi::FromInt(0);
+  if (state->load(std::memory_order_relaxed) == kEmptyState)
+    return Smi::FromInt(0);
 
   int num_waiters;
   {
     // Take the queue lock.
-    while (!TryLockWaiterQueueExplicit(state, current_state)) {
-      YIELD_PROCESSOR;
-    }
+    auto waiter_queue_guard = GetWaiterQueueGuard(state, kQueueMask);
 
     // Get the waiter queue head.
     WaiterQueueNode* waiter_head =
         WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsCondition>(
-            isolate, current_state);
+            isolate, waiter_queue_guard.state());
     num_waiters = WaiterQueueNode::LengthFromHead(waiter_head);
 
     // Release the queue lock and reinstall the same queue head by creating a
     // new state.
-    DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
     StateT new_state =
         WaiterQueueNode::EncodeHead<JSAtomicsCondition>(isolate, waiter_head);
-    state->store(new_state, std::memory_order_release);
+    waiter_queue_guard.SetNewState(new_state);
   }
 
   return Smi::FromInt(num_waiters);
