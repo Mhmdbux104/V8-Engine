@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43dcb5b_abcb898f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-07T07:28:11Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "666ae68c0002be7a244782d25eb35cd45fe6e30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d53e20d_48877eb1",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-07T07:28:11Z",
+      "side": 1,
+      "message": "Basically the same as this one. Once it\u0027s confirmed that it works and once we have the bots, I\u0027ll switch the existing ones.",
+      "range": {
+        "startLine": 108,
+        "startChar": 24,
+        "endLine": 108,
+        "endChar": 39
+      },
+      "revId": "666ae68c0002be7a244782d25eb35cd45fe6e30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
