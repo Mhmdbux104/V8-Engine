@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c180a4_34fcdd75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468617
+      },
+      "writtenOn": "2023-11-07T16:06:17Z",
+      "side": 1,
+      "message": "Not yet ready for review, but I thought this can be a good forum for code related questions.. 😊",
+      "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753145ff_4ab39ec7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1468617
+      },
+      "writtenOn": "2023-11-07T16:06:17Z",
+      "side": 1,
+      "message": "Should I reinterpret the HeapObject here as an Address? What\u0027s the right path?",
+      "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
