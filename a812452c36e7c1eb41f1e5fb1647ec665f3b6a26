@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74961de8_8837d6d2",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-07T10:53:03Z",
+      "side": 1,
+      "message": "Resolving. I can provide a followup-CL for further work if desired.",
+      "parentUuid": "7baa08cc_e57fab84",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 1
+      },
+      "revId": "a812452c36e7c1eb41f1e5fb1647ec665f3b6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b5e23b3_97c23d40",
