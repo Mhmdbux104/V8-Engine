@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48fb5ebf_8cd2b812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-07T14:37:06Z",
+      "side": 1,
+      "message": "Thanks to all of you for the super quick turnaround 😊",
+      "revId": "10015a49f3e5342e70cf13f4306411b937ebf3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
