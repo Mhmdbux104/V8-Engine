@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70ee921_6b0f5e06",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "`Tagged\u003cObject\u003e ...  \u003d Smi::zero();`, let\u0027s treat it as uninitialized when it contains Smi::zero().",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 12
+      },
+      "revId": "32ed8220fc5effca61904e224191d118322863a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

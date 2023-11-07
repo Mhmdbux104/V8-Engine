@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09689b0_04716a69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "Bug: chromium:1351643",
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbbe28f_a29d7db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "almost there",
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1eb8f9_c14e2bc0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9840,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "Just `this`.",
+      "range": {
+        "startLine": 9840,
+        "startChar": 25,
+        "endLine": 9840,
+        "endChar": 66
+      },
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76f4f12_7158c9da",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9842,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "Can `data` be a Smi? If not then we should probably `Utils::ApiCheck` this case or just remove the cast to HeapObject.",
+      "range": {
+        "startLine": 9842,
+        "startChar": 7,
+        "endLine": 9842,
+        "endChar": 26
+      },
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f03265a_91ae9e61",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "Please remove this - `LoadFullTagged` already returns TNode\u003cObject\u003e.",
+      "range": {
+        "startLine": 3220,
+        "startChar": 9,
+        "endLine": 3220,
+        "endChar": 35
+      },
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219751ab_66f3c300",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "`Tagged\u003cObject\u003e`",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 12
+      },
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b13e78_69a702ee",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 158,
+        "startChar": 48,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56182c93_18838ef7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "Just `continuation_preserved_embedder_data_address()`.",
+      "range": {
+        "startLine": 589,
+        "startChar": 21,
+        "endLine": 590,
+        "endChar": 67
+      },
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da74a9b_41ece9ec",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-07T17:41:33Z",
+      "side": 1,
+      "message": "Please remove added space.",
+      "range": {
+        "startLine": 592,
+        "startChar": 5,
+        "endLine": 592,
+        "endChar": 6
+      },
+      "revId": "942b837cd774db4b04c2774d391480e1771950c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
