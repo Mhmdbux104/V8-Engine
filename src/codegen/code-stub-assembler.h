@@ -3844,6 +3844,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void TrapAllocationMemento(TNode<JSObject> object, Label* memento_found);
 
   TNode<IntPtrT> PageFromAddress(TNode<IntPtrT> address);
+  TNode<IntPtrT> PageFlagsFromAddress(TNode<IntPtrT> address);
 
   // Store a weak in-place reference into the FeedbackVector.
   TNode<MaybeObject> StoreWeakReferenceInFeedbackVector(

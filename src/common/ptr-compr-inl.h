@@ -26,6 +26,17 @@ PtrComprCageBase::PtrComprCageBase(const LocalIsolate* isolate)
 constexpr Address kPtrComprCageBaseMask = ~(kPtrComprCageBaseAlignment - 1);
 
 // static
+std::pair<Address, size_t> PtrComprAuxData(Address on_heap_addr) {
+  if (V8HeapCompressionScheme::Contains(on_heap_addr)) {
+    return {V8HeapCompressionScheme::aux(),
+            on_heap_addr - V8HeapCompressionScheme::base()};
+  }
+  CHECK(ExternalCodeCompressionScheme::Contains(on_heap_addr));
+  return {ExternalCodeCompressionScheme::aux(),
+          on_heap_addr - ExternalCodeCompressionScheme::base()};
+}
+
+// static
 Address V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
     Address on_heap_addr) {
   return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
@@ -42,12 +53,16 @@ Address V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
 }
 
 // static
-void V8HeapCompressionScheme::InitBase(Address base) {
+void V8HeapCompressionScheme::Init(Address base, size_t size, Address aux) {
   CHECK_EQ(base, GetPtrComprCageBaseAddress(base));
 #if defined(USING_V8_SHARED) && defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE)
   set_base_non_inlined(base);
+  set_aux_non_inlined(aux);
+  CHECK(false);
 #else
   base_ = base;
+  aux_ = aux;
+  size_ = size;
 #endif
 }
 
@@ -64,6 +79,21 @@ V8_CONST Address V8HeapCompressionScheme::base() {
   V8_ASSUME((base & kPtrComprCageBaseMask) == base);
   return reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
       reinterpret_cast<void*>(base), kPtrComprCageBaseAlignment));
+}
+
+// static
+V8_CONST Address V8HeapCompressionScheme::aux() {
+#if defined(USING_V8_SHARED) && defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE)
+  Address aux = aux_non_inlined();
+#else
+  Address aux = aux_;
+#endif
+  return aux;
+}
+
+// static
+bool V8HeapCompressionScheme::Contains(Address on_heap_addr) {
+  return Internals::GetPtrComprCageBaseFromOnHeapAddress(on_heap_addr) == base_;
 }
 
 // static
@@ -146,12 +176,20 @@ Address ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(
 }
 
 // static
-void ExternalCodeCompressionScheme::InitBase(Address base) {
-  CHECK_EQ(base, PrepareCageBaseAddress(base));
+void ExternalCodeCompressionScheme::Init(Address unaligned_base, size_t size,
+                                         Address aux) {
+  Address base = PrepareCageBaseAddress(unaligned_base);
 #if defined(USING_V8_SHARED) && defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE)
   set_base_non_inlined(base);
+  set_aux_non_inlined(base);
+  CHECK(false);
 #else
   base_ = base;
+  real_base_ = unaligned_base;
+  Address base_diff = real_base_ - base_;
+  aux -= base_diff >> (kPageSizeBits - BasicMemoryChunk::kHeaderPageSizeBits);
+  aux_ = aux;
+  size_ = size;
 #endif
 }
 
@@ -168,6 +206,21 @@ V8_CONST Address ExternalCodeCompressionScheme::base() {
   V8_ASSUME((base & kPtrComprCageBaseMask) == base);
   return reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
       reinterpret_cast<void*>(base), kPtrComprCageBaseAlignment));
+}
+
+// static
+V8_CONST Address ExternalCodeCompressionScheme::aux() {
+#if defined(USING_V8_SHARED) && defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE)
+  Address aux = aux_non_inlined();
+#else
+  Address aux = aux_;
+#endif
+  return aux;
+}
+
+// static
+bool ExternalCodeCompressionScheme::Contains(Address on_heap_addr) {
+  return Internals::GetPtrComprCageBaseFromOnHeapAddress(on_heap_addr) == base_;
 }
 
 // static

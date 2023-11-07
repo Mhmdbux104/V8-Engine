@@ -26,10 +26,7 @@ class LargePage : public MemoryChunk {
     return cast(MemoryChunk::cast(chunk));
   }
 
-  static LargePage* FromHeapObject(Tagged<HeapObject> o) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return cast(MemoryChunk::FromHeapObject(o));
-  }
+  static inline LargePage* FromHeapObject(Tagged<HeapObject> o);
 
   LargePage(Heap* heap, BaseSpace* space, size_t chunk_size, Address area_start,
             Address area_end, VirtualMemory reservation,

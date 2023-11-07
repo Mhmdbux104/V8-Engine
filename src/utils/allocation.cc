@@ -16,6 +16,7 @@
 #include "src/base/sanitizer/lsan-virtual-address-space.h"
 #include "src/base/virtual-address-space.h"
 #include "src/flags/flags.h"
+#include "src/heap/basic-memory-chunk.h"
 #include "src/init/v8.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
@@ -314,10 +315,13 @@ VirtualMemoryCage& VirtualMemoryCage::operator=(VirtualMemoryCage&& other)
     V8_NOEXCEPT {
   base_ = other.base_;
   size_ = other.size_;
+  aux_data_ = other.aux_data_;
   page_allocator_ = std::move(other.page_allocator_);
   reservation_ = std::move(other.reservation_);
+  aux_reservation_ = std::move(other.aux_reservation_);
   other.base_ = kNullAddress;
   other.size_ = 0;
+  other.aux_data_ = kNullAddress;
   return *this;
 }
 
@@ -329,6 +333,14 @@ bool VirtualMemoryCage::InitReservation(
   CHECK(IsAligned(params.reservation_size, allocate_page_size));
   CHECK(params.base_alignment == ReservationParams::kAnyBaseAlignment ||
         IsAligned(params.base_alignment, allocate_page_size));
+
+  CHECK(params.reservation_size % BasicMemoryChunk::kAlignment == 0);
+  VirtualMemory aux_reservation(
+      params.page_allocator,
+      BasicMemoryChunk::kHeaderPageSize *
+          (params.reservation_size / BasicMemoryChunk::kAlignment),
+      nullptr);
+  if (!aux_reservation.IsReserved()) return false;
 
   if (!existing_reservation.is_empty()) {
     CHECK_EQ(existing_reservation.size(), params.reservation_size);
@@ -356,6 +368,9 @@ bool VirtualMemoryCage::InitReservation(
   CHECK_NE(base_, kNullAddress);
   CHECK(IsAligned(base_, params.base_alignment));
 
+  aux_reservation_ = std::move(aux_reservation);
+  aux_data_ = aux_reservation_.address();
+
   const Address allocatable_base = RoundUp(base_, params.page_size);
   const size_t allocatable_size = RoundDown(
       params.reservation_size - (allocatable_base - base_), params.page_size);
@@ -382,8 +397,12 @@ void VirtualMemoryCage::Free() {
   if (IsReserved()) {
     base_ = kNullAddress;
     size_ = 0;
+    aux_data_ = kNullAddress;
     page_allocator_.reset();
     reservation_.Free();
+  }
+  if (aux_reservation_.IsReserved()) {
+    aux_reservation_.Free();
   }
 }
 

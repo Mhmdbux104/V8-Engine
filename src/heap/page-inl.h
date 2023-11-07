@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_PAGE_INL_H_
 #define V8_HEAP_PAGE_INL_H_
 
+#include "src/heap/basic-memory-chunk-inl.h"
 #include "src/heap/page.h"
 #include "src/heap/paged-spaces.h"
 #include "src/heap/spaces.h"
@@ -35,6 +36,29 @@ void Page::ClearEvacuationCandidate() {
   }
   ClearFlag(EVACUATION_CANDIDATE);
   InitializeFreeListCategories();
+}
+
+// static
+Page* Page::FromAddress(Address addr) {
+  DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
+  return reinterpret_cast<Page*>(
+      BasicMemoryChunk::HeaderAddress(addr & ~kPageAlignmentMask2));
+}
+
+// static
+Page* Page::FromHeapObject(Tagged<HeapObject> o) {
+  return FromAddress(o.ptr());
+}
+
+// static
+Page* Page::FromAllocationAreaAddress(Address address) {
+  DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
+  return Page::FromAddress(address - kTaggedSize);
+}
+
+// static
+bool Page::OnSamePage(Address address1, Address address2) {
+  return Page::FromAddress(address1) == Page::FromAddress(address2);
 }
 
 }  // namespace internal

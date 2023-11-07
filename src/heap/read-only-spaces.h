@@ -56,8 +56,9 @@ class ReadOnlyPage : public BasicMemoryChunk {
   // Returns the start area of the page without using area_start() which cannot
   // return the correct result when the page is remapped multiple times.
   Address GetAreaStart() const {
-    return address() +
-           MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(RO_SPACE);
+    return area_start_;
+    // return address() +
+    //        MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(RO_SPACE);
   }
 
  private:

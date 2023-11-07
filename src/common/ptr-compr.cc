@@ -16,6 +16,9 @@ namespace v8::internal {
 
 THREAD_LOCAL_IF_MULTICAGE uintptr_t V8HeapCompressionScheme::base_ =
     kNullAddress;
+THREAD_LOCAL_IF_MULTICAGE uintptr_t V8HeapCompressionScheme::aux_ =
+    kNullAddress;
+THREAD_LOCAL_IF_MULTICAGE size_t V8HeapCompressionScheme::size_ = 0;
 
 // static
 Address V8HeapCompressionScheme::base_non_inlined() { return base_; }
@@ -25,10 +28,21 @@ void V8HeapCompressionScheme::set_base_non_inlined(Address base) {
   base_ = base;
 }
 
+// static
+Address V8HeapCompressionScheme::aux_non_inlined() { return aux_; }
+
+// static
+void V8HeapCompressionScheme::set_aux_non_inlined(Address aux) { aux_ = aux; }
+
 #ifdef V8_EXTERNAL_CODE_SPACE
 
 THREAD_LOCAL_IF_MULTICAGE uintptr_t ExternalCodeCompressionScheme::base_ =
     kNullAddress;
+THREAD_LOCAL_IF_MULTICAGE uintptr_t ExternalCodeCompressionScheme::aux_ =
+    kNullAddress;
+THREAD_LOCAL_IF_MULTICAGE uintptr_t ExternalCodeCompressionScheme::real_base_ =
+    kNullAddress;
+THREAD_LOCAL_IF_MULTICAGE size_t ExternalCodeCompressionScheme::size_ = 0;
 
 // static
 Address ExternalCodeCompressionScheme::base_non_inlined() { return base_; }
@@ -37,6 +51,15 @@ Address ExternalCodeCompressionScheme::base_non_inlined() { return base_; }
 void ExternalCodeCompressionScheme::set_base_non_inlined(Address base) {
   base_ = base;
 }
+
+// static
+Address ExternalCodeCompressionScheme::aux_non_inlined() { return aux_; }
+
+// static
+void ExternalCodeCompressionScheme::set_aux_non_inlined(Address aux) {
+  aux_ = aux;
+}
+
 #endif  // V8_EXTERNAL_CODE_SPACE
 
 #undef THREAD_LOCAL_IF_MULTICAGE

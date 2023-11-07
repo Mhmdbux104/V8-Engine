@@ -451,7 +451,7 @@ void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
           // Use the value as the scratch register if possible, since
           // CheckPageFlag emits slightly better code when value == scratch.
           MaglevAssembler::ScratchRegisterScope temp(masm);
-          Register scratch = temp.GetDefaultScratchRegister();
+          Register scratch = temp.Acquire();
           if (value != object && !register_snapshot.live_registers.has(value)) {
             scratch = value;
           }
@@ -505,7 +505,7 @@ void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
   }
 
   MaglevAssembler::ScratchRegisterScope temp(this);
-  Register scratch = temp.GetDefaultScratchRegister();
+  Register scratch = temp.Acquire();
   CheckPageFlag(object, scratch,
                 MemoryChunk::kPointersFromHereAreInterestingMask, kNotEqual,
                 deferred_write_barrier);

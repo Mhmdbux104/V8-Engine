@@ -127,10 +127,10 @@ class BasicMemoryChunk {
 
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
-  static constexpr intptr_t kAlignmentMask = kAlignment - 1;
+  static constexpr intptr_t kAlignmentMask2 = kAlignment - 1;
 
   static constexpr intptr_t kSizeOffset = MemoryChunkLayout::kSizeOffset;
-  static constexpr intptr_t kFlagsOffset = MemoryChunkLayout::kFlagsOffset;
+  // static constexpr intptr_t kFlagsOffset = MemoryChunkLayout::kFlagsOffset;
   static constexpr intptr_t kHeapOffset = MemoryChunkLayout::kHeapOffset;
   static constexpr intptr_t kAreaStartOffset =
       MemoryChunkLayout::kAreaStartOffset;
@@ -140,41 +140,33 @@ class BasicMemoryChunk {
   static constexpr size_t kHeaderSize =
       MemoryChunkLayout::kBasicMemoryChunkHeaderSize;
 
-  static constexpr Address BaseAddress(Address a) {
-    return a & ~kAlignmentMask;
-  }
+  static constexpr size_t kHeaderPageSizeBits = 14;
+  static constexpr size_t kHeaderPageSize = 1ul << kHeaderPageSizeBits;
+
+  static inline Address HeaderAddress(Address chunk);
+  // static Address HeaderAddress(Address chunk, size_t page_size) {
+  //   auto aux_data = PtrComprAuxData(chunk);
+  //   DCHECK_EQ(aux_data.second & BasicMemoryChunk::kAlignmentMask, 0);
+  //   size_t aux_index = aux_data.second / BasicMemoryChunk::kAlignment;
+  //   return aux_data.first + page_size * aux_index;
+  // }
+
+  static inline Address BaseAddress(Address a);
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
-  static BasicMemoryChunk* FromAddress(Address a) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(a));
-  }
+  static inline BasicMemoryChunk* FromAddress(Address a);
 
   // Only works if the object is in the first kPageSize of the MemoryChunk.
-  static BasicMemoryChunk* FromHeapObject(Tagged<HeapObject> o) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(o.ptr()));
-  }
+  static inline BasicMemoryChunk* FromHeapObject(Tagged<HeapObject> o);
 
-  static inline void UpdateHighWaterMark(Address mark) {
-    if (mark == kNullAddress) return;
-    // Need to subtract one from the mark because when a chunk is full the
-    // top points to the next address after the chunk, which effectively belongs
-    // to another chunk. See the comment to Page::FromAllocationAreaAddress.
-    BasicMemoryChunk* chunk = BasicMemoryChunk::FromAddress(mark - 1);
-    intptr_t new_mark = static_cast<intptr_t>(mark - chunk->address());
-    intptr_t old_mark = chunk->high_water_mark_.load(std::memory_order_relaxed);
-    while ((new_mark > old_mark) &&
-           !chunk->high_water_mark_.compare_exchange_weak(
-               old_mark, new_mark, std::memory_order_acq_rel)) {
-    }
-  }
+  static inline void UpdateHighWaterMark(Address mark);
 
   BasicMemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
                    Address area_start, Address area_end,
                    VirtualMemory reservation);
 
-  Address address() const { return reinterpret_cast<Address>(this); }
+  Address address() const { return RoundDown(area_start_, 1 << kPageSizeBits); }
+  Address real_address() const { return reinterpret_cast<Address>(this); }
 
   // Returns the offset of a given address to this page.
   inline size_t Offset(Address a) const {
@@ -203,17 +195,19 @@ class BasicMemoryChunk {
   void set_owner(BaseSpace* space) { owner_ = space; }
 
   // Return all current flags.
-  MainThreadFlags GetFlags() const { return main_thread_flags_; }
-  void SetFlag(Flag flag) { main_thread_flags_ |= flag; }
-  bool IsFlagSet(Flag flag) const { return main_thread_flags_ & flag; }
+  MainThreadFlags GetFlags() const { return *FlagsAddress(); }
+  void SetFlag(Flag flag) { *FlagsAddress() |= flag; }
+  bool IsFlagSet(Flag flag) const { return *FlagsAddress() & flag; }
   void ClearFlag(Flag flag) {
-    main_thread_flags_ = main_thread_flags_.without(flag);
+    MainThreadFlags* flags = FlagsAddress();
+    *flags = flags->without(flag);
   }
   // Set or clear multiple flags at a time. `mask` indicates which flags are
   // should be replaced with new `flags`.
-  void ClearFlags(MainThreadFlags flags) { main_thread_flags_ &= ~flags; }
+  void ClearFlags(MainThreadFlags flags) { *FlagsAddress() &= ~flags; }
   void SetFlags(MainThreadFlags flags, MainThreadFlags mask = kAllFlagsMask) {
-    main_thread_flags_ = (main_thread_flags_ & ~mask) | (flags & mask);
+    MainThreadFlags* flags_addr = FlagsAddress();
+    *flags_addr = (*flags_addr & ~mask) | (flags & mask);
   }
 
   bool InReadOnlySpace() const {
@@ -322,7 +316,7 @@ class BasicMemoryChunk {
 
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
-  MainThreadFlags main_thread_flags_{NO_FLAGS};
+  // MainThreadFlags main_thread_flags_{NO_FLAGS};
 
   // TODO(v8:7464): Find a way to remove this.
   // This goes against the spirit for the BasicMemoryChunk, but until C++14/17
@@ -349,6 +343,11 @@ class BasicMemoryChunk {
 
   // If the chunk needs to remember its memory reservation, it is stored here.
   VirtualMemory reservation_;
+
+  MainThreadFlags* FlagsAddress() const {
+    return reinterpret_cast<MainThreadFlags*>(area_start_ &
+                                              ~kPageAlignmentMask2);
+  }
 
   friend class BasicMemoryChunkValidator;
   friend class ConcurrentMarkingState;

@@ -461,9 +461,8 @@ void InitProcessWideCodeRange(v8::PageAllocator* page_allocator,
   process_wide_code_range_ = code_range;
 #ifdef V8_EXTERNAL_CODE_SPACE
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
-  ExternalCodeCompressionScheme::InitBase(
-      ExternalCodeCompressionScheme::PrepareCageBaseAddress(
-          code_range->base()));
+  ExternalCodeCompressionScheme::Init(code_range->base(), code_range->size(),
+                                      code_range->aux_data());
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 #endif  // V8_EXTERNAL_CODE_SPACE
 }

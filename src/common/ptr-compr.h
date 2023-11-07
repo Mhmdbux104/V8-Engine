@@ -10,6 +10,9 @@
 
 namespace v8::internal {
 
+V8_INLINE static std::pair<Address, size_t> PtrComprAuxData(
+    Address on_heap_addr);
+
 // This is just a collection of compression scheme related functions. Having
 // such a class allows plugging different decompression scheme in certain
 // places by introducing another CompressionScheme class with a customized
@@ -49,19 +52,29 @@ class V8HeapCompressionScheme {
       ProcessPointerCallback callback);
 
   // Process-wide cage base value used for decompression.
-  V8_INLINE static void InitBase(Address base);
+  V8_INLINE static void Init(Address base, size_t size, Address aux);
   V8_INLINE static Address base();
+  V8_INLINE static Address aux();
+
+  V8_INLINE static bool Contains(Address on_heap_addr);
 
  private:
   // These non-inlined accessors to base_ field are used in component builds
   // where cross-component access to thread local variables is not allowed.
   static V8_EXPORT_PRIVATE Address base_non_inlined();
   static V8_EXPORT_PRIVATE void set_base_non_inlined(Address base);
+  static V8_EXPORT_PRIVATE Address aux_non_inlined();
+  static V8_EXPORT_PRIVATE void set_aux_non_inlined(Address base);
 
+ public:
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   static V8_EXPORT_PRIVATE uintptr_t base_ V8_CONSTINIT;
+  static V8_EXPORT_PRIVATE size_t size_ V8_CONSTINIT;
+  static V8_EXPORT_PRIVATE uintptr_t aux_ V8_CONSTINIT;
+
 #else
   static thread_local uintptr_t base_ V8_CONSTINIT;
+  static thread_local uintptr_t aux_ V8_CONSTINIT;
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 };
 
@@ -100,19 +113,29 @@ class ExternalCodeCompressionScheme {
                                             Tagged_t raw_value);
 
   // Process-wide cage base value used for decompression.
-  V8_INLINE static void InitBase(Address base);
+  V8_INLINE static void Init(Address base, size_t size, Address aux);
   V8_INLINE static Address base();
+  V8_INLINE static Address aux();
+
+  V8_INLINE static bool Contains(Address on_heap_addr);
 
  private:
   // These non-inlined accessors to base_ field are used in component builds
   // where cross-component access to thread local variables is not allowed.
   static Address base_non_inlined();
   static void set_base_non_inlined(Address base);
+  static Address aux_non_inlined();
+  static void set_aux_non_inlined(Address aux);
 
+ public:
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   static V8_EXPORT_PRIVATE uintptr_t base_ V8_CONSTINIT;
+  static V8_EXPORT_PRIVATE uintptr_t real_base_ V8_CONSTINIT;
+  static V8_EXPORT_PRIVATE uintptr_t aux_ V8_CONSTINIT;
+  static V8_EXPORT_PRIVATE size_t size_ V8_CONSTINIT;
 #else
   static thread_local uintptr_t base_ V8_CONSTINIT;
+  static thread_local uintptr_t aux_ V8_CONSTINIT;
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 };
 

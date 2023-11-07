@@ -55,14 +55,10 @@ class MemoryChunk : public BasicMemoryChunk {
               Executability executable, PageSize page_size);
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
-  static MemoryChunk* FromAddress(Address a) {
-    return cast(BasicMemoryChunk::FromAddress(a));
-  }
+  static inline MemoryChunk* FromAddress(Address a);
 
   // Only works if the object is in the first kPageSize of the MemoryChunk.
-  static MemoryChunk* FromHeapObject(Tagged<HeapObject> o) {
-    return cast(BasicMemoryChunk::FromHeapObject(o));
-  }
+  static inline MemoryChunk* FromHeapObject(Tagged<HeapObject> o);
 
   static MemoryChunk* cast(BasicMemoryChunk* chunk) {
     SLOW_DCHECK(!chunk || !chunk->InReadOnlySpace());

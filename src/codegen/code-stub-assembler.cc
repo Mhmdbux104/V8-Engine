@@ -4901,9 +4901,7 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
 #ifndef V8_ENABLE_SINGLE_GENERATION
 #ifdef DEBUG
     TNode<IntPtrT> object_word = BitcastTaggedToWord(to_elements);
-    TNode<IntPtrT> object_page = PageFromAddress(object_word);
-    TNode<IntPtrT> page_flags =
-        Load<IntPtrT>(object_page, IntPtrConstant(Page::kFlagsOffset));
+    TNode<IntPtrT> page_flags = PageFlagsFromAddress(object_word);
     CSA_DCHECK(
         this,
         WordNotEqual(
@@ -5302,9 +5300,7 @@ void CodeStubAssembler::JumpIfPointersFromHereAreInteresting(
     TNode<Object> object, Label* interesting) {
   Label finished(this);
   TNode<IntPtrT> object_word = BitcastTaggedToWord(object);
-  TNode<IntPtrT> object_page = PageFromAddress(object_word);
-  TNode<IntPtrT> page_flags = UncheckedCast<IntPtrT>(Load(
-      MachineType::IntPtr(), object_page, IntPtrConstant(Page::kFlagsOffset)));
+  TNode<IntPtrT> page_flags = PageFlagsFromAddress(object_word);
   Branch(
       WordEqual(WordAnd(page_flags,
                         IntPtrConstant(
@@ -7686,10 +7682,7 @@ TNode<BoolT> CodeStubAssembler::IsNumberArrayIndex(TNode<Number> number) {
 TNode<IntPtrT> CodeStubAssembler::LoadBasicMemoryChunkFlags(
     TNode<HeapObject> object) {
   TNode<IntPtrT> object_word = BitcastTaggedToWord(object);
-  TNode<IntPtrT> page = PageFromAddress(object_word);
-  return UncheckedCast<IntPtrT>(
-      Load(MachineType::Pointer(), page,
-           IntPtrConstant(BasicMemoryChunk::kFlagsOffset)));
+  return PageFlagsFromAddress(object_word);
 }
 
 template <typename TIndex>
@@ -12636,8 +12629,7 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   // tracking is disabled.
   TNode<IntPtrT> object_page = PageFromAddress(object_word);
   {
-    TNode<IntPtrT> page_flags =
-        Load<IntPtrT>(object_page, IntPtrConstant(Page::kFlagsOffset));
+    TNode<IntPtrT> page_flags = PageFlagsFromAddress(object_word);
     GotoIf(WordEqual(
                WordAnd(page_flags,
                        IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
@@ -12690,9 +12682,51 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   Comment("] TrapAllocationMemento");
 }
 
+// TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
+//   Label l(this);
+//   GotoIf(WordEqual(IntPtrConstant(1), IntPtrConstant(2)), &l);
+//   BIND(&l);
+//   return IntPtrConstant(0x1234);
+// }
+
 TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
   DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-  return WordAnd(address, IntPtrConstant(~kPageAlignmentMask));
+
+  TNode<IntPtrT> cage_base =
+      WordAnd(address, IntPtrConstant(kPtrComprCageBaseMask));
+  TVARIABLE(ExternalReference, page_array_address,
+            ExternalConstant(ExternalReference::compression_cage_aux()));
+  TNode<IntPtrT> compression_cage_base = Load<IntPtrT>(
+      ExternalConstant(ExternalReference::compression_cage_base()));
+
+  Label page_array_loaded(this, {&page_array_address});
+  GotoIf(WordEqual(compression_cage_base, cage_base), &page_array_loaded);
+
+  page_array_address = ExternalConstant(ExternalReference::code_cage_aux());
+  Goto(&page_array_loaded);
+
+  BIND(&page_array_loaded);
+
+  TNode<IntPtrT> page_array = Load<IntPtrT>(page_array_address.value());
+  TNode<IntPtrT> page_offset = WordAnd(
+      address, IntPtrConstant(~kPageAlignmentMask2 & ~kPtrComprCageBaseMask));
+
+  // TNode<IntPtrT> page_index = WordShr(page_offset, kPageSizeBits);
+  // // 4 pages for the header
+  // TNode<IntPtrT> offset = WordShl(page_index, 14);
+
+  TNode<IntPtrT> offset = WordShr(
+      page_offset, kPageSizeBits - BasicMemoryChunk::kHeaderPageSizeBits);
+
+  return IntPtrAdd(page_array, offset);
+}
+
+TNode<IntPtrT> CodeStubAssembler::PageFlagsFromAddress(TNode<IntPtrT> address) {
+  TNode<IntPtrT> area_start =
+      WordAnd(address, IntPtrConstant(~kPageAlignmentMask2));
+  TNode<IntPtrT> flags = UncheckedCast<IntPtrT>(
+      Load(MachineType::Pointer(), area_start, IntPtrConstant(0)));
+  return flags;
 }
 
 TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(

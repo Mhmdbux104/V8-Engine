@@ -44,7 +44,7 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
   enum Header {
     // BasicMemoryChunk fields:
     FIELD(size_t, Size),
-    FIELD(uintptr_t, Flags),
+    // FIELD(uintptr_t, Flags),
     FIELD(Heap*, Heap),
     FIELD(Address, AreaStart),
     FIELD(Address, AreaEnd),

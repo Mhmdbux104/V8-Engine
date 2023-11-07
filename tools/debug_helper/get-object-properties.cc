@@ -371,8 +371,8 @@ class ReadStringVisitor : public TqObjectVisitor {
       ExternalPointer_t resource_data =
           GetOrFinish(object->GetResourceDataValue(accessor_));
 #ifdef V8_ENABLE_SANDBOX
-      Address memory_chunk =
-          BasicMemoryChunk::BaseAddress(object->GetMapAddress());
+      Address memory_chunk = reinterpret_cast<Address>(
+          BasicMemoryChunk::FromAddress(object->GetMapAddress()));
       Address heap = GetOrFinish(
           ReadValue<Address>(memory_chunk + BasicMemoryChunk::kHeapOffset));
       Isolate* isolate = Isolate::FromHeap(reinterpret_cast<Heap*>(heap));
@@ -658,9 +658,10 @@ std::unique_ptr<ObjectPropertiesResult> GetHeapObjectPropertiesMaybeCompressed(
 #ifdef V8_COMPRESS_POINTERS
   Address base =
       V8HeapCompressionScheme::GetPtrComprCageBaseAddress(any_uncompressed_ptr);
-  if (base != V8HeapCompressionScheme::base()) {
-    V8HeapCompressionScheme::InitBase(base);
-  }
+  CHECK_EQ(base, V8HeapCompressionScheme::base());
+  // if (base != V8HeapCompressionScheme::base()) {
+  //   V8HeapCompressionScheme::InitBase(base);
+  // }
 #endif  // V8_COMPRESS_POINTERS
   FillInUnknownHeapAddresses(&heap_addresses, any_uncompressed_ptr);
   if (any_uncompressed_ptr == 0) {

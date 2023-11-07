@@ -48,6 +48,16 @@ AllocationSpace MemoryChunk::owner_identity() const {
   return owner()->identity();
 }
 
+// static
+MemoryChunk* MemoryChunk::FromAddress(Address a) {
+  return cast(BasicMemoryChunk::FromAddress(a));
+}
+
+// static
+MemoryChunk* MemoryChunk::FromHeapObject(Tagged<HeapObject> o) {
+  return cast(BasicMemoryChunk::FromHeapObject(o));
+}
+
 }  // namespace internal
 }  // namespace v8
 

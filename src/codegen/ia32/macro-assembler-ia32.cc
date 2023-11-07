@@ -2160,6 +2160,8 @@ void MacroAssembler::CheckPageFlag(Register object, Register scratch, int mask,
                                    Label::Distance condition_met_distance) {
   ASM_CODE_COMMENT(this);
   DCHECK(cc == zero || cc == not_zero);
+  DCHECK_NE(object, kScratchRegister);
+  DCHECK_NE(scratch, kScratchRegister);
   if (scratch == object) {
     and_(scratch, Immediate(~kPageAlignmentMask));
   } else {

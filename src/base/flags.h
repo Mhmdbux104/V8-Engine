@@ -93,7 +93,7 @@ class Flags final {
 
   friend size_t hash_value(const Flags& flags) { return flags.mask_; }
 
- private:
+  //  private:
   BitfieldStorageT mask_;
 };
 

@@ -313,6 +313,7 @@ class MemoryAllocator {
   // Used to store all data about MemoryChunk allocation, e.g. in
   // AllocateUninitializedChunk.
   struct MemoryChunkAllocationResult {
+    void* header;
     void* start;
     size_t size;
     size_t area_start;
