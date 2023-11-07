@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbda3c2_00af2a17",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-07T08:32:29Z",
+      "side": 1,
+      "message": "Moved to ci-hp.",
+      "parentUuid": "8b2efa2f_f0dcdf3e",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "1272f29c4474a1432bf8ee5b3740c9f155d49a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66c56fb_33069b71",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-10-31T09:24:45Z",
       "side": 1,
       "message": "Basically never triggered. We do this manually for now.",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "1272f29c4474a1432bf8ee5b3740c9f155d49a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d798fd8_a914bcf2",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-07T08:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66c56fb_33069b71",
       "range": {
         "startLine": 39,
         "startChar": 15,
