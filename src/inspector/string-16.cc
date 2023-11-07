@@ -69,7 +69,7 @@ String16::String16(std::basic_string<UChar>&& impl) : m_impl(impl) {}
 
 // static
 String16 String16::fromInteger(int number) {
-  char arr[50];
+  char arr[v8::internal::kNumberToStringBufferSize];
   v8::base::Vector<char> buffer(arr, arraysize(arr));
   return String16(v8::internal::IntToCString(number, buffer));
 }

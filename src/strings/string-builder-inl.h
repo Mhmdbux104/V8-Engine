@@ -163,9 +163,9 @@ class IncrementalStringBuilder {
   }
 
   V8_INLINE void AppendInt(int i) {
-    char buffer[kIntToCStringBufferSize];
+    char buffer[kNumberToStringBufferSize];
     const char* str =
-        IntToCString(i, base::Vector<char>(buffer, kIntToCStringBufferSize));
+        IntToCString(i, base::Vector<char>(buffer, arraysize(buffer)));
     AppendCString(str);
   }
 
@@ -312,7 +312,6 @@ class IncrementalStringBuilder {
   static const int kInitialPartLength = 32;
   static const int kMaxPartLength = 16 * 1024;
   static const int kPartLengthGrowthFactor = 2;
-  static const int kIntToCStringBufferSize = 100;
 
   Isolate* isolate_;
   String::Encoding encoding_;
