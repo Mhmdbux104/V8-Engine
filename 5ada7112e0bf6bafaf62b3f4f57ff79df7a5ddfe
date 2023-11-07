@@ -50,6 +50,23 @@
       "message": "Simon, please take a look at this.",
       "revId": "5ada7112e0bf6bafaf62b3f4f57ff79df7a5ddfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09641ea4_c108849e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-11-07T12:22:10Z",
+      "side": 1,
+      "message": "src/debug and src/inspector LGTM\n\nI\u0027ll leave it up to V8 API owners wether they wanna expose this API and in which form.",
+      "revId": "5ada7112e0bf6bafaf62b3f4f57ff79df7a5ddfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
