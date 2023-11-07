@@ -40,7 +40,8 @@ MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space,
       allocation_info_(owned_allocation_info_),
       allocator_policy_(space->CreateAllocatorPolicy(this)),
       context_(context),
-      supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
+      supports_extending_lab_(!in_gc() &&
+                              allocator_policy_->SupportsExtendingLAB()) {
   if (in_gc()) {
     DCHECK(!supports_extending_lab_);
   } else {
@@ -412,7 +413,10 @@ AllocatorPolicy::AllocatorPolicy(MainAllocator* allocator)
 
 bool SemiSpaceNewSpaceAllocatorPolicy::EnsureAllocation(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin) {
-  FreeLinearAllocationArea();
+  base::Optional<base::MutexGuard> guard;
+  if (allocator_->in_gc()) guard.emplace(space_->mutex());
+
+  FreeLinearAllocationAreaUnsynchronized();
 
   base::Optional<std::pair<Address, Address>> allocation_result =
       space_->Allocate(size_in_bytes, alignment);
@@ -445,6 +449,16 @@ void SemiSpaceNewSpaceAllocatorPolicy::FreeLinearAllocationArea() {
 #if DEBUG
   allocator_->Verify();
 #endif  // DEBUG
+
+  base::Optional<base::MutexGuard> guard;
+  if (allocator_->in_gc()) guard.emplace(space_->mutex());
+
+  FreeLinearAllocationAreaUnsynchronized();
+}
+
+void SemiSpaceNewSpaceAllocatorPolicy::
+    FreeLinearAllocationAreaUnsynchronized() {
+  if (!allocator_->IsLabValid()) return;
 
   Address current_top = allocator_->top();
   Address current_limit = allocator_->limit();
