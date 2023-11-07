@@ -15,6 +15,7 @@
 #include "src/ast/scopes.h"
 #include "src/base/flags.h"
 #include "src/base/hashmap.h"
+#include "src/base/logging.h"
 #include "src/base/pointer-with-payload.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/bailout-reason.h"
@@ -4037,6 +4038,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       parsing_result->descriptor.mode = VariableMode::kLet;
       break;
     case Token::USING:
+      if (!v8_flags.js_explicit_resource_management) break;
       Consume(Token::USING);
       DCHECK_NE(var_context, kStatement);
       DCHECK(v8_flags.js_explicit_resource_management);
@@ -6139,6 +6141,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     Scope* inner_block_scope = NewScope(BLOCK_SCOPE);
     {
       BlockState inner_state(&scope_, inner_block_scope);
+      // first location would be here. To translate using to const in
+      // try-finally block;
       ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
                                 &for_info.bound_names);
     }
@@ -6151,6 +6155,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
         impl()->ReportMessageAt(scanner()->location(),
                                 MessageTemplate::kInvalidUsingInForInLoop);
       }
+      // second location would be here. To translate using to const in
+      // try-finally in for statements;
       return ParseForEachStatementWithDeclarations(
           stmt_pos, &for_info, labels, own_labels, inner_block_scope);
     }

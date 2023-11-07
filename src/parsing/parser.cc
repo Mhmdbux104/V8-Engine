@@ -2193,6 +2193,35 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
                                               kNoSourcePosition));
 }
 
+void Parser::ParseAndRewriteUsingLexicalDeclaration(
+    int pos, FunctionKind kind, ScopedPtrList<Statement>* body) {
+  // Rewrite
+  // {
+  //   using a = 42;
+  // }
+  // to
+  // Try {
+  //   Const x;
+  // } catch {
+  //   ThrowError;
+  // } finally {
+  //   Call @disposes in reverse order;
+  // }
+  DCHECK();
+
+  Block* try_block;
+  {}
+
+  Block* catch_block;
+  {}
+
+  Block* finally_block;
+  {}
+
+  body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
+                                              kNoSourcePosition));
+}
+
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
                                     FunctionSyntaxKind function_syntax_kind,
                                     DeclarationScope* function_scope) {
