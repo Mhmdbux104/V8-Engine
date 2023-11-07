@@ -22,6 +22,30 @@
       },
       "revId": "845dda91c056f4ed1fa57ee824edeb03cdfa2952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbca0d29_8e69ea7a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-07T07:12:07Z",
+      "side": 1,
+      "message": "Thank you very much for so detail test case! I understood String object doesn\u0027t end with \u0027\\0\u0027, the end bound depends on member \"length\".\nI used your method to do bound check.",
+      "parentUuid": "9281217b_55778e21",
+      "range": {
+        "startLine": 1381,
+        "startChar": 25,
+        "endLine": 1381,
+        "endChar": 33
+      },
+      "revId": "845dda91c056f4ed1fa57ee824edeb03cdfa2952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
