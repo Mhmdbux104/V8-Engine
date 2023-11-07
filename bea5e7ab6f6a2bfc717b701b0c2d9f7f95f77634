@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c488ef6d_20175bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-07T15:04:10Z",
+      "side": 1,
+      "message": "PTAL. I was thinking into turning the condition around and listing only what\u0027s permitted... though if I do something wrong this might cause trouble if the cipd is cached and then stops existing in some later build...",
+      "revId": "bea5e7ab6f6a2bfc717b701b0c2d9f7f95f77634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
