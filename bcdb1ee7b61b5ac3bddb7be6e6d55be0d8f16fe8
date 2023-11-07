@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "076bed39_0fdf435d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-07T14:07:58Z",
+      "side": 1,
+      "message": "Very nice! \\o/\nsrc/compiler lgtm",
+      "parentUuid": "491571e4_121db14d",
+      "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29948c5a_23d5ca10",
         "filename": "test/mjsunit/regress/wasm/regress-1264462.js",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-07T13:35:34Z",
       "side": 1,
       "message": "@Clemens, Thibaud: I am unsure about this. It might still serve as a regression test even without `--turbo-force-mid-tier-regalloc`, but at least historically that flag was required to repro.",
+      "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b424449f_7eec1603",
+        "filename": "test/mjsunit/regress/wasm/regress-1264462.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-07T14:07:58Z",
+      "side": 1,
+      "message": "I looked a bit at the crbug for context and I think it makes sense to keep this regression test. Fundamentally this seemed to be an instruction selector bug rather than a register allocation bug.",
+      "parentUuid": "29948c5a_23d5ca10",
       "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
