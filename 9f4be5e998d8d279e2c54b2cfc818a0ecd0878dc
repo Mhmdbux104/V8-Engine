@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4485e704_12ee39ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-07T14:23:28Z",
+      "side": 1,
+      "message": "yeah, that sounds like an idea",
+      "parentUuid": "f7ed8c5a_161e518e",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f03ab2_f9d4d252",
@@ -191,6 +209,24 @@
       "side": 1,
       "message": "Please let me further confirm the details.\nDo you mean after a function is compiled, if any ``inlinee_function-\u003efeedback_vector()-\u003einterrupt_budget_before_stable()`` is below the limit we want, set its cached_tiering_decision to CachedTieringDecision::kNormal?",
       "parentUuid": "e09734c9_574c8158",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d759da26_dad56c72",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-07T14:23:28Z",
+      "side": 1,
+      "message": "no, I literally meant if any inlinee is unstable, then don\u0027t mark the caller.\n\ni.e. in pseudocode:\n\n```\nbool should_compile_early(function) {\n  return (function-\u003efeedback_vector()-\u003einterrupt_budget_before_stable() /\n          function.bytecode_length)\n           \u003c  v8_flags.interrupt_budget_for_early_optimization;\n}\n\nbool mark \u003d should_compile_early(function)\nfor (inlinee : comple_job-\u003einlinees) {\n  if (!should_compile_early(inlinee))\n    mark \u003d false;\n}\nif (mark) {\n  function-\u003eshared-\u003eset_profile_tiering_result(ProfileTieringResult::kEarlyMaglev);\n}\n```",
+      "parentUuid": "85267500_ac59789a",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
