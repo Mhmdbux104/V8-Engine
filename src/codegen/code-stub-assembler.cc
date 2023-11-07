@@ -3214,6 +3214,12 @@ TNode<NativeContext> CodeStubAssembler::LoadNativeContext(
       map, Map::kConstructorOrBackPointerOrNativeContextOffset));
 }
 
+TNode<Object> CodeStubAssembler::LoadContinuationPreservedEmbedderData() {
+  // XXX - I'm failing to convert values here..
+  return TNode<Object>(Object::cast(
+      isolate()->isolate_data()->continuation_preserved_embedder_data()));
+}
+
 TNode<Context> CodeStubAssembler::LoadModuleContext(TNode<Context> context) {
   TNode<NativeContext> native_context = LoadNativeContext(context);
   TNode<Map> module_map = CAST(
