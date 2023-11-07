@@ -34,6 +34,24 @@
       "parentUuid": "95818d15_58f5836a",
       "revId": "aed8a02b15eca1518d359993aaac735d9170fa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40dfa1ec_b57513bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-07T12:09:16Z",
+      "side": 1,
+      "message": "Quick ping, wdyt? To match the implementation, I think the spec would have to allow any possible return value when z \u003e 2^N. If that\u0027s not an option, we should fall back to the deterministic impl in V8.",
+      "parentUuid": "deb825fe_05b4eda8",
+      "revId": "aed8a02b15eca1518d359993aaac735d9170fa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
