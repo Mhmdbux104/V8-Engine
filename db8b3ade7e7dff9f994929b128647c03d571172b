@@ -34,6 +34,24 @@
       "parentUuid": "3a8e0c15_29d215bd",
       "revId": "db8b3ade7e7dff9f994929b128647c03d571172b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b2382e_6bf85193",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-07T08:26:04Z",
+      "side": 0,
+      "message": "Ah yes. Initially I kept this block, but made it turn the entire `BytecodeArray` into a filler object. But then I realized that was probably unnecessary as that was anyway going to happen, hence the comment. I realize the comment makes a little less sense without that context... 😄\nBut yes, you are correct, the two objects now have the same size and so no filler for the `BytecodeWrapper` is necessary. I added a comment above the static_assert that explains that.",
+      "parentUuid": "b6613910_3589dc46",
+      "revId": "db8b3ade7e7dff9f994929b128647c03d571172b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
