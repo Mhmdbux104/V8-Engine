@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5534c3e_d6fd5f4b",
+        "filename": "lib/service-accounts.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-07T08:34:35Z",
+      "side": 1,
+      "message": "cl/578985422",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "fb806c91eef87db3b1e4089016a15909785946c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
