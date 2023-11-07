@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52276c51_c195bcc1",
+        "filename": "builders/tools.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-07T08:42:40Z",
+      "side": 1,
+      "message": "Not backed by a recipe yet.",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 42
+      },
+      "revId": "43399f0674a1e3e67b566c597449627a596eeb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2658b3ca_c2701266",
+        "filename": "builders/tools.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-07T08:42:40Z",
+      "side": 1,
+      "message": "To be updated with a resolution strategy after it gets implemented on the watcher recipe. At the same time will update the schedule to trigger it.",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 49
+      },
+      "revId": "43399f0674a1e3e67b566c597449627a596eeb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
