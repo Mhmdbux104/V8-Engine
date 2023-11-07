@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a3f6c4_b61e0549",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2023-11-07T17:17:03Z",
+      "side": 1,
+      "message": "oops!",
+      "parentUuid": "187b2dec_8f938a2c",
+      "range": {
+        "startLine": 3218,
+        "startChar": 27,
+        "endLine": 3218,
+        "endChar": 42
+      },
+      "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6fb6902_c0196f18",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-11-07T17:02:45Z",
       "side": 1,
       "message": "`ExternalReference(isolate-\u003econtinuation_preserved_embedder_data_address());`\nwhere `Isolate::continuation_preserved_embedder_data_address()` should return address of your field in the IsolateData.\nSee https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.h;l\u003d2024?q\u003dexternal_pointer_table_address\u0026ss\u003dchromium",
+      "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998920cc_72f39c43",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2023-11-07T17:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fb6902_c0196f18",
       "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +131,24 @@
       "side": 1,
       "message": "Almost. You should reinterpret address of your object as an `Address*`. Those `block-\u003eexception_` and `block-\u003eexception_` are also `HeapObject`s but they are defined there as `void*` in order to not expose internal V8 guts to the public Api.\nHere\u0027s what you should have:\n```\n    v-\u003eVisitRootPointer(\n        Root::kStackRoots, nullptr,\n        FullObjectSlot(reinterpret_cast\u003cAddress\u003e(\u0026(isolate_data()-\u003eyour_field_))));\n```",
       "parentUuid": "753145ff_4ab39ec7",
+      "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cb7f7b_b19f0b9e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2023-11-07T17:17:03Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "701ec330_c1cb3f50",
       "revId": "28a655418e82f32f3a1deeca8fc05ccfbfa32ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
