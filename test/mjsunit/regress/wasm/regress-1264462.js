@@ -2,6 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// TODO(dlehmann): This was actually a bug in the instruction selector, but the
+// minimal repro requires the mid-tier regalloc. Once that register allocator is
+// removed, this test is probably useless. Should we still keep it?
+
 // Flags: --no-liftoff --turbo-force-mid-tier-regalloc
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
