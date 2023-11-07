@@ -192,10 +192,11 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
   CHECK(CheckRequiredAlignment(isolate));
 
   // Only TrustedObjects live in trusted space. See also TrustedObjectVerify.
-  // TODO(saelo): currently, Code and BytecodeArray objects still outside of
-  // trusted space.
-  CHECK_EQ(IsTrustedObject(*this), IsTrustedSpaceObject(*this) ||
-                                       IsCode(*this) || IsBytecodeArray(*this));
+  // TODO(saelo): currently, Code objects still live inside the sandbox.
+  if (!IsFreeSpace(*this)) {
+    CHECK_EQ(IsTrustedObject(*this),
+             IsTrustedSpaceObject(*this) || IsCode(*this));
+  }
 
   switch (map(cage_base)->instance_type()) {
 #define STRING_TYPE_CASE(TYPE, size, name, CamelName) case TYPE:
@@ -1243,7 +1244,7 @@ void TrustedObject::TrustedObjectVerify(Isolate* isolate) {
 #if defined(V8_ENABLE_SANDBOX)
   // All trusted objects must live in trusted space.
   // TODO(saelo): Some objects are trusted but do not yet live in trusted space.
-  CHECK(IsCode(*this) || IsBytecodeArray(*this) || IsTrustedSpaceObject(*this));
+  CHECK(IsCode(*this) || IsTrustedSpaceObject(*this));
 #endif
 }
 

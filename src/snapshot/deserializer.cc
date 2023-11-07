@@ -543,6 +543,17 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     Tagged<SharedFunctionInfo> sfi = SharedFunctionInfo::cast(raw_obj);
     // Reset the id to avoid collisions - it must be unique in this isolate.
     sfi->set_unique_id(isolate()->GetAndIncNextUniqueSfiId());
+    // We can see a BytecodeWrapper object here due to a workaround during
+    // serialization, see Serializer::SerializeObject. In that case, we need to
+    // unwrap the BytecodeWrapper.
+    // TODO(saelo): we can probably remove this workaround again once Code
+    // objects live in trusted space.
+    static_assert(!kCodeObjectLiveInTrustedSpace);
+    Tagged<Object> data = sfi->GetData(main_thread_isolate());
+    if (IsBytecodeWrapper(data)) {
+      sfi->overwrite_bytecode_array(
+          BytecodeWrapper::cast(data)->bytecode(main_thread_isolate()));
+    }
   } else if (InstanceTypeChecker::IsMap(instance_type)) {
     if (v8_flags.log_maps) {
       // Keep track of all seen Maps to log them later since they might be only
@@ -733,8 +744,7 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
     DCHECK_NE(space, SnapshotSpace::kCode);
   }
   // TODO(saelo): some trusted objects are not yet in trusted space.
-  if (IsTrustedObject(*obj, cage_base) && !IsCode(*obj, cage_base) &&
-      !IsBytecodeArray(*obj, cage_base)) {
+  if (IsTrustedObject(*obj, cage_base) && !IsCode(*obj, cage_base)) {
     DCHECK_EQ(space, SnapshotSpace::kTrusted);
   } else {
     DCHECK_NE(space, SnapshotSpace::kTrusted);

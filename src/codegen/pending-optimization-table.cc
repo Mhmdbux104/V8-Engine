@@ -31,7 +31,7 @@ void ManualOptimizationTable::MarkFunctionForManualOptimization(
                    isolate);
   table = ObjectHashTable::Put(
       table, shared_info,
-      handle(shared_info->GetBytecodeArray(isolate), isolate));
+      handle(shared_info->GetBytecodeArray(isolate)->wrapper(), isolate));
   isolate->heap()->SetFunctionsMarkedForManualOptimization(*table);
 }
 

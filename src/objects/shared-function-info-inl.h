@@ -767,7 +767,10 @@ void SharedFunctionInfo::set_bytecode_array(Tagged<BytecodeArray> bytecode) {
 
 void SharedFunctionInfo::overwrite_bytecode_array(
     Tagged<BytecodeArray> bytecode) {
-  DCHECK(HasBytecodeArray());
+  // TODO(saelo): here we can DCHECK(HasBytecodeArray()) once we fix a
+  // workaround in the serializer, which is itself blocked on moving Code
+  // objects out of the sandbox.
+  static_assert(!kCodeObjectLiveInTrustedSpace);
   SetData(bytecode, kReleaseStore, DataType::kTrusted);
 }
 

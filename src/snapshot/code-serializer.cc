@@ -210,8 +210,17 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   // --interpreted-frames-native-stack is on. See v8:9122 for more context
   if (V8_UNLIKELY(v8_flags.interpreted_frames_native_stack) &&
       IsInterpreterData(*obj)) {
-    obj = handle(InterpreterData::cast(*obj)->bytecode_array(isolate()),
-                 isolate());
+    // As the BytecodeArray is located in trusted space, outside of the main
+    // pointer compression cage when the sandbox is enabled, we cannot simply
+    // replace the in-sandbox InterpreterData with its BytecodeArray. So
+    // instead, we use the BytecodeArray's in-sandbox wrapper object.
+    // TODO(saelo): if we move InterpreterData out of the sandbox as well, we
+    // can again directly use the BytecodeArray here and can remove the
+    // workaround in CreateInterpreterDataForDeserializedCode.
+    static_assert(!kInterpreterDataObjectLiveInTrustedSpace);
+    obj = handle(
+        InterpreterData::cast(*obj)->bytecode_array(isolate())->wrapper(),
+        isolate());
   }
 
   // Past this point we should not see any (context-specific) maps anymore.
@@ -259,7 +268,6 @@ void CreateInterpreterDataForDeserializedCode(
        !shared_info.is_null(); shared_info = iter.Next()) {
     IsCompiledScope is_compiled(shared_info, isolate);
     if (!is_compiled.is_compiled()) continue;
-    DCHECK(shared_info->HasBytecodeArray());
     Handle<SharedFunctionInfo> sfi = handle(shared_info, isolate);
 
     Handle<Code> code =
@@ -269,7 +277,18 @@ void CreateInterpreterDataForDeserializedCode(
         Handle<InterpreterData>::cast(isolate->factory()->NewStruct(
             INTERPRETER_DATA_TYPE, AllocationType::kOld));
 
-    interpreter_data->set_bytecode_array(sfi->GetBytecodeArray(isolate));
+    // At this point we might see a BytecodeWrapper object because
+    // SerializeObjectImpl replaces InterpreterData with BytecodeWrapper
+    // objects for serialization (as InterpreterData cannot be serialized).
+    Tagged<Object> data = sfi->GetData();
+    if (IsBytecodeWrapper(data)) {
+      interpreter_data->set_bytecode_array(
+          BytecodeWrapper::cast(data)->bytecode(isolate));
+    } else {
+      DCHECK(IsBytecodeArray(data));
+      interpreter_data->set_bytecode_array(BytecodeArray::cast(data));
+    }
+
     interpreter_data->set_interpreter_trampoline(*code);
     if (sfi->HasBaselineCode()) {
       sfi->baseline_code(kAcquireLoad)
