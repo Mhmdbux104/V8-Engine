@@ -69,6 +69,24 @@
       "parentUuid": "29948c5a_23d5ca10",
       "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f89365_8193f049",
+        "filename": "test/mjsunit/regress/wasm/regress-1264462.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-07T14:15:11Z",
+      "side": 1,
+      "message": "Makes sense. Unless Clemens has another opinion, I will then change the comment to something like `This was a bug in the instruction selector but it required the (now removed) mid-tier register allocator to trigger. We still keep it as a regression test for the future.` and remove the `--turbo-force-mid-tier-regalloc` flag.",
+      "parentUuid": "b424449f_7eec1603",
+      "revId": "bcdb1ee7b61b5ac3bddb7be6e6d55be0d8f16fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
