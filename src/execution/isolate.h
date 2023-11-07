@@ -2025,6 +2025,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return reinterpret_cast<Address>(&isolate_data_.external_pointer_table_);
   }
 
+  Address continuation_preserved_embedder_data_address() {
+    return reinterpret_cast<Address>(
+        &isolate_data_.continuation_preserved_embedder_data_);
+  }
+
   ExternalPointerTable& shared_external_pointer_table() {
     return *isolate_data_.shared_external_pointer_table_;
   }
