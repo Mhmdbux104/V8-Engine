@@ -1734,13 +1734,6 @@ void SetScriptFieldsFromDetails(Isolate* isolate, Tagged<Script> script,
       String::cast(*source_map_url)->length() > 0) {
     script->set_source_mapping_url(*source_map_url);
   }
-  Handle<Object> host_defined_options;
-  if (script_details.host_defined_options.ToHandle(&host_defined_options)) {
-    // TODO(cbruni, chromium:1244145): Remove once migrated to the context.
-    if (IsFixedArray(*host_defined_options)) {
-      script->SetHostDefinedOptions(FixedArray::cast(*host_defined_options));
-    }
-  }
 }
 
 #ifdef ENABLE_SLOW_DCHECKS

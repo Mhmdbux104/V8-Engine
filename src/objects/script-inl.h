@@ -168,13 +168,6 @@ void Script::set_origin_options(ScriptOriginOptions origin_options) {
   set_flags(OriginOptionsBits::update(flags(), origin_options.Flags()));
 }
 
-void Script::SetHostDefinedOptions(Tagged<FixedArray> options) {
-  DCHECK(host_defined_options() ==
-             ReadOnlyRoots(GetHeap()).empty_fixed_array() ||
-         host_defined_options() == options);
-  set_host_defined_options(options);
-}
-
 bool Script::HasValidSource() {
   Tagged<Object> src = this->source();
   if (!IsString(src)) return true;
