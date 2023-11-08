@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4ceb7c_26a70766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-08T12:55:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e2bb13_6c7ec3ad",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53533128_0f18a280",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-08T12:41:51Z",
       "side": 1,
       "message": "s/Bug/Fixed/ maybe?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8dfba0_889c5427",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-08T12:55:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53533128_0f18a280",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -77,6 +125,24 @@
       "writtenOn": "2023-11-08T12:41:51Z",
       "side": 1,
       "message": "Could you add the js repro maybe?",
+      "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240315ab_5552126d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-08T12:55:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6264fd_54f5769e",
       "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
