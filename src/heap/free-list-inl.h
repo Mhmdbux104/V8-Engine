@@ -12,8 +12,7 @@ namespace v8 {
 namespace internal {
 
 bool FreeListCategory::is_linked(FreeList* owner) const {
-  return prev_ != nullptr || next_ != nullptr ||
-         owner->categories_[type_] == this;
+  return owner->is_linked(this);
 }
 
 void FreeListCategory::UpdateCountersAfterAllocation(size_t allocation_size) {
