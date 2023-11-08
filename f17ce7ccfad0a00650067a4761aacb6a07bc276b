@@ -16,6 +16,24 @@
       "message": "It might be better to add `v8_internal_headers` to visibility rather than removing this.",
       "revId": "f17ce7ccfad0a00650067a4761aacb6a07bc276b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d36856_806e186e",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-08T07:01:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b9b09949_1cd5236a",
+      "revId": "f17ce7ccfad0a00650067a4761aacb6a07bc276b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
