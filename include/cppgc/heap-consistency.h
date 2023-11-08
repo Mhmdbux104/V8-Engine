@@ -7,6 +7,7 @@
 
 #include <cstddef>
 
+#include "cppgc/internal/member-storage.h"
 #include "cppgc/internal/write-barrier.h"
 #include "cppgc/macros.h"
 #include "cppgc/member.h"
@@ -117,9 +118,11 @@ class HeapConsistency final {
    * \param object The pointer to the object. May be an interior pointer to a
    *   an interface of the actual object.
    */
+  template <internal::WriteBarrierValueMode ValueMode =
+                internal::WriteBarrierValueMode::kInnerAddress>
   static V8_INLINE void DijkstraWriteBarrier(const WriteBarrierParams& params,
                                              const void* object) {
-    internal::WriteBarrier::DijkstraMarkingBarrier(params, object);
+    internal::WriteBarrier::DijkstraMarkingBarrier<ValueMode>(params, object);
   }
 
   /**

@@ -86,14 +86,15 @@ static_assert(
 struct CustomWriteBarrierPolicy {
   static size_t InitializingWriteBarriersTriggered;
   static size_t AssigningWriteBarriersTriggered;
+  template <WriteBarrierValueMode>
   static void InitializingBarrier(const void* slot, const void* value) {
     ++InitializingWriteBarriersTriggered;
   }
-  template <WriteBarrierSlotType>
+  template <WriteBarrierSlotType, WriteBarrierValueMode>
   static void AssigningBarrier(const void* slot, const void* value) {
     ++AssigningWriteBarriersTriggered;
   }
-  template <WriteBarrierSlotType>
+  template <WriteBarrierSlotType, WriteBarrierValueMode>
   static void AssigningBarrier(const void* slot, DefaultMemberStorage) {
     ++AssigningWriteBarriersTriggered;
   }
