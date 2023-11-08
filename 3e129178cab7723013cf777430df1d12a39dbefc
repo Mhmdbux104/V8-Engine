@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e2bb13_6c7ec3ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-08T12:41:51Z",
+      "side": 1,
+      "message": "nit: traversing",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53533128_0f18a280",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-08T12:41:51Z",
+      "side": 1,
+      "message": "s/Bug/Fixed/ maybe?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6e348302_c45c8975",
@@ -14,6 +60,23 @@
       "writtenOn": "2023-11-08T12:37:45Z",
       "side": 1,
       "message": "ptal",
+      "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6264fd_54f5769e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-08T12:41:51Z",
+      "side": 1,
+      "message": "Could you add the js repro maybe?",
       "revId": "3e129178cab7723013cf777430df1d12a39dbefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
