@@ -108,8 +108,6 @@ class PagedNewSpaceAllocatorPolicy final : public AllocatorPolicy {
                         AllocationOrigin origin) final;
   void FreeLinearAllocationArea() final;
 
-  bool SupportsExtendingLAB() const final { return true; }
-
  private:
   bool AddPageBeyondCapacity(int size_in_bytes, AllocationOrigin origin);
   bool WaitForSweepingForAllocation(int size_in_bytes, AllocationOrigin origin);
