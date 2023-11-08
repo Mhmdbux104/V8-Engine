@@ -59,6 +59,7 @@ struct TurbofanAdapter {
   using block_t = BasicBlock*;
   using block_range_t = ZoneVector<block_t>;
   using node_t = Node*;
+  using optional_node_t = Node*;
   using inputs_t = Node::Inputs;
   using opcode_t = IrOpcode::Value;
   using id_t = uint32_t;
@@ -274,7 +275,7 @@ struct TurbofanAdapter {
     }
 
     node_t base() const { return node_->InputAt(0); }
-    node_t index() const { return node_->InputAt(1); }
+    optional_node_t index() const { return node_->InputAt(1); }
     node_t value() const { return node_->InputAt(2); }
     // TODO(saelo): once we have turboshaft everywhere, we should convert this
     // to an operation parameter instead of an addition input (which is
@@ -486,6 +487,10 @@ struct TurbofanAdapter {
 
   id_t id(node_t node) const { return node->id(); }
   static bool valid(node_t node) { return node != nullptr; }
+  static node_t value(optional_node_t node) {
+    DCHECK(valid(node));
+    return node;
+  }
 
   node_t block_terminator(block_t block) const {
     return block->control_input();
@@ -552,6 +557,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
   using block_t = turboshaft::Block*;
   using block_range_t = ZoneVector<block_t>;
   using node_t = turboshaft::OpIndex;
+  using optional_node_t = turboshaft::OptionalOpIndex;
   using inputs_t = base::Vector<const node_t>;
   using opcode_t = turboshaft::Opcode;
   using id_t = uint32_t;
@@ -767,8 +773,8 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
               op_->write_barrier};
     }
     base::Optional<AtomicMemoryOrder> memory_order() const {
-      // TODO(nicohartmann@): Currently we only have non-atomic stores.
-      DCHECK(!op_->kind.is_atomic);
+      // TODO(nicohartmann@): Currently we don't support memory orders.
+      if (op_->kind.is_atomic) return AtomicMemoryOrder::kSeqCst;
       return base::nullopt;
     }
     MemoryAccessKind access_kind() const {
@@ -777,7 +783,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
     }
 
     node_t base() const { return op_->base(); }
-    node_t index() const { return op_->index().value_or_invalid(); }
+    optional_node_t index() const { return op_->index(); }
     node_t value() const { return op_->value(); }
     node_t indirect_pointer_tag() const { UNREACHABLE(); }
     int32_t displacement() const {
@@ -1022,6 +1028,11 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
 
   id_t id(node_t node) const { return node.id(); }
   static bool valid(node_t node) { return node.valid(); }
+  static bool valid(optional_node_t node) { return node.valid(); }
+  static node_t value(optional_node_t node) {
+    DCHECK(valid(node));
+    return node.value();
+  }
 
   node_t block_terminator(block_t block) const {
     return graph_->PreviousIndex(block->end());

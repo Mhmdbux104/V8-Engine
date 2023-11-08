@@ -4904,7 +4904,14 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
           return VisitUnalignedLoad(node);
         }
       } else if (load.kind.is_atomic) {
-        UNIMPLEMENTED();
+        if (load.result_rep == Rep::Word32()) {
+          MarkAsWord32(node);
+          return VisitWord32AtomicLoad(node);
+        } else {
+          DCHECK_EQ(load.result_rep, Rep::Word64());
+          MarkAsWord64(node);
+          return VisitWord64AtomicLoad(node);
+        }
       } else if (load.kind.with_trap_handler) {
         DCHECK(!load.kind.maybe_unaligned);
         return VisitProtectedLoad(node);
@@ -4928,7 +4935,12 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
           return VisitUnalignedStore(node);
         }
       } else if (store.kind.is_atomic) {
-        UNIMPLEMENTED();
+        if (store.stored_rep == MemoryRepresentation::Int64() ||
+            store.stored_rep == MemoryRepresentation::Uint64()) {
+          return VisitWord64AtomicStore(node);
+        } else {
+          return VisitWord32AtomicStore(node);
+        }
       } else if (store.kind.with_trap_handler) {
         DCHECK(!store.kind.maybe_unaligned);
         return VisitProtectedStore(node);
@@ -5067,6 +5079,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       }
       UNREACHABLE();
     }
+    case Opcode::kMemoryBarrier:
+      return VisitMemoryBarrier(node);
+
 #ifdef V8_ENABLE_WEBASSEMBLY
     case Opcode::kSimd128Constant: {
       const Simd128ConstantOp& constant = op.Cast<Simd128ConstantOp>();
@@ -5208,8 +5223,7 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
 #define UNIMPLEMENTED_CASE(op) case Opcode::k##op:
       TURBOSHAFT_WASM_OPERATION_LIST(UNIMPLEMENTED_CASE)
 #undef UNIMPLEMENTED_CASE
-    case Opcode::kAtomicWord32Pair:
-    case Opcode::kMemoryBarrier: {
+    case Opcode::kAtomicWord32Pair: {
       const std::string op_string = op.ToString();
       PrintF("\033[31mNo ISEL support for: %s\033[m\n", op_string.c_str());
       FATAL("Unexpected operation #%d:%s", node.id(), op_string.c_str());

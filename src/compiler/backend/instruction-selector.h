@@ -925,12 +925,13 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_GENERATOR_T(Word64AtomicXor)
   DECLARE_GENERATOR_T(Word64AtomicExchange)
   DECLARE_GENERATOR_T(Word64AtomicCompareExchange)
+  DECLARE_GENERATOR_T(Word32AtomicLoad)
+  DECLARE_GENERATOR_T(Word64AtomicLoad)
   MACHINE_SIMD128_OP_LIST(DECLARE_GENERATOR_T)
   MACHINE_SIMD256_OP_LIST(DECLARE_GENERATOR_T)
 #undef DECLARE_GENERATOR_T
 
 #define DECLARE_GENERATOR(x) void Visit##x(Node* node);
-  DECLARE_GENERATOR(Word32AtomicLoad)
   DECLARE_GENERATOR(Word32AtomicPairLoad)
   DECLARE_GENERATOR(Word32AtomicPairStore)
   DECLARE_GENERATOR(Word32AtomicPairAdd)
@@ -940,7 +941,6 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_GENERATOR(Word32AtomicPairXor)
   DECLARE_GENERATOR(Word32AtomicPairExchange)
   DECLARE_GENERATOR(Word32AtomicPairCompareExchange)
-  DECLARE_GENERATOR(Word64AtomicLoad)
   DECLARE_GENERATOR(Simd128ReverseBytes)
   DECLARE_GENERATOR(LoadStackPointer)
   DECLARE_GENERATOR(SetStackPointer)
