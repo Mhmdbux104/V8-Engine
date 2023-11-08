@@ -40,7 +40,6 @@ JSGenericLowering::JSGenericLowering(JSGraph* jsgraph, Editor* editor,
 
 JSGenericLowering::~JSGenericLowering() = default;
 
-
 Reduction JSGenericLowering::Reduce(Node* node) {
   switch (node->opcode()) {
 #define DECLARE_CASE(x, ...) \
@@ -467,11 +466,8 @@ void JSGenericLowering::LowerJSSetNamedProperty(Node* node) {
     node->InsertInput(zone(), 1, jsgraph()->ConstantNoHole(p.name(), broker()));
     node->InsertInput(zone(), 3,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    // StoreIC is currently a base class for multiple property store operations
-    // and contains mixed logic for named and keyed, set and define operations,
-    // the paths are controlled by feedback.
-    // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
-    // be called here.
+    // TODO(v8:12548): rename StoreIC to SetNamedIC when other ICs are cleared
+    // out of the generic StoreIC.
     ReplaceWithBuiltinCall(node, Builtin::kStoreICTrampoline);
   } else {
     node->InsertInput(zone(), 1, jsgraph()->ConstantNoHole(p.name(), broker()));
@@ -587,16 +583,13 @@ void JSGenericLowering::LowerJSLoadContext(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
 
-
 void JSGenericLowering::LowerJSStoreContext(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
 
-
 void JSGenericLowering::LowerJSCreate(Node* node) {
   ReplaceWithBuiltinCall(node, Builtin::kFastNewObject);
 }
-
 
 void JSGenericLowering::LowerJSCreateArguments(Node* node) {
   CreateArgumentsType const type = CreateArgumentsTypeOf(node->op());
@@ -612,7 +605,6 @@ void JSGenericLowering::LowerJSCreateArguments(Node* node) {
       break;
   }
 }
-
 
 void JSGenericLowering::LowerJSCreateArray(Node* node) {
   CreateArrayParameters const& p = CreateArrayParametersOf(node->op());
@@ -834,7 +826,6 @@ void JSGenericLowering::LowerJSCreateLiteralRegExp(Node* node) {
   node->InsertInput(zone(), 3, jsgraph()->SmiConstant(p.flags()));
   ReplaceWithBuiltinCall(node, Builtin::kCreateRegExpLiteral);
 }
-
 
 void JSGenericLowering::LowerJSCreateCatchContext(Node* node) {
   ScopeInfoRef scope_info = ScopeInfoOf(node->op());
@@ -1125,7 +1116,6 @@ void JSGenericLowering::LowerJSLoadMessage(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
 
-
 void JSGenericLowering::LowerJSStoreMessage(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
@@ -1249,17 +1239,13 @@ void JSGenericLowering::LowerJSDebugger(Node* node) {
 
 Zone* JSGenericLowering::zone() const { return graph()->zone(); }
 
-
 Isolate* JSGenericLowering::isolate() const { return jsgraph()->isolate(); }
 
-
 Graph* JSGenericLowering::graph() const { return jsgraph()->graph(); }
-
 
 CommonOperatorBuilder* JSGenericLowering::common() const {
   return jsgraph()->common();
 }
-
 
 MachineOperatorBuilder* JSGenericLowering::machine() const {
   return jsgraph()->machine();

@@ -1286,7 +1286,7 @@ void KeyedStoreGenericAssembler::StoreIC_NoFeedback() {
   BIND(&miss);
   {
     auto runtime = IsDefineNamedOwn() ? Runtime::kDefineNamedOwnIC_Miss
-                                      : Runtime::kStoreIC_Miss;
+                                      : Runtime::kSetNamedIC_Miss;
     TNode<TaggedIndex> slot =
         TaggedIndexConstant(FeedbackSlot::Invalid().ToInt());
     TailCallRuntime(runtime, context, value, slot, UndefinedConstant(),

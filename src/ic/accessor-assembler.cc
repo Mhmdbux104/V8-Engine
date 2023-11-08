@@ -3745,8 +3745,8 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
 
   BIND(&no_feedback);
   {
-    // TODO(v8:12548): refactor SetNamedIC as a subclass of StoreIC, which can
-    // be called here and below when !p->IsDefineNamedOwn().
+    // TODO(v8:12548): rename StoreIC to SetNamedIC when other ICs are cleared
+    // out of the generic StoreIC.
     auto builtin = p->IsDefineNamedOwn() ? Builtin::kDefineNamedOwnIC_NoFeedback
                                          : Builtin::kStoreIC_NoFeedback;
     TailCallBuiltin(builtin, p->context(), p->receiver(), p->name(),
@@ -3756,7 +3756,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
   BIND(&miss);
   {
     auto runtime = p->IsDefineNamedOwn() ? Runtime::kDefineNamedOwnIC_Miss
-                                         : Runtime::kStoreIC_Miss;
+                                         : Runtime::kSetNamedIC_Miss;
     TailCallRuntime(runtime, p->context(), p->value(), p->slot(), p->vector(),
                     p->receiver(), p->name());
   }
