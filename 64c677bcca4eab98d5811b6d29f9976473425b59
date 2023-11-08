@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d25ecf9_a90b7e66",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 3084,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-08T07:08:58Z",
+      "side": 1,
+      "message": "Yeah, I think I understand how to handle it. \nIs there any guide for required/optional fields in GN template?",
+      "parentUuid": "a1c81977_08a02af1",
+      "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "242f0135_d977e736",
         "filename": "src/inspector/BUILD.gn",
         "patchSetId": 7
