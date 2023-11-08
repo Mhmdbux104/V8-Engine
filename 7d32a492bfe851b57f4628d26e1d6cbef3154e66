@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0119c1_bdd3945f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-08T13:20:18Z",
+      "side": 1,
+      "message": "PTAL. I tried to trace this back and found only https://crrev.com/c/867033 - not sure if this testing variant is still relevant, but if it is, I hope it makes more sense to test on x64 instead of ia32.\n\nRecent breakage that we\u0027d like to detect in CQ:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20debug/46107/overview",
+      "revId": "7d32a492bfe851b57f4628d26e1d6cbef3154e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
