@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "128f1dd2_eecadd75",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-08T19:21:37Z",
+      "side": 1,
+      "message": "Good question. It\u0027s for flexibility during the dev trial because some (Microsoft feedback) preferred to have both, and also because it\u0027s the least surprising thing. A restriction on shared structs not having elements would be surprising to JS devs, and I also don\u0027t think makes much sense to standardize, because the fact that elements are semantically actually just string-named properties (like `\"42\"`) is pretty baked into the language. To depart from that would introduce weird corners you\u0027d have to think through -- e.g. why is it a good idea to allow properties named `\"01\"` but not `\"1\"`?\n\nThe dictionary thing is because 1) SharedElements is tied to SharedArrays and I haven\u0027t had cycles to try to decouple them and 2) the informal guidance I\u0027ve been giving is if you have dense array-like data, use SharedArrays, not element names in SharedStruct types, so if you\u0027re using elements in shared struct types, it\u0027s more likely to be very sparse.",
+      "parentUuid": "8d70143f_361186c3",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93d9380e_d6cfdda8",
         "filename": "src/builtins/builtins-struct.cc",
         "patchSetId": 6
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-08T10:41:44Z",
       "side": 1,
       "message": "nit: maybe move the smaller condition block up",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df8b52a_0ebd3ade",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-08T19:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93d9380e_d6cfdda8",
       "range": {
         "startLine": 159,
         "startChar": 0,
@@ -71,6 +113,24 @@
       "writtenOn": "2023-11-08T10:02:40Z",
       "side": 1,
       "message": "Would it help if make this weak immediately (or in a follow-up CL)? Not sure it helps much but I suppose we could collect these maps if no instances of it are left and no isolate has a SharedStructConstructor for this map anymore, or am I missing something?",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a11f215_271fbecd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4801,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-08T19:21:37Z",
+      "side": 1,
+      "message": "That\u0027s a great point! It should be exactly analogous to the string table. I\u0027ll make this weak.",
+      "parentUuid": "86a1769f_73d2b125",
       "revId": "3534c3ccd21a0465667562117651c76a179d4017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
