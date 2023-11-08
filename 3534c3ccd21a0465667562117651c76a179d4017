@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93d9380e_d6cfdda8",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-08T10:41:44Z",
+      "side": 1,
+      "message": "nit: maybe move the smaller condition block up",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a1769f_73d2b125",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -48,6 +71,52 @@
       "writtenOn": "2023-11-08T10:02:40Z",
       "side": 1,
       "message": "Would it help if make this weak immediately (or in a follow-up CL)? Not sure it helps much but I suppose we could collect these maps if no instances of it are left and no isolate has a SharedStructConstructor for this map anymore, or am I missing something?",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1701e4b3_c8eea70a",
+        "filename": "test/mjsunit/shared-memory/shared-struct-type-registry.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-08T10:41:44Z",
+      "side": 1,
+      "message": "nit: Maybe use a couple of versions with `%ConstructConsString(..., ...)` in the key and property names",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 54
+      },
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ad87f5_536962e0",
+        "filename": "test/mjsunit/shared-memory/shared-struct-type-registry.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-08T10:41:44Z",
+      "side": 1,
+      "message": "nit: same properties with different key test is missing",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 54
+      },
       "revId": "3534c3ccd21a0465667562117651c76a179d4017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
