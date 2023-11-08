@@ -2,8 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
-// Flags: --allow-natives-syntax --experimental-wasm-exnref --turboshaft-wasm
-// Flags: --no-liftoff
+// Flags: --allow-natives-syntax --experimental-wasm-exnref --liftoff-only
 
 // This file is for the most parts a direct port of
 // test/mjsunit/wasm/exceptions-rethrow.js using the new exception handling
@@ -48,7 +47,7 @@ d8.file.execute("test/mjsunit/wasm/exceptions-utils.js");
   assertEquals(23, instance.exports.rethrow1(1));
 })();
 
-// Test that an exception being rethrow can be caught by another local catch
+// Test that an exception being rethrown can be caught by another local catch
 // block in the same function without ever unwinding the activation.
 (function TestRethrowRecatch() {
   print(arguments.callee.name);
