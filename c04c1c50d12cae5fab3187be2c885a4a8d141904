@@ -16,6 +16,24 @@
       "message": "Once this CL landed and sticks, we can remove quite some stuff: e.g. LocalAllocationBuffer or MaybeFreeUnusedLab. I want to avoid removing it now to allow for easier reverts just in case. We should also not need to pause/remove AllocationObservers anymore.",
       "revId": "c04c1c50d12cae5fab3187be2c885a4a8d141904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72dcf06_f7d34d00",
+        "filename": "src/heap/evacuation-allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-08T14:02:04Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "dbff20a4_0fe2e7c0",
+      "revId": "c04c1c50d12cae5fab3187be2c885a4a8d141904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
