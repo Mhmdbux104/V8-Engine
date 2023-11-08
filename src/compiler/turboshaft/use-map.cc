@@ -94,4 +94,60 @@ void UseMap::AddUse(const Graph* graph, OpIndex node, OpIndex use) {
   ++input_count;
 }
 
+VariableUseMap::VariableUseMap(Graph& graph, Zone* zone)
+    : graph_(graph),
+      zone_(zone),
+      uses_(graph.op_id_count(), nullptr, zone, &graph) {
+  for (OpIndex idx : graph.AllOperationIndices()) {
+    const Operation& op = graph.Get(idx);
+    if (!op.saturated_use_count.IsZero()) {
+      // Allocating the vector storing the uses of {idx}.
+      ZoneVector<OpIndex>* uses = zone->New<ZoneVector<OpIndex>>(zone);
+      uses->reserve(op.saturated_use_count.Get());
+      uses_[idx] = uses;
+    }
+    // Updating the uses of {idx}'s inputs.
+    for (OpIndex input : op.inputs()) {
+      // TODO(dmercadier): an operation could be used multiple times in another
+      // one. We should make sure that in such cases, only one use is recorded
+      // in {uses_}.
+      uses_[input]->push_back(idx);
+    }
+  }
+}
+
+base::Vector<const OpIndex> VariableUseMap::uses(OpIndex index) const {
+  return base::VectorOf(*uses_[index]);
+}
+
+void VariableUseMap::Remove(OpIndex index) {
+  // TODO(dmercadier): this is suboptimal because we're removing items from
+  // vectors. Using a better datastructure might be useful (a list won't be
+  // ideal because lookup would be slow, but maybe a balanced binary search tree
+  // is a good compromise?).
+  const Operation& op = graph_.Get(index);
+  for (OpIndex input : op.inputs()) {
+    ZoneVector<OpIndex>* input_uses = uses_[input];
+    base::erase(*input_uses, index);
+  }
+}
+
+void VariableUseMap::Add(const Operation& op, OpIndex index) {
+  DCHECK_EQ(graph_.Index(op), index);
+  for (OpIndex input : op.inputs()) {
+    if (uses_[input] == nullptr) {
+      // When calling `Add`, we could be in-place updating the graph, which
+      // could insert new operations in the graph, which wouldn't have an entry
+      // in this VariableUseMap. When that happens, we lazily create their
+      // inputs.
+      uses_[input] = zone_->New<ZoneVector<OpIndex>>(zone_);
+    }
+    uses_[input]->push_back(index);
+  }
+}
+
+void VariableUseMap::ShareUses(OpIndex from, OpIndex to) {
+  uses_[to] = uses_[from];
+}
+
 }  // namespace v8::internal::compiler::turboshaft
