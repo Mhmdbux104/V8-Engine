@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05fb563_21299f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-08T10:02:40Z",
+      "side": 1,
+      "message": "Cool! LGTM % red bots",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d70143f_361186c3",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-08T10:02:40Z",
+      "side": 1,
+      "message": "Just out of curiosity: Why do we support elements in SharedStructs? And as hash/dictionary? Could we be more strict and say that SharedStruct is exclusively for properties and SharedArray for elements as well?",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a1769f_73d2b125",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4801,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-08T10:02:40Z",
+      "side": 1,
+      "message": "Would it help if make this weak immediately (or in a follow-up CL)? Not sure it helps much but I suppose we could collect these maps if no instances of it are left and no isolate has a SharedStructConstructor for this map anymore, or am I missing something?",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5e3f26_153458ed",
+        "filename": "test/mjsunit/shared-memory/shared-struct-type-registry.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-08T10:02:40Z",
+      "side": 1,
+      "message": "Nit: Would a test make sense for `[0, 4]` vs `[4, 0]`?",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcdd753_eaf4f6df",
+        "filename": "test/mjsunit/shared-memory/shared-struct-type-registry.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-08T10:02:40Z",
+      "side": 1,
+      "message": "Nit: would a test for `[0, 4, \"x\", \"y\"]` vs `[0, \"x\", 4, \"y\"]` make sense as well?",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
