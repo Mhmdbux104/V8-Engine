@@ -175,6 +175,30 @@ Tagged<SourceTextModule> Context::module() const {
   return SourceTextModule::cast(current->extension());
 }
 
+Tagged<Object> Context::host_defined_options() const {
+  Tagged<Context> current = *this;
+  DisallowGarbageCollection no_gc;
+  while (true) {
+    if (current->IsModuleContext()) {
+      return SourceTextModule::cast(current->extension())
+          .host_defined_options();
+    } else if (current->IsScriptContext()) {
+      if (current->has_extension()) {
+        return current->extension();
+      } else {
+        // TODO(cbruni): decide to go all or nothing on context extension
+        // allocated host-defined options.
+        return ReadOnlyRoots(GetIsolate()).empty_fixed_array();
+      }
+    } else if (current->IsNativeContext()) {
+      // TODO(cbruni): decide to go all or nothing on context extension
+      // allocated host-defined options.
+      return ReadOnlyRoots(GetIsolate()).empty_fixed_array();
+    }
+    current = current->previous();
+  }
+}
+
 Tagged<JSGlobalObject> Context::global_object() const {
   return JSGlobalObject::cast(native_context()->extension());
 }
