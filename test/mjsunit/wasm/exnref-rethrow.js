@@ -48,7 +48,7 @@ d8.file.execute("test/mjsunit/wasm/exceptions-utils.js");
   assertEquals(23, instance.exports.rethrow1(1));
 })();
 
-// Test that an exception being rethrow can be caught by another local catch
+// Test that an exception being rethrown can be caught by another local catch
 // block in the same function without ever unwinding the activation.
 (function TestRethrowRecatch() {
   print(arguments.callee.name);
