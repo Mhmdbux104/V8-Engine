@@ -66,6 +66,10 @@ bool EnableInProcessStackDumping() {
   return (sigaction(SIGPIPE, &action, nullptr) == 0);
 }
 
+bool EnableInProcessStackDumpingWithTermination() {
+  return EnableInProcessStackDumping();
+}
+
 void DisableSignalStackDump() {
 }
 

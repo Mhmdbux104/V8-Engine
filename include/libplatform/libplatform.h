@@ -16,7 +16,11 @@ namespace v8 {
 namespace platform {
 
 enum class IdleTaskSupport { kDisabled, kEnabled };
-enum class InProcessStackDumping { kDisabled, kEnabled };
+enum class InProcessStackDumping {
+  kDisabled,
+  kEnabled,
+  kEnabledWithTermination
+};
 
 enum class MessageLoopBehavior : bool {
   kDoNotWait = false,

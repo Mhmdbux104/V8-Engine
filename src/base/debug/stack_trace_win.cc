@@ -164,6 +164,10 @@ bool EnableInProcessStackDumping() {
   return InitializeSymbols();
 }
 
+bool EnableInProcessStackDumpingWithTermination() {
+  return EnableInProcessStackDumping();
+}
+
 void DisableSignalStackDump() {
   g_dump_stack_in_signal_handler = false;
 }
