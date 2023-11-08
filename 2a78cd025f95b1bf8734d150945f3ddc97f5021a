@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4112799e_7d2b4054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-08T19:25:14Z",
+      "side": 1,
+      "message": "PTALA. Sorry, I lost the +1 because I committed other changes by mistake to this CL. I reverted those and the difference between the CL and your LGTM should be these changes here: https://chromium-review.googlesource.com/c/v8/v8/+/5006442/8..12",
+      "revId": "2a78cd025f95b1bf8734d150945f3ddc97f5021a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
