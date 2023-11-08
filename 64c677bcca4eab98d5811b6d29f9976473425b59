@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64323da8_7164daa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-08T07:07:21Z",
+      "side": 1,
+      "message": "Could you fix the error?",
+      "parentUuid": "72bfcae7_b272e340",
+      "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc462251_0462a035",
         "filename": "BUILD.gn",
         "patchSetId": 7
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I got an GN error when I removed it.\n\n```\n❯ gn gen out/rbe\nERROR at //v8/gni/v8.gni:306:24: No value named \"configs\" in scope \"invoker\"\n    configs +\u003d invoker.configs\n                       ^------\nSee //v8/BUILD.gn:3081:1: whence it was called.\nv8_header_set(\"v8_internal_headers\") {\n^-------------------------------------\nSee //BUILD.gn:750:19: which caused the file to be included.\n        deps +\u003d [ \"//v8:v8_shell\" ]\n```\n\nNot sure if `configs` can be optional or should be kept as required.",
       "parentUuid": "30edf1ed_939e17c9",
+      "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c81977_08a02af1",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 3084,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-08T07:07:21Z",
+      "side": 1,
+      "message": "I think https://source.chromium.org/chromium/chromium/src/+/main:v8/gni/v8.gni;l\u003d306;drc\u003de4161bafc61d0e3825ff1764073d56310e782892 should have check like https://source.chromium.org/chromium/chromium/src/+/main:v8/gni/v8.gni;l\u003d294;drc\u003de4161bafc61d0e3825ff1764073d56310e782892",
+      "parentUuid": "51398fa8_444bc46d",
       "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
