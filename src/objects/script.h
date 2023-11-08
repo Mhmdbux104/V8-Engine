@@ -258,9 +258,6 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // Hide torque-generated accessor, use Script::SetSource instead.
   using TorqueGeneratedScript::set_source;
 
-  // Hide torque-generated accessor, use Script::SetHostDefinedOptions instead.
-  using TorqueGeneratedScript::set_host_defined_options;
-
   // Bit positions in the flags field.
   DEFINE_TORQUE_GENERATED_SCRIPT_FLAGS()
 

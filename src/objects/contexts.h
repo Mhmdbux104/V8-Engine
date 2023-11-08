@@ -558,15 +558,16 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   inline Tagged<Object> next_context_link() const;
 
   inline bool has_extension() const;
-  inline Tagged<HeapObject> extension() const;
+  inline Tagged<Object> extension() const;
   V8_EXPORT_PRIVATE void set_extension(
-      Tagged<HeapObject> object, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+      Tagged<Object> object, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   Tagged<JSObject> extension_object() const;
   Tagged<JSReceiver> extension_receiver() const;
 
   // Find the module context (assuming there is one) and return the associated
   // module object.
   Tagged<SourceTextModule> module() const;
+  Tagged<Object> host_defined_options() const;
 
   // Get the context where var declarations will be hoisted to, which
   // may be the context itself.
