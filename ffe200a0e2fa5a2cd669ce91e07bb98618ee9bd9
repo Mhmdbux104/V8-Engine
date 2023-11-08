@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562687f9_516d9577",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2023-11-08T09:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036c2092_4a2ca4d9",
+      "revId": "ffe200a0e2fa5a2cd669ce91e07bb98618ee9bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "877b1b74_f5443e65",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-11-08T09:18:07Z",
       "side": 1,
       "message": "Since you need to store the value from CSA you\u0027ll need\n```\nvoid CodeStubAssembler::StoreContinuationPreservedEmbedderData(TNode\u003cObject\u003e value)\n  TNode\u003cExternalReference\u003e continuation_data \u003d ExternalConstant(\n      ExternalReference::continuation_preserved_embedder_data(isolate()));\n  StoreFullTaggedNoWriteBarrier(continuation_data, value);\n}\n```\n\nPlease move definition/declaration of these two methods after IsExecutionTerminating() and please rename the prefixes to Get/Set instead of Load/Store.",
+      "revId": "ffe200a0e2fa5a2cd669ce91e07bb98618ee9bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bb5e70_1eb3e1ba",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3221,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2023-11-08T09:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877b1b74_f5443e65",
       "revId": "ffe200a0e2fa5a2cd669ce91e07bb98618ee9bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
