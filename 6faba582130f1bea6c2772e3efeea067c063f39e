@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54794a6_f9a31e3b",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-08T03:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e7e9ec_b8d04575",
+      "range": {
+        "startLine": 1393,
+        "startChar": 6,
+        "endLine": 1393,
+        "endChar": 46
+      },
+      "revId": "6faba582130f1bea6c2772e3efeea067c063f39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84fe8d91_1a11e192",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-07T13:07:34Z",
       "side": 1,
       "message": "This check is definitely not needed, it is implied by both line 1393 and 1380.\nI think you want to drop lines 1393, 1395, 1403, 1405, so you\u0027re only left with:\n```\nc \u003d CurrentCharacter();\nif (!base::IsInRange(\n        c, 0, static_cast\u003cint32_t\u003e(unibrow::Latin1::kMaxChar)) ||\n    !IsNumberPart(character_json_scan_flags[c])) {\n  // Smi.\n  // TODO(verwaest): Cache?\n  return handle(Smi::FromInt(i * sign), isolate_);\n}\nAdvanceToNonDecimal();\n```",
+      "range": {
+        "startLine": 1395,
+        "startChar": 12,
+        "endLine": 1395,
+        "endChar": 53
+      },
+      "revId": "6faba582130f1bea6c2772e3efeea067c063f39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6169987b_052fca3b",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-08T03:51:57Z",
+      "side": 1,
+      "message": "Thank you very much! The changes you have listed are very good.",
+      "parentUuid": "84fe8d91_1a11e192",
       "range": {
         "startLine": 1395,
         "startChar": 12,
