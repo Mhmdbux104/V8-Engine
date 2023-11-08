@@ -219,22 +219,26 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
       : heap_(heap), incremental_marking_(heap->incremental_marking()) {}
 
   void VisitRootPointer(Root root, const char* description,
-                        FullObjectSlot p) override {
+                        FullObjectSlot p) final {
     DCHECK(!MapWord::IsPacked((*p).ptr()));
-    MarkObjectByPointer(root, p);
+    MarkObjectByPointer(root, *p);
   }
 
   void VisitRootPointers(Root root, const char* description,
-                         FullObjectSlot start, FullObjectSlot end) override {
+                         FullObjectSlot start, FullObjectSlot end) final {
     for (FullObjectSlot p = start; p < end; ++p) {
       DCHECK(!MapWord::IsPacked((*p).ptr()));
-      MarkObjectByPointer(root, p);
+      MarkObjectByPointer(root, *p);
     }
   }
 
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final {
+    UNREACHABLE();
+  }
+
  private:
-  void MarkObjectByPointer(Root root, FullObjectSlot p) {
-    Tagged<Object> object = *p;
+  void MarkObjectByPointer(Root root, Tagged<Object> object) {
 #ifdef V8_ENABLE_DIRECT_LOCAL
     if (object.ptr() == kTaggedNullAddress) return;
 #endif
@@ -269,7 +273,8 @@ void IncrementalMarking::MarkRoots() {
         &visitor,
         base::EnumSet<SkipRoot>{SkipRoot::kStack, SkipRoot::kMainThreadHandles,
                                 SkipRoot::kTracedHandles, SkipRoot::kWeak,
-                                SkipRoot::kReadOnlyBuiltins});
+                                SkipRoot::kReadOnlyBuiltins,
+                                SkipRoot::kSharedStructTypeRegistry});
   } else {
     YoungGenerationRootMarkingVisitor root_visitor(
         heap_->minor_mark_sweep_collector()->main_marking_visitor());
@@ -279,7 +284,7 @@ void IncrementalMarking::MarkRoots() {
             SkipRoot::kStack, SkipRoot::kMainThreadHandles, SkipRoot::kWeak,
             SkipRoot::kExternalStringTable, SkipRoot::kGlobalHandles,
             SkipRoot::kTracedHandles, SkipRoot::kOldGeneration,
-            SkipRoot::kReadOnlyBuiltins});
+            SkipRoot::kReadOnlyBuiltins, SkipRoot::kSharedStructTypeRegistry});
 
     isolate()->global_handles()->IterateYoungStrongAndDependentRoots(
         &root_visitor);

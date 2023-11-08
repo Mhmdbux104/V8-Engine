@@ -135,6 +135,12 @@ class RecordingVisitor : public RootVisitor {
     }
   }
 
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
+
   const std::vector<Tagged<Object>>& visited() const { return visited_; }
 
  private:

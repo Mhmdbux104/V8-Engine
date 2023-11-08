@@ -121,7 +121,9 @@ void* StringTable::Data::operator new(size_t size, int capacity) {
       capacity);
 }
 
-void StringTable::Data::operator delete(void* table) { AlignedFree(table); }
+void StringTable::Data::operator delete(void* table) {
+  OffHeapStringHashSet::Free(table);
+}
 
 size_t StringTable::Data::GetCurrentMemoryUsage() const {
   size_t usage = sizeof(*this) + table_.GetSizeExcludingHeader();

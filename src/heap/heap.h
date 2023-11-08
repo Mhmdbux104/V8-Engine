@@ -158,6 +158,7 @@ enum class SkipRoot {
   kWeak,
   kConservativeStack,
   kReadOnlyBuiltins,
+  kSharedStructTypeRegistry
 };
 
 class StrongRootsEntry final {
