@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7b49b0_b808d5a6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-08T10:02:30Z",
+      "side": 0,
+      "message": "`TaggedRegister` is a part of optimization allowing to fold decompression into the next memory load. I think it\u0027s worth keeping it.",
+      "range": {
+        "startLine": 1644,
+        "startChar": 8,
+        "endLine": 1644,
+        "endChar": 22
+      },
+      "revId": "4013486b71ba5021605571beb8d16e8d3000b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

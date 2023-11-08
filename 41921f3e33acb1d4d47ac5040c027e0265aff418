@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5994967_02007b91",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-08T10:02:30Z",
+      "side": 1,
+      "message": "While you are here, please add a `DCHECK(!AreAliased(bytecode, scratch1));`.",
+      "revId": "41921f3e33acb1d4d47ac5040c027e0265aff418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d479c6f0_7014b3fe",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-08T10:02:30Z",
+      "side": 1,
+      "message": "Having something like\n```\nRegister sfi \u003d x3;\nRegister bytecode \u003d x3;\n```\nand using them respectively below would make the code more readable.",
+      "revId": "41921f3e33acb1d4d47ac5040c027e0265aff418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

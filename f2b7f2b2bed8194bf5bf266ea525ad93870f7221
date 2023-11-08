@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38e8e75_2b1a9966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-08T10:02:30Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "f2b7f2b2bed8194bf5bf266ea525ad93870f7221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570dd739_44cd4a20",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-08T10:02:30Z",
+      "side": 1,
+      "message": "Nit: please be uniform, either `shared_function_info` here or `sfi` above.",
+      "range": {
+        "startLine": 680,
+        "startChar": 57,
+        "endLine": 680,
+        "endChar": 60
+      },
+      "revId": "f2b7f2b2bed8194bf5bf266ea525ad93870f7221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
