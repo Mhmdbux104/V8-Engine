@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "include/cppgc/heap-consistency.h"
+#include "include/cppgc/internal/member-storage.h"
 #include "include/cppgc/internal/pointer-policies.h"
 #include "src/base/logging.h"
 #include "src/heap/cppgc/heap-object-header.h"
@@ -361,35 +362,67 @@ TEST_F(NoWriteBarrierTest, WriteBarrierBailoutWhenMarkingIsOff) {
   }
 }
 
-TEST_F(WriteBarrierTest, DijkstraWriteBarrierTriggersWhenMarkingIsOn) {
-  auto* object1 = MakeGarbageCollected<GCed>(GetAllocationHandle());
-  auto* object2 = MakeGarbageCollected<GCed>(GetAllocationHandle(), object1);
+namespace {
+template <WriteBarrierValueMode ValueMode>
+void DijkstraWriteBarrierTriggersWhenMarkingIsOn(WriteBarrierTest* test) {
+  auto* object1 = MakeGarbageCollected<GCed>(test->GetAllocationHandle());
+  auto* object2 =
+      MakeGarbageCollected<GCed>(test->GetAllocationHandle(), object1);
   {
-    ExpectWriteBarrierFires scope(marker(), {object1});
+    ExpectWriteBarrierFires scope(test->marker(), {object1});
     EXPECT_FALSE(object1->IsMarked());
     WriteBarrierParams params;
     EXPECT_EQ(WriteBarrierType::kMarking,
               HeapConsistency::GetWriteBarrierType(
                   object2->next_ref().GetSlotForTesting(),
                   object2->next_ref().Get(), params));
-    HeapConsistency::DijkstraWriteBarrier(params, object2->next_ref().Get());
+    HeapConsistency::DijkstraWriteBarrier<ValueMode>(params,
+                                                     object2->next_ref().Get());
     EXPECT_TRUE(object1->IsMarked());
   }
 }
+}  // namespace
 
-TEST_F(WriteBarrierTest, DijkstraWriteBarrierBailoutIfMarked) {
-  auto* object1 = MakeGarbageCollected<GCed>(GetAllocationHandle());
-  auto* object2 = MakeGarbageCollected<GCed>(GetAllocationHandle(), object1);
+TEST_F(WriteBarrierTest,
+       DijkstraWriteBarrierTriggersWhenMarkingIsOnObjectStart) {
+  DijkstraWriteBarrierTriggersWhenMarkingIsOn<
+      WriteBarrierValueMode::kObjectStart>(this);
+}
+
+TEST_F(WriteBarrierTest,
+       DijkstraWriteBarrierTriggersWhenMarkingIsOnInnderAddress) {
+  DijkstraWriteBarrierTriggersWhenMarkingIsOn<
+      WriteBarrierValueMode::kInnerAddress>(this);
+}
+
+namespace {
+template <WriteBarrierValueMode ValueMode>
+void DijkstraWriteBarrierBailoutIfMarked(WriteBarrierTest* test) {
+  auto* object1 = MakeGarbageCollected<GCed>(test->GetAllocationHandle());
+  auto* object2 =
+      MakeGarbageCollected<GCed>(test->GetAllocationHandle(), object1);
   EXPECT_TRUE(HeapObjectHeader::FromObject(object1).TryMarkAtomic());
   {
-    ExpectNoWriteBarrierFires scope(marker(), {object1});
+    ExpectNoWriteBarrierFires scope(test->marker(), {object1});
     WriteBarrierParams params;
     EXPECT_EQ(WriteBarrierType::kMarking,
               HeapConsistency::GetWriteBarrierType(
                   object2->next_ref().GetSlotForTesting(),
                   object2->next_ref().Get(), params));
-    HeapConsistency::DijkstraWriteBarrier(params, object2->next_ref().Get());
+    HeapConsistency::DijkstraWriteBarrier<WriteBarrierValueMode::kObjectStart>(
+        params, object2->next_ref().Get());
   }
+}
+}  // namespace
+
+TEST_F(WriteBarrierTest, DijkstraWriteBarrierBailoutIfMarkedObjectStart) {
+  DijkstraWriteBarrierBailoutIfMarked<WriteBarrierValueMode::kObjectStart>(
+      this);
+}
+
+TEST_F(WriteBarrierTest, DijkstraWriteBarrierBailoutIfMarkedInnderAddress) {
+  DijkstraWriteBarrierBailoutIfMarked<WriteBarrierValueMode::kInnerAddress>(
+      this);
 }
 
 namespace {

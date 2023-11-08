@@ -306,16 +306,24 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   }
 
   V8_INLINE void InitializingWriteBarrier(T* value) const {
-    WriteBarrierPolicy::InitializingBarrier(Base::GetRawSlot(), value);
+    WriteBarrierPolicy::template InitializingBarrier<
+        IsGarbageCollectedTypeV<T> ? WriteBarrierValueMode::kObjectStart
+                                   : WriteBarrierValueMode::kInnerAddress>(
+        Base::GetRawSlot(), value);
   }
   V8_INLINE void AssigningWriteBarrier(T* value) const {
     WriteBarrierPolicy::template AssigningBarrier<
-        StorageType::kWriteBarrierSlotType>(Base::GetRawSlot(), value);
+        StorageType::kWriteBarrierSlotType,
+        IsGarbageCollectedTypeV<T> ? WriteBarrierValueMode::kObjectStart
+                                   : WriteBarrierValueMode::kInnerAddress>(
+        Base::GetRawSlot(), value);
   }
   V8_INLINE void AssigningWriteBarrier() const {
     WriteBarrierPolicy::template AssigningBarrier<
-        StorageType::kWriteBarrierSlotType>(Base::GetRawSlot(),
-                                            Base::GetRawStorage());
+        StorageType::kWriteBarrierSlotType,
+        IsGarbageCollectedTypeV<T> ? WriteBarrierValueMode::kObjectStart
+                                   : WriteBarrierValueMode::kInnerAddress>(
+        Base::GetRawSlot(), Base::GetRawStorage());
   }
 
   V8_INLINE void ClearFromGC() const { Base::ClearFromGC(); }

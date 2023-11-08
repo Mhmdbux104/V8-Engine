@@ -84,11 +84,12 @@ class V8_EXPORT WriteBarrier final {
   // A write barrier that combines `GenerationalBarrier()` and
   // `DijkstraMarkingBarrier()`. We only pass a single parameter here to clobber
   // as few registers as possible.
-  template <WriteBarrierSlotType>
+  template <WriteBarrierSlotType, WriteBarrierValueMode>
   static V8_NOINLINE void V8_PRESERVE_MOST
   CombinedWriteBarrierSlow(const void* slot);
 #endif  // CPPGC_SLIM_WRITE_BARRIER
 
+  template <WriteBarrierValueMode>
   static V8_INLINE void DijkstraMarkingBarrier(const Params& params,
                                                const void* object);
   static V8_INLINE void DijkstraMarkingBarrierRange(
@@ -126,7 +127,9 @@ class V8_EXPORT WriteBarrier final {
   using WriteBarrierTypePolicy = WriteBarrierTypeForNonCagedHeapPolicy;
 #endif  // !CPPGC_CAGED_HEAP
 
+  template <WriteBarrierValueMode>
   static void DijkstraMarkingBarrierSlow(const void* value);
+  template <WriteBarrierValueMode>
   static void DijkstraMarkingBarrierSlowWithSentinelCheck(const void* value);
   static void DijkstraMarkingBarrierRangeSlow(HeapHandle& heap_handle,
                                               const void* first_element,
@@ -416,14 +419,15 @@ WriteBarrier::Type WriteBarrier::GetWriteBarrierType(
 }
 
 // static
+template <WriteBarrierValueMode ValueMode>
 void WriteBarrier::DijkstraMarkingBarrier(const Params& params,
                                           const void* object) {
   CheckParams(Type::kMarking, params);
 #if defined(CPPGC_CAGED_HEAP)
   // Caged heap already filters out sentinels.
-  DijkstraMarkingBarrierSlow(object);
+  DijkstraMarkingBarrierSlow<ValueMode>(object);
 #else   // !CPPGC_CAGED_HEAP
-  DijkstraMarkingBarrierSlowWithSentinelCheck(object);
+  DijkstraMarkingBarrierSlowWithSentinelCheck<ValueMode>(object);
 #endif  // !CPPGC_CAGED_HEAP
 }
 

@@ -22,6 +22,8 @@ enum class WriteBarrierSlotType {
   kUncompressed,
 };
 
+enum class WriteBarrierValueMode { kObjectStart, kInnerAddress };
+
 #if defined(CPPGC_POINTER_COMPRESSION)
 
 #if defined(__clang__)
