@@ -22,6 +22,30 @@
       },
       "revId": "4013486b71ba5021605571beb8d16e8d3000b984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4d6850_e5efd4ec",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-08T10:17:38Z",
+      "side": 0,
+      "message": "Right, I think I had this at first, but then removed it because later CLs anyway changed this again. But I\u0027m not sure what the issue was, so I\u0027ve just changed this here back to `TaggedRegister` now, introduced an overload for `GetSharedFunctionInfoData` that takes a `TaggedRegister`, and will then see what happens when I rebase the following CLs :)",
+      "parentUuid": "2b7b49b0_b808d5a6",
+      "range": {
+        "startLine": 1644,
+        "startChar": 8,
+        "endLine": 1644,
+        "endChar": 22
+      },
+      "revId": "4013486b71ba5021605571beb8d16e8d3000b984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

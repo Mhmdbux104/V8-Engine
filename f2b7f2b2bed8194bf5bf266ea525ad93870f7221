@@ -39,6 +39,30 @@
       },
       "revId": "f2b7f2b2bed8194bf5bf266ea525ad93870f7221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053dbdf7_43cb3005",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-08T10:17:38Z",
+      "side": 1,
+      "message": "Switched it all to `sfi` now, here and in builtins-arm64.cc",
+      "parentUuid": "570dd739_44cd4a20",
+      "range": {
+        "startLine": 680,
+        "startChar": 57,
+        "endLine": 680,
+        "endChar": 60
+      },
+      "revId": "f2b7f2b2bed8194bf5bf266ea525ad93870f7221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
