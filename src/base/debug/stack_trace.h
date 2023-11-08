@@ -33,6 +33,9 @@ namespace debug {
 // When enabled, the process will quit immediately. This is meant to be used in
 // tests only!
 V8_BASE_EXPORT bool EnableInProcessStackDumping();
+// Same as EnableInProcessStackDumping with additional stack processing on
+// process termination (SIGTERM on Posix systems)
+V8_BASE_EXPORT bool EnableInProcessStackDumpingWithTermination();
 V8_BASE_EXPORT void DisableSignalStackDump();
 
 // A stacktrace can be helpful in debugging. For example, you can include a

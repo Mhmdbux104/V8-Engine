@@ -8,14 +8,13 @@
 #include "include/libplatform/libplatform.h"
 #include "include/v8-initialization.h"
 #include "src/base/compiler-specific.h"
+#include "src/base/logging.h"
 #include "src/base/page-allocator.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 #ifdef V8_USE_PERFETTO
 #include "src/tracing/trace-event.h"
 #endif  // V8_USE_PERFETTO
-
-namespace {
 
 class CppGCEnvironment final : public ::testing::Environment {
  public:
@@ -35,9 +34,6 @@ class CppGCEnvironment final : public ::testing::Environment {
 
   void TearDown() override { cppgc::ShutdownProcess(); }
 };
-
-}  // namespace
-
 
 int main(int argc, char** argv) {
   // Don't catch SEH exceptions and continue as the following tests might hang
