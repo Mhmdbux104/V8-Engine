@@ -241,6 +241,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         PromiseReactionJobTask::kContinuationPreservedEmbedderDataOffset);
     Label preserved_data_done(this);
     GotoIf(IsUndefined(preserved_embedder_data), &preserved_data_done);
+    // XXX - This needs to store the state on the isolate instead of the
+    // context.
     StoreContextElement(native_context,
                         Context::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX,
                         preserved_embedder_data);
@@ -265,6 +267,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
     Label preserved_data_reset_done(this);
     GotoIf(IsUndefined(preserved_embedder_data), &preserved_data_reset_done);
+    // XXX - This needs to store the state on the isolate instead of the
+    // context.
     StoreContextElement(native_context,
                         Context::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX,
                         UndefinedConstant());
@@ -298,6 +302,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         PromiseReactionJobTask::kContinuationPreservedEmbedderDataOffset);
     Label preserved_data_done(this);
     GotoIf(IsUndefined(preserved_embedder_data), &preserved_data_done);
+    // XXX - This needs to store the state on the isolate instead of the
+    // context.
     StoreContextElement(native_context,
                         Context::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX,
                         preserved_embedder_data);
@@ -322,6 +328,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
     Label preserved_data_reset_done(this);
     GotoIf(IsUndefined(preserved_embedder_data), &preserved_data_reset_done);
+    // XXX - This needs to store the state on the isolate instead of the
+    // context.
     StoreContextElement(native_context,
                         Context::CONTINUATION_PRESERVED_EMBEDDER_DATA_INDEX,
                         UndefinedConstant());
