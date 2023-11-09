@@ -4294,6 +4294,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       // Those are already handled in VisitControl.
       DCHECK(op.IsBlockTerminator());
       break;
+    case Opcode::kNop:
+      // We just ignore nops.
+      break;
     case Opcode::kParameter: {
       // Parameters should always be scheduled to the first block.
       DCHECK_EQ(this->rpo_number(this->block(schedule(), node)).ToInt(), 0);
@@ -5220,6 +5223,7 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       TURBOSHAFT_OTHER_OPERATION_LIST(UNREACHABLE_CASE)
       UNREACHABLE_CASE(PendingLoopPhi)
       UNREACHABLE_CASE(Tuple)
+      UNREACHABLE_CASE(Subgraph)
       UNREACHABLE();
 #undef UNREACHABLE_CASE
   }

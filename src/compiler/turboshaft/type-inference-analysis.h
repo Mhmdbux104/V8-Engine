@@ -148,6 +148,8 @@ class TypeInferenceAnalysis {
       const Operation& op = graph_.Get(index);
 
       switch (op.opcode) {
+        case Opcode::kSubgraph:
+          // TODO(dmercadier): we might need something different for kSubgraph.
         case Opcode::kBranch:
         case Opcode::kDeoptimize:
         case Opcode::kDeoptimizeIf:
@@ -158,6 +160,7 @@ class TypeInferenceAnalysis {
         case Opcode::kUnreachable:
         case Opcode::kSwitch:
         case Opcode::kTuple:
+        case Opcode::kNop:
         case Opcode::kStaticAssert:
         case Opcode::kDebugBreak:
         case Opcode::kDebugPrint:
