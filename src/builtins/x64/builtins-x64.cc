@@ -696,12 +696,24 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   ASM_CODE_COMMENT(masm);
   Label done;
 
+#ifdef V8_STATIC_ROOTS
+  static_assert(InstanceTypeChecker::UniqueMapOfInstanceType(CODE_TYPE));
+  static_assert(
+      InstanceTypeChecker::UniqueMapOfInstanceType(INTERPRETER_DATA_TYPE));
+#endif
+
   Register data = bytecode;
   GetSharedFunctionInfoData(masm, data, sfi);
-  __ LoadMap(scratch1, data);
+  if (!V8_STATIC_ROOTS_BOOL) {
+    __ LoadMap(scratch1, data);
+  }
 
 #ifndef V8_JITLESS
-  __ CmpInstanceType(scratch1, CODE_TYPE);
+  if (V8_STATIC_ROOTS_BOOL) {
+    __ IsObjectType(data, CODE_TYPE, scratch1);
+  } else {
+    __ CmpInstanceType(scratch1, CODE_TYPE);
+  }
   if (v8_flags.debug_code) {
     Label not_baseline;
     __ j(not_equal, &not_baseline);
@@ -713,7 +725,11 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   }
 #endif  // !V8_JITLESS
 
-  __ CmpInstanceType(scratch1, INTERPRETER_DATA_TYPE);
+  if (V8_STATIC_ROOTS_BOOL) {
+    __ IsObjectType(data, INTERPRETER_DATA_TYPE, scratch1);
+  } else {
+    __ CmpInstanceType(scratch1, INTERPRETER_DATA_TYPE);
+  }
   __ j(not_equal, &done, Label::kNear);
 
   __ LoadTrustedPointerField(
