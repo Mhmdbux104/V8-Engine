@@ -14,7 +14,7 @@ function Asm(stdlib, foreign, buffer) {
     return i32[index >> 2] | 0;
   }
 
-  return { get };
+  return { get: get };
 }
 
 var heap;
@@ -28,6 +28,7 @@ try {
 }
 
 if (allocation_succeeded) {
+  console.log("allocation successful, running actual test");
   var fast = Asm(this, null, heap);
   // This is an OOB access that should return 0 without trying to read from
   // the actual ArrayBuffer (which is inaccessible due to this test using
