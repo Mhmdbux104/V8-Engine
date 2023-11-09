@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0942f211_f6cc7fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T01:08:49Z",
+      "side": 1,
+      "message": "Setting `public_conifgs` to `forward_variables_from` seems fix failures locally.\nI\u0027m trying to see if that fixes CQ.",
+      "parentUuid": "64323da8_7164daa5",
+      "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc462251_0462a035",
         "filename": "BUILD.gn",
         "patchSetId": 7
@@ -160,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "423a7273_5fc42d59",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 3084,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T01:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf36250_aee0e599",
+      "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242f0135_d977e736",
@@ -191,6 +227,24 @@
       "side": 1,
       "message": "This is also required field. \nWhat\u0027s the good practice around required/optional fields in GN templates?",
       "parentUuid": "242f0135_d977e736",
+      "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc72d20_f2098cae",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T01:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299d2e5f_e44c7f0a",
       "revId": "64c677bcca4eab98d5811b6d29f9976473425b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
