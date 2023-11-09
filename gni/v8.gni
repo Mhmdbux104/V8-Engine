@@ -86,7 +86,8 @@ declare_args() {
   # Enable runtime call stats.
   # TODO(liviurau): Remove old name after Chromium config update
   # https://crbug.com/1476977.
-  v8_enable_runtime_call_stats = !(is_on_release_branch || v8_is_on_release_branch)
+  v8_enable_runtime_call_stats =
+      !(is_on_release_branch || v8_is_on_release_branch)
 
   # Add fuzzilli fuzzer support.
   v8_fuzzilli = false
@@ -294,7 +295,9 @@ template("v8_source_set") {
     if (defined(invoker.remove_configs)) {
       configs -= invoker.remove_configs
     }
-    configs += invoker.configs
+    if (defined(invoker.configs)) {
+      configs += invoker.configs
+    }
   }
 }
 
@@ -303,7 +306,9 @@ template("v8_header_set") {
     forward_variables_from(invoker, "*", [ "configs" ])
     configs -= v8_remove_configs
     configs += v8_add_configs
-    configs += invoker.configs
+    if (defined(invoker.configs)) {
+      configs += invoker.configs
+    }
   }
 }
 
