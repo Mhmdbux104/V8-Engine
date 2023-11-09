@@ -66,6 +66,11 @@ class MaybeHandle final {
     }
   }
 
+#ifdef V8_ENABLE_DIRECT_HANDLE
+  template <typename S>
+  V8_WARN_UNUSED_RESULT V8_INLINE bool ToHandle(DirectHandle<S>* out) const;
+#endif
+
   // Location equality.
   bool equals(MaybeHandle<T> other) const {
     return address() == other.address();
@@ -149,7 +154,7 @@ class MaybeDirectHandle final {
   // expected.
   template <typename S, typename = std::enable_if_t<is_subtype_v<S, T>>>
   V8_INLINE MaybeDirectHandle(Handle<S> handle)
-      : MaybeDirectHandle(DirectHandle<S>(handle)) {}
+      : MaybeDirectHandle(DirectHandle<T>(handle)) {}
 
   // Constructor for handling automatic up casting.
   // Ex. MaybeDirectHandle<JSArray> can be passed when MaybeDirectHandle<Object>
@@ -202,6 +207,8 @@ class MaybeDirectHandle final {
   // other's location_.
   template <typename>
   friend class MaybeDirectHandle;
+  template <typename>
+  friend class MaybeHandle;
 };
 
 class MaybeObjectDirectHandle {
