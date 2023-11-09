@@ -294,16 +294,25 @@ template("v8_source_set") {
     if (defined(invoker.remove_configs)) {
       configs -= invoker.remove_configs
     }
-    configs += invoker.configs
+    if (defined(invoker.configs)) {
+      configs += invoker.configs
+    }
   }
 }
 
 template("v8_header_set") {
   source_set(target_name) {
-    forward_variables_from(invoker, "*", [ "configs" ])
+    forward_variables_from(invoker,
+                           "*",
+                           [
+                             "configs",
+                             "public_configs",
+                           ])
     configs -= v8_remove_configs
     configs += v8_add_configs
-    configs += invoker.configs
+    if (defined(invoker.configs)) {
+      configs += invoker.configs
+    }
   }
 }
 
