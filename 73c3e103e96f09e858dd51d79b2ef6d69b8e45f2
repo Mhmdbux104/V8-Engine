@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44437ef5_adb9b525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2023-11-09T05:27:39Z",
+      "side": 1,
+      "message": "The test failures are related, and it seems like the new mechanism somehow behaves differently to the old one.\n\nIt\u0027s weird/bad that this behavior change is not caught by the task-tracking virtual test suite, but by the soft navigation one (that relies on the feature). Would\u0027ve been better to have had direct tests for the failing behavior..",
+      "revId": "73c3e103e96f09e858dd51d79b2ef6d69b8e45f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
