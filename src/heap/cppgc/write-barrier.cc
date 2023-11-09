@@ -46,17 +46,41 @@ void ProcessMarkValue(HeapObjectHeader& header, MarkerBase* marker,
   marker->WriteBarrierForObject<type>(header);
 }
 
+template <WriteBarrierValueAddressMode AddressMode>
+const HeapObjectHeader& GetHeapObjectHeaderFromAddress(const BasePage* page,
+                                                       const void* address);
+
+template <>
+const HeapObjectHeader&
+GetHeapObjectHeaderFromAddress<WriteBarrierValueAddressMode::kInnerAddress>(
+    const BasePage* page, const void* address) {
+  return page->ObjectHeaderFromInnerAddress(address);
+}
+
+template <>
+const HeapObjectHeader&
+GetHeapObjectHeaderFromAddress<WriteBarrierValueAddressMode::kObjectStart>(
+    const BasePage* page, const void* address) {
+  const HeapObjectHeader& header = HeapObjectHeader::FromObject(address);
+  DCHECK_EQ(&header,
+            &GetHeapObjectHeaderFromAddress<
+                WriteBarrierValueAddressMode::kInnerAddress>(page, address));
+  return header;
+}
+
 }  // namespace
 
 // static
+template <WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::DijkstraMarkingBarrierSlowWithSentinelCheck(
     const void* value) {
   if (!value || value == kSentinelPointer) return;
 
-  DijkstraMarkingBarrierSlow(value);
+  DijkstraMarkingBarrierSlow<AddressMode>(value);
 }
 
 // static
+template <WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::DijkstraMarkingBarrierSlow(const void* value) {
   const BasePage* page = BasePage::FromPayload(value);
   const auto& heap = page->heap();
@@ -66,8 +90,8 @@ void WriteBarrier::DijkstraMarkingBarrierSlow(const void* value) {
   // No write barriers should be executed from atomic pause marking.
   DCHECK(!heap.in_atomic_pause());
 
-  auto& header =
-      const_cast<HeapObjectHeader&>(page->ObjectHeaderFromInnerAddress(value));
+  auto& header = const_cast<HeapObjectHeader&>(
+      GetHeapObjectHeaderFromAddress<AddressMode>(page, value));
   if (!header.TryMarkAtomic()) return;
 
   ProcessMarkValue<MarkerBase::WriteBarrierType::kDijkstra>(
@@ -94,14 +118,16 @@ void WriteBarrier::DijkstraMarkingBarrierRangeSlow(
 }
 
 // static
+template <WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::SteeleMarkingBarrierSlowWithSentinelCheck(
     const void* value) {
   if (!value || value == kSentinelPointer) return;
 
-  SteeleMarkingBarrierSlow(value);
+  SteeleMarkingBarrierSlow<AddressMode>(value);
 }
 
 // static
+template <WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::SteeleMarkingBarrierSlow(const void* value) {
   const BasePage* page = BasePage::FromPayload(value);
   const auto& heap = page->heap();
@@ -111,8 +137,8 @@ void WriteBarrier::SteeleMarkingBarrierSlow(const void* value) {
   // No write barriers should be executed from atomic pause marking.
   DCHECK(!heap.in_atomic_pause());
 
-  auto& header =
-      const_cast<HeapObjectHeader&>(page->ObjectHeaderFromInnerAddress(value));
+  auto& header = const_cast<HeapObjectHeader&>(
+      GetHeapObjectHeaderFromAddress<AddressMode>(page, value));
   if (!header.IsMarked<AccessMode::kAtomic>()) return;
 
   ProcessMarkValue<MarkerBase::WriteBarrierType::kSteele>(header, heap.marker(),
@@ -163,6 +189,7 @@ void WriteBarrier::GenerationalBarrierForUncompressedSlotSlow(
 }
 
 // static
+template <WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::GenerationalBarrierForSourceObjectSlow(
     const CagedHeapLocalData& local_data, const void* inner_pointer,
     HeapHandle* heap_handle) {
@@ -171,9 +198,8 @@ void WriteBarrier::GenerationalBarrierForSourceObjectSlow(
 
   auto& heap = HeapBase::From(*heap_handle);
 
-  auto& object_header =
-      BasePage::FromInnerAddress(&heap, inner_pointer)
-          ->ObjectHeaderFromInnerAddress<AccessMode::kAtomic>(inner_pointer);
+  auto& object_header = GetHeapObjectHeaderFromAddress<AddressMode>(
+      BasePage::FromInnerAddress(&heap, inner_pointer), inner_pointer);
 
   // Record the source object.
   heap.remembered_set().AddSourceObject(
@@ -226,7 +252,8 @@ bool YoungGenerationEnabler::IsEnabled() {
 #ifdef CPPGC_SLIM_WRITE_BARRIER
 
 // static
-template <WriteBarrierSlotType SlotType>
+template <WriteBarrierSlotType SlotType,
+          WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::CombinedWriteBarrierSlow(const void* slot) {
   DCHECK_NOT_NULL(slot);
 
@@ -249,10 +276,11 @@ void WriteBarrier::CombinedWriteBarrierSlow(const void* slot) {
   switch (type) {
     case WriteBarrier::Type::kGenerational:
       WriteBarrier::GenerationalBarrier<
-          WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
+          WriteBarrier::GenerationalBarrierType::kPreciseSlot, AddressMode>(
+          params, slot);
       break;
     case WriteBarrier::Type::kMarking:
-      WriteBarrier::DijkstraMarkingBarrier(params, value);
+      WriteBarrier::DijkstraMarkingBarrier<AddressMode>(params, value);
       break;
     case WriteBarrier::Type::kNone:
       // The fast checks are approximate and may trigger spuriously if any heap
@@ -262,11 +290,51 @@ void WriteBarrier::CombinedWriteBarrierSlow(const void* slot) {
   }
 }
 
+template V8_EXPORT_PRIVATE void WriteBarrier::DijkstraMarkingBarrierSlow<
+    WriteBarrierValueAddressMode::kInnerAddress>(const void* value);
+template V8_EXPORT_PRIVATE void WriteBarrier::DijkstraMarkingBarrierSlow<
+    WriteBarrierValueAddressMode::kObjectStart>(const void* value);
+template V8_EXPORT_PRIVATE void
+WriteBarrier::DijkstraMarkingBarrierSlowWithSentinelCheck<
+    WriteBarrierValueAddressMode::kInnerAddress>(const void* value);
+template V8_EXPORT_PRIVATE void
+WriteBarrier::DijkstraMarkingBarrierSlowWithSentinelCheck<
+    WriteBarrierValueAddressMode::kObjectStart>(const void* value);
+template V8_EXPORT_PRIVATE void WriteBarrier::SteeleMarkingBarrierSlow<
+    WriteBarrierValueAddressMode::kInnerAddress>(const void* value);
+template V8_EXPORT_PRIVATE void WriteBarrier::SteeleMarkingBarrierSlow<
+    WriteBarrierValueAddressMode::kObjectStart>(const void* value);
+template V8_EXPORT_PRIVATE void
+WriteBarrier::SteeleMarkingBarrierSlowWithSentinelCheck<
+    WriteBarrierValueAddressMode::kInnerAddress>(const void* value);
+template V8_EXPORT_PRIVATE void
+WriteBarrier::SteeleMarkingBarrierSlowWithSentinelCheck<
+    WriteBarrierValueAddressMode::kObjectStart>(const void* value);
+#if defined(CPPGC_YOUNG_GENERATION)
+template V8_EXPORT_PRIVATE void
+WriteBarrier::GenerationalBarrierForSourceObjectSlow<
+    WriteBarrierValueAddressMode::kInnerAddress>(
+    const CagedHeapLocalData& local_data, const void* inner_pointer,
+    HeapHandle* heap_handle);
+template V8_EXPORT_PRIVATE void
+WriteBarrier::GenerationalBarrierForSourceObjectSlow<
+    WriteBarrierValueAddressMode::kObjectStart>(
+    const CagedHeapLocalData& local_data, const void* inner_pointer,
+    HeapHandle* heap_handle);
+#endif  // CPPGC_YOUNG_GENERATION
 template V8_EXPORT_PRIVATE void WriteBarrier::CombinedWriteBarrierSlow<
-    WriteBarrierSlotType::kUncompressed>(const void* slot);
+    WriteBarrierSlotType::kUncompressed,
+    WriteBarrierValueAddressMode::kInnerAddress>(const void* slot);
+template V8_EXPORT_PRIVATE void WriteBarrier::CombinedWriteBarrierSlow<
+    WriteBarrierSlotType::kUncompressed,
+    WriteBarrierValueAddressMode::kObjectStart>(const void* slot);
 #if defined(CPPGC_POINTER_COMPRESSION)
 template V8_EXPORT_PRIVATE void WriteBarrier::CombinedWriteBarrierSlow<
-    WriteBarrierSlotType::kCompressed>(const void* slot);
+    WriteBarrierSlotType::kCompressed,
+    WriteBarrierValueAddressMode::kInnerAddress>(const void* slot);
+template V8_EXPORT_PRIVATE void WriteBarrier::CombinedWriteBarrierSlow<
+    WriteBarrierSlotType::kCompressed,
+    WriteBarrierValueAddressMode::kObjectStart>(const void* slot);
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
 #endif  // CPPGC_SLIM_WRITE_BARRIER
