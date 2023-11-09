@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef87b6d_9a551b70",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-09T12:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69cbad70_6e206f14",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125aac2c_39da93df",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-06T13:23:03Z",
       "side": 1,
       "message": "I would propose to move this into the platform-specific code (i.e. pass the memory size as a constant there instead of via a register). This will allow to use existing scratch registers per platform (avoiding the `GetUnusedRegister` above), or maybe we don\u0027t need to materialize the constant at all in a register.\nWhat if we use a sequence like\n\n    movq kScratchRegister, index\n    shr kScratchRegister, 34  // \u003c-- depending on max_memory_size\n    cmovne kScratchRegister, \u003cmemory_operand_to_unaccessible_memory\u003e\n\nCould that be even faster, because we don\u0027t create a data dependency from the cmov to the subsequent load?\nWe would only need to figure out how to efficiently get a memory operand that generates a trap when trying to access it. We could check if there is already something addressable from the root register. If not, we just add a field that always contains `nullptr`.",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28daf08b_e002ac8a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-09T12:44:34Z",
+      "side": 1,
+      "message": "This should be better now, but still needs a lot of review and testing.\n\nNow, if we want to use `shr`, which is probably the fastest way, we cannot define the total pageguards size to be 2 * max_memory_size, because max_memory_size could not be a power of 2. So in this PS we allocate guards to be the greater power-of-2 of (2 * max_memory_size). Not sure if those additional reserved pages are a waste of space.\n\nAdded a new data field to `IsolateData`: `kWasm64OOBOffset` is a uint64_t initialized as `0xf000000000000000`, which should be an offset that always cause an invalid memory access (I think?).\n\nModified the Liftoff code to call a platform-specific `set_trap_on_oob_mem64`, now passing the shr shift and a MemOperand to access kWasm64OOBOffset from the root register. This produces very compact code:\n\n```\nmovq r10, rax            // rax: index\nshrq r10, 21             // where 21 is the SHIFT constant\ncmovene rax, [r13+0x1e8] // loads [root + Wasm64OOBOffset]\n```\n\nModified Turboshaft and TurboFan/wasm-compiler code to also remove the trap, using shr/cmov in a similar way.The result is good but not as neat. The code is identical in both cases:\n\n```\nmovq rbx, [r13+0x1e8]\nmovq rdx, rax           // rax: index\nshrq rdx, 21\ntestl rdx, rdx          // This should not be necessary\ncmovnzq rax, rbx        // Ideally we should not need rbx\n```\n\nFor Liftoff, `set_trap_on_oob_mem64` is implemented also for arm64 in a similar way.",
+      "parentUuid": "125aac2c_39da93df",
       "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42011d2e_29d8da26",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-09T12:44:34Z",
+      "side": 1,
+      "message": "oops...",
+      "parentUuid": "ff93bfd1_4edd06d1",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5ebfc3f_f2c5190b",
@@ -65,6 +119,30 @@
       "writtenOn": "2023-11-06T13:23:03Z",
       "side": 1,
       "message": "This will still emit an explicit bounds check and OOL code to then generate the trap.",
+      "range": {
+        "startLine": 4809,
+        "startChar": 0,
+        "endLine": 4813,
+        "endChar": 7
+      },
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c12c56f_ea491b10",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4813,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-09T12:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ebfc3f_f2c5190b",
       "range": {
         "startLine": 4809,
         "startChar": 0,
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36bd7f3_a31a1f9e",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-09T12:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d088357_9496a63f",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 60
+      },
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3f4b727_dfd0de67",
@@ -111,6 +213,24 @@
       "writtenOn": "2023-11-06T13:23:03Z",
       "side": 1,
       "message": "You could add a `CHECK(kSystemPointerSize \u003d\u003d 8);` or `if constexpr (kSystemPointerSize \u003d\u003d 4) UNREACHABLE();` here.",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f96bdf7_346233e4",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-09T12:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f4b727_dfd0de67",
       "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

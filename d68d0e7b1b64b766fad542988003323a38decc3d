@@ -94,6 +94,30 @@
       },
       "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367e52dc_fd190075",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-09T12:44:34Z",
+      "side": 1,
+      "message": "I was not aware of the difference between arm64 and x64 here. Then yes, it certainly works, and after all, it is not different than what we have for 32-bit memories.",
+      "parentUuid": "4321c708_33470705",
+      "range": {
+        "startLine": 3029,
+        "startChar": 33,
+        "endLine": 3029,
+        "endChar": 60
+      },
+      "revId": "d68d0e7b1b64b766fad542988003323a38decc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
