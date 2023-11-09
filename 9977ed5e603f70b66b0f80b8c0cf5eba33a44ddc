@@ -406,6 +406,24 @@
       "parentUuid": "d1c1c0b0_3e815cd9",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77405965_ce742003",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T15:27:24Z",
+      "side": 1,
+      "message": "Weird, here is the execution status of the relevant test in that link:\n\n    run #1 expectedly failed in task\n\nSo it\u0027s expected to fail on the bots but not locally for some reason...\nI compiled a regular linux64 debug build, and ran `./tools/run-tests.py --variant\u003dstress --exit-after-n-failures\u003d1 --outdir\u003dout/x64.debug mjsunit/wasm/exnref`",
+      "parentUuid": "97c497b1_db41ff0b",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
