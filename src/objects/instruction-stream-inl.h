@@ -130,13 +130,14 @@ void InstructionStream::Finalize(Tagged<Code> code,
                                      code->constant_pool(), no_gc));
 
     // Publish the code pointer after the istream has been fully initialized.
-    writable_allocation.WriteHeaderSlot<Code, kCodeOffset>(code, kReleaseStore);
+    set_code(code, kReleaseStore);
   }
 
   // Trigger the write barriers after we dropped  the JIT write permissions.
   RelocateFromDescWriteBarriers(heap, desc, code->constant_pool(), *promise,
                                 no_gc);
-  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, code, UPDATE_WRITE_BARRIER);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, code,
+                                         UPDATE_WRITE_BARRIER);
 
   code->FlushICache();
 }
@@ -147,21 +148,28 @@ Address InstructionStream::body_end() const {
 }
 
 Tagged<Object> InstructionStream::raw_code(AcquireLoadTag tag) const {
-  PtrComprCageBase cage_base = main_cage_base();
-  Tagged<Object> value =
-      TaggedField<Object, kCodeOffset>::Acquire_Load(cage_base, *this);
+  // TODO(saelo): if we use a different tagging scheme for the code pointer
+  // table that returns Smi::zero() for the zeroth entry, then we could drop
+  // this special handling here.
+  Tagged<Object> value;
+  if (IsCodePointerFieldCleared(kCodeOffset)) {
+    value = Smi::zero();
+  } else {
+    value = ReadCodePointerField(kCodeOffset);
+  }
   DCHECK(!ObjectInYoungGeneration(value));
   return value;
 }
 
 Tagged<Code> InstructionStream::code(AcquireLoadTag tag) const {
-  return Code::cast(raw_code(tag));
+  return ReadCodePointerField(kCodeOffset);
 }
 
 void InstructionStream::set_code(Tagged<Code> value, ReleaseStoreTag) {
   DCHECK(!ObjectInYoungGeneration(value));
-  TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
-  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, UPDATE_WRITE_BARRIER);
+  WriteCodePointerField(kCodeOffset, value);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value,
+                                         UPDATE_WRITE_BARRIER);
 }
 
 bool InstructionStream::TryGetCode(Tagged<Code>* code_out,
