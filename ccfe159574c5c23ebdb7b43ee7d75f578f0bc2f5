@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b8e8ee_bb5999ec",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-09T09:36:48Z",
+      "side": 1,
+      "message": "Nit: using an enum instead of a bool parameter would make the code especially at the call site more readable.",
+      "range": {
+        "startLine": 188,
+        "startChar": 30,
+        "endLine": 188,
+        "endChar": 34
+      },
+      "revId": "ccfe159574c5c23ebdb7b43ee7d75f578f0bc2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
