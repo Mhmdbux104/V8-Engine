@@ -156,6 +156,34 @@ class FunctionCallbackInfo {
   int length_;
 };
 
+template <typename T>
+class ReceiverCheckedFunctionCallbackInfo : FunctionCallbackInfo<T> {
+ public:
+  static const ReceiverCheckedFunctionCallbackInfo<T>& Cast(
+      const FunctionCallbackInfo<T>& fci) {
+    return reinterpret_cast<const ReceiverCheckedFunctionCallbackInfo&>(fci);
+  }
+
+  // TODO: The index should ideally come from the template and only be available
+  // if the receiver was checked.
+  template <typename U>
+  U* ReceiverToBlinkInstance(int index) {
+    using A = internal::Address;
+    using I = internal::Internals;
+    // We know the receiver was checked against a template. We now assume that
+    // the cast to `ReceiverCheckedFunctionCallbackInfo` was only done for
+    // callbacks where the receiver was checked.
+    A obj = internal::ValueHelper::ValueAsAddress(this->This());
+    int offset = I::kJSObjectHeaderSize + (I::kEmbedderDataSlotSize * index) +
+                 I::kEmbedderDataSlotExternalPointerOffset;
+    Isolate* isolate = this->GetIsolate();
+    A value =
+        I::ReadExternalPointerField<internal::kEmbedderDataSlotPayloadTag>(
+            isolate, obj, offset);
+    return reinterpret_cast<U*>(value);
+  }
+};
+
 /**
  * The information passed to a property callback about the context
  * of the property access.
