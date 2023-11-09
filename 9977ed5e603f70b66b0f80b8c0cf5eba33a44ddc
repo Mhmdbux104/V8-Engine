@@ -352,6 +352,24 @@
       "parentUuid": "b184837c_ad8d9d77",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee14839_c326dc24",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T14:55:49Z",
+      "side": 1,
+      "message": "Ack, skipping LGTM.\n+Michael: Is it really the case that the stress variant is not executed on the CQ? Is it executed on CI then?",
+      "parentUuid": "b744f378_744f04df",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
