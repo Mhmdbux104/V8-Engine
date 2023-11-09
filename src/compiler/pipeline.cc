@@ -84,6 +84,7 @@
 #include "src/compiler/turboshaft/dead-code-elimination-phase.h"
 #include "src/compiler/turboshaft/debug-feature-lowering-phase.h"
 #include "src/compiler/turboshaft/decompression-optimization-phase.h"
+#include "src/compiler/turboshaft/inplace-update-test-phase.h"
 #include "src/compiler/turboshaft/instruction-selection-phase.h"
 #include "src/compiler/turboshaft/loop-peeling-phase.h"
 #include "src/compiler/turboshaft/loop-unrolling-phase.h"
@@ -3027,6 +3028,8 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     if (v8_flags.turboshaft_frontend) {
       Run<turboshaft::SimplifiedLoweringPhase>();
     }
+
+    Run<turboshaft::InplaceUpdateTestPhase>();
 
     Run<turboshaft::MachineLoweringPhase>();
 

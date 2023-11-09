@@ -58,9 +58,12 @@ struct FrameStateOp;
 
 // This belongs to `VariableReducer` in `variable-reducer.h`. It is defined here
 // because of cyclic header dependencies.
+enum class IsLoopInvariant : uint8_t { kYes, kNo };
+enum class IsScopedVar : uint8_t { kYes, kNo };
 struct VariableData {
   MaybeRegisterRepresentation rep;
-  bool loop_invariant;
+  IsLoopInvariant loop_invariant;
+  IsScopedVar scoped;
   IntrusiveSetIndex active_loop_variables_index = {};
 };
 using Variable = SnapshotTable<OpIndex, VariableData>::Key;
@@ -147,7 +150,8 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Return)                                           \
   V(Branch)                                           \
   V(Switch)                                           \
-  V(Deoptimize)
+  V(Deoptimize)                                       \
+  V(Subgraph)
 
 // These operations should be lowered to Machine operations during
 // MachineLoweringPhase.
@@ -210,6 +214,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
 // These Operations are the lowest level handled by Turboshaft, and are
 // supported by the InstructionSelector.
 #define TURBOSHAFT_MACHINE_OPERATION_LIST(V) \
+  V(Nop)                                     \
   V(WordBinop)                               \
   V(FloatBinop)                              \
   V(Word32PairBinop)                         \
@@ -686,6 +691,7 @@ struct OpEffects {
   // throwing operations, because the absence of read effects guarantees
   // deterministic behavior.
   bool repetition_is_eliminatable() const {
+    // TODO: add CanReadImmutableMemory
     return IsSubsetOf(OpEffects()
                           .CanDependOnChecks()
                           .CanChangeControlFlow()
@@ -780,7 +786,9 @@ struct alignas(OpIndex) Operation {
   // The inputs are stored adjacent in memory, right behind the `Operation`
   // object.
   base::Vector<const OpIndex> inputs() const;
+  base::Vector<OpIndex> inputs();
   V8_INLINE OpIndex input(size_t i) const { return inputs()[i]; }
+  void set_input(size_t i, OpIndex idx) { inputs()[i] = idx; }
 
   static size_t StorageSlotCount(Opcode opcode, size_t input_count);
   size_t StorageSlotCount() const {
@@ -1167,6 +1175,42 @@ bool ValidOpInputRep(const Graph& graph, OpIndex input,
 bool ValidOpInputRep(const Graph& graph, OpIndex input,
                      RegisterRepresentation expected_rep,
                      base::Optional<size_t> projection_index = {});
+
+struct SubgraphOp : FixedArityOperationT<0, SubgraphOp> {
+  Block* subgraph_start;
+
+  // TODO(dmercadier): The effects of SubgraphOp should be retrieved from the
+  // effects of the initial operations (which we should save at the begining of
+  // the subgraph). We conservatively set the effecs fo CanCallAnything here,
+  // but we should probably have special function to get effects of operations
+  // (or, alternatively, we could add a special Effect field on Block and put
+  // the effects on {subgraph_start}).
+  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+
+  explicit SubgraphOp(Block* subgraph_start)
+      : Base(), subgraph_start(subgraph_start) {}
+  void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{subgraph_start}; }
+};
+
+struct NopOp : FixedArityOperationT<0, NopOp> {
+  static constexpr OpEffects effects = OpEffects();
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return {};
+  }
+  //NopOp() = default;
+
+  void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{}; }
+};
 
 struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
   enum class Kind : uint8_t {
@@ -3368,7 +3412,7 @@ struct CallOp : OperationT<CallOp> {
   }
 
   OpIndex callee() const { return input(0); }
-  OpIndex frame_state() const {
+  OptionalOpIndex frame_state() const {
     return HasFrameState() ? input(1) : OpIndex::Invalid();
   }
   base::Vector<const OpIndex> arguments() const {
@@ -3378,7 +3422,7 @@ struct CallOp : OperationT<CallOp> {
   bool IsStackCheck(const Graph& graph, JSHeapBroker* broker,
                     StackCheckKind kind) const;
 
-  CallOp(OpIndex callee, OpIndex frame_state,
+  CallOp(OpIndex callee, OptionalOpIndex frame_state,
          base::Vector<const OpIndex> arguments,
          const TSCallDescriptor* descriptor, OpEffects effects)
       : Base(1 + frame_state.valid() + arguments.size()),
@@ -3387,18 +3431,18 @@ struct CallOp : OperationT<CallOp> {
     base::Vector<OpIndex> inputs = this->inputs();
     inputs[0] = callee;
     if (frame_state.valid()) {
-      inputs[1] = frame_state;
+      inputs[1] = frame_state.value();
     }
     inputs.SubVector(1 + frame_state.valid(), inputs.size())
         .OverwriteWith(arguments);
   }
   void Validate(const Graph& graph) const {
     if (frame_state().valid()) {
-      DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
+      DCHECK(Get(graph, frame_state().value()).Is<FrameStateOp>());
     }
   }
 
-  static CallOp& New(Graph* graph, OpIndex callee, OpIndex frame_state,
+  static CallOp& New(Graph* graph, OpIndex callee, OptionalOpIndex frame_state,
                      base::Vector<const OpIndex> arguments,
                      const TSCallDescriptor* descriptor, OpEffects effects) {
     return Base::New(graph, 1 + frame_state.valid() + arguments.size(), callee,
@@ -3503,6 +3547,8 @@ struct DidntThrowOp : FixedArityOperationT<1, DidntThrowOp> {
   }
 
   OpIndex throwing_operation() const { return input(0); }
+
+  size_t output_count() const { return results_rep->size(); }
 
   explicit DidntThrowOp(
       OpIndex throwing_operation, bool has_catch_block,
@@ -3726,6 +3772,10 @@ inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
       }
       result.push_back(casted.default_case);
       return result;
+    }
+    case Opcode::kSubgraph: {
+      auto& casted = op.Cast<SubgraphOp>();
+      return {casted.subgraph_start};
     }
 #define NON_TERMINATOR_CASE(op) case Opcode::k##op:
       TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(NON_TERMINATOR_CASE)
@@ -7316,6 +7366,13 @@ inline base::Vector<const OpIndex> Operation::inputs() const {
       kOperationSizeTable[OpcodeIndex(opcode)]);
   return {ptr, input_count};
 }
+inline base::Vector<OpIndex> Operation::inputs() {
+  // This is actually undefined behavior, since we use the `this` pointer to
+  // access an adjacent object.
+  OpIndex* ptr = reinterpret_cast<OpIndex*>(
+      reinterpret_cast<char*>(this) + kOperationSizeTable[OpcodeIndex(opcode)]);
+  return {ptr, input_count};
+}
 
 inline OpEffects Operation::Effects() const {
   if (auto prop = kOperationEffectsTable[OpcodeIndex(opcode)]) {
@@ -7422,6 +7479,24 @@ Op* CreateOperation(base::SmallVector<OperationStorageSlot, 32>& storage,
   storage.resize_no_init(size);
   return new (storage.data()) Op(args...);
 }
+
+// TODO(dmercadier): should this be a method in {op} instead?
+size_t HashValue(const Operation& op);
+
+inline bool operator==(const Operation& a, const Operation& b) {
+  if (a.opcode != b.opcode) return false;
+  switch (a.opcode) {
+#define CASE(Name)      \
+  case Opcode::k##Name: \
+    return a.Cast<Name##Op>() == b.Cast<Name##Op>();
+    TURBOSHAFT_OPERATION_LIST(CASE)
+#undef CASE
+  }
+}
+
+//bool HaveSameOptions(const Operation& op1, const Operation& op2);
+
+#undef FIELD
 
 }  // namespace v8::internal::compiler::turboshaft
 
